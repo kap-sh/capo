@@ -43,9 +43,9 @@ class ServicePipelineOutputResource:
         """<p>Get a list of service pipeline Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_name: <p>The name of the service whose pipeline's outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment you want the outputs for.</p>
+            service_name (str): <p>The name of the service whose pipeline's outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment you want the outputs for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -121,9 +121,9 @@ class AsyncServicePipelineOutputResource:
         """<p>Get a list of service pipeline Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_name: <p>The name of the service whose pipeline's outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment you want the outputs for.</p>
+            service_name (str): <p>The name of the service whose pipeline's outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment you want the outputs for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

@@ -443,9 +443,9 @@ class ServiceCatalogClient:
         """<p>Accepts an offer to share the specified portfolio.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            portfolio_share_type: <p>The type of shared portfolios to accept. The default is to accept imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - Accept portfolios shared by the management account of your organization.</p> </li> <li> <p> <code>IMPORTED</code> - Accept imported portfolios.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Not supported. (Throws ResourceNotFoundException.)</p> </li> </ul> <p>For example, <code>aws servicecatalog accept-portfolio-share --portfolio-id "port-2qwzkwxt3y5fk" --portfolio-share-type AWS_ORGANIZATIONS</code> </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            portfolio_share_type (capo_service_catalog.types.portfolio_share_type.PortfolioShareType, optional): <p>The type of shared portfolios to accept. The default is to accept imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - Accept portfolios shared by the management account of your organization.</p> </li> <li> <p> <code>IMPORTED</code> - Accept imported portfolios.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Not supported. (Throws ResourceNotFoundException.)</p> </li> </ul> <p>For example, <code>aws servicecatalog accept-portfolio-share --portfolio-id "port-2qwzkwxt3y5fk" --portfolio-share-type AWS_ORGANIZATIONS</code> </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -508,8 +508,8 @@ class ServiceCatalogClient:
         """<p>Associates the specified budget with the specified resource.</p>
 
         Args:
-            budget_name: <p>The name of the budget you want to associate.</p>
-            resource_id: <p> The resource identifier. Either a portfolio-id or a product-id.</p>
+            budget_name (str): <p>The name of the budget you want to associate.</p>
+            resource_id (str): <p> The resource identifier. Either a portfolio-id or a product-id.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -574,10 +574,10 @@ class ServiceCatalogClient:
         """<p>Associates the specified principal ARN with the specified portfolio.</p> <p>If you share the portfolio with principal name sharing enabled, the <code>PrincipalARN</code> association is included in the share. </p> <p>The <code>PortfolioID</code>, <code>PrincipalARN</code>, and <code>PrincipalType</code> parameters are required. </p> <p>You can associate a maximum of 10 Principals with a portfolio using <code>PrincipalType</code> as <code>IAM_PATTERN</code>. </p> <note> <p>When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is then shared with other accounts. For a user in a recipient account who is <i>not</i> an Service Catalog Admin, but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal name association for the portfolio. Although this user may not know which principal names are associated through Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then Service Catalog recommends using <code>PrincipalType</code> as <code>IAM</code>. With this configuration, the <code>PrincipalARN</code> must already exist in the recipient account before it can be associated. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            principal_arn: <p>The ARN of the principal (user, role, or group). If the <code>PrincipalType</code> is <code>IAM</code>, the supported value is a fully defined <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns">IAM Amazon Resource Name (ARN)</a>. If the <code>PrincipalType</code> is <code>IAM_PATTERN</code>, the supported value is an <code>IAM</code> ARN <i>without an AccountID</i> in the following format:</p> <p> <i>arn:partition:iam:::resource-type/resource-id</i> </p> <p>The ARN resource-id can be either:</p> <ul> <li> <p>A fully formed resource-id. For example, <i>arn:aws:iam:::role/resource-name</i> or <i>arn:aws:iam:::role/resource-path/resource-name</i> </p> </li> <li> <p>A wildcard ARN. The wildcard ARN accepts <code>IAM_PATTERN</code> values with a "*" or "?" in the resource-id segment of the ARN. For example <i>arn:partition:service:::resource-type/resource-path/resource-name</i>. The new symbols are exclusive to the <b>resource-path</b> and <b>resource-name</b> and cannot replace the <b>resource-type</b> or other ARN values. </p> <p>The ARN path and principal name allow unlimited wildcard characters.</p> </li> </ul> <p>Examples of an <b>acceptable</b> wildcard ARN:</p> <ul> <li> <p>arn:aws:iam:::role/ResourceName_*</p> </li> <li> <p>arn:aws:iam:::role/*/ResourceName_?</p> </li> </ul> <p>Examples of an <b>unacceptable</b> wildcard ARN:</p> <ul> <li> <p>arn:aws:iam:::*/ResourceName</p> </li> </ul> <p>You can associate multiple <code>IAM_PATTERN</code>s even if the account has no principal with that name. </p> <p>The "?" wildcard character matches zero or one of any character. This is similar to ".?" in regular regex context. The "*" wildcard character matches any number of any characters. This is similar to ".*" in regular regex context.</p> <p>In the IAM Principal ARN format (<i>arn:partition:iam:::resource-type/resource-path/resource-name</i>), valid resource-type values include <b>user/</b>, <b>group/</b>, or <b>role/</b>. The "?" and "*" characters are allowed only after the resource-type in the resource-id segment. You can use special characters anywhere within the resource-id. </p> <p>The "*" character also matches the "/" character, allowing paths to be formed <i>within</i> the resource-id. For example, <i>arn:aws:iam:::role/<b>*</b>/ResourceName_?</i> matches both <i>arn:aws:iam:::role/pathA/pathB/ResourceName_1</i> and <i>arn:aws:iam:::role/pathA/ResourceName_1</i>. </p>
-            principal_type: <p>The principal type. The supported value is <code>IAM</code> if you use a fully defined Amazon Resource Name (ARN), or <code>IAM_PATTERN</code> if you use an ARN with no <code>accountID</code>, with or without wildcard characters. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            principal_arn (str): <p>The ARN of the principal (user, role, or group). If the <code>PrincipalType</code> is <code>IAM</code>, the supported value is a fully defined <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns">IAM Amazon Resource Name (ARN)</a>. If the <code>PrincipalType</code> is <code>IAM_PATTERN</code>, the supported value is an <code>IAM</code> ARN <i>without an AccountID</i> in the following format:</p> <p> <i>arn:partition:iam:::resource-type/resource-id</i> </p> <p>The ARN resource-id can be either:</p> <ul> <li> <p>A fully formed resource-id. For example, <i>arn:aws:iam:::role/resource-name</i> or <i>arn:aws:iam:::role/resource-path/resource-name</i> </p> </li> <li> <p>A wildcard ARN. The wildcard ARN accepts <code>IAM_PATTERN</code> values with a "*" or "?" in the resource-id segment of the ARN. For example <i>arn:partition:service:::resource-type/resource-path/resource-name</i>. The new symbols are exclusive to the <b>resource-path</b> and <b>resource-name</b> and cannot replace the <b>resource-type</b> or other ARN values. </p> <p>The ARN path and principal name allow unlimited wildcard characters.</p> </li> </ul> <p>Examples of an <b>acceptable</b> wildcard ARN:</p> <ul> <li> <p>arn:aws:iam:::role/ResourceName_*</p> </li> <li> <p>arn:aws:iam:::role/*/ResourceName_?</p> </li> </ul> <p>Examples of an <b>unacceptable</b> wildcard ARN:</p> <ul> <li> <p>arn:aws:iam:::*/ResourceName</p> </li> </ul> <p>You can associate multiple <code>IAM_PATTERN</code>s even if the account has no principal with that name. </p> <p>The "?" wildcard character matches zero or one of any character. This is similar to ".?" in regular regex context. The "*" wildcard character matches any number of any characters. This is similar to ".*" in regular regex context.</p> <p>In the IAM Principal ARN format (<i>arn:partition:iam:::resource-type/resource-path/resource-name</i>), valid resource-type values include <b>user/</b>, <b>group/</b>, or <b>role/</b>. The "?" and "*" characters are allowed only after the resource-type in the resource-id segment. You can use special characters anywhere within the resource-id. </p> <p>The "*" character also matches the "/" character, allowing paths to be formed <i>within</i> the resource-id. For example, <i>arn:aws:iam:::role/<b>*</b>/ResourceName_?</i> matches both <i>arn:aws:iam:::role/pathA/pathB/ResourceName_1</i> and <i>arn:aws:iam:::role/pathA/ResourceName_1</i>. </p>
+            principal_type (capo_service_catalog.types.principal_type.PrincipalType): <p>The principal type. The supported value is <code>IAM</code> if you use a fully defined Amazon Resource Name (ARN), or <code>IAM_PATTERN</code> if you use an ARN with no <code>accountID</code>, with or without wildcard characters. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -644,10 +644,10 @@ class ServiceCatalogClient:
         """<p>Associates the specified product with the specified portfolio.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            portfolio_id: <p>The portfolio identifier.</p>
-            source_portfolio_id: <p>The identifier of the source portfolio.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            source_portfolio_id (str, optional): <p>The identifier of the source portfolio.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -718,11 +718,11 @@ class ServiceCatalogClient:
         """<p>Associates a self-service action with a provisioning artifact.</p>
 
         Args:
-            product_id: <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
-            service_action_id: <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
+            product_id (str): <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
+            service_action_id (str): <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -790,8 +790,8 @@ class ServiceCatalogClient:
         """<p>Associate the specified TagOption with the specified portfolio or product.</p>
 
         Args:
-            resource_id: <p>The resource identifier.</p>
-            tag_option_id: <p>The TagOption identifier.</p>
+            resource_id (str): <p>The resource identifier.</p>
+            tag_option_id (str): <p>The TagOption identifier.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -856,8 +856,8 @@ class ServiceCatalogClient:
         """<p>Associates multiple self-service actions with provisioning artifacts.</p>
 
         Args:
-            service_action_associations: <p>One or more associations, each consisting of the Action ID, the Product ID, and the Provisioning Artifact ID.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            service_action_associations (list[capo_service_catalog.types.service_action_association.ServiceActionAssociation]): <p>One or more associations, each consisting of the Action ID, the Product ID, and the Provisioning Artifact ID.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -919,8 +919,8 @@ class ServiceCatalogClient:
         """<p>Disassociates a batch of self-service actions from the specified provisioning artifact.</p>
 
         Args:
-            service_action_associations: <p>One or more associations, each consisting of the Action ID, the Product ID, and the Provisioning Artifact ID.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            service_action_associations (list[capo_service_catalog.types.service_action_association.ServiceActionAssociation]): <p>One or more associations, each consisting of the Action ID, the Product ID, and the Provisioning Artifact ID.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -995,13 +995,13 @@ class ServiceCatalogClient:
         """<p>Copies the specified source product to the specified target product or a new product.</p> <p>You can copy a product to the same account or another account. You can copy a product to the same Region or another Region. If you copy a product to another account, you must first share the product in a portfolio using <a>CreatePortfolioShare</a>.</p> <p>This operation is performed asynchronously. To track the progress of the operation, use <a>DescribeCopyProductStatus</a>.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            source_product_arn: <p>The Amazon Resource Name (ARN) of the source product.</p>
-            target_product_id: <p>The identifier of the target product. By default, a new product is created.</p>
-            target_product_name: <p>A name for the target product. The default is the name of the source product.</p>
-            source_provisioning_artifact_identifiers: <p>The identifiers of the provisioning artifacts (also known as versions) of the product to copy. By default, all provisioning artifacts are copied.</p>
-            copy_options: <p>The copy options. If the value is <code>CopyTags</code>, the tags from the source product are copied to the target product.</p>
-            idempotency_token: <p> A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            source_product_arn (str): <p>The Amazon Resource Name (ARN) of the source product.</p>
+            target_product_id (str, optional): <p>The identifier of the target product. By default, a new product is created.</p>
+            target_product_name (str, optional): <p>A name for the target product. The default is the name of the source product.</p>
+            source_provisioning_artifact_identifiers (list[dict[capo_service_catalog.types.provisioning_artifact_property_name.ProvisioningArtifactPropertyName, str]], optional): <p>The identifiers of the provisioning artifacts (also known as versions) of the product to copy. By default, all provisioning artifacts are copied.</p>
+            copy_options (list[capo_service_catalog.types.copy_option.CopyOption], optional): <p>The copy options. If the value is <code>CopyTags</code>, the tags from the source product are copied to the target product.</p>
+            idempotency_token (str, optional): <p> A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1085,13 +1085,13 @@ class ServiceCatalogClient:
         """<p>Creates a constraint.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            product_id: <p>The product identifier.</p>
-            parameters: <p>The constraint parameters, in JSON format. The syntax depends on the constraint type as follows:</p> <dl> <dt>LAUNCH</dt> <dd> <p>You are required to specify either the <code>RoleArn</code> or the <code>LocalRoleName</code> but can't use both.</p> <p>Specify the <code>RoleArn</code> property as follows:</p> <p> <code>{"RoleArn" : "arn:aws:iam::123456789012:role/LaunchRole"}</code> </p> <p>Specify the <code>LocalRoleName</code> property as follows:</p> <p> <code>{"LocalRoleName": "SCBasicLaunchRole"}</code> </p> <p>If you specify the <code>LocalRoleName</code> property, when an account uses the launch constraint, the IAM role with that name in the account will be used. This allows launch-role constraints to be account-agnostic so the administrator can create fewer resources per shared account.</p> <note> <p>The given role name must exist in the account used to create the launch constraint and the account of the user who launches a product with this launch constraint.</p> </note> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>LAUNCH</code> constraint on a product and portfolio.</p> </dd> <dt>NOTIFICATION</dt> <dd> <p>Specify the <code>NotificationArns</code> property as follows:</p> <p> <code>{"NotificationArns" : ["arn:aws:sns:us-east-1:123456789012:Topic"]}</code> </p> </dd> <dt>RESOURCE_UPDATE</dt> <dd> <p>Specify the <code>TagUpdatesOnProvisionedProduct</code> property as follows:</p> <p> <code>{"Version":"2.0","Properties":{"TagUpdateOnProvisionedProduct":"String"}}</code> </p> <p>The <code>TagUpdatesOnProvisionedProduct</code> property accepts a string value of <code>ALLOWED</code> or <code>NOT_ALLOWED</code>.</p> </dd> <dt>STACKSET</dt> <dd> <p>Specify the <code>Parameters</code> property as follows:</p> <p> <code>{"Version": "String", "Properties": {"AccountList": [ "String" ], "RegionList": [ "String" ], "AdminRole": "String", "ExecutionRole": "String"}}</code> </p> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>STACKSET</code> constraint on a product and portfolio.</p> <p>Products with a <code>STACKSET</code> constraint will launch an CloudFormation stack set.</p> </dd> <dt>TEMPLATE</dt> <dd> <p>Specify the <code>Rules</code> property. For more information, see <a href="http://docs.aws.amazon.com/servicecatalog/latest/adminguide/reference-template_constraint_rules.html">Template Constraint Rules</a>.</p> </dd> </dl>
-            type: <p>The type of constraint.</p> <ul> <li> <p> <code>LAUNCH</code> </p> </li> <li> <p> <code>NOTIFICATION</code> </p> </li> <li> <p> <code>RESOURCE_UPDATE</code> </p> </li> <li> <p> <code>STACKSET</code> </p> </li> <li> <p> <code>TEMPLATE</code> </p> </li> </ul>
-            description: <p>The description of the constraint.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            product_id (str): <p>The product identifier.</p>
+            parameters (str): <p>The constraint parameters, in JSON format. The syntax depends on the constraint type as follows:</p> <dl> <dt>LAUNCH</dt> <dd> <p>You are required to specify either the <code>RoleArn</code> or the <code>LocalRoleName</code> but can't use both.</p> <p>Specify the <code>RoleArn</code> property as follows:</p> <p> <code>{"RoleArn" : "arn:aws:iam::123456789012:role/LaunchRole"}</code> </p> <p>Specify the <code>LocalRoleName</code> property as follows:</p> <p> <code>{"LocalRoleName": "SCBasicLaunchRole"}</code> </p> <p>If you specify the <code>LocalRoleName</code> property, when an account uses the launch constraint, the IAM role with that name in the account will be used. This allows launch-role constraints to be account-agnostic so the administrator can create fewer resources per shared account.</p> <note> <p>The given role name must exist in the account used to create the launch constraint and the account of the user who launches a product with this launch constraint.</p> </note> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>LAUNCH</code> constraint on a product and portfolio.</p> </dd> <dt>NOTIFICATION</dt> <dd> <p>Specify the <code>NotificationArns</code> property as follows:</p> <p> <code>{"NotificationArns" : ["arn:aws:sns:us-east-1:123456789012:Topic"]}</code> </p> </dd> <dt>RESOURCE_UPDATE</dt> <dd> <p>Specify the <code>TagUpdatesOnProvisionedProduct</code> property as follows:</p> <p> <code>{"Version":"2.0","Properties":{"TagUpdateOnProvisionedProduct":"String"}}</code> </p> <p>The <code>TagUpdatesOnProvisionedProduct</code> property accepts a string value of <code>ALLOWED</code> or <code>NOT_ALLOWED</code>.</p> </dd> <dt>STACKSET</dt> <dd> <p>Specify the <code>Parameters</code> property as follows:</p> <p> <code>{"Version": "String", "Properties": {"AccountList": [ "String" ], "RegionList": [ "String" ], "AdminRole": "String", "ExecutionRole": "String"}}</code> </p> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>STACKSET</code> constraint on a product and portfolio.</p> <p>Products with a <code>STACKSET</code> constraint will launch an CloudFormation stack set.</p> </dd> <dt>TEMPLATE</dt> <dd> <p>Specify the <code>Rules</code> property. For more information, see <a href="http://docs.aws.amazon.com/servicecatalog/latest/adminguide/reference-template_constraint_rules.html">Template Constraint Rules</a>.</p> </dd> </dl>
+            type (str): <p>The type of constraint.</p> <ul> <li> <p> <code>LAUNCH</code> </p> </li> <li> <p> <code>NOTIFICATION</code> </p> </li> <li> <p> <code>RESOURCE_UPDATE</code> </p> </li> <li> <p> <code>STACKSET</code> </p> </li> <li> <p> <code>TEMPLATE</code> </p> </li> </ul>
+            description (str, optional): <p>The description of the constraint.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -1171,12 +1171,12 @@ class ServiceCatalogClient:
         """<p>Creates a portfolio.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            display_name: <p>The name to use for display purposes.</p>
-            description: <p>The description of the portfolio.</p>
-            provider_name: <p>The name of the portfolio provider.</p>
-            tags: <p>One or more tags.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            display_name (str): <p>The name to use for display purposes.</p>
+            description (str, optional): <p>The description of the portfolio.</p>
+            provider_name (str): <p>The name of the portfolio provider.</p>
+            tags (list[capo_service_catalog.types.tag.Tag], optional): <p>One or more tags.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1255,12 +1255,12 @@ class ServiceCatalogClient:
         """<p>Shares the specified portfolio with the specified account or organization node. Shares to an organization node can only be created by the management account of an organization or by a delegated administrator. You can share portfolios to an organization, an organizational unit, or a specific account.</p> <p>Note that if a delegated admin is de-registered, they can no longer create portfolio shares.</p> <p> <code>AWSOrganizationsAccess</code> must be enabled in order to create a portfolio share to an organization node.</p> <p>You can't share a shared resource, including portfolios that contain a shared product.</p> <p>If the portfolio share with the specified account or organization node already exists, this action will have no effect and will not return an error. To update an existing share, you must use the <code> UpdatePortfolioShare</code> API instead. </p> <note> <p>When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is then shared with other accounts. For a user in a recipient account who is <i>not</i> an Service Catalog Admin, but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal name association for the portfolio. Although this user may not know which principal names are associated through Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then Service Catalog recommends using <code>PrincipalType</code> as <code>IAM</code>. With this configuration, the <code>PrincipalARN</code> must already exist in the recipient account before it can be associated. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            account_id: <p>The Amazon Web Services account ID. For example, <code>123456789012</code>.</p>
-            organization_node: <p>The organization node to whom you are going to share. When you pass <code>OrganizationNode</code>, it creates <code>PortfolioShare</code> for all of the Amazon Web Services accounts that are associated to the <code>OrganizationNode</code>. The output returns a <code>PortfolioShareToken</code>, which enables the administrator to monitor the status of the <code>PortfolioShare</code> creation process.</p>
-            share_tag_options: <p>Enables or disables <code>TagOptions </code> sharing when creating the portfolio share. If this flag is not provided, TagOptions sharing is disabled.</p>
-            share_principals: <p>This parameter is only supported for portfolios with an <b>OrganizationalNode</b> Type of <code>ORGANIZATION</code> or <code>ORGANIZATIONAL_UNIT</code>. </p> <p>Enables or disables <code>Principal</code> sharing when creating the portfolio share. If you do <b>not</b> provide this flag, principal sharing is disabled. </p> <p>When you enable Principal Name Sharing for a portfolio share, the share recipient account end users with a principal that matches any of the associated IAM patterns can provision products from the portfolio. Once shared, the share recipient can view associations of <code>PrincipalType</code>: <code>IAM_PATTERN</code> on their portfolio. You can create the principals in the recipient account before or after creating the share. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID. For example, <code>123456789012</code>.</p>
+            organization_node (capo_service_catalog.types.organization_node.OrganizationNode, optional): <p>The organization node to whom you are going to share. When you pass <code>OrganizationNode</code>, it creates <code>PortfolioShare</code> for all of the Amazon Web Services accounts that are associated to the <code>OrganizationNode</code>. The output returns a <code>PortfolioShareToken</code>, which enables the administrator to monitor the status of the <code>PortfolioShare</code> creation process.</p>
+            share_tag_options (bool, optional): <p>Enables or disables <code>TagOptions </code> sharing when creating the portfolio share. If this flag is not provided, TagOptions sharing is disabled.</p>
+            share_principals (bool, optional): <p>This parameter is only supported for portfolios with an <b>OrganizationalNode</b> Type of <code>ORGANIZATION</code> or <code>ORGANIZATIONAL_UNIT</code>. </p> <p>Enables or disables <code>Principal</code> sharing when creating the portfolio share. If you do <b>not</b> provide this flag, principal sharing is disabled. </p> <p>When you enable Principal Name Sharing for a portfolio share, the share recipient account end users with a principal that matches any of the associated IAM patterns can provision products from the portfolio. Once shared, the share recipient can view associations of <code>PrincipalType</code>: <code>IAM_PATTERN</code> on their portfolio. You can create the principals in the recipient account before or after creating the share. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1360,19 +1360,19 @@ class ServiceCatalogClient:
         r"""<p>Creates a product.</p> <p>A delegated admin is authorized to invoke this command.</p> <p>The user or role that performs this operation must have the <code>cloudformation:GetTemplate</code> IAM policy permission. This policy permission is required when using the <code>ImportFromPhysicalId</code> template source in the information data section.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            name: <p>The name of the product.</p>
-            owner: <p>The owner of the product.</p>
-            description: <p>The description of the product.</p>
-            distributor: <p>The distributor of the product.</p>
-            support_description: <p>The support information about the product.</p>
-            support_email: <p>The contact email for product support.</p>
-            support_url: <p>The contact URL for product support.</p> <p> <code>^https?:\/\// </code>/ is the pattern used to validate SupportUrl.</p>
-            product_type: <p>The type of product.</p>
-            tags: <p>One or more tags.</p>
-            provisioning_artifact_parameters: <p>The configuration of the provisioning artifact. </p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
-            source_connection: <p>Specifies connection details for the created product and syncs the product to the connection source artifact. This automatically manages the product's artifacts based on changes to the source. The <code>SourceConnection</code> parameter consists of the following sub-fields.</p> <ul> <li> <p> <code>Type</code> </p> </li> <li> <p> <code>ConnectionParamters</code> </p> </li> </ul>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            name (str): <p>The name of the product.</p>
+            owner (str): <p>The owner of the product.</p>
+            description (str, optional): <p>The description of the product.</p>
+            distributor (str, optional): <p>The distributor of the product.</p>
+            support_description (str, optional): <p>The support information about the product.</p>
+            support_email (str, optional): <p>The contact email for product support.</p>
+            support_url (str, optional): <p>The contact URL for product support.</p> <p> <code>^https?:\/\// </code>/ is the pattern used to validate SupportUrl.</p>
+            product_type (capo_service_catalog.types.product_type.ProductType): <p>The type of product.</p>
+            tags (list[capo_service_catalog.types.tag.Tag], optional): <p>One or more tags.</p>
+            provisioning_artifact_parameters (capo_service_catalog.types.provisioning_artifact_properties.ProvisioningArtifactProperties, optional): <p>The configuration of the provisioning artifact. </p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            source_connection (capo_service_catalog.types.source_connection.SourceConnection, optional): <p>Specifies connection details for the created product and syncs the product to the connection source artifact. This automatically manages the product's artifacts based on changes to the source. The <code>SourceConnection</code> parameter consists of the following sub-fields.</p> <ul> <li> <p> <code>Type</code> </p> </li> <li> <p> <code>ConnectionParamters</code> </p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1473,17 +1473,17 @@ class ServiceCatalogClient:
         """<p>Creates a plan.</p> <p>A plan includes the list of resources to be created (when provisioning a new product) or modified (when updating a provisioned product) when the plan is executed.</p> <p>You can create one plan for each provisioned product. To create a plan for an existing provisioned product, the product status must be AVAILABLE or TAINTED.</p> <p>To view the resource changes in the change set, use <a>DescribeProvisionedProductPlan</a>. To create or modify the provisioned product, use <a>ExecuteProvisionedProductPlan</a>.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            plan_name: <p>The name of the plan.</p>
-            plan_type: <p>The plan type.</p>
-            notification_arns: <p>Passed to CloudFormation. The SNS topic ARNs to which to publish stack-related events.</p>
-            path_id: <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>.</p>
-            product_id: <p>The product identifier.</p>
-            provisioned_product_name: <p>A user-friendly name for the provisioned product. This value must be unique for the Amazon Web Services account and cannot be updated after the product is provisioned.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
-            provisioning_parameters: <p>Parameters specified by the administrator that are required for provisioning the product.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
-            tags: <p>One or more tags.</p> <p>If the plan is for an existing provisioned product, the product must have a <code>RESOURCE_UPDATE</code> constraint with <code>TagUpdatesOnProvisionedProduct</code> set to <code>ALLOWED</code> to allow tag updates.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            plan_name (str): <p>The name of the plan.</p>
+            plan_type (capo_service_catalog.types.provisioned_product_plan_type.ProvisionedProductPlanType): <p>The plan type.</p>
+            notification_arns (list[str], optional): <p>Passed to CloudFormation. The SNS topic ARNs to which to publish stack-related events.</p>
+            path_id (str, optional): <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>.</p>
+            product_id (str): <p>The product identifier.</p>
+            provisioned_product_name (str): <p>A user-friendly name for the provisioned product. This value must be unique for the Amazon Web Services account and cannot be updated after the product is provisioned.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact.</p>
+            provisioning_parameters (list[capo_service_catalog.types.update_provisioning_parameter.UpdateProvisioningParameter], optional): <p>Parameters specified by the administrator that are required for provisioning the product.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            tags (list[capo_service_catalog.types.tag.Tag], optional): <p>One or more tags.</p> <p>If the plan is for an existing provisioned product, the product must have a <code>RESOURCE_UPDATE</code> constraint with <code>TagUpdatesOnProvisionedProduct</code> set to <code>ALLOWED</code> to allow tag updates.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1565,10 +1565,10 @@ class ServiceCatalogClient:
         """<p>Creates a provisioning artifact (also known as a version) for the specified product.</p> <p>You cannot create a provisioning artifact for a product that was shared with you.</p> <p>The user or role that performs this operation must have the <code>cloudformation:GetTemplate</code> IAM policy permission. This policy permission is required when using the <code>ImportFromPhysicalId</code> template source in the information data section.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            parameters: <p>The configuration for the provisioning artifact.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            parameters (capo_service_catalog.types.provisioning_artifact_properties.ProvisioningArtifactProperties): <p>The configuration for the provisioning artifact.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1643,12 +1643,12 @@ class ServiceCatalogClient:
         r"""<p>Creates a self-service action.</p>
 
         Args:
-            name: <p>The self-service action name.</p>
-            definition_type: <p>The service action definition type. For example, <code>SSM_AUTOMATION</code>.</p>
-            definition: <p>The self-service action definition. Can be one of the following:</p> <dl> <dt>Name</dt> <dd> <p>The name of the Amazon Web Services Systems Manager document (SSM document). For example, <code>AWS-RestartEC2Instance</code>.</p> <p>If you are using a shared SSM document, you must provide the ARN instead of the name.</p> </dd> <dt>Version</dt> <dd> <p>The Amazon Web Services Systems Manager automation document version. For example, <code>"Version": "1"</code> </p> </dd> <dt>AssumeRole</dt> <dd> <p>The Amazon Resource Name (ARN) of the role that performs the self-service actions on your behalf. For example, <code>"AssumeRole": "arn:aws:iam::12345678910:role/ActionRole"</code>.</p> <p>To reuse the provisioned product launch role, set to <code>"AssumeRole": "LAUNCH_ROLE"</code>.</p> </dd> <dt>Parameters</dt> <dd> <p>The list of parameters in JSON format.</p> <p>For example: <code>[{\"Name\":\"InstanceId\",\"Type\":\"TARGET\"}]</code> or <code>[{\"Name\":\"InstanceId\",\"Type\":\"TEXT_VALUE\"}]</code>.</p> </dd> </dl>
-            description: <p>The self-service action description.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            name (str): <p>The self-service action name.</p>
+            definition_type (capo_service_catalog.types.service_action_definition_type.ServiceActionDefinitionType): <p>The service action definition type. For example, <code>SSM_AUTOMATION</code>.</p>
+            definition (dict[capo_service_catalog.types.service_action_definition_key.ServiceActionDefinitionKey, str]): <p>The self-service action definition. Can be one of the following:</p> <dl> <dt>Name</dt> <dd> <p>The name of the Amazon Web Services Systems Manager document (SSM document). For example, <code>AWS-RestartEC2Instance</code>.</p> <p>If you are using a shared SSM document, you must provide the ARN instead of the name.</p> </dd> <dt>Version</dt> <dd> <p>The Amazon Web Services Systems Manager automation document version. For example, <code>"Version": "1"</code> </p> </dd> <dt>AssumeRole</dt> <dd> <p>The Amazon Resource Name (ARN) of the role that performs the self-service actions on your behalf. For example, <code>"AssumeRole": "arn:aws:iam::12345678910:role/ActionRole"</code>.</p> <p>To reuse the provisioned product launch role, set to <code>"AssumeRole": "LAUNCH_ROLE"</code>.</p> </dd> <dt>Parameters</dt> <dd> <p>The list of parameters in JSON format.</p> <p>For example: <code>[{\"Name\":\"InstanceId\",\"Type\":\"TARGET\"}]</code> or <code>[{\"Name\":\"InstanceId\",\"Type\":\"TEXT_VALUE\"}]</code>.</p> </dd> </dl>
+            description (str, optional): <p>The self-service action description.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1715,8 +1715,8 @@ class ServiceCatalogClient:
         """<p>Creates a TagOption.</p>
 
         Args:
-            key: <p>The TagOption key.</p>
-            value: <p>The TagOption value.</p>
+            key (str): <p>The TagOption key.</p>
+            value (str): <p>The TagOption value.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -1778,8 +1778,8 @@ class ServiceCatalogClient:
         """<p>Deletes the specified constraint.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The identifier of the constraint.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The identifier of the constraint.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1841,8 +1841,8 @@ class ServiceCatalogClient:
         """<p>Deletes the specified portfolio.</p> <p>You cannot delete a portfolio if it was shared with you or if it has associated products, users, constraints, or shared accounts.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The portfolio identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The portfolio identifier.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1910,10 +1910,10 @@ class ServiceCatalogClient:
         """<p>Stops sharing the specified portfolio with the specified account or organization node. Shares to an organization node can only be deleted by the management account of an organization or by a delegated administrator.</p> <p>Note that if a delegated admin is de-registered, portfolio shares created from that account are removed.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            account_id: <p>The Amazon Web Services account ID.</p>
-            organization_node: <p>The organization node to whom you are going to stop sharing.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID.</p>
+            organization_node (capo_service_catalog.types.organization_node.OrganizationNode, optional): <p>The organization node to whom you are going to stop sharing.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -1981,8 +1981,8 @@ class ServiceCatalogClient:
         """<p>Deletes the specified product.</p> <p>You cannot delete a product if it was shared with you or is associated with a portfolio.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The product identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The product identifier.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2049,9 +2049,9 @@ class ServiceCatalogClient:
         """<p>Deletes the specified plan.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            plan_id: <p>The plan identifier.</p>
-            ignore_errors: <p>If set to true, Service Catalog stops managing the specified provisioned product even if it cannot delete the underlying resources.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            plan_id (str): <p>The plan identifier.</p>
+            ignore_errors (bool, optional): <p>If set to true, Service Catalog stops managing the specified provisioned product even if it cannot delete the underlying resources.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2116,9 +2116,9 @@ class ServiceCatalogClient:
         """<p>Deletes the specified provisioning artifact (also known as a version) for the specified product.</p> <p>You cannot delete a provisioning artifact associated with a product that was shared with you. You cannot delete the last provisioning artifact for a product, because a product must have at least one provisioning artifact.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2185,9 +2185,9 @@ class ServiceCatalogClient:
         """<p>Deletes a self-service action.</p>
 
         Args:
-            id: <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
+            id (str): <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2250,7 +2250,7 @@ class ServiceCatalogClient:
         """<p>Deletes the specified TagOption.</p> <p>You cannot delete a TagOption if it is associated with a product or portfolio.</p>
 
         Args:
-            id: <p>The TagOption identifier.</p>
+            id (str): <p>The TagOption identifier.</p>
 
         Raises:
             capo_service_catalog.errors.resource_in_use_exception.ResourceInUseException: <p>A resource that is currently in use. Ensure that the resource is not in use and retry the operation.</p>
@@ -2313,8 +2313,8 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified constraint.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The identifier of the constraint.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The identifier of the constraint.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -2375,8 +2375,8 @@ class ServiceCatalogClient:
         """<p>Gets the status of the specified copy product operation.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            copy_product_token: <p>The token for the copy product operation. This token is returned by <a>CopyProduct</a>.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            copy_product_token (str): <p>The token for the copy product operation. This token is returned by <a>CopyProduct</a>.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -2437,8 +2437,8 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified portfolio.</p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The portfolio identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The portfolio identifier.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -2501,10 +2501,10 @@ class ServiceCatalogClient:
         """<p>Returns a summary of each of the portfolio shares that were created for the specified portfolio.</p> <p>You can use this API to determine which accounts or organizational nodes this portfolio have been shared, whether the recipient entity has imported the share, and whether TagOptions are included with the share.</p> <p>The <code>PortfolioId</code> and <code>Type</code> parameters are both required.</p>
 
         Args:
-            portfolio_id: <p>The unique identifier of the portfolio for which shares will be retrieved.</p>
-            type: <p>The type of portfolio share to summarize. This field acts as a filter on the type of portfolio share, which can be one of the following:</p> <p>1. <code>ACCOUNT</code> - Represents an external account to account share.</p> <p>2. <code>ORGANIZATION</code> - Represents a share to an organization. This share is available to every account in the organization.</p> <p>3. <code>ORGANIZATIONAL_UNIT</code> - Represents a share to an organizational unit.</p> <p>4. <code>ORGANIZATION_MEMBER_ACCOUNT</code> - Represents a share to an account in the organization.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            portfolio_id (str): <p>The unique identifier of the portfolio for which shares will be retrieved.</p>
+            type (capo_service_catalog.types.describe_portfolio_share_type.DescribePortfolioShareType): <p>The type of portfolio share to summarize. This field acts as a filter on the type of portfolio share, which can be one of the following:</p> <p>1. <code>ACCOUNT</code> - Represents an external account to account share.</p> <p>2. <code>ORGANIZATION</code> - Represents a share to an organization. This share is available to every account in the organization.</p> <p>3. <code>ORGANIZATIONAL_UNIT</code> - Represents a share to an organizational unit.</p> <p>4. <code>ORGANIZATION_MEMBER_ACCOUNT</code> - Represents a share to an account in the organization.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2592,7 +2592,7 @@ class ServiceCatalogClient:
         """<p>Gets the status of the specified portfolio share operation. This API can only be called by the management account in the organization or by a delegated admin.</p>
 
         Args:
-            portfolio_share_token: <p>The token for the portfolio share operation. This token is returned either by CreatePortfolioShare or by DeletePortfolioShare.</p>
+            portfolio_share_token (str): <p>The token for the portfolio share operation. This token is returned either by CreatePortfolioShare or by DeletePortfolioShare.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2656,9 +2656,9 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified product.</p> <note> <p> Running this operation with administrator access results in a failure. <a>DescribeProductAsAdmin</a> should be used instead. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The product identifier.</p>
-            name: <p>The product name.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str, optional): <p>The product identifier.</p>
+            name (str, optional): <p>The product name.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2726,10 +2726,10 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified product. This operation is run with administrator access.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The product identifier.</p>
-            name: <p>The product name.</p>
-            source_portfolio_id: <p>The unique identifier of the shared portfolio that the specified product is associated with.</p> <p>You can provide this parameter to retrieve the shared TagOptions associated with the product. If this parameter is provided and if TagOptions sharing is enabled in the portfolio share, the API returns both local and shared TagOptions associated with the product. Otherwise only local TagOptions will be returned. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str, optional): <p>The product identifier.</p>
+            name (str, optional): <p>The product name.</p>
+            source_portfolio_id (str, optional): <p>The unique identifier of the shared portfolio that the specified product is associated with.</p> <p>You can provide this parameter to retrieve the shared TagOptions associated with the product. If this parameter is provided and if TagOptions sharing is enabled in the portfolio share, the API returns both local and shared TagOptions associated with the product. Otherwise only local TagOptions will be returned. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2795,8 +2795,8 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The product view identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The product view identifier.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2861,9 +2861,9 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified provisioned product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The provisioned product identifier. You must provide the name or ID, but not both.</p> <p>If you do not provide a name or ID, or you provide both name and ID, an <code>InvalidParametersException</code> will occur.</p>
-            name: <p>The name of the provisioned product. You must provide the name or ID, but not both.</p> <p>If you do not provide a name or ID, or you provide both name and ID, an <code>InvalidParametersException</code> will occur.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str, optional): <p>The provisioned product identifier. You must provide the name or ID, but not both.</p> <p>If you do not provide a name or ID, or you provide both name and ID, an <code>InvalidParametersException</code> will occur.</p>
+            name (str, optional): <p>The name of the provisioned product. You must provide the name or ID, but not both.</p> <p>If you do not provide a name or ID, or you provide both name and ID, an <code>InvalidParametersException</code> will occur.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -2929,10 +2929,10 @@ class ServiceCatalogClient:
         """<p>Gets information about the resource changes for the specified plan.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            plan_id: <p>The plan identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            plan_id (str): <p>The plan identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3009,13 +3009,13 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified provisioning artifact (also known as a version) for the specified product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
-            product_id: <p>The product identifier.</p>
-            provisioning_artifact_name: <p>The provisioning artifact name.</p>
-            product_name: <p>The product name.</p>
-            verbose: <p>Indicates whether a verbose level of detail is enabled.</p>
-            include_provisioning_artifact_parameters: <p>Indicates if the API call response does or does not include additional details about the provisioning parameters. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioning_artifact_id (str, optional): <p>The identifier of the provisioning artifact.</p>
+            product_id (str, optional): <p>The product identifier.</p>
+            provisioning_artifact_name (str, optional): <p>The provisioning artifact name.</p>
+            product_name (str, optional): <p>The product name.</p>
+            verbose (bool, optional): <p>Indicates whether a verbose level of detail is enabled.</p>
+            include_provisioning_artifact_parameters (bool, optional): <p>Indicates if the API call response does or does not include additional details about the provisioning parameters. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3100,13 +3100,13 @@ class ServiceCatalogClient:
         """<p>Gets information about the configuration required to provision the specified product using the specified provisioning artifact.</p> <p>If the output contains a TagOption key with an empty list of values, there is a TagOption conflict for that key. The end user cannot take action to fix the conflict, and launch is not blocked. In subsequent calls to <a>ProvisionProduct</a>, do not include conflicted TagOption keys as tags, or this causes the error "Parameter validation failed: Missing required parameter in Tags[<i>N</i>]:<i>Value</i>". Tag the provisioned product with the value <code>sc-tagoption-conflict-portfolioId-productId</code>.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier. You must provide the product name or ID, but not both.</p>
-            product_name: <p>The name of the product. You must provide the name or ID, but not both.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact. You must provide the name or ID, but not both.</p>
-            provisioning_artifact_name: <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
-            path_id: <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>. You must provide the name or ID, but not both.</p>
-            path_name: <p>The name of the path. You must provide the name or ID, but not both.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str, optional): <p>The product identifier. You must provide the product name or ID, but not both.</p>
+            product_name (str, optional): <p>The name of the product. You must provide the name or ID, but not both.</p>
+            provisioning_artifact_id (str, optional): <p>The identifier of the provisioning artifact. You must provide the name or ID, but not both.</p>
+            provisioning_artifact_name (str, optional): <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
+            path_id (str, optional): <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>. You must provide the name or ID, but not both.</p>
+            path_name (str, optional): <p>The name of the path. You must provide the name or ID, but not both.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3180,10 +3180,10 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified request operation.</p> <p>Use this operation after calling a request operation (for example, <a>ProvisionProduct</a>, <a>TerminateProvisionedProduct</a>, or <a>UpdateProvisionedProduct</a>). </p> <note> <p>If a provisioned product was transferred to a new owner using <a>UpdateProvisionedProductProperties</a>, the new owner will be able to describe all past records for that product. The previous owner will no longer be able to describe the records, but will be able to use <a>ListRecordHistory</a> to see the product's history from when he was the owner.</p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The record identifier of the provisioned product. This identifier is returned by the request operation.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The record identifier of the provisioned product. This identifier is returned by the request operation.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3248,8 +3248,8 @@ class ServiceCatalogClient:
         """<p>Describes a self-service action.</p>
 
         Args:
-            id: <p>The self-service action identifier.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The self-service action identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3311,9 +3311,9 @@ class ServiceCatalogClient:
         """<p>Finds the default parameters for a specific self-service action on a specific provisioned product and returns a map of the results to the user.</p>
 
         Args:
-            provisioned_product_id: <p>The identifier of the provisioned product.</p>
-            service_action_id: <p>The self-service action identifier.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioned_product_id (str): <p>The identifier of the provisioned product.</p>
+            service_action_id (str): <p>The self-service action identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3376,7 +3376,7 @@ class ServiceCatalogClient:
         """<p>Gets information about the specified TagOption.</p>
 
         Args:
-            id: <p>The TagOption identifier.</p>
+            id (str): <p>The TagOption identifier.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3484,8 +3484,8 @@ class ServiceCatalogClient:
         """<p>Disassociates the specified budget from the specified resource.</p>
 
         Args:
-            budget_name: <p>The name of the budget you want to disassociate.</p>
-            resource_id: <p>The resource identifier you want to disassociate from. Either a portfolio-id or a product-id.</p>
+            budget_name (str): <p>The name of the budget you want to disassociate.</p>
+            resource_id (str): <p>The resource identifier you want to disassociate from. Either a portfolio-id or a product-id.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3549,10 +3549,10 @@ class ServiceCatalogClient:
         """<p>Disassociates a previously associated principal ARN from a specified portfolio.</p> <p>The <code>PrincipalType</code> and <code>PrincipalARN</code> must match the <code>AssociatePrincipalWithPortfolio</code> call request details. For example, to disassociate an association created with a <code>PrincipalARN</code> of <code>PrincipalType</code> IAM you must use the <code>PrincipalType</code> IAM when calling <code>DisassociatePrincipalFromPortfolio</code>. </p> <p>For portfolios that have been shared with principal name sharing enabled: after disassociating a principal, share recipient accounts will no longer be able to provision products in this portfolio using a role matching the name of the associated principal. </p> <p>For more information, review <a href="https://docs.aws.amazon.com/cli/latest/reference/servicecatalog/associate-principal-with-portfolio.html#options">associate-principal-with-portfolio</a> in the Amazon Web Services CLI Command Reference. </p> <note> <p>If you disassociate a principal from a portfolio, with PrincipalType as <code>IAM</code>, the same principal will still have access to the portfolio if it matches one of the associated principals of type <code>IAM_PATTERN</code>. To fully remove access for a principal, verify all the associated Principals of type <code>IAM_PATTERN</code>, and then ensure you disassociate any <code>IAM_PATTERN</code> principals that match the principal whose access you are removing.</p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            principal_arn: <p>The ARN of the principal (user, role, or group). This field allows an ARN with no <code>accountID</code> with or without wildcard characters if <code>PrincipalType</code> is <code>IAM_PATTERN</code>.</p>
-            principal_type: <p>The supported value is <code>IAM</code> if you use a fully defined ARN, or <code>IAM_PATTERN</code> if you specify an <code>IAM</code> ARN with no AccountId, with or without wildcard characters. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            principal_arn (str): <p>The ARN of the principal (user, role, or group). This field allows an ARN with no <code>accountID</code> with or without wildcard characters if <code>PrincipalType</code> is <code>IAM_PATTERN</code>.</p>
+            principal_type (capo_service_catalog.types.principal_type.PrincipalType, optional): <p>The supported value is <code>IAM</code> if you use a fully defined ARN, or <code>IAM_PATTERN</code> if you specify an <code>IAM</code> ARN with no AccountId, with or without wildcard characters. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3618,9 +3618,9 @@ class ServiceCatalogClient:
         """<p>Disassociates the specified product from the specified portfolio. </p> <p>A delegated admin is authorized to invoke this command.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            portfolio_id: <p>The portfolio identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            portfolio_id (str): <p>The portfolio identifier.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3689,11 +3689,11 @@ class ServiceCatalogClient:
         """<p>Disassociates the specified self-service action association from the specified provisioning artifact.</p>
 
         Args:
-            product_id: <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
-            service_action_id: <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
+            product_id (str): <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
+            service_action_id (str): <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests from the same Amazon Web Services account use the same idempotency token, the same response is returned for each repeated request. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3759,8 +3759,8 @@ class ServiceCatalogClient:
         """<p>Disassociates the specified TagOption from the specified resource.</p>
 
         Args:
-            resource_id: <p>The resource identifier.</p>
-            tag_option_id: <p>The TagOption identifier.</p>
+            resource_id (str): <p>The resource identifier.</p>
+            tag_option_id (str): <p>The TagOption identifier.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3874,9 +3874,9 @@ class ServiceCatalogClient:
         """<p>Provisions or modifies a product based on the resource changes for the specified plan.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            plan_id: <p>The plan identifier.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            plan_id (str): <p>The plan identifier.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -3949,11 +3949,11 @@ class ServiceCatalogClient:
         """<p>Executes a self-service action against a provisioned product.</p>
 
         Args:
-            provisioned_product_id: <p>The identifier of the provisioned product.</p>
-            service_action_id: <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
-            execute_token: <p>An idempotency token that uniquely identifies the execute request.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            parameters: <p>A map of all self-service action parameters and their values. If a provided parameter is of a special type, such as <code>TARGET</code>, the provided value will override the default value generated by Service Catalog. If the parameters field is not provided, no additional parameters are passed and default values will be used for any special parameters such as <code>TARGET</code>.</p>
+            provisioned_product_id (str): <p>The identifier of the provisioned product.</p>
+            service_action_id (str): <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
+            execute_token (str, optional): <p>An idempotency token that uniquely identifies the execute request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            parameters (dict[str, list[str]], optional): <p>A map of all self-service action parameters and their values. If a provided parameter is of a special type, such as <code>TARGET</code>, the provided value will override the default value generated by Service Catalog. If the parameters field is not provided, no additional parameters are passed and default values will be used for any special parameters such as <code>TARGET</code>.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4079,12 +4079,12 @@ class ServiceCatalogClient:
         """<p>This API takes either a <code>ProvisonedProductId</code> or a <code>ProvisionedProductName</code>, along with a list of one or more output keys, and responds with the key/value pairs of those outputs.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provisioned_product_id: <p>The identifier of the provisioned product that you want the outputs from.</p>
-            provisioned_product_name: <p>The name of the provisioned product that you want the outputs from.</p>
-            output_keys: <p>The list of keys that the API should return with their values. If none are provided, the API will return all outputs of the provisioned product.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioned_product_id (str, optional): <p>The identifier of the provisioned product that you want the outputs from.</p>
+            provisioned_product_name (str, optional): <p>The name of the provisioned product that you want the outputs from.</p>
+            output_keys (list[str], optional): <p>The list of keys that the API should return with their values. If none are provided, the API will return all outputs of the provisioned product.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4194,12 +4194,12 @@ class ServiceCatalogClient:
         """<p> Requests the import of a resource as an Service Catalog provisioned product that is associated to an Service Catalog product and provisioning artifact. Once imported, all supported governance actions are supported on the provisioned product. </p> <p> Resource import only supports CloudFormation stack ARNs. CloudFormation StackSets, and non-root nested stacks, are not supported. </p> <p> The CloudFormation stack must have one of the following statuses to be imported: <code>CREATE_COMPLETE</code>, <code>UPDATE_COMPLETE</code>, <code>UPDATE_ROLLBACK_COMPLETE</code>, <code>IMPORT_COMPLETE</code>, and <code>IMPORT_ROLLBACK_COMPLETE</code>. </p> <p> Import of the resource requires that the CloudFormation stack template matches the associated Service Catalog product provisioning artifact. </p> <note> <p> When you import an existing CloudFormation stack into a portfolio, Service Catalog does not apply the product's associated constraints during the import process. Service Catalog applies the constraints after you call <code>UpdateProvisionedProduct</code> for the provisioned product. </p> </note> <p> The user or role that performs this operation must have the <code>cloudformation:GetTemplate</code> and <code>cloudformation:DescribeStacks</code> IAM policy permissions. </p> <p>You can only import one provisioned product at a time. The product's CloudFormation stack must have the <code>IMPORT_COMPLETE</code> status before you import another. </p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
-            provisioned_product_name: <p>The user-friendly name of the provisioned product. The value must be unique for the Amazon Web Services account. The name cannot be updated after the product is provisioned. </p>
-            physical_id: <p>The unique identifier of the resource to be imported. It only currently supports CloudFormation stack IDs.</p>
-            idempotency_token: <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact.</p>
+            provisioned_product_name (str): <p>The user-friendly name of the provisioned product. The value must be unique for the Amazon Web Services account. The name cannot be updated after the product is provisioned. </p>
+            physical_id (str): <p>The unique identifier of the resource to be imported. It only currently supports CloudFormation stack IDs.</p>
+            idempotency_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If multiple requests differ only by the idempotency token, the same response is returned for each repeated request.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -4275,10 +4275,10 @@ class ServiceCatalogClient:
         """<p>Lists all imported portfolios for which account-to-account shares were accepted by this account. By specifying the <code>PortfolioShareType</code>, you can list portfolios for which organizational shares were accepted by this account.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            portfolio_share_type: <p>The type of shared portfolios to list. The default is to list imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - List portfolios accepted and shared via organizational sharing by the management account or delegated administrator of your organization.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Deprecated type.</p> </li> <li> <p> <code>IMPORTED</code> - List imported portfolios that have been accepted and shared through account-to-account sharing.</p> </li> </ul>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            portfolio_share_type (capo_service_catalog.types.portfolio_share_type.PortfolioShareType, optional): <p>The type of shared portfolios to list. The default is to list imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - List portfolios accepted and shared via organizational sharing by the management account or delegated administrator of your organization.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Deprecated type.</p> </li> <li> <p> <code>IMPORTED</code> - List imported portfolios that have been accepted and shared through account-to-account sharing.</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4376,10 +4376,10 @@ class ServiceCatalogClient:
         """<p>Lists all the budgets associated to the specified resource.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            resource_id: <p>The resource identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            resource_id (str): <p>The resource identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4474,11 +4474,11 @@ class ServiceCatalogClient:
         """<p>Lists the constraints for the specified portfolio and product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            product_id: <p>The product identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            product_id (str, optional): <p>The product identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4576,10 +4576,10 @@ class ServiceCatalogClient:
         """<p> Lists the paths to the specified product. A path describes how the user gets access to a specified product and is necessary when provisioning a product. A path also determines the constraints that are put on a product. A path is dependent on a specific product, porfolio, and principal. </p> <note> <p> When provisioning a product that's been added to a portfolio, you must grant your user, group, or role access to the portfolio. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_users.html">Granting users access</a> in the <i>Service Catalog User Guide</i>. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4674,11 +4674,11 @@ class ServiceCatalogClient:
         """<p>Lists the organization nodes that have access to the specified portfolio. This API can only be called by the management account in the organization or by a delegated admin.</p> <p>If a delegated admin is de-registered, they can no longer perform this operation.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier. For example, <code>port-2abcdext3y5fk</code>.</p>
-            organization_node_type: <p>The organization node type that will be returned in the output.</p> <ul> <li> <p> <code>ORGANIZATION</code> - Organization that has access to the portfolio. </p> </li> <li> <p> <code>ORGANIZATIONAL_UNIT</code> - Organizational unit that has access to the portfolio within your organization.</p> </li> <li> <p> <code>ACCOUNT</code> - Account that has access to the portfolio within your organization.</p> </li> </ul>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier. For example, <code>port-2abcdext3y5fk</code>.</p>
+            organization_node_type (capo_service_catalog.types.organization_node_type.OrganizationNodeType): <p>The organization node type that will be returned in the output.</p> <ul> <li> <p> <code>ORGANIZATION</code> - Organization that has access to the portfolio. </p> </li> <li> <p> <code>ORGANIZATIONAL_UNIT</code> - Organizational unit that has access to the portfolio within your organization.</p> </li> <li> <p> <code>ACCOUNT</code> - Account that has access to the portfolio within your organization.</p> </li> </ul>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4779,11 +4779,11 @@ class ServiceCatalogClient:
         """<p>Lists the account IDs that have access to the specified portfolio.</p> <p>A delegated admin can list the accounts that have access to the shared portfolio. Note that if a delegated admin is de-registered, they can no longer perform this operation.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            organization_parent_id: <p>The ID of an organization node the portfolio is shared with. All children of this node with an inherited portfolio share will be returned.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            organization_parent_id (str, optional): <p>The ID of an organization node the portfolio is shared with. All children of this node with an inherited portfolio share will be returned.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4884,9 +4884,9 @@ class ServiceCatalogClient:
         """<p>Lists all portfolios in the catalog.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -4979,10 +4979,10 @@ class ServiceCatalogClient:
         """<p>Lists all portfolios that the specified product is associated with.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5078,10 +5078,10 @@ class ServiceCatalogClient:
         """<p>Lists all <code>PrincipalARN</code>s and corresponding <code>PrincipalType</code>s associated with the specified portfolio.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5178,11 +5178,11 @@ class ServiceCatalogClient:
         """<p>Lists the plans for the specified provisioned product or all plans to which the user has access.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provision_product_id: <p>The product identifier.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            access_level_filter: <p>The access level to use to obtain results. The default is <code>User</code>.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provision_product_id (str, optional): <p>The product identifier.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            access_level_filter (capo_service_catalog.types.access_level_filter.AccessLevelFilter, optional): <p>The access level to use to obtain results. The default is <code>User</code>.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5282,8 +5282,8 @@ class ServiceCatalogClient:
         """<p>Lists all provisioning artifacts (also known as versions) for the specified product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5347,10 +5347,10 @@ class ServiceCatalogClient:
         """<p>Lists all provisioning artifacts (also known as versions) for the specified self-service action.</p>
 
         Args:
-            service_action_id: <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            service_action_id (str): <p>The self-service action identifier. For example, <code>act-fs7abcd89wxyz</code>.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5452,11 +5452,11 @@ class ServiceCatalogClient:
         """<p>Lists the specified requests or all performed requests.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            access_level_filter: <p>The access level to use to obtain results. The default is <code>User</code>.</p>
-            search_filter: <p>The search filter to scope the results.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            access_level_filter (capo_service_catalog.types.access_level_filter.AccessLevelFilter, optional): <p>The access level to use to obtain results. The default is <code>User</code>.</p>
+            search_filter (capo_service_catalog.types.list_record_history_search_filter.ListRecordHistorySearchFilter, optional): <p>The search filter to scope the results.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5559,10 +5559,10 @@ class ServiceCatalogClient:
         """<p>Lists the resources associated with the specified TagOption.</p>
 
         Args:
-            tag_option_id: <p>The TagOption identifier.</p>
-            resource_type: <p>The resource type.</p> <ul> <li> <p> <code>Portfolio</code> </p> </li> <li> <p> <code>Product</code> </p> </li> </ul>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            tag_option_id (str): <p>The TagOption identifier.</p>
+            resource_type (str, optional): <p>The resource type.</p> <ul> <li> <p> <code>Portfolio</code> </p> </li> <li> <p> <code>Product</code> </p> </li> </ul>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5656,9 +5656,9 @@ class ServiceCatalogClient:
         """<p>Lists all self-service actions.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5748,11 +5748,11 @@ class ServiceCatalogClient:
         """<p>Returns a paginated list of self-service actions associated with the specified Product ID and Provisioning Artifact ID.</p>
 
         Args:
-            product_id: <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier. For example, <code>prod-abcdzk7xy33qa</code>.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact. For example, <code>pa-4abcdjnxjj6ne</code>.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5850,10 +5850,10 @@ class ServiceCatalogClient:
         """<p>Returns summary information about stack instances that are associated with the specified <code>CFN_STACKSET</code> type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region. </p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provisioned_product_id: <p>The identifier of the provisioned product.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioned_product_id (str): <p>The identifier of the provisioned product.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -5949,9 +5949,9 @@ class ServiceCatalogClient:
         """<p>Lists the specified TagOptions or all TagOptions.</p>
 
         Args:
-            filters: <p>The search filters. If no search filters are specified, the output includes all TagOptions.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            filters (capo_service_catalog.types.list_tag_options_filters.ListTagOptionsFilters, optional): <p>The search filters. If no search filters are specified, the output includes all TagOptions.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6050,13 +6050,13 @@ class ServiceCatalogClient:
         """<p> Notifies the result of the provisioning engine execution. </p>
 
         Args:
-            workflow_token: <p> The encrypted contents of the provisioning engine execution payload that Service Catalog sends after the Terraform product provisioning workflow starts. </p>
-            record_id: <p> The identifier of the record. </p>
-            status: <p> The status of the provisioning engine execution. </p>
-            failure_reason: <p> The reason why the provisioning engine execution failed. </p>
-            resource_identifier: <p> The ID for the provisioned product resources that are part of a resource group. </p>
-            outputs: <p> The output of the provisioning engine execution. </p>
-            idempotency_token: <p> The idempotency token that identifies the provisioning engine execution. </p>
+            workflow_token (str): <p> The encrypted contents of the provisioning engine execution payload that Service Catalog sends after the Terraform product provisioning workflow starts. </p>
+            record_id (str): <p> The identifier of the record. </p>
+            status (capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus): <p> The status of the provisioning engine execution. </p>
+            failure_reason (str, optional): <p> The reason why the provisioning engine execution failed. </p>
+            resource_identifier (capo_service_catalog.types.engine_workflow_resource_identifier.EngineWorkflowResourceIdentifier, optional): <p> The ID for the provisioned product resources that are part of a resource group. </p>
+            outputs (list[capo_service_catalog.types.record_output.RecordOutput], optional): <p> The output of the provisioning engine execution. </p>
+            idempotency_token (str, optional): <p> The idempotency token that identifies the provisioning engine execution. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6133,11 +6133,11 @@ class ServiceCatalogClient:
         """<p> Notifies the result of the terminate engine execution. </p>
 
         Args:
-            workflow_token: <p> The encrypted contents of the terminate engine execution payload that Service Catalog sends after the Terraform product terminate workflow starts. </p>
-            record_id: <p> The identifier of the record. </p>
-            status: <p> The status of the terminate engine execution. </p>
-            failure_reason: <p> The reason why the terminate engine execution failed. </p>
-            idempotency_token: <p> The idempotency token that identifies the terminate engine execution. </p>
+            workflow_token (str): <p> The encrypted contents of the terminate engine execution payload that Service Catalog sends after the Terraform product terminate workflow starts. </p>
+            record_id (str): <p> The identifier of the record. </p>
+            status (capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus): <p> The status of the terminate engine execution. </p>
+            failure_reason (str, optional): <p> The reason why the terminate engine execution failed. </p>
+            idempotency_token (str, optional): <p> The idempotency token that identifies the terminate engine execution. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6213,12 +6213,12 @@ class ServiceCatalogClient:
         """<p> Notifies the result of the update engine execution. </p>
 
         Args:
-            workflow_token: <p> The encrypted contents of the update engine execution payload that Service Catalog sends after the Terraform product update workflow starts. </p>
-            record_id: <p> The identifier of the record. </p>
-            status: <p> The status of the update engine execution. </p>
-            failure_reason: <p> The reason why the update engine execution failed. </p>
-            outputs: <p> The output of the update engine execution. </p>
-            idempotency_token: <p> The idempotency token that identifies the update engine execution. </p>
+            workflow_token (str): <p> The encrypted contents of the update engine execution payload that Service Catalog sends after the Terraform product update workflow starts. </p>
+            record_id (str): <p> The identifier of the record. </p>
+            status (capo_service_catalog.types.engine_workflow_status.EngineWorkflowStatus): <p> The status of the update engine execution. </p>
+            failure_reason (str, optional): <p> The reason why the update engine execution failed. </p>
+            outputs (list[capo_service_catalog.types.record_output.RecordOutput], optional): <p> The output of the update engine execution. </p>
+            idempotency_token (str, optional): <p> The idempotency token that identifies the update engine execution. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6313,19 +6313,19 @@ class ServiceCatalogClient:
         """<p> Provisions the specified product. </p> <p> A provisioned product is a resourced instance of a product. For example, provisioning a product that's based on an CloudFormation template launches an CloudFormation stack and its underlying resources. You can check the status of this request using <a>DescribeRecord</a>. </p> <p> If the request contains a tag key with an empty list of values, there's a tag conflict for that key. Don't include conflicted keys as tags, or this will cause the error "Parameter validation failed: Missing required parameter in Tags[<i>N</i>]:<i>Value</i>". </p> <note> <p> When provisioning a product that's been added to a portfolio, you must grant your user, group, or role access to the portfolio. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_users.html">Granting users access</a> in the <i>Service Catalog User Guide</i>. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier. You must provide the name or ID, but not both.</p>
-            product_name: <p>The name of the product. You must provide the name or ID, but not both.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact. You must provide the name or ID, but not both.</p>
-            provisioning_artifact_name: <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
-            path_id: <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>. You must provide the name or ID, but not both.</p>
-            path_name: <p>The name of the path. You must provide the name or ID, but not both.</p>
-            provisioned_product_name: <p>A user-friendly name for the provisioned product. This value must be unique for the Amazon Web Services account and cannot be updated after the product is provisioned.</p>
-            provisioning_parameters: <p>Parameters specified by the administrator that are required for provisioning the product.</p>
-            provisioning_preferences: <p>An object that contains information about the provisioning preferences for a stack set.</p>
-            tags: <p>One or more tags.</p>
-            notification_arns: <p>Passed to CloudFormation. The SNS topic ARNs to which to publish stack-related events.</p>
-            provision_token: <p>An idempotency token that uniquely identifies the provisioning request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str, optional): <p>The product identifier. You must provide the name or ID, but not both.</p>
+            product_name (str, optional): <p>The name of the product. You must provide the name or ID, but not both.</p>
+            provisioning_artifact_id (str, optional): <p>The identifier of the provisioning artifact. You must provide the name or ID, but not both.</p>
+            provisioning_artifact_name (str, optional): <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
+            path_id (str, optional): <p>The path identifier of the product. This value is optional if the product has a default path, and required if the product has more than one path. To list the paths for a product, use <a>ListLaunchPaths</a>. You must provide the name or ID, but not both.</p>
+            path_name (str, optional): <p>The name of the path. You must provide the name or ID, but not both.</p>
+            provisioned_product_name (str): <p>A user-friendly name for the provisioned product. This value must be unique for the Amazon Web Services account and cannot be updated after the product is provisioned.</p>
+            provisioning_parameters (list[capo_service_catalog.types.provisioning_parameter.ProvisioningParameter], optional): <p>Parameters specified by the administrator that are required for provisioning the product.</p>
+            provisioning_preferences (capo_service_catalog.types.provisioning_preferences.ProvisioningPreferences, optional): <p>An object that contains information about the provisioning preferences for a stack set.</p>
+            tags (list[capo_service_catalog.types.tag.Tag], optional): <p>One or more tags.</p>
+            notification_arns (list[str], optional): <p>Passed to CloudFormation. The SNS topic ARNs to which to publish stack-related events.</p>
+            provision_token (str, optional): <p>An idempotency token that uniquely identifies the provisioning request.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>
@@ -6414,9 +6414,9 @@ class ServiceCatalogClient:
         """<p>Rejects an offer to share the specified portfolio.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            portfolio_share_type: <p>The type of shared portfolios to reject. The default is to reject imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - Reject portfolios shared by the management account of your organization.</p> </li> <li> <p> <code>IMPORTED</code> - Reject imported portfolios.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Not supported. (Throws ResourceNotFoundException.)</p> </li> </ul> <p>For example, <code>aws servicecatalog reject-portfolio-share --portfolio-id "port-2qwzkwxt3y5fk" --portfolio-share-type AWS_ORGANIZATIONS</code> </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The portfolio identifier.</p>
+            portfolio_share_type (capo_service_catalog.types.portfolio_share_type.PortfolioShareType, optional): <p>The type of shared portfolios to reject. The default is to reject imported portfolios.</p> <ul> <li> <p> <code>AWS_ORGANIZATIONS</code> - Reject portfolios shared by the management account of your organization.</p> </li> <li> <p> <code>IMPORTED</code> - Reject imported portfolios.</p> </li> <li> <p> <code>AWS_SERVICECATALOG</code> - Not supported. (Throws ResourceNotFoundException.)</p> </li> </ul> <p>For example, <code>aws servicecatalog reject-portfolio-share --portfolio-id "port-2qwzkwxt3y5fk" --portfolio-share-type AWS_ORGANIZATIONS</code> </p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -6483,10 +6483,10 @@ class ServiceCatalogClient:
         """<p>Lists the provisioned products that are available (not terminated).</p> <p>To use additional filtering, see <a>SearchProvisionedProducts</a>.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            access_level_filter: <p>The access level to use to obtain results. The default is <code>User</code>.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            access_level_filter (capo_service_catalog.types.access_level_filter.AccessLevelFilter, optional): <p>The access level to use to obtain results. The default is <code>User</code>.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6591,12 +6591,12 @@ class ServiceCatalogClient:
         """<p>Gets information about the products to which the caller has access.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            filters: <p>The search filters. If no search filters are specified, the output includes all products to which the caller has access.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            sort_by: <p>The sort field. If no value is specified, the results are not sorted.</p>
-            sort_order: <p>The sort order. If no value is specified, the results are not sorted.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            filters (dict[capo_service_catalog.types.product_view_filter_by.ProductViewFilterBy, list[str]], optional): <p>The search filters. If no search filters are specified, the output includes all products to which the caller has access.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            sort_by (capo_service_catalog.types.product_view_sort_by.ProductViewSortBy, optional): <p>The sort field. If no value is specified, the results are not sorted.</p>
+            sort_order (capo_service_catalog.types.sort_order.SortOrder, optional): <p>The sort order. If no value is specified, the results are not sorted.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6713,14 +6713,14 @@ class ServiceCatalogClient:
         """<p>Gets information about the products for the specified portfolio or all products.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The portfolio identifier.</p>
-            filters: <p>The search filters. If no search filters are specified, the output includes all products to which the administrator has access.</p>
-            sort_by: <p>The sort field. If no value is specified, the results are not sorted.</p>
-            sort_order: <p>The sort order. If no value is specified, the results are not sorted.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            product_source: <p>Access level of the source of the product.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str, optional): <p>The portfolio identifier.</p>
+            filters (dict[capo_service_catalog.types.product_view_filter_by.ProductViewFilterBy, list[str]], optional): <p>The search filters. If no search filters are specified, the output includes all products to which the administrator has access.</p>
+            sort_by (capo_service_catalog.types.product_view_sort_by.ProductViewSortBy, optional): <p>The sort field. If no value is specified, the results are not sorted.</p>
+            sort_order (capo_service_catalog.types.sort_order.SortOrder, optional): <p>The sort order. If no value is specified, the results are not sorted.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            product_source (capo_service_catalog.types.product_source.ProductSource, optional): <p>Access level of the source of the product.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6845,13 +6845,13 @@ class ServiceCatalogClient:
         """<p>Gets information about the provisioned products that meet the specified criteria.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            access_level_filter: <p>The access level to use to obtain results. The default is <code>Account</code>.</p>
-            filters: <p>The search filters.</p> <p>When the key is <code>SearchQuery</code>, the searchable fields are <code>arn</code>, <code>createdTime</code>, <code>id</code>, <code>lastRecordId</code>, <code>idempotencyToken</code>, <code>name</code>, <code>physicalId</code>, <code>productId</code>, <code>provisioningArtifactId</code>, <code>type</code>, <code>status</code>, <code>tags</code>, <code>userArn</code>, <code>userArnSession</code>, <code>lastProvisioningRecordId</code>, <code>lastSuccessfulProvisioningRecordId</code>, <code>productName</code>, and <code>provisioningArtifactName</code>.</p> <p>Example: <code>"SearchQuery":["status:AVAILABLE"]</code> </p>
-            sort_by: <p>The sort field. If no value is specified, the results are not sorted. The valid values are <code>arn</code>, <code>id</code>, <code>name</code>, and <code>lastRecordId</code>.</p>
-            sort_order: <p>The sort order. If no value is specified, the results are not sorted.</p>
-            page_size: <p>The maximum number of items to return with this call.</p>
-            page_token: <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            access_level_filter (capo_service_catalog.types.access_level_filter.AccessLevelFilter, optional): <p>The access level to use to obtain results. The default is <code>Account</code>.</p>
+            filters (dict[capo_service_catalog.types.provisioned_product_view_filter_by.ProvisionedProductViewFilterBy, list[str]], optional): <p>The search filters.</p> <p>When the key is <code>SearchQuery</code>, the searchable fields are <code>arn</code>, <code>createdTime</code>, <code>id</code>, <code>lastRecordId</code>, <code>idempotencyToken</code>, <code>name</code>, <code>physicalId</code>, <code>productId</code>, <code>provisioningArtifactId</code>, <code>type</code>, <code>status</code>, <code>tags</code>, <code>userArn</code>, <code>userArnSession</code>, <code>lastProvisioningRecordId</code>, <code>lastSuccessfulProvisioningRecordId</code>, <code>productName</code>, and <code>provisioningArtifactName</code>.</p> <p>Example: <code>"SearchQuery":["status:AVAILABLE"]</code> </p>
+            sort_by (str, optional): <p>The sort field. If no value is specified, the results are not sorted. The valid values are <code>arn</code>, <code>id</code>, <code>name</code>, and <code>lastRecordId</code>.</p>
+            sort_order (capo_service_catalog.types.sort_order.SortOrder, optional): <p>The sort order. If no value is specified, the results are not sorted.</p>
+            page_size (int, optional): <p>The maximum number of items to return with this call.</p>
+            page_token (str, optional): <p>The page token for the next set of results. To retrieve the first set of results, use null.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -6972,12 +6972,12 @@ class ServiceCatalogClient:
         """<p>Terminates the specified provisioned product.</p> <p>This operation does not delete any records associated with the provisioned product.</p> <p>You can check the status of this request using <a>DescribeRecord</a>.</p>
 
         Args:
-            provisioned_product_name: <p>The name of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
-            provisioned_product_id: <p>The identifier of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
-            terminate_token: <p>An idempotency token that uniquely identifies the termination request. This token is only valid during the termination process. After the provisioned product is terminated, subsequent requests to terminate the same provisioned product always return <b>ResourceNotFound</b>.</p>
-            ignore_errors: <p>If set to true, Service Catalog stops managing the specified provisioned product even if it cannot delete the underlying resources.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            retain_physical_resources: <p>When this boolean parameter is set to true, the <code>TerminateProvisionedProduct</code> API deletes the Service Catalog provisioned product. However, it does not remove the CloudFormation stack, stack set, or the underlying resources of the deleted provisioned product. The default value is false.</p>
+            provisioned_product_name (str, optional): <p>The name of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
+            provisioned_product_id (str, optional): <p>The identifier of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
+            terminate_token (str, optional): <p>An idempotency token that uniquely identifies the termination request. This token is only valid during the termination process. After the provisioned product is terminated, subsequent requests to terminate the same provisioned product always return <b>ResourceNotFound</b>.</p>
+            ignore_errors (bool, optional): <p>If set to true, Service Catalog stops managing the specified provisioned product even if it cannot delete the underlying resources.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            retain_physical_resources (bool, optional): <p>When this boolean parameter is set to true, the <code>TerminateProvisionedProduct</code> API deletes the Service Catalog provisioned product. However, it does not remove the CloudFormation stack, stack set, or the underlying resources of the deleted provisioned product. The default value is false.</p>
 
         Raises:
             capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -7054,10 +7054,10 @@ class ServiceCatalogClient:
         """<p>Updates the specified constraint.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The identifier of the constraint.</p>
-            description: <p>The updated description of the constraint.</p>
-            parameters: <p>The constraint parameters, in JSON format. The syntax depends on the constraint type as follows:</p> <dl> <dt>LAUNCH</dt> <dd> <p>You are required to specify either the <code>RoleArn</code> or the <code>LocalRoleName</code> but can't use both.</p> <p>Specify the <code>RoleArn</code> property as follows:</p> <p> <code>{"RoleArn" : "arn:aws:iam::123456789012:role/LaunchRole"}</code> </p> <p>Specify the <code>LocalRoleName</code> property as follows:</p> <p> <code>{"LocalRoleName": "SCBasicLaunchRole"}</code> </p> <p>If you specify the <code>LocalRoleName</code> property, when an account uses the launch constraint, the IAM role with that name in the account will be used. This allows launch-role constraints to be account-agnostic so the administrator can create fewer resources per shared account.</p> <note> <p>The given role name must exist in the account used to create the launch constraint and the account of the user who launches a product with this launch constraint.</p> </note> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>LAUNCH</code> constraint on a product and portfolio.</p> </dd> <dt>NOTIFICATION</dt> <dd> <p>Specify the <code>NotificationArns</code> property as follows:</p> <p> <code>{"NotificationArns" : ["arn:aws:sns:us-east-1:123456789012:Topic"]}</code> </p> </dd> <dt>RESOURCE_UPDATE</dt> <dd> <p>Specify the <code>TagUpdatesOnProvisionedProduct</code> property as follows:</p> <p> <code>{"Version":"2.0","Properties":{"TagUpdateOnProvisionedProduct":"String"}}</code> </p> <p>The <code>TagUpdatesOnProvisionedProduct</code> property accepts a string value of <code>ALLOWED</code> or <code>NOT_ALLOWED</code>.</p> </dd> <dt>STACKSET</dt> <dd> <p>Specify the <code>Parameters</code> property as follows:</p> <p> <code>{"Version": "String", "Properties": {"AccountList": [ "String" ], "RegionList": [ "String" ], "AdminRole": "String", "ExecutionRole": "String"}}</code> </p> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>STACKSET</code> constraint on a product and portfolio.</p> <p>Products with a <code>STACKSET</code> constraint will launch an CloudFormation stack set.</p> </dd> <dt>TEMPLATE</dt> <dd> <p>Specify the <code>Rules</code> property. For more information, see <a href="http://docs.aws.amazon.com/servicecatalog/latest/adminguide/reference-template_constraint_rules.html">Template Constraint Rules</a>.</p> </dd> </dl>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The identifier of the constraint.</p>
+            description (str, optional): <p>The updated description of the constraint.</p>
+            parameters (str, optional): <p>The constraint parameters, in JSON format. The syntax depends on the constraint type as follows:</p> <dl> <dt>LAUNCH</dt> <dd> <p>You are required to specify either the <code>RoleArn</code> or the <code>LocalRoleName</code> but can't use both.</p> <p>Specify the <code>RoleArn</code> property as follows:</p> <p> <code>{"RoleArn" : "arn:aws:iam::123456789012:role/LaunchRole"}</code> </p> <p>Specify the <code>LocalRoleName</code> property as follows:</p> <p> <code>{"LocalRoleName": "SCBasicLaunchRole"}</code> </p> <p>If you specify the <code>LocalRoleName</code> property, when an account uses the launch constraint, the IAM role with that name in the account will be used. This allows launch-role constraints to be account-agnostic so the administrator can create fewer resources per shared account.</p> <note> <p>The given role name must exist in the account used to create the launch constraint and the account of the user who launches a product with this launch constraint.</p> </note> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>LAUNCH</code> constraint on a product and portfolio.</p> </dd> <dt>NOTIFICATION</dt> <dd> <p>Specify the <code>NotificationArns</code> property as follows:</p> <p> <code>{"NotificationArns" : ["arn:aws:sns:us-east-1:123456789012:Topic"]}</code> </p> </dd> <dt>RESOURCE_UPDATE</dt> <dd> <p>Specify the <code>TagUpdatesOnProvisionedProduct</code> property as follows:</p> <p> <code>{"Version":"2.0","Properties":{"TagUpdateOnProvisionedProduct":"String"}}</code> </p> <p>The <code>TagUpdatesOnProvisionedProduct</code> property accepts a string value of <code>ALLOWED</code> or <code>NOT_ALLOWED</code>.</p> </dd> <dt>STACKSET</dt> <dd> <p>Specify the <code>Parameters</code> property as follows:</p> <p> <code>{"Version": "String", "Properties": {"AccountList": [ "String" ], "RegionList": [ "String" ], "AdminRole": "String", "ExecutionRole": "String"}}</code> </p> <p>You cannot have both a <code>LAUNCH</code> and a <code>STACKSET</code> constraint.</p> <p>You also cannot have more than one <code>STACKSET</code> constraint on a product and portfolio.</p> <p>Products with a <code>STACKSET</code> constraint will launch an CloudFormation stack set.</p> </dd> <dt>TEMPLATE</dt> <dd> <p>Specify the <code>Rules</code> property. For more information, see <a href="http://docs.aws.amazon.com/servicecatalog/latest/adminguide/reference-template_constraint_rules.html">Template Constraint Rules</a>.</p> </dd> </dl>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7134,13 +7134,13 @@ class ServiceCatalogClient:
         """<p>Updates the specified portfolio.</p> <p>You cannot update a product that was shared with you.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The portfolio identifier.</p>
-            display_name: <p>The name to use for display purposes.</p>
-            description: <p>The updated description of the portfolio.</p>
-            provider_name: <p>The updated name of the portfolio provider.</p>
-            add_tags: <p>The tags to add.</p>
-            remove_tags: <p>The tags to remove.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The portfolio identifier.</p>
+            display_name (str, optional): <p>The name to use for display purposes.</p>
+            description (str, optional): <p>The updated description of the portfolio.</p>
+            provider_name (str, optional): <p>The updated name of the portfolio provider.</p>
+            add_tags (list[capo_service_catalog.types.tag.Tag], optional): <p>The tags to add.</p>
+            remove_tags (list[str], optional): <p>The tags to remove.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7224,11 +7224,11 @@ class ServiceCatalogClient:
         """<p>Updates the specified portfolio share. You can use this API to enable or disable <code>TagOptions</code> sharing or Principal sharing for an existing portfolio share. </p> <p>The portfolio share cannot be updated if the <code>CreatePortfolioShare</code> operation is <code>IN_PROGRESS</code>, as the share is not available to recipient entities. In this case, you must wait for the portfolio share to be completed.</p> <p>You must provide the <code>accountId</code> or organization node in the input, but not both.</p> <p>If the portfolio is shared to both an external account and an organization node, and both shares need to be updated, you must invoke <code>UpdatePortfolioShare</code> separately for each share type. </p> <p>This API cannot be used for removing the portfolio share. You must use <code>DeletePortfolioShare</code> API for that action. </p> <note> <p>When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is then shared with other accounts. For a user in a recipient account who is <i>not</i> an Service Catalog Admin, but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal name association for the portfolio. Although this user may not know which principal names are associated through Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then Service Catalog recommends using <code>PrincipalType</code> as <code>IAM</code>. With this configuration, the <code>PrincipalARN</code> must already exist in the recipient account before it can be associated. </p> </note>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            portfolio_id: <p>The unique identifier of the portfolio for which the share will be updated.</p>
-            account_id: <p>The Amazon Web Services account Id of the recipient account. This field is required when updating an external account to account type share.</p>
-            share_tag_options: <p>Enables or disables <code>TagOptions</code> sharing for the portfolio share. If this field is not provided, the current state of TagOptions sharing on the portfolio share will not be modified.</p>
-            share_principals: <p>A flag to enables or disables <code>Principals</code> sharing in the portfolio. If this field is not provided, the current state of the <code>Principals</code> sharing on the portfolio share will not be modified. </p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            portfolio_id (str): <p>The unique identifier of the portfolio for which the share will be updated.</p>
+            account_id (str, optional): <p>The Amazon Web Services account Id of the recipient account. This field is required when updating an external account to account type share.</p>
+            share_tag_options (bool, optional): <p>Enables or disables <code>TagOptions</code> sharing for the portfolio share. If this field is not provided, the current state of TagOptions sharing on the portfolio share will not be modified.</p>
+            share_principals (bool, optional): <p>A flag to enables or disables <code>Principals</code> sharing in the portfolio. If this field is not provided, the current state of the <code>Principals</code> sharing on the portfolio share will not be modified. </p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7326,18 +7326,18 @@ class ServiceCatalogClient:
         """<p>Updates the specified product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            id: <p>The product identifier.</p>
-            name: <p>The updated product name.</p>
-            owner: <p>The updated owner of the product.</p>
-            description: <p>The updated description of the product.</p>
-            distributor: <p>The updated distributor of the product.</p>
-            support_description: <p>The updated support description for the product.</p>
-            support_email: <p>The updated support email for the product.</p>
-            support_url: <p>The updated support URL for the product.</p>
-            add_tags: <p>The tags to add to the product.</p>
-            remove_tags: <p>The tags to remove from the product.</p>
-            source_connection: <p>Specifies connection details for the updated product and syncs the product to the connection source artifact. This automatically manages the product's artifacts based on changes to the source. The <code>SourceConnection</code> parameter consists of the following sub-fields.</p> <ul> <li> <p> <code>Type</code> </p> </li> <li> <p> <code>ConnectionParamters</code> </p> </li> </ul>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The product identifier.</p>
+            name (str, optional): <p>The updated product name.</p>
+            owner (str, optional): <p>The updated owner of the product.</p>
+            description (str, optional): <p>The updated description of the product.</p>
+            distributor (str, optional): <p>The updated distributor of the product.</p>
+            support_description (str, optional): <p>The updated support description for the product.</p>
+            support_email (str, optional): <p>The updated support email for the product.</p>
+            support_url (str, optional): <p>The updated support URL for the product.</p>
+            add_tags (list[capo_service_catalog.types.tag.Tag], optional): <p>The tags to add to the product.</p>
+            remove_tags (list[str], optional): <p>The tags to remove from the product.</p>
+            source_connection (capo_service_catalog.types.source_connection.SourceConnection, optional): <p>Specifies connection details for the updated product and syncs the product to the connection source artifact. This automatically manages the product's artifacts based on changes to the source. The <code>SourceConnection</code> parameter consists of the following sub-fields.</p> <ul> <li> <p> <code>Type</code> </p> </li> <li> <p> <code>ConnectionParamters</code> </p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7445,19 +7445,19 @@ class ServiceCatalogClient:
         """<p>Requests updates to the configuration of the specified provisioned product.</p> <p>If there are tags associated with the object, they cannot be updated or added. Depending on the specific updates requested, this operation can update with no interruption, with some interruption, or replace the provisioned product entirely.</p> <p>You can check the status of this request using <a>DescribeRecord</a>.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provisioned_product_name: <p>The name of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
-            provisioned_product_id: <p>The identifier of the provisioned product. You must provide the name or ID, but not both.</p>
-            product_id: <p>The identifier of the product. You must provide the name or ID, but not both.</p>
-            product_name: <p>The name of the product. You must provide the name or ID, but not both.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
-            provisioning_artifact_name: <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
-            path_id: <p>The path identifier. This value is optional if the product has a default path, and required if the product has more than one path. You must provide the name or ID, but not both.</p>
-            path_name: <p>The name of the path. You must provide the name or ID, but not both.</p>
-            provisioning_parameters: <p>The new parameters.</p>
-            provisioning_preferences: <p>An object that contains information about the provisioning preferences for a stack set.</p>
-            tags: <p>One or more tags. Requires the product to have <code>RESOURCE_UPDATE</code> constraint with <code>TagUpdatesOnProvisionedProduct</code> set to <code>ALLOWED</code> to allow tag updates.</p>
-            update_token: <p>The idempotency token that uniquely identifies the provisioning update request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioned_product_name (str, optional): <p>The name of the provisioned product. You cannot specify both <code>ProvisionedProductName</code> and <code>ProvisionedProductId</code>.</p>
+            provisioned_product_id (str, optional): <p>The identifier of the provisioned product. You must provide the name or ID, but not both.</p>
+            product_id (str, optional): <p>The identifier of the product. You must provide the name or ID, but not both.</p>
+            product_name (str, optional): <p>The name of the product. You must provide the name or ID, but not both.</p>
+            provisioning_artifact_id (str, optional): <p>The identifier of the provisioning artifact.</p>
+            provisioning_artifact_name (str, optional): <p>The name of the provisioning artifact. You must provide the name or ID, but not both.</p>
+            path_id (str, optional): <p>The path identifier. This value is optional if the product has a default path, and required if the product has more than one path. You must provide the name or ID, but not both.</p>
+            path_name (str, optional): <p>The name of the path. You must provide the name or ID, but not both.</p>
+            provisioning_parameters (list[capo_service_catalog.types.update_provisioning_parameter.UpdateProvisioningParameter], optional): <p>The new parameters.</p>
+            provisioning_preferences (capo_service_catalog.types.update_provisioning_preferences.UpdateProvisioningPreferences, optional): <p>An object that contains information about the provisioning preferences for a stack set.</p>
+            tags (list[capo_service_catalog.types.tag.Tag], optional): <p>One or more tags. Requires the product to have <code>RESOURCE_UPDATE</code> constraint with <code>TagUpdatesOnProvisionedProduct</code> set to <code>ALLOWED</code> to allow tag updates.</p>
+            update_token (str, optional): <p>The idempotency token that uniquely identifies the provisioning update request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7547,10 +7547,10 @@ class ServiceCatalogClient:
         """<p>Requests updates to the properties of the specified provisioned product.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            provisioned_product_id: <p>The identifier of the provisioned product.</p>
-            provisioned_product_properties: <p>A map that contains the provisioned product properties to be updated.</p> <p>The <code>LAUNCH_ROLE</code> key accepts role ARNs. This key allows an administrator to call <code>UpdateProvisionedProductProperties</code> to update the launch role that is associated with a provisioned product. This role is used when an end user calls a provisioning operation such as <code>UpdateProvisionedProduct</code>, <code>TerminateProvisionedProduct</code>, or <code>ExecuteProvisionedProductServiceAction</code>. Only a role ARN is valid. A user ARN is invalid. </p> <p>The <code>OWNER</code> key accepts user ARNs, IAM role ARNs, and STS assumed-role ARNs. The owner is the user that has permission to see, update, terminate, and execute service actions in the provisioned product.</p> <p>The administrator can change the owner of a provisioned product to another IAM or STS entity within the same account. Both end user owners and administrators can see ownership history of the provisioned product using the <code>ListRecordHistory</code> API. The new owner can describe all past records for the provisioned product using the <code>DescribeRecord</code> API. The previous owner can no longer use <code>DescribeRecord</code>, but can still see the product's history from when he was an owner using <code>ListRecordHistory</code>.</p> <p>If a provisioned product ownership is assigned to an end user, they can see and perform any action through the API or Service Catalog console such as update, terminate, and execute service actions. If an end user provisions a product and the owner is updated to someone else, they will no longer be able to see or perform any actions through API or the Service Catalog console on that provisioned product.</p>
-            idempotency_token: <p>The idempotency token that uniquely identifies the provisioning product update request.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            provisioned_product_id (str): <p>The identifier of the provisioned product.</p>
+            provisioned_product_properties (dict[capo_service_catalog.types.property_key.PropertyKey, str]): <p>A map that contains the provisioned product properties to be updated.</p> <p>The <code>LAUNCH_ROLE</code> key accepts role ARNs. This key allows an administrator to call <code>UpdateProvisionedProductProperties</code> to update the launch role that is associated with a provisioned product. This role is used when an end user calls a provisioning operation such as <code>UpdateProvisionedProduct</code>, <code>TerminateProvisionedProduct</code>, or <code>ExecuteProvisionedProductServiceAction</code>. Only a role ARN is valid. A user ARN is invalid. </p> <p>The <code>OWNER</code> key accepts user ARNs, IAM role ARNs, and STS assumed-role ARNs. The owner is the user that has permission to see, update, terminate, and execute service actions in the provisioned product.</p> <p>The administrator can change the owner of a provisioned product to another IAM or STS entity within the same account. Both end user owners and administrators can see ownership history of the provisioned product using the <code>ListRecordHistory</code> API. The new owner can describe all past records for the provisioned product using the <code>DescribeRecord</code> API. The previous owner can no longer use <code>DescribeRecord</code>, but can still see the product's history from when he was an owner using <code>ListRecordHistory</code>.</p> <p>If a provisioned product ownership is assigned to an end user, they can see and perform any action through the API or Service Catalog console such as update, terminate, and execute service actions. If an end user provisions a product and the owner is updated to someone else, they will no longer be able to see or perform any actions through API or the Service Catalog console on that provisioned product.</p>
+            idempotency_token (str, optional): <p>The idempotency token that uniquely identifies the provisioning product update request.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7630,13 +7630,13 @@ class ServiceCatalogClient:
         """<p>Updates the specified provisioning artifact (also known as a version) for the specified product.</p> <p>You cannot update a provisioning artifact for a product that was shared with you.</p>
 
         Args:
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
-            product_id: <p>The product identifier.</p>
-            provisioning_artifact_id: <p>The identifier of the provisioning artifact.</p>
-            name: <p>The updated name of the provisioning artifact.</p>
-            description: <p>The updated description of the provisioning artifact.</p>
-            active: <p>Indicates whether the product version is active.</p> <p>Inactive provisioning artifacts are invisible to end users. End users cannot launch or update a provisioned product from an inactive provisioning artifact.</p>
-            guidance: <p>Information set by the administrator to provide guidance to end users about which provisioning artifacts to use.</p> <p>The <code>DEFAULT</code> value indicates that the product version is active.</p> <p>The administrator can set the guidance to <code>DEPRECATED</code> to inform users that the product version is deprecated. Users are able to make updates to a provisioned product of a deprecated version but cannot launch new provisioned products using a deprecated version.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            product_id (str): <p>The product identifier.</p>
+            provisioning_artifact_id (str): <p>The identifier of the provisioning artifact.</p>
+            name (str, optional): <p>The updated name of the provisioning artifact.</p>
+            description (str, optional): <p>The updated description of the provisioning artifact.</p>
+            active (bool, optional): <p>Indicates whether the product version is active.</p> <p>Inactive provisioning artifacts are invisible to end users. End users cannot launch or update a provisioned product from an inactive provisioning artifact.</p>
+            guidance (capo_service_catalog.types.provisioning_artifact_guidance.ProvisioningArtifactGuidance, optional): <p>Information set by the administrator to provide guidance to end users about which provisioning artifacts to use.</p> <p>The <code>DEFAULT</code> value indicates that the product version is active.</p> <p>The administrator can set the guidance to <code>DEPRECATED</code> to inform users that the product version is deprecated. Users are able to make updates to a provisioned product of a deprecated version but cannot launch new provisioned products using a deprecated version.</p>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7716,11 +7716,11 @@ class ServiceCatalogClient:
         """<p>Updates a self-service action.</p>
 
         Args:
-            id: <p>The self-service action identifier.</p>
-            name: <p>The self-service action name.</p>
-            definition: <p>A map that defines the self-service action.</p>
-            description: <p>The self-service action description.</p>
-            accept_language: <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
+            id (str): <p>The self-service action identifier.</p>
+            name (str, optional): <p>The self-service action name.</p>
+            definition (dict[capo_service_catalog.types.service_action_definition_key.ServiceActionDefinitionKey, str], optional): <p>A map that defines the self-service action.</p>
+            description (str, optional): <p>The self-service action description.</p>
+            accept_language (str, optional): <p>The language code.</p> <ul> <li> <p> <code>jp</code> - Japanese</p> </li> <li> <p> <code>zh</code> - Chinese</p> </li> </ul>
 
         Raises:
             capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the operation are not valid.</p>
@@ -7791,9 +7791,9 @@ class ServiceCatalogClient:
         """<p>Updates the specified TagOption.</p>
 
         Args:
-            id: <p>The TagOption identifier.</p>
-            value: <p>The updated value.</p>
-            active: <p>The updated active state.</p>
+            id (str): <p>The TagOption identifier.</p>
+            value (str, optional): <p>The updated value.</p>
+            active (bool, optional): <p>The updated active state.</p>
 
         Raises:
             capo_service_catalog.errors.duplicate_resource_exception.DuplicateResourceException: <p>The specified resource is a duplicate.</p>

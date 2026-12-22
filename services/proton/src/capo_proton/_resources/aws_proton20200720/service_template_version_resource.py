@@ -67,14 +67,14 @@ class ServiceTemplateVersionResource:
         """<p>Create a new major or minor version of a service template. A major version of a service template is a version that <i>isn't</i> backward compatible. A minor version of a service template is a version that's backward compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
-            template_name: <p>The name of the service template.</p>
-            description: <p>A description of the new version of a service template.</p>
-            major_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
+            template_name (str): <p>The name of the service template.</p>
+            description (str, optional): <p>A description of the new version of a service template.</p>
+            major_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput]): <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -163,9 +163,9 @@ class ServiceTemplateVersionResource:
         """<p>Get detailed data for a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get service template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -240,13 +240,13 @@ class ServiceTemplateVersionResource:
         """<p>Update a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To update a major version of a service template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
-            description: <p>A description of a service template version to update.</p>
-            status: <p>The status of the service template minor version to update.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>To update a major version of a service template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of a service template version to update.</p>
+            status (str, optional): <p>The status of the service template minor version to update.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput], optional): <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -333,9 +333,9 @@ class ServiceTemplateVersionResource:
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>The service template major version to delete.</p>
-            minor_version: <p>The service template minor version to delete.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>The service template major version to delete.</p>
+            minor_version (str): <p>The service template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -406,10 +406,10 @@ class ServiceTemplateVersionResource:
         """<p>List major or minor versions of a service template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of a service template to list.</p>
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of a service template to list.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -492,14 +492,14 @@ class AsyncServiceTemplateVersionResource:
         """<p>Create a new major or minor version of a service template. A major version of a service template is a version that <i>isn't</i> backward compatible. A minor version of a service template is a version that's backward compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
-            template_name: <p>The name of the service template.</p>
-            description: <p>A description of the new version of a service template.</p>
-            major_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
+            template_name (str): <p>The name of the service template.</p>
+            description (str, optional): <p>A description of the new version of a service template.</p>
+            major_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput]): <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -589,9 +589,9 @@ class AsyncServiceTemplateVersionResource:
         """<p>Get detailed data for a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get service template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -667,13 +667,13 @@ class AsyncServiceTemplateVersionResource:
         """<p>Update a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To update a major version of a service template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
-            description: <p>A description of a service template version to update.</p>
-            status: <p>The status of the service template minor version to update.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>To update a major version of a service template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of a service template version to update.</p>
+            status (str, optional): <p>The status of the service template minor version to update.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput], optional): <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -761,9 +761,9 @@ class AsyncServiceTemplateVersionResource:
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>The service template major version to delete.</p>
-            minor_version: <p>The service template minor version to delete.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>The service template major version to delete.</p>
+            minor_version (str): <p>The service template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -835,10 +835,10 @@ class AsyncServiceTemplateVersionResource:
         """<p>List major or minor versions of a service template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of a service template to list.</p>
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of a service template to list.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

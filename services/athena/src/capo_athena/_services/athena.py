@@ -397,7 +397,7 @@ class AthenaClient:
         """<p>Returns the details of a single named query or a list of up to 50 queries, which you provide as an array of query ID strings. Requires you to have access to the workgroup in which the queries were saved. Use <a>ListNamedQueriesInput</a> to get the list of named query IDs in the specified workgroup. If information could not be retrieved for a submitted query ID, information about the query ID submitted is listed under <a>UnprocessedNamedQueryId</a>. Named queries differ from executed queries. Use <a>BatchGetQueryExecutionInput</a> to get details about each unique query execution, and <a>ListQueryExecutionsInput</a> to get a list of query execution IDs.</p>
 
         Args:
-            named_query_ids: <p>An array of query IDs.</p>
+            named_query_ids (list[str]): <p>An array of query IDs.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -444,8 +444,8 @@ class AthenaClient:
         """<p>Returns the details of a single prepared statement or a list of up to 256 prepared statements for the array of prepared statement names that you provide. Requires you to have access to the workgroup to which the prepared statements belong. If a prepared statement cannot be retrieved for the name specified, the statement is listed in <code>UnprocessedPreparedStatementNames</code>.</p>
 
         Args:
-            prepared_statement_names: <p>A list of prepared statement names to return.</p>
-            work_group: <p>The name of the workgroup to which the prepared statements belong.</p>
+            prepared_statement_names (list[str]): <p>A list of prepared statement names to return.</p>
+            work_group (str): <p>The name of the workgroup to which the prepared statements belong.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -492,7 +492,7 @@ class AthenaClient:
         """<p>Returns the details of a single query execution or a list of up to 50 query executions, which you provide as an array of query execution ID strings. Requires you to have access to the workgroup in which the queries ran. To get a list of query execution IDs, use <a>ListQueryExecutionsInput$WorkGroup</a>. Query executions differ from named (saved) queries. Use <a>BatchGetNamedQueryInput</a> to get details about named queries.</p>
 
         Args:
-            query_execution_ids: <p>An array of query execution IDs.</p>
+            query_execution_ids (list[str]): <p>An array of query execution IDs.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -538,7 +538,7 @@ class AthenaClient:
         """<p>Cancels the capacity reservation with the specified name. Cancelled reservations remain in your account and will be deleted 45 days after cancellation. During the 45 days, you cannot re-purpose or reuse a reservation that has been cancelled, but you can refer to its tags and view it for historical reference. </p>
 
         Args:
-            name: <p>The name of the capacity reservation to cancel.</p>
+            name (str): <p>The name of the capacity reservation to cancel.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -586,9 +586,9 @@ class AthenaClient:
         """<p>Creates a capacity reservation with the specified name and number of requested data processing units.</p>
 
         Args:
-            target_dpus: <p>The number of requested data processing units.</p>
-            name: <p>The name of the capacity reservation to create.</p>
-            tags: <p>The tags for the capacity reservation.</p>
+            target_dpus (int): <p>The number of requested data processing units.</p>
+            name (str): <p>The name of the capacity reservation to create.</p>
+            tags (list[capo_athena.types.tag.Tag], optional): <p>The tags for the capacity reservation.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -643,11 +643,11 @@ class AthenaClient:
         r"""<p>Creates (registers) a data catalog with the specified name and properties. Catalogs created are visible to all users of the same Amazon Web Services account.</p> <p>For a <code>FEDERATED</code> catalog, this API operation creates the following resources.</p> <ul> <li> <p>CFN Stack Name with a maximum length of 128 characters and prefix <code>athenafederatedcatalog-CATALOG_NAME_SANITIZED</code> with length 23 characters.</p> </li> <li> <p>Lambda Function Name with a maximum length of 64 characters and prefix <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23 characters.</p> </li> <li> <p>Glue Connection Name with a maximum length of 255 characters and a prefix <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23 characters. </p> </li> </ul>
 
         Args:
-            name: <p>The name of the data catalog to create. The catalog name must be unique for the Amazon Web Services account and can use a maximum of 127 alphanumeric, underscore, at sign, or hyphen characters. The remainder of the length constraint of 256 is reserved for use by Athena.</p> <p>For <code>FEDERATED</code> type the catalog name has following considerations and limits:</p> <ul> <li> <p>The catalog name allows special characters such as <code>_ , @ , \ , - </code>. These characters are replaced with a hyphen (-) when creating the CFN Stack Name and with an underscore (_) when creating the Lambda Function and Glue Connection Name.</p> </li> <li> <p>The catalog name has a theoretical limit of 128 characters. However, since we use it to create other resources that allow less characters and we prepend a prefix to it, the actual catalog name limit for <code>FEDERATED</code> catalog is 64 - 23 = 41 characters.</p> </li> </ul>
-            type: <p>The type of data catalog to create: <code>LAMBDA</code> for a federated catalog, <code>GLUE</code> for an Glue Data Catalog, and <code>HIVE</code> for an external Apache Hive metastore. <code>FEDERATED</code> is a federated catalog for which Athena creates the connection and the Lambda function for you based on the parameters that you pass.</p> <p>For <code>FEDERATED</code> type, we do not support IAM identity center.</p>
-            description: <p>A description of the data catalog to be created.</p>
-            parameters: <p>Specifies the Lambda function or functions to use for creating the data catalog. This is a mapping whose values depend on the catalog type. </p> <ul> <li> <p>For the <code>HIVE</code> data catalog type, use the following syntax. The <code>metadata-function</code> parameter is required. <code>The sdk-version</code> parameter is optional and defaults to the currently supported version.</p> <p> <code>metadata-function=<i>lambda_arn</i>, sdk-version=<i>version_number</i> </code> </p> </li> <li> <p>For the <code>LAMBDA</code> data catalog type, use one of the following sets of required parameters, but not both.</p> <ul> <li> <p>If you have one Lambda function that processes metadata and another for reading the actual data, use the following syntax. Both parameters are required.</p> <p> <code>metadata-function=<i>lambda_arn</i>, record-function=<i>lambda_arn</i> </code> </p> </li> <li> <p> If you have a composite Lambda function that processes both metadata and data, use the following syntax to specify your Lambda function.</p> <p> <code>function=<i>lambda_arn</i> </code> </p> </li> </ul> </li> <li> <p>The <code>GLUE</code> type takes a catalog ID parameter and is required. The <code> <i>catalog_id</i> </code> is the account ID of the Amazon Web Services account to which the Glue Data Catalog belongs.</p> <p> <code>catalog-id=<i>catalog_id</i> </code> </p> <ul> <li> <p>The <code>GLUE</code> data catalog type also applies to the default <code>AwsDataCatalog</code> that already exists in your account, of which you can have only one and cannot modify.</p> </li> </ul> </li> <li> <p>The <code>FEDERATED</code> data catalog type uses one of the following parameters, but not both. Use <code>connection-arn</code> for an existing Glue connection. Use <code>connection-type</code> and <code>connection-properties</code> to specify the configuration setting for a new connection.</p> <ul> <li> <p> <code>connection-arn:<i><glue_connection_arn_to_reuse></i> </code> </p> </li> <li> <p> <code>lambda-role-arn</code> (optional): The execution role to use for the Lambda function. If not provided, one is created.</p> </li> <li> <p> <code>connection-type:MYSQL|REDSHIFT|...., connection-properties:"<i><json_string></i>"</code> </p> <p>For <i> <code><json_string></code> </i>, use escaped JSON text, as in the following example.</p> <p> <code>"{\"spill_bucket\":\"my_spill\",\"spill_prefix\":\"athena-spill\",\"host\":\"abc12345.snowflakecomputing.com\",\"port\":\"1234\",\"warehouse\":\"DEV_WH\",\"database\":\"TEST\",\"schema\":\"PUBLIC\",\"SecretArn\":\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\"}"</code> </p> </li> </ul> </li> </ul>
-            tags: <p>A list of comma separated tags to add to the data catalog that is created. All the resources that are created by the <code>CreateDataCatalog</code> API operation with <code>FEDERATED</code> type will have the tag <code>federated_athena_datacatalog="true"</code>. This includes the CFN Stack, Glue Connection, Athena DataCatalog, and all the resources created as part of the CFN Stack (Lambda Function, IAM policies/roles).</p>
+            name (str): <p>The name of the data catalog to create. The catalog name must be unique for the Amazon Web Services account and can use a maximum of 127 alphanumeric, underscore, at sign, or hyphen characters. The remainder of the length constraint of 256 is reserved for use by Athena.</p> <p>For <code>FEDERATED</code> type the catalog name has following considerations and limits:</p> <ul> <li> <p>The catalog name allows special characters such as <code>_ , @ , \ , - </code>. These characters are replaced with a hyphen (-) when creating the CFN Stack Name and with an underscore (_) when creating the Lambda Function and Glue Connection Name.</p> </li> <li> <p>The catalog name has a theoretical limit of 128 characters. However, since we use it to create other resources that allow less characters and we prepend a prefix to it, the actual catalog name limit for <code>FEDERATED</code> catalog is 64 - 23 = 41 characters.</p> </li> </ul>
+            type (capo_athena.types.data_catalog_type.DataCatalogType): <p>The type of data catalog to create: <code>LAMBDA</code> for a federated catalog, <code>GLUE</code> for an Glue Data Catalog, and <code>HIVE</code> for an external Apache Hive metastore. <code>FEDERATED</code> is a federated catalog for which Athena creates the connection and the Lambda function for you based on the parameters that you pass.</p> <p>For <code>FEDERATED</code> type, we do not support IAM identity center.</p>
+            description (str, optional): <p>A description of the data catalog to be created.</p>
+            parameters (dict[str, str], optional): <p>Specifies the Lambda function or functions to use for creating the data catalog. This is a mapping whose values depend on the catalog type. </p> <ul> <li> <p>For the <code>HIVE</code> data catalog type, use the following syntax. The <code>metadata-function</code> parameter is required. <code>The sdk-version</code> parameter is optional and defaults to the currently supported version.</p> <p> <code>metadata-function=<i>lambda_arn</i>, sdk-version=<i>version_number</i> </code> </p> </li> <li> <p>For the <code>LAMBDA</code> data catalog type, use one of the following sets of required parameters, but not both.</p> <ul> <li> <p>If you have one Lambda function that processes metadata and another for reading the actual data, use the following syntax. Both parameters are required.</p> <p> <code>metadata-function=<i>lambda_arn</i>, record-function=<i>lambda_arn</i> </code> </p> </li> <li> <p> If you have a composite Lambda function that processes both metadata and data, use the following syntax to specify your Lambda function.</p> <p> <code>function=<i>lambda_arn</i> </code> </p> </li> </ul> </li> <li> <p>The <code>GLUE</code> type takes a catalog ID parameter and is required. The <code> <i>catalog_id</i> </code> is the account ID of the Amazon Web Services account to which the Glue Data Catalog belongs.</p> <p> <code>catalog-id=<i>catalog_id</i> </code> </p> <ul> <li> <p>The <code>GLUE</code> data catalog type also applies to the default <code>AwsDataCatalog</code> that already exists in your account, of which you can have only one and cannot modify.</p> </li> </ul> </li> <li> <p>The <code>FEDERATED</code> data catalog type uses one of the following parameters, but not both. Use <code>connection-arn</code> for an existing Glue connection. Use <code>connection-type</code> and <code>connection-properties</code> to specify the configuration setting for a new connection.</p> <ul> <li> <p> <code>connection-arn:<i><glue_connection_arn_to_reuse></i> </code> </p> </li> <li> <p> <code>lambda-role-arn</code> (optional): The execution role to use for the Lambda function. If not provided, one is created.</p> </li> <li> <p> <code>connection-type:MYSQL|REDSHIFT|...., connection-properties:"<i><json_string></i>"</code> </p> <p>For <i> <code><json_string></code> </i>, use escaped JSON text, as in the following example.</p> <p> <code>"{\"spill_bucket\":\"my_spill\",\"spill_prefix\":\"athena-spill\",\"host\":\"abc12345.snowflakecomputing.com\",\"port\":\"1234\",\"warehouse\":\"DEV_WH\",\"database\":\"TEST\",\"schema\":\"PUBLIC\",\"SecretArn\":\"arn:aws:secretsmanager:ap-south-1:111122223333:secret:snowflake-XHb67j\"}"</code> </p> </li> </ul> </li> </ul>
+            tags (list[capo_athena.types.tag.Tag], optional): <p>A list of comma separated tags to add to the data catalog that is created. All the resources that are created by the <code>CreateDataCatalog</code> API operation with <code>FEDERATED</code> type will have the tag <code>federated_athena_datacatalog="true"</code>. This includes the CFN Stack, Glue Connection, Athena DataCatalog, and all the resources created as part of the CFN Stack (Lambda Function, IAM policies/roles).</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -709,12 +709,12 @@ class AthenaClient:
         """<p>Creates a named query in the specified workgroup. Requires that you have access to the workgroup.</p>
 
         Args:
-            name: <p>The query name.</p>
-            description: <p>The query description.</p>
-            database: <p>The database to which the query belongs.</p>
-            query_string: <p>The contents of the query with all query statements.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the query is idempotent (executes only once). If another <code>CreateNamedQuery</code> request is received, the same response is returned and another query is not created. If a parameter has changed, for example, the <code>QueryString</code>, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
-            work_group: <p>The name of the workgroup in which the named query is being created.</p>
+            name (str): <p>The query name.</p>
+            description (str, optional): <p>The query description.</p>
+            database (str): <p>The database to which the query belongs.</p>
+            query_string (str): <p>The contents of the query with all query statements.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the query is idempotent (executes only once). If another <code>CreateNamedQuery</code> request is received, the same response is returned and another query is not created. If a parameter has changed, for example, the <code>QueryString</code>, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            work_group (str, optional): <p>The name of the workgroup in which the named query is being created.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -773,9 +773,9 @@ class AthenaClient:
         """<p>Creates an empty <code>ipynb</code> file in the specified Apache Spark enabled workgroup. Throws an error if a file in the workgroup with the same name already exists.</p>
 
         Args:
-            work_group: <p>The name of the Spark enabled workgroup in which the notebook will be created.</p>
-            name: <p>The name of the <code>ipynb</code> file to be created in the Spark workgroup, without the <code>.ipynb</code> extension.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            work_group (str): <p>The name of the Spark enabled workgroup in which the notebook will be created.</p>
+            name (str): <p>The name of the <code>ipynb</code> file to be created in the Spark workgroup, without the <code>.ipynb</code> extension.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -830,10 +830,10 @@ class AthenaClient:
         """<p>Creates a prepared statement for use with SQL queries in Athena.</p>
 
         Args:
-            statement_name: <p>The name of the prepared statement.</p>
-            work_group: <p>The name of the workgroup to which the prepared statement belongs.</p>
-            query_statement: <p>The query string for the prepared statement.</p>
-            description: <p>The description of the prepared statement.</p>
+            statement_name (str): <p>The name of the prepared statement.</p>
+            work_group (str): <p>The name of the workgroup to which the prepared statement belongs.</p>
+            query_statement (str): <p>The query string for the prepared statement.</p>
+            description (str, optional): <p>The description of the prepared statement.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -883,7 +883,7 @@ class AthenaClient:
         """<p>Gets an authentication token and the URL at which the notebook can be accessed. During programmatic access, <code>CreatePresignedNotebookUrl</code> must be called every 10 minutes to refresh the authentication token. For information about granting programmatic access, see <a href="https://docs.aws.amazon.com/athena/latest/ug/setting-up.html#setting-up-grant-programmatic-access">Grant programmatic access</a>.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -947,10 +947,10 @@ class AthenaClient:
         """<p>Enables system tables for the current account. System tables are enabled or disabled for the entire account: creating this configuration enables them. If a configuration already exists, use <a>UpdateSystemTableConfiguration</a> to update it.</p>
 
         Args:
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the system table configuration is idempotent (executes only once). If another <code>CreateSystemTableConfiguration</code> request is received with the same client token but different parameters, the request fails with an <code>InvalidRequestException</code>.</p>
-            table_name: <p>The system table configuration to create. The only accepted value is <code>ALL</code>, the reserved keyword that enables all system tables for the account.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
-            tags: <p>The tags to add to the system table configuration.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the system table configuration is idempotent (executes only once). If another <code>CreateSystemTableConfiguration</code> request is received with the same client token but different parameters, the request fails with an <code>InvalidRequestException</code>.</p>
+            table_name (capo_athena.types.system_table_name.SystemTableName): <p>The system table configuration to create. The only accepted value is <code>ALL</code>, the reserved keyword that enables all system tables for the account.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
+            tags (list[capo_athena.types.tag.Tag], optional): <p>The tags to add to the system table configuration.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1011,10 +1011,10 @@ class AthenaClient:
         """<p>Creates a workgroup with the specified name. A workgroup can be an Apache Spark enabled workgroup or an Athena SQL workgroup.</p>
 
         Args:
-            name: <p>The workgroup name.</p>
-            configuration: <p>Contains configuration information for creating an Athena SQL workgroup or Spark enabled Athena workgroup. Athena SQL workgroup configuration includes the location in Amazon S3 where query and calculation results are stored, the encryption configuration, if any, used for encrypting query results, whether the Amazon CloudWatch Metrics are enabled for the workgroup, the limit for the amount of bytes scanned (cutoff) per query, if it is specified, and whether workgroup's settings (specified with <code>EnforceWorkGroupConfiguration</code>) in the <code>WorkGroupConfiguration</code> override client-side settings. See <a>WorkGroupConfiguration$EnforceWorkGroupConfiguration</a>.</p>
-            description: <p>The workgroup description.</p>
-            tags: <p>A list of comma separated tags to add to the workgroup that is created.</p>
+            name (str): <p>The workgroup name.</p>
+            configuration (capo_athena.types.work_group_configuration.WorkGroupConfiguration, optional): <p>Contains configuration information for creating an Athena SQL workgroup or Spark enabled Athena workgroup. Athena SQL workgroup configuration includes the location in Amazon S3 where query and calculation results are stored, the encryption configuration, if any, used for encrypting query results, whether the Amazon CloudWatch Metrics are enabled for the workgroup, the limit for the amount of bytes scanned (cutoff) per query, if it is specified, and whether workgroup's settings (specified with <code>EnforceWorkGroupConfiguration</code>) in the <code>WorkGroupConfiguration</code> override client-side settings. See <a>WorkGroupConfiguration$EnforceWorkGroupConfiguration</a>.</p>
+            description (str, optional): <p>The workgroup description.</p>
+            tags (list[capo_athena.types.tag.Tag], optional): <p>A list of comma separated tags to add to the workgroup that is created.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1066,7 +1066,7 @@ class AthenaClient:
         """<p>Deletes a cancelled capacity reservation. A reservation must be cancelled before it can be deleted. A deleted reservation is immediately removed from your account and can no longer be referenced, including by its ARN. A deleted reservation cannot be called by <code>GetCapacityReservation</code>, and deleted reservations do not appear in the output of <code>ListCapacityReservations</code>.</p>
 
         Args:
-            name: <p>The name of the capacity reservation to delete.</p>
+            name (str): <p>The name of the capacity reservation to delete.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1113,8 +1113,8 @@ class AthenaClient:
         """<p>Deletes a data catalog.</p>
 
         Args:
-            name: <p>The name of the data catalog to delete.</p>
-            delete_catalog_only: <p>Deletes the Athena Data Catalog. You can only use this with the <code>FEDERATED</code> catalogs. You usually perform this before registering the connector with Glue Data Catalog. After deletion, you will have to manage the Glue Connection and Lambda function. </p>
+            name (str): <p>The name of the data catalog to delete.</p>
+            delete_catalog_only (bool, optional): <p>Deletes the Athena Data Catalog. You can only use this with the <code>FEDERATED</code> catalogs. You usually perform this before registering the connector with Glue Data Catalog. After deletion, you will have to manage the Glue Connection and Lambda function. </p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1162,7 +1162,7 @@ class AthenaClient:
         """<p>Deletes the named query if you have access to the workgroup in which the query was saved.</p>
 
         Args:
-            named_query_id: <p>The unique ID of the query to delete.</p>
+            named_query_id (str): <p>The unique ID of the query to delete.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1210,7 +1210,7 @@ class AthenaClient:
         """<p>Deletes the specified notebook.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook to delete.</p>
+            notebook_id (str): <p>The ID of the notebook to delete.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1258,8 +1258,8 @@ class AthenaClient:
         """<p>Deletes the prepared statement with the specified name from the specified workgroup.</p>
 
         Args:
-            statement_name: <p>The name of the prepared statement to delete.</p>
-            work_group: <p>The workgroup to which the statement to be deleted belongs.</p>
+            statement_name (str): <p>The name of the prepared statement to delete.</p>
+            work_group (str): <p>The workgroup to which the statement to be deleted belongs.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1307,7 +1307,7 @@ class AthenaClient:
         """<p>Disables system tables for the current account by deleting the account-level configuration. If the configuration doesn't exist, the operation succeeds without making any changes. The system table and previously published data are left intact.</p>
 
         Args:
-            table_name: <p>The system table configuration to delete. The only accepted value is <code>ALL</code>.</p>
+            table_name (capo_athena.types.system_table_name.SystemTableName): <p>The system table configuration to delete. The only accepted value is <code>ALL</code>.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1357,8 +1357,8 @@ class AthenaClient:
         """<p>Deletes the workgroup with the specified name. The primary workgroup cannot be deleted.</p>
 
         Args:
-            work_group: <p>The unique name of the workgroup to delete.</p>
-            recursive_delete_option: <p>The option to delete the workgroup and its contents even if the workgroup contains any named queries, query executions, or notebooks.</p>
+            work_group (str): <p>The unique name of the workgroup to delete.</p>
+            recursive_delete_option (bool, optional): <p>The option to delete the workgroup and its contents even if the workgroup contains any named queries, query executions, or notebooks.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1406,7 +1406,7 @@ class AthenaClient:
         """<p>Exports the specified notebook and its metadata.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook to export.</p>
+            notebook_id (str): <p>The ID of the notebook to export.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1453,7 +1453,7 @@ class AthenaClient:
         """<p>Describes a previously submitted calculation execution.</p>
 
         Args:
-            calculation_execution_id: <p>The calculation execution UUID.</p>
+            calculation_execution_id (str): <p>The calculation execution UUID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1500,7 +1500,7 @@ class AthenaClient:
         """<p>Retrieves the unencrypted code that was executed for the calculation.</p>
 
         Args:
-            calculation_execution_id: <p>The calculation execution UUID.</p>
+            calculation_execution_id (str): <p>The calculation execution UUID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1547,7 +1547,7 @@ class AthenaClient:
         """<p>Gets the status of a current calculation.</p>
 
         Args:
-            calculation_execution_id: <p>The calculation execution UUID.</p>
+            calculation_execution_id (str): <p>The calculation execution UUID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1594,7 +1594,7 @@ class AthenaClient:
         """<p>Gets the capacity assignment configuration for a capacity reservation, if one exists.</p>
 
         Args:
-            capacity_reservation_name: <p>The name of the capacity reservation to retrieve the capacity assignment configuration for.</p>
+            capacity_reservation_name (str): <p>The name of the capacity reservation to retrieve the capacity assignment configuration for.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1642,7 +1642,7 @@ class AthenaClient:
         """<p>Returns information about the capacity reservation with the specified name.</p>
 
         Args:
-            name: <p>The name of the capacity reservation.</p>
+            name (str): <p>The name of the capacity reservation.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1690,9 +1690,9 @@ class AthenaClient:
         """<p>Returns a database object for the specified database and data catalog.</p>
 
         Args:
-            catalog_name: <p>The name of the data catalog that contains the database to return.</p>
-            database_name: <p>The name of the database to return.</p>
-            work_group: <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
+            catalog_name (str): <p>The name of the data catalog that contains the database to return.</p>
+            database_name (str): <p>The name of the database to return.</p>
+            work_group (str, optional): <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1743,8 +1743,8 @@ class AthenaClient:
         """<p>Returns the specified data catalog.</p>
 
         Args:
-            name: <p>The name of the data catalog to return.</p>
-            work_group: <p>The name of the workgroup. Required if making an IAM Identity Center request.</p>
+            name (str): <p>The name of the data catalog to return.</p>
+            work_group (str, optional): <p>The name of the workgroup. Required if making an IAM Identity Center request.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1792,7 +1792,7 @@ class AthenaClient:
         """<p>Returns information about a single query. Requires that you have access to the workgroup in which the query was saved.</p>
 
         Args:
-            named_query_id: <p>The unique ID of the query. Use <a>ListNamedQueries</a> to get query IDs.</p>
+            named_query_id (str): <p>The unique ID of the query. Use <a>ListNamedQueries</a> to get query IDs.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1838,7 +1838,7 @@ class AthenaClient:
         """<p>Retrieves notebook metadata for the specified notebook ID.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook whose metadata is to be retrieved.</p>
+            notebook_id (str): <p>The ID of the notebook whose metadata is to be retrieved.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1886,8 +1886,8 @@ class AthenaClient:
         """<p>Retrieves the prepared statement with the specified name from the specified workgroup.</p>
 
         Args:
-            statement_name: <p>The name of the prepared statement to retrieve.</p>
-            work_group: <p>The workgroup to which the statement to be retrieved belongs.</p>
+            statement_name (str): <p>The name of the prepared statement to retrieve.</p>
+            work_group (str): <p>The workgroup to which the statement to be retrieved belongs.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1935,7 +1935,7 @@ class AthenaClient:
         """<p>Returns information about a single execution of a query if you have access to the workgroup in which the query ran. Each time a query executes, information about the query execution is saved with a unique ID.</p>
 
         Args:
-            query_execution_id: <p>The unique ID of the query execution.</p>
+            query_execution_id (str): <p>The unique ID of the query execution.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -1988,10 +1988,10 @@ class AthenaClient:
         """<p>Streams the results of a single query execution specified by <code>QueryExecutionId</code> from the Athena query results location in Amazon S3. For more information, see <a href="https://docs.aws.amazon.com/athena/latest/ug/querying.html">Working with query results, recent queries, and output files</a> in the <i>Amazon Athena User Guide</i>. This request does not execute the query but returns results. Use <a>StartQueryExecution</a> to run a query.</p> <p>To stream query results successfully, the IAM principal with permission to call <code>GetQueryResults</code> also must have permissions to the Amazon S3 <code>GetObject</code> action for the Athena query results location.</p> <important> <p>IAM principals with permission to the Amazon S3 <code>GetObject</code> action for the query results location are able to retrieve query results from Amazon S3 even if permission to the <code>GetQueryResults</code> action is denied. To restrict user or role access, ensure that Amazon S3 permissions to the Athena query location are denied.</p> </important>
 
         Args:
-            query_execution_id: <p>The unique ID of the query execution.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of results (rows) to return in this request.</p>
-            query_result_type: <p> When you set this to <code>DATA_ROWS</code> or empty, <code>GetQueryResults</code> returns the query results in rows. If set to <code>DATA_MANIFEST</code>, it returns the manifest file in rows. Only the query types <code>CREATE TABLE AS SELECT</code>, <code>UNLOAD</code>, and <code>INSERT</code> can generate a manifest file. If you use <code>DATA_MANIFEST</code> for other query types, the query will fail. </p>
+            query_execution_id (str): <p>The unique ID of the query execution.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of results (rows) to return in this request.</p>
+            query_result_type (capo_athena.types.query_result_type.QueryResultType, optional): <p> When you set this to <code>DATA_ROWS</code> or empty, <code>GetQueryResults</code> returns the query results in rows. If set to <code>DATA_MANIFEST</code>, it returns the manifest file in rows. Only the query types <code>CREATE TABLE AS SELECT</code>, <code>UNLOAD</code>, and <code>INSERT</code> can generate a manifest file. If you use <code>DATA_MANIFEST</code> for other query types, the query will fail. </p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2076,8 +2076,8 @@ class AthenaClient:
         """<p>Returns query results as a raw binary stream for a single query execution specified by <code>QueryExecutionId</code>. Streams the raw result data in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use <a>StartQueryExecution</a> to run a query.</p>
 
         Args:
-            query_execution_id: <p>The unique ID of the query execution.</p>
-            range: <p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified, returns HTTP 206 with the requested byte slice.</p>
+            query_execution_id (str): <p>The unique ID of the query execution.</p>
+            range (str, optional): <p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified, returns HTTP 206 with the requested byte slice.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2139,7 +2139,7 @@ class AthenaClient:
         """<p>Returns query execution runtime statistics related to a single execution of a query if you have access to the workgroup in which the query ran. Statistics from the <code>Timeline</code> section of the response object are available as soon as <a>QueryExecutionStatus$State</a> is in a SUCCEEDED or FAILED state. The remaining non-timeline statistics in the response (like stage-level input and output row count and data size) are updated asynchronously and may not be available immediately after a query completes or, in some cases, may not be returned. The non-timeline statistics are also not included when a query has row-level filters defined in Lake Formation.</p>
 
         Args:
-            query_execution_id: <p>The unique ID of the query execution.</p>
+            query_execution_id (str): <p>The unique ID of the query execution.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2187,7 +2187,7 @@ class AthenaClient:
         """<p>Gets the Live UI/Persistence UI for a session.</p>
 
         Args:
-            resource_arn: <p>The The Amazon Resource Name (ARN) for a session.</p>
+            resource_arn (str): <p>The The Amazon Resource Name (ARN) for a session.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2234,7 +2234,7 @@ class AthenaClient:
         """<p>Gets the full details of a previously created session, including the session status and configuration.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2281,7 +2281,7 @@ class AthenaClient:
         """<p>Gets a connection endpoint and authentication token for a given session Id.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2338,7 +2338,7 @@ class AthenaClient:
         """<p>Gets the current status of a session.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2385,7 +2385,7 @@ class AthenaClient:
         """<p>Returns the account-level system tables configuration. Fails with a <code>ResourceNotFoundException</code> if system tables are not enabled for the account.</p>
 
         Args:
-            table_name: <p>The system table configuration to retrieve. The only accepted value is <code>ALL</code>.</p>
+            table_name (capo_athena.types.system_table_name.SystemTableName): <p>The system table configuration to retrieve. The only accepted value is <code>ALL</code>.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2436,10 +2436,10 @@ class AthenaClient:
         """<p>Returns table metadata for the specified catalog, database, and table.</p>
 
         Args:
-            catalog_name: <p>The name of the data catalog that contains the database and table metadata to return.</p>
-            database_name: <p>The name of the database that contains the table metadata to return.</p>
-            table_name: <p>The name of the table for which metadata is returned.</p>
-            work_group: <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
+            catalog_name (str): <p>The name of the data catalog that contains the database and table metadata to return.</p>
+            database_name (str): <p>The name of the database that contains the table metadata to return.</p>
+            table_name (str): <p>The name of the table for which metadata is returned.</p>
+            work_group (str, optional): <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2490,7 +2490,7 @@ class AthenaClient:
         """<p>Returns information about the workgroup with the specified name.</p>
 
         Args:
-            work_group: <p>The name of the workgroup.</p>
+            work_group (str): <p>The name of the workgroup.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2543,12 +2543,12 @@ class AthenaClient:
         """<p>Imports a single <code>ipynb</code> file to a Spark enabled workgroup. To import the notebook, the request must specify a value for either <code>Payload</code> or <code>NoteBookS3LocationUri</code>. If neither is specified or both are specified, an <code>InvalidRequestException</code> occurs. The maximum file size that can be imported is 10 megabytes. If an <code>ipynb</code> file with the same name already exists in the workgroup, throws an error.</p>
 
         Args:
-            work_group: <p>The name of the Spark enabled workgroup to import the notebook to.</p>
-            name: <p>The name of the notebook to import.</p>
-            payload: <p>The notebook content to be imported. The payload must be in <code>ipynb</code> format.</p>
-            type: <p>The notebook content type. Currently, the only valid type is <code>IPYNB</code>.</p>
-            notebook_s3_location_uri: <p>A URI that specifies the Amazon S3 location of a notebook file in <code>ipynb</code> format.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to import the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            work_group (str): <p>The name of the Spark enabled workgroup to import the notebook to.</p>
+            name (str): <p>The name of the notebook to import.</p>
+            payload (str, optional): <p>The notebook content to be imported. The payload must be in <code>ipynb</code> format.</p>
+            type (capo_athena.types.notebook_type.NotebookType): <p>The notebook content type. Currently, the only valid type is <code>IPYNB</code>.</p>
+            notebook_s3_location_uri (str, optional): <p>A URI that specifies the Amazon S3 location of a notebook file in <code>ipynb</code> format.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to import the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2606,8 +2606,8 @@ class AthenaClient:
         """<p>Returns the supported DPU sizes for the supported application runtimes (for example, <code>Athena notebook version 1</code>). </p>
 
         Args:
-            max_results: <p>Specifies the maximum number of results to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2687,10 +2687,10 @@ class AthenaClient:
         """<p>Lists the calculations that have been submitted to a session in descending order. Newer calculations are listed first; older calculations are listed later.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
-            state_filter: <p>A filter for a specific calculation execution state. A description of each state follows.</p> <p> <code>CREATING</code> - The calculation is in the process of being created.</p> <p> <code>CREATED</code> - The calculation has been created and is ready to run.</p> <p> <code>QUEUED</code> - The calculation has been queued for processing.</p> <p> <code>RUNNING</code> - The calculation is running.</p> <p> <code>CANCELING</code> - A request to cancel the calculation has been received and the system is working to stop it.</p> <p> <code>CANCELED</code> - The calculation is no longer running as the result of a cancel request.</p> <p> <code>COMPLETED</code> - The calculation has completed without error.</p> <p> <code>FAILED</code> - The calculation failed and is no longer running.</p>
-            max_results: <p>The maximum number of calculation executions to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            session_id (str): <p>The session ID.</p>
+            state_filter (capo_athena.types.calculation_execution_state.CalculationExecutionState, optional): <p>A filter for a specific calculation execution state. A description of each state follows.</p> <p> <code>CREATING</code> - The calculation is in the process of being created.</p> <p> <code>CREATED</code> - The calculation has been created and is ready to run.</p> <p> <code>QUEUED</code> - The calculation has been queued for processing.</p> <p> <code>RUNNING</code> - The calculation is running.</p> <p> <code>CANCELING</code> - A request to cancel the calculation has been received and the system is working to stop it.</p> <p> <code>CANCELED</code> - The calculation is no longer running as the result of a cancel request.</p> <p> <code>COMPLETED</code> - The calculation has completed without error.</p> <p> <code>FAILED</code> - The calculation failed and is no longer running.</p>
+            max_results (int, optional): <p>The maximum number of calculation executions to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2776,8 +2776,8 @@ class AthenaClient:
         """<p>Lists the capacity reservations for the current account.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
-            max_results: <p>Specifies the maximum number of results to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2855,11 +2855,11 @@ class AthenaClient:
         """<p>Lists the databases in the specified data catalog.</p>
 
         Args:
-            catalog_name: <p>The name of the data catalog that contains the databases to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>Specifies the maximum number of results to return.</p>
-            work_group: <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
-            attributes_to_get: <p>Specifies the database properties returned by the <code>ListDatabases</code> call. The only valid value is <code>NAME</code>, which returns only the name of each database and omits the remaining properties. If you omit this parameter or specify an empty list, all database properties are returned.</p> <p>Requesting only names can reduce response time for catalogs that contain many databases, especially resource links to databases shared from other accounts.</p> <p>This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.</p>
+            catalog_name (str): <p>The name of the data catalog that contains the databases to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
+            work_group (str, optional): <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
+            attributes_to_get (list[capo_athena.types.database_attributes.DatabaseAttributes], optional): <p>Specifies the database properties returned by the <code>ListDatabases</code> call. The only valid value is <code>NAME</code>, which returns only the name of each database and omits the remaining properties. If you omit this parameter or specify an empty list, all database properties are returned.</p> <p>Requesting only names can reduce response time for catalogs that contain many databases, especially resource links to databases shared from other accounts.</p> <p>This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -2950,9 +2950,9 @@ class AthenaClient:
         """<p>Lists the data catalogs in the current Amazon Web Services account.</p> <note> <p>In the Athena console, data catalogs are listed as "data sources" on the <b>Data sources</b> page under the <b>Data source name</b> column.</p> </note>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the NextToken from the response object of the previous page call.</p>
-            max_results: <p>Specifies the maximum number of data catalogs to return.</p>
-            work_group: <p>The name of the workgroup. Required if making an IAM Identity Center request.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the NextToken from the response object of the previous page call.</p>
+            max_results (int, optional): <p>Specifies the maximum number of data catalogs to return.</p>
+            work_group (str, optional): <p>The name of the workgroup. Required if making an IAM Identity Center request.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3031,8 +3031,8 @@ class AthenaClient:
         """<p>Returns a list of engine versions that are available to choose from, including the Auto option.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of engine versions to return in this request.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of engine versions to return in this request.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3111,10 +3111,10 @@ class AthenaClient:
         """<p>Lists, in descending order, the executors that joined a session. Newer executors are listed first; older executors are listed later. The result can be optionally filtered by state.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
-            executor_state_filter: <p>A filter for a specific executor state. A description of each state follows.</p> <p> <code>CREATING</code> - The executor is being started, including acquiring resources.</p> <p> <code>CREATED</code> - The executor has been started.</p> <p> <code>REGISTERED</code> - The executor has been registered.</p> <p> <code>TERMINATING</code> - The executor is in the process of shutting down.</p> <p> <code>TERMINATED</code> - The executor is no longer running.</p> <p> <code>FAILED</code> - Due to a failure, the executor is no longer running.</p>
-            max_results: <p>The maximum number of executors to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            session_id (str): <p>The session ID.</p>
+            executor_state_filter (capo_athena.types.executor_state.ExecutorState, optional): <p>A filter for a specific executor state. A description of each state follows.</p> <p> <code>CREATING</code> - The executor is being started, including acquiring resources.</p> <p> <code>CREATED</code> - The executor has been started.</p> <p> <code>REGISTERED</code> - The executor has been registered.</p> <p> <code>TERMINATING</code> - The executor is in the process of shutting down.</p> <p> <code>TERMINATED</code> - The executor is no longer running.</p> <p> <code>FAILED</code> - Due to a failure, the executor is no longer running.</p>
+            max_results (int, optional): <p>The maximum number of executors to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3201,9 +3201,9 @@ class AthenaClient:
         """<p>Provides a list of available query IDs only for queries saved in the specified workgroup. Requires that you have access to the specified workgroup. If a workgroup is not specified, lists the saved queries for the primary workgroup.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of queries to return in this request.</p>
-            work_group: <p>The name of the workgroup from which the named queries are being returned. If a workgroup is not specified, the saved queries for the primary workgroup are returned.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of queries to return in this request.</p>
+            work_group (str, optional): <p>The name of the workgroup from which the named queries are being returned. If a workgroup is not specified, the saved queries for the primary workgroup are returned.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3284,10 +3284,10 @@ class AthenaClient:
         """<p>Displays the notebook files for the specified workgroup in paginated format.</p>
 
         Args:
-            filters: <p>Search filter string.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
-            max_results: <p>Specifies the maximum number of results to return.</p>
-            work_group: <p>The name of the Spark enabled workgroup to retrieve notebook metadata for.</p>
+            filters (capo_athena.types.filter_definition.FilterDefinition, optional): <p>Search filter string.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
+            work_group (str): <p>The name of the Spark enabled workgroup to retrieve notebook metadata for.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3346,9 +3346,9 @@ class AthenaClient:
         """<p>Lists, in descending order, the sessions that have been created in a notebook that are in an active state like <code>CREATING</code>, <code>CREATED</code>, <code>IDLE</code> or <code>BUSY</code>. Newer sessions are listed first; older sessions are listed later.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook to list sessions for.</p>
-            max_results: <p>The maximum number of notebook sessions to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            notebook_id (str): <p>The ID of the notebook to list sessions for.</p>
+            max_results (int, optional): <p>The maximum number of notebook sessions to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3405,9 +3405,9 @@ class AthenaClient:
         """<p>Lists the prepared statements in the specified workgroup.</p>
 
         Args:
-            work_group: <p>The workgroup to list the prepared statements for.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            work_group (str): <p>The workgroup to list the prepared statements for.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3485,9 +3485,9 @@ class AthenaClient:
         """<p>Provides a list of available query execution IDs for the queries in the specified workgroup. Athena keeps a query history for 45 days. If a workgroup is not specified, returns a list of query execution IDs for the primary workgroup. Requires you to have access to the workgroup in which the queries ran.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of query executions to return in this request.</p>
-            work_group: <p>The name of the workgroup from which queries are being returned. If a workgroup is not specified, a list of available query execution IDs for the queries in the primary workgroup is returned.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of query executions to return in this request.</p>
+            work_group (str, optional): <p>The name of the workgroup from which queries are being returned. If a workgroup is not specified, a list of available query execution IDs for the queries in the primary workgroup is returned.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3568,10 +3568,10 @@ class AthenaClient:
         """<p>Lists the sessions in a workgroup that are in an active state like <code>CREATING</code>, <code>CREATED</code>, <code>IDLE</code>, or <code>BUSY</code>. Newer sessions are listed first; older sessions are listed later.</p>
 
         Args:
-            work_group: <p>The workgroup to which the session belongs.</p>
-            state_filter: <p>A filter for a specific session state. A description of each state follows.</p> <p> <code>CREATING</code> - The session is being started, including acquiring resources.</p> <p> <code>CREATED</code> - The session has been started.</p> <p> <code>IDLE</code> - The session is able to accept a calculation.</p> <p> <code>BUSY</code> - The session is processing another task and is unable to accept a calculation.</p> <p> <code>TERMINATING</code> - The session is in the process of shutting down.</p> <p> <code>TERMINATED</code> - The session and its resources are no longer running.</p> <p> <code>DEGRADED</code> - The session has no healthy coordinators.</p> <p> <code>FAILED</code> - Due to a failure, the session and its resources are no longer running.</p>
-            max_results: <p>The maximum number of sessions to return.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            work_group (str): <p>The workgroup to which the session belongs.</p>
+            state_filter (capo_athena.types.session_state.SessionState, optional): <p>A filter for a specific session state. A description of each state follows.</p> <p> <code>CREATING</code> - The session is being started, including acquiring resources.</p> <p> <code>CREATED</code> - The session has been started.</p> <p> <code>IDLE</code> - The session is able to accept a calculation.</p> <p> <code>BUSY</code> - The session is processing another task and is unable to accept a calculation.</p> <p> <code>TERMINATING</code> - The session is in the process of shutting down.</p> <p> <code>TERMINATED</code> - The session and its resources are no longer running.</p> <p> <code>DEGRADED</code> - The session has no healthy coordinators.</p> <p> <code>FAILED</code> - Due to a failure, the session and its resources are no longer running.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3655,8 +3655,8 @@ class AthenaClient:
         """<p>Lists the system tables that the account-level configuration activates, along with whether each is currently enabled. Because system tables are enabled at the account level, every entry reflects the same account-wide state.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
-            max_results: <p>Specifies the maximum number of results to return.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3741,13 +3741,13 @@ class AthenaClient:
         """<p>Lists the metadata for the tables in the specified data catalog database.</p>
 
         Args:
-            catalog_name: <p>The name of the data catalog for which table metadata should be returned.</p>
-            database_name: <p>The name of the database for which table metadata should be returned.</p>
-            expression: <p>A regex filter that pattern-matches table names. If no expression is supplied, metadata for all tables are listed.</p>
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the NextToken from the response object of the previous page call.</p>
-            max_results: <p>Specifies the maximum number of results to return.</p>
-            work_group: <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
-            attributes_to_get: <p>Specifies the table properties returned by the <code>ListTableMetadata</code> call. This parameter doesn't accept an empty list, and the request must include <code>NAME</code>. The valid combinations of values are <code>NAME</code>, which returns the name of each table, and <code>NAME</code> and <code>TABLE_TYPE</code>, which return the name and table type of each table. The remaining properties are omitted. If you omit this parameter, all table properties are returned.</p> <p>Requesting only the properties you need can reduce response time for databases that contain many tables.</p> <p>This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.</p>
+            catalog_name (str): <p>The name of the data catalog for which table metadata should be returned.</p>
+            database_name (str): <p>The name of the database for which table metadata should be returned.</p>
+            expression (str, optional): <p>A regex filter that pattern-matches table names. If no expression is supplied, metadata for all tables are listed.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the NextToken from the response object of the previous page call.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return.</p>
+            work_group (str, optional): <p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>
+            attributes_to_get (list[capo_athena.types.table_attributes.TableAttributes], optional): <p>Specifies the table properties returned by the <code>ListTableMetadata</code> call. This parameter doesn't accept an empty list, and the request must include <code>NAME</code>. The valid combinations of values are <code>NAME</code>, which returns the name of each table, and <code>NAME</code> and <code>TABLE_TYPE</code>, which return the name and table type of each table. The remaining properties are omitted. If you omit this parameter, all table properties are returned.</p> <p>Requesting only the properties you need can reduce response time for databases that contain many tables.</p> <p>This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3845,9 +3845,9 @@ class AthenaClient:
         """<p>Lists the tags associated with an Athena resource.</p>
 
         Args:
-            resource_arn: <p>Lists the tags for the resource with the specified ARN.</p>
-            next_token: <p>The token for the next set of results, or null if there are no additional results for this request, where the request lists the tags for the resource with the specified ARN.</p>
-            max_results: <p>The maximum number of results to be returned per request that lists the tags for the resource.</p>
+            resource_arn (str): <p>Lists the tags for the resource with the specified ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no additional results for this request, where the request lists the tags for the resource with the specified ARN.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request that lists the tags for the resource.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3925,8 +3925,8 @@ class AthenaClient:
         """<p>Lists available workgroups for the account.</p>
 
         Args:
-            next_token: <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of workgroups to return in this request.</p>
+            next_token (str, optional): <p>A token generated by the Athena service that specifies where to continue pagination if a previous request was truncated. To obtain the next set of pages, pass in the <code>NextToken</code> from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of workgroups to return in this request.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -3997,8 +3997,8 @@ class AthenaClient:
         """<p>Puts a new capacity assignment configuration for a specified capacity reservation. If a capacity assignment configuration already exists for the capacity reservation, replaces the existing capacity assignment configuration.</p>
 
         Args:
-            capacity_reservation_name: <p>The name of the capacity reservation to put a capacity assignment configuration for.</p>
-            capacity_assignments: <p>The list of assignments for the capacity assignment configuration.</p>
+            capacity_reservation_name (str): <p>The name of the capacity reservation to put a capacity assignment configuration for.</p>
+            capacity_assignments (list[capo_athena.types.capacity_assignment.CapacityAssignment]): <p>The list of assignments for the capacity assignment configuration.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4055,11 +4055,11 @@ class AthenaClient:
         """<p>Submits calculations for execution within a session. You can supply the code to run as an inline code block within the request.</p> <note> <p>The request syntax requires the <a>StartCalculationExecutionRequest$CodeBlock</a> parameter or the <a>CalculationConfiguration$CodeBlock</a> parameter, but not both. Because <a>CalculationConfiguration$CodeBlock</a> is deprecated, use the <a>StartCalculationExecutionRequest$CodeBlock</a> parameter instead.</p> </note>
 
         Args:
-            session_id: <p>The session ID.</p>
-            description: <p>A description of the calculation.</p>
-            calculation_configuration: <p>Contains configuration information for the calculation.</p>
-            code_block: <p>A string that contains the code of the calculation. Use this parameter instead of <a>CalculationConfiguration$CodeBlock</a>, which is deprecated.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the calculation is idempotent (executes only once). If another <code>StartCalculationExecutionRequest</code> is received, the same response is returned and another calculation is not created. If a parameter has changed, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            session_id (str): <p>The session ID.</p>
+            description (str, optional): <p>A description of the calculation.</p>
+            calculation_configuration (capo_athena.types.calculation_configuration.CalculationConfiguration, optional): <p>Contains configuration information for the calculation.</p>
+            code_block (str, optional): <p>A string that contains the code of the calculation. Use this parameter instead of <a>CalculationConfiguration$CodeBlock</a>, which is deprecated.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the calculation is idempotent (executes only once). If another <code>StartCalculationExecutionRequest</code> is received, the same response is returned and another calculation is not created. If a parameter has changed, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4134,15 +4134,15 @@ class AthenaClient:
         """<p>Runs the SQL query statements contained in the <code>Query</code>. Requires you to have access to the workgroup in which the query ran. Running queries against an external catalog requires <a>GetDataCatalog</a> permission to the catalog. For code samples using the Amazon Web Services SDK for Java, see <a href="http://docs.aws.amazon.com/athena/latest/ug/code-samples.html">Examples and Code Samples</a> in the <i>Amazon Athena User Guide</i>.</p>
 
         Args:
-            query_string: <p>The SQL query statements to be executed.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the query is idempotent (executes only once). If another <code>StartQueryExecution</code> request is received, the same response is returned and another query is not created. An error is returned if a parameter, such as <code>QueryString</code>, has changed. A call to <code>StartQueryExecution</code> that uses a previous client request token returns the same <code>QueryExecutionId</code> even if the requester doesn't have permission on the tables specified in <code>QueryString</code>.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
-            query_execution_context: <p>The database within which the query executes.</p>
-            result_configuration: <p>Specifies information about where and how to save the results of the query execution. If the query runs in a workgroup, then workgroup's settings may override query settings. This affects the query results location. The workgroup settings override is specified in EnforceWorkGroupConfiguration (true/false) in the WorkGroupConfiguration. See <a>WorkGroupConfiguration$EnforceWorkGroupConfiguration</a>.</p>
-            work_group: <p>The name of the workgroup in which the query is being started.</p>
-            execution_parameters: <p>A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur.</p>
-            result_reuse_configuration: <p>Specifies the query result reuse behavior for the query.</p>
-            engine_configuration: <p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p> <p> <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>
-            engine_version: <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+            query_string (str): <p>The SQL query statements to be executed.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the query is idempotent (executes only once). If another <code>StartQueryExecution</code> request is received, the same response is returned and another query is not created. An error is returned if a parameter, such as <code>QueryString</code>, has changed. A call to <code>StartQueryExecution</code> that uses a previous client request token returns the same <code>QueryExecutionId</code> even if the requester doesn't have permission on the tables specified in <code>QueryString</code>.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            query_execution_context (capo_athena.types.query_execution_context.QueryExecutionContext, optional): <p>The database within which the query executes.</p>
+            result_configuration (capo_athena.types.result_configuration.ResultConfiguration, optional): <p>Specifies information about where and how to save the results of the query execution. If the query runs in a workgroup, then workgroup's settings may override query settings. This affects the query results location. The workgroup settings override is specified in EnforceWorkGroupConfiguration (true/false) in the WorkGroupConfiguration. See <a>WorkGroupConfiguration$EnforceWorkGroupConfiguration</a>.</p>
+            work_group (str, optional): <p>The name of the workgroup in which the query is being started.</p>
+            execution_parameters (list[str], optional): <p>A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur.</p>
+            result_reuse_configuration (capo_athena.types.result_reuse_configuration.ResultReuseConfiguration, optional): <p>Specifies the query result reuse behavior for the query.</p>
+            engine_configuration (capo_athena.types.engine_configuration.EngineConfiguration, optional): <p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p> <p> <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>
+            engine_version (str, optional): <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4225,16 +4225,16 @@ class AthenaClient:
         """<p>Creates a session for running calculations within a workgroup. The session is ready when it reaches an <code>IDLE</code> state.</p>
 
         Args:
-            description: <p>The session description.</p>
-            work_group: <p>The workgroup to which the session belongs.</p>
-            engine_configuration: <p>Contains engine data processing unit (DPU) configuration settings and parameter mappings.</p>
-            execution_role: <p>The ARN of the execution role used to access user resources for Spark sessions and Identity Center enabled workgroups. This property applies only to Spark enabled workgroups and Identity Center enabled workgroups.</p>
-            monitoring_configuration: <p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, Amazon CloudWatch log groups etc.</p>
-            notebook_version: <p>The notebook version. This value is supplied automatically for notebook sessions in the Athena console and is not required for programmatic session access. The only valid notebook version is <code>Athena notebook version 1</code>. If you specify a value for <code>NotebookVersion</code>, you must also specify a value for <code>NotebookId</code>. See <a>EngineConfiguration$AdditionalConfigs</a>.</p>
-            session_idle_timeout_in_minutes: <p>The idle timeout in minutes for the session.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the session is idempotent (executes only once). If another <code>StartSessionRequest</code> is received, the same response is returned and another session is not created. If a parameter has changed, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
-            tags: <p>A list of comma separated tags to add to the session that is created.</p>
-            copy_work_group_tags: <p>Copies the tags from the Workgroup to the Session when.</p>
+            description (str, optional): <p>The session description.</p>
+            work_group (str): <p>The workgroup to which the session belongs.</p>
+            engine_configuration (capo_athena.types.engine_configuration.EngineConfiguration): <p>Contains engine data processing unit (DPU) configuration settings and parameter mappings.</p>
+            execution_role (str, optional): <p>The ARN of the execution role used to access user resources for Spark sessions and Identity Center enabled workgroups. This property applies only to Spark enabled workgroups and Identity Center enabled workgroups.</p>
+            monitoring_configuration (capo_athena.types.monitoring_configuration.MonitoringConfiguration, optional): <p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, Amazon CloudWatch log groups etc.</p>
+            notebook_version (str, optional): <p>The notebook version. This value is supplied automatically for notebook sessions in the Athena console and is not required for programmatic session access. The only valid notebook version is <code>Athena notebook version 1</code>. If you specify a value for <code>NotebookVersion</code>, you must also specify a value for <code>NotebookId</code>. See <a>EngineConfiguration$AdditionalConfigs</a>.</p>
+            session_idle_timeout_in_minutes (int, optional): <p>The idle timeout in minutes for the session.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the session is idempotent (executes only once). If another <code>StartSessionRequest</code> is received, the same response is returned and another session is not created. If a parameter has changed, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            tags (list[capo_athena.types.tag.Tag], optional): <p>A list of comma separated tags to add to the session that is created.</p>
+            copy_work_group_tags (bool, optional): <p>Copies the tags from the Workgroup to the Session when.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4300,7 +4300,7 @@ class AthenaClient:
         """<p>Requests the cancellation of a calculation. A <code>StopCalculationExecution</code> call on a calculation that is already in a terminal state (for example, <code>STOPPED</code>, <code>FAILED</code>, or <code>COMPLETED</code>) succeeds but has no effect.</p> <note> <p>Cancelling a calculation is done on a best effort basis. If a calculation cannot be cancelled, you can be charged for its completion. If you are concerned about being charged for a calculation that cannot be cancelled, consider terminating the session in which the calculation is running.</p> </note>
 
         Args:
-            calculation_execution_id: <p>The calculation execution UUID.</p>
+            calculation_execution_id (str): <p>The calculation execution UUID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4347,7 +4347,7 @@ class AthenaClient:
         """<p>Stops a query execution. Requires you to have access to the workgroup in which the query ran.</p>
 
         Args:
-            query_execution_id: <p>The unique ID of the query execution to stop.</p>
+            query_execution_id (str): <p>The unique ID of the query execution to stop.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4396,8 +4396,8 @@ class AthenaClient:
         """<p>Adds one or more tags to an Athena resource. A tag is a label that you assign to a resource. Each tag consists of a key and an optional value, both of which you define. For example, you can use tags to categorize Athena workgroups, data catalogs, or capacity reservations by purpose, owner, or environment. Use a consistent set of tag keys to make it easier to search and filter the resources in your account. For best practices, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html">Tagging Best Practices</a>. Tag keys can be from 1 to 128 UTF-8 Unicode characters, and tag values can be from 0 to 256 UTF-8 Unicode characters. Tags can use letters and numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag keys and values are case-sensitive. Tag keys must be unique per resource. If you specify more than one tag, separate them by commas.</p>
 
         Args:
-            resource_arn: <p>Specifies the ARN of the Athena resource to which tags are to be added.</p>
-            tags: <p>A collection of one or more tags, separated by commas, to be added to an Athena resource.</p>
+            resource_arn (str): <p>Specifies the ARN of the Athena resource to which tags are to be added.</p>
+            tags (list[capo_athena.types.tag.Tag]): <p>A collection of one or more tags, separated by commas, to be added to an Athena resource.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4445,7 +4445,7 @@ class AthenaClient:
         """<p>Terminates an active session. A <code>TerminateSession</code> call on a session that is already inactive (for example, in a <code>FAILED</code>, <code>TERMINATED</code> or <code>TERMINATING</code> state) succeeds but has no effect. Calculations running in the session when <code>TerminateSession</code> is called are forcefully stopped, but may display as <code>FAILED</code> instead of <code>STOPPED</code>.</p>
 
         Args:
-            session_id: <p>The session ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4493,8 +4493,8 @@ class AthenaClient:
         """<p>Removes one or more tags from an Athena resource.</p>
 
         Args:
-            resource_arn: <p>Specifies the ARN of the resource from which tags are to be removed.</p>
-            tag_keys: <p>A comma-separated list of one or more tag keys whose tags are to be removed from the specified resource.</p>
+            resource_arn (str): <p>Specifies the ARN of the resource from which tags are to be removed.</p>
+            tag_keys (list[str]): <p>A comma-separated list of one or more tag keys whose tags are to be removed from the specified resource.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4543,8 +4543,8 @@ class AthenaClient:
         """<p>Updates the number of requested data processing units for the capacity reservation with the specified name.</p>
 
         Args:
-            target_dpus: <p>The new number of requested data processing units.</p>
-            name: <p>The name of the capacity reservation.</p>
+            target_dpus (int): <p>The new number of requested data processing units.</p>
+            name (str): <p>The name of the capacity reservation.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4596,10 +4596,10 @@ class AthenaClient:
         """<p>Updates the data catalog that has the specified name.</p>
 
         Args:
-            name: <p>The name of the data catalog to update. The catalog name must be unique for the Amazon Web Services account and can use a maximum of 127 alphanumeric, underscore, at sign, or hyphen characters. The remainder of the length constraint of 256 is reserved for use by Athena.</p>
-            type: <p>Specifies the type of data catalog to update. Specify <code>LAMBDA</code> for a federated catalog, <code>HIVE</code> for an external hive metastore, or <code>GLUE</code> for an Glue Data Catalog.</p>
-            description: <p>New or modified text that describes the data catalog.</p>
-            parameters: <p>Specifies the Lambda function or functions to use for updating the data catalog. This is a mapping whose values depend on the catalog type. </p> <ul> <li> <p>For the <code>HIVE</code> data catalog type, use the following syntax. The <code>metadata-function</code> parameter is required. <code>The sdk-version</code> parameter is optional and defaults to the currently supported version.</p> <p> <code>metadata-function=<i>lambda_arn</i>, sdk-version=<i>version_number</i> </code> </p> </li> <li> <p>For the <code>LAMBDA</code> data catalog type, use one of the following sets of required parameters, but not both.</p> <ul> <li> <p>If you have one Lambda function that processes metadata and another for reading the actual data, use the following syntax. Both parameters are required.</p> <p> <code>metadata-function=<i>lambda_arn</i>, record-function=<i>lambda_arn</i> </code> </p> </li> <li> <p> If you have a composite Lambda function that processes both metadata and data, use the following syntax to specify your Lambda function.</p> <p> <code>function=<i>lambda_arn</i> </code> </p> </li> </ul> </li> </ul>
+            name (str): <p>The name of the data catalog to update. The catalog name must be unique for the Amazon Web Services account and can use a maximum of 127 alphanumeric, underscore, at sign, or hyphen characters. The remainder of the length constraint of 256 is reserved for use by Athena.</p>
+            type (capo_athena.types.data_catalog_type.DataCatalogType): <p>Specifies the type of data catalog to update. Specify <code>LAMBDA</code> for a federated catalog, <code>HIVE</code> for an external hive metastore, or <code>GLUE</code> for an Glue Data Catalog.</p>
+            description (str, optional): <p>New or modified text that describes the data catalog.</p>
+            parameters (dict[str, str], optional): <p>Specifies the Lambda function or functions to use for updating the data catalog. This is a mapping whose values depend on the catalog type. </p> <ul> <li> <p>For the <code>HIVE</code> data catalog type, use the following syntax. The <code>metadata-function</code> parameter is required. <code>The sdk-version</code> parameter is optional and defaults to the currently supported version.</p> <p> <code>metadata-function=<i>lambda_arn</i>, sdk-version=<i>version_number</i> </code> </p> </li> <li> <p>For the <code>LAMBDA</code> data catalog type, use one of the following sets of required parameters, but not both.</p> <ul> <li> <p>If you have one Lambda function that processes metadata and another for reading the actual data, use the following syntax. Both parameters are required.</p> <p> <code>metadata-function=<i>lambda_arn</i>, record-function=<i>lambda_arn</i> </code> </p> </li> <li> <p> If you have a composite Lambda function that processes both metadata and data, use the following syntax to specify your Lambda function.</p> <p> <code>function=<i>lambda_arn</i> </code> </p> </li> </ul> </li> </ul>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4655,10 +4655,10 @@ class AthenaClient:
         """<p>Updates a <a>NamedQuery</a> object. The database or workgroup cannot be updated.</p>
 
         Args:
-            named_query_id: <p>The unique identifier (UUID) of the query.</p>
-            name: <p>The name of the query.</p>
-            description: <p>The query description.</p>
-            query_string: <p>The contents of the query with all query statements.</p>
+            named_query_id (str): <p>The unique identifier (UUID) of the query.</p>
+            name (str): <p>The name of the query.</p>
+            description (str, optional): <p>The query description.</p>
+            query_string (str): <p>The contents of the query with all query statements.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4714,11 +4714,11 @@ class AthenaClient:
         """<p>Updates the contents of a Spark notebook.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook to update.</p>
-            payload: <p>The updated content for the notebook.</p>
-            type: <p>The notebook content type. Currently, the only valid type is <code>IPYNB</code>.</p>
-            session_id: <p>The active notebook session ID. Required if the notebook has an active session.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            notebook_id (str): <p>The ID of the notebook to update.</p>
+            payload (str): <p>The updated content for the notebook.</p>
+            type (capo_athena.types.notebook_type.NotebookType): <p>The notebook content type. Currently, the only valid type is <code>IPYNB</code>.</p>
+            session_id (str, optional): <p>The active notebook session ID. Required if the notebook has an active session.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4777,9 +4777,9 @@ class AthenaClient:
         """<p>Updates the metadata for a notebook.</p>
 
         Args:
-            notebook_id: <p>The ID of the notebook to update the metadata for.</p>
-            client_request_token: <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
-            name: <p>The name to update the notebook to.</p>
+            notebook_id (str): <p>The ID of the notebook to update the metadata for.</p>
+            client_request_token (str, optional): <p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>
+            name (str): <p>The name to update the notebook to.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4834,10 +4834,10 @@ class AthenaClient:
         """<p>Updates a prepared statement.</p>
 
         Args:
-            statement_name: <p>The name of the prepared statement.</p>
-            work_group: <p>The workgroup for the prepared statement.</p>
-            query_statement: <p>The query string for the prepared statement.</p>
-            description: <p>The description of the prepared statement.</p>
+            statement_name (str): <p>The name of the prepared statement.</p>
+            work_group (str): <p>The workgroup for the prepared statement.</p>
+            query_statement (str): <p>The query string for the prepared statement.</p>
+            description (str, optional): <p>The description of the prepared statement.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4889,8 +4889,8 @@ class AthenaClient:
         """<p>Updates the account-level system tables configuration. If no configuration exists, use <a>CreateSystemTableConfiguration</a> to create one. Fields that you omit retain their current values.</p>
 
         Args:
-            table_name: <p>The system table configuration to update. The only accepted value is <code>ALL</code>.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+            table_name (capo_athena.types.system_table_name.SystemTableName): <p>The system table configuration to update. The only accepted value is <code>ALL</code>.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4947,10 +4947,10 @@ class AthenaClient:
         """<p>Updates the workgroup with the specified name. The workgroup's name cannot be changed. Only <code>ConfigurationUpdates</code> can be specified.</p>
 
         Args:
-            work_group: <p>The specified workgroup that will be updated.</p>
-            description: <p>The workgroup description.</p>
-            configuration_updates: <p>Contains configuration updates for an Athena SQL workgroup.</p>
-            state: <p>The workgroup state that will be updated for the given workgroup.</p>
+            work_group (str): <p>The specified workgroup that will be updated.</p>
+            description (str, optional): <p>The workgroup description.</p>
+            configuration_updates (capo_athena.types.work_group_configuration_updates.WorkGroupConfigurationUpdates, optional): <p>Contains configuration updates for an Athena SQL workgroup.</p>
+            state (capo_athena.types.work_group_state.WorkGroupState, optional): <p>The workgroup state that will be updated for the given workgroup.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>

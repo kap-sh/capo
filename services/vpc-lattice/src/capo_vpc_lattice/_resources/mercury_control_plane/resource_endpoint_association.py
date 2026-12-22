@@ -49,7 +49,7 @@ class ResourceEndpointAssociation:
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
 
         Args:
-            resource_endpoint_association_identifier: <p>The ID or ARN of the association.</p>
+            resource_endpoint_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -109,12 +109,12 @@ class ResourceEndpointAssociation:
         """<p>Lists the associations for the specified VPC endpoint.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID for the resource configuration associated with the VPC endpoint.</p>
-            resource_endpoint_association_identifier: <p>The ID of the association.</p>
-            vpc_endpoint_id: <p>The ID of the VPC endpoint in the association.</p>
-            vpc_endpoint_owner: <p>The owner of the VPC endpoint in the association.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_configuration_identifier (str): <p>The ID for the resource configuration associated with the VPC endpoint.</p>
+            resource_endpoint_association_identifier (str, optional): <p>The ID of the association.</p>
+            vpc_endpoint_id (str, optional): <p>The ID of the VPC endpoint in the association.</p>
+            vpc_endpoint_owner (str, optional): <p>The owner of the VPC endpoint in the association.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -179,7 +179,7 @@ class AsyncResourceEndpointAssociation:
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
 
         Args:
-            resource_endpoint_association_identifier: <p>The ID or ARN of the association.</p>
+            resource_endpoint_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -240,12 +240,12 @@ class AsyncResourceEndpointAssociation:
         """<p>Lists the associations for the specified VPC endpoint.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID for the resource configuration associated with the VPC endpoint.</p>
-            resource_endpoint_association_identifier: <p>The ID of the association.</p>
-            vpc_endpoint_id: <p>The ID of the VPC endpoint in the association.</p>
-            vpc_endpoint_owner: <p>The owner of the VPC endpoint in the association.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_configuration_identifier (str): <p>The ID for the resource configuration associated with the VPC endpoint.</p>
+            resource_endpoint_association_identifier (str, optional): <p>The ID of the association.</p>
+            vpc_endpoint_id (str, optional): <p>The ID of the VPC endpoint in the association.</p>
+            vpc_endpoint_owner (str, optional): <p>The owner of the VPC endpoint in the association.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

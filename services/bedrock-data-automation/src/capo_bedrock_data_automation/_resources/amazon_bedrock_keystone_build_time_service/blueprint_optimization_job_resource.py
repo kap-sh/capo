@@ -56,12 +56,12 @@ class BlueprintOptimizationJobResource:
         """Invoke an async job to perform Blueprint Optimization
 
         Args:
-            blueprint: Blueprint to be optimized
-            samples: List of Blueprint Optimization Samples
-            output_configuration: Output configuration where the results should be placed
-            data_automation_profile_arn: Data automation profile ARN
-            encryption_configuration: Encryption configuration.
-            tags: List of tags.
+            blueprint (capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject): Blueprint to be optimized
+            samples (list[capo_bedrock_data_automation.types.blueprint_optimization_sample.BlueprintOptimizationSample]): List of Blueprint Optimization Samples
+            output_configuration (capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration): Output configuration where the results should be placed
+            data_automation_profile_arn (str): Data automation profile ARN
+            encryption_configuration (capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration, optional): Encryption configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -118,7 +118,7 @@ class BlueprintOptimizationJobResource:
         """API used to get blueprint optimization status.
 
         Args:
-            invocation_arn: Invocation arn.
+            invocation_arn (str): Invocation arn.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -179,12 +179,12 @@ class AsyncBlueprintOptimizationJobResource:
         """Invoke an async job to perform Blueprint Optimization
 
         Args:
-            blueprint: Blueprint to be optimized
-            samples: List of Blueprint Optimization Samples
-            output_configuration: Output configuration where the results should be placed
-            data_automation_profile_arn: Data automation profile ARN
-            encryption_configuration: Encryption configuration.
-            tags: List of tags.
+            blueprint (capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject): Blueprint to be optimized
+            samples (list[capo_bedrock_data_automation.types.blueprint_optimization_sample.BlueprintOptimizationSample]): List of Blueprint Optimization Samples
+            output_configuration (capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration): Output configuration where the results should be placed
+            data_automation_profile_arn (str): Data automation profile ARN
+            encryption_configuration (capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration, optional): Encryption configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -242,7 +242,7 @@ class AsyncBlueprintOptimizationJobResource:
         """API used to get blueprint optimization status.
 
         Args:
-            invocation_arn: Invocation arn.
+            invocation_arn (str): Invocation arn.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

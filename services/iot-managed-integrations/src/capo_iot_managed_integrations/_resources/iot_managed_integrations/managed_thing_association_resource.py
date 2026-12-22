@@ -50,8 +50,8 @@ class ManagedThingAssociationResource:
         """<p>Deregister an account association from a managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to be deregistered from the account association.</p>
-            account_association_id: <p>The unique identifier of the account association to be deregistered.</p>
+            managed_thing_id (str): <p>The identifier of the managed thing to be deregistered from the account association.</p>
+            account_association_id (str): <p>The unique identifier of the account association to be deregistered.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -111,10 +111,10 @@ class ManagedThingAssociationResource:
         """<p>Lists all account associations for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to list account associations for.</p>
-            account_association_id: <p>The identifier of the account association to filter results by. When specified, only associations with this account association ID will be returned.</p>
-            max_results: <p>The maximum number of account associations to return in a single response.</p>
-            next_token: <p>A token used for pagination of results.</p>
+            managed_thing_id (str, optional): <p>The identifier of the managed thing to list account associations for.</p>
+            account_association_id (str, optional): <p>The identifier of the account association to filter results by. When specified, only associations with this account association ID will be returned.</p>
+            max_results (int, optional): <p>The maximum number of account associations to return in a single response.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -170,9 +170,9 @@ class ManagedThingAssociationResource:
         """<p>Registers an account association with a managed thing, establishing a connection between a device and a third-party account.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to register with the account association.</p>
-            account_association_id: <p>The identifier of the account association to register with the managed thing.</p>
-            device_discovery_id: <p>The identifier of the device discovery job associated with this registration.</p>
+            managed_thing_id (str): <p>The identifier of the managed thing to register with the account association.</p>
+            account_association_id (str): <p>The identifier of the account association to register with the managed thing.</p>
+            device_discovery_id (str): <p>The identifier of the device discovery job associated with this registration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -230,8 +230,8 @@ class AsyncManagedThingAssociationResource:
         """<p>Deregister an account association from a managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to be deregistered from the account association.</p>
-            account_association_id: <p>The unique identifier of the account association to be deregistered.</p>
+            managed_thing_id (str): <p>The identifier of the managed thing to be deregistered from the account association.</p>
+            account_association_id (str): <p>The unique identifier of the account association to be deregistered.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -292,10 +292,10 @@ class AsyncManagedThingAssociationResource:
         """<p>Lists all account associations for a specific managed thing.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to list account associations for.</p>
-            account_association_id: <p>The identifier of the account association to filter results by. When specified, only associations with this account association ID will be returned.</p>
-            max_results: <p>The maximum number of account associations to return in a single response.</p>
-            next_token: <p>A token used for pagination of results.</p>
+            managed_thing_id (str, optional): <p>The identifier of the managed thing to list account associations for.</p>
+            account_association_id (str, optional): <p>The identifier of the account association to filter results by. When specified, only associations with this account association ID will be returned.</p>
+            max_results (int, optional): <p>The maximum number of account associations to return in a single response.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -352,9 +352,9 @@ class AsyncManagedThingAssociationResource:
         """<p>Registers an account association with a managed thing, establishing a connection between a device and a third-party account.</p>
 
         Args:
-            managed_thing_id: <p>The identifier of the managed thing to register with the account association.</p>
-            account_association_id: <p>The identifier of the account association to register with the managed thing.</p>
-            device_discovery_id: <p>The identifier of the device discovery job associated with this registration.</p>
+            managed_thing_id (str): <p>The identifier of the managed thing to register with the account association.</p>
+            account_association_id (str): <p>The identifier of the account association to register with the managed thing.</p>
+            device_discovery_id (str): <p>The identifier of the device discovery job associated with this registration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

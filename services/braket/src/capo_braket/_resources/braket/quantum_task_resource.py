@@ -67,17 +67,17 @@ class QuantumTaskResource:
         r"""<p>Creates a quantum task.</p>
 
         Args:
-            client_token: <p>The client token associated with the request.</p>
-            device_arn: <p>The ARN of the device to run the quantum task on.</p>
-            device_parameters: <p>The parameters for the device to run the quantum task on.</p>
-            shots: <p>The number of shots to use for the quantum task.</p>
-            output_s3_bucket: <p>The S3 bucket to store quantum task result files in.</p>
-            output_s3_key_prefix: <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
-            action: <p>The action associated with the quantum task.</p>
-            tags: <p>Tags to be added to the quantum task you're creating.</p>
-            job_token: <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
-            associations: <p>The list of Amazon Braket resources associated with the quantum task.</p>
-            experimental_capabilities: <p>Enable experimental capabilities for the quantum task.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
+            device_arn (str): <p>The ARN of the device to run the quantum task on.</p>
+            device_parameters (str, optional): <p>The parameters for the device to run the quantum task on.</p>
+            shots (int): <p>The number of shots to use for the quantum task.</p>
+            output_s3_bucket (str): <p>The S3 bucket to store quantum task result files in.</p>
+            output_s3_key_prefix (str): <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
+            action (str): <p>The action associated with the quantum task.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the quantum task you're creating.</p>
+            job_token (str, optional): <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the quantum task.</p>
+            experimental_capabilities (capo_braket.types.experimental_capabilities.ExperimentalCapabilities, optional): <p>Enable experimental capabilities for the quantum task.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -148,8 +148,8 @@ class QuantumTaskResource:
         """<p>Retrieves the specified quantum task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -201,8 +201,8 @@ class QuantumTaskResource:
         """<p>Cancels the specified task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to cancel.</p>
-            client_token: <p>The client token associated with the cancellation request.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to cancel.</p>
+            client_token (str, optional): <p>The client token associated with the cancellation request.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -257,9 +257,9 @@ class QuantumTaskResource:
         """<p>Searches for tasks that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>Maximum number of results to return in the response.</p>
-            filters: <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>Maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_quantum_tasks_filter.SearchQuantumTasksFilter]): <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -328,17 +328,17 @@ class AsyncQuantumTaskResource:
         r"""<p>Creates a quantum task.</p>
 
         Args:
-            client_token: <p>The client token associated with the request.</p>
-            device_arn: <p>The ARN of the device to run the quantum task on.</p>
-            device_parameters: <p>The parameters for the device to run the quantum task on.</p>
-            shots: <p>The number of shots to use for the quantum task.</p>
-            output_s3_bucket: <p>The S3 bucket to store quantum task result files in.</p>
-            output_s3_key_prefix: <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
-            action: <p>The action associated with the quantum task.</p>
-            tags: <p>Tags to be added to the quantum task you're creating.</p>
-            job_token: <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
-            associations: <p>The list of Amazon Braket resources associated with the quantum task.</p>
-            experimental_capabilities: <p>Enable experimental capabilities for the quantum task.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
+            device_arn (str): <p>The ARN of the device to run the quantum task on.</p>
+            device_parameters (str, optional): <p>The parameters for the device to run the quantum task on.</p>
+            shots (int): <p>The number of shots to use for the quantum task.</p>
+            output_s3_bucket (str): <p>The S3 bucket to store quantum task result files in.</p>
+            output_s3_key_prefix (str): <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
+            action (str): <p>The action associated with the quantum task.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the quantum task you're creating.</p>
+            job_token (str, optional): <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the quantum task.</p>
+            experimental_capabilities (capo_braket.types.experimental_capabilities.ExperimentalCapabilities, optional): <p>Enable experimental capabilities for the quantum task.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -410,8 +410,8 @@ class AsyncQuantumTaskResource:
         """<p>Retrieves the specified quantum task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -464,8 +464,8 @@ class AsyncQuantumTaskResource:
         """<p>Cancels the specified task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to cancel.</p>
-            client_token: <p>The client token associated with the cancellation request.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to cancel.</p>
+            client_token (str, optional): <p>The client token associated with the cancellation request.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -521,9 +521,9 @@ class AsyncQuantumTaskResource:
         """<p>Searches for tasks that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>Maximum number of results to return in the response.</p>
-            filters: <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>Maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_quantum_tasks_filter.SearchQuantumTasksFilter]): <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

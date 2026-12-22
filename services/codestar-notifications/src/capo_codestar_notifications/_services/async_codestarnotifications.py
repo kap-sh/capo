@@ -221,14 +221,14 @@ class AsynccodestarnotificationsClient:
         """<p>Creates a notification rule for a resource. The rule specifies the events you want notifications about and the targets (such as Amazon Q Developer in chat applications topics or Amazon Q Developer in chat applications clients configured for Slack) where you want to receive them.</p>
 
         Args:
-            name: <p>The name for the notification rule. Notification rule names must be unique in your Amazon Web Services account.</p>
-            event_type_ids: <p>A list of event types associated with this notification rule. For a list of allowed events, see <a>EventTypeSummary</a>.</p>
-            resource: <p>The Amazon Resource Name (ARN) of the resource to associate with the notification rule. Supported resources include pipelines in CodePipeline, repositories in CodeCommit, and build projects in CodeBuild.</p>
-            targets: <p>A list of Amazon Resource Names (ARNs) of Amazon Simple Notification Service topics and Amazon Q Developer in chat applications clients to associate with the notification rule.</p>
-            detail_type: <p>The level of detail to include in the notifications for this resource. <code>BASIC</code> will include only the contents of the event as it would appear in Amazon CloudWatch. <code>FULL</code> will include any supplemental information provided by CodeStar Notifications and/or the service for the resource for which the notification is created.</p>
-            client_request_token: <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request with the same parameters is received and a token is included, the request returns information about the initial request that used that token.</p> <note> <p>The Amazon Web Services SDKs prepopulate client request tokens. If you are using an Amazon Web Services SDK, an idempotency token is created for you.</p> </note>
-            tags: <p>A list of tags to apply to this notification rule. Key names cannot start with "<code>aws</code>". </p>
-            status: <p>The status of the notification rule. The default value is <code>ENABLED</code>. If the status is set to <code>DISABLED</code>, notifications aren't sent for the notification rule.</p>
+            name (str): <p>The name for the notification rule. Notification rule names must be unique in your Amazon Web Services account.</p>
+            event_type_ids (list[str]): <p>A list of event types associated with this notification rule. For a list of allowed events, see <a>EventTypeSummary</a>.</p>
+            resource (str): <p>The Amazon Resource Name (ARN) of the resource to associate with the notification rule. Supported resources include pipelines in CodePipeline, repositories in CodeCommit, and build projects in CodeBuild.</p>
+            targets (list[capo_codestar_notifications.types.target.Target]): <p>A list of Amazon Resource Names (ARNs) of Amazon Simple Notification Service topics and Amazon Q Developer in chat applications clients to associate with the notification rule.</p>
+            detail_type (capo_codestar_notifications.types.detail_type.DetailType): <p>The level of detail to include in the notifications for this resource. <code>BASIC</code> will include only the contents of the event as it would appear in Amazon CloudWatch. <code>FULL</code> will include any supplemental information provided by CodeStar Notifications and/or the service for the resource for which the notification is created.</p>
+            client_request_token (str, optional): <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request with the same parameters is received and a token is included, the request returns information about the initial request that used that token.</p> <note> <p>The Amazon Web Services SDKs prepopulate client request tokens. If you are using an Amazon Web Services SDK, an idempotency token is created for you.</p> </note>
+            tags (dict[str, str], optional): <p>A list of tags to apply to this notification rule. Key names cannot start with "<code>aws</code>". </p>
+            status (capo_codestar_notifications.types.notification_rule_status.NotificationRuleStatus, optional): <p>The status of the notification rule. The default value is <code>ENABLED</code>. If the status is set to <code>DISABLED</code>, notifications aren't sent for the notification rule.</p>
 
         Raises:
             capo_codestar_notifications.errors.access_denied_exception.AccessDeniedException: <p> CodeStar Notifications can't create the notification rule because you do not have sufficient permissions.</p>
@@ -300,7 +300,7 @@ class AsynccodestarnotificationsClient:
         """<p>Deletes a notification rule for a resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule you want to delete.</p>
 
         Raises:
             capo_codestar_notifications.errors.concurrent_modification_exception.ConcurrentModificationException: <p> CodeStar Notifications can't complete the request because the resource is being modified by another process. Wait a few minutes and try again.</p>
@@ -351,8 +351,8 @@ class AsynccodestarnotificationsClient:
         """<p>Deletes a specified target for notifications.</p>
 
         Args:
-            target_address: <p>The Amazon Resource Name (ARN) of the Amazon Q Developer in chat applications topic or Amazon Q Developer in chat applications client to delete.</p>
-            force_unsubscribe_all: <p>A Boolean value that can be used to delete all associations with this Amazon Q Developer in chat applications topic. The default value is FALSE. If set to TRUE, all associations between that target and every notification rule in your Amazon Web Services account are deleted.</p>
+            target_address (str): <p>The Amazon Resource Name (ARN) of the Amazon Q Developer in chat applications topic or Amazon Q Developer in chat applications client to delete.</p>
+            force_unsubscribe_all (bool, optional): <p>A Boolean value that can be used to delete all associations with this Amazon Q Developer in chat applications topic. The default value is FALSE. If set to TRUE, all associations between that target and every notification rule in your Amazon Web Services account are deleted.</p>
 
         Raises:
             capo_codestar_notifications.errors.validation_exception.ValidationException: <p>One or more parameter values are not valid.</p>
@@ -410,7 +410,7 @@ class AsynccodestarnotificationsClient:
         """<p>Returns information about a specified notification rule.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule.</p>
 
         Raises:
             capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException: <p> CodeStar Notifications can't find a resource that matches the provided ARN. </p>
@@ -477,9 +477,9 @@ class AsynccodestarnotificationsClient:
         """<p>Returns information about the event types available for configuring notifications.</p>
 
         Args:
-            filters: <p>The filters to use to return information by service or resource type.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-negative integer used to limit the number of returned results. The default number is 50. The maximum number of results that can be returned is 100.</p>
+            filters (list[capo_codestar_notifications.types.list_event_types_filter.ListEventTypesFilter], optional): <p>The filters to use to return information by service or resource type.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-negative integer used to limit the number of returned results. The default number is 50. The maximum number of results that can be returned is 100.</p>
 
         Raises:
             capo_codestar_notifications.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The value for the enumeration token used in the request to return the next batch of the results is not valid. </p>
@@ -568,9 +568,9 @@ class AsynccodestarnotificationsClient:
         """<p>Returns a list of the notification rules for an Amazon Web Services account.</p>
 
         Args:
-            filters: <p>The filters to use to return information by service or resource type. For valid values, see <a>ListNotificationRulesFilter</a>.</p> <note> <p>A filter with the same name can appear more than once when used with OR statements. Filters with different names should be applied with AND statements.</p> </note>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-negative integer used to limit the number of returned results. The maximum number of results that can be returned is 100.</p>
+            filters (list[capo_codestar_notifications.types.list_notification_rules_filter.ListNotificationRulesFilter], optional): <p>The filters to use to return information by service or resource type. For valid values, see <a>ListNotificationRulesFilter</a>.</p> <note> <p>A filter with the same name can appear more than once when used with OR statements. Filters with different names should be applied with AND statements.</p> </note>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-negative integer used to limit the number of returned results. The maximum number of results that can be returned is 100.</p>
 
         Raises:
             capo_codestar_notifications.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The value for the enumeration token used in the request to return the next batch of the results is not valid. </p>
@@ -651,7 +651,7 @@ class AsynccodestarnotificationsClient:
         """<p>Returns a list of the tags associated with a notification rule.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for the notification rule.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for the notification rule.</p>
 
         Raises:
             capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException: <p> CodeStar Notifications can't find a resource that matches the provided ARN. </p>
@@ -706,9 +706,9 @@ class AsynccodestarnotificationsClient:
         """<p>Returns a list of the notification rule targets for an Amazon Web Services account.</p>
 
         Args:
-            filters: <p>The filters to use to return information by service or resource type. Valid filters include target type, target address, and target status.</p> <note> <p>A filter with the same name can appear more than once when used with OR statements. Filters with different names should be applied with AND statements.</p> </note>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-negative integer used to limit the number of returned results. The maximum number of results that can be returned is 100.</p>
+            filters (list[capo_codestar_notifications.types.list_targets_filter.ListTargetsFilter], optional): <p>The filters to use to return information by service or resource type. Valid filters include target type, target address, and target status.</p> <note> <p>A filter with the same name can appear more than once when used with OR statements. Filters with different names should be applied with AND statements.</p> </note>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-negative integer used to limit the number of returned results. The maximum number of results that can be returned is 100.</p>
 
         Raises:
             capo_codestar_notifications.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The value for the enumeration token used in the request to return the next batch of the results is not valid. </p>
@@ -807,8 +807,8 @@ class AsynccodestarnotificationsClient:
         """<p>Creates an association between a notification rule and an Amazon Q Developer in chat applications topic or Amazon Q Developer in chat applications client so that the associated target can receive notifications when the events described in the rule are triggered.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule for which you want to create the association.</p>
-            client_request_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule for which you want to create the association.</p>
+            client_request_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codestar_notifications.errors.configuration_exception.ConfigurationException: <p>Some or all of the configuration is incomplete, missing, or not valid.</p>
@@ -869,8 +869,8 @@ class AsynccodestarnotificationsClient:
         """<p>Associates a set of provided tags with a notification rule.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule to tag.</p>
-            tags: <p>The list of tags to associate with the resource. Tag key names cannot start with "<code>aws</code>".</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule to tag.</p>
+            tags (dict[str, str]): <p>The list of tags to associate with the resource. Tag key names cannot start with "<code>aws</code>".</p>
 
         Raises:
             capo_codestar_notifications.errors.concurrent_modification_exception.ConcurrentModificationException: <p> CodeStar Notifications can't complete the request because the resource is being modified by another process. Wait a few minutes and try again.</p>
@@ -921,8 +921,8 @@ class AsynccodestarnotificationsClient:
         """<p>Removes an association between a notification rule and an Amazon Q Developer in chat applications topic so that subscribers to that topic stop receiving notifications when the events described in the rule are triggered.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule.</p>
-            target_address: <p>The ARN of the Amazon Q Developer in chat applications topic to unsubscribe from the notification rule.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule.</p>
+            target_address (str): <p>The ARN of the Amazon Q Developer in chat applications topic to unsubscribe from the notification rule.</p>
 
         Raises:
             capo_codestar_notifications.errors.validation_exception.ValidationException: <p>One or more parameter values are not valid.</p>
@@ -982,8 +982,8 @@ class AsynccodestarnotificationsClient:
         """<p>Removes the association between one or more provided tags and a notification rule.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule from which to remove the tags.</p>
-            tag_keys: <p>The key names of the tags to remove.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule from which to remove the tags.</p>
+            tag_keys (list[str]): <p>The key names of the tags to remove.</p>
 
         Raises:
             capo_codestar_notifications.errors.concurrent_modification_exception.ConcurrentModificationException: <p> CodeStar Notifications can't complete the request because the resource is being modified by another process. Wait a few minutes and try again.</p>
@@ -1046,12 +1046,12 @@ class AsynccodestarnotificationsClient:
         """<p>Updates a notification rule for a resource. You can change the events that trigger the notification rule, the status of the rule, and the targets that receive the notifications.</p> <note> <p>To add or remove tags for a notification rule, you must use <a>TagResource</a> and <a>UntagResource</a>.</p> </note>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the notification rule.</p>
-            name: <p>The name of the notification rule.</p>
-            status: <p>The status of the notification rule. Valid statuses include enabled (sending notifications) or disabled (not sending notifications).</p>
-            event_type_ids: <p>A list of event types associated with this notification rule. For a complete list of event types and IDs, see <a href="https://docs.aws.amazon.com/codestar-notifications/latest/userguide/concepts.html#concepts-api">Notification concepts</a> in the <i>Developer Tools Console User Guide</i>.</p>
-            targets: <p>The address and type of the targets to receive notifications from this notification rule.</p>
-            detail_type: <p>The level of detail to include in the notifications for this resource. BASIC will include only the contents of the event as it would appear in Amazon CloudWatch. FULL will include any supplemental information provided by CodeStar Notifications and/or the service for the resource for which the notification is created.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the notification rule.</p>
+            name (str, optional): <p>The name of the notification rule.</p>
+            status (capo_codestar_notifications.types.notification_rule_status.NotificationRuleStatus, optional): <p>The status of the notification rule. Valid statuses include enabled (sending notifications) or disabled (not sending notifications).</p>
+            event_type_ids (list[str], optional): <p>A list of event types associated with this notification rule. For a complete list of event types and IDs, see <a href="https://docs.aws.amazon.com/codestar-notifications/latest/userguide/concepts.html#concepts-api">Notification concepts</a> in the <i>Developer Tools Console User Guide</i>.</p>
+            targets (list[capo_codestar_notifications.types.target.Target], optional): <p>The address and type of the targets to receive notifications from this notification rule.</p>
+            detail_type (capo_codestar_notifications.types.detail_type.DetailType, optional): <p>The level of detail to include in the notifications for this resource. BASIC will include only the contents of the event as it would appear in Amazon CloudWatch. FULL will include any supplemental information provided by CodeStar Notifications and/or the service for the resource for which the notification is created.</p>
 
         Raises:
             capo_codestar_notifications.errors.configuration_exception.ConfigurationException: <p>Some or all of the configuration is incomplete, missing, or not valid.</p>

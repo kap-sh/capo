@@ -176,8 +176,8 @@ class AsyncSagemakerEdgeClient:
         """<p>Use to get the active deployments from a device.</p>
 
         Args:
-            device_name: <p>The unique name of the device you want to get the configuration of active deployments from.</p>
-            device_fleet_name: <p>The name of the fleet that the device belongs to.</p>
+            device_name (str, optional): <p>The unique name of the device you want to get the configuration of active deployments from.</p>
+            device_fleet_name (str, optional): <p>The name of the fleet that the device belongs to.</p>
 
         Raises:
             capo_sagemaker_edge.errors.internal_service_exception.InternalServiceException: <p>An internal failure occurred. Try your request again. If the problem persists, contact Amazon Web Services customer support.</p>
@@ -230,8 +230,8 @@ class AsyncSagemakerEdgeClient:
         """<p>Use to check if a device is registered with SageMaker Edge Manager.</p>
 
         Args:
-            device_name: <p>The unique name of the device you want to get the registration status from.</p>
-            device_fleet_name: <p>The name of the fleet that the device belongs to.</p>
+            device_name (str, optional): <p>The unique name of the device you want to get the registration status from.</p>
+            device_fleet_name (str, optional): <p>The name of the fleet that the device belongs to.</p>
 
         Raises:
             capo_sagemaker_edge.errors.internal_service_exception.InternalServiceException: <p>An internal failure occurred. Try your request again. If the problem persists, contact Amazon Web Services customer support.</p>
@@ -292,12 +292,12 @@ class AsyncSagemakerEdgeClient:
         """<p>Use to get the current status of devices registered on SageMaker Edge Manager.</p>
 
         Args:
-            agent_metrics: <p>For internal use. Returns a list of SageMaker Edge Manager agent operating metrics.</p>
-            models: <p>Returns a list of models deployed on the the device.</p>
-            agent_version: <p>Returns the version of the agent.</p>
-            device_name: <p>The unique name of the device.</p>
-            device_fleet_name: <p>The name of the fleet that the device belongs to.</p>
-            deployment_result: <p>Returns the result of a deployment on the device.</p>
+            agent_metrics (list[capo_sagemaker_edge.types.edge_metric.EdgeMetric], optional): <p>For internal use. Returns a list of SageMaker Edge Manager agent operating metrics.</p>
+            models (list[capo_sagemaker_edge.types.model.Model], optional): <p>Returns a list of models deployed on the the device.</p>
+            agent_version (str, optional): <p>Returns the version of the agent.</p>
+            device_name (str, optional): <p>The unique name of the device.</p>
+            device_fleet_name (str, optional): <p>The name of the fleet that the device belongs to.</p>
+            deployment_result (capo_sagemaker_edge.types.deployment_result.DeploymentResult, optional): <p>Returns the result of a deployment on the device.</p>
 
         Raises:
             capo_sagemaker_edge.errors.internal_service_exception.InternalServiceException: <p>An internal failure occurred. Try your request again. If the problem persists, contact Amazon Web Services customer support.</p>

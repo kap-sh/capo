@@ -282,21 +282,21 @@ class AppIntegrationsClient:
         """<p>Creates and persists an Application resource.</p>
 
         Args:
-            name: <p>The name of the application.</p>
-            namespace: <p>The namespace of the application.</p>
-            description: <p>The description of the application.</p>
-            application_source_config: <p>The configuration for where the application should be loaded from.</p>
-            subscriptions: <p>The events that the application subscribes.</p>
-            publications: <p>The events that the application publishes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
-            permissions: <p>The configuration of events or requests that the application has access to.</p>
-            is_service: <p>Indicates whether the application is a service.</p>
-            initialization_timeout: <p>The maximum time in milliseconds allowed to establish a connection with the workspace.</p>
-            application_config: <p>The configuration settings for the application.</p>
-            iframe_config: <p>The iframe configuration for the application.</p>
-            application_type: <p>The type of application.</p>
-            auth_config: <p>The authentication settings that Connect Customer uses when calling the external application.</p>
+            name (str): <p>The name of the application.</p>
+            namespace (str): <p>The namespace of the application.</p>
+            description (str, optional): <p>The description of the application.</p>
+            application_source_config (capo_appintegrations.types.application_source_config.ApplicationSourceConfig): <p>The configuration for where the application should be loaded from.</p>
+            subscriptions (list[capo_appintegrations.types.subscription.Subscription], optional): <p>The events that the application subscribes.</p>
+            publications (list[capo_appintegrations.types.publication.Publication], optional): <p>The events that the application publishes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            permissions (list[str], optional): <p>The configuration of events or requests that the application has access to.</p>
+            is_service (bool, optional): <p>Indicates whether the application is a service.</p>
+            initialization_timeout (int, optional): <p>The maximum time in milliseconds allowed to establish a connection with the workspace.</p>
+            application_config (capo_appintegrations.types.application_config.ApplicationConfig, optional): <p>The configuration settings for the application.</p>
+            iframe_config (capo_appintegrations.types.iframe_config.IframeConfig, optional): <p>The iframe configuration for the application.</p>
+            application_type (capo_appintegrations.types.application_type.ApplicationType, optional): <p>The type of application.</p>
+            auth_config (capo_appintegrations.types.auth_config.AuthConfig, optional): <p>The authentication settings that Connect Customer uses when calling the external application.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -398,15 +398,15 @@ class AppIntegrationsClient:
         """<p>Creates and persists a DataIntegration resource.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <code>CreateDataIntegration</code> API.</p> </note>
 
         Args:
-            name: <p>The name of the DataIntegration.</p>
-            description: <p>A description of the DataIntegration.</p>
-            kms_key: <p>The KMS key ARN for the DataIntegration.</p>
-            source_uri: <p>The URI of the data source.</p>
-            schedule_config: <p>The name of the data and how often it should be pulled from the source.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            file_configuration: <p>The configuration for what files should be pulled from the source.</p>
-            object_configuration: <p>The configuration for what data should be pulled from the source.</p>
+            name (str): <p>The name of the DataIntegration.</p>
+            description (str, optional): <p>A description of the DataIntegration.</p>
+            kms_key (str): <p>The KMS key ARN for the DataIntegration.</p>
+            source_uri (str, optional): <p>The URI of the data source.</p>
+            schedule_config (capo_appintegrations.types.schedule_configuration.ScheduleConfiguration, optional): <p>The name of the data and how often it should be pulled from the source.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            file_configuration (capo_appintegrations.types.file_configuration.FileConfiguration, optional): <p>The configuration for what files should be pulled from the source.</p>
+            object_configuration (dict[str, dict[str, list[str]]], optional): <p>The configuration for what data should be pulled from the source.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -488,12 +488,12 @@ class AppIntegrationsClient:
         """<p>Creates and persists a DataIntegrationAssociation resource.</p>
 
         Args:
-            data_integration_identifier: <p>A unique identifier for the DataIntegration.</p>
-            client_id: <p>The identifier for the client that is associated with the DataIntegration association.</p>
-            destination_uri: <p>The URI of the data destination.</p>
-            client_association_metadata: <p>The mapping of metadata to be extracted from the data.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            execution_configuration: <p>The configuration for how the files should be pulled from the source.</p>
+            data_integration_identifier (str): <p>A unique identifier for the DataIntegration.</p>
+            client_id (str, optional): <p>The identifier for the client that is associated with the DataIntegration association.</p>
+            destination_uri (str, optional): <p>The URI of the data destination.</p>
+            client_association_metadata (dict[str, str], optional): <p>The mapping of metadata to be extracted from the data.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            execution_configuration (capo_appintegrations.types.execution_configuration.ExecutionConfiguration, optional): <p>The configuration for how the files should be pulled from the source.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -565,12 +565,12 @@ class AppIntegrationsClient:
         """<p>Creates an EventIntegration, given a specified name, description, and a reference to an Amazon EventBridge bus in your account and a partner event source that pushes events to that bus. No objects are created in the your account, only metadata that is persisted on the EventIntegration control plane.</p>
 
         Args:
-            name: <p>The name of the event integration.</p>
-            description: <p>The description of the event integration.</p>
-            event_filter: <p>The event filter.</p>
-            event_bridge_bus: <p>The EventBridge bus.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            name (str): <p>The name of the event integration.</p>
+            description (str, optional): <p>The description of the event integration.</p>
+            event_filter (capo_appintegrations.types.event_filter.EventFilter): <p>The event filter.</p>
+            event_bridge_bus (str): <p>The EventBridge bus.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -630,8 +630,8 @@ class AppIntegrationsClient:
         """<p>Deletes an application. If the application has associations, you must delete them first. Alternatively, use the <code>force</code> option to delete the application and remove its associations.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Application.</p>
-            force: <p>Specifies whether to delete the application even if it still has application associations. If <code>true</code>, the operation removes the application and its associations. If <code>false</code> or absent, the delete fails when associations exist.</p> <important> <p>Setting this parameter to <code>true</code> permanently removes all of the application's associations. Doing so might impact other resources that rely on and reference the application. This action can't be undone.</p> </important>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Application.</p>
+            force (bool, optional): <p>Specifies whether to delete the application even if it still has application associations. If <code>true</code>, the operation removes the application and its associations. If <code>false</code> or absent, the delete fails when associations exist.</p> <important> <p>Setting this parameter to <code>true</code> permanently removes all of the application's associations. Doing so might impact other resources that rely on and reference the application. This action can't be undone.</p> </important>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -688,7 +688,7 @@ class AppIntegrationsClient:
         """<p>Deletes the DataIntegration. Only DataIntegrations that don't have any DataIntegrationAssociations can be deleted. Deleting a DataIntegration also deletes the underlying Amazon AppFlow flow and service linked role. </p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
 
         Args:
-            data_integration_identifier: <p>A unique identifier for the DataIntegration.</p>
+            data_integration_identifier (str): <p>A unique identifier for the DataIntegration.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -737,7 +737,7 @@ class AppIntegrationsClient:
         """<p>Deletes the specified existing event integration. If the event integration is associated with clients, the request is rejected.</p>
 
         Args:
-            name: <p>The name of the event integration.</p>
+            name (str): <p>The name of the event integration.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -786,7 +786,7 @@ class AppIntegrationsClient:
         """<p>Get an Application resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Application.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Application.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -841,7 +841,7 @@ class AppIntegrationsClient:
         """<p>Returns information about the DataIntegration.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
 
         Args:
-            identifier: <p>A unique identifier.</p>
+            identifier (str): <p>A unique identifier.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -890,7 +890,7 @@ class AppIntegrationsClient:
         """<p>Returns information about the event integration.</p>
 
         Args:
-            name: <p>The name of the event integration. </p>
+            name (str): <p>The name of the event integration. </p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -943,9 +943,9 @@ class AppIntegrationsClient:
         """<p>Returns a paginated list of application associations for an application.</p>
 
         Args:
-            application_id: <p>A unique identifier for the Application.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            application_id (str): <p>A unique identifier for the Application.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1038,9 +1038,9 @@ class AppIntegrationsClient:
         """<p>Lists applications in the account.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            application_type: <p>The type of application.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            application_type (capo_appintegrations.types.application_type.ApplicationType, optional): <p>The type of application.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1130,9 +1130,9 @@ class AppIntegrationsClient:
         """<p>Returns a paginated list of DataIntegration associations in the account.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
 
         Args:
-            data_integration_identifier: <p>A unique identifier for the DataIntegration.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            data_integration_identifier (str): <p>A unique identifier for the DataIntegration.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1214,8 +1214,8 @@ class AppIntegrationsClient:
         """<p>Returns a paginated list of DataIntegrations in the account.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1293,9 +1293,9 @@ class AppIntegrationsClient:
         """<p>Returns a paginated list of event integration associations in the account. </p>
 
         Args:
-            event_integration_name: <p>The name of the event integration. </p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            event_integration_name (str): <p>The name of the event integration. </p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1377,8 +1377,8 @@ class AppIntegrationsClient:
         """<p>Returns a paginated list of event integrations in the account.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1452,7 +1452,7 @@ class AppIntegrationsClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. </p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1502,8 +1502,8 @@ class AppIntegrationsClient:
         """<p>Adds the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1555,8 +1555,8 @@ class AppIntegrationsClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1641,19 +1641,19 @@ class AppIntegrationsClient:
         """<p>Updates and persists an Application resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Application.</p>
-            name: <p>The name of the application.</p>
-            description: <p>The description of the application.</p>
-            application_source_config: <p>The configuration for where the application should be loaded from.</p>
-            subscriptions: <p>The events that the application subscribes.</p>
-            publications: <p>The events that the application publishes.</p>
-            permissions: <p>The configuration of events or requests that the application has access to.</p>
-            is_service: <p>Indicates whether the application is a service.</p>
-            initialization_timeout: <p>The maximum time in milliseconds allowed to establish a connection with the workspace.</p>
-            application_config: <p>The configuration settings for the application.</p>
-            iframe_config: <p>The iframe configuration for the application.</p>
-            application_type: <p>The type of application.</p>
-            auth_config: <p>The authentication settings that Connect Customer uses when calling the external application.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Application.</p>
+            name (str, optional): <p>The name of the application.</p>
+            description (str, optional): <p>The description of the application.</p>
+            application_source_config (capo_appintegrations.types.application_source_config.ApplicationSourceConfig, optional): <p>The configuration for where the application should be loaded from.</p>
+            subscriptions (list[capo_appintegrations.types.subscription.Subscription], optional): <p>The events that the application subscribes.</p>
+            publications (list[capo_appintegrations.types.publication.Publication], optional): <p>The events that the application publishes.</p>
+            permissions (list[str], optional): <p>The configuration of events or requests that the application has access to.</p>
+            is_service (bool, optional): <p>Indicates whether the application is a service.</p>
+            initialization_timeout (int, optional): <p>The maximum time in milliseconds allowed to establish a connection with the workspace.</p>
+            application_config (capo_appintegrations.types.application_config.ApplicationConfig, optional): <p>The configuration settings for the application.</p>
+            iframe_config (capo_appintegrations.types.iframe_config.IframeConfig, optional): <p>The iframe configuration for the application.</p>
+            application_type (capo_appintegrations.types.application_type.ApplicationType, optional): <p>The type of application.</p>
+            auth_config (capo_appintegrations.types.auth_config.AuthConfig, optional): <p>The authentication settings that Connect Customer uses when calling the external application.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1738,9 +1738,9 @@ class AppIntegrationsClient:
         """<p>Updates the description of a DataIntegration.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
 
         Args:
-            identifier: <p>A unique identifier for the DataIntegration.</p>
-            name: <p>The name of the DataIntegration.</p>
-            description: <p>A description of the DataIntegration.</p>
+            identifier (str): <p>A unique identifier for the DataIntegration.</p>
+            name (str, optional): <p>The name of the DataIntegration.</p>
+            description (str, optional): <p>A description of the DataIntegration.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1795,9 +1795,9 @@ class AppIntegrationsClient:
         """<p>Updates and persists a DataIntegrationAssociation resource.</p> <note> <p> Updating a DataIntegrationAssociation with ExecutionConfiguration will rerun the on-demand job. </p> </note>
 
         Args:
-            data_integration_identifier: <p>A unique identifier for the DataIntegration.</p>
-            data_integration_association_identifier: <p>A unique identifier. of the DataIntegrationAssociation resource</p>
-            execution_configuration: <p>The configuration for how the files should be pulled from the source.</p>
+            data_integration_identifier (str): <p>A unique identifier for the DataIntegration.</p>
+            data_integration_association_identifier (str): <p>A unique identifier. of the DataIntegrationAssociation resource</p>
+            execution_configuration (capo_appintegrations.types.execution_configuration.ExecutionConfiguration): <p>The configuration for how the files should be pulled from the source.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1851,8 +1851,8 @@ class AppIntegrationsClient:
         """<p>Updates the description of an event integration.</p>
 
         Args:
-            name: <p>The name of the event integration.</p>
-            description: <p>The description of the event integration.</p>
+            name (str): <p>The name of the event integration.</p>
+            description (str, optional): <p>The description of the event integration.</p>
 
         Raises:
             capo_appintegrations.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

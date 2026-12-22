@@ -251,15 +251,15 @@ class AsyncCognitoIdentityClient:
         """<p>Creates a new identity pool. The identity pool is a store of user identity information that is specific to your Amazon Web Services account. The keys for <code>SupportedLoginProviders</code> are as follows:</p> <ul> <li> <p>Facebook: <code>graph.facebook.com</code> </p> </li> <li> <p>Google: <code>accounts.google.com</code> </p> </li> <li> <p>Sign in With Apple: <code>appleid.apple.com</code> </p> </li> <li> <p>Amazon: <code>www.amazon.com</code> </p> </li> <li> <p>Twitter: <code>api.twitter.com</code> </p> </li> <li> <p>Digits: <code>www.digits.com</code> </p> </li> </ul> <important> <p>If you don't provide a value for a parameter, Amazon Cognito sets it to its default value. </p> </important> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_name: <p>A string that you provide.</p>
-            allow_unauthenticated_identities: <p>TRUE if the identity pool supports unauthenticated logins.</p>
-            allow_classic_flow: <p>Enables or disables the Basic (Classic) authentication flow. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html">Identity Pools (Federated Identities) Authentication Flow</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
-            supported_login_providers: <p>Optional key:value pairs mapping provider names to provider app IDs.</p>
-            developer_provider_name: <p>The "domain" by which Cognito will refer to your users. This name acts as a placeholder that allows your backend and the Cognito service to communicate about the developer provider. For the <code>DeveloperProviderName</code>, you can use letters as well as period (<code>.</code>), underscore (<code>_</code>), and dash (<code>-</code>).</p> <p>Once you have set a developer provider name, you cannot change it. Please take care in setting this parameter.</p>
-            open_id_connect_provider_ar_ns: <p>The Amazon Resource Names (ARN) of the OpenID Connect providers.</p>
-            cognito_identity_providers: <p>An array of Amazon Cognito user pools and their client IDs.</p>
-            saml_provider_ar_ns: <p>An array of Amazon Resource Names (ARNs) of the SAML provider for your identity pool.</p>
-            identity_pool_tags: <p>Tags to assign to the identity pool. A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p>
+            identity_pool_name (str): <p>A string that you provide.</p>
+            allow_unauthenticated_identities (bool): <p>TRUE if the identity pool supports unauthenticated logins.</p>
+            allow_classic_flow (bool, optional): <p>Enables or disables the Basic (Classic) authentication flow. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html">Identity Pools (Federated Identities) Authentication Flow</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
+            supported_login_providers (dict[str, str], optional): <p>Optional key:value pairs mapping provider names to provider app IDs.</p>
+            developer_provider_name (str, optional): <p>The "domain" by which Cognito will refer to your users. This name acts as a placeholder that allows your backend and the Cognito service to communicate about the developer provider. For the <code>DeveloperProviderName</code>, you can use letters as well as period (<code>.</code>), underscore (<code>_</code>), and dash (<code>-</code>).</p> <p>Once you have set a developer provider name, you cannot change it. Please take care in setting this parameter.</p>
+            open_id_connect_provider_ar_ns (list[str], optional): <p>The Amazon Resource Names (ARN) of the OpenID Connect providers.</p>
+            cognito_identity_providers (list[capo_cognito_identity.types.cognito_identity_provider.CognitoIdentityProvider], optional): <p>An array of Amazon Cognito user pools and their client IDs.</p>
+            saml_provider_ar_ns (list[str], optional): <p>An array of Amazon Resource Names (ARNs) of the SAML provider for your identity pool.</p>
+            identity_pool_tags (dict[str, str], optional): <p>Tags to assign to the identity pool. A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -325,7 +325,7 @@ class AsyncCognitoIdentityClient:
         """<p>Deletes identities from an identity pool. You can specify a list of 1-60 identities that you want to delete.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_ids_to_delete: <p>A list of 1-60 identities that you want to delete.</p>
+            identity_ids_to_delete (list[str]): <p>A list of 1-60 identities that you want to delete.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -373,7 +373,7 @@ class AsyncCognitoIdentityClient:
         """<p>Deletes an identity pool. Once a pool is deleted, users will not be able to authenticate with the pool.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -421,7 +421,7 @@ class AsyncCognitoIdentityClient:
         """<p>Returns metadata related to the given identity, including when the identity was created and any associated linked logins.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
+            identity_id (str): <p>A unique identifier in the format REGION:GUID.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -471,7 +471,7 @@ class AsyncCognitoIdentityClient:
         """<p>Gets details about a particular identity pool, including the pool name, ID description, creation date, and current number of users.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -525,9 +525,9 @@ class AsyncCognitoIdentityClient:
         """<p>Returns credentials for the provided identity ID. Any provided logins will be validated against supported login providers. If the token is for <code>cognito-identity.amazonaws.com</code>, it will be passed through to Security Token Service with the appropriate role for the token.</p> <p>This is a public API. You do not need any credentials to call this API.</p>
 
         Args:
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            logins: <p>A set of optional name-value pairs that map provider names to provider tokens. The name-value pair will follow the syntax "provider_name": "provider_user_identifier".</p> <p>Logins should not be specified when trying to get credentials for an unauthenticated identity.</p> <p>The Logins parameter is required when using identities associated with external identity providers such as Facebook. For examples of <code>Logins</code> maps, see the code examples in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/external-identity-providers.html">External Identity Providers</a> section of the Amazon Cognito Developer Guide.</p>
-            custom_role_arn: <p>The Amazon Resource Name (ARN) of the role to be assumed when multiple roles were received in the token from the identity provider. For example, a SAML-based identity provider. This parameter is optional for identity providers that do not support role customization.</p>
+            identity_id (str): <p>A unique identifier in the format REGION:GUID.</p>
+            logins (dict[str, str], optional): <p>A set of optional name-value pairs that map provider names to provider tokens. The name-value pair will follow the syntax "provider_name": "provider_user_identifier".</p> <p>Logins should not be specified when trying to get credentials for an unauthenticated identity.</p> <p>The Logins parameter is required when using identities associated with external identity providers such as Facebook. For examples of <code>Logins</code> maps, see the code examples in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/external-identity-providers.html">External Identity Providers</a> section of the Amazon Cognito Developer Guide.</p>
+            custom_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the role to be assumed when multiple roles were received in the token from the identity provider. For example, a SAML-based identity provider. This parameter is optional for identity providers that do not support role customization.</p>
 
         Raises:
             capo_cognito_identity.errors.external_service_exception.ExternalServiceException: <p>An exception thrown when a dependent service such as Facebook or Twitter is not responding</p>
@@ -609,9 +609,9 @@ class AsyncCognitoIdentityClient:
         """<p>Generates (or retrieves) IdentityID. Supplying multiple logins will create an implicit linked account.</p> <p>This is a public API. You do not need any credentials to call this API.</p>
 
         Args:
-            account_id: <p>A standard Amazon Web Services account ID (9+ digits).</p>
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            logins: <p>A set of optional name-value pairs that map provider names to provider tokens. The available provider names for <code>Logins</code> are as follows:</p> <ul> <li> <p>Facebook: <code>graph.facebook.com</code> </p> </li> <li> <p>Amazon Cognito user pool: <code>cognito-idp.<region>.amazonaws.com/<YOUR_USER_POOL_ID></code>, for example, <code>cognito-idp.us-east-1.amazonaws.com/us-east-1_123456789</code>. </p> </li> <li> <p>Google: <code>accounts.google.com</code> </p> </li> <li> <p>Amazon: <code>www.amazon.com</code> </p> </li> <li> <p>Twitter: <code>api.twitter.com</code> </p> </li> <li> <p>Digits: <code>www.digits.com</code> </p> </li> </ul>
+            account_id (str, optional): <p>A standard Amazon Web Services account ID (9+ digits).</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            logins (dict[str, str], optional): <p>A set of optional name-value pairs that map provider names to provider tokens. The available provider names for <code>Logins</code> are as follows:</p> <ul> <li> <p>Facebook: <code>graph.facebook.com</code> </p> </li> <li> <p>Amazon Cognito user pool: <code>cognito-idp.<region>.amazonaws.com/<YOUR_USER_POOL_ID></code>, for example, <code>cognito-idp.us-east-1.amazonaws.com/us-east-1_123456789</code>. </p> </li> <li> <p>Google: <code>accounts.google.com</code> </p> </li> <li> <p>Amazon: <code>www.amazon.com</code> </p> </li> <li> <p>Twitter: <code>api.twitter.com</code> </p> </li> <li> <p>Digits: <code>www.digits.com</code> </p> </li> </ul>
 
         Raises:
             capo_cognito_identity.errors.external_service_exception.ExternalServiceException: <p>An exception thrown when a dependent service such as Facebook or Twitter is not responding</p>
@@ -675,7 +675,7 @@ class AsyncCognitoIdentityClient:
         """<p>Gets the roles for an identity pool.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -729,8 +729,8 @@ class AsyncCognitoIdentityClient:
         """<p>Gets an OpenID token, using a known Cognito ID. This known Cognito ID is returned by <a>GetId</a>. You can optionally add additional logins for the identity. Supplying multiple logins creates an implicit link.</p> <p>The OpenID token is valid for 10 minutes.</p> <p>This is a public API. You do not need any credentials to call this API.</p>
 
         Args:
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            logins: <p>A set of optional name-value pairs that map provider names to provider tokens. When using graph.facebook.com and www.amazon.com, supply the access_token returned from the provider's authflow. For accounts.google.com, an Amazon Cognito user pool provider, or any other OpenID Connect provider, always include the <code>id_token</code>.</p>
+            identity_id (str): <p>A unique identifier in the format REGION:GUID.</p>
+            logins (dict[str, str], optional): <p>A set of optional name-value pairs that map provider names to provider tokens. When using graph.facebook.com and www.amazon.com, supply the access_token returned from the provider's authflow. For accounts.google.com, an Amazon Cognito user pool provider, or any other OpenID Connect provider, always include the <code>id_token</code>.</p>
 
         Raises:
             capo_cognito_identity.errors.external_service_exception.ExternalServiceException: <p>An exception thrown when a dependent service such as Facebook or Twitter is not responding</p>
@@ -819,11 +819,11 @@ class AsyncCognitoIdentityClient:
         """<p>Registers (or retrieves) a Cognito <code>IdentityId</code> and an OpenID Connect token for a user authenticated by your backend authentication process. Supplying multiple logins will create an implicit linked account. You can only specify one developer provider as part of the <code>Logins</code> map, which is linked to the identity pool. The developer provider is the "domain" by which Cognito will refer to your users.</p> <p>You can use <code>GetOpenIdTokenForDeveloperIdentity</code> to create a new identity and to link new logins (that is, user credentials issued by a public provider or developer provider) to an existing identity. When you want to create a new identity, the <code>IdentityId</code> should be null. When you want to associate a new login with an existing authenticated/unauthenticated identity, you can do so by providing the existing <code>IdentityId</code>. This API will create the identity in the specified <code>IdentityPoolId</code>.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            logins: <p>A set of optional name-value pairs that map provider names to provider tokens. Each name-value pair represents a user from a public provider or developer provider. If the user is from a developer provider, the name-value pair will follow the syntax <code>"developer_provider_name": "developer_user_identifier"</code>. The developer provider is the "domain" by which Cognito will refer to your users; you provided this domain while creating/updating the identity pool. The developer user identifier is an identifier from your backend that uniquely identifies a user. When you create an identity pool, you can specify the supported logins.</p>
-            principal_tags: <p>Use this operation to configure attribute mappings for custom providers. </p>
-            token_duration: <p>The expiration time of the token, in seconds. You can specify a custom expiration time for the token so that you can cache it. If you don't provide an expiration time, the token is valid for 15 minutes. You can exchange the token with Amazon STS for temporary Amazon Web Services credentials, which are valid for a maximum of one hour. The maximum token duration you can set is 24 hours. You should take care in setting the expiration time for a token, as there are significant security implications: an attacker could use a leaked token to access your Amazon Web Services resources for the token's duration.</p> <note> <p>Please provide for a small grace period, usually no more than 5 minutes, to account for clock skew.</p> </note>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_id (str, optional): <p>A unique identifier in the format REGION:GUID.</p>
+            logins (dict[str, str]): <p>A set of optional name-value pairs that map provider names to provider tokens. Each name-value pair represents a user from a public provider or developer provider. If the user is from a developer provider, the name-value pair will follow the syntax <code>"developer_provider_name": "developer_user_identifier"</code>. The developer provider is the "domain" by which Cognito will refer to your users; you provided this domain while creating/updating the identity pool. The developer user identifier is an identifier from your backend that uniquely identifies a user. When you create an identity pool, you can specify the supported logins.</p>
+            principal_tags (dict[str, str], optional): <p>Use this operation to configure attribute mappings for custom providers. </p>
+            token_duration (int, optional): <p>The expiration time of the token, in seconds. You can specify a custom expiration time for the token so that you can cache it. If you don't provide an expiration time, the token is valid for 15 minutes. You can exchange the token with Amazon STS for temporary Amazon Web Services credentials, which are valid for a maximum of one hour. The maximum token duration you can set is 24 hours. You should take care in setting the expiration time for a token, as there are significant security implications: an attacker could use a leaked token to access your Amazon Web Services resources for the token's duration.</p> <note> <p>Please provide for a small grace period, usually no more than 5 minutes, to account for clock skew.</p> </note>
 
         Raises:
             capo_cognito_identity.errors.developer_user_already_registered_exception.DeveloperUserAlreadyRegisteredException: <p>The provided developer user identifier is already registered with Cognito under a different identity ID.</p>
@@ -906,8 +906,8 @@ class AsyncCognitoIdentityClient:
         """<p>Use <code>GetPrincipalTagAttributeMap</code> to list all mappings between <code>PrincipalTags</code> and user attributes.</p>
 
         Args:
-            identity_pool_id: <p>You can use this operation to get the ID of the Identity Pool you setup attribute mappings for.</p>
-            identity_provider_name: <p>You can use this operation to get the provider name.</p>
+            identity_pool_id (str): <p>You can use this operation to get the ID of the Identity Pool you setup attribute mappings for.</p>
+            identity_provider_name (str): <p>You can use this operation to get the provider name.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -965,10 +965,10 @@ class AsyncCognitoIdentityClient:
         """<p>Lists the identities in an identity pool.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            max_results: <p>The maximum number of identities to return.</p>
-            next_token: <p>A pagination token.</p>
-            hide_disabled: <p>An optional boolean parameter that allows you to hide disabled identities. If omitted, the ListIdentities API will include disabled identities in the response.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            max_results (int): <p>The maximum number of identities to return.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            hide_disabled (bool, optional): <p>An optional boolean parameter that allows you to hide disabled identities. If omitted, the ListIdentities API will include disabled identities in the response.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1026,8 +1026,8 @@ class AsyncCognitoIdentityClient:
         """<p>Lists all of the Cognito identity pools registered for your account.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            max_results: <p>The maximum number of identities to return.</p>
-            next_token: <p>A pagination token.</p>
+            max_results (int): <p>The maximum number of identities to return.</p>
+            next_token (str, optional): <p>A pagination token.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1103,7 +1103,7 @@ class AsyncCognitoIdentityClient:
         """<p>Lists the tags that are assigned to an Amazon Cognito identity pool.</p> <p>A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p> <p>You can use this action up to 10 times per second, per account.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the identity pool that the tags are assigned to.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the identity pool that the tags are assigned to.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1165,11 +1165,11 @@ class AsyncCognitoIdentityClient:
         """<p>Retrieves the <code>IdentityID</code> associated with a <code>DeveloperUserIdentifier</code> or the list of <code>DeveloperUserIdentifier</code> values associated with an <code>IdentityId</code> for an existing identity. Either <code>IdentityID</code> or <code>DeveloperUserIdentifier</code> must not be null. If you supply only one of these values, the other value will be searched in the database and returned as a part of the response. If you supply both, <code>DeveloperUserIdentifier</code> will be matched against <code>IdentityID</code>. If the values are verified against the database, the response returns both values and is the same as the request. Otherwise, a <code>ResourceConflictException</code> is thrown.</p> <p> <code>LookupDeveloperIdentity</code> is intended for low-throughput control plane operations: for example, to enable customer service to locate an identity ID by username. If you are using it for higher-volume operations such as user authentication, your requests are likely to be throttled. <a>GetOpenIdTokenForDeveloperIdentity</a> is a better option for higher-volume operations for user authentication.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            developer_user_identifier: <p>A unique ID used by your backend authentication process to identify a user. Typically, a developer identity provider would issue many developer user identifiers, in keeping with the number of users.</p>
-            max_results: <p>The maximum number of identities to return.</p>
-            next_token: <p>A pagination token. The first call you make will have <code>NextToken</code> set to null. After that the service will return <code>NextToken</code> values as needed. For example, let's say you make a request with <code>MaxResults</code> set to 10, and there are 20 matches in the database. The service will return a pagination token as a part of the response. This token can be used to call the API again and get results starting from the 11th match.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_id (str, optional): <p>A unique identifier in the format REGION:GUID.</p>
+            developer_user_identifier (str, optional): <p>A unique ID used by your backend authentication process to identify a user. Typically, a developer identity provider would issue many developer user identifiers, in keeping with the number of users.</p>
+            max_results (int, optional): <p>The maximum number of identities to return.</p>
+            next_token (str, optional): <p>A pagination token. The first call you make will have <code>NextToken</code> set to null. After that the service will return <code>NextToken</code> values as needed. For example, let's say you make a request with <code>MaxResults</code> set to 10, and there are 20 matches in the database. The service will return a pagination token as a part of the response. This token can be used to call the API again and get results starting from the 11th match.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1231,10 +1231,10 @@ class AsyncCognitoIdentityClient:
         """<p>Merges two users having different <code>IdentityId</code>s, existing in the same identity pool, and identified by the same developer provider. You can use this action to request that discrete users be merged and identified as a single user in the Cognito environment. Cognito associates the given source user (<code>SourceUserIdentifier</code>) with the <code>IdentityId</code> of the <code>DestinationUserIdentifier</code>. Only developer-authenticated users can be merged. If the users to be merged are associated with the same public provider, but as two different users, an exception will be thrown.</p> <p>The number of linked logins is limited to 20. So, the number of linked logins for the source user, <code>SourceUserIdentifier</code>, and the destination user, <code>DestinationUserIdentifier</code>, together should not be larger than 20. Otherwise, an exception will be thrown.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            source_user_identifier: <p>User identifier for the source user. The value should be a <code>DeveloperUserIdentifier</code>.</p>
-            destination_user_identifier: <p>User identifier for the destination user. The value should be a <code>DeveloperUserIdentifier</code>.</p>
-            developer_provider_name: <p>The "domain" by which Cognito will refer to your users. This is a (pseudo) domain name that you provide while creating an identity pool. This name acts as a placeholder that allows your backend and the Cognito service to communicate about the developer provider. For the <code>DeveloperProviderName</code>, you can use letters as well as period (.), underscore (_), and dash (-).</p>
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
+            source_user_identifier (str): <p>User identifier for the source user. The value should be a <code>DeveloperUserIdentifier</code>.</p>
+            destination_user_identifier (str): <p>User identifier for the destination user. The value should be a <code>DeveloperUserIdentifier</code>.</p>
+            developer_provider_name (str): <p>The "domain" by which Cognito will refer to your users. This is a (pseudo) domain name that you provide while creating an identity pool. This name acts as a placeholder that allows your backend and the Cognito service to communicate about the developer provider. For the <code>DeveloperProviderName</code>, you can use letters as well as period (.), underscore (_), and dash (-).</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1292,9 +1292,9 @@ class AsyncCognitoIdentityClient:
         """<p>Sets the roles for an identity pool. These roles are used when making calls to <a>GetCredentialsForIdentity</a> action.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            roles: <p>The map of roles associated with this pool. For a given role, the key will be either "authenticated" or "unauthenticated" and the value will be the Role ARN.</p>
-            role_mappings: <p>How users for a specific identity provider are to mapped to roles. This is a string to <a>RoleMapping</a> object map. The string identifies the identity provider, for example, <code>graph.facebook.com</code> or <code>cognito-idp.us-east-1.amazonaws.com/us-east-1_abcdefghi:app_client_id</code>.</p> <p>Up to 25 rules can be specified per identity provider.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            roles (dict[str, str]): <p>The map of roles associated with this pool. For a given role, the key will be either "authenticated" or "unauthenticated" and the value will be the Role ARN.</p>
+            role_mappings (dict[str, capo_cognito_identity.types.role_mapping.RoleMapping], optional): <p>How users for a specific identity provider are to mapped to roles. This is a string to <a>RoleMapping</a> object map. The string identifies the identity provider, for example, <code>graph.facebook.com</code> or <code>cognito-idp.us-east-1.amazonaws.com/us-east-1_abcdefghi:app_client_id</code>.</p> <p>Up to 25 rules can be specified per identity provider.</p>
 
         Raises:
             capo_cognito_identity.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Thrown if there are parallel requests to modify a resource.</p>
@@ -1354,10 +1354,10 @@ class AsyncCognitoIdentityClient:
         """<p>You can use this operation to use default (username and clientID) attribute or custom attribute mappings.</p>
 
         Args:
-            identity_pool_id: <p>The ID of the Identity Pool you want to set attribute mappings for.</p>
-            identity_provider_name: <p>The provider name you want to use for attribute mappings.</p>
-            use_defaults: <p>You can use this operation to use default (username and clientID) attribute mappings.</p>
-            principal_tags: <p>You can use this operation to add principal tags.</p>
+            identity_pool_id (str): <p>The ID of the Identity Pool you want to set attribute mappings for.</p>
+            identity_provider_name (str): <p>The provider name you want to use for attribute mappings.</p>
+            use_defaults (bool, optional): <p>You can use this operation to use default (username and clientID) attribute mappings.</p>
+            principal_tags (dict[str, str], optional): <p>You can use this operation to add principal tags.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1413,8 +1413,8 @@ class AsyncCognitoIdentityClient:
         """<p>Assigns a set of tags to the specified Amazon Cognito identity pool. A tag is a label that you can use to categorize and manage identity pools in different ways, such as by purpose, owner, environment, or other criteria.</p> <p>Each tag consists of a key and value, both of which you define. A key is a general category for more specific values. For example, if you have two versions of an identity pool, one for testing and another for production, you might assign an <code>Environment</code> tag key to both identity pools. The value of this key might be <code>Test</code> for one identity pool and <code>Production</code> for the other.</p> <p>Tags are useful for cost tracking and access control. You can activate your tags so that they appear on the Billing and Cost Management console, where you can track the costs associated with your identity pools. In an IAM policy, you can constrain permissions for identity pools based on specific tags or tag values.</p> <p>You can use this action up to 5 times per second, per account. An identity pool can have as many as 50 tags.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the identity pool.</p>
-            tags: <p>The tags to assign to the identity pool.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the identity pool.</p>
+            tags (dict[str, str]): <p>The tags to assign to the identity pool.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1468,10 +1468,10 @@ class AsyncCognitoIdentityClient:
         """<p>Unlinks a <code>DeveloperUserIdentifier</code> from an existing identity. Unlinked developer users will be considered new identities next time they are seen. If, for a given Cognito identity, you remove all federated identities as well as the developer user identifier, the Cognito identity becomes inaccessible.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            developer_provider_name: <p>The "domain" by which Cognito will refer to your users.</p>
-            developer_user_identifier: <p>A unique ID used by your backend authentication process to identify a user.</p>
+            identity_id (str): <p>A unique identifier in the format REGION:GUID.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            developer_provider_name (str): <p>The "domain" by which Cognito will refer to your users.</p>
+            developer_user_identifier (str): <p>A unique ID used by your backend authentication process to identify a user.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1525,9 +1525,9 @@ class AsyncCognitoIdentityClient:
         """<p>Unlinks a federated identity from an existing account. Unlinked logins will be considered new identities next time they are seen. Removing the last linked login will make this identity inaccessible.</p> <p>This is a public API. You do not need any credentials to call this API.</p>
 
         Args:
-            identity_id: <p>A unique identifier in the format REGION:GUID.</p>
-            logins: <p>A set of optional name-value pairs that map provider names to provider tokens.</p>
-            logins_to_remove: <p>Provider names to unlink from this identity.</p>
+            identity_id (str): <p>A unique identifier in the format REGION:GUID.</p>
+            logins (dict[str, str]): <p>A set of optional name-value pairs that map provider names to provider tokens.</p>
+            logins_to_remove (list[str]): <p>Provider names to unlink from this identity.</p>
 
         Raises:
             capo_cognito_identity.errors.external_service_exception.ExternalServiceException: <p>An exception thrown when a dependent service such as Facebook or Twitter is not responding</p>
@@ -1590,8 +1590,8 @@ class AsyncCognitoIdentityClient:
         """<p>Removes the specified tags from the specified Amazon Cognito identity pool. You can use this action up to 5 times per second, per account</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the identity pool.</p>
-            tag_keys: <p>The keys of the tags to remove from the user pool.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the identity pool.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove from the user pool.</p>
 
         Raises:
             capo_cognito_identity.errors.internal_error_exception.InternalErrorException: <p>Thrown when the service encounters an error during processing the request.</p>
@@ -1665,16 +1665,16 @@ class AsyncCognitoIdentityClient:
         """<p>Updates the configuration of an identity pool.</p> <important> <p>If you don't provide a value for a parameter, Amazon Cognito sets it to its default value. </p> </important> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
 
         Args:
-            identity_pool_id: <p>An identity pool ID in the format REGION:GUID.</p>
-            identity_pool_name: <p>A string that you provide.</p>
-            allow_unauthenticated_identities: <p>TRUE if the identity pool supports unauthenticated logins.</p>
-            allow_classic_flow: <p>Enables or disables the Basic (Classic) authentication flow. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html">Identity Pools (Federated Identities) Authentication Flow</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
-            supported_login_providers: <p>Optional key:value pairs mapping provider names to provider app IDs.</p>
-            developer_provider_name: <p>The "domain" by which Cognito will refer to your users.</p>
-            open_id_connect_provider_ar_ns: <p>The ARNs of the OpenID Connect providers.</p>
-            cognito_identity_providers: <p>A list representing an Amazon Cognito user pool and its client ID.</p>
-            saml_provider_ar_ns: <p>An array of Amazon Resource Names (ARNs) of the SAML provider for your identity pool.</p>
-            identity_pool_tags: <p>The tags that are assigned to the identity pool. A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p>
+            identity_pool_id (str): <p>An identity pool ID in the format REGION:GUID.</p>
+            identity_pool_name (str): <p>A string that you provide.</p>
+            allow_unauthenticated_identities (bool): <p>TRUE if the identity pool supports unauthenticated logins.</p>
+            allow_classic_flow (bool, optional): <p>Enables or disables the Basic (Classic) authentication flow. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html">Identity Pools (Federated Identities) Authentication Flow</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
+            supported_login_providers (dict[str, str], optional): <p>Optional key:value pairs mapping provider names to provider app IDs.</p>
+            developer_provider_name (str, optional): <p>The "domain" by which Cognito will refer to your users.</p>
+            open_id_connect_provider_ar_ns (list[str], optional): <p>The ARNs of the OpenID Connect providers.</p>
+            cognito_identity_providers (list[capo_cognito_identity.types.cognito_identity_provider.CognitoIdentityProvider], optional): <p>A list representing an Amazon Cognito user pool and its client ID.</p>
+            saml_provider_ar_ns (list[str], optional): <p>An array of Amazon Resource Names (ARNs) of the SAML provider for your identity pool.</p>
+            identity_pool_tags (dict[str, str], optional): <p>The tags that are assigned to the identity pool. A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p>
 
         Raises:
             capo_cognito_identity.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Thrown if there are parallel requests to modify a resource.</p>

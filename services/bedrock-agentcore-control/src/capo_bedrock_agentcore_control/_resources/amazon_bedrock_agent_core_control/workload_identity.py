@@ -56,9 +56,9 @@ class WorkloadIdentity:
         """<p>Creates a new workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity. The name must be unique within your account.</p>
-            allowed_resource_oauth2_return_urls: <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
-            tags: <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the workload identity. The name must be unique within your account.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -115,7 +115,7 @@ class WorkloadIdentity:
         """<p>Retrieves information about a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to retrieve.</p>
+            name (str): <p>The name of the workload identity to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -168,8 +168,8 @@ class WorkloadIdentity:
         """<p>Updates an existing workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to update.</p>
-            allowed_resource_oauth2_return_urls: <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
+            name (str): <p>The name of the workload identity to update.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -224,7 +224,7 @@ class WorkloadIdentity:
         """<p>Deletes a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to delete.</p>
+            name (str): <p>The name of the workload identity to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -275,8 +275,8 @@ class WorkloadIdentity:
         """<p>Lists all workload identities in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -337,9 +337,9 @@ class AsyncWorkloadIdentity:
         """<p>Creates a new workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity. The name must be unique within your account.</p>
-            allowed_resource_oauth2_return_urls: <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
-            tags: <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the workload identity. The name must be unique within your account.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The list of allowed OAuth2 return URLs for resources associated with this workload identity.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the workload identity. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -397,7 +397,7 @@ class AsyncWorkloadIdentity:
         """<p>Retrieves information about a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to retrieve.</p>
+            name (str): <p>The name of the workload identity to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -451,8 +451,8 @@ class AsyncWorkloadIdentity:
         """<p>Updates an existing workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to update.</p>
-            allowed_resource_oauth2_return_urls: <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
+            name (str): <p>The name of the workload identity to update.</p>
+            allowed_resource_oauth2_return_urls (list[str], optional): <p>The new list of allowed OAuth2 return URLs for resources associated with this workload identity. This list replaces the existing list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -508,7 +508,7 @@ class AsyncWorkloadIdentity:
         """<p>Deletes a workload identity.</p>
 
         Args:
-            name: <p>The name of the workload identity to delete.</p>
+            name (str): <p>The name of the workload identity to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -560,8 +560,8 @@ class AsyncWorkloadIdentity:
         """<p>Lists all workload identities in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

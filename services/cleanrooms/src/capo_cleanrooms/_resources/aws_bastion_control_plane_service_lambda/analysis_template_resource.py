@@ -79,15 +79,15 @@ class AnalysisTemplateResource:
         """<p>Creates a new analysis template.</p>
 
         Args:
-            description: <p>The description of the analysis template.</p>
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            name: <p>The name of the analysis template.</p>
-            format: <p>The format of the analysis template.</p>
-            source: <p>The information in the analysis template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            analysis_parameters: <p>The parameters of the analysis template.</p>
-            error_message_configuration: <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
-            synthetic_data_parameters: <p>The parameters for generating synthetic data when running the analysis template.</p>
+            description (str, optional): <p>The description of the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            name (str): <p>The name of the analysis template.</p>
+            format (capo_cleanrooms.types.analysis_format.AnalysisFormat): <p>The format of the analysis template.</p>
+            source (capo_cleanrooms.types.analysis_source.AnalysisSource): <p>The information in the analysis template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            analysis_parameters (list[capo_cleanrooms.types.analysis_parameter.AnalysisParameter], optional): <p>The parameters of the analysis template.</p>
+            error_message_configuration (capo_cleanrooms.types.error_message_configuration.ErrorMessageConfiguration, optional): <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
+            synthetic_data_parameters (capo_cleanrooms.types.synthetic_data_parameters.SyntheticDataParameters, optional): <p>The parameters for generating synthetic data when running the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -181,8 +181,8 @@ class AnalysisTemplateResource:
         """<p>Retrieves an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -246,9 +246,9 @@ class AnalysisTemplateResource:
         """<p>Updates the analysis template metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
-            description: <p>A new description for the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
+            description (str, optional): <p>A new description for the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -313,8 +313,8 @@ class AnalysisTemplateResource:
         """<p>Deletes an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -368,9 +368,9 @@ class AnalysisTemplateResource:
         """<p>Lists analysis templates that the caller owns.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -445,15 +445,15 @@ class AsyncAnalysisTemplateResource:
         """<p>Creates a new analysis template.</p>
 
         Args:
-            description: <p>The description of the analysis template.</p>
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            name: <p>The name of the analysis template.</p>
-            format: <p>The format of the analysis template.</p>
-            source: <p>The information in the analysis template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            analysis_parameters: <p>The parameters of the analysis template.</p>
-            error_message_configuration: <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
-            synthetic_data_parameters: <p>The parameters for generating synthetic data when running the analysis template.</p>
+            description (str, optional): <p>The description of the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            name (str): <p>The name of the analysis template.</p>
+            format (capo_cleanrooms.types.analysis_format.AnalysisFormat): <p>The format of the analysis template.</p>
+            source (capo_cleanrooms.types.analysis_source.AnalysisSource): <p>The information in the analysis template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            analysis_parameters (list[capo_cleanrooms.types.analysis_parameter.AnalysisParameter], optional): <p>The parameters of the analysis template.</p>
+            error_message_configuration (capo_cleanrooms.types.error_message_configuration.ErrorMessageConfiguration, optional): <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
+            synthetic_data_parameters (capo_cleanrooms.types.synthetic_data_parameters.SyntheticDataParameters, optional): <p>The parameters for generating synthetic data when running the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -548,8 +548,8 @@ class AsyncAnalysisTemplateResource:
         """<p>Retrieves an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -614,9 +614,9 @@ class AsyncAnalysisTemplateResource:
         """<p>Updates the analysis template metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
-            description: <p>A new description for the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
+            description (str, optional): <p>A new description for the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -682,8 +682,8 @@ class AsyncAnalysisTemplateResource:
         """<p>Deletes an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -738,9 +738,9 @@ class AsyncAnalysisTemplateResource:
         """<p>Lists analysis templates that the caller owns.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

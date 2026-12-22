@@ -64,11 +64,11 @@ class ModelManifestResource:
         """<p> Creates a vehicle model (model manifest) that specifies signals (attributes, branches, sensors, and actuators). </p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/vehicle-models.html">Vehicle models</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
 
         Args:
-            name: <p> The name of the vehicle model to create.</p>
-            description: <p> A brief description of the vehicle model. </p>
-            nodes: <p> A list of nodes, which are a general abstraction of signals. </p>
-            signal_catalog_arn: <p> The Amazon Resource Name (ARN) of a signal catalog. </p>
-            tags: <p>Metadata that can be used to manage the vehicle model.</p>
+            name (str): <p> The name of the vehicle model to create.</p>
+            description (str, optional): <p> A brief description of the vehicle model. </p>
+            nodes (list[str]): <p> A list of nodes, which are a general abstraction of signals. </p>
+            signal_catalog_arn (str): <p> The Amazon Resource Name (ARN) of a signal catalog. </p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the vehicle model.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -126,7 +126,7 @@ class ModelManifestResource:
         """<p> Retrieves information about a vehicle model (model manifest). </p>
 
         Args:
-            name: <p> The name of the vehicle model to retrieve information about. </p>
+            name (str): <p> The name of the vehicle model to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -183,11 +183,11 @@ class ModelManifestResource:
         """<p> Updates a vehicle model (model manifest). If created vehicles are associated with a vehicle model, it can't be updated.</p>
 
         Args:
-            name: <p> The name of the vehicle model to update. </p>
-            description: <p> A brief description of the vehicle model. </p>
-            nodes_to_add: <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to add to the vehicle model. </p>
-            nodes_to_remove: <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to remove from the vehicle model. </p>
-            status: <p> The state of the vehicle model. If the status is <code>ACTIVE</code>, the vehicle model can't be edited. If the status is <code>DRAFT</code>, you can edit the vehicle model. </p>
+            name (str): <p> The name of the vehicle model to update. </p>
+            description (str, optional): <p> A brief description of the vehicle model. </p>
+            nodes_to_add (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to add to the vehicle model. </p>
+            nodes_to_remove (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to remove from the vehicle model. </p>
+            status (capo_iotfleetwise.types.manifest_status.ManifestStatus, optional): <p> The state of the vehicle model. If the status is <code>ACTIVE</code>, the vehicle model can't be edited. If the status is <code>DRAFT</code>, you can edit the vehicle model. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -246,7 +246,7 @@ class ModelManifestResource:
         """<p> Deletes a vehicle model (model manifest).</p>
 
         Args:
-            name: <p> The name of the model manifest to delete. </p>
+            name (str): <p> The name of the model manifest to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -300,10 +300,10 @@ class ModelManifestResource:
         """<p> Retrieves a list of vehicle models (model manifests). </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            signal_catalog_arn: <p> The ARN of a signal catalog. If you specify a signal catalog, only the vehicle models associated with it are returned.</p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: model manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            signal_catalog_arn (str, optional): <p> The ARN of a signal catalog. If you specify a signal catalog, only the vehicle models associated with it are returned.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: model manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -359,9 +359,9 @@ class ModelManifestResource:
         """<p> Lists information about nodes specified in a vehicle model (model manifest). </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the vehicle model to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the vehicle model to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -424,11 +424,11 @@ class AsyncModelManifestResource:
         """<p> Creates a vehicle model (model manifest) that specifies signals (attributes, branches, sensors, and actuators). </p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/vehicle-models.html">Vehicle models</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
 
         Args:
-            name: <p> The name of the vehicle model to create.</p>
-            description: <p> A brief description of the vehicle model. </p>
-            nodes: <p> A list of nodes, which are a general abstraction of signals. </p>
-            signal_catalog_arn: <p> The Amazon Resource Name (ARN) of a signal catalog. </p>
-            tags: <p>Metadata that can be used to manage the vehicle model.</p>
+            name (str): <p> The name of the vehicle model to create.</p>
+            description (str, optional): <p> A brief description of the vehicle model. </p>
+            nodes (list[str]): <p> A list of nodes, which are a general abstraction of signals. </p>
+            signal_catalog_arn (str): <p> The Amazon Resource Name (ARN) of a signal catalog. </p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the vehicle model.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -487,7 +487,7 @@ class AsyncModelManifestResource:
         """<p> Retrieves information about a vehicle model (model manifest). </p>
 
         Args:
-            name: <p> The name of the vehicle model to retrieve information about. </p>
+            name (str): <p> The name of the vehicle model to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -545,11 +545,11 @@ class AsyncModelManifestResource:
         """<p> Updates a vehicle model (model manifest). If created vehicles are associated with a vehicle model, it can't be updated.</p>
 
         Args:
-            name: <p> The name of the vehicle model to update. </p>
-            description: <p> A brief description of the vehicle model. </p>
-            nodes_to_add: <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to add to the vehicle model. </p>
-            nodes_to_remove: <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to remove from the vehicle model. </p>
-            status: <p> The state of the vehicle model. If the status is <code>ACTIVE</code>, the vehicle model can't be edited. If the status is <code>DRAFT</code>, you can edit the vehicle model. </p>
+            name (str): <p> The name of the vehicle model to update. </p>
+            description (str, optional): <p> A brief description of the vehicle model. </p>
+            nodes_to_add (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to add to the vehicle model. </p>
+            nodes_to_remove (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes, which are a general abstraction of signals, to remove from the vehicle model. </p>
+            status (capo_iotfleetwise.types.manifest_status.ManifestStatus, optional): <p> The state of the vehicle model. If the status is <code>ACTIVE</code>, the vehicle model can't be edited. If the status is <code>DRAFT</code>, you can edit the vehicle model. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -609,7 +609,7 @@ class AsyncModelManifestResource:
         """<p> Deletes a vehicle model (model manifest).</p>
 
         Args:
-            name: <p> The name of the model manifest to delete. </p>
+            name (str): <p> The name of the model manifest to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -664,10 +664,10 @@ class AsyncModelManifestResource:
         """<p> Retrieves a list of vehicle models (model manifests). </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            signal_catalog_arn: <p> The ARN of a signal catalog. If you specify a signal catalog, only the vehicle models associated with it are returned.</p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: model manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            signal_catalog_arn (str, optional): <p> The ARN of a signal catalog. If you specify a signal catalog, only the vehicle models associated with it are returned.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: model manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -724,9 +724,9 @@ class AsyncModelManifestResource:
         """<p> Lists information about nodes specified in a vehicle model (model manifest). </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the vehicle model to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the vehicle model to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>

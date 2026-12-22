@@ -277,8 +277,8 @@ class AsyncchatbotClient:
         """<p>Links a resource (for example, a custom action) to a channel configuration.</p>
 
         Args:
-            resource: <p>The resource Amazon Resource Name (ARN) to link.</p>
-            chat_configuration: <p>The channel configuration to associate with the resource.</p>
+            resource (str): <p>The resource Amazon Resource Name (ARN) to link.</p>
+            chat_configuration (str): <p>The channel configuration to associate with the resource.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -341,13 +341,13 @@ class AsyncchatbotClient:
         """<p>Creates an AWS Chatbot configuration for Amazon Chime.</p>
 
         Args:
-            webhook_description: <p>A description of the webhook. We recommend using the convention <code>RoomName/WebhookName</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chime-setup.html">Tutorial: Get started with Amazon Chime</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            webhook_url: <p>The URL for the Amazon Chime webhook.</p>
-            sns_topic_arns: <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            configuration_name: <p>The name of the configuration.</p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            webhook_description (str): <p>A description of the webhook. We recommend using the convention <code>RoomName/WebhookName</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chime-setup.html">Tutorial: Get started with Amazon Chime</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            webhook_url (str): <p>The URL for the Amazon Chime webhook.</p>
+            sns_topic_arns (list[str]): <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            configuration_name (str): <p>The name of the configuration.</p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            tags (list[capo_chatbot.types.tag.Tag], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_chatbot.errors.conflict_exception.ConflictException: <p>There was an issue processing your request.</p>
@@ -449,18 +449,18 @@ class AsyncchatbotClient:
         """<p>Creates an AWS Chatbot configuration for Microsoft Teams.</p>
 
         Args:
-            channel_id: <p>The ID of the Microsoft Teams channel.</p>
-            channel_name: <p>The name of the Microsoft Teams channel.</p>
-            team_id: <p> The ID of the Microsoft Teams authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            team_name: <p>The name of the Microsoft Teams Team.</p>
-            tenant_id: <p>The ID of the Microsoft Teams tenant.</p>
-            sns_topic_arns: <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            configuration_name: <p>The name of the configuration.</p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
-            guardrail_policy_arns: <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
-            user_authorization_required: <p>Enables use of a user role requirement in your chat configuration.</p>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            channel_id (str): <p>The ID of the Microsoft Teams channel.</p>
+            channel_name (str, optional): <p>The name of the Microsoft Teams channel.</p>
+            team_id (str): <p> The ID of the Microsoft Teams authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            team_name (str, optional): <p>The name of the Microsoft Teams Team.</p>
+            tenant_id (str): <p>The ID of the Microsoft Teams tenant.</p>
+            sns_topic_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            configuration_name (str): <p>The name of the configuration.</p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            guardrail_policy_arns (list[str], optional): <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
+            user_authorization_required (bool, optional): <p>Enables use of a user role requirement in your chat configuration.</p>
+            tags (list[capo_chatbot.types.tag.Tag], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_chatbot.errors.conflict_exception.ConflictException: <p>There was an issue processing your request.</p>
@@ -570,16 +570,16 @@ class AsyncchatbotClient:
         """<p>Creates an AWS Chatbot confugration for Slack.</p>
 
         Args:
-            slack_team_id: <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
-            slack_channel_id: <p>The ID of the Slack channel.</p> <p>To get this ID, open Slack, right click on the channel name in the left pane, then choose Copy Link. The channel ID is the 9-character string at the end of the URL. For example, ABCBBLZZZ. </p>
-            slack_channel_name: <p>The name of the Slack channel.</p>
-            sns_topic_arns: <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            configuration_name: <p>The name of the configuration.</p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
-            guardrail_policy_arns: <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
-            user_authorization_required: <p>Enables use of a user role requirement in your chat configuration.</p>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            slack_team_id (str): <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
+            slack_channel_id (str): <p>The ID of the Slack channel.</p> <p>To get this ID, open Slack, right click on the channel name in the left pane, then choose Copy Link. The channel ID is the 9-character string at the end of the URL. For example, ABCBBLZZZ. </p>
+            slack_channel_name (str, optional): <p>The name of the Slack channel.</p>
+            sns_topic_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            configuration_name (str): <p>The name of the configuration.</p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            guardrail_policy_arns (list[str], optional): <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
+            user_authorization_required (bool, optional): <p>Enables use of a user role requirement in your chat configuration.</p>
+            tags (list[capo_chatbot.types.tag.Tag], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_chatbot.errors.conflict_exception.ConflictException: <p>There was an issue processing your request.</p>
@@ -667,7 +667,7 @@ class AsyncchatbotClient:
         """<p>Deletes a Amazon Chime webhook configuration for AWS Chatbot.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the ChimeWebhookConfiguration to delete.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the ChimeWebhookConfiguration to delete.</p>
 
         Raises:
             capo_chatbot.errors.delete_chime_webhook_configuration_exception.DeleteChimeWebhookConfigurationException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -716,7 +716,7 @@ class AsyncchatbotClient:
         """<p>Deletes a Microsoft Teams channel configuration for AWS Chatbot</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration associated with the user identity to delete.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration associated with the user identity to delete.</p>
 
         Raises:
             capo_chatbot.errors.delete_teams_channel_configuration_exception.DeleteTeamsChannelConfigurationException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -766,7 +766,7 @@ class AsyncchatbotClient:
         """<p>Deletes the Microsoft Teams team authorization allowing for channels to be configured in that Microsoft Teams team. Note that the Microsoft Teams team must have no channels configured to remove it. </p>
 
         Args:
-            team_id: <p>The ID of the Microsoft Teams team authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            team_id (str): <p>The ID of the Microsoft Teams team authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
 
         Raises:
             capo_chatbot.errors.delete_teams_configured_team_exception.DeleteTeamsConfiguredTeamException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -814,8 +814,8 @@ class AsyncchatbotClient:
         """<p>Identifes a user level permission for a channel configuration.</p>
 
         Args:
-            chat_configuration_arn: <p>The ARN of the MicrosoftTeamsChannelConfiguration associated with the user identity to delete.</p>
-            user_id: <p>The Microsoft Teams user ID.</p>
+            chat_configuration_arn (str): <p>The ARN of the MicrosoftTeamsChannelConfiguration associated with the user identity to delete.</p>
+            user_id (str): <p>The Microsoft Teams user ID.</p>
 
         Raises:
             capo_chatbot.errors.delete_microsoft_teams_user_identity_exception.DeleteMicrosoftTeamsUserIdentityException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -864,7 +864,7 @@ class AsyncchatbotClient:
         """<p>Deletes a Slack channel configuration for AWS Chatbot</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration to delete.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration to delete.</p>
 
         Raises:
             capo_chatbot.errors.delete_slack_channel_configuration_exception.DeleteSlackChannelConfigurationException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -915,9 +915,9 @@ class AsyncchatbotClient:
         """<p>Deletes a user level permission for a Slack channel configuration.</p>
 
         Args:
-            chat_configuration_arn: <p>The ARN of the SlackChannelConfiguration associated with the user identity to delete.</p>
-            slack_team_id: <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
-            slack_user_id: <p>The ID of the user in Slack</p>
+            chat_configuration_arn (str): <p>The ARN of the SlackChannelConfiguration associated with the user identity to delete.</p>
+            slack_team_id (str): <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
+            slack_user_id (str): <p>The ID of the user in Slack</p>
 
         Raises:
             capo_chatbot.errors.delete_slack_user_identity_exception.DeleteSlackUserIdentityException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -967,7 +967,7 @@ class AsyncchatbotClient:
         """<p>Deletes the Slack workspace authorization that allows channels to be configured in that workspace. This requires all configured channels in the workspace to be deleted. </p>
 
         Args:
-            slack_team_id: <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
+            slack_team_id (str): <p>The ID of the Slack workspace authorized with AWS Chatbot.</p>
 
         Raises:
             capo_chatbot.errors.delete_slack_workspace_authorization_fault.DeleteSlackWorkspaceAuthorizationFault: <p>There was an issue deleting your Slack workspace.</p>
@@ -1020,9 +1020,9 @@ class AsyncchatbotClient:
         """<p>Lists Amazon Chime webhook configurations optionally filtered by ChatConfigurationArn</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
-            chat_configuration_arn: <p>An optional Amazon Resource Name (ARN) of a ChimeWebhookConfiguration to describe.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
+            chat_configuration_arn (str, optional): <p>An optional Amazon Resource Name (ARN) of a ChimeWebhookConfiguration to describe.</p>
 
         Raises:
             capo_chatbot.errors.describe_chime_webhook_configurations_exception.DescribeChimeWebhookConfigurationsException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -1120,9 +1120,9 @@ class AsyncchatbotClient:
         """<p>Lists Slack channel configurations optionally filtered by ChatConfigurationArn</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
-            next_token: <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
-            chat_configuration_arn: <p>An optional Amazon Resource Name (ARN) of a SlackChannelConfiguration to describe.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
+            next_token (str, optional): <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
+            chat_configuration_arn (str, optional): <p>An optional Amazon Resource Name (ARN) of a SlackChannelConfiguration to describe.</p>
 
         Raises:
             capo_chatbot.errors.describe_slack_channel_configurations_exception.DescribeSlackChannelConfigurationsException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -1220,9 +1220,9 @@ class AsyncchatbotClient:
         """<p>Lists all Slack user identities with a mapped role.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration associated with the user identities to describe.</p>
-            next_token: <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
+            chat_configuration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration associated with the user identities to describe.</p>
+            next_token (str, optional): <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
 
         Raises:
             capo_chatbot.errors.describe_slack_user_identities_exception.DescribeSlackUserIdentitiesException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -1305,8 +1305,8 @@ class AsyncchatbotClient:
         """<p>List all authorized Slack workspaces connected to the AWS Account onboarded with AWS Chatbot.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
-            next_token: <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
+            next_token (str, optional): <p> An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
 
         Raises:
             capo_chatbot.errors.describe_slack_workspaces_exception.DescribeSlackWorkspacesException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -1381,8 +1381,8 @@ class AsyncchatbotClient:
         """<p>Unlink a resource, for example a custom action, from a channel configuration.</p>
 
         Args:
-            resource: <p>The resource (for example, a custom action) Amazon Resource Name (ARN) to unlink.</p>
-            chat_configuration: <p>The channel configuration the resource is being disassociated from.</p>
+            resource (str): <p>The resource (for example, a custom action) Amazon Resource Name (ARN) to unlink.</p>
+            chat_configuration (str): <p>The channel configuration the resource is being disassociated from.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -1477,7 +1477,7 @@ class AsyncchatbotClient:
         """<p>Returns a Microsoft Teams channel configuration in an AWS account.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration to retrieve.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration to retrieve.</p>
 
         Raises:
             capo_chatbot.errors.get_teams_channel_configuration_exception.GetTeamsChannelConfigurationException: <p>We can’t process your request right now because of a server issue. Try again later.</p>
@@ -1539,9 +1539,9 @@ class AsyncchatbotClient:
         """<p>Lists resources associated with a channel configuration.</p>
 
         Args:
-            chat_configuration: <p>The channel configuration to list associations for.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            chat_configuration (str): <p>The channel configuration to list associations for.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_chatbot.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1623,9 +1623,9 @@ class AsyncchatbotClient:
         """<p>Lists all AWS Chatbot Microsoft Teams channel configurations in an AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
-            team_id: <p> The ID of the Microsoft Teams authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            team_id (str, optional): <p> The ID of the Microsoft Teams authorized with AWS Chatbot.</p> <p>To get the team ID, you must perform the initial authorization flow with Microsoft Teams in the AWS Chatbot console. Then you can copy and paste the team ID from the console. For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/teams-setup.html#teams-client-setup">Step 1: Configure a Microsoft Teams client</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -1718,8 +1718,8 @@ class AsyncchatbotClient:
         """<p>Lists all authorized Microsoft Teams for an AWS Account</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -1799,9 +1799,9 @@ class AsyncchatbotClient:
         """<p>A list all Microsoft Teams user identities with a mapped role.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration associated with the user identities to list.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
+            chat_configuration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the MicrosoftTeamsChannelConfiguration associated with the user identities to list.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults. </p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved. </p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -1883,7 +1883,7 @@ class AsyncchatbotClient:
         """<p>Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to list tags for.</p>
+            resource_arn (str): <p>The ARN of the resource to list tags for.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -1932,8 +1932,8 @@ class AsyncchatbotClient:
         """<p>Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities.</p>
 
         Args:
-            resource_arn: <p>The ARN of the configuration.</p>
-            tags: <p>A list of tags to apply to the configuration.</p>
+            resource_arn (str): <p>The ARN of the configuration.</p>
+            tags (list[capo_chatbot.types.tag.Tag]): <p>A list of tags to apply to the configuration.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -1984,8 +1984,8 @@ class AsyncchatbotClient:
         """<p>Detaches a key-value pair from a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities.</p>
 
         Args:
-            resource_arn: <p>The value of the resource that will have the tag removed. An Amazon Resource Name (ARN) is an identifier for a specific AWS resource, such as a server, user, or role.</p>
-            tag_keys: <p>TagKeys are key-value pairs assigned to ARNs that can be used to group and search for resources by type. This metadata can be attached to resources for any purpose.</p>
+            resource_arn (str): <p>The value of the resource that will have the tag removed. An Amazon Resource Name (ARN) is an identifier for a specific AWS resource, such as a server, user, or role.</p>
+            tag_keys (list[str]): <p>TagKeys are key-value pairs assigned to ARNs that can be used to group and search for resources by type. This metadata can be attached to resources for any purpose.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -2039,8 +2039,8 @@ class AsyncchatbotClient:
         """<p>Updates AWS Chatbot account preferences.</p>
 
         Args:
-            user_authorization_required: <p>Enables use of a user role requirement in your chat configuration.</p>
-            training_data_collection_enabled: <p>Turns on training data collection.</p> <p>This helps improve the AWS Chatbot experience by allowing AWS Chatbot to store and use your customer information, such as AWS Chatbot configurations, notifications, user inputs, AWS Chatbot generated responses, and interaction data. This data helps us to continuously improve and develop Artificial Intelligence (AI) technologies. Your data is not shared with any third parties and is protected using sophisticated controls to prevent unauthorized access and misuse. AWS Chatbot does not store or use interactions in chat channels with Amazon Q for training AI technologies for AWS Chatbot. </p>
+            user_authorization_required (bool, optional): <p>Enables use of a user role requirement in your chat configuration.</p>
+            training_data_collection_enabled (bool, optional): <p>Turns on training data collection.</p> <p>This helps improve the AWS Chatbot experience by allowing AWS Chatbot to store and use your customer information, such as AWS Chatbot configurations, notifications, user inputs, AWS Chatbot generated responses, and interaction data. This data helps us to continuously improve and develop Artificial Intelligence (AI) technologies. Your data is not shared with any third parties and is protected using sophisticated controls to prevent unauthorized access and misuse. AWS Chatbot does not store or use interactions in chat channels with Amazon Q for training AI technologies for AWS Chatbot. </p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -2105,12 +2105,12 @@ class AsyncchatbotClient:
         """<p>Updates a Amazon Chime webhook configuration.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the ChimeWebhookConfiguration to update.</p>
-            webhook_description: <p>A description of the webhook. We recommend using the convention <code>RoomName/WebhookName</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chime-setup.html">Tutorial: Get started with Amazon Chime</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            webhook_url: <p>The URL for the Amazon Chime webhook.</p>
-            sns_topic_arns: <p>The ARNs of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the ChimeWebhookConfiguration to update.</p>
+            webhook_description (str, optional): <p>A description of the webhook. We recommend using the convention <code>RoomName/WebhookName</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chime-setup.html">Tutorial: Get started with Amazon Chime</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            webhook_url (str, optional): <p>The URL for the Amazon Chime webhook.</p>
+            sns_topic_arns (list[str], optional): <p>The ARNs of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str, optional): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -2209,14 +2209,14 @@ class AsyncchatbotClient:
         """<p>Updates an Microsoft Teams channel configuration.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the TeamsChannelConfiguration to update.</p>
-            channel_id: <p>The ID of the Microsoft Teams channel.</p>
-            channel_name: <p>The name of the Microsoft Teams channel.</p>
-            sns_topic_arns: <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
-            guardrail_policy_arns: <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
-            user_authorization_required: <p>Enables use of a user role requirement in your chat configuration.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the TeamsChannelConfiguration to update.</p>
+            channel_id (str): <p>The ID of the Microsoft Teams channel.</p>
+            channel_name (str, optional): <p>The name of the Microsoft Teams channel.</p>
+            sns_topic_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str, optional): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            guardrail_policy_arns (list[str], optional): <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
+            user_authorization_required (bool, optional): <p>Enables use of a user role requirement in your chat configuration.</p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -2318,14 +2318,14 @@ class AsyncchatbotClient:
         """<p>Updates a Slack channel configuration.</p>
 
         Args:
-            chat_configuration_arn: <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration to update.</p>
-            slack_channel_id: <p>The ID of the Slack channel.</p> <p>To get this ID, open Slack, right click on the channel name in the left pane, then choose Copy Link. The channel ID is the 9-character string at the end of the URL. For example, ABCBBLZZZ. </p>
-            slack_channel_name: <p>The name of the Slack channel.</p>
-            sns_topic_arns: <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
-            iam_role_arn: <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
-            logging_level: <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
-            guardrail_policy_arns: <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
-            user_authorization_required: <p>Enables use of a user role requirement in your chat configuration.</p>
+            chat_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the SlackChannelConfiguration to update.</p>
+            slack_channel_id (str): <p>The ID of the Slack channel.</p> <p>To get this ID, open Slack, right click on the channel name in the left pane, then choose Copy Link. The channel ID is the 9-character string at the end of the URL. For example, ABCBBLZZZ. </p>
+            slack_channel_name (str, optional): <p>The name of the Slack channel.</p>
+            sns_topic_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the SNS topics that deliver notifications to AWS Chatbot.</p>
+            iam_role_arn (str, optional): <p>A user-defined role that AWS Chatbot assumes. This is not the service-linked role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-iam-policies.html">IAM policies for AWS Chatbot</a> in the <i> AWS Chatbot Administrator Guide</i>. </p>
+            logging_level (str, optional): <p>Logging levels include <code>ERROR</code>, <code>INFO</code>, or <code>NONE</code>.</p>
+            guardrail_policy_arns (list[str], optional): <p>The list of IAM policy ARNs that are applied as channel guardrails. The AWS managed <code>AdministratorAccess</code> policy is applied by default if this is not set. </p>
+            user_authorization_required (bool, optional): <p>Enables use of a user role requirement in your chat configuration.</p>
 
         Raises:
             capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException: <p>Your request input doesn't meet the constraints required by AWS Chatbot.</p>
@@ -2419,12 +2419,12 @@ class AsyncchatbotClient:
         """<p>Creates a custom action that can be invoked as an alias or as a button on a notification.</p>
 
         Args:
-            definition: <p>The definition of the command to run when invoked as an alias or as an action button.</p>
-            alias_name: <p>The name used to invoke this action in a chat channel. For example, <code>@aws run my-alias</code>.</p>
-            attachments: <p>Defines when this custom action button should be attached to a notification.</p>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, subsequent retries with the same client token returns the result from the original successful request.</p> <p>If you do not specify a client token, one is automatically generated by the SDK.</p>
-            action_name: <p>The name of the custom action. This name is included in the Amazon Resource Name (ARN).</p>
+            definition (capo_chatbot.types.custom_action_definition.CustomActionDefinition): <p>The definition of the command to run when invoked as an alias or as an action button.</p>
+            alias_name (str, optional): <p>The name used to invoke this action in a chat channel. For example, <code>@aws run my-alias</code>.</p>
+            attachments (list[capo_chatbot.types.custom_action_attachment.CustomActionAttachment], optional): <p>Defines when this custom action button should be attached to a notification.</p>
+            tags (list[capo_chatbot.types.tag.Tag], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, subsequent retries with the same client token returns the result from the original successful request.</p> <p>If you do not specify a client token, one is automatically generated by the SDK.</p>
+            action_name (str): <p>The name of the custom action. This name is included in the Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_chatbot.errors.conflict_exception.ConflictException: <p>There was an issue processing your request.</p>
@@ -2494,7 +2494,7 @@ class AsyncchatbotClient:
         """<p>Returns a custom action.</p>
 
         Args:
-            custom_action_arn: <p>Returns the fully defined Amazon Resource Name (ARN) of the custom action.</p>
+            custom_action_arn (str): <p>Returns the fully defined Amazon Resource Name (ARN) of the custom action.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -2555,10 +2555,10 @@ class AsyncchatbotClient:
         """<p>Updates a custom action.</p>
 
         Args:
-            custom_action_arn: <p>The fully defined Amazon Resource Name (ARN) of the custom action.</p>
-            definition: <p>The definition of the command to run when invoked as an alias or as an action button.</p>
-            alias_name: <p>The name used to invoke this action in the chat channel. For example, <code>@aws run my-alias</code>.</p>
-            attachments: <p>Defines when this custom action button should be attached to a notification.</p>
+            custom_action_arn (str): <p>The fully defined Amazon Resource Name (ARN) of the custom action.</p>
+            definition (capo_chatbot.types.custom_action_definition.CustomActionDefinition): <p>The definition of the command to run when invoked as an alias or as an action button.</p>
+            alias_name (str, optional): <p>The name used to invoke this action in the chat channel. For example, <code>@aws run my-alias</code>.</p>
+            attachments (list[capo_chatbot.types.custom_action_attachment.CustomActionAttachment], optional): <p>Defines when this custom action button should be attached to a notification.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -2618,7 +2618,7 @@ class AsyncchatbotClient:
         """<p>Deletes a custom action.</p>
 
         Args:
-            custom_action_arn: <p>The fully defined ARN of the custom action.</p>
+            custom_action_arn (str): <p>The fully defined ARN of the custom action.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>
@@ -2673,8 +2673,8 @@ class AsyncchatbotClient:
         """<p>Lists custom actions defined in this account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_chatbot.errors.internal_service_error.InternalServiceError: <p>Unexpected error during processing of request.</p>

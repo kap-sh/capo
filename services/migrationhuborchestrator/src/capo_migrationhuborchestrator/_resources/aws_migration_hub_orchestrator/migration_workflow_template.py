@@ -63,11 +63,11 @@ class MigrationWorkflowTemplate:
         """<p>Creates a migration workflow template.</p>
 
         Args:
-            template_name: <p>The name of the migration workflow template.</p>
-            template_description: <p>A description of the migration workflow template.</p>
-            template_source: <p>The source of the migration workflow template.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
-            tags: <p>The tags to add to the migration workflow template.</p>
+            template_name (str): <p>The name of the migration workflow template.</p>
+            template_description (str, optional): <p>A description of the migration workflow template.</p>
+            template_source (capo_migrationhuborchestrator.types.template_source.TemplateSource): <p>The source of the migration workflow template.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -124,7 +124,7 @@ class MigrationWorkflowTemplate:
         """<p>Get the template you want to use for creating a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the template.</p>
+            id (str): <p>The ID of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -177,10 +177,10 @@ class MigrationWorkflowTemplate:
         """<p>Updates a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to update a migration workflow template.</p>
-            template_name: <p>The name of the migration workflow template to update.</p>
-            template_description: <p>The description of the migration workflow template to update.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            id (str): <p>The ID of the request to update a migration workflow template.</p>
+            template_name (str, optional): <p>The name of the migration workflow template to update.</p>
+            template_description (str, optional): <p>The description of the migration workflow template to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -236,7 +236,7 @@ class MigrationWorkflowTemplate:
         """<p>Deletes a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to delete a migration workflow template.</p>
+            id (str): <p>The ID of the request to delete a migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -293,9 +293,9 @@ class MigrationWorkflowTemplate:
         """<p>List the templates available in Migration Hub Orchestrator to create a migration workflow.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            name: <p>The name of the template.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            name (str, optional): <p>The name of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,11 +357,11 @@ class AsyncMigrationWorkflowTemplate:
         """<p>Creates a migration workflow template.</p>
 
         Args:
-            template_name: <p>The name of the migration workflow template.</p>
-            template_description: <p>A description of the migration workflow template.</p>
-            template_source: <p>The source of the migration workflow template.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
-            tags: <p>The tags to add to the migration workflow template.</p>
+            template_name (str): <p>The name of the migration workflow template.</p>
+            template_description (str, optional): <p>A description of the migration workflow template.</p>
+            template_source (capo_migrationhuborchestrator.types.template_source.TemplateSource): <p>The source of the migration workflow template.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -419,7 +419,7 @@ class AsyncMigrationWorkflowTemplate:
         """<p>Get the template you want to use for creating a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the template.</p>
+            id (str): <p>The ID of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,10 +473,10 @@ class AsyncMigrationWorkflowTemplate:
         """<p>Updates a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to update a migration workflow template.</p>
-            template_name: <p>The name of the migration workflow template to update.</p>
-            template_description: <p>The description of the migration workflow template to update.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            id (str): <p>The ID of the request to update a migration workflow template.</p>
+            template_name (str, optional): <p>The name of the migration workflow template to update.</p>
+            template_description (str, optional): <p>The description of the migration workflow template to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -533,7 +533,7 @@ class AsyncMigrationWorkflowTemplate:
         """<p>Deletes a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to delete a migration workflow template.</p>
+            id (str): <p>The ID of the request to delete a migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -591,9 +591,9 @@ class AsyncMigrationWorkflowTemplate:
         """<p>List the templates available in Migration Hub Orchestrator to create a migration workflow.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            name: <p>The name of the template.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            name (str, optional): <p>The name of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

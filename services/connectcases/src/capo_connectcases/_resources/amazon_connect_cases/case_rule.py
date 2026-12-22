@@ -63,10 +63,10 @@ class CaseRule:
         """<p>Creates a new case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            name: <p>Name of the case rule.</p>
-            description: <p>The description of a case rule.</p>
-            rule: <p>Represents what rule type should take place, under what conditions.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            name (str): <p>Name of the case rule.</p>
+            description (str, optional): <p>The description of a case rule.</p>
+            rule (capo_connectcases.types.case_rule_details.CaseRuleDetails): <p>Represents what rule type should take place, under what conditions.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -132,12 +132,12 @@ class CaseRule:
         """<p>Updates a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rule_id: <p>Unique identifier of a case rule.</p>
-            name: <p>Name of the case rule.</p>
-            description: <p>Description of a case rule.</p>
-            rule: <p>Represents what rule type should take place, under what conditions.</p>
-            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rule_id (str): <p>Unique identifier of a case rule.</p>
+            name (str, optional): <p>Name of the case rule.</p>
+            description (str, optional): <p>Description of a case rule.</p>
+            rule (capo_connectcases.types.case_rule_details.CaseRuleDetails, optional): <p>Represents what rule type should take place, under what conditions.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -201,9 +201,9 @@ class CaseRule:
         """<p>Deletes a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rule_id: <p>Unique identifier of a case rule.</p>
-            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rule_id (str): <p>Unique identifier of a case rule.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -257,9 +257,9 @@ class CaseRule:
         """<p>Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -315,8 +315,8 @@ class CaseRule:
         """<p>Gets a batch of case rules. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rules: <p>A list of case rule identifiers.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rules (list[capo_connectcases.types.case_rule_identifier.CaseRuleIdentifier]): <p>A list of case rule identifiers.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -376,10 +376,10 @@ class AsyncCaseRule:
         """<p>Creates a new case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            name: <p>Name of the case rule.</p>
-            description: <p>The description of a case rule.</p>
-            rule: <p>Represents what rule type should take place, under what conditions.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            name (str): <p>Name of the case rule.</p>
+            description (str, optional): <p>The description of a case rule.</p>
+            rule (capo_connectcases.types.case_rule_details.CaseRuleDetails): <p>Represents what rule type should take place, under what conditions.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -446,12 +446,12 @@ class AsyncCaseRule:
         """<p>Updates a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rule_id: <p>Unique identifier of a case rule.</p>
-            name: <p>Name of the case rule.</p>
-            description: <p>Description of a case rule.</p>
-            rule: <p>Represents what rule type should take place, under what conditions.</p>
-            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rule_id (str): <p>Unique identifier of a case rule.</p>
+            name (str, optional): <p>Name of the case rule.</p>
+            description (str, optional): <p>Description of a case rule.</p>
+            rule (capo_connectcases.types.case_rule_details.CaseRuleDetails, optional): <p>Represents what rule type should take place, under what conditions.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -516,9 +516,9 @@ class AsyncCaseRule:
         """<p>Deletes a case rule. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rule_id: <p>Unique identifier of a case rule.</p>
-            identifier_type: <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rule_id (str): <p>Unique identifier of a case rule.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseRuleId</code>. To identify the case rule by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -573,9 +573,9 @@ class AsyncCaseRule:
         """<p>Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -632,8 +632,8 @@ class AsyncCaseRule:
         """<p>Gets a batch of case rules. In the Connect Customer admin website, case rules are known as <i>case field conditions</i>. For more information about case field conditions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html">Add case field conditions to a case template</a>.</p>
 
         Args:
-            domain_id: <p>Unique identifier of a Cases domain.</p>
-            case_rules: <p>A list of case rule identifiers.</p>
+            domain_id (str): <p>Unique identifier of a Cases domain.</p>
+            case_rules (list[capo_connectcases.types.case_rule_identifier.CaseRuleIdentifier]): <p>A list of case rule identifiers.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

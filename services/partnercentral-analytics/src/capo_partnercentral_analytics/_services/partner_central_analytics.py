@@ -187,8 +187,8 @@ class PartnerCentralAnalyticsClient:
         """Lists the tags on a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription.
-            catalog: The catalog the subscription belongs to.
+            resource_arn (str): The ARN of the data subscription.
+            catalog (str): The catalog the subscription belongs to.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -246,9 +246,9 @@ class PartnerCentralAnalyticsClient:
         """Adds or overwrites tags on a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription to tag.
-            catalog: The catalog the subscription belongs to.
-            tags: The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+            resource_arn (str): The ARN of the data subscription to tag.
+            catalog (str): The catalog the subscription belongs to.
+            tags (dict[str, str]): The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -309,9 +309,9 @@ class PartnerCentralAnalyticsClient:
         """Removes the named tag keys from a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription to untag.
-            catalog: The catalog the subscription belongs to.
-            tag_keys: The tag keys to remove.
+            resource_arn (str): The ARN of the data subscription to untag.
+            catalog (str): The catalog the subscription belongs to.
+            tag_keys (list[str]): The tag keys to remove.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -376,13 +376,13 @@ class PartnerCentralAnalyticsClient:
         """Creates a data subscription that delivers a partner analytics dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
 
         Args:
-            catalog: The catalog the subscription belongs to.
-            dataset_name: The name of the dataset to subscribe to.
-            delivery_method: How the dataset is delivered.
-            s3_arn: The ARN of the S3 bucket in the caller's account that receives deliveries.
-            kms_key_arn: The ARN of the caller-owned KMS key used to encrypt delivered objects.
-            client_token: A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
-            tags: Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers them with Tagris as part of the create.
+            catalog (str): The catalog the subscription belongs to.
+            dataset_name (str): The name of the dataset to subscribe to.
+            delivery_method (capo_partnercentral_analytics.types.delivery_method.DeliveryMethod): How the dataset is delivered.
+            s3_arn (str): The ARN of the S3 bucket in the caller's account that receives deliveries.
+            kms_key_arn (str): The ARN of the caller-owned KMS key used to encrypt delivered objects.
+            client_token (str, optional): A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+            tags (dict[str, str], optional): Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers them with Tagris as part of the create.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -454,8 +454,8 @@ class PartnerCentralAnalyticsClient:
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
 
         Args:
-            catalog: The catalog the subscription belongs to.
-            data_subscription_identifier: The ARN of the data subscription.
+            catalog (str): The catalog the subscription belongs to.
+            data_subscription_identifier (str): The ARN of the data subscription.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -512,8 +512,8 @@ class PartnerCentralAnalyticsClient:
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
 
         Args:
-            catalog: The catalog the subscription belongs to.
-            data_subscription_identifier: The ARN of the data subscription to delete.
+            catalog (str): The catalog the subscription belongs to.
+            data_subscription_identifier (str): The ARN of the data subscription to delete.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action
@@ -573,9 +573,9 @@ class PartnerCentralAnalyticsClient:
         """Lists the data subscriptions owned by the calling account in the given catalog. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
 
         Args:
-            catalog: The catalog whose subscriptions to list.
-            max_results: The maximum number of subscriptions to return per page.
-            next_token: Opaque pagination token from a previous response.
+            catalog (str): The catalog whose subscriptions to list.
+            max_results (int, optional): The maximum number of subscriptions to return per page.
+            next_token (str, optional): Opaque pagination token from a previous response.
 
         Raises:
             capo_partnercentral_analytics.errors.access_denied_exception.AccessDeniedException: This exception is thrown when the client is not authorized to perform an action

@@ -132,13 +132,13 @@ class BusinessPlan:
         """<p>Creates a business plan in <code>DRAFT</code> status. The UTC calendar year of <code>EndedAt</code> is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an <code>AnalysisDocument</code>, the plan starts with a narrative template.</p> <p>The <i>Rate of business plans per account per year</i> quota limits how many business plans you can create each year. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>. For more information about business plans, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>
 
         Args:
-            catalog: <p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
-            name: <p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>
-            ended_at: <p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>
-            location: <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
-            analysis_document: <p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>
-            tags: <p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>
+            catalog (str): <p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            name (str): <p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>
+            ended_at (datetime.datetime, optional): <p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation): <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+            analysis_document (str, optional): <p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>
+            tags (list[capo_partnercentral_account.types.tag.Tag], optional): <p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -228,8 +228,8 @@ class BusinessPlan:
         """<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -307,12 +307,12 @@ class BusinessPlan:
         """<p>Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. If you change <code>EndedAt</code>, the new end date must be in the same UTC calendar year as the current one.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            name: <p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>
-            ended_at: <p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>
-            location: <p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>
-            analysis_document: <p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            name (str, optional): <p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>
+            ended_at (datetime.datetime, optional): <p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>
+            analysis_document (str, optional): <p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -420,14 +420,14 @@ class BusinessPlan:
         """<p>Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            status: <p>Lists only plans with this status.</p>
-            name: <p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>
-            location: <p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>
-            ended_after: <p>Lists only plans whose end date is on or after this date and time.</p>
-            ended_before: <p>Lists only plans whose end date is before this date and time.</p>
+            catalog (str): <p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            status (capo_partnercentral_account.types.business_plan_status.BusinessPlanStatus, optional): <p>Lists only plans with this status.</p>
+            name (str, optional): <p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>
+            ended_after (datetime.datetime, optional): <p>Lists only plans whose end date is on or after this date and time.</p>
+            ended_before (datetime.datetime, optional): <p>Lists only plans whose end date is before this date and time.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -497,10 +497,10 @@ class BusinessPlan:
         """<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the business plan item to link.</p>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the business plan item to link.</p>
+            association_resource_identifier (str): <p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -561,9 +561,9 @@ class BusinessPlan:
         """<p>Cancels a business plan in <code>DRAFT</code>, <code>IN_REVIEW</code>, or <code>ACTIVE</code> status and returns the canceled plan. You can't undo this action. Canceling an <code>IN_REVIEW</code> plan also cancels its open submission task.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -637,10 +637,10 @@ class BusinessPlan:
         """<p>Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to <code>CANCELED</code>, and the plan returns from <code>IN_REVIEW</code> to <code>DRAFT</code> status. You can cancel only the plan's most recent submission task, and only while its status is <code>IN_PROGRESS</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
-            task_id: <p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            task_id (str): <p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -729,20 +729,20 @@ class BusinessPlan:
         """<p>Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The item's <code>Detail</code> must follow the plan's item schema. To get the schema, call <code>GetBusinessPlanItemSchema</code>. The <i>Items per business plan</i> quota limits how many items a plan can contain. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>
-            name: <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
-            status: <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
-            owner: <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
-            location: <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
-            stage: <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
-            due_at: <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
-            parent_item_id: <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
-            contributes_to_item_ids: <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
-            keywords: <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
-            detail: <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType): <p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>
+            name (str): <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+            owner (str, optional): <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+            stage (capo_partnercentral_account.types.business_plan_item_stage.BusinessPlanItemStage, optional): <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+            due_at (datetime.datetime, optional): <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+            parent_item_id (str, optional): <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+            contributes_to_item_ids (list[str], optional): <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+            keywords (list[str], optional): <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+            detail (object): <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -849,10 +849,10 @@ class BusinessPlan:
         """<p>Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. You can't delete an attachment while an attachment import task for it is in progress.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_name: <p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_name (str): <p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -914,9 +914,9 @@ class BusinessPlan:
         """<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the item to delete.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the item to delete.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -976,10 +976,10 @@ class BusinessPlan:
         """<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the business plan item to unlink.</p>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the business plan item to unlink.</p>
+            association_resource_identifier (str): <p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1038,9 +1038,9 @@ class BusinessPlan:
         """<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_name: <p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_name (str): <p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1108,9 +1108,9 @@ class BusinessPlan:
         """<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            task_id: <p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            task_id (str): <p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1168,9 +1168,9 @@ class BusinessPlan:
         """<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the item.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the item.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1237,8 +1237,8 @@ class BusinessPlan:
         """<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1295,9 +1295,9 @@ class BusinessPlan:
         """<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            task_id: <p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            task_id (str): <p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1360,10 +1360,10 @@ class BusinessPlan:
         """<p>Lists the attachment import tasks of a business plan, newest first. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1432,11 +1432,11 @@ class BusinessPlan:
         """<p>Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded.</p> <p>A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page. To download a file, call <code>GetBusinessPlanAttachment</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of a business plan item, to list only the attachments that relate to it.</p>
-            max_results: <p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str, optional): <p>The ID of a business plan item, to list only the attachments that relate to it.</p>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1513,13 +1513,13 @@ class BusinessPlan:
         """<p>Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            scope: <p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>
-            plan_item_id: <p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>
-            type: <p>An item type, to list only the changes to items of that type.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            scope (capo_partnercentral_account.types.business_plan_history_scope.BusinessPlanHistoryScope, optional): <p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>
+            plan_item_id (str, optional): <p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>An item type, to list only the changes to items of that type.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1601,10 +1601,10 @@ class BusinessPlan:
         """<p>Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1671,11 +1671,11 @@ class BusinessPlan:
         """<p>Starts a task that attaches a file to a business plan. In <code>FileUrl</code>, provide an HTTPS URL for the file. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The attachment's file name is the last segment of the URL path. If the plan already has an attachment with that name, the new file replaces it. To check whether the file was attached, call <code>GetBusinessPlanAttachmentImportTask</code>. The <i>Attachments per business plan</i> quota limits how many attachments a plan can contain, including imports in progress. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_url: <p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>
-            plan_item_id: <p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_url (str): <p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>
+            plan_item_id (str, optional): <p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1754,9 +1754,9 @@ class BusinessPlan:
         """<p>Submits a business plan in <code>DRAFT</code> status for AWS review. The plan status changes to <code>IN_REVIEW</code>, and the task status is <code>IN_PROGRESS</code>. To get the result of the review, call <code>GetBusinessPlanSubmissionTask</code>.</p> <p>The plan must contain the content that its item schema requires. A plan can have only one open submission task. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1846,20 +1846,20 @@ class BusinessPlan:
         """<p>Updates an item in a business plan and returns the updated item. Only the fields that you provide change. <code>ContributesToItemIds</code> and <code>Keywords</code> are exceptions: a list that you provide replaces the current list. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status, and you can't change the item's <code>Type</code>.</p> <p>You must provide <code>Name</code> in every update, even one that changes only the <code>Status</code>. To stop working on an item without deleting it, set its <code>Status</code> to <code>DROPPED</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>
-            name: <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
-            status: <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
-            owner: <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
-            location: <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
-            stage: <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
-            due_at: <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
-            parent_item_id: <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
-            contributes_to_item_ids: <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
-            keywords: <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
-            detail: <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
-            plan_item_id: <p>The ID of the item to update.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>
+            name (str): <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+            owner (str, optional): <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+            stage (capo_partnercentral_account.types.business_plan_item_stage.BusinessPlanItemStage, optional): <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+            due_at (datetime.datetime, optional): <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+            parent_item_id (str, optional): <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+            contributes_to_item_ids (list[str], optional): <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+            keywords (list[str], optional): <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+            detail (object, optional): <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
+            plan_item_id (str): <p>The ID of the item to update.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1972,11 +1972,11 @@ class BusinessPlan:
         """<p>Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            plan_identifier: <p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>
+            catalog (str): <p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            plan_identifier (str, optional): <p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            association_resource_identifier (str, optional): <p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2064,16 +2064,16 @@ class BusinessPlan:
         """<p>Lists business plan items, most recently updated first. To list the items of one plan, provide <code>PlanIdentifier</code>. If you don't, the operation lists the items of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p> <p>The filters match item fields such as <code>Type</code> and <code>Status</code>, not the fields in an item's <code>Detail</code>. Use <code>ParentItemId</code> to list an initiative's activities, <code>ContributionByItemId</code> to list the goals and key performance indicators (KPIs) that an item contributes to, and <code>ContributionToItemId</code> to list the items that contribute to a goal or KPI.</p>
 
         Args:
-            catalog: <p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            plan_identifier: <p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>Lists only items of this type.</p>
-            status: <p>Lists only items with this status.</p>
-            location: <p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>
-            parent_item_id: <p>The ID of an initiative, to list its activities.</p>
-            contribution_by_item_id: <p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>
-            contribution_to_item_id: <p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>
+            catalog (str): <p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            plan_identifier (str, optional): <p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>Lists only items of this type.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>Lists only items with this status.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>
+            parent_item_id (str, optional): <p>The ID of an initiative, to list its activities.</p>
+            contribution_by_item_id (str, optional): <p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>
+            contribution_to_item_id (str, optional): <p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2171,13 +2171,13 @@ class AsyncBusinessPlan:
         """<p>Creates a business plan in <code>DRAFT</code> status. The UTC calendar year of <code>EndedAt</code> is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an <code>AnalysisDocument</code>, the plan starts with a narrative template.</p> <p>The <i>Rate of business plans per account per year</i> quota limits how many business plans you can create each year. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>. For more information about business plans, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>
 
         Args:
-            catalog: <p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
-            name: <p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>
-            ended_at: <p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>
-            location: <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
-            analysis_document: <p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>
-            tags: <p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>
+            catalog (str): <p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            name (str): <p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>
+            ended_at (datetime.datetime, optional): <p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation): <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+            analysis_document (str, optional): <p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>
+            tags (list[capo_partnercentral_account.types.tag.Tag], optional): <p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2268,8 +2268,8 @@ class AsyncBusinessPlan:
         """<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2348,12 +2348,12 @@ class AsyncBusinessPlan:
         """<p>Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. If you change <code>EndedAt</code>, the new end date must be in the same UTC calendar year as the current one.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            name: <p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>
-            ended_at: <p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>
-            location: <p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>
-            analysis_document: <p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            name (str, optional): <p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>
+            ended_at (datetime.datetime, optional): <p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>
+            analysis_document (str, optional): <p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2462,14 +2462,14 @@ class AsyncBusinessPlan:
         """<p>Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            status: <p>Lists only plans with this status.</p>
-            name: <p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>
-            location: <p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>
-            ended_after: <p>Lists only plans whose end date is on or after this date and time.</p>
-            ended_before: <p>Lists only plans whose end date is before this date and time.</p>
+            catalog (str): <p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            status (capo_partnercentral_account.types.business_plan_status.BusinessPlanStatus, optional): <p>Lists only plans with this status.</p>
+            name (str, optional): <p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>
+            ended_after (datetime.datetime, optional): <p>Lists only plans whose end date is on or after this date and time.</p>
+            ended_before (datetime.datetime, optional): <p>Lists only plans whose end date is before this date and time.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2540,10 +2540,10 @@ class AsyncBusinessPlan:
         """<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the business plan item to link.</p>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the business plan item to link.</p>
+            association_resource_identifier (str): <p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2605,9 +2605,9 @@ class AsyncBusinessPlan:
         """<p>Cancels a business plan in <code>DRAFT</code>, <code>IN_REVIEW</code>, or <code>ACTIVE</code> status and returns the canceled plan. You can't undo this action. Canceling an <code>IN_REVIEW</code> plan also cancels its open submission task.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2682,10 +2682,10 @@ class AsyncBusinessPlan:
         """<p>Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to <code>CANCELED</code>, and the plan returns from <code>IN_REVIEW</code> to <code>DRAFT</code> status. You can cancel only the plan's most recent submission task, and only while its status is <code>IN_PROGRESS</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
-            task_id: <p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            task_id (str): <p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2775,20 +2775,20 @@ class AsyncBusinessPlan:
         """<p>Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The item's <code>Detail</code> must follow the plan's item schema. To get the schema, call <code>GetBusinessPlanItemSchema</code>. The <i>Items per business plan</i> quota limits how many items a plan can contain. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>
-            name: <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
-            status: <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
-            owner: <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
-            location: <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
-            stage: <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
-            due_at: <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
-            parent_item_id: <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
-            contributes_to_item_ids: <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
-            keywords: <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
-            detail: <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType): <p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>
+            name (str): <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+            owner (str, optional): <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+            stage (capo_partnercentral_account.types.business_plan_item_stage.BusinessPlanItemStage, optional): <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+            due_at (datetime.datetime, optional): <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+            parent_item_id (str, optional): <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+            contributes_to_item_ids (list[str], optional): <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+            keywords (list[str], optional): <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+            detail (object): <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2896,10 +2896,10 @@ class AsyncBusinessPlan:
         """<p>Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. You can't delete an attachment while an attachment import task for it is in progress.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_name: <p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_name (str): <p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2962,9 +2962,9 @@ class AsyncBusinessPlan:
         """<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the item to delete.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the item to delete.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3025,10 +3025,10 @@ class AsyncBusinessPlan:
         """<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the business plan item to unlink.</p>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the business plan item to unlink.</p>
+            association_resource_identifier (str): <p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3088,9 +3088,9 @@ class AsyncBusinessPlan:
         """<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_name: <p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_name (str): <p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3159,9 +3159,9 @@ class AsyncBusinessPlan:
         """<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            task_id: <p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            task_id (str): <p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3220,9 +3220,9 @@ class AsyncBusinessPlan:
         """<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of the item.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str): <p>The ID of the item.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3290,8 +3290,8 @@ class AsyncBusinessPlan:
         """<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3349,9 +3349,9 @@ class AsyncBusinessPlan:
         """<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            task_id: <p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            task_id (str): <p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3415,10 +3415,10 @@ class AsyncBusinessPlan:
         """<p>Lists the attachment import tasks of a business plan, newest first. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3488,11 +3488,11 @@ class AsyncBusinessPlan:
         """<p>Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded.</p> <p>A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page. To download a file, call <code>GetBusinessPlanAttachment</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            plan_item_id: <p>The ID of a business plan item, to list only the attachments that relate to it.</p>
-            max_results: <p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            plan_item_id (str, optional): <p>The ID of a business plan item, to list only the attachments that relate to it.</p>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3570,13 +3570,13 @@ class AsyncBusinessPlan:
         """<p>Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            scope: <p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>
-            plan_item_id: <p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>
-            type: <p>An item type, to list only the changes to items of that type.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            scope (capo_partnercentral_account.types.business_plan_history_scope.BusinessPlanHistoryScope, optional): <p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>
+            plan_item_id (str, optional): <p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>An item type, to list only the changes to items of that type.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3659,10 +3659,10 @@ class AsyncBusinessPlan:
         """<p>Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3730,11 +3730,11 @@ class AsyncBusinessPlan:
         """<p>Starts a task that attaches a file to a business plan. In <code>FileUrl</code>, provide an HTTPS URL for the file. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The attachment's file name is the last segment of the URL path. If the plan already has an attachment with that name, the new file replaces it. To check whether the file was attached, call <code>GetBusinessPlanAttachmentImportTask</code>. The <i>Attachments per business plan</i> quota limits how many attachments a plan can contain, including imports in progress. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            file_url: <p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>
-            plan_item_id: <p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            file_url (str): <p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>
+            plan_item_id (str, optional): <p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3814,9 +3814,9 @@ class AsyncBusinessPlan:
         """<p>Submits a business plan in <code>DRAFT</code> status for AWS review. The plan status changes to <code>IN_REVIEW</code>, and the task status is <code>IN_PROGRESS</code>. To get the result of the review, call <code>GetBusinessPlanSubmissionTask</code>.</p> <p>The plan must contain the content that its item schema requires. A plan can have only one open submission task. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -3907,20 +3907,20 @@ class AsyncBusinessPlan:
         """<p>Updates an item in a business plan and returns the updated item. Only the fields that you provide change. <code>ContributesToItemIds</code> and <code>Keywords</code> are exceptions: a list that you provide replaces the current list. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status, and you can't change the item's <code>Type</code>.</p> <p>You must provide <code>Name</code> in every update, even one that changes only the <code>Status</code>. To stop working on an item without deleting it, set its <code>Status</code> to <code>DROPPED</code>.</p>
 
         Args:
-            catalog: <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            plan_identifier: <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>
-            name: <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
-            status: <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
-            owner: <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
-            location: <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
-            stage: <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
-            due_at: <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
-            parent_item_id: <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
-            contributes_to_item_ids: <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
-            keywords: <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
-            detail: <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
-            plan_item_id: <p>The ID of the item to update.</p>
+            catalog (str): <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            plan_identifier (str): <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>
+            name (str): <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+            owner (str, optional): <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+            stage (capo_partnercentral_account.types.business_plan_item_stage.BusinessPlanItemStage, optional): <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+            due_at (datetime.datetime, optional): <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+            parent_item_id (str, optional): <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+            contributes_to_item_ids (list[str], optional): <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+            keywords (list[str], optional): <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+            detail (object, optional): <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
+            plan_item_id (str): <p>The ID of the item to update.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -4034,11 +4034,11 @@ class AsyncBusinessPlan:
         """<p>Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>
 
         Args:
-            catalog: <p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            plan_identifier: <p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            association_resource_identifier: <p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>
+            catalog (str): <p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            plan_identifier (str, optional): <p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            association_resource_identifier (str, optional): <p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -4127,16 +4127,16 @@ class AsyncBusinessPlan:
         """<p>Lists business plan items, most recently updated first. To list the items of one plan, provide <code>PlanIdentifier</code>. If you don't, the operation lists the items of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p> <p>The filters match item fields such as <code>Type</code> and <code>Status</code>, not the fields in an item's <code>Detail</code>. Use <code>ParentItemId</code> to list an initiative's activities, <code>ContributionByItemId</code> to list the goals and key performance indicators (KPIs) that an item contributes to, and <code>ContributionToItemId</code> to list the items that contribute to a goal or KPI.</p>
 
         Args:
-            catalog: <p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in one page. The default is 25.</p>
-            next_token: <p>The token for the next page of results, from a previous response.</p>
-            plan_identifier: <p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
-            type: <p>Lists only items of this type.</p>
-            status: <p>Lists only items with this status.</p>
-            location: <p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>
-            parent_item_id: <p>The ID of an initiative, to list its activities.</p>
-            contribution_by_item_id: <p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>
-            contribution_to_item_id: <p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>
+            catalog (str): <p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in one page. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous response.</p>
+            plan_identifier (str, optional): <p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+            type (capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType, optional): <p>Lists only items of this type.</p>
+            status (capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus, optional): <p>Lists only items with this status.</p>
+            location (capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation, optional): <p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>
+            parent_item_id (str, optional): <p>The ID of an initiative, to list its activities.</p>
+            contribution_by_item_id (str, optional): <p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>
+            contribution_to_item_id (str, optional): <p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>

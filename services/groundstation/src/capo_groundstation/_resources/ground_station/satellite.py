@@ -46,7 +46,7 @@ class Satellite:
         """<p>Returns a satellite.</p>
 
         Args:
-            satellite_id: <p>UUID of a satellite.</p>
+            satellite_id (str): <p>UUID of a satellite.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -98,8 +98,8 @@ class Satellite:
         """<p>Returns a list of satellites.</p>
 
         Args:
-            max_results: <p>Maximum number of satellites returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
+            max_results (int, optional): <p>Maximum number of satellites returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -153,7 +153,7 @@ class AsyncSatellite:
         """<p>Returns a satellite.</p>
 
         Args:
-            satellite_id: <p>UUID of a satellite.</p>
+            satellite_id (str): <p>UUID of a satellite.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -206,8 +206,8 @@ class AsyncSatellite:
         """<p>Returns a list of satellites.</p>
 
         Args:
-            max_results: <p>Maximum number of satellites returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
+            max_results (int, optional): <p>Maximum number of satellites returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

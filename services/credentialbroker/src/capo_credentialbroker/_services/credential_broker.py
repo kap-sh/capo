@@ -176,7 +176,7 @@ class CredentialBrokerClient:
         """<p>Completes a consent session. Call this from the handler at your session-binding URL, over a session carrying the same end-user identity that started the flow. On a match the broker obtains the token and holds it for later retrieval. On a mismatch it fails with AccessDeniedException and reason SESSION_BINDING_IDENTITY_MISMATCH, and no token is kept.</p>
 
         Args:
-            session_uri: <p>The session handle from StartOAuthSession.</p>
+            session_uri (str): <p>The session handle from StartOAuthSession.</p>
 
         Raises:
             capo_credentialbroker.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
@@ -227,7 +227,7 @@ class CredentialBrokerClient:
         """<p>Retrieves the API key held by an API key credential provider. The broker reads the key from the AWS Secrets Manager secret the provider was configured with and returns it, so your workload does not need its own access to that secret.</p>
 
         Args:
-            credential_provider_arn: <p>Amazon Resource Name of the credential provider to obtain the key from. The provider must be an API key provider and must be READY.</p>
+            credential_provider_arn (str): <p>Amazon Resource Name of the credential provider to obtain the key from. The provider must be an API key provider and must be READY.</p>
 
         Raises:
             capo_credentialbroker.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
@@ -297,14 +297,14 @@ class CredentialBrokerClient:
         """<p>Retrieves an OAuth access token from a credential provider. The broker authenticates to the provider's authorization server with the client credentials configured on the provider, obtains a token, and returns it — so your workload never handles the provider's client secret.</p> <p>The broker caches the access token it obtains until that token expires, or for up to one hour when the token's own lifetime is longer than an hour. A call made while a cached token is still valid returns that token instead of requesting a new one; set <code>forceAuthentication</code> to bypass the cache and force a fresh request to the authorization server.</p> <p>The grant type you name must be one the provider allows. CLIENT_CREDENTIALS returns a token representing the workload itself; TOKEN_EXCHANGE returns a token that preserves the identity of the caller the workload is acting for; AUTHORIZATION_CODE returns a token representing an end user who granted consent, and requires a consent session that user has already completed, named in <code>sessionUri</code>; JWT_AUTHORIZATION_GRANT presents a signed JWT as the grant, so no client secret is sent on the token request. Of the supported vendors, only Microsoft Entra ID accepts this grant today: Entra implements on-behalf-of delegation with the RFC 7523 JWT bearer grant (<code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>), where other authorization servers use RFC 8693 token exchange.</p>
 
         Args:
-            credential_provider_arn: <p>Amazon Resource Name of the credential provider to obtain the token from. The provider must be an OAuth provider and must be READY.</p>
-            grant_type: <p>How the token is obtained. Must be one of the grant types the provider allows; a grant the provider does not allow is rejected.</p>
-            scopes: <p>The OAuth scopes to request from the authorization server.</p>
-            resources: <p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>
-            audiences: <p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>
-            custom_parameters: <p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>
-            force_authentication: <p>Request a new token from the authorization server even when the broker already holds a valid one for this provider. Defaults to false, which returns the held token when one is available.</p>
-            session_uri: <p>Return the token obtained for a consent session that a user has already completed. Supply the handle returned when the session was started.</p>
+            credential_provider_arn (str): <p>Amazon Resource Name of the credential provider to obtain the token from. The provider must be an OAuth provider and must be READY.</p>
+            grant_type (capo_credentialbroker.types.grant_type.GrantType): <p>How the token is obtained. Must be one of the grant types the provider allows; a grant the provider does not allow is rejected.</p>
+            scopes (list[str], optional): <p>The OAuth scopes to request from the authorization server.</p>
+            resources (list[str], optional): <p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>
+            audiences (list[str], optional): <p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>
+            custom_parameters (dict[str, str], optional): <p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>
+            force_authentication (bool, optional): <p>Request a new token from the authorization server even when the broker already holds a valid one for this provider. Defaults to false, which returns the held token when one is available.</p>
+            session_uri (str, optional): <p>Return the token obtained for a consent session that a user has already completed. Supply the handle returned when the session was started.</p>
 
         Raises:
             capo_credentialbroker.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
@@ -405,13 +405,13 @@ class CredentialBrokerClient:
         """<p>Starts a consent session so an end user can authorize the broker to obtain tokens on their behalf. Returns a URL to send the user's browser to, and a handle identifying the session.</p> <p>Call this when GetOAuthToken returns no token for a provider that requires user consent. When a valid token is already available, this returns it directly and no consent is needed.</p> <p>The operation is not idempotent and takes no idempotency token: it is an OAuth consent-flow step rather than durable resource creation. A replayed session is rejected by <code>CompleteOAuthSessionBinding</code> with <code>SESSION_STATE_CONFLICT</code>.</p>
 
         Args:
-            credential_provider_arn: <p>Amazon Resource Name of the credential provider the user is granting consent for.</p>
-            scopes: <p>The OAuth scopes to request from the authorization server.</p>
-            session_binding_url: <p>The URL the end user's browser is returned to once they have responded to the consent prompt. Must match one of the session-binding URLs allowed on the provider.</p>
-            resources: <p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>
-            audiences: <p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>
-            custom_parameters: <p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>
-            custom_state: <p>An opaque string of your own that is sent back to your session-binding URL unchanged. Use it to tie the response to the request you issued, so your handler can reject a response it did not initiate.</p>
+            credential_provider_arn (str): <p>Amazon Resource Name of the credential provider the user is granting consent for.</p>
+            scopes (list[str], optional): <p>The OAuth scopes to request from the authorization server.</p>
+            session_binding_url (str): <p>The URL the end user's browser is returned to once they have responded to the consent prompt. Must match one of the session-binding URLs allowed on the provider.</p>
+            resources (list[str], optional): <p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>
+            audiences (list[str], optional): <p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>
+            custom_parameters (dict[str, str], optional): <p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>
+            custom_state (str, optional): <p>An opaque string of your own that is sent back to your session-binding URL unchanged. Use it to tie the response to the request you issued, so your handler can reject a response it did not initiate.</p>
 
         Raises:
             capo_credentialbroker.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>

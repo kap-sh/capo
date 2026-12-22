@@ -60,10 +60,10 @@ class DataLakeNamespaceResource:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain data lake namespace. Developers can create the namespaces for a given instance ID.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The description of the namespace.</p>
-            tags: <p>The tags of the namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The description of the namespace.</p>
+            tags (dict[str, str], optional): <p>The tags of the namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -125,8 +125,8 @@ class DataLakeNamespaceResource:
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake namespace. Developers can view the data lake namespace information such as description for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -190,9 +190,9 @@ class DataLakeNamespaceResource:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain data lake namespace. Developers can update the description of a data lake namespace for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The updated description of the data lake namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The updated description of the data lake namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -252,8 +252,8 @@ class DataLakeNamespaceResource:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake namespace and its underling datasets. Developers can delete the existing namespaces for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -316,9 +316,9 @@ class DataLakeNamespaceResource:
         """<p>Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake namespaces. Developers can view the namespaces and the corresponding information such as description for a given instance ID. Note that this API only return custom namespaces, instance pre-defined namespaces are not included.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch next page of namespaces.</p>
-            max_results: <p>The max number of namespaces to fetch in this paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch next page of namespaces.</p>
+            max_results (int, optional): <p>The max number of namespaces to fetch in this paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -391,10 +391,10 @@ class AsyncDataLakeNamespaceResource:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain data lake namespace. Developers can create the namespaces for a given instance ID.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The description of the namespace.</p>
-            tags: <p>The tags of the namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot create namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The description of the namespace.</p>
+            tags (dict[str, str], optional): <p>The tags of the namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -457,8 +457,8 @@ class AsyncDataLakeNamespaceResource:
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake namespace. Developers can view the data lake namespace information such as description for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Besides the namespaces user created, you can also specify the pre-defined namespaces:</p> <ul> <li> <p> <b>asc</b> - Pre-defined namespace containing Amazon Web Services Supply Chain supported datasets, see <a href="https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html">https://docs.aws.amazon.com/aws-supply-chain/latest/userguide/data-model-asc.html</a>.</p> </li> <li> <p> <b>default</b> - Pre-defined namespace containing datasets with custom user-defined schemas.</p> </li> </ul>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -523,9 +523,9 @@ class AsyncDataLakeNamespaceResource:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain data lake namespace. Developers can update the description of a data lake namespace for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
-            description: <p>The updated description of the data lake namespace.</p>
+            instance_id (str): <p>The Amazon Web Services Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot update namespace with name starting with <b>asc</b>, <b>default</b>, <b>scn</b>, <b>aws</b>, <b>amazon</b>, <b>amzn</b> </p>
+            description (str, optional): <p>The updated description of the data lake namespace.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -586,8 +586,8 @@ class AsyncDataLakeNamespaceResource:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake namespace and its underling datasets. Developers can delete the existing namespaces for a given instance ID and namespace name.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            name: <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            name (str): <p>The name of the namespace. Noted you cannot delete pre-defined namespace like <b>asc</b>, <b>default</b> which are only deleted through instance deletion.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -651,9 +651,9 @@ class AsyncDataLakeNamespaceResource:
         """<p>Enables you to programmatically view the list of Amazon Web Services Supply Chain data lake namespaces. Developers can view the namespaces and the corresponding information such as description for a given instance ID. Note that this API only return custom namespaces, instance pre-defined namespaces are not included.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch next page of namespaces.</p>
-            max_results: <p>The max number of namespaces to fetch in this paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch next page of namespaces.</p>
+            max_results (int, optional): <p>The max number of namespaces to fetch in this paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>

@@ -515,7 +515,7 @@ class AsyncProtonClient:
         """<p>Attempts to cancel a component deployment (for a component that is in the <code>IN_PROGRESS</code> deployment status).</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            component_name: <p>The name of the component with the deployment to cancel.</p>
+            component_name (str): <p>The name of the component with the deployment to cancel.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -578,7 +578,7 @@ class AsyncProtonClient:
         """<p>Attempts to cancel an environment deployment on an <a>UpdateEnvironment</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-update.html">Update an environment</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateEnvironment</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
 
         Args:
-            environment_name: <p>The name of the environment with the deployment to cancel.</p>
+            environment_name (str): <p>The name of the environment with the deployment to cancel.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -644,8 +644,8 @@ class AsyncProtonClient:
         """<p>Attempts to cancel a service instance deployment on an <a>UpdateServiceInstance</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-instance-update.html">Update a service instance</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateServiceInstance</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
 
         Args:
-            service_instance_name: <p>The name of the service instance with the deployment to cancel.</p>
-            service_name: <p>The name of the service with the service instance deployment to cancel.</p>
+            service_instance_name (str): <p>The name of the service instance with the deployment to cancel.</p>
+            service_name (str): <p>The name of the service with the service instance deployment to cancel.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -709,7 +709,7 @@ class AsyncProtonClient:
         """<p>Attempts to cancel a service pipeline deployment on an <a>UpdateServicePipeline</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-pipeline-update.html">Update a service pipeline</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateServicePipeline</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
 
         Args:
-            service_name: <p>The name of the service with the service pipeline deployment to cancel.</p>
+            service_name (str): <p>The name of the service with the service pipeline deployment to cancel.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -775,10 +775,10 @@ class AsyncProtonClient:
         """<p>Get the sync status of a repository used for Proton template sync. For more information about template sync, see .</p> <note> <p>A repository sync status isn't tied to the Proton Repository resource (or any other Proton resource). Therefore, tags on an Proton Repository resource have no effect on this action. Specifically, you can't use these tags to control access to this action using Attribute-based access control (ABAC).</p> <p>For more information about ABAC, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-tags">ABAC</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            repository_name: <p>The repository name.</p>
-            repository_provider: <p>The repository provider.</p>
-            branch: <p>The repository branch.</p>
-            sync_type: <p>The repository sync type.</p>
+            repository_name (str): <p>The repository name.</p>
+            repository_provider (str): <p>The repository provider.</p>
+            branch (str): <p>The repository branch.</p>
+            sync_type (str): <p>The repository sync type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -873,8 +873,8 @@ class AsyncProtonClient:
         """<p>Get the status of the synced service instance.</p>
 
         Args:
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            service_instance_name: <p>The name of the service instance that you want the sync status input for.</p>
+            service_name (str): <p>The name of the service that the service instance belongs to.</p>
+            service_instance_name (str): <p>The name of the service instance that you want the sync status input for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -929,9 +929,9 @@ class AsyncProtonClient:
         """<p>Get the status of a template sync.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
-            template_version: <p>The template major version.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
+            template_version (str): <p>The template major version.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -988,10 +988,10 @@ class AsyncProtonClient:
         """<p>List repository sync definitions with detail data.</p>
 
         Args:
-            repository_name: <p>The repository name.</p>
-            repository_provider: <p>The repository provider.</p>
-            sync_type: <p>The sync type. The only supported value is <code>TEMPLATE_SYNC</code>.</p>
-            next_token: <p>A token that indicates the location of the next repository sync definition in the array of repository sync definitions, after the list of repository sync definitions previously requested.</p>
+            repository_name (str): <p>The repository name.</p>
+            repository_provider (str): <p>The repository provider.</p>
+            sync_type (str): <p>The sync type. The only supported value is <code>TEMPLATE_SYNC</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next repository sync definition in the array of repository sync definitions, after the list of repository sync definitions previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1076,9 +1076,9 @@ class AsyncProtonClient:
         """<p>List tags for a resource. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for the listed tags.</p>
-            next_token: <p>A token that indicates the location of the next resource tag in the array of resource tags, after the list of resource tags that was previously requested.</p>
-            max_results: <p>The maximum number of tags to list.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for the listed tags.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next resource tag in the array of resource tags, after the list of resource tags that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of tags to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1166,11 +1166,11 @@ class AsyncProtonClient:
         """<p>Notify Proton of status changes to a provisioned resource when you use self-managed provisioning.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self">Self-managed provisioning</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The provisioned resource Amazon Resource Name (ARN).</p>
-            status: <p>The status of your provisioned resource.</p>
-            outputs: <p>The provisioned resource state change detail data that's returned by Proton.</p>
-            deployment_id: <p>The deployment ID for your provisioned resource.</p>
-            status_message: <p>The deployment status message for your provisioned resource.</p>
+            resource_arn (str): <p>The provisioned resource Amazon Resource Name (ARN).</p>
+            status (str, optional): <p>The status of your provisioned resource.</p>
+            outputs (list[capo_proton.types.output.Output], optional): <p>The provisioned resource state change detail data that's returned by Proton.</p>
+            deployment_id (str, optional): <p>The deployment ID for your provisioned resource.</p>
+            status_message (str, optional): <p>The deployment status message for your provisioned resource.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1243,8 +1243,8 @@ class AsyncProtonClient:
         """<p>Tag a resource. A tag is a key-value pair of metadata that you associate with an Proton resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Proton resource to apply customer tags to.</p>
-            tags: <p>A list of customer tags to apply to the Proton resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Proton resource to apply customer tags to.</p>
+            tags (list[capo_proton.types.tag.Tag]): <p>A list of customer tags to apply to the Proton resource.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1297,8 +1297,8 @@ class AsyncProtonClient:
         """<p>Remove a customer tag from a resource. A tag is a key-value pair of metadata associated with an Proton resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove customer tags from.</p>
-            tag_keys: <p>A list of customer tag keys that indicate the customer tags to be removed from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove customer tags from.</p>
+            tag_keys (list[str]): <p>A list of customer tag keys that indicate the customer tags to be removed from the resource.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1401,10 +1401,10 @@ class AsyncProtonClient:
         """<p>Update Proton settings that are used for multiple services in the Amazon Web Services account.</p>
 
         Args:
-            pipeline_service_role_arn: <p>The Amazon Resource Name (ARN) of the service role you want to use for provisioning pipelines. Assumed by Proton for Amazon Web Services-managed provisioning, and by customer-owned automation for self-managed provisioning.</p> <p>To remove a previously configured ARN, specify an empty string.</p>
-            pipeline_provisioning_repository: <p>A linked repository for pipeline provisioning. Specify it if you have environments configured for self-managed provisioning with services that include pipelines. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>To remove a previously configured repository, set <code>deletePipelineProvisioningRepository</code> to <code>true</code>, and don't set <code>pipelineProvisioningRepository</code>.</p>
-            delete_pipeline_provisioning_repository: <p>Set to <code>true</code> to remove a configured pipeline repository from the account settings. Don't set this field if you are updating the configured pipeline repository.</p>
-            pipeline_codebuild_role_arn: <p>The Amazon Resource Name (ARN) of the service role you want to use for provisioning pipelines. Proton assumes this role for CodeBuild-based provisioning.</p>
+            pipeline_service_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the service role you want to use for provisioning pipelines. Assumed by Proton for Amazon Web Services-managed provisioning, and by customer-owned automation for self-managed provisioning.</p> <p>To remove a previously configured ARN, specify an empty string.</p>
+            pipeline_provisioning_repository (capo_proton.types.repository_branch_input.RepositoryBranchInput, optional): <p>A linked repository for pipeline provisioning. Specify it if you have environments configured for self-managed provisioning with services that include pipelines. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>To remove a previously configured repository, set <code>deletePipelineProvisioningRepository</code> to <code>true</code>, and don't set <code>pipelineProvisioningRepository</code>.</p>
+            delete_pipeline_provisioning_repository (bool, optional): <p>Set to <code>true</code> to remove a configured pipeline repository from the account settings. Don't set this field if you are updating the configured pipeline repository.</p>
+            pipeline_codebuild_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the service role you want to use for provisioning pipelines. Proton assumes this role for CodeBuild-based provisioning.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1468,9 +1468,9 @@ class AsyncProtonClient:
         """<p>Get a list of component Infrastructure as Code (IaC) outputs.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            component_name: <p>The name of the component whose outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            component_name (str): <p>The name of the component whose outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1563,8 +1563,8 @@ class AsyncProtonClient:
         """<p>List provisioned resources for a component with details.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            component_name: <p>The name of the component whose provisioned resources you want.</p>
-            next_token: <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
+            component_name (str): <p>The name of the component whose provisioned resources you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1653,16 +1653,16 @@ class AsyncProtonClient:
         """<p>Create an Proton component. A component is an infrastructure extension for a service instance.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The customer-provided name of the component.</p>
-            description: <p>An optional customer-provided description of the component.</p>
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated with. If you don't specify this, the component isn't attached to any service instance. Specify both <code>serviceInstanceName</code> and <code>serviceName</code> or neither of them.</p>
-            service_instance_name: <p>The name of the service instance that you want to attach this component to. If you don't specify this, the component isn't attached to any service instance. Specify both <code>serviceInstanceName</code> and <code>serviceName</code> or neither of them.</p>
-            environment_name: <p>The name of the Proton environment that you want to associate this component with. You must specify this when you don't specify <code>serviceInstanceName</code> and <code>serviceName</code>.</p>
-            template_file: <p>A path to the Infrastructure as Code (IaC) file describing infrastructure that a custom component provisions.</p> <note> <p>Components support a single IaC file, even if you use Terraform as your template language.</p> </note>
-            manifest: <p>A path to a manifest file that lists the Infrastructure as Code (IaC) file, template language, and rendering engine for infrastructure that a custom component provisions.</p>
-            service_spec: <p>The service spec that you want the component to use to access service inputs. Set this only when you attach the component to a service instance.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton component. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            client_token: <p>The client token for the created component.</p>
+            name (str): <p>The customer-provided name of the component.</p>
+            description (str, optional): <p>An optional customer-provided description of the component.</p>
+            service_name (str, optional): <p>The name of the service that <code>serviceInstanceName</code> is associated with. If you don't specify this, the component isn't attached to any service instance. Specify both <code>serviceInstanceName</code> and <code>serviceName</code> or neither of them.</p>
+            service_instance_name (str, optional): <p>The name of the service instance that you want to attach this component to. If you don't specify this, the component isn't attached to any service instance. Specify both <code>serviceInstanceName</code> and <code>serviceName</code> or neither of them.</p>
+            environment_name (str, optional): <p>The name of the Proton environment that you want to associate this component with. You must specify this when you don't specify <code>serviceInstanceName</code> and <code>serviceName</code>.</p>
+            template_file (str): <p>A path to the Infrastructure as Code (IaC) file describing infrastructure that a custom component provisions.</p> <note> <p>Components support a single IaC file, even if you use Terraform as your template language.</p> </note>
+            manifest (str): <p>A path to a manifest file that lists the Infrastructure as Code (IaC) file, template language, and rendering engine for infrastructure that a custom component provisions.</p>
+            service_spec (str, optional): <p>The service spec that you want the component to use to access service inputs. Set this only when you attach the component to a service instance.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton component. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>The client token for the created component.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1750,7 +1750,7 @@ class AsyncProtonClient:
         """<p>Get detailed data for a component.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the component that you want to get the detailed data for.</p>
+            name (str): <p>The name of the component that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -1809,10 +1809,10 @@ class AsyncProtonClient:
         """Wait until a Component is deployed. Use this after invoking CreateComponent or UpdateComponent
 
         Args:
-            name: <p>The name of the component that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the component that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1865,10 +1865,10 @@ class AsyncProtonClient:
         """Wait until a Component is deleted. Use this after invoking DeleteComponent
 
         Args:
-            name: <p>The name of the component that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the component that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1927,14 +1927,14 @@ class AsyncProtonClient:
         """<p>Update a component.</p> <p>There are a few modes for updating a component. The <code>deploymentType</code> field defines the mode.</p> <note> <p>You can't update a component while its deployment status, or the deployment status of a service instance attached to it, is <code>IN_PROGRESS</code>.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the component to update.</p>
-            deployment_type: <p>The deployment type. It defines the mode for updating a component, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated. You can only specify <code>description</code> in this mode.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the component is deployed and updated with the new <code>serviceSpec</code>, <code>templateSource</code>, and/or <code>type</code> that you provide. Only requested parameters are updated.</p> </dd> </dl>
-            description: <p>An optional customer-provided description of the component.</p>
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated with. Don't specify to keep the component's current service instance attachment. Specify an empty string to detach the component from the service instance it's attached to. Specify non-empty values for both <code>serviceInstanceName</code> and <code>serviceName</code> or for neither of them.</p>
-            service_instance_name: <p>The name of the service instance that you want to attach this component to. Don't specify to keep the component's current service instance attachment. Specify an empty string to detach the component from the service instance it's attached to. Specify non-empty values for both <code>serviceInstanceName</code> and <code>serviceName</code> or for neither of them.</p>
-            service_spec: <p>The service spec that you want the component to use to access service inputs. Set this only when the component is attached to a service instance.</p>
-            template_file: <p>A path to the Infrastructure as Code (IaC) file describing infrastructure that a custom component provisions.</p> <note> <p>Components support a single IaC file, even if you use Terraform as your template language.</p> </note>
-            client_token: <p>The client token for the updated component.</p>
+            name (str): <p>The name of the component to update.</p>
+            deployment_type (str): <p>The deployment type. It defines the mode for updating a component, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated. You can only specify <code>description</code> in this mode.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the component is deployed and updated with the new <code>serviceSpec</code>, <code>templateSource</code>, and/or <code>type</code> that you provide. Only requested parameters are updated.</p> </dd> </dl>
+            description (str, optional): <p>An optional customer-provided description of the component.</p>
+            service_name (str, optional): <p>The name of the service that <code>serviceInstanceName</code> is associated with. Don't specify to keep the component's current service instance attachment. Specify an empty string to detach the component from the service instance it's attached to. Specify non-empty values for both <code>serviceInstanceName</code> and <code>serviceName</code> or for neither of them.</p>
+            service_instance_name (str, optional): <p>The name of the service instance that you want to attach this component to. Don't specify to keep the component's current service instance attachment. Specify an empty string to detach the component from the service instance it's attached to. Specify non-empty values for both <code>serviceInstanceName</code> and <code>serviceName</code> or for neither of them.</p>
+            service_spec (str, optional): <p>The service spec that you want the component to use to access service inputs. Set this only when the component is attached to a service instance.</p>
+            template_file (str, optional): <p>A path to the Infrastructure as Code (IaC) file describing infrastructure that a custom component provisions.</p> <note> <p>Components support a single IaC file, even if you use Terraform as your template language.</p> </note>
+            client_token (str, optional): <p>The client token for the updated component.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2019,7 +2019,7 @@ class AsyncProtonClient:
         """<p>Delete an Proton component resource.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the component to delete.</p>
+            name (str): <p>The name of the component to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2088,11 +2088,11 @@ class AsyncProtonClient:
         """<p>List components with summary data. You can filter the result list by environment, service, or a single service instance.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next component in the array of components, after the list of components that was previously requested.</p>
-            environment_name: <p>The name of an environment for result list filtering. Proton returns components associated with the environment or attached to service instances running in it.</p>
-            service_name: <p>The name of a service for result list filtering. Proton returns components attached to service instances of the service.</p>
-            service_instance_name: <p>The name of a service instance for result list filtering. Proton returns the component attached to the service instance, if any.</p>
-            max_results: <p>The maximum number of components to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next component in the array of components, after the list of components that was previously requested.</p>
+            environment_name (str, optional): <p>The name of an environment for result list filtering. Proton returns components associated with the environment or attached to service instances running in it.</p>
+            service_name (str, optional): <p>The name of a service for result list filtering. Proton returns components attached to service instances of the service.</p>
+            service_instance_name (str, optional): <p>The name of a service instance for result list filtering. Proton returns the component attached to the service instance, if any.</p>
+            max_results (int, optional): <p>The maximum number of components to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2199,11 +2199,11 @@ class AsyncProtonClient:
         """<p>Get detailed data for a deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment that you want to get the detailed data for.</p>
-            environment_name: <p>The name of a environment that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service associated with the given deployment ID.</p>
-            service_instance_name: <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
-            component_name: <p>The name of a component that you want to get the detailed data for.</p>
+            id (str): <p>The ID of the deployment that you want to get the detailed data for.</p>
+            environment_name (str, optional): <p>The name of a environment that you want to get the detailed data for.</p>
+            service_name (str, optional): <p>The name of the service associated with the given deployment ID.</p>
+            service_instance_name (str, optional): <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
+            component_name (str, optional): <p>The name of a component that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2267,7 +2267,7 @@ class AsyncProtonClient:
         """<p>Delete the deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment to delete.</p>
+            id (str): <p>The ID of the deployment to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2336,12 +2336,12 @@ class AsyncProtonClient:
         """<p>List deployments. You can filter the result list by environment, service, or a single service instance.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
-            environment_name: <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
-            service_name: <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
-            service_instance_name: <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
-            component_name: <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
-            max_results: <p>The maximum number of deployments to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
+            environment_name (str, optional): <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
+            service_name (str, optional): <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
+            service_instance_name (str, optional): <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
+            component_name (str, optional): <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
+            max_results (int, optional): <p>The maximum number of deployments to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2443,13 +2443,13 @@ class AsyncProtonClient:
         """<p>Create an environment account connection in an environment account so that environment infrastructure resources can be provisioned in the environment account from a management account.</p> <p>An environment account connection is a secure bi-directional connection between a <i>management account</i> and an <i>environment account</i> that maintains authorization and permissions. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the environment account connection that the first request created.</p>
-            management_account_id: <p>The ID of the management account that accepts or rejects the environment account connection. You create and manage the Proton environment in this account. If the management account accepts the environment account connection, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that's created in the environment account. Proton uses this role to provision infrastructure resources in the associated environment account.</p>
-            environment_name: <p>The name of the Proton environment that's created in the associated management account.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment account connection. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            component_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in the associated environment account. It determines the scope of infrastructure that a component can provision in the account.</p> <p>You must specify <code>componentRoleArn</code> to allow directly defined components to be associated with any environments running in this account.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
-            codebuild_role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role in the environment account. Proton uses this role to provision infrastructure resources using CodeBuild-based provisioning in the associated environment account.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the environment account connection that the first request created.</p>
+            management_account_id (str): <p>The ID of the management account that accepts or rejects the environment account connection. You create and manage the Proton environment in this account. If the management account accepts the environment account connection, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that's created in the environment account. Proton uses this role to provision infrastructure resources in the associated environment account.</p>
+            environment_name (str): <p>The name of the Proton environment that's created in the associated management account.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment account connection. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            component_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in the associated environment account. It determines the scope of infrastructure that a component can provision in the account.</p> <p>You must specify <code>componentRoleArn</code> to allow directly defined components to be associated with any environments running in this account.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            codebuild_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM service role in the environment account. Proton uses this role to provision infrastructure resources using CodeBuild-based provisioning in the associated environment account.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2512,7 +2512,7 @@ class AsyncProtonClient:
         """<p>In an environment account, get the detailed data for an environment account connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            id: <p>The ID of the environment account connection that you want to get the detailed data for.</p>
+            id (str): <p>The ID of the environment account connection that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2565,10 +2565,10 @@ class AsyncProtonClient:
         """<p>In an environment account, update an environment account connection to use a new IAM role.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            id: <p>The ID of the environment account connection to update.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that's associated with the environment account connection to update.</p>
-            component_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in the associated environment account. It determines the scope of infrastructure that a component can provision in the account.</p> <p>The environment account connection must have a <code>componentRoleArn</code> to allow directly defined components to be associated with any environments running in the account.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
-            codebuild_role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role in the environment account. Proton uses this role to provision infrastructure resources using CodeBuild-based provisioning in the associated environment account.</p>
+            id (str): <p>The ID of the environment account connection to update.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that's associated with the environment account connection to update.</p>
+            component_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in the associated environment account. It determines the scope of infrastructure that a component can provision in the account.</p> <p>The environment account connection must have a <code>componentRoleArn</code> to allow directly defined components to be associated with any environments running in the account.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            codebuild_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM service role in the environment account. Proton uses this role to provision infrastructure resources using CodeBuild-based provisioning in the associated environment account.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2625,7 +2625,7 @@ class AsyncProtonClient:
         """<p>In an environment account, delete an environment account connection.</p> <p>After you delete an environment account connection that’s in use by an Proton environment, Proton <i>can’t</i> manage the environment infrastructure resources until a new environment account connection is accepted for the environment account and associated environment. You're responsible for cleaning up provisioned resources that remain without an environment connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            id: <p>The ID of the environment account connection to delete.</p>
+            id (str): <p>The ID of the environment account connection to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2686,11 +2686,11 @@ class AsyncProtonClient:
         """<p>View a list of environment account connections.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            requested_by: <p>The type of account making the <code>ListEnvironmentAccountConnections</code> request.</p>
-            environment_name: <p>The environment name that's associated with each listed environment account connection.</p>
-            statuses: <p>The status details for each listed environment account connection.</p>
-            next_token: <p>A token that indicates the location of the next environment account connection in the array of environment account connections, after the list of environment account connections that was previously requested.</p>
-            max_results: <p>The maximum number of environment account connections to list.</p>
+            requested_by (str): <p>The type of account making the <code>ListEnvironmentAccountConnections</code> request.</p>
+            environment_name (str, optional): <p>The environment name that's associated with each listed environment account connection.</p>
+            statuses (list[str], optional): <p>The status details for each listed environment account connection.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment account connection in the array of environment account connections, after the list of environment account connections that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of environment account connections to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2781,7 +2781,7 @@ class AsyncProtonClient:
         """<p>In a management account, an environment account connection request is accepted. When the environment account connection request is accepted, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            id: <p>The ID of the environment account connection.</p>
+            id (str): <p>The ID of the environment account connection.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2832,7 +2832,7 @@ class AsyncProtonClient:
         """<p>In a management account, reject an environment account connection from another environment account.</p> <p>After you reject an environment account connection request, you <i>can't</i> accept or use the rejected environment account connection.</p> <p>You <i>can’t</i> reject an environment account connection that's connected to an environment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
 
         Args:
-            id: <p>The ID of the environment account connection to reject.</p>
+            id (str): <p>The ID of the environment account connection to reject.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2889,9 +2889,9 @@ class AsyncProtonClient:
         """<p>List the infrastructure as code outputs for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -2984,8 +2984,8 @@ class AsyncProtonClient:
         """<p>List the provisioned resources for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3078,18 +3078,18 @@ class AsyncProtonClient:
         """<p>Deploy a new environment. An Proton environment is created from an environment template that defines infrastructure and resources that can be shared across services.</p> <p class="title"> <b>You can provision environments using the following methods:</b> </p> <ul> <li> <p>Amazon Web Services-managed provisioning: Proton makes direct calls to provision your resources.</p> </li> <li> <p>Self-managed provisioning: Proton makes pull requests on your repository to provide compiled infrastructure as code (IaC) files that your IaC engine uses to provision resources.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html">Environments</a> and <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html">Provisioning methods</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the environment.</p>
-            template_name: <p>The name of the environment template. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Environment Templates</a> in the <i>Proton User Guide</i>.</p>
-            template_major_version: <p>The major version of the environment template.</p>
-            template_minor_version: <p>The minor version of the environment template.</p>
-            description: <p>A description of the environment that's being created and deployed.</p>
-            spec: <p>A YAML formatted string that provides inputs as defined in the environment template bundle schema file. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html">Environments</a> in the <i>Proton User Guide</i>.</p>
-            proton_service_role_arn: <p>The Amazon Resource Name (ARN) of the Proton service role that allows Proton to make calls to other services on your behalf.</p> <p>To use Amazon Web Services-managed provisioning for the environment, specify either the <code>environmentAccountConnectionId</code> or <code>protonServiceRoleArn</code> parameter and omit the <code>provisioningRepository</code> parameter.</p>
-            environment_account_connection_id: <p>The ID of the environment account connection that you provide if you're provisioning your environment infrastructure resources to an environment account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p> <p>To use Amazon Web Services-managed provisioning for the environment, specify either the <code>environmentAccountConnectionId</code> or <code>protonServiceRoleArn</code> parameter and omit the <code>provisioningRepository</code> parameter.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            provisioning_repository: <p>The linked repository that you use to host your rendered infrastructure templates for self-managed provisioning. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>To use self-managed provisioning for the environment, specify this parameter and omit the <code>environmentAccountConnectionId</code> and <code>protonServiceRoleArn</code> parameters.</p>
-            component_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in this environment. It determines the scope of infrastructure that a component can provision.</p> <p>You must specify <code>componentRoleArn</code> to allow directly defined components to be associated with this environment.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
-            codebuild_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that allows Proton to provision infrastructure using CodeBuild-based provisioning on your behalf.</p> <p>To use CodeBuild-based provisioning for the environment or for any service instance running in the environment, specify either the <code>environmentAccountConnectionId</code> or <code>codebuildRoleArn</code> parameter.</p>
+            name (str): <p>The name of the environment.</p>
+            template_name (str): <p>The name of the environment template. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Environment Templates</a> in the <i>Proton User Guide</i>.</p>
+            template_major_version (str): <p>The major version of the environment template.</p>
+            template_minor_version (str, optional): <p>The minor version of the environment template.</p>
+            description (str, optional): <p>A description of the environment that's being created and deployed.</p>
+            spec (str): <p>A YAML formatted string that provides inputs as defined in the environment template bundle schema file. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html">Environments</a> in the <i>Proton User Guide</i>.</p>
+            proton_service_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Proton service role that allows Proton to make calls to other services on your behalf.</p> <p>To use Amazon Web Services-managed provisioning for the environment, specify either the <code>environmentAccountConnectionId</code> or <code>protonServiceRoleArn</code> parameter and omit the <code>provisioningRepository</code> parameter.</p>
+            environment_account_connection_id (str, optional): <p>The ID of the environment account connection that you provide if you're provisioning your environment infrastructure resources to an environment account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p> <p>To use Amazon Web Services-managed provisioning for the environment, specify either the <code>environmentAccountConnectionId</code> or <code>protonServiceRoleArn</code> parameter and omit the <code>provisioningRepository</code> parameter.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            provisioning_repository (capo_proton.types.repository_branch_input.RepositoryBranchInput, optional): <p>The linked repository that you use to host your rendered infrastructure templates for self-managed provisioning. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>To use self-managed provisioning for the environment, specify this parameter and omit the <code>environmentAccountConnectionId</code> and <code>protonServiceRoleArn</code> parameters.</p>
+            component_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in this environment. It determines the scope of infrastructure that a component can provision.</p> <p>You must specify <code>componentRoleArn</code> to allow directly defined components to be associated with this environment.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            codebuild_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that allows Proton to provision infrastructure using CodeBuild-based provisioning on your behalf.</p> <p>To use CodeBuild-based provisioning for the environment or for any service instance running in the environment, specify either the <code>environmentAccountConnectionId</code> or <code>codebuildRoleArn</code> parameter.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3181,7 +3181,7 @@ class AsyncProtonClient:
         """<p>Get detailed data for an environment.</p>
 
         Args:
-            name: <p>The name of the environment that you want to get the detailed data for.</p>
+            name (str): <p>The name of the environment that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3242,10 +3242,10 @@ class AsyncProtonClient:
         """Wait until an Environment is deployed. Use this after invoking CreateEnvironment or UpdateEnvironment
 
         Args:
-            name: <p>The name of the environment that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the environment that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3313,17 +3313,17 @@ class AsyncProtonClient:
         """<p>Update an environment.</p> <p>If the environment is associated with an environment account connection, <i>don't</i> update or include the <code>protonServiceRoleArn</code> and <code>provisioningRepository</code> parameter to update or connect to an environment account connection.</p> <p>You can only update to a new environment account connection if that connection was created in the same environment account that the current environment account connection was created in. The account connection must also be associated with the current environment.</p> <p>If the environment <i>isn't</i> associated with an environment account connection, <i>don't</i> update or include the <code>environmentAccountConnectionId</code> parameter. You <i>can't</i> update or connect the environment to an environment account connection if it <i>isn't</i> already associated with an environment connection.</p> <p>You can update either the <code>environmentAccountConnectionId</code> or <code>protonServiceRoleArn</code> parameter and value. You can’t update both.</p> <p>If the environment was configured for Amazon Web Services-managed provisioning, omit the <code>provisioningRepository</code> parameter.</p> <p>If the environment was configured for self-managed provisioning, specify the <code>provisioningRepository</code> parameter and omit the <code>protonServiceRoleArn</code> and <code>environmentAccountConnectionId</code> parameters.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html">Environments</a> and <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html">Provisioning methods</a> in the <i>Proton User Guide</i>.</p> <p>There are four modes for updating an environment. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include minor or major version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can also specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
 
         Args:
-            name: <p>The name of the environment to update.</p>
-            description: <p>A description of the environment update.</p>
-            spec: <p>The formatted specification that defines the update.</p>
-            template_major_version: <p>The major version of the environment to update.</p>
-            template_minor_version: <p>The minor version of the environment to update.</p>
-            proton_service_role_arn: <p>The Amazon Resource Name (ARN) of the Proton service role that allows Proton to make API calls to other services your behalf.</p>
-            deployment_type: <p>There are four modes for updating an environment. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can also specify a different major version that is higher than the major version in use and a minor version (optional).</p> </dd> </dl>
-            environment_account_connection_id: <p>The ID of the environment account connection.</p> <p>You can only update to a new environment account connection if it was created in the same environment account that the current environment account connection was created in and is associated with the current environment.</p>
-            provisioning_repository: <p>The linked repository that you use to host your rendered infrastructure templates for self-managed provisioning. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p>
-            component_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in this environment. It determines the scope of infrastructure that a component can provision.</p> <p>The environment must have a <code>componentRoleArn</code> to allow directly defined components to be associated with the environment.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
-            codebuild_role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that allows Proton to provision infrastructure using CodeBuild-based provisioning on your behalf.</p>
+            name (str): <p>The name of the environment to update.</p>
+            description (str, optional): <p>A description of the environment update.</p>
+            spec (str, optional): <p>The formatted specification that defines the update.</p>
+            template_major_version (str, optional): <p>The major version of the environment to update.</p>
+            template_minor_version (str, optional): <p>The minor version of the environment to update.</p>
+            proton_service_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Proton service role that allows Proton to make API calls to other services your behalf.</p>
+            deployment_type (str): <p>There are four modes for updating an environment. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the environment is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can also specify a different major version that is higher than the major version in use and a minor version (optional).</p> </dd> </dl>
+            environment_account_connection_id (str, optional): <p>The ID of the environment account connection.</p> <p>You can only update to a new environment account connection if it was created in the same environment account that the current environment account connection was created in and is associated with the current environment.</p>
+            provisioning_repository (capo_proton.types.repository_branch_input.RepositoryBranchInput, optional): <p>The linked repository that you use to host your rendered infrastructure templates for self-managed provisioning. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p>
+            component_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that Proton uses when provisioning directly defined components in this environment. It determines the scope of infrastructure that a component can provision.</p> <p>The environment must have a <code>componentRoleArn</code> to allow directly defined components to be associated with the environment.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            codebuild_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM service role that allows Proton to provision infrastructure using CodeBuild-based provisioning on your behalf.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3414,7 +3414,7 @@ class AsyncProtonClient:
         """<p>Delete an environment.</p>
 
         Args:
-            name: <p>The name of the environment to delete.</p>
+            name (str): <p>The name of the environment to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3479,9 +3479,9 @@ class AsyncProtonClient:
         """<p>List environments with detail data summaries.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next environment in the array of environments, after the list of environments that was previously requested.</p>
-            max_results: <p>The maximum number of environments to list.</p>
-            environment_templates: <p>An array of the versions of the environment template.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment in the array of environments, after the list of environments that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of environments to list.</p>
+            environment_templates (list[capo_proton.types.environment_template_filter.EnvironmentTemplateFilter], optional): <p>An array of the versions of the environment template.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3576,12 +3576,12 @@ class AsyncProtonClient:
         """<p>Create an environment template for Proton. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Environment Templates</a> in the <i>Proton User Guide</i>.</p> <p>You can create an environment template in one of the two following ways:</p> <ul> <li> <p>Register and publish a <i>standard</i> environment template that instructs Proton to deploy and manage environment infrastructure.</p> </li> <li> <p>Register and publish a <i>customer managed</i> environment template that connects Proton to your existing provisioned infrastructure that you manage. Proton <i>doesn't</i> manage your existing provisioned infrastructure. To create an environment template for customer provisioned and managed infrastructure, include the <code>provisioning</code> parameter and set the value to <code>CUSTOMER_MANAGED</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/template-create.html">Register and publish an environment template</a> in the <i>Proton User Guide</i>.</p> </li> </ul>
 
         Args:
-            name: <p>The name of the environment template.</p>
-            display_name: <p>The environment template name as displayed in the developer interface.</p>
-            description: <p>A description of the environment template.</p>
-            encryption_key: <p>A customer provided encryption key that Proton uses to encrypt data.</p>
-            provisioning: <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the environment template.</p>
+            display_name (str, optional): <p>The environment template name as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that Proton uses to encrypt data.</p>
+            provisioning (str, optional): <p>When included, indicates that the environment template is for customer provisioned and managed infrastructure.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3669,7 +3669,7 @@ class AsyncProtonClient:
         """<p>Get detailed data for an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template that you want to get the detailed data for.</p>
+            name (str): <p>The name of the environment template that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3731,9 +3731,9 @@ class AsyncProtonClient:
         """<p>Update an environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to update.</p>
-            display_name: <p>The name of the environment template to update as displayed in the developer interface.</p>
-            description: <p>A description of the environment template update.</p>
+            name (str): <p>The name of the environment template to update.</p>
+            display_name (str, optional): <p>The name of the environment template to update as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the environment template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3813,7 +3813,7 @@ class AsyncProtonClient:
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>
 
         Args:
-            name: <p>The name of the environment template to delete.</p>
+            name (str): <p>The name of the environment template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3879,8 +3879,8 @@ class AsyncProtonClient:
         """<p>List environment templates.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
-            max_results: <p>The maximum number of environment templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment template in the array of environment templates, after the list of environment templates that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of environment templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -3972,12 +3972,12 @@ class AsyncProtonClient:
         """<p>Create a new major or minor version of an environment template. A major version of an environment template is a version that <i>isn't</i> backwards compatible. A minor version of an environment template is a version that's backwards compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
-            template_name: <p>The name of the environment template.</p>
-            description: <p>A description of the new version of an environment template.</p>
-            major_version: <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            description (str, optional): <p>A description of the new version of an environment template.</p>
+            major_version (str, optional): <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4064,9 +4064,9 @@ class AsyncProtonClient:
         """<p>Get detailed data for a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get environment template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4135,12 +4135,12 @@ class AsyncProtonClient:
         """Wait until an EnvironmentTemplateVersion is registered. Use this after invoking CreateEnvironmentTemplateVersion
 
         Args:
-            template_name: <p>The name of the environment template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get environment template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4207,11 +4207,11 @@ class AsyncProtonClient:
         """<p>Update a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To update a major version of an environment template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
-            description: <p>A description of environment template version to update.</p>
-            status: <p>The status of the environment template minor version to update.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>To update a major version of an environment template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of environment template version to update.</p>
+            status (str, optional): <p>The status of the environment template minor version to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4293,9 +4293,9 @@ class AsyncProtonClient:
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>The environment template major version to delete.</p>
-            minor_version: <p>The environment template minor version to delete.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>The environment template major version to delete.</p>
+            minor_version (str): <p>The environment template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4367,10 +4367,10 @@ class AsyncProtonClient:
         """<p>List major or minor versions of an environment template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of an environment template to list.</p>
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of an environment template to list.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4472,11 +4472,11 @@ class AsyncProtonClient:
         """<p>Create and register a link to a repository. Proton uses the link to repeatedly access the repository, to either push to it (self-managed provisioning) or pull from it (template sync). You can share a linked repository across multiple resources (like environments using self-managed provisioning, or synced templates). When you create a repository link, Proton creates a <a href="https://docs.aws.amazon.com/proton/latest/userguide/using-service-linked-roles.html">service-linked role</a> for you.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self">Self-managed provisioning</a>, <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a>, and <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            connection_arn: <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
-            encryption_key: <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
+            encryption_key (str, optional): <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4534,8 +4534,8 @@ class AsyncProtonClient:
         """<p>Get detail data for a linked repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4587,8 +4587,8 @@ class AsyncProtonClient:
         """<p>De-register and unlink your repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4643,8 +4643,8 @@ class AsyncProtonClient:
         """<p>List linked repositories with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
-            max_results: <p>The maximum number of repositories to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
+            max_results (int, optional): <p>The maximum number of repositories to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4725,10 +4725,10 @@ class AsyncProtonClient:
         """<p>Get a list service of instance Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_instance_name: <p>The name of the service instance whose outputs you want.</p>
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            service_instance_name (str): <p>The name of the service instance whose outputs you want.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4829,9 +4829,9 @@ class AsyncProtonClient:
         """<p>List provisioned resources for a service instance with details.</p>
 
         Args:
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            service_instance_name: <p>The name of the service instance whose provisioned resources you want.</p>
-            next_token: <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            service_instance_name (str): <p>The name of the service instance whose provisioned resources you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -4921,13 +4921,13 @@ class AsyncProtonClient:
         """<p>Create a service instance.</p>
 
         Args:
-            name: <p>The name of the service instance to create.</p>
-            service_name: <p>The name of the service the service instance is added to.</p>
-            spec: <p>The spec for the service instance you want to create.</p>
-            template_major_version: <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            template_minor_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            client_token: <p>The client token of the service instance to create.</p>
+            name (str): <p>The name of the service instance to create.</p>
+            service_name (str): <p>The name of the service the service instance is added to.</p>
+            spec (str): <p>The spec for the service instance you want to create.</p>
+            template_major_version (str, optional): <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            template_minor_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>The client token of the service instance to create.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5013,8 +5013,8 @@ class AsyncProtonClient:
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
 
         Args:
-            name: <p>The name of a service instance that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service that you want the service instance input for.</p>
+            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name (str): <p>The name of the service that you want the service instance input for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5079,11 +5079,11 @@ class AsyncProtonClient:
         """Wait until a ServiceInstance is deployed. Use this after invoking CreateService or UpdateServiceInstance
 
         Args:
-            name: <p>The name of a service instance that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service that you want the service instance input for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name (str): <p>The name of the service that you want the service instance input for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5145,13 +5145,13 @@ class AsyncProtonClient:
         """<p>Update a service instance.</p> <p>There are a few modes for updating a service instance. The <code>deploymentType</code> field defines the mode.</p> <note> <p>You can't update a service instance while its deployment status, or the deployment status of a component attached to it, is <code>IN_PROGRESS</code>.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            name: <p>The name of the service instance to update.</p>
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            deployment_type: <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
-            spec: <p>The formatted specification that defines the service instance update.</p>
-            template_major_version: <p>The major version of the service template to update.</p>
-            template_minor_version: <p>The minor version of the service template to update.</p>
-            client_token: <p>The client token of the service instance to update.</p>
+            name (str): <p>The name of the service instance to update.</p>
+            service_name (str): <p>The name of the service that the service instance belongs to.</p>
+            deployment_type (str): <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
+            spec (str, optional): <p>The formatted specification that defines the service instance update.</p>
+            template_major_version (str, optional): <p>The major version of the service template to update.</p>
+            template_minor_version (str, optional): <p>The minor version of the service template to update.</p>
+            client_token (str, optional): <p>The client token of the service instance to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5247,12 +5247,12 @@ class AsyncProtonClient:
         """<p>List service instances with summary data. This action lists service instances of all services in the Amazon Web Services account.</p>
 
         Args:
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            next_token: <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
-            max_results: <p>The maximum number of service instances to list.</p>
-            filters: <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
-            sort_by: <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
-            sort_order: <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
+            service_name (str, optional): <p>The name of the service that the service instance belongs to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service instances to list.</p>
+            filters (list[capo_proton.types.list_service_instances_filter.ListServiceInstancesFilter], optional): <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
+            sort_by (str, optional): <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
+            sort_order (str, optional): <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5362,9 +5362,9 @@ class AsyncProtonClient:
         """<p>Get a list of service pipeline Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_name: <p>The name of the service whose pipeline's outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment you want the outputs for.</p>
+            service_name (str): <p>The name of the service whose pipeline's outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment you want the outputs for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5461,8 +5461,8 @@ class AsyncProtonClient:
         """<p>List provisioned resources for a service and pipeline with details.</p>
 
         Args:
-            service_name: <p>The name of the service whose pipeline's provisioned resources you want.</p>
-            next_token: <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
+            service_name (str): <p>The name of the service whose pipeline's provisioned resources you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5547,11 +5547,11 @@ class AsyncProtonClient:
         """<p>Update the service pipeline.</p> <p>There are four modes for updating a service pipeline. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) major and minor version of the current template by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
 
         Args:
-            service_name: <p>The name of the service to that the pipeline is associated with.</p>
-            spec: <p>The spec for the service pipeline to update.</p>
-            deployment_type: <p>The deployment type.</p> <p>There are four modes for updating a service pipeline. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
-            template_major_version: <p>The major version of the service template that was used to create the service that the pipeline is associated with.</p>
-            template_minor_version: <p>The minor version of the service template that was used to create the service that the pipeline is associated with.</p>
+            service_name (str): <p>The name of the service to that the pipeline is associated with.</p>
+            spec (str): <p>The spec for the service pipeline to update.</p>
+            deployment_type (str): <p>The deployment type.</p> <p>There are four modes for updating a service pipeline. The <code>deploymentType</code> field defines the mode.</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this <code>deployment-type</code>.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service pipeline is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
+            template_major_version (str, optional): <p>The major version of the service template that was used to create the service that the pipeline is associated with.</p>
+            template_minor_version (str, optional): <p>The minor version of the service template that was used to create the service that the pipeline is associated with.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5642,16 +5642,16 @@ class AsyncProtonClient:
         """<p>Create an Proton service. An Proton service is an instantiation of a service template and often includes several service instances and pipeline. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-services.html">Services</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The service name.</p>
-            description: <p>A description of the Proton service.</p>
-            template_name: <p>The name of the service template that's used to create the service.</p>
-            template_major_version: <p>The major version of the service template that was used to create the service.</p>
-            template_minor_version: <p>The minor version of the service template that was used to create the service.</p>
-            spec: <p>A link to a spec file that provides inputs as defined in the service template bundle schema file. The spec file is in YAML format. <i>Don’t</i> include pipeline inputs in the spec if your service template <i>doesn’t</i> include a service pipeline. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-create-svc.html">Create a service</a> in the <i>Proton User Guide</i>.</p>
-            repository_connection_arn: <p>The Amazon Resource Name (ARN) of the repository connection. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol">Setting up an AWS CodeStar connection</a> in the <i>Proton User Guide</i>. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
-            repository_id: <p>The ID of the code repository. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
-            branch_name: <p>The name of the code repository branch that holds the code that's deployed in Proton. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The service name.</p>
+            description (str, optional): <p>A description of the Proton service.</p>
+            template_name (str): <p>The name of the service template that's used to create the service.</p>
+            template_major_version (str): <p>The major version of the service template that was used to create the service.</p>
+            template_minor_version (str, optional): <p>The minor version of the service template that was used to create the service.</p>
+            spec (str): <p>A link to a spec file that provides inputs as defined in the service template bundle schema file. The spec file is in YAML format. <i>Don’t</i> include pipeline inputs in the spec if your service template <i>doesn’t</i> include a service pipeline. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-create-svc.html">Create a service</a> in the <i>Proton User Guide</i>.</p>
+            repository_connection_arn (str, optional): <p>The Amazon Resource Name (ARN) of the repository connection. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol">Setting up an AWS CodeStar connection</a> in the <i>Proton User Guide</i>. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
+            repository_id (str, optional): <p>The ID of the code repository. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
+            branch_name (str, optional): <p>The name of the code repository branch that holds the code that's deployed in Proton. <i>Don't</i> include this parameter if your service template <i>doesn't</i> include a service pipeline.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5737,7 +5737,7 @@ class AsyncProtonClient:
         """<p>Get detailed data for a service.</p>
 
         Args:
-            name: <p>The name of the service that you want to get the detailed data for.</p>
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -5796,10 +5796,10 @@ class AsyncProtonClient:
         """Wait until an Service has deployed its instances and possibly pipeline. Use this after invoking CreateService
 
         Args:
-            name: <p>The name of the service that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5868,10 +5868,10 @@ class AsyncProtonClient:
         """Wait until a Service, its instances, and possibly pipeline have been deployed after UpdateService is invoked
 
         Args:
-            name: <p>The name of the service that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5949,10 +5949,10 @@ class AsyncProtonClient:
         """Wait until a Service, its instances, and possibly pipeline have been deleted after DeleteService is invoked
 
         Args:
-            name: <p>The name of the service that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6001,10 +6001,10 @@ class AsyncProtonClient:
         """Wait until an ServicePipeline is deployed. Use this after invoking CreateService or UpdateServicePipeline
 
         Args:
-            name: <p>The name of the service that you want to get the detailed data for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6056,9 +6056,9 @@ class AsyncProtonClient:
         """<p>Edit a service description or use a spec to add and delete service instances.</p> <note> <p>Existing service instances and the service pipeline <i>can't</i> be edited using this API. They can only be deleted.</p> </note> <p>Use the <code>description</code> parameter to modify the description.</p> <p>Edit the <code>spec</code> parameter to add or delete instances.</p> <note> <p>You can't delete a service instance (remove it from the spec) if it has an attached component.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            name: <p>The name of the service to edit.</p>
-            description: <p>The edited service description.</p>
-            spec: <p>Lists the service instances to add and the existing service instances to remain. Omit the existing service instances to delete from the list. <i>Don't</i> include edits to the existing service instances or pipeline. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-update.html">Edit a service</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the service to edit.</p>
+            description (str, optional): <p>The edited service description.</p>
+            spec (str, optional): <p>Lists the service instances to add and the existing service instances to remain. Omit the existing service instances to delete from the list. <i>Don't</i> include edits to the existing service instances or pipeline. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-update.html">Edit a service</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6133,7 +6133,7 @@ class AsyncProtonClient:
         """<p>Delete a service, with its instances and pipeline.</p> <note> <p>You can't delete a service if it has any service instances that have components attached to them.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            name: <p>The name of the service to delete.</p>
+            name (str): <p>The name of the service to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6195,8 +6195,8 @@ class AsyncProtonClient:
         """<p>List services with summaries of detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next service in the array of services, after the list of services that was previously requested.</p>
-            max_results: <p>The maximum number of services to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service in the array of services, after the list of services that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of services to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6282,8 +6282,8 @@ class AsyncProtonClient:
         """<p>Get detailed data for the service sync blocker summary.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
-            service_instance_name: <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
+            service_instance_name (str, optional): <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6336,8 +6336,8 @@ class AsyncProtonClient:
         """<p>Update the service sync blocker by resolving it.</p>
 
         Args:
-            id: <p>The ID of the service sync blocker.</p>
-            resolved_reason: <p>The reason the service sync blocker was resolved.</p>
+            id (str): <p>The ID of the service sync blocker.</p>
+            resolved_reason (str): <p>The reason the service sync blocker was resolved.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6393,11 +6393,11 @@ class AsyncProtonClient:
         """<p>Create the Proton Ops configuration file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name.</p>
-            branch: <p>The repository branch for your Proton Ops file.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name.</p>
+            branch (str): <p>The repository branch for your Proton Ops file.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6452,7 +6452,7 @@ class AsyncProtonClient:
         """<p>Get detailed information for the service sync configuration.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6506,11 +6506,11 @@ class AsyncProtonClient:
         """<p>Update the Proton Ops config file.</p>
 
         Args:
-            service_name: <p>The name of the service the Proton Ops file is for.</p>
-            repository_provider: <p>The name of the repository provider where the Proton Ops file is found.</p>
-            repository_name: <p>The name of the repository where the Proton Ops file is found.</p>
-            branch: <p>The name of the code repository branch where the Proton Ops file is found.</p>
-            file_path: <p>The path to the Proton Ops file.</p>
+            service_name (str): <p>The name of the service the Proton Ops file is for.</p>
+            repository_provider (str): <p>The name of the repository provider where the Proton Ops file is found.</p>
+            repository_name (str): <p>The name of the repository where the Proton Ops file is found.</p>
+            branch (str): <p>The name of the code repository branch where the Proton Ops file is found.</p>
+            file_path (str): <p>The path to the Proton Ops file.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6565,7 +6565,7 @@ class AsyncProtonClient:
         """<p>Delete the Proton Ops file.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to delete the service sync configuration for.</p>
+            service_name (str): <p>The name of the service that you want to delete the service sync configuration for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6623,12 +6623,12 @@ class AsyncProtonClient:
         """<p>Create a service template. The administrator creates a service template to define standardized infrastructure and an optional CI/CD service pipeline. Developers, in turn, select the service template from Proton. If the selected service template includes a service pipeline definition, they provide a link to their source code repository. Proton then deploys and manages the infrastructure defined by the selected service template. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Proton templates</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the service template.</p>
-            display_name: <p>The name of the service template as displayed in the developer interface.</p>
-            description: <p>A description of the service template.</p>
-            encryption_key: <p>A customer provided encryption key that's used to encrypt data.</p>
-            pipeline_provisioning: <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the service template.</p>
+            display_name (str, optional): <p>The name of the service template as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that's used to encrypt data.</p>
+            pipeline_provisioning (str, optional): <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6712,7 +6712,7 @@ class AsyncProtonClient:
         """<p>Get detailed data for a service template.</p>
 
         Args:
-            name: <p>The name of the service template that you want to get detailed data for.</p>
+            name (str): <p>The name of the service template that you want to get detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6774,9 +6774,9 @@ class AsyncProtonClient:
         """<p>Update a service template.</p>
 
         Args:
-            name: <p>The name of the service template to update.</p>
-            display_name: <p>The name of the service template to update that's displayed in the developer interface.</p>
-            description: <p>A description of the service template update.</p>
+            name (str): <p>The name of the service template to update.</p>
+            display_name (str, optional): <p>The name of the service template to update that's displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6854,7 +6854,7 @@ class AsyncProtonClient:
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>
 
         Args:
-            name: <p>The name of the service template to delete.</p>
+            name (str): <p>The name of the service template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -6918,8 +6918,8 @@ class AsyncProtonClient:
         """<p>List service templates with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
-            max_results: <p>The maximum number of service templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7015,14 +7015,14 @@ class AsyncProtonClient:
         """<p>Create a new major or minor version of a service template. A major version of a service template is a version that <i>isn't</i> backward compatible. A minor version of a service template is a version that's backward compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
-            template_name: <p>The name of the service template.</p>
-            description: <p>A description of the new version of a service template.</p>
-            major_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the service template version that the first request created.</p>
+            template_name (str): <p>The name of the service template.</p>
+            description (str, optional): <p>A description of the new version of a service template.</p>
+            major_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p> <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of a service template.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput]): <p>An array of environment template objects that are compatible with the new service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7112,9 +7112,9 @@ class AsyncProtonClient:
         """<p>Get detailed data for a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get service template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7183,12 +7183,12 @@ class AsyncProtonClient:
         """Wait until a ServiceTemplateVersion is registered. Use this after invoking CreateServiceTemplateVersion
 
         Args:
-            template_name: <p>The name of the service template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get service template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7261,13 +7261,13 @@ class AsyncProtonClient:
         """<p>Update a major or minor version of a service template.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To update a major version of a service template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
-            description: <p>A description of a service template version to update.</p>
-            status: <p>The status of the service template minor version to update.</p>
-            compatible_environment_templates: <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
-            supported_component_sources: <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>To update a major version of a service template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of a service template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of a service template version to update.</p>
+            status (str, optional): <p>The status of the service template minor version to update.</p>
+            compatible_environment_templates (list[capo_proton.types.compatible_environment_template_input.CompatibleEnvironmentTemplateInput], optional): <p>An array of environment template objects that are compatible with this service template version. A service instance based on this service template version can run in environments based on compatible templates.</p>
+            supported_component_sources (list[str], optional): <p>An array of supported component sources. Components with supported sources can be attached to service instances based on this service template version.</p> <note> <p>A change to <code>supportedComponentSources</code> doesn't impact existing component attachments to instances based on this template version. A change only affects later associations.</p> </note> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7355,9 +7355,9 @@ class AsyncProtonClient:
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
 
         Args:
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>The service template major version to delete.</p>
-            minor_version: <p>The service template minor version to delete.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str): <p>The service template major version to delete.</p>
+            minor_version (str): <p>The service template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7429,10 +7429,10 @@ class AsyncProtonClient:
         """<p>List major or minor versions of a service template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of a service template to list.</p>
-            template_name: <p>The name of the service template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of a service template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of a service template to list.</p>
+            template_name (str): <p>The name of the service template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of a service template, include <code>major Version</code>.</p> <p>To view a list of major versions of a service template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7535,12 +7535,12 @@ class AsyncProtonClient:
         """<p>Set up a template to create new template versions automatically by tracking a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>When a commit is pushed to your linked repository, Proton checks for changes to your repository template bundles. If it detects a template bundle change, a new major or minor version of its template is created, if the version doesn’t already exist. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            template_name: <p>The name of your registered template.</p>
-            template_type: <p>The type of the registered template.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The name of your registered template.</p>
+            template_type (str): <p>The type of the registered template.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7600,8 +7600,8 @@ class AsyncProtonClient:
         """<p>Get detail data for a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7657,12 +7657,12 @@ class AsyncProtonClient:
         """<p>Update template sync configuration parameters, except for the <code>templateName</code> and <code>templateType</code>. Repository details (branch, name, and provider) should be of a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p>
 
         Args:
-            template_name: <p>The synced template name.</p>
-            template_type: <p>The synced template type.</p>
-            repository_provider: <p>The repository provider.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The synced template name.</p>
+            template_type (str): <p>The synced template type.</p>
+            repository_provider (str): <p>The repository provider.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -7720,8 +7720,8 @@ class AsyncProtonClient:
         """<p>Delete a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

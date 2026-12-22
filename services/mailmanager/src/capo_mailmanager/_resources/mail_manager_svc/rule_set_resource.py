@@ -61,10 +61,10 @@ class RuleSetResource:
         """<p>Provision a new rule set.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            rule_set_name: <p>A user-friendly name for the rule set.</p>
-            rules: <p>Conditional rules that are evaluated for determining actions on email.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            rule_set_name (str): <p>A user-friendly name for the rule set.</p>
+            rules (list[capo_mailmanager.types.rule.Rule]): <p>Conditional rules that are evaluated for determining actions on email.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -138,7 +138,7 @@ class RuleSetResource:
         """<p>Fetch attributes of a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set to be retrieved.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -207,9 +207,9 @@ class RuleSetResource:
         """<p>Update attributes of an already provisioned rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of a rule set you want to update.</p>
-            rule_set_name: <p>A user-friendly name for the rule set resource.</p>
-            rules: <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
+            rule_set_id (str): <p>The identifier of a rule set you want to update.</p>
+            rule_set_name (str, optional): <p>A user-friendly name for the rule set resource.</p>
+            rules (list[capo_mailmanager.types.rule.Rule], optional): <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -281,7 +281,7 @@ class RuleSetResource:
         """<p>Delete a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set resource to delete.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -342,9 +342,9 @@ class RuleSetResource:
         """<p>List rule sets for this account.</p>
 
         Args:
-            filter: <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
+            filter (dict[capo_mailmanager.types.rule_set_filter_key.RuleSetFilterKey, str], optional): <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -414,10 +414,10 @@ class AsyncRuleSetResource:
         """<p>Provision a new rule set.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            rule_set_name: <p>A user-friendly name for the rule set.</p>
-            rules: <p>Conditional rules that are evaluated for determining actions on email.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            rule_set_name (str): <p>A user-friendly name for the rule set.</p>
+            rules (list[capo_mailmanager.types.rule.Rule]): <p>Conditional rules that are evaluated for determining actions on email.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -493,7 +493,7 @@ class AsyncRuleSetResource:
         """<p>Fetch attributes of a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set to be retrieved.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -564,9 +564,9 @@ class AsyncRuleSetResource:
         """<p>Update attributes of an already provisioned rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of a rule set you want to update.</p>
-            rule_set_name: <p>A user-friendly name for the rule set resource.</p>
-            rules: <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
+            rule_set_id (str): <p>The identifier of a rule set you want to update.</p>
+            rule_set_name (str, optional): <p>A user-friendly name for the rule set resource.</p>
+            rules (list[capo_mailmanager.types.rule.Rule], optional): <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -640,7 +640,7 @@ class AsyncRuleSetResource:
         """<p>Delete a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set resource to delete.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -703,9 +703,9 @@ class AsyncRuleSetResource:
         """<p>List rule sets for this account.</p>
 
         Args:
-            filter: <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
+            filter (dict[capo_mailmanager.types.rule_set_filter_key.RuleSetFilterKey, str], optional): <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

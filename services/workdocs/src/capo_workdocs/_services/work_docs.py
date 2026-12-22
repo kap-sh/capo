@@ -301,9 +301,9 @@ class WorkDocsClient:
         """<p>Aborts the upload of the specified document version that was previously initiated by <a>InitiateDocumentVersionUpload</a>. The client should make this call only when it no longer intends to upload the document version, or fails to do so.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The ID of the version.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The ID of the version.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -368,8 +368,8 @@ class WorkDocsClient:
         """<p>Activates the specified user. Only active users can access Amazon WorkDocs.</p>
 
         Args:
-            user_id: <p>The ID of the user.</p>
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            user_id (str): <p>The ID of the user.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -444,10 +444,10 @@ class WorkDocsClient:
         """<p>Creates a set of permissions for the specified folder or document. The resource permissions are overwritten if the principals already have different permissions.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource.</p>
-            principals: <p>The users, groups, or organization being granted permission.</p>
-            notification_options: <p>The notification options.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            principals (list[capo_workdocs.types.share_principal.SharePrincipal]): <p>The users, groups, or organization being granted permission.</p>
+            notification_options (capo_workdocs.types.notification_options.NotificationOptions, optional): <p>The notification options.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -541,14 +541,14 @@ class WorkDocsClient:
         """<p>Adds a new comment to the specified document version.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The ID of the document version.</p>
-            parent_id: <p>The ID of the parent comment.</p>
-            thread_id: <p>The ID of the root comment in the thread.</p>
-            text: <p>The text of the comment.</p>
-            visibility: <p>The visibility of the comment. Options are either PRIVATE, where the comment is visible only to the comment author and document owner and co-owners, or PUBLIC, where the comment is visible to document owners, co-owners, and contributors.</p>
-            notify_collaborators: <p>Set this parameter to TRUE to send an email out to the document collaborators after the comment is created.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The ID of the document version.</p>
+            parent_id (str, optional): <p>The ID of the parent comment.</p>
+            thread_id (str, optional): <p>The ID of the root comment in the thread.</p>
+            text (str): <p>The text of the comment.</p>
+            visibility (capo_workdocs.types.comment_visibility_type.CommentVisibilityType, optional): <p>The visibility of the comment. Options are either PRIVATE, where the comment is visible only to the comment author and document owner and co-owners, or PUBLIC, where the comment is visible to document owners, co-owners, and contributors.</p>
+            notify_collaborators (bool, optional): <p>Set this parameter to TRUE to send an email out to the document collaborators after the comment is created.</p>
 
         Raises:
             capo_workdocs.errors.document_locked_for_comments_exception.DocumentLockedForCommentsException: <p>This exception is thrown when the document is locked for comments and user tries to create or delete a comment on that document.</p>
@@ -638,10 +638,10 @@ class WorkDocsClient:
         """<p>Adds one or more custom properties to the specified resource (a folder, document, or version).</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource.</p>
-            version_id: <p>The ID of the version, if the custom metadata is being added to a document version.</p>
-            custom_metadata: <p>Custom metadata in the form of name-value pairs.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            version_id (str, optional): <p>The ID of the version, if the custom metadata is being added to a document version.</p>
+            custom_metadata (dict[str, str]): <p>Custom metadata in the form of name-value pairs.</p>
 
         Raises:
             capo_workdocs.errors.custom_metadata_limit_exceeded_exception.CustomMetadataLimitExceededException: <p>The limit has been reached on the number of custom properties for the specified resource.</p>
@@ -713,9 +713,9 @@ class WorkDocsClient:
         """<p>Creates a folder with the specified name and parent folder.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            name: <p>The name of the new folder.</p>
-            parent_folder_id: <p>The ID of the parent folder.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            name (str, optional): <p>The name of the new folder.</p>
+            parent_folder_id (str): <p>The ID of the parent folder.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -794,9 +794,9 @@ class WorkDocsClient:
         """<p>Adds the specified list of labels to the given resource (a document or folder)</p>
 
         Args:
-            resource_id: <p>The ID of the resource.</p>
-            labels: <p>List of labels to add to the resource.</p>
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            labels (list[str]): <p>List of labels to add to the resource.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -860,10 +860,10 @@ class WorkDocsClient:
         """<p>Configure Amazon WorkDocs to use Amazon SNS notifications. The endpoint receives a confirmation message, and must confirm the subscription.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/workdocs/latest/developerguide/manage-notifications.html">Setting up notifications for an IAM user or role</a> in the <i>Amazon WorkDocs Developer Guide</i>.</p>
 
         Args:
-            organization_id: <p>The ID of the organization.</p>
-            endpoint: <p>The endpoint to receive the notifications. If the protocol is HTTPS, the endpoint is a URL that begins with <code>https</code>.</p>
-            protocol: <p>The protocol to use. The supported value is https, which delivers JSON-encoded messages using HTTPS POST.</p>
-            subscription_type: <p>The notification type.</p>
+            organization_id (str): <p>The ID of the organization.</p>
+            endpoint (str): <p>The endpoint to receive the notifications. If the protocol is HTTPS, the endpoint is a URL that begins with <code>https</code>.</p>
+            protocol (capo_workdocs.types.subscription_protocol_type.SubscriptionProtocolType): <p>The protocol to use. The supported value is https, which delivers JSON-encoded messages using HTTPS POST.</p>
+            subscription_type (capo_workdocs.types.subscription_type.SubscriptionType): <p>The notification type.</p>
 
         Raises:
             capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException: <p>The pagination marker or limit fields are not valid.</p>
@@ -930,15 +930,15 @@ class WorkDocsClient:
         """<p>Creates a user in a Simple AD or Microsoft AD directory. The status of a newly created user is "ACTIVE". New users can access Amazon WorkDocs.</p>
 
         Args:
-            organization_id: <p>The ID of the organization.</p>
-            username: <p>The login name of the user.</p>
-            email_address: <p>The email address of the user.</p>
-            given_name: <p>The given name of the user.</p>
-            surname: <p>The surname of the user.</p>
-            password: <p>The password of the user.</p>
-            time_zone_id: <p>The time zone ID of the user.</p>
-            storage_rule: <p>The amount of storage for the user.</p>
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            organization_id (str, optional): <p>The ID of the organization.</p>
+            username (str): <p>The login name of the user.</p>
+            email_address (str, optional): <p>The email address of the user.</p>
+            given_name (str): <p>The given name of the user.</p>
+            surname (str): <p>The surname of the user.</p>
+            password (str): <p>The password of the user.</p>
+            time_zone_id (str, optional): <p>The time zone ID of the user.</p>
+            storage_rule (capo_workdocs.types.storage_rule_type.StorageRuleType, optional): <p>The amount of storage for the user.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
 
         Raises:
             capo_workdocs.errors.entity_already_exists_exception.EntityAlreadyExistsException: <p>The resource already exists.</p>
@@ -1020,8 +1020,8 @@ class WorkDocsClient:
         """<p>Deactivates the specified user, which revokes the user's access to Amazon WorkDocs.</p>
 
         Args:
-            user_id: <p>The ID of the user.</p>
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            user_id (str): <p>The ID of the user.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1083,10 +1083,10 @@ class WorkDocsClient:
         """<p>Deletes the specified comment from the document version.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The ID of the document version.</p>
-            comment_id: <p>The ID of the comment.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The ID of the document version.</p>
+            comment_id (str): <p>The ID of the comment.</p>
 
         Raises:
             capo_workdocs.errors.document_locked_for_comments_exception.DocumentLockedForCommentsException: <p>This exception is thrown when the document is locked for comments and user tries to create or delete a comment on that document.</p>
@@ -1157,11 +1157,11 @@ class WorkDocsClient:
         """<p>Deletes custom metadata from the specified resource.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource, either a document or folder.</p>
-            version_id: <p>The ID of the version, if the custom metadata is being deleted from a document version.</p>
-            keys: <p>List of properties to remove.</p>
-            delete_all: <p>Flag to indicate removal of all custom metadata properties from the specified resource.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource, either a document or folder.</p>
+            version_id (str, optional): <p>The ID of the version, if the custom metadata is being deleted from a document version.</p>
+            keys (list[str], optional): <p>List of properties to remove.</p>
+            delete_all (bool, optional): <p>Flag to indicate removal of all custom metadata properties from the specified resource.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1232,8 +1232,8 @@ class WorkDocsClient:
         """<p>Permanently deletes the specified document and its associated metadata.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -1299,10 +1299,10 @@ class WorkDocsClient:
         """<p>Deletes a specific version of a document.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document associated with the version being deleted.</p>
-            version_id: <p>The ID of the version being deleted.</p>
-            delete_prior_versions: <p>Deletes all versions of a document prior to the current version.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document associated with the version being deleted.</p>
+            version_id (str): <p>The ID of the version being deleted.</p>
+            delete_prior_versions (bool): <p>Deletes all versions of a document prior to the current version.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -1369,8 +1369,8 @@ class WorkDocsClient:
         """<p>Permanently deletes the specified folder and its contents.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -1434,8 +1434,8 @@ class WorkDocsClient:
         """<p>Deletes the contents of the specified folder.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
 
         Raises:
             capo_workdocs.errors.conflicting_operation_exception.ConflictingOperationException: <p>Another operation is in progress on the resource that conflicts with the current operation.</p>
@@ -1501,10 +1501,10 @@ class WorkDocsClient:
         """<p>Deletes the specified list of labels from a resource.</p>
 
         Args:
-            resource_id: <p>The ID of the resource.</p>
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            labels: <p>List of labels to delete from the resource.</p>
-            delete_all: <p>Flag to request removal of all labels from the specified resource.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            labels (list[str], optional): <p>List of labels to delete from the resource.</p>
+            delete_all (bool, optional): <p>Flag to request removal of all labels from the specified resource.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1569,8 +1569,8 @@ class WorkDocsClient:
         """<p>Deletes the specified subscription from the specified organization.</p>
 
         Args:
-            subscription_id: <p>The ID of the subscription.</p>
-            organization_id: <p>The ID of the organization.</p>
+            subscription_id (str): <p>The ID of the subscription.</p>
+            organization_id (str): <p>The ID of the organization.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1620,8 +1620,8 @@ class WorkDocsClient:
         """<p>Deletes the specified user from a Simple AD or Microsoft AD directory.</p> <important> <p>Deleting a user immediately and permanently deletes all content in that user's folder structure. Site retention policies do NOT apply to this type of deletion.</p> </important>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Do not set this field when using administrative API actions, as in accessing the API using Amazon Web Services credentials.</p>
-            user_id: <p>The ID of the user.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Do not set this field when using administrative API actions, as in accessing the API using Amazon Web Services credentials.</p>
+            user_id (str): <p>The ID of the user.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1694,16 +1694,16 @@ class WorkDocsClient:
         """<p>Describes the user activities in a specified time period.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            start_time: <p>The timestamp that determines the starting time of the activities. The response includes the activities performed after the specified timestamp.</p>
-            end_time: <p>The timestamp that determines the end time of the activities. The response includes the activities performed before the specified timestamp.</p>
-            organization_id: <p>The ID of the organization. This is a mandatory parameter when using administrative API (SigV4) requests.</p>
-            activity_types: <p>Specifies which activity types to include in the response. If this field is left empty, all activity types are returned.</p>
-            resource_id: <p>The document or folder ID for which to describe activity types.</p>
-            user_id: <p>The ID of the user who performed the action. The response includes activities pertaining to this user. This is an optional parameter and is only applicable for administrative API (SigV4) requests.</p>
-            include_indirect_activities: <p>Includes indirect activities. An indirect activity results from a direct activity performed on a parent resource. For example, sharing a parent folder (the direct activity) shares all of the subfolders and documents within the parent folder (the indirect activity).</p>
-            limit: <p>The maximum number of items to return.</p>
-            marker: <p>The marker for the next set of results.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            start_time (datetime.datetime, optional): <p>The timestamp that determines the starting time of the activities. The response includes the activities performed after the specified timestamp.</p>
+            end_time (datetime.datetime, optional): <p>The timestamp that determines the end time of the activities. The response includes the activities performed before the specified timestamp.</p>
+            organization_id (str, optional): <p>The ID of the organization. This is a mandatory parameter when using administrative API (SigV4) requests.</p>
+            activity_types (str, optional): <p>Specifies which activity types to include in the response. If this field is left empty, all activity types are returned.</p>
+            resource_id (str, optional): <p>The document or folder ID for which to describe activity types.</p>
+            user_id (str, optional): <p>The ID of the user who performed the action. The response includes activities pertaining to this user. This is an optional parameter and is only applicable for administrative API (SigV4) requests.</p>
+            include_indirect_activities (bool, optional): <p>Includes indirect activities. An indirect activity results from a direct activity performed on a parent resource. For example, sharing a parent folder (the direct activity) shares all of the subfolders and documents within the parent folder (the indirect activity).</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -1845,11 +1845,11 @@ class WorkDocsClient:
         """<p>List all the comments for the specified document version.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The ID of the document version.</p>
-            limit: <p>The maximum number of items to return.</p>
-            marker: <p>The marker for the next set of results. This marker was received from a previous call.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The ID of the document version.</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            marker (str, optional): <p>The marker for the next set of results. This marker was received from a previous call.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -1966,12 +1966,12 @@ class WorkDocsClient:
         """<p>Retrieves the document versions for the specified document.</p> <p>By default, only active versions are returned.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            limit: <p>The maximum number of versions to return with this call.</p>
-            include: <p>A comma-separated list of values. Specify "INITIALIZED" to include incomplete versions.</p>
-            fields: <p>Specify "SOURCE" to include initialized versions and a URL for the source document.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            limit (int, optional): <p>The maximum number of versions to return with this call.</p>
+            include (str, optional): <p>A comma-separated list of values. Specify "INITIALIZED" to include incomplete versions.</p>
+            fields (str, optional): <p>Specify "SOURCE" to include initialized versions and a URL for the source document.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2103,14 +2103,14 @@ class WorkDocsClient:
         """<p>Describes the contents of the specified folder, including its documents and subfolders.</p> <p>By default, Amazon WorkDocs returns the first 100 active document and folder metadata items. If there are more results, the response includes a marker that you can use to request the next set of results. You can also request initialized documents.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
-            sort: <p>The sorting criteria.</p>
-            order: <p>The order for the contents of the folder.</p>
-            limit: <p>The maximum number of items to return with this call.</p>
-            marker: <p>The marker for the next set of results. This marker was received from a previous call.</p>
-            type: <p>The type of items.</p>
-            include: <p>The contents to include. Specify "INITIALIZED" to include initialized documents.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            sort (capo_workdocs.types.resource_sort_type.ResourceSortType, optional): <p>The sorting criteria.</p>
+            order (capo_workdocs.types.order_type.OrderType, optional): <p>The order for the contents of the folder.</p>
+            limit (int, optional): <p>The maximum number of items to return with this call.</p>
+            marker (str, optional): <p>The marker for the next set of results. This marker was received from a previous call.</p>
+            type (capo_workdocs.types.folder_content_type.FolderContentType, optional): <p>The type of items.</p>
+            include (str, optional): <p>The contents to include. Specify "INITIALIZED" to include initialized documents.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2247,11 +2247,11 @@ class WorkDocsClient:
         """<p>Describes the groups specified by the query. Groups are defined by the underlying Active Directory.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            search_query: <p>A query to describe groups by group name.</p>
-            organization_id: <p>The ID of the organization.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            limit: <p>The maximum number of items to return with this call.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            search_query (str): <p>A query to describe groups by group name.</p>
+            organization_id (str, optional): <p>The ID of the organization.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            limit (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -2349,9 +2349,9 @@ class WorkDocsClient:
         """<p>Lists the specified notification subscriptions.</p>
 
         Args:
-            organization_id: <p>The ID of the organization.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            limit: <p>The maximum number of items to return with this call.</p>
+            organization_id (str): <p>The ID of the organization.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            limit (int, optional): <p>The maximum number of items to return with this call.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2432,11 +2432,11 @@ class WorkDocsClient:
         """<p>Describes the permissions of a specified resource.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource.</p>
-            principal_id: <p>The ID of the principal to filter permissions by.</p>
-            limit: <p>The maximum number of items to return with this call.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call)</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            principal_id (str, optional): <p>The ID of the principal to filter permissions by.</p>
+            limit (int, optional): <p>The maximum number of items to return with this call.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call)</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -2537,9 +2537,9 @@ class WorkDocsClient:
         """<p>Describes the current user's special folders; the <code>RootFolder</code> and the <code>RecycleBin</code>. <code>RootFolder</code> is the root of user's files and folders and <code>RecycleBin</code> is the root of recycled items. This is not a valid action for SigV4 (administrative API) clients.</p> <p>This action requires an authentication token. To get an authentication token, register an application with Amazon WorkDocs. For more information, see <a href="https://docs.aws.amazon.com/workdocs/latest/developerguide/wd-auth-user.html">Authentication and Access Control for User Applications</a> in the <i>Amazon WorkDocs Developer Guide</i>.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token.</p>
-            limit: <p>The maximum number of items to return.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            authentication_token (str): <p>Amazon WorkDocs authentication token.</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -2650,16 +2650,16 @@ class WorkDocsClient:
         """<p>Describes the specified users. You can describe all users or filter the results (for example, by status or organization).</p> <p>By default, Amazon WorkDocs returns the first 24 active or pending users. If there are more results, the response includes a marker that you can use to request the next set of results.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            organization_id: <p>The ID of the organization.</p>
-            user_ids: <p>The IDs of the users.</p>
-            query: <p>A query to filter users by user name. Remember the following about the <code>Userids</code> and <code>Query</code> parameters:</p> <ul> <li> <p>If you don't use either parameter, the API returns a paginated list of all users on the site.</p> </li> <li> <p>If you use both parameters, the API ignores the <code>Query</code> parameter.</p> </li> <li> <p>The <code>Userid</code> parameter only returns user names that match a corresponding user ID.</p> </li> <li> <p>The <code>Query</code> parameter runs a "prefix" search for users by the <code>GivenName</code>, <code>SurName</code>, or <code>UserName</code> fields included in a <a href="https://docs.aws.amazon.com/workdocs/latest/APIReference/API_CreateUser.html">CreateUser</a> API call. For example, querying on <code>Ma</code> returns Márcia Oliveira, María García, and Mateo Jackson. If you use multiple characters, the API only returns data that matches all characters. For example, querying on <code>Ma J</code> only returns Mateo Jackson.</p> </li> </ul>
-            include: <p>The state of the users. Specify "ALL" to include inactive users.</p>
-            order: <p>The order for the results.</p>
-            sort: <p>The sorting criteria.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            limit: <p>The maximum number of items to return.</p>
-            fields: <p>A comma-separated list of values. Specify "STORAGE_METADATA" to include the user storage quota and utilization information.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            organization_id (str, optional): <p>The ID of the organization.</p>
+            user_ids (str, optional): <p>The IDs of the users.</p>
+            query (str, optional): <p>A query to filter users by user name. Remember the following about the <code>Userids</code> and <code>Query</code> parameters:</p> <ul> <li> <p>If you don't use either parameter, the API returns a paginated list of all users on the site.</p> </li> <li> <p>If you use both parameters, the API ignores the <code>Query</code> parameter.</p> </li> <li> <p>The <code>Userid</code> parameter only returns user names that match a corresponding user ID.</p> </li> <li> <p>The <code>Query</code> parameter runs a "prefix" search for users by the <code>GivenName</code>, <code>SurName</code>, or <code>UserName</code> fields included in a <a href="https://docs.aws.amazon.com/workdocs/latest/APIReference/API_CreateUser.html">CreateUser</a> API call. For example, querying on <code>Ma</code> returns Márcia Oliveira, María García, and Mateo Jackson. If you use multiple characters, the API only returns data that matches all characters. For example, querying on <code>Ma J</code> only returns Mateo Jackson.</p> </li> </ul>
+            include (capo_workdocs.types.user_filter_type.UserFilterType, optional): <p>The state of the users. Specify "ALL" to include inactive users.</p>
+            order (capo_workdocs.types.order_type.OrderType, optional): <p>The order for the results.</p>
+            sort (capo_workdocs.types.user_sort_type.UserSortType, optional): <p>The sorting criteria.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            fields (str, optional): <p>A comma-separated list of values. Specify "STORAGE_METADATA" to include the user storage quota and utilization information.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2787,7 +2787,7 @@ class WorkDocsClient:
         """<p>Retrieves details of the current user for whom the authentication token was generated. This is not a valid action for SigV4 (administrative API) clients.</p> <p>This action requires an authentication token. To get an authentication token, register an application with Amazon WorkDocs. For more information, see <a href="https://docs.aws.amazon.com/workdocs/latest/developerguide/wd-auth-user.html">Authentication and Access Control for User Applications</a> in the <i>Amazon WorkDocs Developer Guide</i>.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token.</p>
+            authentication_token (str): <p>Amazon WorkDocs authentication token.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2863,9 +2863,9 @@ class WorkDocsClient:
         """<p>Retrieves details of a document.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            include_custom_metadata: <p>Set this to <code>TRUE</code> to include custom metadata in the response.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            include_custom_metadata (bool, optional): <p>Set this to <code>TRUE</code> to include custom metadata in the response.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -2943,11 +2943,11 @@ class WorkDocsClient:
         """<p>Retrieves the path information (the hierarchy from the root folder) for the requested document.</p> <p>By default, Amazon WorkDocs returns a maximum of 100 levels upwards from the requested document and only includes the IDs of the parent folders in the path. You can limit the maximum number of levels. You can also request the names of the parent folders.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            limit: <p>The maximum number of levels in the hierarchy to return.</p>
-            fields: <p>A comma-separated list of values. Specify <code>NAME</code> to include the names of the parent folders.</p>
-            marker: <p>This value is not supported.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            limit (int, optional): <p>The maximum number of levels in the hierarchy to return.</p>
+            fields (str, optional): <p>A comma-separated list of values. Specify <code>NAME</code> to include the names of the parent folders.</p>
+            marker (str, optional): <p>This value is not supported.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -3035,11 +3035,11 @@ class WorkDocsClient:
         """<p>Retrieves version metadata for the specified document.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The version ID of the document.</p>
-            fields: <p>A comma-separated list of values. Specify "SOURCE" to include a URL for the source document.</p>
-            include_custom_metadata: <p>Set this to TRUE to include custom metadata in the response.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The version ID of the document.</p>
+            fields (str, optional): <p>A comma-separated list of values. Specify "SOURCE" to include a URL for the source document.</p>
+            include_custom_metadata (bool, optional): <p>Set this to TRUE to include custom metadata in the response.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -3126,9 +3126,9 @@ class WorkDocsClient:
         """<p>Retrieves the metadata of the specified folder.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
-            include_custom_metadata: <p>Set to TRUE to include custom metadata in the response.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            include_custom_metadata (bool, optional): <p>Set to TRUE to include custom metadata in the response.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -3206,11 +3206,11 @@ class WorkDocsClient:
         """<p>Retrieves the path information (the hierarchy from the root folder) for the specified folder.</p> <p>By default, Amazon WorkDocs returns a maximum of 100 levels upwards from the requested folder and only includes the IDs of the parent folders in the path. You can limit the maximum number of levels. You can also request the parent folder names.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
-            limit: <p>The maximum number of levels in the hierarchy to return.</p>
-            fields: <p>A comma-separated list of values. Specify "NAME" to include the names of the parent folders.</p>
-            marker: <p>This value is not supported.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            limit (int, optional): <p>The maximum number of levels in the hierarchy to return.</p>
+            fields (str, optional): <p>A comma-separated list of values. Specify "NAME" to include the names of the parent folders.</p>
+            marker (str, optional): <p>This value is not supported.</p>
 
         Raises:
             capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException: <p>The resource does not exist.</p>
@@ -3294,11 +3294,11 @@ class WorkDocsClient:
         """<p>Retrieves a collection of resources, including folders and documents. The only <code>CollectionType</code> supported is <code>SHARED_WITH_ME</code>.</p>
 
         Args:
-            authentication_token: <p>The Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            user_id: <p>The user ID for the resource collection. This is a required field for accessing the API operation using IAM credentials.</p>
-            collection_type: <p>The collection type.</p>
-            limit: <p>The maximum number of resources to return.</p>
-            marker: <p>The marker for the next set of results. This marker was received from a previous call.</p>
+            authentication_token (str, optional): <p>The Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            user_id (str, optional): <p>The user ID for the resource collection. This is a required field for accessing the API operation using IAM credentials.</p>
+            collection_type (capo_workdocs.types.resource_collection_type.ResourceCollectionType, optional): <p>The collection type.</p>
+            limit (int, optional): <p>The maximum number of resources to return.</p>
+            marker (str, optional): <p>The marker for the next set of results. This marker was received from a previous call.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -3393,14 +3393,14 @@ class WorkDocsClient:
         """<p>Creates a new document object and version object.</p> <p>The client specifies the parent folder ID and name of the document to upload. The ID is optionally specified when creating a new version of an existing document. This is the first step to upload a document. Next, upload the document to the URL returned from the call, and then call <a>UpdateDocumentVersion</a>.</p> <p>To cancel the document upload, call <a>AbortDocumentVersionUpload</a>.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            id: <p>The ID of the document.</p>
-            name: <p>The name of the document.</p>
-            content_created_timestamp: <p>The timestamp when the content of the document was originally created.</p>
-            content_modified_timestamp: <p>The timestamp when the content of the document was modified.</p>
-            content_type: <p>The content type of the document.</p>
-            document_size_in_bytes: <p>The size of the document, in bytes.</p>
-            parent_folder_id: <p>The ID of the parent folder.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            id (str, optional): <p>The ID of the document.</p>
+            name (str, optional): <p>The name of the document.</p>
+            content_created_timestamp (datetime.datetime, optional): <p>The timestamp when the content of the document was originally created.</p>
+            content_modified_timestamp (datetime.datetime, optional): <p>The timestamp when the content of the document was modified.</p>
+            content_type (str, optional): <p>The content type of the document.</p>
+            document_size_in_bytes (int, optional): <p>The size of the document, in bytes.</p>
+            parent_folder_id (str, optional): <p>The ID of the parent folder.</p>
 
         Raises:
             capo_workdocs.errors.draft_upload_out_of_sync_exception.DraftUploadOutOfSyncException: <p>This exception is thrown when a valid checkout ID is not presented on document version upload calls for a document that has been checked out from Web client.</p>
@@ -3498,8 +3498,8 @@ class WorkDocsClient:
         """<p>Removes all the permissions from the specified resource.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -3566,10 +3566,10 @@ class WorkDocsClient:
         """<p>Removes the permission for the specified principal from the specified resource.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            resource_id: <p>The ID of the resource.</p>
-            principal_id: <p>The principal ID of the resource.</p>
-            principal_type: <p>The principal type of the resource.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            principal_id (str): <p>The principal ID of the resource.</p>
+            principal_type (capo_workdocs.types.principal_type.PrincipalType, optional): <p>The principal type of the resource.</p>
 
         Raises:
             capo_workdocs.errors.failed_dependency_exception.FailedDependencyException: <p>The Directory Service cannot reach an on-premises instance. Or a dependency under the control of the organization is failing, such as a connected Active Directory.</p>
@@ -3635,8 +3635,8 @@ class WorkDocsClient:
         """<p>Recovers a deleted version of an Amazon WorkDocs document.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -3720,15 +3720,15 @@ class WorkDocsClient:
         """<p>Searches metadata and the content of folders, documents, document versions, and comments.</p>
 
         Args:
-            authentication_token: <p>WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            query_text: <p>The String to search for. Searches across different text fields based on request parameters. Use double quotes around the query string for exact phrase matches.</p>
-            query_scopes: <p>Filter based on the text field type. A Folder has only a name and no content. A Comment has only content and no name. A Document or Document Version has a name and content</p>
-            organization_id: <p>Filters based on the resource owner OrgId. This is a mandatory parameter when using Admin SigV4 credentials.</p>
-            additional_response_fields: <p>A list of attributes to include in the response. Used to request fields that are not normally returned in a standard response.</p>
-            filters: <p>Filters results based on entity metadata.</p>
-            order_by: <p>Order by results in one or more categories.</p>
-            limit: <p>Max results count per page.</p>
-            marker: <p>The marker for the next set of results.</p>
+            authentication_token (str, optional): <p>WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            query_text (str, optional): <p>The String to search for. Searches across different text fields based on request parameters. Use double quotes around the query string for exact phrase matches.</p>
+            query_scopes (list[capo_workdocs.types.search_query_scope_type.SearchQueryScopeType], optional): <p>Filter based on the text field type. A Folder has only a name and no content. A Comment has only content and no name. A Document or Document Version has a name and content</p>
+            organization_id (str, optional): <p>Filters based on the resource owner OrgId. This is a mandatory parameter when using Admin SigV4 credentials.</p>
+            additional_response_fields (list[capo_workdocs.types.additional_response_field_type.AdditionalResponseFieldType], optional): <p>A list of attributes to include in the response. Used to request fields that are not normally returned in a standard response.</p>
+            filters (capo_workdocs.types.filters.Filters, optional): <p>Filters results based on entity metadata.</p>
+            order_by (list[capo_workdocs.types.search_sort_result.SearchSortResult], optional): <p>Order by results in one or more categories.</p>
+            limit (int, optional): <p>Max results count per page.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
 
         Raises:
             capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException: <p>The pagination marker or limit fields are not valid.</p>
@@ -3873,11 +3873,11 @@ class WorkDocsClient:
         """<p>Updates the specified attributes of a document. The user must have access to both the document and its parent folder, if applicable.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            name: <p>The name of the document.</p>
-            parent_folder_id: <p>The ID of the parent folder.</p>
-            resource_state: <p>The resource state of the document. Only ACTIVE and RECYCLED are supported.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            name (str, optional): <p>The name of the document.</p>
+            parent_folder_id (str, optional): <p>The ID of the parent folder.</p>
+            resource_state (capo_workdocs.types.resource_state_type.ResourceStateType, optional): <p>The resource state of the document. Only ACTIVE and RECYCLED are supported.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -3952,10 +3952,10 @@ class WorkDocsClient:
         """<p>Changes the status of the document version to ACTIVE. </p> <p>Amazon WorkDocs also sets its document container to ACTIVE. This is the last step in a document upload, after the client uploads the document to an S3-presigned URL returned by <a>InitiateDocumentVersionUpload</a>. </p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            document_id: <p>The ID of the document.</p>
-            version_id: <p>The version ID of the document.</p>
-            version_status: <p>The status of the version.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            document_id (str): <p>The ID of the document.</p>
+            version_id (str): <p>The version ID of the document.</p>
+            version_status (capo_workdocs.types.document_version_status.DocumentVersionStatus, optional): <p>The status of the version.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -4032,11 +4032,11 @@ class WorkDocsClient:
         """<p>Updates the specified attributes of the specified folder. The user must have access to both the folder and its parent folder, if applicable.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            folder_id: <p>The ID of the folder.</p>
-            name: <p>The name of the folder.</p>
-            parent_folder_id: <p>The ID of the parent folder.</p>
-            resource_state: <p>The resource state of the folder. Only ACTIVE and RECYCLED are accepted values from the API.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            name (str, optional): <p>The name of the folder.</p>
+            parent_folder_id (str, optional): <p>The ID of the parent folder.</p>
+            resource_state (capo_workdocs.types.resource_state_type.ResourceStateType, optional): <p>The resource state of the folder. Only ACTIVE and RECYCLED are accepted values from the API.</p>
 
         Raises:
             capo_workdocs.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The resource hierarchy is changing.</p>
@@ -4124,15 +4124,15 @@ class WorkDocsClient:
         """<p>Updates the specified attributes of the specified user, and grants or revokes administrative privileges to the Amazon WorkDocs site.</p>
 
         Args:
-            authentication_token: <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
-            user_id: <p>The ID of the user.</p>
-            given_name: <p>The given name of the user.</p>
-            surname: <p>The surname of the user.</p>
-            type: <p>The type of the user.</p>
-            storage_rule: <p>The amount of storage for the user.</p>
-            time_zone_id: <p>The time zone ID of the user.</p>
-            locale: <p>The locale of the user.</p>
-            grant_poweruser_privileges: <p>Boolean value to determine whether the user is granted Power user privileges.</p>
+            authentication_token (str, optional): <p>Amazon WorkDocs authentication token. Not required when using Amazon Web Services administrator credentials to access the API.</p>
+            user_id (str): <p>The ID of the user.</p>
+            given_name (str, optional): <p>The given name of the user.</p>
+            surname (str, optional): <p>The surname of the user.</p>
+            type (capo_workdocs.types.user_type.UserType, optional): <p>The type of the user.</p>
+            storage_rule (capo_workdocs.types.storage_rule_type.StorageRuleType, optional): <p>The amount of storage for the user.</p>
+            time_zone_id (str, optional): <p>The time zone ID of the user.</p>
+            locale (capo_workdocs.types.locale_type.LocaleType, optional): <p>The locale of the user.</p>
+            grant_poweruser_privileges (capo_workdocs.types.boolean_enum_type.BooleanEnumType, optional): <p>Boolean value to determine whether the user is granted Power user privileges.</p>
 
         Raises:
             capo_workdocs.errors.deactivating_last_system_user_exception.DeactivatingLastSystemUserException: <p>The last user in the organization is being deactivated.</p>

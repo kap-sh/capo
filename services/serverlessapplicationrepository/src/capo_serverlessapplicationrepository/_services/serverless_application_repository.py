@@ -241,21 +241,21 @@ class ServerlessApplicationRepositoryClient:
         r"""<p>Creates an application, optionally including an AWS SAM file to create the first application version in the same call.</p>
 
         Args:
-            author: <p>The name of the author publishing the app.</p><p>Minimum length=1. Maximum length=127.</p><p>Pattern "^[a-z0-9](([a-z0-9]|-(?!-))*[a-z0-9])?$";</p>
-            description: <p>The description of the application.</p><p>Minimum length=1. Maximum length=256</p>
-            home_page_url: <p>A URL with more information about the application, for example the location of your GitHub repository for the application.</p>
-            labels: <p>Labels to improve discovery of apps in search results.</p><p>Minimum length=1. Maximum length=127. Maximum number of labels: 10</p><p>Pattern: "^[a-zA-Z0-9+\\-_:\\/@]+$";</p>
-            license_body: <p>A local text file that contains the license of the app that matches the spdxLicenseID value of your application. The file has the format file://&lt;path>/&lt;filename>.</p><p>Maximum size 5 MB</p><p>You can specify only one of licenseBody and licenseUrl; otherwise, an error results.</p>
-            license_url: <p>A link to the S3 object that contains the license of the app that matches the spdxLicenseID value of your application.</p><p>Maximum size 5 MB</p><p>You can specify only one of licenseBody and licenseUrl; otherwise, an error results.</p>
-            name: <p>The name of the application that you want to publish.</p><p>Minimum length=1. Maximum length=140</p><p>Pattern: "[a-zA-Z0-9\\-]+";</p>
-            readme_body: <p>A local text readme file in Markdown language that contains a more detailed description of the application and how it works. The file has the format file://&lt;path>/&lt;filename>.</p><p>Maximum size 5 MB</p><p>You can specify only one of readmeBody and readmeUrl; otherwise, an error results.</p>
-            readme_url: <p>A link to the S3 object in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p><p>You can specify only one of readmeBody and readmeUrl; otherwise, an error results.</p>
-            semantic_version: <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
-            source_code_archive_url: <p>A link to the S3 object that contains the ZIP archive of the source code for this version of your application.</p><p>Maximum size 50 MB</p>
-            source_code_url: <p>A link to a public repository for the source code of your application, for example the URL of a specific GitHub commit.</p>
-            spdx_license_id: <p>A valid identifier from <a href="https://spdx.org/licenses/">https://spdx.org/licenses/</a>.</p>
-            template_body: <p>The local raw packaged AWS SAM template file of your application. The file has the format file://&lt;path>/&lt;filename>.</p><p>You can specify only one of templateBody and templateUrl; otherwise an error results.</p>
-            template_url: <p>A link to the S3 object containing the packaged AWS SAM template of your application.</p><p>You can specify only one of templateBody and templateUrl; otherwise an error results.</p>
+            author (str, optional): <p>The name of the author publishing the app.</p><p>Minimum length=1. Maximum length=127.</p><p>Pattern "^[a-z0-9](([a-z0-9]|-(?!-))*[a-z0-9])?$";</p>
+            description (str, optional): <p>The description of the application.</p><p>Minimum length=1. Maximum length=256</p>
+            home_page_url (str, optional): <p>A URL with more information about the application, for example the location of your GitHub repository for the application.</p>
+            labels (list[str], optional): <p>Labels to improve discovery of apps in search results.</p><p>Minimum length=1. Maximum length=127. Maximum number of labels: 10</p><p>Pattern: "^[a-zA-Z0-9+\\-_:\\/@]+$";</p>
+            license_body (str, optional): <p>A local text file that contains the license of the app that matches the spdxLicenseID value of your application. The file has the format file://&lt;path>/&lt;filename>.</p><p>Maximum size 5 MB</p><p>You can specify only one of licenseBody and licenseUrl; otherwise, an error results.</p>
+            license_url (str, optional): <p>A link to the S3 object that contains the license of the app that matches the spdxLicenseID value of your application.</p><p>Maximum size 5 MB</p><p>You can specify only one of licenseBody and licenseUrl; otherwise, an error results.</p>
+            name (str, optional): <p>The name of the application that you want to publish.</p><p>Minimum length=1. Maximum length=140</p><p>Pattern: "[a-zA-Z0-9\\-]+";</p>
+            readme_body (str, optional): <p>A local text readme file in Markdown language that contains a more detailed description of the application and how it works. The file has the format file://&lt;path>/&lt;filename>.</p><p>Maximum size 5 MB</p><p>You can specify only one of readmeBody and readmeUrl; otherwise, an error results.</p>
+            readme_url (str, optional): <p>A link to the S3 object in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p><p>You can specify only one of readmeBody and readmeUrl; otherwise, an error results.</p>
+            semantic_version (str, optional): <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
+            source_code_archive_url (str, optional): <p>A link to the S3 object that contains the ZIP archive of the source code for this version of your application.</p><p>Maximum size 50 MB</p>
+            source_code_url (str, optional): <p>A link to a public repository for the source code of your application, for example the URL of a specific GitHub commit.</p>
+            spdx_license_id (str, optional): <p>A valid identifier from <a href="https://spdx.org/licenses/">https://spdx.org/licenses/</a>.</p>
+            template_body (str, optional): <p>The local raw packaged AWS SAM template file of your application. The file has the format file://&lt;path>/&lt;filename>.</p><p>You can specify only one of templateBody and templateUrl; otherwise an error results.</p>
+            template_url (str, optional): <p>A link to the S3 object containing the packaged AWS SAM template of your application.</p><p>You can specify only one of templateBody and templateUrl; otherwise an error results.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -345,12 +345,12 @@ class ServerlessApplicationRepositoryClient:
         """<p>Creates an application version.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            semantic_version: <p>The semantic version of the new version.</p>
-            source_code_archive_url: <p>A link to the S3 object that contains the ZIP archive of the source code for this version of your application.</p><p>Maximum size 50 MB</p>
-            source_code_url: <p>A link to a public repository for the source code of your application, for example the URL of a specific GitHub commit.</p>
-            template_body: <p>The raw packaged AWS SAM template of your application.</p>
-            template_url: <p>A link to the packaged AWS SAM template of your application.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            semantic_version (str): <p>The semantic version of the new version.</p>
+            source_code_archive_url (str, optional): <p>A link to the S3 object that contains the ZIP archive of the source code for this version of your application.</p><p>Maximum size 50 MB</p>
+            source_code_url (str, optional): <p>A link to a public repository for the source code of your application, for example the URL of a specific GitHub commit.</p>
+            template_body (str, optional): <p>The raw packaged AWS SAM template of your application.</p>
+            template_url (str, optional): <p>A link to the packaged AWS SAM template of your application.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -444,19 +444,19 @@ class ServerlessApplicationRepositoryClient:
         r"""<p>Creates an AWS CloudFormation change set for the given application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            capabilities: <p>A list of values that you must specify before you can deploy certain applications. Some applications might include resources that can affect permissions in your AWS account, for example, by creating new AWS Identity and Access Management (IAM) users. For those applications, you must explicitly acknowledge their capabilities by specifying this parameter.</p><p>The only valid values are CAPABILITY_IAM, CAPABILITY_NAMED_IAM, CAPABILITY_RESOURCE_POLICY, and CAPABILITY_AUTO_EXPAND.</p><p>The following resources require you to specify CAPABILITY_IAM or CAPABILITY_NAMED_IAM: <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-group.html">AWS::IAM::Group</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-instanceprofile.html">AWS::IAM::InstanceProfile</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html">AWS::IAM::Policy</a>, and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html">AWS::IAM::Role</a>. If the application contains IAM resources, you can specify either CAPABILITY_IAM or CAPABILITY_NAMED_IAM. If the application contains IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.</p><p>The following resources require you to specify CAPABILITY_RESOURCE_POLICY: <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-permission.html">AWS::Lambda::Permission</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html">AWS::IAM:Policy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-applicationautoscaling-scalingpolicy.html">AWS::ApplicationAutoScaling::ScalingPolicy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-policy.html">AWS::S3::BucketPolicy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sqs-policy.html">AWS::SQS::QueuePolicy</a>, and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sns-policy.html">AWS::SNS:TopicPolicy</a>.</p><p>Applications that contain one or more nested applications require you to specify CAPABILITY_AUTO_EXPAND.</p><p>If your application template contains any of the above resources, we recommend that you review all permissions associated with the application before deploying. If you don't specify this parameter for an application that requires capabilities, the call will fail.</p>
-            change_set_name: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            client_token: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            description: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            notification_arns: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            parameter_overrides: <p>A list of parameter values for the parameters of the application.</p>
-            resource_types: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            rollback_configuration: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            semantic_version: <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
-            stack_name: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            tags: <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
-            template_id: <p>The UUID returned by CreateCloudFormationTemplate.</p><p>Pattern: [0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            capabilities (list[str], optional): <p>A list of values that you must specify before you can deploy certain applications. Some applications might include resources that can affect permissions in your AWS account, for example, by creating new AWS Identity and Access Management (IAM) users. For those applications, you must explicitly acknowledge their capabilities by specifying this parameter.</p><p>The only valid values are CAPABILITY_IAM, CAPABILITY_NAMED_IAM, CAPABILITY_RESOURCE_POLICY, and CAPABILITY_AUTO_EXPAND.</p><p>The following resources require you to specify CAPABILITY_IAM or CAPABILITY_NAMED_IAM: <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-group.html">AWS::IAM::Group</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-instanceprofile.html">AWS::IAM::InstanceProfile</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html">AWS::IAM::Policy</a>, and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html">AWS::IAM::Role</a>. If the application contains IAM resources, you can specify either CAPABILITY_IAM or CAPABILITY_NAMED_IAM. If the application contains IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.</p><p>The following resources require you to specify CAPABILITY_RESOURCE_POLICY: <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-permission.html">AWS::Lambda::Permission</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html">AWS::IAM:Policy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-applicationautoscaling-scalingpolicy.html">AWS::ApplicationAutoScaling::ScalingPolicy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3-policy.html">AWS::S3::BucketPolicy</a>, <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sqs-policy.html">AWS::SQS::QueuePolicy</a>, and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sns-policy.html">AWS::SNS:TopicPolicy</a>.</p><p>Applications that contain one or more nested applications require you to specify CAPABILITY_AUTO_EXPAND.</p><p>If your application template contains any of the above resources, we recommend that you review all permissions associated with the application before deploying. If you don't specify this parameter for an application that requires capabilities, the call will fail.</p>
+            change_set_name (str, optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            client_token (str, optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            description (str, optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            notification_arns (list[str], optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            parameter_overrides (list[capo_serverlessapplicationrepository.types.parameter_value.ParameterValue], optional): <p>A list of parameter values for the parameters of the application.</p>
+            resource_types (list[str], optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            rollback_configuration (capo_serverlessapplicationrepository.types.rollback_configuration.RollbackConfiguration, optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            semantic_version (str, optional): <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
+            stack_name (str, optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            tags (list[capo_serverlessapplicationrepository.types.tag.Tag], optional): <p>This property corresponds to the parameter of the same name for the <i>AWS CloudFormation <a href="https://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/CreateChangeSet">CreateChangeSet</a> </i> API.</p>
+            template_id (str, optional): <p>The UUID returned by CreateCloudFormationTemplate.</p><p>Pattern: [0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -531,8 +531,8 @@ class ServerlessApplicationRepositoryClient:
         """<p>Creates an AWS CloudFormation template.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            semantic_version: <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            semantic_version (str, optional): <p>The semantic version of the application:</p><p> <a href="https://semver.org/">https://semver.org/</a> </p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -583,7 +583,7 @@ class ServerlessApplicationRepositoryClient:
         """<p>Deletes the specified application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -634,8 +634,8 @@ class ServerlessApplicationRepositoryClient:
         """<p>Gets the specified application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            semantic_version: <p>The semantic version of the application to get.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            semantic_version (str, optional): <p>The semantic version of the application to get.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -686,7 +686,7 @@ class ServerlessApplicationRepositoryClient:
         """<p>Retrieves the policy for the application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -736,8 +736,8 @@ class ServerlessApplicationRepositoryClient:
         r"""<p>Gets the specified AWS CloudFormation template.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            template_id: <p>The UUID returned by CreateCloudFormationTemplate.</p><p>Pattern: [0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            template_id (str): <p>The UUID returned by CreateCloudFormationTemplate.</p><p>Pattern: [0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -796,10 +796,10 @@ class ServerlessApplicationRepositoryClient:
         """<p>Retrieves the list of applications nested in the containing application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            max_items: <p>The total number of items to return.</p>
-            next_token: <p>A token to specify where to start paginating.</p>
-            semantic_version: <p>The semantic version of the application to get.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            max_items (int, optional): <p>The total number of items to return.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating.</p>
+            semantic_version (str, optional): <p>The semantic version of the application to get.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -889,8 +889,8 @@ class ServerlessApplicationRepositoryClient:
         """<p>Lists applications owned by the requester.</p>
 
         Args:
-            max_items: <p>The total number of items to return.</p>
-            next_token: <p>A token to specify where to start paginating.</p>
+            max_items (int, optional): <p>The total number of items to return.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -970,9 +970,9 @@ class ServerlessApplicationRepositoryClient:
         """<p>Lists versions for the specified application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            max_items: <p>The total number of items to return.</p>
-            next_token: <p>A token to specify where to start paginating.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            max_items (int, optional): <p>The total number of items to return.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -1054,8 +1054,8 @@ class ServerlessApplicationRepositoryClient:
         """<p>Sets the permission policy for an application. For the list of actions supported for this operation, see <a href="https://docs.aws.amazon.com/serverlessrepo/latest/devguide/access-control-resource-based.html#application-permissions">Application Permissions</a> .</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            statements: <p>An array of policy statements applied to the application.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            statements (list[capo_serverlessapplicationrepository.types.application_policy_statement.ApplicationPolicyStatement], optional): <p>An array of policy statements applied to the application.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -1109,8 +1109,8 @@ class ServerlessApplicationRepositoryClient:
         """<p>Unshares an application from an AWS Organization.</p><p>This operation can be called only from the organization's master account.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            organization_id: <p>The AWS Organization ID to unshare the application from.</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            organization_id (str, optional): <p>The AWS Organization ID to unshare the application from.</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>
@@ -1177,13 +1177,13 @@ class ServerlessApplicationRepositoryClient:
         r"""<p>Updates the specified application.</p>
 
         Args:
-            application_id: <p>The Amazon Resource Name (ARN) of the application.</p>
-            author: <p>The name of the author publishing the app.</p><p>Minimum length=1. Maximum length=127.</p><p>Pattern "^[a-z0-9](([a-z0-9]|-(?!-))*[a-z0-9])?$";</p>
-            description: <p>The description of the application.</p><p>Minimum length=1. Maximum length=256</p>
-            home_page_url: <p>A URL with more information about the application, for example the location of your GitHub repository for the application.</p>
-            labels: <p>Labels to improve discovery of apps in search results.</p><p>Minimum length=1. Maximum length=127. Maximum number of labels: 10</p><p>Pattern: "^[a-zA-Z0-9+\\-_:\\/@]+$";</p>
-            readme_body: <p>A text readme file in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p>
-            readme_url: <p>A link to the readme file in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p>
+            application_id (str): <p>The Amazon Resource Name (ARN) of the application.</p>
+            author (str, optional): <p>The name of the author publishing the app.</p><p>Minimum length=1. Maximum length=127.</p><p>Pattern "^[a-z0-9](([a-z0-9]|-(?!-))*[a-z0-9])?$";</p>
+            description (str, optional): <p>The description of the application.</p><p>Minimum length=1. Maximum length=256</p>
+            home_page_url (str, optional): <p>A URL with more information about the application, for example the location of your GitHub repository for the application.</p>
+            labels (list[str], optional): <p>Labels to improve discovery of apps in search results.</p><p>Minimum length=1. Maximum length=127. Maximum number of labels: 10</p><p>Pattern: "^[a-zA-Z0-9+\\-_:\\/@]+$";</p>
+            readme_body (str, optional): <p>A text readme file in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p>
+            readme_url (str, optional): <p>A link to the readme file in Markdown language that contains a more detailed description of the application and how it works.</p><p>Maximum size 5 MB</p>
 
         Raises:
             capo_serverlessapplicationrepository.errors.bad_request_exception.BadRequestException: <p>One of the parameters in the request is invalid.</p>

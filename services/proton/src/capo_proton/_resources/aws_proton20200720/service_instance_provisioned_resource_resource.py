@@ -42,9 +42,9 @@ class ServiceInstanceProvisionedResourceResource:
         """<p>List provisioned resources for a service instance with details.</p>
 
         Args:
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            service_instance_name: <p>The name of the service instance whose provisioned resources you want.</p>
-            next_token: <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            service_instance_name (str): <p>The name of the service instance whose provisioned resources you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -106,9 +106,9 @@ class AsyncServiceInstanceProvisionedResourceResource:
         """<p>List provisioned resources for a service instance with details.</p>
 
         Args:
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            service_instance_name: <p>The name of the service instance whose provisioned resources you want.</p>
-            next_token: <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            service_instance_name (str): <p>The name of the service instance whose provisioned resources you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next provisioned resource in the array of provisioned resources, after the list of provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

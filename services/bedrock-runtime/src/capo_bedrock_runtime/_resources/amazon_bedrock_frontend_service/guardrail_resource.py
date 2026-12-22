@@ -55,11 +55,11 @@ class GuardrailResource:
         """<p>The action to apply a guardrail.</p> <p>For troubleshooting some of the common errors you might encounter when using the <code>ApplyGuardrail</code> API, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html">Troubleshooting Amazon Bedrock API Error Codes</a> in the Amazon Bedrock User Guide</p>
 
         Args:
-            guardrail_identifier: <p>The guardrail identifier used in the request to apply the guardrail.</p>
-            guardrail_version: <p>The guardrail version used in the request to apply the guardrail.</p>
-            source: <p>The source of data used in the request to apply the guardrail.</p>
-            content: <p>The content details used in the request to apply the guardrail.</p>
-            output_scope: <p>Specifies the scope of the output that you get in the response. Set to <code>FULL</code> to return the entire output, including any detected and non-detected entries in the response for enhanced debugging.</p> <p>Note that the full output scope doesn't apply to word filters or regex in sensitive information filters. It does apply to all other filtering policies, including sensitive information with filters that can detect personally identifiable information (PII).</p>
+            guardrail_identifier (str): <p>The guardrail identifier used in the request to apply the guardrail.</p>
+            guardrail_version (str): <p>The guardrail version used in the request to apply the guardrail.</p>
+            source (capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource): <p>The source of data used in the request to apply the guardrail.</p>
+            content (list[capo_bedrock_runtime.types.guardrail_content_block.GuardrailContentBlock]): <p>The content details used in the request to apply the guardrail.</p>
+            output_scope (capo_bedrock_runtime.types.guardrail_output_scope.GuardrailOutputScope, optional): <p>Specifies the scope of the output that you get in the response. Set to <code>FULL</code> to return the entire output, including any detected and non-detected entries in the response for enhanced debugging.</p> <p>Note that the full output scope doesn't apply to word filters or regex in sensitive information filters. It does apply to all other filtering policies, including sensitive information with filters that can detect personally identifiable information (PII).</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -139,8 +139,8 @@ class GuardrailResource:
         """<p>Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.</p>
 
         Args:
-            messages: <p>The messages to evaluate against the specified guardrail checks. Each message includes a role and one or more content blocks.</p>
-            checks: <p>The inline check configurations that specify which guardrail checks to run against the messages.</p>
+            messages (list[capo_bedrock_runtime.types.guardrail_checks_message.GuardrailChecksMessage]): <p>The messages to evaluate against the specified guardrail checks. Each message includes a role and one or more content blocks.</p>
+            checks (capo_bedrock_runtime.types.guardrail_checks_config.GuardrailChecksConfig): <p>The inline check configurations that specify which guardrail checks to run against the messages.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -211,11 +211,11 @@ class AsyncGuardrailResource:
         """<p>The action to apply a guardrail.</p> <p>For troubleshooting some of the common errors you might encounter when using the <code>ApplyGuardrail</code> API, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html">Troubleshooting Amazon Bedrock API Error Codes</a> in the Amazon Bedrock User Guide</p>
 
         Args:
-            guardrail_identifier: <p>The guardrail identifier used in the request to apply the guardrail.</p>
-            guardrail_version: <p>The guardrail version used in the request to apply the guardrail.</p>
-            source: <p>The source of data used in the request to apply the guardrail.</p>
-            content: <p>The content details used in the request to apply the guardrail.</p>
-            output_scope: <p>Specifies the scope of the output that you get in the response. Set to <code>FULL</code> to return the entire output, including any detected and non-detected entries in the response for enhanced debugging.</p> <p>Note that the full output scope doesn't apply to word filters or regex in sensitive information filters. It does apply to all other filtering policies, including sensitive information with filters that can detect personally identifiable information (PII).</p>
+            guardrail_identifier (str): <p>The guardrail identifier used in the request to apply the guardrail.</p>
+            guardrail_version (str): <p>The guardrail version used in the request to apply the guardrail.</p>
+            source (capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource): <p>The source of data used in the request to apply the guardrail.</p>
+            content (list[capo_bedrock_runtime.types.guardrail_content_block.GuardrailContentBlock]): <p>The content details used in the request to apply the guardrail.</p>
+            output_scope (capo_bedrock_runtime.types.guardrail_output_scope.GuardrailOutputScope, optional): <p>Specifies the scope of the output that you get in the response. Set to <code>FULL</code> to return the entire output, including any detected and non-detected entries in the response for enhanced debugging.</p> <p>Note that the full output scope doesn't apply to word filters or regex in sensitive information filters. It does apply to all other filtering policies, including sensitive information with filters that can detect personally identifiable information (PII).</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -296,8 +296,8 @@ class AsyncGuardrailResource:
         """<p>Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.</p>
 
         Args:
-            messages: <p>The messages to evaluate against the specified guardrail checks. Each message includes a role and one or more content blocks.</p>
-            checks: <p>The inline check configurations that specify which guardrail checks to run against the messages.</p>
+            messages (list[capo_bedrock_runtime.types.guardrail_checks_message.GuardrailChecksMessage]): <p>The messages to evaluate against the specified guardrail checks. Each message includes a role and one or more content blocks.</p>
+            checks (capo_bedrock_runtime.types.guardrail_checks_config.GuardrailChecksConfig): <p>The inline check configurations that specify which guardrail checks to run against the messages.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>

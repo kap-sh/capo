@@ -56,9 +56,9 @@ class DiscoveryConfiguration:
         """Creates or updates the discovery configuration
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            excluded_resources: The ARNs of resources to leave out of discovery, up to 50.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            excluded_resources (list[str], optional): The ARNs of resources to leave out of discovery, up to 50.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -203,9 +203,9 @@ class AsyncDiscoveryConfiguration:
         """Creates or updates the discovery configuration
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            excluded_resources: The ARNs of resources to leave out of discovery, up to 50.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            excluded_resources (list[str], optional): The ARNs of resources to leave out of discovery, up to 50.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

@@ -49,8 +49,8 @@ class NamespaceResource:
         """<p>Creates a namespace. A namespace is a logical grouping of tables within your table bucket, which you can use to organize tables. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html">Create a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:CreateNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to create the namespace in.</p>
-            namespace: <p>A name for the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket to create the namespace in.</p>
+            namespace (list[str]): <p>A name for the namespace.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -102,8 +102,8 @@ class NamespaceResource:
         """<p>Deletes a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html">Delete a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the namespace.</p>
-            namespace: <p>The name of the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the namespace.</p>
+            namespace (str): <p>The name of the namespace.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -153,8 +153,8 @@ class NamespaceResource:
         """<p>Gets details about a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The name of the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The name of the namespace.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -211,10 +211,10 @@ class NamespaceResource:
         """<p>Lists the namespaces within a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListNamespaces</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            prefix: <p>The prefix of the namespaces.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_namespaces: <p>The maximum number of namespaces to return in the list.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            prefix (str, optional): <p>The prefix of the namespaces.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_namespaces (int, optional): <p>The maximum number of namespaces to return in the list.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -277,8 +277,8 @@ class AsyncNamespaceResource:
         """<p>Creates a namespace. A namespace is a logical grouping of tables within your table bucket, which you can use to organize tables. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html">Create a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:CreateNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to create the namespace in.</p>
-            namespace: <p>A name for the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket to create the namespace in.</p>
+            namespace (list[str]): <p>A name for the namespace.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -331,8 +331,8 @@ class AsyncNamespaceResource:
         """<p>Deletes a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html">Delete a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the namespace.</p>
-            namespace: <p>The name of the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the namespace.</p>
+            namespace (str): <p>The name of the namespace.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -383,8 +383,8 @@ class AsyncNamespaceResource:
         """<p>Gets details about a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetNamespace</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The name of the namespace.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The name of the namespace.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -442,10 +442,10 @@ class AsyncNamespaceResource:
         """<p>Lists the namespaces within a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListNamespaces</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            prefix: <p>The prefix of the namespaces.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_namespaces: <p>The maximum number of namespaces to return in the list.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            prefix (str, optional): <p>The prefix of the namespaces.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_namespaces (int, optional): <p>The maximum number of namespaces to return in the list.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>

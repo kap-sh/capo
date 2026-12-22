@@ -66,11 +66,11 @@ class ServiceNetwork:
         """<p>Creates a service network. A service network is a logical boundary for a collection of services. You can associate services and VPCs with a service network.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html">Service networks</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
-            tags: <p>The tags for the service network.</p>
-            sharing_config: <p>Specify if the service network should be enabled for sharing.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            auth_type (str, optional): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the service network.</p>
+            sharing_config (capo_vpc_lattice.types.sharing_config.SharingConfig, optional): <p>Specify if the service network should be enabled for sharing.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -132,7 +132,7 @@ class ServiceNetwork:
         """<p>Retrieves information about the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -182,8 +182,8 @@ class ServiceNetwork:
         """<p>Updates the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
+            auth_type (str): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -234,7 +234,7 @@ class ServiceNetwork:
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -285,8 +285,8 @@ class ServiceNetwork:
         """<p>Lists the service networks owned by or shared with this account. The account ID in the ARN shows which account owns the service network.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -349,11 +349,11 @@ class AsyncServiceNetwork:
         """<p>Creates a service network. A service network is a logical boundary for a collection of services. You can associate services and VPCs with a service network.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html">Service networks</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
-            tags: <p>The tags for the service network.</p>
-            sharing_config: <p>Specify if the service network should be enabled for sharing.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            auth_type (str, optional): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the service network.</p>
+            sharing_config (capo_vpc_lattice.types.sharing_config.SharingConfig, optional): <p>Specify if the service network should be enabled for sharing.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -416,7 +416,7 @@ class AsyncServiceNetwork:
         """<p>Retrieves information about the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -467,8 +467,8 @@ class AsyncServiceNetwork:
         """<p>Updates the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
+            auth_type (str): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -520,7 +520,7 @@ class AsyncServiceNetwork:
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -572,8 +572,8 @@ class AsyncServiceNetwork:
         """<p>Lists the service networks owned by or shared with this account. The account ID in the ARN shows which account owns the service network.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

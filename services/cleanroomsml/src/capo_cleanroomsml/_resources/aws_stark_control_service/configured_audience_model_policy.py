@@ -52,10 +52,10 @@ class ConfiguredAudienceModelPolicy:
         """<p>Create or update the resource policy for a configured audience model.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
-            configured_audience_model_policy: <p>The IAM resource policy.</p>
-            previous_policy_hash: <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
-            policy_existence_condition: <p>Use this to prevent unexpected concurrent modification of the policy.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
+            configured_audience_model_policy (str): <p>The IAM resource policy.</p>
+            previous_policy_hash (str, optional): <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
+            policy_existence_condition (capo_cleanroomsml.types.policy_existence_condition.PolicyExistenceCondition, optional): <p>Use this to prevent unexpected concurrent modification of the policy.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -108,7 +108,7 @@ class ConfiguredAudienceModelPolicy:
         """<p>Returns information about a configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -156,7 +156,7 @@ class ConfiguredAudienceModelPolicy:
         """<p>Deletes the specified configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -212,10 +212,10 @@ class AsyncConfiguredAudienceModelPolicy:
         """<p>Create or update the resource policy for a configured audience model.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
-            configured_audience_model_policy: <p>The IAM resource policy.</p>
-            previous_policy_hash: <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
-            policy_existence_condition: <p>Use this to prevent unexpected concurrent modification of the policy.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
+            configured_audience_model_policy (str): <p>The IAM resource policy.</p>
+            previous_policy_hash (str, optional): <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
+            policy_existence_condition (capo_cleanroomsml.types.policy_existence_condition.PolicyExistenceCondition, optional): <p>Use this to prevent unexpected concurrent modification of the policy.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -269,7 +269,7 @@ class AsyncConfiguredAudienceModelPolicy:
         """<p>Returns information about a configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -318,7 +318,7 @@ class AsyncConfiguredAudienceModelPolicy:
         """<p>Deletes the specified configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

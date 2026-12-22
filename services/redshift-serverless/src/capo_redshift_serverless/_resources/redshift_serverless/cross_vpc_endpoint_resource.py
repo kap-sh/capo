@@ -58,11 +58,11 @@ class CrossVpcEndpointResource:
         """<p>Creates an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
-            subnet_ids: <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
-            workgroup_name: <p>The name of the workgroup to associate with the VPC endpoint.</p>
-            vpc_security_group_ids: <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
+            subnet_ids (list[str]): <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
+            workgroup_name (str): <p>The name of the workgroup to associate with the VPC endpoint.</p>
+            vpc_security_group_ids (list[str], optional): <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -118,7 +118,7 @@ class CrossVpcEndpointResource:
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to delete.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -166,7 +166,7 @@ class CrossVpcEndpointResource:
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to return information for.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -220,11 +220,11 @@ class CrossVpcEndpointResource:
         """<p>Returns an array of <code>EndpointAccess</code> objects and relevant information.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            workgroup_name: <p>The name of the workgroup associated with the VPC endpoint to return.</p>
-            vpc_id: <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            next_token (str, optional): <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            workgroup_name (str, optional): <p>The name of the workgroup associated with the VPC endpoint to return.</p>
+            vpc_id (str, optional): <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -283,8 +283,8 @@ class CrossVpcEndpointResource:
         """<p>Updates an Amazon Redshift Serverless managed endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to update.</p>
-            vpc_security_group_ids: <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to update.</p>
+            vpc_security_group_ids (list[str], optional): <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -348,11 +348,11 @@ class AsyncCrossVpcEndpointResource:
         """<p>Creates an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
-            subnet_ids: <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
-            workgroup_name: <p>The name of the workgroup to associate with the VPC endpoint.</p>
-            vpc_security_group_ids: <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
+            subnet_ids (list[str]): <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
+            workgroup_name (str): <p>The name of the workgroup to associate with the VPC endpoint.</p>
+            vpc_security_group_ids (list[str], optional): <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -409,7 +409,7 @@ class AsyncCrossVpcEndpointResource:
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to delete.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -458,7 +458,7 @@ class AsyncCrossVpcEndpointResource:
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to return information for.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -513,11 +513,11 @@ class AsyncCrossVpcEndpointResource:
         """<p>Returns an array of <code>EndpointAccess</code> objects and relevant information.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            workgroup_name: <p>The name of the workgroup associated with the VPC endpoint to return.</p>
-            vpc_id: <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            next_token (str, optional): <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            workgroup_name (str, optional): <p>The name of the workgroup associated with the VPC endpoint to return.</p>
+            vpc_id (str, optional): <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -577,8 +577,8 @@ class AsyncCrossVpcEndpointResource:
         """<p>Updates an Amazon Redshift Serverless managed endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to update.</p>
-            vpc_security_group_ids: <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to update.</p>
+            vpc_security_group_ids (list[str], optional): <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

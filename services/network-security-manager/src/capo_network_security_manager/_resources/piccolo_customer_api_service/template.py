@@ -78,13 +78,13 @@ class Template:
         """<p>Creates a template. A template groups one or more rules to simplify reuse across policies. You can also associate rules with a policy directly, without a template. Use <code>isPublished</code> to create the template in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            template_name: <p>The name of the template.</p>
-            template_description: <p>A description of the template.</p>
-            associated_rule_list: <p>The rules associated with the template.</p>
-            firewall_type: <p>The firewall type associated with the resource.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            template_name (str): <p>The name of the template.</p>
+            template_description (str, optional): <p>A description of the template.</p>
+            associated_rule_list (list[capo_network_security_manager.types.rule_reference.RuleReference]): <p>The rules associated with the template.</p>
+            firewall_type (capo_network_security_manager.types.template_firewall_type.TemplateFirewallType): <p>The firewall type associated with the resource.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -153,7 +153,7 @@ class Template:
         """<p>Retrieves the details of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -219,12 +219,12 @@ class Template:
         """<p>Updates the specified template. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the template as a draft.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            template_description: <p>A description of the template.</p>
-            associated_rule_list: <p>The rules associated with the template.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            template_description (str, optional): <p>A description of the template.</p>
+            associated_rule_list (list[capo_network_security_manager.types.rule_reference.RuleReference], optional): <p>The rules associated with the template.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -290,7 +290,7 @@ class Template:
         """<p>Deletes the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -356,10 +356,10 @@ class Template:
         """<p>Lists the templates in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
-            template_owner: <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            template_owner (capo_network_security_manager.types.template_owner.TemplateOwner, optional): <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -423,9 +423,9 @@ class Template:
         """<p>Creates a snapshot of the current published version of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -494,9 +494,9 @@ class Template:
         """<p>Lists the snapshots of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -572,13 +572,13 @@ class AsyncTemplate:
         """<p>Creates a template. A template groups one or more rules to simplify reuse across policies. You can also associate rules with a policy directly, without a template. Use <code>isPublished</code> to create the template in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            template_name: <p>The name of the template.</p>
-            template_description: <p>A description of the template.</p>
-            associated_rule_list: <p>The rules associated with the template.</p>
-            firewall_type: <p>The firewall type associated with the resource.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            template_name (str): <p>The name of the template.</p>
+            template_description (str, optional): <p>A description of the template.</p>
+            associated_rule_list (list[capo_network_security_manager.types.rule_reference.RuleReference]): <p>The rules associated with the template.</p>
+            firewall_type (capo_network_security_manager.types.template_firewall_type.TemplateFirewallType): <p>The firewall type associated with the resource.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -648,7 +648,7 @@ class AsyncTemplate:
         """<p>Retrieves the details of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -715,12 +715,12 @@ class AsyncTemplate:
         """<p>Updates the specified template. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the template as a draft.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            template_description: <p>A description of the template.</p>
-            associated_rule_list: <p>The rules associated with the template.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            template_description (str, optional): <p>A description of the template.</p>
+            associated_rule_list (list[capo_network_security_manager.types.rule_reference.RuleReference], optional): <p>The rules associated with the template.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -787,7 +787,7 @@ class AsyncTemplate:
         """<p>Deletes the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -854,10 +854,10 @@ class AsyncTemplate:
         """<p>Lists the templates in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
-            template_owner: <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            template_owner (capo_network_security_manager.types.template_owner.TemplateOwner, optional): <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -922,9 +922,9 @@ class AsyncTemplate:
         """<p>Creates a snapshot of the current published version of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -994,9 +994,9 @@ class AsyncTemplate:
         """<p>Lists the snapshots of the specified template.</p>
 
         Args:
-            template_identifier: <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            template_identifier (str): <p>The identifier of the template. This is the template's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

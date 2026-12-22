@@ -67,12 +67,12 @@ class CoreNetworkEndpoint:
         """<p>Creates a core network endpoint, which enables DNS resolution for Amazon Web Services Cloud WAN core network segments. The endpoint connects a Route 53 Global Resolver to an Amazon Web Services Cloud WAN core network so that resources attached to the core network can send DNS queries to the resolver.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same <code>clientToken</code> produces the same result every time.</p>
-            core_network_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.</p>
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver to associate with this core network endpoint.</p>
-            ip_addresses: <p>The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
-            name: <p>A descriptive name for the core network endpoint.</p>
-            tags: <p>An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same <code>clientToken</code> produces the same result every time.</p>
+            core_network_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver to associate with this core network endpoint.</p>
+            ip_addresses (list[capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_item.CoreNetworkEndpointDnsIpInputItem]): <p>The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
+            name (str, optional): <p>A descriptive name for the core network endpoint.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -132,7 +132,7 @@ class CoreNetworkEndpoint:
         """<p>Retrieves information about a core network endpoint.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to retrieve information about.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to retrieve information about.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -187,9 +187,9 @@ class CoreNetworkEndpoint:
         """<p>Updates the configuration of a core network endpoint. You can change the name and modify the IP addresses that the endpoint uses for DNS resolution.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to update.</p>
-            name: <p>The name of the core network endpoint.</p>
-            update_ip_addresses: <p>The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to update.</p>
+            name (str, optional): <p>The name of the core network endpoint.</p>
+            update_ip_addresses (list[capo_route53globalresolver.types.update_ip_address_entry.UpdateIpAddressEntry], optional): <p>The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -244,7 +244,7 @@ class CoreNetworkEndpoint:
         """<p>Deletes a core network endpoint. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to delete.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -296,9 +296,9 @@ class CoreNetworkEndpoint:
         """<p>Lists the core network endpoints in your Amazon Web Services account, with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            filters: <p>Values to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            filters (dict[str, list[str]], optional): <p>Values to filter the results.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -364,12 +364,12 @@ class AsyncCoreNetworkEndpoint:
         """<p>Creates a core network endpoint, which enables DNS resolution for Amazon Web Services Cloud WAN core network segments. The endpoint connects a Route 53 Global Resolver to an Amazon Web Services Cloud WAN core network so that resources attached to the core network can send DNS queries to the resolver.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same <code>clientToken</code> produces the same result every time.</p>
-            core_network_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.</p>
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver to associate with this core network endpoint.</p>
-            ip_addresses: <p>The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
-            name: <p>A descriptive name for the core network endpoint.</p>
-            tags: <p>An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same <code>clientToken</code> produces the same result every time.</p>
+            core_network_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver to associate with this core network endpoint.</p>
+            ip_addresses (list[capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_item.CoreNetworkEndpointDnsIpInputItem]): <p>The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
+            name (str, optional): <p>A descriptive name for the core network endpoint.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -430,7 +430,7 @@ class AsyncCoreNetworkEndpoint:
         """<p>Retrieves information about a core network endpoint.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to retrieve information about.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to retrieve information about.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -486,9 +486,9 @@ class AsyncCoreNetworkEndpoint:
         """<p>Updates the configuration of a core network endpoint. You can change the name and modify the IP addresses that the endpoint uses for DNS resolution.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to update.</p>
-            name: <p>The name of the core network endpoint.</p>
-            update_ip_addresses: <p>The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to update.</p>
+            name (str, optional): <p>The name of the core network endpoint.</p>
+            update_ip_addresses (list[capo_route53globalresolver.types.update_ip_address_entry.UpdateIpAddressEntry], optional): <p>The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -544,7 +544,7 @@ class AsyncCoreNetworkEndpoint:
         """<p>Deletes a core network endpoint. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            core_network_endpoint_id: <p>The unique identifier of the core network endpoint to delete.</p>
+            core_network_endpoint_id (str): <p>The unique identifier of the core network endpoint to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -597,9 +597,9 @@ class AsyncCoreNetworkEndpoint:
         """<p>Lists the core network endpoints in your Amazon Web Services account, with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            filters: <p>Values to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            filters (dict[str, list[str]], optional): <p>Values to filter the results.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

@@ -53,7 +53,7 @@ class Space:
         """<p>Returns information about an space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
+            name (str): <p>The name of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -106,8 +106,8 @@ class Space:
         """<p>Changes one or more values for a space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
-            description: <p>The description of the space.</p>
+            name (str): <p>The name of the space.</p>
+            description (str, optional): <p>The description of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -159,7 +159,7 @@ class Space:
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
 
         Args:
-            name: <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
+            name (str): <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -209,7 +209,7 @@ class Space:
         """<p>Retrieves a list of spaces.</p>
 
         Args:
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -263,11 +263,11 @@ class Space:
         """<p>Retrieves a list of Dev Environments in a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            filters: <p>Information about filters to apply to narrow the results returned in the list.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str, optional): <p>The name of the project in the space.</p>
+            filters (list[capo_codecatalyst.types.filter.Filter], optional): <p>Information about filters to apply to narrow the results returned in the list.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -330,7 +330,7 @@ class AsyncSpace:
         """<p>Returns information about an space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
+            name (str): <p>The name of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -384,8 +384,8 @@ class AsyncSpace:
         """<p>Changes one or more values for a space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
-            description: <p>The description of the space.</p>
+            name (str): <p>The name of the space.</p>
+            description (str, optional): <p>The description of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -438,7 +438,7 @@ class AsyncSpace:
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
 
         Args:
-            name: <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
+            name (str): <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -489,7 +489,7 @@ class AsyncSpace:
         """<p>Retrieves a list of spaces.</p>
 
         Args:
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -544,11 +544,11 @@ class AsyncSpace:
         """<p>Retrieves a list of Dev Environments in a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            filters: <p>Information about filters to apply to narrow the results returned in the list.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str, optional): <p>The name of the project in the space.</p>
+            filters (list[capo_codecatalyst.types.filter.Filter], optional): <p>Information about filters to apply to narrow the results returned in the list.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>

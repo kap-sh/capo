@@ -64,11 +64,11 @@ class ArchiveResource:
         """<p>Creates a new email archive resource for storing and retaining emails.</p>
 
         Args:
-            client_token: <p>A unique token Amazon SES uses to recognize retries of this request.</p>
-            archive_name: <p>A unique name for the new archive.</p>
-            retention: <p>The period for retaining emails in the archive before automatic deletion.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token Amazon SES uses to recognize retries of this request.</p>
+            archive_name (str): <p>A unique name for the new archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>The period for retaining emails in the archive before automatic deletion.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -137,7 +137,7 @@ class ArchiveResource:
         """<p>Retrieves the full details and current state of a specified email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to retrieve.</p>
+            archive_id (str): <p>The identifier of the archive to retrieve.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -202,9 +202,9 @@ class ArchiveResource:
         """<p>Updates the attributes of an existing email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to update.</p>
-            archive_name: <p>A new, unique name for the archive.</p>
-            retention: <p>A new retention period for emails in the archive.</p>
+            archive_id (str): <p>The identifier of the archive to update.</p>
+            archive_name (str, optional): <p>A new, unique name for the archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>A new retention period for emails in the archive.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -269,7 +269,7 @@ class ArchiveResource:
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>
 
         Args:
-            archive_id: <p>The identifier of the archive to delete.</p>
+            archive_id (str): <p>The identifier of the archive to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -331,8 +331,8 @@ class ArchiveResource:
         """<p>Returns a list of all email archives in your account.</p>
 
         Args:
-            next_token: <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
-            page_size: <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
+            next_token (str, optional): <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
+            page_size (int, optional): <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -405,11 +405,11 @@ class AsyncArchiveResource:
         """<p>Creates a new email archive resource for storing and retaining emails.</p>
 
         Args:
-            client_token: <p>A unique token Amazon SES uses to recognize retries of this request.</p>
-            archive_name: <p>A unique name for the new archive.</p>
-            retention: <p>The period for retaining emails in the archive before automatic deletion.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token Amazon SES uses to recognize retries of this request.</p>
+            archive_name (str): <p>A unique name for the new archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>The period for retaining emails in the archive before automatic deletion.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -480,7 +480,7 @@ class AsyncArchiveResource:
         """<p>Retrieves the full details and current state of a specified email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to retrieve.</p>
+            archive_id (str): <p>The identifier of the archive to retrieve.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -547,9 +547,9 @@ class AsyncArchiveResource:
         """<p>Updates the attributes of an existing email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to update.</p>
-            archive_name: <p>A new, unique name for the archive.</p>
-            retention: <p>A new retention period for emails in the archive.</p>
+            archive_id (str): <p>The identifier of the archive to update.</p>
+            archive_name (str, optional): <p>A new, unique name for the archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>A new retention period for emails in the archive.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -616,7 +616,7 @@ class AsyncArchiveResource:
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>
 
         Args:
-            archive_id: <p>The identifier of the archive to delete.</p>
+            archive_id (str): <p>The identifier of the archive to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -680,8 +680,8 @@ class AsyncArchiveResource:
         """<p>Returns a list of all email archives in your account.</p>
 
         Args:
-            next_token: <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
-            page_size: <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
+            next_token (str, optional): <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
+            page_size (int, optional): <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>

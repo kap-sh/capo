@@ -45,8 +45,8 @@ class MLConfiguration:
         """<p>Assigns information about an ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is being configured.</p>
-            default_output_location: <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
+            membership_identifier (str): <p>The membership ID of the member that is being configured.</p>
+            default_output_location (capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration): <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -92,7 +92,7 @@ class MLConfiguration:
         """<p>Returns information about a specific ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -140,7 +140,7 @@ class MLConfiguration:
         """<p>Deletes a ML modeling configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
+            membership_identifier (str): <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -192,8 +192,8 @@ class AsyncMLConfiguration:
         """<p>Assigns information about an ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is being configured.</p>
-            default_output_location: <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
+            membership_identifier (str): <p>The membership ID of the member that is being configured.</p>
+            default_output_location (capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration): <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -240,7 +240,7 @@ class AsyncMLConfiguration:
         """<p>Returns information about a specific ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -289,7 +289,7 @@ class AsyncMLConfiguration:
         """<p>Deletes a ML modeling configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
+            membership_identifier (str): <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

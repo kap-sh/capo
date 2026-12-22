@@ -70,14 +70,14 @@ class Ephemeris:
         """<p>Create an ephemeris with your specified <a>EphemerisData</a>.</p>
 
         Args:
-            satellite_id: <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
-            enabled: <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
-            expiration_time: <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            kms_key_arn: <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
-            ephemeris: <p>Ephemeris data.</p>
-            tags: <p>Tags assigned to an ephemeris.</p>
+            satellite_id (str, optional): <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
+            enabled (bool, optional): <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            expiration_time (datetime.datetime, optional): <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
+            name (str): <p>A name that you can use to identify the ephemeris.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
+            ephemeris (capo_groundstation.types.ephemeris_data.EphemerisData, optional): <p>Ephemeris data.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an ephemeris.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -140,7 +140,7 @@ class Ephemeris:
         """<p>Retrieve information about an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -192,10 +192,10 @@ class Ephemeris:
         """<p>Update an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
-            enabled: <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
+            enabled (bool): <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
+            name (str, optional): <p>A name that you can use to identify the ephemeris.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -247,7 +247,7 @@ class Ephemeris:
         """<p>Delete an ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -309,13 +309,13 @@ class Ephemeris:
         """<p>List your existing ephemerides.</p>
 
         Args:
-            satellite_id: <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
-            ephemeris_type: <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
-            start_time: <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            end_time: <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            status_list: <p>The list of ephemeris status to return.</p>
-            max_results: <p>Maximum number of ephemerides to return.</p>
-            next_token: <p>Pagination token.</p>
+            satellite_id (str, optional): <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
+            ephemeris_type (capo_groundstation.types.ephemeris_type.EphemerisType, optional): <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
+            start_time (datetime.datetime): <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            end_time (datetime.datetime): <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            status_list (list[capo_groundstation.types.ephemeris_status.EphemerisStatus], optional): <p>The list of ephemeris status to return.</p>
+            max_results (int, optional): <p>Maximum number of ephemerides to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -389,14 +389,14 @@ class AsyncEphemeris:
         """<p>Create an ephemeris with your specified <a>EphemerisData</a>.</p>
 
         Args:
-            satellite_id: <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
-            enabled: <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
-            expiration_time: <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            kms_key_arn: <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
-            ephemeris: <p>Ephemeris data.</p>
-            tags: <p>Tags assigned to an ephemeris.</p>
+            satellite_id (str, optional): <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
+            enabled (bool, optional): <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            expiration_time (datetime.datetime, optional): <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
+            name (str): <p>A name that you can use to identify the ephemeris.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
+            ephemeris (capo_groundstation.types.ephemeris_data.EphemerisData, optional): <p>Ephemeris data.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an ephemeris.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -460,7 +460,7 @@ class AsyncEphemeris:
         """<p>Retrieve information about an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -513,10 +513,10 @@ class AsyncEphemeris:
         """<p>Update an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
-            enabled: <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
+            enabled (bool): <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
+            name (str, optional): <p>A name that you can use to identify the ephemeris.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -569,7 +569,7 @@ class AsyncEphemeris:
         """<p>Delete an ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -632,13 +632,13 @@ class AsyncEphemeris:
         """<p>List your existing ephemerides.</p>
 
         Args:
-            satellite_id: <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
-            ephemeris_type: <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
-            start_time: <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            end_time: <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            status_list: <p>The list of ephemeris status to return.</p>
-            max_results: <p>Maximum number of ephemerides to return.</p>
-            next_token: <p>Pagination token.</p>
+            satellite_id (str, optional): <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
+            ephemeris_type (capo_groundstation.types.ephemeris_type.EphemerisType, optional): <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
+            start_time (datetime.datetime): <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            end_time (datetime.datetime): <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            status_list (list[capo_groundstation.types.ephemeris_status.EphemerisStatus], optional): <p>The list of ephemeris status to return.</p>
+            max_results (int, optional): <p>Maximum number of ephemerides to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

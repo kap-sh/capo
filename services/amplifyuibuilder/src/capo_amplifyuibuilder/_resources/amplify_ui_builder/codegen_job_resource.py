@@ -55,10 +55,10 @@ class CodegenJobResource:
         """<p>Starts a code generation job for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
-            codegen_job_to_create: <p>The code generation job resource configuration.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
+            codegen_job_to_create (capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData): <p>The code generation job resource configuration.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -112,9 +112,9 @@ class CodegenJobResource:
         """<p>Returns an existing code generation job.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the code generation job.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
-            id: <p>The unique ID of the code generation job.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the code generation job.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
+            id (str): <p>The unique ID of the code generation job.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -171,10 +171,10 @@ class CodegenJobResource:
         """<p>Retrieves a list of code generation jobs for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of jobs to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of jobs to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -236,10 +236,10 @@ class AsyncCodegenJobResource:
         """<p>Starts a code generation job for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
-            codegen_job_to_create: <p>The code generation job resource configuration.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
+            codegen_job_to_create (capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData): <p>The code generation job resource configuration.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -294,9 +294,9 @@ class AsyncCodegenJobResource:
         """<p>Returns an existing code generation job.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the code generation job.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
-            id: <p>The unique ID of the code generation job.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the code generation job.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
+            id (str): <p>The unique ID of the code generation job.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -354,10 +354,10 @@ class AsyncCodegenJobResource:
         """<p>Retrieves a list of code generation jobs for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of jobs to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of jobs to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>

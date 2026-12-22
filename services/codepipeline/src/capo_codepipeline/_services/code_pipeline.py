@@ -311,8 +311,8 @@ class CodePipelineClient:
         """<p>Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only.</p>
 
         Args:
-            job_id: <p>The unique system-generated ID of the job for which you want to confirm receipt.</p>
-            nonce: <p>A system-generated random number that CodePipeline uses to ensure that the job is being worked on by only one job worker. Get this number from the response of the <a>PollForJobs</a> request that returned this job.</p>
+            job_id (str): <p>The unique system-generated ID of the job for which you want to confirm receipt.</p>
+            nonce (str): <p>A system-generated random number that CodePipeline uses to ensure that the job is being worked on by only one job worker. Get this number from the response of the <a>PollForJobs</a> request that returned this job.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_nonce_exception.InvalidNonceException: <p>The nonce was specified in an invalid format.</p>
@@ -373,9 +373,9 @@ class CodePipelineClient:
         """<p>Confirms a job worker has received the specified job. Used for partner actions only.</p>
 
         Args:
-            job_id: <p>The unique system-generated ID of the job.</p>
-            nonce: <p>A system-generated random number that CodePipeline uses to ensure that the job is being worked on by only one job worker. Get this number from the response to a <a>GetThirdPartyJobDetails</a> request.</p>
-            client_token: <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
+            job_id (str): <p>The unique system-generated ID of the job.</p>
+            nonce (str): <p>A system-generated random number that CodePipeline uses to ensure that the job is being worked on by only one job worker. Get this number from the response to a <a>GetThirdPartyJobDetails</a> request.</p>
+            client_token (str): <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException: <p>The client token was specified in an invalid format</p>
@@ -447,14 +447,14 @@ class CodePipelineClient:
         """<p>Creates a new custom action that can be used in all pipelines associated with the Amazon Web Services account. Only used for custom actions.</p>
 
         Args:
-            category: <p>The category of the custom action, such as a build action or a test action.</p>
-            provider: <p>The provider of the service used in the custom action, such as CodeDeploy.</p>
-            version: <p>The version identifier of the custom action.</p>
-            settings: <p>URLs that provide users information about this custom action.</p>
-            configuration_properties: <p>The configuration properties for the custom action.</p> <note> <p>You can refer to a name in the configuration properties of the custom action within the URL templates by following the format of {Config:name}, as long as the configuration property is both required and not secret. For more information, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html">Create a Custom Action for a Pipeline</a>.</p> </note>
-            input_artifact_details: <p>The details of the input artifact for the action, such as its commit ID.</p>
-            output_artifact_details: <p>The details of the output artifact of the action, such as its commit ID.</p>
-            tags: <p>The tags for the custom action.</p>
+            category (capo_codepipeline.types.action_category.ActionCategory): <p>The category of the custom action, such as a build action or a test action.</p>
+            provider (str): <p>The provider of the service used in the custom action, such as CodeDeploy.</p>
+            version (str): <p>The version identifier of the custom action.</p>
+            settings (capo_codepipeline.types.action_type_settings.ActionTypeSettings, optional): <p>URLs that provide users information about this custom action.</p>
+            configuration_properties (list[capo_codepipeline.types.action_configuration_property.ActionConfigurationProperty], optional): <p>The configuration properties for the custom action.</p> <note> <p>You can refer to a name in the configuration properties of the custom action within the URL templates by following the format of {Config:name}, as long as the configuration property is both required and not secret. For more information, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html">Create a Custom Action for a Pipeline</a>.</p> </note>
+            input_artifact_details (capo_codepipeline.types.artifact_details.ArtifactDetails): <p>The details of the input artifact for the action, such as its commit ID.</p>
+            output_artifact_details (capo_codepipeline.types.artifact_details.ArtifactDetails): <p>The details of the output artifact of the action, such as its commit ID.</p>
+            tags (list[capo_codepipeline.types.tag.Tag], optional): <p>The tags for the custom action.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -525,8 +525,8 @@ class CodePipelineClient:
         """<p>Creates a pipeline.</p> <note> <p>In the pipeline structure, you must include either <code>artifactStore</code> or <code>artifactStores</code> in your pipeline, but you cannot use both. If you create a cross-region action in your pipeline, you must use <code>artifactStores</code>.</p> </note>
 
         Args:
-            pipeline: <p>Represents the structure of actions and stages to be performed in the pipeline. </p>
-            tags: <p>The tags for the pipeline.</p>
+            pipeline (capo_codepipeline.types.pipeline_declaration.PipelineDeclaration): <p>Represents the structure of actions and stages to be performed in the pipeline. </p>
+            tags (list[capo_codepipeline.types.tag.Tag], optional): <p>The tags for the pipeline.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -595,9 +595,9 @@ class CodePipelineClient:
         """<p>Marks a custom action as deleted. <code>PollForJobs</code> for the custom action fails after the action is marked for deletion. Used for custom actions only.</p> <important> <p>To re-create a custom action after it has been deleted you must use a string in the version field that has never been used before. This string can be an incremented version number, for example. To restore a deleted custom action, use a JSON file that is identical to the deleted action, including the original string in the version field.</p> </important>
 
         Args:
-            category: <p>The category of the custom action that you want to delete, such as source or deploy.</p>
-            provider: <p>The provider of the service used in the custom action, such as CodeDeploy.</p>
-            version: <p>The version of the custom action to delete.</p>
+            category (capo_codepipeline.types.action_category.ActionCategory): <p>The category of the custom action that you want to delete, such as source or deploy.</p>
+            provider (str): <p>The provider of the service used in the custom action, such as CodeDeploy.</p>
+            version (str): <p>The version of the custom action to delete.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -654,7 +654,7 @@ class CodePipelineClient:
         """<p>Deletes the specified pipeline.</p>
 
         Args:
-            name: <p>The name of the pipeline to be deleted.</p>
+            name (str): <p>The name of the pipeline to be deleted.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -709,7 +709,7 @@ class CodePipelineClient:
         """<p>Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL.</p>
 
         Args:
-            name: <p>The name of the webhook you want to delete.</p>
+            name (str): <p>The name of the webhook you want to delete.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -768,7 +768,7 @@ class CodePipelineClient:
         """<p>Removes the connection between the webhook that was created by CodePipeline and the external tool with events to be detected. Currently supported only for webhooks that target an action type of GitHub.</p>
 
         Args:
-            webhook_name: <p>The name of the webhook you want to deregister.</p>
+            webhook_name (str, optional): <p>The name of the webhook you want to deregister.</p>
 
         Raises:
             capo_codepipeline.errors.validation_exception.ValidationException: <p>The validation was specified in an invalid format.</p>
@@ -828,10 +828,10 @@ class CodePipelineClient:
         """<p>Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline in which you want to disable the flow of artifacts from one stage to another.</p>
-            stage_name: <p>The name of the stage where you want to disable the inbound or outbound transition of artifacts.</p>
-            transition_type: <p>Specifies whether artifacts are prevented from transitioning into the stage and being processed by the actions in that stage (inbound), or prevented from transitioning from the stage after they have been processed by the actions in that stage (outbound).</p>
-            reason: <p>The reason given to the user that a stage is disabled, such as waiting for manual approval or manual tests. This message is displayed in the pipeline console UI.</p>
+            pipeline_name (str): <p>The name of the pipeline in which you want to disable the flow of artifacts from one stage to another.</p>
+            stage_name (str): <p>The name of the stage where you want to disable the inbound or outbound transition of artifacts.</p>
+            transition_type (capo_codepipeline.types.stage_transition_type.StageTransitionType): <p>Specifies whether artifacts are prevented from transitioning into the stage and being processed by the actions in that stage (inbound), or prevented from transitioning from the stage after they have been processed by the actions in that stage (outbound).</p>
+            reason (str): <p>The reason given to the user that a stage is disabled, such as waiting for manual approval or manual tests. This message is displayed in the pipeline console UI.</p>
 
         Raises:
             capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException: <p>The pipeline was specified in an invalid format or cannot be found.</p>
@@ -892,9 +892,9 @@ class CodePipelineClient:
         """<p>Enables artifacts in a pipeline to transition to a stage in a pipeline.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline in which you want to enable the flow of artifacts from one stage to another.</p>
-            stage_name: <p>The name of the stage where you want to enable the transition of artifacts, either into the stage (inbound) or from that stage to the next stage (outbound).</p>
-            transition_type: <p>Specifies whether artifacts are allowed to enter the stage and be processed by the actions in that stage (inbound) or whether already processed artifacts are allowed to transition to the next stage (outbound).</p>
+            pipeline_name (str): <p>The name of the pipeline in which you want to enable the flow of artifacts from one stage to another.</p>
+            stage_name (str): <p>The name of the stage where you want to enable the transition of artifacts, either into the stage (inbound) or from that stage to the next stage (outbound).</p>
+            transition_type (capo_codepipeline.types.stage_transition_type.StageTransitionType): <p>Specifies whether artifacts are allowed to enter the stage and be processed by the actions in that stage (inbound) or whether already processed artifacts are allowed to transition to the next stage (outbound).</p>
 
         Raises:
             capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException: <p>The pipeline was specified in an invalid format or cannot be found.</p>
@@ -955,10 +955,10 @@ class CodePipelineClient:
         """<p>Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model.</p>
 
         Args:
-            category: <p>Defines what kind of action can be taken in the stage. The following are the valid values:</p> <ul> <li> <p> <code>Source</code> </p> </li> <li> <p> <code>Build</code> </p> </li> <li> <p> <code>Test</code> </p> </li> <li> <p> <code>Deploy</code> </p> </li> <li> <p> <code>Approval</code> </p> </li> <li> <p> <code>Invoke</code> </p> </li> <li> <p> <code>Compute</code> </p> </li> </ul>
-            owner: <p>The creator of an action type that was created with any supported integration model. There are two valid values: <code>AWS</code> and <code>ThirdParty</code>.</p>
-            provider: <p>The provider of the action type being called. The provider name is specified when the action type is created.</p>
-            version: <p>A string that describes the action type version.</p>
+            category (capo_codepipeline.types.action_category.ActionCategory): <p>Defines what kind of action can be taken in the stage. The following are the valid values:</p> <ul> <li> <p> <code>Source</code> </p> </li> <li> <p> <code>Build</code> </p> </li> <li> <p> <code>Test</code> </p> </li> <li> <p> <code>Deploy</code> </p> </li> <li> <p> <code>Approval</code> </p> </li> <li> <p> <code>Invoke</code> </p> </li> <li> <p> <code>Compute</code> </p> </li> </ul>
+            owner (str): <p>The creator of an action type that was created with any supported integration model. There are two valid values: <code>AWS</code> and <code>ThirdParty</code>.</p>
+            provider (str): <p>The provider of the action type being called. The provider name is specified when the action type is created.</p>
+            version (str): <p>A string that describes the action type version.</p>
 
         Raises:
             capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException: <p>The specified action type cannot be found.</p>
@@ -1018,7 +1018,7 @@ class CodePipelineClient:
         """<p>Returns information about a job. Used for custom actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>
 
         Args:
-            job_id: <p>The unique system-generated ID for the job.</p>
+            job_id (str): <p>The unique system-generated ID for the job.</p>
 
         Raises:
             capo_codepipeline.errors.job_not_found_exception.JobNotFoundException: <p>The job was specified in an invalid format or cannot be found.</p>
@@ -1088,8 +1088,8 @@ class CodePipelineClient:
         """<p>Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the entire structure of a pipeline in JSON format, which can then be modified and used to update the pipeline structure with <a>UpdatePipeline</a>.</p>
 
         Args:
-            name: <p>The name of the pipeline for which you want to get information. Pipeline names must be unique in an Amazon Web Services account.</p>
-            version: <p>The version number of the pipeline. If you do not specify a version, defaults to the current version.</p>
+            name (str): <p>The name of the pipeline for which you want to get information. Pipeline names must be unique in an Amazon Web Services account.</p>
+            version (int, optional): <p>The version number of the pipeline. If you do not specify a version, defaults to the current version.</p>
 
         Raises:
             capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException: <p>The pipeline was specified in an invalid format or cannot be found.</p>
@@ -1150,8 +1150,8 @@ class CodePipelineClient:
         """<p>Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline about which you want to get execution details.</p>
-            pipeline_execution_id: <p>The ID of the pipeline execution about which you want to get execution details.</p>
+            pipeline_name (str): <p>The name of the pipeline about which you want to get execution details.</p>
+            pipeline_execution_id (str): <p>The ID of the pipeline execution about which you want to get execution details.</p>
 
         Raises:
             capo_codepipeline.errors.pipeline_execution_not_found_exception.PipelineExecutionNotFoundException: <p>The pipeline execution was specified in an invalid format or cannot be found, or an execution ID does not belong to the specified pipeline. </p>
@@ -1210,7 +1210,7 @@ class CodePipelineClient:
         """<p>Returns information about the state of a pipeline, including the stages and actions.</p> <note> <p>Values returned in the <code>revisionId</code> and <code>revisionUrl</code> fields indicate the source revision information, such as the commit ID, for the current state.</p> </note>
 
         Args:
-            name: <p>The name of the pipeline about which you want to get information.</p>
+            name (str): <p>The name of the pipeline about which you want to get information.</p>
 
         Raises:
             capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException: <p>The pipeline was specified in an invalid format or cannot be found.</p>
@@ -1268,8 +1268,8 @@ class CodePipelineClient:
         """<p>Requests the details of a job for a third party action. Used for partner actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>
 
         Args:
-            job_id: <p>The unique system-generated ID used for identifying the job.</p>
-            client_token: <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
+            job_id (str): <p>The unique system-generated ID used for identifying the job.</p>
+            client_token (str): <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException: <p>The client token was specified in an invalid format</p>
@@ -1344,10 +1344,10 @@ class CodePipelineClient:
         """<p>Lists the action executions that have occurred in a pipeline.</p>
 
         Args:
-            pipeline_name: <p> The name of the pipeline for which you want to list action execution history.</p>
-            filter: <p>Input information used to filter action execution history.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Action execution history is retained for up to 12 months, based on action execution start times. Default value is 100. </p>
-            next_token: <p>The token that was returned from the previous <code>ListActionExecutions</code> call, which can be used to return the next set of action executions in the list.</p>
+            pipeline_name (str): <p> The name of the pipeline for which you want to list action execution history.</p>
+            filter (capo_codepipeline.types.action_execution_filter.ActionExecutionFilter, optional): <p>Input information used to filter action execution history.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Action execution history is retained for up to 12 months, based on action execution start times. Default value is 100. </p>
+            next_token (str, optional): <p>The token that was returned from the previous <code>ListActionExecutions</code> call, which can be used to return the next set of action executions in the list.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -1446,9 +1446,9 @@ class CodePipelineClient:
         """<p>Gets a summary of all CodePipeline action types associated with your account.</p>
 
         Args:
-            action_owner_filter: <p>Filters the list of action types to those created by a specified entity.</p>
-            next_token: <p>An identifier that was returned from the previous list action types call, which can be used to return the next set of action types in the list.</p>
-            region_filter: <p>The Region to filter on for the list of action types.</p>
+            action_owner_filter (capo_codepipeline.types.action_owner.ActionOwner, optional): <p>Filters the list of action types to those created by a specified entity.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous list action types call, which can be used to return the next set of action types in the list.</p>
+            region_filter (str, optional): <p>The Region to filter on for the list of action types.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -1545,11 +1545,11 @@ class CodePipelineClient:
         """<p>Lists the targets for the deploy action.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline with the deploy action.</p>
-            action_execution_id: <p>The execution ID for the deploy action.</p>
-            filters: <p>Filters the targets for a specified deploy action.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>An identifier that was returned from the previous list action types call, which can be used to return the next set of action types in the list.</p>
+            pipeline_name (str, optional): <p>The name of the pipeline with the deploy action.</p>
+            action_execution_id (str): <p>The execution ID for the deploy action.</p>
+            filters (list[capo_codepipeline.types.target_filter.TargetFilter], optional): <p>Filters the targets for a specified deploy action.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous list action types call, which can be used to return the next set of action types in the list.</p>
 
         Raises:
             capo_codepipeline.errors.action_execution_not_found_exception.ActionExecutionNotFoundException: <p>The action execution was not found.</p>
@@ -1653,10 +1653,10 @@ class CodePipelineClient:
         """<p>Gets a summary of the most recent executions for a pipeline.</p> <note> <p>When applying the filter for pipeline executions that have succeeded in the stage, the operation returns all executions in the current pipeline version beginning on February 1, 2024.</p> </note>
 
         Args:
-            pipeline_name: <p>The name of the pipeline for which you want to get execution summary information.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Pipeline history is limited to the most recent 12 months, based on pipeline execution start times. Default value is 100.</p>
-            filter: <p>The pipeline execution to filter on.</p>
-            next_token: <p>The token that was returned from the previous <code>ListPipelineExecutions</code> call, which can be used to return the next set of pipeline executions in the list.</p>
+            pipeline_name (str): <p>The name of the pipeline for which you want to get execution summary information.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Pipeline history is limited to the most recent 12 months, based on pipeline execution start times. Default value is 100.</p>
+            filter (capo_codepipeline.types.pipeline_execution_filter.PipelineExecutionFilter, optional): <p>The pipeline execution to filter on.</p>
+            next_token (str, optional): <p>The token that was returned from the previous <code>ListPipelineExecutions</code> call, which can be used to return the next set of pipeline executions in the list.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -1751,8 +1751,8 @@ class CodePipelineClient:
         """<p>Gets a summary of all of the pipelines associated with your account.</p>
 
         Args:
-            next_token: <p>An identifier that was returned from the previous list pipelines call. It can be used to return the next set of pipelines in the list.</p>
-            max_results: <p>The maximum number of pipelines to return in a single call. To retrieve the remaining pipelines, make another call with the returned nextToken value. The minimum value you can specify is 1. The maximum accepted value is 1000.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous list pipelines call. It can be used to return the next set of pipelines in the list.</p>
+            max_results (int, optional): <p>The maximum number of pipelines to return in a single call. To retrieve the remaining pipelines, make another call with the returned nextToken value. The minimum value you can specify is 1. The maximum accepted value is 1000.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -1840,10 +1840,10 @@ class CodePipelineClient:
         """<p>Lists the rule executions that have occurred in a pipeline configured for conditions with rules.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline for which you want to get execution summary information.</p>
-            filter: <p>Input information used to filter rule execution history.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Pipeline history is limited to the most recent 12 months, based on pipeline execution start times. Default value is 100.</p>
-            next_token: <p>The token that was returned from the previous <code>ListRuleExecutions</code> call, which can be used to return the next set of rule executions in the list.</p>
+            pipeline_name (str): <p>The name of the pipeline for which you want to get execution summary information.</p>
+            filter (capo_codepipeline.types.rule_execution_filter.RuleExecutionFilter, optional): <p>Input information used to filter rule execution history.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value. Pipeline history is limited to the most recent 12 months, based on pipeline execution start times. Default value is 100.</p>
+            next_token (str, optional): <p>The token that was returned from the previous <code>ListRuleExecutions</code> call, which can be used to return the next set of rule executions in the list.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -1941,8 +1941,8 @@ class CodePipelineClient:
         """<p>Lists the rules for the condition. For more information about conditions, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-conditions.html">Stage conditions</a> and <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works-conditions.html">How do stage conditions work?</a>.For more information about rules, see the <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference.html"> CodePipeline rule reference</a>.</p>
 
         Args:
-            rule_owner_filter: <p>The rule owner to filter on.</p>
-            region_filter: <p>The rule Region to filter on.</p>
+            rule_owner_filter (capo_codepipeline.types.rule_owner.RuleOwner, optional): <p>The rule owner to filter on.</p>
+            region_filter (str, optional): <p>The rule Region to filter on.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -2003,9 +2003,9 @@ class CodePipelineClient:
         """<p>Gets the set of key-value pairs (metadata) that are used to manage the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to get tags for.</p>
-            next_token: <p>The token that was returned from the previous API call, which would be used to return the next page of the list. The ListTagsforResource call lists all available tags in one call and does not use pagination.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to get tags for.</p>
+            next_token (str, optional): <p>The token that was returned from the previous API call, which would be used to return the next page of the list. The ListTagsforResource call lists all available tags in one call and does not use pagination.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_arn_exception.InvalidArnException: <p>The specified resource ARN is invalid.</p>
@@ -2093,8 +2093,8 @@ class CodePipelineClient:
         """<p>Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The output lists all webhooks and includes the webhook URL and ARN and the configuration for each webhook.</p> <note> <p>If a secret token was provided, it will be redacted in the response.</p> </note>
 
         Args:
-            next_token: <p>The token that was returned from the previous ListWebhooks call, which can be used to return the next set of webhooks in the list.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token that was returned from the previous ListWebhooks call, which can be used to return the next set of webhooks in the list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The next token was specified in an invalid format. Make sure that the next token you provide is the token returned by a previous call.</p>
@@ -2178,10 +2178,10 @@ class CodePipelineClient:
         """<p>Used to override a stage condition. For more information about conditions, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-conditions.html">Stage conditions</a> and <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works-conditions.html">How do stage conditions work?</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline with the stage that will override the condition.</p>
-            stage_name: <p>The name of the stage for the override.</p>
-            pipeline_execution_id: <p>The ID of the pipeline execution for the override.</p>
-            condition_type: <p>The type of condition to override for the stage, such as entry conditions, failure conditions, or success conditions.</p>
+            pipeline_name (str): <p>The name of the pipeline with the stage that will override the condition.</p>
+            stage_name (str): <p>The name of the stage for the override.</p>
+            pipeline_execution_id (str): <p>The ID of the pipeline execution for the override.</p>
+            condition_type (capo_codepipeline.types.condition_type.ConditionType): <p>The type of condition to override for the stage, such as entry conditions, failure conditions, or success conditions.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_pipeline_executions_limit_exceeded_exception.ConcurrentPipelineExecutionsLimitExceededException: <p>The pipeline has reached the limit for concurrent pipeline executions.</p>
@@ -2250,9 +2250,9 @@ class CodePipelineClient:
         """<p>Returns information about any jobs for CodePipeline to act on. <code>PollForJobs</code> is valid only for action types with "Custom" in the owner field. If the action type contains <code>AWS</code> or <code>ThirdParty</code> in the owner field, the <code>PollForJobs</code> action returns an error.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>
 
         Args:
-            action_type_id: <p>Represents information about an action type.</p>
-            max_batch_size: <p>The maximum number of jobs to return in a poll for jobs call.</p>
-            query_param: <p>A map of property names and values. For an action type with no queryable properties, this value must be null or an empty map. For an action type with a queryable property, you must supply that property as a key in the map. Only jobs whose action configuration matches the mapped value are returned.</p>
+            action_type_id (capo_codepipeline.types.action_type_id.ActionTypeId): <p>Represents information about an action type.</p>
+            max_batch_size (int, optional): <p>The maximum number of jobs to return in a poll for jobs call.</p>
+            query_param (dict[str, str], optional): <p>A map of property names and values. For an action type with no queryable properties, this value must be null or an empty map. For an action type with a queryable property, you must supply that property as a key in the map. Only jobs whose action configuration matches the mapped value are returned.</p>
 
         Raises:
             capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException: <p>The specified action type cannot be found.</p>
@@ -2324,8 +2324,8 @@ class CodePipelineClient:
         """<p>Determines whether there are any third party jobs for a job worker to act on. Used for partner actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts.</p> </important>
 
         Args:
-            action_type_id: <p>Represents information about an action type.</p>
-            max_batch_size: <p>The maximum number of jobs to return in a poll for jobs call.</p>
+            action_type_id (capo_codepipeline.types.action_type_id.ActionTypeId): <p>Represents information about an action type.</p>
+            max_batch_size (int, optional): <p>The maximum number of jobs to return in a poll for jobs call.</p>
 
         Raises:
             capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException: <p>The specified action type cannot be found.</p>
@@ -2387,10 +2387,10 @@ class CodePipelineClient:
         """<p>Provides information to CodePipeline about new revisions to a source.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline that starts processing the revision to the source.</p>
-            stage_name: <p>The name of the stage that contains the action that acts on the revision.</p>
-            action_name: <p>The name of the action that processes the revision.</p>
-            action_revision: <p>Represents information about the version (or revision) of an action.</p>
+            pipeline_name (str): <p>The name of the pipeline that starts processing the revision to the source.</p>
+            stage_name (str): <p>The name of the stage that contains the action that acts on the revision.</p>
+            action_name (str): <p>The name of the action that processes the revision.</p>
+            action_revision (capo_codepipeline.types.action_revision.ActionRevision): <p>Represents information about the version (or revision) of an action.</p>
 
         Raises:
             capo_codepipeline.errors.action_not_found_exception.ActionNotFoundException: <p>The specified action cannot be found.</p>
@@ -2457,11 +2457,11 @@ class CodePipelineClient:
         """<p>Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline that contains the action. </p>
-            stage_name: <p>The name of the stage that contains the action.</p>
-            action_name: <p>The name of the action for which approval is requested.</p>
-            result: <p>Represents information about the result of the approval request.</p>
-            token: <p>The system-generated token used to identify a unique approval request. The token for each open approval request can be obtained using the <a>GetPipelineState</a> action. It is used to validate that the approval request corresponding to this token is still valid.</p> <important> <p>For a pipeline where the execution mode is set to PARALLEL, the token required to approve/reject an approval request as detailed above is not available. Instead, use the <code>externalExecutionId</code> in the response output from the <a>ListActionExecutions</a> action as the token in the approval request.</p> </important>
+            pipeline_name (str): <p>The name of the pipeline that contains the action. </p>
+            stage_name (str): <p>The name of the stage that contains the action.</p>
+            action_name (str): <p>The name of the action for which approval is requested.</p>
+            result (capo_codepipeline.types.approval_result.ApprovalResult): <p>Represents information about the result of the approval request.</p>
+            token (str): <p>The system-generated token used to identify a unique approval request. The token for each open approval request can be obtained using the <a>GetPipelineState</a> action. It is used to validate that the approval request corresponding to this token is still valid.</p> <important> <p>For a pipeline where the execution mode is set to PARALLEL, the token required to approve/reject an approval request as detailed above is not available. Instead, use the <code>externalExecutionId</code> in the response output from the <a>ListActionExecutions</a> action as the token in the approval request.</p> </important>
 
         Raises:
             capo_codepipeline.errors.action_not_found_exception.ActionNotFoundException: <p>The specified action cannot be found.</p>
@@ -2527,8 +2527,8 @@ class CodePipelineClient:
         """<p>Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only.</p>
 
         Args:
-            job_id: <p>The unique system-generated ID of the job that failed. This is the same ID returned from <code>PollForJobs</code>.</p>
-            failure_details: <p>The details about the failure of a job.</p>
+            job_id (str): <p>The unique system-generated ID of the job that failed. This is the same ID returned from <code>PollForJobs</code>.</p>
+            failure_details (capo_codepipeline.types.failure_details.FailureDetails): <p>The details about the failure of a job.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException: <p>The job state was specified in an invalid format.</p>
@@ -2597,11 +2597,11 @@ class CodePipelineClient:
         """<p>Represents the success of a job as returned to the pipeline by a job worker. Used for custom actions only.</p>
 
         Args:
-            job_id: <p>The unique system-generated ID of the job that succeeded. This is the same ID returned from <code>PollForJobs</code>.</p>
-            current_revision: <p>The ID of the current revision of the artifact successfully worked on by the job.</p>
-            continuation_token: <p>A token generated by a job worker, such as a CodeDeploy deployment ID, that a successful job provides to identify a custom action in progress. Future jobs use this token to identify the running instance of the action. It can be reused to return more information about the progress of the custom action. When the action is complete, no continuation token should be supplied.</p>
-            execution_details: <p>The execution details of the successful job, such as the actions taken by the job worker.</p>
-            output_variables: <p>Key-value pairs produced as output by a job worker that can be made available to a downstream action configuration. <code>outputVariables</code> can be included only when there is no continuation token on the request.</p>
+            job_id (str): <p>The unique system-generated ID of the job that succeeded. This is the same ID returned from <code>PollForJobs</code>.</p>
+            current_revision (capo_codepipeline.types.current_revision.CurrentRevision, optional): <p>The ID of the current revision of the artifact successfully worked on by the job.</p>
+            continuation_token (str, optional): <p>A token generated by a job worker, such as a CodeDeploy deployment ID, that a successful job provides to identify a custom action in progress. Future jobs use this token to identify the running instance of the action. It can be reused to return more information about the progress of the custom action. When the action is complete, no continuation token should be supplied.</p>
+            execution_details (capo_codepipeline.types.execution_details.ExecutionDetails, optional): <p>The execution details of the successful job, such as the actions taken by the job worker.</p>
+            output_variables (dict[str, str], optional): <p>Key-value pairs produced as output by a job worker that can be made available to a downstream action configuration. <code>outputVariables</code> can be included only when there is no continuation token on the request.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException: <p>The job state was specified in an invalid format.</p>
@@ -2668,9 +2668,9 @@ class CodePipelineClient:
         """<p>Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only.</p>
 
         Args:
-            job_id: <p>The ID of the job that failed. This is the same ID returned from <code>PollForThirdPartyJobs</code>.</p>
-            client_token: <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
-            failure_details: <p>Represents information about failure details.</p>
+            job_id (str): <p>The ID of the job that failed. This is the same ID returned from <code>PollForThirdPartyJobs</code>.</p>
+            client_token (str): <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
+            failure_details (capo_codepipeline.types.failure_details.FailureDetails): <p>Represents information about failure details.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException: <p>The client token was specified in an invalid format</p>
@@ -2739,11 +2739,11 @@ class CodePipelineClient:
         """<p>Represents the success of a third party job as returned to the pipeline by a job worker. Used for partner actions only.</p>
 
         Args:
-            job_id: <p>The ID of the job that successfully completed. This is the same ID returned from <code>PollForThirdPartyJobs</code>.</p>
-            client_token: <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
-            current_revision: <p>Represents information about a current revision.</p>
-            continuation_token: <p>A token generated by a job worker, such as a CodeDeploy deployment ID, that a successful job provides to identify a partner action in progress. Future jobs use this token to identify the running instance of the action. It can be reused to return more information about the progress of the partner action. When the action is complete, no continuation token should be supplied.</p>
-            execution_details: <p>The details of the actions taken and results produced on an artifact as it passes through stages in the pipeline. </p>
+            job_id (str): <p>The ID of the job that successfully completed. This is the same ID returned from <code>PollForThirdPartyJobs</code>.</p>
+            client_token (str): <p>The clientToken portion of the clientId and clientToken pair used to verify that the calling entity is allowed access to the job and its details.</p>
+            current_revision (capo_codepipeline.types.current_revision.CurrentRevision, optional): <p>Represents information about a current revision.</p>
+            continuation_token (str, optional): <p>A token generated by a job worker, such as a CodeDeploy deployment ID, that a successful job provides to identify a partner action in progress. Future jobs use this token to identify the running instance of the action. It can be reused to return more information about the progress of the partner action. When the action is complete, no continuation token should be supplied.</p>
+            execution_details (capo_codepipeline.types.execution_details.ExecutionDetails, optional): <p>The details of the actions taken and results produced on an artifact as it passes through stages in the pipeline. </p>
 
         Raises:
             capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException: <p>The client token was specified in an invalid format</p>
@@ -2808,8 +2808,8 @@ class CodePipelineClient:
         """<p>Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be supplied to third party source hosting providers to call every time there's a code change. When CodePipeline receives a POST request on this URL, the pipeline defined in the webhook is started as long as the POST request satisfied the authentication and filtering requirements supplied when defining the webhook. RegisterWebhookWithThirdParty and DeregisterWebhookWithThirdParty APIs can be used to automatically configure supported third parties to call the generated webhook URL.</p> <important> <p>When creating CodePipeline webhooks, do not use your own credentials or reuse the same secret token across multiple webhooks. For optimal security, generate a unique secret token for each webhook you create. The secret token is an arbitrary string that you provide, which GitHub uses to compute and sign the webhook payloads sent to CodePipeline, for protecting the integrity and authenticity of the webhook payloads. Using your own credentials or reusing the same token across multiple webhooks can lead to security vulnerabilities.</p> </important> <note> <p>If a secret token was provided, it will be redacted in the response.</p> </note>
 
         Args:
-            webhook: <p>The detail provided in an input file to create the webhook, such as the webhook name, the pipeline name, and the action name. Give the webhook a unique name that helps you identify it. You might name the webhook after the pipeline and action it targets so that you can easily recognize what it's used for later.</p>
-            tags: <p>The tags for the webhook.</p>
+            webhook (capo_codepipeline.types.webhook_definition.WebhookDefinition): <p>The detail provided in an input file to create the webhook, such as the webhook name, the pipeline name, and the action name. Give the webhook a unique name that helps you identify it. You might name the webhook after the pipeline and action it targets so that you can easily recognize what it's used for later.</p>
+            tags (list[capo_codepipeline.types.tag.Tag], optional): <p>The tags for the webhook.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -2876,7 +2876,7 @@ class CodePipelineClient:
         """<p>Configures a connection between the webhook that was created and the external tool with events to be detected.</p>
 
         Args:
-            webhook_name: <p>The name of an existing webhook created with PutWebhook to register with a supported third party. </p>
+            webhook_name (str, optional): <p>The name of an existing webhook created with PutWebhook to register with a supported third party. </p>
 
         Raises:
             capo_codepipeline.errors.validation_exception.ValidationException: <p>The validation was specified in an invalid format.</p>
@@ -2938,10 +2938,10 @@ class CodePipelineClient:
         """<p>You can retry a stage that has failed without having to run a pipeline again from the beginning. You do this by either retrying the failed actions in a stage or by retrying all actions in the stage starting from the first action in the stage. When you retry the failed actions in a stage, all actions that are still in progress continue working, and failed actions are triggered again. When you retry a failed stage from the first action in the stage, the stage cannot have any actions in progress. Before a stage can be retried, it must either have all actions failed or some actions failed and some succeeded.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline that contains the failed stage.</p>
-            stage_name: <p>The name of the failed stage to be retried.</p>
-            pipeline_execution_id: <p>The ID of the pipeline execution in the failed stage to be retried. Use the <a>GetPipelineState</a> action to retrieve the current pipelineExecutionId of the failed stage</p>
-            retry_mode: <p>The scope of the retry attempt.</p>
+            pipeline_name (str): <p>The name of the pipeline that contains the failed stage.</p>
+            stage_name (str): <p>The name of the failed stage to be retried.</p>
+            pipeline_execution_id (str): <p>The ID of the pipeline execution in the failed stage to be retried. Use the <a>GetPipelineState</a> action to retrieve the current pipelineExecutionId of the failed stage</p>
+            retry_mode (capo_codepipeline.types.stage_retry_mode.StageRetryMode): <p>The scope of the retry attempt.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_pipeline_executions_limit_exceeded_exception.ConcurrentPipelineExecutionsLimitExceededException: <p>The pipeline has reached the limit for concurrent pipeline executions.</p>
@@ -3008,9 +3008,9 @@ class CodePipelineClient:
         """<p>Rolls back a stage execution.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline for which the stage will be rolled back. </p>
-            stage_name: <p>The name of the stage in the pipeline to be rolled back. </p>
-            target_pipeline_execution_id: <p>The pipeline execution ID for the stage to be rolled back to. </p>
+            pipeline_name (str): <p>The name of the pipeline for which the stage will be rolled back. </p>
+            stage_name (str): <p>The name of the stage in the pipeline to be rolled back. </p>
+            target_pipeline_execution_id (str): <p>The pipeline execution ID for the stage to be rolled back to. </p>
 
         Raises:
             capo_codepipeline.errors.conflict_exception.ConflictException: <p>Your request cannot be handled because the pipeline is busy handling ongoing activities. Try again later.</p>
@@ -3083,10 +3083,10 @@ class CodePipelineClient:
         r"""<p>Starts the specified pipeline. Specifically, it begins processing the latest commit to the source location specified as part of the pipeline.</p>
 
         Args:
-            name: <p>The name of the pipeline to start.</p>
-            variables: <p>A list that overrides pipeline variables for a pipeline execution that's being started. Variable names must match <code>[A-Za-z0-9@\-_]+</code>, and the values can be anything except an empty string.</p>
-            client_request_token: <p>The system-generated unique ID used to identify a unique execution request.</p>
-            source_revisions: <p>A list that allows you to specify, or override, the source revision for a pipeline execution that's being started. A source revision is the version with all the changes to your application code, or source artifact, for the pipeline execution.</p>
+            name (str): <p>The name of the pipeline to start.</p>
+            variables (list[capo_codepipeline.types.pipeline_variable.PipelineVariable], optional): <p>A list that overrides pipeline variables for a pipeline execution that's being started. Variable names must match <code>[A-Za-z0-9@\-_]+</code>, and the values can be anything except an empty string.</p>
+            client_request_token (str, optional): <p>The system-generated unique ID used to identify a unique execution request.</p>
+            source_revisions (list[capo_codepipeline.types.source_revision_override.SourceRevisionOverride], optional): <p>A list that allows you to specify, or override, the source revision for a pipeline execution that's being started. A source revision is the version with all the changes to your application code, or source artifact, for the pipeline execution.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_pipeline_executions_limit_exceeded_exception.ConcurrentPipelineExecutionsLimitExceededException: <p>The pipeline has reached the limit for concurrent pipeline executions.</p>
@@ -3157,10 +3157,10 @@ class CodePipelineClient:
         """<p>Stops the specified pipeline execution. You choose to either stop the pipeline execution by completing in-progress actions without starting subsequent actions, or by abandoning in-progress actions. While completing or abandoning in-progress actions, the pipeline execution is in a <code>Stopping</code> state. After all in-progress actions are completed or abandoned, the pipeline execution is in a <code>Stopped</code> state.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline to stop.</p>
-            pipeline_execution_id: <p>The ID of the pipeline execution to be stopped in the current stage. Use the <code>GetPipelineState</code> action to retrieve the current pipelineExecutionId.</p>
-            abandon: <p>Use this option to stop the pipeline execution by abandoning, rather than finishing, in-progress actions.</p> <note> <p>This option can lead to failed or out-of-sequence tasks.</p> </note>
-            reason: <p>Use this option to enter comments, such as the reason the pipeline was stopped.</p>
+            pipeline_name (str): <p>The name of the pipeline to stop.</p>
+            pipeline_execution_id (str): <p>The ID of the pipeline execution to be stopped in the current stage. Use the <code>GetPipelineState</code> action to retrieve the current pipelineExecutionId.</p>
+            abandon (bool, optional): <p>Use this option to stop the pipeline execution by abandoning, rather than finishing, in-progress actions.</p> <note> <p>This option can lead to failed or out-of-sequence tasks.</p> </note>
+            reason (str, optional): <p>Use this option to enter comments, such as the reason the pipeline was stopped.</p>
 
         Raises:
             capo_codepipeline.errors.conflict_exception.ConflictException: <p>Your request cannot be handled because the pipeline is busy handling ongoing activities. Try again later.</p>
@@ -3226,8 +3226,8 @@ class CodePipelineClient:
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource you want to add tags to.</p>
-            tags: <p>The tags you want to modify or add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource you want to add tags to.</p>
+            tags (list[capo_codepipeline.types.tag.Tag]): <p>The tags you want to modify or add to the resource.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -3290,8 +3290,8 @@ class CodePipelineClient:
         """<p>Removes tags from an Amazon Web Services resource.</p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The list of keys for the tags to be removed from the resource.</p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The list of keys for the tags to be removed from the resource.</p>
 
         Raises:
             capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Unable to modify the tag due to a simultaneous update request.</p>
@@ -3352,7 +3352,7 @@ class CodePipelineClient:
         """<p>Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and <code>UpdateActionType</code> to provide the full structure.</p>
 
         Args:
-            action_type: <p>The action type definition for the action type to be updated.</p>
+            action_type (capo_codepipeline.types.action_type_declaration.ActionTypeDeclaration): <p>The action type definition for the action type to be updated.</p>
 
         Raises:
             capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException: <p>The specified action type cannot be found.</p>
@@ -3408,7 +3408,7 @@ class CodePipelineClient:
         """<p>Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and <code>UpdatePipeline</code> to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1.</p>
 
         Args:
-            pipeline: <p>The name of the pipeline to be updated.</p>
+            pipeline (capo_codepipeline.types.pipeline_declaration.PipelineDeclaration): <p>The name of the pipeline to be updated.</p>
 
         Raises:
             capo_codepipeline.errors.invalid_action_declaration_exception.InvalidActionDeclarationException: <p>The action declaration was specified in an invalid format.</p>

@@ -46,7 +46,7 @@ class EnvironmentResource:
         """<p>Describes a specific <a>Environment</a> </p>
 
         Args:
-            id: <p>The identifier of the specific <a>Environment</a> to describe.</p>
+            id (str): <p>The identifier of the specific <a>Environment</a> to describe.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -117,10 +117,10 @@ class EnvironmentResource:
         """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
-            provider: <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
-            location: <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            provider (capo_interconnect.types.provider.Provider, optional): <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
+            location (str, optional): <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -199,7 +199,7 @@ class AsyncEnvironmentResource:
         """<p>Describes a specific <a>Environment</a> </p>
 
         Args:
-            id: <p>The identifier of the specific <a>Environment</a> to describe.</p>
+            id (str): <p>The identifier of the specific <a>Environment</a> to describe.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -272,10 +272,10 @@ class AsyncEnvironmentResource:
         """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
-            provider: <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
-            location: <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            provider (capo_interconnect.types.provider.Provider, optional): <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
+            location (str, optional): <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>

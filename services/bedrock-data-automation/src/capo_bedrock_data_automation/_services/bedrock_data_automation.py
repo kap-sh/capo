@@ -296,10 +296,10 @@ class BedrockDataAutomationClient:
         """Copies a Blueprint from one stage to another
 
         Args:
-            blueprint_arn: Blueprint to be copied
-            source_stage: Source stage to copy from
-            target_stage: Target stage to copy to
-            client_token: Client token for idempotency
+            blueprint_arn (str): Blueprint to be copied
+            source_stage (capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage): Source stage to copy from
+            target_stage (capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage): Target stage to copy to
+            client_token (str, optional): Client token for idempotency
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -356,7 +356,7 @@ class BedrockDataAutomationClient:
         """Creates a new version of an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -421,9 +421,9 @@ class BedrockDataAutomationClient:
         """Gets an existing entity based on entity type from the library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            entity_type: The entity type for which the entity is requested
-            entity_id: Unique identifier for the entity
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            entity_type (capo_bedrock_data_automation.types.entity_type.EntityType): The entity type for which the entity is requested
+            entity_id (str): Unique identifier for the entity
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -493,9 +493,9 @@ class BedrockDataAutomationClient:
         """Lists all stored entities in the library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            entity_type: The entity type for which the entity list is requested
-            next_token: Pagination token for retrieving the next set of results
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            entity_type (capo_bedrock_data_automation.types.entity_type.EntityType): The entity type for which the entity list is requested
+            next_token (str, optional): Pagination token for retrieving the next set of results
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -741,12 +741,12 @@ class BedrockDataAutomationClient:
         """Invoke an async job to perform Blueprint Optimization
 
         Args:
-            blueprint: Blueprint to be optimized
-            samples: List of Blueprint Optimization Samples
-            output_configuration: Output configuration where the results should be placed
-            data_automation_profile_arn: Data automation profile ARN
-            encryption_configuration: Encryption configuration.
-            tags: List of tags.
+            blueprint (capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject): Blueprint to be optimized
+            samples (list[capo_bedrock_data_automation.types.blueprint_optimization_sample.BlueprintOptimizationSample]): List of Blueprint Optimization Samples
+            output_configuration (capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration): Output configuration where the results should be placed
+            data_automation_profile_arn (str): Data automation profile ARN
+            encryption_configuration (capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration, optional): Encryption configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -803,7 +803,7 @@ class BedrockDataAutomationClient:
         """API used to get blueprint optimization status.
 
         Args:
-            invocation_arn: Invocation arn.
+            invocation_arn (str): Invocation arn.
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -953,9 +953,9 @@ class BedrockDataAutomationClient:
         """Gets an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to get a specific Blueprint version
-            blueprint_stage: Optional field to get a specific Blueprint stage
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to get a specific Blueprint version
+            blueprint_stage (capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage, optional): Optional field to get a specific Blueprint stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1025,7 +1025,7 @@ class BedrockDataAutomationClient:
         """Updates an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1106,8 +1106,8 @@ class BedrockDataAutomationClient:
         """Deletes an existing Amazon Bedrock Data Automation Blueprint
 
         Args:
-            blueprint_arn: ARN generated at the server side when a Blueprint is created
-            blueprint_version: Optional field to delete a specific Blueprint version
+            blueprint_arn (str): ARN generated at the server side when a Blueprint is created
+            blueprint_version (str, optional): Optional field to delete a specific Blueprint version
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1294,14 +1294,14 @@ class BedrockDataAutomationClient:
         """Async API: Invoke data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            client_token: Idempotency token
-            input_configuration: Input configuration of DataAutomationLibraryIngestionJob request
-            entity_type: The entity type for which DataAutomationLibraryIngestionJob is being run
-            operation_type: The operation to be performed by DataAutomationLibraryIngestionJob
-            output_configuration: Output configuration of DataAutomationLibraryIngestionJob
-            notification_configuration: Notification configuration.
-            tags: List of tags
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            client_token (str, optional): Idempotency token
+            input_configuration (capo_bedrock_data_automation.types.input_configuration.InputConfiguration): Input configuration of DataAutomationLibraryIngestionJob request
+            entity_type (capo_bedrock_data_automation.types.entity_type.EntityType): The entity type for which DataAutomationLibraryIngestionJob is being run
+            operation_type (capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType): The operation to be performed by DataAutomationLibraryIngestionJob
+            output_configuration (capo_bedrock_data_automation.types.output_configuration.OutputConfiguration): Output configuration of DataAutomationLibraryIngestionJob
+            notification_configuration (capo_bedrock_data_automation.types.notification_configuration.NotificationConfiguration, optional): Notification configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1376,8 +1376,8 @@ class BedrockDataAutomationClient:
         """API used to get status of data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            job_arn: ARN of the DataAutomationLibraryIngestionJob
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            job_arn (str): ARN of the DataAutomationLibraryIngestionJob
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1433,8 +1433,8 @@ class BedrockDataAutomationClient:
         """Lists all data automation library ingestion jobs
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            next_token: Pagination token for retrieving the next set of results
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            next_token (str, optional): Pagination token for retrieving the next set of results
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1591,7 +1591,7 @@ class BedrockDataAutomationClient:
         """Gets an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1656,7 +1656,7 @@ class BedrockDataAutomationClient:
         """Updates an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1721,7 +1721,7 @@ class BedrockDataAutomationClient:
         """Deletes an existing Amazon Bedrock Data Automation Library
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -1978,8 +1978,8 @@ class BedrockDataAutomationClient:
         """Gets an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
-            project_stage: Optional field to delete a specific DataAutomationProject stage
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
+            project_stage (capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage, optional): Optional field to delete a specific DataAutomationProject stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -2059,7 +2059,7 @@ class BedrockDataAutomationClient:
         """Updates an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -2135,7 +2135,7 @@ class BedrockDataAutomationClient:
         """Deletes an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

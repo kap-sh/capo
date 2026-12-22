@@ -176,9 +176,9 @@ class CloudFrontKeyValueStoreClient:
         """<p>Deletes the key-value pair specified by the key.</p>
 
         Args:
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
-            key: <p>The key to delete.</p>
-            if_match: <p>The current version (<code>ETag</code>) of the key value store that you are deleting keys from, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            key (str): <p>The key to delete.</p>
+            if_match (str): <p>The current version (<code>ETag</code>) of the key value store that you are deleting keys from, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -235,7 +235,7 @@ class CloudFrontKeyValueStoreClient:
         """<p>Returns metadata information about the key value store.</p>
 
         Args:
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -292,8 +292,8 @@ class CloudFrontKeyValueStoreClient:
         """<p>Returns a key-value pair.</p>
 
         Args:
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
-            key: <p>The key to get.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            key (str): <p>The key to get.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -360,9 +360,9 @@ class CloudFrontKeyValueStoreClient:
         """<p>Returns a list of key-value pairs.</p>
 
         Args:
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
-            next_token: <p>If <code>nextToken</code> is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>
-            max_results: <p>Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -461,10 +461,10 @@ class CloudFrontKeyValueStoreClient:
         """<p>Creates a new key-value pair or replaces the value of an existing key.</p>
 
         Args:
-            key: <p>The key to put.</p>
-            value: <p>The value to put.</p>
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
-            if_match: <p>The current version (<code>ETag</code>) of the key value store that you are putting keys into, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
+            key (str): <p>The key to put.</p>
+            value (str): <p>The value to put.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            if_match (str): <p>The current version (<code>ETag</code>) of the key value store that you are putting keys into, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -538,10 +538,10 @@ class CloudFrontKeyValueStoreClient:
         """<p>Puts or deletes multiple key-value pairs in a single, all-or-nothing operation.</p>
 
         Args:
-            kvs_arn: <p>The Amazon Resource Name (ARN) of the key value store.</p>
-            if_match: <p>The current version (<code>ETag</code>) of the key value store that you are updating keys of, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
-            puts: <p>List of key-value pairs to put.</p>
-            deletes: <p>List of keys to delete.</p>
+            kvs_arn (str): <p>The Amazon Resource Name (ARN) of the key value store.</p>
+            if_match (str): <p>The current version (<code>ETag</code>) of the key value store that you are updating keys of, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>
+            puts (list[capo_cloudfront_keyvaluestore.types.put_key_request_list_item.PutKeyRequestListItem], optional): <p>List of key-value pairs to put.</p>
+            deletes (list[capo_cloudfront_keyvaluestore.types.delete_key_request_list_item.DeleteKeyRequestListItem], optional): <p>List of keys to delete.</p>
 
         Raises:
             capo_cloudfront_keyvaluestore.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>

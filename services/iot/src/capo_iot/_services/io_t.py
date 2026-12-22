@@ -1011,8 +1011,8 @@ class IoTClient:
         """<p>Accepts a pending certificate transfer. The default state of the certificate is INACTIVE.</p> <p>To check for pending certificate transfers, call <a>ListCertificates</a> to enumerate your certificates.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AcceptCertificateTransfer</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
-            set_as_active: <p>Specifies whether the certificate is active.</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            set_as_active (bool, optional): <p>Specifies whether the certificate is active.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1070,10 +1070,10 @@ class IoTClient:
         """<p>Adds a thing to a billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AddThingToBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p> <note> <p>This call is asynchronous. It might take several seconds for the detachment to propagate.</p> </note>
-            billing_group_arn: <p>The ARN of the billing group.</p>
-            thing_name: <p>The name of the thing to be added to the billing group.</p>
-            thing_arn: <p>The ARN of the thing to be added to the billing group.</p>
+            billing_group_name (str, optional): <p>The name of the billing group.</p> <note> <p>This call is asynchronous. It might take several seconds for the detachment to propagate.</p> </note>
+            billing_group_arn (str, optional): <p>The ARN of the billing group.</p>
+            thing_name (str, optional): <p>The name of the thing to be added to the billing group.</p>
+            thing_arn (str, optional): <p>The ARN of the thing to be added to the billing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1139,11 +1139,11 @@ class IoTClient:
         """<p>Adds a thing to a thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AddThingToThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The name of the group to which you are adding a thing.</p>
-            thing_group_arn: <p>The ARN of the group to which you are adding a thing.</p>
-            thing_name: <p>The name of the thing to add to a group.</p>
-            thing_arn: <p>The ARN of the thing to add to a group.</p>
-            override_dynamic_groups: <p>Override dynamic thing groups with static thing groups when 10-group limit is reached. If a thing belongs to 10 thing groups, and one or more of those groups are dynamic thing groups, adding a thing to a static group removes the thing from the last dynamic group.</p>
+            thing_group_name (str, optional): <p>The name of the group to which you are adding a thing.</p>
+            thing_group_arn (str, optional): <p>The ARN of the group to which you are adding a thing.</p>
+            thing_name (str, optional): <p>The name of the thing to add to a group.</p>
+            thing_arn (str, optional): <p>The ARN of the thing to add to a group.</p>
+            override_dynamic_groups (bool, optional): <p>Override dynamic thing groups with static thing groups when 10-group limit is reached. If a thing belongs to 10 thing groups, and one or more of those groups are dynamic thing groups, adding a thing to a static group removes the thing from the last dynamic group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1202,9 +1202,9 @@ class IoTClient:
         """<p>Associates the selected software bill of materials (SBOM) with a specific software package version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AssociateSbomWithPackageVersion</a> action.</p>
 
         Args:
-            package_name: <p>The name of the new software package.</p>
-            version_name: <p>The name of the new package version.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the new software package.</p>
+            version_name (str): <p>The name of the new package version.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -1262,10 +1262,10 @@ class IoTClient:
         """<p>Associates a group with a continuous job. The following criteria must be met: </p> <ul> <li> <p>The job must have been created with the <code>targetSelection</code> field set to "CONTINUOUS".</p> </li> <li> <p>The job status must currently be "IN_PROGRESS".</p> </li> <li> <p>The total number of targets associated with a job must not exceed 100.</p> </li> </ul> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AssociateTargetsWithJob</a> action.</p>
 
         Args:
-            targets: <p>A list of thing group ARNs that define the targets of the job.</p>
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            comment: <p>An optional comment string describing why the job was associated with the targets.</p>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            targets (list[str]): <p>A list of thing group ARNs that define the targets of the job.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            comment (str, optional): <p>An optional comment string describing why the job was associated with the targets.</p>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -1320,8 +1320,8 @@ class IoTClient:
         """<p>Attaches the specified policy to the specified principal (certificate or other credential).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy to attach.</p>
-            target: <p>The <a href="https://docs.aws.amazon.com/iot/latest/developerguide/security-iam.html">identity</a> to which the policy is attached. For example, a thing group or a certificate.</p>
+            policy_name (str): <p>The name of the policy to attach.</p>
+            target (str): <p>The <a href="https://docs.aws.amazon.com/iot/latest/developerguide/security-iam.html">identity</a> to which the policy is attached. For example, a thing group or a certificate.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1372,8 +1372,8 @@ class IoTClient:
         """<p>Attaches the specified policy to the specified principal (certificate or other credential).</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>AttachPolicy</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachPrincipalPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            principal: <p>The principal, which can be a certificate ARN (as returned from the CreateCertificate operation) or an Amazon Cognito ID.</p>
+            policy_name (str): <p>The policy name.</p>
+            principal (str): <p>The principal, which can be a certificate ARN (as returned from the CreateCertificate operation) or an Amazon Cognito ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1426,8 +1426,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Associates a Device Defender security profile with a thing group or this account. Each thing group or account can have up to five security profiles associated with it.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The security profile that is attached.</p>
-            security_profile_target_arn: <p>The ARN of the target (thing group) to which the security profile is attached.</p>
+            security_profile_name (str): <p>The security profile that is attached.</p>
+            security_profile_target_arn (str): <p>The ARN of the target (thing group) to which the security profile is attached.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1482,9 +1482,9 @@ class IoTClient:
         """<p>Attaches the specified principal to the specified thing. A principal can be X.509 certificates, Amazon Cognito identities or federated identities.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachThingPrincipal</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing.</p>
-            principal: <p>The principal, which can be a certificate ARN (as returned from the CreateCertificate operation) or an Amazon Cognito ID.</p>
-            thing_principal_type: <p>The type of the relation you want to specify when you attach a principal to a thing.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
+            thing_name (str): <p>The name of the thing.</p>
+            principal (str): <p>The principal, which can be a certificate ARN (as returned from the CreateCertificate operation) or an Amazon Cognito ID.</p>
+            thing_principal_type (capo_iot.types.thing_principal_type.ThingPrincipalType, optional): <p>The type of the relation you want to specify when you attach a principal to a thing.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1537,7 +1537,7 @@ class IoTClient:
         """<p>Cancels a mitigation action task that is in progress. If the task is not in progress, an InvalidRequestException occurs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelAuditMitigationActionsTask</a> action.</p>
 
         Args:
-            task_id: <p>The unique identifier for the task that you want to cancel. </p>
+            task_id (str): <p>The unique identifier for the task that you want to cancel. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1585,7 +1585,7 @@ class IoTClient:
         """<p>Cancels an audit that is in progress. The audit can be either scheduled or on demand. If the audit isn't in progress, an "InvalidRequestException" occurs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelAuditTask</a> action.</p>
 
         Args:
-            task_id: <p>The ID of the audit you want to cancel. You can only cancel an audit that is "IN_PROGRESS".</p>
+            task_id (str): <p>The ID of the audit you want to cancel. You can only cancel an audit that is "IN_PROGRESS".</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1633,7 +1633,7 @@ class IoTClient:
         """<p>Cancels a pending transfer for the specified certificate.</p> <p> <b>Note</b> Only the transfer source account can use this operation to cancel a transfer. (Transfer destinations can use <a>RejectCertificateTransfer</a> instead.) After transfer, IoT returns the certificate to the source account in the INACTIVE state. After the destination account has accepted the transfer, the transfer cannot be cancelled.</p> <p>After a certificate transfer is cancelled, the status of the certificate changes from PENDING_TRANSFER to INACTIVE.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelCertificateTransfer</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1682,7 +1682,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Cancels a Device Defender ML Detect mitigation action. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelDetectMitigationActionsTask</a> action.</p>
 
         Args:
-            task_id: <p> The unique identifier of the task. </p>
+            task_id (str): <p> The unique identifier of the task. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -1733,10 +1733,10 @@ class IoTClient:
         """<p>Cancels a job.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelJob</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            reason_code: <p>(Optional)A reason code string that explains why the job was canceled.</p>
-            comment: <p>An optional comment string describing why the job was canceled.</p>
-            force: <p>(Optional) If <code>true</code> job executions with status "IN_PROGRESS" and "QUEUED" are canceled, otherwise only job executions with status "QUEUED" are canceled. The default is <code>false</code>.</p> <p>Canceling a job which is "IN_PROGRESS", will cause a device which is executing the job to be unable to update the job execution status. Use caution and ensure that each device executing a job which is canceled is able to recover to a valid state.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            reason_code (str, optional): <p>(Optional)A reason code string that explains why the job was canceled.</p>
+            comment (str, optional): <p>An optional comment string describing why the job was canceled.</p>
+            force (bool, optional): <p>(Optional) If <code>true</code> job executions with status "IN_PROGRESS" and "QUEUED" are canceled, otherwise only job executions with status "QUEUED" are canceled. The default is <code>false</code>.</p> <p>Canceling a job which is "IN_PROGRESS", will cause a device which is executing the job to be unable to update the job execution status. Use caution and ensure that each device executing a job which is canceled is able to recover to a valid state.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -1793,11 +1793,11 @@ class IoTClient:
         """<p>Cancels the execution of a job for a given thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelJobExecution</a> action.</p>
 
         Args:
-            job_id: <p>The ID of the job to be canceled.</p>
-            thing_name: <p>The name of the thing whose execution of the job will be canceled.</p>
-            force: <p>(Optional) If <code>true</code> the job execution will be canceled if it has status IN_PROGRESS or QUEUED, otherwise the job execution will be canceled only if it has status QUEUED. If you attempt to cancel a job execution that is IN_PROGRESS, and you do not set <code>force</code> to <code>true</code>, then an <code>InvalidStateTransitionException</code> will be thrown. The default is <code>false</code>.</p> <p>Canceling a job execution which is "IN_PROGRESS", will cause the device to be unable to update the job execution status. Use caution and ensure that the device is able to recover to a valid state.</p>
-            expected_version: <p>(Optional) The expected current version of the job execution. Each time you update the job execution, its version is incremented. If the version of the job execution stored in Jobs does not match, the update is rejected with a VersionMismatch error, and an ErrorResponse that contains the current job execution status data is returned. (This makes it unnecessary to perform a separate DescribeJobExecution request in order to obtain the job execution status data.)</p>
-            status_details: <p>A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged. You can specify at most 10 name/value pairs.</p>
+            job_id (str): <p>The ID of the job to be canceled.</p>
+            thing_name (str): <p>The name of the thing whose execution of the job will be canceled.</p>
+            force (bool, optional): <p>(Optional) If <code>true</code> the job execution will be canceled if it has status IN_PROGRESS or QUEUED, otherwise the job execution will be canceled only if it has status QUEUED. If you attempt to cancel a job execution that is IN_PROGRESS, and you do not set <code>force</code> to <code>true</code>, then an <code>InvalidStateTransitionException</code> will be thrown. The default is <code>false</code>.</p> <p>Canceling a job execution which is "IN_PROGRESS", will cause the device to be unable to update the job execution status. Use caution and ensure that the device is able to recover to a valid state.</p>
+            expected_version (int, optional): <p>(Optional) The expected current version of the job execution. Each time you update the job execution, its version is incremented. If the version of the job execution stored in Jobs does not match, the update is rejected with a VersionMismatch error, and an ErrorResponse that contains the current job execution status data is returned. (This makes it unnecessary to perform a separate DescribeJobExecution request in order to obtain the job execution status data.)</p>
+            status_details (dict[str, str], optional): <p>A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged. You can specify at most 10 name/value pairs.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -1894,7 +1894,7 @@ class IoTClient:
         """<p>Confirms a topic rule destination. When you create a rule requiring a destination, IoT sends a confirmation message to the endpoint or base address you specify. The message includes a token which you pass back when calling <code>ConfirmTopicRuleDestination</code> to confirm that you own or have access to the endpoint.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ConfirmTopicRuleDestination</a> action.</p>
 
         Args:
-            confirmation_token: <p>The token used to confirm ownership or access to the topic rule confirmation URL.</p>
+            confirmation_token (str): <p>The token used to confirm ownership or access to the topic rule confirmation URL.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -1954,10 +1954,10 @@ class IoTClient:
         """<p> Creates a Device Defender audit suppression. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateAuditSuppression</a> action.</p>
 
         Args:
-            expiration_date: <p> The epoch timestamp in seconds at which this suppression expires. </p>
-            suppress_indefinitely: <p> Indicates whether a suppression should exist indefinitely or not. </p>
-            description: <p> The description of the audit suppression. </p>
-            client_request_token: <p> Each audit supression must have a unique client request token. If you try to create a new audit suppression with the same token as one that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
+            expiration_date (datetime.datetime, optional): <p> The epoch timestamp in seconds at which this suppression expires. </p>
+            suppress_indefinitely (bool, optional): <p> Indicates whether a suppression should exist indefinitely or not. </p>
+            description (str, optional): <p> The description of the audit suppression. </p>
+            client_request_token (str, optional): <p> Each audit supression must have a unique client request token. If you try to create a new audit suppression with the same token as one that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2027,14 +2027,14 @@ class IoTClient:
         """<p>Creates an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The authorizer name.</p>
-            authorizer_function_arn: <p>The ARN of the authorizer's Lambda function.</p>
-            token_key_name: <p>The name of the token key used to extract the token from the HTTP headers.</p>
-            token_signing_public_keys: <p>The public keys used to verify the digital signature returned by your custom authentication service.</p>
-            status: <p>The status of the create authorizer request.</p>
-            tags: <p>Metadata which can be used to manage the custom authorizer.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
-            signing_disabled: <p>Specifies whether IoT validates the token signature in an authorization request.</p>
-            enable_caching_for_http: <p>When <code>true</code>, the result from the authorizer’s Lambda function is cached for clients that use persistent HTTP connections. The results are cached for the time specified by the Lambda function in <code>refreshAfterInSeconds</code>. This value does not affect authorization of clients that use MQTT connections.</p> <p>The default value is <code>false</code>.</p>
+            authorizer_name (str): <p>The authorizer name.</p>
+            authorizer_function_arn (str): <p>The ARN of the authorizer's Lambda function.</p>
+            token_key_name (str, optional): <p>The name of the token key used to extract the token from the HTTP headers.</p>
+            token_signing_public_keys (dict[str, str], optional): <p>The public keys used to verify the digital signature returned by your custom authentication service.</p>
+            status (capo_iot.types.authorizer_status.AuthorizerStatus, optional): <p>The status of the create authorizer request.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the custom authorizer.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            signing_disabled (bool, optional): <p>Specifies whether IoT validates the token signature in an authorization request.</p>
+            enable_caching_for_http (bool, optional): <p>When <code>true</code>, the result from the authorizer’s Lambda function is cached for clients that use persistent HTTP connections. The results are cached for the time specified by the Lambda function in <code>refreshAfterInSeconds</code>. This value does not affect authorization of clients that use MQTT connections.</p> <p>The default value is <code>false</code>.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2102,9 +2102,9 @@ class IoTClient:
         """<p>Creates a billing group. If this call is made multiple times using the same billing group name and configuration, the call will succeed. If this call is made with the same billing group name but different configuration a <code>ResourceAlreadyExistsException</code> is thrown.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name you wish to give to the billing group.</p>
-            billing_group_properties: <p>The properties of the billing group.</p>
-            tags: <p>Metadata which can be used to manage the billing group.</p>
+            billing_group_name (str): <p>The name you wish to give to the billing group.</p>
+            billing_group_properties (capo_iot.types.billing_group_properties.BillingGroupProperties, optional): <p>The properties of the billing group.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the billing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2157,8 +2157,8 @@ class IoTClient:
         """<p>Creates an X.509 certificate using the specified certificate signing request. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateCertificateFromCsr</a> action. </p> <note> <p>The CSR must include a public key that is either an RSA key with a length of at least 2048 bits or an ECC key from NIST P-256, NIST P-384, or NIST P-521 curves. For supported certificates, consult <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html#x509-cert-algorithms"> Certificate signing algorithms supported by IoT</a>. </p> </note> <note> <p>Reusing the same certificate signing request (CSR) results in a distinct certificate.</p> </note> <p>You can create multiple certificates in a batch by creating a directory, copying multiple <code>.csr</code> files into that directory, and then specifying that directory on the command line. The following commands show how to create a batch of certificates given a batch of CSRs. In the following commands, we assume that a set of CSRs are located inside of the directory my-csr-directory:</p> <p>On Linux and OS X, the command is: </p> <p> <code>$ ls my-csr-directory/ | xargs -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{}</code> </p> <p>This command lists all of the CSRs in my-csr-directory and pipes each CSR file name to the <code>aws iot create-certificate-from-csr</code> Amazon Web Services CLI command to create a certificate for the corresponding CSR. </p> <p>You can also run the <code>aws iot create-certificate-from-csr</code> part of the command in parallel to speed up the certificate creation process:</p> <p> <code>$ ls my-csr-directory/ | xargs -P 10 -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{} </code> </p> <p>On Windows PowerShell, the command to create certificates for all CSRs in my-csr-directory is:</p> <p> <code>> ls -Name my-csr-directory | %{aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/$_} </code> </p> <p>On a Windows command prompt, the command to create certificates for all CSRs in my-csr-directory is:</p> <p> <code>> forfiles /p my-csr-directory /c "cmd /c aws iot create-certificate-from-csr --certificate-signing-request file://@path" </code> </p>
 
         Args:
-            certificate_signing_request: <p>The certificate signing request (CSR).</p>
-            set_as_active: <p>Specifies whether the certificate is active.</p>
+            certificate_signing_request (str): <p>The certificate signing request (CSR).</p>
+            set_as_active (bool, optional): <p>Specifies whether the certificate is active.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2213,11 +2213,11 @@ class IoTClient:
         """<p>Creates an Amazon Web Services IoT Core certificate provider. You can use Amazon Web Services IoT Core certificate provider to customize how to sign a certificate signing request (CSR) in IoT fleet provisioning. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provisioning-cert-provider.html">Customizing certificate signing using Amazon Web Services IoT Core certificate provider</a> from <i>Amazon Web Services IoT Core Developer Guide</i>.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateCertificateProvider</a> action.</p> <important> <p>After you create a certificate provider, the behavior of <a href="https://docs.aws.amazon.com/iot/latest/developerguide/fleet-provision-api.html#create-cert-csr"> <code>CreateCertificateFromCsr</code> API for fleet provisioning</a> will change and all API calls to <code>CreateCertificateFromCsr</code> will invoke the certificate provider to create the certificates. It can take up to a few minutes for this behavior to change after a certificate provider is created.</p> </important>
 
         Args:
-            certificate_provider_name: <p>The name of the certificate provider.</p>
-            lambda_function_arn: <p>The ARN of the Lambda function that defines the authentication logic.</p>
-            account_default_for_operations: <p>A list of the operations that the certificate provider will use to generate certificates. Valid value: <code>CreateCertificateFromCsr</code>.</p>
-            client_token: <p>A string that you can optionally pass in the <code>CreateCertificateProvider</code> request to make sure the request is idempotent.</p>
-            tags: <p>Metadata which can be used to manage the certificate provider.</p>
+            certificate_provider_name (str): <p>The name of the certificate provider.</p>
+            lambda_function_arn (str): <p>The ARN of the Lambda function that defines the authentication logic.</p>
+            account_default_for_operations (list[capo_iot.types.certificate_provider_operation.CertificateProviderOperation]): <p>A list of the operations that the certificate provider will use to generate certificates. Valid value: <code>CreateCertificateFromCsr</code>.</p>
+            client_token (str, optional): <p>A string that you can optionally pass in the <code>CreateCertificateProvider</code> request to make sure the request is idempotent.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the certificate provider.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2292,16 +2292,16 @@ class IoTClient:
         """<p>Creates a command. A command contains reusable configurations that can be applied before they are sent to the devices.</p>
 
         Args:
-            command_id: <p>A unique identifier for the command. We recommend using UUID. Alpha-numeric characters, hyphens, and underscores are valid for use here.</p>
-            namespace: <p>The namespace of the command. The MQTT reserved topics and validations will be used for command executions according to the namespace setting.</p>
-            display_name: <p>The user-friendly name in the console for the command. This name doesn't have to be unique. You can update the user-friendly name after you define it.</p>
-            description: <p>A short text decription of the command.</p>
-            payload: <p>The payload object for the static command.</p> <p>You can upload a static payload file from your local storage that contains the instructions for the device to process. The payload file can use any format. To make sure that the device correctly interprets the payload, we recommend you to specify the payload content type.</p>
-            payload_template: <p>The payload template for the dynamic command.</p> <note> <p>This parameter is required for dynamic commands where the command execution placeholders are supplied either from <code>mandatoryParameters</code> or when <code>StartCommandExecution</code> is invoked.</p> </note>
-            preprocessor: <p>Configuration that determines how <code>payloadTemplate</code> is processed to generate command execution payload.</p> <note> <p>This parameter is required for dynamic commands, along with <code>payloadTemplate</code>, and <code>mandatoryParameters</code>.</p> </note>
-            mandatory_parameters: <p>A list of parameters that are used by <code>StartCommandExecution</code> API for execution payload generation.</p>
-            role_arn: <p>The IAM role that you must provide when using the <code>AWS-IoT-FleetWise</code> namespace. The role grants IoT Device Management the permission to access IoT FleetWise resources for generating the payload for the command. This field is not supported when you use the <code>AWS-IoT</code> namespace.</p>
-            tags: <p>Name-value pairs that are used as metadata to manage a command.</p>
+            command_id (str): <p>A unique identifier for the command. We recommend using UUID. Alpha-numeric characters, hyphens, and underscores are valid for use here.</p>
+            namespace (capo_iot.types.command_namespace.CommandNamespace, optional): <p>The namespace of the command. The MQTT reserved topics and validations will be used for command executions according to the namespace setting.</p>
+            display_name (str, optional): <p>The user-friendly name in the console for the command. This name doesn't have to be unique. You can update the user-friendly name after you define it.</p>
+            description (str, optional): <p>A short text decription of the command.</p>
+            payload (capo_iot.types.command_payload.CommandPayload, optional): <p>The payload object for the static command.</p> <p>You can upload a static payload file from your local storage that contains the instructions for the device to process. The payload file can use any format. To make sure that the device correctly interprets the payload, we recommend you to specify the payload content type.</p>
+            payload_template (str, optional): <p>The payload template for the dynamic command.</p> <note> <p>This parameter is required for dynamic commands where the command execution placeholders are supplied either from <code>mandatoryParameters</code> or when <code>StartCommandExecution</code> is invoked.</p> </note>
+            preprocessor (capo_iot.types.command_preprocessor.CommandPreprocessor, optional): <p>Configuration that determines how <code>payloadTemplate</code> is processed to generate command execution payload.</p> <note> <p>This parameter is required for dynamic commands, along with <code>payloadTemplate</code>, and <code>mandatoryParameters</code>.</p> </note>
+            mandatory_parameters (list[capo_iot.types.command_parameter.CommandParameter], optional): <p>A list of parameters that are used by <code>StartCommandExecution</code> API for execution payload generation.</p>
+            role_arn (str, optional): <p>The IAM role that you must provide when using the <code>AWS-IoT-FleetWise</code> namespace. The role grants IoT Device Management the permission to access IoT FleetWise resources for generating the payload for the command. This field is not supported when you use the <code>AWS-IoT</code> namespace.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Name-value pairs that are used as metadata to manage a command.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -2376,11 +2376,11 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Use this API to define a Custom Metric published by your devices to Device Defender. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateCustomMetric</a> action.</p>
 
         Args:
-            metric_name: <p> The name of the custom metric. This will be used in the metric report submitted from the device/thing. The name can't begin with <code>aws:</code>. You can't change the name after you define it.</p>
-            display_name: <p> The friendly name in the console for the custom metric. This name doesn't have to be unique. Don't use this name as the metric identifier in the device metric report. You can update the friendly name after you define it.</p>
-            metric_type: <p> The type of the custom metric. </p> <important> <p>The type <code>number</code> only takes a single metric value as an input, but when you submit the metrics value in the DeviceMetrics report, you must pass it as an array with a single value.</p> </important>
-            tags: <p> Metadata that can be used to manage the custom metric. </p>
-            client_request_token: <p>Each custom metric must have a unique client request token. If you try to create a new custom metric that already exists with a different token, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request. </p>
+            metric_name (str): <p> The name of the custom metric. This will be used in the metric report submitted from the device/thing. The name can't begin with <code>aws:</code>. You can't change the name after you define it.</p>
+            display_name (str, optional): <p> The friendly name in the console for the custom metric. This name doesn't have to be unique. Don't use this name as the metric identifier in the device metric report. You can update the friendly name after you define it.</p>
+            metric_type (capo_iot.types.custom_metric_type.CustomMetricType): <p> The type of the custom metric. </p> <important> <p>The type <code>number</code> only takes a single metric value as an input, but when you submit the metrics value in the DeviceMetrics report, you must pass it as an array with a single value.</p> </important>
+            tags (list[capo_iot.types.tag.Tag], optional): <p> Metadata that can be used to manage the custom metric. </p>
+            client_request_token (str, optional): <p>Each custom metric must have a unique client request token. If you try to create a new custom metric that already exists with a different token, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2443,11 +2443,11 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Create a dimension that you can use to limit the scope of a metric used in a security profile for IoT Device Defender. For example, using a <code>TOPIC_FILTER</code> dimension, you can narrow down the scope of the metric only to MQTT topics whose name match the pattern specified in the dimension.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateDimension</a> action.</p>
 
         Args:
-            name: <p>A unique identifier for the dimension. Choose something that describes the type and value to make it easy to remember what it does.</p>
-            type: <p>Specifies the type of dimension. Supported types: <code>TOPIC_FILTER.</code> </p>
-            string_values: <p>Specifies the value or list of values for the dimension. For <code>TOPIC_FILTER</code> dimensions, this is a pattern used to match the MQTT topic (for example, "admin/#").</p>
-            tags: <p>Metadata that can be used to manage the dimension.</p>
-            client_request_token: <p>Each dimension must have a unique client request token. If you try to create a new dimension with the same token as a dimension that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
+            name (str): <p>A unique identifier for the dimension. Choose something that describes the type and value to make it easy to remember what it does.</p>
+            type (capo_iot.types.dimension_type.DimensionType): <p>Specifies the type of dimension. Supported types: <code>TOPIC_FILTER.</code> </p>
+            string_values (list[str]): <p>Specifies the value or list of values for the dimension. For <code>TOPIC_FILTER</code> dimensions, this is a pattern used to match the MQTT topic (for example, "admin/#").</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata that can be used to manage the dimension.</p>
+            client_request_token (str, optional): <p>Each dimension must have a unique client request token. If you try to create a new dimension with the same token as a dimension that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2528,18 +2528,18 @@ class IoTClient:
         """<p>Creates a domain configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateDomainConfiguration</a> action.</p>
 
         Args:
-            domain_configuration_name: <p>The name of the domain configuration. This value must be unique to a region.</p>
-            domain_name: <p>The name of the domain.</p>
-            server_certificate_arns: <p>The ARNs of the certificates that IoT passes to the device during the TLS handshake. Currently you can specify only one certificate ARN. This value is not required for Amazon Web Services-managed domains.</p>
-            validation_certificate_arn: <p>The certificate used to validate the server certificate and prove domain name ownership. This certificate must be signed by a public certificate authority. This value is not required for Amazon Web Services-managed domains.</p>
-            authorizer_config: <p>An object that specifies the authorization service for a domain.</p>
-            service_type: <p>The type of service delivered by the endpoint.</p> <note> <p>Amazon Web Services IoT Core currently supports only the <code>DATA</code> service type.</p> </note>
-            tags: <p>Metadata which can be used to manage the domain configuration.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
-            tls_config: <p>An object that specifies the TLS configuration for a domain.</p>
-            server_certificate_config: <p>The server certificate configuration.</p>
-            authentication_type: <p>An enumerated string that speciﬁes the authentication type.</p> <ul> <li> <p> <code>CUSTOM_AUTH_X509</code> - Use custom authentication and authorization with additional details from the X.509 client certificate.</p> </li> </ul> <ul> <li> <p> <code>CUSTOM_AUTH</code> - Use custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">Custom authentication and authorization</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_X509</code> - Use X.509 client certificates without custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html">X.509 client certificates</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_SIGV4</code> - Use Amazon Web Services Signature Version 4. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">IAM users, groups, and roles</a>.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify authentication type. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
-            application_protocol: <p>An enumerated string that speciﬁes the application-layer protocol.</p> <ul> <li> <p> <code>SECURE_MQTT</code> - MQTT over TLS.</p> </li> </ul> <ul> <li> <p> <code>MQTT_WSS</code> - MQTT over WebSocket.</p> </li> </ul> <ul> <li> <p> <code>HTTPS</code> - HTTP over TLS.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify application_layer protocol. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
-            client_certificate_config: <p>An object that speciﬁes the client certificate conﬁguration for a domain.</p>
+            domain_configuration_name (str): <p>The name of the domain configuration. This value must be unique to a region.</p>
+            domain_name (str, optional): <p>The name of the domain.</p>
+            server_certificate_arns (list[str], optional): <p>The ARNs of the certificates that IoT passes to the device during the TLS handshake. Currently you can specify only one certificate ARN. This value is not required for Amazon Web Services-managed domains.</p>
+            validation_certificate_arn (str, optional): <p>The certificate used to validate the server certificate and prove domain name ownership. This certificate must be signed by a public certificate authority. This value is not required for Amazon Web Services-managed domains.</p>
+            authorizer_config (capo_iot.types.authorizer_config.AuthorizerConfig, optional): <p>An object that specifies the authorization service for a domain.</p>
+            service_type (capo_iot.types.service_type.ServiceType, optional): <p>The type of service delivered by the endpoint.</p> <note> <p>Amazon Web Services IoT Core currently supports only the <code>DATA</code> service type.</p> </note>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the domain configuration.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            tls_config (capo_iot.types.tls_config.TlsConfig, optional): <p>An object that specifies the TLS configuration for a domain.</p>
+            server_certificate_config (capo_iot.types.server_certificate_config.ServerCertificateConfig, optional): <p>The server certificate configuration.</p>
+            authentication_type (capo_iot.types.authentication_type.AuthenticationType, optional): <p>An enumerated string that speciﬁes the authentication type.</p> <ul> <li> <p> <code>CUSTOM_AUTH_X509</code> - Use custom authentication and authorization with additional details from the X.509 client certificate.</p> </li> </ul> <ul> <li> <p> <code>CUSTOM_AUTH</code> - Use custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">Custom authentication and authorization</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_X509</code> - Use X.509 client certificates without custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html">X.509 client certificates</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_SIGV4</code> - Use Amazon Web Services Signature Version 4. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">IAM users, groups, and roles</a>.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify authentication type. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
+            application_protocol (capo_iot.types.application_protocol.ApplicationProtocol, optional): <p>An enumerated string that speciﬁes the application-layer protocol.</p> <ul> <li> <p> <code>SECURE_MQTT</code> - MQTT over TLS.</p> </li> </ul> <ul> <li> <p> <code>MQTT_WSS</code> - MQTT over WebSocket.</p> </li> </ul> <ul> <li> <p> <code>HTTPS</code> - HTTP over TLS.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify application_layer protocol. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
+            client_certificate_config (capo_iot.types.client_certificate_config.ClientCertificateConfig, optional): <p>An object that speciﬁes the client certificate conﬁguration for a domain.</p>
 
         Raises:
             capo_iot.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -2620,12 +2620,12 @@ class IoTClient:
         """<p>Creates a dynamic thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateDynamicThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The dynamic thing group name to create.</p>
-            thing_group_properties: <p>The dynamic thing group properties.</p>
-            index_name: <p>The dynamic thing group index name.</p> <note> <p>Currently one index is supported: <code>AWS_Things</code>.</p> </note>
-            query_string: <p>The dynamic thing group search query string.</p> <p>See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/query-syntax.html">Query Syntax</a> for information about query string syntax.</p>
-            query_version: <p>The dynamic thing group query version.</p> <note> <p>Currently one query version is supported: "2017-09-30". If not specified, the query version defaults to this value.</p> </note>
-            tags: <p>Metadata which can be used to manage the dynamic thing group.</p>
+            thing_group_name (str): <p>The dynamic thing group name to create.</p>
+            thing_group_properties (capo_iot.types.thing_group_properties.ThingGroupProperties, optional): <p>The dynamic thing group properties.</p>
+            index_name (str, optional): <p>The dynamic thing group index name.</p> <note> <p>Currently one index is supported: <code>AWS_Things</code>.</p> </note>
+            query_string (str): <p>The dynamic thing group search query string.</p> <p>See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/query-syntax.html">Query Syntax</a> for information about query string syntax.</p>
+            query_version (str, optional): <p>The dynamic thing group query version.</p> <note> <p>Currently one query version is supported: "2017-09-30". If not specified, the query version defaults to this value.</p> </note>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the dynamic thing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -2696,16 +2696,16 @@ class IoTClient:
         """<p>Creates a fleet metric.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateFleetMetric</a> action.</p>
 
         Args:
-            metric_name: <p>The name of the fleet metric to create.</p>
-            query_string: <p>The search query string.</p>
-            aggregation_type: <p>The type of the aggregation query.</p>
-            period: <p>The time in seconds between fleet metric emissions. Range [60(1 min), 86400(1 day)] and must be multiple of 60.</p>
-            aggregation_field: <p>The field to aggregate.</p>
-            description: <p>The fleet metric description.</p>
-            query_version: <p>The query version.</p>
-            index_name: <p>The name of the index to search.</p>
-            unit: <p>Used to support unit transformation such as milliseconds to seconds. The unit must be supported by <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html">CW metric</a>. Default to null.</p>
-            tags: <p>Metadata, which can be used to manage the fleet metric.</p>
+            metric_name (str): <p>The name of the fleet metric to create.</p>
+            query_string (str): <p>The search query string.</p>
+            aggregation_type (capo_iot.types.aggregation_type.AggregationType): <p>The type of the aggregation query.</p>
+            period (int): <p>The time in seconds between fleet metric emissions. Range [60(1 min), 86400(1 day)] and must be multiple of 60.</p>
+            aggregation_field (str): <p>The field to aggregate.</p>
+            description (str, optional): <p>The fleet metric description.</p>
+            query_version (str, optional): <p>The query version.</p>
+            index_name (str, optional): <p>The name of the index to search.</p>
+            unit (capo_iot.types.fleet_metric_unit.FleetMetricUnit, optional): <p>Used to support unit transformation such as milliseconds to seconds. The unit must be supported by <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html">CW metric</a>. Default to null.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata, which can be used to manage the fleet metric.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -2808,23 +2808,23 @@ class IoTClient:
         """<p>Creates a job.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateJob</a> action.</p>
 
         Args:
-            job_id: <p>A job identifier which must be unique for your account. We recommend using a UUID. Alpha-numeric characters, "-" and "_" are valid for use here.</p>
-            targets: <p>A list of things and thing groups to which the job should be sent.</p>
-            document_source: <p>An S3 link, or S3 object URL, to the job document. The link is an Amazon S3 object URL and is required if you don't specify a value for <code>document</code>.</p> <p>For example, <code>--document-source https://s3.<i>region-code</i>.amazonaws.com/example-firmware/device-firmware.1.0</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html">Methods for accessing a bucket</a>.</p>
-            document: <p>The job document. Required if you don't specify a value for <code>documentSource</code>.</p>
-            description: <p>A short text description of the job.</p>
-            presigned_url_config: <p>Configuration information for pre-signed S3 URLs.</p>
-            target_selection: <p>Specifies whether the job will continue to run (CONTINUOUS), or will be complete after all those things specified as targets have completed the job (SNAPSHOT). If continuous, the job may also be run on a thing when a change is detected in a target. For example, a job will run on a thing when the thing is added to a target group, even after the job was completed by all things originally in the group.</p> <note> <p>We recommend that you use continuous jobs instead of snapshot jobs for dynamic thing group targets. By using continuous jobs, devices that join the group receive the job execution even after the job has been created.</p> </note>
-            job_executions_rollout_config: <p>Allows you to create a staged rollout of the job.</p>
-            abort_config: <p>Allows you to create the criteria to abort a job.</p>
-            timeout_config: <p>Specifies the amount of time each device has to finish its execution of the job. The timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the time expires, it will be automatically set to <code>TIMED_OUT</code>.</p>
-            tags: <p>Metadata which can be used to manage the job.</p>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
-            job_template_arn: <p>The ARN of the job template used to create the job.</p>
-            job_executions_retry_config: <p>Allows you to create the criteria to retry a job.</p>
-            document_parameters: <p>Parameters of an Amazon Web Services managed template that you can specify to create the job document.</p> <note> <p> <code>documentParameters</code> can only be used when creating jobs from Amazon Web Services managed templates. This parameter can't be used with custom job templates or to create jobs from them.</p> </note>
-            scheduling_config: <p>The configuration that allows you to schedule a job for a future date and time in addition to specifying the end behavior for each job execution.</p>
-            destination_package_versions: <p>The package version Amazon Resource Names (ARNs) that are installed on the device when the job successfully completes. The package version must be in either the Published or Deprecated state when the job deploys. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>. </p> <p> <b>Note:</b>The following Length Constraints relates to a single ARN. Up to 25 package version ARNs are allowed.</p>
+            job_id (str): <p>A job identifier which must be unique for your account. We recommend using a UUID. Alpha-numeric characters, "-" and "_" are valid for use here.</p>
+            targets (list[str]): <p>A list of things and thing groups to which the job should be sent.</p>
+            document_source (str, optional): <p>An S3 link, or S3 object URL, to the job document. The link is an Amazon S3 object URL and is required if you don't specify a value for <code>document</code>.</p> <p>For example, <code>--document-source https://s3.<i>region-code</i>.amazonaws.com/example-firmware/device-firmware.1.0</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html">Methods for accessing a bucket</a>.</p>
+            document (str, optional): <p>The job document. Required if you don't specify a value for <code>documentSource</code>.</p>
+            description (str, optional): <p>A short text description of the job.</p>
+            presigned_url_config (capo_iot.types.presigned_url_config.PresignedUrlConfig, optional): <p>Configuration information for pre-signed S3 URLs.</p>
+            target_selection (capo_iot.types.target_selection.TargetSelection, optional): <p>Specifies whether the job will continue to run (CONTINUOUS), or will be complete after all those things specified as targets have completed the job (SNAPSHOT). If continuous, the job may also be run on a thing when a change is detected in a target. For example, a job will run on a thing when the thing is added to a target group, even after the job was completed by all things originally in the group.</p> <note> <p>We recommend that you use continuous jobs instead of snapshot jobs for dynamic thing group targets. By using continuous jobs, devices that join the group receive the job execution even after the job has been created.</p> </note>
+            job_executions_rollout_config (capo_iot.types.job_executions_rollout_config.JobExecutionsRolloutConfig, optional): <p>Allows you to create a staged rollout of the job.</p>
+            abort_config (capo_iot.types.abort_config.AbortConfig, optional): <p>Allows you to create the criteria to abort a job.</p>
+            timeout_config (capo_iot.types.timeout_config.TimeoutConfig, optional): <p>Specifies the amount of time each device has to finish its execution of the job. The timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the time expires, it will be automatically set to <code>TIMED_OUT</code>.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the job.</p>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            job_template_arn (str, optional): <p>The ARN of the job template used to create the job.</p>
+            job_executions_retry_config (capo_iot.types.job_executions_retry_config.JobExecutionsRetryConfig, optional): <p>Allows you to create the criteria to retry a job.</p>
+            document_parameters (dict[str, str], optional): <p>Parameters of an Amazon Web Services managed template that you can specify to create the job document.</p> <note> <p> <code>documentParameters</code> can only be used when creating jobs from Amazon Web Services managed templates. This parameter can't be used with custom job templates or to create jobs from them.</p> </note>
+            scheduling_config (capo_iot.types.scheduling_config.SchedulingConfig, optional): <p>The configuration that allows you to schedule a job for a future date and time in addition to specifying the end behavior for each job execution.</p>
+            destination_package_versions (list[str], optional): <p>The package version Amazon Resource Names (ARNs) that are installed on the device when the job successfully completes. The package version must be in either the Published or Deprecated state when the job deploys. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>. </p> <p> <b>Note:</b>The following Length Constraints relates to a single ARN. Up to 25 package version ARNs are allowed.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -2927,15 +2927,15 @@ class IoTClient:
         """<p>Creates a job template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateJobTemplate</a> action.</p>
 
         Args:
-            job_template_id: <p>A unique identifier for the job template. We recommend using a UUID. Alpha-numeric characters, "-", and "_" are valid for use here.</p>
-            job_arn: <p>The ARN of the job to use as the basis for the job template.</p>
-            document_source: <p>An S3 link, or S3 object URL, to the job document. The link is an Amazon S3 object URL and is required if you don't specify a value for <code>document</code>.</p> <p>For example, <code>--document-source https://s3.<i>region-code</i>.amazonaws.com/example-firmware/device-firmware.1.0</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html">Methods for accessing a bucket</a>.</p>
-            document: <p>The job document. Required if you don't specify a value for <code>documentSource</code>.</p>
-            description: <p>A description of the job document.</p>
-            tags: <p>Metadata that can be used to manage the job template.</p>
-            job_executions_retry_config: <p>Allows you to create the criteria to retry a job.</p>
-            maintenance_windows: <p>Allows you to configure an optional maintenance window for the rollout of a job document to all devices in the target group for a job.</p>
-            destination_package_versions: <p>The package version Amazon Resource Names (ARNs) that are installed on the device when the job successfully completes. The package version must be in either the Published or Deprecated state when the job deploys. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p> <p> <b>Note:</b>The following Length Constraints relates to a single ARN. Up to 25 package version ARNs are allowed.</p>
+            job_template_id (str): <p>A unique identifier for the job template. We recommend using a UUID. Alpha-numeric characters, "-", and "_" are valid for use here.</p>
+            job_arn (str, optional): <p>The ARN of the job to use as the basis for the job template.</p>
+            document_source (str, optional): <p>An S3 link, or S3 object URL, to the job document. The link is an Amazon S3 object URL and is required if you don't specify a value for <code>document</code>.</p> <p>For example, <code>--document-source https://s3.<i>region-code</i>.amazonaws.com/example-firmware/device-firmware.1.0</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html">Methods for accessing a bucket</a>.</p>
+            document (str, optional): <p>The job document. Required if you don't specify a value for <code>documentSource</code>.</p>
+            description (str): <p>A description of the job document.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata that can be used to manage the job template.</p>
+            job_executions_retry_config (capo_iot.types.job_executions_retry_config.JobExecutionsRetryConfig, optional): <p>Allows you to create the criteria to retry a job.</p>
+            maintenance_windows (list[capo_iot.types.maintenance_window.MaintenanceWindow], optional): <p>Allows you to configure an optional maintenance window for the rollout of a job document to all devices in the target group for a job.</p>
+            destination_package_versions (list[str], optional): <p>The package version Amazon Resource Names (ARNs) that are installed on the device when the job successfully completes. The package version must be in either the Published or Deprecated state when the job deploys. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p> <p> <b>Note:</b>The following Length Constraints relates to a single ARN. Up to 25 package version ARNs are allowed.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -3008,7 +3008,7 @@ class IoTClient:
         """<p>Creates a 2048-bit RSA key pair and issues an X.509 certificate using the issued public key. You can also call <code>CreateKeysAndCertificate</code> over MQTT from a device, for more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-wo-cert.html#provision-mqtt-api">Provisioning MQTT API</a>.</p> <p> <b>Note</b> This is the only time IoT issues the private key for this certificate, so it is important to keep it in a secure location.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateKeysAndCertificate</a> action.</p>
 
         Args:
-            set_as_active: <p>Specifies whether the certificate is active.</p>
+            set_as_active (bool, optional): <p>Specifies whether the certificate is active.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3070,10 +3070,10 @@ class IoTClient:
         """<p>Defines an action that can be applied to audit findings by using StartAuditMitigationActionsTask. Only certain types of mitigation actions can be applied to specific check names. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/device-defender-mitigation-actions.html">Mitigation actions</a>. Each mitigation action can apply only one type of change.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateMitigationAction</a> action.</p>
 
         Args:
-            action_name: <p>A friendly name for the action. Choose a friendly name that accurately describes the action (for example, <code>EnableLoggingAction</code>).</p>
-            role_arn: <p>The ARN of the IAM role that is used to apply the mitigation action.</p>
-            action_params: <p>Defines the type of action and the parameters for that action.</p>
-            tags: <p>Metadata that can be used to manage the mitigation action.</p>
+            action_name (str): <p>A friendly name for the action. Choose a friendly name that accurately describes the action (for example, <code>EnableLoggingAction</code>).</p>
+            role_arn (str): <p>The ARN of the IAM role that is used to apply the mitigation action.</p>
+            action_params (capo_iot.types.mitigation_action_params.MitigationActionParams): <p>Defines the type of action and the parameters for that action.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata that can be used to manage the mitigation action.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3152,19 +3152,19 @@ class IoTClient:
         """<p>Creates an IoT OTA update on a target group of things or groups.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateOTAUpdate</a> action.</p>
 
         Args:
-            ota_update_id: <p>The ID of the OTA update to be created.</p>
-            description: <p>The description of the OTA update.</p>
-            targets: <p>The devices targeted to receive OTA updates.</p>
-            protocols: <p>The protocol used to transfer the OTA update image. Valid values are [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are specified, the target device can choose the protocol.</p>
-            target_selection: <p>Specifies whether the update will continue to run (CONTINUOUS), or will be complete after all the things specified as targets have completed the update (SNAPSHOT). If continuous, the update may also be run on a thing when a change is detected in a target. For example, an update will run on a thing when the thing is added to a target group, even after the update was completed by all things originally in the group. Valid values: CONTINUOUS | SNAPSHOT.</p>
-            aws_job_executions_rollout_config: <p>Configuration for the rollout of OTA updates.</p>
-            aws_job_presigned_url_config: <p>Configuration information for pre-signed URLs.</p>
-            aws_job_abort_config: <p>The criteria that determine when and how a job abort takes place.</p>
-            aws_job_timeout_config: <p>Specifies the amount of time each device has to finish its execution of the job. A timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the timer expires, it will be automatically set to <code>TIMED_OUT</code>.</p>
-            files: <p>The files to be streamed by the OTA update.</p>
-            role_arn: <p>The IAM role that grants Amazon Web Services IoT Core access to the Amazon S3, IoT jobs and Amazon Web Services Code Signing resources to create an OTA update job.</p>
-            additional_parameters: <p>A list of additional OTA update parameters, which are name-value pairs. They won't be sent to devices as a part of the Job document.</p>
-            tags: <p>Metadata which can be used to manage updates.</p>
+            ota_update_id (str): <p>The ID of the OTA update to be created.</p>
+            description (str, optional): <p>The description of the OTA update.</p>
+            targets (list[str]): <p>The devices targeted to receive OTA updates.</p>
+            protocols (list[capo_iot.types.protocol.Protocol], optional): <p>The protocol used to transfer the OTA update image. Valid values are [HTTP], [MQTT], [HTTP, MQTT]. When both HTTP and MQTT are specified, the target device can choose the protocol.</p>
+            target_selection (capo_iot.types.target_selection.TargetSelection, optional): <p>Specifies whether the update will continue to run (CONTINUOUS), or will be complete after all the things specified as targets have completed the update (SNAPSHOT). If continuous, the update may also be run on a thing when a change is detected in a target. For example, an update will run on a thing when the thing is added to a target group, even after the update was completed by all things originally in the group. Valid values: CONTINUOUS | SNAPSHOT.</p>
+            aws_job_executions_rollout_config (capo_iot.types.aws_job_executions_rollout_config.AwsJobExecutionsRolloutConfig, optional): <p>Configuration for the rollout of OTA updates.</p>
+            aws_job_presigned_url_config (capo_iot.types.aws_job_presigned_url_config.AwsJobPresignedUrlConfig, optional): <p>Configuration information for pre-signed URLs.</p>
+            aws_job_abort_config (capo_iot.types.aws_job_abort_config.AwsJobAbortConfig, optional): <p>The criteria that determine when and how a job abort takes place.</p>
+            aws_job_timeout_config (capo_iot.types.aws_job_timeout_config.AwsJobTimeoutConfig, optional): <p>Specifies the amount of time each device has to finish its execution of the job. A timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the timer expires, it will be automatically set to <code>TIMED_OUT</code>.</p>
+            files (list[capo_iot.types.ota_update_file.OTAUpdateFile]): <p>The files to be streamed by the OTA update.</p>
+            role_arn (str): <p>The IAM role that grants Amazon Web Services IoT Core access to the Amazon S3, IoT jobs and Amazon Web Services Code Signing resources to create an OTA update job.</p>
+            additional_parameters (dict[str, str], optional): <p>A list of additional OTA update parameters, which are name-value pairs. They won't be sent to devices as a part of the Job document.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage updates.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3244,10 +3244,10 @@ class IoTClient:
         """<p>Creates an IoT software package that can be deployed to your fleet.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreatePackage</a> and <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetIndexingConfiguration</a> actions.</p>
 
         Args:
-            package_name: <p>The name of the new software package.</p>
-            description: <p>A summary of the package being created. This can be used to outline the package's contents or purpose.</p>
-            tags: <p>Metadata that can be used to manage the package.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the new software package.</p>
+            description (str, optional): <p>A summary of the package being created. This can be used to outline the package's contents or purpose.</p>
+            tags (dict[str, str], optional): <p>Metadata that can be used to manage the package.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -3337,14 +3337,14 @@ class IoTClient:
         """<p>Creates a new version for an existing IoT software package.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreatePackageVersion</a> and <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetIndexingConfiguration</a> actions.</p>
 
         Args:
-            package_name: <p>The name of the associated software package.</p>
-            version_name: <p>The name of the new package version.</p>
-            description: <p>A summary of the package version being created. This can be used to outline the package's contents or purpose.</p>
-            attributes: <p>Metadata that can be used to define a package version’s configuration. For example, the S3 file location, configuration options that are being sent to the device or fleet.</p> <p>The combined size of all the attributes on a package version is limited to 3KB.</p>
-            artifact: <p>The various build components created during the build process such as libraries and configuration files that make up a software package version.</p>
-            recipe: <p>The inline job document associated with a software package version used for a quick job deployment.</p>
-            tags: <p>Metadata that can be used to manage the package version.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the associated software package.</p>
+            version_name (str): <p>The name of the new package version.</p>
+            description (str, optional): <p>A summary of the package version being created. This can be used to outline the package's contents or purpose.</p>
+            attributes (dict[str, str], optional): <p>Metadata that can be used to define a package version’s configuration. For example, the S3 file location, configuration options that are being sent to the device or fleet.</p> <p>The combined size of all the attributes on a package version is limited to 3KB.</p>
+            artifact (capo_iot.types.package_version_artifact.PackageVersionArtifact, optional): <p>The various build components created during the build process such as libraries and configuration files that make up a software package version.</p>
+            recipe (str, optional): <p>The inline job document associated with a software package version used for a quick job deployment.</p>
+            tags (dict[str, str], optional): <p>Metadata that can be used to manage the package version.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -3432,9 +3432,9 @@ class IoTClient:
         """<p>Creates an IoT policy.</p> <p>The created policy is the default version for the policy. This operation creates a policy version with a version identifier of <b>1</b> and sets <b>1</b> as the policy's default version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreatePolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            policy_document: <p>The JSON document that describes the policy. <b>policyDocument</b> must have a minimum length of 1, with a maximum length of 2048, excluding whitespace.</p>
-            tags: <p>Metadata which can be used to manage the policy.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            policy_name (str): <p>The policy name.</p>
+            policy_document (str): <p>The JSON document that describes the policy. <b>policyDocument</b> must have a minimum length of 1, with a maximum length of 2048, excluding whitespace.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the policy.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3490,9 +3490,9 @@ class IoTClient:
         """<p>Creates a new version of the specified IoT policy. To update a policy, create a new policy version. A managed policy can have up to five versions. If the policy has five versions, you must use <a>DeletePolicyVersion</a> to delete an existing version before you create a new one.</p> <p>Optionally, you can set the new version as the policy's default version. The default version is the operative version (that is, the version that is in effect for the certificates to which the policy is attached).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreatePolicyVersion</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            policy_document: <p>The JSON document that describes the policy. Minimum length of 1. Maximum length of 2048, excluding whitespace.</p>
-            set_as_default: <p>Specifies whether the policy version is set as the default. When this parameter is true, the new policy version becomes the operative version (that is, the version that is in effect for the certificates to which the policy is attached).</p>
+            policy_name (str): <p>The policy name.</p>
+            policy_document (str): <p>The JSON document that describes the policy. Minimum length of 1. Maximum length of 2048, excluding whitespace.</p>
+            set_as_default (bool, optional): <p>Specifies whether the policy version is set as the default. When this parameter is true, the new policy version becomes the operative version (that is, the version that is in effect for the certificates to which the policy is attached).</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3547,7 +3547,7 @@ class IoTClient:
         """<p>Creates a provisioning claim.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateProvisioningClaim</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template to use.</p>
+            template_name (str): <p>The name of the provisioning template to use.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3618,14 +3618,14 @@ class IoTClient:
         """<p>Creates a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateProvisioningTemplate</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template.</p>
-            description: <p>The description of the provisioning template.</p>
-            template_body: <p>The JSON formatted contents of the provisioning template.</p>
-            enabled: <p>True to enable the provisioning template, otherwise false.</p>
-            provisioning_role_arn: <p>The role ARN for the role associated with the provisioning template. This IoT role grants permission to provision a device.</p>
-            pre_provisioning_hook: <p>Creates a pre-provisioning hook template. Only supports template of type <code>FLEET_PROVISIONING</code>. For more information about provisioning template types, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CreateProvisioningTemplate.html#iot-CreateProvisioningTemplate-request-type">type</a>.</p>
-            tags: <p>Metadata which can be used to manage the provisioning template.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
-            type: <p>The type you define in a provisioning template. You can create a template with only one type. You can't change the template type after its creation. The default value is <code>FLEET_PROVISIONING</code>. For more information about provisioning template, see: <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-template.html">Provisioning template</a>. </p>
+            template_name (str): <p>The name of the provisioning template.</p>
+            description (str, optional): <p>The description of the provisioning template.</p>
+            template_body (str): <p>The JSON formatted contents of the provisioning template.</p>
+            enabled (bool, optional): <p>True to enable the provisioning template, otherwise false.</p>
+            provisioning_role_arn (str): <p>The role ARN for the role associated with the provisioning template. This IoT role grants permission to provision a device.</p>
+            pre_provisioning_hook (capo_iot.types.provisioning_hook.ProvisioningHook, optional): <p>Creates a pre-provisioning hook template. Only supports template of type <code>FLEET_PROVISIONING</code>. For more information about provisioning template types, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CreateProvisioningTemplate.html#iot-CreateProvisioningTemplate-request-type">type</a>.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the provisioning template.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            type (capo_iot.types.template_type.TemplateType, optional): <p>The type you define in a provisioning template. You can create a template with only one type. You can't change the template type after its creation. The default value is <code>FLEET_PROVISIONING</code>. For more information about provisioning template, see: <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-template.html">Provisioning template</a>. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3689,9 +3689,9 @@ class IoTClient:
         """<p>Creates a new version of a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateProvisioningTemplateVersion</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template.</p>
-            template_body: <p>The JSON formatted contents of the provisioning template.</p>
-            set_as_default: <p>Sets a fleet provision template version as the default version.</p>
+            template_name (str): <p>The name of the provisioning template.</p>
+            template_body (str): <p>The JSON formatted contents of the provisioning template.</p>
+            set_as_default (bool, optional): <p>Sets a fleet provision template version as the default version.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -3750,10 +3750,10 @@ class IoTClient:
         """<p>Creates a role alias.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateRoleAlias</a> action.</p> <important> <p>The value of <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CreateRoleAlias.html#iot-CreateRoleAlias-request-credentialDurationSeconds"> <code>credentialDurationSeconds</code> </a> must be less than or equal to the maximum session duration of the IAM role that the role alias references. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api"> Modifying a role maximum session duration (Amazon Web Services API)</a> from the Amazon Web Services Identity and Access Management User Guide.</p> </important>
 
         Args:
-            role_alias: <p>The role alias that points to a role ARN. This allows you to change the role without having to update the device.</p>
-            role_arn: <p>The role ARN.</p>
-            credential_duration_seconds: <p>How long (in seconds) the credentials will be valid. The default value is 3,600 seconds.</p> <p>This value must be less than or equal to the maximum session duration of the IAM role that the role alias references.</p>
-            tags: <p>Metadata which can be used to manage the role alias.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            role_alias (str): <p>The role alias that points to a role ARN. This allows you to change the role without having to update the device.</p>
+            role_arn (str): <p>The role ARN.</p>
+            credential_duration_seconds (int, optional): <p>How long (in seconds) the credentials will be valid. The default value is 3,600 seconds.</p> <p>This value must be less than or equal to the maximum session duration of the IAM role that the role alias references.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the role alias.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3814,12 +3814,12 @@ class IoTClient:
         """<p>Creates a scheduled audit that is run at a specified time interval.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateScheduledAudit</a> action.</p>
 
         Args:
-            frequency: <p>How often the scheduled audit takes place, either <code>DAILY</code>, <code>WEEKLY</code>, <code>BIWEEKLY</code> or <code>MONTHLY</code>. The start time of each audit is determined by the system.</p>
-            day_of_month: <p>The day of the month on which the scheduled audit takes place. This can be "1" through "31" or "LAST". This field is required if the "frequency" parameter is set to <code>MONTHLY</code>. If days 29 to 31 are specified, and the month doesn't have that many days, the audit takes place on the <code>LAST</code> day of the month.</p>
-            day_of_week: <p>The day of the week on which the scheduled audit takes place, either <code>SUN</code>, <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, or <code>SAT</code>. This field is required if the <code>frequency</code> parameter is set to <code>WEEKLY</code> or <code>BIWEEKLY</code>.</p>
-            target_check_names: <p>Which checks are performed during the scheduled audit. Checks must be enabled for your account. (Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or use <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.)</p>
-            scheduled_audit_name: <p>The name you want to give to the scheduled audit. (Max. 128 chars)</p>
-            tags: <p>Metadata that can be used to manage the scheduled audit.</p>
+            frequency (capo_iot.types.audit_frequency.AuditFrequency): <p>How often the scheduled audit takes place, either <code>DAILY</code>, <code>WEEKLY</code>, <code>BIWEEKLY</code> or <code>MONTHLY</code>. The start time of each audit is determined by the system.</p>
+            day_of_month (str, optional): <p>The day of the month on which the scheduled audit takes place. This can be "1" through "31" or "LAST". This field is required if the "frequency" parameter is set to <code>MONTHLY</code>. If days 29 to 31 are specified, and the month doesn't have that many days, the audit takes place on the <code>LAST</code> day of the month.</p>
+            day_of_week (capo_iot.types.day_of_week.DayOfWeek, optional): <p>The day of the week on which the scheduled audit takes place, either <code>SUN</code>, <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, or <code>SAT</code>. This field is required if the <code>frequency</code> parameter is set to <code>WEEKLY</code> or <code>BIWEEKLY</code>.</p>
+            target_check_names (list[str]): <p>Which checks are performed during the scheduled audit. Checks must be enabled for your account. (Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or use <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.)</p>
+            scheduled_audit_name (str): <p>The name you want to give to the scheduled audit. (Max. 128 chars)</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata that can be used to manage the scheduled audit.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3893,14 +3893,14 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Creates a Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The name you are giving to the security profile.</p>
-            security_profile_description: <p>A description of the security profile.</p>
-            behaviors: <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
-            alert_targets: <p>Specifies the destinations to which alerts are sent. (Alerts are always sent to the console.) Alerts are generated when a device (thing) violates a behavior.</p>
-            additional_metrics_to_retain: <p> <i>Please use <a>CreateSecurityProfileRequest$additionalMetricsToRetainV2</a> instead.</i> </p> <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
-            additional_metrics_to_retain_v2: <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
-            tags: <p>Metadata that can be used to manage the security profile.</p>
-            metrics_export_config: <p>Specifies the MQTT topic and role ARN required for metric export.</p>
+            security_profile_name (str): <p>The name you are giving to the security profile.</p>
+            security_profile_description (str, optional): <p>A description of the security profile.</p>
+            behaviors (list[capo_iot.types.behavior.Behavior], optional): <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
+            alert_targets (dict[capo_iot.types.alert_target_type.AlertTargetType, capo_iot.types.alert_target.AlertTarget], optional): <p>Specifies the destinations to which alerts are sent. (Alerts are always sent to the console.) Alerts are generated when a device (thing) violates a behavior.</p>
+            additional_metrics_to_retain (list[str], optional): <p> <i>Please use <a>CreateSecurityProfileRequest$additionalMetricsToRetainV2</a> instead.</i> </p> <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
+            additional_metrics_to_retain_v2 (list[capo_iot.types.metric_to_retain.MetricToRetain], optional): <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata that can be used to manage the security profile.</p>
+            metrics_export_config (capo_iot.types.metrics_export_config.MetricsExportConfig, optional): <p>Specifies the MQTT topic and role ARN required for metric export.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -3968,11 +3968,11 @@ class IoTClient:
         """<p>Creates a stream for delivering one or more large files in chunks over MQTT. A stream transports data bytes in chunks or blocks packaged as MQTT messages from a source like S3. You can have one or more files associated with a stream.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateStream</a> action.</p>
 
         Args:
-            stream_id: <p>The stream ID.</p>
-            description: <p>A description of the stream.</p>
-            files: <p>The files to stream.</p>
-            role_arn: <p>An IAM role that allows the IoT service principal to access your S3 files.</p>
-            tags: <p>Metadata which can be used to manage streams.</p>
+            stream_id (str): <p>The stream ID.</p>
+            description (str, optional): <p>A description of the stream.</p>
+            files (list[capo_iot.types.stream_file.StreamFile]): <p>The files to stream.</p>
+            role_arn (str): <p>An IAM role that allows the IoT service principal to access your S3 files.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage streams.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4039,10 +4039,10 @@ class IoTClient:
         r"""<p>Creates a thing record in the registry. If this call is made multiple times using the same thing name and configuration, the call will succeed. If this call is made with the same thing name but different configuration a <code>ResourceAlreadyExistsException</code> is thrown.</p> <note> <p>This is a control plane operation. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html">Authorization</a> for information about authorizing control plane actions.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateThing</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing to create.</p> <p>You can't change a thing's name after you create it. To change a thing's name, you must create a new thing, give it the new name, and then delete the old thing.</p>
-            thing_type_name: <p>The name of the thing type associated with the new thing.</p>
-            attribute_payload: <p>The attribute payload, which consists of up to three name/value pairs in a JSON document. For example:</p> <p> <code>{\"attributes\":{\"string1\":\"string2\"}}</code> </p>
-            billing_group_name: <p>The name of the billing group the thing will be added to.</p>
+            thing_name (str): <p>The name of the thing to create.</p> <p>You can't change a thing's name after you create it. To change a thing's name, you must create a new thing, give it the new name, and then delete the old thing.</p>
+            thing_type_name (str, optional): <p>The name of the thing type associated with the new thing.</p>
+            attribute_payload (capo_iot.types.attribute_payload.AttributePayload, optional): <p>The attribute payload, which consists of up to three name/value pairs in a JSON document. For example:</p> <p> <code>{\"attributes\":{\"string1\":\"string2\"}}</code> </p>
+            billing_group_name (str, optional): <p>The name of the billing group the thing will be added to.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4106,10 +4106,10 @@ class IoTClient:
         """<p>Create a thing group.</p> <note> <p>This is a control plane operation. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html">Authorization</a> for information about authorizing control plane actions.</p> <p>If the <code>ThingGroup</code> that you create has the exact same attributes as an existing <code>ThingGroup</code>, you will get a 200 success response. </p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The thing group name to create.</p>
-            parent_group_name: <p>The name of the parent thing group.</p>
-            thing_group_properties: <p>The thing group properties.</p>
-            tags: <p>Metadata which can be used to manage the thing group.</p>
+            thing_group_name (str): <p>The thing group name to create.</p>
+            parent_group_name (str, optional): <p>The name of the parent thing group.</p>
+            thing_group_properties (capo_iot.types.thing_group_properties.ThingGroupProperties, optional): <p>The thing group properties.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the thing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4167,9 +4167,9 @@ class IoTClient:
         """<p>Creates a new thing type. If this call is made multiple times using the same thing type name and configuration, the call will succeed. If this call is made with the same thing type name but different configuration a <code>ResourceAlreadyExistsException</code> is thrown. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateThingType</a> action.</p>
 
         Args:
-            thing_type_name: <p>The name of the thing type.</p>
-            thing_type_properties: <p>The ThingTypeProperties for the thing type to create. It contains information about the new thing type including a description, and a list of searchable thing attribute names.</p>
-            tags: <p>Metadata which can be used to manage the thing type.</p>
+            thing_type_name (str): <p>The name of the thing type.</p>
+            thing_type_properties (capo_iot.types.thing_type_properties.ThingTypeProperties, optional): <p>The ThingTypeProperties for the thing type to create. It contains information about the new thing type including a description, and a list of searchable thing attribute names.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the thing type.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4225,9 +4225,9 @@ class IoTClient:
         """<p>Creates a rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the rule.</p>
-            topic_rule_payload: <p>The rule payload.</p>
-            tags: <p>Metadata which can be used to manage the topic rule.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: --tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            rule_name (str): <p>The name of the rule.</p>
+            topic_rule_payload (capo_iot.types.topic_rule_payload.TopicRulePayload): <p>The rule payload.</p>
+            tags (str, optional): <p>Metadata which can be used to manage the topic rule.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: --tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -4279,7 +4279,7 @@ class IoTClient:
         """<p>Creates a topic rule destination. The destination must be confirmed prior to use.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateTopicRuleDestination</a> action.</p>
 
         Args:
-            destination_configuration: <p>The topic rule destination configuration.</p>
+            destination_configuration (capo_iot.types.topic_rule_destination_configuration.TopicRuleDestinationConfiguration): <p>The topic rule destination configuration.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -4331,7 +4331,7 @@ class IoTClient:
         """<p>Restores the default settings for Device Defender audits for this account. Any configuration data you entered is deleted and all audit checks are reset to disabled. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteAccountAuditConfiguration</a> action.</p>
 
         Args:
-            delete_scheduled_audits: <p>If true, all scheduled audits are deleted.</p>
+            delete_scheduled_audits (bool, optional): <p>If true, all scheduled audits are deleted.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4425,7 +4425,7 @@ class IoTClient:
         """<p>Deletes an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The name of the authorizer to delete.</p>
+            authorizer_name (str): <p>The name of the authorizer to delete.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -4479,8 +4479,8 @@ class IoTClient:
         """<p>Deletes the billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p>
-            expected_version: <p>The expected version of the billing group. If the version of the billing group does not match the expected version specified in the request, the <code>DeleteBillingGroup</code> request is rejected with a <code>VersionConflictException</code>.</p>
+            billing_group_name (str): <p>The name of the billing group.</p>
+            expected_version (int, optional): <p>The expected version of the billing group. If the version of the billing group does not match the expected version specified in the request, the <code>DeleteBillingGroup</code> request is rejected with a <code>VersionConflictException</code>.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4530,7 +4530,7 @@ class IoTClient:
         """<p>Deletes a registered CA certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCACertificate</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate to delete. (The last part of the certificate ARN contains the certificate ID.)</p>
+            certificate_id (str): <p>The ID of the certificate to delete. (The last part of the certificate ARN contains the certificate ID.)</p>
 
         Raises:
             capo_iot.errors.certificate_state_exception.CertificateStateException: <p>The certificate operation is not allowed.</p>
@@ -4582,8 +4582,8 @@ class IoTClient:
         """<p>Deletes the specified certificate.</p> <p>A certificate cannot be deleted if it has a policy or IoT thing attached to it or if its status is set to ACTIVE. To delete a certificate, first use the <a>DetachPolicy</a> action to detach all policies. Next, use the <a>UpdateCertificate</a> action to set the certificate to the INACTIVE status.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCertificate</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
-            force_delete: <p>Forces the deletion of a certificate if it is inactive and is not attached to an IoT thing.</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            force_delete (bool, optional): <p>Forces the deletion of a certificate if it is inactive and is not attached to an IoT thing.</p>
 
         Raises:
             capo_iot.errors.certificate_state_exception.CertificateStateException: <p>The certificate operation is not allowed.</p>
@@ -4635,7 +4635,7 @@ class IoTClient:
         """<p>Deletes a certificate provider.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCertificateProvider</a> action. </p> <p>If you delete the certificate provider resource, the behavior of <code>CreateCertificateFromCsr</code> will resume, and IoT will create certificates signed by IoT from a certificate signing request (CSR).</p>
 
         Args:
-            certificate_provider_name: <p>The name of the certificate provider.</p>
+            certificate_provider_name (str): <p>The name of the certificate provider.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -4686,7 +4686,7 @@ class IoTClient:
         """<p>Delete a command resource.</p>
 
         Args:
-            command_id: <p>The unique identifier of the command to be deleted.</p>
+            command_id (str): <p>The unique identifier of the command to be deleted.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -4735,8 +4735,8 @@ class IoTClient:
         """<p>Delete a command execution.</p> <note> <p>Only command executions that enter a terminal state can be deleted from your account.</p> </note>
 
         Args:
-            execution_id: <p>The unique identifier of the command execution that you want to delete from your account.</p>
-            target_arn: <p>The Amazon Resource Number (ARN) of the target device for which you want to delete command executions.</p>
+            execution_id (str): <p>The unique identifier of the command execution that you want to delete from your account.</p>
+            target_arn (str): <p>The Amazon Resource Number (ARN) of the target device for which you want to delete command executions.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -4785,7 +4785,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Deletes a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCustomMetric</a> action.</p> <note> <p>Before you can delete a custom metric, you must first remove the custom metric from all security profiles it's a part of. The security profile associated with the custom metric can be found using the <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_ListSecurityProfiles.html">ListSecurityProfiles</a> API with <code>metricName</code> set to your custom metric name.</p> </note>
 
         Args:
-            metric_name: <p> The name of the custom metric. </p>
+            metric_name (str): <p> The name of the custom metric. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4832,7 +4832,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Removes the specified dimension from your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteDimension</a> action.</p>
 
         Args:
-            name: <p>The unique identifier for the dimension that you want to delete.</p>
+            name (str): <p>The unique identifier for the dimension that you want to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4879,7 +4879,7 @@ class IoTClient:
         """<p>Deletes the specified domain configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteDomainConfiguration</a> action.</p>
 
         Args:
-            domain_configuration_name: <p>The name of the domain configuration to be deleted.</p>
+            domain_configuration_name (str): <p>The name of the domain configuration to be deleted.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4932,8 +4932,8 @@ class IoTClient:
         """<p>Deletes a dynamic thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteDynamicThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The name of the dynamic thing group to delete.</p>
-            expected_version: <p>The expected version of the dynamic thing group to delete.</p>
+            thing_group_name (str): <p>The name of the dynamic thing group to delete.</p>
+            expected_version (int, optional): <p>The expected version of the dynamic thing group to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -4986,8 +4986,8 @@ class IoTClient:
         """<p>Deletes the specified fleet metric. Returns successfully with no error if the deletion is successful or you specify a fleet metric that doesn't exist.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteFleetMetric</a> action.</p>
 
         Args:
-            metric_name: <p>The name of the fleet metric to delete.</p>
-            expected_version: <p>The expected version of the fleet metric to delete.</p>
+            metric_name (str): <p>The name of the fleet metric to delete.</p>
+            expected_version (int, optional): <p>The expected version of the fleet metric to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5039,9 +5039,9 @@ class IoTClient:
         """<p>Deletes a job and its related job executions.</p> <p>Deleting a job may take time, depending on the number of job executions created for the job and various other factors. While the job is being deleted, the status of the job will be shown as "DELETION_IN_PROGRESS". Attempting to delete or cancel a job whose status is already "DELETION_IN_PROGRESS" will result in an error.</p> <p>Only 10 jobs may have status "DELETION_IN_PROGRESS" at the same time, or a LimitExceededException will occur.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteJob</a> action.</p>
 
         Args:
-            job_id: <p>The ID of the job to be deleted.</p> <p>After a job deletion is completed, you may reuse this jobId when you create a new job. However, this is not recommended, and you must ensure that your devices are not using the jobId to refer to the deleted job.</p>
-            force: <p>(Optional) When true, you can delete a job which is "IN_PROGRESS". Otherwise, you can only delete a job which is in a terminal state ("COMPLETED" or "CANCELED") or an exception will occur. The default is false.</p> <note> <p>Deleting a job which is "IN_PROGRESS", will cause a device which is executing the job to be unable to access job information or update the job execution status. Use caution and ensure that each device executing a job which is deleted is able to recover to a valid state.</p> </note>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            job_id (str): <p>The ID of the job to be deleted.</p> <p>After a job deletion is completed, you may reuse this jobId when you create a new job. However, this is not recommended, and you must ensure that your devices are not using the jobId to refer to the deleted job.</p>
+            force (bool, optional): <p>(Optional) When true, you can delete a job which is "IN_PROGRESS". Otherwise, you can only delete a job which is in a terminal state ("COMPLETED" or "CANCELED") or an exception will occur. The default is false.</p> <note> <p>Deleting a job which is "IN_PROGRESS", will cause a device which is executing the job to be unable to access job information or update the job execution status. Use caution and ensure that each device executing a job which is deleted is able to recover to a valid state.</p> </note>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -5095,11 +5095,11 @@ class IoTClient:
         """<p>Deletes a job execution.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteJobExecution</a> action.</p>
 
         Args:
-            job_id: <p>The ID of the job whose execution on a particular device will be deleted.</p>
-            thing_name: <p>The name of the thing whose job execution will be deleted.</p>
-            execution_number: <p>The ID of the job execution to be deleted. The <code>executionNumber</code> refers to the execution of a particular job on a particular device.</p> <p>Note that once a job execution is deleted, the <code>executionNumber</code> may be reused by IoT, so be sure you get and use the correct value here.</p>
-            force: <p>(Optional) When true, you can delete a job execution which is "IN_PROGRESS". Otherwise, you can only delete a job execution which is in a terminal state ("SUCCEEDED", "FAILED", "REJECTED", "REMOVED" or "CANCELED") or an exception will occur. The default is false.</p> <note> <p>Deleting a job execution which is "IN_PROGRESS", will cause the device to be unable to access job information or update the job execution status. Use caution and ensure that the device is able to recover to a valid state.</p> </note>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            job_id (str): <p>The ID of the job whose execution on a particular device will be deleted.</p>
+            thing_name (str): <p>The name of the thing whose job execution will be deleted.</p>
+            execution_number (int): <p>The ID of the job execution to be deleted. The <code>executionNumber</code> refers to the execution of a particular job on a particular device.</p> <p>Note that once a job execution is deleted, the <code>executionNumber</code> may be reused by IoT, so be sure you get and use the correct value here.</p>
+            force (bool, optional): <p>(Optional) When true, you can delete a job execution which is "IN_PROGRESS". Otherwise, you can only delete a job execution which is in a terminal state ("SUCCEEDED", "FAILED", "REJECTED", "REMOVED" or "CANCELED") or an exception will occur. The default is false.</p> <note> <p>Deleting a job execution which is "IN_PROGRESS", will cause the device to be unable to access job information or update the job execution status. Use caution and ensure that the device is able to recover to a valid state.</p> </note>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -5152,7 +5152,7 @@ class IoTClient:
         """<p>Deletes the specified job template.</p>
 
         Args:
-            job_template_id: <p>The unique identifier of the job template to delete.</p>
+            job_template_id (str): <p>The unique identifier of the job template to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5198,7 +5198,7 @@ class IoTClient:
         """<p>Deletes a defined mitigation action from your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteMitigationAction</a> action.</p>
 
         Args:
-            action_name: <p>The name of the mitigation action that you want to delete.</p>
+            action_name (str): <p>The name of the mitigation action that you want to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5249,9 +5249,9 @@ class IoTClient:
         """<p>Delete an OTA update.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteOTAUpdate</a> action.</p>
 
         Args:
-            ota_update_id: <p>The ID of the OTA update to delete.</p>
-            delete_stream: <p>When true, the stream created by the OTAUpdate process is deleted when the OTA update is deleted. Ignored if the stream specified in the OTAUpdate is supplied by the user.</p>
-            force_delete_aws_job: <p>When true, deletes the IoT job created by the OTAUpdate process even if it is "IN_PROGRESS". Otherwise, if the job is not in a terminal state ("COMPLETED" or "CANCELED") an exception will occur. The default is false.</p>
+            ota_update_id (str): <p>The ID of the OTA update to delete.</p>
+            delete_stream (bool, optional): <p>When true, the stream created by the OTAUpdate process is deleted when the OTA update is deleted. Ignored if the stream specified in the OTAUpdate is supplied by the user.</p>
+            force_delete_aws_job (bool, optional): <p>When true, deletes the IoT job created by the OTAUpdate process even if it is "IN_PROGRESS". Otherwise, if the job is not in a terminal state ("COMPLETED" or "CANCELED") an exception will occur. The default is false.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5307,8 +5307,8 @@ class IoTClient:
         """<p>Deletes a specific version from a software package.</p> <p> <b>Note:</b> All package versions must be deleted before deleting the software package.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeletePackageVersion</a> action.</p>
 
         Args:
-            package_name: <p>The name of the target software package.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the target software package.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -5360,9 +5360,9 @@ class IoTClient:
         """<p>Deletes a specific version from a software package.</p> <p> <b>Note:</b> If a package version is designated as default, you must remove the designation from the software package using the <a>UpdatePackage</a> action.</p>
 
         Args:
-            package_name: <p>The name of the associated software package.</p>
-            version_name: <p>The name of the target package version.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the associated software package.</p>
+            version_name (str): <p>The name of the target package version.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -5413,7 +5413,7 @@ class IoTClient:
         """<p>Deletes the specified policy.</p> <p>A policy cannot be deleted if it has non-default versions or it is attached to any certificate.</p> <p>To delete a policy, use the <a>DeletePolicyVersion</a> action to delete all non-default versions of the policy; use the <a>DetachPolicy</a> action to detach the policy from any certificate; and then use the DeletePolicy action to delete the policy.</p> <p>When a policy is deleted using DeletePolicy, its default version is deleted with it.</p> <note> <p>Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeletePolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy to delete.</p>
+            policy_name (str): <p>The name of the policy to delete.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -5463,8 +5463,8 @@ class IoTClient:
         """<p>Deletes the specified version of the specified policy. You cannot delete the default version of a policy using this action. To delete the default version of a policy, use <a>DeletePolicy</a>. To find out which version of a policy is marked as the default version, use ListPolicyVersions.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeletePolicyVersion</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy.</p>
-            policy_version_id: <p>The policy version ID.</p>
+            policy_name (str): <p>The name of the policy.</p>
+            policy_version_id (str): <p>The policy version ID.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -5514,7 +5514,7 @@ class IoTClient:
         """<p>Deletes a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteProvisioningTemplate</a> action.</p>
 
         Args:
-            template_name: <p>The name of the fleet provision template to delete.</p>
+            template_name (str): <p>The name of the fleet provision template to delete.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -5566,8 +5566,8 @@ class IoTClient:
         """<p>Deletes a provisioning template version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteProvisioningTemplateVersion</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template version to delete.</p>
-            version_id: <p>The provisioning template version ID to delete.</p>
+            template_name (str): <p>The name of the provisioning template version to delete.</p>
+            version_id (int): <p>The provisioning template version ID to delete.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -5660,7 +5660,7 @@ class IoTClient:
         """<p>Deletes a role alias</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteRoleAlias</a> action.</p>
 
         Args:
-            role_alias: <p>The role alias to delete.</p>
+            role_alias (str): <p>The role alias to delete.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -5711,7 +5711,7 @@ class IoTClient:
         """<p>Deletes a scheduled audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteScheduledAudit</a> action.</p>
 
         Args:
-            scheduled_audit_name: <p>The name of the scheduled audit you want to delete.</p>
+            scheduled_audit_name (str): <p>The name of the scheduled audit you want to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5764,8 +5764,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Deletes a Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The name of the security profile to be deleted.</p>
-            expected_version: <p>The expected version of the security profile. A new version is generated whenever the security profile is updated. If you specify a value that is different from the actual version, a <code>VersionConflictException</code> is thrown.</p>
+            security_profile_name (str): <p>The name of the security profile to be deleted.</p>
+            expected_version (int, optional): <p>The expected version of the security profile. A new version is generated whenever the security profile is updated. If you specify a value that is different from the actual version, a <code>VersionConflictException</code> is thrown.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5815,7 +5815,7 @@ class IoTClient:
         """<p>Deletes a stream.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteStream</a> action.</p>
 
         Args:
-            stream_id: <p>The stream ID.</p>
+            stream_id (str): <p>The stream ID.</p>
 
         Raises:
             capo_iot.errors.delete_conflict_exception.DeleteConflictException: <p>You can't delete the resource because it is attached to one or more resources.</p>
@@ -5869,8 +5869,8 @@ class IoTClient:
         """<p>Deletes the specified thing. Returns successfully with no error if the deletion is successful or you specify a thing that doesn't exist.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteThing</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing to delete.</p>
-            expected_version: <p>The expected version of the thing record in the registry. If the version of the record in the registry does not match the expected version specified in the request, the <code>DeleteThing</code> request is rejected with a <code>VersionConflictException</code>.</p>
+            thing_name (str): <p>The name of the thing to delete.</p>
+            expected_version (int, optional): <p>The expected version of the thing record in the registry. If the version of the record in the registry does not match the expected version specified in the request, the <code>DeleteThing</code> request is rejected with a <code>VersionConflictException</code>.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5926,8 +5926,8 @@ class IoTClient:
         """<p>Deletes a thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The name of the thing group to delete.</p>
-            expected_version: <p>The expected version of the thing group to delete.</p>
+            thing_group_name (str): <p>The name of the thing group to delete.</p>
+            expected_version (int, optional): <p>The expected version of the thing group to delete.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -5977,7 +5977,7 @@ class IoTClient:
         """<p>Deletes the specified thing type. You cannot delete a thing type if it has things associated with it. To delete a thing type, first mark it as deprecated by calling <a>DeprecateThingType</a>, then remove any associated things by calling <a>UpdateThing</a> to change the thing type on any associated thing, and finally use <a>DeleteThingType</a> to delete the thing type.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteThingType</a> action.</p>
 
         Args:
-            thing_type_name: <p>The name of the thing type.</p>
+            thing_type_name (str): <p>The name of the thing type.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6027,7 +6027,7 @@ class IoTClient:
         """<p>Deletes the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the rule.</p>
+            rule_name (str): <p>The name of the rule.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -6074,7 +6074,7 @@ class IoTClient:
         """<p>Deletes a topic rule destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteTopicRuleDestination</a> action.</p>
 
         Args:
-            arn: <p>The ARN of the topic rule destination to delete.</p>
+            arn (str): <p>The ARN of the topic rule destination to delete.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -6124,8 +6124,8 @@ class IoTClient:
         """<p>Deletes a logging level.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteV2LoggingLevel</a> action.</p>
 
         Args:
-            target_type: <p>The type of resource for which you are configuring logging. Must be <code>DEFAULT</code>, <code>THING_GROUP</code>, <code>CLIENT_ID</code>, <code>SOURCE_IP</code>, or <code>PRINCIPAL_ID</code>.</p>
-            target_name: <p>The name of the resource for which you are configuring logging.</p>
+            target_type (capo_iot.types.log_target_type.LogTargetType): <p>The type of resource for which you are configuring logging. Must be <code>DEFAULT</code>, <code>THING_GROUP</code>, <code>CLIENT_ID</code>, <code>SOURCE_IP</code>, or <code>PRINCIPAL_ID</code>.</p>
+            target_name (str): <p>The name of the resource for which you are configuring logging.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -6172,8 +6172,8 @@ class IoTClient:
         """<p>Deprecates a thing type. You can not associate new things with deprecated thing type.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeprecateThingType</a> action.</p>
 
         Args:
-            thing_type_name: <p>The name of the thing type to deprecate.</p>
-            undo_deprecate: <p>Whether to undeprecate a deprecated thing type. If <b>true</b>, the thing type will not be deprecated anymore and you can associate it with things.</p>
+            thing_type_name (str): <p>The name of the thing type to deprecate.</p>
+            undo_deprecate (bool, optional): <p>Whether to undeprecate a deprecated thing type. If <b>true</b>, the thing type will not be deprecated anymore and you can associate it with things.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6263,7 +6263,7 @@ class IoTClient:
         """<p>Gets information about a single audit finding. Properties include the reason for noncompliance, the severity of the issue, and the start time when the audit that returned the finding.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuditFinding</a> action.</p>
 
         Args:
-            finding_id: <p>A unique identifier for a single audit finding. You can use this identifier to apply mitigation actions to the finding.</p>
+            finding_id (str): <p>A unique identifier for a single audit finding. You can use this identifier to apply mitigation actions to the finding.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6311,7 +6311,7 @@ class IoTClient:
         """<p>Gets information about an audit mitigation task that is used to apply mitigation actions to a set of audit findings. Properties include the actions being applied, the audit checks to which they're being applied, the task status, and aggregated task statistics.</p>
 
         Args:
-            task_id: <p>The unique identifier for the audit mitigation task.</p>
+            task_id (str): <p>The unique identifier for the audit mitigation task.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6406,7 +6406,7 @@ class IoTClient:
         """<p>Gets information about a Device Defender audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuditTask</a> action.</p>
 
         Args:
-            task_id: <p>The ID of the audit whose information you want to get.</p>
+            task_id (str): <p>The ID of the audit whose information you want to get.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6454,7 +6454,7 @@ class IoTClient:
         """<p>Describes an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The name of the authorizer to describe.</p>
+            authorizer_name (str): <p>The name of the authorizer to describe.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6504,7 +6504,7 @@ class IoTClient:
         """<p>Returns information about a billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p>
+            billing_group_name (str): <p>The name of the billing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6554,7 +6554,7 @@ class IoTClient:
         """<p>Describes a registered CA certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCACertificate</a> action.</p>
 
         Args:
-            certificate_id: <p>The CA certificate identifier.</p>
+            certificate_id (str): <p>The CA certificate identifier.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6604,7 +6604,7 @@ class IoTClient:
         """<p>Gets information about the specified certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCertificate</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6654,7 +6654,7 @@ class IoTClient:
         """<p>Describes a certificate provider.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCertificateProvider</a> action. </p>
 
         Args:
-            certificate_provider_name: <p>The name of the certificate provider.</p>
+            certificate_provider_name (str): <p>The name of the certificate provider.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6704,7 +6704,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Gets information about a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCustomMetric</a> action.</p>
 
         Args:
-            metric_name: <p> The name of the custom metric. </p>
+            metric_name (str): <p> The name of the custom metric. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6794,7 +6794,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Gets information about a Device Defender ML Detect mitigation action. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDetectMitigationActionsTask</a> action.</p>
 
         Args:
-            task_id: <p> The unique identifier of the task. </p>
+            task_id (str): <p> The unique identifier of the task. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6842,7 +6842,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Provides details about a dimension that is defined in your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDimension</a> action.</p>
 
         Args:
-            name: <p>The unique identifier for the dimension.</p>
+            name (str): <p>The unique identifier for the dimension.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6890,7 +6890,7 @@ class IoTClient:
         """<p>Gets summary information about a domain configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDomainConfiguration</a> action.</p>
 
         Args:
-            domain_configuration_name: <p>The name of the domain configuration.</p>
+            domain_configuration_name (str): <p>The name of the domain configuration.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -6981,7 +6981,7 @@ class IoTClient:
         """<p>Returns or creates a unique endpoint specific to the Amazon Web Services account making the call.</p> <note> <p>The first time <code>DescribeEndpoint</code> is called, an endpoint is created. All subsequent calls to <code>DescribeEndpoint</code> return the same endpoint.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeEndpoint</a> action.</p>
 
         Args:
-            endpoint_type: <p>The endpoint type. Valid endpoint types include:</p> <ul> <li> <p> <code>iot:Data</code> - Returns a VeriSign signed data endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:Data-ATS</code> - Returns an ATS signed data endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:CredentialProvider</code> - Returns an IoT credentials provider API endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:Jobs</code> - Returns an IoT device management Jobs API endpoint.</p> </li> </ul> <p>We strongly recommend that customers use the newer <code>iot:Data-ATS</code> endpoint type to avoid issues related to the widespread distrust of Symantec certificate authorities. ATS Signed Certificates are more secure and are trusted by most popular browsers.</p>
+            endpoint_type (str, optional): <p>The endpoint type. Valid endpoint types include:</p> <ul> <li> <p> <code>iot:Data</code> - Returns a VeriSign signed data endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:Data-ATS</code> - Returns an ATS signed data endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:CredentialProvider</code> - Returns an IoT credentials provider API endpoint.</p> </li> </ul> <ul> <li> <p> <code>iot:Jobs</code> - Returns an IoT device management Jobs API endpoint.</p> </li> </ul> <p>We strongly recommend that customers use the newer <code>iot:Data-ATS</code> endpoint type to avoid issues related to the widespread distrust of Symantec certificate authorities. ATS Signed Certificates are more secure and are trusted by most popular browsers.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7067,7 +7067,7 @@ class IoTClient:
         """<p>Gets information about the specified fleet metric.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeFleetMetric</a> action.</p>
 
         Args:
-            metric_name: <p>The name of the fleet metric to describe.</p>
+            metric_name (str): <p>The name of the fleet metric to describe.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7117,7 +7117,7 @@ class IoTClient:
         """<p>Describes a search index.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeIndex</a> action.</p>
 
         Args:
-            index_name: <p>The index name.</p>
+            index_name (str): <p>The index name.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7170,8 +7170,8 @@ class IoTClient:
         """<p>Describes a job.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeJob</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            before_substitution: <p>Provides a view of the job document before and after the substitution parameters have been resolved with their exact values.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            before_substitution (bool, optional): <p>Provides a view of the job document before and after the substitution parameters have been resolved with their exact values.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -7225,9 +7225,9 @@ class IoTClient:
         """<p>Describes a job execution.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeJobExecution</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            thing_name: <p>The name of the thing on which the job execution is running.</p>
-            execution_number: <p>A string (consisting of the digits "0" through "9" which is used to specify a particular job execution on a particular device.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            thing_name (str): <p>The name of the thing on which the job execution is running.</p>
+            execution_number (int, optional): <p>A string (consisting of the digits "0" through "9" which is used to specify a particular job execution on a particular device.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -7278,7 +7278,7 @@ class IoTClient:
         """<p>Returns information about a job template.</p>
 
         Args:
-            job_template_id: <p>The unique identifier of the job template.</p>
+            job_template_id (str): <p>The unique identifier of the job template.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7329,8 +7329,8 @@ class IoTClient:
         """<p>View details of a managed job template.</p>
 
         Args:
-            template_name: <p>The unique name of a managed job template, which is required.</p>
-            template_version: <p>An optional parameter to specify version of a managed template. If not specified, the pre-defined default version is returned.</p>
+            template_name (str): <p>The unique name of a managed job template, which is required.</p>
+            template_version (str, optional): <p>An optional parameter to specify version of a managed template. If not specified, the pre-defined default version is returned.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -7380,7 +7380,7 @@ class IoTClient:
         """<p>Gets information about a mitigation action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeMitigationAction</a> action.</p>
 
         Args:
-            action_name: <p>The friendly name that uniquely identifies the mitigation action.</p>
+            action_name (str): <p>The friendly name that uniquely identifies the mitigation action.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7428,7 +7428,7 @@ class IoTClient:
         """<p>Returns information about a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeProvisioningTemplate</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template.</p>
+            template_name (str): <p>The name of the provisioning template.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7478,8 +7478,8 @@ class IoTClient:
         """<p>Returns information about a provisioning template version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeProvisioningTemplateVersion</a> action.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            version_id: <p>The provisioning template version ID.</p>
+            template_name (str): <p>The template name.</p>
+            version_id (int): <p>The provisioning template version ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7529,7 +7529,7 @@ class IoTClient:
         """<p>Describes a role alias.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeRoleAlias</a> action.</p>
 
         Args:
-            role_alias: <p>The role alias to describe.</p>
+            role_alias (str): <p>The role alias to describe.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7579,7 +7579,7 @@ class IoTClient:
         """<p>Gets information about a scheduled audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeScheduledAudit</a> action.</p>
 
         Args:
-            scheduled_audit_name: <p>The name of the scheduled audit whose information you want to get.</p>
+            scheduled_audit_name (str): <p>The name of the scheduled audit whose information you want to get.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7627,7 +7627,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Gets information about a Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The name of the security profile whose information you want to get.</p>
+            security_profile_name (str): <p>The name of the security profile whose information you want to get.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7675,7 +7675,7 @@ class IoTClient:
         """<p>Gets information about a stream.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeStream</a> action.</p>
 
         Args:
-            stream_id: <p>The stream ID.</p>
+            stream_id (str): <p>The stream ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7725,7 +7725,7 @@ class IoTClient:
         """<p>Gets information about the specified thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThing</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing.</p>
+            thing_name (str): <p>The name of the thing.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7775,7 +7775,7 @@ class IoTClient:
         """<p>Describe a thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The name of the thing group.</p>
+            thing_group_name (str): <p>The name of the thing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7823,7 +7823,7 @@ class IoTClient:
         """<p>Describes a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingRegistrationTask</a> action.</p>
 
         Args:
-            task_id: <p>The task ID.</p>
+            task_id (str): <p>The task ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7872,7 +7872,7 @@ class IoTClient:
         """<p>Gets information about the specified thing type.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingType</a> action.</p>
 
         Args:
-            thing_type_name: <p>The name of the thing type.</p>
+            thing_type_name (str): <p>The name of the thing type.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7923,8 +7923,8 @@ class IoTClient:
         """<p>Detaches a policy from the specified target.</p> <note> <p>Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The policy to detach.</p>
-            target: <p>The target from which the policy will be detached.</p>
+            policy_name (str): <p>The policy to detach.</p>
+            target (str): <p>The target from which the policy will be detached.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -7974,8 +7974,8 @@ class IoTClient:
         """<p>Removes the specified policy from the specified certificate.</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>DetachPolicy</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachPrincipalPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy to detach.</p>
-            principal: <p>The principal.</p> <p>Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
+            policy_name (str): <p>The name of the policy to detach.</p>
+            principal (str): <p>The principal.</p> <p>Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8027,8 +8027,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Disassociates a Device Defender security profile from a thing group or from this account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The security profile that is detached.</p>
-            security_profile_target_arn: <p>The ARN of the thing group from which the security profile is detached.</p>
+            security_profile_name (str): <p>The security profile that is detached.</p>
+            security_profile_target_arn (str): <p>The ARN of the thing group from which the security profile is detached.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8078,8 +8078,8 @@ class IoTClient:
         """<p>Detaches the specified principal from the specified thing. A principal can be X.509 certificates, IAM users, groups, and roles, Amazon Cognito identities or federated identities.</p> <note> <p>This call is asynchronous. It might take several seconds for the detachment to propagate.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachThingPrincipal</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing.</p>
-            principal: <p>If the principal is a certificate, this value must be ARN of the certificate. If the principal is an Amazon Cognito identity, this value must be the ID of the Amazon Cognito identity.</p>
+            thing_name (str): <p>The name of the thing.</p>
+            principal (str): <p>If the principal is a certificate, this value must be ARN of the certificate. If the principal is an Amazon Cognito identity, this value must be the ID of the Amazon Cognito identity.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8130,7 +8130,7 @@ class IoTClient:
         """<p>Disables the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DisableTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the rule to disable.</p>
+            rule_name (str): <p>The name of the rule to disable.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -8179,9 +8179,9 @@ class IoTClient:
         """<p>Disassociates the selected software bill of materials (SBOM) from a specific software package version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DisassociateSbomWithPackageVersion</a> action.</p>
 
         Args:
-            package_name: <p>The name of the new software package.</p>
-            version_name: <p>The name of the new package version.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the new software package.</p>
+            version_name (str): <p>The name of the new package version.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -8234,7 +8234,7 @@ class IoTClient:
         """<p>Enables the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">EnableTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the topic rule to enable.</p>
+            rule_name (str): <p>The name of the topic rule to enable.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -8285,9 +8285,9 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Returns a Device Defender's ML Detect Security Profile training model's status. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetBehaviorModelTrainingSummaries</a> action.</p>
 
         Args:
-            security_profile_name: <p> The name of the security profile. </p>
-            max_results: <p> The maximum number of results to return at one time. The default is 10. </p>
-            next_token: <p> The token for the next set of results. </p>
+            security_profile_name (str, optional): <p> The name of the security profile. </p>
+            max_results (int, optional): <p> The maximum number of results to return at one time. The default is 10. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8371,11 +8371,11 @@ class IoTClient:
         """<p>Aggregates on indexed data with search queries pertaining to particular fields. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetBucketsAggregation</a> action.</p>
 
         Args:
-            index_name: <p>The name of the index to search.</p>
-            query_string: <p>The search query string.</p>
-            aggregation_field: <p>The aggregation field.</p>
-            query_version: <p>The version of the query.</p>
-            buckets_aggregation_type: <p>The basic control of the response shape and the bucket aggregation type to perform. </p>
+            index_name (str, optional): <p>The name of the index to search.</p>
+            query_string (str): <p>The search query string.</p>
+            aggregation_field (str): <p>The aggregation field.</p>
+            query_version (str, optional): <p>The version of the query.</p>
+            buckets_aggregation_type (capo_iot.types.buckets_aggregation_type.BucketsAggregationType): <p>The basic control of the response shape and the bucket aggregation type to perform. </p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -8439,10 +8439,10 @@ class IoTClient:
         """<p>Returns the approximate count of unique values that match the query.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetCardinality</a> action.</p>
 
         Args:
-            index_name: <p>The name of the index to search.</p>
-            query_string: <p>The search query string.</p>
-            aggregation_field: <p>The field to aggregate.</p>
-            query_version: <p>The query version.</p>
+            index_name (str, optional): <p>The name of the index to search.</p>
+            query_string (str): <p>The search query string.</p>
+            aggregation_field (str, optional): <p>The field to aggregate.</p>
+            query_version (str, optional): <p>The query version.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -8501,7 +8501,7 @@ class IoTClient:
         """<p>Gets information about the specified command.</p>
 
         Args:
-            command_id: <p>The unique identifier of the command for which you want to retrieve information.</p>
+            command_id (str): <p>The unique identifier of the command for which you want to retrieve information.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -8553,9 +8553,9 @@ class IoTClient:
         """<p>Gets information about the specific command execution on a single device.</p>
 
         Args:
-            execution_id: <p>The unique identifier for the command execution. This information is returned as a response of the <code>StartCommandExecution</code> API request.</p>
-            target_arn: <p>The Amazon Resource Number (ARN) of the device on which the command execution is being performed.</p>
-            include_result: <p>Can be used to specify whether to include the result of the command execution in the <code>GetCommandExecution</code> API response. Your device can use this field to provide additional information about the command execution. You only need to specify this field when using the <code>AWS-IoT</code> namespace.</p>
+            execution_id (str): <p>The unique identifier for the command execution. This information is returned as a response of the <code>StartCommandExecution</code> API request.</p>
+            target_arn (str): <p>The Amazon Resource Number (ARN) of the device on which the command execution is being performed.</p>
+            include_result (bool, optional): <p>Can be used to specify whether to include the result of the command execution in the <code>GetCommandExecution</code> API response. Your device can use this field to provide additional information about the command execution. You only need to specify this field when using the <code>AWS-IoT</code> namespace.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -8610,9 +8610,9 @@ class IoTClient:
         """<p>Gets a list of the policies that have an effect on the authorization behavior of the specified device when it connects to the IoT device gateway.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetEffectivePolicies</a> action.</p>
 
         Args:
-            principal: <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
-            cognito_identity_pool_id: <p>The Cognito identity pool ID.</p>
-            thing_name: <p>The thing name.</p>
+            principal (str, optional): <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
+            cognito_identity_pool_id (str, optional): <p>The Cognito identity pool ID.</p>
+            thing_name (str, optional): <p>The thing name.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8711,8 +8711,8 @@ class IoTClient:
         """<p>Gets a job document.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetJobDocument</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            before_substitution: <p>Provides a view of the job document before and after the substitution parameters have been resolved with their exact values.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            before_substitution (bool, optional): <p>Provides a view of the job document before and after the substitution parameters have been resolved with their exact values.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -8801,7 +8801,7 @@ class IoTClient:
         """<p>Gets an OTA update.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetOTAUpdate</a> action.</p>
 
         Args:
-            ota_update_id: <p>The OTA update ID.</p>
+            ota_update_id (str): <p>The OTA update ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -8851,7 +8851,7 @@ class IoTClient:
         """<p>Gets information about the specified software package.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPackage</a> action.</p>
 
         Args:
-            package_name: <p>The name of the target software package.</p>
+            package_name (str): <p>The name of the target software package.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -8946,8 +8946,8 @@ class IoTClient:
         """<p>Gets information about the specified package version. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPackageVersion</a> action.</p>
 
         Args:
-            package_name: <p>The name of the associated package.</p>
-            version_name: <p>The name of the target package version.</p>
+            package_name (str): <p>The name of the associated package.</p>
+            version_name (str): <p>The name of the target package version.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -9010,11 +9010,11 @@ class IoTClient:
         """<p>Groups the aggregated values that match the query into percentile groupings. The default percentile groupings are: 1,5,25,50,75,95,99, although you can specify your own when you call <code>GetPercentiles</code>. This function returns a value for each percentile group specified (or the default percentile groupings). The percentile group "1" contains the aggregated field value that occurs in approximately one percent of the values that match the query. The percentile group "5" contains the aggregated field value that occurs in approximately five percent of the values that match the query, and so on. The result is an approximation, the more values that match the query, the more accurate the percentile values.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPercentiles</a> action.</p>
 
         Args:
-            index_name: <p>The name of the index to search.</p>
-            query_string: <p>The search query string.</p>
-            aggregation_field: <p>The field to aggregate.</p>
-            query_version: <p>The query version.</p>
-            percents: <p>The percentile groups returned.</p>
+            index_name (str, optional): <p>The name of the index to search.</p>
+            query_string (str): <p>The search query string.</p>
+            aggregation_field (str, optional): <p>The field to aggregate.</p>
+            query_version (str, optional): <p>The query version.</p>
+            percents (list[float], optional): <p>The percentile groups returned.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -9075,7 +9075,7 @@ class IoTClient:
         """<p>Gets information about the specified policy with the policy document of the default version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy.</p>
+            policy_name (str): <p>The name of the policy.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9124,8 +9124,8 @@ class IoTClient:
         """<p>Gets information about the specified policy version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPolicyVersion</a> action.</p>
 
         Args:
-            policy_name: <p>The name of the policy.</p>
-            policy_version_id: <p>The policy version ID.</p>
+            policy_name (str): <p>The name of the policy.</p>
+            policy_version_id (str): <p>The policy version ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9222,10 +9222,10 @@ class IoTClient:
         """<p>Returns the count, average, sum, minimum, maximum, sum of squares, variance, and standard deviation for the specified aggregated field. If the aggregation field is of type <code>String</code>, only the count statistic is returned.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetStatistics</a> action.</p>
 
         Args:
-            index_name: <p>The name of the index to search. The default value is <code>AWS_Things</code>.</p>
-            query_string: <p>The query used to search. You can specify "*" for the query string to get the count of all indexed things in your Amazon Web Services account.</p>
-            aggregation_field: <p>The aggregation field name.</p>
-            query_version: <p>The version of the query used to search.</p>
+            index_name (str, optional): <p>The name of the index to search. The default value is <code>AWS_Things</code>.</p>
+            query_string (str): <p>The query used to search. You can specify "*" for the query string to get the count of all indexed things in your Amazon Web Services account.</p>
+            aggregation_field (str, optional): <p>The aggregation field name.</p>
+            query_version (str, optional): <p>The version of the query used to search.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -9285,8 +9285,8 @@ class IoTClient:
         """<p>Retrieves the live connectivity status per device. If a device has never connected to IoT Core or was disconnected for more than 1 hour before fleet indexing's <code>thingConnectivityIndexingMode</code> was enabled, the response will have the <code>connected</code> field set to <code>false</code> with no additional session details.</p>
 
         Args:
-            thing_name: <p>The name of your IoT thing.</p>
-            include_socket_information: <p>Specifies if socket information (sourcePort, targetPort, sourceIp, targetIp, vpcEndpointId) should be included in the GetThingConnectivityData response. Set to <code>true</code> to include socket information. Set to <code>false</code> to omit socket information. By default, this is set to <code>false</code>.</p>
+            thing_name (str): <p>The name of your IoT thing.</p>
+            include_socket_information (bool, optional): <p>Specifies if socket information (sourcePort, targetPort, sourceIp, targetIp, vpcEndpointId) should be included in the GetThingConnectivityData response. Set to <code>true</code> to include socket information. Set to <code>false</code> to omit socket information. By default, this is set to <code>false</code>.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -9362,7 +9362,7 @@ class IoTClient:
         """<p>Gets information about the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the rule.</p>
+            rule_name (str): <p>The name of the rule.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -9410,7 +9410,7 @@ class IoTClient:
         """<p>Gets information about a topic rule destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetTopicRuleDestination</a> action.</p>
 
         Args:
-            arn: <p>The ARN of the topic rule destination.</p>
+            arn (str): <p>The ARN of the topic rule destination.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -9458,7 +9458,7 @@ class IoTClient:
         """<p>Gets the fine grained logging options.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetV2LoggingOptions</a> action.</p>
 
         Args:
-            verbose: <p> The flag is used to get all the event types and their respective configuration that event-based logging supports. </p>
+            verbose (bool, optional): <p> The flag is used to get all the event types and their respective configuration that event-based logging supports. </p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -9521,13 +9521,13 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Lists the active violations for a given Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListActiveViolations</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing whose active violations are listed.</p>
-            security_profile_name: <p>The name of the Device Defender security profile for which violations are listed.</p>
-            behavior_criteria_type: <p> The criteria for a behavior. </p>
-            list_suppressed_alerts: <p> A list of all suppressed alerts. </p>
-            verification_state: <p>The verification state of the violation (detect alarm).</p>
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            thing_name (str, optional): <p>The name of the thing whose active violations are listed.</p>
+            security_profile_name (str, optional): <p>The name of the Device Defender security profile for which violations are listed.</p>
+            behavior_criteria_type (capo_iot.types.behavior_criteria_type.BehaviorCriteriaType, optional): <p> The criteria for a behavior. </p>
+            list_suppressed_alerts (bool, optional): <p> A list of all suppressed alerts. </p>
+            verification_state (capo_iot.types.verification_state.VerificationState, optional): <p>The verification state of the violation (detect alarm).</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9632,10 +9632,10 @@ class IoTClient:
         """<p>Lists the policies attached to the specified thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAttachedPolicies</a> action.</p>
 
         Args:
-            target: <p>The group or principal for which the policies will be listed. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
-            recursive: <p>When true, recursively list attached policies.</p>
-            marker: <p>The token to retrieve the next set of results.</p>
-            page_size: <p>The maximum number of results to be returned per request.</p>
+            target (str): <p>The group or principal for which the policies will be listed. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
+            recursive (bool, optional): <p>When true, recursively list attached policies.</p>
+            marker (str, optional): <p>The token to retrieve the next set of results.</p>
+            page_size (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9729,14 +9729,14 @@ class IoTClient:
         """<p>Lists the findings (results) of a Device Defender audit or of the audits performed during a specified time period. (Findings are retained for 90 days.)</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuditFindings</a> action.</p>
 
         Args:
-            task_id: <p>A filter to limit results to the audit with the specified ID. You must specify either the taskId or the startTime and endTime, but not both.</p>
-            check_name: <p>A filter to limit results to the findings for the specified audit check.</p>
-            resource_identifier: <p>Information identifying the noncompliant resource.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
-            next_token: <p>The token for the next set of results.</p>
-            start_time: <p>A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both.</p>
-            end_time: <p>A filter to limit results to those found before the specified time. You must specify either the startTime and endTime or the taskId, but not both.</p>
-            list_suppressed_findings: <p> Boolean flag indicating whether only the suppressed findings or the unsuppressed findings should be listed. If this parameter isn't provided, the response will list both suppressed and unsuppressed findings. </p>
+            task_id (str, optional): <p>A filter to limit results to the audit with the specified ID. You must specify either the taskId or the startTime and endTime, but not both.</p>
+            check_name (str, optional): <p>A filter to limit results to the findings for the specified audit check.</p>
+            resource_identifier (capo_iot.types.resource_identifier.ResourceIdentifier, optional): <p>Information identifying the noncompliant resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            start_time (datetime.datetime, optional): <p>A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both.</p>
+            end_time (datetime.datetime, optional): <p>A filter to limit results to those found before the specified time. You must specify either the startTime and endTime or the taskId, but not both.</p>
+            list_suppressed_findings (bool, optional): <p> Boolean flag indicating whether only the suppressed findings or the unsuppressed findings should be listed. If this parameter isn't provided, the response will list both suppressed and unsuppressed findings. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9841,11 +9841,11 @@ class IoTClient:
         """<p>Gets the status of audit mitigation action tasks that were executed.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuditMitigationActionsExecutions</a> action.</p>
 
         Args:
-            task_id: <p>Specify this filter to limit results to actions for a specific audit mitigation actions task.</p>
-            action_status: <p>Specify this filter to limit results to those with a specific status.</p>
-            finding_id: <p>Specify this filter to limit results to those that were applied to a specific audit finding.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
-            next_token: <p>The token for the next set of results.</p>
+            task_id (str): <p>Specify this filter to limit results to actions for a specific audit mitigation actions task.</p>
+            action_status (capo_iot.types.audit_mitigation_actions_execution_status.AuditMitigationActionsExecutionStatus, optional): <p>Specify this filter to limit results to those with a specific status.</p>
+            finding_id (str): <p>Specify this filter to limit results to those that were applied to a specific audit finding.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -9937,13 +9937,13 @@ class IoTClient:
         """<p>Gets a list of audit mitigation action tasks that match the specified filters.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuditMitigationActionsTasks</a> action.</p>
 
         Args:
-            audit_task_id: <p>Specify this filter to limit results to tasks that were applied to results for a specific audit.</p>
-            finding_id: <p>Specify this filter to limit results to tasks that were applied to a specific audit finding.</p>
-            task_status: <p>Specify this filter to limit results to tasks that are in a specific state.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
-            next_token: <p>The token for the next set of results.</p>
-            start_time: <p>Specify this filter to limit results to tasks that began on or after a specific date and time.</p>
-            end_time: <p>Specify this filter to limit results to tasks that were completed or canceled on or before a specific date and time.</p>
+            audit_task_id (str, optional): <p>Specify this filter to limit results to tasks that were applied to results for a specific audit.</p>
+            finding_id (str, optional): <p>Specify this filter to limit results to tasks that were applied to a specific audit finding.</p>
+            task_status (capo_iot.types.audit_mitigation_actions_task_status.AuditMitigationActionsTaskStatus, optional): <p>Specify this filter to limit results to tasks that are in a specific state.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            start_time (datetime.datetime): <p>Specify this filter to limit results to tasks that began on or after a specific date and time.</p>
+            end_time (datetime.datetime): <p>Specify this filter to limit results to tasks that were completed or canceled on or before a specific date and time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10045,9 +10045,9 @@ class IoTClient:
         """<p> Lists your Device Defender audit listings. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuditSuppressions</a> action.</p>
 
         Args:
-            ascending_order: <p> Determines whether suppressions are listed in ascending order by expiration date or not. If parameter isn't provided, <code>ascendingOrder=true</code>. </p>
-            next_token: <p> The token for the next set of results. </p>
-            max_results: <p> The maximum number of results to return at one time. The default is 25. </p>
+            ascending_order (bool, optional): <p> Determines whether suppressions are listed in ascending order by expiration date or not. If parameter isn't provided, <code>ascendingOrder=true</code>. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return at one time. The default is 25. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10141,12 +10141,12 @@ class IoTClient:
         """<p>Lists the Device Defender audits that have been performed during a given time period.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuditTasks</a> action.</p>
 
         Args:
-            start_time: <p>The beginning of the time period. Audit information is retained for a limited time (90 days). Requesting a start time prior to what is retained results in an "InvalidRequestException".</p>
-            end_time: <p>The end of the time period.</p>
-            task_type: <p>A filter to limit the output to the specified type of audit: can be one of "ON_DEMAND_AUDIT_TASK" or "SCHEDULED__AUDIT_TASK".</p>
-            task_status: <p>A filter to limit the output to audits with the specified completion status: can be one of "IN_PROGRESS", "COMPLETED", "FAILED", or "CANCELED".</p>
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
+            start_time (datetime.datetime): <p>The beginning of the time period. Audit information is retained for a limited time (90 days). Requesting a start time prior to what is retained results in an "InvalidRequestException".</p>
+            end_time (datetime.datetime): <p>The end of the time period.</p>
+            task_type (capo_iot.types.audit_task_type.AuditTaskType, optional): <p>A filter to limit the output to the specified type of audit: can be one of "ON_DEMAND_AUDIT_TASK" or "SCHEDULED__AUDIT_TASK".</p>
+            task_status (capo_iot.types.audit_task_status.AuditTaskStatus, optional): <p>A filter to limit the output to audits with the specified completion status: can be one of "IN_PROGRESS", "COMPLETED", "FAILED", or "CANCELED".</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10239,10 +10239,10 @@ class IoTClient:
         """<p>Lists the authorizers registered in your account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListAuthorizers</a> action.</p>
 
         Args:
-            page_size: <p>The maximum number of results to return at one time.</p>
-            marker: <p>A marker used to get the next set of results.</p>
-            ascending_order: <p>Return the list of authorizers in ascending alphabetical order.</p>
-            status: <p>The status of the list authorizers request.</p>
+            page_size (int, optional): <p>The maximum number of results to return at one time.</p>
+            marker (str, optional): <p>A marker used to get the next set of results.</p>
+            ascending_order (bool, optional): <p>Return the list of authorizers in ascending alphabetical order.</p>
+            status (capo_iot.types.authorizer_status.AuthorizerStatus, optional): <p>The status of the list authorizers request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10331,9 +10331,9 @@ class IoTClient:
         """<p>Lists the billing groups you have created.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListBillingGroups</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return per request.</p>
-            name_prefix_filter: <p>Limit the results to billing groups whose names have the given prefix.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per request.</p>
+            name_prefix_filter (str, optional): <p>Limit the results to billing groups whose names have the given prefix.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10418,10 +10418,10 @@ class IoTClient:
         """<p>Lists the CA certificates registered for your Amazon Web Services account.</p> <p>The results are paginated with a default page size of 25. You can use the returned marker to retrieve additional results.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListCACertificates</a> action.</p>
 
         Args:
-            page_size: <p>The result page size.</p>
-            marker: <p>The marker for the next set of results.</p>
-            ascending_order: <p>Determines the order of the results.</p>
-            template_name: <p>The name of the provisioning template.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            ascending_order (bool, optional): <p>Determines the order of the results.</p>
+            template_name (str, optional): <p>The name of the provisioning template.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10507,8 +10507,8 @@ class IoTClient:
         """<p>Lists all your certificate providers in your Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListCertificateProviders</a> action. </p>
 
         Args:
-            next_token: <p>The token for the next set of results, or <code>null</code> if there are no more results.</p>
-            ascending_order: <p>Returns the list of certificate providers in ascending alphabetical order.</p>
+            next_token (str, optional): <p>The token for the next set of results, or <code>null</code> if there are no more results.</p>
+            ascending_order (bool, optional): <p>Returns the list of certificate providers in ascending alphabetical order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10563,9 +10563,9 @@ class IoTClient:
         """<p>Lists the certificates registered in your Amazon Web Services account.</p> <p>The results are paginated with a default page size of 25. You can use the returned marker to retrieve additional results.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListCertificates</a> action.</p>
 
         Args:
-            page_size: <p>The result page size.</p>
-            marker: <p>The marker for the next set of results.</p>
-            ascending_order: <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10649,10 +10649,10 @@ class IoTClient:
         """<p>List the device certificates signed by the specified CA certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListCertificatesByCA</a> action.</p>
 
         Args:
-            ca_certificate_id: <p>The ID of the CA certificate. This operation will list all registered device certificate that were signed by this CA certificate.</p>
-            page_size: <p>The result page size.</p>
-            marker: <p>The marker for the next set of results.</p>
-            ascending_order: <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
+            ca_certificate_id (str): <p>The ID of the CA certificate. This operation will list all registered device certificate that were signed by this CA certificate.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -10749,15 +10749,15 @@ class IoTClient:
         """<p>List all command executions.</p> <important> <ul> <li> <p>You must provide only the <code>startedTimeFilter</code> or the <code>completedTimeFilter</code> information. If you provide both time filters, the API will generate an error. You can use this information to retrieve a list of command executions within a specific timeframe.</p> </li> <li> <p>You must provide only the <code>commandArn</code> or the <code>thingArn</code> information depending on whether you want to list executions for a specific command or an IoT thing. If you provide both fields, the API will generate an error.</p> </li> </ul> <p>For more information about considerations for using this API, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-remote-command-execution-start-monitor.html#iot-remote-command-execution-list-cli">List command executions in your account (CLI)</a>.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
-            namespace: <p>The namespace of the command.</p>
-            status: <p>List all command executions for the device that have a particular status. For example, you can filter the list to display only command executions that have failed or timed out.</p>
-            sort_order: <p>Specify whether to list the command executions that were created in the ascending or descending order. By default, the API returns all commands in the descending order based on the start time or completion time of the executions, that are determined by the <code>startTimeFilter</code> and <code>completeTimeFilter</code> parameters.</p>
-            started_time_filter: <p>List all command executions that started any time before or after the date and time that you specify. The date and time uses the format <code>yyyy-MM-dd'T'HH:mm</code>.</p>
-            completed_time_filter: <p>List all command executions that completed any time before or after the date and time that you specify. The date and time uses the format <code>yyyy-MM-dd'T'HH:mm</code>.</p>
-            target_arn: <p>The Amazon Resource Number (ARN) of the target device. You can use this information to list all command executions for a particular device.</p>
-            command_arn: <p>The Amazon Resource Number (ARN) of the command. You can use this information to list all command executions for a particular command.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
+            namespace (capo_iot.types.command_namespace.CommandNamespace, optional): <p>The namespace of the command.</p>
+            status (capo_iot.types.command_execution_status.CommandExecutionStatus, optional): <p>List all command executions for the device that have a particular status. For example, you can filter the list to display only command executions that have failed or timed out.</p>
+            sort_order (capo_iot.types.sort_order.SortOrder, optional): <p>Specify whether to list the command executions that were created in the ascending or descending order. By default, the API returns all commands in the descending order based on the start time or completion time of the executions, that are determined by the <code>startTimeFilter</code> and <code>completeTimeFilter</code> parameters.</p>
+            started_time_filter (capo_iot.types.time_filter.TimeFilter, optional): <p>List all command executions that started any time before or after the date and time that you specify. The date and time uses the format <code>yyyy-MM-dd'T'HH:mm</code>.</p>
+            completed_time_filter (capo_iot.types.time_filter.TimeFilter, optional): <p>List all command executions that completed any time before or after the date and time that you specify. The date and time uses the format <code>yyyy-MM-dd'T'HH:mm</code>.</p>
+            target_arn (str, optional): <p>The Amazon Resource Number (ARN) of the target device. You can use this information to list all command executions for a particular device.</p>
+            command_arn (str, optional): <p>The Amazon Resource Number (ARN) of the command. You can use this information to list all command executions for a particular command.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -10869,11 +10869,11 @@ class IoTClient:
         """<p>List all commands in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this operation. By default, the API returns up to a maximum of 25 results. You can override this default value to return up to a maximum of 100 results for this operation.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
-            namespace: <p>The namespace of the command. By default, the API returns all commands that have been created for both <code>AWS-IoT</code> and <code>AWS-IoT-FleetWise</code> namespaces. You can override this default value if you want to return all commands that have been created only for a specific namespace.</p>
-            command_parameter_name: <p>A filter that can be used to display the list of commands that have a specific command parameter name.</p>
-            sort_order: <p>Specify whether to list the commands that you have created in the ascending or descending order. By default, the API returns all commands in the descending order based on the time that they were created.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation. By default, the API returns up to a maximum of 25 results. You can override this default value to return up to a maximum of 100 results for this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
+            namespace (capo_iot.types.command_namespace.CommandNamespace, optional): <p>The namespace of the command. By default, the API returns all commands that have been created for both <code>AWS-IoT</code> and <code>AWS-IoT-FleetWise</code> namespaces. You can override this default value if you want to return all commands that have been created only for a specific namespace.</p>
+            command_parameter_name (str, optional): <p>A filter that can be used to display the list of commands that have a specific command parameter name.</p>
+            sort_order (capo_iot.types.sort_order.SortOrder, optional): <p>Specify whether to list the commands that you have created in the ascending or descending order. By default, the API returns all commands in the descending order based on the time that they were created.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -10961,8 +10961,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Lists your Device Defender detect custom metrics. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListCustomMetrics</a> action.</p>
 
         Args:
-            next_token: <p> The token for the next set of results. </p>
-            max_results: <p> The maximum number of results to return at one time. The default is 25. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return at one time. The default is 25. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11043,13 +11043,13 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Lists mitigation actions executions for a Device Defender ML Detect Security Profile. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListDetectMitigationActionsExecutions</a> action.</p>
 
         Args:
-            task_id: <p> The unique identifier of the task. </p>
-            violation_id: <p> The unique identifier of the violation. </p>
-            thing_name: <p> The name of the thing whose mitigation actions are listed. </p>
-            start_time: <p> A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both. </p>
-            end_time: <p> The end of the time period for which ML Detect mitigation actions executions are returned. </p>
-            max_results: <p> The maximum number of results to return at one time. The default is 25. </p>
-            next_token: <p> The token for the next set of results. </p>
+            task_id (str, optional): <p> The unique identifier of the task. </p>
+            violation_id (str, optional): <p> The unique identifier of the violation. </p>
+            thing_name (str, optional): <p> The name of the thing whose mitigation actions are listed. </p>
+            start_time (datetime.datetime, optional): <p> A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both. </p>
+            end_time (datetime.datetime, optional): <p> The end of the time period for which ML Detect mitigation actions executions are returned. </p>
+            max_results (int, optional): <p> The maximum number of results to return at one time. The default is 25. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11147,10 +11147,10 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> List of Device Defender ML Detect mitigation actions tasks. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListDetectMitigationActionsTasks</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
-            next_token: <p> The token for the next set of results. </p>
-            start_time: <p> A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both. </p>
-            end_time: <p> The end of the time period for which ML Detect mitigation actions tasks are returned. </p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
+            start_time (datetime.datetime): <p> A filter to limit results to those found after the specified time. You must specify either the startTime and endTime or the taskId, but not both. </p>
+            end_time (datetime.datetime): <p> The end of the time period for which ML Detect mitigation actions tasks are returned. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11229,8 +11229,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>List the set of dimensions that are defined for your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListDimensions</a> action.</p>
 
         Args:
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to retrieve at one time.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11303,9 +11303,9 @@ class IoTClient:
         """<p>Gets a list of domain configurations for the user. This list is sorted alphabetically by domain configuration name.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListDomainConfigurations</a> action.</p>
 
         Args:
-            marker: <p>The marker for the next set of results.</p>
-            page_size: <p>The result page size.</p>
-            service_type: <p>The type of service delivered by the endpoint.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            service_type (capo_iot.types.service_type.ServiceType, optional): <p>The type of service delivered by the endpoint.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11383,8 +11383,8 @@ class IoTClient:
         """<p>Lists all your fleet metrics. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListFleetMetrics</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11460,8 +11460,8 @@ class IoTClient:
         """<p>Lists the search indices.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListIndices</a> action.</p>
 
         Args:
-            next_token: <p>The token used to get the next set of results, or <code>null</code> if there are no additional results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>The token used to get the next set of results, or <code>null</code> if there are no additional results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11543,10 +11543,10 @@ class IoTClient:
         """<p>Lists the job executions for a job.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListJobExecutionsForJob</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
-            status: <p>The status of the job.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            job_id (str): <p>The unique identifier you assigned to this job when it was created.</p>
+            status (capo_iot.types.job_execution_status.JobExecutionStatus, optional): <p>The status of the job.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -11639,12 +11639,12 @@ class IoTClient:
         """<p>Lists the job executions for the specified thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListJobExecutionsForThing</a> action.</p>
 
         Args:
-            thing_name: <p>The thing name.</p>
-            status: <p>An optional filter that lets you search for jobs that have the specified status.</p>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
-            job_id: <p>The unique identifier you assigned to this job when it was created.</p>
+            thing_name (str): <p>The thing name.</p>
+            status (capo_iot.types.job_execution_status.JobExecutionStatus, optional): <p>An optional filter that lets you search for jobs that have the specified status.</p>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
+            job_id (str, optional): <p>The unique identifier you assigned to this job when it was created.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -11748,13 +11748,13 @@ class IoTClient:
         """<p>Lists jobs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListJobs</a> action.</p>
 
         Args:
-            status: <p>An optional filter that lets you search for jobs that have the specified status.</p>
-            target_selection: <p>Specifies whether the job will continue to run (CONTINUOUS), or will be complete after all those things specified as targets have completed the job (SNAPSHOT). If continuous, the job may also be run on a thing when a change is detected in a target. For example, a job will run on a thing when the thing is added to a target group, even after the job was completed by all things originally in the group. </p> <note> <p>We recommend that you use continuous jobs instead of snapshot jobs for dynamic thing group targets. By using continuous jobs, devices that join the group receive the job execution even after the job has been created.</p> </note>
-            max_results: <p>The maximum number of results to return per request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
-            thing_group_name: <p>A filter that limits the returned jobs to those for the specified group.</p>
-            thing_group_id: <p>A filter that limits the returned jobs to those for the specified group.</p>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            status (capo_iot.types.job_status.JobStatus, optional): <p>An optional filter that lets you search for jobs that have the specified status.</p>
+            target_selection (capo_iot.types.target_selection.TargetSelection, optional): <p>Specifies whether the job will continue to run (CONTINUOUS), or will be complete after all those things specified as targets have completed the job (SNAPSHOT). If continuous, the job may also be run on a thing when a change is detected in a target. For example, a job will run on a thing when the thing is added to a target group, even after the job was completed by all things originally in the group. </p> <note> <p>We recommend that you use continuous jobs instead of snapshot jobs for dynamic thing group targets. By using continuous jobs, devices that join the group receive the job execution even after the job has been created.</p> </note>
+            max_results (int, optional): <p>The maximum number of results to return per request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
+            thing_group_name (str, optional): <p>A filter that limits the returned jobs to those for the specified group.</p>
+            thing_group_id (str, optional): <p>A filter that limits the returned jobs to those for the specified group.</p>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -11853,8 +11853,8 @@ class IoTClient:
         """<p>Returns a list of job templates.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListJobTemplates</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the list.</p>
-            next_token: <p>The token to use to return the next set of results in the list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the list.</p>
+            next_token (str, optional): <p>The token to use to return the next set of results in the list.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -11933,9 +11933,9 @@ class IoTClient:
         """<p>Returns a list of managed job templates.</p>
 
         Args:
-            template_name: <p>An optional parameter for template name. If specified, only the versions of the managed job templates that have the specified template name will be returned.</p>
-            max_results: <p>Maximum number of entries that can be returned.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            template_name (str, optional): <p>An optional parameter for template name. If specified, only the versions of the managed job templates that have the specified template name will be returned.</p>
+            max_results (int, optional): <p>Maximum number of entries that can be returned.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -12024,14 +12024,14 @@ class IoTClient:
         """<p>Lists the values reported for an IoT Device Defender metric (device-side metric, cloud-side metric, or custom metric) by the given thing during the specified time period.</p>
 
         Args:
-            thing_name: <p>The name of the thing for which security profile metric values are returned.</p>
-            metric_name: <p>The name of the security profile metric for which values are returned.</p>
-            dimension_name: <p>The dimension name.</p>
-            dimension_value_operator: <p>The dimension value operator.</p>
-            start_time: <p>The start of the time period for which metric values are returned.</p>
-            end_time: <p>The end of the time period for which metric values are returned.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>The token for the next set of results.</p>
+            thing_name (str): <p>The name of the thing for which security profile metric values are returned.</p>
+            metric_name (str): <p>The name of the security profile metric for which values are returned.</p>
+            dimension_name (str, optional): <p>The dimension name.</p>
+            dimension_value_operator (capo_iot.types.dimension_value_operator.DimensionValueOperator, optional): <p>The dimension value operator.</p>
+            start_time (datetime.datetime): <p>The start of the time period for which metric values are returned.</p>
+            end_time (datetime.datetime): <p>The end of the time period for which metric values are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12132,9 +12132,9 @@ class IoTClient:
         """<p>Gets a list of all mitigation actions that match the specified filter criteria.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListMitigationActions</a> action.</p>
 
         Args:
-            action_type: <p>Specify a value to limit the result to mitigation actions with a specific action type.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
-            next_token: <p>The token for the next set of results.</p>
+            action_type (capo_iot.types.mitigation_action_type.MitigationActionType, optional): <p>Specify a value to limit the result to mitigation actions with a specific action type.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12215,9 +12215,9 @@ class IoTClient:
         """<p>Lists OTA updates.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListOTAUpdates</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token used to retrieve the next set of results.</p>
-            ota_update_status: <p>The OTA update job status.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token used to retrieve the next set of results.</p>
+            ota_update_status (capo_iot.types.ota_update_status.OTAUpdateStatus, optional): <p>The OTA update job status.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12300,9 +12300,9 @@ class IoTClient:
         """<p>Lists certificates that are being transferred but not yet accepted.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListOutgoingCertificates</a> action.</p>
 
         Args:
-            page_size: <p>The result page size.</p>
-            marker: <p>The marker for the next set of results.</p>
-            ascending_order: <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If True, the results are returned in ascending order, based on the creation date.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12384,8 +12384,8 @@ class IoTClient:
         """<p>Lists the software packages associated to the account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPackages</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results returned at one time.</p>
-            next_token: <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results returned at one time.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -12465,10 +12465,10 @@ class IoTClient:
         """<p>Lists the software package versions associated to the account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPackageVersions</a> action.</p>
 
         Args:
-            package_name: <p>The name of the target software package.</p>
-            status: <p>The status of the package version. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>The token for the next set of results.</p>
+            package_name (str): <p>The name of the target software package.</p>
+            status (capo_iot.types.package_version_status.PackageVersionStatus, optional): <p>The status of the package version. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -12555,9 +12555,9 @@ class IoTClient:
         """<p>Lists your policies.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPolicies</a> action.</p>
 
         Args:
-            marker: <p>The marker for the next set of results.</p>
-            page_size: <p>The result page size.</p>
-            ascending_order: <p>Specifies the order for results. If true, the results are returned in ascending creation order.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If true, the results are returned in ascending creation order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12641,10 +12641,10 @@ class IoTClient:
         """<p>Lists the principals associated with the specified policy.</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>ListTargetsForPolicy</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPolicyPrincipals</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            marker: <p>The marker for the next set of results.</p>
-            page_size: <p>The result page size.</p>
-            ascending_order: <p>Specifies the order for results. If true, the results are returned in ascending creation order.</p>
+            policy_name (str): <p>The policy name.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If true, the results are returned in ascending creation order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12728,7 +12728,7 @@ class IoTClient:
         """<p>Lists the versions of the specified policy and identifies the default version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPolicyVersions</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
+            policy_name (str): <p>The policy name.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12785,10 +12785,10 @@ class IoTClient:
         """<p>Lists the policies attached to the specified principal. If you use an Cognito identity, the ID must be in <a href="https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetCredentialsForIdentity.html#API_GetCredentialsForIdentity_RequestSyntax">AmazonCognito Identity format</a>.</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>ListAttachedPolicies</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPrincipalPolicies</a> action.</p>
 
         Args:
-            principal: <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
-            marker: <p>The marker for the next set of results.</p>
-            page_size: <p>The result page size.</p>
-            ascending_order: <p>Specifies the order for results. If true, results are returned in ascending creation order.</p>
+            principal (str): <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>), thingGroupArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:thinggroup/<i>groupName</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            page_size (int, optional): <p>The result page size.</p>
+            ascending_order (bool, optional): <p>Specifies the order for results. If true, results are returned in ascending creation order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12876,9 +12876,9 @@ class IoTClient:
         """<p>Lists the things associated with the specified principal. A principal can be X.509 certificates, IAM users, groups, and roles, Amazon Cognito identities or federated identities. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPrincipalThings</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            principal: <p>The principal.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            principal (str): <p>The principal.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -12967,10 +12967,10 @@ class IoTClient:
         """<p>Lists the things associated with the specified principal. A principal can be an X.509 certificate or an Amazon Cognito ID.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPrincipalThings</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            principal: <p>The principal. A principal can be an X.509 certificate or an Amazon Cognito ID.</p>
-            thing_principal_type: <p>The type of the relation you want to filter in the response. If no value is provided in this field, the response will list all things, including both the <code>EXCLUSIVE_THING</code> and <code>NON_EXCLUSIVE_THING</code> attachment types.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            principal (str): <p>The principal. A principal can be an X.509 certificate or an Amazon Cognito ID.</p>
+            thing_principal_type (capo_iot.types.thing_principal_type.ThingPrincipalType, optional): <p>The type of the relation you want to filter in the response. If no value is provided in this field, the response will list all things, including both the <code>EXCLUSIVE_THING</code> and <code>NON_EXCLUSIVE_THING</code> attachment types.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13057,8 +13057,8 @@ class IoTClient:
         """<p>Lists the provisioning templates in your Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListProvisioningTemplates</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13132,9 +13132,9 @@ class IoTClient:
         """<p>A list of provisioning template versions.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListProvisioningTemplateVersions</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token to retrieve the next set of results.</p>
+            template_name (str): <p>The name of the provisioning template.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13213,9 +13213,9 @@ class IoTClient:
         """<p>The related resources of an Audit finding. The following resources can be returned from calling this API:</p> <ul> <li> <p>DEVICE_CERTIFICATE</p> </li> <li> <p>CA_CERTIFICATE</p> </li> <li> <p>IOT_POLICY</p> </li> <li> <p>COGNITO_IDENTITY_POOL</p> </li> <li> <p>CLIENT_ID</p> </li> <li> <p>ACCOUNT_SETTINGS</p> </li> <li> <p>ROLE_ALIAS</p> </li> <li> <p>IAM_ROLE</p> </li> <li> <p>ISSUER_CERTIFICATE</p> </li> </ul> <note> <p>This API is similar to DescribeAuditFinding's <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html">RelatedResources</a> but provides pagination and is not limited to 10 resources. When calling <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html">DescribeAuditFinding</a> for the intermediate CA revoked for active device certificates check, RelatedResources will not be populated. You must use this API, ListRelatedResourcesForAuditFinding, to list the certificates.</p> </note>
 
         Args:
-            finding_id: <p>The finding Id.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results, or <code>null</code> if there are no additional results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            finding_id (str): <p>The finding Id.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results, or <code>null</code> if there are no additional results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13295,9 +13295,9 @@ class IoTClient:
         """<p>Lists the role aliases registered in your account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListRoleAliases</a> action.</p>
 
         Args:
-            page_size: <p>The maximum number of results to return at one time.</p>
-            marker: <p>A marker used to get the next set of results.</p>
-            ascending_order: <p>Return the list of role aliases in ascending alphabetical order.</p>
+            page_size (int, optional): <p>The maximum number of results to return at one time.</p>
+            marker (str, optional): <p>A marker used to get the next set of results.</p>
+            ascending_order (bool, optional): <p>Return the list of role aliases in ascending alphabetical order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13384,11 +13384,11 @@ class IoTClient:
         """<p>The validation results for all software bill of materials (SBOM) attached to a specific software package version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListSbomValidationResults</a> action.</p>
 
         Args:
-            package_name: <p>The name of the new software package.</p>
-            version_name: <p>The name of the new package version.</p>
-            validation_result: <p>The end result of the </p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results, or null if there are no additional results.</p>
+            package_name (str): <p>The name of the new software package.</p>
+            version_name (str): <p>The name of the new package version.</p>
+            validation_result (capo_iot.types.sbom_validation_result.SbomValidationResult, optional): <p>The end result of the </p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results, or null if there are no additional results.</p>
 
         Raises:
             capo_iot.errors.internal_server_exception.InternalServerException: <p>Internal error from the service that indicates an unexpected error or that the service is unavailable.</p>
@@ -13476,8 +13476,8 @@ class IoTClient:
         """<p>Lists all of your scheduled audits.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListScheduledAudits</a> action.</p>
 
         Args:
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13551,10 +13551,10 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Lists the Device Defender security profiles you've created. You can filter security profiles by dimension or custom metric.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListSecurityProfiles</a> action.</p> <note> <p> <code>dimensionName</code> and <code>metricName</code> cannot be used in the same request.</p> </note>
 
         Args:
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            dimension_name: <p>A filter to limit results to the security profiles that use the defined dimension. Cannot be used with <code>metricName</code> </p>
-            metric_name: <p> The name of the custom metric. Cannot be used with <code>dimensionName</code>. </p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            dimension_name (str, optional): <p>A filter to limit results to the security profiles that use the defined dimension. Cannot be used with <code>metricName</code> </p>
+            metric_name (str, optional): <p> The name of the custom metric. Cannot be used with <code>dimensionName</code>. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13639,10 +13639,10 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Lists the Device Defender security profiles attached to a target (thing group).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListSecurityProfilesForTarget</a> action.</p>
 
         Args:
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            recursive: <p>If true, return child groups too.</p>
-            security_profile_target_arn: <p>The ARN of the target (thing group) whose attached security profiles you want to get.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            recursive (bool, optional): <p>If true, return child groups too.</p>
+            security_profile_target_arn (str): <p>The ARN of the target (thing group) whose attached security profiles you want to get.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13726,9 +13726,9 @@ class IoTClient:
         """<p>Lists all of the streams in your Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListStreams</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at a time.</p>
-            next_token: <p>A token used to get the next set of results.</p>
-            ascending_order: <p>Set to true to return the list of streams in ascending order.</p>
+            max_results (int, optional): <p>The maximum number of results to return at a time.</p>
+            next_token (str, optional): <p>A token used to get the next set of results.</p>
+            ascending_order (bool, optional): <p>Set to true to return the list of streams in ascending order.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13808,8 +13808,8 @@ class IoTClient:
         """<p>Lists the tags (metadata) you have assigned to the resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTagsForResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13883,9 +13883,9 @@ class IoTClient:
         """<p>List targets for the specified policy.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTargetsForPolicy</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            marker: <p>A marker used to get the next set of results.</p>
-            page_size: <p>The maximum number of results to return at one time.</p>
+            policy_name (str): <p>The policy name.</p>
+            marker (str, optional): <p>A marker used to get the next set of results.</p>
+            page_size (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -13966,9 +13966,9 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Lists the targets (thing groups) associated with a given Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTargetsForSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The security profile.</p>
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            security_profile_name (str): <p>The security profile.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14054,11 +14054,11 @@ class IoTClient:
         """<p>List the thing groups in your account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingGroups</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            parent_group: <p>A filter that limits the results to those with the specified parent group.</p>
-            name_prefix_filter: <p>A filter that limits the results to those with the specified name prefix.</p>
-            recursive: <p>If true, return child groups as well.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            parent_group (str, optional): <p>A filter that limits the results to those with the specified parent group.</p>
+            name_prefix_filter (str, optional): <p>A filter that limits the results to those with the specified name prefix.</p>
+            recursive (bool, optional): <p>If true, return child groups as well.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14152,9 +14152,9 @@ class IoTClient:
         """<p>List the thing groups to which the specified thing belongs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingGroupsForThing</a> action.</p>
 
         Args:
-            thing_name: <p>The thing name.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            thing_name (str): <p>The thing name.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14236,9 +14236,9 @@ class IoTClient:
         """<p>Lists the principals associated with the specified thing. A principal can be X.509 certificates, IAM users, groups, and roles, Amazon Cognito identities or federated identities.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingPrincipals</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            thing_name: <p>The name of the thing.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            thing_name (str): <p>The name of the thing.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14327,10 +14327,10 @@ class IoTClient:
         """<p>Lists the principals associated with the specified thing. A principal can be an X.509 certificate or an Amazon Cognito ID.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingPrincipals</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            thing_name: <p>The name of the thing.</p>
-            thing_principal_type: <p>The type of the relation you want to filter in the response. If no value is provided in this field, the response will list all principals, including both the <code>EXCLUSIVE_THING</code> and <code>NON_EXCLUSIVE_THING</code> attachment types.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            thing_name (str): <p>The name of the thing.</p>
+            thing_principal_type (capo_iot.types.thing_principal_type.ThingPrincipalType, optional): <p>The type of the relation you want to filter in the response. If no value is provided in this field, the response will list all principals, including both the <code>EXCLUSIVE_THING</code> and <code>NON_EXCLUSIVE_THING</code> attachment types.</p> <ul> <li> <p> <code>EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing, exclusively. The thing will be the only thing that’s attached to the principal.</p> </li> </ul> <ul> <li> <p> <code>NON_EXCLUSIVE_THING</code> - Attaches the specified principal to the specified thing. Multiple things can be attached to the principal.</p> </li> </ul>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14421,10 +14421,10 @@ class IoTClient:
         """<p>Information about the thing registration tasks.</p>
 
         Args:
-            task_id: <p>The id of the task.</p>
-            report_type: <p>The type of task report.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return per request.</p>
+            task_id (str): <p>The id of the task.</p>
+            report_type (capo_iot.types.report_type.ReportType): <p>The type of task report.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14509,9 +14509,9 @@ class IoTClient:
         """<p>List bulk thing provisioning tasks.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingRegistrationTasks</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            status: <p>The status of the bulk thing provisioning task.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            status (capo_iot.types.status.Status, optional): <p>The status of the bulk thing provisioning task.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14602,12 +14602,12 @@ class IoTClient:
         """<p>Lists your things. Use the <b>attributeName</b> and <b>attributeValue</b> parameters to filter your things. For example, calling <code>ListThings</code> with attributeName=Color and attributeValue=Red retrieves all things in the registry that contain an attribute <b>Color</b> with the value <b>Red</b>. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/thing-registry.html#list-things">List Things</a> from the <i>Amazon Web Services IoT Core Developer Guide</i>.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThings</a> action.</p> <note> <p>You will not be charged for calling this API if an <code>Access denied</code> error is returned. You will also not be charged if no attributes or pagination token was provided in request and no pagination token and no results were returned.</p> </note>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            attribute_name: <p>The attribute name used to search for things.</p>
-            attribute_value: <p>The attribute value used to search for things.</p>
-            thing_type_name: <p>The name of the thing type used to search for things.</p>
-            use_prefix_attribute_value: <p>When <code>true</code>, the action returns the thing resources with attribute values that start with the <code>attributeValue</code> provided.</p> <p>When <code>false</code>, or not present, the action returns only the thing resources with attribute values that match the entire <code>attributeValue</code> provided. </p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            attribute_name (str, optional): <p>The attribute name used to search for things.</p>
+            attribute_value (str, optional): <p>The attribute value used to search for things.</p>
+            thing_type_name (str, optional): <p>The name of the thing type used to search for things.</p>
+            use_prefix_attribute_value (bool, optional): <p>When <code>true</code>, the action returns the thing resources with attribute values that start with the <code>attributeValue</code> provided.</p> <p>When <code>false</code>, or not present, the action returns only the thing resources with attribute values that match the entire <code>attributeValue</code> provided. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14708,9 +14708,9 @@ class IoTClient:
         """<p>Lists the things you have added to the given billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingsInBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return per request.</p>
+            billing_group_name (str): <p>The name of the billing group.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14793,10 +14793,10 @@ class IoTClient:
         """<p>Lists the things in the specified group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingsInThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The thing group name.</p>
-            recursive: <p>When true, list things in this thing group and in all child groups as well.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            thing_group_name (str): <p>The thing group name.</p>
+            recursive (bool, optional): <p>When true, list things in this thing group and in all child groups as well.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14884,9 +14884,9 @@ class IoTClient:
         """<p>Lists the existing thing types.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListThingTypes</a> action.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            thing_type_name: <p>The name of the thing type.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            thing_type_name (str, optional): <p>The name of the thing type.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -14970,8 +14970,8 @@ class IoTClient:
         """<p>Lists all the topic rule destinations in your Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTopicRuleDestinations</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -15050,10 +15050,10 @@ class IoTClient:
         """<p>Lists the rules for the specific topic.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTopicRules</a> action.</p>
 
         Args:
-            topic: <p>The topic.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            rule_disabled: <p>Specifies whether the rule is disabled.</p>
+            topic (str, optional): <p>The topic.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            rule_disabled (bool, optional): <p>Specifies whether the rule is disabled.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -15139,9 +15139,9 @@ class IoTClient:
         """<p>Lists logging levels.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListV2LoggingLevels</a> action.</p>
 
         Args:
-            target_type: <p>The type of resource for which you are configuring logging. Must be <code>DEFAULT</code>, <code>THING_GROUP</code>, <code>CLIENT_ID</code>, <code>SOURCE_IP</code>, or <code>PRINCIPAL_ID</code>.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            target_type (capo_iot.types.log_target_type.LogTargetType, optional): <p>The type of resource for which you are configuring logging. Must be <code>DEFAULT</code>, <code>THING_GROUP</code>, <code>CLIENT_ID</code>, <code>SOURCE_IP</code>, or <code>PRINCIPAL_ID</code>.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -15237,15 +15237,15 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Lists the Device Defender security profile violations discovered during the given time period. You can use filters to limit the results to those alerts issued for a particular security profile, behavior, or thing (device).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListViolationEvents</a> action.</p>
 
         Args:
-            start_time: <p>The start time for the alerts to be listed.</p>
-            end_time: <p>The end time for the alerts to be listed.</p>
-            thing_name: <p>A filter to limit results to those alerts caused by the specified thing.</p>
-            security_profile_name: <p>A filter to limit results to those alerts generated by the specified security profile.</p>
-            behavior_criteria_type: <p> The criteria for a behavior. </p>
-            list_suppressed_alerts: <p> A list of all suppressed alerts. </p>
-            verification_state: <p>The verification state of the violation (detect alarm).</p>
-            next_token: <p>The token for the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            start_time (datetime.datetime): <p>The start time for the alerts to be listed.</p>
+            end_time (datetime.datetime): <p>The end time for the alerts to be listed.</p>
+            thing_name (str, optional): <p>A filter to limit results to those alerts caused by the specified thing.</p>
+            security_profile_name (str, optional): <p>A filter to limit results to those alerts generated by the specified security profile.</p>
+            behavior_criteria_type (capo_iot.types.behavior_criteria_type.BehaviorCriteriaType, optional): <p> The criteria for a behavior. </p>
+            list_suppressed_alerts (bool, optional): <p> A list of all suppressed alerts. </p>
+            verification_state (capo_iot.types.verification_state.VerificationState, optional): <p>The verification state of the violation (detect alarm).</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -15357,9 +15357,9 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Set a verification state and provide a description of that verification state on a violation (detect alarm).</p>
 
         Args:
-            violation_id: <p>The violation ID.</p>
-            verification_state: <p>The verification state of the violation.</p>
-            verification_state_description: <p>The description of the verification state of the violation (detect alarm).</p>
+            violation_id (str): <p>The violation ID.</p>
+            verification_state (capo_iot.types.verification_state.VerificationState): <p>The verification state of the violation.</p>
+            verification_state_description (str, optional): <p>The description of the verification state of the violation (detect alarm).</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -15425,13 +15425,13 @@ class IoTClient:
         """<p>Registers a CA certificate with Amazon Web Services IoT Core. There is no limit to the number of CA certificates you can register in your Amazon Web Services account. You can register up to 10 CA certificates with the same <code>CA subject field</code> per Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RegisterCACertificate</a> action.</p>
 
         Args:
-            ca_certificate: <p>The CA certificate.</p>
-            verification_certificate: <p>The private key verification certificate. If <code>certificateMode</code> is <code>SNI_ONLY</code>, the <code>verificationCertificate</code> field must be empty. If <code>certificateMode</code> is <code>DEFAULT</code> or not provided, the <code>verificationCertificate</code> field must not be empty. </p>
-            set_as_active: <p>A boolean value that specifies if the CA certificate is set to active.</p> <p>Valid values: <code>ACTIVE | INACTIVE</code> </p>
-            allow_auto_registration: <p>Allows this CA certificate to be used for auto registration of device certificates.</p>
-            registration_config: <p>Information about the registration configuration.</p>
-            tags: <p>Metadata which can be used to manage the CA certificate.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
-            certificate_mode: <p>Describes the certificate mode in which the Certificate Authority (CA) will be registered. If the <code>verificationCertificate</code> field is not provided, set <code>certificateMode</code> to be <code>SNI_ONLY</code>. If the <code>verificationCertificate</code> field is provided, set <code>certificateMode</code> to be <code>DEFAULT</code>. When <code>certificateMode</code> is not provided, it defaults to <code>DEFAULT</code>. All the device certificates that are registered using this CA will be registered in the same certificate mode as the CA. For more information about certificate mode for device certificates, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CertificateDescription.html#iot-Type-CertificateDescription-certificateMode"> certificate mode</a>. </p>
+            ca_certificate (str): <p>The CA certificate.</p>
+            verification_certificate (str, optional): <p>The private key verification certificate. If <code>certificateMode</code> is <code>SNI_ONLY</code>, the <code>verificationCertificate</code> field must be empty. If <code>certificateMode</code> is <code>DEFAULT</code> or not provided, the <code>verificationCertificate</code> field must not be empty. </p>
+            set_as_active (bool, optional): <p>A boolean value that specifies if the CA certificate is set to active.</p> <p>Valid values: <code>ACTIVE | INACTIVE</code> </p>
+            allow_auto_registration (bool, optional): <p>Allows this CA certificate to be used for auto registration of device certificates.</p>
+            registration_config (capo_iot.types.registration_config.RegistrationConfig, optional): <p>Information about the registration configuration.</p>
+            tags (list[capo_iot.types.tag.Tag], optional): <p>Metadata which can be used to manage the CA certificate.</p> <note> <p>For URI Request parameters use format: ...key1=value1&key2=value2...</p> <p>For the CLI command-line parameter use format: &&tags "key1=value1&key2=value2..."</p> <p>For the cli-input-json file use format: "tags": "key1=value1&key2=value2..."</p> </note>
+            certificate_mode (capo_iot.types.certificate_mode.CertificateMode, optional): <p>Describes the certificate mode in which the Certificate Authority (CA) will be registered. If the <code>verificationCertificate</code> field is not provided, set <code>certificateMode</code> to be <code>SNI_ONLY</code>. If the <code>verificationCertificate</code> field is provided, set <code>certificateMode</code> to be <code>DEFAULT</code>. When <code>certificateMode</code> is not provided, it defaults to <code>DEFAULT</code>. All the device certificates that are registered using this CA will be registered in the same certificate mode as the CA. For more information about certificate mode for device certificates, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CertificateDescription.html#iot-Type-CertificateDescription-certificateMode"> certificate mode</a>. </p>
 
         Raises:
             capo_iot.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -15504,10 +15504,10 @@ class IoTClient:
         """<p>Registers a device certificate with IoT in the same <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CertificateDescription.html#iot-Type-CertificateDescription-certificateMode">certificate mode</a> as the signing CA. If you have more than one CA certificate that has the same subject field, you must specify the CA certificate that was used to sign the device certificate being registered.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RegisterCertificate</a> action.</p>
 
         Args:
-            certificate_pem: <p>The certificate data, in PEM format.</p>
-            ca_certificate_pem: <p>The CA certificate used to sign the device certificate being registered.</p>
-            set_as_active: <p>A boolean value that specifies if the certificate is set to active.</p> <p>Valid values: <code>ACTIVE | INACTIVE</code> </p>
-            status: <p>The status of the register certificate request. Valid values that you can use include <code>ACTIVE</code>, <code>INACTIVE</code>, and <code>REVOKED</code>.</p>
+            certificate_pem (str): <p>The certificate data, in PEM format.</p>
+            ca_certificate_pem (str, optional): <p>The CA certificate used to sign the device certificate being registered.</p>
+            set_as_active (bool, optional): <p>A boolean value that specifies if the certificate is set to active.</p> <p>Valid values: <code>ACTIVE | INACTIVE</code> </p>
+            status (capo_iot.types.certificate_status.CertificateStatus, optional): <p>The status of the register certificate request. Valid values that you can use include <code>ACTIVE</code>, <code>INACTIVE</code>, and <code>REVOKED</code>.</p>
 
         Raises:
             capo_iot.errors.certificate_conflict_exception.CertificateConflictException: <p>Unable to verify the CA certificate used to sign the device certificate you are attempting to register. This is happens when you have registered more than one CA certificate that has the same subject field and public key.</p>
@@ -15567,8 +15567,8 @@ class IoTClient:
         """<p>Register a certificate that does not have a certificate authority (CA). For supported certificates, consult <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html#x509-cert-algorithms"> Certificate signing algorithms supported by IoT</a>. </p>
 
         Args:
-            certificate_pem: <p>The certificate data, in PEM format.</p>
-            status: <p>The status of the register certificate request.</p>
+            certificate_pem (str): <p>The certificate data, in PEM format.</p>
+            status (capo_iot.types.certificate_status.CertificateStatus, optional): <p>The status of the register certificate request.</p>
 
         Raises:
             capo_iot.errors.certificate_state_exception.CertificateStateException: <p>The certificate operation is not allowed.</p>
@@ -15623,8 +15623,8 @@ class IoTClient:
         """<p>Provisions a thing in the device registry. RegisterThing calls other IoT control plane APIs. These calls might exceed your account level <a href="https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html#limits_iot"> IoT Throttling Limits</a> and cause throttle errors. Please contact <a href="https://console.aws.amazon.com/support/home">Amazon Web Services Customer Support</a> to raise your throttling limits if necessary.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RegisterThing</a> action.</p>
 
         Args:
-            template_body: <p>The provisioning template. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-w-cert.html">Provisioning Devices That Have Device Certificates</a> for more information.</p>
-            parameters: <p>The parameters for provisioning a thing. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-template.html">Provisioning Templates</a> for more information.</p>
+            template_body (str): <p>The provisioning template. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-w-cert.html">Provisioning Devices That Have Device Certificates</a> for more information.</p>
+            parameters (dict[str, str], optional): <p>The parameters for provisioning a thing. See <a href="https://docs.aws.amazon.com/iot/latest/developerguide/provision-template.html">Provisioning Templates</a> for more information.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -15678,8 +15678,8 @@ class IoTClient:
         """<p>Rejects a pending certificate transfer. After IoT rejects a certificate transfer, the certificate status changes from <b>PENDING_TRANSFER</b> to <b>INACTIVE</b>.</p> <p>To check for pending certificate transfers, call <a>ListCertificates</a> to enumerate your certificates.</p> <p>This operation can only be called by the transfer destination. After it is called, the certificate will be returned to the source's account in the INACTIVE state.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RejectCertificateTransfer</a> action.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
-            reject_reason: <p>The reason the certificate transfer was rejected.</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            reject_reason (str, optional): <p>The reason the certificate transfer was rejected.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -15737,10 +15737,10 @@ class IoTClient:
         """<p>Removes the given thing from the billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RemoveThingFromBillingGroup</a> action.</p> <note> <p>This call is asynchronous. It might take several seconds for the detachment to propagate.</p> </note>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p>
-            billing_group_arn: <p>The ARN of the billing group.</p>
-            thing_name: <p>The name of the thing to be removed from the billing group.</p>
-            thing_arn: <p>The ARN of the thing to be removed from the billing group.</p>
+            billing_group_name (str, optional): <p>The name of the billing group.</p>
+            billing_group_arn (str, optional): <p>The ARN of the billing group.</p>
+            thing_name (str, optional): <p>The name of the thing to be removed from the billing group.</p>
+            thing_arn (str, optional): <p>The ARN of the thing to be removed from the billing group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -15801,10 +15801,10 @@ class IoTClient:
         """<p>Remove the specified thing from the specified group.</p> <p>You must specify either a <code>thingGroupArn</code> or a <code>thingGroupName</code> to identify the thing group and either a <code>thingArn</code> or a <code>thingName</code> to identify the thing to remove from the thing group. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">RemoveThingFromThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The group name.</p>
-            thing_group_arn: <p>The group ARN.</p>
-            thing_name: <p>The name of the thing to remove from the group.</p>
-            thing_arn: <p>The ARN of the thing to remove from the group.</p>
+            thing_group_name (str, optional): <p>The group name.</p>
+            thing_group_arn (str, optional): <p>The group ARN.</p>
+            thing_name (str, optional): <p>The name of the thing to remove from the group.</p>
+            thing_arn (str, optional): <p>The ARN of the thing to remove from the group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -15859,8 +15859,8 @@ class IoTClient:
         """<p>Replaces the rule. You must specify all parameters for the new rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ReplaceTopicRule</a> action.</p>
 
         Args:
-            rule_name: <p>The name of the rule.</p>
-            topic_rule_payload: <p>The rule payload.</p>
+            rule_name (str): <p>The name of the rule.</p>
+            topic_rule_payload (capo_iot.types.topic_rule_payload.TopicRulePayload): <p>The rule payload.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -15915,11 +15915,11 @@ class IoTClient:
         """<p>Searches the specified index.</p> <p>If a device has never connected to IoT Core or was disconnected for more than 1 hour before fleet indexing's <code>thingConnectivityIndexingMode</code> was enabled, the <code>connectivity</code> object for this device in the response will have the <code>connected</code> field set to <code>false</code> with no additional session details.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SearchIndex</a> action.</p>
 
         Args:
-            index_name: <p>The search index name.</p>
-            query_string: <p>The search query string. For more information about the search query syntax, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/query-syntax.html">Query syntax</a>.</p>
-            next_token: <p>The token used to get the next set of results, or <code>null</code> if there are no additional results.</p>
-            max_results: <p>The maximum number of results to return per page at one time. This maximum number cannot exceed 100. The response might contain fewer results but will never contain more. You can use <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_SearchIndex.html#iot-SearchIndex-request-nextToken"> <code>nextToken</code> </a> to retrieve the next set of results until <code>nextToken</code> returns <code>NULL</code>.</p>
-            query_version: <p>The query version.</p>
+            index_name (str, optional): <p>The search index name.</p>
+            query_string (str): <p>The search query string. For more information about the search query syntax, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/query-syntax.html">Query syntax</a>.</p>
+            next_token (str, optional): <p>The token used to get the next set of results, or <code>null</code> if there are no additional results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page at one time. This maximum number cannot exceed 100. The response might contain fewer results but will never contain more. You can use <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_SearchIndex.html#iot-SearchIndex-request-nextToken"> <code>nextToken</code> </a> to retrieve the next set of results until <code>nextToken</code> returns <code>NULL</code>.</p>
+            query_version (str, optional): <p>The query version.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -15979,7 +15979,7 @@ class IoTClient:
         """<p>Sets the default authorizer. This will be used if a websocket connection is made without specifying an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetDefaultAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The authorizer name.</p>
+            authorizer_name (str): <p>The authorizer name.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16031,8 +16031,8 @@ class IoTClient:
         """<p>Sets the specified version of the specified policy as the policy's default (operative) version. This action affects all certificates to which the policy is attached. To list the principals the policy is attached to, use the <a>ListPrincipalPolicies</a> action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetDefaultPolicyVersion</a> action.</p>
 
         Args:
-            policy_name: <p>The policy name.</p>
-            policy_version_id: <p>The policy version ID.</p>
+            policy_name (str): <p>The policy name.</p>
+            policy_version_id (str): <p>The policy version ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16081,7 +16081,7 @@ class IoTClient:
         """<p>Sets the logging options.</p> <p>NOTE: use of this command is not recommended. Use <code>SetV2LoggingOptions</code> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetLoggingOptions</a> action.</p>
 
         Args:
-            logging_options_payload: <p>The logging options payload.</p>
+            logging_options_payload (capo_iot.types.logging_options_payload.LoggingOptionsPayload): <p>The logging options payload.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -16127,8 +16127,8 @@ class IoTClient:
         """<p>Sets the logging level.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetV2LoggingLevel</a> action.</p>
 
         Args:
-            log_target: <p>The log target.</p>
-            log_level: <p>The log level.</p>
+            log_target (capo_iot.types.log_target.LogTarget): <p>The log target.</p>
+            log_level (capo_iot.types.log_level.LogLevel): <p>The log level.</p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -16183,10 +16183,10 @@ class IoTClient:
         """<p>Sets the logging options for the V2 logging service.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetV2LoggingOptions</a> action.</p>
 
         Args:
-            role_arn: <p>The ARN of the role that allows IoT to write to Cloudwatch logs.</p>
-            default_log_level: <p>The default logging level.</p>
-            disable_all_logs: <p>If true all logs are disabled. The default is false.</p>
-            event_configurations: <p> The list of event configurations that override account-level logging. </p>
+            role_arn (str, optional): <p>The ARN of the role that allows IoT to write to Cloudwatch logs.</p>
+            default_log_level (capo_iot.types.log_level.LogLevel, optional): <p>The default logging level.</p>
+            disable_all_logs (bool, optional): <p>If true all logs are disabled. The default is false.</p>
+            event_configurations (list[capo_iot.types.log_event_configuration.LogEventConfiguration], optional): <p> The list of event configurations that override account-level logging. </p>
 
         Raises:
             capo_iot.errors.internal_exception.InternalException: <p>An unexpected error has occurred.</p>
@@ -16242,10 +16242,10 @@ class IoTClient:
         """<p>Starts a task that applies a set of mitigation actions to the specified target.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartAuditMitigationActionsTask</a> action.</p>
 
         Args:
-            task_id: <p>A unique identifier for the task. You can use this identifier to check the status of the task or to cancel it.</p>
-            target: <p>Specifies the audit findings to which the mitigation actions are applied. You can apply them to a type of audit check, to all findings from an audit, or to a specific set of findings.</p>
-            audit_check_to_actions_mapping: <p>For an audit check, specifies which mitigation actions to apply. Those actions must be defined in your Amazon Web Services accounts.</p>
-            client_request_token: <p>Each audit mitigation task must have a unique client request token. If you try to start a new task with the same token as a task that already exists, an exception occurs. If you omit this value, a unique client request token is generated automatically.</p>
+            task_id (str): <p>A unique identifier for the task. You can use this identifier to check the status of the task or to cancel it.</p>
+            target (capo_iot.types.audit_mitigation_actions_task_target.AuditMitigationActionsTaskTarget): <p>Specifies the audit findings to which the mitigation actions are applied. You can apply them to a type of audit check, to all findings from an audit, or to a specific set of findings.</p>
+            audit_check_to_actions_mapping (dict[str, list[str]]): <p>For an audit check, specifies which mitigation actions to apply. Those actions must be defined in your Amazon Web Services accounts.</p>
+            client_request_token (str, optional): <p>Each audit mitigation task must have a unique client request token. If you try to start a new task with the same token as a task that already exists, an exception occurs. If you omit this value, a unique client request token is generated automatically.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16313,13 +16313,13 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Starts a Device Defender ML Detect mitigation actions task. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartDetectMitigationActionsTask</a> action.</p>
 
         Args:
-            task_id: <p> The unique identifier of the task. </p>
-            target: <p> Specifies the ML Detect findings to which the mitigation actions are applied. </p>
-            actions: <p> The actions to be performed when a device has unexpected behavior. </p>
-            violation_event_occurrence_range: <p> Specifies the time period of which violation events occurred between. </p>
-            include_only_active_violations: <p> Specifies to list only active violations. </p>
-            include_suppressed_alerts: <p> Specifies to include suppressed alerts. </p>
-            client_request_token: <p> Each mitigation action task must have a unique client request token. If you try to create a new task with the same token as a task that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request. </p>
+            task_id (str): <p> The unique identifier of the task. </p>
+            target (capo_iot.types.detect_mitigation_actions_task_target.DetectMitigationActionsTaskTarget): <p> Specifies the ML Detect findings to which the mitigation actions are applied. </p>
+            actions (list[str]): <p> The actions to be performed when a device has unexpected behavior. </p>
+            violation_event_occurrence_range (capo_iot.types.violation_event_occurrence_range.ViolationEventOccurrenceRange, optional): <p> Specifies the time period of which violation events occurred between. </p>
+            include_only_active_violations (bool, optional): <p> Specifies to list only active violations. </p>
+            include_suppressed_alerts (bool, optional): <p> Specifies to include suppressed alerts. </p>
+            client_request_token (str, optional): <p> Each mitigation action task must have a unique client request token. If you try to create a new task with the same token as a task that already exists, an exception occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16381,7 +16381,7 @@ class IoTClient:
         """<p>Starts an on-demand Device Defender audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartOnDemandAuditTask</a> action.</p>
 
         Args:
-            target_check_names: <p>Which checks are performed during the audit. The checks you specify must be enabled for your account or an exception occurs. Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.</p>
+            target_check_names (list[str]): <p>Which checks are performed during the audit. The checks you specify must be enabled for your account or an exception occurs. Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16432,10 +16432,10 @@ class IoTClient:
         """<p>Creates a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartThingRegistrationTask</a> action.</p>
 
         Args:
-            template_body: <p>The provisioning template.</p>
-            input_file_bucket: <p>The S3 bucket that contains the input file.</p>
-            input_file_key: <p>The name of input file within the S3 bucket. This file contains a newline delimited JSON file. Each line contains the parameter values to provision one device (thing).</p>
-            role_arn: <p>The IAM role ARN that grants permission the input file.</p>
+            template_body (str): <p>The provisioning template.</p>
+            input_file_bucket (str): <p>The S3 bucket that contains the input file.</p>
+            input_file_key (str): <p>The name of input file within the S3 bucket. This file contains a newline delimited JSON file. Each line contains the parameter values to provision one device (thing).</p>
+            role_arn (str): <p>The IAM role ARN that grants permission the input file.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16486,7 +16486,7 @@ class IoTClient:
         """<p>Cancels a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StopThingRegistrationTask</a> action.</p>
 
         Args:
-            task_id: <p>The bulk thing provisioning task ID.</p>
+            task_id (str): <p>The bulk thing provisioning task ID.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16536,8 +16536,8 @@ class IoTClient:
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TagResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tags: <p>The new or modified tags for the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tags (list[capo_iot.types.tag.Tag]): <p>The new or modified tags for the resource.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16596,12 +16596,12 @@ class IoTClient:
         """<p>Tests if a specified principal is authorized to perform an IoT action on a specified resource. Use this to test and debug the authorization behavior of devices that connect to the IoT device gateway.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TestAuthorization</a> action.</p>
 
         Args:
-            principal: <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
-            cognito_identity_pool_id: <p>The Cognito identity pool ID.</p>
-            auth_infos: <p>A list of authorization info objects. Simulating authorization will create a response for each <code>authInfo</code> object in the list.</p>
-            client_id: <p>The MQTT client ID.</p>
-            policy_names_to_add: <p>When testing custom authorization, the policies specified here are treated as if they are attached to the principal being authorized.</p>
-            policy_names_to_skip: <p>When testing custom authorization, the policies specified here are treated as if they are not attached to the principal being authorized.</p>
+            principal (str, optional): <p>The principal. Valid principals are CertificateArn (arn:aws:iot:<i>region</i>:<i>accountId</i>:cert/<i>certificateId</i>) and CognitoId (<i>region</i>:<i>id</i>).</p>
+            cognito_identity_pool_id (str, optional): <p>The Cognito identity pool ID.</p>
+            auth_infos (list[capo_iot.types.auth_info.AuthInfo]): <p>A list of authorization info objects. Simulating authorization will create a response for each <code>authInfo</code> object in the list.</p>
+            client_id (str, optional): <p>The MQTT client ID.</p>
+            policy_names_to_add (list[str], optional): <p>When testing custom authorization, the policies specified here are treated as if they are attached to the principal being authorized.</p>
+            policy_names_to_skip (list[str], optional): <p>When testing custom authorization, the policies specified here are treated as if they are not attached to the principal being authorized.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16669,12 +16669,12 @@ class IoTClient:
         """<p>Tests a custom authorization behavior by invoking a specified custom authorizer. Use this to test and debug the custom authorization behavior of devices that connect to the IoT device gateway.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TestInvokeAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The custom authorizer name.</p>
-            token: <p>The token returned by your custom authentication service.</p>
-            token_signature: <p>The signature made with the token and your custom authentication service's private key. This value must be Base-64-encoded.</p>
-            http_context: <p>Specifies a test HTTP authorization request.</p>
-            mqtt_context: <p>Specifies a test MQTT authorization request.</p>
-            tls_context: <p>Specifies a test TLS authorization request.</p>
+            authorizer_name (str): <p>The custom authorizer name.</p>
+            token (str, optional): <p>The token returned by your custom authentication service.</p>
+            token_signature (str, optional): <p>The signature made with the token and your custom authentication service's private key. This value must be Base-64-encoded.</p>
+            http_context (capo_iot.types.http_context.HttpContext, optional): <p>Specifies a test HTTP authorization request.</p>
+            mqtt_context (capo_iot.types.mqtt_context.MqttContext, optional): <p>Specifies a test MQTT authorization request.</p>
+            tls_context (capo_iot.types.tls_context.TlsContext, optional): <p>Specifies a test TLS authorization request.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16737,9 +16737,9 @@ class IoTClient:
         """<p>Transfers the specified certificate to the specified Amazon Web Services account.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TransferCertificate</a> action.</p> <p>You can cancel the transfer until it is accepted by the recipient.</p> <p>No notification is sent to the transfer destination's account. The caller is responsible for notifying the transfer target.</p> <p>The certificate being transferred must not be in the <code>ACTIVE</code> state. You can use the <a>UpdateCertificate</a> action to deactivate it.</p> <p>The certificate must not have any policies attached to it. You can use the <a>DetachPolicy</a> action to detach them.</p> <p> <b>Customer managed key behavior:</b> When you use a customer managed key to encrypt your data and then transfer the certificate to a customer in a different account using the <code>TransferCertificate</code> operation, the certificates will no longer be encrypted by their customer managed key configuration. During the transfer process, certificates are encrypted using Amazon Web Services IoT Core owned keys.</p> <p>While a certificate is in the <b>PENDING_TRANSFER</b> state, it's always protected by Amazon Web Services IoT Core owned keys, regardless of the customer managed key configuration of either the source or destination account. </p> <p>Once the transfer is completed through <a>AcceptCertificateTransfer</a>, <a>RejectCertificateTransfer</a>, or <a>CancelCertificateTransfer</a>, the certificate will be protected by the customer managed key configuration of the account that owns the certificate after the transfer operation:</p> <ul> <li> <p>If the transfer is accepted: The certificate is encrypted by the target account's customer managed key configuration.</p> </li> <li> <p>If the transfer is rejected or cancelled: The certificate is protected by the source account's customer managed key configuration.</p> </li> </ul>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
-            target_aws_account: <p>The Amazon Web Services account.</p>
-            transfer_message: <p>The transfer message.</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            target_aws_account (str): <p>The Amazon Web Services account.</p>
+            transfer_message (str, optional): <p>The transfer message.</p>
 
         Raises:
             capo_iot.errors.certificate_state_exception.CertificateStateException: <p>The certificate operation is not allowed.</p>
@@ -16795,8 +16795,8 @@ class IoTClient:
         """<p>Removes the given tags (metadata) from the resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UntagResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>A list of the keys of the tags to be removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>A list of the keys of the tags to be removed from the resource.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16851,9 +16851,9 @@ class IoTClient:
         """<p>Configures or reconfigures the Device Defender audit settings for this account. Settings include how audit notifications are sent and which audit checks are enabled or disabled.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateAccountAuditConfiguration</a> action.</p>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the role that grants permission to IoT to access information about your devices, policies, certificates, and other items as required when performing an audit.</p>
-            audit_notification_target_configurations: <p>Information about the targets to which audit notifications are sent.</p>
-            audit_check_configurations: <p>Specifies which audit checks are enabled and disabled for this account. Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are currently enabled.</p> <p>Some data collection might start immediately when certain checks are enabled. When a check is disabled, any data collected so far in relation to the check is deleted.</p> <p>You cannot disable a check if it's used by any scheduled audit. You must first delete the check from the scheduled audit or delete the scheduled audit itself.</p> <p>On the first call to <code>UpdateAccountAuditConfiguration</code>, this parameter is required and must specify at least one enabled check.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the role that grants permission to IoT to access information about your devices, policies, certificates, and other items as required when performing an audit.</p>
+            audit_notification_target_configurations (dict[capo_iot.types.audit_notification_type.AuditNotificationType, capo_iot.types.audit_notification_target.AuditNotificationTarget], optional): <p>Information about the targets to which audit notifications are sent.</p>
+            audit_check_configurations (dict[str, capo_iot.types.audit_check_configuration.AuditCheckConfiguration], optional): <p>Specifies which audit checks are enabled and disabled for this account. Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are currently enabled.</p> <p>Some data collection might start immediately when certain checks are enabled. When a check is disabled, any data collected so far in relation to the check is deleted.</p> <p>You cannot disable a check if it's used by any scheduled audit. You must first delete the check from the scheduled audit or delete the scheduled audit itself.</p> <p>On the first call to <code>UpdateAccountAuditConfiguration</code>, this parameter is required and must specify at least one enabled check.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16914,9 +16914,9 @@ class IoTClient:
         """<p> Updates a Device Defender audit suppression. </p>
 
         Args:
-            expiration_date: <p> The expiration date (epoch timestamp in seconds) that you want the suppression to adhere to. </p>
-            suppress_indefinitely: <p> Indicates whether a suppression should exist indefinitely or not. </p>
-            description: <p> The description of the audit suppression. </p>
+            expiration_date (datetime.datetime, optional): <p> The expiration date (epoch timestamp in seconds) that you want the suppression to adhere to. </p>
+            suppress_indefinitely (bool, optional): <p> Indicates whether a suppression should exist indefinitely or not. </p>
+            description (str, optional): <p> The description of the audit suppression. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -16982,12 +16982,12 @@ class IoTClient:
         """<p>Updates an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateAuthorizer</a> action.</p>
 
         Args:
-            authorizer_name: <p>The authorizer name.</p>
-            authorizer_function_arn: <p>The ARN of the authorizer's Lambda function.</p>
-            token_key_name: <p>The key used to extract the token from the HTTP headers. </p>
-            token_signing_public_keys: <p>The public keys used to verify the token signature.</p>
-            status: <p>The status of the update authorizer request.</p>
-            enable_caching_for_http: <p>When <code>true</code>, the result from the authorizer’s Lambda function is cached for the time specified in <code>refreshAfterInSeconds</code>. The cached result is used while the device reuses the same HTTP connection.</p>
+            authorizer_name (str): <p>The authorizer name.</p>
+            authorizer_function_arn (str, optional): <p>The ARN of the authorizer's Lambda function.</p>
+            token_key_name (str, optional): <p>The key used to extract the token from the HTTP headers. </p>
+            token_signing_public_keys (dict[str, str], optional): <p>The public keys used to verify the token signature.</p>
+            status (capo_iot.types.authorizer_status.AuthorizerStatus, optional): <p>The status of the update authorizer request.</p>
+            enable_caching_for_http (bool, optional): <p>When <code>true</code>, the result from the authorizer’s Lambda function is cached for the time specified in <code>refreshAfterInSeconds</code>. The cached result is used while the device reuses the same HTTP connection.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17052,9 +17052,9 @@ class IoTClient:
         """<p>Updates information about the billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateBillingGroup</a> action.</p>
 
         Args:
-            billing_group_name: <p>The name of the billing group.</p>
-            billing_group_properties: <p>The properties of the billing group.</p>
-            expected_version: <p>The expected version of the billing group. If the version of the billing group does not match the expected version specified in the request, the <code>UpdateBillingGroup</code> request is rejected with a <code>VersionConflictException</code>.</p>
+            billing_group_name (str): <p>The name of the billing group.</p>
+            billing_group_properties (capo_iot.types.billing_group_properties.BillingGroupProperties): <p>The properties of the billing group.</p>
+            expected_version (int, optional): <p>The expected version of the billing group. If the version of the billing group does not match the expected version specified in the request, the <code>UpdateBillingGroup</code> request is rejected with a <code>VersionConflictException</code>.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17118,11 +17118,11 @@ class IoTClient:
         """<p>Updates a registered CA certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCACertificate</a> action.</p>
 
         Args:
-            certificate_id: <p>The CA certificate identifier.</p>
-            new_status: <p>The updated status of the CA certificate.</p> <p> <b>Note:</b> The status value REGISTER_INACTIVE is deprecated and should not be used.</p>
-            new_auto_registration_status: <p>The new value for the auto registration status. Valid values are: "ENABLE" or "DISABLE".</p>
-            registration_config: <p>Information about the registration configuration.</p>
-            remove_auto_registration: <p>If true, removes auto registration.</p>
+            certificate_id (str): <p>The CA certificate identifier.</p>
+            new_status (capo_iot.types.ca_certificate_status.CACertificateStatus, optional): <p>The updated status of the CA certificate.</p> <p> <b>Note:</b> The status value REGISTER_INACTIVE is deprecated and should not be used.</p>
+            new_auto_registration_status (capo_iot.types.auto_registration_status.AutoRegistrationStatus, optional): <p>The new value for the auto registration status. Valid values are: "ENABLE" or "DISABLE".</p>
+            registration_config (capo_iot.types.registration_config.RegistrationConfig, optional): <p>Information about the registration configuration.</p>
+            remove_auto_registration (bool, optional): <p>If true, removes auto registration.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17179,8 +17179,8 @@ class IoTClient:
         """<p>Updates the status of the specified certificate. This operation is idempotent.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCertificate</a> action.</p> <p>Certificates must be in the ACTIVE state to authenticate devices that use a certificate to connect to IoT.</p> <p>Within a few minutes of updating a certificate from the ACTIVE state to any other state, IoT disconnects all devices that used that certificate to connect. Devices cannot use a certificate that is not in the ACTIVE state to reconnect.</p>
 
         Args:
-            certificate_id: <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
-            new_status: <p>The new status.</p> <p> <b>Note:</b> Setting the status to PENDING_TRANSFER or PENDING_ACTIVATION will result in an exception being thrown. PENDING_TRANSFER and PENDING_ACTIVATION are statuses used internally by IoT. They are not intended for developer use.</p> <p> <b>Note:</b> The status value REGISTER_INACTIVE is deprecated and should not be used.</p>
+            certificate_id (str): <p>The ID of the certificate. (The last part of the certificate ARN contains the certificate ID.)</p>
+            new_status (capo_iot.types.certificate_status.CertificateStatus): <p>The new status.</p> <p> <b>Note:</b> Setting the status to PENDING_TRANSFER or PENDING_ACTIVATION will result in an exception being thrown. PENDING_TRANSFER and PENDING_ACTIVATION are statuses used internally by IoT. They are not intended for developer use.</p> <p> <b>Note:</b> The status value REGISTER_INACTIVE is deprecated and should not be used.</p>
 
         Raises:
             capo_iot.errors.certificate_state_exception.CertificateStateException: <p>The certificate operation is not allowed.</p>
@@ -17236,9 +17236,9 @@ class IoTClient:
         """<p>Updates a certificate provider.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCertificateProvider</a> action. </p>
 
         Args:
-            certificate_provider_name: <p>The name of the certificate provider.</p>
-            lambda_function_arn: <p>The Lambda function ARN that's associated with the certificate provider.</p>
-            account_default_for_operations: <p>A list of the operations that the certificate provider will use to generate certificates. Valid value: <code>CreateCertificateFromCsr</code>.</p>
+            certificate_provider_name (str): <p>The name of the certificate provider.</p>
+            lambda_function_arn (str, optional): <p>The Lambda function ARN that's associated with the certificate provider.</p>
+            account_default_for_operations (list[capo_iot.types.certificate_provider_operation.CertificateProviderOperation], optional): <p>A list of the operations that the certificate provider will use to generate certificates. Valid value: <code>CreateCertificateFromCsr</code>.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17297,10 +17297,10 @@ class IoTClient:
         """<p>Update information about a command or mark a command for deprecation.</p>
 
         Args:
-            command_id: <p>The unique identifier of the command to be updated.</p>
-            display_name: <p>The new user-friendly name to use in the console for the command.</p>
-            description: <p>A short text description of the command.</p>
-            deprecated: <p>A boolean that you can use to specify whether to deprecate a command.</p>
+            command_id (str): <p>The unique identifier of the command to be updated.</p>
+            display_name (str, optional): <p>The new user-friendly name to use in the console for the command.</p>
+            description (str, optional): <p>A short text description of the command.</p>
+            deprecated (bool, optional): <p>A boolean that you can use to specify whether to deprecate a command.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -17356,8 +17356,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Updates a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCustomMetric</a> action.</p>
 
         Args:
-            metric_name: <p> The name of the custom metric. Cannot be updated. </p>
-            display_name: <p> Field represents a friendly name in the console for the custom metric, it doesn't have to be unique. Don't use this name as the metric identifier in the device metric report. Can be updated. </p>
+            metric_name (str): <p> The name of the custom metric. Cannot be updated. </p>
+            display_name (str): <p> Field represents a friendly name in the console for the custom metric, it doesn't have to be unique. Don't use this name as the metric identifier in the device metric report. Can be updated. </p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17407,8 +17407,8 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Updates the definition for a dimension. You cannot change the type of a dimension after it is created (you can delete it and recreate it).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateDimension</a> action.</p>
 
         Args:
-            name: <p>A unique identifier for the dimension. Choose something that describes the type and value to make it easy to remember what it does.</p>
-            string_values: <p>Specifies the value or list of values for the dimension. For <code>TOPIC_FILTER</code> dimensions, this is a pattern used to match the MQTT topic (for example, "admin/#").</p>
+            name (str): <p>A unique identifier for the dimension. Choose something that describes the type and value to make it easy to remember what it does.</p>
+            string_values (list[str]): <p>Specifies the value or list of values for the dimension. For <code>TOPIC_FILTER</code> dimensions, this is a pattern used to match the MQTT topic (for example, "admin/#").</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17479,15 +17479,15 @@ class IoTClient:
         """<p>Updates values stored in the domain configuration. Domain configurations for default endpoints can't be updated.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateDomainConfiguration</a> action.</p>
 
         Args:
-            domain_configuration_name: <p>The name of the domain configuration to be updated.</p>
-            authorizer_config: <p>An object that specifies the authorization service for a domain.</p>
-            domain_configuration_status: <p>The status to which the domain configuration should be updated.</p>
-            remove_authorizer_config: <p>Removes the authorization configuration from a domain.</p>
-            tls_config: <p>An object that specifies the TLS configuration for a domain.</p>
-            server_certificate_config: <p>The server certificate configuration.</p>
-            authentication_type: <p>An enumerated string that speciﬁes the authentication type.</p> <ul> <li> <p> <code>CUSTOM_AUTH_X509</code> - Use custom authentication and authorization with additional details from the X.509 client certificate.</p> </li> </ul> <ul> <li> <p> <code>CUSTOM_AUTH</code> - Use custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">Custom authentication and authorization</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_X509</code> - Use X.509 client certificates without custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html">X.509 client certificates</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_SIGV4</code> - Use Amazon Web Services Signature Version 4. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">IAM users, groups, and roles</a>.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT </code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify authentication type. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
-            application_protocol: <p>An enumerated string that speciﬁes the application-layer protocol.</p> <ul> <li> <p> <code>SECURE_MQTT</code> - MQTT over TLS.</p> </li> </ul> <ul> <li> <p> <code>MQTT_WSS</code> - MQTT over WebSocket.</p> </li> </ul> <ul> <li> <p> <code>HTTPS</code> - HTTP over TLS.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify application_layer protocol. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
-            client_certificate_config: <p>An object that speciﬁes the client certificate conﬁguration for a domain.</p>
+            domain_configuration_name (str): <p>The name of the domain configuration to be updated.</p>
+            authorizer_config (capo_iot.types.authorizer_config.AuthorizerConfig, optional): <p>An object that specifies the authorization service for a domain.</p>
+            domain_configuration_status (capo_iot.types.domain_configuration_status.DomainConfigurationStatus, optional): <p>The status to which the domain configuration should be updated.</p>
+            remove_authorizer_config (bool, optional): <p>Removes the authorization configuration from a domain.</p>
+            tls_config (capo_iot.types.tls_config.TlsConfig, optional): <p>An object that specifies the TLS configuration for a domain.</p>
+            server_certificate_config (capo_iot.types.server_certificate_config.ServerCertificateConfig, optional): <p>The server certificate configuration.</p>
+            authentication_type (capo_iot.types.authentication_type.AuthenticationType, optional): <p>An enumerated string that speciﬁes the authentication type.</p> <ul> <li> <p> <code>CUSTOM_AUTH_X509</code> - Use custom authentication and authorization with additional details from the X.509 client certificate.</p> </li> </ul> <ul> <li> <p> <code>CUSTOM_AUTH</code> - Use custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">Custom authentication and authorization</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_X509</code> - Use X.509 client certificates without custom authentication and authorization. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html">X.509 client certificates</a>.</p> </li> </ul> <ul> <li> <p> <code>AWS_SIGV4</code> - Use Amazon Web Services Signature Version 4. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html">IAM users, groups, and roles</a>.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT </code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify authentication type. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
+            application_protocol (capo_iot.types.application_protocol.ApplicationProtocol, optional): <p>An enumerated string that speciﬁes the application-layer protocol.</p> <ul> <li> <p> <code>SECURE_MQTT</code> - MQTT over TLS.</p> </li> </ul> <ul> <li> <p> <code>MQTT_WSS</code> - MQTT over WebSocket.</p> </li> </ul> <ul> <li> <p> <code>HTTPS</code> - HTTP over TLS.</p> </li> </ul> <ul> <li> <p> <code>DEFAULT</code> - Use a combination of port and Application Layer Protocol Negotiation (ALPN) to specify application_layer protocol. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html">Device communication protocols</a>.</p> </li> </ul>
+            client_certificate_config (capo_iot.types.client_certificate_config.ClientCertificateConfig, optional): <p>An object that speciﬁes the client certificate conﬁguration for a domain.</p>
 
         Raises:
             capo_iot.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -17561,12 +17561,12 @@ class IoTClient:
         """<p>Updates a dynamic thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateDynamicThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The name of the dynamic thing group to update.</p>
-            thing_group_properties: <p>The dynamic thing group properties to update.</p>
-            expected_version: <p>The expected version of the dynamic thing group to update.</p>
-            index_name: <p>The dynamic thing group index to update.</p> <note> <p>Currently one index is supported: <code>AWS_Things</code>.</p> </note>
-            query_string: <p>The dynamic thing group search query string to update.</p>
-            query_version: <p>The dynamic thing group query version to update.</p> <note> <p>Currently one query version is supported: "2017-09-30". If not specified, the query version defaults to this value.</p> </note>
+            thing_group_name (str): <p>The name of the dynamic thing group to update.</p>
+            thing_group_properties (capo_iot.types.thing_group_properties.ThingGroupProperties): <p>The dynamic thing group properties to update.</p>
+            expected_version (int, optional): <p>The expected version of the dynamic thing group to update.</p>
+            index_name (str, optional): <p>The dynamic thing group index to update.</p> <note> <p>Currently one index is supported: <code>AWS_Things</code>.</p> </note>
+            query_string (str, optional): <p>The dynamic thing group search query string to update.</p>
+            query_version (str, optional): <p>The dynamic thing group query version to update.</p> <note> <p>Currently one query version is supported: "2017-09-30". If not specified, the query version defaults to this value.</p> </note>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17629,9 +17629,9 @@ class IoTClient:
         """<p>Updates the encryption configuration. By default, Amazon Web Services IoT Core encrypts your data at rest using Amazon Web Services owned keys. Amazon Web Services IoT Core also supports symmetric customer managed keys from Key Management Service (KMS). With customer managed keys, you create, own, and manage the KMS keys in your Amazon Web Services account. </p> <p>Before using this API, you must set up permissions for Amazon Web Services IoT Core to access KMS. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/encryption-at-rest.html">Data encryption at rest</a> in the <i>Amazon Web Services IoT Core Developer Guide</i>.</p>
 
         Args:
-            encryption_type: <p>The type of the KMS key.</p>
-            kms_key_arn: <p>The ARN of the customer managedKMS key.</p>
-            kms_access_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role assumed by Amazon Web Services IoT Core to call KMS on behalf of the customer.</p>
+            encryption_type (capo_iot.types.encryption_type.EncryptionType): <p>The type of the KMS key.</p>
+            kms_key_arn (str, optional): <p>The ARN of the customer managedKMS key.</p>
+            kms_access_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role assumed by Amazon Web Services IoT Core to call KMS on behalf of the customer.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17692,7 +17692,7 @@ class IoTClient:
         """<p>Updates the event configurations.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateEventConfigurations</a> action.</p>
 
         Args:
-            event_configurations: <p>The new event configuration values.</p>
+            event_configurations (dict[capo_iot.types.event_type.EventType, capo_iot.types.configuration.Configuration], optional): <p>The new event configuration values.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17756,16 +17756,16 @@ class IoTClient:
         """<p>Updates the data for a fleet metric.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateFleetMetric</a> action.</p>
 
         Args:
-            metric_name: <p>The name of the fleet metric to update.</p>
-            query_string: <p>The search query string.</p>
-            aggregation_type: <p>The type of the aggregation query.</p>
-            period: <p>The time in seconds between fleet metric emissions. Range [60(1 min), 86400(1 day)] and must be multiple of 60.</p>
-            aggregation_field: <p>The field to aggregate.</p>
-            description: <p>The description of the fleet metric.</p>
-            query_version: <p>The version of the query.</p>
-            index_name: <p>The name of the index to search.</p>
-            unit: <p>Used to support unit transformation such as milliseconds to seconds. The unit must be supported by <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html">CW metric</a>.</p>
-            expected_version: <p>The expected version of the fleet metric record in the registry.</p>
+            metric_name (str): <p>The name of the fleet metric to update.</p>
+            query_string (str, optional): <p>The search query string.</p>
+            aggregation_type (capo_iot.types.aggregation_type.AggregationType, optional): <p>The type of the aggregation query.</p>
+            period (int, optional): <p>The time in seconds between fleet metric emissions. Range [60(1 min), 86400(1 day)] and must be multiple of 60.</p>
+            aggregation_field (str, optional): <p>The field to aggregate.</p>
+            description (str, optional): <p>The description of the fleet metric.</p>
+            query_version (str, optional): <p>The version of the query.</p>
+            index_name (str): <p>The name of the index to search.</p>
+            unit (capo_iot.types.fleet_metric_unit.FleetMetricUnit, optional): <p>Used to support unit transformation such as milliseconds to seconds. The unit must be supported by <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_MetricDatum.html">CW metric</a>.</p>
+            expected_version (int, optional): <p>The expected version of the fleet metric record in the registry.</p>
 
         Raises:
             capo_iot.errors.index_not_ready_exception.IndexNotReadyException: <p>The index is not ready.</p>
@@ -17839,8 +17839,8 @@ class IoTClient:
         """<p>Updates the search configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateIndexingConfiguration</a> action.</p>
 
         Args:
-            thing_indexing_configuration: <p>Thing indexing configuration.</p>
-            thing_group_indexing_configuration: <p>Thing group indexing configuration.</p>
+            thing_indexing_configuration (capo_iot.types.thing_indexing_configuration.ThingIndexingConfiguration, optional): <p>Thing indexing configuration.</p>
+            thing_group_indexing_configuration (capo_iot.types.thing_group_indexing_configuration.ThingGroupIndexingConfiguration, optional): <p>Thing group indexing configuration.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -17906,14 +17906,14 @@ class IoTClient:
         """<p>Updates supported fields of the specified job.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateJob</a> action.</p>
 
         Args:
-            job_id: <p>The ID of the job to be updated.</p>
-            description: <p>A short text description of the job.</p>
-            presigned_url_config: <p>Configuration information for pre-signed S3 URLs.</p>
-            job_executions_rollout_config: <p>Allows you to create a staged rollout of the job.</p>
-            abort_config: <p>Allows you to create criteria to abort a job.</p>
-            timeout_config: <p>Specifies the amount of time each device has to finish its execution of the job. The timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the time expires, it will be automatically set to <code>TIMED_OUT</code>. </p>
-            namespace_id: <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
-            job_executions_retry_config: <p>Allows you to create the criteria to retry a job.</p>
+            job_id (str): <p>The ID of the job to be updated.</p>
+            description (str, optional): <p>A short text description of the job.</p>
+            presigned_url_config (capo_iot.types.presigned_url_config.PresignedUrlConfig, optional): <p>Configuration information for pre-signed S3 URLs.</p>
+            job_executions_rollout_config (capo_iot.types.job_executions_rollout_config.JobExecutionsRolloutConfig, optional): <p>Allows you to create a staged rollout of the job.</p>
+            abort_config (capo_iot.types.abort_config.AbortConfig, optional): <p>Allows you to create criteria to abort a job.</p>
+            timeout_config (capo_iot.types.timeout_config.TimeoutConfig, optional): <p>Specifies the amount of time each device has to finish its execution of the job. The timer is started when the job execution status is set to <code>IN_PROGRESS</code>. If the job execution status is not set to another terminal state before the time expires, it will be automatically set to <code>TIMED_OUT</code>. </p>
+            namespace_id (str, optional): <p>The namespace used to indicate that a job is a customer-managed job.</p> <p>When you specify a value for this parameter, Amazon Web Services IoT Core sends jobs notifications to MQTT topics that contain the value in the following format.</p> <p> <code>$aws/things/<i>THING_NAME</i>/jobs/<i>JOB_ID</i>/notify-namespace-<i>NAMESPACE_ID</i>/</code> </p> <note> <p>The <code>namespaceId</code> feature is only supported by IoT Greengrass at this time. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html">Setting up IoT Greengrass core devices.</a> </p> </note>
+            job_executions_retry_config (capo_iot.types.job_executions_retry_config.JobExecutionsRetryConfig, optional): <p>Allows you to create the criteria to retry a job.</p>
 
         Raises:
             capo_iot.errors.invalid_request_exception.InvalidRequestException: <p>The request is not valid.</p>
@@ -17975,9 +17975,9 @@ class IoTClient:
         """<p>Updates the definition for the specified mitigation action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateMitigationAction</a> action.</p>
 
         Args:
-            action_name: <p>The friendly name for the mitigation action. You cannot change the name by using <code>UpdateMitigationAction</code>. Instead, you must delete and recreate the mitigation action with the new name.</p>
-            role_arn: <p>The ARN of the IAM role that is used to apply the mitigation action.</p>
-            action_params: <p>Defines the type of action and the parameters for that action.</p>
+            action_name (str): <p>The friendly name for the mitigation action. You cannot change the name by using <code>UpdateMitigationAction</code>. Instead, you must delete and recreate the mitigation action with the new name.</p>
+            role_arn (str, optional): <p>The ARN of the IAM role that is used to apply the mitigation action.</p>
+            action_params (capo_iot.types.mitigation_action_params.MitigationActionParams, optional): <p>Defines the type of action and the parameters for that action.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18039,11 +18039,11 @@ class IoTClient:
         """<p>Updates the supported fields for a specific software package.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdatePackage</a> and <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetIndexingConfiguration</a> actions.</p>
 
         Args:
-            package_name: <p>The name of the target software package.</p>
-            description: <p>The package description.</p>
-            default_version_name: <p>The name of the default package version.</p> <p> <b>Note:</b> You cannot name a <code>defaultVersion</code> and set <code>unsetDefaultVersion</code> equal to <code>true</code> at the same time.</p>
-            unset_default_version: <p>Indicates whether you want to remove the named default package version from the software package. Set as <code>true</code> to remove the default package version. </p> <p> <b>Note:</b> You cannot name a <code>defaultVersion</code> and set <code>unsetDefaultVersion</code> equal to <code>true</code> at the same time.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the target software package.</p>
+            description (str, optional): <p>The package description.</p>
+            default_version_name (str, optional): <p>The name of the default package version.</p> <p> <b>Note:</b> You cannot name a <code>defaultVersion</code> and set <code>unsetDefaultVersion</code> equal to <code>true</code> at the same time.</p>
+            unset_default_version (bool, optional): <p>Indicates whether you want to remove the named default package version from the software package. Set as <code>true</code> to remove the default package version. </p> <p> <b>Note:</b> You cannot name a <code>defaultVersion</code> and set <code>unsetDefaultVersion</code> equal to <code>true</code> at the same time.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -18112,8 +18112,8 @@ class IoTClient:
         """<p>Updates the software package configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdatePackageConfiguration</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">iam:PassRole</a> actions.</p>
 
         Args:
-            version_update_by_jobs_config: <p>Configuration to manage job's package version reporting. This updates the thing's reserved named shadow that the job targets.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            version_update_by_jobs_config (capo_iot.types.version_update_by_jobs_config.VersionUpdateByJobsConfig, optional): <p>Configuration to manage job's package version reporting. This updates the thing's reserved named shadow that the job targets.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -18181,14 +18181,14 @@ class IoTClient:
         """<p>Updates the supported fields for a specific package version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdatePackageVersion</a> and <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetIndexingConfiguration</a> actions.</p>
 
         Args:
-            package_name: <p>The name of the associated software package.</p>
-            version_name: <p>The name of the target package version.</p>
-            description: <p>The package version description.</p>
-            attributes: <p>Metadata that can be used to define a package version’s configuration. For example, the Amazon S3 file location, configuration options that are being sent to the device or fleet. </p> <p> <b>Note:</b> Attributes can be updated only when the package version is in a draft state.</p> <p>The combined size of all the attributes on a package version is limited to 3KB.</p>
-            artifact: <p>The various components that make up a software package version.</p>
-            action: <p>The status that the package version should be assigned. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p>
-            recipe: <p>The inline job document associated with a software package version used for a quick job deployment.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            package_name (str): <p>The name of the associated software package.</p>
+            version_name (str): <p>The name of the target package version.</p>
+            description (str, optional): <p>The package version description.</p>
+            attributes (dict[str, str], optional): <p>Metadata that can be used to define a package version’s configuration. For example, the Amazon S3 file location, configuration options that are being sent to the device or fleet. </p> <p> <b>Note:</b> Attributes can be updated only when the package version is in a draft state.</p> <p>The combined size of all the attributes on a package version is limited to 3KB.</p>
+            artifact (capo_iot.types.package_version_artifact.PackageVersionArtifact, optional): <p>The various components that make up a software package version.</p>
+            action (capo_iot.types.package_version_action.PackageVersionAction, optional): <p>The status that the package version should be assigned. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/preparing-to-use-software-package-catalog.html#package-version-lifecycle">Package version lifecycle</a>.</p>
+            recipe (str, optional): <p>The inline job document associated with a software package version used for a quick job deployment.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iot.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
@@ -18275,13 +18275,13 @@ class IoTClient:
         """<p>Updates a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateProvisioningTemplate</a> action.</p>
 
         Args:
-            template_name: <p>The name of the provisioning template.</p>
-            description: <p>The description of the provisioning template.</p>
-            enabled: <p>True to enable the provisioning template, otherwise false.</p>
-            default_version_id: <p>The ID of the default provisioning template version.</p>
-            provisioning_role_arn: <p>The ARN of the role associated with the provisioning template. This IoT role grants permission to provision a device.</p>
-            pre_provisioning_hook: <p>Updates the pre-provisioning hook template. Only supports template of type <code>FLEET_PROVISIONING</code>. For more information about provisioning template types, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CreateProvisioningTemplate.html#iot-CreateProvisioningTemplate-request-type">type</a>.</p>
-            remove_pre_provisioning_hook: <p>Removes pre-provisioning hook template.</p>
+            template_name (str): <p>The name of the provisioning template.</p>
+            description (str, optional): <p>The description of the provisioning template.</p>
+            enabled (bool, optional): <p>True to enable the provisioning template, otherwise false.</p>
+            default_version_id (int, optional): <p>The ID of the default provisioning template version.</p>
+            provisioning_role_arn (str, optional): <p>The ARN of the role associated with the provisioning template. This IoT role grants permission to provision a device.</p>
+            pre_provisioning_hook (capo_iot.types.provisioning_hook.ProvisioningHook, optional): <p>Updates the pre-provisioning hook template. Only supports template of type <code>FLEET_PROVISIONING</code>. For more information about provisioning template types, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CreateProvisioningTemplate.html#iot-CreateProvisioningTemplate-request-type">type</a>.</p>
+            remove_pre_provisioning_hook (bool, optional): <p>Removes pre-provisioning hook template.</p>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -18346,9 +18346,9 @@ class IoTClient:
         """<p>Updates a role alias.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateRoleAlias</a> action.</p> <important> <p>The value of <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_UpdateRoleAlias.html#iot-UpdateRoleAlias-request-credentialDurationSeconds"> <code>credentialDurationSeconds</code> </a> must be less than or equal to the maximum session duration of the IAM role that the role alias references. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api"> Modifying a role maximum session duration (Amazon Web Services API)</a> from the Amazon Web Services Identity and Access Management User Guide.</p> </important>
 
         Args:
-            role_alias: <p>The role alias to update.</p>
-            role_arn: <p>The role ARN.</p>
-            credential_duration_seconds: <p>The number of seconds the credential will be valid.</p> <p>This value must be less than or equal to the maximum session duration of the IAM role that the role alias references.</p>
+            role_alias (str): <p>The role alias to update.</p>
+            role_arn (str, optional): <p>The role ARN.</p>
+            credential_duration_seconds (int, optional): <p>The number of seconds the credential will be valid.</p> <p>This value must be less than or equal to the maximum session duration of the IAM role that the role alias references.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18408,11 +18408,11 @@ class IoTClient:
         """<p>Updates a scheduled audit, including which checks are performed and how often the audit takes place.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateScheduledAudit</a> action.</p>
 
         Args:
-            frequency: <p>How often the scheduled audit takes place, either <code>DAILY</code>, <code>WEEKLY</code>, <code>BIWEEKLY</code>, or <code>MONTHLY</code>. The start time of each audit is determined by the system.</p>
-            day_of_month: <p>The day of the month on which the scheduled audit takes place. This can be <code>1</code> through <code>31</code> or <code>LAST</code>. This field is required if the <code>frequency</code> parameter is set to <code>MONTHLY</code>. If days 29-31 are specified, and the month does not have that many days, the audit takes place on the "LAST" day of the month.</p>
-            day_of_week: <p>The day of the week on which the scheduled audit takes place. This can be one of <code>SUN</code>, <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, or <code>SAT</code>. This field is required if the "frequency" parameter is set to <code>WEEKLY</code> or <code>BIWEEKLY</code>.</p>
-            target_check_names: <p>Which checks are performed during the scheduled audit. Checks must be enabled for your account. (Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or use <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.)</p>
-            scheduled_audit_name: <p>The name of the scheduled audit. (Max. 128 chars)</p>
+            frequency (capo_iot.types.audit_frequency.AuditFrequency, optional): <p>How often the scheduled audit takes place, either <code>DAILY</code>, <code>WEEKLY</code>, <code>BIWEEKLY</code>, or <code>MONTHLY</code>. The start time of each audit is determined by the system.</p>
+            day_of_month (str, optional): <p>The day of the month on which the scheduled audit takes place. This can be <code>1</code> through <code>31</code> or <code>LAST</code>. This field is required if the <code>frequency</code> parameter is set to <code>MONTHLY</code>. If days 29-31 are specified, and the month does not have that many days, the audit takes place on the "LAST" day of the month.</p>
+            day_of_week (capo_iot.types.day_of_week.DayOfWeek, optional): <p>The day of the week on which the scheduled audit takes place. This can be one of <code>SUN</code>, <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, or <code>SAT</code>. This field is required if the "frequency" parameter is set to <code>WEEKLY</code> or <code>BIWEEKLY</code>.</p>
+            target_check_names (list[str], optional): <p>Which checks are performed during the scheduled audit. Checks must be enabled for your account. (Use <code>DescribeAccountAuditConfiguration</code> to see the list of all checks, including those that are enabled or use <code>UpdateAccountAuditConfiguration</code> to select which checks are enabled.)</p>
+            scheduled_audit_name (str): <p>The name of the scheduled audit. (Max. 128 chars)</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18499,18 +18499,18 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Updates a Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateSecurityProfile</a> action.</p>
 
         Args:
-            security_profile_name: <p>The name of the security profile you want to update.</p>
-            security_profile_description: <p>A description of the security profile.</p>
-            behaviors: <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
-            alert_targets: <p>Where the alerts are sent. (Alerts are always sent to the console.)</p>
-            additional_metrics_to_retain: <p> <i>Please use <a>UpdateSecurityProfileRequest$additionalMetricsToRetainV2</a> instead.</i> </p> <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
-            additional_metrics_to_retain_v2: <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's behaviors, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
-            delete_behaviors: <p>If true, delete all <code>behaviors</code> defined for this security profile. If any <code>behaviors</code> are defined in the current invocation, an exception occurs.</p>
-            delete_alert_targets: <p>If true, delete all <code>alertTargets</code> defined for this security profile. If any <code>alertTargets</code> are defined in the current invocation, an exception occurs.</p>
-            delete_additional_metrics_to_retain: <p>If true, delete all <code>additionalMetricsToRetain</code> defined for this security profile. If any <code>additionalMetricsToRetain</code> are defined in the current invocation, an exception occurs.</p>
-            expected_version: <p>The expected version of the security profile. A new version is generated whenever the security profile is updated. If you specify a value that is different from the actual version, a <code>VersionConflictException</code> is thrown.</p>
-            metrics_export_config: <p>Specifies the MQTT topic and role ARN required for metric export.</p>
-            delete_metrics_export_config: <p>Set the value as true to delete metrics export related configurations.</p>
+            security_profile_name (str): <p>The name of the security profile you want to update.</p>
+            security_profile_description (str, optional): <p>A description of the security profile.</p>
+            behaviors (list[capo_iot.types.behavior.Behavior], optional): <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
+            alert_targets (dict[capo_iot.types.alert_target_type.AlertTargetType, capo_iot.types.alert_target.AlertTarget], optional): <p>Where the alerts are sent. (Alerts are always sent to the console.)</p>
+            additional_metrics_to_retain (list[str], optional): <p> <i>Please use <a>UpdateSecurityProfileRequest$additionalMetricsToRetainV2</a> instead.</i> </p> <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's <code>behaviors</code>, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
+            additional_metrics_to_retain_v2 (list[capo_iot.types.metric_to_retain.MetricToRetain], optional): <p>A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's behaviors, but it is also retained for any metric specified here. Can be used with custom metrics; cannot be used with dimensions.</p>
+            delete_behaviors (bool, optional): <p>If true, delete all <code>behaviors</code> defined for this security profile. If any <code>behaviors</code> are defined in the current invocation, an exception occurs.</p>
+            delete_alert_targets (bool, optional): <p>If true, delete all <code>alertTargets</code> defined for this security profile. If any <code>alertTargets</code> are defined in the current invocation, an exception occurs.</p>
+            delete_additional_metrics_to_retain (bool, optional): <p>If true, delete all <code>additionalMetricsToRetain</code> defined for this security profile. If any <code>additionalMetricsToRetain</code> are defined in the current invocation, an exception occurs.</p>
+            expected_version (int, optional): <p>The expected version of the security profile. A new version is generated whenever the security profile is updated. If you specify a value that is different from the actual version, a <code>VersionConflictException</code> is thrown.</p>
+            metrics_export_config (capo_iot.types.metrics_export_config.MetricsExportConfig, optional): <p>Specifies the MQTT topic and role ARN required for metric export.</p>
+            delete_metrics_export_config (bool, optional): <p>Set the value as true to delete metrics export related configurations.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18588,10 +18588,10 @@ class IoTClient:
         """<p>Updates an existing stream. The stream version will be incremented by one.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateStream</a> action.</p>
 
         Args:
-            stream_id: <p>The stream ID.</p>
-            description: <p>The description of the stream.</p>
-            files: <p>The files associated with the stream.</p>
-            role_arn: <p>An IAM role that allows the IoT service principal assumes to access your S3 files.</p>
+            stream_id (str): <p>The stream ID.</p>
+            description (str, optional): <p>The description of the stream.</p>
+            files (list[capo_iot.types.stream_file.StreamFile], optional): <p>The files associated with the stream.</p>
+            role_arn (str, optional): <p>An IAM role that allows the IoT service principal assumes to access your S3 files.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18660,11 +18660,11 @@ class IoTClient:
         r"""<p>Updates the data for a thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateThing</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing to update.</p> <p>You can't change a thing's name. To change a thing's name, you must create a new thing, give it the new name, and then delete the old thing.</p>
-            thing_type_name: <p>The name of the thing type.</p>
-            attribute_payload: <p>A list of thing attributes, a JSON string containing name-value pairs. For example:</p> <p> <code>{\"attributes\":{\"name1\":\"value2\"}}</code> </p> <p>This data is used to add new attributes or update existing attributes.</p>
-            expected_version: <p>The expected version of the thing record in the registry. If the version of the record in the registry does not match the expected version specified in the request, the <code>UpdateThing</code> request is rejected with a <code>VersionConflictException</code>.</p>
-            remove_thing_type: <p>Remove a thing type association. If <b>true</b>, the association is removed.</p>
+            thing_name (str): <p>The name of the thing to update.</p> <p>You can't change a thing's name. To change a thing's name, you must create a new thing, give it the new name, and then delete the old thing.</p>
+            thing_type_name (str, optional): <p>The name of the thing type.</p>
+            attribute_payload (capo_iot.types.attribute_payload.AttributePayload, optional): <p>A list of thing attributes, a JSON string containing name-value pairs. For example:</p> <p> <code>{\"attributes\":{\"name1\":\"value2\"}}</code> </p> <p>This data is used to add new attributes or update existing attributes.</p>
+            expected_version (int, optional): <p>The expected version of the thing record in the registry. If the version of the record in the registry does not match the expected version specified in the request, the <code>UpdateThing</code> request is rejected with a <code>VersionConflictException</code>.</p>
+            remove_thing_type (bool, optional): <p>Remove a thing type association. If <b>true</b>, the association is removed.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18727,9 +18727,9 @@ class IoTClient:
         """<p>Update a thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateThingGroup</a> action.</p>
 
         Args:
-            thing_group_name: <p>The thing group to update.</p>
-            thing_group_properties: <p>The thing group properties.</p>
-            expected_version: <p>The expected version of the thing group. If this does not match the version of the thing group being updated, the update will fail.</p>
+            thing_group_name (str): <p>The thing group to update.</p>
+            thing_group_properties (capo_iot.types.thing_group_properties.ThingGroupProperties): <p>The thing group properties.</p>
+            expected_version (int, optional): <p>The expected version of the thing group. If this does not match the version of the thing group being updated, the update will fail.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18790,10 +18790,10 @@ class IoTClient:
         """<p>Updates the groups to which the thing belongs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateThingGroupsForThing</a> action.</p>
 
         Args:
-            thing_name: <p>The thing whose group memberships will be updated.</p>
-            thing_groups_to_add: <p>The groups to which the thing will be added.</p>
-            thing_groups_to_remove: <p>The groups from which the thing will be removed.</p>
-            override_dynamic_groups: <p>Override dynamic thing groups with static thing groups when 10-group limit is reached. If a thing belongs to 10 thing groups, and one or more of those groups are dynamic thing groups, adding a thing to a static group removes the thing from the last dynamic group.</p>
+            thing_name (str, optional): <p>The thing whose group memberships will be updated.</p>
+            thing_groups_to_add (list[str], optional): <p>The groups to which the thing will be added.</p>
+            thing_groups_to_remove (list[str], optional): <p>The groups from which the thing will be removed.</p>
+            override_dynamic_groups (bool, optional): <p>Override dynamic thing groups with static thing groups when 10-group limit is reached. If a thing belongs to 10 thing groups, and one or more of those groups are dynamic thing groups, adding a thing to a static group removes the thing from the last dynamic group.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18850,7 +18850,7 @@ class IoTClient:
         """<p>Updates a thing type.</p>
 
         Args:
-            thing_type_name: <p>The name of a thing type.</p>
+            thing_type_name (str): <p>The name of a thing type.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>
@@ -18903,8 +18903,8 @@ class IoTClient:
         """<p>Updates a topic rule destination. You use this to change the status, endpoint URL, or confirmation URL of the destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateTopicRuleDestination</a> action.</p>
 
         Args:
-            arn: <p>The ARN of the topic rule destination.</p>
-            status: <p>The status of the topic rule destination. Valid values are:</p> <dl> <dt>IN_PROGRESS</dt> <dd> <p>A topic rule destination was created but has not been confirmed. You can set <code>status</code> to <code>IN_PROGRESS</code> by calling <code>UpdateTopicRuleDestination</code>. Calling <code>UpdateTopicRuleDestination</code> causes a new confirmation challenge to be sent to your confirmation endpoint.</p> </dd> <dt>ENABLED</dt> <dd> <p>Confirmation was completed, and traffic to this destination is allowed. You can set <code>status</code> to <code>DISABLED</code> by calling <code>UpdateTopicRuleDestination</code>.</p> </dd> <dt>DISABLED</dt> <dd> <p>Confirmation was completed, and traffic to this destination is not allowed. You can set <code>status</code> to <code>ENABLED</code> by calling <code>UpdateTopicRuleDestination</code>.</p> </dd> <dt>ERROR</dt> <dd> <p>Confirmation could not be completed, for example if the confirmation timed out. You can call <code>GetTopicRuleDestination</code> for details about the error. You can set <code>status</code> to <code>IN_PROGRESS</code> by calling <code>UpdateTopicRuleDestination</code>. Calling <code>UpdateTopicRuleDestination</code> causes a new confirmation challenge to be sent to your confirmation endpoint.</p> </dd> </dl>
+            arn (str): <p>The ARN of the topic rule destination.</p>
+            status (capo_iot.types.topic_rule_destination_status.TopicRuleDestinationStatus): <p>The status of the topic rule destination. Valid values are:</p> <dl> <dt>IN_PROGRESS</dt> <dd> <p>A topic rule destination was created but has not been confirmed. You can set <code>status</code> to <code>IN_PROGRESS</code> by calling <code>UpdateTopicRuleDestination</code>. Calling <code>UpdateTopicRuleDestination</code> causes a new confirmation challenge to be sent to your confirmation endpoint.</p> </dd> <dt>ENABLED</dt> <dd> <p>Confirmation was completed, and traffic to this destination is allowed. You can set <code>status</code> to <code>DISABLED</code> by calling <code>UpdateTopicRuleDestination</code>.</p> </dd> <dt>DISABLED</dt> <dd> <p>Confirmation was completed, and traffic to this destination is not allowed. You can set <code>status</code> to <code>ENABLED</code> by calling <code>UpdateTopicRuleDestination</code>.</p> </dd> <dt>ERROR</dt> <dd> <p>Confirmation could not be completed, for example if the confirmation timed out. You can call <code>GetTopicRuleDestination</code> for details about the error. You can set <code>status</code> to <code>IN_PROGRESS</code> by calling <code>UpdateTopicRuleDestination</code>. Calling <code>UpdateTopicRuleDestination</code> causes a new confirmation challenge to be sent to your confirmation endpoint.</p> </dd> </dl>
 
         Raises:
             capo_iot.errors.conflicting_resource_update_exception.ConflictingResourceUpdateException: <p>A conflicting resource update exception. This exception is thrown when two pending updates cause a conflict.</p>
@@ -18954,7 +18954,7 @@ class IoTClient:
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Validates a Device Defender security profile behaviors specification.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ValidateSecurityProfileBehaviors</a> action.</p>
 
         Args:
-            behaviors: <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
+            behaviors (list[capo_iot.types.behavior.Behavior]): <p>Specifies the behaviors that, when violated by a device (thing), cause an alert.</p>
 
         Raises:
             capo_iot.errors.internal_failure_exception.InternalFailureException: <p>An unexpected error has occurred.</p>

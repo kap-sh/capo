@@ -185,7 +185,7 @@ class SimpleDBv2Client:
         """Returns information for an existing domain export.
 
         Args:
-            export_arn: Unique ARN identifier of the export.
+            export_arn (str): Unique ARN identifier of the export.
 
         Raises:
             capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException: The specified parameter value is not valid.
@@ -239,10 +239,10 @@ class SimpleDBv2Client:
         """Wait for export_succeeded.
 
         Args:
-            export_arn: Unique ARN identifier of the export.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            export_arn (str): Unique ARN identifier of the export.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -290,9 +290,9 @@ class SimpleDBv2Client:
         """Lists all exports that were created. The results are paginated and can be filtered by domain name.
 
         Args:
-            domain_name: The name of the domain to filter exports. If not provided, exports for all the domains will be listed.
-            max_results: The maximum number of exports to return in a single response.
-            next_token: A pagination token used to retrieve the next page of results. This token is obtained from the nextToken field in the previous ListExportsResponse. Leave empty for the first request.
+            domain_name (str, optional): The name of the domain to filter exports. If not provided, exports for all the domains will be listed.
+            max_results (int, optional): The maximum number of exports to return in a single response.
+            next_token (str, optional): A pagination token used to retrieve the next page of results. This token is obtained from the nextToken field in the previous ListExportsResponse. Leave empty for the first request.
 
         Raises:
             capo_simpledbv2.errors.invalid_next_token_exception.InvalidNextTokenException: The specified next token is not valid.
@@ -388,13 +388,13 @@ class SimpleDBv2Client:
         """Initiates the export of a SimpleDB domain to an S3 bucket.
 
         Args:
-            client_token: Providing a ClientToken makes the call to StartDomainExport API idempotent, meaning that multiple identical calls have the same effect as one single call. A client token is valid for 8 hours after the first request that uses it is completed. After 8 hours, any request with the same client token is treated as a new request. Do not resubmit the same request with the same client token for more than 8 hours, or the result might not be idempotent. If you submit a request with the same client token but a change in other parameters within the 8-hour idempotency window, a ConflictException will be returned.
-            domain_name: The name of the domain to export.
-            s3_bucket: The name of the S3 bucket where the domain data will be exported.
-            s3_key_prefix: The prefix string to be used to generate the S3 object keys for export artifacts.
-            s3_sse_algorithm: The server-side encryption algorithm to use for the exported data in S3. Valid values are: AES256 (SSE-S3) and KMS (SSE-KMS). If not specified, bucket's default encryption will apply.
-            s3_sse_kms_key_id: The KMS key ID to use for server-side encryption with AWS KMS-managed keys (SSE-KMS). This parameter is only expected with KMS as the S3 SSE algorithm.
-            s3_bucket_owner: The ID of the AWS account that owns the bucket the export will be stored in.
+            client_token (str, optional): Providing a ClientToken makes the call to StartDomainExport API idempotent, meaning that multiple identical calls have the same effect as one single call. A client token is valid for 8 hours after the first request that uses it is completed. After 8 hours, any request with the same client token is treated as a new request. Do not resubmit the same request with the same client token for more than 8 hours, or the result might not be idempotent. If you submit a request with the same client token but a change in other parameters within the 8-hour idempotency window, a ConflictException will be returned.
+            domain_name (str): The name of the domain to export.
+            s3_bucket (str): The name of the S3 bucket where the domain data will be exported.
+            s3_key_prefix (str, optional): The prefix string to be used to generate the S3 object keys for export artifacts.
+            s3_sse_algorithm (capo_simpledbv2.types.s3_sse_algorithm.S3SseAlgorithm, optional): The server-side encryption algorithm to use for the exported data in S3. Valid values are: AES256 (SSE-S3) and KMS (SSE-KMS). If not specified, bucket's default encryption will apply.
+            s3_sse_kms_key_id (str, optional): The KMS key ID to use for server-side encryption with AWS KMS-managed keys (SSE-KMS). This parameter is only expected with KMS as the S3 SSE algorithm.
+            s3_bucket_owner (str, optional): The ID of the AWS account that owns the bucket the export will be stored in.
 
         Raises:
             capo_simpledbv2.errors.conflict_exception.ConflictException: Indicates a conflict with one or more parameters of the request.

@@ -68,12 +68,12 @@ class IdMappingTableResource:
         """<p>Creates an ID mapping table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table.</p>
-            name: <p>A name for the ID mapping table.</p>
-            description: <p>A description of the ID mapping table.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID mapping table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table.</p>
+            name (str): <p>A name for the ID mapping table.</p>
+            description (str, optional): <p>A description of the ID mapping table.</p>
+            input_reference_config (capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig): <p>The input reference configuration needed to create the ID mapping table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -133,8 +133,8 @@ class IdMappingTableResource:
         """<p>Retrieves an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -189,10 +189,10 @@ class IdMappingTableResource:
         """<p>Provides the details that are necessary to update an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
-            description: <p>A new description for the ID mapping table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
+            description (str, optional): <p>A new description for the ID mapping table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -247,8 +247,8 @@ class IdMappingTableResource:
         """<p>Deletes an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -304,9 +304,9 @@ class IdMappingTableResource:
         """<p>Returns a list of ID mapping tables.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -361,9 +361,9 @@ class IdMappingTableResource:
         """<p>Defines the information that's necessary to populate an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
-            job_type: <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
+            job_type (capo_cleanrooms.types.job_type.JobType, optional): <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -429,12 +429,12 @@ class AsyncIdMappingTableResource:
         """<p>Creates an ID mapping table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table.</p>
-            name: <p>A name for the ID mapping table.</p>
-            description: <p>A description of the ID mapping table.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID mapping table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table.</p>
+            name (str): <p>A name for the ID mapping table.</p>
+            description (str, optional): <p>A description of the ID mapping table.</p>
+            input_reference_config (capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig): <p>The input reference configuration needed to create the ID mapping table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -495,8 +495,8 @@ class AsyncIdMappingTableResource:
         """<p>Retrieves an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -552,10 +552,10 @@ class AsyncIdMappingTableResource:
         """<p>Provides the details that are necessary to update an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
-            description: <p>A new description for the ID mapping table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
+            description (str, optional): <p>A new description for the ID mapping table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -611,8 +611,8 @@ class AsyncIdMappingTableResource:
         """<p>Deletes an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -669,9 +669,9 @@ class AsyncIdMappingTableResource:
         """<p>Returns a list of ID mapping tables.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -727,9 +727,9 @@ class AsyncIdMappingTableResource:
         """<p>Defines the information that's necessary to populate an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
-            job_type: <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
+            job_type (capo_cleanrooms.types.job_type.JobType, optional): <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

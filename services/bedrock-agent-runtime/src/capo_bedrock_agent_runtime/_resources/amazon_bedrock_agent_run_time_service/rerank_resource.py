@@ -50,10 +50,10 @@ class RerankResource:
         """<p>Reranks the relevance of sources based on queries. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html">Improve the relevance of query responses with a reranker model</a>.</p>
 
         Args:
-            queries: <p>An array of objects, each of which contains information about a query to submit to the reranker model.</p>
-            sources: <p>An array of objects, each of which contains information about the sources to rerank.</p>
-            reranking_configuration: <p>Contains configurations for reranking.</p>
-            next_token: <p>If the total number of results was greater than could fit in a response, a token is returned in the <code>nextToken</code> field. You can enter that token in this field to return the next batch of results.</p>
+            queries (list[capo_bedrock_agent_runtime.types.rerank_query.RerankQuery]): <p>An array of objects, each of which contains information about a query to submit to the reranker model.</p>
+            sources (list[capo_bedrock_agent_runtime.types.rerank_source.RerankSource]): <p>An array of objects, each of which contains information about the sources to rerank.</p>
+            reranking_configuration (capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration): <p>Contains configurations for reranking.</p>
+            next_token (str, optional): <p>If the total number of results was greater than could fit in a response, a token is returned in the <code>nextToken</code> field. You can enter that token in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -141,10 +141,10 @@ class AsyncRerankResource:
         """<p>Reranks the relevance of sources based on queries. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html">Improve the relevance of query responses with a reranker model</a>.</p>
 
         Args:
-            queries: <p>An array of objects, each of which contains information about a query to submit to the reranker model.</p>
-            sources: <p>An array of objects, each of which contains information about the sources to rerank.</p>
-            reranking_configuration: <p>Contains configurations for reranking.</p>
-            next_token: <p>If the total number of results was greater than could fit in a response, a token is returned in the <code>nextToken</code> field. You can enter that token in this field to return the next batch of results.</p>
+            queries (list[capo_bedrock_agent_runtime.types.rerank_query.RerankQuery]): <p>An array of objects, each of which contains information about a query to submit to the reranker model.</p>
+            sources (list[capo_bedrock_agent_runtime.types.rerank_source.RerankSource]): <p>An array of objects, each of which contains information about the sources to rerank.</p>
+            reranking_configuration (capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration): <p>Contains configurations for reranking.</p>
+            next_token (str, optional): <p>If the total number of results was greater than could fit in a response, a token is returned in the <code>nextToken</code> field. You can enter that token in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

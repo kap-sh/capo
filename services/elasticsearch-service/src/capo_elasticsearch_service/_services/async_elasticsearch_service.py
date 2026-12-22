@@ -316,7 +316,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows the destination domain owner to accept an inbound cross-cluster search connection request.</p>
 
         Args:
-            cross_cluster_search_connection_id: <p>The id of the inbound connection that you want to accept.</p>
+            cross_cluster_search_connection_id (str): <p>The id of the inbound connection that you want to accept.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -366,8 +366,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Attaches tags to an existing Elasticsearch domain. Tags are a set of case-sensitive key value pairs. An Elasticsearch domain may have up to 10 tags. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-managedomains.html#es-managedomains-awsresorcetagging" target="_blank"> Tagging Amazon Elasticsearch Service Domains for more information.</a></p>
 
         Args:
-            arn: <p> Specify the <code>ARN</code> for which you want to add the tags.</p>
-            tag_list: <p> List of <code>Tag</code> that need to be added for the Elasticsearch domain. </p>
+            arn (str): <p> Specify the <code>ARN</code> for which you want to add the tags.</p>
+            tag_list (list[capo_elasticsearch_service.types.tag.Tag]): <p> List of <code>Tag</code> that need to be added for the Elasticsearch domain. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -416,8 +416,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Associates a package with an Amazon ES domain.</p>
 
         Args:
-            package_id: <p>Internal ID of the package that you want to associate with a domain. Use <code>DescribePackages</code> to find this value.</p>
-            domain_name: <p>Name of the domain that you want to associate the package with.</p>
+            package_id (str): <p>Internal ID of the package that you want to associate with a domain. Use <code>DescribePackages</code> to find this value.</p>
+            domain_name (str): <p>Name of the domain that you want to associate the package with.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -470,8 +470,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain to provide access to.</p>
-            account: <p>The account ID to grant access to.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain to provide access to.</p>
+            account (str): <p>The account ID to grant access to.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -524,8 +524,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Cancels a pending configuration change on an Amazon OpenSearch Service domain.</p>
 
         Args:
-            domain_name: <p>Name of the OpenSearch Service domain configuration request to cancel.</p>
-            dry_run: <p>When set to <b>True</b>, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.</p>
+            domain_name (str): <p>Name of the OpenSearch Service domain configuration request to cancel.</p>
+            dry_run (bool, optional): <p>When set to <b>True</b>, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -577,7 +577,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Cancels a scheduled service software update for an Amazon ES domain. You can only perform this operation before the <code>AutomatedUpdateDate</code> and when the <code>UpdateStatus</code> is in the <code>PENDING_UPDATE</code> state.</p>
 
         Args:
-            domain_name: <p>The name of the domain that you want to stop the latest service software update on.</p>
+            domain_name (str): <p>The name of the domain that you want to stop the latest service software update on.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -685,27 +685,27 @@ class AsyncElasticsearchServiceClient:
         """<p>Creates a new Elasticsearch domain. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomains" target="_blank">Creating Elasticsearch Domains</a> in the <i>Amazon Elasticsearch Service Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the Elasticsearch domain that you are creating. Domain names are unique across the domains owned by an account within an AWS region. Domain names must start with a lowercase letter and can contain the following characters: a-z (lowercase), 0-9, and - (hyphen).</p>
-            elasticsearch_version: <p>String of format X.Y to specify version for the Elasticsearch domain eg. "1.5" or "2.3". For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomains" target="_blank">Creating Elasticsearch Domains</a> in the <i>Amazon Elasticsearch Service Developer Guide</i>.</p>
-            elasticsearch_cluster_config: <p>Configuration options for an Elasticsearch domain. Specifies the instance type and number of instances in the domain cluster. </p>
-            ebs_options: <p>Options to enable, disable and specify the type and size of EBS storage volumes. </p>
-            access_policies: <p> IAM access policy as a JSON-formatted string.</p>
-            snapshot_options: <p>Option to set time, in UTC format, of the daily automated snapshot. Default value is 0 hours. </p>
-            vpc_options: <p>Options to specify the subnets and security groups for VPC endpoint. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html#es-creating-vpc" target="_blank">Creating a VPC</a> in <i>VPC Endpoints for Amazon Elasticsearch Service Domains</i></p>
-            cognito_options: <p>Options to specify the Cognito user and identity pools for Kibana authentication. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-cognito-auth.html" target="_blank">Amazon Cognito Authentication for Kibana</a>.</p>
-            encryption_at_rest_options: <p>Specifies the Encryption At Rest Options.</p>
-            node_to_node_encryption_options: <p>Specifies the NodeToNodeEncryptionOptions.</p>
-            advanced_options: <p> Option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
-            log_publishing_options: <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
-            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
-            domain_endpoint_options: <p>Options to specify configuration that will be applied to the domain endpoint.</p>
-            advanced_security_options: <p>Specifies advanced security options.</p>
-            auto_tune_options: <p>Specifies Auto-Tune options.</p>
-            tag_list: <p>A list of <code>Tag</code> added during domain creation.</p>
-            deployment_strategy_options: <p>Specifies the deployment strategy options.</p>
-            automated_snapshot_pause_options: <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
-            use_case: <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
-            engine_mode: <p>The engine mode for the domain. For valid values and requirements, see <code>DomainEngineMode</code>.</p>
+            domain_name (str): <p>The name of the Elasticsearch domain that you are creating. Domain names are unique across the domains owned by an account within an AWS region. Domain names must start with a lowercase letter and can contain the following characters: a-z (lowercase), 0-9, and - (hyphen).</p>
+            elasticsearch_version (str, optional): <p>String of format X.Y to specify version for the Elasticsearch domain eg. "1.5" or "2.3". For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomains" target="_blank">Creating Elasticsearch Domains</a> in the <i>Amazon Elasticsearch Service Developer Guide</i>.</p>
+            elasticsearch_cluster_config (capo_elasticsearch_service.types.elasticsearch_cluster_config.ElasticsearchClusterConfig, optional): <p>Configuration options for an Elasticsearch domain. Specifies the instance type and number of instances in the domain cluster. </p>
+            ebs_options (capo_elasticsearch_service.types.ebs_options.EBSOptions, optional): <p>Options to enable, disable and specify the type and size of EBS storage volumes. </p>
+            access_policies (str, optional): <p> IAM access policy as a JSON-formatted string.</p>
+            snapshot_options (capo_elasticsearch_service.types.snapshot_options.SnapshotOptions, optional): <p>Option to set time, in UTC format, of the daily automated snapshot. Default value is 0 hours. </p>
+            vpc_options (capo_elasticsearch_service.types.vpc_options.VPCOptions, optional): <p>Options to specify the subnets and security groups for VPC endpoint. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html#es-creating-vpc" target="_blank">Creating a VPC</a> in <i>VPC Endpoints for Amazon Elasticsearch Service Domains</i></p>
+            cognito_options (capo_elasticsearch_service.types.cognito_options.CognitoOptions, optional): <p>Options to specify the Cognito user and identity pools for Kibana authentication. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-cognito-auth.html" target="_blank">Amazon Cognito Authentication for Kibana</a>.</p>
+            encryption_at_rest_options (capo_elasticsearch_service.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Specifies the Encryption At Rest Options.</p>
+            node_to_node_encryption_options (capo_elasticsearch_service.types.node_to_node_encryption_options.NodeToNodeEncryptionOptions, optional): <p>Specifies the NodeToNodeEncryptionOptions.</p>
+            advanced_options (dict[str, str], optional): <p> Option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
+            log_publishing_options (dict[capo_elasticsearch_service.types.log_type.LogType, capo_elasticsearch_service.types.log_publishing_option.LogPublishingOption], optional): <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
+            catalog_options (capo_elasticsearch_service.types.catalog_options.CatalogOptions, optional): <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
+            domain_endpoint_options (capo_elasticsearch_service.types.domain_endpoint_options.DomainEndpointOptions, optional): <p>Options to specify configuration that will be applied to the domain endpoint.</p>
+            advanced_security_options (capo_elasticsearch_service.types.advanced_security_options_input.AdvancedSecurityOptionsInput, optional): <p>Specifies advanced security options.</p>
+            auto_tune_options (capo_elasticsearch_service.types.auto_tune_options_input.AutoTuneOptionsInput, optional): <p>Specifies Auto-Tune options.</p>
+            tag_list (list[capo_elasticsearch_service.types.tag.Tag], optional): <p>A list of <code>Tag</code> added during domain creation.</p>
+            deployment_strategy_options (capo_elasticsearch_service.types.deployment_strategy_options.DeploymentStrategyOptions, optional): <p>Specifies the deployment strategy options.</p>
+            automated_snapshot_pause_options (capo_elasticsearch_service.types.automated_snapshot_pause_request_options.AutomatedSnapshotPauseRequestOptions, optional): <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
+            use_case (capo_elasticsearch_service.types.domain_use_case.DomainUseCase, optional): <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
+            engine_mode (capo_elasticsearch_service.types.domain_engine_mode.DomainEngineMode, optional): <p>The engine mode for the domain. For valid values and requirements, see <code>DomainEngineMode</code>.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -811,9 +811,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Creates a new cross-cluster search connection from a source domain to a destination domain.</p>
 
         Args:
-            source_domain_info: <p>Specifies the <code><a>DomainInformation</a></code> for the source Elasticsearch domain.</p>
-            destination_domain_info: <p>Specifies the <code><a>DomainInformation</a></code> for the destination Elasticsearch domain.</p>
-            connection_alias: <p>Specifies the connection alias that will be used by the customer for this connection.</p>
+            source_domain_info (capo_elasticsearch_service.types.domain_information.DomainInformation): <p>Specifies the <code><a>DomainInformation</a></code> for the source Elasticsearch domain.</p>
+            destination_domain_info (capo_elasticsearch_service.types.domain_information.DomainInformation): <p>Specifies the <code><a>DomainInformation</a></code> for the destination Elasticsearch domain.</p>
+            connection_alias (str): <p>Specifies the connection alias that will be used by the customer for this connection.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -872,10 +872,10 @@ class AsyncElasticsearchServiceClient:
         """<p>Create a package for use with Amazon ES domains.</p>
 
         Args:
-            package_name: <p>Unique identifier for the package.</p>
-            package_type: <p>Type of package. Currently supports only TXT-DICTIONARY.</p>
-            package_description: <p>Description of the package.</p>
-            package_source: <p>The customer S3 location <code>PackageSource</code> for importing the package.</p>
+            package_name (str): <p>Unique identifier for the package.</p>
+            package_type (capo_elasticsearch_service.types.package_type.PackageType): <p>Type of package. Currently supports only TXT-DICTIONARY.</p>
+            package_description (str, optional): <p>Description of the package.</p>
+            package_source (capo_elasticsearch_service.types.package_source.PackageSource): <p>The customer S3 location <code>PackageSource</code> for importing the package.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -935,9 +935,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Creates an Amazon OpenSearch Service-managed VPC endpoint.</p>
 
         Args:
-            domain_arn: <p>The Amazon Resource Name (ARN) of the domain to grant access to.</p>
-            vpc_options: <p>Options to specify the subnets and security groups for the endpoint.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            domain_arn (str): <p>The Amazon Resource Name (ARN) of the domain to grant access to.</p>
+            vpc_options (capo_elasticsearch_service.types.vpc_options.VPCOptions): <p>Options to specify the subnets and security groups for the endpoint.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -991,7 +991,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Permanently deletes the specified Elasticsearch domain and all of its data. Once a domain is deleted, it cannot be recovered.</p>
 
         Args:
-            domain_name: <p>The name of the Elasticsearch domain that you want to permanently delete.</p>
+            domain_name (str): <p>The name of the Elasticsearch domain that you want to permanently delete.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1079,7 +1079,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows the destination domain owner to delete an existing inbound cross-cluster search connection.</p>
 
         Args:
-            cross_cluster_search_connection_id: <p>The id of the inbound connection that you want to permanently delete.</p>
+            cross_cluster_search_connection_id (str): <p>The id of the inbound connection that you want to permanently delete.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -1127,7 +1127,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows the source domain owner to delete an existing outbound cross-cluster search connection.</p>
 
         Args:
-            cross_cluster_search_connection_id: <p>The id of the outbound connection that you want to permanently delete.</p>
+            cross_cluster_search_connection_id (str): <p>The id of the outbound connection that you want to permanently delete.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -1177,7 +1177,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Delete the package.</p>
 
         Args:
-            package_id: <p>Internal ID of the package that you want to delete. Use <code>DescribePackages</code> to find this value.</p>
+            package_id (str): <p>Internal ID of the package that you want to delete. Use <code>DescribePackages</code> to find this value.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -1228,7 +1228,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
 
         Args:
-            vpc_endpoint_id: <p>The unique identifier of the endpoint to be deleted.</p>
+            vpc_endpoint_id (str): <p>The unique identifier of the endpoint to be deleted.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1283,9 +1283,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Provides scheduled Auto-Tune action details for the Elasticsearch domain, such as Auto-Tune action type, description, severity, and scheduled date.</p>
 
         Args:
-            domain_name: <p>Specifies the domain name for which you want Auto-Tune action details.</p>
-            max_results: <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
-            next_token: <p>NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
+            domain_name (str): <p>Specifies the domain name for which you want Auto-Tune action details.</p>
+            max_results (int, optional): <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
+            next_token (str, optional): <p>NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1365,8 +1365,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns information about the current blue/green deployment happening on a domain, including a change ID, status, and progress stages.</p>
 
         Args:
-            domain_name: <p>The domain you want to get the progress information about.</p>
-            change_id: <p>The specific change ID for which you want to get progress information. This is an optional parameter. If omitted, the service returns information about the most recent configuration change. </p>
+            domain_name (str): <p>The domain you want to get the progress information about.</p>
+            change_id (str, optional): <p>The specific change ID for which you want to get progress information. This is an optional parameter. If omitted, the service returns information about the most recent configuration change. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1417,7 +1417,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns domain configuration information about the specified Elasticsearch domain, including the domain ID, domain endpoint, and domain ARN.</p>
 
         Args:
-            domain_name: <p>The name of the Elasticsearch domain for which you want information.</p>
+            domain_name (str): <p>The name of the Elasticsearch domain for which you want information.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1466,7 +1466,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Provides cluster configuration information about the specified Elasticsearch domain, such as the state, creation date, update version, and update date for cluster options.</p>
 
         Args:
-            domain_name: <p>The Elasticsearch domain that you want to get information about.</p>
+            domain_name (str): <p>The Elasticsearch domain that you want to get information about.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1515,7 +1515,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns domain configuration information about the specified Elasticsearch domains, including the domain ID, domain endpoint, and domain ARN.</p>
 
         Args:
-            domain_names: <p>The Elasticsearch domains for which you want information.</p>
+            domain_names (list[str]): <p>The Elasticsearch domains for which you want information.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1567,9 +1567,9 @@ class AsyncElasticsearchServiceClient:
         """<p> Describe Elasticsearch Limits for a given InstanceType and ElasticsearchVersion. When modifying existing Domain, specify the <code> <a>DomainName</a> </code> to know what Limits are supported for modifying. </p>
 
         Args:
-            domain_name: <p> DomainName represents the name of the Domain that we are trying to modify. This should be present only if we are querying for Elasticsearch <code> <a>Limits</a> </code> for existing domain. </p>
-            instance_type: <p> The instance type for an Elasticsearch cluster for which Elasticsearch <code> <a>Limits</a> </code> are needed. </p>
-            elasticsearch_version: <p> Version of Elasticsearch for which <code> <a>Limits</a> </code> are needed. </p>
+            domain_name (str, optional): <p> DomainName represents the name of the Domain that we are trying to modify. This should be present only if we are querying for Elasticsearch <code> <a>Limits</a> </code> for existing domain. </p>
+            instance_type (capo_elasticsearch_service.types.es_partition_instance_type.ESPartitionInstanceType): <p> The instance type for an Elasticsearch cluster for which Elasticsearch <code> <a>Limits</a> </code> are needed. </p>
+            elasticsearch_version (str): <p> Version of Elasticsearch for which <code> <a>Limits</a> </code> are needed. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1632,9 +1632,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Lists all the inbound cross-cluster search connections for a destination domain.</p>
 
         Args:
-            filters: <p> A list of filters used to match properties for inbound cross-cluster search connection. Available <code><a>Filter</a></code> names for this operation are: <ul> <li>cross-cluster-search-connection-id</li> <li>source-domain-info.domain-name</li> <li>source-domain-info.owner-id</li> <li>source-domain-info.region</li> <li>destination-domain-info.domain-name</li> </ul> </p>
-            max_results: <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
-            next_token: <p> NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
+            filters (list[capo_elasticsearch_service.types.filter.Filter], optional): <p> A list of filters used to match properties for inbound cross-cluster search connection. Available <code><a>Filter</a></code> names for this operation are: <ul> <li>cross-cluster-search-connection-id</li> <li>source-domain-info.domain-name</li> <li>source-domain-info.owner-id</li> <li>source-domain-info.region</li> <li>destination-domain-info.domain-name</li> </ul> </p>
+            max_results (int, optional): <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
+            next_token (str, optional): <p> NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -1722,9 +1722,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Lists all the outbound cross-cluster search connections for a source domain.</p>
 
         Args:
-            filters: <p> A list of filters used to match properties for outbound cross-cluster search connection. Available <code><a>Filter</a></code> names for this operation are: <ul> <li>cross-cluster-search-connection-id</li> <li>destination-domain-info.domain-name</li> <li>destination-domain-info.owner-id</li> <li>destination-domain-info.region</li> <li>source-domain-info.domain-name</li> </ul> </p>
-            max_results: <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
-            next_token: <p> NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
+            filters (list[capo_elasticsearch_service.types.filter.Filter], optional): <p> A list of filters used to match properties for outbound cross-cluster search connection. Available <code><a>Filter</a></code> names for this operation are: <ul> <li>cross-cluster-search-connection-id</li> <li>destination-domain-info.domain-name</li> <li>destination-domain-info.owner-id</li> <li>destination-domain-info.region</li> <li>source-domain-info.domain-name</li> </ul> </p>
+            max_results (int, optional): <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
+            next_token (str, optional): <p> NextToken is sent in case the earlier API call results contain the NextToken. It is used for pagination.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -1812,9 +1812,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Describes all packages available to Amazon ES. Includes options for filtering, limiting the number of results, and pagination.</p>
 
         Args:
-            filters: <p>Only returns packages that match the <code>DescribePackagesFilterList</code> values.</p>
-            max_results: <p>Limits results to a maximum number of packages.</p>
-            next_token: <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
+            filters (list[capo_elasticsearch_service.types.describe_packages_filter.DescribePackagesFilter], optional): <p>Only returns packages that match the <code>DescribePackagesFilterList</code> values.</p>
+            max_results (int, optional): <p>Limits results to a maximum number of packages.</p>
+            next_token (str, optional): <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -1904,9 +1904,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Lists available reserved Elasticsearch instance offerings.</p>
 
         Args:
-            reserved_elasticsearch_instance_offering_id: <p>The offering identifier filter value. Use this parameter to show only the available offering that matches the specified reservation identifier.</p>
-            max_results: <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
-            next_token: <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination.</p>
+            reserved_elasticsearch_instance_offering_id (str, optional): <p>The offering identifier filter value. Use this parameter to show only the available offering that matches the specified reservation identifier.</p>
+            max_results (int, optional): <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
+            next_token (str, optional): <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -1998,9 +1998,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns information about reserved Elasticsearch instances for this account.</p>
 
         Args:
-            reserved_elasticsearch_instance_id: <p>The reserved instance identifier filter value. Use this parameter to show only the reservation that matches the specified reserved Elasticsearch instance ID.</p>
-            max_results: <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
-            next_token: <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination.</p>
+            reserved_elasticsearch_instance_id (str, optional): <p>The reserved instance identifier filter value. Use this parameter to show only the reservation that matches the specified reserved Elasticsearch instance ID.</p>
+            max_results (int, optional): <p>Set this value to limit the number of results returned. If not specified, defaults to 100.</p>
+            next_token (str, optional): <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -2083,7 +2083,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Describes one or more Amazon OpenSearch Service-managed VPC endpoints.</p>
 
         Args:
-            vpc_endpoint_ids: <p>The unique identifiers of the endpoints to get information about.</p>
+            vpc_endpoint_ids (list[str]): <p>The unique identifiers of the endpoints to get information about.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2133,8 +2133,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Dissociates a package from the Amazon ES domain.</p>
 
         Args:
-            package_id: <p>Internal ID of the package that you want to associate with a domain. Use <code>DescribePackages</code> to find this value.</p>
-            domain_name: <p>Name of the domain that you want to associate the package with.</p>
+            package_id (str): <p>Internal ID of the package that you want to associate with a domain. Use <code>DescribePackages</code> to find this value.</p>
+            domain_name (str): <p>Name of the domain that you want to associate the package with.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -2241,9 +2241,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns a list of versions of the package, along with their creation time and commit message.</p>
 
         Args:
-            package_id: <p>Returns an audit history of versions of the package.</p>
-            max_results: <p>Limits results to a maximum number of versions.</p>
-            next_token: <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
+            package_id (str): <p>Returns an audit history of versions of the package.</p>
+            max_results (int, optional): <p>Limits results to a maximum number of versions.</p>
+            next_token (str, optional): <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -2455,7 +2455,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns the name of all Elasticsearch domains owned by the current user's account. </p>
 
         Args:
-            engine_type: <p> Optional parameter to filter the output by domain engine type. Acceptable values are 'Elasticsearch' and 'OpenSearch'. </p>
+            engine_type (capo_elasticsearch_service.types.engine_type.EngineType, optional): <p> Optional parameter to filter the output by domain engine type. Acceptable values are 'Elasticsearch' and 'OpenSearch'. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2508,9 +2508,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Lists all Amazon ES domains associated with the package.</p>
 
         Args:
-            package_id: <p>The package for which to list domains.</p>
-            max_results: <p>Limits results to a maximum number of domains.</p>
-            next_token: <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
+            package_id (str): <p>The package for which to list domains.</p>
+            max_results (int, optional): <p>Limits results to a maximum number of domains.</p>
+            next_token (str, optional): <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -2599,10 +2599,10 @@ class AsyncElasticsearchServiceClient:
         """<p>List all Elasticsearch instance types that are supported for given ElasticsearchVersion</p>
 
         Args:
-            elasticsearch_version: <p>Version of Elasticsearch for which list of supported elasticsearch instance types are needed. </p>
-            domain_name: <p>DomainName represents the name of the Domain that we are trying to modify. This should be present only if we are querying for list of available Elasticsearch instance types when modifying existing domain. </p>
-            max_results: <p> Set this value to limit the number of results returned. Value provided must be greater than 30 else it wont be honored. </p>
-            next_token: <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination. </p>
+            elasticsearch_version (str): <p>Version of Elasticsearch for which list of supported elasticsearch instance types are needed. </p>
+            domain_name (str, optional): <p>DomainName represents the name of the Domain that we are trying to modify. This should be present only if we are querying for list of available Elasticsearch instance types when modifying existing domain. </p>
+            max_results (int, optional): <p> Set this value to limit the number of results returned. Value provided must be greater than 30 else it wont be honored. </p>
+            next_token (str, optional): <p>NextToken should be sent in case if earlier API call produced result containing NextToken. It is used for pagination. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2692,7 +2692,7 @@ class AsyncElasticsearchServiceClient:
         """<p>List all supported Elasticsearch versions</p>
 
         Args:
-            max_results: <p> Set this value to limit the number of results returned. Value provided must be greater than 10 else it wont be honored. </p>
+            max_results (int, optional): <p> Set this value to limit the number of results returned. Value provided must be greater than 10 else it wont be honored. </p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2773,9 +2773,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Lists all packages associated with the Amazon ES domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain for which you want to list associated packages.</p>
-            max_results: <p>Limits results to a maximum number of packages.</p>
-            next_token: <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
+            domain_name (str): <p>The name of the domain for which you want to list associated packages.</p>
+            max_results (int, optional): <p>Limits results to a maximum number of packages.</p>
+            next_token (str, optional): <p>Used for pagination. Only necessary if a previous API call includes a non-null NextToken value. If provided, returns results for the next page.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -2855,7 +2855,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Returns all tags for the given Elasticsearch domain.</p>
 
         Args:
-            arn: <p> Specify the <code>ARN</code> for the Elasticsearch domain to which the tags are attached that you want to view.</p>
+            arn (str): <p> Specify the <code>ARN</code> for the Elasticsearch domain to which the tags are attached that you want to view.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2907,8 +2907,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Retrieves information about each principal that is allowed to access a given Amazon OpenSearch Service domain through the use of an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain to retrieve access information for.</p>
-            next_token: <p>Provides an identifier to allow retrieval of paginated results.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain to retrieve access information for.</p>
+            next_token (str, optional): <p>Provides an identifier to allow retrieval of paginated results.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2961,7 +2961,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Retrieves all Amazon OpenSearch Service-managed VPC endpoints in the current account and Region.</p>
 
         Args:
-            next_token: <p>Identifier to allow retrieval of paginated results.</p>
+            next_token (str, optional): <p>Identifier to allow retrieval of paginated results.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3012,8 +3012,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Retrieves all Amazon OpenSearch Service-managed VPC endpoints associated with a particular domain.</p>
 
         Args:
-            domain_name: <p>Name of the ElasticSearch domain whose VPC endpoints are to be listed.</p>
-            next_token: <p>Provides an identifier to allow retrieval of paginated results.</p>
+            domain_name (str): <p>Name of the ElasticSearch domain whose VPC endpoints are to be listed.</p>
+            next_token (str, optional): <p>Provides an identifier to allow retrieval of paginated results.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3068,9 +3068,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows you to purchase reserved Elasticsearch instances.</p>
 
         Args:
-            reserved_elasticsearch_instance_offering_id: <p>The ID of the reserved Elasticsearch instance offering to purchase.</p>
-            reservation_name: <p>A customer-specified identifier to track this reservation.</p>
-            instance_count: <p>The number of Elasticsearch instances to reserve.</p>
+            reserved_elasticsearch_instance_offering_id (str): <p>The ID of the reserved Elasticsearch instance offering to purchase.</p>
+            reservation_name (str): <p>A customer-specified identifier to track this reservation.</p>
+            instance_count (int, optional): <p>The number of Elasticsearch instances to reserve.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -3125,7 +3125,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows the destination domain owner to reject an inbound cross-cluster search connection request.</p>
 
         Args:
-            cross_cluster_search_connection_id: <p>The id of the inbound connection that you want to reject.</p>
+            cross_cluster_search_connection_id (str): <p>The id of the inbound connection that you want to reject.</p>
 
         Raises:
             capo_elasticsearch_service.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access a not supported operation. Gives http status code of 409.</p>
@@ -3174,8 +3174,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Removes the specified set of tags from the specified Elasticsearch domain.</p>
 
         Args:
-            arn: <p>Specifies the <code>ARN</code> for the Elasticsearch domain from which you want to delete the specified tags.</p>
-            tag_keys: <p>Specifies the <code>TagKey</code> list which you want to remove from the Elasticsearch domain.</p>
+            arn (str): <p>Specifies the <code>ARN</code> for the Elasticsearch domain from which you want to delete the specified tags.</p>
+            tag_keys (list[str]): <p>Specifies the <code>TagKey</code> list which you want to remove from the Elasticsearch domain.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3223,8 +3223,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Revokes access to an Amazon OpenSearch Service domain that was provided through an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain.</p>
-            account: <p>The account ID to revoke access from.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain.</p>
+            account (str): <p>The account ID to revoke access from.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3275,7 +3275,7 @@ class AsyncElasticsearchServiceClient:
         """<p>Schedules a service software update for an Amazon ES domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain that you want to update to the latest service software.</p>
+            domain_name (str): <p>The name of the domain that you want to update to the latest service software.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3334,10 +3334,10 @@ class AsyncElasticsearchServiceClient:
         """<p>Manages a cloned blue/green upgrade that is in progress on a domain. Use it to shift a percentage of search traffic to the cloned cluster, to cut over to the cloned cluster or back to the primary cluster, or to change the retention period. Specify exactly one of <code>TrafficSplitOptions</code>, <code>CutoverOptions</code>, or <code>RetentionOptions</code> in each request.</p>
 
         Args:
-            domain_name: <p>The name of the domain that has a cloned blue/green upgrade in progress.</p>
-            traffic_split_options: <p>Shifts a percentage of search traffic from the primary cluster to the cloned cluster.</p>
-            cutover_options: <p>Cuts the domain over to the cloned cluster or back to the primary cluster.</p>
-            retention_options: <p>Changes the retention period, or ends it after cutover completes.</p>
+            domain_name (str): <p>The name of the domain that has a cloned blue/green upgrade in progress.</p>
+            traffic_split_options (capo_elasticsearch_service.types.traffic_split_request_options.TrafficSplitRequestOptions, optional): <p>Shifts a percentage of search traffic from the primary cluster to the cloned cluster.</p>
+            cutover_options (capo_elasticsearch_service.types.cutover_request_options.CutoverRequestOptions, optional): <p>Cuts the domain over to the cloned cluster or back to the primary cluster.</p>
+            retention_options (capo_elasticsearch_service.types.retention_options.RetentionOptions, optional): <p>Changes the retention period, or ends it after cutover completes.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3448,26 +3448,26 @@ class AsyncElasticsearchServiceClient:
         """<p>Modifies the cluster configuration of the specified Elasticsearch domain, setting as setting the instance type and the number of instances. </p>
 
         Args:
-            domain_name: <p>The name of the Elasticsearch domain that you are updating. </p>
-            elasticsearch_cluster_config: <p>The type and number of instances to instantiate for the domain cluster.</p>
-            ebs_options: <p>Specify the type and size of the EBS volume that you want to use. </p>
-            snapshot_options: <p>Option to set the time, in UTC format, for the daily automated snapshot. Default value is <code>0</code> hours. </p>
-            vpc_options: <p>Options to specify the subnets and security groups for VPC endpoint. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html#es-creating-vpc" target="_blank">Creating a VPC</a> in <i>VPC Endpoints for Amazon Elasticsearch Service Domains</i></p>
-            cognito_options: <p>Options to specify the Cognito user and identity pools for Kibana authentication. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-cognito-auth.html" target="_blank">Amazon Cognito Authentication for Kibana</a>.</p>
-            advanced_options: <p>Modifies the advanced option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
-            access_policies: <p>IAM access policy as a JSON-formatted string.</p>
-            log_publishing_options: <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
-            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
-            domain_endpoint_options: <p>Options to specify configuration that will be applied to the domain endpoint.</p>
-            advanced_security_options: <p>Specifies advanced security options.</p>
-            node_to_node_encryption_options: <p>Specifies the NodeToNodeEncryptionOptions.</p>
-            encryption_at_rest_options: <p>Specifies the Encryption At Rest Options.</p>
-            auto_tune_options: <p>Specifies Auto-Tune options.</p>
-            dry_run: <p> This flag, when set to True, specifies whether the <code>UpdateElasticsearchDomain</code> request should return the results of validation checks without actually applying the change. This flag, when set to True, specifies the deployment mechanism through which the update shall be applied on the domain. This will not actually perform the Update. </p>
-            deployment_strategy_options: <p>Specifies the deployment strategy options.</p>
-            automated_snapshot_pause_options: <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
-            use_case: <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
-            engine_mode: <p>The engine mode for the domain. For valid values and requirements, see <code>DomainEngineMode</code>.</p>
+            domain_name (str): <p>The name of the Elasticsearch domain that you are updating. </p>
+            elasticsearch_cluster_config (capo_elasticsearch_service.types.elasticsearch_cluster_config.ElasticsearchClusterConfig, optional): <p>The type and number of instances to instantiate for the domain cluster.</p>
+            ebs_options (capo_elasticsearch_service.types.ebs_options.EBSOptions, optional): <p>Specify the type and size of the EBS volume that you want to use. </p>
+            snapshot_options (capo_elasticsearch_service.types.snapshot_options.SnapshotOptions, optional): <p>Option to set the time, in UTC format, for the daily automated snapshot. Default value is <code>0</code> hours. </p>
+            vpc_options (capo_elasticsearch_service.types.vpc_options.VPCOptions, optional): <p>Options to specify the subnets and security groups for VPC endpoint. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html#es-creating-vpc" target="_blank">Creating a VPC</a> in <i>VPC Endpoints for Amazon Elasticsearch Service Domains</i></p>
+            cognito_options (capo_elasticsearch_service.types.cognito_options.CognitoOptions, optional): <p>Options to specify the Cognito user and identity pools for Kibana authentication. For more information, see <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-cognito-auth.html" target="_blank">Amazon Cognito Authentication for Kibana</a>.</p>
+            advanced_options (dict[str, str], optional): <p>Modifies the advanced option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
+            access_policies (str, optional): <p>IAM access policy as a JSON-formatted string.</p>
+            log_publishing_options (dict[capo_elasticsearch_service.types.log_type.LogType, capo_elasticsearch_service.types.log_publishing_option.LogPublishingOption], optional): <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
+            catalog_options (capo_elasticsearch_service.types.catalog_options.CatalogOptions, optional): <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
+            domain_endpoint_options (capo_elasticsearch_service.types.domain_endpoint_options.DomainEndpointOptions, optional): <p>Options to specify configuration that will be applied to the domain endpoint.</p>
+            advanced_security_options (capo_elasticsearch_service.types.advanced_security_options_input.AdvancedSecurityOptionsInput, optional): <p>Specifies advanced security options.</p>
+            node_to_node_encryption_options (capo_elasticsearch_service.types.node_to_node_encryption_options.NodeToNodeEncryptionOptions, optional): <p>Specifies the NodeToNodeEncryptionOptions.</p>
+            encryption_at_rest_options (capo_elasticsearch_service.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Specifies the Encryption At Rest Options.</p>
+            auto_tune_options (capo_elasticsearch_service.types.auto_tune_options.AutoTuneOptions, optional): <p>Specifies Auto-Tune options.</p>
+            dry_run (bool, optional): <p> This flag, when set to True, specifies whether the <code>UpdateElasticsearchDomain</code> request should return the results of validation checks without actually applying the change. This flag, when set to True, specifies the deployment mechanism through which the update shall be applied on the domain. This will not actually perform the Update. </p>
+            deployment_strategy_options (capo_elasticsearch_service.types.deployment_strategy_options.DeploymentStrategyOptions, optional): <p>Specifies the deployment strategy options.</p>
+            automated_snapshot_pause_options (capo_elasticsearch_service.types.automated_snapshot_pause_request_options.AutomatedSnapshotPauseRequestOptions, optional): <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
+            use_case (capo_elasticsearch_service.types.domain_use_case.DomainUseCase, optional): <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
+            engine_mode (capo_elasticsearch_service.types.domain_engine_mode.DomainEngineMode, optional): <p>The engine mode for the domain. For valid values and requirements, see <code>DomainEngineMode</code>.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3579,9 +3579,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Updates a package for use with Amazon ES domains.</p>
 
         Args:
-            package_id: <p>Unique identifier for the package.</p>
-            package_description: <p>New description of the package.</p>
-            commit_message: <p>An info message for the new version which will be shown as part of <code>GetPackageVersionHistoryResponse</code>.</p>
+            package_id (str): <p>Unique identifier for the package.</p>
+            package_description (str, optional): <p>New description of the package.</p>
+            commit_message (str, optional): <p>An info message for the new version which will be shown as part of <code>GetPackageVersionHistoryResponse</code>.</p>
 
         Raises:
             capo_elasticsearch_service.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.</p>
@@ -3638,8 +3638,8 @@ class AsyncElasticsearchServiceClient:
         """<p>Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
 
         Args:
-            vpc_endpoint_id: <p>Unique identifier of the VPC endpoint to be updated.</p>
-            vpc_options: <p>The security groups and/or subnets to add, remove, or modify.</p>
+            vpc_endpoint_id (str): <p>Unique identifier of the VPC endpoint to be updated.</p>
+            vpc_options (capo_elasticsearch_service.types.vpc_options.VPCOptions): <p>The security groups and/or subnets to add, remove, or modify.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3698,9 +3698,9 @@ class AsyncElasticsearchServiceClient:
         """<p>Allows you to either upgrade your domain or perform an Upgrade eligibility check to a compatible Elasticsearch version.</p>
 
         Args:
-            target_version: <p>The version of Elasticsearch that you intend to upgrade the domain to.</p>
-            perform_check_only: <p> This flag, when set to True, indicates that an Upgrade Eligibility Check needs to be performed. This will not actually perform the Upgrade. </p>
-            deployment_strategy_options: <p>Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set <code>DeploymentStrategy</code> to <code>ClonedBlueGreen</code>.</p>
+            target_version (str): <p>The version of Elasticsearch that you intend to upgrade the domain to.</p>
+            perform_check_only (bool, optional): <p> This flag, when set to True, indicates that an Upgrade Eligibility Check needs to be performed. This will not actually perform the Upgrade. </p>
+            deployment_strategy_options (capo_elasticsearch_service.types.deployment_strategy_override_options.DeploymentStrategyOverrideOptions, optional): <p>Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set <code>DeploymentStrategy</code> to <code>ClonedBlueGreen</code>.</p>
 
         Raises:
             capo_elasticsearch_service.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>

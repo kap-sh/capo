@@ -49,9 +49,9 @@ class SessionResource:
         """<p>Creates a new session context within a workflow run to manage conversation state and acts.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to create the session in.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to create the session in.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -110,11 +110,11 @@ class SessionResource:
         """<p>Lists all sessions within a specific workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to list sessions for.</p>
-            max_results: <p>The maximum number of sessions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned sessions (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to list sessions for.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned sessions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -178,9 +178,9 @@ class AsyncSessionResource:
         """<p>Creates a new session context within a workflow run to manage conversation state and acts.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to create the session in.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to create the session in.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -240,11 +240,11 @@ class AsyncSessionResource:
         """<p>Lists all sessions within a specific workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to list sessions for.</p>
-            max_results: <p>The maximum number of sessions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned sessions (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to list sessions for.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned sessions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

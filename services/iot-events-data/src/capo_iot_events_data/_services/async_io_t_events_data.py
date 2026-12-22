@@ -198,7 +198,7 @@ class AsyncIoTEventsDataClient:
         """<p>Acknowledges one or more alarms. The alarms change to the <code>ACKNOWLEDGED</code> state after you acknowledge them.</p>
 
         Args:
-            acknowledge_action_requests: <p>The list of acknowledge action requests. You can specify up to 10 requests per operation.</p>
+            acknowledge_action_requests (list[capo_iot_events_data.types.acknowledge_alarm_action_request.AcknowledgeAlarmActionRequest]): <p>The list of acknowledge action requests. You can specify up to 10 requests per operation.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -247,7 +247,7 @@ class AsyncIoTEventsDataClient:
         """<p>Deletes one or more detectors that were created. When a detector is deleted, its state will be cleared and the detector will be removed from the list of detectors. The deleted detector will no longer appear if referenced in the <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_ListDetectors.html">ListDetectors</a> API call.</p>
 
         Args:
-            detectors: <p>The list of one or more detectors to be deleted.</p>
+            detectors (list[capo_iot_events_data.types.delete_detector_request.DeleteDetectorRequest]): <p>The list of one or more detectors to be deleted.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -296,7 +296,7 @@ class AsyncIoTEventsDataClient:
         """<p>Disables one or more alarms. The alarms change to the <code>DISABLED</code> state after you disable them.</p>
 
         Args:
-            disable_action_requests: <p>The list of disable action requests. You can specify up to 10 requests per operation.</p>
+            disable_action_requests (list[capo_iot_events_data.types.disable_alarm_action_request.DisableAlarmActionRequest]): <p>The list of disable action requests. You can specify up to 10 requests per operation.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -345,7 +345,7 @@ class AsyncIoTEventsDataClient:
         """<p>Enables one or more alarms. The alarms change to the <code>NORMAL</code> state after you enable them.</p>
 
         Args:
-            enable_action_requests: <p>The list of enable action requests. You can specify up to 10 requests per operation.</p>
+            enable_action_requests (list[capo_iot_events_data.types.enable_alarm_action_request.EnableAlarmActionRequest]): <p>The list of enable action requests. You can specify up to 10 requests per operation.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -396,7 +396,7 @@ class AsyncIoTEventsDataClient:
         """<p>Sends a set of messages to the IoT Events system. Each message payload is transformed into the input you specify (<code>"inputName"</code>) and ingested into any detectors that monitor that input. If multiple messages are sent, the order in which the messages are processed isn't guaranteed. To guarantee ordering, you must send messages one at a time and wait for a successful response.</p>
 
         Args:
-            messages: <p>The list of messages to send. Each message has the following format: <code>'{ "messageId": "string", "inputName": "string", "payload": "string"}'</code> </p>
+            messages (list[capo_iot_events_data.types.message.Message]): <p>The list of messages to send. Each message has the following format: <code>'{ "messageId": "string", "inputName": "string", "payload": "string"}'</code> </p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -447,7 +447,7 @@ class AsyncIoTEventsDataClient:
         """<p>Resets one or more alarms. The alarms return to the <code>NORMAL</code> state after you reset them.</p>
 
         Args:
-            reset_action_requests: <p>The list of reset action requests. You can specify up to 10 requests per operation.</p>
+            reset_action_requests (list[capo_iot_events_data.types.reset_alarm_action_request.ResetAlarmActionRequest]): <p>The list of reset action requests. You can specify up to 10 requests per operation.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -496,7 +496,7 @@ class AsyncIoTEventsDataClient:
         """<p>Changes one or more alarms to the snooze mode. The alarms change to the <code>SNOOZE_DISABLED</code> state after you set them to the snooze mode.</p>
 
         Args:
-            snooze_action_requests: <p>The list of snooze action requests. You can specify up to 10 requests per operation.</p>
+            snooze_action_requests (list[capo_iot_events_data.types.snooze_alarm_action_request.SnoozeAlarmActionRequest]): <p>The list of snooze action requests. You can specify up to 10 requests per operation.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -545,7 +545,7 @@ class AsyncIoTEventsDataClient:
         """<p>Updates the state, variable values, and timer settings of one or more detectors (instances) of a specified detector model.</p>
 
         Args:
-            detectors: <p>The list of detectors (instances) to update, along with the values to update.</p>
+            detectors (list[capo_iot_events_data.types.update_detector_request.UpdateDetectorRequest]): <p>The list of detectors (instances) to update, along with the values to update.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -595,8 +595,8 @@ class AsyncIoTEventsDataClient:
         """<p>Retrieves information about an alarm.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
-            key_value: <p>The value of the key used as a filter to select only the alarms associated with the <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_CreateAlarmModel.html#iotevents-CreateAlarmModel-request-key">key</a>.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
+            key_value (str, optional): <p>The value of the key used as a filter to select only the alarms associated with the <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_CreateAlarmModel.html#iotevents-CreateAlarmModel-request-key">key</a>.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -651,8 +651,8 @@ class AsyncIoTEventsDataClient:
         """<p>Returns information about the specified detector (instance).</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model whose detectors (instances) you want information about.</p>
-            key_value: <p>A filter used to limit results to detectors (instances) created because of the given key ID.</p>
+            detector_model_name (str): <p>The name of the detector model whose detectors (instances) you want information about.</p>
+            key_value (str, optional): <p>A filter used to limit results to detectors (instances) created because of the given key ID.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -708,9 +708,9 @@ class AsyncIoTEventsDataClient:
         """<p>Lists one or more alarms. The operation returns only the metadata associated with each alarm.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -769,10 +769,10 @@ class AsyncIoTEventsDataClient:
         """<p>Lists detectors (the instances of a detector model).</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model whose detectors (instances) are listed.</p>
-            state_name: <p>A filter that limits results to those detectors (instances) in the given state.</p>
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            detector_model_name (str): <p>The name of the detector model whose detectors (instances) are listed.</p>
+            state_name (str, optional): <p>A filter that limits results to those detectors (instances) in the given state.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events_data.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>

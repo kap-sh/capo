@@ -53,8 +53,8 @@ class SecurityPolicy:
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security policy.</p>
-            name: <p>The name of the security policy.</p>
+            type (str): <p>The type of security policy.</p>
+            name (str): <p>The name of the security policy.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -113,12 +113,12 @@ class SecurityPolicy:
         """<p>Updates an OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of access policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the new policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of access policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the new policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -180,9 +180,9 @@ class SecurityPolicy:
         """<p>Deletes an OpenSearch Serverless security policy.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -239,10 +239,10 @@ class SecurityPolicy:
         """<p>Returns information about configured OpenSearch Serverless security policies.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            resource: <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
-            next_token: <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            type (str): <p>The type of policy.</p>
+            resource (list[str], optional): <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
+            next_token (str, optional): <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -300,8 +300,8 @@ class AsyncSecurityPolicy:
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security policy.</p>
-            name: <p>The name of the security policy.</p>
+            type (str): <p>The type of security policy.</p>
+            name (str): <p>The name of the security policy.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -361,12 +361,12 @@ class AsyncSecurityPolicy:
         """<p>Updates an OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of access policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the new policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of access policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the new policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -429,9 +429,9 @@ class AsyncSecurityPolicy:
         """<p>Deletes an OpenSearch Serverless security policy.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -489,10 +489,10 @@ class AsyncSecurityPolicy:
         """<p>Returns information about configured OpenSearch Serverless security policies.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            resource: <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
-            next_token: <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            type (str): <p>The type of policy.</p>
+            resource (list[str], optional): <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
+            next_token (str, optional): <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

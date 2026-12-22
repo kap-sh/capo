@@ -68,13 +68,13 @@ class RunCacheResource:
         """<p>Creates a run cache to store and reference task outputs from completed private runs. Specify an Amazon S3 location where Amazon Web Services HealthOmics saves the cached data. This data must be immediately accessible and not in an archived state. You can save intermediate task files to a run cache if they are declared as task outputs in the workflow definition file.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-create.html">Creating a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            cache_behavior: <p>Default cache behavior for runs that use this cache. Supported values are:</p> <p> <code>CACHE_ON_FAILURE</code>: Caches task outputs from completed tasks for runs that fail. This setting is useful if you're debugging a workflow that fails after several tasks completed successfully. The subsequent run uses the cache outputs for previously-completed tasks if the task definition, inputs, and container in ECR are identical to the prior run.</p> <p> <code>CACHE_ALWAYS</code>: Caches task outputs from completed tasks for all runs. This setting is useful in development mode, but do not use it in a production setting.</p> <p>If you don't specify a value, the default behavior is CACHE_ON_FAILURE. When you start a run that uses this cache, you can override the default cache behavior.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html#run-cache-behavior">Run cache behavior</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
-            cache_s3_location: <p>Specify the S3 location for storing the cached task outputs. This data must be immediately accessible (not in an archived state).</p>
-            description: <p>Enter a description of the run cache.</p>
-            name: <p>Enter a user-friendly name for the run cache.</p>
-            request_id: <p>A unique request token, to ensure idempotency. If you don't specify a token, Amazon Web Services HealthOmics automatically generates a universally unique identifier (UUID) for the request.</p>
-            tags: <p>Specify one or more tags to associate with this run cache.</p>
-            cache_bucket_owner_id: <p>The Amazon Web Services account ID of the expected owner of the S3 bucket for the run cache. If not provided, your account ID is set as the owner of the bucket.</p>
+            cache_behavior (str, optional): <p>Default cache behavior for runs that use this cache. Supported values are:</p> <p> <code>CACHE_ON_FAILURE</code>: Caches task outputs from completed tasks for runs that fail. This setting is useful if you're debugging a workflow that fails after several tasks completed successfully. The subsequent run uses the cache outputs for previously-completed tasks if the task definition, inputs, and container in ECR are identical to the prior run.</p> <p> <code>CACHE_ALWAYS</code>: Caches task outputs from completed tasks for all runs. This setting is useful in development mode, but do not use it in a production setting.</p> <p>If you don't specify a value, the default behavior is CACHE_ON_FAILURE. When you start a run that uses this cache, you can override the default cache behavior.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html#run-cache-behavior">Run cache behavior</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
+            cache_s3_location (str): <p>Specify the S3 location for storing the cached task outputs. This data must be immediately accessible (not in an archived state).</p>
+            description (str, optional): <p>Enter a description of the run cache.</p>
+            name (str, optional): <p>Enter a user-friendly name for the run cache.</p>
+            request_id (str, optional): <p>A unique request token, to ensure idempotency. If you don't specify a token, Amazon Web Services HealthOmics automatically generates a universally unique identifier (UUID) for the request.</p>
+            tags (dict[str, str], optional): <p>Specify one or more tags to associate with this run cache.</p>
+            cache_bucket_owner_id (str, optional): <p>The Amazon Web Services account ID of the expected owner of the S3 bucket for the run cache. If not provided, your account ID is set as the owner of the bucket.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -137,7 +137,7 @@ class RunCacheResource:
         """<p>Retrieves detailed information about the specified run cache using its ID.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching for Amazon Web Services HealthOmics runs</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The identifier of the run cache to retrieve.</p>
+            id (str): <p>The identifier of the run cache to retrieve.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -194,10 +194,10 @@ class RunCacheResource:
         """<p>Updates a run cache using its ID and returns a response with no body if the operation is successful. You can update the run cache description, name, or the default run cache behavior with <code>CACHE_ON_FAILURE</code> or <code>CACHE_ALWAYS</code>. To confirm that your run cache settings have been properly updated, use the <code>GetRunCache</code> API operation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html">How call caching works</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            cache_behavior: <p>Update the default run cache behavior.</p>
-            description: <p>Update the run cache description.</p>
-            id: <p>The identifier of the run cache you want to update.</p>
-            name: <p>Update the name of the run cache.</p>
+            cache_behavior (str, optional): <p>Update the default run cache behavior.</p>
+            description (str, optional): <p>Update the run cache description.</p>
+            id (str): <p>The identifier of the run cache you want to update.</p>
+            name (str, optional): <p>Update the name of the run cache.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -253,7 +253,7 @@ class RunCacheResource:
         """<p>Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 <code>Delete</code> operations. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-delete.html">Deleting a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>Run cache identifier for the cache you want to delete.</p>
+            id (str): <p>Run cache identifier for the cache you want to delete.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -304,8 +304,8 @@ class RunCacheResource:
         """<p>Retrieves a list of your run caches and the metadata for each cache.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            starting_token: <p>Optional pagination token returned from a prior call to the <code>ListRunCaches</code> API operation.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            starting_token (str, optional): <p>Optional pagination token returned from a prior call to the <code>ListRunCaches</code> API operation.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -378,13 +378,13 @@ class AsyncRunCacheResource:
         """<p>Creates a run cache to store and reference task outputs from completed private runs. Specify an Amazon S3 location where Amazon Web Services HealthOmics saves the cached data. This data must be immediately accessible and not in an archived state. You can save intermediate task files to a run cache if they are declared as task outputs in the workflow definition file.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-create.html">Creating a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            cache_behavior: <p>Default cache behavior for runs that use this cache. Supported values are:</p> <p> <code>CACHE_ON_FAILURE</code>: Caches task outputs from completed tasks for runs that fail. This setting is useful if you're debugging a workflow that fails after several tasks completed successfully. The subsequent run uses the cache outputs for previously-completed tasks if the task definition, inputs, and container in ECR are identical to the prior run.</p> <p> <code>CACHE_ALWAYS</code>: Caches task outputs from completed tasks for all runs. This setting is useful in development mode, but do not use it in a production setting.</p> <p>If you don't specify a value, the default behavior is CACHE_ON_FAILURE. When you start a run that uses this cache, you can override the default cache behavior.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html#run-cache-behavior">Run cache behavior</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
-            cache_s3_location: <p>Specify the S3 location for storing the cached task outputs. This data must be immediately accessible (not in an archived state).</p>
-            description: <p>Enter a description of the run cache.</p>
-            name: <p>Enter a user-friendly name for the run cache.</p>
-            request_id: <p>A unique request token, to ensure idempotency. If you don't specify a token, Amazon Web Services HealthOmics automatically generates a universally unique identifier (UUID) for the request.</p>
-            tags: <p>Specify one or more tags to associate with this run cache.</p>
-            cache_bucket_owner_id: <p>The Amazon Web Services account ID of the expected owner of the S3 bucket for the run cache. If not provided, your account ID is set as the owner of the bucket.</p>
+            cache_behavior (str, optional): <p>Default cache behavior for runs that use this cache. Supported values are:</p> <p> <code>CACHE_ON_FAILURE</code>: Caches task outputs from completed tasks for runs that fail. This setting is useful if you're debugging a workflow that fails after several tasks completed successfully. The subsequent run uses the cache outputs for previously-completed tasks if the task definition, inputs, and container in ECR are identical to the prior run.</p> <p> <code>CACHE_ALWAYS</code>: Caches task outputs from completed tasks for all runs. This setting is useful in development mode, but do not use it in a production setting.</p> <p>If you don't specify a value, the default behavior is CACHE_ON_FAILURE. When you start a run that uses this cache, you can override the default cache behavior.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html#run-cache-behavior">Run cache behavior</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
+            cache_s3_location (str): <p>Specify the S3 location for storing the cached task outputs. This data must be immediately accessible (not in an archived state).</p>
+            description (str, optional): <p>Enter a description of the run cache.</p>
+            name (str, optional): <p>Enter a user-friendly name for the run cache.</p>
+            request_id (str, optional): <p>A unique request token, to ensure idempotency. If you don't specify a token, Amazon Web Services HealthOmics automatically generates a universally unique identifier (UUID) for the request.</p>
+            tags (dict[str, str], optional): <p>Specify one or more tags to associate with this run cache.</p>
+            cache_bucket_owner_id (str, optional): <p>The Amazon Web Services account ID of the expected owner of the S3 bucket for the run cache. If not provided, your account ID is set as the owner of the bucket.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -448,7 +448,7 @@ class AsyncRunCacheResource:
         """<p>Retrieves detailed information about the specified run cache using its ID.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching for Amazon Web Services HealthOmics runs</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The identifier of the run cache to retrieve.</p>
+            id (str): <p>The identifier of the run cache to retrieve.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -506,10 +506,10 @@ class AsyncRunCacheResource:
         """<p>Updates a run cache using its ID and returns a response with no body if the operation is successful. You can update the run cache description, name, or the default run cache behavior with <code>CACHE_ON_FAILURE</code> or <code>CACHE_ALWAYS</code>. To confirm that your run cache settings have been properly updated, use the <code>GetRunCache</code> API operation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/how-run-cache.html">How call caching works</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            cache_behavior: <p>Update the default run cache behavior.</p>
-            description: <p>Update the run cache description.</p>
-            id: <p>The identifier of the run cache you want to update.</p>
-            name: <p>Update the name of the run cache.</p>
+            cache_behavior (str, optional): <p>Update the default run cache behavior.</p>
+            description (str, optional): <p>Update the run cache description.</p>
+            id (str): <p>The identifier of the run cache you want to update.</p>
+            name (str, optional): <p>Update the name of the run cache.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -566,7 +566,7 @@ class AsyncRunCacheResource:
         """<p>Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 <code>Delete</code> operations. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-delete.html">Deleting a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>Run cache identifier for the cache you want to delete.</p>
+            id (str): <p>Run cache identifier for the cache you want to delete.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -618,8 +618,8 @@ class AsyncRunCacheResource:
         """<p>Retrieves a list of your run caches and the metadata for each cache.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            starting_token: <p>Optional pagination token returned from a prior call to the <code>ListRunCaches</code> API operation.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            starting_token (str, optional): <p>Optional pagination token returned from a prior call to the <code>ListRunCaches</code> API operation.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

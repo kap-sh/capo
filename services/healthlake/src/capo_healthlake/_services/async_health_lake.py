@@ -285,13 +285,13 @@ class AsyncHealthLakeClient:
         """<p>Creates a data transformation profile in DRAFT state. Specify a built-in starter profile, an existing profile version, raw profile content, or a sample data file as the source.</p>
 
         Args:
-            source_format: <p>The source data format that this profile converts from (Consolidated Clinical Document Architecture (C-CDA) or Comma-separated values (CSV)).</p>
-            source: <p>The source for the initial profile content. Specify a built-in starter profile, an existing profile version to clone, raw profile content for CI/CD workflows, or a sample data file in Amazon S3.</p>
-            kms_key_id: <p>The Amazon Web Services Key Management Service (Amazon Web Services KMS) key identifier used to encrypt the profile content at rest.</p>
-            profile_description: <p>A human-readable description of the profile's purpose.</p>
-            profile_name: <p>A name for the data transformation profile.</p>
-            tags: <p>The tags to associate with the profile at creation time.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            source_format (capo_healthlake.types.source_format.SourceFormat): <p>The source data format that this profile converts from (Consolidated Clinical Document Architecture (C-CDA) or Comma-separated values (CSV)).</p>
+            source (capo_healthlake.types.create_data_transformation_profile_source.CreateDataTransformationProfileSource): <p>The source for the initial profile content. Specify a built-in starter profile, an existing profile version to clone, raw profile content for CI/CD workflows, or a sample data file in Amazon S3.</p>
+            kms_key_id (str, optional): <p>The Amazon Web Services Key Management Service (Amazon Web Services KMS) key identifier used to encrypt the profile content at rest.</p>
+            profile_description (str, optional): <p>A human-readable description of the profile's purpose.</p>
+            profile_name (str): <p>A name for the data transformation profile.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the profile at creation time.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -394,17 +394,17 @@ class AsyncHealthLakeClient:
         """<p>Create a FHIR-enabled data store.</p>
 
         Args:
-            datastore_name: <p>The data store name (user-generated).</p>
-            datastore_type_version: <p>The FHIR release version supported by the data store. Current support is for version <code>R4</code>.</p>
-            sse_configuration: <p>The server-side encryption key configuration for a customer-provided encryption key specified for creating a data store. </p>
-            preload_data_config: <p>An optional parameter to preload (import) open source Synthea FHIR data upon creation of the data store.</p>
-            client_token: <p>An optional user-provided token to ensure API idempotency.</p>
-            tags: <p>The resource tags applied to a data store when it is created.</p>
-            identity_provider_configuration: <p>The identity provider configuration to use for the data store.</p>
-            analytics_configuration: <p>The analytics configuration for the data store.</p>
-            nlp_configuration: <p>The natural language processing (NLP) configuration for the data store.</p>
-            profile_configuration: <p>The profile configuration for the data store.</p>
-            backup_configuration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
+            datastore_name (str, optional): <p>The data store name (user-generated).</p>
+            datastore_type_version (capo_healthlake.types.fhir_version.FHIRVersion): <p>The FHIR release version supported by the data store. Current support is for version <code>R4</code>.</p>
+            sse_configuration (capo_healthlake.types.sse_configuration.SseConfiguration, optional): <p>The server-side encryption key configuration for a customer-provided encryption key specified for creating a data store. </p>
+            preload_data_config (capo_healthlake.types.preload_data_config.PreloadDataConfig, optional): <p>An optional parameter to preload (import) open source Synthea FHIR data upon creation of the data store.</p>
+            client_token (str, optional): <p>An optional user-provided token to ensure API idempotency.</p>
+            tags (list[capo_healthlake.types.tag.Tag], optional): <p>The resource tags applied to a data store when it is created.</p>
+            identity_provider_configuration (capo_healthlake.types.identity_provider_configuration.IdentityProviderConfiguration, optional): <p>The identity provider configuration to use for the data store.</p>
+            analytics_configuration (capo_healthlake.types.analytics_configuration.AnalyticsConfiguration, optional): <p>The analytics configuration for the data store.</p>
+            nlp_configuration (capo_healthlake.types.nlp_configuration.NlpConfiguration, optional): <p>The natural language processing (NLP) configuration for the data store.</p>
+            profile_configuration (capo_healthlake.types.profile_configuration.ProfileConfiguration, optional): <p>The profile configuration for the data store.</p>
+            backup_configuration (capo_healthlake.types.backup_configuration.BackupConfiguration, optional): The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -474,7 +474,7 @@ class AsyncHealthLakeClient:
         """<p>Deletes a data transformation profile and all its versions, including the DRAFT and all published versions.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile to delete.</p>
+            profile_id (str): <p>The unique identifier of the profile to delete.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -524,7 +524,7 @@ class AsyncHealthLakeClient:
         """<p>Delete a FHIR-enabled data store.</p>
 
         Args:
-            datastore_id: <p> The Amazon Web Services-generated identifier for the data store to be deleted.</p>
+            datastore_id (str): <p> The Amazon Web Services-generated identifier for the data store to be deleted.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -575,7 +575,7 @@ class AsyncHealthLakeClient:
         """<p>Describes a data transformation job, including its current status, configuration, and progress information.</p>
 
         Args:
-            job_id: <p>The unique identifier of the data transformation job to describe.</p>
+            job_id (str): <p>The unique identifier of the data transformation job to describe.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -628,10 +628,10 @@ class AsyncHealthLakeClient:
         """Wait for data_transformation_job_completed.
 
         Args:
-            job_id: <p>The unique identifier of the data transformation job to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The unique identifier of the data transformation job to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -694,7 +694,7 @@ class AsyncHealthLakeClient:
         """<p>Get properties for a FHIR-enabled data store.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_healthlake.errors.internal_server_exception.InternalServerException: <p>An unknown internal error occurred in the service.</p>
@@ -746,10 +746,10 @@ class AsyncHealthLakeClient:
         """Wait for fhir_datastore_active.
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -811,10 +811,10 @@ class AsyncHealthLakeClient:
         """Wait for fhir_datastore_deleted.
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -856,8 +856,8 @@ class AsyncHealthLakeClient:
         """<p>Get FHIR export job properties.</p>
 
         Args:
-            datastore_id: <p>The data store identifier from which FHIR data is being exported from.</p>
-            job_id: <p>The export job identifier.</p>
+            datastore_id (str): <p>The data store identifier from which FHIR data is being exported from.</p>
+            job_id (str): <p>The export job identifier.</p>
 
         Raises:
             capo_healthlake.errors.internal_server_exception.InternalServerException: <p>An unknown internal error occurred in the service.</p>
@@ -911,11 +911,11 @@ class AsyncHealthLakeClient:
         """Wait for fhir_export_job_completed.
 
         Args:
-            datastore_id: <p>The data store identifier from which FHIR data is being exported from.</p>
-            job_id: <p>The export job identifier.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier from which FHIR data is being exported from.</p>
+            job_id (str): <p>The export job identifier.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -992,8 +992,8 @@ class AsyncHealthLakeClient:
         """<p>Get the import job properties to learn more about the job or job progress.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            job_id: <p>The import job identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            job_id (str): <p>The import job identifier.</p>
 
         Raises:
             capo_healthlake.errors.internal_server_exception.InternalServerException: <p>An unknown internal error occurred in the service.</p>
@@ -1047,11 +1047,11 @@ class AsyncHealthLakeClient:
         """Wait for fhir_import_job_completed.
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            job_id: <p>The import job identifier.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
+            job_id (str): <p>The import job identifier.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1112,8 +1112,8 @@ class AsyncHealthLakeClient:
         """<p>Retrieves a data transformation profile's metadata and profile content at a specific version. Specify version 0 to retrieve the DRAFT, a version number between 1 and 99 to retrieve a specific published version, or omit the version to retrieve the latest published version.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile to retrieve.</p>
-            profile_version: <p>The version number to retrieve. Specify 0 to retrieve the DRAFT version. If you omit this parameter, the service returns the latest published version.</p>
+            profile_id (str): <p>The unique identifier of the profile to retrieve.</p>
+            profile_version (int, optional): <p>The version number to retrieve. Specify 0 to retrieve the DRAFT version. If you omit this parameter, the service returns the latest published version.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1188,12 +1188,12 @@ class AsyncHealthLakeClient:
         """<p>Lists data transformation jobs for your Amazon Web Services account. Results can be filtered by status, job name, and submit time window. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of jobs to return per page. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
-            job_status: <p>Filters the results to include only jobs with the specified status.</p>
-            job_name: <p>Filters the results to include only jobs with the specified name.</p>
-            submitted_after: <p>Filters the results to include only jobs submitted at or after this timestamp.</p>
-            submitted_before: <p>Filters the results to include only jobs submitted at or before this timestamp.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return per page. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
+            job_status (capo_healthlake.types.transformation_job_status.TransformationJobStatus, optional): <p>Filters the results to include only jobs with the specified status.</p>
+            job_name (str, optional): <p>Filters the results to include only jobs with the specified name.</p>
+            submitted_after (datetime.datetime, optional): <p>Filters the results to include only jobs submitted at or after this timestamp.</p>
+            submitted_before (datetime.datetime, optional): <p>Filters the results to include only jobs submitted at or before this timestamp.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1292,9 +1292,9 @@ class AsyncHealthLakeClient:
         """<p>Lists all data transformation profiles in your account, returning the latest version summary for each. Use <code>GetDataTransformationProfile</code> to retrieve profile content. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            source_format: <p>Filters the results by source data format.</p>
-            max_results: <p>The maximum number of profiles to return per page. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
+            source_format (capo_healthlake.types.source_format.SourceFormat): <p>Filters the results by source data format.</p>
+            max_results (int, optional): <p>The maximum number of profiles to return per page. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1377,9 +1377,9 @@ class AsyncHealthLakeClient:
         """<p>Lists all versions of a specific data transformation profile (DRAFT and published), in reverse chronological order (newest first). Use <code>GetDataTransformationProfile</code> to retrieve profile content. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile whose versions to list.</p>
-            max_results: <p>The maximum number of profile versions to return per page. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
+            profile_id (str): <p>The unique identifier of the profile whose versions to list.</p>
+            max_results (int, optional): <p>The maximum number of profile versions to return per page. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The pagination token from a previous response. Pass this value to retrieve the next page of results.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1467,9 +1467,9 @@ class AsyncHealthLakeClient:
         """<p>List all FHIR-enabled data stores in a user’s account, regardless of data store status.</p>
 
         Args:
-            filter: <p>List all filters associated with a FHIR data store request.</p>
-            next_token: <p>The token used to retrieve the next page of data stores when results are paginated.</p>
-            max_results: <p>The maximum number of data stores returned on a page.</p>
+            filter (capo_healthlake.types.datastore_filter.DatastoreFilter, optional): <p>List all filters associated with a FHIR data store request.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of data stores when results are paginated.</p>
+            max_results (int, optional): <p>The maximum number of data stores returned on a page.</p>
 
         Raises:
             capo_healthlake.errors.internal_server_exception.InternalServerException: <p>An unknown internal error occurred in the service.</p>
@@ -1559,13 +1559,13 @@ class AsyncHealthLakeClient:
         """<p>Lists all FHIR export jobs associated with an account and their statuses.</p>
 
         Args:
-            datastore_id: <p>Limits the response to the export job with the specified data store ID. </p>
-            next_token: <p>A pagination token used to identify the next page of results to return.</p>
-            max_results: <p>Limits the number of results returned for a ListFHIRExportJobs to a maximum quantity specified by the user.</p>
-            job_name: <p>Limits the response to the export job with the specified job name. </p>
-            job_status: <p>Limits the response to export jobs with the specified job status. </p>
-            submitted_before: <p>Limits the response to FHIR export jobs submitted before a user- specified date.</p>
-            submitted_after: <p>Limits the response to FHIR export jobs submitted after a user-specified date.</p>
+            datastore_id (str): <p>Limits the response to the export job with the specified data store ID. </p>
+            next_token (str, optional): <p>A pagination token used to identify the next page of results to return.</p>
+            max_results (int, optional): <p>Limits the number of results returned for a ListFHIRExportJobs to a maximum quantity specified by the user.</p>
+            job_name (str, optional): <p>Limits the response to the export job with the specified job name. </p>
+            job_status (capo_healthlake.types.job_status.JobStatus, optional): <p>Limits the response to export jobs with the specified job status. </p>
+            submitted_before (datetime.datetime, optional): <p>Limits the response to FHIR export jobs submitted before a user- specified date.</p>
+            submitted_after (datetime.datetime, optional): <p>Limits the response to FHIR export jobs submitted after a user-specified date.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1675,13 +1675,13 @@ class AsyncHealthLakeClient:
         """<p>List all FHIR import jobs associated with an account and their statuses.</p>
 
         Args:
-            datastore_id: <p>Limits the response to the import job with the specified data store ID. </p>
-            next_token: <p>The pagination token used to identify the next page of results to return.</p>
-            max_results: <p>Limits the number of results returned for <code>ListFHIRImportJobs</code> to a maximum quantity specified by the user.</p>
-            job_name: <p>Limits the response to the import job with the specified job name. </p>
-            job_status: <p>Limits the response to the import job with the specified job status. </p>
-            submitted_before: <p>Limits the response to FHIR import jobs submitted before a user- specified date. </p>
-            submitted_after: <p>Limits the response to FHIR import jobs submitted after a user-specified date.</p>
+            datastore_id (str): <p>Limits the response to the import job with the specified data store ID. </p>
+            next_token (str, optional): <p>The pagination token used to identify the next page of results to return.</p>
+            max_results (int, optional): <p>Limits the number of results returned for <code>ListFHIRImportJobs</code> to a maximum quantity specified by the user.</p>
+            job_name (str, optional): <p>Limits the response to the import job with the specified job name. </p>
+            job_status (capo_healthlake.types.job_status.JobStatus, optional): <p>Limits the response to the import job with the specified job status. </p>
+            submitted_before (datetime.datetime, optional): <p>Limits the response to FHIR import jobs submitted before a user- specified date. </p>
+            submitted_after (datetime.datetime, optional): <p>Limits the response to FHIR import jobs submitted after a user-specified date.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1779,7 +1779,7 @@ class AsyncHealthLakeClient:
         """<p>Returns a list of all existing tags associated with a data store.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the data store to which tags are being added.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the data store to which tags are being added.</p>
 
         Raises:
             capo_healthlake.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested data store was not found.</p>
@@ -1833,10 +1833,10 @@ class AsyncHealthLakeClient:
         """<p>Promotes the current DRAFT version of a data transformation profile to a new immutable published version. Also supports rollback by publishing from a previously published version.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile to publish.</p>
-            source_format: <p>The source data format of the profile.</p>
-            from_existing_version: <p>The version number of a previously published version to republish as the new latest version. Use this parameter for rollback scenarios. If you omit this parameter, the service publishes the current DRAFT version.</p>
-            change_description: <p>A description of what changed or why this version is being published.</p>
+            profile_id (str): <p>The unique identifier of the profile to publish.</p>
+            source_format (capo_healthlake.types.source_format.SourceFormat): <p>The source data format of the profile.</p>
+            from_existing_version (int, optional): <p>The version number of a previously published version to republish as the new latest version. Use this parameter for rollback scenarios. If you omit this parameter, the service publishes the current DRAFT version.</p>
+            change_description (str, optional): <p>A description of what changed or why this version is being published.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1915,16 +1915,16 @@ class AsyncHealthLakeClient:
         """Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
 
         Args:
-            source_datastore_id: The identifier of the source data store to restore from.
-            restore_configuration: The restore configuration specifying the type and parameters for the restore.
-            datastore_name: The name for the restored data store.
-            sse_configuration: The server-side encryption key configuration for the restored data store.
-            client_token: An optional user-provided token to ensure API idempotency of the restore.
-            tags: The resource tags applied to the restored data store.
-            identity_provider_configuration: The identity provider configuration for the restored data store.
-            analytics_configuration: The analytics configuration for the restored data store.
-            nlp_configuration: The NLP configuration for the restored data store.
-            profile_configuration: The profile configuration for the restored data store.
+            source_datastore_id (str): The identifier of the source data store to restore from.
+            restore_configuration (capo_healthlake.types.restore_configuration.RestoreConfiguration): The restore configuration specifying the type and parameters for the restore.
+            datastore_name (str, optional): The name for the restored data store.
+            sse_configuration (capo_healthlake.types.sse_configuration.SseConfiguration, optional): The server-side encryption key configuration for the restored data store.
+            client_token (str, optional): An optional user-provided token to ensure API idempotency of the restore.
+            tags (list[capo_healthlake.types.tag.Tag], optional): The resource tags applied to the restored data store.
+            identity_provider_configuration (capo_healthlake.types.identity_provider_configuration.IdentityProviderConfiguration, optional): The identity provider configuration for the restored data store.
+            analytics_configuration (capo_healthlake.types.analytics_configuration.AnalyticsConfiguration, optional): The analytics configuration for the restored data store.
+            nlp_configuration (capo_healthlake.types.nlp_configuration.NlpConfiguration, optional): The NLP configuration for the restored data store.
+            profile_configuration (capo_healthlake.types.profile_configuration.ProfileConfiguration, optional): The profile configuration for the restored data store.
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2007,14 +2007,14 @@ class AsyncHealthLakeClient:
         """<p>Starts an asynchronous data transformation job that converts source files from Amazon Simple Storage Service (Amazon S3) and writes the output to Amazon S3 or HealthLake.</p>
 
         Args:
-            input_data_config: <p>The Amazon S3 location and format of the source files to transform.</p>
-            output_data_config: <p>The Amazon S3 output location and Amazon Web Services Key Management Service (Amazon Web Services KMS) encryption configuration.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that HealthLake assumes to read from and write to the specified Amazon S3 locations.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
-            job_name: <p>A descriptive name for the data transformation job.</p>
-            profile_id: <p>The unique identifier of the data transformation profile to use for conversion.</p>
-            drift_detection_enabled: <p>Specifies whether drift detection is enabled for this job. When enabled, HealthLake writes a drift report to the output Amazon S3 location alongside the converted files.</p>
-            provenance_enabled: <p>Specifies whether FHIR R4 Provenance resource generation is enabled for this transformation job. When provenance is enabled, the service also generates related DocumentReference and Device resources. If you don't specify a value, the default is <code>true</code>. To disable provenance output, set this parameter to <code>false</code>.</p>
+            input_data_config (capo_healthlake.types.transformation_input_data_config.TransformationInputDataConfig): <p>The Amazon S3 location and format of the source files to transform.</p>
+            output_data_config (capo_healthlake.types.transformation_output_data_config.TransformationOutputDataConfig): <p>The Amazon S3 output location and Amazon Web Services Key Management Service (Amazon Web Services KMS) encryption configuration.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that HealthLake assumes to read from and write to the specified Amazon S3 locations.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            job_name (str, optional): <p>A descriptive name for the data transformation job.</p>
+            profile_id (str): <p>The unique identifier of the data transformation profile to use for conversion.</p>
+            drift_detection_enabled (bool, optional): <p>Specifies whether drift detection is enabled for this job. When enabled, HealthLake writes a drift report to the output Amazon S3 location alongside the converted files.</p>
+            provenance_enabled (bool, optional): <p>Specifies whether FHIR R4 Provenance resource generation is enabled for this transformation job. When provenance is enabled, the service also generates related DocumentReference and Device resources. If you don't specify a value, the default is <code>true</code>. To disable provenance output, set this parameter to <code>false</code>.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2080,11 +2080,11 @@ class AsyncHealthLakeClient:
         """<p>Start a FHIR export job.</p>
 
         Args:
-            job_name: <p>The export job name.</p>
-            output_data_config: <p>The output data configuration supplied when the export job was started.</p>
-            datastore_id: <p>The data store identifier from which files are being exported.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) used during initiation of the export job.</p>
-            client_token: <p>An optional user provided token used for ensuring API idempotency.</p>
+            job_name (str, optional): <p>The export job name.</p>
+            output_data_config (capo_healthlake.types.output_data_config.OutputDataConfig): <p>The output data configuration supplied when the export job was started.</p>
+            datastore_id (str): <p>The data store identifier from which files are being exported.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) used during initiation of the export job.</p>
+            client_token (str, optional): <p>An optional user provided token used for ensuring API idempotency.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2164,16 +2164,16 @@ class AsyncHealthLakeClient:
         """<p>Start importing bulk FHIR data into an ACTIVE data store. The import job imports FHIR data found in the <code>InputDataConfig</code> object and stores processing results in the <code>JobOutputDataConfig</code> object.</p>
 
         Args:
-            job_name: <p>The import job name.</p>
-            input_data_config: <p>The input properties for the import job request.</p>
-            datastore_id: <p>The data store identifier.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) that grants access permission to HealthLake.</p>
-            client_token: <p>The optional user-provided token used for ensuring API idempotency.</p>
-            validation_level: <p>The validation level of the import job.</p>
-            profile_id: <p>The data transformation profile identifier to use for the import job.</p>
-            input_format: <p>The input format of the data to be imported.</p>
-            drift_detection_enabled: <p>Specifies whether to enable drift detection for the import job.</p>
-            provenance_enabled: <p>Specifies whether to enable provenance for the import job.</p>
+            job_name (str, optional): <p>The import job name.</p>
+            input_data_config (capo_healthlake.types.input_data_config.InputDataConfig): <p>The input properties for the import job request.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) that grants access permission to HealthLake.</p>
+            client_token (str, optional): <p>The optional user-provided token used for ensuring API idempotency.</p>
+            validation_level (capo_healthlake.types.validation_level.ValidationLevel, optional): <p>The validation level of the import job.</p>
+            profile_id (str, optional): <p>The data transformation profile identifier to use for the import job.</p>
+            input_format (str, optional): <p>The input format of the data to be imported.</p>
+            drift_detection_enabled (bool, optional): <p>Specifies whether to enable drift detection for the import job.</p>
+            provenance_enabled (bool, optional): <p>Specifies whether to enable provenance for the import job.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2243,8 +2243,8 @@ class AsyncHealthLakeClient:
         """<p>Add a user-specifed key and value tag to a data store.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that grants access to the data store tags are being added to.</p>
-            tags: <p>The user-specified key and value pair tags being added to a data store.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that grants access to the data store tags are being added to.</p>
+            tags (list[capo_healthlake.types.tag.Tag]): <p>The user-specified key and value pair tags being added to a data store.</p>
 
         Raises:
             capo_healthlake.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested data store was not found.</p>
@@ -2293,8 +2293,8 @@ class AsyncHealthLakeClient:
         """<p>Remove a user-specifed key and value tag from a data store.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the data store from which tags are being removed.</p>
-            tag_keys: <p>The keys for the tags to be removed from the data store.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the data store from which tags are being removed.</p>
+            tag_keys (list[str]): <p>The keys for the tags to be removed from the data store.</p>
 
         Raises:
             capo_healthlake.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested data store was not found.</p>
@@ -2346,9 +2346,9 @@ class AsyncHealthLakeClient:
         """<p>Updates the DRAFT version (version 0) of a data transformation profile with new profile content. The update replaces all existing DRAFT content.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile to update.</p>
-            profile_mapping: <p>The new profile content for the DRAFT version. This is a full replacement of all profile files.</p>
-            change_description: <p>A description of what changed in this update.</p>
+            profile_id (str): <p>The unique identifier of the profile to update.</p>
+            profile_mapping (dict[str, str]): <p>The new profile content for the DRAFT version. This is a full replacement of all profile files.</p>
+            change_description (str, optional): <p>A description of what changed in this update.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2431,13 +2431,13 @@ class AsyncHealthLakeClient:
         """<p>Update the properties of a FHIR-enabled data store.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            datastore_name: <p>The data store name.</p>
-            analytics_configuration: <p>The analytics configuration for the data store.</p>
-            nlp_configuration: <p>The natural language processing (NLP) configuration for the data store.</p>
-            profile_configuration: <p>The profile configuration for the data store.</p>
-            identity_provider_configuration: <p>The identity provider configuration for the data store.</p>
-            backup_configuration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
+            datastore_id (str): <p>The data store identifier.</p>
+            datastore_name (str, optional): <p>The data store name.</p>
+            analytics_configuration (capo_healthlake.types.analytics_configuration.AnalyticsConfiguration, optional): <p>The analytics configuration for the data store.</p>
+            nlp_configuration (capo_healthlake.types.nlp_configuration.NlpConfiguration, optional): <p>The natural language processing (NLP) configuration for the data store.</p>
+            profile_configuration (capo_healthlake.types.profile_configuration.ProfileConfiguration, optional): <p>The profile configuration for the data store.</p>
+            identity_provider_configuration (capo_healthlake.types.identity_provider_configuration.IdentityProviderConfiguration, optional): <p>The identity provider configuration for the data store.</p>
+            backup_configuration (capo_healthlake.types.backup_configuration.BackupConfiguration, optional): The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -2510,9 +2510,9 @@ class AsyncHealthLakeClient:
         """<p>Updates a data transformation profile using chat-based interaction with an agent. Supports multi-turn conversations for iteratively customizing profiles.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the profile to update via the agent.</p>
-            input_message: <p>The message to send to the agent.</p>
-            conversation_id: <p>The conversation identifier for multi-turn interactions. Omit to start a new conversation.</p>
+            profile_id (str): <p>The unique identifier of the profile to update via the agent.</p>
+            input_message (capo_healthlake.types.agent_input_message.AgentInputMessage): <p>The message to send to the agent.</p>
+            conversation_id (str, optional): <p>The conversation identifier for multi-turn interactions. Omit to start a new conversation.</p>
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>

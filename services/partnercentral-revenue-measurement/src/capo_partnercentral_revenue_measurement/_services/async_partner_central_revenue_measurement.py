@@ -244,7 +244,7 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Returns the tags associated with the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -297,8 +297,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Adds or overwrites one or more tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>The tags to add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_partnercentral_revenue_measurement.types.tag.Tag]): <p>The tags to add to the resource.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -351,8 +351,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Removes one or more tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -413,10 +413,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Creates a new marketplace revenue share resource in the specified catalog.</p>
 
         Args:
-            catalog: <p>The catalog in which to create the marketplace revenue share.</p>
-            client_token: <p>A unique token to ensure idempotency of the create request.</p>
-            products: <p>The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products.</p>
-            tags: <p>Tags to associate with the marketplace revenue share upon creation.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog in which to create the marketplace revenue share.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the create request.</p>
+            products (list[capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry.MarketplaceRevenueShareProductEntry], optional): <p>The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products.</p>
+            tags (list[capo_partnercentral_revenue_measurement.types.tag.Tag], optional): <p>Tags to associate with the marketplace revenue share upon creation.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -500,9 +500,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Retrieves the details of a specific marketplace revenue share.</p>
 
         Args:
-            catalog: <p>The catalog that the marketplace revenue share belongs to.</p>
-            identifier: <p>The marketplace revenue share to retrieve, by ID (mrs-...) or ARN.</p>
-            revision: <p>The revision of the marketplace revenue share to retrieve. Omit to return the latest revision.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that the marketplace revenue share belongs to.</p>
+            identifier (str, optional): <p>The marketplace revenue share to retrieve, by ID (mrs-...) or ARN.</p>
+            revision (str, optional): <p>The revision of the marketplace revenue share to retrieve. Omit to return the latest revision.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -582,11 +582,11 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way.</p>
 
         Args:
-            catalog: <p>The catalog that the marketplace revenue share belongs to.</p>
-            identifier: <p>The marketplace revenue share to update, by ID (mrs-...) or ARN.</p>
-            client_token: <p>A unique token to ensure idempotency of the update request.</p>
-            revision: <p>The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
-            products: <p>The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that the marketplace revenue share belongs to.</p>
+            identifier (str): <p>The marketplace revenue share to update, by ID (mrs-...) or ARN.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the update request.</p>
+            revision (str): <p>The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
+            products (list[capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry.MarketplaceRevenueShareProductEntry]): <p>The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -687,16 +687,16 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Returns a paginated list of marketplace revenue shares with optional filters.</p>
 
         Args:
-            catalog: <p>The catalog to list marketplace revenue shares from.</p>
-            identifiers: <p>Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.</p>
-            product_ids: <p>Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.</p>
-            product_codes: <p>Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
-            sort_by: <p>The field to sort marketplace revenue shares by.</p>
-            sort_order: <p>The direction to sort results.</p>
-            created_after: <p>Filter results to marketplace revenue shares created at or after this timestamp (inclusive).</p>
-            created_before: <p>Filter results to marketplace revenue shares created before this timestamp (exclusive).</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog to list marketplace revenue shares from.</p>
+            identifiers (list[str], optional): <p>Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.</p>
+            product_ids (list[str], optional): <p>Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.</p>
+            product_codes (list[str], optional): <p>Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
+            sort_by (capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by.MarketplaceRevenueShareSortBy, optional): <p>The field to sort marketplace revenue shares by.</p>
+            sort_order (capo_partnercentral_revenue_measurement.types.sort_order.SortOrder, optional): <p>The direction to sort results.</p>
+            created_after (datetime.datetime, optional): <p>Filter results to marketplace revenue shares created at or after this timestamp (inclusive).</p>
+            created_before (datetime.datetime, optional): <p>Filter results to marketplace revenue shares created before this timestamp (exclusive).</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -835,13 +835,13 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Creates a new allocation under the specified marketplace revenue share.</p>
 
         Args:
-            catalog: <p>The catalog in which to create the allocation.</p>
-            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
-            client_token: <p>A unique token to ensure idempotency of the create request.</p>
-            marketplace_revenue_share_revision: <p>The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
-            effective_from: <p>The effective start date for the allocation. Must be the first day of a month.</p>
-            effective_until: <p>The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD).</p>
-            revenue_share_percent: <p>The revenue share percentage for this allocation.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog in which to create the allocation.</p>
+            marketplace_revenue_share_identifier (str, optional): <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the create request.</p>
+            marketplace_revenue_share_revision (str, optional): <p>The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
+            effective_from (str): <p>The effective start date for the allocation. Must be the first day of a month.</p>
+            effective_until (str): <p>The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD).</p>
+            revenue_share_percent (str): <p>The revenue share percentage for this allocation.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -922,10 +922,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Retrieves the details of a specific marketplace revenue share allocation.</p>
 
         Args:
-            catalog: <p>The catalog that the allocation belongs to.</p>
-            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
-            marketplace_revenue_share_allocation_id: <p>The unique identifier of the allocation to retrieve.</p>
-            marketplace_revenue_share_revision: <p>The revision of the parent marketplace revenue share at which to retrieve the allocation. Omit to return the latest.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that the allocation belongs to.</p>
+            marketplace_revenue_share_identifier (str, optional): <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
+            marketplace_revenue_share_allocation_id (str): <p>The unique identifier of the allocation to retrieve.</p>
+            marketplace_revenue_share_revision (str, optional): <p>The revision of the parent marketplace revenue share at which to retrieve the allocation. Omit to return the latest.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1022,18 +1022,18 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Returns a paginated list of allocations under a marketplace revenue share, with optional filtering by status and effective date range. Supports historical reads at a specific share revision.</p>
 
         Args:
-            catalog: <p>The catalog containing the allocations.</p>
-            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
-            status_filter: <p>Filter by allocation status.</p>
-            after_effective_from: <p>Inclusive lower bound for EffectiveFrom date filter.</p>
-            before_effective_from: <p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>
-            after_effective_until: <p>Inclusive lower bound for EffectiveUntil date filter.</p>
-            before_effective_until: <p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>
-            sort_by: <p>The field to sort marketplace revenue share allocations by.</p>
-            sort_order: <p>The direction to sort results. Defaults to ASCENDING.</p>
-            max_results: <p>Maximum number of results per page.</p>
-            next_token: <p>Pagination token from a previous response.</p>
-            marketplace_revenue_share_revision: <p>Optional share revision for historical list. Returns allocations as they existed at this revision.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog containing the allocations.</p>
+            marketplace_revenue_share_identifier (str, optional): <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
+            status_filter (capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus, optional): <p>Filter by allocation status.</p>
+            after_effective_from (str, optional): <p>Inclusive lower bound for EffectiveFrom date filter.</p>
+            before_effective_from (str, optional): <p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>
+            after_effective_until (str, optional): <p>Inclusive lower bound for EffectiveUntil date filter.</p>
+            before_effective_until (str, optional): <p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>
+            sort_by (capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field.MarketplaceRevenueShareAllocationSortField, optional): <p>The field to sort marketplace revenue share allocations by.</p>
+            sort_order (capo_partnercentral_revenue_measurement.types.sort_order.SortOrder, optional): <p>The direction to sort results. Defaults to ASCENDING.</p>
+            max_results (int, optional): <p>Maximum number of results per page.</p>
+            next_token (str, optional): <p>Pagination token from a previous response.</p>
+            marketplace_revenue_share_revision (str, optional): <p>Optional share revision for historical list. Returns allocations as they existed at this revision.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1196,13 +1196,13 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules.</p>
 
         Args:
-            catalog: <p>The catalog containing the allocation.</p>
-            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
-            marketplace_revenue_share_allocation_id: <p>The identifier of the allocation to update.</p>
-            marketplace_revenue_share_revision: <p>The current revision of the parent share. Must match for optimistic concurrency control.</p>
-            client_token: <p>A unique token to ensure idempotency of the update request.</p>
-            revenue_share_percent: <p>The new revenue share percentage. Only modifiable on future-dated allocations.</p>
-            status: <p>The new status. Set to INACTIVE for soft-delete. Only modifiable on future-dated allocations.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog containing the allocation.</p>
+            marketplace_revenue_share_identifier (str, optional): <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
+            marketplace_revenue_share_allocation_id (str): <p>The identifier of the allocation to update.</p>
+            marketplace_revenue_share_revision (str): <p>The current revision of the parent share. Must match for optimistic concurrency control.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the update request.</p>
+            revenue_share_percent (str, optional): <p>The new revenue share percentage. Only modifiable on future-dated allocations.</p>
+            status (capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus, optional): <p>The new status. Set to INACTIVE for soft-delete. Only modifiable on future-dated allocations.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1287,14 +1287,14 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Creates a new revenue attribution record in the specified catalog.</p>
 
         Args:
-            catalog: <p>The catalog in which to create the revenue attribution.</p>
-            client_token: <p>A unique token to ensure idempotency of the create request.</p>
-            name: <p>The name of the revenue attribution. Must be unique within the catalog and the partner's account.</p>
-            description: <p>A description of the revenue attribution.</p>
-            tenancy_model: <p>The tenancy model for this revenue attribution.</p>
-            product_identifier: <p>The unique product identifier in AWS Marketplace. Accepts a product entity ID (e.g., prod-abc123def4567) or a product ARN.</p>
-            tags: <p>Tags to associate with the revenue attribution upon creation.</p>
-            context: <p>Program-defined key-value attributes for the revenue attribution.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog in which to create the revenue attribution.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the create request.</p>
+            name (str): <p>The name of the revenue attribution. Must be unique within the catalog and the partner's account.</p>
+            description (str, optional): <p>A description of the revenue attribution.</p>
+            tenancy_model (capo_partnercentral_revenue_measurement.types.tenancy_model.TenancyModel): <p>The tenancy model for this revenue attribution.</p>
+            product_identifier (str, optional): <p>The unique product identifier in AWS Marketplace. Accepts a product entity ID (e.g., prod-abc123def4567) or a product ARN.</p>
+            tags (list[capo_partnercentral_revenue_measurement.types.tag.Tag], optional): <p>Tags to associate with the revenue attribution upon creation.</p>
+            context (dict[str, str], optional): <p>Program-defined key-value attributes for the revenue attribution.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1370,9 +1370,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Retrieves the details of a specific revenue attribution.</p>
 
         Args:
-            catalog: <p>The catalog that the revenue attribution belongs to.</p>
-            identifier: <p>The unique identifier of the revenue attribution to retrieve. Accepts a direct ID or ARN.</p>
-            revision: <p>The revision of the attribution to retrieve. Omit to return the latest revision.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that the revenue attribution belongs to.</p>
+            identifier (str): <p>The unique identifier of the revenue attribution to retrieve. Accepts a direct ID or ARN.</p>
+            revision (str, optional): <p>The revision of the attribution to retrieve. Omit to return the latest revision.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1441,12 +1441,12 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Updates an existing revenue attribution record.</p>
 
         Args:
-            catalog: <p>The catalog that the revenue attribution belongs to.</p>
-            identifier: <p>The unique identifier of the revenue attribution to update. Accepts a direct ID or ARN.</p>
-            client_token: <p>A unique token to ensure idempotency of the update request.</p>
-            description: <p>The updated description of the revenue attribution.</p>
-            revision: <p>The current revision of the revenue attribution. Must match the server's current value.</p>
-            context: <p>Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that the revenue attribution belongs to.</p>
+            identifier (str): <p>The unique identifier of the revenue attribution to update. Accepts a direct ID or ARN.</p>
+            client_token (str, optional): <p>A unique token to ensure idempotency of the update request.</p>
+            description (str, optional): <p>The updated description of the revenue attribution.</p>
+            revision (str): <p>The current revision of the revenue attribution. Must match the server's current value.</p>
+            context (dict[str, str], optional): <p>Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1531,15 +1531,15 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Returns a paginated list of revenue attributions with optional filters.</p>
 
         Args:
-            catalog: <p>The catalog to list revenue attributions from.</p>
-            identifiers: <p>Filter results to only include revenue attributions with the specified identifiers.</p>
-            created_after: <p>Filter results to only include revenue attributions created after this timestamp.</p>
-            created_before: <p>Filter results to only include revenue attributions created before this timestamp.</p>
-            sort_by: <p>The field to sort revenue attributions by.</p>
-            sort_order: <p>The direction to sort results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
-            context_filters: <p>Filter results by context. Filters are combined with AND; values within a filter are combined with OR.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog to list revenue attributions from.</p>
+            identifiers (list[str], optional): <p>Filter results to only include revenue attributions with the specified identifiers.</p>
+            created_after (datetime.datetime, optional): <p>Filter results to only include revenue attributions created after this timestamp.</p>
+            created_before (datetime.datetime, optional): <p>Filter results to only include revenue attributions created before this timestamp.</p>
+            sort_by (capo_partnercentral_revenue_measurement.types.attribution_sort_by.AttributionSortBy, optional): <p>The field to sort revenue attributions by.</p>
+            sort_order (capo_partnercentral_revenue_measurement.types.sort_order.SortOrder, optional): <p>The direction to sort results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
+            context_filters (list[capo_partnercentral_revenue_measurement.types.context_filter.ContextFilter], optional): <p>Filter results by context. Filters are combined with AND; values within a filter are combined with OR.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1665,10 +1665,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Retrieves a single allocation by its RevenueAttributionAllocationId. Supports optional point-in-time version queries.</p>
 
         Args:
-            catalog: <p>The catalog that contains the resource.</p>
-            revenue_attribution_identifier: <p>The revenue attribution identifier.</p>
-            revenue_attribution_allocation_id: <p>The allocation identifier.</p>
-            revenue_attribution_revision: <p>Point-in-time revision number to query.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that contains the resource.</p>
+            revenue_attribution_identifier (str): <p>The revenue attribution identifier.</p>
+            revenue_attribution_allocation_id (str): <p>The allocation identifier.</p>
+            revenue_attribution_revision (str, optional): <p>Point-in-time revision number to query.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1742,8 +1742,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Retrieves the current status of a previously submitted allocations task. When COMPLETE, includes the latest revision. When FAILED, includes error details.</p>
 
         Args:
-            catalog: <p>The catalog that contains the resource.</p>
-            revenue_attribution_identifier: <p>The revenue attribution identifier.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that contains the resource.</p>
+            revenue_attribution_identifier (str): <p>The revenue attribution identifier.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1851,21 +1851,21 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Returns a paginated list of committed allocations with support for filtering by entity, customer, status, or date range.</p>
 
         Args:
-            catalog: <p>The catalog that contains the resource.</p>
-            revenue_attribution_identifier: <p>The revenue attribution identifier to query.</p>
-            entity_type_filters: <p>Filter by deal entity types.</p>
-            entity_identifier_filters: <p>Filter by deal entity identifiers.</p>
-            customer_aws_account_id_filters: <p>Filter by customer AWS account IDs for associated deal entities.</p>
-            status_filter: <p>Filter by allocation status.</p>
-            after_effective_from: <p>Inclusive lower bound for EffectiveFrom date filter.</p>
-            before_effective_from: <p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>
-            after_effective_until: <p>Inclusive lower bound for EffectiveUntil date filter.</p>
-            before_effective_until: <p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>
-            sort_by: <p>Field to sort by.</p>
-            sort_order: <p>Sort direction. Defaults to ASCENDING.</p>
-            revenue_attribution_revision: <p>Point-in-time revision number to query.</p>
-            max_results: <p>Maximum results per page.</p>
-            next_token: <p>Pagination token from previous response.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog that contains the resource.</p>
+            revenue_attribution_identifier (str): <p>The revenue attribution identifier to query.</p>
+            entity_type_filters (list[capo_partnercentral_revenue_measurement.types.entity_type.EntityType], optional): <p>Filter by deal entity types.</p>
+            entity_identifier_filters (list[str], optional): <p>Filter by deal entity identifiers.</p>
+            customer_aws_account_id_filters (list[str], optional): <p>Filter by customer AWS account IDs for associated deal entities.</p>
+            status_filter (capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus, optional): <p>Filter by allocation status.</p>
+            after_effective_from (str, optional): <p>Inclusive lower bound for EffectiveFrom date filter.</p>
+            before_effective_from (str, optional): <p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>
+            after_effective_until (str, optional): <p>Inclusive lower bound for EffectiveUntil date filter.</p>
+            before_effective_until (str, optional): <p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>
+            sort_by (capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_sort_field.RevenueAttributionAllocationSortField, optional): <p>Field to sort by.</p>
+            sort_order (capo_partnercentral_revenue_measurement.types.sort_order.SortOrder, optional): <p>Sort direction. Defaults to ASCENDING.</p>
+            revenue_attribution_revision (str, optional): <p>Point-in-time revision number to query.</p>
+            max_results (int, optional): <p>Maximum results per page.</p>
+            next_token (str, optional): <p>Pagination token from previous response.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -2055,12 +2055,12 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         """<p>Submits a batch of up to 250 allocation changes (CREATE and/or UPDATE) for asynchronous processing. Returns a TaskId for tracking.</p>
 
         Args:
-            catalog: <p>The catalog context for this operation.</p>
-            revenue_attribution_identifier: <p>The revenue attribution identifier.</p>
-            revenue_attribution_revision: <p>Current revision of the revenue attribution for optimistic locking.</p>
-            revenue_share_allocations: <p>The list of allocation changes to process in this batch.</p>
-            client_token: <p>Idempotency token for deduplication and retry.</p>
-            description: <p>Human-readable description of the batch.</p>
+            catalog (capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName): <p>The catalog context for this operation.</p>
+            revenue_attribution_identifier (str): <p>The revenue attribution identifier.</p>
+            revenue_attribution_revision (str): <p>Current revision of the revenue attribution for optimistic locking.</p>
+            revenue_share_allocations (list[capo_partnercentral_revenue_measurement.types.revenue_share_allocation.RevenueShareAllocation]): <p>The list of allocation changes to process in this batch.</p>
+            client_token (str, optional): <p>Idempotency token for deduplication and retry.</p>
+            description (str, optional): <p>Human-readable description of the batch.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

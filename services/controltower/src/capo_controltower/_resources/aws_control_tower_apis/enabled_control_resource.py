@@ -61,10 +61,10 @@ class EnabledControlResource:
         """<p>This API call activates a control. It starts an asynchronous operation that creates Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources created will vary according to the control that you specify. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            control_identifier: <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            target_identifier: <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            tags: <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
-            parameters: <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
+            control_identifier (str): <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            target_identifier (str): <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter], optional): <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -120,7 +120,7 @@ class EnabledControlResource:
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            enabled_control_identifier: <p>The <code>controlIdentifier</code> of the enabled control.</p>
+            enabled_control_identifier (str): <p>The <code>controlIdentifier</code> of the enabled control.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -170,8 +170,8 @@ class EnabledControlResource:
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
 
         Args:
-            parameters: <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
-            enabled_control_identifier: <p> The ARN of the enabled control that will be updated. </p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter]): <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
+            enabled_control_identifier (str): <p> The ARN of the enabled control that will be updated. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -233,11 +233,11 @@ class EnabledControlResource:
         """<p>Lists the controls enabled by Amazon Web Services Control Tower on the specified organizational unit and the accounts it contains. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            target_identifier: <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
-            filter: <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
-            include_children: <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
+            target_identifier (str, optional): <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.enabled_control_filter.EnabledControlFilter, optional): <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
+            include_children (bool, optional): <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -296,7 +296,7 @@ class EnabledControlResource:
         """<p>Resets an enabled control. Does not work for controls implemented with SCPs.</p>
 
         Args:
-            enabled_control_identifier: <p>The ARN of the enabled control to be reset.</p>
+            enabled_control_identifier (str): <p>The ARN of the enabled control to be reset.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,10 +357,10 @@ class AsyncEnabledControlResource:
         """<p>This API call activates a control. It starts an asynchronous operation that creates Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources created will vary according to the control that you specify. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            control_identifier: <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            target_identifier: <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            tags: <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
-            parameters: <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
+            control_identifier (str): <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            target_identifier (str): <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter], optional): <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -417,7 +417,7 @@ class AsyncEnabledControlResource:
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            enabled_control_identifier: <p>The <code>controlIdentifier</code> of the enabled control.</p>
+            enabled_control_identifier (str): <p>The <code>controlIdentifier</code> of the enabled control.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -468,8 +468,8 @@ class AsyncEnabledControlResource:
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
 
         Args:
-            parameters: <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
-            enabled_control_identifier: <p> The ARN of the enabled control that will be updated. </p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter]): <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
+            enabled_control_identifier (str): <p> The ARN of the enabled control that will be updated. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -532,11 +532,11 @@ class AsyncEnabledControlResource:
         """<p>Lists the controls enabled by Amazon Web Services Control Tower on the specified organizational unit and the accounts it contains. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            target_identifier: <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
-            filter: <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
-            include_children: <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
+            target_identifier (str, optional): <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.enabled_control_filter.EnabledControlFilter, optional): <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
+            include_children (bool, optional): <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -596,7 +596,7 @@ class AsyncEnabledControlResource:
         """<p>Resets an enabled control. Does not work for controls implemented with SCPs.</p>
 
         Args:
-            enabled_control_identifier: <p>The ARN of the enabled control to be reset.</p>
+            enabled_control_identifier (str): <p>The ARN of the enabled control to be reset.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

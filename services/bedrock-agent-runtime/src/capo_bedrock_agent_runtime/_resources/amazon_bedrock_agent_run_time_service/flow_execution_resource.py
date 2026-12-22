@@ -63,9 +63,9 @@ class FlowExecutionResource:
         """<p>Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the flow execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the flow execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -118,9 +118,9 @@ class FlowExecutionResource:
         """<p>Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution to retrieve.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution to retrieve.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -180,12 +180,12 @@ class FlowExecutionResource:
         """<p>Lists events that occurred during a flow execution. Events provide detailed information about the execution progress, including node inputs and outputs, flow inputs and outputs, condition results, and failure events.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution.</p>
-            max_results: <p>The maximum number of events to return in a single response. If more events exist than the specified maxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
-            event_type: <p>The type of events to retrieve. Specify <code>Node</code> for node-level events or <code>Flow</code> for flow-level events.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution.</p>
+            max_results (int, optional): <p>The maximum number of events to return in a single response. If more events exist than the specified maxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
+            event_type (capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType): <p>The type of events to retrieve. Specify <code>Node</code> for node-level events or <code>Flow</code> for flow-level events.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -260,10 +260,10 @@ class FlowExecutionResource:
         """<p>Lists all executions of a flow. Results can be paginated and include summary information about each execution, such as status, start and end times, and the execution's Amazon Resource Name (ARN).</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow to list executions for.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias to list executions for.</p>
-            max_results: <p>The maximum number of flow executions to return in a single response. If more executions exist than the specified <code>maxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
+            flow_identifier (str): <p>The unique identifier of the flow to list executions for.</p>
+            flow_alias_identifier (str, optional): <p>The unique identifier of the flow alias to list executions for.</p>
+            max_results (int, optional): <p>The maximum number of flow executions to return in a single response. If more executions exist than the specified <code>maxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -326,11 +326,11 @@ class FlowExecutionResource:
         """<p>Starts an execution of an Amazon Bedrock flow. Unlike flows that run until completion or time out after five minutes, flow executions let you run flows asynchronously for longer durations. Flow executions also yield control so that your application can perform other tasks.</p> <p>This operation returns an Amazon Resource Name (ARN) that you can use to track and manage your flow execution.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow to execute.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias to use for the flow execution.</p>
-            flow_execution_name: <p>The unique name for the flow execution. If you don't provide one, a system-generated name is used.</p>
-            inputs: <p>The input data required for the flow execution. This must match the input schema defined in the flow.</p>
-            model_performance_configuration: <p>The performance settings for the foundation model used in the flow execution.</p>
+            flow_identifier (str): <p>The unique identifier of the flow to execute.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias to use for the flow execution.</p>
+            flow_execution_name (str, optional): <p>The unique name for the flow execution. If you don't provide one, a system-generated name is used.</p>
+            inputs (list[capo_bedrock_agent_runtime.types.flow_input.FlowInput]): <p>The input data required for the flow execution. This must match the input schema defined in the flow.</p>
+            model_performance_configuration (capo_bedrock_agent_runtime.types.model_performance_configuration.ModelPerformanceConfiguration, optional): <p>The performance settings for the foundation model used in the flow execution.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -401,9 +401,9 @@ class FlowExecutionResource:
         """<p>Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to <code>Aborted</code>.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution to stop.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution to stop.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -464,9 +464,9 @@ class AsyncFlowExecutionResource:
         """<p>Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the flow execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the flow execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -520,9 +520,9 @@ class AsyncFlowExecutionResource:
         """<p>Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution to retrieve.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution to retrieve.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -583,12 +583,12 @@ class AsyncFlowExecutionResource:
         """<p>Lists events that occurred during a flow execution. Events provide detailed information about the execution progress, including node inputs and outputs, flow inputs and outputs, condition results, and failure events.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution.</p>
-            max_results: <p>The maximum number of events to return in a single response. If more events exist than the specified maxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
-            event_type: <p>The type of events to retrieve. Specify <code>Node</code> for node-level events or <code>Flow</code> for flow-level events.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution.</p>
+            max_results (int, optional): <p>The maximum number of events to return in a single response. If more events exist than the specified maxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
+            event_type (capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType): <p>The type of events to retrieve. Specify <code>Node</code> for node-level events or <code>Flow</code> for flow-level events.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -664,10 +664,10 @@ class AsyncFlowExecutionResource:
         """<p>Lists all executions of a flow. Results can be paginated and include summary information about each execution, such as status, start and end times, and the execution's Amazon Resource Name (ARN).</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow to list executions for.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias to list executions for.</p>
-            max_results: <p>The maximum number of flow executions to return in a single response. If more executions exist than the specified <code>maxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
+            flow_identifier (str): <p>The unique identifier of the flow to list executions for.</p>
+            flow_alias_identifier (str, optional): <p>The unique identifier of the flow alias to list executions for.</p>
+            max_results (int, optional): <p>The maximum number of flow executions to return in a single response. If more executions exist than the specified <code>maxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results. This value is returned in the response if more results are available.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -731,11 +731,11 @@ class AsyncFlowExecutionResource:
         """<p>Starts an execution of an Amazon Bedrock flow. Unlike flows that run until completion or time out after five minutes, flow executions let you run flows asynchronously for longer durations. Flow executions also yield control so that your application can perform other tasks.</p> <p>This operation returns an Amazon Resource Name (ARN) that you can use to track and manage your flow execution.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow to execute.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias to use for the flow execution.</p>
-            flow_execution_name: <p>The unique name for the flow execution. If you don't provide one, a system-generated name is used.</p>
-            inputs: <p>The input data required for the flow execution. This must match the input schema defined in the flow.</p>
-            model_performance_configuration: <p>The performance settings for the foundation model used in the flow execution.</p>
+            flow_identifier (str): <p>The unique identifier of the flow to execute.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias to use for the flow execution.</p>
+            flow_execution_name (str, optional): <p>The unique name for the flow execution. If you don't provide one, a system-generated name is used.</p>
+            inputs (list[capo_bedrock_agent_runtime.types.flow_input.FlowInput]): <p>The input data required for the flow execution. This must match the input schema defined in the flow.</p>
+            model_performance_configuration (capo_bedrock_agent_runtime.types.model_performance_configuration.ModelPerformanceConfiguration, optional): <p>The performance settings for the foundation model used in the flow execution.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -807,9 +807,9 @@ class AsyncFlowExecutionResource:
         """<p>Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to <code>Aborted</code>.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias used for the execution.</p>
-            execution_identifier: <p>The unique identifier of the flow execution to stop.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias used for the execution.</p>
+            execution_identifier (str): <p>The unique identifier of the flow execution to stop.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

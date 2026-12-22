@@ -78,11 +78,11 @@ class TargetGroup:
         """<p>Creates a target group. A target group is a collection of targets, or compute resources, that run your application or service. A target group can only be used by a single service.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/target-groups.html">Target groups</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            type: <p>The type of target group.</p>
-            config: <p>The target group configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the target group.</p>
+            name (str): <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            type (str): <p>The type of target group.</p>
+            config (capo_vpc_lattice.types.target_group_config.TargetGroupConfig, optional): <p>The target group configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -141,7 +141,7 @@ class TargetGroup:
         """<p>Retrieves information about the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -193,8 +193,8 @@ class TargetGroup:
         """<p>Updates the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            health_check: <p>The health check configuration.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            health_check (capo_vpc_lattice.types.health_check_config.HealthCheckConfig): <p>The health check configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -248,7 +248,7 @@ class TargetGroup:
         """<p>Deletes a target group. You can't delete a target group if it is used in a listener rule or if the target group creation is in progress.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Updating or deleting a resource can cause an inconsistent state.</p>
@@ -302,10 +302,10 @@ class TargetGroup:
         """<p>Lists your target groups. You can narrow your search by using the filters below in your request.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            target_group_type: <p>The target group type.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            target_group_type (str, optional): <p>The target group type.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -360,8 +360,8 @@ class TargetGroup:
         """<p>Deregisters the specified targets from the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets to deregister.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets to deregister.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -415,10 +415,10 @@ class TargetGroup:
         """<p>Lists the targets for the target group. By default, all targets are included. You can use this API to check the health status of targets. You can also ﬁlter the results by target.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            targets (list[capo_vpc_lattice.types.target.Target], optional): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -474,8 +474,8 @@ class TargetGroup:
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -542,11 +542,11 @@ class AsyncTargetGroup:
         """<p>Creates a target group. A target group is a collection of targets, or compute resources, that run your application or service. A target group can only be used by a single service.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/target-groups.html">Target groups</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            type: <p>The type of target group.</p>
-            config: <p>The target group configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the target group.</p>
+            name (str): <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            type (str): <p>The type of target group.</p>
+            config (capo_vpc_lattice.types.target_group_config.TargetGroupConfig, optional): <p>The target group configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -606,7 +606,7 @@ class AsyncTargetGroup:
         """<p>Retrieves information about the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -659,8 +659,8 @@ class AsyncTargetGroup:
         """<p>Updates the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            health_check: <p>The health check configuration.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            health_check (capo_vpc_lattice.types.health_check_config.HealthCheckConfig): <p>The health check configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -715,7 +715,7 @@ class AsyncTargetGroup:
         """<p>Deletes a target group. You can't delete a target group if it is used in a listener rule or if the target group creation is in progress.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Updating or deleting a resource can cause an inconsistent state.</p>
@@ -770,10 +770,10 @@ class AsyncTargetGroup:
         """<p>Lists your target groups. You can narrow your search by using the filters below in your request.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            target_group_type: <p>The target group type.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            target_group_type (str, optional): <p>The target group type.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -829,8 +829,8 @@ class AsyncTargetGroup:
         """<p>Deregisters the specified targets from the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets to deregister.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets to deregister.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -885,10 +885,10 @@ class AsyncTargetGroup:
         """<p>Lists the targets for the target group. By default, all targets are included. You can use this API to check the health status of targets. You can also ﬁlter the results by target.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            targets (list[capo_vpc_lattice.types.target.Target], optional): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -945,8 +945,8 @@ class AsyncTargetGroup:
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

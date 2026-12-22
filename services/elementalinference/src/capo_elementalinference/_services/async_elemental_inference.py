@@ -300,7 +300,7 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves information about the specified fixture (a sports event, such as a specific basketball game). You obtain a fixtureId from SearchFixtures, or from the clipping output of a feed. </p>
 
         Args:
-            fixture_id: <p>The ID of the fixture to retrieve, as returned by SearchFixtures.</p>
+            fixture_id (str): <p>The ID of the fixture to retrieve, as returned by SearchFixtures.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -352,7 +352,7 @@ class AsyncElementalInferenceClient:
         """<p>List all tags that are on an Elemental Inference resource in the current region.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource whose tags you want to query.</p>
+            resource_arn (str): <p>The ARN of the resource whose tags you want to query.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -413,12 +413,12 @@ class AsyncElementalInferenceClient:
         """<p>Searches for the fixtures (sports events, such as a specific basketball game) that are available for a sport in a date window. Each fixture in the response includes a fixtureId that you specify in the clipping output of a feed, so that Elemental Inference maps the event data for that fixture onto the clipping metadata. This operation is paginated: if there are more fixtures than fit in one page, the response includes a nextToken that you pass in a subsequent request. </p>
 
         Args:
-            sport: <p>The sport to search for fixtures. Valid values: </p> <ul> <li> <p>basketball</p> </li> <li> <p>american-football</p> </li> <li> <p>ice-hockey</p> </li> <li> <p>soccer</p> </li> </ul>
-            start_date: <p>The first day of the search window, in UTC. The search includes fixtures that are scheduled on this day. </p> <p>Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. For example, 2026-03-14. </p>
-            end_date: <p>The last day of the search window, in UTC. The search includes fixtures that are scheduled on this day. Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. </p> <p>If you omit this parameter, Elemental Inference searches only the day that you specified in startDate. The window from startDate through endDate must not exceed seven days. </p>
-            filters: <p>An array of filters that narrow the results. Each filter applies to one dimension of a fixture, such as the competitor. You can specify up to 10 filters. </p> <p>A fixture must satisfy every filter in the array in order to appear in the results. Within one filter, a fixture must match at least one of the values. </p>
-            max_results: <p>The maximum number of fixtures to return for each API request.</p> <p>The service might return fewer fixtures than the maxResults value. When more fixtures match the search, the response also includes a nextToken value that you can use to fetch the next batch of results. </p>
-            next_token: <p>The token that identifies the batch of results that you want to see.</p> <p>For example, you submit a SearchFixtures request with maxResults set at 5. The service returns the first batch of results (up to 5) and a nextToken value. To see the next batch of results, you submit the SearchFixtures request a second time, with the same search criteria, and specify the nextToken value. </p>
+            sport (capo_elementalinference.types.data_source_sport.DataSourceSport): <p>The sport to search for fixtures. Valid values: </p> <ul> <li> <p>basketball</p> </li> <li> <p>american-football</p> </li> <li> <p>ice-hockey</p> </li> <li> <p>soccer</p> </li> </ul>
+            start_date (str): <p>The first day of the search window, in UTC. The search includes fixtures that are scheduled on this day. </p> <p>Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. For example, 2026-03-14. </p>
+            end_date (str, optional): <p>The last day of the search window, in UTC. The search includes fixtures that are scheduled on this day. Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. </p> <p>If you omit this parameter, Elemental Inference searches only the day that you specified in startDate. The window from startDate through endDate must not exceed seven days. </p>
+            filters (list[capo_elementalinference.types.search_filter.SearchFilter], optional): <p>An array of filters that narrow the results. Each filter applies to one dimension of a fixture, such as the competitor. You can specify up to 10 filters. </p> <p>A fixture must satisfy every filter in the array in order to appear in the results. Within one filter, a fixture must match at least one of the values. </p>
+            max_results (int, optional): <p>The maximum number of fixtures to return for each API request.</p> <p>The service might return fewer fixtures than the maxResults value. When more fixtures match the search, the response also includes a nextToken value that you can use to fetch the next batch of results. </p>
+            next_token (str, optional): <p>The token that identifies the batch of results that you want to see.</p> <p>For example, you submit a SearchFixtures request with maxResults set at 5. The service returns the first batch of results (up to 5) and a nextToken value. To see the next batch of results, you submit the SearchFixtures request a second time, with the same search criteria, and specify the nextToken value. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -513,8 +513,8 @@ class AsyncElementalInferenceClient:
         """<p>Associates the specified tags to the resource identified by the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted. </p>
 
         Args:
-            resource_arn: <p>The ARN of the resource where you want to add tags.</p>
-            tags: <p>A list of tags to add to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource where you want to add tags.</p>
+            tags (dict[str, str]): <p>A list of tags to add to the resource.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -565,8 +565,8 @@ class AsyncElementalInferenceClient:
         """<p>Deletes specified tags from the specified resource in the current region.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource where you want to delete one or more tags.</p>
-            tag_keys: <p>The keys of the tags to delete.</p>
+            resource_arn (str): <p>The ARN of the resource where you want to delete one or more tags.</p>
+            tag_keys (list[str]): <p>The keys of the tags to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -621,10 +621,10 @@ class AsyncElementalInferenceClient:
         """<p>Creates a custom dictionary for improving transcription accuracy. A dictionary contains custom words and phrases that the ASR engine might not recognize, such as brand names, technical terms, or proper nouns. You can reference a dictionary when configuring a smart subtitles output. </p>
 
         Args:
-            name: <p>A user-friendly name for this dictionary.</p>
-            language: <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
-            entries: <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
-            tags: <p>Optional tags to associate with the dictionary.</p>
+            name (str): <p>A user-friendly name for this dictionary.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage): <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
+            entries (str, optional): <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the dictionary.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -680,7 +680,7 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves information about the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to retrieve.</p>
+            id (str): <p>The ID of the dictionary to retrieve.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -739,10 +739,10 @@ class AsyncElementalInferenceClient:
         """<p>Updates the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to update.</p>
-            name: <p>A new name for the dictionary. If not specified, the name is not changed.</p>
-            language: <p>A new language for the dictionary. If not specified, the language is not changed.</p>
-            entries: <p>New dictionary entries. If not specified, the entries are not changed.</p>
+            id (str): <p>The ID of the dictionary to update.</p>
+            name (str, optional): <p>A new name for the dictionary. If not specified, the name is not changed.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage, optional): <p>A new language for the dictionary. If not specified, the language is not changed.</p>
+            entries (str, optional): <p>New dictionary entries. If not specified, the entries are not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -799,7 +799,7 @@ class AsyncElementalInferenceClient:
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
 
         Args:
-            id: <p>The ID of the dictionary to delete.</p>
+            id (str): <p>The ID of the dictionary to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -851,8 +851,8 @@ class AsyncElementalInferenceClient:
         """<p>Lists the dictionaries in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -925,7 +925,7 @@ class AsyncElementalInferenceClient:
         """<p>Exports the entries from the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary whose entries you want to export.</p>
+            id (str): <p>The ID of the dictionary whose entries you want to export.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -980,10 +980,10 @@ class AsyncElementalInferenceClient:
         """<p>Creates a feed. The feed is the target for the live media stream that is being sent by the calling application. An example of a calling application is AWS Elemental MediaLive. </p> <p>The key contents of the feed is an array of outputs. Each output represents an Elemental Inference feature. After you create the feed, you must associate a resource with the feed. At that point, you will have a useable feed: resource - feed - output or outputs. </p>
 
         Args:
-            name: <p>A user-friendly name for this feed.</p>
-            access_role_arn: <p>The ARN of an IAM role that Elemental Inference assumes to access resources in your account on your behalf. For example, the smart crop feature uses this role to read graphics-compositing templates from your Amazon S3 bucket. You specify one access role for each feed. </p>
-            outputs: <p>An array of outputs for this feed. Each output represents a specific Elemental Inference feature. For example, there is one output type for the smart crop feature. You must specify at least one output, but you can later add outputs using AssociateFeed, or add, modify, and delete outputs using UpdateFeed. </p>
-            tags: <p>Optional tags. You can also add tags later, using TagResource.</p>
+            name (str): <p>A user-friendly name for this feed.</p>
+            access_role_arn (str, optional): <p>The ARN of an IAM role that Elemental Inference assumes to access resources in your account on your behalf. For example, the smart crop feature uses this role to read graphics-compositing templates from your Amazon S3 bucket. You specify one access role for each feed. </p>
+            outputs (list[capo_elementalinference.types.create_output.CreateOutput]): <p>An array of outputs for this feed. Each output represents a specific Elemental Inference feature. For example, there is one output type for the smart crop feature. You must specify at least one output, but you can later add outputs using AssociateFeed, or add, modify, and delete outputs using UpdateFeed. </p>
+            tags (dict[str, str], optional): <p>Optional tags. You can also add tags later, using TagResource.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1039,7 +1039,7 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves information about the specified feed.</p>
 
         Args:
-            id: <p>The ID of the feed to query.</p>
+            id (str): <p>The ID of the feed to query.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1093,10 +1093,10 @@ class AsyncElementalInferenceClient:
         """Wait until a Feed is deleted
 
         Args:
-            id: <p>The ID of the feed to query.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The ID of the feed to query.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1152,10 +1152,10 @@ class AsyncElementalInferenceClient:
         """<p>Updates the name and/or outputs in a feed. </p> <p>UpdateFeed is a PUT operation, which means that the payload that you specify completely overwrites the existing payload. </p> <p>This means that if you want to touch the array of outputs, you must pass in the full new list. So you must omit outputs you want to delete, and include outputs you want to add or modify. </p> <p>If you want to patch the array of outputs to make selective additions, use AssociateFeed. </p>
 
         Args:
-            name: <p>Required. You can specify the existing name (to leave it unchanged) or a new name. </p>
-            access_role_arn: <p>The ARN of an IAM role that Elemental Inference assumes to access resources in your account on your behalf. You can specify the existing role (to leave it unchanged) or a new role. You specify one access role for each feed. </p>
-            id: <p>The ID of the feed to update.</p>
-            outputs: <p>Required. You can specify the existing array of outputs (to leave outputs unchanged) or you can specify a new array. </p>
+            name (str): <p>Required. You can specify the existing name (to leave it unchanged) or a new name. </p>
+            access_role_arn (str, optional): <p>The ARN of an IAM role that Elemental Inference assumes to access resources in your account on your behalf. You can specify the existing role (to leave it unchanged) or a new role. You specify one access role for each feed. </p>
+            id (str): <p>The ID of the feed to update.</p>
+            outputs (list[capo_elementalinference.types.update_output.UpdateOutput]): <p>Required. You can specify the existing array of outputs (to leave outputs unchanged) or you can specify a new array. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1211,7 +1211,7 @@ class AsyncElementalInferenceClient:
         """<p>Deletes the specified feed. You can delete the feed at any time. Elemental Inference doesn't block you from deleting a feed when the calling application is calling PutMedia or GetMetadata on that feed, although both these calls will start to fail. For more information about managing inactive feeds, see the Elemental Inference User Guide. </p>
 
         Args:
-            id: <p>The ID of the feed.</p>
+            id (str): <p>The ID of the feed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1263,8 +1263,8 @@ class AsyncElementalInferenceClient:
         """<p>Displays a list of feeds that belong to this AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request.</p> <p>For example, you submit a list request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the MaxResults value. If MaxResults is not included in the request, the service defaults to pagination with a maximum of 10 results per page. </p> <p>Valid Range: Minimum value of 1. Maximum value of 1000.</p>
-            next_token: <p>The token that identifies the batch of results that you want to see.</p> <p>For example, you submit a ListFeeds request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a NextToken value. To see the next batch of results, you can submit the ListFeeds request a second time and specify the NextToken value. </p>
+            max_results (int, optional): <p>The maximum number of results to return per API request.</p> <p>For example, you submit a list request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the MaxResults value. If MaxResults is not included in the request, the service defaults to pagination with a maximum of 10 results per page. </p> <p>Valid Range: Minimum value of 1. Maximum value of 1000.</p>
+            next_token (str, optional): <p>The token that identifies the batch of results that you want to see.</p> <p>For example, you submit a ListFeeds request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a NextToken value. To see the next batch of results, you can submit the ListFeeds request a second time and specify the NextToken value. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1343,10 +1343,10 @@ class AsyncElementalInferenceClient:
         """<p>Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed. </p> <p>AssociateFeed is a PATCH operation, which means that you can include only parameters that you want to change. Parameters that you don't include will not be affected by the operation. </p> <p>Specifically:</p> <ul> <li> <p>You can add more outputs to the existing outputs. New outputs will be appended.</p> </li> <li> <p>You can't modify an existing output (for example to change its name). Instead, use UpdateFeed. </p> </li> <li> <p>You can't delete an existing output. Instead, use UpdateFeed.</p> </li> </ul> <p>Also note that you can't change the feed name with AssociateFeed. Instead, use UpdateFeed. </p>
 
         Args:
-            id: <p>The ID of the feed.</p>
-            associated_resource_name: <p>An identifier for the resource. This name must not resemble an ARN.</p> <p>The resource is the source media that the feed will process. The name you assign should help you to later identify the source media that belongs to the feed. In this way, you will know which source media to push to the feed (using PutMedia). </p>
-            outputs: <p>An array of one or more outputs that you want to add to this feed now, to supplement any outputs that you specified when you created or updated the feed. </p>
-            dry_run: <p>Set to true if you want to do a dry run of the associate action.</p> <p>Elemental Inference will validate that the real request would succeed without actually making any changes. A dry run catches errors such as missing IAM permissions, quota limits exceeded, conflicting outputs, and so on. If the dry run fails, the action returns a 4xx error code. After you've fixed the errors, resubmit the request. </p>
+            id (str): <p>The ID of the feed.</p>
+            associated_resource_name (str, optional): <p>An identifier for the resource. This name must not resemble an ARN.</p> <p>The resource is the source media that the feed will process. The name you assign should help you to later identify the source media that belongs to the feed. In this way, you will know which source media to push to the feed (using PutMedia). </p>
+            outputs (list[capo_elementalinference.types.create_output.CreateOutput]): <p>An array of one or more outputs that you want to add to this feed now, to supplement any outputs that you specified when you created or updated the feed. </p>
+            dry_run (bool, optional): <p>Set to true if you want to do a dry run of the associate action.</p> <p>Elemental Inference will validate that the real request would succeed without actually making any changes. A dry run catches errors such as missing IAM permissions, quota limits exceeded, conflicting outputs, and so on. If the dry run fails, the action returns a 4xx error code. After you've fixed the errors, resubmit the request. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1407,10 +1407,10 @@ class AsyncElementalInferenceClient:
         """<p>Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. </p> <p>Elemental Inference validates the targets of the action when you create it.</p>
 
         Args:
-            id: <p>Specifies the ID of the feed that you want to add the schedule action to.</p>
-            action_name: <p>A name for the schedule action. The name must be unique within the feed. You can reuse the name of an action that you deleted. </p>
-            start_configuration: <p>Specifies when the action runs.</p>
-            operations: <p>Specifies the list of configuration changes that you want to make to the feed. Elemental Inference applies all the operations in an action together, in the order that you specify them. If any operation fails, Elemental Inference doesn't apply any of them. </p>
+            id (str): <p>Specifies the ID of the feed that you want to add the schedule action to.</p>
+            action_name (str): <p>A name for the schedule action. The name must be unique within the feed. You can reuse the name of an action that you deleted. </p>
+            start_configuration (capo_elementalinference.types.schedule_action_start_configuration.ScheduleActionStartConfiguration): <p>Specifies when the action runs.</p>
+            operations (list[capo_elementalinference.types.schedule_action_operation.ScheduleActionOperation]): <p>Specifies the list of configuration changes that you want to make to the feed. Elemental Inference applies all the operations in an action together, in the order that you specify them. If any operation fails, Elemental Inference doesn't apply any of them. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1465,7 +1465,7 @@ class AsyncElementalInferenceClient:
         """<p>Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. </p>
 
         Args:
-            id: <p>The ID of the feed whose policy you want to delete.</p>
+            id (str): <p>The ID of the feed whose policy you want to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1515,8 +1515,8 @@ class AsyncElementalInferenceClient:
         """<p>Deletes a schedule action from a feed. A deleted action never runs.</p> <p>You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed. </p>
 
         Args:
-            id: <p>The ID of the feed that holds the schedule action.</p>
-            action_name: <p>The name of the schedule action that you want to delete.</p>
+            id (str): <p>The ID of the feed that holds the schedule action.</p>
+            action_name (str): <p>The name of the schedule action that you want to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1572,9 +1572,9 @@ class AsyncElementalInferenceClient:
         """<p>Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED. </p>
 
         Args:
-            id: <p>The ID of the feed where you want to release the resource.</p>
-            associated_resource_name: <p>The name of the resource currently associated with the feed.</p>
-            dry_run: <p>Set to true if you want to do a dry run of the disassociate action.</p> <p>Elemental Inference will validate that the real request would succeed without actually making any changes. A dry run catches errors such as missing IAM permissions. If the dry run fails, the action returns a 4xx error code. </p>
+            id (str): <p>The ID of the feed where you want to release the resource.</p>
+            associated_resource_name (str, optional): <p>The name of the resource currently associated with the feed.</p>
+            dry_run (bool, optional): <p>Set to true if you want to do a dry run of the disassociate action.</p> <p>Elemental Inference will validate that the real request would succeed without actually making any changes. A dry run catches errors such as missing IAM permissions. If the dry run fails, the action returns a 4xx error code. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1630,7 +1630,7 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves the resource-based policy attached to the specified feed.</p>
 
         Args:
-            id: <p>The ID of the feed whose policy you want to retrieve.</p>
+            id (str): <p>The ID of the feed whose policy you want to retrieve.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1682,9 +1682,9 @@ class AsyncElementalInferenceClient:
         """<p>Displays a list of the schedule actions on a feed, including the status of each action and, for a failed action, information about why it failed. </p> <p>Elemental Inference keeps an action whose status is COMPLETED or FAILED for about 48 hours after its scheduled time, and then deletes it automatically. </p>
 
         Args:
-            id: <p>The ID of the feed that you want to query.</p>
-            max_results: <p>The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page. </p>
-            next_token: <p>The token that identifies the batch of results that you want to see. To see the next batch, submit the request a second time and specify the NextToken value that Elemental Inference returned. </p>
+            id (str): <p>The ID of the feed that you want to query.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page. </p>
+            next_token (str, optional): <p>The token that identifies the batch of results that you want to see. To see the next batch, submit the request a second time and specify the NextToken value that Elemental Inference returned. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1763,8 +1763,8 @@ class AsyncElementalInferenceClient:
         """<p>Attaches or replaces a resource-based policy on the specified feed. A resource-based policy grants cross-account access to the feed. </p>
 
         Args:
-            id: <p>The ID of the feed to attach the policy to.</p>
-            policy: <p>The resource-based policy document to attach to the feed.</p>
+            id (str): <p>The ID of the feed to attach the policy to.</p>
+            policy (str): <p>The resource-based policy document to attach to the feed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1830,13 +1830,13 @@ class AsyncElementalInferenceClient:
         """<p>Creates a function. A function analyzes a feed by building a request from the feed's media and metadata, optionally sending that request to an Amazon Bedrock model in your account, and publishing the result to the feed's metadata timeline. </p> <p>A function runs only after you attach it to a feed as a function output. For more information, see <a href="https://docs.aws.amazon.com/elemental-inference/latest/userguide/functions.html">Using functions</a> in the <i>AWS Elemental Inference User Guide</i>. </p>
 
         Args:
-            name: <p>A name for this function.</p>
-            target: <p>The destination for the request that the function builds.</p>
-            request_expression: <p>The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for. Maximum length: 5,120 characters. </p> <p>When you save the function, Elemental Inference evaluates the expression against sample media and rejects it if the evaluation fails. For a Bedrock target, the result must be a JSON object; Elemental Inference doesn't check that the object is a valid request body for the model. The expression can reference at most one of media.transcript, media.contextual, and media.clip. For a passthrough target, it can't reference media.frames. </p>
-            response_expression: <p>The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result. Maximum length: 5,120 characters. </p> <p>When you save the function, Elemental Inference checks that the expression is valid JSONata. For a passthrough target, it also evaluates the request and response expressions together against sample media, and rejects them if they produce no value. </p>
-            description: <p>The description of the function. Maximum length: 1,024 characters.</p>
-            event_bridge_delivery: <p>Specifies whether Elemental Inference also sends this function's results to Amazon EventBridge. Elemental Inference sends a result only when the result is a JSON object with a top-level <code>eventBridge</code> field set to <code>true</code>. It sends the result, unchanged, as a Function Metadata Generated event to the default event bus in your account, after the result is available from GetMetadata. If the result is larger than 64 KB, the event has <code>resultOmitted</code> set to <code>true</code> in place of the result. </p> <p>Valid values:</p> <ul> <li> <p>ENABLED – Elemental Inference sends each marked result as an event.</p> </li> <li> <p>DISABLED (default) – Elemental Inference doesn't send events.</p> </li> </ul> <p>For a Bedrock target, ENABLED requires a response expression, because the model response itself never has a top-level <code>eventBridge</code> field. A feed output that runs a function with ENABLED can't use a fixedInterval trigger shorter than 4 seconds. </p>
-            tags: <p>The tags to associate with this function.</p>
+            name (str): <p>A name for this function.</p>
+            target (capo_elementalinference.types.function_target.FunctionTarget): <p>The destination for the request that the function builds.</p>
+            request_expression (str): <p>The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for. Maximum length: 5,120 characters. </p> <p>When you save the function, Elemental Inference evaluates the expression against sample media and rejects it if the evaluation fails. For a Bedrock target, the result must be a JSON object; Elemental Inference doesn't check that the object is a valid request body for the model. The expression can reference at most one of media.transcript, media.contextual, and media.clip. For a passthrough target, it can't reference media.frames. </p>
+            response_expression (str, optional): <p>The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result. Maximum length: 5,120 characters. </p> <p>When you save the function, Elemental Inference checks that the expression is valid JSONata. For a passthrough target, it also evaluates the request and response expressions together against sample media, and rejects them if they produce no value. </p>
+            description (str, optional): <p>The description of the function. Maximum length: 1,024 characters.</p>
+            event_bridge_delivery (capo_elementalinference.types.event_bridge_delivery_mode.EventBridgeDeliveryMode, optional): <p>Specifies whether Elemental Inference also sends this function's results to Amazon EventBridge. Elemental Inference sends a result only when the result is a JSON object with a top-level <code>eventBridge</code> field set to <code>true</code>. It sends the result, unchanged, as a Function Metadata Generated event to the default event bus in your account, after the result is available from GetMetadata. If the result is larger than 64 KB, the event has <code>resultOmitted</code> set to <code>true</code> in place of the result. </p> <p>Valid values:</p> <ul> <li> <p>ENABLED – Elemental Inference sends each marked result as an event.</p> </li> <li> <p>DISABLED (default) – Elemental Inference doesn't send events.</p> </li> </ul> <p>For a Bedrock target, ENABLED requires a response expression, because the model response itself never has a top-level <code>eventBridge</code> field. A feed output that runs a function with ENABLED can't use a fixedInterval trigger shorter than 4 seconds. </p>
+            tags (dict[str, str], optional): <p>The tags to associate with this function.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1924,7 +1924,7 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. </p>
 
         Args:
-            id: <p>The ID of the function.</p>
+            id (str): <p>The ID of the function.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2004,13 +2004,13 @@ class AsyncElementalInferenceClient:
         """<p>Updates a function. Include only the parameters that you want to change; parameters that you don't include aren't affected. Elemental Inference validates the updated expressions in the same way as CreateFunction. </p> <p>While a feed references the function, you can change only its expressions and its description, and you can set eventBridgeDelivery to DISABLED but not to ENABLED. The request expression must keep referencing the same media context, as reported in contextTypes. Changing an expression changes the behavior of every feed that references the function. </p>
 
         Args:
-            id: <p>The ID of the function.</p>
-            name: <p>A new name for the function. You can't change the name while the function is referenced by a feed. </p>
-            target: <p>A new target for the function. You can't change the target while the function is referenced by a feed. </p>
-            request_expression: <p>A new request expression for the function. Elemental Inference derives contextTypes again from the new expression. While a feed references the function, the new expression must reference the same media context as the current one. </p>
-            response_expression: <p>A new response expression for the function. To remove the response expression, specify an empty string. A function with a Bedrock target and eventBridgeDelivery set to ENABLED must keep a response expression. </p>
-            description: <p>A new description for the function.</p>
-            event_bridge_delivery: <p>Specifies whether Elemental Inference also sends this function's marked results to Amazon EventBridge, as described for CreateFunction. If you omit this parameter, the current value is kept. While a feed references the function, you can change this value to DISABLED, but not to ENABLED. </p>
+            id (str): <p>The ID of the function.</p>
+            name (str, optional): <p>A new name for the function. You can't change the name while the function is referenced by a feed. </p>
+            target (capo_elementalinference.types.function_target.FunctionTarget, optional): <p>A new target for the function. You can't change the target while the function is referenced by a feed. </p>
+            request_expression (str, optional): <p>A new request expression for the function. Elemental Inference derives contextTypes again from the new expression. While a feed references the function, the new expression must reference the same media context as the current one. </p>
+            response_expression (str, optional): <p>A new response expression for the function. To remove the response expression, specify an empty string. A function with a Bedrock target and eventBridgeDelivery set to ENABLED must keep a response expression. </p>
+            description (str, optional): <p>A new description for the function.</p>
+            event_bridge_delivery (capo_elementalinference.types.event_bridge_delivery_mode.EventBridgeDeliveryMode, optional): <p>Specifies whether Elemental Inference also sends this function's marked results to Amazon EventBridge, as described for CreateFunction. If you omit this parameter, the current value is kept. While a feed references the function, you can change this value to DISABLED, but not to ENABLED. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2102,7 +2102,7 @@ class AsyncElementalInferenceClient:
         """<p>Deletes a function. If any feed still references the function, the operation returns a ConflictException. A disabled function output still references the function. Use GetFunction to find those feeds, then remove the function output from each one with UpdateFeed, or delete the feed, before retrying. </p> <p>Deleting a function doesn't delete the metadata that it has already produced.</p>
 
         Args:
-            id: <p>The ID of the function.</p>
+            id (str): <p>The ID of the function.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2154,8 +2154,8 @@ class AsyncElementalInferenceClient:
         """<p>Lists the functions in this account, in this Region. Each entry is a summary. To get the expressions of a function, use GetFunction. </p>
 
         Args:
-            max_results: <p>The maximum number of functions to return in one response. Valid range: 1 to 100. The default is 100. </p>
-            next_token: <p>The token that identifies the page of results to return. Use the nextToken value from a previous response. </p>
+            max_results (int, optional): <p>The maximum number of functions to return in one response. Valid range: 1 to 100. The default is 100. </p>
+            next_token (str, optional): <p>The token that identifies the page of results to return. Use the nextToken value from a previous response. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2252,11 +2252,11 @@ class AsyncElementalInferenceClient:
         """<p>Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output. </p> <p>CreateQuestionSet creates the question set with a DRAFT version that contains the questions in the request. To change DRAFT, use UpdateQuestionSet. To publish DRAFT as a numbered version, use CreateQuestionSetVersion. You can't change a published version. </p> <p>A question set can contain the following types of questions. You must specify at least one question. </p> <ul> <li> <p>yesNo – Elemental Inference answers yes or no.</p> </li> <li> <p>yesNoPerOption – Elemental Inference answers yes or no for each option.</p> </li> <li> <p>chooseOne – Elemental Inference chooses one of the options.</p> </li> </ul> <p>A version can contain up to 100 scored items, where each yesNo question, each option of a yesNoPerOption question, and each chooseOne question counts as one item. The name of each question must be unique across all three types. </p>
 
         Args:
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
-            name: <p>A user-friendly name for this question set.</p>
-            tags: <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
+            name (str): <p>A user-friendly name for this question set.</p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2320,8 +2320,8 @@ class AsyncElementalInferenceClient:
         """<p>Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set to retrieve.</p>
-            question_set_version: <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
+            id (str): <p>The ID of the question set to retrieve.</p>
+            question_set_version (str, optional): <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2385,11 +2385,11 @@ class AsyncElementalInferenceClient:
         """<p>Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion. </p> <p>UpdateQuestionSet replaces questions one type at a time. For each of yesNo, yesNoPerOption, and chooseOne: if you omit the array, DRAFT keeps its questions of that type. If you include the array, it replaces all the questions of that type in DRAFT. If you include an empty array, DRAFT no longer has questions of that type. The updated DRAFT must follow the same rules as in CreateQuestionSet, and Elemental Inference applies those rules to the questions that DRAFT keeps as well as to the questions in the request. </p> <p>Feeds that reference the DRAFT version use the updated questions. To make sure that the questions for a feed don't change, reference a published version instead. </p>
 
         Args:
-            id: <p>The ID of the question set to update.</p>
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
-            name: <p>A new name for the question set. If not specified, the name is not changed.</p>
+            id (str): <p>The ID of the question set to update.</p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
+            name (str, optional): <p>A new name for the question set. If not specified, the name is not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2448,7 +2448,7 @@ class AsyncElementalInferenceClient:
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
 
         Args:
-            id: <p>The ID of the question set to delete.</p>
+            id (str): <p>The ID of the question set to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2500,8 +2500,8 @@ class AsyncElementalInferenceClient:
         """<p>Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet. </p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2580,9 +2580,9 @@ class AsyncElementalInferenceClient:
         """<p>Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. </p> <p>Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version. </p> <p>If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT. </p> <p>A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set. </p>
 
         Args:
-            id: <p>The ID of the question set whose DRAFT version you want to publish.</p>
-            sha256: <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
-            description: <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
+            id (str): <p>The ID of the question set whose DRAFT version you want to publish.</p>
+            sha256 (str, optional): <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
+            description (str, optional): <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2639,8 +2639,8 @@ class AsyncElementalInferenceClient:
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
 
         Args:
-            id: <p>The ID of the question set that contains the version.</p>
-            question_set_version: <p>The number of the published version to delete. You can't specify DRAFT.</p>
+            id (str): <p>The ID of the question set that contains the version.</p>
+            question_set_version (str): <p>The number of the published version to delete. You can't specify DRAFT.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2694,9 +2694,9 @@ class AsyncElementalInferenceClient:
         """<p>Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions. </p> <p>The response doesn't include the questions in each version. To retrieve them, use GetQuestionSet and specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set whose versions you want to list.</p>
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            id (str): <p>The ID of the question set whose versions you want to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

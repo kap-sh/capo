@@ -55,13 +55,13 @@ class DeploymentParameter:
         """<p>Creates or updates a deployment parameter and is targeted by <code>catalog</code> and <code>agreementId</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
-            tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
-            expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
-            client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            deployment_parameter (capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput): <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
+            expiration_date (datetime.datetime, optional): <p>The date when deployment parameters expire and are scheduled for deletion.</p>
+            client_token (str, optional): <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -155,13 +155,13 @@ class AsyncDeploymentParameter:
         """<p>Creates or updates a deployment parameter and is targeted by <code>catalog</code> and <code>agreementId</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
-            tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
-            expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
-            client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            deployment_parameter (capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput): <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
+            expiration_date (datetime.datetime, optional): <p>The date when deployment parameters expire and are scheduled for deletion.</p>
+            client_token (str, optional): <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

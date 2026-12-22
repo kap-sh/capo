@@ -144,16 +144,16 @@ class EvaluationResource:
         """<p>Creates an A/B test for comparing agent configurations. A/B tests split traffic between a control variant and a treatment variant through a gateway, then evaluate performance using online evaluation configurations to determine which variant performs better.</p>
 
         Args:
-            name: <p>The name of the A/B test. Must be unique within your account.</p>
-            description: <p>The description of the A/B test.</p>
-            gateway_arn: <p>The Amazon Resource Name (ARN) of the gateway to use for traffic splitting.</p>
-            variants: <p>The list of variants for the A/B test. Must contain exactly two variants: a control (C) and a treatment (T1), each with a configuration bundle or target reference and a traffic weight.</p>
-            gateway_filter: <p>Optional filter to restrict which gateway target paths are included in the A/B test.</p>
-            evaluation_config: <p>The evaluation configuration specifying which online evaluation configurations to use for measuring variant performance.</p>
-            role_arn: <p>The IAM role ARN that grants permissions for the A/B test to access gateway and evaluation resources.</p>
-            enable_on_create: <p>Whether to enable the A/B test immediately upon creation. If true, traffic splitting begins automatically.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            tags: <p>A map of tag keys and values to associate with the A/B test.</p>
+            name (str): <p>The name of the A/B test. Must be unique within your account.</p>
+            description (str, optional): <p>The description of the A/B test.</p>
+            gateway_arn (str): <p>The Amazon Resource Name (ARN) of the gateway to use for traffic splitting.</p>
+            variants (list[capo_bedrock_agentcore.types.variant.Variant]): <p>The list of variants for the A/B test. Must contain exactly two variants: a control (C) and a treatment (T1), each with a configuration bundle or target reference and a traffic weight.</p>
+            gateway_filter (capo_bedrock_agentcore.types.gateway_filter.GatewayFilter, optional): <p>Optional filter to restrict which gateway target paths are included in the A/B test.</p>
+            evaluation_config (capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig): <p>The evaluation configuration specifying which online evaluation configurations to use for measuring variant performance.</p>
+            role_arn (str): <p>The IAM role ARN that grants permissions for the A/B test to access gateway and evaluation resources.</p>
+            enable_on_create (bool, optional): <p>Whether to enable the A/B test immediately upon creation. If true, traffic splitting begins automatically.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the A/B test.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -219,7 +219,7 @@ class EvaluationResource:
         """<p>Deletes an A/B test and its associated gateway rules.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to delete.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -270,7 +270,7 @@ class EvaluationResource:
         """<p>Deletes a batch evaluation and its associated results.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to delete.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -322,8 +322,8 @@ class EvaluationResource:
         """<p>Deletes the record of a dataset generation. The examples the generation added stay in the dataset's draft. To remove them, find them with the <code>generationIds</code> filter of <code>ListDatasetExamples</code>, then call <code>DeleteDatasetExamples</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            generation_id: <p>The unique identifier of the dataset generation.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            generation_id (str): <p>The unique identifier of the dataset generation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -375,7 +375,7 @@ class EvaluationResource:
         """<p>Deletes a recommendation and its associated results.</p>
 
         Args:
-            recommendation_id: <p>The unique identifier of the recommendation to delete.</p>
+            recommendation_id (str): <p>The unique identifier of the recommendation to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -432,10 +432,10 @@ class EvaluationResource:
         """<p> Performs on-demand evaluation of agent traces using a specified evaluator. This synchronous API accepts traces in OpenTelemetry format and returns immediate scoring results with detailed explanations.</p>
 
         Args:
-            evaluator_id: <p> The unique identifier of the evaluator to use for scoring. Can be a built-in evaluator (e.g., <code>Builtin.Helpfulness</code>, <code>Builtin.Correctness</code>) or a custom evaluator Id created through the control plane API. </p>
-            evaluation_input: <p> The input data containing agent session spans to be evaluated. Includes a list of spans in OpenTelemetry format from supported frameworks like Strands (AgentCore Runtime) or LangGraph with OpenInference instrumentation. </p>
-            evaluation_target: <p> The specific trace or span IDs to evaluate within the provided input. Allows targeting evaluation at different levels: individual tool calls, single request-response interactions (traces), or entire conversation sessions. </p>
-            evaluation_reference_inputs: <p> Ground truth data to compare against agent responses during evaluation. Allows to provide expected responses, assertions, and expected tool trajectories at different evaluation levels. Session-level reference inputs apply to the entire conversation, while trace-level reference inputs target specific request-response interactions identified by trace ID. </p>
+            evaluator_id (str): <p> The unique identifier of the evaluator to use for scoring. Can be a built-in evaluator (e.g., <code>Builtin.Helpfulness</code>, <code>Builtin.Correctness</code>) or a custom evaluator Id created through the control plane API. </p>
+            evaluation_input (capo_bedrock_agentcore.types.evaluation_input.EvaluationInput): <p> The input data containing agent session spans to be evaluated. Includes a list of spans in OpenTelemetry format from supported frameworks like Strands (AgentCore Runtime) or LangGraph with OpenInference instrumentation. </p>
+            evaluation_target (capo_bedrock_agentcore.types.evaluation_target.EvaluationTarget, optional): <p> The specific trace or span IDs to evaluate within the provided input. Allows targeting evaluation at different levels: individual tool calls, single request-response interactions (traces), or entire conversation sessions. </p>
+            evaluation_reference_inputs (list[capo_bedrock_agentcore.types.evaluation_reference_input.EvaluationReferenceInput], optional): <p> Ground truth data to compare against agent responses during evaluation. Allows to provide expected responses, assertions, and expected tool trajectories at different evaluation levels. Session-level reference inputs apply to the entire conversation, while trace-level reference inputs target specific request-response interactions identified by trace ID. </p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -514,7 +514,7 @@ class EvaluationResource:
         """<p>Retrieves detailed information about an A/B test, including its configuration, status, and statistical results.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to retrieve.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -565,8 +565,8 @@ class EvaluationResource:
         """<p>Amazon Bedrock AgentCore Agent Insights identifies patterns detected across your agent sessions. Use Agent Insights to identify recurring issues and prioritize fixes.</p> <p>Retrieves detailed information about an Amazon Bedrock AgentCore Agent Insight, including its archive status, affected sessions, and, when applicable, the batch evaluation that produced it.</p>
 
         Args:
-            application_name: <p>The application that the Agent Insight belongs to.</p>
-            agent_insight_id: <p>The unique identifier of the Agent Insight to retrieve.</p>
+            application_name (str): <p>The application that the Agent Insight belongs to.</p>
+            agent_insight_id (str): <p>The unique identifier of the Agent Insight to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -626,7 +626,7 @@ class EvaluationResource:
         """<p>Retrieves detailed information about a batch evaluation, including its status, configuration, results, and any error details.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to retrieve.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -687,8 +687,8 @@ class EvaluationResource:
         """<p>Gets a dataset generation, including its status, the request it was started with, its progress counts, its redaction summary and its errors. Call this operation to track a generation that you started with <code>StartDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            generation_id: <p>The unique identifier of the dataset generation.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            generation_id (str): <p>The unique identifier of the dataset generation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -739,7 +739,7 @@ class EvaluationResource:
         """<p>Retrieves detailed information about a recommendation, including its configuration, status, and results.</p>
 
         Args:
-            recommendation_id: <p>The unique identifier of the recommendation to retrieve.</p>
+            recommendation_id (str): <p>The unique identifier of the recommendation to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -799,8 +799,8 @@ class EvaluationResource:
         """<p>Lists all A/B tests in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -863,11 +863,11 @@ class EvaluationResource:
         """<p>Lists Amazon Bedrock AgentCore Agent Insight summaries in your account and Region. Use this operation to review patterns across sessions before you investigate or archive an insight. The response paginates the results. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            application_name: <p>Filters the results to Agent Insights for an application.</p>
-            batch_evaluation_id: <p>Filters the results to Agent Insights produced by a batch evaluation.</p>
-            archive_status: <p>Filters the results by archive status.</p>
-            max_results: <p>The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.</p>
-            next_token: <p>A token to specify where to start paginating the results. This token is returned in a previous response.</p>
+            application_name (str, optional): <p>Filters the results to Agent Insights for an application.</p>
+            batch_evaluation_id (str, optional): <p>Filters the results to Agent Insights produced by a batch evaluation.</p>
+            archive_status (capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus, optional): <p>Filters the results by archive status.</p>
+            max_results (int, optional): <p>The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating the results. This token is returned in a previous response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -934,8 +934,8 @@ class EvaluationResource:
         """<p>Lists all batch evaluations in the account, providing summary information about each evaluation's status and configuration.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -988,9 +988,9 @@ class EvaluationResource:
         """<p>Lists the generations for a dataset. AgentCore keeps a generation until you delete it with <code>DeleteDatasetGeneration</code> or delete the dataset. To get a generation's counts and the request it was started with, call <code>GetDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            max_results: <p>The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1050,9 +1050,9 @@ class EvaluationResource:
         """<p>Lists all recommendations in the account, with optional filtering by status.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            status_filter: <p>Optional filter to return only recommendations with the specified status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            status_filter (capo_bedrock_agentcore.types.recommendation_status.RecommendationStatus, optional): <p>Optional filter to return only recommendations with the specified status.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1130,16 +1130,16 @@ class EvaluationResource:
         """<p>Starts a batch evaluation job that evaluates agent performance across multiple sessions. Batch evaluations pull agent traces from CloudWatch Logs or an existing online evaluation configuration and run specified evaluators and insights against them.</p>
 
         Args:
-            batch_evaluation_name: <p>The name of the batch evaluation. Must be unique within your account.</p>
-            evaluators: <p>The list of evaluators to apply during the batch evaluation. Can include both built-in evaluators and custom evaluators. Maximum of 10 evaluators.</p>
-            insights: <p>The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights.</p>
-            data_source_config: <p>The data source configuration that specifies where to pull agent session traces from for evaluation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            evaluation_metadata: <p>Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers.</p>
-            tags: <p>A map of tag keys and values to associate with the batch evaluation.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt evaluation data. If provided, customer data is encrypted at rest with the specified key.</p>
-            description: <p>The description of the batch evaluation.</p>
-            dataset_execution_config: <p>The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify <code>evaluators</code> and a <code>dataSourceConfig</code> that uses <code>cloudWatchLogs</code>. Configure <code>cloudWatchLogs</code> with the service name and log groups that the agent uses for its traces. You can't specify <code>insights</code> or an <code>onlineEvaluationConfigSource</code> data source with this field.</p>
+            batch_evaluation_name (str): <p>The name of the batch evaluation. Must be unique within your account.</p>
+            evaluators (list[capo_bedrock_agentcore.types.evaluator.Evaluator], optional): <p>The list of evaluators to apply during the batch evaluation. Can include both built-in evaluators and custom evaluators. Maximum of 10 evaluators.</p>
+            insights (list[capo_bedrock_agentcore.types.insight.Insight], optional): <p>The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights.</p>
+            data_source_config (capo_bedrock_agentcore.types.data_source_config.DataSourceConfig): <p>The data source configuration that specifies where to pull agent session traces from for evaluation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            evaluation_metadata (capo_bedrock_agentcore.types.evaluation_metadata.EvaluationMetadata, optional): <p>Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the batch evaluation.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt evaluation data. If provided, customer data is encrypted at rest with the specified key.</p>
+            description (str, optional): <p>The description of the batch evaluation.</p>
+            dataset_execution_config (capo_bedrock_agentcore.types.dataset_execution_config.DatasetExecutionConfig, optional): <p>The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify <code>evaluators</code> and a <code>dataSourceConfig</code> that uses <code>cloudWatchLogs</code>. Configure <code>cloudWatchLogs</code> with the service name and log groups that the agent uses for its traces. You can't specify <code>insights</code> or an <code>onlineEvaluationConfigSource</code> data source with this field.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1221,12 +1221,12 @@ class EvaluationResource:
         """<p>Starts a dataset generation, which creates examples for an existing dataset from your agent's traces. The dataset must be <code>ACTIVE</code>. Each generation produces one scenario type, set by <code>scenarioType</code>. When the generation finishes, AgentCore adds the examples to the dataset's draft. Examples that duplicate each other, or that duplicate examples already in the draft, are left out.</p> <p>A dataset can have only one generation in progress at a time. While it runs, requests that change the dataset's draft or publish a version are rejected with a <code>ConflictException</code>.</p> <p>AgentCore reads the traces with your credentials, so you need read access to the trace log groups, and to the dataset's KMS key if the dataset uses a customer managed key. The draft can hold at most 1,000 examples, including the examples this generation can add (<code>maxScenarios</code>).</p> <p>The operation returns immediately. To track progress, call <code>GetDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset to add the generated examples to. The dataset must be <code>ACTIVE</code>.</p>
-            name: <p>The name of the dataset generation. The generation ID starts with this name.</p>
-            description: <p>A description of the dataset generation.</p>
-            scenario_type: <p>The type of scenario to generate. If you don't specify a value, the generation produces <code>DYNAMIC</code> scenarios.</p>
-            source: <p>Where the generation reads sessions from, and how it selects, samples, labels and redacts them.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            dataset_id (str): <p>The unique identifier of the dataset to add the generated examples to. The dataset must be <code>ACTIVE</code>.</p>
+            name (str): <p>The name of the dataset generation. The generation ID starts with this name.</p>
+            description (str, optional): <p>A description of the dataset generation.</p>
+            scenario_type (capo_bedrock_agentcore.types.scenario_type.ScenarioType, optional): <p>The type of scenario to generate. If you don't specify a value, the generation produces <code>DYNAMIC</code> scenarios.</p>
+            source (capo_bedrock_agentcore.types.generation_source.GenerationSource): <p>Where the generation reads sessions from, and how it selects, samples, labels and redacts them.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1299,13 +1299,13 @@ class EvaluationResource:
         """<p>Starts a recommendation job that analyzes agent traces and generates optimization suggestions for system prompts or tool descriptions to improve agent performance.</p>
 
         Args:
-            name: <p>The name of the recommendation. Must be unique within your account.</p>
-            description: <p>The description of the recommendation.</p>
-            type: <p>The type of recommendation to generate. Valid values are <code>SYSTEM_PROMPT_RECOMMENDATION</code> for system prompt optimization or <code>TOOL_DESCRIPTION_RECOMMENDATION</code> for tool description optimization.</p>
-            recommendation_config: <p>The configuration for the recommendation, including the input to optimize, agent traces to analyze, and evaluation settings.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt recommendation data. If provided, customer data is encrypted at rest with the specified key.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            tags: <p>A map of tag keys and values to associate with the recommendation.</p>
+            name (str): <p>The name of the recommendation. Must be unique within your account.</p>
+            description (str, optional): <p>The description of the recommendation.</p>
+            type (capo_bedrock_agentcore.types.recommendation_type.RecommendationType): <p>The type of recommendation to generate. Valid values are <code>SYSTEM_PROMPT_RECOMMENDATION</code> for system prompt optimization or <code>TOOL_DESCRIPTION_RECOMMENDATION</code> for tool description optimization.</p>
+            recommendation_config (capo_bedrock_agentcore.types.recommendation_config.RecommendationConfig): <p>The configuration for the recommendation, including the input to optimize, agent traces to analyze, and evaluation settings.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt recommendation data. If provided, customer data is encrypted at rest with the specified key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the recommendation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1389,7 +1389,7 @@ class EvaluationResource:
         """<p>Stops a running batch evaluation. Sessions that have already been evaluated retain their results.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to stop.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to stop.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1460,15 +1460,15 @@ class EvaluationResource:
         """<p>Updates an A/B test's configuration, including variants, traffic allocation, evaluation settings, or execution status.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            name: <p>The updated name of the A/B test.</p>
-            description: <p>The updated description of the A/B test.</p>
-            variants: <p>The updated list of variants.</p>
-            gateway_filter: <p>The updated gateway filter.</p>
-            evaluation_config: <p>The updated evaluation configuration.</p>
-            role_arn: <p>The updated IAM role ARN.</p>
-            execution_status: <p>The updated execution status to enable or disable the A/B test.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            name (str, optional): <p>The updated name of the A/B test.</p>
+            description (str, optional): <p>The updated description of the A/B test.</p>
+            variants (list[capo_bedrock_agentcore.types.variant.Variant], optional): <p>The updated list of variants.</p>
+            gateway_filter (capo_bedrock_agentcore.types.gateway_filter.GatewayFilter, optional): <p>The updated gateway filter.</p>
+            evaluation_config (capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig, optional): <p>The updated evaluation configuration.</p>
+            role_arn (str, optional): <p>The updated IAM role ARN.</p>
+            execution_status (capo_bedrock_agentcore.types.ab_test_execution_status.ABTestExecutionStatus, optional): <p>The updated execution status to enable or disable the A/B test.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1539,9 +1539,9 @@ class EvaluationResource:
         """<p>Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.</p>
 
         Args:
-            application_name: <p>The application that the Agent Insight belongs to.</p>
-            agent_insight_id: <p>The unique identifier of the Agent Insight to update.</p>
-            archive_status: <p>The archive status to apply to the Agent Insight. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code> - Marks the insight as active.</p> </li> <li> <p> <code>ARCHIVED</code> - Marks the insight as archived.</p> </li> </ul>
+            application_name (str): <p>The application that the Agent Insight belongs to.</p>
+            agent_insight_id (str): <p>The unique identifier of the Agent Insight to update.</p>
+            archive_status (capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus): <p>The archive status to apply to the Agent Insight. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code> - Marks the insight as active.</p> </li> <li> <p> <code>ARCHIVED</code> - Marks the insight as archived.</p> </li> </ul>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1613,16 +1613,16 @@ class AsyncEvaluationResource:
         """<p>Creates an A/B test for comparing agent configurations. A/B tests split traffic between a control variant and a treatment variant through a gateway, then evaluate performance using online evaluation configurations to determine which variant performs better.</p>
 
         Args:
-            name: <p>The name of the A/B test. Must be unique within your account.</p>
-            description: <p>The description of the A/B test.</p>
-            gateway_arn: <p>The Amazon Resource Name (ARN) of the gateway to use for traffic splitting.</p>
-            variants: <p>The list of variants for the A/B test. Must contain exactly two variants: a control (C) and a treatment (T1), each with a configuration bundle or target reference and a traffic weight.</p>
-            gateway_filter: <p>Optional filter to restrict which gateway target paths are included in the A/B test.</p>
-            evaluation_config: <p>The evaluation configuration specifying which online evaluation configurations to use for measuring variant performance.</p>
-            role_arn: <p>The IAM role ARN that grants permissions for the A/B test to access gateway and evaluation resources.</p>
-            enable_on_create: <p>Whether to enable the A/B test immediately upon creation. If true, traffic splitting begins automatically.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            tags: <p>A map of tag keys and values to associate with the A/B test.</p>
+            name (str): <p>The name of the A/B test. Must be unique within your account.</p>
+            description (str, optional): <p>The description of the A/B test.</p>
+            gateway_arn (str): <p>The Amazon Resource Name (ARN) of the gateway to use for traffic splitting.</p>
+            variants (list[capo_bedrock_agentcore.types.variant.Variant]): <p>The list of variants for the A/B test. Must contain exactly two variants: a control (C) and a treatment (T1), each with a configuration bundle or target reference and a traffic weight.</p>
+            gateway_filter (capo_bedrock_agentcore.types.gateway_filter.GatewayFilter, optional): <p>Optional filter to restrict which gateway target paths are included in the A/B test.</p>
+            evaluation_config (capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig): <p>The evaluation configuration specifying which online evaluation configurations to use for measuring variant performance.</p>
+            role_arn (str): <p>The IAM role ARN that grants permissions for the A/B test to access gateway and evaluation resources.</p>
+            enable_on_create (bool, optional): <p>Whether to enable the A/B test immediately upon creation. If true, traffic splitting begins automatically.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the A/B test.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1689,7 +1689,7 @@ class AsyncEvaluationResource:
         """<p>Deletes an A/B test and its associated gateway rules.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to delete.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1741,7 +1741,7 @@ class AsyncEvaluationResource:
         """<p>Deletes a batch evaluation and its associated results.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to delete.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1794,8 +1794,8 @@ class AsyncEvaluationResource:
         """<p>Deletes the record of a dataset generation. The examples the generation added stay in the dataset's draft. To remove them, find them with the <code>generationIds</code> filter of <code>ListDatasetExamples</code>, then call <code>DeleteDatasetExamples</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            generation_id: <p>The unique identifier of the dataset generation.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            generation_id (str): <p>The unique identifier of the dataset generation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1848,7 +1848,7 @@ class AsyncEvaluationResource:
         """<p>Deletes a recommendation and its associated results.</p>
 
         Args:
-            recommendation_id: <p>The unique identifier of the recommendation to delete.</p>
+            recommendation_id (str): <p>The unique identifier of the recommendation to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1906,10 +1906,10 @@ class AsyncEvaluationResource:
         """<p> Performs on-demand evaluation of agent traces using a specified evaluator. This synchronous API accepts traces in OpenTelemetry format and returns immediate scoring results with detailed explanations.</p>
 
         Args:
-            evaluator_id: <p> The unique identifier of the evaluator to use for scoring. Can be a built-in evaluator (e.g., <code>Builtin.Helpfulness</code>, <code>Builtin.Correctness</code>) or a custom evaluator Id created through the control plane API. </p>
-            evaluation_input: <p> The input data containing agent session spans to be evaluated. Includes a list of spans in OpenTelemetry format from supported frameworks like Strands (AgentCore Runtime) or LangGraph with OpenInference instrumentation. </p>
-            evaluation_target: <p> The specific trace or span IDs to evaluate within the provided input. Allows targeting evaluation at different levels: individual tool calls, single request-response interactions (traces), or entire conversation sessions. </p>
-            evaluation_reference_inputs: <p> Ground truth data to compare against agent responses during evaluation. Allows to provide expected responses, assertions, and expected tool trajectories at different evaluation levels. Session-level reference inputs apply to the entire conversation, while trace-level reference inputs target specific request-response interactions identified by trace ID. </p>
+            evaluator_id (str): <p> The unique identifier of the evaluator to use for scoring. Can be a built-in evaluator (e.g., <code>Builtin.Helpfulness</code>, <code>Builtin.Correctness</code>) or a custom evaluator Id created through the control plane API. </p>
+            evaluation_input (capo_bedrock_agentcore.types.evaluation_input.EvaluationInput): <p> The input data containing agent session spans to be evaluated. Includes a list of spans in OpenTelemetry format from supported frameworks like Strands (AgentCore Runtime) or LangGraph with OpenInference instrumentation. </p>
+            evaluation_target (capo_bedrock_agentcore.types.evaluation_target.EvaluationTarget, optional): <p> The specific trace or span IDs to evaluate within the provided input. Allows targeting evaluation at different levels: individual tool calls, single request-response interactions (traces), or entire conversation sessions. </p>
+            evaluation_reference_inputs (list[capo_bedrock_agentcore.types.evaluation_reference_input.EvaluationReferenceInput], optional): <p> Ground truth data to compare against agent responses during evaluation. Allows to provide expected responses, assertions, and expected tool trajectories at different evaluation levels. Session-level reference inputs apply to the entire conversation, while trace-level reference inputs target specific request-response interactions identified by trace ID. </p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1989,7 +1989,7 @@ class AsyncEvaluationResource:
         """<p>Retrieves detailed information about an A/B test, including its configuration, status, and statistical results.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to retrieve.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2041,8 +2041,8 @@ class AsyncEvaluationResource:
         """<p>Amazon Bedrock AgentCore Agent Insights identifies patterns detected across your agent sessions. Use Agent Insights to identify recurring issues and prioritize fixes.</p> <p>Retrieves detailed information about an Amazon Bedrock AgentCore Agent Insight, including its archive status, affected sessions, and, when applicable, the batch evaluation that produced it.</p>
 
         Args:
-            application_name: <p>The application that the Agent Insight belongs to.</p>
-            agent_insight_id: <p>The unique identifier of the Agent Insight to retrieve.</p>
+            application_name (str): <p>The application that the Agent Insight belongs to.</p>
+            agent_insight_id (str): <p>The unique identifier of the Agent Insight to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2103,7 +2103,7 @@ class AsyncEvaluationResource:
         """<p>Retrieves detailed information about a batch evaluation, including its status, configuration, results, and any error details.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to retrieve.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2165,8 +2165,8 @@ class AsyncEvaluationResource:
         """<p>Gets a dataset generation, including its status, the request it was started with, its progress counts, its redaction summary and its errors. Call this operation to track a generation that you started with <code>StartDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            generation_id: <p>The unique identifier of the dataset generation.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            generation_id (str): <p>The unique identifier of the dataset generation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2218,7 +2218,7 @@ class AsyncEvaluationResource:
         """<p>Retrieves detailed information about a recommendation, including its configuration, status, and results.</p>
 
         Args:
-            recommendation_id: <p>The unique identifier of the recommendation to retrieve.</p>
+            recommendation_id (str): <p>The unique identifier of the recommendation to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2279,8 +2279,8 @@ class AsyncEvaluationResource:
         """<p>Lists all A/B tests in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2344,11 +2344,11 @@ class AsyncEvaluationResource:
         """<p>Lists Amazon Bedrock AgentCore Agent Insight summaries in your account and Region. Use this operation to review patterns across sessions before you investigate or archive an insight. The response paginates the results. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            application_name: <p>Filters the results to Agent Insights for an application.</p>
-            batch_evaluation_id: <p>Filters the results to Agent Insights produced by a batch evaluation.</p>
-            archive_status: <p>Filters the results by archive status.</p>
-            max_results: <p>The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.</p>
-            next_token: <p>A token to specify where to start paginating the results. This token is returned in a previous response.</p>
+            application_name (str, optional): <p>Filters the results to Agent Insights for an application.</p>
+            batch_evaluation_id (str, optional): <p>Filters the results to Agent Insights produced by a batch evaluation.</p>
+            archive_status (capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus, optional): <p>Filters the results by archive status.</p>
+            max_results (int, optional): <p>The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating the results. This token is returned in a previous response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2416,8 +2416,8 @@ class AsyncEvaluationResource:
         """<p>Lists all batch evaluations in the account, providing summary information about each evaluation's status and configuration.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2471,9 +2471,9 @@ class AsyncEvaluationResource:
         """<p>Lists the generations for a dataset. AgentCore keeps a generation until you delete it with <code>DeleteDatasetGeneration</code> or delete the dataset. To get a generation's counts and the request it was started with, call <code>GetDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset.</p>
-            max_results: <p>The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2534,9 +2534,9 @@ class AsyncEvaluationResource:
         """<p>Lists all recommendations in the account, with optional filtering by status.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            status_filter: <p>Optional filter to return only recommendations with the specified status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            status_filter (capo_bedrock_agentcore.types.recommendation_status.RecommendationStatus, optional): <p>Optional filter to return only recommendations with the specified status.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2615,16 +2615,16 @@ class AsyncEvaluationResource:
         """<p>Starts a batch evaluation job that evaluates agent performance across multiple sessions. Batch evaluations pull agent traces from CloudWatch Logs or an existing online evaluation configuration and run specified evaluators and insights against them.</p>
 
         Args:
-            batch_evaluation_name: <p>The name of the batch evaluation. Must be unique within your account.</p>
-            evaluators: <p>The list of evaluators to apply during the batch evaluation. Can include both built-in evaluators and custom evaluators. Maximum of 10 evaluators.</p>
-            insights: <p>The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights.</p>
-            data_source_config: <p>The data source configuration that specifies where to pull agent session traces from for evaluation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            evaluation_metadata: <p>Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers.</p>
-            tags: <p>A map of tag keys and values to associate with the batch evaluation.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt evaluation data. If provided, customer data is encrypted at rest with the specified key.</p>
-            description: <p>The description of the batch evaluation.</p>
-            dataset_execution_config: <p>The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify <code>evaluators</code> and a <code>dataSourceConfig</code> that uses <code>cloudWatchLogs</code>. Configure <code>cloudWatchLogs</code> with the service name and log groups that the agent uses for its traces. You can't specify <code>insights</code> or an <code>onlineEvaluationConfigSource</code> data source with this field.</p>
+            batch_evaluation_name (str): <p>The name of the batch evaluation. Must be unique within your account.</p>
+            evaluators (list[capo_bedrock_agentcore.types.evaluator.Evaluator], optional): <p>The list of evaluators to apply during the batch evaluation. Can include both built-in evaluators and custom evaluators. Maximum of 10 evaluators.</p>
+            insights (list[capo_bedrock_agentcore.types.insight.Insight], optional): <p>The list of insight analyses to run against sessions during the batch evaluation. Maximum of 10 insights.</p>
+            data_source_config (capo_bedrock_agentcore.types.data_source_config.DataSourceConfig): <p>The data source configuration that specifies where to pull agent session traces from for evaluation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            evaluation_metadata (capo_bedrock_agentcore.types.evaluation_metadata.EvaluationMetadata, optional): <p>Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the batch evaluation.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt evaluation data. If provided, customer data is encrypted at rest with the specified key.</p>
+            description (str, optional): <p>The description of the batch evaluation.</p>
+            dataset_execution_config (capo_bedrock_agentcore.types.dataset_execution_config.DatasetExecutionConfig, optional): <p>The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify <code>evaluators</code> and a <code>dataSourceConfig</code> that uses <code>cloudWatchLogs</code>. Configure <code>cloudWatchLogs</code> with the service name and log groups that the agent uses for its traces. You can't specify <code>insights</code> or an <code>onlineEvaluationConfigSource</code> data source with this field.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2707,12 +2707,12 @@ class AsyncEvaluationResource:
         """<p>Starts a dataset generation, which creates examples for an existing dataset from your agent's traces. The dataset must be <code>ACTIVE</code>. Each generation produces one scenario type, set by <code>scenarioType</code>. When the generation finishes, AgentCore adds the examples to the dataset's draft. Examples that duplicate each other, or that duplicate examples already in the draft, are left out.</p> <p>A dataset can have only one generation in progress at a time. While it runs, requests that change the dataset's draft or publish a version are rejected with a <code>ConflictException</code>.</p> <p>AgentCore reads the traces with your credentials, so you need read access to the trace log groups, and to the dataset's KMS key if the dataset uses a customer managed key. The draft can hold at most 1,000 examples, including the examples this generation can add (<code>maxScenarios</code>).</p> <p>The operation returns immediately. To track progress, call <code>GetDatasetGeneration</code>.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the dataset to add the generated examples to. The dataset must be <code>ACTIVE</code>.</p>
-            name: <p>The name of the dataset generation. The generation ID starts with this name.</p>
-            description: <p>A description of the dataset generation.</p>
-            scenario_type: <p>The type of scenario to generate. If you don't specify a value, the generation produces <code>DYNAMIC</code> scenarios.</p>
-            source: <p>Where the generation reads sessions from, and how it selects, samples, labels and redacts them.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            dataset_id (str): <p>The unique identifier of the dataset to add the generated examples to. The dataset must be <code>ACTIVE</code>.</p>
+            name (str): <p>The name of the dataset generation. The generation ID starts with this name.</p>
+            description (str, optional): <p>A description of the dataset generation.</p>
+            scenario_type (capo_bedrock_agentcore.types.scenario_type.ScenarioType, optional): <p>The type of scenario to generate. If you don't specify a value, the generation produces <code>DYNAMIC</code> scenarios.</p>
+            source (capo_bedrock_agentcore.types.generation_source.GenerationSource): <p>Where the generation reads sessions from, and how it selects, samples, labels and redacts them.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2786,13 +2786,13 @@ class AsyncEvaluationResource:
         """<p>Starts a recommendation job that analyzes agent traces and generates optimization suggestions for system prompts or tool descriptions to improve agent performance.</p>
 
         Args:
-            name: <p>The name of the recommendation. Must be unique within your account.</p>
-            description: <p>The description of the recommendation.</p>
-            type: <p>The type of recommendation to generate. Valid values are <code>SYSTEM_PROMPT_RECOMMENDATION</code> for system prompt optimization or <code>TOOL_DESCRIPTION_RECOMMENDATION</code> for tool description optimization.</p>
-            recommendation_config: <p>The configuration for the recommendation, including the input to optimize, agent traces to analyze, and evaluation settings.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt recommendation data. If provided, customer data is encrypted at rest with the specified key.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            tags: <p>A map of tag keys and values to associate with the recommendation.</p>
+            name (str): <p>The name of the recommendation. Must be unique within your account.</p>
+            description (str, optional): <p>The description of the recommendation.</p>
+            type (capo_bedrock_agentcore.types.recommendation_type.RecommendationType): <p>The type of recommendation to generate. Valid values are <code>SYSTEM_PROMPT_RECOMMENDATION</code> for system prompt optimization or <code>TOOL_DESCRIPTION_RECOMMENDATION</code> for tool description optimization.</p>
+            recommendation_config (capo_bedrock_agentcore.types.recommendation_config.RecommendationConfig): <p>The configuration for the recommendation, including the input to optimize, agent traces to analyze, and evaluation settings.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt recommendation data. If provided, customer data is encrypted at rest with the specified key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to associate with the recommendation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2877,7 +2877,7 @@ class AsyncEvaluationResource:
         """<p>Stops a running batch evaluation. Sessions that have already been evaluated retain their results.</p>
 
         Args:
-            batch_evaluation_id: <p>The unique identifier of the batch evaluation to stop.</p>
+            batch_evaluation_id (str): <p>The unique identifier of the batch evaluation to stop.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2949,15 +2949,15 @@ class AsyncEvaluationResource:
         """<p>Updates an A/B test's configuration, including variants, traffic allocation, evaluation settings, or execution status.</p>
 
         Args:
-            ab_test_id: <p>The unique identifier of the A/B test to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            name: <p>The updated name of the A/B test.</p>
-            description: <p>The updated description of the A/B test.</p>
-            variants: <p>The updated list of variants.</p>
-            gateway_filter: <p>The updated gateway filter.</p>
-            evaluation_config: <p>The updated evaluation configuration.</p>
-            role_arn: <p>The updated IAM role ARN.</p>
-            execution_status: <p>The updated execution status to enable or disable the A/B test.</p>
+            ab_test_id (str): <p>The unique identifier of the A/B test to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            name (str, optional): <p>The updated name of the A/B test.</p>
+            description (str, optional): <p>The updated description of the A/B test.</p>
+            variants (list[capo_bedrock_agentcore.types.variant.Variant], optional): <p>The updated list of variants.</p>
+            gateway_filter (capo_bedrock_agentcore.types.gateway_filter.GatewayFilter, optional): <p>The updated gateway filter.</p>
+            evaluation_config (capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig, optional): <p>The updated evaluation configuration.</p>
+            role_arn (str, optional): <p>The updated IAM role ARN.</p>
+            execution_status (capo_bedrock_agentcore.types.ab_test_execution_status.ABTestExecutionStatus, optional): <p>The updated execution status to enable or disable the A/B test.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -3029,9 +3029,9 @@ class AsyncEvaluationResource:
         """<p>Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.</p>
 
         Args:
-            application_name: <p>The application that the Agent Insight belongs to.</p>
-            agent_insight_id: <p>The unique identifier of the Agent Insight to update.</p>
-            archive_status: <p>The archive status to apply to the Agent Insight. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code> - Marks the insight as active.</p> </li> <li> <p> <code>ARCHIVED</code> - Marks the insight as archived.</p> </li> </ul>
+            application_name (str): <p>The application that the Agent Insight belongs to.</p>
+            agent_insight_id (str): <p>The unique identifier of the Agent Insight to update.</p>
+            archive_status (capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus): <p>The archive status to apply to the Agent Insight. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code> - Marks the insight as active.</p> </li> <li> <p> <code>ARCHIVED</code> - Marks the insight as archived.</p> </li> </ul>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

@@ -478,7 +478,7 @@ class QConnectClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_qconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource does not exist.</p>
@@ -524,8 +524,8 @@ class QConnectClient:
         """<p>Adds the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource does not exist.</p>
@@ -573,8 +573,8 @@ class QConnectClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_qconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource does not exist.</p>
@@ -627,12 +627,12 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect assistant.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            name: <p>The name of the assistant.</p>
-            type: <p>The type of assistant.</p>
-            description: <p>The description of the assistant.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            server_side_encryption_configuration: <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            name (str): <p>The name of the assistant.</p>
+            type (str): <p>The type of assistant.</p>
+            description (str, optional): <p>The description of the assistant.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            server_side_encryption_configuration (capo_qconnect.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -693,7 +693,7 @@ class QConnectClient:
         """<p>Retrieves information about an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -741,7 +741,7 @@ class QConnectClient:
         """<p>Deletes an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -790,8 +790,8 @@ class QConnectClient:
         """<p>Lists information about assistants.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -871,12 +871,12 @@ class QConnectClient:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Retrieves recommendations for the specified session. To avoid retrieving the same recommendations in subsequent calls, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_NotifyRecommendationsReceived.html">NotifyRecommendationsReceived</a>. This API supports long-polling behavior with the <code>waitTimeSeconds</code> parameter. Short poll is the default behavior and only returns recommendations already available. To perform a manual query against an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_QueryAssistant.html">QueryAssistant</a>.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            wait_time_seconds: <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
-            next_chunk_token: <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
-            recommendation_type: <p>The type of recommendation being requested.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            wait_time_seconds (int, optional): <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
+            next_chunk_token (str, optional): <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
+            recommendation_type (str, optional): <p>The type of recommendation being requested.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -950,11 +950,11 @@ class QConnectClient:
         """<p>Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
-            ai_prompt_type: <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
-            model_lifecycle: <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
+            ai_prompt_type (str, optional): <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
+            model_lifecycle (str, optional): <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1046,9 +1046,9 @@ class QConnectClient:
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            recommendation_ids: <p>The identifiers of the recommendations.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            recommendation_ids (list[str]): <p>The identifiers of the recommendations.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1100,10 +1100,10 @@ class QConnectClient:
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            target_id: <p>The identifier of the feedback target.</p>
-            target_type: <p>The type of the feedback target.</p>
-            content_feedback: <p>Information about the feedback provided.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            target_id (str): <p>The identifier of the feedback target.</p>
+            target_type (str): <p>The type of the feedback target.</p>
+            content_feedback (capo_qconnect.types.content_feedback_data.ContentFeedbackData): <p>Information about the feedback provided.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1166,14 +1166,14 @@ class QConnectClient:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Performs a manual search against the specified assistant. To retrieve recommendations for an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a>. </p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_text: <p>The text to search for.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_condition: <p>Information about how to query content.</p>
-            query_input_data: <p>Information about the query.</p>
-            override_knowledge_base_search_type: <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_text (str, optional): <p>The text to search for.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            session_id (str, optional): <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_condition (list[capo_qconnect.types.query_condition.QueryCondition], optional): <p>Information about how to query content.</p>
+            query_input_data (capo_qconnect.types.query_input_data.QueryInputData, optional): <p>Information about the query.</p>
+            override_knowledge_base_search_type (str, optional): <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1298,9 +1298,9 @@ class QConnectClient:
         """<p>Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            replica_kms_key: <p>The replica Region KMS key to register for the assistant.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            replica_kms_key (capo_qconnect.types.replica_kms_key.ReplicaKmsKey): <p>The replica Region KMS key to register for the assistant.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1358,9 +1358,9 @@ class QConnectClient:
         """<p>Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being removed.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being removed.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1414,9 +1414,9 @@ class QConnectClient:
         """<p>Retrieves content from knowledge sources based on a query.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
-            retrieval_configuration: <p>The configuration for the content retrieval operation.</p>
-            retrieval_query: <p>The query for content retrieval.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
+            retrieval_configuration (capo_qconnect.types.retrieval_configuration.RetrievalConfiguration): <p>The configuration for the content retrieval operation.</p>
+            retrieval_query (str): <p>The query for content retrieval.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1490,10 +1490,10 @@ class QConnectClient:
         """<p>Searches for sessions.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression to filter results.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.search_expression.SearchExpression): <p>The search expression to filter results.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1577,10 +1577,10 @@ class QConnectClient:
         """<p>Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            configuration: <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being added.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            configuration (capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData): <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being added.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1640,14 +1640,14 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect AI Agent.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the AI Agent.</p>
-            type: <p>The type of the AI Agent.</p>
-            configuration: <p>The configuration of the AI Agent.</p>
-            visibility_status: <p>The visibility status of the AI Agent.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            description: <p>The description of the AI Agent.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the AI Agent.</p>
+            type (str): <p>The type of the AI Agent.</p>
+            configuration (capo_qconnect.types.ai_agent_configuration.AIAgentConfiguration): <p>The configuration of the AI Agent.</p>
+            visibility_status (str): <p>The visibility status of the AI Agent.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            description (str, optional): <p>The description of the AI Agent.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1729,8 +1729,8 @@ class QConnectClient:
         """<p>Gets an Amazon Q in Connect AI Agent.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent (with or without a version qualifier). Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent (with or without a version qualifier). Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1795,12 +1795,12 @@ class QConnectClient:
         """<p>Updates an AI Agent.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent.</p>
-            visibility_status: <p>The visbility status of the Amazon Q in Connect AI Agent.</p>
-            configuration: <p>The configuration of the Amazon Q in Connect AI Agent.</p>
-            description: <p>The description of the Amazon Q in Connect AI Agent.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent.</p>
+            visibility_status (str): <p>The visbility status of the Amazon Q in Connect AI Agent.</p>
+            configuration (capo_qconnect.types.ai_agent_configuration.AIAgentConfiguration, optional): <p>The configuration of the Amazon Q in Connect AI Agent.</p>
+            description (str, optional): <p>The description of the Amazon Q in Connect AI Agent.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1879,8 +1879,8 @@ class QConnectClient:
         """<p>Deletes an Amazon Q in Connect AI Agent.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1933,10 +1933,10 @@ class QConnectClient:
         """<p>Lists AI Agents.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            origin: <p>The origin of the AI Agents to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            origin (str, optional): <p>The origin of the AI Agents to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2028,10 +2028,10 @@ class QConnectClient:
         """<p>Creates and Amazon Q in Connect AI Agent version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent.</p>
-            modified_time: <p>The modification time of the AI Agent should be tracked for version creation. This field should be specified to avoid version creation when simultaneous update to the underlying AI Agent are possible. The value should be the modifiedTime returned from the request to create or update an AI Agent so that version creation can fail if an update to the AI Agent post the specified modification time has been made.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent.</p>
+            modified_time (datetime.datetime, optional): <p>The modification time of the AI Agent should be tracked for version creation. This field should be specified to avoid version creation when simultaneous update to the underlying AI Agent are possible. The value should be the modifiedTime returned from the request to create or update an AI Agent so that version creation can fail if an update to the AI Agent post the specified modification time has been made.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2102,9 +2102,9 @@ class QConnectClient:
         """<p>Deletes an Amazon Q in Connect AI Agent Version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            version_number: <p>The version number of the AI Agent version.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            version_number (int): <p>The version number of the AI Agent version.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2160,11 +2160,11 @@ class QConnectClient:
         """<p>List AI Agent versions.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_id: <p>The identifier of the Amazon Q in Connect AI Agent for which versions are to be listed.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            origin: <p>The origin of the AI Agent versions to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_id (str): <p>The identifier of the Amazon Q in Connect AI Agent for which versions are to be listed.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            origin (str, optional): <p>The origin of the AI Agent versions to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2282,19 +2282,19 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect AI Guardrail.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the AI Guardrail.</p>
-            blocked_input_messaging: <p>The message to return when the AI Guardrail blocks a prompt.</p>
-            blocked_outputs_messaging: <p>The message to return when the AI Guardrail blocks a model response.</p>
-            visibility_status: <p>The visibility status of the AI Guardrail.</p>
-            description: <p>A description of the AI Guardrail.</p>
-            topic_policy_config: <p>The topic policies to configure for the AI Guardrail.</p>
-            content_policy_config: <p>The content filter policies to configure for the AI Guardrail.</p>
-            word_policy_config: <p>The word policy you configure for the AI Guardrail.</p>
-            sensitive_information_policy_config: <p>The sensitive information policy to configure for the AI Guardrail.</p>
-            contextual_grounding_policy_config: <p>The contextual grounding policy configuration used to create an AI Guardrail.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the AI Guardrail.</p>
+            blocked_input_messaging (str): <p>The message to return when the AI Guardrail blocks a prompt.</p>
+            blocked_outputs_messaging (str): <p>The message to return when the AI Guardrail blocks a model response.</p>
+            visibility_status (str): <p>The visibility status of the AI Guardrail.</p>
+            description (str, optional): <p>A description of the AI Guardrail.</p>
+            topic_policy_config (capo_qconnect.types.ai_guardrail_topic_policy_config.AIGuardrailTopicPolicyConfig, optional): <p>The topic policies to configure for the AI Guardrail.</p>
+            content_policy_config (capo_qconnect.types.ai_guardrail_content_policy_config.AIGuardrailContentPolicyConfig, optional): <p>The content filter policies to configure for the AI Guardrail.</p>
+            word_policy_config (capo_qconnect.types.ai_guardrail_word_policy_config.AIGuardrailWordPolicyConfig, optional): <p>The word policy you configure for the AI Guardrail.</p>
+            sensitive_information_policy_config (capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.AIGuardrailSensitiveInformationPolicyConfig, optional): <p>The sensitive information policy to configure for the AI Guardrail.</p>
+            contextual_grounding_policy_config (capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.AIGuardrailContextualGroundingPolicyConfig, optional): <p>The contextual grounding policy configuration used to create an AI Guardrail.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2394,8 +2394,8 @@ class QConnectClient:
         """<p>Gets the Amazon Q in Connect AI Guardrail.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2478,18 +2478,18 @@ class QConnectClient:
         """<p>Updates an AI Guardrail.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
-            visibility_status: <p>The visibility status of the Amazon Q in Connect AI Guardrail.</p>
-            blocked_input_messaging: <p>The message to return when the AI Guardrail blocks a prompt.</p>
-            blocked_outputs_messaging: <p>The message to return when the AI Guardrail blocks a model response.</p>
-            description: <p>A description of the AI Guardrail.</p>
-            topic_policy_config: <p>The topic policies to configure for the AI Guardrail.</p>
-            content_policy_config: <p>The content filter policies to configure for the AI Guardrail.</p>
-            word_policy_config: <p>The word policy you configure for the AI Guardrail.</p>
-            sensitive_information_policy_config: <p>The sensitive information policy to configure for the AI Guardrail.</p>
-            contextual_grounding_policy_config: <p>The contextual grounding policy configuration used to create an AI Guardrail.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
+            visibility_status (str): <p>The visibility status of the Amazon Q in Connect AI Guardrail.</p>
+            blocked_input_messaging (str): <p>The message to return when the AI Guardrail blocks a prompt.</p>
+            blocked_outputs_messaging (str): <p>The message to return when the AI Guardrail blocks a model response.</p>
+            description (str, optional): <p>A description of the AI Guardrail.</p>
+            topic_policy_config (capo_qconnect.types.ai_guardrail_topic_policy_config.AIGuardrailTopicPolicyConfig, optional): <p>The topic policies to configure for the AI Guardrail.</p>
+            content_policy_config (capo_qconnect.types.ai_guardrail_content_policy_config.AIGuardrailContentPolicyConfig, optional): <p>The content filter policies to configure for the AI Guardrail.</p>
+            word_policy_config (capo_qconnect.types.ai_guardrail_word_policy_config.AIGuardrailWordPolicyConfig, optional): <p>The word policy you configure for the AI Guardrail.</p>
+            sensitive_information_policy_config (capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.AIGuardrailSensitiveInformationPolicyConfig, optional): <p>The sensitive information policy to configure for the AI Guardrail.</p>
+            contextual_grounding_policy_config (capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.AIGuardrailContextualGroundingPolicyConfig, optional): <p>The contextual grounding policy configuration used to create an AI Guardrail.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2586,8 +2586,8 @@ class QConnectClient:
         """<p>Deletes an Amazon Q in Connect AI Guardrail.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2640,9 +2640,9 @@ class QConnectClient:
         """<p>Lists the AI Guardrails available on the Amazon Q in Connect assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2732,10 +2732,10 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect AI Guardrail version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
-            modified_time: <p>The time the AI Guardrail was last modified.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
+            modified_time (datetime.datetime, optional): <p>The time the AI Guardrail was last modified.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2804,9 +2804,9 @@ class QConnectClient:
         """<p>Delete and Amazon Q in Connect AI Guardrail version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
-            version_number: <p>The version number of the AI Guardrail version to be deleted.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail.</p>
+            version_number (int): <p>The version number of the AI Guardrail version to be deleted.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2861,10 +2861,10 @@ class QConnectClient:
         """<p>Lists AI Guardrail versions.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_guardrail_id: <p>The identifier of the Amazon Q in Connect AI Guardrail for which versions are to be listed.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_guardrail_id (str): <p>The identifier of the Amazon Q in Connect AI Guardrail for which versions are to be listed.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2967,18 +2967,18 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect AI Prompt.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the AI Prompt.</p>
-            type: <p>The type of this AI Prompt.</p>
-            template_configuration: <p>The configuration of the prompt template for this AI Prompt.</p>
-            visibility_status: <p>The visibility status of the AI Prompt.</p>
-            template_type: <p>The type of the prompt template for this AI Prompt.</p>
-            model_id: <p>The identifier of the model used for this AI Prompt.</p> <note> <p>For information about which models are supported in each Amazon Web Services Region, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html#cli-create-aiprompt">Supported models for system/custom prompts</a>.</p> </note>
-            api_format: <p>The API Format of the AI Prompt.</p> <p>Recommended values: <code>MESSAGES | TEXT_COMPLETIONS</code> </p> <note> <p>The values <code>ANTHROPIC_CLAUDE_MESSAGES | ANTHROPIC_CLAUDE_TEXT_COMPLETIONS</code> will be deprecated.</p> </note>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            description: <p>The description of the AI Prompt.</p>
-            inference_configuration: <p>The inference configuration for the AI Prompt being created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the AI Prompt.</p>
+            type (str): <p>The type of this AI Prompt.</p>
+            template_configuration (capo_qconnect.types.ai_prompt_template_configuration.AIPromptTemplateConfiguration): <p>The configuration of the prompt template for this AI Prompt.</p>
+            visibility_status (str): <p>The visibility status of the AI Prompt.</p>
+            template_type (str): <p>The type of the prompt template for this AI Prompt.</p>
+            model_id (str): <p>The identifier of the model used for this AI Prompt.</p> <note> <p>For information about which models are supported in each Amazon Web Services Region, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html#cli-create-aiprompt">Supported models for system/custom prompts</a>.</p> </note>
+            api_format (str): <p>The API Format of the AI Prompt.</p> <p>Recommended values: <code>MESSAGES | TEXT_COMPLETIONS</code> </p> <note> <p>The values <code>ANTHROPIC_CLAUDE_MESSAGES | ANTHROPIC_CLAUDE_TEXT_COMPLETIONS</code> will be deprecated.</p> </note>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            description (str, optional): <p>The description of the AI Prompt.</p>
+            inference_configuration (capo_qconnect.types.ai_prompt_inference_configuration.AIPromptInferenceConfiguration, optional): <p>The inference configuration for the AI Prompt being created.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3067,8 +3067,8 @@ class QConnectClient:
         """<p>Gets and Amazon Q in Connect AI Prompt.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI prompt.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI prompt.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3139,14 +3139,14 @@ class QConnectClient:
         """<p>Updates an AI Prompt.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI Prompt.</p>
-            visibility_status: <p>The visibility status of the Amazon Q in Connect AI prompt.</p>
-            template_configuration: <p>The configuration of the prompt template for this AI Prompt.</p>
-            description: <p>The description of the Amazon Q in Connect AI Prompt.</p>
-            model_id: <p>The identifier of the model used for this AI Prompt.</p> <note> <p>For information about which models are supported in each Amazon Web Services Region, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html#cli-create-aiprompt">Supported models for system/custom prompts</a>.</p> </note>
-            inference_configuration: <p>The updated inference configuration for the AI Prompt.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI Prompt.</p>
+            visibility_status (str): <p>The visibility status of the Amazon Q in Connect AI prompt.</p>
+            template_configuration (capo_qconnect.types.ai_prompt_template_configuration.AIPromptTemplateConfiguration, optional): <p>The configuration of the prompt template for this AI Prompt.</p>
+            description (str, optional): <p>The description of the Amazon Q in Connect AI Prompt.</p>
+            model_id (str, optional): <p>The identifier of the model used for this AI Prompt.</p> <note> <p>For information about which models are supported in each Amazon Web Services Region, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html#cli-create-aiprompt">Supported models for system/custom prompts</a>.</p> </note>
+            inference_configuration (capo_qconnect.types.ai_prompt_inference_configuration.AIPromptInferenceConfiguration, optional): <p>The updated inference configuration for the AI Prompt.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3231,8 +3231,8 @@ class QConnectClient:
         """<p>Deletes an Amazon Q in Connect AI Prompt.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI prompt. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI prompt. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3285,10 +3285,10 @@ class QConnectClient:
         """<p>Lists the AI Prompts available on the Amazon Q in Connect assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            origin: <p>The origin of the AI Prompts to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            origin (str, optional): <p>The origin of the AI Prompts to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3372,10 +3372,10 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect AI Prompt version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI prompt.</p>
-            modified_time: <p>The time the AI Prompt was last modified.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI prompt.</p>
+            modified_time (datetime.datetime, optional): <p>The time the AI Prompt was last modified.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3446,9 +3446,9 @@ class QConnectClient:
         """<p>Delete and Amazon Q in Connect AI Prompt version.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI prompt.</p>
-            version_number: <p>The version number of the AI Prompt version to be deleted.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI prompt.</p>
+            version_number (int): <p>The version number of the AI Prompt version to be deleted.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3504,11 +3504,11 @@ class QConnectClient:
         """<p>Lists AI Prompt versions.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_prompt_id: <p>The identifier of the Amazon Q in Connect AI prompt for which versions are to be listed.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            origin: <p>The origin of the AI Prompt versions to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_prompt_id (str): <p>The identifier of the Amazon Q in Connect AI prompt for which versions are to be listed.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            origin (str, optional): <p>The origin of the AI Prompt versions to be listed. <code>SYSTEM</code> for a default AI Agent created by Q in Connect or <code>CUSTOMER</code> for an AI Agent created by calling AI Agent creation APIs. </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3598,11 +3598,11 @@ class QConnectClient:
         """<p>Creates an association between an Amazon Q in Connect assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            association_type: <p>The type of association.</p>
-            association: <p>The identifier of the associated resource.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            association_type (str): <p>The type of association.</p>
+            association (capo_qconnect.types.assistant_association_input_data.AssistantAssociationInputData): <p>The identifier of the associated resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3659,8 +3659,8 @@ class QConnectClient:
         """<p>Retrieves information about an assistant association.</p>
 
         Args:
-            assistant_association_id: <p>The identifier of the assistant association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_association_id (str): <p>The identifier of the assistant association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3710,8 +3710,8 @@ class QConnectClient:
         """<p>Deletes an assistant association.</p>
 
         Args:
-            assistant_association_id: <p>The identifier of the assistant association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_association_id (str): <p>The identifier of the assistant association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3762,9 +3762,9 @@ class QConnectClient:
         """<p>Lists information about assistant associations.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3852,16 +3852,16 @@ class QConnectClient:
         """<p>Creates a session. A session is a contextual container used for generating recommendations. Connect Customer creates a new Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the session.</p>
-            description: <p>The description.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            tag_filter: <p>An object that can be used to specify Tag conditions. </p>
-            ai_agent_configuration: <p>The configuration of the AI Agents (mapped by AI Agent Type to AI Agent version) that should be used by Amazon Q in Connect for this Session.</p>
-            contact_arn: <p>The Amazon Resource Name (ARN) of the email contact in Connect Customer. Used to retrieve email content and establish session context for AI-powered email assistance.</p>
-            orchestrator_configuration_list: <p>The list of orchestrator configurations for the session being created.</p>
-            remove_orchestrator_configuration_list: <p>The list of orchestrator configurations to remove from the session.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the session.</p>
+            description (str, optional): <p>The description.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            tag_filter (capo_qconnect.types.tag_filter.TagFilter, optional): <p>An object that can be used to specify Tag conditions. </p>
+            ai_agent_configuration (dict[str, capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData], optional): <p>The configuration of the AI Agents (mapped by AI Agent Type to AI Agent version) that should be used by Amazon Q in Connect for this Session.</p>
+            contact_arn (str, optional): <p>The Amazon Resource Name (ARN) of the email contact in Connect Customer. Used to retrieve email content and establish session context for AI-powered email assistance.</p>
+            orchestrator_configuration_list (list[capo_qconnect.types.orchestrator_configuration_entry.OrchestratorConfigurationEntry], optional): <p>The list of orchestrator configurations for the session being created.</p>
+            remove_orchestrator_configuration_list (bool, optional): <p>The list of orchestrator configurations to remove from the session.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3932,8 +3932,8 @@ class QConnectClient:
         """<p>Retrieves information for a specified session.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3992,13 +3992,13 @@ class QConnectClient:
         """<p>Updates a session. A session is a contextual container used for generating recommendations. Connect Customer updates the existing Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            description: <p>The description.</p>
-            tag_filter: <p>An object that can be used to specify Tag conditions.</p>
-            ai_agent_configuration: <p>The configuration of the AI Agents (mapped by AI Agent Type to AI Agent version) that should be used by Amazon Q in Connect for this Session.</p>
-            orchestrator_configuration_list: <p>The updated list of orchestrator configurations for the session.</p>
-            remove_orchestrator_configuration_list: <p>The list of orchestrator configurations to remove from the session.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            description (str, optional): <p>The description.</p>
+            tag_filter (capo_qconnect.types.tag_filter.TagFilter, optional): <p>An object that can be used to specify Tag conditions.</p>
+            ai_agent_configuration (dict[str, capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData], optional): <p>The configuration of the AI Agents (mapped by AI Agent Type to AI Agent version) that should be used by Amazon Q in Connect for this Session.</p>
+            orchestrator_configuration_list (list[capo_qconnect.types.orchestrator_configuration_entry.OrchestratorConfigurationEntry], optional): <p>The updated list of orchestrator configurations for the session.</p>
+            remove_orchestrator_configuration_list (bool, optional): <p>The list of orchestrator configurations to remove from the session.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4061,9 +4061,9 @@ class QConnectClient:
         """<p>Retrieves next message on an Amazon Q in Connect session.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session.</p>
-            next_message_token: <p>The token for the next message. Use the value returned in the SendMessage or previous response in the next request to retrieve the next message.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            session_id (str): <p>The identifier of the Amazon Q in Connect session.</p>
+            next_message_token (str): <p>The token for the next message. Use the value returned in the SendMessage or previous response in the next request to retrieve the next message.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4129,11 +4129,11 @@ class QConnectClient:
         """<p>Lists messages on an Amazon Q in Connect session.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            filter: <p>The filter criteria for listing messages.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            session_id (str): <p>The identifier of the Amazon Q in Connect session.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            filter (str, optional): <p>The filter criteria for listing messages.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4228,10 +4228,10 @@ class QConnectClient:
         """<p>Retrieves AI agent execution traces for a session, providing granular visibility into agent orchestration flows, LLM interactions, and tool invocations.</p>
 
         Args:
-            assistant_id: <p>UUID or ARN of the Connect AI Assistant resource</p>
-            session_id: <p>UUID or ARN of the Connect AI Session resource</p>
-            next_token: <p>Pagination token for retrieving the next page of results</p>
-            max_results: <p>Maximum number of spans to return per page</p>
+            assistant_id (str): <p>UUID or ARN of the Connect AI Assistant resource</p>
+            session_id (str): <p>UUID or ARN of the Connect AI Session resource</p>
+            next_token (str, optional): <p>Pagination token for retrieving the next page of results</p>
+            max_results (int, optional): <p>Maximum number of spans to return per page</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4339,17 +4339,17 @@ class QConnectClient:
         """<p>Submits a message to the Amazon Q in Connect session.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session.</p>
-            type: <p>The message type.</p>
-            message: <p>The message data to submit to the Amazon Q in Connect session.</p>
-            ai_agent_id: <p>The identifier of the AI Agent to use for processing the message.</p>
-            conversation_context: <p>The conversation context before the Amazon Q in Connect session.</p>
-            configuration: <p>The configuration of the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_amazon-q-connect_SendMessage.html">SendMessage</a> request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the AWS SDK populates this field.For more information about idempotency, see Making retries safe with idempotent APIs.</p>
-            orchestrator_use_case: <p>The orchestrator use case for message processing.</p>
-            metadata: <p>Additional metadata for the message.</p>
-            origin_request_id: <p>Request identifier from the origin system, used for end-to-end tracing across spans.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            session_id (str): <p>The identifier of the Amazon Q in Connect session.</p>
+            type (str): <p>The message type.</p>
+            message (capo_qconnect.types.message_input.MessageInput): <p>The message data to submit to the Amazon Q in Connect session.</p>
+            ai_agent_id (str, optional): <p>The identifier of the AI Agent to use for processing the message.</p>
+            conversation_context (capo_qconnect.types.conversation_context.ConversationContext, optional): <p>The conversation context before the Amazon Q in Connect session.</p>
+            configuration (capo_qconnect.types.message_configuration.MessageConfiguration, optional): <p>The configuration of the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_amazon-q-connect_SendMessage.html">SendMessage</a> request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the AWS SDK populates this field.For more information about idempotency, see Making retries safe with idempotent APIs.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for message processing.</p>
+            metadata (dict[str, str], optional): <p>Additional metadata for the message.</p>
+            origin_request_id (str, optional): <p>Request identifier from the origin system, used for end-to-end tracing across spans.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4432,10 +4432,10 @@ class QConnectClient:
         """<p>Updates the data stored on an Amazon Q in Connect Session.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            namespace: <p>The namespace into which the session data is stored. Supported namespaces are: Custom</p>
-            data: <p>The data stored on the Amazon Q in Connect Session.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            namespace (str, optional): <p>The namespace into which the session data is stored. Supported namespaces are: Custom</p>
+            data (list[capo_qconnect.types.runtime_session_data.RuntimeSessionData]): <p>The data stored on the Amazon Q in Connect Session.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4530,15 +4530,15 @@ class QConnectClient:
         """<p>Creates a knowledge base.</p> <note> <p>When using this API, you cannot reuse <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html">Amazon AppIntegrations</a> DataIntegrations with external knowledge bases such as Salesforce and ServiceNow. If you do, you'll get an <code>InvalidRequestException</code> error. </p> <p>For example, you're programmatically managing your external knowledge base, and you want to add or remove one of the fields that is being ingested from Salesforce. Do the following:</p> <ol> <li> <p>Call <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_DeleteKnowledgeBase.html">DeleteKnowledgeBase</a>.</p> </li> <li> <p>Call <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_DeleteDataIntegration.html">DeleteDataIntegration</a>.</p> </li> <li> <p>Call <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> to recreate the DataIntegration or a create different one.</p> </li> <li> <p>Call CreateKnowledgeBase.</p> </li> </ol> </note>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            name: <p>The name of the knowledge base.</p>
-            knowledge_base_type: <p>The type of knowledge base. Only CUSTOM knowledge bases allow you to upload your own content. EXTERNAL knowledge bases support integrations with third-party systems whose content is synchronized automatically. </p>
-            source_configuration: <p>The source of the knowledge base content. Only set this argument for EXTERNAL or Managed knowledge bases.</p>
-            rendering_configuration: <p>Information about how to render the content.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in a data source.</p>
-            server_side_encryption_configuration: <p>The configuration information for the customer managed key used for encryption. </p> <p>This KMS key must have a policy that allows <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect.</p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
-            description: <p>The description.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            name (str): <p>The name of the knowledge base.</p>
+            knowledge_base_type (str): <p>The type of knowledge base. Only CUSTOM knowledge bases allow you to upload your own content. EXTERNAL knowledge bases support integrations with third-party systems whose content is synchronized automatically. </p>
+            source_configuration (capo_qconnect.types.source_configuration.SourceConfiguration, optional): <p>The source of the knowledge base content. Only set this argument for EXTERNAL or Managed knowledge bases.</p>
+            rendering_configuration (capo_qconnect.types.rendering_configuration.RenderingConfiguration, optional): <p>Information about how to render the content.</p>
+            vector_ingestion_configuration (capo_qconnect.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in a data source.</p>
+            server_side_encryption_configuration (capo_qconnect.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>The configuration information for the customer managed key used for encryption. </p> <p>This KMS key must have a policy that allows <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect.</p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
+            description (str, optional): <p>The description.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4628,7 +4628,7 @@ class QConnectClient:
         """<p>Retrieves information about the knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4688,7 +4688,7 @@ class QConnectClient:
         """<p>Deletes the knowledge base.</p> <note> <p>When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html">Amazon AppIntegrations</a> DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_DeleteDataIntegration.html">DeleteDataIntegration</a> and <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> in the <i>Amazon AppIntegrations API Reference</i>.</p> </note>
 
         Args:
-            knowledge_base_id: <p>The knowledge base to delete content from. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The knowledge base to delete content from. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4740,8 +4740,8 @@ class QConnectClient:
         """<p>Lists the knowledge bases.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4824,8 +4824,8 @@ class QConnectClient:
         """<p>Deletes the quick response import job.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            import_job_id: <p>The identifier of the import job to be deleted.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            import_job_id (str): <p>The identifier of the import job to be deleted.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4876,8 +4876,8 @@ class QConnectClient:
         """<p>Retrieves the started import job.</p>
 
         Args:
-            import_job_id: <p>The identifier of the import job to retrieve.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base that the import job belongs to.</p>
+            import_job_id (str): <p>The identifier of the import job to retrieve.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base that the import job belongs to.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4937,9 +4937,9 @@ class QConnectClient:
         """<p>Lists information about import jobs.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5017,9 +5017,9 @@ class QConnectClient:
         """<p>Registers a replica Region KMS key for an Amazon Q in Connect knowledge base. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key. You must also have <code>kms:CreateGrant</code> permission on the primary key.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            replica_kms_key: <p>The replica Region KMS key to register for the knowledge base.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            replica_kms_key (capo_qconnect.types.replica_kms_key.ReplicaKmsKey): <p>The replica Region KMS key to register for the knowledge base.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5085,7 +5085,7 @@ class QConnectClient:
         """<p>Removes a URI template from a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5135,10 +5135,10 @@ class QConnectClient:
         """<p>Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression to filter results.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.search_expression.SearchExpression): <p>The search expression to filter results.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5220,10 +5220,10 @@ class QConnectClient:
         """<p>Searches for Amazon Q in Connect message templates in the specified knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression for querying the message template.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.message_template_search_expression.MessageTemplateSearchExpression): <p>The search expression for querying the message template.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5323,11 +5323,11 @@ class QConnectClient:
         """<p>Searches existing Amazon Q in Connect quick responses in an Amazon Q in Connect knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. This should be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression for querying the quick response.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            attributes: <p>The <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-attrib-list.html#user-defined-attributes">user-defined Connect Customer contact attributes</a> to be resolved when search results are returned.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.quick_response_search_expression.QuickResponseSearchExpression): <p>The search expression for querying the quick response.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            attributes (dict[str, str], optional): <p>The <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-attrib-list.html#user-defined-attributes">user-defined Connect Customer contact attributes</a> to be resolved when search results are returned.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5442,9 +5442,9 @@ class QConnectClient:
         """<p>Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_CreateContent.html">CreateContent</a> to finalize the content creation process or <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_UpdateContent.html">UpdateContent</a> to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            content_type: <p>The type of content to upload.</p>
-            presigned_url_time_to_live: <p>The expected expiration time of the generated presigned URL, specified in minutes.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            content_type (str): <p>The type of content to upload.</p>
+            presigned_url_time_to_live (int, optional): <p>The expected expiration time of the generated presigned URL, specified in minutes.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5516,12 +5516,12 @@ class QConnectClient:
         """<p>Start an asynchronous job to import Amazon Q in Connect resources from an uploaded source file. Before calling this API, use <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a> to upload an asset that contains the resource data.</p> <ul> <li> <p>For importing Amazon Q in Connect quick responses, you need to upload a csv file including the quick responses. For information about how to format the csv file for importing quick responses, see <a href="https://docs.aws.amazon.com/console/connect/quick-responses/add-data">Import quick responses</a>.</p> </li> </ul>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p> <ul> <li> <p>For importing Amazon Q in Connect quick responses, this should be a <code>QUICK_RESPONSES</code> type knowledge base.</p> </li> </ul>
-            import_job_type: <p>The type of the import job.</p> <ul> <li> <p>For importing quick response resource, set the value to <code>QUICK_RESPONSES</code>.</p> </li> </ul>
-            upload_id: <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>.</p>
-            client_token: <p>The tags used to organize, track, or control access for this resource.</p>
-            metadata: <p>The metadata fields of the imported Amazon Q in Connect resources.</p>
-            external_source_configuration: <p>The configuration information of the external source that the resource data are imported from.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p> <ul> <li> <p>For importing Amazon Q in Connect quick responses, this should be a <code>QUICK_RESPONSES</code> type knowledge base.</p> </li> </ul>
+            import_job_type (str): <p>The type of the import job.</p> <ul> <li> <p>For importing quick response resource, set the value to <code>QUICK_RESPONSES</code>.</p> </li> </ul>
+            upload_id (str): <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>.</p>
+            client_token (str, optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            metadata (dict[str, str], optional): <p>The metadata fields of the imported Amazon Q in Connect resources.</p>
+            external_source_configuration (capo_qconnect.types.external_source_configuration.ExternalSourceConfiguration, optional): <p>The configuration information of the external source that the resource data are imported from.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5591,8 +5591,8 @@ class QConnectClient:
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            template_uri: <p>The template URI to update.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            template_uri (str): <p>The template URI to update.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5663,14 +5663,14 @@ class QConnectClient:
         """<p>Creates Amazon Q in Connect content. Before to calling this API, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a> to upload an asset.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the content. Each piece of content in a knowledge base must have a unique name. You can retrieve a piece of content using only its knowledge base and its name with the <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_SearchContent.html">SearchContent</a> API.</p>
-            title: <p>The title of the content. If not set, the title is equal to the name.</p>
-            override_link_out_uri: <p>The URI you want to use for the article. If the knowledge base has a templateUri, setting this argument overrides it for this piece of content.</p>
-            metadata: <p>A key/value map to store attributes without affecting tagging or recommendations. For example, when synchronizing data between an external system and Amazon Q in Connect, you can store an external version identifier as metadata to utilize for determining drift.</p>
-            upload_id: <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the content. Each piece of content in a knowledge base must have a unique name. You can retrieve a piece of content using only its knowledge base and its name with the <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_SearchContent.html">SearchContent</a> API.</p>
+            title (str, optional): <p>The title of the content. If not set, the title is equal to the name.</p>
+            override_link_out_uri (str, optional): <p>The URI you want to use for the article. If the knowledge base has a templateUri, setting this argument overrides it for this piece of content.</p>
+            metadata (dict[str, str], optional): <p>A key/value map to store attributes without affecting tagging or recommendations. For example, when synchronizing data between an external system and Amazon Q in Connect, you can store an external version identifier as metadata to utilize for determining drift.</p>
+            upload_id (str): <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5742,8 +5742,8 @@ class QConnectClient:
         """<p>Retrieves content, including a pre-signed URL to download the content.</p>
 
         Args:
-            content_id: <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            content_id (str): <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5811,14 +5811,14 @@ class QConnectClient:
         """<p>Updates information about the content.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN</p>
-            content_id: <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            revision_id: <p>The <code>revisionId</code> of the content resource to update, taken from an earlier call to <code>GetContent</code>, <code>GetContentSummary</code>, <code>SearchContent</code>, or <code>ListContents</code>. If included, this argument acts as an optimistic lock to ensure content was not modified since it was last read. If it has been modified, this API throws a <code>PreconditionFailedException</code>.</p>
-            title: <p>The title of the content.</p>
-            override_link_out_uri: <p>The URI for the article. If the knowledge base has a templateUri, setting this argument overrides it for this piece of content. To remove an existing <code>overrideLinkOurUri</code>, exclude this argument and set <code>removeOverrideLinkOutUri</code> to true.</p>
-            remove_override_link_out_uri: <p>Unset the existing <code>overrideLinkOutUri</code> if it exists.</p>
-            metadata: <p>A key/value map to store attributes without affecting tagging or recommendations. For example, when synchronizing data between an external system and Amazon Q in Connect, you can store an external version identifier as metadata to utilize for determining drift.</p>
-            upload_id: <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>. </p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN</p>
+            content_id (str): <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            revision_id (str, optional): <p>The <code>revisionId</code> of the content resource to update, taken from an earlier call to <code>GetContent</code>, <code>GetContentSummary</code>, <code>SearchContent</code>, or <code>ListContents</code>. If included, this argument acts as an optimistic lock to ensure content was not modified since it was last read. If it has been modified, this API throws a <code>PreconditionFailedException</code>.</p>
+            title (str, optional): <p>The title of the content.</p>
+            override_link_out_uri (str, optional): <p>The URI for the article. If the knowledge base has a templateUri, setting this argument overrides it for this piece of content. To remove an existing <code>overrideLinkOurUri</code>, exclude this argument and set <code>removeOverrideLinkOutUri</code> to true.</p>
+            remove_override_link_out_uri (bool, optional): <p>Unset the existing <code>overrideLinkOutUri</code> if it exists.</p>
+            metadata (dict[str, str], optional): <p>A key/value map to store attributes without affecting tagging or recommendations. For example, when synchronizing data between an external system and Amazon Q in Connect, you can store an external version identifier as metadata to utilize for determining drift.</p>
+            upload_id (str, optional): <p>A pointer to the uploaded asset. This value is returned by <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_StartContentUpload.html">StartContentUpload</a>. </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5889,8 +5889,8 @@ class QConnectClient:
         """<p>Deletes the content.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            content_id: <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            content_id (str): <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5942,9 +5942,9 @@ class QConnectClient:
         """<p>Lists the content.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should not be a QUICK_RESPONSES type knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6020,8 +6020,8 @@ class QConnectClient:
         """<p>Retrieves summary information about the content.</p>
 
         Args:
-            content_id: <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            content_id (str): <p>The identifier of the content. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6075,12 +6075,12 @@ class QConnectClient:
         """<p>Creates an association between a content resource in a knowledge base and <a href="https://docs.aws.amazon.com/connect/latest/adminguide/step-by-step-guided-experiences.html">step-by-step guides</a>. Step-by-step guides offer instructions to agents for resolving common customer issues. You create a content association to integrate Amazon Q in Connect and step-by-step guides. </p> <p>After you integrate Amazon Q and step-by-step guides, when Amazon Q provides a recommendation to an agent based on the intent that it's detected, it also provides them with the option to start the step-by-step guide that you have associated with the content.</p> <p>Note the following limitations:</p> <ul> <li> <p>You can create only one content association for each content resource in a knowledge base.</p> </li> <li> <p>You can associate a step-by-step guide with multiple content resources.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            content_id: <p>The identifier of the content.</p>
-            association_type: <p>The type of association.</p>
-            association: <p>The identifier of the associated resource.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            content_id (str): <p>The identifier of the content.</p>
+            association_type (str): <p>The type of association.</p>
+            association (capo_qconnect.types.content_association_contents.ContentAssociationContents): <p>The identifier of the associated resource.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6141,9 +6141,9 @@ class QConnectClient:
         """<p>Returns the content association.</p> <p>For more information about content associations--what they are and when they are used--see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            content_id: <p>The identifier of the content.</p>
-            content_association_id: <p>The identifier of the content association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            content_id (str): <p>The identifier of the content.</p>
+            content_association_id (str): <p>The identifier of the content association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6195,9 +6195,9 @@ class QConnectClient:
         """<p>Deletes the content association. </p> <p>For more information about content associations--what they are and when they are used--see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>. </p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            content_id: <p>The identifier of the content.</p>
-            content_association_id: <p>The identifier of the content association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            content_id (str): <p>The identifier of the content.</p>
+            content_association_id (str): <p>The identifier of the content association. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6250,10 +6250,10 @@ class QConnectClient:
         """<p>Lists the content associations.</p> <p>For more information about content associations--what they are and when they are used--see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base.</p>
-            content_id: <p>The identifier of the content.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base.</p>
+            content_id (str): <p>The identifier of the content.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6350,16 +6350,16 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect message template. The name of the message template has to be unique for each knowledge base. The channel subtype of the message template is immutable and cannot be modified after creation. After the message template is created, you can use the <code>$LATEST</code> qualifier to reference the created message template.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the message template.</p>
-            content: <p>The content of the message template.</p>
-            description: <p>The description of the message template.</p>
-            channel_subtype: <p>The channel subtype this message template applies to.</p>
-            language: <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
-            source_configuration: <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
-            default_attributes: <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str, optional): <p>The name of the message template.</p>
+            content (capo_qconnect.types.message_template_content_provider.MessageTemplateContentProvider, optional): <p>The content of the message template.</p>
+            description (str, optional): <p>The description of the message template.</p>
+            channel_subtype (str): <p>The channel subtype this message template applies to.</p>
+            language (str, optional): <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+            source_configuration (capo_qconnect.types.message_template_source_configuration.MessageTemplateSourceConfiguration, optional): <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
+            default_attributes (capo_qconnect.types.message_template_attributes.MessageTemplateAttributes, optional): <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6455,8 +6455,8 @@ class QConnectClient:
         """<p>Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, <code>&lt;message-template-id&gt;:&lt;qualifier&gt;</code>, which is either an actual version number or an Amazon Q Connect managed qualifier <code>$ACTIVE_VERSION</code> | <code>$LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed implicitly.</p>
 
         Args:
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6527,12 +6527,12 @@ class QConnectClient:
         """<p>Updates the Amazon Q in Connect message template. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template that is referenced by the <code>$LATEST</code> qualifier. Any modification will only apply to the message template that is referenced by the <code>$LATEST</code> qualifier. The fields for all available versions will remain unchanged.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            content: <p>The content of the message template.</p>
-            language: <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
-            source_configuration: <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
-            default_attributes: <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            content (capo_qconnect.types.message_template_content_provider.MessageTemplateContentProvider, optional): <p>The content of the message template.</p>
+            language (str, optional): <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+            source_configuration (capo_qconnect.types.message_template_source_configuration.MessageTemplateSourceConfiguration, optional): <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
+            default_attributes (capo_qconnect.types.message_template_attributes.MessageTemplateAttributes, optional): <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6616,8 +6616,8 @@ class QConnectClient:
         """<p>Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as <code>&lt;message-template-id&gt;:&lt;versionNumber&gt;</code> to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6669,9 +6669,9 @@ class QConnectClient:
         """<p>Lists all the available Amazon Q in Connect message templates for the specified knowledge base.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6761,9 +6761,9 @@ class QConnectClient:
         """<p>Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the <code>$ACTIVE_VERSION</code> qualifier later to reference the version that is in active status.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            version_number: <p>The version number of the message template version to activate.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            version_number (int): <p>The version number of the message template version to activate.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6819,12 +6819,12 @@ class QConnectClient:
         """<p>Uploads an attachment file to the specified Amazon Q in Connect message template. The name of the message template attachment has to be unique for each message template referenced by the <code>$LATEST</code> qualifier. The body of the attachment file should be encoded using base64 encoding. After the file is uploaded, you can use the pre-signed Amazon S3 URL returned in response to download the uploaded file.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            content_disposition: <p>The presentation information for the attachment file.</p>
-            name: <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
-            body: <p>The body of the attachment file being uploaded. It should be encoded using base64 encoding.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            content_disposition (str): <p>The presentation information for the attachment file.</p>
+            name (str): <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
+            body (str): <p>The body of the attachment file being uploaded. It should be encoded using base64 encoding.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6908,9 +6908,9 @@ class QConnectClient:
         """<p>Creates a new Amazon Q in Connect message template version from the current content and configuration of a message template. Versions are immutable and monotonically increasing. Once a version is created, you can reference a specific version of the message template by passing in <code>&lt;message-template-id&gt;:&lt;versionNumber&gt;</code> as the message template identifier. An error is displayed if the supplied <code>messageTemplateContentSha256</code> is different from the <code>messageTemplateContentSha256</code> of the message template with <code>$LATEST</code> qualifier. If multiple <code>CreateMessageTemplateVersion</code> requests are made while the message template remains the same, only the first invocation creates a new version and the succeeding requests will return the same response as the first invocation.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            message_template_content_sha256: <p>The checksum value of the message template content that is referenced by the <code>$LATEST</code> qualifier. It can be returned in <code>MessageTemplateData</code> or <code>ExtendedMessageTemplateData</code>. It’s calculated by content, language, <code>defaultAttributes</code> and <code>Attachments</code> of the message template. If not supplied, the message template version will be created based on the message template content that is referenced by the <code>$LATEST</code> qualifier by default.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            message_template_content_sha256 (str, optional): <p>The checksum value of the message template content that is referenced by the <code>$LATEST</code> qualifier. It can be returned in <code>MessageTemplateData</code> or <code>ExtendedMessageTemplateData</code>. It’s calculated by content, language, <code>defaultAttributes</code> and <code>Attachments</code> of the message template. If not supplied, the message template version will be created based on the message template content that is referenced by the <code>$LATEST</code> qualifier by default.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6977,9 +6977,9 @@ class QConnectClient:
         """<p>Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the <code>$ACTIVE_VERSION</code> qualifier to reference the version in active status.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            version_number: <p>The version number of the message template version to deactivate.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            version_number (int): <p>The version number of the message template version to deactivate.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7032,9 +7032,9 @@ class QConnectClient:
         """<p>Deletes the attachment file from the Amazon Q in Connect message template that is referenced by <code>$LATEST</code> qualifier. Attachments on available message template versions will remain unchanged.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            attachment_id: <p>The identifier of the attachment file.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            attachment_id (str): <p>The identifier of the attachment file.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7088,10 +7088,10 @@ class QConnectClient:
         """<p>Lists all the available versions for the specified Amazon Q in Connect message template.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7184,9 +7184,9 @@ class QConnectClient:
         """<p>Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN.</p>
-            attributes: <p>An object that specifies the values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the value for that variable.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN.</p>
+            attributes (capo_qconnect.types.message_template_attributes.MessageTemplateAttributes): <p>An object that specifies the values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the value for that variable.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7267,10 +7267,10 @@ class QConnectClient:
         """<p>Updates the Amazon Q in Connect message template metadata. Note that any modification to the message template’s name, description and grouping configuration will applied to the message template pointed by the <code>$LATEST</code> qualifier and all available versions. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            message_template_id: <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-            name: <p>The name of the message template.</p>
-            description: <p>The description of the message template.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            message_template_id (str): <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+            name (str, optional): <p>The name of the message template.</p>
+            description (str, optional): <p>The description of the message template.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7370,18 +7370,18 @@ class QConnectClient:
         """<p>Creates an Amazon Q in Connect quick response.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            name: <p>The name of the quick response.</p>
-            content: <p>The content of the quick response.</p>
-            content_type: <p>The media type of the quick response content.</p> <ul> <li> <p>Use <code>application/x.quickresponse;format=plain</code> for a quick response written in plain text.</p> </li> <li> <p>Use <code>application/x.quickresponse;format=markdown</code> for a quick response written in richtext.</p> </li> </ul>
-            grouping_configuration: <p>The configuration information of the user groups that the quick response is accessible to.</p>
-            description: <p>The description of the quick response.</p>
-            shortcut_key: <p>The shortcut key of the quick response. The value should be unique across the knowledge base. </p>
-            is_active: <p>Whether the quick response is active.</p>
-            channels: <p>The Connect Customer channels this quick response applies to.</p>
-            language: <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            name (str): <p>The name of the quick response.</p>
+            content (capo_qconnect.types.quick_response_data_provider.QuickResponseDataProvider): <p>The content of the quick response.</p>
+            content_type (str, optional): <p>The media type of the quick response content.</p> <ul> <li> <p>Use <code>application/x.quickresponse;format=plain</code> for a quick response written in plain text.</p> </li> <li> <p>Use <code>application/x.quickresponse;format=markdown</code> for a quick response written in richtext.</p> </li> </ul>
+            grouping_configuration (capo_qconnect.types.grouping_configuration.GroupingConfiguration, optional): <p>The configuration information of the user groups that the quick response is accessible to.</p>
+            description (str, optional): <p>The description of the quick response.</p>
+            shortcut_key (str, optional): <p>The shortcut key of the quick response. The value should be unique across the knowledge base. </p>
+            is_active (bool, optional): <p>Whether the quick response is active.</p>
+            channels (list[str], optional): <p>The Connect Customer channels this quick response applies to.</p>
+            language (str, optional): <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7476,8 +7476,8 @@ class QConnectClient:
         """<p>Retrieves the quick response.</p>
 
         Args:
-            quick_response_id: <p>The identifier of the quick response.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. This should be a QUICK_RESPONSES type knowledge base.</p>
+            quick_response_id (str): <p>The identifier of the quick response.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. This should be a QUICK_RESPONSES type knowledge base.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7561,20 +7561,20 @@ class QConnectClient:
         """<p>Updates an existing Amazon Q in Connect quick response.</p>
 
         Args:
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            quick_response_id: <p>The identifier of the quick response.</p>
-            name: <p>The name of the quick response.</p>
-            content: <p>The updated content of the quick response.</p>
-            content_type: <p>The media type of the quick response content.</p> <ul> <li> <p>Use <code>application/x.quickresponse;format=plain</code> for quick response written in plain text.</p> </li> <li> <p>Use <code>application/x.quickresponse;format=markdown</code> for quick response written in richtext.</p> </li> </ul>
-            grouping_configuration: <p>The updated grouping configuration of the quick response.</p>
-            remove_grouping_configuration: <p>Whether to remove the grouping configuration of the quick response.</p>
-            description: <p>The updated description of the quick response.</p>
-            remove_description: <p>Whether to remove the description from the quick response.</p>
-            shortcut_key: <p>The shortcut key of the quick response. The value should be unique across the knowledge base.</p>
-            remove_shortcut_key: <p>Whether to remove the shortcut key of the quick response.</p>
-            is_active: <p>Whether the quick response is active. </p>
-            channels: <p>The Connect Customer contact channels this quick response applies to. The supported contact channel types include <code>Chat</code>.</p>
-            language: <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            quick_response_id (str): <p>The identifier of the quick response.</p>
+            name (str, optional): <p>The name of the quick response.</p>
+            content (capo_qconnect.types.quick_response_data_provider.QuickResponseDataProvider, optional): <p>The updated content of the quick response.</p>
+            content_type (str, optional): <p>The media type of the quick response content.</p> <ul> <li> <p>Use <code>application/x.quickresponse;format=plain</code> for quick response written in plain text.</p> </li> <li> <p>Use <code>application/x.quickresponse;format=markdown</code> for quick response written in richtext.</p> </li> </ul>
+            grouping_configuration (capo_qconnect.types.grouping_configuration.GroupingConfiguration, optional): <p>The updated grouping configuration of the quick response.</p>
+            remove_grouping_configuration (bool, optional): <p>Whether to remove the grouping configuration of the quick response.</p>
+            description (str, optional): <p>The updated description of the quick response.</p>
+            remove_description (bool, optional): <p>Whether to remove the description from the quick response.</p>
+            shortcut_key (str, optional): <p>The shortcut key of the quick response. The value should be unique across the knowledge base.</p>
+            remove_shortcut_key (bool, optional): <p>Whether to remove the shortcut key of the quick response.</p>
+            is_active (bool, optional): <p>Whether the quick response is active. </p>
+            channels (list[str], optional): <p>The Connect Customer contact channels this quick response applies to. The supported contact channel types include <code>Chat</code>.</p>
+            language (str, optional): <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7675,8 +7675,8 @@ class QConnectClient:
         """<p>Deletes a quick response.</p>
 
         Args:
-            knowledge_base_id: <p>The knowledge base from which the quick response is deleted. The identifier of the knowledge base.</p>
-            quick_response_id: <p>The identifier of the quick response to delete.</p>
+            knowledge_base_id (str): <p>The knowledge base from which the quick response is deleted. The identifier of the knowledge base.</p>
+            quick_response_id (str): <p>The identifier of the quick response to delete.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7729,9 +7729,9 @@ class QConnectClient:
         """<p>Lists information about quick response.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            knowledge_base_id: <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            knowledge_base_id (str): <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

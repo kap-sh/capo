@@ -72,13 +72,13 @@ class MigrationWorkflow:
         """<p>Create a workflow to orchestrate your migrations.</p>
 
         Args:
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            template_id: <p>The ID of the template.</p>
-            application_configuration_id: <p>The configuration ID of the application configured in Application Discovery Service.</p>
-            input_parameters: <p>The input parameters required to create a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
-            tags: <p>The tags to add on a migration workflow.</p>
+            name (str): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            template_id (str): <p>The ID of the template.</p>
+            application_configuration_id (str, optional): <p>The configuration ID of the application configured in Application Discovery Service.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput]): <p>The input parameters required to create a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
+            tags (dict[str, str], optional): <p>The tags to add on a migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -159,7 +159,7 @@ class MigrationWorkflow:
         """<p>Get migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -226,11 +226,11 @@ class MigrationWorkflow:
         """<p>Update a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            input_parameters: <p>The input parameters required to update a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
+            id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput], optional): <p>The input parameters required to update a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -310,7 +310,7 @@ class MigrationWorkflow:
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
 
         Args:
-            id: <p>The ID of the migration workflow you want to delete.</p>
+            id (str): <p>The ID of the migration workflow you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -374,12 +374,12 @@ class MigrationWorkflow:
         """<p>List the migration workflows.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            ads_application_configuration_name: <p>The name of the application configured in Application Discovery Service.</p>
-            status: <p>The status of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str, optional): <p>The ID of the template.</p>
+            ads_application_configuration_name (str, optional): <p>The name of the application configured in Application Discovery Service.</p>
+            status (str, optional): <p>The status of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -440,7 +440,7 @@ class MigrationWorkflow:
         """<p>Start a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -489,7 +489,7 @@ class MigrationWorkflow:
         """<p>Stop an ongoing migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -553,13 +553,13 @@ class AsyncMigrationWorkflow:
         """<p>Create a workflow to orchestrate your migrations.</p>
 
         Args:
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            template_id: <p>The ID of the template.</p>
-            application_configuration_id: <p>The configuration ID of the application configured in Application Discovery Service.</p>
-            input_parameters: <p>The input parameters required to create a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
-            tags: <p>The tags to add on a migration workflow.</p>
+            name (str): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            template_id (str): <p>The ID of the template.</p>
+            application_configuration_id (str, optional): <p>The configuration ID of the application configured in Application Discovery Service.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput]): <p>The input parameters required to create a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
+            tags (dict[str, str], optional): <p>The tags to add on a migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -641,7 +641,7 @@ class AsyncMigrationWorkflow:
         """<p>Get migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -709,11 +709,11 @@ class AsyncMigrationWorkflow:
         """<p>Update a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            input_parameters: <p>The input parameters required to update a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
+            id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput], optional): <p>The input parameters required to update a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -794,7 +794,7 @@ class AsyncMigrationWorkflow:
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
 
         Args:
-            id: <p>The ID of the migration workflow you want to delete.</p>
+            id (str): <p>The ID of the migration workflow you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -859,12 +859,12 @@ class AsyncMigrationWorkflow:
         """<p>List the migration workflows.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            ads_application_configuration_name: <p>The name of the application configured in Application Discovery Service.</p>
-            status: <p>The status of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str, optional): <p>The ID of the template.</p>
+            ads_application_configuration_name (str, optional): <p>The name of the application configured in Application Discovery Service.</p>
+            status (str, optional): <p>The status of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -926,7 +926,7 @@ class AsyncMigrationWorkflow:
         """<p>Start a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -976,7 +976,7 @@ class AsyncMigrationWorkflow:
         """<p>Stop an ongoing migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

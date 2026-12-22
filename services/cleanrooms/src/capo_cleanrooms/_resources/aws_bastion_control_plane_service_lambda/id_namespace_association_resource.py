@@ -67,12 +67,12 @@ class IdNamespaceAssociationResource:
         """<p>Creates an ID namespace association.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID namespace association.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            name: <p>The name for the ID namespace association.</p>
-            description: <p>The description of the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association.</p>
+            input_reference_config (capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig): <p>The input reference configuration needed to create the ID namespace association.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name for the ID namespace association.</p>
+            description (str, optional): <p>The description of the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -132,8 +132,8 @@ class IdNamespaceAssociationResource:
         """<p>Retrieves an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -193,11 +193,11 @@ class IdNamespaceAssociationResource:
         """<p>Provides the details that are necessary to update an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
-            name: <p>A new name for the ID namespace association.</p>
-            description: <p>A new description for the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
+            name (str, optional): <p>A new name for the ID namespace association.</p>
+            description (str, optional): <p>A new description for the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -254,8 +254,8 @@ class IdNamespaceAssociationResource:
         """<p>Deletes an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -309,9 +309,9 @@ class IdNamespaceAssociationResource:
         """<p>Returns a list of ID namespace associations.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -378,12 +378,12 @@ class AsyncIdNamespaceAssociationResource:
         """<p>Creates an ID namespace association.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID namespace association.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            name: <p>The name for the ID namespace association.</p>
-            description: <p>The description of the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association.</p>
+            input_reference_config (capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig): <p>The input reference configuration needed to create the ID namespace association.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name for the ID namespace association.</p>
+            description (str, optional): <p>The description of the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -444,8 +444,8 @@ class AsyncIdNamespaceAssociationResource:
         """<p>Retrieves an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -506,11 +506,11 @@ class AsyncIdNamespaceAssociationResource:
         """<p>Provides the details that are necessary to update an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
-            name: <p>A new name for the ID namespace association.</p>
-            description: <p>A new description for the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
+            name (str, optional): <p>A new name for the ID namespace association.</p>
+            description (str, optional): <p>A new description for the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -568,8 +568,8 @@ class AsyncIdNamespaceAssociationResource:
         """<p>Deletes an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -624,9 +624,9 @@ class AsyncIdNamespaceAssociationResource:
         """<p>Returns a list of ID namespace associations.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

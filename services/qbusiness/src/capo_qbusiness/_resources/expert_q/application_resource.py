@@ -99,20 +99,20 @@ class ApplicationResource:
         """<p>Creates an Amazon Q Business application.</p> <note> <p>There are new tiers for Amazon Q Business. Not all features in Amazon Q Business Pro are also available in Amazon Q Business Lite. For information on what's included in Amazon Q Business Lite and what's included in Amazon Q Business Pro, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#user-sub-tiers">Amazon Q Business tiers</a>. You must use the Amazon Q Business console to assign subscription tiers to users. </p> <p>An Amazon Q Apps service linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html"> Using service-linked roles for Q Apps</a>.</p> <p>When you create an application, Amazon Q Business may securely transmit data for processing from your selected Amazon Web Services region, but within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            display_name: <p>A name for the Amazon Q Business application. </p>
-            role_arn: <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
-            identity_type: <p>The authentication type being used by a Amazon Q Business application.</p>
-            iam_identity_provider_arn: <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            client_ids_for_oidc: <p>The OIDC client ID for a Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application. </p>
-            encryption_configuration: <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
-            tags: <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
-            quick_sight_configuration: <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
+            display_name (str): <p>A name for the Amazon Q Business application. </p>
+            role_arn (str, optional): <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
+            identity_type (capo_qbusiness.types.identity_type.IdentityType, optional): <p>The authentication type being used by a Amazon Q Business application.</p>
+            iam_identity_provider_arn (str, optional): <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            client_ids_for_oidc (list[str], optional): <p>The OIDC client ID for a Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application. </p>
+            encryption_configuration (capo_qbusiness.types.encryption_configuration.EncryptionConfiguration, optional): <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
+            quick_sight_configuration (capo_qbusiness.types.quick_sight_configuration.QuickSightConfiguration, optional): <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -200,7 +200,7 @@ class ApplicationResource:
         """<p>Gets information about an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -279,15 +279,15 @@ class ApplicationResource:
         """<p>Updates an existing Amazon Q Business application.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note> <note> <p>An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html">Using service-linked roles for Q Apps</a>. </p> </note>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            display_name: <p>A name for the Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application.</p>
-            role_arn: <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
-            auto_subscription_configuration: <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            display_name (str, optional): <p>A name for the Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application.</p>
+            role_arn (str, optional): <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
+            auto_subscription_configuration (capo_qbusiness.types.auto_subscription_configuration.AutoSubscriptionConfiguration, optional): <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -353,7 +353,7 @@ class ApplicationResource:
         """<p>Deletes an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -406,8 +406,8 @@ class ApplicationResource:
         """<p>Lists Amazon Q Business applications.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
-            max_results: <p>The maximum number of Amazon Q Business applications to return.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business applications to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -493,20 +493,20 @@ class AsyncApplicationResource:
         """<p>Creates an Amazon Q Business application.</p> <note> <p>There are new tiers for Amazon Q Business. Not all features in Amazon Q Business Pro are also available in Amazon Q Business Lite. For information on what's included in Amazon Q Business Lite and what's included in Amazon Q Business Pro, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#user-sub-tiers">Amazon Q Business tiers</a>. You must use the Amazon Q Business console to assign subscription tiers to users. </p> <p>An Amazon Q Apps service linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html"> Using service-linked roles for Q Apps</a>.</p> <p>When you create an application, Amazon Q Business may securely transmit data for processing from your selected Amazon Web Services region, but within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            display_name: <p>A name for the Amazon Q Business application. </p>
-            role_arn: <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
-            identity_type: <p>The authentication type being used by a Amazon Q Business application.</p>
-            iam_identity_provider_arn: <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            client_ids_for_oidc: <p>The OIDC client ID for a Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application. </p>
-            encryption_configuration: <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
-            tags: <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
-            quick_sight_configuration: <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
+            display_name (str): <p>A name for the Amazon Q Business application. </p>
+            role_arn (str, optional): <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
+            identity_type (capo_qbusiness.types.identity_type.IdentityType, optional): <p>The authentication type being used by a Amazon Q Business application.</p>
+            iam_identity_provider_arn (str, optional): <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            client_ids_for_oidc (list[str], optional): <p>The OIDC client ID for a Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application. </p>
+            encryption_configuration (capo_qbusiness.types.encryption_configuration.EncryptionConfiguration, optional): <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
+            quick_sight_configuration (capo_qbusiness.types.quick_sight_configuration.QuickSightConfiguration, optional): <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -595,7 +595,7 @@ class AsyncApplicationResource:
         """<p>Gets information about an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -675,15 +675,15 @@ class AsyncApplicationResource:
         """<p>Updates an existing Amazon Q Business application.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note> <note> <p>An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html">Using service-linked roles for Q Apps</a>. </p> </note>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            display_name: <p>A name for the Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application.</p>
-            role_arn: <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
-            auto_subscription_configuration: <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            display_name (str, optional): <p>A name for the Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application.</p>
+            role_arn (str, optional): <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
+            auto_subscription_configuration (capo_qbusiness.types.auto_subscription_configuration.AutoSubscriptionConfiguration, optional): <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -750,7 +750,7 @@ class AsyncApplicationResource:
         """<p>Deletes an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -804,8 +804,8 @@ class AsyncApplicationResource:
         """<p>Lists Amazon Q Business applications.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
-            max_results: <p>The maximum number of Amazon Q Business applications to return.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business applications to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>

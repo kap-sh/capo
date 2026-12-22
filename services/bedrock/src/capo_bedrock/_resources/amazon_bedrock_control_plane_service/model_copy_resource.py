@@ -62,11 +62,11 @@ class ModelCopyResource:
         """<p>Copies a model to another region so that it can be used there. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            source_model_arn: <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
-            target_model_name: <p>A name for the copied model.</p>
-            model_kms_key_id: <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
-            target_model_tags: <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source_model_arn (str): <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
+            target_model_name (str): <p>A name for the copied model.</p>
+            model_kms_key_id (str, optional): <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
+            target_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -122,7 +122,7 @@ class ModelCopyResource:
         """<p>Retrieves information about a model copy job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_arn: <p>The Amazon Resource Name (ARN) of the model copy job.</p>
+            job_arn (str): <p>The Amazon Resource Name (ARN) of the model copy job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -190,16 +190,16 @@ class ModelCopyResource:
         """<p>Returns a list of model copy jobs that you have submitted. You can filter the jobs to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Filters for model copy jobs created after the specified time.</p>
-            creation_time_before: <p>Filters for model copy jobs created before the specified time. </p>
-            status_equals: <p>Filters for model copy jobs whose status matches the value that you specify.</p>
-            source_account_equals: <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
-            source_model_arn_equals: <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
-            target_model_name_contains: <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of model copy jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Filters for model copy jobs created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Filters for model copy jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.model_copy_job_status.ModelCopyJobStatus, optional): <p>Filters for model copy jobs whose status matches the value that you specify.</p>
+            source_account_equals (str, optional): <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
+            source_model_arn_equals (str, optional): <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
+            target_model_name_contains (str, optional): <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of model copy jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -277,11 +277,11 @@ class AsyncModelCopyResource:
         """<p>Copies a model to another region so that it can be used there. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            source_model_arn: <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
-            target_model_name: <p>A name for the copied model.</p>
-            model_kms_key_id: <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
-            target_model_tags: <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source_model_arn (str): <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
+            target_model_name (str): <p>A name for the copied model.</p>
+            model_kms_key_id (str, optional): <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
+            target_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -338,7 +338,7 @@ class AsyncModelCopyResource:
         """<p>Retrieves information about a model copy job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_arn: <p>The Amazon Resource Name (ARN) of the model copy job.</p>
+            job_arn (str): <p>The Amazon Resource Name (ARN) of the model copy job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -407,16 +407,16 @@ class AsyncModelCopyResource:
         """<p>Returns a list of model copy jobs that you have submitted. You can filter the jobs to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Filters for model copy jobs created after the specified time.</p>
-            creation_time_before: <p>Filters for model copy jobs created before the specified time. </p>
-            status_equals: <p>Filters for model copy jobs whose status matches the value that you specify.</p>
-            source_account_equals: <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
-            source_model_arn_equals: <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
-            target_model_name_contains: <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of model copy jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Filters for model copy jobs created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Filters for model copy jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.model_copy_job_status.ModelCopyJobStatus, optional): <p>Filters for model copy jobs whose status matches the value that you specify.</p>
+            source_account_equals (str, optional): <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
+            source_model_arn_equals (str, optional): <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
+            target_model_name_contains (str, optional): <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of model copy jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

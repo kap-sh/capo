@@ -77,13 +77,13 @@ class VehicleResource:
         """<p> Creates a vehicle, which is an instance of a vehicle model (model manifest). Vehicles created from the same vehicle model consist of the same signals inherited from the vehicle model.</p> <note> <p> If you have an existing Amazon Web Services IoT thing, you can use Amazon Web Services IoT FleetWise to create a vehicle and collect data from your thing. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicle-cli.html">Create a vehicle (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to create. </p>
-            model_manifest_arn: <p> The Amazon Resource Name ARN of a vehicle model. </p>
-            decoder_manifest_arn: <p> The ARN of a decoder manifest. </p>
-            attributes: <p>Static information about a vehicle in a key-value pair. For example: <code>"engineType"</code> : <code>"1.3 L R2"</code> </p> <p>To use attributes with Campaigns or State Templates, you must include them using the request parameters <code>dataExtraDimensions</code> and/or <code>metadataExtraDimensions</code> (for state templates only) when creating your campaign/state template. </p>
-            association_behavior: <p> An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to validate an existing Amazon Web Services IoT thing as a vehicle. </p> <p>Default: <code/> </p>
-            tags: <p>Metadata that can be used to manage the vehicle.</p>
-            state_templates: <p>Associate state templates with the vehicle. You can monitor the last known state of the vehicle in near real time.</p>
+            vehicle_name (str): <p> The unique ID of the vehicle to create. </p>
+            model_manifest_arn (str): <p> The Amazon Resource Name ARN of a vehicle model. </p>
+            decoder_manifest_arn (str): <p> The ARN of a decoder manifest. </p>
+            attributes (dict[str, str], optional): <p>Static information about a vehicle in a key-value pair. For example: <code>"engineType"</code> : <code>"1.3 L R2"</code> </p> <p>To use attributes with Campaigns or State Templates, you must include them using the request parameters <code>dataExtraDimensions</code> and/or <code>metadataExtraDimensions</code> (for state templates only) when creating your campaign/state template. </p>
+            association_behavior (capo_iotfleetwise.types.vehicle_association_behavior.VehicleAssociationBehavior, optional): <p> An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to validate an existing Amazon Web Services IoT thing as a vehicle. </p> <p>Default: <code/> </p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the vehicle.</p>
+            state_templates (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Associate state templates with the vehicle. You can monitor the last known state of the vehicle in near real time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -144,7 +144,7 @@ class VehicleResource:
         """<p> Retrieves information about a vehicle. </p>
 
         Args:
-            vehicle_name: <p> The ID of the vehicle to retrieve information about. </p>
+            vehicle_name (str): <p> The ID of the vehicle to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -210,14 +210,14 @@ class VehicleResource:
         """<p> Updates a vehicle.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
 
         Args:
-            vehicle_name: <p>The unique ID of the vehicle to update.</p>
-            model_manifest_arn: <p>The ARN of a vehicle model (model manifest) associated with the vehicle.</p>
-            decoder_manifest_arn: <p>The ARN of the decoder manifest associated with this vehicle.</p>
-            attributes: <p>Static information about a vehicle in a key-value pair. For example:</p> <p> <code>"engineType"</code> : <code>"1.3 L R2"</code> </p>
-            attribute_update_mode: <p>The method the specified attributes will update the existing attributes on the vehicle. Use<code>Overwite</code> to replace the vehicle attributes with the specified attributes. Or use <code>Merge</code> to combine all attributes.</p> <p>This is required if attributes are present in the input.</p>
-            state_templates_to_add: <p>Associate state templates with the vehicle.</p>
-            state_templates_to_remove: <p>Remove state templates from the vehicle.</p>
-            state_templates_to_update: <p>Change the <code>stateTemplateUpdateStrategy</code> of state templates already associated with the vehicle.</p>
+            vehicle_name (str): <p>The unique ID of the vehicle to update.</p>
+            model_manifest_arn (str, optional): <p>The ARN of a vehicle model (model manifest) associated with the vehicle.</p>
+            decoder_manifest_arn (str, optional): <p>The ARN of the decoder manifest associated with this vehicle.</p>
+            attributes (dict[str, str], optional): <p>Static information about a vehicle in a key-value pair. For example:</p> <p> <code>"engineType"</code> : <code>"1.3 L R2"</code> </p>
+            attribute_update_mode (capo_iotfleetwise.types.update_mode.UpdateMode, optional): <p>The method the specified attributes will update the existing attributes on the vehicle. Use<code>Overwite</code> to replace the vehicle attributes with the specified attributes. Or use <code>Merge</code> to combine all attributes.</p> <p>This is required if attributes are present in the input.</p>
+            state_templates_to_add (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Associate state templates with the vehicle.</p>
+            state_templates_to_remove (list[str], optional): <p>Remove state templates from the vehicle.</p>
+            state_templates_to_update (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Change the <code>stateTemplateUpdateStrategy</code> of state templates already associated with the vehicle.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -282,7 +282,7 @@ class VehicleResource:
         """<p> Deletes a vehicle and removes it from any campaigns.</p>
 
         Args:
-            vehicle_name: <p>The ID of the vehicle to delete. </p>
+            vehicle_name (str): <p>The ID of the vehicle to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -343,12 +343,12 @@ class VehicleResource:
         """<p> Retrieves a list of summaries of created vehicles. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this optional parameter to list only the vehicles created from a certain vehicle model. </p>
-            attribute_names: <p>The fully qualified names of the attributes. You can use this optional parameter to list the vehicles containing all the attributes in the request. For example, <code>attributeNames</code> could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>" and the corresponding <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" . In this case, the API will filter vehicles with an attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filters to return the subset of vehicles that match the attributes filter condition.</p>
-            attribute_values: <p>Static information about a vehicle attribute value in string format. You can use this optional parameter in conjunction with <code>attributeNames</code> to list the vehicles containing all the <code>attributeValues</code> corresponding to the <code>attributeNames</code> filter. For example, <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" and the corresponding <code>attributeNames</code> filter could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>". In this case, the API will filter vehicles with attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filter to return the subset of vehicles that match the attributes filter condition.</p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: vehicle name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            model_manifest_arn (str, optional): <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this optional parameter to list only the vehicles created from a certain vehicle model. </p>
+            attribute_names (list[str], optional): <p>The fully qualified names of the attributes. You can use this optional parameter to list the vehicles containing all the attributes in the request. For example, <code>attributeNames</code> could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>" and the corresponding <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" . In this case, the API will filter vehicles with an attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filters to return the subset of vehicles that match the attributes filter condition.</p>
+            attribute_values (list[str], optional): <p>Static information about a vehicle attribute value in string format. You can use this optional parameter in conjunction with <code>attributeNames</code> to list the vehicles containing all the <code>attributeValues</code> corresponding to the <code>attributeNames</code> filter. For example, <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" and the corresponding <code>attributeNames</code> filter could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>". In this case, the API will filter vehicles with attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filter to return the subset of vehicles that match the attributes filter condition.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: vehicle name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -407,8 +407,8 @@ class VehicleResource:
         """<p> Adds, or associates, a vehicle with a fleet. </p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to associate with the fleet. </p>
-            fleet_id: <p> The ID of a fleet. </p>
+            vehicle_name (str): <p> The unique ID of the vehicle to associate with the fleet. </p>
+            fleet_id (str): <p> The ID of a fleet. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -460,8 +460,8 @@ class VehicleResource:
         """<p>Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.</p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to disassociate from the fleet.</p>
-            fleet_id: <p> The unique ID of a fleet. </p>
+            vehicle_name (str): <p> The unique ID of the vehicle to disassociate from the fleet.</p>
+            fleet_id (str): <p> The unique ID of a fleet. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -528,13 +528,13 @@ class AsyncVehicleResource:
         """<p> Creates a vehicle, which is an instance of a vehicle model (model manifest). Vehicles created from the same vehicle model consist of the same signals inherited from the vehicle model.</p> <note> <p> If you have an existing Amazon Web Services IoT thing, you can use Amazon Web Services IoT FleetWise to create a vehicle and collect data from your thing. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicle-cli.html">Create a vehicle (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to create. </p>
-            model_manifest_arn: <p> The Amazon Resource Name ARN of a vehicle model. </p>
-            decoder_manifest_arn: <p> The ARN of a decoder manifest. </p>
-            attributes: <p>Static information about a vehicle in a key-value pair. For example: <code>"engineType"</code> : <code>"1.3 L R2"</code> </p> <p>To use attributes with Campaigns or State Templates, you must include them using the request parameters <code>dataExtraDimensions</code> and/or <code>metadataExtraDimensions</code> (for state templates only) when creating your campaign/state template. </p>
-            association_behavior: <p> An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to validate an existing Amazon Web Services IoT thing as a vehicle. </p> <p>Default: <code/> </p>
-            tags: <p>Metadata that can be used to manage the vehicle.</p>
-            state_templates: <p>Associate state templates with the vehicle. You can monitor the last known state of the vehicle in near real time.</p>
+            vehicle_name (str): <p> The unique ID of the vehicle to create. </p>
+            model_manifest_arn (str): <p> The Amazon Resource Name ARN of a vehicle model. </p>
+            decoder_manifest_arn (str): <p> The ARN of a decoder manifest. </p>
+            attributes (dict[str, str], optional): <p>Static information about a vehicle in a key-value pair. For example: <code>"engineType"</code> : <code>"1.3 L R2"</code> </p> <p>To use attributes with Campaigns or State Templates, you must include them using the request parameters <code>dataExtraDimensions</code> and/or <code>metadataExtraDimensions</code> (for state templates only) when creating your campaign/state template. </p>
+            association_behavior (capo_iotfleetwise.types.vehicle_association_behavior.VehicleAssociationBehavior, optional): <p> An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to validate an existing Amazon Web Services IoT thing as a vehicle. </p> <p>Default: <code/> </p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the vehicle.</p>
+            state_templates (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Associate state templates with the vehicle. You can monitor the last known state of the vehicle in near real time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -596,7 +596,7 @@ class AsyncVehicleResource:
         """<p> Retrieves information about a vehicle. </p>
 
         Args:
-            vehicle_name: <p> The ID of the vehicle to retrieve information about. </p>
+            vehicle_name (str): <p> The ID of the vehicle to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -663,14 +663,14 @@ class AsyncVehicleResource:
         """<p> Updates a vehicle.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
 
         Args:
-            vehicle_name: <p>The unique ID of the vehicle to update.</p>
-            model_manifest_arn: <p>The ARN of a vehicle model (model manifest) associated with the vehicle.</p>
-            decoder_manifest_arn: <p>The ARN of the decoder manifest associated with this vehicle.</p>
-            attributes: <p>Static information about a vehicle in a key-value pair. For example:</p> <p> <code>"engineType"</code> : <code>"1.3 L R2"</code> </p>
-            attribute_update_mode: <p>The method the specified attributes will update the existing attributes on the vehicle. Use<code>Overwite</code> to replace the vehicle attributes with the specified attributes. Or use <code>Merge</code> to combine all attributes.</p> <p>This is required if attributes are present in the input.</p>
-            state_templates_to_add: <p>Associate state templates with the vehicle.</p>
-            state_templates_to_remove: <p>Remove state templates from the vehicle.</p>
-            state_templates_to_update: <p>Change the <code>stateTemplateUpdateStrategy</code> of state templates already associated with the vehicle.</p>
+            vehicle_name (str): <p>The unique ID of the vehicle to update.</p>
+            model_manifest_arn (str, optional): <p>The ARN of a vehicle model (model manifest) associated with the vehicle.</p>
+            decoder_manifest_arn (str, optional): <p>The ARN of the decoder manifest associated with this vehicle.</p>
+            attributes (dict[str, str], optional): <p>Static information about a vehicle in a key-value pair. For example:</p> <p> <code>"engineType"</code> : <code>"1.3 L R2"</code> </p>
+            attribute_update_mode (capo_iotfleetwise.types.update_mode.UpdateMode, optional): <p>The method the specified attributes will update the existing attributes on the vehicle. Use<code>Overwite</code> to replace the vehicle attributes with the specified attributes. Or use <code>Merge</code> to combine all attributes.</p> <p>This is required if attributes are present in the input.</p>
+            state_templates_to_add (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Associate state templates with the vehicle.</p>
+            state_templates_to_remove (list[str], optional): <p>Remove state templates from the vehicle.</p>
+            state_templates_to_update (list[capo_iotfleetwise.types.state_template_association.StateTemplateAssociation], optional): <p>Change the <code>stateTemplateUpdateStrategy</code> of state templates already associated with the vehicle.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -736,7 +736,7 @@ class AsyncVehicleResource:
         """<p> Deletes a vehicle and removes it from any campaigns.</p>
 
         Args:
-            vehicle_name: <p>The ID of the vehicle to delete. </p>
+            vehicle_name (str): <p>The ID of the vehicle to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -798,12 +798,12 @@ class AsyncVehicleResource:
         """<p> Retrieves a list of summaries of created vehicles. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this optional parameter to list only the vehicles created from a certain vehicle model. </p>
-            attribute_names: <p>The fully qualified names of the attributes. You can use this optional parameter to list the vehicles containing all the attributes in the request. For example, <code>attributeNames</code> could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>" and the corresponding <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" . In this case, the API will filter vehicles with an attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filters to return the subset of vehicles that match the attributes filter condition.</p>
-            attribute_values: <p>Static information about a vehicle attribute value in string format. You can use this optional parameter in conjunction with <code>attributeNames</code> to list the vehicles containing all the <code>attributeValues</code> corresponding to the <code>attributeNames</code> filter. For example, <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" and the corresponding <code>attributeNames</code> filter could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>". In this case, the API will filter vehicles with attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filter to return the subset of vehicles that match the attributes filter condition.</p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: vehicle name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            model_manifest_arn (str, optional): <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this optional parameter to list only the vehicles created from a certain vehicle model. </p>
+            attribute_names (list[str], optional): <p>The fully qualified names of the attributes. You can use this optional parameter to list the vehicles containing all the attributes in the request. For example, <code>attributeNames</code> could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>" and the corresponding <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" . In this case, the API will filter vehicles with an attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filters to return the subset of vehicles that match the attributes filter condition.</p>
+            attribute_values (list[str], optional): <p>Static information about a vehicle attribute value in string format. You can use this optional parameter in conjunction with <code>attributeNames</code> to list the vehicles containing all the <code>attributeValues</code> corresponding to the <code>attributeNames</code> filter. For example, <code>attributeValues</code> could be "<code>1.3 L R2, Blue</code>" and the corresponding <code>attributeNames</code> filter could be "<code>Vehicle.Body.Engine.Type, Vehicle.Color</code>". In this case, the API will filter vehicles with attribute name <code>Vehicle.Body.Engine.Type</code> that contains a value of <code>1.3 L R2</code> AND an attribute name <code>Vehicle.Color</code> that contains a value of "<code>Blue</code>". A request must contain unique values for the <code>attributeNames</code> filter and the matching number of <code>attributeValues</code> filter to return the subset of vehicles that match the attributes filter condition.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: vehicle name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -863,8 +863,8 @@ class AsyncVehicleResource:
         """<p> Adds, or associates, a vehicle with a fleet. </p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to associate with the fleet. </p>
-            fleet_id: <p> The ID of a fleet. </p>
+            vehicle_name (str): <p> The unique ID of the vehicle to associate with the fleet. </p>
+            fleet_id (str): <p> The ID of a fleet. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -917,8 +917,8 @@ class AsyncVehicleResource:
         """<p>Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.</p>
 
         Args:
-            vehicle_name: <p> The unique ID of the vehicle to disassociate from the fleet.</p>
-            fleet_id: <p> The unique ID of a fleet. </p>
+            vehicle_name (str): <p> The unique ID of the vehicle to disassociate from the fleet.</p>
+            fleet_id (str): <p> The unique ID of a fleet. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>

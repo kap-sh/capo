@@ -45,9 +45,9 @@ class GetIngestedDocumentAclResource:
         """<p>Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the <code>bedrock:GetIngestedDocumentAcl</code> permission.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that contains the document.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the document.</p>
-            document_id: <p>The unique identifier of the document to retrieve the ingested access control list (ACL) for.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that contains the document.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the document.</p>
+            document_id (str): <p>The unique identifier of the document to retrieve the ingested access control list (ACL) for.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -115,9 +115,9 @@ class AsyncGetIngestedDocumentAclResource:
         """<p>Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the <code>bedrock:GetIngestedDocumentAcl</code> permission.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that contains the document.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the document.</p>
-            document_id: <p>The unique identifier of the document to retrieve the ingested access control list (ACL) for.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that contains the document.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the document.</p>
+            document_id (str): <p>The unique identifier of the document to retrieve the ingested access control list (ACL) for.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

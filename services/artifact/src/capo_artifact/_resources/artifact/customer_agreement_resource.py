@@ -45,8 +45,8 @@ class CustomerAgreementResource:
         """<p>List active customer-agreements applicable to calling identity.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -112,8 +112,8 @@ class AsyncCustomerAgreementResource:
         """<p>List active customer-agreements applicable to calling identity.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

@@ -56,9 +56,9 @@ class ScheduleGroup:
         """<p>Creates the specified schedule group.</p>
 
         Args:
-            name: <p>The name of the schedule group that you are creating.</p>
-            tags: <p>The list of tags to associate with the schedule group.</p>
-            client_token: <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
+            name (str): <p>The name of the schedule group that you are creating.</p>
+            tags (list[capo_scheduler.types.tag.Tag], optional): <p>The list of tags to associate with the schedule group.</p>
+            client_token (str, optional): <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
 
         Raises:
             capo_scheduler.errors.conflict_exception.ConflictException: <p>Updating or deleting the resource can cause an inconsistent state.</p>
@@ -112,7 +112,7 @@ class ScheduleGroup:
         """<p>Retrieves the specified schedule group.</p>
 
         Args:
-            name: <p>The name of the schedule group to retrieve.</p>
+            name (str): <p>The name of the schedule group to retrieve.</p>
 
         Raises:
             capo_scheduler.errors.internal_server_exception.InternalServerException: <p>Unexpected error encountered while processing the request.</p>
@@ -161,8 +161,8 @@ class ScheduleGroup:
         """<p>Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a <code>DELETING</code> state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted.</p> <note> <p> This operation is eventually consistent. </p> </note>
 
         Args:
-            name: <p>The name of the schedule group to delete.</p>
-            client_token: <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
+            name (str): <p>The name of the schedule group to delete.</p>
+            client_token (str, optional): <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
 
         Raises:
             capo_scheduler.errors.conflict_exception.ConflictException: <p>Updating or deleting the resource can cause an inconsistent state.</p>
@@ -218,9 +218,9 @@ class ScheduleGroup:
         """<p>Returns a paginated list of your schedule groups.</p>
 
         Args:
-            name_prefix: <p>The name prefix that you can use to return a filtered list of your schedule groups.</p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
-            max_results: <p>If specified, limits the number of results returned by this operation. The operation also returns a <code>NextToken</code> which you can use in a subsequent operation to retrieve the next set of results.</p>
+            name_prefix (str, optional): <p>The name prefix that you can use to return a filtered list of your schedule groups.</p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>If specified, limits the number of results returned by this operation. The operation also returns a <code>NextToken</code> which you can use in a subsequent operation to retrieve the next set of results.</p>
 
         Raises:
             capo_scheduler.errors.internal_server_exception.InternalServerException: <p>Unexpected error encountered while processing the request.</p>
@@ -278,9 +278,9 @@ class AsyncScheduleGroup:
         """<p>Creates the specified schedule group.</p>
 
         Args:
-            name: <p>The name of the schedule group that you are creating.</p>
-            tags: <p>The list of tags to associate with the schedule group.</p>
-            client_token: <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
+            name (str): <p>The name of the schedule group that you are creating.</p>
+            tags (list[capo_scheduler.types.tag.Tag], optional): <p>The list of tags to associate with the schedule group.</p>
+            client_token (str, optional): <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
 
         Raises:
             capo_scheduler.errors.conflict_exception.ConflictException: <p>Updating or deleting the resource can cause an inconsistent state.</p>
@@ -335,7 +335,7 @@ class AsyncScheduleGroup:
         """<p>Retrieves the specified schedule group.</p>
 
         Args:
-            name: <p>The name of the schedule group to retrieve.</p>
+            name (str): <p>The name of the schedule group to retrieve.</p>
 
         Raises:
             capo_scheduler.errors.internal_server_exception.InternalServerException: <p>Unexpected error encountered while processing the request.</p>
@@ -385,8 +385,8 @@ class AsyncScheduleGroup:
         """<p>Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a <code>DELETING</code> state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted.</p> <note> <p> This operation is eventually consistent. </p> </note>
 
         Args:
-            name: <p>The name of the schedule group to delete.</p>
-            client_token: <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
+            name (str): <p>The name of the schedule group to delete.</p>
+            client_token (str, optional): <p> Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you do not specify a client token, EventBridge Scheduler uses a randomly generated token for the request to ensure idempotency. </p>
 
         Raises:
             capo_scheduler.errors.conflict_exception.ConflictException: <p>Updating or deleting the resource can cause an inconsistent state.</p>
@@ -443,9 +443,9 @@ class AsyncScheduleGroup:
         """<p>Returns a paginated list of your schedule groups.</p>
 
         Args:
-            name_prefix: <p>The name prefix that you can use to return a filtered list of your schedule groups.</p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
-            max_results: <p>If specified, limits the number of results returned by this operation. The operation also returns a <code>NextToken</code> which you can use in a subsequent operation to retrieve the next set of results.</p>
+            name_prefix (str, optional): <p>The name prefix that you can use to return a filtered list of your schedule groups.</p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>If specified, limits the number of results returned by this operation. The operation also returns a <code>NextToken</code> which you can use in a subsequent operation to retrieve the next set of results.</p>
 
         Raises:
             capo_scheduler.errors.internal_server_exception.InternalServerException: <p>Unexpected error encountered while processing the request.</p>

@@ -169,9 +169,9 @@ class CloudTrailDataClient:
         """<p>Ingests your application events into CloudTrail Lake. A required parameter, <code>auditEvents</code>, accepts the JSON records (also called <i>payload</i>) of events that you want CloudTrail to ingest. You can add up to 100 of these events (or up to 1 MB) per <code>PutAuditEvents</code> request.</p>
 
         Args:
-            audit_events: <p>The JSON payload of events that you want to ingest. You can also point to the JSON event payload in a file.</p>
-            channel_arn: <p>The ARN or ID (the ARN suffix) of a channel.</p>
-            external_id: <p>A unique identifier that is conditionally required when the channel's resource policy includes an external ID. This value can be any string, such as a passphrase or account number.</p>
+            audit_events (list[capo_cloudtrail_data.types.audit_event.AuditEvent]): <p>The JSON payload of events that you want to ingest. You can also point to the JSON event payload in a file.</p>
+            channel_arn (str): <p>The ARN or ID (the ARN suffix) of a channel.</p>
+            external_id (str, optional): <p>A unique identifier that is conditionally required when the channel's resource policy includes an external ID. This value can be any string, such as a passphrase or account number.</p>
 
         Raises:
             capo_cloudtrail_data.errors.channel_insufficient_permission.ChannelInsufficientPermission: <p>The caller's account ID must be the same as the channel owner's account ID.</p>

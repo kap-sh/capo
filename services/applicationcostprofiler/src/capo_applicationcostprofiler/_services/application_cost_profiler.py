@@ -183,7 +183,7 @@ class ApplicationCostProfilerClient:
         """<p>Deletes the specified report definition in AWS Application Cost Profiler. This stops the report from being generated.</p>
 
         Args:
-            report_id: <p>Required. ID of the report to delete.</p>
+            report_id (str): <p>Required. ID of the report to delete.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>
@@ -231,7 +231,7 @@ class ApplicationCostProfilerClient:
         """<p>Retrieves the definition of a report already configured in AWS Application Cost Profiler.</p>
 
         Args:
-            report_id: <p>ID of the report to retrieve.</p>
+            report_id (str): <p>ID of the report to retrieve.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>
@@ -279,7 +279,7 @@ class ApplicationCostProfilerClient:
         """<p>Ingests application usage data from Amazon Simple Storage Service (Amazon S3).</p> <p>The data must already exist in the S3 location. As part of the action, AWS Application Cost Profiler copies the object from your S3 bucket to an S3 bucket owned by Amazon for processing asynchronously.</p>
 
         Args:
-            source_s3_location: <p>Amazon S3 location to import application usage data from.</p>
+            source_s3_location (capo_applicationcostprofiler.types.source_s3_location.SourceS3Location): <p>Amazon S3 location to import application usage data from.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>
@@ -330,8 +330,8 @@ class ApplicationCostProfilerClient:
         """<p>Retrieves a list of all reports and their configurations for your AWS account.</p> <p>The maximum number of reports is one.</p>
 
         Args:
-            next_token: <p>The token value from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token value from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>
@@ -409,11 +409,11 @@ class ApplicationCostProfilerClient:
         """<p>Creates the report definition for a report in Application Cost Profiler.</p>
 
         Args:
-            report_id: <p>Required. ID of the report. You can choose any valid string matching the pattern for the ID.</p>
-            report_description: <p>Required. Description of the report.</p>
-            report_frequency: <p>Required. The cadence to generate the report.</p>
-            format: <p>Required. The format to use for the generated report.</p>
-            destination_s3_location: <p>Required. Amazon Simple Storage Service (Amazon S3) location where Application Cost Profiler uploads the report.</p>
+            report_id (str): <p>Required. ID of the report. You can choose any valid string matching the pattern for the ID.</p>
+            report_description (str): <p>Required. Description of the report.</p>
+            report_frequency (capo_applicationcostprofiler.types.report_frequency.ReportFrequency): <p>Required. The cadence to generate the report.</p>
+            format (capo_applicationcostprofiler.types.format.Format): <p>Required. The format to use for the generated report.</p>
+            destination_s3_location (capo_applicationcostprofiler.types.s3_location.S3Location): <p>Required. Amazon Simple Storage Service (Amazon S3) location where Application Cost Profiler uploads the report.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>
@@ -470,11 +470,11 @@ class ApplicationCostProfilerClient:
         """<p>Updates existing report in AWS Application Cost Profiler.</p>
 
         Args:
-            report_id: <p>Required. ID of the report to update.</p>
-            report_description: <p>Required. Description of the report.</p>
-            report_frequency: <p>Required. The cadence to generate the report.</p>
-            format: <p>Required. The format to use for the generated report.</p>
-            destination_s3_location: <p>Required. Amazon Simple Storage Service (Amazon S3) location where Application Cost Profiler uploads the report.</p>
+            report_id (str): <p>Required. ID of the report to update.</p>
+            report_description (str): <p>Required. Description of the report.</p>
+            report_frequency (capo_applicationcostprofiler.types.report_frequency.ReportFrequency): <p>Required. The cadence to generate the report.</p>
+            format (capo_applicationcostprofiler.types.format.Format): <p>Required. The format to use for the generated report.</p>
+            destination_s3_location (capo_applicationcostprofiler.types.s3_location.S3Location): <p>Required. Amazon Simple Storage Service (Amazon S3) location where Application Cost Profiler uploads the report.</p>
 
         Raises:
             capo_applicationcostprofiler.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this action.</p>

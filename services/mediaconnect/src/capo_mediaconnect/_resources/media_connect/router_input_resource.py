@@ -94,18 +94,18 @@ class RouterInputResource:
         """<p>Creates a new router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router input.</p>
-            configuration: <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
-            tier: <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            transit_encryption: <p>The transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router input.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            name (str): <p>The name of the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration): <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier): <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router input.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -177,7 +177,7 @@ class RouterInputResource:
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -250,15 +250,15 @@ class RouterInputResource:
         """<p>Updates the configuration of an existing router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
-            name: <p>The updated name for the router input.</p>
-            configuration: <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
-            tier: <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            transit_encryption: <p>The updated transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
+            name (str, optional): <p>The updated name for the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration, optional): <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier, optional): <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The updated transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -329,7 +329,7 @@ class RouterInputResource:
         """<p>Deletes a router input from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -384,9 +384,9 @@ class RouterInputResource:
         """<p>Retrieves a list of router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router inputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router inputs.</p>
+            max_results (int, optional): <p>The maximum number of router inputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_input_filter.RouterInputFilter], optional): <p>The filters to apply when retrieving the list of router inputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -439,7 +439,7 @@ class RouterInputResource:
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -489,7 +489,7 @@ class RouterInputResource:
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -539,7 +539,7 @@ class RouterInputResource:
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -590,7 +590,7 @@ class RouterInputResource:
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -641,7 +641,7 @@ class RouterInputResource:
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -692,7 +692,7 @@ class RouterInputResource:
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -767,18 +767,18 @@ class AsyncRouterInputResource:
         """<p>Creates a new router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router input.</p>
-            configuration: <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
-            tier: <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            transit_encryption: <p>The transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router input.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            name (str): <p>The name of the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration): <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier): <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router input.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -851,7 +851,7 @@ class AsyncRouterInputResource:
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -925,15 +925,15 @@ class AsyncRouterInputResource:
         """<p>Updates the configuration of an existing router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
-            name: <p>The updated name for the router input.</p>
-            configuration: <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
-            tier: <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            transit_encryption: <p>The updated transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
+            name (str, optional): <p>The updated name for the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration, optional): <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier, optional): <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The updated transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1005,7 +1005,7 @@ class AsyncRouterInputResource:
         """<p>Deletes a router input from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1061,9 +1061,9 @@ class AsyncRouterInputResource:
         """<p>Retrieves a list of router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router inputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router inputs.</p>
+            max_results (int, optional): <p>The maximum number of router inputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_input_filter.RouterInputFilter], optional): <p>The filters to apply when retrieving the list of router inputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1117,7 +1117,7 @@ class AsyncRouterInputResource:
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1168,7 +1168,7 @@ class AsyncRouterInputResource:
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1219,7 +1219,7 @@ class AsyncRouterInputResource:
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1271,7 +1271,7 @@ class AsyncRouterInputResource:
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1323,7 +1323,7 @@ class AsyncRouterInputResource:
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1375,7 +1375,7 @@ class AsyncRouterInputResource:
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

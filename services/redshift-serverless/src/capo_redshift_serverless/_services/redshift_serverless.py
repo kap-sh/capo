@@ -408,9 +408,9 @@ class RedshiftServerlessClient:
         """<p>Creates a custom domain association for Amazon Redshift Serverless.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup associated with the database.</p>
-            custom_domain_name: <p>The custom domain name to associate with the workgroup.</p>
-            custom_domain_certificate_arn: <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+            workgroup_name (str): <p>The name of the workgroup associated with the database.</p>
+            custom_domain_name (str): <p>The custom domain name to associate with the workgroup.</p>
+            custom_domain_certificate_arn (str): <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -464,9 +464,9 @@ class RedshiftServerlessClient:
         """<p>Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.</p>
 
         Args:
-            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
-            role_type: <p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>
-            principal: <p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>
+            target_arn (str): <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type (str): <p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>
+            principal (capo_redshift_serverless.types.principal_input.PrincipalInput): <p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -519,8 +519,8 @@ class RedshiftServerlessClient:
         """<p>Deletes a custom domain association for Amazon Redshift Serverless.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup associated with the database.</p>
-            custom_domain_name: <p>The custom domain name associated with the workgroup.</p>
+            workgroup_name (str): <p>The name of the workgroup associated with the database.</p>
+            custom_domain_name (str): <p>The custom domain name associated with the workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -571,7 +571,7 @@ class RedshiftServerlessClient:
         """<p>Deletes the specified resource policy.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the policy to delete.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the policy to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -620,9 +620,9 @@ class RedshiftServerlessClient:
         """<p>Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.</p>
 
         Args:
-            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
-            role_type: <p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>
-            principal: <p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>
+            target_arn (str): <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type (str): <p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>
+            principal (capo_redshift_serverless.types.principal_input.PrincipalInput): <p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -682,10 +682,10 @@ class RedshiftServerlessClient:
         """<p>Returns a database user name and temporary password with temporary authorization to log in to Amazon Redshift Serverless.</p> <p>By default, the temporary credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes).</p> <p>The Identity and Access Management (IAM) user or role that runs GetCredentials must have an IAM policy attached that allows access to all necessary actions and resources.</p> <p>If the <code>DbName</code> parameter is specified, the IAM policy must allow access to the resource dbname for the specified database name.</p>
 
         Args:
-            db_name: <p>The name of the database to get temporary authorization to log on to.</p> <p>Constraints:</p> <ul> <li> <p>Must be 1 to 64 alphanumeric characters or hyphens.</p> </li> <li> <p>Must contain only uppercase or lowercase letters, numbers, underscore, plus sign, period (dot), at symbol (@), or hyphen.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Must not contain a colon ( : ) or slash ( / ).</p> </li> <li> <p>Cannot be a reserved word. A list of reserved words can be found in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html">Reserved Words </a> in the Amazon Redshift Database Developer Guide</p> </li> </ul>
-            duration_seconds: <p>The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.</p>
-            workgroup_name: <p>The name of the workgroup associated with the database.</p>
-            custom_domain_name: <p>The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request.</p>
+            db_name (str, optional): <p>The name of the database to get temporary authorization to log on to.</p> <p>Constraints:</p> <ul> <li> <p>Must be 1 to 64 alphanumeric characters or hyphens.</p> </li> <li> <p>Must contain only uppercase or lowercase letters, numbers, underscore, plus sign, period (dot), at symbol (@), or hyphen.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Must not contain a colon ( : ) or slash ( / ).</p> </li> <li> <p>Cannot be a reserved word. A list of reserved words can be found in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html">Reserved Words </a> in the Amazon Redshift Database Developer Guide</p> </li> </ul>
+            duration_seconds (int, optional): <p>The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.</p>
+            workgroup_name (str, optional): <p>The name of the workgroup associated with the database.</p>
+            custom_domain_name (str, optional): <p>The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -749,8 +749,8 @@ class RedshiftServerlessClient:
         """<p>Gets information about a specific custom domain association.</p>
 
         Args:
-            custom_domain_name: <p>The custom domain name associated with the workgroup.</p>
-            workgroup_name: <p>The name of the workgroup associated with the database.</p>
+            custom_domain_name (str): <p>The custom domain name associated with the workgroup.</p>
+            workgroup_name (str): <p>The name of the workgroup associated with the database.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -801,7 +801,7 @@ class RedshiftServerlessClient:
         """<p>Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups.</p> <p>The token provides secure access to data within the specified workgroups using Identity Center identity propagation. The token expires after a specified duration and must be refreshed for continued access.</p> <p>The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken must have appropriate permissions to access the specified workgroups and Identity Center integration must be configured for the workgroups.</p>
 
         Args:
-            workgroup_names: <p>A list of workgroup names for which to generate the Identity Center authentication token.</p> <p>Constraints:</p> <ul> <li> <p>Must contain between 1 and 20 workgroup names.</p> </li> <li> <p>Each workgroup name must be a valid Amazon Redshift Serverless workgroup identifier.</p> </li> <li> <p>All specified workgroups must have Identity Center integration enabled.</p> </li> </ul>
+            workgroup_names (list[str]): <p>A list of workgroup names for which to generate the Identity Center authentication token.</p> <p>Constraints:</p> <ul> <li> <p>Must contain between 1 and 20 workgroup names.</p> </li> <li> <p>Each workgroup name must be a valid Amazon Redshift Serverless workgroup identifier.</p> </li> <li> <p>All specified workgroups must have Identity Center integration enabled.</p> </li> </ul>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -852,7 +852,7 @@ class RedshiftServerlessClient:
         """<p>Returns a resource policy.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to return.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to return.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -899,7 +899,7 @@ class RedshiftServerlessClient:
         """<p>Get the Redshift Serverless version for a specified track.</p>
 
         Args:
-            track_name: <p>The name of the track of which its version is fetched.</p>
+            track_name (str): <p>The name of the track of which its version is fetched.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -959,10 +959,10 @@ class RedshiftServerlessClient:
         """<p> Lists custom domain associations for Amazon Redshift Serverless.</p>
 
         Args:
-            next_token: <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            custom_domain_name: <p>The custom domain name associated with the workgroup.</p>
-            custom_domain_certificate_arn: <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+            next_token (str, optional): <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            custom_domain_name (str, optional): <p>The custom domain name associated with the workgroup.</p>
+            custom_domain_certificate_arn (str, optional): <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1052,8 +1052,8 @@ class RedshiftServerlessClient:
         """<p>Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each.</p>
 
         Args:
-            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
-            role_type: <p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>
+            target_arn (str): <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type (str, optional): <p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1104,7 +1104,7 @@ class RedshiftServerlessClient:
         """<p>Lists the tags assigned to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1155,8 +1155,8 @@ class RedshiftServerlessClient:
         """<p>List the Amazon Redshift Serverless versions.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListTracksRequest</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListTracksRequest</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the command with the returned marker value.</p>
+            next_token (str, optional): <p>If your initial <code>ListTracksRequest</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListTracksRequest</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the command with the returned marker value.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1232,8 +1232,8 @@ class RedshiftServerlessClient:
         r"""<p>Creates or updates a resource policy. Currently, you can use policies to share snapshots across Amazon Web Services accounts.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the account to create or update a resource policy for.</p>
-            policy: <p>The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.</p> <p> <code>"{\"Version\": \"2012-10-17\", \"Statement\" : [{ \"Sid\": \"AllowUserRestoreFromSnapshot\", \"Principal\":{\"AWS\": [\"739247239426\"]}, \"Action\": [\"redshift-serverless:RestoreFromSnapshot\"] , \"Effect\": \"Allow\" }]}"</code> </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the account to create or update a resource policy for.</p>
+            policy (str): <p>The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.</p> <p> <code>"{\"Version\": \"2012-10-17\", \"Statement\" : [{ \"Sid\": \"AllowUserRestoreFromSnapshot\", \"Principal\":{\"AWS\": [\"739247239426\"]}, \"Action\": [\"redshift-serverless:RestoreFromSnapshot\"] , \"Effect\": \"Allow\" }]}"</code> </p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1284,8 +1284,8 @@ class RedshiftServerlessClient:
         """<p>Assigns one or more tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>The map of the key-value pairs used to tag the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag]): <p>The map of the key-value pairs used to tag the resource.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1336,8 +1336,8 @@ class RedshiftServerlessClient:
         """<p>Removes a tag or set of tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The tag or set of tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag or set of tags to remove from the resource.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1388,9 +1388,9 @@ class RedshiftServerlessClient:
         """<p>Updates an Amazon Redshift Serverless certificate associated with a custom domain.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup associated with the database.</p>
-            custom_domain_name: <p>The custom domain name associated with the workgroup.</p>
-            custom_domain_certificate_arn: <p>The custom domain name’s certificate Amazon resource name (ARN). This is optional.</p>
+            workgroup_name (str): <p>The name of the workgroup associated with the database.</p>
+            custom_domain_name (str): <p>The custom domain name associated with the workgroup.</p>
+            custom_domain_certificate_arn (str): <p>The custom domain name’s certificate Amazon resource name (ARN). This is optional.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1450,11 +1450,11 @@ class RedshiftServerlessClient:
         """<p>Creates an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
-            subnet_ids: <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
-            workgroup_name: <p>The name of the workgroup to associate with the VPC endpoint.</p>
-            vpc_security_group_ids: <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
+            subnet_ids (list[str]): <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
+            workgroup_name (str): <p>The name of the workgroup to associate with the VPC endpoint.</p>
+            vpc_security_group_ids (list[str], optional): <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1510,7 +1510,7 @@ class RedshiftServerlessClient:
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to delete.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1558,7 +1558,7 @@ class RedshiftServerlessClient:
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to return information for.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1612,11 +1612,11 @@ class RedshiftServerlessClient:
         """<p>Returns an array of <code>EndpointAccess</code> objects and relevant information.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            workgroup_name: <p>The name of the workgroup associated with the VPC endpoint to return.</p>
-            vpc_id: <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            next_token (str, optional): <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            workgroup_name (str, optional): <p>The name of the workgroup associated with the VPC endpoint to return.</p>
+            vpc_id (str, optional): <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1705,8 +1705,8 @@ class RedshiftServerlessClient:
         """<p>Updates an Amazon Redshift Serverless managed endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the VPC endpoint to update.</p>
-            vpc_security_group_ids: <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
+            endpoint_name (str): <p>The name of the VPC endpoint to update.</p>
+            vpc_security_group_ids (list[str], optional): <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1804,9 +1804,9 @@ class RedshiftServerlessClient:
         """<p>Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of <code>configParameters</code>, <code>maxCapacity</code>, or <code>loggingConfiguration</code>.</p>
 
         Args:
-            config_parameters: <p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>
-            max_capacity: <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>
-            logging_configuration: <p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>
+            config_parameters (list[capo_redshift_serverless.types.config_parameter.ConfigParameter], optional): <p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>
+            max_capacity (int, optional): <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>
+            logging_configuration (capo_redshift_serverless.types.logging_configuration.LoggingConfiguration, optional): <p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1865,9 +1865,9 @@ class RedshiftServerlessClient:
         """<p>Returns information about a list of specified managed workgroups in your account.</p>
 
         Args:
-            source_arn: <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
-            next_token: <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            source_arn (str, optional): <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
+            next_token (str, optional): <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1971,19 +1971,19 @@ class RedshiftServerlessClient:
         """<p>Creates a namespace in Amazon Redshift Serverless.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace.</p>
-            admin_username: <p>The username of the administrator for the first database created in the namespace.</p>
-            admin_user_password: <p>The password of the administrator for the first database created in the namespace.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p>
-            db_name: <p>The name of the first database created in the namespace.</p>
-            kms_key_id: <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
-            default_iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>
-            iam_roles: <p>A list of IAM roles to associate with the namespace.</p>
-            log_exports: <p>The types of logs the namespace can export. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
-            tags: <p>A list of tag instances.</p>
-            manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
-            admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
-            redshift_idc_application_arn: <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
-            identity_configuration: <p>The identity configuration for the namespace.</p>
+            namespace_name (str): <p>The name of the namespace.</p>
+            admin_username (str, optional): <p>The username of the administrator for the first database created in the namespace.</p>
+            admin_user_password (str, optional): <p>The password of the administrator for the first database created in the namespace.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p>
+            db_name (str, optional): <p>The name of the first database created in the namespace.</p>
+            kms_key_id (str, optional): <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
+            default_iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>
+            iam_roles (list[str], optional): <p>A list of IAM roles to associate with the namespace.</p>
+            log_exports (list[str], optional): <p>The types of logs the namespace can export. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>A list of tag instances.</p>
+            manage_admin_password (bool, optional): <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
+            admin_password_secret_kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
+            redshift_idc_application_arn (str, optional): <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
+            identity_configuration (capo_redshift_serverless.types.identity_configuration.IdentityConfiguration, optional): <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2080,7 +2080,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a namespace in Amazon Redshift Serverless.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to retrieve information for.</p>
+            namespace_name (str): <p>The name of the namespace to retrieve information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2175,21 +2175,21 @@ class RedshiftServerlessClient:
         """<p>Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both <code>adminUsername</code> and <code>adminUserPassword</code> to update either field, but you can't update both <code>kmsKeyId</code> and <code>logExports</code> in a single request.</p> <p>Similarly, an S3 Tables log-publishing update (a request where <code>logDestinationType</code> is <code>s3table</code>) cannot be combined with any other namespace configuration change and must be submitted as its own request.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to update. You can't update the name of a namespace once it is created.</p>
-            admin_user_password: <p>The password of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUsername</code>.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the namespace.</p>
-            admin_username: <p>The username of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUserPassword</code>.</p>
-            kms_key_id: <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
-            default_iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with <code>iamRoles</code>.</p>
-            iam_roles: <p>A list of IAM roles to associate with the namespace. This parameter must be updated together with <code>defaultIamRoleArn</code>.</p>
-            log_exports: <p>The types of logs the namespace can export. The export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
-            manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
-            admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
-            log_destination_type: <p>The destination for the log data. Valid values are <code>s3table</code> and <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage Amazon S3 Tables system-table publishing for the namespace.</p>
-            s3_table_action: <p>Whether to enable or disable Amazon S3 Tables publishing. Valid values are <code>Enable</code> and <code>Disable</code>, matched case-insensitively.</p> <p>When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
-            s3_table_names: <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
-            s3_table_kms_key_id: <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
-            s3_table_granularity: <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
-            identity_configuration: <p>The identity configuration for the namespace.</p>
+            namespace_name (str): <p>The name of the namespace to update. You can't update the name of a namespace once it is created.</p>
+            admin_user_password (str, optional): <p>The password of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUsername</code>.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the namespace.</p>
+            admin_username (str, optional): <p>The username of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUserPassword</code>.</p>
+            kms_key_id (str, optional): <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
+            default_iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with <code>iamRoles</code>.</p>
+            iam_roles (list[str], optional): <p>A list of IAM roles to associate with the namespace. This parameter must be updated together with <code>defaultIamRoleArn</code>.</p>
+            log_exports (list[str], optional): <p>The types of logs the namespace can export. The export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
+            manage_admin_password (bool, optional): <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
+            admin_password_secret_kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
+            log_destination_type (str, optional): <p>The destination for the log data. Valid values are <code>s3table</code> and <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage Amazon S3 Tables system-table publishing for the namespace.</p>
+            s3_table_action (str, optional): <p>Whether to enable or disable Amazon S3 Tables publishing. Valid values are <code>Enable</code> and <code>Disable</code>, matched case-insensitively.</p> <p>When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            s3_table_names (list[str], optional): <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            s3_table_kms_key_id (str, optional): <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            s3_table_granularity (str, optional): <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            identity_configuration (capo_redshift_serverless.types.identity_configuration.IdentityConfiguration, optional): <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2292,9 +2292,9 @@ class RedshiftServerlessClient:
         """<p>Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can create a final snapshot that has all of the data within the namespace.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to delete.</p>
-            final_snapshot_name: <p>The name of the snapshot to be created before the namespace is deleted.</p>
-            final_snapshot_retention_period: <p>How long to retain the final snapshot.</p>
+            namespace_name (str): <p>The name of the namespace to delete.</p>
+            final_snapshot_name (str, optional): <p>The name of the snapshot to be created before the namespace is deleted.</p>
+            final_snapshot_retention_period (int, optional): <p>How long to retain the final snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2359,8 +2359,8 @@ class RedshiftServerlessClient:
         """<p>Returns information about a list of specified namespaces.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListNamespaces</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListNamespaces</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListNamespaces</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListNamespaces</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2451,12 +2451,12 @@ class RedshiftServerlessClient:
         """<p>Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace whose lakehouse configuration you want to modify.</p>
-            lakehouse_registration: <p>Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are <code>Register</code> or <code>Deregister</code>.</p>
-            catalog_name: <p>The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions.</p> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p>
-            lakehouse_idc_registration: <p>Modifies the Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions. Valid values are <code>Associate</code> or <code>Disassociate</code>.</p>
-            lakehouse_idc_application_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions.</p>
-            dry_run: <p>A boolean value that, if <code>true</code>, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes.</p>
+            namespace_name (str): <p>The name of the namespace whose lakehouse configuration you want to modify.</p>
+            lakehouse_registration (str, optional): <p>Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are <code>Register</code> or <code>Deregister</code>.</p>
+            catalog_name (str, optional): <p>The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions.</p> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p>
+            lakehouse_idc_registration (str, optional): <p>Modifies the Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions. Valid values are <code>Associate</code> or <code>Disassociate</code>.</p>
+            lakehouse_idc_application_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions.</p>
+            dry_run (bool, optional): <p>A boolean value that, if <code>true</code>, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2518,10 +2518,10 @@ class RedshiftServerlessClient:
         """<p>Converts a recovery point to a snapshot. For more information about recovery points and snapshots, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html">Working with snapshots and recovery points</a>.</p>
 
         Args:
-            recovery_point_id: <p>The unique identifier of the recovery point.</p>
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>How long to retain the snapshot.</p>
-            tags: <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the created snapshot.</p>
+            recovery_point_id (str): <p>The unique identifier of the recovery point.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>How long to retain the snapshot.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the created snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2576,7 +2576,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a recovery point.</p>
 
         Args:
-            recovery_point_id: <p>The unique identifier of the recovery point to return information for.</p>
+            recovery_point_id (str): <p>The unique identifier of the recovery point to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2631,12 +2631,12 @@ class RedshiftServerlessClient:
         """<p>Returns an array of recovery points.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListRecoveryPoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListRecoveryPoints</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            start_time: <p>The time when the recovery point's creation was initiated.</p>
-            end_time: <p>The time when creation of the recovery point finished.</p>
-            namespace_name: <p>The name of the namespace to list recovery points for.</p>
-            namespace_arn: <p>The Amazon Resource Name (ARN) of the namespace from which to list recovery points.</p>
+            next_token (str, optional): <p>If your initial <code>ListRecoveryPoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListRecoveryPoints</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            start_time (datetime.datetime, optional): <p>The time when the recovery point's creation was initiated.</p>
+            end_time (datetime.datetime, optional): <p>The time when creation of the recovery point finished.</p>
+            namespace_name (str, optional): <p>The name of the namespace to list recovery points for.</p>
+            namespace_arn (str, optional): <p>The Amazon Resource Name (ARN) of the namespace from which to list recovery points.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2727,10 +2727,10 @@ class RedshiftServerlessClient:
         """<p>Restore the data from a recovery point.</p>
 
         Args:
-            recovery_point_id: <p>The unique identifier of the recovery point to restore from.</p>
-            namespace_name: <p>The name of the namespace to restore data into.</p>
-            workgroup_name: <p>The name of the workgroup used to restore data.</p>
-            maintain_integration: <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+            recovery_point_id (str): <p>The unique identifier of the recovery point to restore from.</p>
+            namespace_name (str): <p>The name of the namespace to restore data into.</p>
+            workgroup_name (str): <p>The name of the workgroup used to restore data.</p>
+            maintain_integration (bool, optional): <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2801,16 +2801,16 @@ class RedshiftServerlessClient:
         """<p>Restores a table from a recovery point to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys.</p>
 
         Args:
-            namespace_name: <p>Namespace of the recovery point to restore from.</p>
-            workgroup_name: <p>The workgroup to restore the table to.</p>
-            recovery_point_id: <p>The ID of the recovery point to restore the table from.</p>
-            source_database_name: <p>The name of the source database that contains the table being restored.</p>
-            source_schema_name: <p>The name of the source schema that contains the table being restored.</p>
-            source_table_name: <p>The name of the source table being restored.</p>
-            target_database_name: <p>The name of the database to restore the table to.</p>
-            target_schema_name: <p>The name of the schema to restore the table to.</p>
-            new_table_name: <p>The name of the table to create from the restore operation.</p>
-            activate_case_sensitive_identifier: <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+            namespace_name (str): <p>Namespace of the recovery point to restore from.</p>
+            workgroup_name (str): <p>The workgroup to restore the table to.</p>
+            recovery_point_id (str): <p>The ID of the recovery point to restore the table from.</p>
+            source_database_name (str): <p>The name of the source database that contains the table being restored.</p>
+            source_schema_name (str, optional): <p>The name of the source schema that contains the table being restored.</p>
+            source_table_name (str): <p>The name of the source table being restored.</p>
+            target_database_name (str, optional): <p>The name of the database to restore the table to.</p>
+            target_schema_name (str, optional): <p>The name of the schema to restore the table to.</p>
+            new_table_name (str): <p>The name of the table to create from the restore operation.</p>
+            activate_case_sensitive_identifier (bool, optional): <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2875,9 +2875,9 @@ class RedshiftServerlessClient:
         """<p>Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            capacity: <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
-            offering_id: <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
+            capacity (int): <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+            offering_id (str): <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -2934,7 +2934,7 @@ class RedshiftServerlessClient:
         """<p>Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
 
         Args:
-            reservation_id: <p>The ID of the reservation to retrieve.</p>
+            reservation_id (str): <p>The ID of the reservation to retrieve.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2982,7 +2982,7 @@ class RedshiftServerlessClient:
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>
 
         Args:
-            offering_id: <p>The identifier for the offering..</p>
+            offering_id (str): <p>The identifier for the offering..</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3033,8 +3033,8 @@ class RedshiftServerlessClient:
         """<p>Returns the current reservation offerings in your account.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3110,8 +3110,8 @@ class RedshiftServerlessClient:
         """<p>Returns a list of Reservation objects.</p>
 
         Args:
-            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3192,14 +3192,14 @@ class RedshiftServerlessClient:
         """<p>Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the <code>CreateSnapshot</code> API operation.</p>
 
         Args:
-            scheduled_action_name: <p>The name of the scheduled action.</p>
-            schedule: <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
-            role_arn: <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
-            namespace_name: <p>The name of the namespace for which to create a scheduled action.</p>
-            enabled: <p>Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about <code>state</code> of the scheduled action, see <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html">ScheduledAction</a>.</p>
-            scheduled_action_description: <p>The description of the scheduled action.</p>
-            start_time: <p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>
-            end_time: <p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>
+            scheduled_action_name (str): <p>The name of the scheduled action.</p>
+            schedule (capo_redshift_serverless.types.schedule.Schedule): <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
+            role_arn (str): <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
+            namespace_name (str): <p>The name of the namespace for which to create a scheduled action.</p>
+            enabled (bool, optional): <p>Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about <code>state</code> of the scheduled action, see <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html">ScheduledAction</a>.</p>
+            scheduled_action_description (str, optional): <p>The description of the scheduled action.</p>
+            start_time (datetime.datetime, optional): <p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>
+            end_time (datetime.datetime, optional): <p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -3259,7 +3259,7 @@ class RedshiftServerlessClient:
         """<p>Deletes a scheduled action.</p>
 
         Args:
-            scheduled_action_name: <p>The name of the scheduled action to delete.</p>
+            scheduled_action_name (str): <p>The name of the scheduled action to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3306,7 +3306,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a scheduled action.</p>
 
         Args:
-            scheduled_action_name: <p>The name of the scheduled action.</p>
+            scheduled_action_name (str): <p>The name of the scheduled action.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3359,9 +3359,9 @@ class RedshiftServerlessClient:
         """<p>Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. Use <code>nextToken</code> to display the next page of results.</p>
-            namespace_name: <p>The name of namespace associated with the scheduled action to retrieve.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. Use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The name of namespace associated with the scheduled action to retrieve.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3452,13 +3452,13 @@ class RedshiftServerlessClient:
         """<p>Updates a scheduled action.</p>
 
         Args:
-            scheduled_action_name: <p>The name of the scheduled action to update to.</p>
-            schedule: <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
-            role_arn: <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
-            enabled: <p>Specifies whether to enable the scheduled action.</p>
-            scheduled_action_description: <p>The descripion of the scheduled action to update to.</p>
-            start_time: <p>The start time in UTC of the scheduled action to update to.</p>
-            end_time: <p>The end time in UTC of the scheduled action to update.</p>
+            scheduled_action_name (str): <p>The name of the scheduled action to update to.</p>
+            schedule (capo_redshift_serverless.types.schedule.Schedule, optional): <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
+            role_arn (str, optional): <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
+            enabled (bool, optional): <p>Specifies whether to enable the scheduled action.</p>
+            scheduled_action_description (str, optional): <p>The descripion of the scheduled action to update to.</p>
+            start_time (datetime.datetime, optional): <p>The start time in UTC of the scheduled action to update to.</p>
+            end_time (datetime.datetime, optional): <p>The end time in UTC of the scheduled action to update.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -3525,10 +3525,10 @@ class RedshiftServerlessClient:
         """<p>Creates a snapshot of all databases in a namespace. For more information about snapshots, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html"> Working with snapshots and recovery points</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace to create a snapshot for.</p>
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>How long to retain the created snapshot.</p>
-            tags: <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
+            namespace_name (str): <p>The namespace to create a snapshot for.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>How long to retain the created snapshot.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -3588,10 +3588,10 @@ class RedshiftServerlessClient:
         """<p>Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to copy snapshots from.</p>
-            destination_region: <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
-            snapshot_retention_period: <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
-            destination_kms_key_id: <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
+            namespace_name (str): <p>The name of the namespace to copy snapshots from.</p>
+            destination_region (str): <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
+            snapshot_retention_period (int, optional): <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
+            destination_kms_key_id (str, optional): <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3648,7 +3648,7 @@ class RedshiftServerlessClient:
         """<p>Deletes a snapshot from Amazon Redshift Serverless.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to be deleted.</p>
+            snapshot_name (str): <p>The name of the snapshot to be deleted.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -3696,7 +3696,7 @@ class RedshiftServerlessClient:
         """<p>Deletes a snapshot copy configuration</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to delete.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3747,9 +3747,9 @@ class RedshiftServerlessClient:
         """<p>Returns information about a specific snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to return.</p>
-            owner_account: <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to return.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3800,7 +3800,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
 
         Args:
-            table_restore_request_id: <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
+            table_restore_request_id (str): <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
 
         Raises:
             capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
@@ -3852,9 +3852,9 @@ class RedshiftServerlessClient:
         """<p>Returns a list of snapshot copy configurations.</p>
 
         Args:
-            namespace_name: <p>The namespace from which to list all snapshot copy configurations.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshot copy configurations.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -3941,13 +3941,13 @@ class RedshiftServerlessClient:
         """<p>Returns a list of snapshots.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all snapshots.</p>
-            namespace_arn: <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
-            owner_account: <p>The owner Amazon Web Services account of the snapshot.</p>
-            start_time: <p>The time when the creation of the snapshot was initiated.</p>
-            end_time: <p>The timestamp showing when the snapshot creation finished.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshots.</p>
+            namespace_arn (str, optional): <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of the snapshot.</p>
+            start_time (datetime.datetime, optional): <p>The time when the creation of the snapshot was initiated.</p>
+            end_time (datetime.datetime, optional): <p>The timestamp showing when the snapshot creation finished.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4043,10 +4043,10 @@ class RedshiftServerlessClient:
         """<p>Returns information about an array of <code>TableRestoreStatus</code> objects.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
-            workgroup_name: <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
+            next_token (str, optional): <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
+            workgroup_name (str, optional): <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
 
         Raises:
             capo_redshift_serverless.errors.invalid_pagination_exception.InvalidPaginationException: <p>The provided pagination token is invalid.</p>
@@ -4136,14 +4136,14 @@ class RedshiftServerlessClient:
         """<p>Restores a namespace from a snapshot.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to restore the snapshot to.</p>
-            workgroup_name: <p>The name of the workgroup used to restore the snapshot.</p>
-            snapshot_name: <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
-            owner_account: <p>The Amazon Web Services account that owns the snapshot.</p>
-            manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
-            admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
-            maintain_integration: <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+            namespace_name (str): <p>The name of the namespace to restore the snapshot to.</p>
+            workgroup_name (str): <p>The name of the workgroup used to restore the snapshot.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
+            owner_account (str, optional): <p>The Amazon Web Services account that owns the snapshot.</p>
+            manage_admin_password (bool, optional): <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
+            admin_password_secret_kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+            maintain_integration (bool, optional): <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4226,16 +4226,16 @@ class RedshiftServerlessClient:
         """<p>Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved">interleaved sort keys</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace of the snapshot to restore from.</p>
-            workgroup_name: <p>The workgroup to restore the table to.</p>
-            snapshot_name: <p>The name of the snapshot to restore the table from.</p>
-            source_database_name: <p>The name of the source database that contains the table being restored.</p>
-            source_schema_name: <p>The name of the source schema that contains the table being restored.</p>
-            source_table_name: <p>The name of the source table being restored.</p>
-            target_database_name: <p>The name of the database to restore the table to.</p>
-            target_schema_name: <p>The name of the schema to restore the table to.</p>
-            new_table_name: <p>The name of the table to create from the restore operation.</p>
-            activate_case_sensitive_identifier: <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+            namespace_name (str): <p>The namespace of the snapshot to restore from.</p>
+            workgroup_name (str): <p>The workgroup to restore the table to.</p>
+            snapshot_name (str): <p>The name of the snapshot to restore the table from.</p>
+            source_database_name (str): <p>The name of the source database that contains the table being restored.</p>
+            source_schema_name (str, optional): <p>The name of the source schema that contains the table being restored.</p>
+            source_table_name (str): <p>The name of the source table being restored.</p>
+            target_database_name (str, optional): <p>The name of the database to restore the table to.</p>
+            target_schema_name (str, optional): <p>The name of the schema to restore the table to.</p>
+            new_table_name (str): <p>The name of the table to create from the restore operation.</p>
+            activate_case_sensitive_identifier (bool, optional): <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4301,8 +4301,8 @@ class RedshiftServerlessClient:
         """<p>Updates a snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>The new retention period of the snapshot.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>The new retention period of the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4353,8 +4353,8 @@ class RedshiftServerlessClient:
         """<p>Updates a snapshot copy configuration.</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to update.</p>
-            snapshot_retention_period: <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to update.</p>
+            snapshot_retention_period (int, optional): <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4413,11 +4413,11 @@ class RedshiftServerlessClient:
         """<p>Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
-            usage_type: <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
-            amount: <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            period: <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
-            breach_action: <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
+            usage_type (str): <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
+            amount (int): <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            period (str, optional): <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
+            breach_action (str, optional): <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4472,7 +4472,7 @@ class RedshiftServerlessClient:
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to delete.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4522,7 +4522,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to return information for.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4577,10 +4577,10 @@ class RedshiftServerlessClient:
         """<p>Lists all usage limits within Amazon Redshift Serverless.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
-            usage_type: <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
-            next_token: <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
+            usage_type (str, optional): <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
+            next_token (str, optional): <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4669,9 +4669,9 @@ class RedshiftServerlessClient:
         """<p>Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The identifier of the usage limit to update.</p>
-            amount: <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            breach_action: <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
+            usage_limit_id (str): <p>The identifier of the usage limit to update.</p>
+            amount (int, optional): <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            breach_action (str, optional): <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4749,21 +4749,21 @@ class RedshiftServerlessClient:
         """<p>Creates an workgroup in Amazon Redshift Serverless.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked: </p> <ul> <li> <p>Creating a public access workgroup</p> </li> <li> <p>Modifying a private workgroup to public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public</p> </li> </ul> <p>For more information about VPC BPA, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p>
 
         Args:
-            workgroup_name: <p>The name of the created workgroup.</p>
-            namespace_name: <p>The name of the namespace to associate with the workgroup.</p>
-            base_capacity: <p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>
-            enhanced_vpc_routing: <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>
-            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
-            security_group_ids: <p>An array of security group IDs to associate with the workgroup.</p>
-            subnet_ids: <p>An array of VPC subnet IDs to associate with the workgroup.</p>
-            publicly_accessible: <p>A value that specifies whether the workgroup can be accessed from a public network.</p>
-            tags: <p>A array of tag instances.</p>
-            port: <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
-            max_capacity: <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
-            price_performance_target: <p>An object that represents the price performance target settings for the workgroup.</p>
-            ip_address_type: <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
-            track_name: <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
-            extra_compute_for_automatic_optimization: <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+            workgroup_name (str): <p>The name of the created workgroup.</p>
+            namespace_name (str): <p>The name of the namespace to associate with the workgroup.</p>
+            base_capacity (int, optional): <p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>
+            enhanced_vpc_routing (bool, optional): <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>
+            config_parameters (list[capo_redshift_serverless.types.config_parameter.ConfigParameter], optional): <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+            security_group_ids (list[str], optional): <p>An array of security group IDs to associate with the workgroup.</p>
+            subnet_ids (list[str], optional): <p>An array of VPC subnet IDs to associate with the workgroup.</p>
+            publicly_accessible (bool, optional): <p>A value that specifies whether the workgroup can be accessed from a public network.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>A array of tag instances.</p>
+            port (int, optional): <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
+            max_capacity (int, optional): <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
+            price_performance_target (capo_redshift_serverless.types.performance_target.PerformanceTarget, optional): <p>An object that represents the price performance target settings for the workgroup.</p>
+            ip_address_type (str, optional): <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
+            track_name (str, optional): <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
+            extra_compute_for_automatic_optimization (bool, optional): <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -4843,7 +4843,7 @@ class RedshiftServerlessClient:
         """<p>Returns information about a specific workgroup.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup to return information for.</p>
+            workgroup_name (str): <p>The name of the workgroup to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4914,19 +4914,19 @@ class RedshiftServerlessClient:
         """<p>Updates a workgroup with the specified configuration settings. You can't update multiple parameters in one request. For example, you can update <code>baseCapacity</code> or <code>port</code> in a single request, but you can't update both in the same request.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked: </p> <ul> <li> <p>Creating a public access workgroup</p> </li> <li> <p>Modifying a private workgroup to public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public</p> </li> </ul> <p>For more information about VPC BPA, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup to update. You can't update the name of a workgroup once it is created.</p>
-            base_capacity: <p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>
-            enhanced_vpc_routing: <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>
-            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
-            publicly_accessible: <p>A value that specifies whether the workgroup can be accessible from a public network.</p>
-            subnet_ids: <p>An array of VPC subnet IDs to associate with the workgroup.</p>
-            security_group_ids: <p>An array of security group IDs to associate with the workgroup.</p>
-            port: <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
-            max_capacity: <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
-            ip_address_type: <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
-            price_performance_target: <p>An object that represents the price performance target settings for the workgroup.</p>
-            track_name: <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
-            extra_compute_for_automatic_optimization: <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+            workgroup_name (str): <p>The name of the workgroup to update. You can't update the name of a workgroup once it is created.</p>
+            base_capacity (int, optional): <p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>
+            enhanced_vpc_routing (bool, optional): <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>
+            config_parameters (list[capo_redshift_serverless.types.config_parameter.ConfigParameter], optional): <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+            publicly_accessible (bool, optional): <p>A value that specifies whether the workgroup can be accessible from a public network.</p>
+            subnet_ids (list[str], optional): <p>An array of VPC subnet IDs to associate with the workgroup.</p>
+            security_group_ids (list[str], optional): <p>An array of security group IDs to associate with the workgroup.</p>
+            port (int, optional): <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
+            max_capacity (int, optional): <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
+            ip_address_type (str, optional): <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
+            price_performance_target (capo_redshift_serverless.types.performance_target.PerformanceTarget, optional): <p>An object that represents the price performance target settings for the workgroup.</p>
+            track_name (str, optional): <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
+            extra_compute_for_automatic_optimization (bool, optional): <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -5002,7 +5002,7 @@ class RedshiftServerlessClient:
         """<p>Deletes a workgroup.</p>
 
         Args:
-            workgroup_name: <p>The name of the workgroup to be deleted.</p>
+            workgroup_name (str): <p>The name of the workgroup to be deleted.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -5056,9 +5056,9 @@ class RedshiftServerlessClient:
         """<p>Returns information about a list of specified workgroups.</p>
 
         Args:
-            next_token: <p>If your initial ListWorkgroups operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following ListNamespaces operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            owner_account: <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+            next_token (str, optional): <p>If your initial ListWorkgroups operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following ListNamespaces operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>

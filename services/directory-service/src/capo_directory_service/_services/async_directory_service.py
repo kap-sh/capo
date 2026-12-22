@@ -432,7 +432,7 @@ class AsyncDirectoryServiceClient:
         """<p>Accepts a directory sharing request that was sent from the directory owner account.</p>
 
         Args:
-            shared_directory_id: <p>Identifier of the shared directory in the directory consumer account. This identifier is different for each directory owner account. </p>
+            shared_directory_id (str): <p>Identifier of the shared directory in the directory consumer account. This identifier is different for each directory owner account. </p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -508,9 +508,9 @@ class AsyncDirectoryServiceClient:
         """<p>If the DNS server for your self-managed domain uses a publicly addressable IP address, you must add a CIDR address block to correctly route traffic to and from your Microsoft AD on Amazon Web Services. <i>AddIpRoutes</i> adds this address block. You can also use <i>AddIpRoutes</i> to facilitate routing traffic that uses public IP ranges from your Microsoft AD on Amazon Web Services to a peer VPC. </p> <p>Before you call <i>AddIpRoutes</i>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <i>AddIpRoutes</i> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
 
         Args:
-            directory_id: <p>Identifier (ID) of the directory to which to add the address block.</p>
-            ip_routes: <p>IP address blocks, using CIDR format, of the traffic to route. This is often the IP address block of the DNS server used for your self-managed domain.</p>
-            update_security_group_for_directory_controllers: <p>If set to true, updates the inbound and outbound rules of the security group that has the description: "Amazon Web Services created security group for <i>directory ID</i> directory controllers." Following are the new rules: </p> <p>Inbound:</p> <ul> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 88, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 123, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 138, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 389, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 464, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 445, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 88, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 135, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 445, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 464, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 636, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 1024-65535, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 3268-33269, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: DNS (UDP), Protocol: UDP, Range: 53, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: DNS (TCP), Protocol: TCP, Range: 53, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: LDAP, Protocol: TCP, Range: 389, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: All ICMP, Protocol: All, Range: N/A, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> </ul> <p></p> <p>Outbound:</p> <ul> <li> <p>Type: All traffic, Protocol: All, Range: All, Destination: 0.0.0.0/0</p> </li> </ul> <p>These security rules impact an internal network interface that is not exposed publicly.</p>
+            directory_id (str): <p>Identifier (ID) of the directory to which to add the address block.</p>
+            ip_routes (list[capo_directory_service.types.ip_route.IpRoute]): <p>IP address blocks, using CIDR format, of the traffic to route. This is often the IP address block of the DNS server used for your self-managed domain.</p>
+            update_security_group_for_directory_controllers (bool, optional): <p>If set to true, updates the inbound and outbound rules of the security group that has the description: "Amazon Web Services created security group for <i>directory ID</i> directory controllers." Following are the new rules: </p> <p>Inbound:</p> <ul> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 88, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 123, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 138, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 389, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 464, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom UDP Rule, Protocol: UDP, Range: 445, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 88, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 135, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 445, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 464, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 636, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 1024-65535, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: Custom TCP Rule, Protocol: TCP, Range: 3268-33269, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: DNS (UDP), Protocol: UDP, Range: 53, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: DNS (TCP), Protocol: TCP, Range: 53, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: LDAP, Protocol: TCP, Range: 389, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> <li> <p>Type: All ICMP, Protocol: All, Range: N/A, Source: Managed Microsoft AD VPC IPv4 CIDR</p> </li> </ul> <p></p> <p>Outbound:</p> <ul> <li> <p>Type: All traffic, Protocol: All, Range: All, Destination: 0.0.0.0/0</p> </li> </ul> <p>These security rules impact an internal network interface that is not exposed publicly.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -587,8 +587,8 @@ class AsyncDirectoryServiceClient:
         """<p>Adds two domain controllers in the specified Region for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory to which you want to add Region replication.</p>
-            region_name: <p>The name of the Region where you want to add domain controllers for replication. For example, <code>us-east-1</code>.</p>
+            directory_id (str): <p>The identifier of the directory to which you want to add Region replication.</p>
+            region_name (str): <p>The name of the Region where you want to add domain controllers for replication. For example, <code>us-east-1</code>.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -658,8 +658,8 @@ class AsyncDirectoryServiceClient:
         """<p>Adds or overwrites one or more tags for the specified directory. Each directory can have a maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique to each resource.</p>
 
         Args:
-            resource_id: <p>Identifier (ID) for the directory to which to add the tag.</p>
-            tags: <p>The tags to be assigned to the directory.</p>
+            resource_id (str): <p>Identifier (ID) for the directory to which to add the tag.</p>
+            tags (list[capo_directory_service.types.tag.Tag]): <p>The tags to be assigned to the directory.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -729,8 +729,8 @@ class AsyncDirectoryServiceClient:
         """<p>Cancels an in-progress schema extension to a Microsoft AD directory. Once a schema extension has started replicating to all domain controllers, the task can no longer be canceled. A schema extension can be canceled during any of the following states; <code>Initializing</code>, <code>CreatingSnapshot</code>, and <code>UpdatingSchema</code>.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory whose schema extension will be canceled.</p>
-            schema_extension_id: <p>The identifier of the schema extension that will be canceled.</p>
+            directory_id (str): <p>The identifier of the directory whose schema extension will be canceled.</p>
+            schema_extension_id (str): <p>The identifier of the schema extension that will be canceled.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -810,14 +810,14 @@ class AsyncDirectoryServiceClient:
         """<p>Creates an AD Connector to connect to a self-managed directory.</p> <p>Before you call <code>ConnectDirectory</code>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <code>ConnectDirectory</code> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
 
         Args:
-            name: <p>The fully qualified name of your self-managed directory, such as <code>corp.example.com</code>.</p>
-            short_name: <p>The NetBIOS name of your self-managed directory, such as <code>CORP</code>.</p>
-            password: <p>The password for your self-managed user account.</p>
-            description: <p>A description for the directory.</p>
-            size: <p>The size of the directory.</p>
-            connect_settings: <p>A <a>DirectoryConnectSettings</a> object that contains additional information for the operation.</p>
-            tags: <p>The tags to be assigned to AD Connector.</p>
-            network_type: <p>The network type for your directory. The default value is <code>IPv4</code> or <code>IPv6</code> based on the provided subnet capabilities.</p>
+            name (str): <p>The fully qualified name of your self-managed directory, such as <code>corp.example.com</code>.</p>
+            short_name (str, optional): <p>The NetBIOS name of your self-managed directory, such as <code>CORP</code>.</p>
+            password (str): <p>The password for your self-managed user account.</p>
+            description (str, optional): <p>A description for the directory.</p>
+            size (capo_directory_service.types.directory_size.DirectorySize): <p>The size of the directory.</p>
+            connect_settings (capo_directory_service.types.directory_connect_settings.DirectoryConnectSettings): <p>A <a>DirectoryConnectSettings</a> object that contains additional information for the operation.</p>
+            tags (list[capo_directory_service.types.tag.Tag], optional): <p>The tags to be assigned to AD Connector.</p>
+            network_type (capo_directory_service.types.network_type.NetworkType, optional): <p>The network type for your directory. The default value is <code>IPv4</code> or <code>IPv6</code> based on the provided subnet capabilities.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -908,8 +908,8 @@ class AsyncDirectoryServiceClient:
         """<p>Creates an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as <code>http://<alias>.awsapps.com</code>.</p> <important> <p>After an alias has been created, it cannot be deleted or reused, so this operation should only be used when absolutely necessary.</p> </important>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to create the alias.</p>
-            alias: <p>The requested alias.</p> <p>The alias must be unique amongst all aliases in Amazon Web Services. This operation throws an <code>EntityAlreadyExistsException</code> error if the alias already exists.</p>
+            directory_id (str): <p>The identifier of the directory for which to create the alias.</p>
+            alias (str): <p>The requested alias.</p> <p>The alias must be unique amongst all aliases in Amazon Web Services. This operation throws an <code>EntityAlreadyExistsException</code> error if the alias already exists.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -986,11 +986,11 @@ class AsyncDirectoryServiceClient:
         """<p>Creates an Active Directory computer object in the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory in which to create the computer account.</p>
-            computer_name: <p>The name of the computer account.</p>
-            password: <p>A one-time password that is used to join the computer to the directory. You should generate a random, strong password to use for this parameter.</p>
-            organizational_unit_distinguished_name: <p>The fully-qualified distinguished name of the organizational unit to place the computer account in.</p>
-            computer_attributes: <p>An array of <a>Attribute</a> objects that contain any LDAP attributes to apply to the computer account.</p>
+            directory_id (str): <p>The identifier of the directory in which to create the computer account.</p>
+            computer_name (str): <p>The name of the computer account.</p>
+            password (str): <p>A one-time password that is used to join the computer to the directory. You should generate a random, strong password to use for this parameter.</p>
+            organizational_unit_distinguished_name (str, optional): <p>The fully-qualified distinguished name of the organizational unit to place the computer account in.</p>
+            computer_attributes (list[capo_directory_service.types.attribute.Attribute], optional): <p>An array of <a>Attribute</a> objects that contain any LDAP attributes to apply to the computer account.</p>
 
         Raises:
             capo_directory_service.errors.authentication_failed_exception.AuthenticationFailedException: <p>An authentication error occurred.</p>
@@ -1088,10 +1088,10 @@ class AsyncDirectoryServiceClient:
         """<p>Creates a conditional forwarder associated with your Amazon Web Services directory. Conditional forwarders are required in order to set up a trust relationship with another domain. The conditional forwarder points to the trusted domain.</p>
 
         Args:
-            directory_id: <p>The directory ID of the Amazon Web Services directory for which you are creating the conditional forwarder.</p>
-            remote_domain_name: <p>The fully qualified domain name (FQDN) of the remote domain with which you will set up a trust relationship.</p>
-            dns_ip_addrs: <p>The IP addresses of the remote DNS server associated with RemoteDomainName.</p>
-            dns_ipv6_addrs: <p>The IPv6 addresses of the remote DNS server associated with RemoteDomainName.</p>
+            directory_id (str): <p>The directory ID of the Amazon Web Services directory for which you are creating the conditional forwarder.</p>
+            remote_domain_name (str): <p>The fully qualified domain name (FQDN) of the remote domain with which you will set up a trust relationship.</p>
+            dns_ip_addrs (list[str], optional): <p>The IP addresses of the remote DNS server associated with RemoteDomainName.</p>
+            dns_ipv6_addrs (list[str], optional): <p>The IPv6 addresses of the remote DNS server associated with RemoteDomainName.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1181,14 +1181,14 @@ class AsyncDirectoryServiceClient:
         r"""<p>Creates a Simple AD directory. For more information, see <a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html">Simple Active Directory</a> in the <i>Directory Service Admin Guide</i>.</p> <p>Before you call <code>CreateDirectory</code>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <code>CreateDirectory</code> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
 
         Args:
-            name: <p>The fully qualified name for the directory, such as <code>corp.example.com</code>.</p>
-            short_name: <p>The NetBIOS name of the directory, such as <code>CORP</code>.</p>
-            password: <p>The password for the directory administrator. The directory creation process creates a directory administrator account with the user name <code>Administrator</code> and this password.</p> <p>If you need to change the password for the administrator account, you can use the <a>ResetUserPassword</a> API call.</p> <p>The regex pattern for this string is made up of the following conditions:</p> <ul> <li> <p>Length (?=^.{8,64}$) – Must be between 8 and 64 characters</p> </li> </ul> <p>AND any 3 of the following password complexity rules required by Active Directory:</p> <ul> <li> <p>Numbers and upper case and lowercase (?=.*\d)(?=.*[A-Z])(?=.*[a-z])</p> </li> <li> <p>Numbers and special characters and lower case (?=.*\d)(?=.*[^A-Za-z0-9\s])(?=.*[a-z])</p> </li> <li> <p>Special characters and upper case and lower case (?=.*[^A-Za-z0-9\s])(?=.*[A-Z])(?=.*[a-z])</p> </li> <li> <p>Numbers and upper case and special characters (?=.*\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9\s])</p> </li> </ul> <p>For additional information about how Active Directory passwords are enforced, see <a href="https://docs.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements">Password must meet complexity requirements</a> on the Microsoft website.</p>
-            description: <p>A description for the directory.</p>
-            size: <p>The size of the directory.</p>
-            vpc_settings: <p>A <a>DirectoryVpcSettings</a> object that contains additional information for the operation.</p>
-            tags: <p>The tags to be assigned to the Simple AD directory.</p>
-            network_type: <p>The network type for your directory. Simple AD supports IPv4 and Dual-stack only.</p>
+            name (str): <p>The fully qualified name for the directory, such as <code>corp.example.com</code>.</p>
+            short_name (str, optional): <p>The NetBIOS name of the directory, such as <code>CORP</code>.</p>
+            password (str): <p>The password for the directory administrator. The directory creation process creates a directory administrator account with the user name <code>Administrator</code> and this password.</p> <p>If you need to change the password for the administrator account, you can use the <a>ResetUserPassword</a> API call.</p> <p>The regex pattern for this string is made up of the following conditions:</p> <ul> <li> <p>Length (?=^.{8,64}$) – Must be between 8 and 64 characters</p> </li> </ul> <p>AND any 3 of the following password complexity rules required by Active Directory:</p> <ul> <li> <p>Numbers and upper case and lowercase (?=.*\d)(?=.*[A-Z])(?=.*[a-z])</p> </li> <li> <p>Numbers and special characters and lower case (?=.*\d)(?=.*[^A-Za-z0-9\s])(?=.*[a-z])</p> </li> <li> <p>Special characters and upper case and lower case (?=.*[^A-Za-z0-9\s])(?=.*[A-Z])(?=.*[a-z])</p> </li> <li> <p>Numbers and upper case and special characters (?=.*\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9\s])</p> </li> </ul> <p>For additional information about how Active Directory passwords are enforced, see <a href="https://docs.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements">Password must meet complexity requirements</a> on the Microsoft website.</p>
+            description (str, optional): <p>A description for the directory.</p>
+            size (capo_directory_service.types.directory_size.DirectorySize): <p>The size of the directory.</p>
+            vpc_settings (capo_directory_service.types.directory_vpc_settings.DirectoryVpcSettings, optional): <p>A <a>DirectoryVpcSettings</a> object that contains additional information for the operation.</p>
+            tags (list[capo_directory_service.types.tag.Tag], optional): <p>The tags to be assigned to the Simple AD directory.</p>
+            network_type (capo_directory_service.types.network_type.NetworkType, optional): <p>The network type for your directory. Simple AD supports IPv4 and Dual-stack only.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1281,9 +1281,9 @@ class AsyncDirectoryServiceClient:
         """<p>Creates a hybrid directory that connects your self-managed Active Directory (AD) infrastructure and Amazon Web Services.</p> <p>You must have a successful directory assessment using <a>StartADAssessment</a> to validate your environment compatibility before you use this operation.</p> <p>Updates are applied asynchronously. Use <a>DescribeDirectories</a> to monitor the progress of directory creation.</p>
 
         Args:
-            secret_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the credentials for the service account used to join hybrid domain controllers to your self-managed AD domain. This secret is used once and not stored.</p> <p>The secret must contain key-value pairs with keys matching <code>customerAdAdminDomainUsername</code> and <code>customerAdAdminDomainPassword</code>. For example: <code>{"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}</code>.</p>
-            assessment_id: <p>The unique identifier of the successful directory assessment that validates your self-managed AD environment. You must have a successful directory assessment before you create a hybrid directory.</p>
-            tags: <p>The tags to be assigned to the directory. Each tag consists of a key and value pair. You can specify multiple tags as a list.</p>
+            secret_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the credentials for the service account used to join hybrid domain controllers to your self-managed AD domain. This secret is used once and not stored.</p> <p>The secret must contain key-value pairs with keys matching <code>customerAdAdminDomainUsername</code> and <code>customerAdAdminDomainPassword</code>. For example: <code>{"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}</code>.</p>
+            assessment_id (str): <p>The unique identifier of the successful directory assessment that validates your self-managed AD environment. You must have a successful directory assessment before you create a hybrid directory.</p>
+            tags (list[capo_directory_service.types.tag.Tag], optional): <p>The tags to be assigned to the directory. Each tag consists of a key and value pair. You can specify multiple tags as a list.</p>
 
         Raises:
             capo_directory_service.errors.ad_assessment_limit_exceeded_exception.ADAssessmentLimitExceededException: <p>A directory assessment is automatically created when you create a hybrid directory. There are two types of assessments: <code>CUSTOMER</code> and <code>SYSTEM</code>. Your Amazon Web Services account has a limit of 100 <code>CUSTOMER</code> directory assessments.</p> <p>If you attempt to create a hybrid directory; and you already have 100 <code>CUSTOMER</code> directory assessments;, you will encounter an error. Delete assessments to free up capacity before trying again.</p> <p>You can request an increase to your <code>CUSTOMER</code> directory assessment quota by contacting customer support or delete existing CUSTOMER directory assessments; to free up capacity.</p>
@@ -1351,8 +1351,8 @@ class AsyncDirectoryServiceClient:
         """<p>Creates a subscription to forward real-time Directory Service domain controller security logs to the specified Amazon CloudWatch log group in your Amazon Web Services account.</p>
 
         Args:
-            directory_id: <p>Identifier of the directory to which you want to subscribe and receive real-time logs to your specified CloudWatch log group.</p>
-            log_group_name: <p>The name of the CloudWatch log group where the real-time domain controller logs are forwarded.</p>
+            directory_id (str): <p>Identifier of the directory to which you want to subscribe and receive real-time logs to your specified CloudWatch log group.</p>
+            log_group_name (str): <p>The name of the CloudWatch log group where the real-time domain controller logs are forwarded.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1431,14 +1431,14 @@ class AsyncDirectoryServiceClient:
         """<p>Creates a Microsoft AD directory in the Amazon Web Services Cloud. For more information, see <a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html">Managed Microsoft AD</a> in the <i>Directory Service Admin Guide</i>.</p> <p>Before you call <i>CreateMicrosoftAD</i>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <i>CreateMicrosoftAD</i> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
 
         Args:
-            name: <p>The fully qualified domain name for the Managed Microsoft AD directory, such as <code>corp.example.com</code>. This name will resolve inside your VPC only. It does not need to be publicly resolvable.</p>
-            short_name: <p>The NetBIOS name for your domain, such as <code>CORP</code>. If you don't specify a NetBIOS name, it will default to the first part of your directory DNS. For example, <code>CORP</code> for the directory DNS <code>corp.example.com</code>. </p>
-            password: <p>The password for the default administrative user named <code>Admin</code>.</p> <p>If you need to change the password for the administrator account, you can use the <a>ResetUserPassword</a> API call.</p>
-            description: <p>A description for the directory. This label will appear on the Amazon Web Services console <code>Directory Details</code> page after the directory is created.</p>
-            vpc_settings: <p>Contains VPC information for the <a>CreateDirectory</a> or <a>CreateMicrosoftAD</a> operation.</p>
-            edition: <p>Managed Microsoft AD is available in two editions: <code>Standard</code> and <code>Enterprise</code>. <code>Enterprise</code> is the default.</p>
-            tags: <p>The tags to be assigned to the Managed Microsoft AD directory.</p>
-            network_type: <p> The network type for your domain. The default value is <code>IPv4</code> or <code>IPv6</code> based on the provided subnet capabilities.</p>
+            name (str): <p>The fully qualified domain name for the Managed Microsoft AD directory, such as <code>corp.example.com</code>. This name will resolve inside your VPC only. It does not need to be publicly resolvable.</p>
+            short_name (str, optional): <p>The NetBIOS name for your domain, such as <code>CORP</code>. If you don't specify a NetBIOS name, it will default to the first part of your directory DNS. For example, <code>CORP</code> for the directory DNS <code>corp.example.com</code>. </p>
+            password (str): <p>The password for the default administrative user named <code>Admin</code>.</p> <p>If you need to change the password for the administrator account, you can use the <a>ResetUserPassword</a> API call.</p>
+            description (str, optional): <p>A description for the directory. This label will appear on the Amazon Web Services console <code>Directory Details</code> page after the directory is created.</p>
+            vpc_settings (capo_directory_service.types.directory_vpc_settings.DirectoryVpcSettings): <p>Contains VPC information for the <a>CreateDirectory</a> or <a>CreateMicrosoftAD</a> operation.</p>
+            edition (capo_directory_service.types.directory_edition.DirectoryEdition, optional): <p>Managed Microsoft AD is available in two editions: <code>Standard</code> and <code>Enterprise</code>. <code>Enterprise</code> is the default.</p>
+            tags (list[capo_directory_service.types.tag.Tag], optional): <p>The tags to be assigned to the Managed Microsoft AD directory.</p>
+            network_type (capo_directory_service.types.network_type.NetworkType, optional): <p> The network type for your domain. The default value is <code>IPv4</code> or <code>IPv6</code> based on the provided subnet capabilities.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1531,8 +1531,8 @@ class AsyncDirectoryServiceClient:
         """<p>Creates a snapshot of a Simple AD or Microsoft AD directory in the Amazon Web Services cloud.</p> <note> <p>You cannot take snapshots of AD Connector directories.</p> </note>
 
         Args:
-            directory_id: <p>The identifier of the directory of which to take a snapshot.</p>
-            name: <p>The descriptive name to apply to the snapshot.</p>
+            directory_id (str): <p>The identifier of the directory of which to take a snapshot.</p>
+            name (str, optional): <p>The descriptive name to apply to the snapshot.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1617,14 +1617,14 @@ class AsyncDirectoryServiceClient:
         """<p>Directory Service for Microsoft Active Directory allows you to configure trust relationships. For example, you can establish a trust between your Managed Microsoft AD directory, and your existing self-managed Microsoft Active Directory. This would allow you to provide users and groups access to resources in either domain, with a single set of credentials.</p> <p>This action initiates the creation of the Amazon Web Services side of a trust relationship between an Managed Microsoft AD directory and an external domain. You can create either a forest trust or an external trust.</p>
 
         Args:
-            directory_id: <p>The Directory ID of the Managed Microsoft AD directory for which to establish the trust relationship.</p>
-            remote_domain_name: <p>The Fully Qualified Domain Name (FQDN) of the external domain for which to create the trust relationship.</p>
-            trust_password: <p>The trust password. The trust password must be the same password that was used when creating the trust relationship on the external domain.</p>
-            trust_direction: <p>The direction of the trust relationship.</p>
-            trust_type: <p>The trust relationship type. <code>Forest</code> is the default.</p>
-            conditional_forwarder_ip_addrs: <p>The IP addresses of the remote DNS server associated with RemoteDomainName.</p>
-            conditional_forwarder_ipv6_addrs: <p>The IPv6 addresses of the remote DNS server associated with RemoteDomainName.</p>
-            selective_auth: <p>Optional parameter to enable selective authentication for the trust.</p>
+            directory_id (str): <p>The Directory ID of the Managed Microsoft AD directory for which to establish the trust relationship.</p>
+            remote_domain_name (str): <p>The Fully Qualified Domain Name (FQDN) of the external domain for which to create the trust relationship.</p>
+            trust_password (str): <p>The trust password. The trust password must be the same password that was used when creating the trust relationship on the external domain.</p>
+            trust_direction (capo_directory_service.types.trust_direction.TrustDirection): <p>The direction of the trust relationship.</p>
+            trust_type (capo_directory_service.types.trust_type.TrustType, optional): <p>The trust relationship type. <code>Forest</code> is the default.</p>
+            conditional_forwarder_ip_addrs (list[str], optional): <p>The IP addresses of the remote DNS server associated with RemoteDomainName.</p>
+            conditional_forwarder_ipv6_addrs (list[str], optional): <p>The IPv6 addresses of the remote DNS server associated with RemoteDomainName.</p>
+            selective_auth (capo_directory_service.types.selective_auth.SelectiveAuth, optional): <p>Optional parameter to enable selective authentication for the trust.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1716,7 +1716,7 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes a directory assessment and all associated data. This operation permanently removes the assessment results, validation reports, and configuration information.</p> <p>You cannot delete system-initiated assessments. You can delete customer-created assessments even if they are in progress.</p>
 
         Args:
-            assessment_id: <p>The unique identifier of the directory assessment to delete.</p>
+            assessment_id (str): <p>The unique identifier of the directory assessment to delete.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1779,8 +1779,8 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes a conditional forwarder that has been set up for your Amazon Web Services directory.</p>
 
         Args:
-            directory_id: <p>The directory ID for which you are deleting the conditional forwarder.</p>
-            remote_domain_name: <p>The fully qualified domain name (FQDN) of the remote domain with which you are deleting the conditional forwarder.</p>
+            directory_id (str): <p>The directory ID for which you are deleting the conditional forwarder.</p>
+            remote_domain_name (str): <p>The fully qualified domain name (FQDN) of the remote domain with which you are deleting the conditional forwarder.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1850,7 +1850,7 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes an Directory Service directory.</p> <p>Before you call <code>DeleteDirectory</code>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <code>DeleteDirectory</code> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory to delete.</p>
+            directory_id (str): <p>The identifier of the directory to delete.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1916,7 +1916,7 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes the specified log subscription.</p>
 
         Args:
-            directory_id: <p>Identifier of the directory whose log subscription you want to delete.</p>
+            directory_id (str): <p>Identifier of the directory whose log subscription you want to delete.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -1977,7 +1977,7 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes a directory snapshot.</p>
 
         Args:
-            snapshot_id: <p>The identifier of the directory snapshot to be deleted.</p>
+            snapshot_id (str): <p>The identifier of the directory snapshot to be deleted.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2047,8 +2047,8 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes an existing trust relationship between your Managed Microsoft AD directory and an external domain.</p>
 
         Args:
-            trust_id: <p>The Trust ID of the trust relationship to be deleted.</p>
-            delete_associated_conditional_forwarder: <p>Delete a conditional forwarder as part of a DeleteTrustRequest.</p>
+            trust_id (str): <p>The Trust ID of the trust relationship to be deleted.</p>
+            delete_associated_conditional_forwarder (bool, optional): <p>Delete a conditional forwarder as part of a DeleteTrustRequest.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2121,8 +2121,8 @@ class AsyncDirectoryServiceClient:
         """<p>Deletes from the system the certificate that was registered for secure LDAP or client certificate authentication.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            certificate_id: <p>The identifier of the certificate.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            certificate_id (str): <p>The identifier of the certificate.</p>
 
         Raises:
             capo_directory_service.errors.certificate_does_not_exist_exception.CertificateDoesNotExistException: <p>The certificate is not present in the system for describe or deregister activities.</p>
@@ -2189,8 +2189,8 @@ class AsyncDirectoryServiceClient:
         """<p>Removes the specified directory as a publisher to the specified Amazon SNS topic.</p>
 
         Args:
-            directory_id: <p>The Directory ID to remove as a publisher. This directory will no longer send messages to the specified Amazon SNS topic.</p>
-            topic_name: <p>The name of the Amazon SNS topic from which to remove the directory as a publisher.</p>
+            directory_id (str): <p>The Directory ID to remove as a publisher. This directory will no longer send messages to the specified Amazon SNS topic.</p>
+            topic_name (str): <p>The name of the Amazon SNS topic from which to remove the directory as a publisher.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2258,7 +2258,7 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves detailed information about a directory assessment, including its current status, validation results, and configuration details. Use this operation to monitor assessment progress and review results.</p>
 
         Args:
-            assessment_id: <p>The identifier of the directory assessment to describe.</p>
+            assessment_id (str): <p>The identifier of the directory assessment to describe.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2320,7 +2320,7 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves detailed information about the certificate authority (CA) enrollment policy for the specified directory. This policy determines how client certificates are automatically enrolled and managed through Amazon Web Services Private Certificate Authority. </p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to retrieve the CA enrollment policy information.</p>
+            directory_id (str): <p>The identifier of the directory for which to retrieve the CA enrollment policy information.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2382,8 +2382,8 @@ class AsyncDirectoryServiceClient:
         """<p>Displays information about the certificate registered for secure LDAP or client certificate authentication.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            certificate_id: <p>The identifier of the certificate.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            certificate_id (str): <p>The identifier of the certificate.</p>
 
         Raises:
             capo_directory_service.errors.certificate_does_not_exist_exception.CertificateDoesNotExistException: <p>The certificate is not present in the system for describe or deregister activities.</p>
@@ -2454,10 +2454,10 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves information about the type of client authentication for the specified directory, if the type is specified. If no type is specified, information about all client authentication types that are supported for the specified directory is retrieved. Currently, only <code>SmartCard</code> is supported. </p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to retrieve information.</p>
-            type: <p>The type of client authentication for which to retrieve information. If no type is specified, a list of all client authentication types that are supported for the specified directory is retrieved.</p>
-            next_token: <p>The <i>DescribeClientAuthenticationSettingsResult.NextToken</i> value from a previous call to <a>DescribeClientAuthenticationSettings</a>. Pass null if this is the first call.</p>
-            limit: <p>The maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation. </p>
+            directory_id (str): <p>The identifier of the directory for which to retrieve information.</p>
+            type (capo_directory_service.types.client_authentication_type.ClientAuthenticationType, optional): <p>The type of client authentication for which to retrieve information. If no type is specified, a list of all client authentication types that are supported for the specified directory is retrieved.</p>
+            next_token (str, optional): <p>The <i>DescribeClientAuthenticationSettingsResult.NextToken</i> value from a previous call to <a>DescribeClientAuthenticationSettings</a>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>The maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation. </p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2559,8 +2559,8 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains information about the conditional forwarders for this account.</p> <p>If no input parameters are provided for RemoteDomainNames, this request describes all conditional forwarders for the specified directory ID.</p>
 
         Args:
-            directory_id: <p>The directory ID for which to get the list of associated conditional forwarders.</p>
-            remote_domain_names: <p>The fully qualified domain names (FQDN) of the remote domains for which to get the list of associated conditional forwarders. If this member is null, all conditional forwarders are returned.</p>
+            directory_id (str): <p>The directory ID for which to get the list of associated conditional forwarders.</p>
+            remote_domain_names (list[str], optional): <p>The fully qualified domain names (FQDN) of the remote domains for which to get the list of associated conditional forwarders. If this member is null, all conditional forwarders are returned.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2637,9 +2637,9 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains information about the directories that belong to this account.</p> <p>You can retrieve information about specific directories by passing the directory identifiers in the <code>DirectoryIds</code> parameter. Otherwise, all directories that belong to the current account are returned.</p> <p>This operation supports pagination with the use of the <code>NextToken</code> request and response parameters. If more results are available, the <code>DescribeDirectoriesResult.NextToken</code> member contains a token that you pass in the next call to <a>DescribeDirectories</a> to retrieve the next set of items.</p> <p>You can also specify a maximum number of return results with the <code>Limit</code> parameter.</p>
 
         Args:
-            directory_ids: <p>A list of identifiers of the directories for which to obtain the information. If this member is null, all directories that belong to the current account are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
-            next_token: <p>The <code>DescribeDirectoriesResult.NextToken</code> value from a previous call to <a>DescribeDirectories</a>. Pass null if this is the first call.</p>
-            limit: <p>The maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation.</p>
+            directory_ids (list[str], optional): <p>A list of identifiers of the directories for which to obtain the information. If this member is null, all directories that belong to the current account are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
+            next_token (str, optional): <p>The <code>DescribeDirectoriesResult.NextToken</code> value from a previous call to <a>DescribeDirectories</a>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>The maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2749,7 +2749,7 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains status of directory data access enablement through the Directory Service Data API for the specified directory.</p>
 
         Args:
-            directory_id: <p>The directory identifier.</p>
+            directory_id (str): <p>The directory identifier.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2818,10 +2818,10 @@ class AsyncDirectoryServiceClient:
         """<p>Provides information about any domain controllers in your directory.</p>
 
         Args:
-            directory_id: <p>Identifier of the directory for which to retrieve the domain controller information.</p>
-            domain_controller_ids: <p>A list of identifiers for the domain controllers whose information will be provided.</p>
-            next_token: <p>The <i>DescribeDomainControllers.NextToken</i> value from a previous call to <a>DescribeDomainControllers</a>. Pass null if this is the first call. </p>
-            limit: <p>The maximum number of items to return.</p>
+            directory_id (str): <p>Identifier of the directory for which to retrieve the domain controller information.</p>
+            domain_controller_ids (list[str], optional): <p>A list of identifiers for the domain controllers whose information will be provided.</p>
+            next_token (str, optional): <p>The <i>DescribeDomainControllers.NextToken</i> value from a previous call to <a>DescribeDomainControllers</a>. Pass null if this is the first call. </p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2923,8 +2923,8 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains information about which Amazon SNS topics receive status messages from the specified directory.</p> <p>If no input parameters are provided, such as DirectoryId or TopicName, this request describes all of the associations in the account.</p>
 
         Args:
-            directory_id: <p>The Directory ID for which to get the list of associated Amazon SNS topics. If this member is null, associations for all Directory IDs are returned.</p>
-            topic_names: <p>A list of Amazon SNS topic names for which to obtain the information. If this member is null, all associations for the specified Directory ID are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
+            directory_id (str, optional): <p>The Directory ID for which to get the list of associated Amazon SNS topics. If this member is null, associations for all Directory IDs are returned.</p>
+            topic_names (list[str], optional): <p>A list of Amazon SNS topic names for which to obtain the information. If this member is null, all associations for the specified Directory ID are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -2999,9 +2999,9 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves information about update activities for a hybrid directory. This operation provides details about configuration changes, administrator account updates, and self-managed instance settings (IDs and DNS IPs).</p>
 
         Args:
-            directory_id: <p>The identifier of the hybrid directory for which to retrieve update information.</p>
-            update_type: <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
-            next_token: <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
+            directory_id (str): <p>The identifier of the hybrid directory for which to retrieve update information.</p>
+            update_type (capo_directory_service.types.hybrid_update_type.HybridUpdateType, optional): <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3077,12 +3077,12 @@ class AsyncDirectoryServiceClient:
         """Wait for hybrid_ad_updated.
 
         Args:
-            directory_id: <p>The identifier of the hybrid directory for which to retrieve update information.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            update_type: <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
-            next_token: <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
+            directory_id (str): <p>The identifier of the hybrid directory for which to retrieve update information.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            update_type (capo_directory_service.types.hybrid_update_type.HybridUpdateType, optional): <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3144,10 +3144,10 @@ class AsyncDirectoryServiceClient:
         """<p>Describes the status of LDAP security for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            type: <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
-            next_token: <p>The type of next token used for pagination.</p>
-            limit: <p>Specifies the number of items that should be displayed on one page.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            type (capo_directory_service.types.ldaps_type.LDAPSType, optional): <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
+            next_token (str, optional): <p>The type of next token used for pagination.</p>
+            limit (int, optional): <p>Specifies the number of items that should be displayed on one page.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3250,9 +3250,9 @@ class AsyncDirectoryServiceClient:
         """<p>Provides information about the Regions that are configured for multi-Region replication.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            region_name: <p>The name of the Region. For example, <code>us-east-1</code>.</p>
-            next_token: <p>The <code>DescribeRegionsResult.NextToken</code> value from a previous call to <a>DescribeRegions</a>. Pass null if this is the first call.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            region_name (str, optional): <p>The name of the Region. For example, <code>us-east-1</code>.</p>
+            next_token (str, optional): <p>The <code>DescribeRegionsResult.NextToken</code> value from a previous call to <a>DescribeRegions</a>. Pass null if this is the first call.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3354,9 +3354,9 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves information about the configurable settings for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to retrieve information.</p>
-            status: <p>The status of the directory settings for which to retrieve information.</p>
-            next_token: <p>The <code>DescribeSettingsResult.NextToken</code> value from a previous call to <a>DescribeSettings</a>. Pass null if this is the first call.</p>
+            directory_id (str): <p>The identifier of the directory for which to retrieve information.</p>
+            status (capo_directory_service.types.directory_configuration_status.DirectoryConfigurationStatus, optional): <p>The status of the directory settings for which to retrieve information.</p>
+            next_token (str, optional): <p>The <code>DescribeSettingsResult.NextToken</code> value from a previous call to <a>DescribeSettings</a>. Pass null if this is the first call.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3430,10 +3430,10 @@ class AsyncDirectoryServiceClient:
         """<p>Returns the shared directories in your account. </p>
 
         Args:
-            owner_directory_id: <p>Returns the identifier of the directory in the directory owner account. </p>
-            shared_directory_ids: <p>A list of identifiers of all shared directories in your account. </p>
-            next_token: <p>The <code>DescribeSharedDirectoriesResult.NextToken</code> value from a previous call to <a>DescribeSharedDirectories</a>. Pass null if this is the first call. </p>
-            limit: <p>The number of shared directories to return in the response object.</p>
+            owner_directory_id (str): <p>Returns the identifier of the directory in the directory owner account. </p>
+            shared_directory_ids (list[str], optional): <p>A list of identifiers of all shared directories in your account. </p>
+            next_token (str, optional): <p>The <code>DescribeSharedDirectoriesResult.NextToken</code> value from a previous call to <a>DescribeSharedDirectories</a>. Pass null if this is the first call. </p>
+            limit (int, optional): <p>The number of shared directories to return in the response object.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3553,10 +3553,10 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains information about the directory snapshots that belong to this account.</p> <p>This operation supports pagination with the use of the <i>NextToken</i> request and response parameters. If more results are available, the <i>DescribeSnapshots.NextToken</i> member contains a token that you pass in the next call to <a>DescribeSnapshots</a> to retrieve the next set of items.</p> <p>You can also specify a maximum number of return results with the <i>Limit</i> parameter.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to retrieve snapshot information.</p>
-            snapshot_ids: <p>A list of identifiers of the snapshots to obtain the information for. If this member is null or empty, all snapshots are returned using the <i>Limit</i> and <i>NextToken</i> members.</p>
-            next_token: <p>The <i>DescribeSnapshotsResult.NextToken</i> value from a previous call to <a>DescribeSnapshots</a>. Pass null if this is the first call.</p>
-            limit: <p>The maximum number of objects to return.</p>
+            directory_id (str, optional): <p>The identifier of the directory for which to retrieve snapshot information.</p>
+            snapshot_ids (list[str], optional): <p>A list of identifiers of the snapshots to obtain the information for. If this member is null or empty, all snapshots are returned using the <i>Limit</i> and <i>NextToken</i> members.</p>
+            next_token (str, optional): <p>The <i>DescribeSnapshotsResult.NextToken</i> value from a previous call to <a>DescribeSnapshots</a>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>The maximum number of objects to return.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3669,10 +3669,10 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains information about the trust relationships for this account.</p> <p>If no input parameters are provided, such as DirectoryId or TrustIds, this request describes all the trust relationships belonging to the account.</p>
 
         Args:
-            directory_id: <p>The Directory ID of the Amazon Web Services directory that is a part of the requested trust relationship.</p>
-            trust_ids: <p>A list of identifiers of the trust relationships for which to obtain the information. If this member is null, all trust relationships that belong to the current account are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
-            next_token: <p>The <i>DescribeTrustsResult.NextToken</i> value from a previous call to <a>DescribeTrusts</a>. Pass null if this is the first call.</p>
-            limit: <p>The maximum number of objects to return.</p>
+            directory_id (str, optional): <p>The Directory ID of the Amazon Web Services directory that is a part of the requested trust relationship.</p>
+            trust_ids (list[str], optional): <p>A list of identifiers of the trust relationships for which to obtain the information. If this member is null, all trust relationships that belong to the current account are returned.</p> <p>An empty list results in an <code>InvalidParameterException</code> being thrown.</p>
+            next_token (str, optional): <p>The <i>DescribeTrustsResult.NextToken</i> value from a previous call to <a>DescribeTrusts</a>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>The maximum number of objects to return.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -3784,10 +3784,10 @@ class AsyncDirectoryServiceClient:
         """<p> Describes the updates of a directory for a particular update type. </p>
 
         Args:
-            directory_id: <p> The unique identifier of the directory. </p>
-            update_type: <p> The type of updates you want to describe for the directory. </p>
-            region_name: <p> The name of the Region. </p>
-            next_token: <p> The <code>DescribeUpdateDirectoryResult</code>. NextToken value from a previous call to <a>DescribeUpdateDirectory</a>. Pass null if this is the first call. </p>
+            directory_id (str): <p> The unique identifier of the directory. </p>
+            update_type (capo_directory_service.types.update_type.UpdateType): <p> The type of updates you want to describe for the directory. </p>
+            region_name (str, optional): <p> The name of the Region. </p>
+            next_token (str, optional): <p> The <code>DescribeUpdateDirectoryResult</code>. NextToken value from a previous call to <a>DescribeUpdateDirectory</a>. Pass null if this is the first call. </p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3887,7 +3887,7 @@ class AsyncDirectoryServiceClient:
         """<p>Disables the certificate authority (CA) enrollment policy for the specified directory. This stops automatic certificate enrollment and management for domain-joined clients, but does not affect existing certificates.</p> <important> <p>Disabling the CA enrollment policy prevents new certificates from being automatically enrolled, but existing certificates remain valid and functional until they expire.</p> </important>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to disable the CA enrollment policy.</p>
+            directory_id (str): <p>The identifier of the directory for which to disable the CA enrollment policy.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3953,8 +3953,8 @@ class AsyncDirectoryServiceClient:
         """<p>Disables alternative client authentication methods for the specified directory. </p>
 
         Args:
-            directory_id: <p>The identifier of the directory </p>
-            type: <p>The type of client authentication to disable. Currently the only parameter <code>"SmartCard"</code> is supported.</p>
+            directory_id (str): <p>The identifier of the directory </p>
+            type (capo_directory_service.types.client_authentication_type.ClientAuthenticationType): <p>The type of client authentication to disable. Currently the only parameter <code>"SmartCard"</code> is supported.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4018,7 +4018,7 @@ class AsyncDirectoryServiceClient:
         """<p>Deactivates access to directory data via the Directory Service Data API for the specified directory. For more information, see <a href="https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html">Directory Service Data API Reference</a>.</p>
 
         Args:
-            directory_id: <p>The directory identifier.</p>
+            directory_id (str): <p>The directory identifier.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4083,8 +4083,8 @@ class AsyncDirectoryServiceClient:
         """<p>Deactivates LDAP secure calls for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            type: <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            type (capo_directory_service.types.ldaps_type.LDAPSType): <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4149,7 +4149,7 @@ class AsyncDirectoryServiceClient:
         """<p>Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to disable MFA.</p>
+            directory_id (str): <p>The identifier of the directory for which to disable MFA.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4219,9 +4219,9 @@ class AsyncDirectoryServiceClient:
         """<p>Disables single-sign on for a directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to disable single-sign on.</p>
-            user_name: <p>The username of an alternate account to use to disable single-sign on. This is only used for AD Connector directories. This account must have privileges to remove a service principal name.</p> <p>If the AD Connector service account does not have privileges to remove a service principal name, you can specify an alternate account with the <i>UserName</i> and <i>Password</i> parameters. These credentials are only used to disable single sign-on and are not stored by the service. The AD Connector service account is not changed.</p>
-            password: <p>The password of an alternate account to use to disable single-sign on. This is only used for AD Connector directories. For more information, see the <i>UserName</i> parameter.</p>
+            directory_id (str): <p>The identifier of the directory for which to disable single-sign on.</p>
+            user_name (str, optional): <p>The username of an alternate account to use to disable single-sign on. This is only used for AD Connector directories. This account must have privileges to remove a service principal name.</p> <p>If the AD Connector service account does not have privileges to remove a service principal name, you can specify an alternate account with the <i>UserName</i> and <i>Password</i> parameters. These credentials are only used to disable single sign-on and are not stored by the service. The AD Connector service account is not changed.</p>
+            password (str, optional): <p>The password of an alternate account to use to disable single-sign on. This is only used for AD Connector directories. For more information, see the <i>UserName</i> parameter.</p>
 
         Raises:
             capo_directory_service.errors.authentication_failed_exception.AuthenticationFailedException: <p>An authentication error occurred.</p>
@@ -4303,8 +4303,8 @@ class AsyncDirectoryServiceClient:
         """<p>Enables certificate authority (CA) enrollment policy for the specified directory. This allows domain-joined clients to automatically request and receive certificates from the specified Amazon Web Services Private Certificate Authority.</p> <note> <p>Before enabling CA enrollment, ensure that the PCA connector is properly configured and accessible from the directory. The connector must be in an active state and have the necessary permissions.</p> </note>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to enable the CA enrollment policy.</p>
-            pca_connector_arn: <p>The Amazon Resource Name (ARN) of the Private Certificate Authority (PCA) connector to use for automatic certificate enrollment. This connector must be properly configured and accessible from the directory.</p> <p>The ARN format is: <code>arn:aws:pca-connector-ad:<i>region</i>:<i>account-id</i>:connector/<i>connector-id</i> </code> </p>
+            directory_id (str): <p>The identifier of the directory for which to enable the CA enrollment policy.</p>
+            pca_connector_arn (str): <p>The Amazon Resource Name (ARN) of the Private Certificate Authority (PCA) connector to use for automatic certificate enrollment. This connector must be properly configured and accessible from the directory.</p> <p>The ARN format is: <code>arn:aws:pca-connector-ad:<i>region</i>:<i>account-id</i>:connector/<i>connector-id</i> </code> </p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4372,8 +4372,8 @@ class AsyncDirectoryServiceClient:
         """<p>Enables alternative client authentication methods for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the specified directory. </p>
-            type: <p>The type of client authentication to enable. Currently only the value <code>SmartCard</code> is supported. Smart card authentication in AD Connector requires that you enable Kerberos Constrained Delegation for the Service User to the LDAP service in your self-managed AD. </p>
+            directory_id (str): <p>The identifier of the specified directory. </p>
+            type (capo_directory_service.types.client_authentication_type.ClientAuthenticationType): <p>The type of client authentication to enable. Currently only the value <code>SmartCard</code> is supported. Smart card authentication in AD Connector requires that you enable Kerberos Constrained Delegation for the Service User to the LDAP service in your self-managed AD. </p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4438,7 +4438,7 @@ class AsyncDirectoryServiceClient:
         """<p>Enables access to directory data via the Directory Service Data API for the specified directory. For more information, see <a href="https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html">Directory Service Data API Reference</a>.</p>
 
         Args:
-            directory_id: <p>The directory identifier.</p>
+            directory_id (str): <p>The directory identifier.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4503,8 +4503,8 @@ class AsyncDirectoryServiceClient:
         """<p>Activates the switch for the specific directory to always use LDAP secure calls.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            type: <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            type (capo_directory_service.types.ldaps_type.LDAPSType): <p>The type of LDAP security to enable. Currently only the value <code>Client</code> is supported.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4571,8 +4571,8 @@ class AsyncDirectoryServiceClient:
         """<p>Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to enable MFA.</p>
-            radius_settings: <p>A <a>RadiusSettings</a> object that contains information about the RADIUS server.</p>
+            directory_id (str): <p>The identifier of the directory for which to enable MFA.</p>
+            radius_settings (capo_directory_service.types.radius_settings.RadiusSettings): <p>A <a>RadiusSettings</a> object that contains information about the RADIUS server.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4655,9 +4655,9 @@ class AsyncDirectoryServiceClient:
         """<p>Enables single sign-on for a directory. Single sign-on allows users in your directory to access certain Amazon Web Services services from a computer joined to the directory without having to enter their credentials separately.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to enable single-sign on.</p>
-            user_name: <p>The username of an alternate account to use to enable single-sign on. This is only used for AD Connector directories. This account must have privileges to add a service principal name.</p> <p>If the AD Connector service account does not have privileges to add a service principal name, you can specify an alternate account with the <i>UserName</i> and <i>Password</i> parameters. These credentials are only used to enable single sign-on and are not stored by the service. The AD Connector service account is not changed.</p>
-            password: <p>The password of an alternate account to use to enable single-sign on. This is only used for AD Connector directories. For more information, see the <i>UserName</i> parameter.</p>
+            directory_id (str): <p>The identifier of the directory for which to enable single-sign on.</p>
+            user_name (str, optional): <p>The username of an alternate account to use to enable single-sign on. This is only used for AD Connector directories. This account must have privileges to add a service principal name.</p> <p>If the AD Connector service account does not have privileges to add a service principal name, you can specify an alternate account with the <i>UserName</i> and <i>Password</i> parameters. These credentials are only used to enable single sign-on and are not stored by the service. The AD Connector service account is not changed.</p>
+            password (str, optional): <p>The password of an alternate account to use to enable single-sign on. This is only used for AD Connector directories. For more information, see the <i>UserName</i> parameter.</p>
 
         Raises:
             capo_directory_service.errors.authentication_failed_exception.AuthenticationFailedException: <p>An authentication error occurred.</p>
@@ -4796,7 +4796,7 @@ class AsyncDirectoryServiceClient:
         """<p>Obtains the manual snapshot limits for a directory.</p>
 
         Args:
-            directory_id: <p>Contains the identifier of the directory to obtain the limits for.</p>
+            directory_id (str): <p>Contains the identifier of the directory to obtain the limits for.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4870,9 +4870,9 @@ class AsyncDirectoryServiceClient:
         """<p>Retrieves a list of directory assessments for the specified directory or all assessments in your account. Use this operation to monitor assessment status and manage multiple assessments.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to list assessments. If not specified, all assessments in your account are returned.</p>
-            next_token: <p>The pagination token from a previous request to <a>ListADAssessments</a>. Pass null if this is the first request.</p>
-            limit: <p>The maximum number of assessment summaries to return.</p>
+            directory_id (str, optional): <p>The identifier of the directory for which to list assessments. If not specified, all assessments in your account are returned.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to <a>ListADAssessments</a>. Pass null if this is the first request.</p>
+            limit (int, optional): <p>The maximum number of assessment summaries to return.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -4972,9 +4972,9 @@ class AsyncDirectoryServiceClient:
         """<p>For the specified directory, lists all the certificates registered for a secure LDAP or client certificate authentication.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            next_token: <p>A token for requesting another page of certificates if the <code>NextToken</code> response element indicates that more certificates are available. Use the value of the returned <code>NextToken</code> element in your request until the token comes back as <code>null</code>. Pass <code>null</code> if this is the first call.</p>
-            limit: <p>The number of items that should show up on one page</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            next_token (str, optional): <p>A token for requesting another page of certificates if the <code>NextToken</code> response element indicates that more certificates are available. Use the value of the returned <code>NextToken</code> element in your request until the token comes back as <code>null</code>. Pass <code>null</code> if this is the first call.</p>
+            limit (int, optional): <p>The number of items that should show up on one page</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5071,9 +5071,9 @@ class AsyncDirectoryServiceClient:
         """<p>Lists the address blocks that you have added to a directory.</p>
 
         Args:
-            directory_id: <p>Identifier (ID) of the directory for which you want to retrieve the IP addresses.</p>
-            next_token: <p>The <i>ListIpRoutes.NextToken</i> value from a previous call to <a>ListIpRoutes</a>. Pass null if this is the first call.</p>
-            limit: <p>Maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation.</p>
+            directory_id (str): <p>Identifier (ID) of the directory for which you want to retrieve the IP addresses.</p>
+            next_token (str, optional): <p>The <i>ListIpRoutes.NextToken</i> value from a previous call to <a>ListIpRoutes</a>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>Maximum number of items to return. If this value is zero, the maximum number of items is specified by the limitations of the operation.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5177,9 +5177,9 @@ class AsyncDirectoryServiceClient:
         """<p>Lists the active log subscriptions for the Amazon Web Services account.</p>
 
         Args:
-            directory_id: <p>If a <i>DirectoryID</i> is provided, lists only the log subscription associated with that directory. If no <i>DirectoryId</i> is provided, lists all log subscriptions associated with your Amazon Web Services account. If there are no log subscriptions for the Amazon Web Services account or the directory, an empty list will be returned.</p>
-            next_token: <p>The token for the next set of items to return.</p>
-            limit: <p>The maximum number of items returned.</p>
+            directory_id (str, optional): <p>If a <i>DirectoryID</i> is provided, lists only the log subscription associated with that directory. If no <i>DirectoryId</i> is provided, lists all log subscriptions associated with your Amazon Web Services account. If there are no log subscriptions for the Amazon Web Services account or the directory, an empty list will be returned.</p>
+            next_token (str, optional): <p>The token for the next set of items to return.</p>
+            limit (int, optional): <p>The maximum number of items returned.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5276,9 +5276,9 @@ class AsyncDirectoryServiceClient:
         """<p>Lists all schema extensions applied to a Microsoft AD Directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory from which to retrieve the schema extension information.</p>
-            next_token: <p>The <code>ListSchemaExtensions.NextToken</code> value from a previous call to <code>ListSchemaExtensions</code>. Pass null if this is the first call.</p>
-            limit: <p>The maximum number of items to return.</p>
+            directory_id (str): <p>The identifier of the directory from which to retrieve the schema extension information.</p>
+            next_token (str, optional): <p>The <code>ListSchemaExtensions.NextToken</code> value from a previous call to <code>ListSchemaExtensions</code>. Pass null if this is the first call.</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5379,9 +5379,9 @@ class AsyncDirectoryServiceClient:
         """<p>Lists all tags on a directory.</p>
 
         Args:
-            resource_id: <p>Identifier (ID) of the directory for which you want to retrieve tags.</p>
-            next_token: <p>Reserved for future use.</p>
-            limit: <p>Reserved for future use.</p>
+            resource_id (str): <p>Identifier (ID) of the directory for which you want to retrieve tags.</p>
+            next_token (str, optional): <p>Reserved for future use.</p>
+            limit (int, optional): <p>Reserved for future use.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5486,10 +5486,10 @@ class AsyncDirectoryServiceClient:
         """<p>Registers a certificate for a secure LDAP or client certificate authentication.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            certificate_data: <p>The certificate PEM string that needs to be registered.</p>
-            type: <p>The function that the registered certificate performs. Valid values include <code>ClientLDAPS</code> or <code>ClientCertAuth</code>. The default value is <code>ClientLDAPS</code>.</p>
-            client_cert_auth_settings: <p>A <code>ClientCertAuthSettings</code> object that contains client certificate authentication settings.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            certificate_data (str): <p>The certificate PEM string that needs to be registered.</p>
+            type (capo_directory_service.types.certificate_type.CertificateType, optional): <p>The function that the registered certificate performs. Valid values include <code>ClientLDAPS</code> or <code>ClientCertAuth</code>. The default value is <code>ClientLDAPS</code>.</p>
+            client_cert_auth_settings (capo_directory_service.types.client_cert_auth_settings.ClientCertAuthSettings, optional): <p>A <code>ClientCertAuthSettings</code> object that contains client certificate authentication settings.</p>
 
         Raises:
             capo_directory_service.errors.certificate_already_exists_exception.CertificateAlreadyExistsException: <p>The certificate has already been registered into the system.</p>
@@ -5561,8 +5561,8 @@ class AsyncDirectoryServiceClient:
         """<p>Associates a directory with an Amazon SNS topic. This establishes the directory as a publisher to the specified Amazon SNS topic. You can then receive email or text (SMS) messages when the status of your directory changes. You get notified if your directory goes from an Active status to an Impaired or Inoperable status. You also receive a notification when the directory returns to an Active status.</p>
 
         Args:
-            directory_id: <p>The Directory ID that will publish status messages to the Amazon SNS topic.</p>
-            topic_name: <p>The Amazon SNS topic name to which the directory will publish status messages. This Amazon SNS topic must be in the same region as the specified Directory ID.</p>
+            directory_id (str): <p>The Directory ID that will publish status messages to the Amazon SNS topic.</p>
+            topic_name (str): <p>The Amazon SNS topic name to which the directory will publish status messages. This Amazon SNS topic must be in the same region as the specified Directory ID.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5630,7 +5630,7 @@ class AsyncDirectoryServiceClient:
         """<p>Rejects a directory sharing request that was sent from the directory owner account.</p>
 
         Args:
-            shared_directory_id: <p>Identifier of the shared directory in the directory consumer account. This identifier is different for each directory owner account.</p>
+            shared_directory_id (str): <p>Identifier of the shared directory in the directory consumer account. This identifier is different for each directory owner account.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5696,9 +5696,9 @@ class AsyncDirectoryServiceClient:
         """<p>Removes IP address blocks from a directory.</p>
 
         Args:
-            directory_id: <p>Identifier (ID) of the directory from which you want to remove the IP addresses.</p>
-            cidr_ips: <p>IP address blocks that you want to remove.</p>
-            cidr_ipv6s: <p>IPv6 address blocks that you want to remove.</p>
+            directory_id (str): <p>Identifier (ID) of the directory from which you want to remove the IP addresses.</p>
+            cidr_ips (list[str], optional): <p>IP address blocks that you want to remove.</p>
+            cidr_ipv6s (list[str], optional): <p>IPv6 address blocks that you want to remove.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5770,7 +5770,7 @@ class AsyncDirectoryServiceClient:
         """<p>Stops all replication and removes the domain controllers from the specified Region. You cannot remove the primary Region with this operation. Instead, use the <code>DeleteDirectory</code> API.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which you want to remove Region replication.</p>
+            directory_id (str): <p>The identifier of the directory for which you want to remove Region replication.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5834,8 +5834,8 @@ class AsyncDirectoryServiceClient:
         """<p>Removes tags from a directory.</p>
 
         Args:
-            resource_id: <p>Identifier (ID) of the directory from which to remove the tag.</p>
-            tag_keys: <p>The tag key (name) of the tag to be removed.</p>
+            resource_id (str): <p>Identifier (ID) of the directory from which to remove the tag.</p>
+            tag_keys (list[str]): <p>The tag key (name) of the tag to be removed.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5905,9 +5905,9 @@ class AsyncDirectoryServiceClient:
         """<p>Resets the password for any user in your Managed Microsoft AD or Simple AD directory. Disabled users will become enabled and can be authenticated following the API call.</p> <p>You can reset the password for any user in your directory with the following exceptions:</p> <ul> <li> <p>For Simple AD, you cannot reset the password for any user that is a member of either the <b>Domain Admins</b> or <b>Enterprise Admins</b> group except for the administrator user.</p> </li> <li> <p>For Managed Microsoft AD, you can only reset the password for a user that is in an OU based off of the NetBIOS name that you typed when you created your directory. For example, you cannot reset the password for a user in the <b>Amazon Web Services Reserved</b> OU. For more information about the OU structure for an Managed Microsoft AD directory, see <a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html">What Gets Created</a> in the <i>Directory Service Administration Guide</i>.</p> </li> </ul>
 
         Args:
-            directory_id: <p>Identifier of the Managed Microsoft AD or Simple AD directory in which the user resides.</p>
-            user_name: <p>The user name of the user whose password will be reset.</p>
-            new_password: <p>The new password that will be reset.</p>
+            directory_id (str): <p>Identifier of the Managed Microsoft AD or Simple AD directory in which the user resides.</p>
+            user_name (str): <p>The user name of the user whose password will be reset.</p>
+            new_password (str): <p>The new password that will be reset.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -5983,7 +5983,7 @@ class AsyncDirectoryServiceClient:
         """<p>Restores a directory using an existing directory snapshot.</p> <p>When you restore a directory from a snapshot, any changes made to the directory after the snapshot date are overwritten.</p> <p>This action returns as soon as the restore operation is initiated. You can monitor the progress of the restore operation by calling the <a>DescribeDirectories</a> operation with the directory identifier. When the <b>DirectoryDescription.Stage</b> value changes to <code>Active</code>, the restore operation is complete.</p>
 
         Args:
-            snapshot_id: <p>The identifier of the snapshot to restore from.</p>
+            snapshot_id (str): <p>The identifier of the snapshot to restore from.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6053,10 +6053,10 @@ class AsyncDirectoryServiceClient:
         """<p>Shares a specified directory (<code>DirectoryId</code>) in your Amazon Web Services account (directory owner) with another Amazon Web Services account (directory consumer). With this operation you can use your directory from any Amazon Web Services account and from any Amazon VPC within an Amazon Web Services Region.</p> <p>When you share your Managed Microsoft AD directory, Directory Service creates a shared directory in the directory consumer account. This shared directory contains the metadata to provide access to the directory within the directory owner account. The shared directory is visible in all VPCs in the directory consumer account.</p> <p>The <code>ShareMethod</code> parameter determines whether the specified directory can be shared between Amazon Web Services accounts inside the same Amazon Web Services organization (<code>ORGANIZATIONS</code>). It also determines whether you can share the directory with any other Amazon Web Services account either inside or outside of the organization (<code>HANDSHAKE</code>).</p> <p>The <code>ShareNotes</code> parameter is only used when <code>HANDSHAKE</code> is called, which sends a directory sharing request to the directory consumer. </p>
 
         Args:
-            directory_id: <p>Identifier of the Managed Microsoft AD directory that you want to share with other Amazon Web Services accounts.</p>
-            share_notes: <p>A directory share request that is sent by the directory owner to the directory consumer. The request includes a typed message to help the directory consumer administrator determine whether to approve or reject the share invitation.</p>
-            share_target: <p>Identifier for the directory consumer account with whom the directory is to be shared.</p>
-            share_method: <p>The method used when sharing a directory to determine whether the directory should be shared within your Amazon Web Services organization (<code>ORGANIZATIONS</code>) or with any Amazon Web Services account by sending a directory sharing request (<code>HANDSHAKE</code>).</p>
+            directory_id (str): <p>Identifier of the Managed Microsoft AD directory that you want to share with other Amazon Web Services accounts.</p>
+            share_notes (str, optional): <p>A directory share request that is sent by the directory owner to the directory consumer. The request includes a typed message to help the directory consumer administrator determine whether to approve or reject the share invitation.</p>
+            share_target (capo_directory_service.types.share_target.ShareTarget): <p>Identifier for the directory consumer account with whom the directory is to be shared.</p>
+            share_method (capo_directory_service.types.share_method.ShareMethod): <p>The method used when sharing a directory to determine whether the directory should be shared within your Amazon Web Services organization (<code>ORGANIZATIONS</code>) or with any Amazon Web Services account by sending a directory sharing request (<code>HANDSHAKE</code>).</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6144,8 +6144,8 @@ class AsyncDirectoryServiceClient:
         """<p>Initiates a directory assessment to validate your self-managed AD environment for hybrid domain join. The assessment checks compatibility and connectivity of the self-managed AD environment.</p> <p>A directory assessment is automatically created when you create a hybrid directory. There are two types of assessments: <code>CUSTOMER</code> and <code>SYSTEM</code>. Your Amazon Web Services account has a limit of 100 <code>CUSTOMER</code> directory assessments.</p> <p>The assessment process typically takes 30 minutes or more to complete. The assessment process is asynchronous and you can monitor it with <code>DescribeADAssessment</code>.</p> <p>The <code>InstanceIds</code> must have a one-to-one correspondence with <code>CustomerDnsIps</code>, meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, either [10.24.34.100, 10.24.34.200] paired with [i-10243410, i-10243420] or [10.24.34.200, 10.24.34.100] paired with [i-10243420, i-10243410].</p> <p>Note: You must provide exactly one <code>DirectoryId</code> or <code>AssessmentConfiguration</code>.</p>
 
         Args:
-            assessment_configuration: <p>Configuration parameters for the directory assessment, including DNS server information, domain name, Amazon VPC subnet, and Amazon Web Services System Manager managed node details.</p>
-            directory_id: <p>The identifier of the directory for which to perform the assessment. This should be an existing directory. If the assessment is not for an existing directory, this parameter should be omitted.</p>
+            assessment_configuration (capo_directory_service.types.assessment_configuration.AssessmentConfiguration, optional): <p>Configuration parameters for the directory assessment, including DNS server information, domain name, Amazon VPC subnet, and Amazon Web Services System Manager managed node details.</p>
+            directory_id (str, optional): <p>The identifier of the directory for which to perform the assessment. This should be an existing directory. If the assessment is not for an existing directory, this parameter should be omitted.</p>
 
         Raises:
             capo_directory_service.errors.ad_assessment_limit_exceeded_exception.ADAssessmentLimitExceededException: <p>A directory assessment is automatically created when you create a hybrid directory. There are two types of assessments: <code>CUSTOMER</code> and <code>SYSTEM</code>. Your Amazon Web Services account has a limit of 100 <code>CUSTOMER</code> directory assessments.</p> <p>If you attempt to create a hybrid directory; and you already have 100 <code>CUSTOMER</code> directory assessments;, you will encounter an error. Delete assessments to free up capacity before trying again.</p> <p>You can request an increase to your <code>CUSTOMER</code> directory assessment quota by contacting customer support or delete existing CUSTOMER directory assessments; to free up capacity.</p>
@@ -6213,10 +6213,10 @@ class AsyncDirectoryServiceClient:
         r"""<p>Applies a schema extension to a Microsoft AD directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which the schema extension will be applied to.</p>
-            create_snapshot_before_schema_extension: <p>If true, creates a snapshot of the directory before applying the schema extension.</p>
-            ldif_content: <p>The LDIF file represented as a string. To construct the LdifContent string, precede each line as it would be formatted in an ldif file with \n. See the example request below for more details. The file size can be no larger than 1MB.</p>
-            description: <p>A description of the schema extension.</p>
+            directory_id (str): <p>The identifier of the directory for which the schema extension will be applied to.</p>
+            create_snapshot_before_schema_extension (bool): <p>If true, creates a snapshot of the directory before applying the schema extension.</p>
+            ldif_content (str): <p>The LDIF file represented as a string. To construct the LdifContent string, precede each line as it would be formatted in an ldif file with \n. See the example request below for more details. The file size can be no larger than 1MB.</p>
+            description (str): <p>A description of the schema extension.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6289,8 +6289,8 @@ class AsyncDirectoryServiceClient:
         """<p>Stops the directory sharing between the directory owner and consumer accounts. </p>
 
         Args:
-            directory_id: <p>The identifier of the Managed Microsoft AD directory that you want to stop sharing.</p>
-            unshare_target: <p>Identifier for the directory consumer account with whom the directory has to be unshared.</p>
+            directory_id (str): <p>The identifier of the Managed Microsoft AD directory that you want to stop sharing.</p>
+            unshare_target (capo_directory_service.types.unshare_target.UnshareTarget): <p>Identifier for the directory consumer account with whom the directory has to be unshared.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6360,10 +6360,10 @@ class AsyncDirectoryServiceClient:
         """<p>Updates a conditional forwarder that has been set up for your Amazon Web Services directory.</p>
 
         Args:
-            directory_id: <p>The directory ID of the Amazon Web Services directory for which to update the conditional forwarder.</p>
-            remote_domain_name: <p>The fully qualified domain name (FQDN) of the remote domain with which you will set up a trust relationship.</p>
-            dns_ip_addrs: <p>The updated IP addresses of the remote DNS server associated with the conditional forwarder.</p>
-            dns_ipv6_addrs: <p>The updated IPv6 addresses of the remote DNS server associated with the conditional forwarder.</p>
+            directory_id (str): <p>The directory ID of the Amazon Web Services directory for which to update the conditional forwarder.</p>
+            remote_domain_name (str): <p>The fully qualified domain name (FQDN) of the remote domain with which you will set up a trust relationship.</p>
+            dns_ip_addrs (list[str], optional): <p>The updated IP addresses of the remote DNS server associated with the conditional forwarder.</p>
+            dns_ipv6_addrs (list[str], optional): <p>The updated IPv6 addresses of the remote DNS server associated with the conditional forwarder.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6450,12 +6450,12 @@ class AsyncDirectoryServiceClient:
         """<p>Updates directory configuration for the specified update type.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory to update.</p>
-            update_type: <p>The type of update to perform on the directory.</p>
-            os_update_settings: <p>Operating system configuration to apply during the directory update operation.</p>
-            directory_size_update_settings: <p>Directory size configuration to apply during the update operation.</p>
-            network_update_settings: <p>Network configuration to apply during the directory update operation.</p>
-            create_snapshot_before_update: <p>Specifies whether to create a directory snapshot before performing the update.</p>
+            directory_id (str): <p>The identifier of the directory to update.</p>
+            update_type (capo_directory_service.types.update_type.UpdateType): <p>The type of update to perform on the directory.</p>
+            os_update_settings (capo_directory_service.types.os_update_settings.OSUpdateSettings, optional): <p>Operating system configuration to apply during the directory update operation.</p>
+            directory_size_update_settings (capo_directory_service.types.directory_size_update_settings.DirectorySizeUpdateSettings, optional): <p>Directory size configuration to apply during the update operation.</p>
+            network_update_settings (capo_directory_service.types.network_update_settings.NetworkUpdateSettings, optional): <p>Network configuration to apply during the directory update operation.</p>
+            create_snapshot_before_update (bool, optional): <p>Specifies whether to create a directory snapshot before performing the update.</p>
 
         Raises:
             capo_directory_service.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6536,9 +6536,9 @@ class AsyncDirectoryServiceClient:
         """<p>Updates the configuration of an existing hybrid directory. You can recover hybrid directory administrator account or modify self-managed instance settings.</p> <p>Updates are applied asynchronously. Use <a>DescribeHybridADUpdate</a> to monitor the progress of configuration changes.</p> <p>The <code>InstanceIds</code> must have a one-to-one correspondence with <code>CustomerDnsIps</code>, meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, either [10.24.34.100, 10.24.34.200] paired with [i-10243410, i-10243420] or [10.24.34.200, 10.24.34.100] paired with [i-10243420, i-10243410].</p> <note> <p>You must provide at least one update to <a>UpdateHybridADRequest$HybridAdministratorAccountUpdate</a> or <a>UpdateHybridADRequest$SelfManagedInstancesSettings</a>.</p> </note>
 
         Args:
-            directory_id: <p>The identifier of the hybrid directory to update.</p>
-            hybrid_administrator_account_update: <p>We create a hybrid directory administrator account when we create a hybrid directory. Use <code>HybridAdministratorAccountUpdate</code> to recover the hybrid directory administrator account if you have deleted it.</p> <p>To recover your hybrid directory administrator account, we need temporary access to a user in your self-managed AD with administrator permissions in the form of a secret from Amazon Web Services Secrets Manager. We use these credentials once during recovery and don't store them.</p> <p>If your hybrid directory administrator account exists, then you don’t need to use <code>HybridAdministratorAccountUpdate</code>, even if you have updated your self-managed AD administrator user.</p>
-            self_managed_instances_settings: <p>Updates to the self-managed AD configuration, including DNS server IP addresses and Amazon Web Services System Manager managed node identifiers.</p>
+            directory_id (str): <p>The identifier of the hybrid directory to update.</p>
+            hybrid_administrator_account_update (capo_directory_service.types.hybrid_administrator_account_update.HybridAdministratorAccountUpdate, optional): <p>We create a hybrid directory administrator account when we create a hybrid directory. Use <code>HybridAdministratorAccountUpdate</code> to recover the hybrid directory administrator account if you have deleted it.</p> <p>To recover your hybrid directory administrator account, we need temporary access to a user in your self-managed AD with administrator permissions in the form of a secret from Amazon Web Services Secrets Manager. We use these credentials once during recovery and don't store them.</p> <p>If your hybrid directory administrator account exists, then you don’t need to use <code>HybridAdministratorAccountUpdate</code>, even if you have updated your self-managed AD administrator user.</p>
+            self_managed_instances_settings (capo_directory_service.types.hybrid_customer_instances_settings.HybridCustomerInstancesSettings, optional): <p>Updates to the self-managed AD configuration, including DNS server IP addresses and Amazon Web Services System Manager managed node identifiers.</p>
 
         Raises:
             capo_directory_service.errors.ad_assessment_limit_exceeded_exception.ADAssessmentLimitExceededException: <p>A directory assessment is automatically created when you create a hybrid directory. There are two types of assessments: <code>CUSTOMER</code> and <code>SYSTEM</code>. Your Amazon Web Services account has a limit of 100 <code>CUSTOMER</code> directory assessments.</p> <p>If you attempt to create a hybrid directory; and you already have 100 <code>CUSTOMER</code> directory assessments;, you will encounter an error. Delete assessments to free up capacity before trying again.</p> <p>You can request an increase to your <code>CUSTOMER</code> directory assessment quota by contacting customer support or delete existing CUSTOMER directory assessments; to free up capacity.</p>
@@ -6608,8 +6608,8 @@ class AsyncDirectoryServiceClient:
         """<p>Adds or removes domain controllers to or from the directory. Based on the difference between current value and new value (provided through this API call), domain controllers will be added or removed. It may take up to 45 minutes for any new domain controllers to become fully active once the requested number of domain controllers is updated. During this time, you cannot make another update request.</p>
 
         Args:
-            directory_id: <p>Identifier of the directory to which the domain controllers will be added or removed.</p>
-            desired_number: <p>The number of domain controllers desired in the directory.</p>
+            directory_id (str): <p>Identifier of the directory to which the domain controllers will be added or removed.</p>
+            desired_number (int): <p>The number of domain controllers desired in the directory.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6675,8 +6675,8 @@ class AsyncDirectoryServiceClient:
         """<p>Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD Connector or Microsoft AD directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to update the RADIUS server information.</p>
-            radius_settings: <p>A <a>RadiusSettings</a> object that contains information about the RADIUS server.</p>
+            directory_id (str): <p>The identifier of the directory for which to update the RADIUS server information.</p>
+            radius_settings (capo_directory_service.types.radius_settings.RadiusSettings): <p>A <a>RadiusSettings</a> object that contains information about the RADIUS server.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6755,8 +6755,8 @@ class AsyncDirectoryServiceClient:
         """<p>Updates the configurable settings for the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory for which to update settings.</p>
-            settings: <p>The list of <a>Setting</a> objects.</p>
+            directory_id (str): <p>The identifier of the directory for which to update settings.</p>
+            settings (list[capo_directory_service.types.setting.Setting]): <p>The list of <a>Setting</a> objects.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6825,8 +6825,8 @@ class AsyncDirectoryServiceClient:
         """<p>Updates the trust that has been set up between your Managed Microsoft AD directory and an self-managed Active Directory.</p>
 
         Args:
-            trust_id: <p>Identifier of the trust relationship.</p>
-            selective_auth: <p>Updates selective authentication for the trust.</p>
+            trust_id (str): <p>Identifier of the trust relationship.</p>
+            selective_auth (capo_directory_service.types.selective_auth.SelectiveAuth, optional): <p>Updates selective authentication for the trust.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>
@@ -6889,7 +6889,7 @@ class AsyncDirectoryServiceClient:
         """<p>Directory Service for Microsoft Active Directory allows you to configure and verify trust relationships.</p> <p>This action verifies a trust relationship between your Managed Microsoft AD directory and an external domain.</p>
 
         Args:
-            trust_id: <p>The unique Trust ID of the trust relationship to verify.</p>
+            trust_id (str): <p>The unique Trust ID of the trust relationship to verify.</p>
 
         Raises:
             capo_directory_service.errors.client_exception.ClientException: <p>A client exception has occurred.</p>

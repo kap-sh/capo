@@ -78,11 +78,11 @@ class PerformanceMonitorResource:
         """<p>Create a performance monitor to monitor the traffic of the Amazon Virtual Private Clouds (VPCs) that you specify as targets, to determine whether the Amazon Web Services network is causing issues for your workloads. With a performance monitor, you can identify network degradation across paths between Availability Zones and across Amazon Web Services Regions.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            scope_arn: <p>The Amazon Resource Name (ARN) of the scope for the performance monitor.</p>
-            targets: <p>The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.</p>
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
-            tags: <p>The tags for a performance monitor. You can add a maximum of 200 tags.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            scope_arn (str, optional): <p>The Amazon Resource Name (ARN) of the scope for the performance monitor.</p>
+            targets (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget]): <p>The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
+            tags (dict[str, str], optional): <p>The tags for a performance monitor. You can add a maximum of 200 tags.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -140,7 +140,7 @@ class PerformanceMonitorResource:
         """<p>Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -198,10 +198,10 @@ class PerformanceMonitorResource:
         """<p>Update a performance monitor, to add or remove the resources that the monitor tracks network performance for.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            targets_to_add: <p>The resources to add to the performance monitor.</p>
-            targets_to_remove: <p>The resources to remove from the performance monitor.</p>
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            targets_to_add (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget], optional): <p>The resources to add to the performance monitor.</p>
+            targets_to_remove (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget], optional): <p>The resources to remove from the performance monitor.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -259,7 +259,7 @@ class PerformanceMonitorResource:
         """<p>Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -318,10 +318,10 @@ class PerformanceMonitorResource:
         """<p>Returns a list of the performance monitors in an account. You can optionally return only the monitors that have a specific status or type.</p> <p>Results are paginated. Use the <code>nextToken</code> parameter to return additional results.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.</p>
-            monitor_status: <p>The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.</p>
-            monitor_type: <p>The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.</p>
+            monitor_status (capo_networkflowmonitor.types.monitor_status.MonitorStatus, optional): <p>The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.</p>
+            monitor_type (capo_networkflowmonitor.types.performance_monitor_type.PerformanceMonitorType, optional): <p>The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -380,10 +380,10 @@ class PerformanceMonitorResource:
         """<p>Returns the results of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the top paths for a performance monitor.</p> <p>Create a query with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_StartQueryPerformanceMonitor.html"> StartQueryPerformanceMonitor</a>, and then use the query ID with this call to return the results.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of query results that you want to return with this call.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of query results that you want to return with this call.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -439,8 +439,8 @@ class PerformanceMonitorResource:
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryPerformanceMonitor</code>.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -498,12 +498,12 @@ class PerformanceMonitorResource:
         """<p>Create a query that you can use with the Network Flow Monitor query interface to return the top paths for a performance monitor. Specify the performance monitor that you want to create the query for.</p> <p>The call returns a query ID that you can use with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_GetQueryResultsPerformanceMonitor.html"> GetQueryResultsPerformanceMonitor</a> to return the results of the query.</p> <p>Top paths in Network Flow Monitor are the network paths used by the traffic for the resources that a performance monitor tracks, ranked by impact score and then by traffic volume. Each path includes the traffic and round-trip time for the path, together with a breakdown of the subnet pairs that the path includes.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            start_time: <p>The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.</p>
-            end_time: <p>The timestamp that is the date and time end of the period that you want to retrieve results for with your query.</p>
-            query_type: <p>The type of query that you want to create. Specify <code>TOP_PATHS</code> to return the top paths for the performance monitor.</p>
-            filter_parameters: <p>The filters for the query, to return a subset of the top paths. For a <code>TOP_PATHS</code> query, you can filter on the following fields:</p> <ul> <li> <p> <code>local_az_id</code>: The Availability Zone ID of the local end of a path</p> </li> <li> <p> <code>remote_az_id</code>: The Availability Zone ID of the remote end of a path</p> </li> <li> <p> <code>impact_level</code>: The impact level of a path</p> </li> </ul> <p>When you filter on <code>impact_level</code>, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an <code>impact_level</code> filter, including a <code>NOT_EQUALS</code> filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.</p>
-            limit: <p>The maximum number of top paths that you want the query to return.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            start_time (datetime.datetime): <p>The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.</p>
+            end_time (datetime.datetime): <p>The timestamp that is the date and time end of the period that you want to retrieve results for with your query.</p>
+            query_type (capo_networkflowmonitor.types.performance_monitor_query_type.PerformanceMonitorQueryType): <p>The type of query that you want to create. Specify <code>TOP_PATHS</code> to return the top paths for the performance monitor.</p>
+            filter_parameters (list[capo_networkflowmonitor.types.filter_parameter.FilterParameter], optional): <p>The filters for the query, to return a subset of the top paths. For a <code>TOP_PATHS</code> query, you can filter on the following fields:</p> <ul> <li> <p> <code>local_az_id</code>: The Availability Zone ID of the local end of a path</p> </li> <li> <p> <code>remote_az_id</code>: The Availability Zone ID of the remote end of a path</p> </li> <li> <p> <code>impact_level</code>: The impact level of a path</p> </li> </ul> <p>When you filter on <code>impact_level</code>, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an <code>impact_level</code> filter, including a <code>NOT_EQUALS</code> filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.</p>
+            limit (int, optional): <p>The maximum number of top paths that you want the query to return.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -561,8 +561,8 @@ class PerformanceMonitorResource:
         """<p>Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryPerformanceMonitor</code>.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -624,11 +624,11 @@ class AsyncPerformanceMonitorResource:
         """<p>Create a performance monitor to monitor the traffic of the Amazon Virtual Private Clouds (VPCs) that you specify as targets, to determine whether the Amazon Web Services network is causing issues for your workloads. With a performance monitor, you can identify network degradation across paths between Availability Zones and across Amazon Web Services Regions.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            scope_arn: <p>The Amazon Resource Name (ARN) of the scope for the performance monitor.</p>
-            targets: <p>The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.</p>
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
-            tags: <p>The tags for a performance monitor. You can add a maximum of 200 tags.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            scope_arn (str, optional): <p>The Amazon Resource Name (ARN) of the scope for the performance monitor.</p>
+            targets (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget]): <p>The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
+            tags (dict[str, str], optional): <p>The tags for a performance monitor. You can add a maximum of 200 tags.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -687,7 +687,7 @@ class AsyncPerformanceMonitorResource:
         """<p>Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -746,10 +746,10 @@ class AsyncPerformanceMonitorResource:
         """<p>Update a performance monitor, to add or remove the resources that the monitor tracks network performance for.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            targets_to_add: <p>The resources to add to the performance monitor.</p>
-            targets_to_remove: <p>The resources to remove from the performance monitor.</p>
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            targets_to_add (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget], optional): <p>The resources to add to the performance monitor.</p>
+            targets_to_remove (list[capo_networkflowmonitor.types.performance_monitor_target.PerformanceMonitorTarget], optional): <p>The resources to remove from the performance monitor.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -808,7 +808,7 @@ class AsyncPerformanceMonitorResource:
         """<p>Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -868,10 +868,10 @@ class AsyncPerformanceMonitorResource:
         """<p>Returns a list of the performance monitors in an account. You can optionally return only the monitors that have a specific status or type.</p> <p>Results are paginated. Use the <code>nextToken</code> parameter to return additional results.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.</p>
-            monitor_status: <p>The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.</p>
-            monitor_type: <p>The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.</p>
+            monitor_status (capo_networkflowmonitor.types.monitor_status.MonitorStatus, optional): <p>The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.</p>
+            monitor_type (capo_networkflowmonitor.types.performance_monitor_type.PerformanceMonitorType, optional): <p>The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -931,10 +931,10 @@ class AsyncPerformanceMonitorResource:
         """<p>Returns the results of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the top paths for a performance monitor.</p> <p>Create a query with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_StartQueryPerformanceMonitor.html"> StartQueryPerformanceMonitor</a>, and then use the query ID with this call to return the results.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of query results that you want to return with this call.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of query results that you want to return with this call.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -991,8 +991,8 @@ class AsyncPerformanceMonitorResource:
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryPerformanceMonitor</code>.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -1051,12 +1051,12 @@ class AsyncPerformanceMonitorResource:
         """<p>Create a query that you can use with the Network Flow Monitor query interface to return the top paths for a performance monitor. Specify the performance monitor that you want to create the query for.</p> <p>The call returns a query ID that you can use with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_GetQueryResultsPerformanceMonitor.html"> GetQueryResultsPerformanceMonitor</a> to return the results of the query.</p> <p>Top paths in Network Flow Monitor are the network paths used by the traffic for the resources that a performance monitor tracks, ranked by impact score and then by traffic volume. Each path includes the traffic and round-trip time for the path, together with a breakdown of the subnet pairs that the path includes.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            start_time: <p>The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.</p>
-            end_time: <p>The timestamp that is the date and time end of the period that you want to retrieve results for with your query.</p>
-            query_type: <p>The type of query that you want to create. Specify <code>TOP_PATHS</code> to return the top paths for the performance monitor.</p>
-            filter_parameters: <p>The filters for the query, to return a subset of the top paths. For a <code>TOP_PATHS</code> query, you can filter on the following fields:</p> <ul> <li> <p> <code>local_az_id</code>: The Availability Zone ID of the local end of a path</p> </li> <li> <p> <code>remote_az_id</code>: The Availability Zone ID of the remote end of a path</p> </li> <li> <p> <code>impact_level</code>: The impact level of a path</p> </li> </ul> <p>When you filter on <code>impact_level</code>, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an <code>impact_level</code> filter, including a <code>NOT_EQUALS</code> filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.</p>
-            limit: <p>The maximum number of top paths that you want the query to return.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            start_time (datetime.datetime): <p>The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.</p>
+            end_time (datetime.datetime): <p>The timestamp that is the date and time end of the period that you want to retrieve results for with your query.</p>
+            query_type (capo_networkflowmonitor.types.performance_monitor_query_type.PerformanceMonitorQueryType): <p>The type of query that you want to create. Specify <code>TOP_PATHS</code> to return the top paths for the performance monitor.</p>
+            filter_parameters (list[capo_networkflowmonitor.types.filter_parameter.FilterParameter], optional): <p>The filters for the query, to return a subset of the top paths. For a <code>TOP_PATHS</code> query, you can filter on the following fields:</p> <ul> <li> <p> <code>local_az_id</code>: The Availability Zone ID of the local end of a path</p> </li> <li> <p> <code>remote_az_id</code>: The Availability Zone ID of the remote end of a path</p> </li> <li> <p> <code>impact_level</code>: The impact level of a path</p> </li> </ul> <p>When you filter on <code>impact_level</code>, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an <code>impact_level</code> filter, including a <code>NOT_EQUALS</code> filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.</p>
+            limit (int, optional): <p>The maximum number of top paths that you want the query to return.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -1115,8 +1115,8 @@ class AsyncPerformanceMonitorResource:
         """<p>Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryPerformanceMonitor</code>.</p>
 
         Args:
-            monitor_name: <p>The name of the performance monitor.</p>
-            query_id: <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
+            monitor_name (str): <p>The name of the performance monitor.</p>
+            query_id (str): <p>The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.</p>
 
         Raises:
             capo_networkflowmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>

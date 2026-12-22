@@ -330,9 +330,9 @@ class AsyncNotificationsClient:
         """<p>Returns a list of Account contacts and Channels associated with a <code>ManagedNotificationConfiguration</code>, in paginated format.</p>
 
         Args:
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to match.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call.</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to match.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -422,12 +422,12 @@ class AsyncNotificationsClient:
         """<p>Returns a list of member accounts associated with a notification configuration.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the member accounts.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid values are 1-100.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
-            member_account: <p>The member account identifier used to filter the results.</p>
-            status: <p>The status used to filter the member accounts.</p>
-            organizational_unit_id: <p>The organizational unit ID used to filter the member accounts.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the member accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid values are 1-100.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            member_account (str, optional): <p>The member account identifier used to filter the results.</p>
+            status (str, optional): <p>The status used to filter the member accounts.</p>
+            organizational_unit_id (str, optional): <p>The organizational unit ID used to filter the member accounts.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -523,7 +523,7 @@ class AsyncNotificationsClient:
         """<p>Returns a list of tags for a specified Amazon Resource Name (ARN).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p> <note> <p>This is only supported for <code>NotificationConfigurations</code>.</p> </note>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to list tags.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to list tags.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -574,8 +574,8 @@ class AsyncNotificationsClient:
         """<p>Tags the resource with a tag key and value.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p> <note> <p>This is only supported for <code>NotificationConfigurations</code>.</p> </note>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to tag a resource.</p>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to tag a resource.</p>
+            tags (dict[str, str]): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -627,8 +627,8 @@ class AsyncNotificationsClient:
         """<p>Untags a resource with a specified Amazon Resource Name (ARN).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to untag a resource.</p>
-            tag_keys: <p>The tag keys to use to untag a resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to untag a resource.</p>
+            tag_keys (list[str]): <p>The tag keys to use to untag a resource.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -681,9 +681,9 @@ class AsyncNotificationsClient:
         """<p>Updates the <code>isSensitiveEventsSubscribed</code> property of a particular ManagedNotification channel association.</p>
 
         Args:
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> whose Channel association property you want to update.</p>
-            channel_identifier: <p>The identifier of the channel association to update. You can specify one of the following:</p> <ul> <li> <p>An Account contact identifier.</p> </li> <li> <p>A Channel ARN.</p> </li> </ul>
-            is_sensitive_events_subscribed: <p>Specifies whether the association is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events.</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> whose Channel association property you want to update.</p>
+            channel_identifier (str): <p>The identifier of the channel association to update. You can specify one of the following:</p> <ul> <li> <p>An Account contact identifier.</p> </li> <li> <p>A Channel ARN.</p> </li> </ul>
+            is_sensitive_events_subscribed (bool, optional): <p>Specifies whether the association is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -739,8 +739,8 @@ class AsyncNotificationsClient:
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -794,8 +794,8 @@ class AsyncNotificationsClient:
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -848,9 +848,9 @@ class AsyncNotificationsClient:
         """<p>Returns a list of Channels for a <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -934,11 +934,11 @@ class AsyncNotificationsClient:
         """<p>Creates an <a href="https://docs.aws.amazon.com/notifications/latest/userguide/glossary.html"> <code>EventRule</code> </a> that is associated with a specified <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
-            source: <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_type: <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
+            source (str): <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_type (str): <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str]): <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -999,9 +999,9 @@ class AsyncNotificationsClient:
         """<p>Updates an existing <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str], optional): <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1056,7 +1056,7 @@ class AsyncNotificationsClient:
         """<p>Returns a specified <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1106,7 +1106,7 @@ class AsyncNotificationsClient:
         """<p>Deletes an <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1159,9 +1159,9 @@ class AsyncNotificationsClient:
         """<p>Returns a list of <code>EventRules</code> according to specified filters, in reverse chronological order (newest first).</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1241,9 +1241,9 @@ class AsyncNotificationsClient:
         """<p>Associates an Account Contact with a particular <code>ManagedNotificationConfiguration</code>.</p>
 
         Args:
-            contact_identifier: <p>A unique value of an Account Contact Type to associate with the <code>ManagedNotificationConfiguration</code>.</p>
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the Account Contact.</p>
-            is_sensitive_events_subscribed: <p>Specifies whether this contact is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events. Defaults to false.</p>
+            contact_identifier (str): <p>A unique value of an Account Contact Type to associate with the <code>ManagedNotificationConfiguration</code>.</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the Account Contact.</p>
+            is_sensitive_events_subscribed (bool, optional): <p>Specifies whether this contact is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events. Defaults to false.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1300,8 +1300,8 @@ class AsyncNotificationsClient:
         """<p>Disassociates an Account Contact with a particular <code>ManagedNotificationConfiguration</code>.</p>
 
         Args:
-            contact_identifier: <p>The unique value of an Account Contact Type to associate with the <code>ManagedNotificationConfiguration</code>.</p>
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the Account Contact.</p>
+            contact_identifier (str): <p>The unique value of an Account Contact Type to associate with the <code>ManagedNotificationConfiguration</code>.</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the Account Contact.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1356,9 +1356,9 @@ class AsyncNotificationsClient:
         """<p>Associates an additional Channel with a particular <code>ManagedNotificationConfiguration</code>.</p> <p>Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>ManagedNotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and email (notifications-contacts).</p>
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the additional Channel.</p>
-            is_sensitive_events_subscribed: <p>Specifies whether this channel is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events. Defaults to false.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>ManagedNotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and email (notifications-contacts).</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to associate with the additional Channel.</p>
+            is_sensitive_events_subscribed (bool, optional): <p>Specifies whether this channel is subscribed to sensitive events. The <code>notifications:SubscribeSensitiveEvents</code> permission controls access to sensitive events. Defaults to false.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1415,8 +1415,8 @@ class AsyncNotificationsClient:
         """<p>Disassociates an additional Channel from a particular <code>ManagedNotificationConfiguration</code>.</p> <p>Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>ManagedNotificationConfiguration</code>.</p>
-            managed_notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the Managed Notification Configuration to associate with the additional Channel.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>ManagedNotificationConfiguration</code>.</p>
+            managed_notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the Managed Notification Configuration to associate with the additional Channel.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1469,8 +1469,8 @@ class AsyncNotificationsClient:
         """<p>Returns the child event of a specific given <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1533,14 +1533,14 @@ class AsyncNotificationsClient:
         """<p>Returns a list of <code>ManagedNotificationChildEvents</code> for a specified aggregate <code>ManagedNotificationEvent</code>, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            aggregate_managed_notification_event_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
-            organizational_unit_id: <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            aggregate_managed_notification_event_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
+            organizational_unit_id (str, optional): <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1641,7 +1641,7 @@ class AsyncNotificationsClient:
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1695,9 +1695,9 @@ class AsyncNotificationsClient:
         """<p>Returns a list of Managed Notification Configurations according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            channel_identifier: <p>The identifier or ARN of the notification channel to filter configurations by.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            channel_identifier (str, optional): <p>The identifier or ARN of the notification channel to filter configurations by.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1777,8 +1777,8 @@ class AsyncNotificationsClient:
         """<p>Returns a specified <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1854,15 +1854,15 @@ class AsyncNotificationsClient:
         """<p>Returns a list of Managed Notification Events according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
-            source: <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
-            organizational_unit_id: <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
-            include_sensitive_events: <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
+            source (str, optional): <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
+            organizational_unit_id (str, optional): <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
+            include_sensitive_events (bool, optional): <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1972,10 +1972,10 @@ class AsyncNotificationsClient:
         """<p>Creates a new <code>NotificationConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the <code>NotificationConfiguration</code>. Supports RFC 3986's unreserved characters.</p>
-            description: <p>The description of the <code>NotificationConfiguration</code>.</p>
-            aggregation_duration: <p>The aggregation preference of the <code>NotificationConfiguration</code>.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>LONG</code> </p> <ul> <li> <p>Aggregate notifications for long periods of time (12 hours).</p> </li> </ul> </li> <li> <p> <code>SHORT</code> </p> <ul> <li> <p>Aggregate notifications for short periods of time (5 minutes).</p> </li> </ul> </li> <li> <p> <code>NONE</code> </p> <ul> <li> <p>Don't aggregate notifications.</p> </li> </ul> </li> </ul> </li> </ul>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            name (str): <p>The name of the <code>NotificationConfiguration</code>. Supports RFC 3986's unreserved characters.</p>
+            description (str): <p>The description of the <code>NotificationConfiguration</code>.</p>
+            aggregation_duration (str, optional): <p>The aggregation preference of the <code>NotificationConfiguration</code>.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>LONG</code> </p> <ul> <li> <p>Aggregate notifications for long periods of time (12 hours).</p> </li> </ul> </li> <li> <p> <code>SHORT</code> </p> <ul> <li> <p>Aggregate notifications for short periods of time (5 minutes).</p> </li> </ul> </li> <li> <p> <code>NONE</code> </p> <ul> <li> <p>Don't aggregate notifications.</p> </li> </ul> </li> </ul> </li> </ul>
+            tags (dict[str, str], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2040,10 +2040,10 @@ class AsyncNotificationsClient:
         """<p>Updates a <code>NotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) used to update the <code>NotificationConfiguration</code>.</p>
-            name: <p>The name of the <code>NotificationConfiguration</code>.</p>
-            description: <p>The description of the <code>NotificationConfiguration</code>.</p>
-            aggregation_duration: <p>The aggregation preference of the <code>NotificationConfiguration</code>.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>LONG</code> </p> <ul> <li> <p>Aggregate notifications for long periods of time (12 hours).</p> </li> </ul> </li> <li> <p> <code>SHORT</code> </p> <ul> <li> <p>Aggregate notifications for short periods of time (5 minutes).</p> </li> </ul> </li> <li> <p> <code>NONE</code> </p> <ul> <li> <p>Don't aggregate notifications.</p> </li> </ul> </li> </ul> </li> </ul>
+            arn (str): <p>The Amazon Resource Name (ARN) used to update the <code>NotificationConfiguration</code>.</p>
+            name (str, optional): <p>The name of the <code>NotificationConfiguration</code>.</p>
+            description (str, optional): <p>The description of the <code>NotificationConfiguration</code>.</p>
+            aggregation_duration (str, optional): <p>The aggregation preference of the <code>NotificationConfiguration</code>.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>LONG</code> </p> <ul> <li> <p>Aggregate notifications for long periods of time (12 hours).</p> </li> </ul> </li> <li> <p> <code>SHORT</code> </p> <ul> <li> <p>Aggregate notifications for short periods of time (5 minutes).</p> </li> </ul> </li> <li> <p> <code>NONE</code> </p> <ul> <li> <p>Don't aggregate notifications.</p> </li> </ul> </li> </ul> </li> </ul>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2100,7 +2100,7 @@ class AsyncNotificationsClient:
         """<p>Returns a specified <code>NotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2150,7 +2150,7 @@ class AsyncNotificationsClient:
         """<p>Deletes a <code>NotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> to delete.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2210,12 +2210,12 @@ class AsyncNotificationsClient:
         """<p>Returns a list of abbreviated <code>NotificationConfigurations</code> according to specified filters, in reverse chronological order (newest first).</p>
 
         Args:
-            event_rule_source: <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            channel_arn: <p>The Amazon Resource Name (ARN) of the Channel to match.</p>
-            status: <p>The <code>NotificationConfiguration</code> status to match.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>ACTIVE</code> </p> <ul> <li> <p>All <code>EventRules</code> are <code>ACTIVE</code> and any call can be run.</p> </li> </ul> </li> <li> <p> <code>PARTIALLY_ACTIVE</code> </p> <ul> <li> <p>Some <code>EventRules</code> are <code>ACTIVE</code> and some are <code>INACTIVE</code>. Any call can be run.</p> </li> <li> <p>Any call can be run.</p> </li> </ul> </li> <li> <p> <code>INACTIVE</code> </p> <ul> <li> <p>All <code>EventRules</code> are <code>INACTIVE</code> and any call can be run.</p> </li> </ul> </li> <li> <p> <code>DELETING</code> </p> <ul> <li> <p>This <code>NotificationConfiguration</code> is being deleted.</p> </li> <li> <p>Only <code>GET</code> and <code>LIST</code> calls can be run.</p> </li> </ul> </li> </ul> </li> </ul>
-            subtype: <p>The subtype used to filter the notification configurations in the request.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
+            event_rule_source (str, optional): <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            channel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Channel to match.</p>
+            status (str, optional): <p>The <code>NotificationConfiguration</code> status to match.</p> <ul> <li> <p>Values:</p> <ul> <li> <p> <code>ACTIVE</code> </p> <ul> <li> <p>All <code>EventRules</code> are <code>ACTIVE</code> and any call can be run.</p> </li> </ul> </li> <li> <p> <code>PARTIALLY_ACTIVE</code> </p> <ul> <li> <p>Some <code>EventRules</code> are <code>ACTIVE</code> and some are <code>INACTIVE</code>. Any call can be run.</p> </li> <li> <p>Any call can be run.</p> </li> </ul> </li> <li> <p> <code>INACTIVE</code> </p> <ul> <li> <p>All <code>EventRules</code> are <code>INACTIVE</code> and any call can be run.</p> </li> </ul> </li> <li> <p> <code>DELETING</code> </p> <ul> <li> <p>This <code>NotificationConfiguration</code> is being deleted.</p> </li> <li> <p>Only <code>GET</code> and <code>LIST</code> calls can be run.</p> </li> </ul> </li> </ul> </li> </ul>
+            subtype (str, optional): <p>The subtype used to filter the notification configurations in the request.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2309,8 +2309,8 @@ class AsyncNotificationsClient:
         """<p>Returns a specified <code>NotificationEvent</code>.</p> <important> <p>User Notifications stores notifications in the individual Regions you register as notification hubs and the Region of the source event rule. <code>GetNotificationEvent</code> only returns notifications stored in the same Region in which the action is called. User Notifications doesn't backfill notifications to new Regions selected as notification hubs. For this reason, we recommend that you make calls in your oldest registered notification hub. For more information, see <a href="https://docs.aws.amazon.com/notifications/latest/userguide/notification-hubs.html">Notification hubs</a> in the <i>Amazon Web Services User Notifications User Guide</i>.</p> </important>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English <code>en_US</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English <code>en_US</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2374,15 +2374,15 @@ class AsyncNotificationsClient:
         """<p>Returns a list of <code>NotificationEvents</code> according to specified filters, in reverse chronological order (newest first).</p> <important> <p>User Notifications stores notifications in the individual Regions you register as notification hubs and the Region of the source event rule. ListNotificationEvents only returns notifications stored in the same Region in which the action is called. User Notifications doesn't backfill notifications to new Regions selected as notification hubs. For this reason, we recommend that you make calls in your oldest registered notification hub. For more information, see <a href="https://docs.aws.amazon.com/notifications/latest/userguide/notification-hubs.html">Notification hubs</a> in the <i>Amazon Web Services User Notifications User Guide</i>.</p> </important>
 
         Args:
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
-            source: <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            include_child_events: <p>Include aggregated child events in the result.</p>
-            aggregate_notification_event_arn: <p>The Amazon Resource Name (ARN) of the <code>aggregatedNotificationEventArn</code> to match.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
-            organizational_unit_id: <p>The unique identifier of the organizational unit used to filter notification events.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
+            source (str, optional): <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            include_child_events (bool, optional): <p>Include aggregated child events in the result.</p>
+            aggregate_notification_event_arn (str, optional): <p>The Amazon Resource Name (ARN) of the <code>aggregatedNotificationEventArn</code> to match.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
+            organizational_unit_id (str, optional): <p>The unique identifier of the organizational unit used to filter notification events.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2489,7 +2489,7 @@ class AsyncNotificationsClient:
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
 
         Args:
-            notification_hub_region: <p>The Region of the <code>NotificationHub</code>.</p>
+            notification_hub_region (str): <p>The Region of the <code>NotificationHub</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2540,7 +2540,7 @@ class AsyncNotificationsClient:
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>
 
         Args:
-            notification_hub_region: <p>The <code>NotificationHub</code> Region.</p>
+            notification_hub_region (str): <p>The <code>NotificationHub</code> Region.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2592,8 +2592,8 @@ class AsyncNotificationsClient:
         """<p>Returns a list of <code>NotificationHubs</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of records to list in a single response.</p>
-            next_token: <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
+            max_results (int, optional): <p>The maximum number of records to list in a single response.</p>
+            next_token (str, optional): <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2798,8 +2798,8 @@ class AsyncNotificationsClient:
         """<p>Associates an organizational unit with a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to associate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to associate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to associate with the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2853,8 +2853,8 @@ class AsyncNotificationsClient:
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
 
         Args:
-            organizational_unit_id: <p>The unique identifier of the organizational unit to disassociate.</p>
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
+            organizational_unit_id (str): <p>The unique identifier of the organizational unit to disassociate.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration to disassociate from the organizational unit.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2907,9 +2907,9 @@ class AsyncNotificationsClient:
         """<p>Returns a list of organizational units associated with a notification configuration.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
-            max_results: <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the notification configuration used to filter the organizational units.</p>
+            max_results (int, optional): <p>The maximum number of organizational units to return in a single call. Valid values are 1-100.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

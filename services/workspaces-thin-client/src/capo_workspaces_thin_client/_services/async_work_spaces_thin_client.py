@@ -246,17 +246,17 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Creates an environment for your thin client devices.</p>
 
         Args:
-            name: <p>The name for the environment.</p>
-            desktop_arn: <p>The Amazon Resource Name (ARN) of the desktop to stream from Amazon WorkSpaces, WorkSpaces Secure Browser, or AppStream 2.0.</p>
-            desktop_endpoint: <p>The URL for the identity provider login (only for environments that use AppStream 2.0).</p>
-            software_set_update_schedule: <p>An option to define if software updates should be applied within a maintenance window.</p>
-            maintenance_window: <p>A specification for a time window to apply software updates.</p>
-            software_set_update_mode: <p>An option to define which software updates to apply.</p>
-            desired_software_set_id: <p>The ID of the software set to apply.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Key Management Service key to use to encrypt the environment.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
-            device_creation_tags: <p>A map of the key-value pairs of the tag or tags to assign to the newly created devices for this environment.</p>
+            name (str, optional): <p>The name for the environment.</p>
+            desktop_arn (str): <p>The Amazon Resource Name (ARN) of the desktop to stream from Amazon WorkSpaces, WorkSpaces Secure Browser, or AppStream 2.0.</p>
+            desktop_endpoint (str, optional): <p>The URL for the identity provider login (only for environments that use AppStream 2.0).</p>
+            software_set_update_schedule (capo_workspaces_thin_client.types.software_set_update_schedule.SoftwareSetUpdateSchedule, optional): <p>An option to define if software updates should be applied within a maintenance window.</p>
+            maintenance_window (capo_workspaces_thin_client.types.maintenance_window.MaintenanceWindow, optional): <p>A specification for a time window to apply software updates.</p>
+            software_set_update_mode (capo_workspaces_thin_client.types.software_set_update_mode.SoftwareSetUpdateMode, optional): <p>An option to define which software updates to apply.</p>
+            desired_software_set_id (str, optional): <p>The ID of the software set to apply.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Key Management Service key to use to encrypt the environment.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            device_creation_tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the newly created devices for this environment.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,8 +357,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Deletes a thin client device.</p>
 
         Args:
-            id: <p>The ID of the device to delete.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            id (str): <p>The ID of the device to delete.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -415,8 +415,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Deletes an environment.</p>
 
         Args:
-            id: <p>The ID of the environment to delete.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            id (str): <p>The ID of the environment to delete.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -476,9 +476,9 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Deregisters a thin client device.</p>
 
         Args:
-            id: <p>The ID of the device to deregister.</p>
-            target_device_status: <p>The desired new status for the device.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            id (str): <p>The ID of the device to deregister.</p>
+            target_device_status (capo_workspaces_thin_client.types.target_device_status.TargetDeviceStatus, optional): <p>The desired new status for the device.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -534,7 +534,7 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns information for a thin client device.</p>
 
         Args:
-            id: <p>The ID of the device for which to return information.</p>
+            id (str): <p>The ID of the device for which to return information.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -596,7 +596,7 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns information for an environment.</p>
 
         Args:
-            id: <p>The ID of the environment for which to return information.</p>
+            id (str): <p>The ID of the environment for which to return information.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -656,7 +656,7 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns information for a software set.</p>
 
         Args:
-            id: <p>The ID of the software set for which to return information.</p>
+            id (str): <p>The ID of the software set for which to return information.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -711,8 +711,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns a list of thin client devices.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -806,8 +806,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns a list of environments.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -899,8 +899,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns a list of software sets.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -977,7 +977,7 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Returns a list of tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1038,8 +1038,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+            tags (dict[str, str]): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1104,8 +1104,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Removes a tag or tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
-            tag_keys: <p>The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
+            tag_keys (list[str]): <p>The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1178,10 +1178,10 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Updates a thin client device.</p>
 
         Args:
-            id: <p>The ID of the device to update.</p>
-            name: <p>The name of the device to update.</p>
-            desired_software_set_id: <p>The ID of the software set to apply.</p>
-            software_set_update_schedule: <p>An option to define if software updates should be applied within a maintenance window.</p>
+            id (str): <p>The ID of the device to update.</p>
+            name (str, optional): <p>The name of the device to update.</p>
+            desired_software_set_id (str, optional): <p>The ID of the software set to apply.</p>
+            software_set_update_schedule (capo_workspaces_thin_client.types.software_set_update_schedule.SoftwareSetUpdateSchedule, optional): <p>An option to define if software updates should be applied within a maintenance window.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1280,15 +1280,15 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Updates an environment.</p>
 
         Args:
-            id: <p>The ID of the environment to update.</p>
-            name: <p>The name of the environment to update.</p>
-            desktop_arn: <p>The Amazon Resource Name (ARN) of the desktop to stream from Amazon WorkSpaces, WorkSpaces Secure Browser, or AppStream 2.0.</p>
-            desktop_endpoint: <p>The URL for the identity provider login (only for environments that use AppStream 2.0).</p>
-            software_set_update_schedule: <p>An option to define if software updates should be applied within a maintenance window.</p>
-            maintenance_window: <p>A specification for a time window to apply software updates.</p>
-            software_set_update_mode: <p>An option to define which software updates to apply.</p>
-            desired_software_set_id: <p>The ID of the software set to apply.</p>
-            device_creation_tags: <p>A map of the key-value pairs of the tag or tags to assign to the newly created devices for this environment.</p>
+            id (str): <p>The ID of the environment to update.</p>
+            name (str, optional): <p>The name of the environment to update.</p>
+            desktop_arn (str, optional): <p>The Amazon Resource Name (ARN) of the desktop to stream from Amazon WorkSpaces, WorkSpaces Secure Browser, or AppStream 2.0.</p>
+            desktop_endpoint (str, optional): <p>The URL for the identity provider login (only for environments that use AppStream 2.0).</p>
+            software_set_update_schedule (capo_workspaces_thin_client.types.software_set_update_schedule.SoftwareSetUpdateSchedule, optional): <p>An option to define if software updates should be applied within a maintenance window.</p>
+            maintenance_window (capo_workspaces_thin_client.types.maintenance_window.MaintenanceWindow, optional): <p>A specification for a time window to apply software updates.</p>
+            software_set_update_mode (capo_workspaces_thin_client.types.software_set_update_mode.SoftwareSetUpdateMode, optional): <p>An option to define which software updates to apply.</p>
+            desired_software_set_id (str, optional): <p>The ID of the software set to apply.</p>
+            device_creation_tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the newly created devices for this environment.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1379,8 +1379,8 @@ class AsyncWorkSpacesThinClientClient:
         """<p>Updates a software set.</p>
 
         Args:
-            id: <p>The ID of the software set to update.</p>
-            validation_status: <p>An option to define if the software set has been validated.</p>
+            id (str): <p>The ID of the software set to update.</p>
+            validation_status (capo_workspaces_thin_client.types.software_set_validation_status.SoftwareSetValidationStatus): <p>An option to define if the software set has been validated.</p>
 
         Raises:
             capo_workspaces_thin_client.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -373,8 +373,8 @@ class EMRClient:
         """<p>Adds an instance fleet to a running cluster.</p> <note> <p>The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x.</p> </note>
 
         Args:
-            cluster_id: <p>The unique identifier of the cluster.</p>
-            instance_fleet: <p>Specifies the configuration of the instance fleet.</p>
+            cluster_id (str, optional): <p>The unique identifier of the cluster.</p>
+            instance_fleet (capo_emr.types.instance_fleet_config.InstanceFleetConfig, optional): <p>Specifies the configuration of the instance fleet.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -427,8 +427,8 @@ class EMRClient:
         """<p>Adds one or more instance groups to a running cluster.</p>
 
         Args:
-            instance_groups: <p>Instance groups to add.</p>
-            job_flow_id: <p>Job flow in which to add the instance groups.</p>
+            instance_groups (list[capo_emr.types.instance_group_config.InstanceGroupConfig], optional): <p>Instance groups to add.</p>
+            job_flow_id (str, optional): <p>Job flow in which to add the instance groups.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -479,9 +479,9 @@ class EMRClient:
         """<p>AddJobFlowSteps adds new steps to a running cluster. A maximum of 256 steps are allowed in each job flow.</p> <p>If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using SSH to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop.</p> <p>A step specifies the location of a JAR file stored either on the master node of the cluster or in Amazon S3. Each step is performed by the main function of the main class of the JAR file. The main class can be specified either in the manifest of the JAR or by using the MainFunction parameter of the step.</p> <p>Amazon EMR executes each step in the order listed. For a step to be considered complete, the main function must exit with a zero exit code and all Hadoop jobs started while the step was running must have completed and run successfully.</p> <p>You can only add steps to a cluster that is in one of the following states: STARTING, BOOTSTRAPPING, RUNNING, or WAITING.</p> <note> <p>The string values passed into <code>HadoopJarStep</code> object cannot exceed a total of 10240 characters.</p> </note>
 
         Args:
-            job_flow_id: <p>A string that uniquely identifies the job flow. This identifier is returned by <a>RunJobFlow</a> and can also be obtained from <a>ListClusters</a>. </p>
-            steps: <p> A list of <a>StepConfig</a> to be executed by the job flow. </p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the runtime role for a step on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:service:region:account:resource</code>. </p> <p>For example, <code>arn:aws:IAM::1234567890:role/ReadOnly</code> is a correctly formatted runtime role ARN.</p>
+            job_flow_id (str, optional): <p>A string that uniquely identifies the job flow. This identifier is returned by <a>RunJobFlow</a> and can also be obtained from <a>ListClusters</a>. </p>
+            steps (list[capo_emr.types.step_config.StepConfig], optional): <p> A list of <a>StepConfig</a> to be executed by the job flow. </p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the runtime role for a step on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:service:region:account:resource</code>. </p> <p>For example, <code>arn:aws:IAM::1234567890:role/ReadOnly</code> is a correctly formatted runtime role ARN.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -532,9 +532,9 @@ class EMRClient:
         """<p>Adds tags to an Amazon EMR resource, such as a cluster or an Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-tags.html">Tag Clusters</a>. </p>
 
         Args:
-            resource_id: <p>The Amazon EMR resource identifier to which tags will be added. For example, a cluster identifier or an Amazon EMR Studio ID.</p>
-            tags: <p>A list of tags to associate with a resource. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters.</p>
-            cluster_id: <p>The ID of the cluster that scopes the tag operation. Required when the resource being tagged is a session-scoped resource.</p>
+            resource_id (str, optional): <p>The Amazon EMR resource identifier to which tags will be added. For example, a cluster identifier or an Amazon EMR Studio ID.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>A list of tags to associate with a resource. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters.</p>
+            cluster_id (str, optional): <p>The ID of the cluster that scopes the tag operation. Required when the resource being tagged is a session-scoped resource.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -588,9 +588,9 @@ class EMRClient:
         """<p>Cancels a pending step or steps in a running cluster. Available only in Amazon EMR versions 4.8.0 and later, excluding version 5.0.0. A maximum of 256 steps are allowed in each CancelSteps request. CancelSteps is idempotent but asynchronous; it does not guarantee that a step will be canceled, even if the request is successfully submitted. When you use Amazon EMR releases 5.28.0 and later, you can cancel steps that are in a <code>PENDING</code> or <code>RUNNING</code> state. In earlier versions of Amazon EMR, you can only cancel steps that are in a <code>PENDING</code> state. </p>
 
         Args:
-            cluster_id: <p>The <code>ClusterID</code> for the specified steps that will be canceled. Use <a>RunJobFlow</a> and <a>ListClusters</a> to get ClusterIDs. </p>
-            step_ids: <p>The list of <code>StepIDs</code> to cancel. Use <a>ListSteps</a> to get steps and their states for the specified cluster.</p>
-            step_cancellation_option: <p>The option to choose to cancel <code>RUNNING</code> steps. By default, the value is <code>SEND_INTERRUPT</code>.</p>
+            cluster_id (str, optional): <p>The <code>ClusterID</code> for the specified steps that will be canceled. Use <a>RunJobFlow</a> and <a>ListClusters</a> to get ClusterIDs. </p>
+            step_ids (list[str], optional): <p>The list of <code>StepIDs</code> to cancel. Use <a>ListSteps</a> to get steps and their states for the specified cluster.</p>
+            step_cancellation_option (capo_emr.types.step_cancellation_option.StepCancellationOption, optional): <p>The option to choose to cancel <code>RUNNING</code> steps. By default, the value is <code>SEND_INTERRUPT</code>.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -644,11 +644,11 @@ class EMRClient:
         """<p>Creates a persistent application user interface.</p>
 
         Args:
-            target_resource_arn: <p>The unique Amazon Resource Name (ARN) of the target resource.</p>
-            emr_containers_config: <p>The EMR containers configuration.</p>
-            tags: <p>Tags for the persistent application user interface.</p>
-            x_referer: <p>The cross reference for the persistent application user interface.</p>
-            profiler_type: <p>The profiler type for the persistent application user interface.</p>
+            target_resource_arn (str, optional): <p>The unique Amazon Resource Name (ARN) of the target resource.</p>
+            emr_containers_config (capo_emr.types.emr_containers_config.EMRContainersConfig, optional): <p>The EMR containers configuration.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>Tags for the persistent application user interface.</p>
+            x_referer (str, optional): <p>The cross reference for the persistent application user interface.</p>
+            profiler_type (capo_emr.types.profiler_type.ProfilerType, optional): <p>The profiler type for the persistent application user interface.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -703,8 +703,8 @@ class EMRClient:
         """<p>Creates a security configuration, which is stored in the service and can be specified when a cluster is created.</p>
 
         Args:
-            name: <p>The name of the security configuration.</p>
-            security_configuration: <p>The security configuration details in JSON format. For JSON parameters and examples, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-security-configurations.html">Use Security Configurations to Set Up Cluster Security</a> in the <i>Amazon EMR Management Guide</i>.</p>
+            name (str, optional): <p>The name of the security configuration.</p>
+            security_configuration (str, optional): <p>The security configuration details in JSON format. For JSON parameters and examples, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-security-configurations.html">Use Security Configurations to Set Up Cluster Security</a> in the <i>Amazon EMR Management Guide</i>.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -784,23 +784,23 @@ class EMRClient:
         """<p>Creates a new Amazon EMR Studio.</p>
 
         Args:
-            name: <p>A descriptive name for the Amazon EMR Studio.</p>
-            description: <p>A detailed description of the Amazon EMR Studio.</p>
-            auth_mode: <p>Specifies whether the Studio authenticates users using IAM or IAM Identity Center.</p>
-            vpc_id: <p>The ID of the Amazon Virtual Private Cloud (Amazon VPC) to associate with the Studio.</p>
-            subnet_ids: <p>A list of subnet IDs to associate with the Amazon EMR Studio. A Studio can have a maximum of 5 subnets. The subnets must belong to the VPC specified by <code>VpcId</code>. Studio users can create a Workspace in any of the specified subnets.</p>
-            service_role: <p>The IAM role that the Amazon EMR Studio assumes. The service role provides a way for Amazon EMR Studio to interoperate with other Amazon Web Services services.</p>
-            user_role: <p>The IAM user role that users and groups assume when logged in to an Amazon EMR Studio. Only specify a <code>UserRole</code> when you use IAM Identity Center authentication. The permissions attached to the <code>UserRole</code> can be scoped down for each user or group using session policies.</p>
-            workspace_security_group_id: <p>The ID of the Amazon EMR Studio Workspace security group. The Workspace security group allows outbound network traffic to resources in the Engine security group, and it must be in the same VPC specified by <code>VpcId</code>.</p>
-            engine_security_group_id: <p>The ID of the Amazon EMR Studio Engine security group. The Engine security group allows inbound network traffic from the Workspace security group, and it must be in the same VPC specified by <code>VpcId</code>.</p>
-            default_s3_location: <p>The Amazon S3 location to back up Amazon EMR Studio Workspaces and notebook files.</p>
-            idp_auth_url: <p>The authentication endpoint of your identity provider (IdP). Specify this value when you use IAM authentication and want to let federated users log in to a Studio with the Studio URL and credentials from your IdP. Amazon EMR Studio redirects users to this endpoint to enter credentials.</p>
-            idp_relay_state_parameter_name: <p>The name that your identity provider (IdP) uses for its <code>RelayState</code> parameter. For example, <code>RelayState</code> or <code>TargetSource</code>. Specify this value when you use IAM authentication and want to let federated users log in to a Studio using the Studio URL. The <code>RelayState</code> parameter differs by IdP.</p>
-            tags: <p>A list of tags to associate with the Amazon EMR Studio. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters.</p>
-            trusted_identity_propagation_enabled: <p> A Boolean indicating whether to enable Trusted identity propagation for the Studio. The default value is <code>false</code>. </p>
-            idc_user_assignment: <p> Specifies whether IAM Identity Center user assignment is <code>REQUIRED</code> or <code>OPTIONAL</code>. If the value is set to <code>REQUIRED</code>, users must be explicitly assigned to the Studio application to access the Studio. </p>
-            idc_instance_arn: <p> The ARN of the IAM Identity Center instance to create the Studio application. </p>
-            encryption_key_arn: <p>The KMS key identifier (ARN) used to encrypt Amazon EMR Studio workspace and notebook files when backed up to Amazon S3.</p>
+            name (str, optional): <p>A descriptive name for the Amazon EMR Studio.</p>
+            description (str, optional): <p>A detailed description of the Amazon EMR Studio.</p>
+            auth_mode (capo_emr.types.auth_mode.AuthMode, optional): <p>Specifies whether the Studio authenticates users using IAM or IAM Identity Center.</p>
+            vpc_id (str, optional): <p>The ID of the Amazon Virtual Private Cloud (Amazon VPC) to associate with the Studio.</p>
+            subnet_ids (list[str], optional): <p>A list of subnet IDs to associate with the Amazon EMR Studio. A Studio can have a maximum of 5 subnets. The subnets must belong to the VPC specified by <code>VpcId</code>. Studio users can create a Workspace in any of the specified subnets.</p>
+            service_role (str, optional): <p>The IAM role that the Amazon EMR Studio assumes. The service role provides a way for Amazon EMR Studio to interoperate with other Amazon Web Services services.</p>
+            user_role (str, optional): <p>The IAM user role that users and groups assume when logged in to an Amazon EMR Studio. Only specify a <code>UserRole</code> when you use IAM Identity Center authentication. The permissions attached to the <code>UserRole</code> can be scoped down for each user or group using session policies.</p>
+            workspace_security_group_id (str, optional): <p>The ID of the Amazon EMR Studio Workspace security group. The Workspace security group allows outbound network traffic to resources in the Engine security group, and it must be in the same VPC specified by <code>VpcId</code>.</p>
+            engine_security_group_id (str, optional): <p>The ID of the Amazon EMR Studio Engine security group. The Engine security group allows inbound network traffic from the Workspace security group, and it must be in the same VPC specified by <code>VpcId</code>.</p>
+            default_s3_location (str, optional): <p>The Amazon S3 location to back up Amazon EMR Studio Workspaces and notebook files.</p>
+            idp_auth_url (str, optional): <p>The authentication endpoint of your identity provider (IdP). Specify this value when you use IAM authentication and want to let federated users log in to a Studio with the Studio URL and credentials from your IdP. Amazon EMR Studio redirects users to this endpoint to enter credentials.</p>
+            idp_relay_state_parameter_name (str, optional): <p>The name that your identity provider (IdP) uses for its <code>RelayState</code> parameter. For example, <code>RelayState</code> or <code>TargetSource</code>. Specify this value when you use IAM authentication and want to let federated users log in to a Studio using the Studio URL. The <code>RelayState</code> parameter differs by IdP.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>A list of tags to associate with the Amazon EMR Studio. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters.</p>
+            trusted_identity_propagation_enabled (bool, optional): <p> A Boolean indicating whether to enable Trusted identity propagation for the Studio. The default value is <code>false</code>. </p>
+            idc_user_assignment (capo_emr.types.idc_user_assignment.IdcUserAssignment, optional): <p> Specifies whether IAM Identity Center user assignment is <code>REQUIRED</code> or <code>OPTIONAL</code>. If the value is set to <code>REQUIRED</code>, users must be explicitly assigned to the Studio application to access the Studio. </p>
+            idc_instance_arn (str, optional): <p> The ARN of the IAM Identity Center instance to create the Studio application. </p>
+            encryption_key_arn (str, optional): <p>The KMS key identifier (ARN) used to encrypt Amazon EMR Studio workspace and notebook files when backed up to Amazon S3.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -892,11 +892,11 @@ class EMRClient:
         """<p>Maps a user or group to the Amazon EMR Studio specified by <code>StudioId</code>, and applies a session policy to refine Studio permissions for that user or group. Use <code>CreateStudioSessionMapping</code> to assign users to a Studio when you use IAM Identity Center authentication. For instructions on how to assign users to a Studio when you use IAM authentication, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-manage-users.html#emr-studio-assign-users-groups">Assign a user or group to your EMR Studio</a>.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio to which the user or group will be mapped.</p>
-            identity_id: <p>The globally unique identifier (GUID) of the user or group from the IAM Identity Center Identity Store. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified, but not both.</p>
-            identity_name: <p>The name of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified, but not both.</p>
-            identity_type: <p>Specifies whether the identity to map to the Amazon EMR Studio is a user or a group.</p>
-            session_policy_arn: <p>The Amazon Resource Name (ARN) for the session policy that will be applied to the user or group. You should specify the ARN for the session policy that you want to apply, not the ARN of your user role. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-user-role.html">Create an Amazon EMR Studio User Role with Session Policies</a>.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio to which the user or group will be mapped.</p>
+            identity_id (str, optional): <p>The globally unique identifier (GUID) of the user or group from the IAM Identity Center Identity Store. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified, but not both.</p>
+            identity_name (str, optional): <p>The name of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified, but not both.</p>
+            identity_type (capo_emr.types.identity_type.IdentityType, optional): <p>Specifies whether the identity to map to the Amazon EMR Studio is a user or a group.</p>
+            session_policy_arn (str, optional): <p>The Amazon Resource Name (ARN) for the session policy that will be applied to the user or group. You should specify the ARN for the session policy that you want to apply, not the ARN of your user role. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-user-role.html">Create an Amazon EMR Studio User Role with Session Policies</a>.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -948,7 +948,7 @@ class EMRClient:
         """<p>Deletes a security configuration.</p>
 
         Args:
-            name: <p>The name of the security configuration.</p>
+            name (str, optional): <p>The name of the security configuration.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -996,7 +996,7 @@ class EMRClient:
         """<p>Removes an Amazon EMR Studio from the Studio metadata store.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1049,10 +1049,10 @@ class EMRClient:
         """<p>Removes a user or group from an Amazon EMR Studio.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio.</p>
-            identity_id: <p>The globally unique identifier (GUID) of the user or group to remove from the Amazon EMR Studio. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_name: <p>The name of the user name or group to remove from the Amazon EMR Studio. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_type: <p>Specifies whether the identity to delete from the Amazon EMR Studio is a user or a group.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio.</p>
+            identity_id (str, optional): <p>The globally unique identifier (GUID) of the user or group to remove from the Amazon EMR Studio. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_name (str, optional): <p>The name of the user name or group to remove from the Amazon EMR Studio. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_type (capo_emr.types.identity_type.IdentityType, optional): <p>Specifies whether the identity to delete from the Amazon EMR Studio is a user or a group.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -1102,7 +1102,7 @@ class EMRClient:
         """<p>Provides cluster-level details including status, hardware and software configuration, VPC settings, and so on.</p>
 
         Args:
-            cluster_id: <p>The identifier of the cluster to describe.</p>
+            cluster_id (str, optional): <p>The identifier of the cluster to describe.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1151,10 +1151,10 @@ class EMRClient:
         """Wait for cluster_running.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            cluster_id: <p>The identifier of the cluster to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str, optional): <p>The identifier of the cluster to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1231,10 +1231,10 @@ class EMRClient:
         """Wait for cluster_terminated.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            cluster_id: <p>The identifier of the cluster to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str, optional): <p>The identifier of the cluster to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1289,10 +1289,10 @@ class EMRClient:
         """<p>This API is no longer supported and will eventually be removed. We recommend you use <a>ListClusters</a>, <a>DescribeCluster</a>, <a>ListSteps</a>, <a>ListInstanceGroups</a> and <a>ListBootstrapActions</a> instead.</p> <p>DescribeJobFlows returns a list of job flows that match all of the supplied parameters. The parameters can include a list of job flow IDs, job flow states, and restrictions on job flow creation date and time.</p> <p>Regardless of supplied parameters, only job flows created within the last two months are returned.</p> <p>If no parameters are supplied, then job flows matching either of the following criteria are returned:</p> <ul> <li> <p>Job flows created and completed in the last two weeks</p> </li> <li> <p> Job flows created within the last two months that are in one of the following states: <code>RUNNING</code>, <code>WAITING</code>, <code>SHUTTING_DOWN</code>, <code>STARTING</code> </p> </li> </ul> <p>Amazon EMR can return a maximum of 512 job flow descriptions.</p>
 
         Args:
-            created_after: <p>Return only job flows created after this date and time.</p>
-            created_before: <p>Return only job flows created before this date and time.</p>
-            job_flow_ids: <p>Return only job flows whose job flow ID is contained in this list.</p>
-            job_flow_states: <p>Return only job flows whose state is contained in this list.</p>
+            created_after (datetime.datetime, optional): <p>Return only job flows created after this date and time.</p>
+            created_before (datetime.datetime, optional): <p>Return only job flows created before this date and time.</p>
+            job_flow_ids (list[str], optional): <p>Return only job flows whose job flow ID is contained in this list.</p>
+            job_flow_states (list[capo_emr.types.job_flow_execution_state.JobFlowExecutionState], optional): <p>Return only job flows whose state is contained in this list.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -1345,7 +1345,7 @@ class EMRClient:
         """<p>Provides details of a notebook execution.</p>
 
         Args:
-            notebook_execution_id: <p>The unique identifier of the notebook execution.</p>
+            notebook_execution_id (str, optional): <p>The unique identifier of the notebook execution.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -1395,7 +1395,7 @@ class EMRClient:
         """<p>Describes a persistent application user interface.</p>
 
         Args:
-            persistent_app_ui_id: <p>The identifier for the persistent application user interface.</p>
+            persistent_app_ui_id (str, optional): <p>The identifier for the persistent application user interface.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1445,9 +1445,9 @@ class EMRClient:
         """<p>Provides Amazon EMR release label details, such as the releases available the Region where the API request is run, and the available applications for a specific Amazon EMR release label. Can also list Amazon EMR releases that support a specified version of Spark.</p>
 
         Args:
-            release_label: <p>The target release label to be described.</p>
-            next_token: <p>The pagination token. Reserved for future use. Currently set to null.</p>
-            max_results: <p>Reserved for future use. Currently set to null.</p>
+            release_label (str, optional): <p>The target release label to be described.</p>
+            next_token (str, optional): <p>The pagination token. Reserved for future use. Currently set to null.</p>
+            max_results (int, optional): <p>Reserved for future use. Currently set to null.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1497,7 +1497,7 @@ class EMRClient:
         """<p>Provides the details of a security configuration by returning the configuration JSON.</p>
 
         Args:
-            name: <p>The name of the security configuration.</p>
+            name (str, optional): <p>The name of the security configuration.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1544,8 +1544,8 @@ class EMRClient:
         """<p>Provides more detail about the cluster step.</p>
 
         Args:
-            cluster_id: <p>The identifier of the cluster with steps to describe.</p>
-            step_id: <p>The identifier of the step to describe.</p>
+            cluster_id (str, optional): <p>The identifier of the cluster with steps to describe.</p>
+            step_id (str, optional): <p>The identifier of the step to describe.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1597,11 +1597,11 @@ class EMRClient:
         """Wait for step_complete.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            cluster_id: <p>The identifier of the cluster with steps to describe.</p>
-            step_id: <p>The identifier of the step to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str, optional): <p>The identifier of the cluster with steps to describe.</p>
+            step_id (str, optional): <p>The identifier of the step to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1664,7 +1664,7 @@ class EMRClient:
         """<p>Returns details for the specified Amazon EMR Studio including ID, Name, VPC, Studio access URL, and so on.</p>
 
         Args:
-            studio_id: <p>The Amazon EMR Studio ID.</p>
+            studio_id (str, optional): <p>The Amazon EMR Studio ID.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -1710,7 +1710,7 @@ class EMRClient:
         """<p>Returns the auto-termination policy for an Amazon EMR cluster.</p>
 
         Args:
-            cluster_id: <p>Specifies the ID of the Amazon EMR cluster for which the auto-termination policy will be fetched.</p>
+            cluster_id (str, optional): <p>Specifies the ID of the Amazon EMR cluster for which the auto-termination policy will be fetched.</p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1795,8 +1795,8 @@ class EMRClient:
         """<p>Provides temporary, HTTP basic credentials that are associated with a given runtime IAM role and used by a cluster with fine-grained access control activated. You can use these credentials to connect to cluster endpoints that support username and password authentication.</p>
 
         Args:
-            cluster_id: <p>The unique identifier of the cluster.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the runtime role for interactive workload submission on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:service:region:account:resource</code>.</p>
+            cluster_id (str, optional): <p>The unique identifier of the cluster.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the runtime role for interactive workload submission on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:service:region:account:resource</code>.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -1860,7 +1860,7 @@ class EMRClient:
         """<p>Fetches the attached managed scaling policy for an Amazon EMR cluster. </p>
 
         Args:
-            cluster_id: <p>Specifies the ID of the cluster for which the managed scaling policy will be fetched. </p>
+            cluster_id (str, optional): <p>Specifies the ID of the cluster for which the managed scaling policy will be fetched. </p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1914,11 +1914,11 @@ class EMRClient:
         """<p>The presigned URL properties for the cluster's application user interface.</p>
 
         Args:
-            cluster_id: <p>The cluster ID associated with the cluster's application user interface presigned URL.</p>
-            on_cluster_app_ui_type: <p>The application UI type associated with the cluster's application user interface presigned URL.</p>
-            application_id: <p>The application ID associated with the cluster's application user interface presigned URL.</p>
-            dry_run: <p>Determines if the user interface presigned URL is for a dry run.</p>
-            execution_role_arn: <p>The execution role ARN associated with the cluster's application user interface presigned URL.</p>
+            cluster_id (str, optional): <p>The cluster ID associated with the cluster's application user interface presigned URL.</p>
+            on_cluster_app_ui_type (capo_emr.types.on_cluster_app_ui_type.OnClusterAppUIType, optional): <p>The application UI type associated with the cluster's application user interface presigned URL.</p>
+            application_id (str, optional): <p>The application ID associated with the cluster's application user interface presigned URL.</p>
+            dry_run (bool, optional): <p>Determines if the user interface presigned URL is for a dry run.</p>
+            execution_role_arn (str, optional): <p>The execution role ARN associated with the cluster's application user interface presigned URL.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -1982,11 +1982,11 @@ class EMRClient:
         """<p>The presigned URL properties for the cluster's application user interface.</p>
 
         Args:
-            persistent_app_ui_id: <p>The persistent application user interface ID associated with the presigned URL.</p>
-            persistent_app_ui_type: <p>The persistent application user interface type associated with the presigned URL.</p>
-            application_id: <p>The application ID associated with the presigned URL.</p>
-            auth_proxy_call: <p>A boolean that represents if the caller is an authentication proxy call.</p>
-            execution_role_arn: <p>The execution role ARN associated with the presigned URL.</p>
+            persistent_app_ui_id (str, optional): <p>The persistent application user interface ID associated with the presigned URL.</p>
+            persistent_app_ui_type (capo_emr.types.persistent_app_ui_type.PersistentAppUIType, optional): <p>The persistent application user interface type associated with the presigned URL.</p>
+            application_id (str, optional): <p>The application ID associated with the presigned URL.</p>
+            auth_proxy_call (bool, optional): <p>A boolean that represents if the caller is an authentication proxy call.</p>
+            execution_role_arn (str, optional): <p>The execution role ARN associated with the presigned URL.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -2041,8 +2041,8 @@ class EMRClient:
         """<p>Returns detailed information about a session.</p>
 
         Args:
-            cluster_id: <p>The ID of the cluster that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            cluster_id (str, optional): <p>The ID of the cluster that the session belongs to.</p>
+            session_id (str, optional): <p>The ID of the session.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2089,8 +2089,8 @@ class EMRClient:
         """<p>Returns the Spark Connect endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a PySpark client to the session. Call this operation again when the token expires to obtain a new one.</p>
 
         Args:
-            cluster_id: <p>The ID of the cluster that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            cluster_id (str, optional): <p>The ID of the cluster that the session belongs to.</p>
+            session_id (str, optional): <p>The ID of the session.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2157,10 +2157,10 @@ class EMRClient:
         """<p>Fetches mapping details for the specified Amazon EMR Studio and identity (user or group).</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio.</p>
-            identity_id: <p>The globally unique identifier (GUID) of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_name: <p>The name of the user or group to fetch. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_type: <p>Specifies whether the identity to fetch is a user or a group.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio.</p>
+            identity_id (str, optional): <p>The globally unique identifier (GUID) of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_name (str, optional): <p>The name of the user or group to fetch. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_type (capo_emr.types.identity_type.IdentityType, optional): <p>Specifies whether the identity to fetch is a user or a group.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -2214,7 +2214,7 @@ class EMRClient:
         """<p>Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.</p>
 
         Args:
-            platform: <p>The platform to return. If you omit it, the response includes every platform.</p>
+            platform (capo_emr.types.system_tables_platform.SystemTablesPlatform, optional): <p>The platform to return. If you omit it, the response includes every platform.</p>
 
         Raises:
             capo_emr.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this operation.</p>
@@ -2263,8 +2263,8 @@ class EMRClient:
         """<p>Provides information about the bootstrap actions associated with a cluster.</p>
 
         Args:
-            cluster_id: <p>The cluster identifier for the bootstrap actions to list.</p>
-            marker: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            cluster_id (str, optional): <p>The cluster identifier for the bootstrap actions to list.</p>
+            marker (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2339,10 +2339,10 @@ class EMRClient:
         """<p>Provides the status of all clusters visible to this Amazon Web Services account. Allows you to filter the list of clusters based on certain criteria; for example, filtering by cluster creation date and time or by status. This call returns a maximum of 50 clusters in unsorted order per call, but returns a marker to track the paging of the cluster list across multiple ListClusters calls.</p>
 
         Args:
-            created_after: <p>The creation date and time beginning value filter for listing clusters.</p>
-            created_before: <p>The creation date and time end value filter for listing clusters.</p>
-            cluster_states: <p>The cluster state filters to apply when listing clusters. Clusters that change state while this action runs may be not be returned as expected in the list of clusters.</p>
-            marker: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            created_after (datetime.datetime, optional): <p>The creation date and time beginning value filter for listing clusters.</p>
+            created_before (datetime.datetime, optional): <p>The creation date and time end value filter for listing clusters.</p>
+            cluster_states (list[capo_emr.types.cluster_state.ClusterState], optional): <p>The cluster state filters to apply when listing clusters. Clusters that change state while this action runs may be not be returned as expected in the list of clusters.</p>
+            marker (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2423,8 +2423,8 @@ class EMRClient:
         """<p>Lists all available details about the instance fleets in a cluster.</p> <note> <p>The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions.</p> </note>
 
         Args:
-            cluster_id: <p>The unique identifier of the cluster.</p>
-            marker: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            cluster_id (str, optional): <p>The unique identifier of the cluster.</p>
+            marker (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2495,8 +2495,8 @@ class EMRClient:
         """<p>Provides all available details about the instance groups in a cluster.</p>
 
         Args:
-            cluster_id: <p>The identifier of the cluster for which to list the instance groups.</p>
-            marker: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            cluster_id (str, optional): <p>The identifier of the cluster for which to list the instance groups.</p>
+            marker (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2582,13 +2582,13 @@ class EMRClient:
         """<p>Provides information for all active Amazon EC2 instances and Amazon EC2 instances terminated in the last 30 days, up to a maximum of 2,000. Amazon EC2 instances in any of the following states are considered active: AWAITING_FULFILLMENT, PROVISIONING, BOOTSTRAPPING, RUNNING.</p>
 
         Args:
-            cluster_id: <p>The identifier of the cluster for which to list the instances.</p>
-            instance_group_id: <p>The identifier of the instance group for which to list the instances.</p>
-            instance_group_types: <p>The type of instance group for which to list the instances.</p>
-            instance_fleet_id: <p>The unique identifier of the instance fleet.</p>
-            instance_fleet_type: <p>The node type of the instance fleet. For example MASTER, CORE, or TASK.</p>
-            instance_states: <p>A list of instance states that will filter the instances returned with this request.</p>
-            marker: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            cluster_id (str, optional): <p>The identifier of the cluster for which to list the instances.</p>
+            instance_group_id (str, optional): <p>The identifier of the instance group for which to list the instances.</p>
+            instance_group_types (list[capo_emr.types.instance_group_type.InstanceGroupType], optional): <p>The type of instance group for which to list the instances.</p>
+            instance_fleet_id (str, optional): <p>The unique identifier of the instance fleet.</p>
+            instance_fleet_type (capo_emr.types.instance_fleet_type.InstanceFleetType, optional): <p>The node type of the instance fleet. For example MASTER, CORE, or TASK.</p>
+            instance_states (list[capo_emr.types.instance_state.InstanceState], optional): <p>A list of instance states that will filter the instances returned with this request.</p>
+            marker (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2697,12 +2697,12 @@ class EMRClient:
         """<p>Provides summaries of all notebook executions. You can filter the list based on multiple criteria such as status, time range, and editor id. Returns a maximum of 50 notebook executions and a marker to track the paging of a longer notebook execution list across multiple <code>ListNotebookExecutions</code> calls.</p>
 
         Args:
-            editor_id: <p>The unique ID of the editor associated with the notebook execution.</p>
-            status: <p>The status filter for listing notebook executions.</p> <ul> <li> <p> <code>START_PENDING</code> indicates that the cluster has received the execution request but execution has not begun.</p> </li> <li> <p> <code>STARTING</code> indicates that the execution is starting on the cluster.</p> </li> <li> <p> <code>RUNNING</code> indicates that the execution is being processed by the cluster.</p> </li> <li> <p> <code>FINISHING</code> indicates that execution processing is in the final stages.</p> </li> <li> <p> <code>FINISHED</code> indicates that the execution has completed without error.</p> </li> <li> <p> <code>FAILING</code> indicates that the execution is failing and will not finish successfully.</p> </li> <li> <p> <code>FAILED</code> indicates that the execution failed.</p> </li> <li> <p> <code>STOP_PENDING</code> indicates that the cluster has received a <code>StopNotebookExecution</code> request and the stop is pending.</p> </li> <li> <p> <code>STOPPING</code> indicates that the cluster is in the process of stopping the execution as a result of a <code>StopNotebookExecution</code> request.</p> </li> <li> <p> <code>STOPPED</code> indicates that the execution stopped because of a <code>StopNotebookExecution</code> request.</p> </li> </ul>
-            from_: <p>The beginning of time range filter for listing notebook executions. The default is the timestamp of 30 days ago.</p>
-            to: <p>The end of time range filter for listing notebook executions. The default is the current timestamp.</p>
-            marker: <p>The pagination token, returned by a previous <code>ListNotebookExecutions</code> call, that indicates the start of the list for this <code>ListNotebookExecutions</code> call.</p>
-            execution_engine_id: <p>The unique ID of the execution engine.</p>
+            editor_id (str, optional): <p>The unique ID of the editor associated with the notebook execution.</p>
+            status (capo_emr.types.notebook_execution_status.NotebookExecutionStatus, optional): <p>The status filter for listing notebook executions.</p> <ul> <li> <p> <code>START_PENDING</code> indicates that the cluster has received the execution request but execution has not begun.</p> </li> <li> <p> <code>STARTING</code> indicates that the execution is starting on the cluster.</p> </li> <li> <p> <code>RUNNING</code> indicates that the execution is being processed by the cluster.</p> </li> <li> <p> <code>FINISHING</code> indicates that execution processing is in the final stages.</p> </li> <li> <p> <code>FINISHED</code> indicates that the execution has completed without error.</p> </li> <li> <p> <code>FAILING</code> indicates that the execution is failing and will not finish successfully.</p> </li> <li> <p> <code>FAILED</code> indicates that the execution failed.</p> </li> <li> <p> <code>STOP_PENDING</code> indicates that the cluster has received a <code>StopNotebookExecution</code> request and the stop is pending.</p> </li> <li> <p> <code>STOPPING</code> indicates that the cluster is in the process of stopping the execution as a result of a <code>StopNotebookExecution</code> request.</p> </li> <li> <p> <code>STOPPED</code> indicates that the execution stopped because of a <code>StopNotebookExecution</code> request.</p> </li> </ul>
+            from_ (datetime.datetime, optional): <p>The beginning of time range filter for listing notebook executions. The default is the timestamp of 30 days ago.</p>
+            to (datetime.datetime, optional): <p>The end of time range filter for listing notebook executions. The default is the current timestamp.</p>
+            marker (str, optional): <p>The pagination token, returned by a previous <code>ListNotebookExecutions</code> call, that indicates the start of the list for this <code>ListNotebookExecutions</code> call.</p>
+            execution_engine_id (str, optional): <p>The unique ID of the execution engine.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -2798,9 +2798,9 @@ class EMRClient:
         """<p>Retrieves release labels of Amazon EMR services in the Region where the API is called.</p>
 
         Args:
-            filters: <p>Filters the results of the request. <code>Prefix</code> specifies the prefix of release labels to return. <code>Application</code> specifies the application (with/without version) of release labels to return.</p>
-            next_token: <p>Specifies the next page of results. If <code>NextToken</code> is not specified, which is usually the case for the first request of ListReleaseLabels, the first page of results are determined by other filtering parameters or by the latest version. The <code>ListReleaseLabels</code> request fails if the identity (Amazon Web Services account ID) and all filtering parameters are different from the original request, or if the <code>NextToken</code> is expired or tampered with.</p>
-            max_results: <p>Defines the maximum number of release labels to return in a single response. The default is <code>100</code>.</p>
+            filters (capo_emr.types.release_label_filter.ReleaseLabelFilter, optional): <p>Filters the results of the request. <code>Prefix</code> specifies the prefix of release labels to return. <code>Application</code> specifies the application (with/without version) of release labels to return.</p>
+            next_token (str, optional): <p>Specifies the next page of results. If <code>NextToken</code> is not specified, which is usually the case for the first request of ListReleaseLabels, the first page of results are determined by other filtering parameters or by the latest version. The <code>ListReleaseLabels</code> request fails if the identity (Amazon Web Services account ID) and all filtering parameters are different from the original request, or if the <code>NextToken</code> is expired or tampered with.</p>
+            max_results (int, optional): <p>Defines the maximum number of release labels to return in a single response. The default is <code>100</code>.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2876,7 +2876,7 @@ class EMRClient:
         """<p>Lists all the security configurations visible to this account, providing their creation dates and times, and their names. This call returns a maximum of 50 clusters per call, but returns a marker to track the paging of the cluster list across multiple ListSecurityConfigurations calls.</p>
 
         Args:
-            marker: <p>The pagination token that indicates the set of results to retrieve.</p>
+            marker (str, optional): <p>The pagination token that indicates the set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -2949,10 +2949,10 @@ class EMRClient:
         """<p>Lists the sessions on a cluster. You can filter the results by session state. Newer sessions are returned first.</p>
 
         Args:
-            cluster_id: <p>The ID of the cluster to list sessions for.</p>
-            session_states: <p>An optional filter that limits the results to sessions in the specified states.</p>
-            next_token: <p>The pagination token returned by a previous <code>ListSessions</code> call. Use it to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of sessions to return in each page of results.</p>
+            cluster_id (str, optional): <p>The ID of the cluster to list sessions for.</p>
+            session_states (list[capo_emr.types.session_state.SessionState], optional): <p>An optional filter that limits the results to sessions in the specified states.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous <code>ListSessions</code> call. Use it to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in each page of results.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3037,10 +3037,10 @@ class EMRClient:
         """<p>Provides a list of steps for the cluster in reverse order unless you specify <code>stepIds</code> with the request or filter by <code>StepStates</code>. You can specify a maximum of 10 <code>stepIDs</code>. The CLI automatically paginates results to return a list greater than 50 steps. To return more than 50 steps using the CLI, specify a <code>Marker</code>, which is a pagination token that indicates the next set of steps to retrieve.</p>
 
         Args:
-            cluster_id: <p>The identifier of the cluster for which to list the steps.</p>
-            step_states: <p>The filter to limit the step list based on certain states.</p>
-            step_ids: <p>The filter to limit the step list based on the identifier of the steps. You can specify a maximum of ten Step IDs. The character constraint applies to the overall length of the array.</p>
-            marker: <p>The maximum number of steps that a single <code>ListSteps</code> action returns is 50. To return a longer list of steps, use multiple <code>ListSteps</code> actions along with the <code>Marker</code> parameter, which is a pagination token that indicates the next set of results to retrieve.</p>
+            cluster_id (str, optional): <p>The identifier of the cluster for which to list the steps.</p>
+            step_states (list[capo_emr.types.step_state.StepState], optional): <p>The filter to limit the step list based on certain states.</p>
+            step_ids (list[str], optional): <p>The filter to limit the step list based on the identifier of the steps. You can specify a maximum of ten Step IDs. The character constraint applies to the overall length of the array.</p>
+            marker (str, optional): <p>The maximum number of steps that a single <code>ListSteps</code> action returns is 50. To return a longer list of steps, use multiple <code>ListSteps</code> actions along with the <code>Marker</code> parameter, which is a pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3116,7 +3116,7 @@ class EMRClient:
         """<p>Returns a list of all Amazon EMR Studios associated with the Amazon Web Services account. The list includes details such as ID, Studio Access URL, and creation time for each Studio.</p>
 
         Args:
-            marker: <p>The pagination token that indicates the set of results to retrieve.</p>
+            marker (str, optional): <p>The pagination token that indicates the set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3184,9 +3184,9 @@ class EMRClient:
         """<p>Returns a list of all user or group session mappings for the Amazon EMR Studio specified by <code>StudioId</code>.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio.</p>
-            identity_type: <p>Specifies whether to return session mappings for users or groups. If not specified, the results include session mapping details for both users and groups.</p>
-            marker: <p>The pagination token that indicates the set of results to retrieve.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio.</p>
+            identity_type (capo_emr.types.identity_type.IdentityType, optional): <p>Specifies whether to return session mappings for users or groups. If not specified, the results include session mapping details for both users and groups.</p>
+            marker (str, optional): <p>The pagination token that indicates the set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -3263,8 +3263,8 @@ class EMRClient:
         """<p>A list of the instance types that Amazon EMR supports. You can filter the list by Amazon Web Services Region and Amazon EMR release. </p>
 
         Args:
-            release_label: <p>The Amazon EMR release label determines the <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-app-versions-6.x.html">versions of open-source application packages</a> that Amazon EMR has installed on the cluster. Release labels are in the format <code>emr-x.x.x</code>, where x.x.x is an Amazon EMR release number such as <code>emr-6.10.0</code>. For more information about Amazon EMR releases and their included application versions and features, see the <i> <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html">Amazon EMR Release Guide</a> </i>.</p>
-            marker: <p>The pagination token that marks the next set of results to retrieve.</p>
+            release_label (str, optional): <p>The Amazon EMR release label determines the <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-app-versions-6.x.html">versions of open-source application packages</a> that Amazon EMR has installed on the cluster. Release labels are in the format <code>emr-x.x.x</code>, where x.x.x is an Amazon EMR release number such as <code>emr-6.10.0</code>. For more information about Amazon EMR releases and their included application versions and features, see the <i> <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html">Amazon EMR Release Guide</a> </i>.</p>
+            marker (str, optional): <p>The pagination token that marks the next set of results to retrieve.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3336,9 +3336,9 @@ class EMRClient:
         """<p>Modifies the number of steps that can be executed concurrently for the cluster specified using ClusterID.</p>
 
         Args:
-            cluster_id: <p>The unique identifier of the cluster.</p>
-            step_concurrency_level: <p>The number of steps that can be executed concurrently. You can specify a minimum of 1 step and a maximum of 256 steps. We recommend that you do not change this parameter while steps are running or the <code>ActionOnFailure</code> setting may not behave as expected. For more information see <a>Step$ActionOnFailure</a>.</p>
-            extended_support: <p>Reserved.</p>
+            cluster_id (str, optional): <p>The unique identifier of the cluster.</p>
+            step_concurrency_level (int, optional): <p>The number of steps that can be executed concurrently. You can specify a minimum of 1 step and a maximum of 256 steps. We recommend that you do not change this parameter while steps are running or the <code>ActionOnFailure</code> setting may not behave as expected. For more information see <a>Step$ActionOnFailure</a>.</p>
+            extended_support (bool, optional): <p>Reserved.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -3391,8 +3391,8 @@ class EMRClient:
         """<p>Modifies the target On-Demand and target Spot capacities for the instance fleet with the specified InstanceFleetID within the cluster specified using ClusterID. The call either succeeds or fails atomically.</p> <note> <p>The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions.</p> </note>
 
         Args:
-            cluster_id: <p>The unique identifier of the cluster.</p>
-            instance_fleet: <p>The configuration parameters of the instance fleet.</p>
+            cluster_id (str, optional): <p>The unique identifier of the cluster.</p>
+            instance_fleet (capo_emr.types.instance_fleet_modify_config.InstanceFleetModifyConfig, optional): <p>The configuration parameters of the instance fleet.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3441,8 +3441,8 @@ class EMRClient:
         """<p>ModifyInstanceGroups modifies the number of nodes and configuration settings of an instance group. The input parameters include the new target instance count for the group and the instance group ID. The call will either succeed or fail atomically.</p>
 
         Args:
-            cluster_id: <p>The ID of the cluster to which the instance group belongs.</p>
-            instance_groups: <p>Instance groups to change.</p>
+            cluster_id (str, optional): <p>The ID of the cluster to which the instance group belongs.</p>
+            instance_groups (list[capo_emr.types.instance_group_modify_config.InstanceGroupModifyConfig], optional): <p>Instance groups to change.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -3493,9 +3493,9 @@ class EMRClient:
         """<p>Creates or updates an automatic scaling policy for a core instance group or task instance group in an Amazon EMR cluster. The automatic scaling policy defines how an instance group dynamically adds and terminates Amazon EC2 instances in response to the value of a CloudWatch metric.</p>
 
         Args:
-            cluster_id: <p>Specifies the ID of a cluster. The instance group to which the automatic scaling policy is applied is within this cluster.</p>
-            instance_group_id: <p>Specifies the ID of the instance group to which the automatic scaling policy is applied.</p>
-            auto_scaling_policy: <p>Specifies the definition of the automatic scaling policy.</p>
+            cluster_id (str, optional): <p>Specifies the ID of a cluster. The instance group to which the automatic scaling policy is applied is within this cluster.</p>
+            instance_group_id (str, optional): <p>Specifies the ID of the instance group to which the automatic scaling policy is applied.</p>
+            auto_scaling_policy (capo_emr.types.auto_scaling_policy.AutoScalingPolicy, optional): <p>Specifies the definition of the automatic scaling policy.</p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3546,8 +3546,8 @@ class EMRClient:
         """<note> <p>Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0 and later. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html">Using an auto-termination policy</a>.</p> </note> <p>Creates or updates an auto-termination policy for an Amazon EMR cluster. An auto-termination policy defines the amount of idle time in seconds after which a cluster automatically terminates. For alternative cluster termination options, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-termination.html">Control cluster termination</a>.</p>
 
         Args:
-            cluster_id: <p>Specifies the ID of the Amazon EMR cluster to which the auto-termination policy will be attached.</p>
-            auto_termination_policy: <p>Specifies the auto-termination policy to attach to the cluster.</p>
+            cluster_id (str, optional): <p>Specifies the ID of the Amazon EMR cluster to which the auto-termination policy will be attached.</p>
+            auto_termination_policy (capo_emr.types.auto_termination_policy.AutoTerminationPolicy, optional): <p>Specifies the auto-termination policy to attach to the cluster.</p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3595,7 +3595,7 @@ class EMRClient:
         """<p>Creates or updates an Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/configure-block-public-access.html">Configure Block Public Access for Amazon EMR</a> in the <i>Amazon EMR Management Guide</i>.</p>
 
         Args:
-            block_public_access_configuration: <p>A configuration for Amazon EMR block public access. The configuration applies to all clusters created in your account for the current Region. The configuration specifies whether block public access is enabled. If block public access is enabled, security groups associated with the cluster cannot have rules that allow inbound traffic from 0.0.0.0/0 or ::/0 on a port, unless the port is specified as an exception using <code>PermittedPublicSecurityGroupRuleRanges</code> in the <code>BlockPublicAccessConfiguration</code>. By default, Port 22 (SSH) is an exception, and public access is allowed on this port. You can change this by updating <code>BlockPublicSecurityGroupRules</code> to remove the exception.</p> <note> <p>For accounts that created clusters in a Region before November 25, 2019, block public access is disabled by default in that Region. To use this feature, you must manually enable and configure it. For accounts that did not create an Amazon EMR cluster in a Region before this date, block public access is enabled by default in that Region.</p> </note>
+            block_public_access_configuration (capo_emr.types.block_public_access_configuration.BlockPublicAccessConfiguration, optional): <p>A configuration for Amazon EMR block public access. The configuration applies to all clusters created in your account for the current Region. The configuration specifies whether block public access is enabled. If block public access is enabled, security groups associated with the cluster cannot have rules that allow inbound traffic from 0.0.0.0/0 or ::/0 on a port, unless the port is specified as an exception using <code>PermittedPublicSecurityGroupRuleRanges</code> in the <code>BlockPublicAccessConfiguration</code>. By default, Port 22 (SSH) is an exception, and public access is allowed on this port. You can change this by updating <code>BlockPublicSecurityGroupRules</code> to remove the exception.</p> <note> <p>For accounts that created clusters in a Region before November 25, 2019, block public access is disabled by default in that Region. To use this feature, you must manually enable and configure it. For accounts that did not create an Amazon EMR cluster in a Region before this date, block public access is enabled by default in that Region.</p> </note>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -3648,8 +3648,8 @@ class EMRClient:
         """<p>Creates or updates a managed scaling policy for an Amazon EMR cluster. The managed scaling policy defines the limits for resources, such as Amazon EC2 instances that can be added or terminated from a cluster. The policy only applies to the core and task nodes. The master node cannot be scaled after initial configuration. </p>
 
         Args:
-            cluster_id: <p>Specifies the ID of an Amazon EMR cluster where the managed scaling policy is attached. </p>
-            managed_scaling_policy: <p>Specifies the constraints for the managed scaling policy. </p>
+            cluster_id (str, optional): <p>Specifies the ID of an Amazon EMR cluster where the managed scaling policy is attached. </p>
+            managed_scaling_policy (capo_emr.types.managed_scaling_policy.ManagedScalingPolicy, optional): <p>Specifies the constraints for the managed scaling policy. </p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3697,7 +3697,7 @@ class EMRClient:
         """<p>Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call <code>GetSystemTablesConfiguration</code> to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports <code>PROVISIONING</code> until it is ready. Use <code>GetSystemTablesConfiguration</code> to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a <code>ConflictException</code>. Wait a few minutes and retry.</p>
 
         Args:
-            platforms: <p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>
+            platforms (list[capo_emr.types.system_tables_configuration.SystemTablesConfiguration], optional): <p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>
 
         Raises:
             capo_emr.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this operation.</p>
@@ -3751,8 +3751,8 @@ class EMRClient:
         """<p>Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster.</p>
 
         Args:
-            cluster_id: <p>Specifies the ID of a cluster. The instance group to which the automatic scaling policy is applied is within this cluster.</p>
-            instance_group_id: <p>Specifies the ID of the instance group to which the scaling policy is applied.</p>
+            cluster_id (str, optional): <p>Specifies the ID of a cluster. The instance group to which the automatic scaling policy is applied is within this cluster.</p>
+            instance_group_id (str, optional): <p>Specifies the ID of the instance group to which the scaling policy is applied.</p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3798,7 +3798,7 @@ class EMRClient:
         """<p>Removes an auto-termination policy from an Amazon EMR cluster.</p>
 
         Args:
-            cluster_id: <p>Specifies the ID of the Amazon EMR cluster from which the auto-termination policy will be removed.</p>
+            cluster_id (str, optional): <p>Specifies the ID of the Amazon EMR cluster from which the auto-termination policy will be removed.</p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3842,7 +3842,7 @@ class EMRClient:
         """<p> Removes a managed scaling policy from a specified Amazon EMR cluster. </p>
 
         Args:
-            cluster_id: <p> Specifies the ID of the cluster from which the managed scaling policy will be removed. </p>
+            cluster_id (str, optional): <p> Specifies the ID of the cluster from which the managed scaling policy will be removed. </p>
 
         Raises:
             capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3888,9 +3888,9 @@ class EMRClient:
         """<p>Removes tags from an Amazon EMR resource, such as a cluster or Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-tags.html">Tag Clusters</a>. </p> <p>The following example removes the stack tag with value Prod from a cluster:</p>
 
         Args:
-            resource_id: <p>The Amazon EMR resource identifier from which tags will be removed. For example, a cluster identifier or an Amazon EMR Studio ID.</p>
-            tag_keys: <p>A list of tag keys to remove from the resource.</p>
-            cluster_id: <p>The ID of the cluster that scopes the tag operation. Required when the resource being untagged is a session-scoped resource.</p>
+            resource_id (str, optional): <p>The Amazon EMR resource identifier from which tags will be removed. For example, a cluster identifier or an Amazon EMR Studio ID.</p>
+            tag_keys (list[str], optional): <p>A list of tag keys to remove from the resource.</p>
+            cluster_id (str, optional): <p>The ID of the cluster that scopes the tag operation. Required when the resource being untagged is a session-scoped resource.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -4012,40 +4012,40 @@ class EMRClient:
         """<p>RunJobFlow creates and starts running a new cluster (job flow). The cluster runs the steps specified. After the steps complete, the cluster stops and the HDFS partition is lost. To prevent loss of data, configure the last step of the job flow to store results in Amazon S3. If the <a>JobFlowInstancesConfig</a> <code>KeepJobFlowAliveWhenNoSteps</code> parameter is set to <code>TRUE</code>, the cluster transitions to the WAITING state rather than shutting down after the steps have completed. </p> <p>For additional protection, you can set the <a>JobFlowInstancesConfig</a> <code>TerminationProtected</code> parameter to <code>TRUE</code> to lock the cluster and prevent it from being terminated by API call, user intervention, or in the event of a job flow error.</p> <p>A maximum of 256 steps are allowed in each job flow.</p> <p>If your cluster is long-running (such as a Hive data warehouse) or complex, you may require more than 256 steps to process your data. You can bypass the 256-step limitation in various ways, including using the SSH shell to connect to the master node and submitting queries directly to the software running on the master node, such as Hive and Hadoop.</p> <p>For long-running clusters, we recommend that you periodically store your results.</p> <note> <p>The instance fleets configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions. The RunJobFlow request can contain InstanceFleets parameters or InstanceGroups parameters, but not both.</p> </note>
 
         Args:
-            name: <p>The name of the job flow.</p>
-            log_uri: <p>The location in Amazon S3 to write the log files of the job flow. If a value is not provided, logs are not created.</p>
-            log_encryption_kms_key_id: <p>The KMS key used for encrypting log files. If a value is not provided, the logs remain encrypted by AES-256. This attribute is only available with Amazon EMR releases 5.30.0 and later, excluding Amazon EMR 6.0.0.</p>
-            additional_info: <p>A JSON string for selecting additional features.</p>
-            ami_version: <p>Applies only to Amazon EMR AMI versions 3.x and 2.x. For Amazon EMR releases 4.0 and later, <code>ReleaseLabel</code> is used. To specify a custom AMI, use <code>CustomAmiID</code>.</p>
-            release_label: <p>The Amazon EMR release label, which determines the version of open-source application packages installed on the cluster. Release labels are in the form <code>emr-x.x.x</code>, where x.x.x is an Amazon EMR release version such as <code>emr-5.14.0</code>. For more information about Amazon EMR release versions and included application versions and features, see <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/">https://docs.aws.amazon.com/emr/latest/ReleaseGuide/</a>. The release label applies only to Amazon EMR releases version 4.0 and later. Earlier versions use <code>AmiVersion</code>.</p>
-            instances: <p>A specification of the number and type of Amazon EC2 instances.</p>
-            steps: <p>A list of steps to run.</p>
-            step_execution_role_arn: <p>The Amazon Resource Name (ARN) of the runtime role for steps specified in the RunJobFlow request. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:iam::account-id:role/role-name</code>.</p> <p>For example, <code>arn:aws:iam::1234567890:role/ReadOnly</code> is a correctly formatted runtime role ARN.</p> <p>This parameter applies only to steps included in the <code>Steps</code> parameter of this RunJobFlow request. It does not apply to steps added later to the cluster.</p>
-            bootstrap_actions: <p>A list of bootstrap actions to run before Hadoop starts on the cluster nodes.</p>
-            supported_products: <note> <p>For Amazon EMR releases 3.x and 2.x. For Amazon EMR releases 4.x and later, use Applications.</p> </note> <p>A list of strings that indicates third-party software to use. For more information, see the <a href="https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf">Amazon EMR Developer Guide</a>. Currently supported values are:</p> <ul> <li> <p>"mapr-m3" - launch the job flow using MapR M3 Edition.</p> </li> <li> <p>"mapr-m5" - launch the job flow using MapR M5 Edition.</p> </li> </ul>
-            new_supported_products: <note> <p>For Amazon EMR releases 3.x and 2.x. For Amazon EMR releases 4.x and later, use Applications.</p> </note> <p>A list of strings that indicates third-party software to use with the job flow that accepts a user argument list. Amazon EMR accepts and forwards the argument list to the corresponding installation script as bootstrap action arguments. For more information, see "Launch a Job Flow on the MapR Distribution for Hadoop" in the <a href="https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf">Amazon EMR Developer Guide</a>. Supported values are:</p> <ul> <li> <p>"mapr-m3" - launch the cluster using MapR M3 Edition.</p> </li> <li> <p>"mapr-m5" - launch the cluster using MapR M5 Edition.</p> </li> <li> <p>"mapr" with the user arguments specifying "--edition,m3" or "--edition,m5" - launch the job flow using MapR M3 or M5 Edition respectively.</p> </li> <li> <p>"mapr-m7" - launch the cluster using MapR M7 Edition.</p> </li> <li> <p>"hunk" - launch the cluster with the Hunk Big Data Analytics Platform.</p> </li> <li> <p>"hue"- launch the cluster with Hue installed.</p> </li> <li> <p>"spark" - launch the cluster with Apache Spark installed.</p> </li> <li> <p>"ganglia" - launch the cluster with the Ganglia Monitoring System installed.</p> </li> </ul>
-            applications: <p>Applies to Amazon EMR releases 4.0 and later. A case-insensitive list of applications for Amazon EMR to install and configure when launching the cluster. For a list of applications available for each Amazon EMR release version, see the <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/">Amazon EMRRelease Guide</a>.</p>
-            configurations: <p>For Amazon EMR releases 4.0 and later. The list of configurations supplied for the Amazon EMR cluster that you are creating.</p>
-            visible_to_all_users: <important> <p>The VisibleToAllUsers parameter is no longer supported. By default, the value is set to <code>true</code>. Setting it to <code>false</code> now has no effect.</p> </important> <p>Set this value to <code>true</code> so that IAM principals in the Amazon Web Services account associated with the cluster can perform Amazon EMR actions on the cluster that their IAM policies allow. This value defaults to <code>true</code> for clusters created using the Amazon EMR API or the CLI <a href="https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html">create-cluster</a> command.</p> <p>When set to <code>false</code>, only the IAM principal that created the cluster and the Amazon Web Services account root user can perform Amazon EMR actions for the cluster, regardless of the IAM permissions policies attached to other IAM principals. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/security_IAM_emr-with-IAM.html#security_set_visible_to_all_users">Understanding the Amazon EMR cluster VisibleToAllUsers setting</a> in the <i>Amazon EMR Management Guide</i>.</p>
-            job_flow_role: <p>Also called instance profile and Amazon EC2 role. An IAM role for an Amazon EMR cluster. The Amazon EC2 instances of the cluster assume this role. The default role is <code>EMR_EC2_DefaultRole</code>. In order to use the default role, you must have already created it using the CLI or console.</p>
-            service_role: <p>The IAM role that Amazon EMR assumes in order to access Amazon Web Services resources on your behalf. If you've created a custom service role path, you must specify it for the service role when you launch your cluster.</p>
-            tags: <p>A list of tags to associate with a cluster and propagate to Amazon EC2 instances.</p>
-            security_configuration: <p>The name of a security configuration to apply to the cluster.</p>
-            auto_scaling_role: <p>An IAM role for automatic scaling policies. The default role is <code>EMR_AutoScaling_DefaultRole</code>. The IAM role provides permissions that the automatic scaling feature requires to launch and terminate Amazon EC2 instances in an instance group.</p>
-            scale_down_behavior: <p>Specifies the way that individual Amazon EC2 instances terminate when an automatic scale-in activity occurs or an instance group is resized. <code>TERMINATE_AT_INSTANCE_HOUR</code> indicates that Amazon EMR terminates nodes at the instance-hour boundary, regardless of when the request to terminate the instance was submitted. This option is only available with Amazon EMR 5.1.0 and later and is the default for clusters created using that version. <code>TERMINATE_AT_TASK_COMPLETION</code> indicates that Amazon EMR adds nodes to a deny list and drains tasks from nodes before terminating the Amazon EC2 instances, regardless of the instance-hour boundary. With either behavior, Amazon EMR removes the least active nodes first and blocks instance termination if it could lead to HDFS corruption. <code>TERMINATE_AT_TASK_COMPLETION</code> available only in Amazon EMR releases 4.1.0 and later, and is the default for releases of Amazon EMR earlier than 5.1.0.</p>
-            custom_ami_id: <p>Available only in Amazon EMR releases 5.7.0 and later. The ID of a custom Amazon EBS-backed Linux AMI. If specified, Amazon EMR uses this AMI when it launches cluster Amazon EC2 instances. For more information about custom AMIs in Amazon EMR, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-custom-ami.html">Using a Custom AMI</a> in the <i>Amazon EMR Management Guide</i>. If omitted, the cluster uses the base Linux AMI for the <code>ReleaseLabel</code> specified. For Amazon EMR releases 2.x and 3.x, use <code>AmiVersion</code> instead.</p> <p>For information about creating a custom AMI, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html">Creating an Amazon EBS-Backed Linux AMI</a> in the <i>Amazon Elastic Compute Cloud User Guide for Linux Instances</i>. For information about finding an AMI ID, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/finding-an-ami.html">Finding a Linux AMI</a>. </p>
-            ebs_root_volume_size: <p>The size, in GiB, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 4.x and later.</p>
-            repo_upgrade_on_boot: <p>Applies only when <code>CustomAmiID</code> is used. Specifies which updates from the Amazon Linux AMI package repositories to apply automatically when the instance boots using the AMI. If omitted, the default is <code>SECURITY</code>, which indicates that only security updates are applied. If <code>NONE</code> is specified, no updates are applied, and all updates must be applied manually.</p>
-            kerberos_attributes: <p>Attributes for Kerberos configuration when Kerberos authentication is enabled using a security configuration. For more information see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-kerberos.html">Use Kerberos Authentication</a> in the <i>Amazon EMR Management Guide</i>.</p>
-            step_concurrency_level: <p>Specifies the number of steps that can be executed concurrently. The default value is <code>1</code>. The maximum value is <code>256</code>.</p>
-            managed_scaling_policy: <p> The specified managed scaling policy for an Amazon EMR cluster. </p>
-            placement_group_configs: <p>The specified placement group configuration for an Amazon EMR cluster.</p>
-            os_release_label: <p>Specifies a particular Amazon Linux release for all nodes in a cluster launch RunJobFlow request. If a release is not specified, Amazon EMR uses the latest validated Amazon Linux release for cluster launch.</p>
-            ebs_root_volume_iops: <p>The IOPS, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 6.15.0 and later.</p>
-            ebs_root_volume_throughput: <p>The throughput, in MiB/s, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 6.15.0 and later.</p>
-            extended_support: <p>Reserved.</p>
-            monitoring_configuration: <p>Contains CloudWatch log configuration metadata and settings.</p>
-            session_enabled: <p>Indicates whether Spark Connect sessions are enabled on the cluster. When set to <code>true</code>, you can start Spark Connect sessions using the <code>StartSession</code> operation.</p>
+            name (str, optional): <p>The name of the job flow.</p>
+            log_uri (str, optional): <p>The location in Amazon S3 to write the log files of the job flow. If a value is not provided, logs are not created.</p>
+            log_encryption_kms_key_id (str, optional): <p>The KMS key used for encrypting log files. If a value is not provided, the logs remain encrypted by AES-256. This attribute is only available with Amazon EMR releases 5.30.0 and later, excluding Amazon EMR 6.0.0.</p>
+            additional_info (str, optional): <p>A JSON string for selecting additional features.</p>
+            ami_version (str, optional): <p>Applies only to Amazon EMR AMI versions 3.x and 2.x. For Amazon EMR releases 4.0 and later, <code>ReleaseLabel</code> is used. To specify a custom AMI, use <code>CustomAmiID</code>.</p>
+            release_label (str, optional): <p>The Amazon EMR release label, which determines the version of open-source application packages installed on the cluster. Release labels are in the form <code>emr-x.x.x</code>, where x.x.x is an Amazon EMR release version such as <code>emr-5.14.0</code>. For more information about Amazon EMR release versions and included application versions and features, see <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/">https://docs.aws.amazon.com/emr/latest/ReleaseGuide/</a>. The release label applies only to Amazon EMR releases version 4.0 and later. Earlier versions use <code>AmiVersion</code>.</p>
+            instances (capo_emr.types.job_flow_instances_config.JobFlowInstancesConfig, optional): <p>A specification of the number and type of Amazon EC2 instances.</p>
+            steps (list[capo_emr.types.step_config.StepConfig], optional): <p>A list of steps to run.</p>
+            step_execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the runtime role for steps specified in the RunJobFlow request. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: <code>arn:partition:iam::account-id:role/role-name</code>.</p> <p>For example, <code>arn:aws:iam::1234567890:role/ReadOnly</code> is a correctly formatted runtime role ARN.</p> <p>This parameter applies only to steps included in the <code>Steps</code> parameter of this RunJobFlow request. It does not apply to steps added later to the cluster.</p>
+            bootstrap_actions (list[capo_emr.types.bootstrap_action_config.BootstrapActionConfig], optional): <p>A list of bootstrap actions to run before Hadoop starts on the cluster nodes.</p>
+            supported_products (list[str], optional): <note> <p>For Amazon EMR releases 3.x and 2.x. For Amazon EMR releases 4.x and later, use Applications.</p> </note> <p>A list of strings that indicates third-party software to use. For more information, see the <a href="https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf">Amazon EMR Developer Guide</a>. Currently supported values are:</p> <ul> <li> <p>"mapr-m3" - launch the job flow using MapR M3 Edition.</p> </li> <li> <p>"mapr-m5" - launch the job flow using MapR M5 Edition.</p> </li> </ul>
+            new_supported_products (list[capo_emr.types.supported_product_config.SupportedProductConfig], optional): <note> <p>For Amazon EMR releases 3.x and 2.x. For Amazon EMR releases 4.x and later, use Applications.</p> </note> <p>A list of strings that indicates third-party software to use with the job flow that accepts a user argument list. Amazon EMR accepts and forwards the argument list to the corresponding installation script as bootstrap action arguments. For more information, see "Launch a Job Flow on the MapR Distribution for Hadoop" in the <a href="https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf">Amazon EMR Developer Guide</a>. Supported values are:</p> <ul> <li> <p>"mapr-m3" - launch the cluster using MapR M3 Edition.</p> </li> <li> <p>"mapr-m5" - launch the cluster using MapR M5 Edition.</p> </li> <li> <p>"mapr" with the user arguments specifying "--edition,m3" or "--edition,m5" - launch the job flow using MapR M3 or M5 Edition respectively.</p> </li> <li> <p>"mapr-m7" - launch the cluster using MapR M7 Edition.</p> </li> <li> <p>"hunk" - launch the cluster with the Hunk Big Data Analytics Platform.</p> </li> <li> <p>"hue"- launch the cluster with Hue installed.</p> </li> <li> <p>"spark" - launch the cluster with Apache Spark installed.</p> </li> <li> <p>"ganglia" - launch the cluster with the Ganglia Monitoring System installed.</p> </li> </ul>
+            applications (list[capo_emr.types.application.Application], optional): <p>Applies to Amazon EMR releases 4.0 and later. A case-insensitive list of applications for Amazon EMR to install and configure when launching the cluster. For a list of applications available for each Amazon EMR release version, see the <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/">Amazon EMRRelease Guide</a>.</p>
+            configurations (list[capo_emr.types.configuration.Configuration], optional): <p>For Amazon EMR releases 4.0 and later. The list of configurations supplied for the Amazon EMR cluster that you are creating.</p>
+            visible_to_all_users (bool, optional): <important> <p>The VisibleToAllUsers parameter is no longer supported. By default, the value is set to <code>true</code>. Setting it to <code>false</code> now has no effect.</p> </important> <p>Set this value to <code>true</code> so that IAM principals in the Amazon Web Services account associated with the cluster can perform Amazon EMR actions on the cluster that their IAM policies allow. This value defaults to <code>true</code> for clusters created using the Amazon EMR API or the CLI <a href="https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html">create-cluster</a> command.</p> <p>When set to <code>false</code>, only the IAM principal that created the cluster and the Amazon Web Services account root user can perform Amazon EMR actions for the cluster, regardless of the IAM permissions policies attached to other IAM principals. For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/security_IAM_emr-with-IAM.html#security_set_visible_to_all_users">Understanding the Amazon EMR cluster VisibleToAllUsers setting</a> in the <i>Amazon EMR Management Guide</i>.</p>
+            job_flow_role (str, optional): <p>Also called instance profile and Amazon EC2 role. An IAM role for an Amazon EMR cluster. The Amazon EC2 instances of the cluster assume this role. The default role is <code>EMR_EC2_DefaultRole</code>. In order to use the default role, you must have already created it using the CLI or console.</p>
+            service_role (str, optional): <p>The IAM role that Amazon EMR assumes in order to access Amazon Web Services resources on your behalf. If you've created a custom service role path, you must specify it for the service role when you launch your cluster.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>A list of tags to associate with a cluster and propagate to Amazon EC2 instances.</p>
+            security_configuration (str, optional): <p>The name of a security configuration to apply to the cluster.</p>
+            auto_scaling_role (str, optional): <p>An IAM role for automatic scaling policies. The default role is <code>EMR_AutoScaling_DefaultRole</code>. The IAM role provides permissions that the automatic scaling feature requires to launch and terminate Amazon EC2 instances in an instance group.</p>
+            scale_down_behavior (capo_emr.types.scale_down_behavior.ScaleDownBehavior, optional): <p>Specifies the way that individual Amazon EC2 instances terminate when an automatic scale-in activity occurs or an instance group is resized. <code>TERMINATE_AT_INSTANCE_HOUR</code> indicates that Amazon EMR terminates nodes at the instance-hour boundary, regardless of when the request to terminate the instance was submitted. This option is only available with Amazon EMR 5.1.0 and later and is the default for clusters created using that version. <code>TERMINATE_AT_TASK_COMPLETION</code> indicates that Amazon EMR adds nodes to a deny list and drains tasks from nodes before terminating the Amazon EC2 instances, regardless of the instance-hour boundary. With either behavior, Amazon EMR removes the least active nodes first and blocks instance termination if it could lead to HDFS corruption. <code>TERMINATE_AT_TASK_COMPLETION</code> available only in Amazon EMR releases 4.1.0 and later, and is the default for releases of Amazon EMR earlier than 5.1.0.</p>
+            custom_ami_id (str, optional): <p>Available only in Amazon EMR releases 5.7.0 and later. The ID of a custom Amazon EBS-backed Linux AMI. If specified, Amazon EMR uses this AMI when it launches cluster Amazon EC2 instances. For more information about custom AMIs in Amazon EMR, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-custom-ami.html">Using a Custom AMI</a> in the <i>Amazon EMR Management Guide</i>. If omitted, the cluster uses the base Linux AMI for the <code>ReleaseLabel</code> specified. For Amazon EMR releases 2.x and 3.x, use <code>AmiVersion</code> instead.</p> <p>For information about creating a custom AMI, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html">Creating an Amazon EBS-Backed Linux AMI</a> in the <i>Amazon Elastic Compute Cloud User Guide for Linux Instances</i>. For information about finding an AMI ID, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/finding-an-ami.html">Finding a Linux AMI</a>. </p>
+            ebs_root_volume_size (int, optional): <p>The size, in GiB, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 4.x and later.</p>
+            repo_upgrade_on_boot (capo_emr.types.repo_upgrade_on_boot.RepoUpgradeOnBoot, optional): <p>Applies only when <code>CustomAmiID</code> is used. Specifies which updates from the Amazon Linux AMI package repositories to apply automatically when the instance boots using the AMI. If omitted, the default is <code>SECURITY</code>, which indicates that only security updates are applied. If <code>NONE</code> is specified, no updates are applied, and all updates must be applied manually.</p>
+            kerberos_attributes (capo_emr.types.kerberos_attributes.KerberosAttributes, optional): <p>Attributes for Kerberos configuration when Kerberos authentication is enabled using a security configuration. For more information see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-kerberos.html">Use Kerberos Authentication</a> in the <i>Amazon EMR Management Guide</i>.</p>
+            step_concurrency_level (int, optional): <p>Specifies the number of steps that can be executed concurrently. The default value is <code>1</code>. The maximum value is <code>256</code>.</p>
+            managed_scaling_policy (capo_emr.types.managed_scaling_policy.ManagedScalingPolicy, optional): <p> The specified managed scaling policy for an Amazon EMR cluster. </p>
+            placement_group_configs (list[capo_emr.types.placement_group_config.PlacementGroupConfig], optional): <p>The specified placement group configuration for an Amazon EMR cluster.</p>
+            os_release_label (str, optional): <p>Specifies a particular Amazon Linux release for all nodes in a cluster launch RunJobFlow request. If a release is not specified, Amazon EMR uses the latest validated Amazon Linux release for cluster launch.</p>
+            ebs_root_volume_iops (int, optional): <p>The IOPS, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 6.15.0 and later.</p>
+            ebs_root_volume_throughput (int, optional): <p>The throughput, in MiB/s, of the Amazon EBS root device volume of the Linux AMI that is used for each Amazon EC2 instance. Available in Amazon EMR releases 6.15.0 and later.</p>
+            extended_support (bool, optional): <p>Reserved.</p>
+            monitoring_configuration (capo_emr.types.monitoring_configuration.MonitoringConfiguration, optional): <p>Contains CloudWatch log configuration metadata and settings.</p>
+            session_enabled (bool, optional): <p>Indicates whether Spark Connect sessions are enabled on the cluster. When set to <code>true</code>, you can start Spark Connect sessions using the <code>StartSession</code> operation.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4159,8 +4159,8 @@ class EMRClient:
         """<p>You can use the <code>SetKeepJobFlowAliveWhenNoSteps</code> to configure a cluster (job flow) to terminate after the step execution, i.e., all your steps are executed. If you want a transient cluster that shuts down after the last of the current executing steps are completed, you can configure <code>SetKeepJobFlowAliveWhenNoSteps</code> to false. If you want a long running cluster, configure <code>SetKeepJobFlowAliveWhenNoSteps</code> to true.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/UsingEMR_TerminationProtection.html">Managing Cluster Termination</a> in the <i>Amazon EMR Management Guide</i>.</p>
 
         Args:
-            job_flow_ids: <p>A list of strings that uniquely identify the clusters to protect. This identifier is returned by <a href="https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html">RunJobFlow</a> and can also be obtained from <a href="https://docs.aws.amazon.com/emr/latest/APIReference/API_DescribeJobFlows.html">DescribeJobFlows</a>.</p>
-            keep_job_flow_alive_when_no_steps: <p>A Boolean that indicates whether to terminate the cluster after all steps are executed.</p>
+            job_flow_ids (list[str], optional): <p>A list of strings that uniquely identify the clusters to protect. This identifier is returned by <a href="https://docs.aws.amazon.com/emr/latest/APIReference/API_RunJobFlow.html">RunJobFlow</a> and can also be obtained from <a href="https://docs.aws.amazon.com/emr/latest/APIReference/API_DescribeJobFlows.html">DescribeJobFlows</a>.</p>
+            keep_job_flow_alive_when_no_steps (bool, optional): <p>A Boolean that indicates whether to terminate the cluster after all steps are executed.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4208,8 +4208,8 @@ class EMRClient:
         """<p>SetTerminationProtection locks a cluster (job flow) so the Amazon EC2 instances in the cluster cannot be terminated by user intervention, an API call, or in the event of a job-flow error. The cluster still terminates upon successful completion of the job flow. Calling <code>SetTerminationProtection</code> on a cluster is similar to calling the Amazon EC2 <code>DisableAPITermination</code> API on all Amazon EC2 instances in a cluster.</p> <p> <code>SetTerminationProtection</code> is used to prevent accidental termination of a cluster and to ensure that in the event of an error, the instances persist so that you can recover any data stored in their ephemeral instance storage.</p> <p> To terminate a cluster that has been locked by setting <code>SetTerminationProtection</code> to <code>true</code>, you must first unlock the job flow by a subsequent call to <code>SetTerminationProtection</code> in which you set the value to <code>false</code>. </p> <p> For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/UsingEMR_TerminationProtection.html">Managing Cluster Termination</a> in the <i>Amazon EMR Management Guide</i>. </p>
 
         Args:
-            job_flow_ids: <p> A list of strings that uniquely identify the clusters to protect. This identifier is returned by <a>RunJobFlow</a> and can also be obtained from <a>DescribeJobFlows</a> . </p>
-            termination_protected: <p>A Boolean that indicates whether to protect the cluster and prevent the Amazon EC2 instances in the cluster from shutting down due to API calls, user intervention, or job-flow error.</p>
+            job_flow_ids (list[str], optional): <p> A list of strings that uniquely identify the clusters to protect. This identifier is returned by <a>RunJobFlow</a> and can also be obtained from <a>DescribeJobFlows</a> . </p>
+            termination_protected (bool, optional): <p>A Boolean that indicates whether to protect the cluster and prevent the Amazon EC2 instances in the cluster from shutting down due to API calls, user intervention, or job-flow error.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4257,8 +4257,8 @@ class EMRClient:
         """<p>Specify whether to enable unhealthy node replacement, which lets Amazon EMR gracefully replace core nodes on a cluster if any nodes become unhealthy. For example, a node becomes unhealthy if disk usage is above 90%. If unhealthy node replacement is on and <code>TerminationProtected</code> are off, Amazon EMR immediately terminates the unhealthy core nodes. To use unhealthy node replacement and retain unhealthy core nodes, use to turn on termination protection. In such cases, Amazon EMR adds the unhealthy nodes to a denylist, reducing job interruptions and failures.</p> <p>If unhealthy node replacement is on, Amazon EMR notifies YARN and other applications on the cluster to stop scheduling tasks with these nodes, moves the data, and then terminates the nodes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-node-replacement.html">graceful node replacement</a> in the <i>Amazon EMR Management Guide</i>.</p>
 
         Args:
-            job_flow_ids: <p>The list of strings that uniquely identify the clusters for which to turn on unhealthy node replacement. You can get these identifiers by running the <a>RunJobFlow</a> or the <a>DescribeJobFlows</a> operations.</p>
-            unhealthy_node_replacement: <p>Indicates whether to turn on or turn off graceful unhealthy node replacement.</p>
+            job_flow_ids (list[str], optional): <p>The list of strings that uniquely identify the clusters for which to turn on unhealthy node replacement. You can get these identifiers by running the <a>RunJobFlow</a> or the <a>DescribeJobFlows</a> operations.</p>
+            unhealthy_node_replacement (bool, optional): <p>Indicates whether to turn on or turn off graceful unhealthy node replacement.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4304,8 +4304,8 @@ class EMRClient:
         """<important> <p>The SetVisibleToAllUsers parameter is no longer supported. Your cluster may be visible to all users in your account. To restrict cluster access using an IAM policy, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-access-IAM.html">Identity and Access Management for Amazon EMR</a>. </p> </important> <p>Sets the <a>Cluster$VisibleToAllUsers</a> value for an Amazon EMR cluster. When <code>true</code>, IAM principals in the Amazon Web Services account can perform Amazon EMR cluster actions that their IAM policies allow. When <code>false</code>, only the IAM principal that created the cluster and the Amazon Web Services account root user can perform Amazon EMR actions on the cluster, regardless of IAM permissions policies attached to other IAM principals.</p> <p>This action works on running clusters. When you create a cluster, use the <a>RunJobFlowInput$VisibleToAllUsers</a> parameter.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/security_IAM_emr-with-IAM.html#security_set_visible_to_all_users">Understanding the Amazon EMR Cluster VisibleToAllUsers Setting</a> in the <i>Amazon EMR Management Guide</i>.</p>
 
         Args:
-            job_flow_ids: <p>The unique identifier of the job flow (cluster).</p>
-            visible_to_all_users: <p>A value of <code>true</code> indicates that an IAM principal in the Amazon Web Services account can perform Amazon EMR actions on the cluster that the IAM policies attached to the principal allow. A value of <code>false</code> indicates that only the IAM principal that created the cluster and the Amazon Web Services root user can perform Amazon EMR actions on the cluster.</p>
+            job_flow_ids (list[str], optional): <p>The unique identifier of the job flow (cluster).</p>
+            visible_to_all_users (bool, optional): <p>A value of <code>true</code> indicates that an IAM principal in the Amazon Web Services account can perform Amazon EMR actions on the cluster that the IAM policies attached to the principal allow. A value of <code>false</code> indicates that only the IAM principal that created the cluster and the Amazon Web Services root user can perform Amazon EMR actions on the cluster.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4377,18 +4377,18 @@ class EMRClient:
         """<p>Starts a notebook execution.</p>
 
         Args:
-            editor_id: <p>The unique identifier of the Amazon EMR Notebook to use for notebook execution.</p>
-            relative_path: <p>The path and file name of the notebook file for this execution, relative to the path specified for the Amazon EMR Notebook. For example, if you specify a path of <code>s3://MyBucket/MyNotebooks</code> when you create an Amazon EMR Notebook for a notebook with an ID of <code>e-ABCDEFGHIJK1234567890ABCD</code> (the <code>EditorID</code> of this request), and you specify a <code>RelativePath</code> of <code>my_notebook_executions/notebook_execution.ipynb</code>, the location of the file for the notebook execution is <code>s3://MyBucket/MyNotebooks/e-ABCDEFGHIJK1234567890ABCD/my_notebook_executions/notebook_execution.ipynb</code>.</p>
-            notebook_execution_name: <p>An optional name for the notebook execution.</p>
-            notebook_params: <p>Input parameters in JSON format passed to the Amazon EMR Notebook at runtime for execution.</p>
-            execution_engine: <p>Specifies the execution engine (cluster) that runs the notebook execution.</p>
-            service_role: <p>The name or ARN of the IAM role that is used as the service role for Amazon EMR (the Amazon EMR role) for the notebook execution.</p>
-            notebook_instance_security_group_id: <p>The unique identifier of the Amazon EC2 security group to associate with the Amazon EMR Notebook for this notebook execution.</p>
-            tags: <p>A list of tags associated with a notebook execution. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters and an optional value string with a maximum of 256 characters.</p>
-            notebook_s3_location: <p>The Amazon S3 location for the notebook execution input.</p>
-            output_notebook_s3_location: <p>The Amazon S3 location for the notebook execution output.</p>
-            output_notebook_format: <p>The output format for the notebook execution.</p>
-            environment_variables: <p>The environment variables associated with the notebook execution.</p>
+            editor_id (str, optional): <p>The unique identifier of the Amazon EMR Notebook to use for notebook execution.</p>
+            relative_path (str, optional): <p>The path and file name of the notebook file for this execution, relative to the path specified for the Amazon EMR Notebook. For example, if you specify a path of <code>s3://MyBucket/MyNotebooks</code> when you create an Amazon EMR Notebook for a notebook with an ID of <code>e-ABCDEFGHIJK1234567890ABCD</code> (the <code>EditorID</code> of this request), and you specify a <code>RelativePath</code> of <code>my_notebook_executions/notebook_execution.ipynb</code>, the location of the file for the notebook execution is <code>s3://MyBucket/MyNotebooks/e-ABCDEFGHIJK1234567890ABCD/my_notebook_executions/notebook_execution.ipynb</code>.</p>
+            notebook_execution_name (str, optional): <p>An optional name for the notebook execution.</p>
+            notebook_params (str, optional): <p>Input parameters in JSON format passed to the Amazon EMR Notebook at runtime for execution.</p>
+            execution_engine (capo_emr.types.execution_engine_config.ExecutionEngineConfig, optional): <p>Specifies the execution engine (cluster) that runs the notebook execution.</p>
+            service_role (str, optional): <p>The name or ARN of the IAM role that is used as the service role for Amazon EMR (the Amazon EMR role) for the notebook execution.</p>
+            notebook_instance_security_group_id (str, optional): <p>The unique identifier of the Amazon EC2 security group to associate with the Amazon EMR Notebook for this notebook execution.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>A list of tags associated with a notebook execution. Tags are user-defined key-value pairs that consist of a required key string with a maximum of 128 characters and an optional value string with a maximum of 256 characters.</p>
+            notebook_s3_location (capo_emr.types.notebook_s3_location_from_input.NotebookS3LocationFromInput, optional): <p>The Amazon S3 location for the notebook execution input.</p>
+            output_notebook_s3_location (capo_emr.types.output_notebook_s3_location_from_input.OutputNotebookS3LocationFromInput, optional): <p>The Amazon S3 location for the notebook execution output.</p>
+            output_notebook_format (capo_emr.types.output_notebook_format.OutputNotebookFormat, optional): <p>The output format for the notebook execution.</p>
+            environment_variables (dict[str, str], optional): <p>The environment variables associated with the notebook execution.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -4473,14 +4473,14 @@ class EMRClient:
         """<p>Creates and starts a new Spark Connect session on the specified cluster. The cluster must be in the <code>RUNNING</code> or <code>WAITING</code> state and have sessions enabled. This operation is supported in Amazon EMR Spark 8.0.0 and later.</p>
 
         Args:
-            name: <p>An optional name for the session.</p>
-            cluster_id: <p>The ID of the cluster on which to start the session.</p>
-            execution_role_arn: <p>The execution role ARN for the session. Amazon EMR uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
-            engine_configurations: <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
-            monitoring_configuration: <p>The monitoring configuration that controls where session logs are published, such as Amazon S3, CloudWatch, or managed logging.</p>
-            session_idle_timeout_in_minutes: <p>The idle timeout, in minutes. If the session is idle for this duration, Amazon EMR EC2 automatically terminates it.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client request token, the service returns the original response without performing the operation again.</p>
-            tags: <p>The tags to assign to the session.</p>
+            name (str, optional): <p>An optional name for the session.</p>
+            cluster_id (str, optional): <p>The ID of the cluster on which to start the session.</p>
+            execution_role_arn (str, optional): <p>The execution role ARN for the session. Amazon EMR uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
+            engine_configurations (list[capo_emr.types.configuration.Configuration], optional): <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
+            monitoring_configuration (capo_emr.types.session_monitoring_configuration.SessionMonitoringConfiguration, optional): <p>The monitoring configuration that controls where session logs are published, such as Amazon S3, CloudWatch, or managed logging.</p>
+            session_idle_timeout_in_minutes (int, optional): <p>The idle timeout, in minutes. If the session is idle for this duration, Amazon EMR EC2 automatically terminates it.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client request token, the service returns the original response without performing the operation again.</p>
+            tags (list[capo_emr.types.tag.Tag], optional): <p>The tags to assign to the session.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -4542,7 +4542,7 @@ class EMRClient:
         """<p>Stops a notebook execution.</p>
 
         Args:
-            notebook_execution_id: <p>The unique identifier of the notebook execution.</p>
+            notebook_execution_id (str, optional): <p>The unique identifier of the notebook execution.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4586,7 +4586,7 @@ class EMRClient:
         """<p>TerminateJobFlows shuts a list of clusters (job flows) down. When a job flow is shut down, any step not yet completed is canceled and the Amazon EC2 instances on which the cluster is running are stopped. Any log files not already saved are uploaded to Amazon S3 if a LogUri was specified when the cluster was created.</p> <p>The maximum number of clusters allowed is 10. The call to <code>TerminateJobFlows</code> is asynchronous. Depending on the configuration of the cluster, it may take up to 1-5 minutes for the cluster to completely terminate and release allocated resources, such as Amazon EC2 instances.</p>
 
         Args:
-            job_flow_ids: <p>A list of job flows to be shut down.</p>
+            job_flow_ids (list[str], optional): <p>A list of job flows to be shut down.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>
@@ -4630,8 +4630,8 @@ class EMRClient:
         """<p>Terminates an active session. After you call this operation, the session enters the <code>TERMINATING</code> state and then transitions to <code>TERMINATED</code>.</p>
 
         Args:
-            cluster_id: <p>The ID of the cluster that the session belongs to.</p>
-            session_id: <p>The ID of the session to terminate.</p>
+            cluster_id (str, optional): <p>The ID of the cluster that the session belongs to.</p>
+            session_id (str, optional): <p>The ID of the session to terminate.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -4690,12 +4690,12 @@ class EMRClient:
         """<p>Updates an Amazon EMR Studio configuration, including attributes such as name, description, and subnets.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio to update.</p>
-            name: <p>A descriptive name for the Amazon EMR Studio.</p>
-            description: <p>A detailed description to assign to the Amazon EMR Studio.</p>
-            subnet_ids: <p>A list of subnet IDs to associate with the Amazon EMR Studio. The list can include new subnet IDs, but must also include all of the subnet IDs previously associated with the Studio. The list order does not matter. A Studio can have a maximum of 5 subnets. The subnets must belong to the same VPC as the Studio. </p>
-            default_s3_location: <p>The Amazon S3 location to back up Workspaces and notebook files for the Amazon EMR Studio.</p>
-            encryption_key_arn: <p>The KMS key identifier (ARN) used to encrypt Amazon EMR Studio workspace and notebook files when backed up to Amazon S3.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio to update.</p>
+            name (str, optional): <p>A descriptive name for the Amazon EMR Studio.</p>
+            description (str, optional): <p>A detailed description to assign to the Amazon EMR Studio.</p>
+            subnet_ids (list[str], optional): <p>A list of subnet IDs to associate with the Amazon EMR Studio. The list can include new subnet IDs, but must also include all of the subnet IDs previously associated with the Studio. The list order does not matter. A Studio can have a maximum of 5 subnets. The subnets must belong to the same VPC as the Studio. </p>
+            default_s3_location (str, optional): <p>The Amazon S3 location to back up Workspaces and notebook files for the Amazon EMR Studio.</p>
+            encryption_key_arn (str, optional): <p>The KMS key identifier (ARN) used to encrypt Amazon EMR Studio workspace and notebook files when backed up to Amazon S3.</p>
 
         Raises:
             capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
@@ -4761,11 +4761,11 @@ class EMRClient:
         """<p>Updates the session policy attached to the user or group for the specified Amazon EMR Studio.</p>
 
         Args:
-            studio_id: <p>The ID of the Amazon EMR Studio.</p>
-            identity_id: <p>The globally unique identifier (GUID) of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_name: <p>The name of the user or group to update. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
-            identity_type: <p>Specifies whether the identity to update is a user or a group.</p>
-            session_policy_arn: <p>The Amazon Resource Name (ARN) of the session policy to associate with the specified user or group.</p>
+            studio_id (str, optional): <p>The ID of the Amazon EMR Studio.</p>
+            identity_id (str, optional): <p>The globally unique identifier (GUID) of the user or group. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserId">UserId</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-GroupId">GroupId</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_name (str, optional): <p>The name of the user or group to update. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html#singlesignon-Type-User-UserName">UserName</a> and <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html#singlesignon-Type-Group-DisplayName">DisplayName</a> in the <i>IAM Identity Center Identity Store API Reference</i>. Either <code>IdentityName</code> or <code>IdentityId</code> must be specified.</p>
+            identity_type (capo_emr.types.identity_type.IdentityType, optional): <p>Specifies whether the identity to update is a user or a group.</p>
+            session_policy_arn (str, optional): <p>The Amazon Resource Name (ARN) of the session policy to associate with the specified user or group.</p>
 
         Raises:
             capo_emr.errors.internal_server_error.InternalServerError: <p>Indicates that an error occurred while processing the request and that the request was not completed.</p>

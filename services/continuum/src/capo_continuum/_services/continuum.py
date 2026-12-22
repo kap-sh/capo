@@ -432,8 +432,8 @@ class ContinuumClient:
         """<p>Deletes multiple penetration tests in a single request.</p>
 
         Args:
-            pentest_ids: <p>List of pentest IDs to delete.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_ids (list[str]): <p>List of pentest IDs to delete.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -496,8 +496,8 @@ class ContinuumClient:
         """<p>Retrieves multiple security testing findings in a single request.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            finding_ids: <p>List of finding IDs to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            finding_ids (list[str]): <p>List of finding IDs to retrieve.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -560,8 +560,8 @@ class ContinuumClient:
         """<p>Retrieves multiple security testing jobs in a single request.</p>
 
         Args:
-            pentest_job_ids: <p>List of pentest job IDs to retrieve.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_job_ids (list[str]): <p>List of pentest job IDs to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -622,8 +622,8 @@ class ContinuumClient:
         """<p>Retrieves multiple security testing tasks for a pentest job in a single request.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            task_ids: <p>List of task IDs to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            task_ids (list[str]): <p>List of task IDs to retrieve.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -684,8 +684,8 @@ class ContinuumClient:
         """<p>Retrieves multiple penetration tests in a single request.</p>
 
         Args:
-            pentest_ids: <p>List of pentest IDs to retrieve.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_ids (list[str]): <p>List of pentest IDs to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -746,8 +746,8 @@ class ContinuumClient:
         """<p>Retrieves details for one or more pentest threat model runs.</p>
 
         Args:
-            pentest_threat_model_run_ids: <p>The list of pentest threat model run identifiers to retrieve.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            pentest_threat_model_run_ids (list[str]): <p>The list of pentest threat model run identifiers to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -810,8 +810,8 @@ class ContinuumClient:
         """<p>Retrieves details for one or more threats.</p>
 
         Args:
-            threat_ids: <p>List of threat IDs to retrieve.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            threat_ids (list[str]): <p>List of threat IDs to retrieve.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -873,7 +873,7 @@ class ContinuumClient:
         """<p>Retrieves multiple target domains in a single request.</p>
 
         Args:
-            target_domain_ids: <p>List of target domain IDs to retrieve.</p>
+            target_domain_ids (list[str]): <p>List of target domain IDs to retrieve.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -923,8 +923,8 @@ class ContinuumClient:
         """<p>Evaluates one package against the service-managed malicious-package baseline and the calling account's policies, and records an immutable decision. Call it before installing a package to learn whether to allow or deny it.</p>
 
         Args:
-            purl: <p>The package URL (purl) of the package version to evaluate, such as <code>pkg:npm/lodash@4.17.21</code>.</p>
-            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with ValidationException.</p>
+            purl (str): <p>The package URL (purl) of the package version to evaluate, such as <code>pkg:npm/lodash@4.17.21</code>.</p>
+            client_token (str, optional): <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with ValidationException.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1005,19 +1005,19 @@ class ContinuumClient:
         """<p>Creates a new penetration test configuration.</p>
 
         Args:
-            title: <p>Title of the penetration test.</p>
-            assets: <p>Assets to be tested during the penetration test.</p>
-            exclude_risk_types: <p>A list of risk types excluded from the pentest execution.</p>
-            service_role: <p>Service role ARN for accessing customer resources.</p>
-            log_config: <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            network_traffic_config: <p>Configuration for network traffic filtering.</p>
-            code_remediation_strategy: <p>Strategy for code remediation on findings.</p>
-            threat_modeling_strategy: <p>Strategy for threat modeling when the pentest runs.</p>
-            clean_up_strategy: <p>Strategy for cleaning up resources after pentest job completion.</p>
-            disable_managed_skills: <p>List of managed skills to disable for this pentest.</p>
-            vpc_config: <p>VPC configuration that the security testing environment accesses.</p>
-            max_task_hours: <p>Max billable agent-hours for jobs created from this pentest.</p>
+            title (str): <p>Title of the penetration test.</p>
+            assets (capo_continuum.types.pentest_assets.PentestAssets, optional): <p>Assets to be tested during the penetration test.</p>
+            exclude_risk_types (list[capo_continuum.types.pentest_risk_type.PentestRiskType], optional): <p>A list of risk types excluded from the pentest execution.</p>
+            service_role (str, optional): <p>Service role ARN for accessing customer resources.</p>
+            log_config (capo_continuum.types.pentest_cloud_watch_log.PentestCloudWatchLog, optional): <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            network_traffic_config (capo_continuum.types.pentest_network_traffic_config.PentestNetworkTrafficConfig, optional): <p>Configuration for network traffic filtering.</p>
+            code_remediation_strategy (capo_continuum.types.pentest_code_remediation_strategy.PentestCodeRemediationStrategy, optional): <p>Strategy for code remediation on findings.</p>
+            threat_modeling_strategy (capo_continuum.types.pentest_threat_modeling_strategy.PentestThreatModelingStrategy, optional): <p>Strategy for threat modeling when the pentest runs.</p>
+            clean_up_strategy (capo_continuum.types.pentest_clean_up_strategy.PentestCleanUpStrategy, optional): <p>Strategy for cleaning up resources after pentest job completion.</p>
+            disable_managed_skills (list[capo_continuum.types.pentest_skill_type.PentestSkillType], optional): <p>List of managed skills to disable for this pentest.</p>
+            vpc_config (capo_continuum.types.pentest_vpc_config.PentestVpcConfig, optional): <p>VPC configuration that the security testing environment accesses.</p>
+            max_task_hours (float, optional): <p>Max billable agent-hours for jobs created from this pentest.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1112,9 +1112,9 @@ class ContinuumClient:
         """<p>Creates a Supply Chain policy in the calling account and Region. A policy holds up to five deny rules, which CreatePackageDecision evaluates for every package.</p>
 
         Args:
-            policy: <p>The policy to create: its name, description, and rules.</p>
-            tags: <p>Tags to add to the policy when it's created.</p>
-            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the policy's tags unchanged.</p>
+            policy (capo_continuum.types.supply_chain_policy.SupplyChainPolicy): <p>The policy to create: its name, description, and rules.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the policy when it's created.</p>
+            client_token (str, optional): <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the policy's tags unchanged.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1170,9 +1170,9 @@ class ContinuumClient:
         """<p>Creates a policy exception that suppresses specific rules of one policy, customer-managed or service-managed, for packages that match a package identity, until the exception expires. An exception never produces an allow decision on its own.</p>
 
         Args:
-            exception: <p>The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.</p>
-            tags: <p>Tags to add to the policy exception when it's created.</p>
-            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the exception's tags unchanged.</p>
+            exception (capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException): <p>The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the policy exception when it's created.</p>
+            client_token (str, optional): <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the exception's tags unchanged.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1229,9 +1229,9 @@ class ContinuumClient:
         """<p>Creates a target domain.</p>
 
         Args:
-            target_domain_name: <p>Domain name of the target domain.</p>
-            verification_method: <p>Verification method for the target domain.</p>
-            tags: <p>Tags to add to the target domain when it's created.</p>
+            target_domain_name (str): <p>Domain name of the target domain.</p>
+            verification_method (capo_continuum.types.domain_verification_method.DomainVerificationMethod): <p>Verification method for the target domain.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the target domain when it's created.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1284,7 +1284,7 @@ class ContinuumClient:
         """<p>Deletes a policy and every policy exception that references it.</p>
 
         Args:
-            id: <p>The ID of the policy to delete.</p>
+            id (str): <p>The ID of the policy to delete.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1331,7 +1331,7 @@ class ContinuumClient:
         """<p>Deletes a policy exception. Subsequent decisions no longer consider this exception.</p>
 
         Args:
-            id: <p>The ID of the policy exception to delete.</p>
+            id (str): <p>The ID of the policy exception to delete.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1378,7 +1378,7 @@ class ContinuumClient:
         """<p>Deletes a target domain record.</p>
 
         Args:
-            target_domain_id: <p>Unique identifier of the target domain to delete.</p>
+            target_domain_id (str): <p>Unique identifier of the target domain to delete.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1430,7 +1430,7 @@ class ContinuumClient:
         """<p>Returns one package decision owned by the calling account. Never re-evaluates. Use ListDecisionEvidence to read the evidence recorded for the decision.</p>
 
         Args:
-            decision_id: <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+            decision_id (str): <p>The ID of the decision, as returned by CreatePackageDecision.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1479,7 +1479,7 @@ class ContinuumClient:
         """<p>Retrieves the resource policy attached to a Continuum resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1538,7 +1538,7 @@ class ContinuumClient:
         """<p>Returns one read-only policy created and managed by an AWS service, such as the malicious-package baseline. You can read a service-managed policy and create policy exceptions for it, but you can't change or delete it.</p>
 
         Args:
-            id: <p>The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.</p>
+            id (str): <p>The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1587,7 +1587,7 @@ class ContinuumClient:
         """<p>Returns one policy owned by the calling account. The path identifier is the opaque ID returned by CreateSupplyChainPolicy.</p>
 
         Args:
-            id: <p>The ID of the policy.</p>
+            id (str): <p>The ID of the policy.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1636,7 +1636,7 @@ class ContinuumClient:
         """<p>Returns one policy exception owned by the calling account, with its status computed from expiresAt. The path identifier is the opaque ID returned by CreateSupplyChainPolicyException.</p>
 
         Args:
-            id: <p>The ID of the policy exception.</p>
+            id (str): <p>The ID of the policy exception.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1685,7 +1685,7 @@ class ContinuumClient:
         """<p>Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
 
         Args:
-            vulnerability_id: <p>The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
+            vulnerability_id (str): <p>The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1736,9 +1736,9 @@ class ContinuumClient:
         """<p>Returns the immutable evidence recorded for one decision: which baseline, rules, and policy exceptions applied to the package. Never re-evaluates.</p>
 
         Args:
-            decision_id: <p>The ID of the decision, as returned by CreatePackageDecision.</p>
-            max_results: <p>The maximum number of evidence items to return, from 1 to 100.</p>
-            next_token: <p>The token returned by a previous call, to get the next page of evidence.</p>
+            decision_id (str): <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+            max_results (int, optional): <p>The maximum number of evidence items to return, from 1 to 100.</p>
+            next_token (str, optional): <p>The token returned by a previous call, to get the next page of evidence.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1818,10 +1818,10 @@ class ContinuumClient:
         """<p>Lists the package decisions made for the calling account, newest first by completedAt. Decisions are retained for 45 days.</p>
 
         Args:
-            completed_after: <p>Only return decisions completed at or after this time.</p>
-            completed_before: <p>Only return decisions completed before this time.</p>
-            max_results: <p>The maximum number of decisions to return, from 1 to 100.</p>
-            next_token: <p>The token returned by a previous call, to get the next page of decisions.</p>
+            completed_after (datetime.datetime, optional): <p>Only return decisions completed at or after this time.</p>
+            completed_before (datetime.datetime, optional): <p>Only return decisions completed before this time.</p>
+            max_results (int, optional): <p>The maximum number of decisions to return, from 1 to 100.</p>
+            next_token (str, optional): <p>The token returned by a previous call, to get the next page of decisions.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -1907,11 +1907,11 @@ class ContinuumClient:
         """<p>Lists the MFA messages received for an actor at its server-generated address.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_id: <p>ID of the pentest the actor belongs to.</p>
-            actor_identifier: <p>Identifier of the actor whose messages to list (case-insensitive).</p>
-            max_results: <p>Maximum number of messages to return in a single request.</p>
-            next_token: <p>Token for pagination.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_id (str): <p>ID of the pentest the actor belongs to.</p>
+            actor_identifier (str): <p>Identifier of the actor whose messages to list (case-insensitive).</p>
+            max_results (int, optional): <p>Maximum number of messages to return in a single request.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2008,11 +2008,11 @@ class ContinuumClient:
         """<p>Lists discovered endpoints associated with a pentest job with optional URI prefix filtering.</p>
 
         Args:
-            max_results: <p>Maximum number of discovered endpoints to return in a single request (default: 50).</p>
-            pentest_job_id: <p>Identifier of the pentest job ID for which to retrieve discovered endpoints.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            prefix: <p>Optional URI prefix filter to narrow down results.</p>
-            next_token: <p>Token for pagination.</p>
+            max_results (int, optional): <p>Maximum number of discovered endpoints to return in a single request (default: 50).</p>
+            pentest_job_id (str): <p>Identifier of the pentest job ID for which to retrieve discovered endpoints.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            prefix (str, optional): <p>Optional URI prefix filter to narrow down results.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2122,15 +2122,15 @@ class ContinuumClient:
         """<p>Lists findings with filtering and pagination support. When filters are applied, the actual number of results returned may be less than the specified limit.</p>
 
         Args:
-            max_results: <p>Maximum number of findings to return in a single request (default: 50).</p>
-            pentest_job_id: <p>Identifier of the pentest job to list findings for.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            next_token: <p>Token for pagination.</p>
-            risk_level: <p>Filter findings by risk level.</p>
-            status: <p>Filter findings by status.</p>
-            confidence: <p>Filter findings by confidence level.</p>
-            name: <p>Filter findings by name (case-insensitive substring search).</p>
-            risk_type: <p>Filter findings by risk type.</p>
+            max_results (int, optional): <p>Maximum number of findings to return in a single request (default: 50).</p>
+            pentest_job_id (str, optional): <p>Identifier of the pentest job to list findings for.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
+            risk_level (capo_continuum.types.pentest_risk_level.PentestRiskLevel, optional): <p>Filter findings by risk level.</p>
+            status (capo_continuum.types.pentest_finding_status.PentestFindingStatus, optional): <p>Filter findings by status.</p>
+            confidence (capo_continuum.types.pentest_confidence_level.PentestConfidenceLevel, optional): <p>Filter findings by confidence level.</p>
+            name (str, optional): <p>Filter findings by name (case-insensitive substring search).</p>
+            risk_type (str, optional): <p>Filter findings by risk type.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2245,11 +2245,11 @@ class ContinuumClient:
         """<p>Lists the integrated resources for an Environment.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            integration_id: <p>Filter integrated resources by a specific integration.</p>
-            resource_type: <p>Filter integrated resources by resource type.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            integration_id (str, optional): <p>Filter integrated resources by a specific integration.</p>
+            resource_type (capo_continuum.types.pentest_resource_type.PentestResourceType, optional): <p>Filter integrated resources by resource type.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2344,11 +2344,11 @@ class ContinuumClient:
         """<p>Lists penetration test jobs associated with a penetration test.</p>
 
         Args:
-            max_results: <p>Maximum number of pentest jobs to return in a single request.</p>
-            pentest_id: <p>Identifier of the pentest for which to retrieve associated jobs.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            next_token: <p>Token for pagination.</p>
-            job_type: <p>Optional filter that returns only pentest jobs of the given type.</p>
+            max_results (int, optional): <p>Maximum number of pentest jobs to return in a single request.</p>
+            pentest_id (str): <p>Identifier of the pentest for which to retrieve associated jobs.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
+            job_type (capo_continuum.types.pentest_job_type.PentestJobType, optional): <p>Optional filter that returns only pentest jobs of the given type.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2441,12 +2441,12 @@ class ContinuumClient:
         """<p>Lists tasks associated with a specific pentest job.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            max_results: <p>Maximum number of tasks to return in a single request.</p>
-            pentest_job_id: <p>Identifier of the pentest job whose tasks to list.</p>
-            step_name: <p>Filter tasks by step name.</p>
-            category_name: <p>Filter tasks by category name.</p>
-            next_token: <p>Token for pagination to retrieve the next set of results.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            max_results (int, optional): <p>Maximum number of tasks to return in a single request.</p>
+            pentest_job_id (str): <p>Identifier of the pentest job whose tasks to list.</p>
+            step_name (capo_continuum.types.pentest_step_name.PentestStepName, optional): <p>Filter tasks by step name.</p>
+            category_name (str, optional): <p>Filter tasks by category name.</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2538,9 +2538,9 @@ class ContinuumClient:
         """<p>Lists penetration tests in an Environment.</p>
 
         Args:
-            max_results: <p>Maximum number of pentests to return in a single request.</p>
-            next_token: <p>Token for pagination.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
+            max_results (int, optional): <p>Maximum number of pentests to return in a single request.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2620,10 +2620,10 @@ class ContinuumClient:
         """<p>Lists pentest threat model runs for a pentest.</p>
 
         Args:
-            pentest_id: <p>Identifier of the parent pentest whose threat model runs to list.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            pentest_id (str): <p>Identifier of the parent pentest whose threat model runs to list.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2706,10 +2706,10 @@ class ContinuumClient:
         """<p>Lists the threats from a pentest threat model run.</p>
 
         Args:
-            pentest_threat_model_run_id: <p>Identifier of the pentest threat model run.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of threats to return.</p>
+            pentest_threat_model_run_id (str): <p>Identifier of the pentest threat model run.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of threats to return.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2803,9 +2803,9 @@ class ContinuumClient:
         """<p>Lists customer-managed and service-managed policies visible to the calling account in the current Region.</p>
 
         Args:
-            policy_type: <p>Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.</p>
-            max_results: <p>The maximum number of policies to return, from 1 to 100.</p>
-            next_token: <p>The token returned by a previous call, to get the next page of policies.</p>
+            policy_type (capo_continuum.types.supply_chain_policy_type.SupplyChainPolicyType, optional): <p>Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.</p>
+            max_results (int, optional): <p>The maximum number of policies to return, from 1 to 100.</p>
+            next_token (str, optional): <p>The token returned by a previous call, to get the next page of policies.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2884,8 +2884,8 @@ class ContinuumClient:
         """<p>Lists policy exceptions owned by the calling account in the current Region.</p>
 
         Args:
-            max_results: <p>The maximum number of policy exceptions to return, from 1 to 100.</p>
-            next_token: <p>The token returned by a previous call, to get the next page of policy exceptions.</p>
+            max_results (int, optional): <p>The maximum number of policy exceptions to return, from 1 to 100.</p>
+            next_token (str, optional): <p>The token returned by a previous call, to get the next page of policy exceptions.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -2959,7 +2959,7 @@ class ContinuumClient:
         """<p>Returns the tags on a Continuum resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource whose tags to return.</p>
+            resource_arn (str): <p>The ARN of the resource whose tags to return.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3009,8 +3009,8 @@ class ContinuumClient:
         """<p>Lists target domains.</p>
 
         Args:
-            next_token: <p>Token for pagination.</p>
-            max_results: <p>Maximum number of target domains to return.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
+            max_results (int, optional): <p>Maximum number of target domains to return.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3088,9 +3088,9 @@ class ContinuumClient:
         """<p>Creates or replaces the resource policy attached to a Continuum resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            policy: <p>The resource policy document to attach.</p> <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
-            expected_revision_id: <p>The identifier of the expected Revision.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            policy (str, optional): <p>The resource policy document to attach.</p> <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
+            expected_revision_id (str, optional): <p>The identifier of the expected Revision.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3168,8 +3168,8 @@ class ContinuumClient:
         """<p>Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint. The authorization belongs to the calling AWS account, can be redeemed once by CreateIntegration from that same account, and expires after ten minutes.</p>
 
         Args:
-            provider_type: <p>Provider to authorize.</p>
-            name: <p>The name of the resource.</p>
+            provider_type (capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType): <p>Provider to authorize.</p>
+            name (str, optional): <p>The name of the resource.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3235,9 +3235,9 @@ class ContinuumClient:
         """<p>Start code remediation for the findings.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_job_id: <p>Identifier of the pentest job to start code remediation for.</p>
-            finding_ids: <p>Identifiers of the findings to start code remediation for.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_job_id (str): <p>Identifier of the pentest job to start code remediation for.</p>
+            finding_ids (list[str]): <p>Identifiers of the findings to start code remediation for.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3297,10 +3297,10 @@ class ContinuumClient:
         """<p>Initiates the execution of a penetration test.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_id: <p>Identifier of the pentest to execute.</p>
-            job_type: <p>Type of job execution. Defaults to FULL if not specified.</p>
-            selected_finding_ids: <p>List of finding IDs to revalidate. Required when jobType is REVALIDATION.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_id (str): <p>Identifier of the pentest to execute.</p>
+            job_type (capo_continuum.types.pentest_job_type.PentestJobType, optional): <p>Type of job execution. Defaults to FULL if not specified.</p>
+            selected_finding_ids (list[str], optional): <p>List of finding IDs to revalidate. Required when jobType is REVALIDATION.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3357,8 +3357,8 @@ class ContinuumClient:
         """<p>Starts a threat model run for a pentest.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_id: <p>Identifier of the pentest to generate a threat model run for.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_id (str): <p>Identifier of the pentest to generate a threat model run for.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3411,8 +3411,8 @@ class ContinuumClient:
         """<p>Stops the execution of a running penetration test.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_job_id: <p>Identifier of the pentest job to stop.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_job_id (str): <p>Identifier of the pentest job to stop.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3464,8 +3464,8 @@ class ContinuumClient:
         """<p>Stops a running pentest threat model run.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            pentest_threat_model_run_id: <p>Unique identifier of the pentest threat model run to stop.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            pentest_threat_model_run_id (str): <p>Unique identifier of the pentest threat model run to stop.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3517,8 +3517,8 @@ class ContinuumClient:
         """<p>Adds tags to a Continuum resource, or changes the values of tags that it already has. Tags that the request doesn't name stay as they are.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to tag.</p>
-            tags: <p>The tags to add, as a map of tag keys to tag values.</p>
+            resource_arn (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to add, as a map of tag keys to tag values.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3569,8 +3569,8 @@ class ContinuumClient:
         """<p>Removes tags from a Continuum resource. A key that the resource doesn't have is ignored.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to untag.</p>
-            tag_keys: <p>The keys of the tags to remove.</p>
+            resource_arn (str): <p>The ARN of the resource to untag.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3651,20 +3651,20 @@ class ContinuumClient:
         """<p>Updates an existing penetration test with new configuration or settings.</p>
 
         Args:
-            pentest_id: <p>Identifier of the pentest to update.</p>
-            title: <p>New title for the pentest.</p>
-            assets: <p>Updated assets to be tested.</p>
-            exclude_risk_types: <p>A list of risk types excluded from the pentest execution.</p>
-            service_role: <p>Updated service role ARN for accessing customer resources.</p>
-            log_config: <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            network_traffic_config: <p>Configuration for network traffic filtering.</p>
-            code_remediation_strategy: <p>Strategy for code remediation on findings.</p>
-            threat_modeling_strategy: <p>Strategy for threat modeling when the pentest runs.</p>
-            clean_up_strategy: <p>Strategy for cleaning up resources after pentest job completion.</p>
-            disable_managed_skills: <p>List of managed skills to disable for this pentest.</p>
-            vpc_config: <p>VPC configuration that the security testing environment accesses.</p>
-            max_task_hours: <p>Max billable agent-hours for jobs created from this pentest.</p>
+            pentest_id (str): <p>Identifier of the pentest to update.</p>
+            title (str, optional): <p>New title for the pentest.</p>
+            assets (capo_continuum.types.pentest_assets.PentestAssets, optional): <p>Updated assets to be tested.</p>
+            exclude_risk_types (list[capo_continuum.types.pentest_risk_type.PentestRiskType], optional): <p>A list of risk types excluded from the pentest execution.</p>
+            service_role (str, optional): <p>Updated service role ARN for accessing customer resources.</p>
+            log_config (capo_continuum.types.pentest_cloud_watch_log.PentestCloudWatchLog, optional): <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            network_traffic_config (capo_continuum.types.pentest_network_traffic_config.PentestNetworkTrafficConfig, optional): <p>Configuration for network traffic filtering.</p>
+            code_remediation_strategy (capo_continuum.types.pentest_code_remediation_strategy.PentestCodeRemediationStrategy, optional): <p>Strategy for code remediation on findings.</p>
+            threat_modeling_strategy (capo_continuum.types.pentest_threat_modeling_strategy.PentestThreatModelingStrategy, optional): <p>Strategy for threat modeling when the pentest runs.</p>
+            clean_up_strategy (capo_continuum.types.pentest_clean_up_strategy.PentestCleanUpStrategy, optional): <p>Strategy for cleaning up resources after pentest job completion.</p>
+            disable_managed_skills (list[capo_continuum.types.pentest_skill_type.PentestSkillType], optional): <p>List of managed skills to disable for this pentest.</p>
+            vpc_config (capo_continuum.types.pentest_vpc_config.PentestVpcConfig, optional): <p>VPC configuration that the security testing environment accesses.</p>
+            max_task_hours (float, optional): <p>Max billable agent-hours for jobs created from this pentest.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3782,17 +3782,17 @@ class ContinuumClient:
         """<p>Updates an existing security finding with new details or status.</p>
 
         Args:
-            finding_id: <p>Identifier of the finding to update.</p>
-            environment_id: <p>ID of the Continuum Environment.</p>
-            risk_level: <p>Updated severity level of the identified risk.</p>
-            status: <p>Updated status of the finding.</p>
-            customer_note: <p>Optional customer note for the finding.</p>
-            name: <p>Updated name or title of the finding.</p>
-            description: <p>Updated description of the security vulnerability.</p>
-            risk_type: <p>Updated type of security risk identified.</p>
-            risk_score: <p>Updated risk score associated with the finding.</p>
-            attack_script: <p>Updated proof-of-concept code demonstrating the vulnerability.</p>
-            reasoning: <p>Updated justification or evidence for the assigned risk score.</p>
+            finding_id (str): <p>Identifier of the finding to update.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            risk_level (capo_continuum.types.pentest_risk_level.PentestRiskLevel, optional): <p>Updated severity level of the identified risk.</p>
+            status (capo_continuum.types.pentest_finding_status.PentestFindingStatus, optional): <p>Updated status of the finding.</p>
+            customer_note (str, optional): <p>Optional customer note for the finding.</p>
+            name (str, optional): <p>Updated name or title of the finding.</p>
+            description (str, optional): <p>Updated description of the security vulnerability.</p>
+            risk_type (str, optional): <p>Updated type of security risk identified.</p>
+            risk_score (str, optional): <p>Updated risk score associated with the finding.</p>
+            attack_script (str, optional): <p>Updated proof-of-concept code demonstrating the vulnerability.</p>
+            reasoning (str, optional): <p>Updated justification or evidence for the assigned risk score.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3873,9 +3873,9 @@ class ContinuumClient:
         """<p>Updates the integrated resources for an Environment.</p>
 
         Args:
-            environment_id: <p>ID of the Continuum Environment.</p>
-            integration_id: <p>ID of the integration.</p>
-            items: <p>List of integrated resources.</p>
+            environment_id (str): <p>ID of the Continuum Environment.</p>
+            integration_id (str): <p>ID of the integration.</p>
+            items (list[capo_continuum.types.pentest_integrated_resource_input_item.PentestIntegratedResourceInputItem]): <p>List of integrated resources.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3928,8 +3928,8 @@ class ContinuumClient:
         """<p>Updates an existing policy. You can change the description, add rules, and change rules that have no active policy exception. The name can't be changed, existing rules can't be removed, and rules with an active policy exception can't be changed until the exception expires or is deleted. The policy's ID, ARN, and tags don't change.</p>
 
         Args:
-            id: <p>The ID of the policy to update.</p>
-            policy: <p>The updated policy. The name must match the existing name, and the rules must include every existing rule ID.</p>
+            id (str): <p>The ID of the policy to update.</p>
+            policy (capo_continuum.types.supply_chain_policy.SupplyChainPolicy): <p>The updated policy. The name must match the existing name, and the rules must include every existing rule ID.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -3981,8 +3981,8 @@ class ContinuumClient:
         """<p>Replaces the mutable fields of an active policy exception: the rules it suppresses, the package it applies to, the justification, and the expiry time. The name and the referenced policy can't be changed, and an expired exception can't be updated. The exception's ID, ARN, and tags don't change.</p>
 
         Args:
-            id: <p>The ID of the policy exception to update.</p>
-            exception: <p>The updated policy exception. The name and policyArn must match the existing exception.</p>
+            id (str): <p>The ID of the policy exception to update.</p>
+            exception (capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException): <p>The updated policy exception. The name and policyArn must match the existing exception.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4034,8 +4034,8 @@ class ContinuumClient:
         """<p>Updates a target domain record.</p>
 
         Args:
-            target_domain_id: <p>Unique identifier of the created target domain.</p>
-            verification_method: <p>Verification method for the target domain.</p>
+            target_domain_id (str): <p>Unique identifier of the created target domain.</p>
+            verification_method (capo_continuum.types.domain_verification_method.DomainVerificationMethod): <p>Verification method for the target domain.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4086,7 +4086,7 @@ class ContinuumClient:
         """<p>Verify ownership for a registered target domain.</p>
 
         Args:
-            target_domain_id: <p>Unique identifier of the target domain.</p>
+            target_domain_id (str): <p>Unique identifier of the target domain.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4143,10 +4143,10 @@ class ContinuumClient:
         """<p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
 
         Args:
-            type: <p>The type.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: Tags to add to the Collector when it is created.
+            type (capo_continuum.types.collector_type.CollectorType, optional): <p>The type.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_configuration.KubernetesClusterRoleConfiguration, optional): <p>The kubernetes Cluster Role.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): Tags to add to the Collector when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4211,7 +4211,7 @@ class ContinuumClient:
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4264,9 +4264,9 @@ class ContinuumClient:
         """<p>Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            name: <p>The name of the resource.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            name (str, optional): <p>The name of the resource.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_update.KubernetesClusterRoleUpdate, optional): <p>The kubernetes Cluster Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4328,7 +4328,7 @@ class ContinuumClient:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4420,9 +4420,9 @@ class ContinuumClient:
         """<p>Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.</p>
 
         Args:
-            account_id: <p>The identifier of the account.</p>
-            collector_id: <p>The identifier of the collector.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
+            account_id (str): <p>The identifier of the account.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4475,9 +4475,9 @@ class ContinuumClient:
         """<p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            max_results: Maximum number of Environment associations to return.
-            next_token: Pagination token returned by a prior request.
+            collector_id (str): <p>The identifier of the collector.</p>
+            max_results (int, optional): Maximum number of Environment associations to return.
+            next_token (str, optional): Pagination token returned by a prior request.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4558,9 +4558,9 @@ class ContinuumClient:
         """<p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
 
         Args:
-            name: <p>The name of the resource.</p>
-            configuration: <p>The configuration.</p>
-            tags: Tags to add to the environment when it is created.
+            name (str): <p>The name of the resource.</p>
+            configuration (capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration, optional): <p>The configuration.</p>
+            tags (dict[str, str], optional): Tags to add to the environment when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4615,7 +4615,7 @@ class ContinuumClient:
         """<p>Retrieves the current state and configuration of an environment.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4668,9 +4668,9 @@ class ContinuumClient:
         """<p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            name: <p>The name of the resource.</p>
-            configuration: <p>The configuration.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            name (str, optional): <p>The name of the resource.</p>
+            configuration (capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration, optional): <p>The configuration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4724,7 +4724,7 @@ class ContinuumClient:
         """<p>Deletes an environment and its associated resources.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4773,8 +4773,8 @@ class ContinuumClient:
         """<p>Lists all environments in your account in descending environmentId order.</p>
 
         Args:
-            max_results: The maximum number of results to return in a single call.
-            next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+            max_results (int, optional): The maximum number of results to return in a single call.
+            next_token (str, optional): A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4851,10 +4851,10 @@ class ContinuumClient:
         """<p>Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
-            collector_data_access_role_arn: <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            collector_arn (str): <p>The Amazon Resource Name (ARN) of the collector.</p>
+            collector_data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4910,8 +4910,8 @@ class ContinuumClient:
         """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            collector_arn: <p>The Amazon Resource Name (ARN) of the collector.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            collector_arn (str): <p>The Amazon Resource Name (ARN) of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -4961,9 +4961,9 @@ class ContinuumClient:
         """<p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            max_results: Maximum number of associated Collectors to return.
-            next_token: Pagination token returned by a prior request.
+            environment_id (str): <p>The identifier of the environment.</p>
+            max_results (int, optional): Maximum number of associated Collectors to return.
+            next_token (str, optional): Pagination token returned by a prior request.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5044,9 +5044,9 @@ class ContinuumClient:
         """<p>Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            ocsf_document: <p>The ocsf Document.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            ocsf_document (object): <p>The ocsf Document.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5101,8 +5101,8 @@ class ContinuumClient:
         """<p>Retrieves the current state and details of a finding.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            finding_id: <p>The identifier of the finding.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            finding_id (str): <p>The identifier of the finding.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5154,9 +5154,9 @@ class ContinuumClient:
         """<p>Lists the findings in an environment in descending findingId order.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            max_results: The maximum number of results to return in a single call.
-            next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+            environment_id (str): <p>The identifier of the environment.</p>
+            max_results (int, optional): The maximum number of results to return in a single call.
+            next_token (str, optional): A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5234,8 +5234,8 @@ class ContinuumClient:
         """<p>Retrieves the current state and details of an issue.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            issue_id: <p>The identifier of the issue.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            issue_id (str): <p>The identifier of the issue.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5287,9 +5287,9 @@ class ContinuumClient:
         """<p>Lists the issues in an environment in descending issueId order.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            max_results: The maximum number of results to return in a single call.
-            next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+            environment_id (str): <p>The identifier of the environment.</p>
+            max_results (int, optional): The maximum number of results to return in a single call.
+            next_token (str, optional): A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5370,9 +5370,9 @@ class ContinuumClient:
         """<p>Retrieves one immutable artifact attached to an issue, including its content.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            issue_id: <p>The identifier of the issue.</p>
-            artifact_id: <p>The identifier of the artifact.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            issue_id (str): <p>The identifier of the issue.</p>
+            artifact_id (str): <p>The identifier of the artifact.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5429,11 +5429,11 @@ class ContinuumClient:
         """<p>Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            issue_id: <p>The identifier of the issue.</p>
-            artifact_type: <p>The artifact Type.</p>
-            max_results: The maximum number of results to return in a single call.
-            next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+            environment_id (str): <p>The identifier of the environment.</p>
+            issue_id (str): <p>The identifier of the issue.</p>
+            artifact_type (capo_continuum.types.issue_artifact_type.IssueArtifactType, optional): <p>The artifact Type.</p>
+            max_results (int, optional): The maximum number of results to return in a single call.
+            next_token (str, optional): A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5522,8 +5522,8 @@ class ContinuumClient:
         """<p>Creates an explicit scan request for one environment. CP creates durable work before any queue delivery occurs.</p> <p>Retrying a request that succeeded, with the same clientToken on the same environment, returns the original scan instead of starting another one. Token handling is not yet atomic: requests with the same token that run at the same time, or a retry after a request that failed partway through, can leave an additional scan, which may end in the FAILED state with a message that it was superseded. Deleting the environment makes its tokens unusable; a later request with one of them returns ResourceNotFoundException.</p> <p>Each environment can have a limited number of scans in progress at the same time. Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows each scan's status), then retry.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5578,8 +5578,8 @@ class ContinuumClient:
         """<p>Retrieves one customer-visible environment scan.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            scan_run_id: <p>The identifier of the scan Run.</p>
+            environment_id (str): <p>The identifier of the environment.</p>
+            scan_run_id (str): <p>The identifier of the scan Run.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5633,11 +5633,11 @@ class ContinuumClient:
         """Waits until the scan reaches SUCCEEDED, at which point the scan has finished and its findings are available from ListCodeFindings (filter on scanRunId). Triage of those findings and creation of issues continue asynchronously after the scan succeeds. Fails if the scan reaches FAILED. Scans run a build followed by analysis and can take from minutes to several hours. SDKs that use exponential backoff wait at least 60 seconds between polls and back off to at most 8 hours between polls, until the caller's maximum wait time elapses. SDKs and the AWS CLI that use a fixed delay poll every 60 seconds for up to 480 attempts (8 hours).
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            scan_run_id: <p>The identifier of the scan Run.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            environment_id (str): <p>The identifier of the environment.</p>
+            scan_run_id (str): <p>The identifier of the scan Run.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5687,9 +5687,9 @@ class ContinuumClient:
         """<p>Lists customer-visible scans for one environment in descending scanRunId order.</p>
 
         Args:
-            environment_id: <p>The identifier of the environment.</p>
-            max_results: Maximum number of scans to return.
-            next_token: Pagination token returned by a prior request.
+            environment_id (str): <p>The identifier of the environment.</p>
+            max_results (int, optional): Maximum number of scans to return.
+            next_token (str, optional): Pagination token returned by a prior request.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5772,11 +5772,11 @@ class ContinuumClient:
         """<p>Creates a new integration with an external source provider. Repeating an identical request with the same clientToken returns the original integrationId, integrationArn, and createdAt. Token records are retained for eight hours after success or terminal failure, including after the integration is deleted; replaying a deleted integration's token does not recreate it. An identical request with a retained terminal failure returns the recorded error.</p> <p>Reusing a token with different parameters returns ValidationException. A fresh token starts a new create attempt; if the name is already owned by another integration, ConflictException includes that integration's identifier. An attempt still in progress may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token and identical parameters.</p> <p>GitHub authorization codes are single use. Retry an unresolved attempt with its original token and unchanged parameters first. If the service reports a terminal failure, an expired attempt, or a successful token exchange whose integration could not be saved, restart GitHub authorization with a fresh token and authorization code. The service does not checkpoint provider results for recovery by another request.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the resource.</p>
-            provider_configuration: <p>Provider-specific configuration. Exactly one union member is set.</p>
-            kms_key_id: <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
-            tags: <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the resource.</p>
+            provider_configuration (capo_continuum.types.provider_configuration.ProviderConfiguration): <p>Provider-specific configuration. Exactly one union member is set.</p>
+            kms_key_id (str, optional): <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+            tags (dict[str, str], optional): <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5844,7 +5844,7 @@ class ContinuumClient:
         """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The identifier of the integration.</p>
+            integration_id (str): <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5894,8 +5894,8 @@ class ContinuumClient:
         """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
 
         Args:
-            integration_id: <p>The identifier of the integration.</p>
-            provider_configuration: <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
+            integration_id (str): <p>The identifier of the integration.</p>
+            provider_configuration (capo_continuum.types.update_provider_configuration.UpdateProviderConfiguration): <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -5956,7 +5956,7 @@ class ContinuumClient:
         """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
 
         Args:
-            integration_id: <p>The identifier of the integration.</p>
+            integration_id (str): <p>The identifier of the integration.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -6005,8 +6005,8 @@ class ContinuumClient:
         """<p>Lists the integrations in your account in descending integrationId order.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
-            next_token: <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
+            next_token (str, optional): <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>

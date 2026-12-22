@@ -75,16 +75,16 @@ class MissionProfile:
         """<p>Creates a mission profile.</p> <p> <code>dataflowEdges</code> is a list of lists of strings. Each lower level list of strings has two elements: a <i>from</i> ARN and a <i>to</i> ARN.</p>
 
         Args:
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            tags: <p>Tags assigned to a mission profile.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            name (str): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]]): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a mission profile.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -150,7 +150,7 @@ class MissionProfile:
         """<p>Returns a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -220,16 +220,16 @@ class MissionProfile:
         """<p>Updates a mission profile.</p> <p>Updating a mission profile will not update the execution parameters for existing future contacts.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
+            name (str, optional): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int, optional): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]], optional): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str, optional): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -302,7 +302,7 @@ class MissionProfile:
         """<p>Deletes a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -354,8 +354,8 @@ class MissionProfile:
         """<p>Returns a list of mission profiles.</p>
 
         Args:
-            max_results: <p>Maximum number of mission profiles returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of mission profiles returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -426,16 +426,16 @@ class AsyncMissionProfile:
         """<p>Creates a mission profile.</p> <p> <code>dataflowEdges</code> is a list of lists of strings. Each lower level list of strings has two elements: a <i>from</i> ARN and a <i>to</i> ARN.</p>
 
         Args:
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            tags: <p>Tags assigned to a mission profile.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            name (str): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]]): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a mission profile.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -502,7 +502,7 @@ class AsyncMissionProfile:
         """<p>Returns a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -573,16 +573,16 @@ class AsyncMissionProfile:
         """<p>Updates a mission profile.</p> <p>Updating a mission profile will not update the execution parameters for existing future contacts.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
+            name (str, optional): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int, optional): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]], optional): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str, optional): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -656,7 +656,7 @@ class AsyncMissionProfile:
         """<p>Deletes a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -709,8 +709,8 @@ class AsyncMissionProfile:
         """<p>Returns a list of mission profiles.</p>
 
         Args:
-            max_results: <p>Maximum number of mission profiles returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of mission profiles returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

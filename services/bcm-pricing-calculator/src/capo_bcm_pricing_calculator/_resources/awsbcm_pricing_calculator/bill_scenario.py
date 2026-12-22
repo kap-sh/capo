@@ -69,11 +69,11 @@ class BillScenario:
         """<p> Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs. </p>
 
         Args:
-            name: <p> A descriptive name for the bill scenario. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            tags: <p> The tags to apply to the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            name (str): <p> A descriptive name for the bill scenario. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -135,7 +135,7 @@ class BillScenario:
         """<p> Retrieves details of a specific bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -195,11 +195,11 @@ class BillScenario:
         """<p> Updates an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to update. </p>
-            name: <p> The new name for the bill scenario. </p>
-            expires_at: <p> The new expiration date for the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            identifier (str): <p> The unique identifier of the bill scenario to update. </p>
+            name (str, optional): <p> The new name for the bill scenario. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -260,7 +260,7 @@ class BillScenario:
         """<p> Deletes an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to delete. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -324,11 +324,11 @@ class BillScenario:
         """<p> Lists all bill scenarios for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill scenarios. </p>
-            created_at_filter: <p> Filter bill scenarios based on the creation date. </p>
-            expires_at_filter: <p> Filter bill scenarios based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_scenarios_filter.ListBillScenariosFilter], optional): <p> Filters to apply to the list of bill scenarios. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -400,11 +400,11 @@ class AsyncBillScenario:
         """<p> Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs. </p>
 
         Args:
-            name: <p> A descriptive name for the bill scenario. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            tags: <p> The tags to apply to the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            name (str): <p> A descriptive name for the bill scenario. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -467,7 +467,7 @@ class AsyncBillScenario:
         """<p> Retrieves details of a specific bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -528,11 +528,11 @@ class AsyncBillScenario:
         """<p> Updates an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to update. </p>
-            name: <p> The new name for the bill scenario. </p>
-            expires_at: <p> The new expiration date for the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            identifier (str): <p> The unique identifier of the bill scenario to update. </p>
+            name (str, optional): <p> The new name for the bill scenario. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -594,7 +594,7 @@ class AsyncBillScenario:
         """<p> Deletes an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to delete. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -659,11 +659,11 @@ class AsyncBillScenario:
         """<p> Lists all bill scenarios for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill scenarios. </p>
-            created_at_filter: <p> Filter bill scenarios based on the creation date. </p>
-            expires_at_filter: <p> Filter bill scenarios based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_scenarios_filter.ListBillScenariosFilter], optional): <p> Filters to apply to the list of bill scenarios. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>

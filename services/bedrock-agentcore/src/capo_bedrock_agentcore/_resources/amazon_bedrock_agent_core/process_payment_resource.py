@@ -60,14 +60,14 @@ class ProcessPaymentResource:
         """<p>Processes a payment using a payment instrument within a payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager.</p>
-            payment_session_id: <p>The ID of the payment session.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
-            payment_type: <p>The type of payment to process.</p>
-            payment_input: <p>The payment input details specific to the payment type.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager.</p>
+            payment_session_id (str): <p>The ID of the payment session.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
+            payment_type (capo_bedrock_agentcore.types.payment_type.PaymentType): <p>The type of payment to process.</p>
+            payment_input (capo_bedrock_agentcore.types.payment_input.PaymentInput): <p>The payment input details specific to the payment type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -173,14 +173,14 @@ class AsyncProcessPaymentResource:
         """<p>Processes a payment using a payment instrument within a payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager.</p>
-            payment_session_id: <p>The ID of the payment session.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
-            payment_type: <p>The type of payment to process.</p>
-            payment_input: <p>The payment input details specific to the payment type.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager.</p>
+            payment_session_id (str): <p>The ID of the payment session.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
+            payment_type (capo_bedrock_agentcore.types.payment_type.PaymentType): <p>The type of payment to process.</p>
+            payment_input (capo_bedrock_agentcore.types.payment_input.PaymentInput): <p>The payment input details specific to the payment type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

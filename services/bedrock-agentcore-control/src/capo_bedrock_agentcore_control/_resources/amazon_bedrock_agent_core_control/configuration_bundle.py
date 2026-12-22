@@ -85,15 +85,15 @@ class ConfigurationBundle:
         """<p>Creates a new configuration bundle resource. A configuration bundle stores versioned component configurations for agent evaluation workflows.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_name: <p>The name for the configuration bundle. Names must be unique within your account.</p>
-            description: <p>The description for the configuration bundle.</p>
-            components: <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
-            branch_name: <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
-            commit_message: <p>A commit message describing the initial version of the configuration bundle.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations.</p>
-            tags: <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_name (str): <p>The name for the configuration bundle. Names must be unique within your account.</p>
+            description (str, optional): <p>The description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration]): <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
+            branch_name (str, optional): <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
+            commit_message (str, optional): <p>A commit message describing the initial version of the configuration bundle.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -172,8 +172,8 @@ class ConfigurationBundle:
         """<p>Gets the latest version of a configuration bundle. By default, returns the latest version on the mainline branch. Use <code>GetConfigurationBundleVersion</code> to retrieve a specific historical version.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to retrieve.</p>
-            branch_name: <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to retrieve.</p>
+            branch_name (str, optional): <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -257,16 +257,16 @@ class ConfigurationBundle:
         """<p>Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_id: <p>The unique identifier of the configuration bundle to update.</p>
-            bundle_name: <p>The updated name for the configuration bundle.</p>
-            description: <p>The updated description for the configuration bundle.</p>
-            components: <p>The updated component configurations. Creates a new version of the bundle.</p>
-            parent_version_ids: <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
-            branch_name: <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
-            commit_message: <p>A commit message describing the changes in this version.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to update.</p>
+            bundle_name (str, optional): <p>The updated name for the configuration bundle.</p>
+            description (str, optional): <p>The updated description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration], optional): <p>The updated component configurations. Creates a new version of the bundle.</p>
+            parent_version_ids (list[str]): <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
+            branch_name (str, optional): <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
+            commit_message (str): <p>A commit message describing the changes in this version.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -343,7 +343,7 @@ class ConfigurationBundle:
         """<p>Deletes a configuration bundle and all of its versions.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to delete.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -394,8 +394,8 @@ class ConfigurationBundle:
         """<p>Lists all configuration bundles in the account.</p>
 
         Args:
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -456,8 +456,8 @@ class ConfigurationBundle:
         """<p>Gets a specific version of a configuration bundle by its version identifier.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle.</p>
-            version_id: <p>The version identifier of the configuration bundle version to retrieve.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle.</p>
+            version_id (str): <p>The version identifier of the configuration bundle version to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -524,10 +524,10 @@ class ConfigurationBundle:
         """<p>Lists all versions of a configuration bundle, with optional filtering by branch name or creation source.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to list versions for.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            filter: <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to list versions for.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            filter (capo_bedrock_agentcore_control.types.version_filter.VersionFilter, optional): <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -605,15 +605,15 @@ class AsyncConfigurationBundle:
         """<p>Creates a new configuration bundle resource. A configuration bundle stores versioned component configurations for agent evaluation workflows.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_name: <p>The name for the configuration bundle. Names must be unique within your account.</p>
-            description: <p>The description for the configuration bundle.</p>
-            components: <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
-            branch_name: <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
-            commit_message: <p>A commit message describing the initial version of the configuration bundle.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations.</p>
-            tags: <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_name (str): <p>The name for the configuration bundle. Names must be unique within your account.</p>
+            description (str, optional): <p>The description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration]): <p>A map of component identifiers to their configurations. Each component represents a configurable element within the bundle.</p>
+            branch_name (str, optional): <p>The branch name for version tracking. Defaults to <code>mainline</code> if not specified.</p>
+            commit_message (str, optional): <p>A commit message describing the initial version of the configuration bundle.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the configuration bundle. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -693,8 +693,8 @@ class AsyncConfigurationBundle:
         """<p>Gets the latest version of a configuration bundle. By default, returns the latest version on the mainline branch. Use <code>GetConfigurationBundleVersion</code> to retrieve a specific historical version.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to retrieve.</p>
-            branch_name: <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to retrieve.</p>
+            branch_name (str, optional): <p>The branch name to get the latest version from. If not specified, returns the latest version on the mainline branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -779,16 +779,16 @@ class AsyncConfigurationBundle:
         """<p>Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            bundle_id: <p>The unique identifier of the configuration bundle to update.</p>
-            bundle_name: <p>The updated name for the configuration bundle.</p>
-            description: <p>The updated description for the configuration bundle.</p>
-            components: <p>The updated component configurations. Creates a new version of the bundle.</p>
-            parent_version_ids: <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
-            branch_name: <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
-            commit_message: <p>A commit message describing the changes in this version.</p>
-            created_by: <p>The source that created this version, including the source name and optional ARN.</p>
-            kms_key_arn: <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to update.</p>
+            bundle_name (str, optional): <p>The updated name for the configuration bundle.</p>
+            description (str, optional): <p>The updated description for the configuration bundle.</p>
+            components (dict[str, capo_bedrock_agentcore_control.types.component_configuration.ComponentConfiguration], optional): <p>The updated component configurations. Creates a new version of the bundle.</p>
+            parent_version_ids (list[str]): <p>A list of parent version identifiers for lineage tracking. Regular commits have a single parent. Merge commits have two parents: the target branch parent and the source branch parent. If the branch already exists, the first parent must be the latest version on that branch.</p>
+            branch_name (str, optional): <p>The branch name for this version. If not specified, inherits the parent's branch or defaults to <code>mainline</code>.</p>
+            commit_message (str): <p>A commit message describing the changes in this version.</p>
+            created_by (capo_bedrock_agentcore_control.types.version_created_by_source.VersionCreatedBySource, optional): <p>The source that created this version, including the source name and optional ARN.</p>
+            kms_key_arn (str, optional): <p>Optional KMS key ARN for encrypting component configurations. If provided, components will be encrypted with this key. If the bundle already has a KMS key, this rotates to the new key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -866,7 +866,7 @@ class AsyncConfigurationBundle:
         """<p>Deletes a configuration bundle and all of its versions.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to delete.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -918,8 +918,8 @@ class AsyncConfigurationBundle:
         """<p>Lists all configuration bundles in the account.</p>
 
         Args:
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -981,8 +981,8 @@ class AsyncConfigurationBundle:
         """<p>Gets a specific version of a configuration bundle by its version identifier.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle.</p>
-            version_id: <p>The version identifier of the configuration bundle version to retrieve.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle.</p>
+            version_id (str): <p>The version identifier of the configuration bundle version to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1050,10 +1050,10 @@ class AsyncConfigurationBundle:
         """<p>Lists all versions of a configuration bundle, with optional filtering by branch name or creation source.</p>
 
         Args:
-            bundle_id: <p>The unique identifier of the configuration bundle to list versions for.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            filter: <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
+            bundle_id (str): <p>The unique identifier of the configuration bundle to list versions for.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            filter (capo_bedrock_agentcore_control.types.version_filter.VersionFilter, optional): <p>An optional filter for listing versions, including branch name, creation source, and whether to return only the latest version per branch.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

@@ -324,9 +324,9 @@ class AsyncObservabilityAdminClient:
         """<p>Creates a centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.</p>
 
         Args:
-            rule_name: <p>A unique name for the organization-wide centralization rule being created.</p>
-            rule: <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
-            tags: <p>The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes.</p>
+            rule_name (str): <p>A unique name for the organization-wide centralization rule being created.</p>
+            rule (capo_observabilityadmin.types.centralization_rule.CentralizationRule): <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
+            tags (dict[str, str], optional): <p>The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -389,11 +389,11 @@ class AsyncObservabilityAdminClient:
         """<p>Creates a connector to a third-party cloud provider. With a connector, you can discover resources in the provider and collect their telemetry. Currently, Microsoft Azure is the only supported provider.</p>
 
         Args:
-            connector_configuration: <p>The configuration for connecting to the third-party cloud provider.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal, <code>observabilityadmin.amazonaws.com</code>. The role must also allow <code>sts:GetWebIdentityToken</code> for the provider's token exchange audience.</p>
-            name: <p>The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the name, the request fails with a <code>ConflictException</code>.</p> <p>The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.</p>
-            tags: <p>The tags that you want to apply to the connector.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters, the service returns the connector from the first request without an error. If you use the same token with different parameters, including different tags, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
+            connector_configuration (capo_observabilityadmin.types.connector_configuration.ConnectorConfiguration): <p>The configuration for connecting to the third-party cloud provider.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal, <code>observabilityadmin.amazonaws.com</code>. The role must also allow <code>sts:GetWebIdentityToken</code> for the provider's token exchange audience.</p>
+            name (str): <p>The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the name, the request fails with a <code>ConflictException</code>.</p> <p>The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.</p>
+            tags (dict[str, str], optional): <p>The tags that you want to apply to the connector.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters, the service returns the connector from the first request without an error. If you use the same token with different parameters, including different tags, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -465,8 +465,8 @@ class AsyncObservabilityAdminClient:
         """<p>Creates a dataset integration for the caller's account in the current region and returns its ARN.</p> <p>To use this operation, you must have permission to access the dataset integration resources through the IAM role specified in the <code>RoleArn</code> parameter.</p> <p>If a dataset integration already exists for the account, this operation fails with a <code>ConflictException</code>.</p>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that grants Amazon CloudWatch permission to access the resources needed for the dataset integration.</p>
-            tags: <p>The key-value pairs to associate with the dataset integration resource for categorization and management purposes.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that grants Amazon CloudWatch permission to access the resources needed for the dataset integration.</p>
+            tags (dict[str, str], optional): <p>The key-value pairs to associate with the dataset integration resource for categorization and management purposes.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -522,9 +522,9 @@ class AsyncObservabilityAdminClient:
         """<p>Creates an integration between CloudWatch and S3 Tables for analytics. This integration enables querying CloudWatch telemetry data using analytics engines like Amazon Athena, Amazon Redshift, and Apache Spark.</p>
 
         Args:
-            encryption: <p>The encryption configuration for the S3 Table integration, including the encryption algorithm and KMS key settings.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that grants permissions for the S3 Table integration to access necessary resources.</p>
-            tags: <p>The key-value pairs to associate with the S3 Table integration resource for categorization and management purposes.</p>
+            encryption (capo_observabilityadmin.types.encryption.Encryption): <p>The encryption configuration for the S3 Table integration, including the encryption algorithm and KMS key settings.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that grants permissions for the S3 Table integration to access necessary resources.</p>
+            tags (dict[str, str], optional): <p>The key-value pairs to associate with the S3 Table integration resource for categorization and management purposes.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -582,9 +582,9 @@ class AsyncObservabilityAdminClient:
         """<p> Creates a telemetry rule that defines how telemetry should be configured for Amazon Web Services resources in your account. The rule specifies which resources should have telemetry enabled and how that telemetry data should be collected based on resource type, telemetry type, and selection criteria. </p>
 
         Args:
-            rule_name: <p> A unique name for the telemetry rule being created. </p>
-            rule: <p> The configuration details for the telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to. </p>
-            tags: <p> The key-value pairs to associate with the telemetry rule resource for categorization and management purposes. </p>
+            rule_name (str): <p> A unique name for the telemetry rule being created. </p>
+            rule (capo_observabilityadmin.types.telemetry_rule.TelemetryRule): <p> The configuration details for the telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to. </p>
+            tags (dict[str, str], optional): <p> The key-value pairs to associate with the telemetry rule resource for categorization and management purposes. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -642,9 +642,9 @@ class AsyncObservabilityAdminClient:
         """<p> Creates a telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. </p>
 
         Args:
-            rule_name: <p> A unique name for the organization-wide telemetry rule being created. </p>
-            rule: <p> The configuration details for the organization-wide telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to across the organization. </p>
-            tags: <p> The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes. </p>
+            rule_name (str): <p> A unique name for the organization-wide telemetry rule being created. </p>
+            rule (capo_observabilityadmin.types.telemetry_rule.TelemetryRule): <p> The configuration details for the organization-wide telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to across the organization. </p>
+            tags (dict[str, str], optional): <p> The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -698,7 +698,7 @@ class AsyncObservabilityAdminClient:
         """<p>Deletes an organization-wide centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.</p>
 
         Args:
-            rule_identifier: <p>The identifier (name or ARN) of the organization centralization rule to delete.</p>
+            rule_identifier (str): <p>The identifier (name or ARN) of the organization centralization rule to delete.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -747,7 +747,7 @@ class AsyncObservabilityAdminClient:
         """<p>Deletes a connector and its telemetry manifest.</p>
 
         Args:
-            connector_identifier: <p>The connector to delete. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            connector_identifier (str): <p>The connector to delete. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -798,7 +798,7 @@ class AsyncObservabilityAdminClient:
         """<p>Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the dataset integration to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the dataset integration to delete.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -846,7 +846,7 @@ class AsyncObservabilityAdminClient:
         """<p>Deletes an S3 Table integration and its associated data. This operation removes the connection between CloudWatch Observability Admin and S3 Tables.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the S3 Table integration to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the S3 Table integration to delete.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -895,7 +895,7 @@ class AsyncObservabilityAdminClient:
         """<p> Deletes a telemetry rule from your account. Any telemetry configurations previously created by the rule will remain but no new resources will be configured by this rule. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the telemetry rule to delete. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the telemetry rule to delete. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -943,7 +943,7 @@ class AsyncObservabilityAdminClient:
         """<p> Deletes an organization-wide telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the organization telemetry rule to delete. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the organization telemetry rule to delete. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -991,7 +991,7 @@ class AsyncObservabilityAdminClient:
         """<p>Retrieves the details of a specific organization centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.</p>
 
         Args:
-            rule_identifier: <p>The identifier (name or ARN) of the organization centralization rule to retrieve.</p>
+            rule_identifier (str): <p>The identifier (name or ARN) of the organization centralization rule to retrieve.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1041,7 +1041,7 @@ class AsyncObservabilityAdminClient:
         """<p>Retrieves the details of a connector.</p>
 
         Args:
-            connector_identifier: <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            connector_identifier (str): <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1091,7 +1091,7 @@ class AsyncObservabilityAdminClient:
         """<p>Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            connector_identifier: <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            connector_identifier (str): <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1144,8 +1144,8 @@ class AsyncObservabilityAdminClient:
         """<p>Generates the artifacts that you use to create the infrastructure in your cloud provider that delivers the telemetry declared in the connector's telemetry manifest. This operation doesn't change any resources in your cloud provider or in Amazon Web Services.</p>
 
         Args:
-            connector_identifier: <p>The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
-            format: <p>The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (<code>BICEP</code> for an Azure connector). If the provider doesn't support the format, the service returns a <code>ValidationException</code>.</p>
+            connector_identifier (str): <p>The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            format (capo_observabilityadmin.types.setup_format.SetupFormat, optional): <p>The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (<code>BICEP</code> for an Azure connector). If the provider doesn't support the format, the service returns a <code>ValidationException</code>.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1197,7 +1197,7 @@ class AsyncObservabilityAdminClient:
         """<p>Returns the dataset integration for the caller's account in the current region.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the dataset integration to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the dataset integration to retrieve.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1247,7 +1247,7 @@ class AsyncObservabilityAdminClient:
         """<p>Retrieves information about a specific S3 Table integration, including its configuration, status, and metadata.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the S3 Table integration to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the S3 Table integration to retrieve.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1419,7 +1419,7 @@ class AsyncObservabilityAdminClient:
         """<p> Retrieves the details of a specific telemetry rule in your account. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the telemetry rule to retrieve. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the telemetry rule to retrieve. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1469,7 +1469,7 @@ class AsyncObservabilityAdminClient:
         """<p> Retrieves the details of a specific organization telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the organization telemetry rule to retrieve. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the organization telemetry rule to retrieve. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1519,7 +1519,7 @@ class AsyncObservabilityAdminClient:
         """<p>Returns the details of a third-party telemetry enrichment, including its status and source configuration.</p>
 
         Args:
-            telemetry_enrichment_identifier: <p>The identifier of the enrichment to return. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
+            telemetry_enrichment_identifier (str): <p>The identifier of the enrichment to return. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1576,10 +1576,10 @@ class AsyncObservabilityAdminClient:
         """<p>Lists all centralization rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account.</p>
 
         Args:
-            rule_name_prefix: <p>A string to filter organization centralization rules whose names begin with the specified prefix.</p>
-            all_regions: <p>A flag determining whether to return organization centralization rules from all regions or only the current region.</p>
-            max_results: <p>The maximum number of organization centralization rules to return in a single call.</p>
-            next_token: <p>The token for the next set of results. A previous call generates this token.</p>
+            rule_name_prefix (str, optional): <p>A string to filter organization centralization rules whose names begin with the specified prefix.</p>
+            all_regions (bool, optional): <p>A flag determining whether to return organization centralization rules from all regions or only the current region.</p>
+            max_results (int, optional): <p>The maximum number of organization centralization rules to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results. A previous call generates this token.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1669,8 +1669,8 @@ class AsyncObservabilityAdminClient:
         """<p>Lists the connectors in the account and Region. This operation returns results in pages. To get the next page, pass the returned <code>NextToken</code> in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of connectors to return in one call. The default is 100.</p>
-            next_token: <p>The token for the next page of results, returned by a previous call.</p>
+            max_results (int, optional): <p>The maximum number of connectors to return in one call. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next page of results, returned by a previous call.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1777,8 +1777,8 @@ class AsyncObservabilityAdminClient:
         """<p>Returns the dataset integrations in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results. A previous call generates this token.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results. A previous call generates this token.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1862,10 +1862,10 @@ class AsyncObservabilityAdminClient:
         """<p>Lists resources in your cloud provider that the connector can access, such as management groups, subscriptions, resource types, Regions, resources, and Event Hubs. Use the results to build a telemetry manifest. This operation returns results in pages. To get the next page, pass the returned <code>NextToken</code> in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            connector_identifier: <p>The connector to use for the query. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
-            selector: <p>What to list: one cloud provider, and one type of resource in that provider.</p>
-            max_results: <p>The maximum number of results to return in one call. For an <code>EventHubs</code> query, a page can contain more results than this value.</p>
-            next_token: <p>The token for the next page of results, returned by a previous call.</p>
+            connector_identifier (str): <p>The connector to use for the query. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            selector (capo_observabilityadmin.types.connector_query.ConnectorQuery): <p>What to list: one cloud provider, and one type of resource in that provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return in one call. For an <code>EventHubs</code> query, a page can contain more results than this value.</p>
+            next_token (str, optional): <p>The token for the next page of results, returned by a previous call.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -1960,12 +1960,12 @@ class AsyncObservabilityAdminClient:
         """<p> Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/telemetry-config-cloudwatch.html">Auditing CloudWatch telemetry configurations</a>. </p>
 
         Args:
-            resource_identifier_prefix: <p> A string used to filter resources which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
-            resource_types: <p> A list of resource types used to filter resources supported by telemetry config. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
-            telemetry_configuration_state: <p> A key-value pair to filter resources based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
-            resource_tags: <p> A key-value pair to filter resources based on tags associated with the resource. For more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
-            max_results: <p> A number field used to limit the number of results within the returned list. </p>
-            next_token: <p> The token for the next set of items to return. A previous call generates this token. </p>
+            resource_identifier_prefix (str, optional): <p> A string used to filter resources which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
+            resource_types (list[capo_observabilityadmin.types.resource_type.ResourceType], optional): <p> A list of resource types used to filter resources supported by telemetry config. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
+            telemetry_configuration_state (dict[capo_observabilityadmin.types.telemetry_type.TelemetryType, capo_observabilityadmin.types.telemetry_state.TelemetryState], optional): <p> A key-value pair to filter resources based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
+            resource_tags (dict[str, str], optional): <p> A key-value pair to filter resources based on tags associated with the resource. For more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
+            max_results (int, optional): <p> A number field used to limit the number of results within the returned list. </p>
+            next_token (str, optional): <p> The token for the next set of items to return. A previous call generates this token. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2086,13 +2086,13 @@ class AsyncObservabilityAdminClient:
         """<p> Returns a list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the organization. </p>
 
         Args:
-            account_identifiers: <p> A list of Amazon Web Services accounts used to filter the resources to those associated with the specified accounts. </p>
-            resource_identifier_prefix: <p> A string used to filter resources in the organization which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
-            resource_types: <p> A list of resource types used to filter resources in the organization. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
-            telemetry_configuration_state: <p> A key-value pair to filter resources in the organization based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
-            resource_tags: <p> A key-value pair to filter resources in the organization based on tags associated with the resource. Fore more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
-            max_results: <p> A number field used to limit the number of results within the returned list. </p>
-            next_token: <p> The token for the next set of items to return. A previous call provides this token. </p>
+            account_identifiers (list[str], optional): <p> A list of Amazon Web Services accounts used to filter the resources to those associated with the specified accounts. </p>
+            resource_identifier_prefix (str, optional): <p> A string used to filter resources in the organization which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
+            resource_types (list[capo_observabilityadmin.types.resource_type.ResourceType], optional): <p> A list of resource types used to filter resources in the organization. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
+            telemetry_configuration_state (dict[capo_observabilityadmin.types.telemetry_type.TelemetryType, capo_observabilityadmin.types.telemetry_state.TelemetryState], optional): <p> A key-value pair to filter resources in the organization based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
+            resource_tags (dict[str, str], optional): <p> A key-value pair to filter resources in the organization based on tags associated with the resource. Fore more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
+            max_results (int, optional): <p> A number field used to limit the number of results within the returned list. </p>
+            next_token (str, optional): <p> The token for the next set of items to return. A previous call provides this token. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2204,8 +2204,8 @@ class AsyncObservabilityAdminClient:
         """<p>Lists all S3 Table integrations in your account. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of S3 Table integrations to return in a single call.</p>
-            next_token: <p>The token for the next set of results. A previous call generates this token.</p>
+            max_results (int, optional): <p>The maximum number of S3 Table integrations to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results. A previous call generates this token.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2282,7 +2282,7 @@ class AsyncObservabilityAdminClient:
         """<p> Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the telemetry rule resource whose tags you want to list. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the telemetry rule resource whose tags you want to list. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2338,9 +2338,9 @@ class AsyncObservabilityAdminClient:
         """<p> Lists all telemetry rules in your account. You can filter the results by specifying a rule name prefix. </p>
 
         Args:
-            rule_name_prefix: <p> A string to filter telemetry rules whose names begin with the specified prefix. </p>
-            max_results: <p> The maximum number of telemetry rules to return in a single call. </p>
-            next_token: <p> The token for the next set of results. A previous call generates this token. </p>
+            rule_name_prefix (str, optional): <p> A string to filter telemetry rules whose names begin with the specified prefix. </p>
+            max_results (int, optional): <p> The maximum number of telemetry rules to return in a single call. </p>
+            next_token (str, optional): <p> The token for the next set of results. A previous call generates this token. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2433,11 +2433,11 @@ class AsyncObservabilityAdminClient:
         """<p> Lists all telemetry rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account. </p>
 
         Args:
-            rule_name_prefix: <p> A string to filter organization telemetry rules whose names begin with the specified prefix. </p>
-            source_account_ids: <p> The list of account IDs to filter organization telemetry rules by their source accounts. </p>
-            source_organization_unit_ids: <p> The list of organizational unit IDs to filter organization telemetry rules by their source organizational units. </p>
-            max_results: <p> The maximum number of organization telemetry rules to return in a single call. </p>
-            next_token: <p> The token for the next set of results. A previous call generates this token. </p>
+            rule_name_prefix (str, optional): <p> A string to filter organization telemetry rules whose names begin with the specified prefix. </p>
+            source_account_ids (list[str], optional): <p> The list of account IDs to filter organization telemetry rules by their source accounts. </p>
+            source_organization_unit_ids (list[str], optional): <p> The list of organizational unit IDs to filter organization telemetry rules by their source organizational units. </p>
+            max_results (int, optional): <p> The maximum number of organization telemetry rules to return in a single call. </p>
+            next_token (str, optional): <p> The token for the next set of results. A previous call generates this token. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2541,10 +2541,10 @@ class AsyncObservabilityAdminClient:
         """<p>Returns a summary of each third-party telemetry enrichment in your account and Region. To get the full configuration of an enrichment, use <code>GetThirdPartyTelemetryEnrichment</code>. The results are paginated. To get the next page of results, use <code>NextToken</code>.</p>
 
         Args:
-            status: <p>Returns only the enrichments that have this status. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
-            telemetry_source: <p>Returns only the enrichments for this third-party telemetry source.</p>
-            max_results: <p>The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.</p>
-            next_token: <p>The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the first page of results.</p>
+            status (capo_observabilityadmin.types.third_party_telemetry_enrichment_status.ThirdPartyTelemetryEnrichmentStatus, optional): <p>Returns only the enrichments that have this status. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+            telemetry_source (capo_observabilityadmin.types.third_party_telemetry_source.ThirdPartyTelemetrySource, optional): <p>Returns only the enrichments for this third-party telemetry source.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.</p>
+            next_token (str, optional): <p>The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the first page of results.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2638,10 +2638,10 @@ class AsyncObservabilityAdminClient:
         """<p>Creates or replaces the telemetry manifest of a connector. The telemetry manifest declares which resources in your cloud provider to collect telemetry from and which telemetry types to collect. To avoid overwriting changes made by another caller, specify <code>ExpectedVersion</code>.</p>
 
         Args:
-            connector_identifier: <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
-            manifest: <p>The telemetry manifest.</p>
-            expected_version: <p>The version of the telemetry manifest that you expect to replace, as returned by <code>GetConnectorTelemetryManifest</code>. Omit this value when you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a <code>ConflictException</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
+            connector_identifier (str): <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+            manifest (capo_observabilityadmin.types.telemetry_manifest.TelemetryManifest): <p>The telemetry manifest.</p>
+            expected_version (int, optional): <p>The version of the telemetry manifest that you expect to replace, as returned by <code>GetConnectorTelemetryManifest</code>. Omit this value when you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a <code>ConflictException</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2752,8 +2752,8 @@ class AsyncObservabilityAdminClient:
         """<p> This action begins onboarding the caller Amazon Web Services account to the telemetry config feature. </p>
 
         Args:
-            regions: <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
-            all_regions: <p> If set to <code>true</code>, telemetry evaluation starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
+            regions (list[str], optional): <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
+            all_regions (bool, optional): <p> If set to <code>true</code>, telemetry evaluation starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2805,8 +2805,8 @@ class AsyncObservabilityAdminClient:
         """<p> This actions begins onboarding the organization and all member accounts to the telemetry config feature. </p>
 
         Args:
-            regions: <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation for the organization. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions for the organization. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
-            all_regions: <p> If set to <code>true</code>, telemetry evaluation for the organization starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation for the organization. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
+            regions (list[str], optional): <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation for the organization. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions for the organization. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
+            all_regions (bool, optional): <p> If set to <code>true</code>, telemetry evaluation for the organization starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation for the organization. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -2860,9 +2860,9 @@ class AsyncObservabilityAdminClient:
         """<p>Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source.</p> <p>You specify an Amazon Web Services Config connector for your third-party environment, such as a Microsoft Azure tenant. You can use each connector for only one enrichment.</p> <p>To use this operation, you must have the <code>config:PutThirdPartyServiceLinkedConfigurationRecorder</code> permission. If the Amazon Web Services Config service-linked role does not exist in your account, you must also have the <code>iam:CreateServiceLinkedRole</code> permission.</p>
 
         Args:
-            name: <p>A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the enrichment in other operations.</p>
-            telemetry_source_configuration: <p>The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.</p>
-            tags: <p>The tags to associate with the enrichment resource.</p>
+            name (str): <p>A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the enrichment in other operations.</p>
+            telemetry_source_configuration (capo_observabilityadmin.types.telemetry_source_configuration_input.TelemetrySourceConfigurationInput): <p>The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the enrichment resource.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3032,7 +3032,7 @@ class AsyncObservabilityAdminClient:
         """<p>Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry.</p> <p>To use this operation, you must have the <code>config:DeleteServiceLinkedConfigurationRecorder</code> permission.</p>
 
         Args:
-            telemetry_enrichment_identifier: <p>The identifier of the enrichment to stop. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
+            telemetry_enrichment_identifier (str): <p>The identifier of the enrichment to stop. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3084,8 +3084,8 @@ class AsyncObservabilityAdminClient:
         """<p> Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the telemetry rule resource to tag. </p>
-            tags: <p> The key-value pairs to add or update for the telemetry rule resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the telemetry rule resource to tag. </p>
+            tags (dict[str, str]): <p> The key-value pairs to add or update for the telemetry rule resource. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3139,9 +3139,9 @@ class AsyncObservabilityAdminClient:
         """<p>Tests a pipeline configuration with sample records to validate data processing before deployment. This operation helps ensure your pipeline configuration works as expected. </p>
 
         Args:
-            records: <p>The sample records to process through the pipeline configuration for testing purposes.</p>
-            configuration: <p>The pipeline configuration to test with the provided sample records.</p>
-            signal_type: <p>The type of telemetry signal to test. If not specified, defaults to log processing.</p>
+            records (list[capo_observabilityadmin.types.record.Record]): <p>The sample records to process through the pipeline configuration for testing purposes.</p>
+            configuration (capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration): <p>The pipeline configuration to test with the provided sample records.</p>
+            signal_type (capo_observabilityadmin.types.signal_type.SignalType, optional): <p>The type of telemetry signal to test. If not specified, defaults to log processing.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3194,8 +3194,8 @@ class AsyncObservabilityAdminClient:
         """<p> Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the telemetry rule resource to remove tags from. </p>
-            tag_keys: <p> The list of tag keys to remove from the telemetry rule resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the telemetry rule resource to remove tags from. </p>
+            tag_keys (list[str]): <p> The list of tag keys to remove from the telemetry rule resource. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3245,8 +3245,8 @@ class AsyncObservabilityAdminClient:
         """<p>Updates an existing centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.</p>
 
         Args:
-            rule_identifier: <p>The identifier (name or ARN) of the organization centralization rule to update.</p>
-            rule: <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
+            rule_identifier (str): <p>The identifier (name or ARN) of the organization centralization rule to update.</p>
+            rule (capo_observabilityadmin.types.centralization_rule.CentralizationRule): <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3300,8 +3300,8 @@ class AsyncObservabilityAdminClient:
         """<p>Updates a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same update more than once, each call succeeds.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the dataset integration to update.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to associate with the dataset integration.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the dataset integration to update.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role to associate with the dataset integration.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3353,8 +3353,8 @@ class AsyncObservabilityAdminClient:
         """<p> Updates an existing telemetry rule in your account. If multiple users attempt to modify the same telemetry rule simultaneously, a ConflictException is returned to provide specific error information for concurrent modification scenarios. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the telemetry rule to update. </p>
-            rule: <p> The new configuration details for the telemetry rule. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the telemetry rule to update. </p>
+            rule (capo_observabilityadmin.types.telemetry_rule.TelemetryRule): <p> The new configuration details for the telemetry rule. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3408,8 +3408,8 @@ class AsyncObservabilityAdminClient:
         """<p> Updates an existing telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. </p>
 
         Args:
-            rule_identifier: <p> The identifier (name or ARN) of the organization telemetry rule to update. </p>
-            rule: <p> The new configuration details for the organization telemetry rule, including resource type, telemetry type, and destination configuration. </p>
+            rule_identifier (str): <p> The identifier (name or ARN) of the organization telemetry rule to update. </p>
+            rule (capo_observabilityadmin.types.telemetry_rule.TelemetryRule): <p> The new configuration details for the organization telemetry rule, including resource type, telemetry type, and destination configuration. </p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3461,7 +3461,7 @@ class AsyncObservabilityAdminClient:
         """<p>Validates a pipeline configuration without creating the pipeline. This operation checks the configuration for syntax errors and compatibility issues.</p>
 
         Args:
-            configuration: <p>The pipeline configuration to validate for syntax and compatibility.</p>
+            configuration (capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration): <p>The pipeline configuration to validate for syntax and compatibility.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3514,9 +3514,9 @@ class AsyncObservabilityAdminClient:
         """<p>Creates a telemetry pipeline for processing and transforming telemetry data. The pipeline defines how data flows from sources through processors to destinations, enabling data transformation and delivering capabilities. </p>
 
         Args:
-            name: <p>The name of the telemetry pipeline to create. The name must be unique within your account.</p>
-            configuration: <p>The configuration that defines how the telemetry pipeline processes data, including sources, processors, and destinations. For more information about pipeline components, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/pipeline-components-reference.html">Amazon CloudWatch User Guide</a> </p>
-            tags: <p>The key-value pairs to associate with the telemetry pipeline resource for categorization and management purposes.</p>
+            name (str): <p>The name of the telemetry pipeline to create. The name must be unique within your account.</p>
+            configuration (capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration): <p>The configuration that defines how the telemetry pipeline processes data, including sources, processors, and destinations. For more information about pipeline components, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/pipeline-components-reference.html">Amazon CloudWatch User Guide</a> </p>
+            tags (dict[str, str], optional): <p>The key-value pairs to associate with the telemetry pipeline resource for categorization and management purposes.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3570,7 +3570,7 @@ class AsyncObservabilityAdminClient:
         """<p>Retrieves information about a specific telemetry pipeline, including its configuration, status, and metadata.</p>
 
         Args:
-            pipeline_identifier: <p>The identifier (name or ARN) of the telemetry pipeline to retrieve.</p>
+            pipeline_identifier (str): <p>The identifier (name or ARN) of the telemetry pipeline to retrieve.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3621,8 +3621,8 @@ class AsyncObservabilityAdminClient:
         """<p>Updates the configuration of an existing telemetry pipeline.</p> <note> <p>The following attributes cannot be updated after pipeline creation:</p> <ul> <li> <p> <b>Pipeline name</b> - The pipeline name is immutable</p> </li> <li> <p> <b>Pipeline ARN</b> - The ARN is automatically generated and cannot be changed</p> </li> <li> <p> <b>Source type</b> - Once a pipeline is created with a specific source type (such as S3, CloudWatch Logs, GitHub, or third-party sources), it cannot be changed to a different source type</p> </li> </ul> <p>Processors can be added, removed, or modified. However, some processors are not supported for third-party pipelines and cannot be added through updates.</p> </note> <p> <b>Source-Specific Update Rules</b> </p> <dl> <dt>CloudWatch Logs Sources (Vended and Custom)</dt> <dd> <p> <b>Updatable:</b> <code>sts_role_arn</code> </p> <p> <b>Fixed:</b> <code>data_source_name</code>, <code>data_source_type</code>, sink (must remain <code>@original</code>)</p> </dd> <dt>S3 Sources (Crowdstrike, Zscaler, SentinelOne, Custom)</dt> <dd> <p> <b>Updatable:</b> All SQS configuration parameters, <code>sts_role_arn</code>, codec settings, compression type, bucket ownership settings, sink log group</p> <p> <b>Fixed:</b> <code>notification_type</code>, <code>aws.region</code> </p> </dd> <dt>GitHub Audit Logs</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>scope</code> (can switch between ORGANIZATION/ENTERPRISE), <code>organization</code> or <code>enterprise</code> name, <code>range</code>, authentication credentials (PAT or GitHub App)</p> </dd> <dt>Microsoft Sources (Entra ID, Office365, Windows)</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>tenant_id</code>, <code>workspace_id</code> (Windows only), OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Okta Sources (SSO, Auth0)</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>domain</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Palo Alto Networks</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>hostname</code>, basic authentication credentials (<code>username</code>, <code>password</code>)</p> </dd> <dt>ServiceNow CMDB</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>instance_url</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Wiz CNAPP</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>region</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> </dl>
 
         Args:
-            pipeline_identifier: <p>The ARN of the telemetry pipeline to update.</p>
-            configuration: <p>The new configuration for the telemetry pipeline, including updated sources, processors, and destinations.</p>
+            pipeline_identifier (str): <p>The ARN of the telemetry pipeline to update.</p>
+            configuration (capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration): <p>The new configuration for the telemetry pipeline, including updated sources, processors, and destinations.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3673,7 +3673,7 @@ class AsyncObservabilityAdminClient:
         """<p>Deletes a telemetry pipeline and its associated resources. This operation stops data processing and removes the pipeline configuration.</p>
 
         Args:
-            pipeline_identifier: <p>The ARN of the telemetry pipeline to delete.</p>
+            pipeline_identifier (str): <p>The ARN of the telemetry pipeline to delete.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3729,8 +3729,8 @@ class AsyncObservabilityAdminClient:
         """<p>Returns a list of telemetry pipelines in your account. Returns up to 100 results. If more than 100 telemetry pipelines exist, include the <code>NextToken</code> value from the response to retrieve the next set of results.</p>
 
         Args:
-            max_results: <p>The maximum number of telemetry pipelines to return in a single call.</p>
-            next_token: <p>The token for the next set of results. A previous call generates this token.</p>
+            max_results (int, optional): <p>The maximum number of telemetry pipelines to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results. A previous call generates this token.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
@@ -3807,7 +3807,7 @@ class AsyncObservabilityAdminClient:
         """<p>Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope.</p> <p>The pipeline must be in the <code>ACTIVE</code> or <code>UPDATE_FAILED</code> state, with no refresh already running. You can use <code>GetTelemetryPipeline</code> to track the refresh.</p>
 
         Args:
-            pipeline_identifier: <p>The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.</p>
+            pipeline_identifier (str): <p>The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.</p>
 
         Raises:
             capo_observabilityadmin.errors.access_denied_exception.AccessDeniedException: <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>

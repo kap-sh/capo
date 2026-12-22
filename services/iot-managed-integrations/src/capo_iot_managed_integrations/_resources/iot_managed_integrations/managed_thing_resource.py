@@ -121,23 +121,23 @@ class ManagedThingResource:
         """<p>Creates a managed thing. A managed thing contains the device identifier, protocol supported, and capabilities of the device in a data model format defined by Managed integrations.</p>
 
         Args:
-            role: <p>The type of device used. This will be the hub controller, cloud device, or AWS IoT device.</p>
-            owner: <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
-            credential_locker_id: <p>The identifier of the credential for the managed thing.</p>
-            authentication_material: <p>The authentication material defining the device connectivity setup requests. The authorization materials used are the device bar code.</p>
-            authentication_material_type: <p>The type of authentication material used for device connectivity setup requests.</p>
-            wi_fi_simple_setup_configuration: <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
-            serial_number: <p>The serial number of the device.</p>
-            brand: <p>The brand of the device.</p>
-            model: <p>The model of the device.</p>
-            name: <p>The name of the managed thing representing the physical device.</p>
-            capability_report: <p>A report of the capabilities for the managed thing.</p>
-            capability_schemas: <p>The capability schemas that define the functionality and features supported by the managed thing, including device capabilities and their associated properties.</p>
-            capabilities: <p>The capabilities of the device such as light bulb.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            classification: <p>The classification of the managed thing such as light bulb or thermostat.</p>
-            tags: <p>A set of key/value pairs that are used to manage the managed thing.</p>
-            meta_data: <p>The metadata for the managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
+            role (capo_iot_managed_integrations.types.role.Role): <p>The type of device used. This will be the hub controller, cloud device, or AWS IoT device.</p>
+            owner (str, optional): <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
+            credential_locker_id (str, optional): <p>The identifier of the credential for the managed thing.</p>
+            authentication_material (str): <p>The authentication material defining the device connectivity setup requests. The authorization materials used are the device bar code.</p>
+            authentication_material_type (capo_iot_managed_integrations.types.auth_material_type.AuthMaterialType): <p>The type of authentication material used for device connectivity setup requests.</p>
+            wi_fi_simple_setup_configuration (capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.WiFiSimpleSetupConfiguration, optional): <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p>
+            brand (str, optional): <p>The brand of the device.</p>
+            model (str, optional): <p>The model of the device.</p>
+            name (str, optional): <p>The name of the managed thing representing the physical device.</p>
+            capability_report (capo_iot_managed_integrations.types.capability_report.CapabilityReport, optional): <p>A report of the capabilities for the managed thing.</p>
+            capability_schemas (list[capo_iot_managed_integrations.types.capability_schema_item.CapabilitySchemaItem], optional): <p>The capability schemas that define the functionality and features supported by the managed thing, including device capabilities and their associated properties.</p>
+            capabilities (str, optional): <p>The capabilities of the device such as light bulb.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            classification (str, optional): <p>The classification of the managed thing such as light bulb or thermostat.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the managed thing.</p>
+            meta_data (dict[str, str], optional): <p>The metadata for the managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -232,7 +232,7 @@ class ManagedThingResource:
         """<p> Get details of a managed thing including its attributes and capabilities.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
+            identifier (str): <p>The id of the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -324,20 +324,20 @@ class ManagedThingResource:
         """<p>Update the attributes and capabilities associated with a managed thing.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
-            owner: <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
-            credential_locker_id: <p>The identifier of the credential for the managed thing.</p>
-            serial_number: <p>The serial number of the device.</p>
-            wi_fi_simple_setup_configuration: <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
-            brand: <p>The brand of the device.</p>
-            model: <p>The model of the device.</p>
-            name: <p>The name of the managed thing representing the physical device.</p>
-            capability_report: <p>A report of the capabilities for the managed thing.</p>
-            capability_schemas: <p>The updated capability schemas that define the functionality and features supported by the managed thing.</p>
-            capabilities: <p>The capabilities of the device such as light bulb.</p>
-            classification: <p>The classification of the managed thing such as light bulb or thermostat.</p>
-            hub_network_mode: <p>The network mode for the hub-connected device.</p>
-            meta_data: <p>The metadata for the managed thing.</p>
+            identifier (str): <p>The id of the managed thing.</p>
+            owner (str, optional): <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
+            credential_locker_id (str, optional): <p>The identifier of the credential for the managed thing.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p>
+            wi_fi_simple_setup_configuration (capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.WiFiSimpleSetupConfiguration, optional): <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
+            brand (str, optional): <p>The brand of the device.</p>
+            model (str, optional): <p>The model of the device.</p>
+            name (str, optional): <p>The name of the managed thing representing the physical device.</p>
+            capability_report (capo_iot_managed_integrations.types.capability_report.CapabilityReport, optional): <p>A report of the capabilities for the managed thing.</p>
+            capability_schemas (list[capo_iot_managed_integrations.types.capability_schema_item.CapabilitySchemaItem], optional): <p>The updated capability schemas that define the functionality and features supported by the managed thing.</p>
+            capabilities (str, optional): <p>The capabilities of the device such as light bulb.</p>
+            classification (str, optional): <p>The classification of the managed thing such as light bulb or thermostat.</p>
+            hub_network_mode (capo_iot_managed_integrations.types.hub_network_mode.HubNetworkMode, optional): <p>The network mode for the hub-connected device.</p>
+            meta_data (dict[str, str], optional): <p>The metadata for the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -426,8 +426,8 @@ class ManagedThingResource:
         """<p>Delete a managed thing. For direct-connected and hub-connected devices connecting with Managed integrations via a controller, all of the devices connected to it will have their status changed to <code>PENDING</code>. It is not possible to remove a cloud-to-cloud device.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
-            force: <p>When set to <code>TRUE</code>, a forceful deteletion of the managed thing will occur. When set to <code>FALSE</code>, a non-forceful deletion of the managed thing will occur.</p>
+            identifier (str): <p>The id of the managed thing.</p>
+            force (bool, optional): <p>When set to <code>TRUE</code>, a forceful deteletion of the managed thing will occur. When set to <code>FALSE</code>, a non-forceful deletion of the managed thing will occur.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -509,17 +509,17 @@ class ManagedThingResource:
         """<p>Listing all managed things with provision for filters.</p>
 
         Args:
-            owner_filter: <p>Filter on device owners when listing managed things.</p>
-            credential_locker_filter: <p>Filter on a credential locker for a managed thing.</p>
-            role_filter: <p>Filter on the type of device used. This will be the Amazon Web Services hub controller, cloud device, or IoT device.</p>
-            parent_controller_identifier_filter: <p>Filter on a parent controller id for a managed thing.</p>
-            connector_policy_id_filter: <p>Filter on a connector policy id for a managed thing.</p>
-            connector_destination_id_filter: <p>Filter managed things by the connector destination ID they are associated with.</p>
-            connector_device_id_filter: <p>Filter managed things by the connector device ID they are associated with. When specified, only managed things with this connector device ID will be returned.</p>
-            serial_number_filter: <p>Filter on the serial number of the device.</p>
-            provisioning_status_filter: <p>Filter on the status of the device. For more information, see <a href="https://docs.aws.amazon.com/iot-mi/latest/devguide/device-provisioning.html">Device Provisioning</a>.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            owner_filter (str, optional): <p>Filter on device owners when listing managed things.</p>
+            credential_locker_filter (str, optional): <p>Filter on a credential locker for a managed thing.</p>
+            role_filter (capo_iot_managed_integrations.types.role.Role, optional): <p>Filter on the type of device used. This will be the Amazon Web Services hub controller, cloud device, or IoT device.</p>
+            parent_controller_identifier_filter (str, optional): <p>Filter on a parent controller id for a managed thing.</p>
+            connector_policy_id_filter (str, optional): <p>Filter on a connector policy id for a managed thing.</p>
+            connector_destination_id_filter (str, optional): <p>Filter managed things by the connector destination ID they are associated with.</p>
+            connector_device_id_filter (str, optional): <p>Filter managed things by the connector device ID they are associated with. When specified, only managed things with this connector device ID will be returned.</p>
+            serial_number_filter (str, optional): <p>Filter on the serial number of the device.</p>
+            provisioning_status_filter (capo_iot_managed_integrations.types.provisioning_status.ProvisioningStatus, optional): <p>Filter on the status of the device. For more information, see <a href="https://docs.aws.amazon.com/iot-mi/latest/devguide/device-provisioning.html">Device Provisioning</a>.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -614,7 +614,7 @@ class ManagedThingResource:
         """<p>Get the capabilities for a managed thing using the device ID.</p>
 
         Args:
-            identifier: <p>The id of the device.</p>
+            identifier (str): <p>The id of the device.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -665,7 +665,7 @@ class ManagedThingResource:
         """<p>Retrieves the certificate PEM for a managed IoT thing.</p>
 
         Args:
-            identifier: <p>The identifier of the managed thing.</p>
+            identifier (str): <p>The identifier of the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -721,7 +721,7 @@ class ManagedThingResource:
         """<p>Get the connectivity status of a managed thing.</p>
 
         Args:
-            identifier: <p>The identifier of a managed thing.</p>
+            identifier (str): <p>The identifier of a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -772,7 +772,7 @@ class ManagedThingResource:
         """<p>Get the metadata information for a managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
 
         Args:
-            identifier: <p>The managed thing id.</p>
+            identifier (str): <p>The managed thing id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -835,11 +835,11 @@ class ManagedThingResource:
         """<p>List schemas associated with a managed thing.</p>
 
         Args:
-            identifier: <p>The managed thing id.</p>
-            endpoint_id_filter: <p>Filter on an endpoint id.</p>
-            capability_id_filter: <p>Filter on a capability id.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            identifier (str): <p>The managed thing id.</p>
+            endpoint_id_filter (str, optional): <p>Filter on an endpoint id.</p>
+            capability_id_filter (str, optional): <p>Filter on a capability id.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -937,23 +937,23 @@ class AsyncManagedThingResource:
         """<p>Creates a managed thing. A managed thing contains the device identifier, protocol supported, and capabilities of the device in a data model format defined by Managed integrations.</p>
 
         Args:
-            role: <p>The type of device used. This will be the hub controller, cloud device, or AWS IoT device.</p>
-            owner: <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
-            credential_locker_id: <p>The identifier of the credential for the managed thing.</p>
-            authentication_material: <p>The authentication material defining the device connectivity setup requests. The authorization materials used are the device bar code.</p>
-            authentication_material_type: <p>The type of authentication material used for device connectivity setup requests.</p>
-            wi_fi_simple_setup_configuration: <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
-            serial_number: <p>The serial number of the device.</p>
-            brand: <p>The brand of the device.</p>
-            model: <p>The model of the device.</p>
-            name: <p>The name of the managed thing representing the physical device.</p>
-            capability_report: <p>A report of the capabilities for the managed thing.</p>
-            capability_schemas: <p>The capability schemas that define the functionality and features supported by the managed thing, including device capabilities and their associated properties.</p>
-            capabilities: <p>The capabilities of the device such as light bulb.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            classification: <p>The classification of the managed thing such as light bulb or thermostat.</p>
-            tags: <p>A set of key/value pairs that are used to manage the managed thing.</p>
-            meta_data: <p>The metadata for the managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
+            role (capo_iot_managed_integrations.types.role.Role): <p>The type of device used. This will be the hub controller, cloud device, or AWS IoT device.</p>
+            owner (str, optional): <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
+            credential_locker_id (str, optional): <p>The identifier of the credential for the managed thing.</p>
+            authentication_material (str): <p>The authentication material defining the device connectivity setup requests. The authorization materials used are the device bar code.</p>
+            authentication_material_type (capo_iot_managed_integrations.types.auth_material_type.AuthMaterialType): <p>The type of authentication material used for device connectivity setup requests.</p>
+            wi_fi_simple_setup_configuration (capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.WiFiSimpleSetupConfiguration, optional): <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p>
+            brand (str, optional): <p>The brand of the device.</p>
+            model (str, optional): <p>The model of the device.</p>
+            name (str, optional): <p>The name of the managed thing representing the physical device.</p>
+            capability_report (capo_iot_managed_integrations.types.capability_report.CapabilityReport, optional): <p>A report of the capabilities for the managed thing.</p>
+            capability_schemas (list[capo_iot_managed_integrations.types.capability_schema_item.CapabilitySchemaItem], optional): <p>The capability schemas that define the functionality and features supported by the managed thing, including device capabilities and their associated properties.</p>
+            capabilities (str, optional): <p>The capabilities of the device such as light bulb.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            classification (str, optional): <p>The classification of the managed thing such as light bulb or thermostat.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the managed thing.</p>
+            meta_data (dict[str, str], optional): <p>The metadata for the managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1049,7 +1049,7 @@ class AsyncManagedThingResource:
         """<p> Get details of a managed thing including its attributes and capabilities.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
+            identifier (str): <p>The id of the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1142,20 +1142,20 @@ class AsyncManagedThingResource:
         """<p>Update the attributes and capabilities associated with a managed thing.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
-            owner: <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
-            credential_locker_id: <p>The identifier of the credential for the managed thing.</p>
-            serial_number: <p>The serial number of the device.</p>
-            wi_fi_simple_setup_configuration: <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
-            brand: <p>The brand of the device.</p>
-            model: <p>The model of the device.</p>
-            name: <p>The name of the managed thing representing the physical device.</p>
-            capability_report: <p>A report of the capabilities for the managed thing.</p>
-            capability_schemas: <p>The updated capability schemas that define the functionality and features supported by the managed thing.</p>
-            capabilities: <p>The capabilities of the device such as light bulb.</p>
-            classification: <p>The classification of the managed thing such as light bulb or thermostat.</p>
-            hub_network_mode: <p>The network mode for the hub-connected device.</p>
-            meta_data: <p>The metadata for the managed thing.</p>
+            identifier (str): <p>The id of the managed thing.</p>
+            owner (str, optional): <p>Owner of the device, usually an indication of whom the device belongs to. This value should not contain personal identifiable information.</p>
+            credential_locker_id (str, optional): <p>The identifier of the credential for the managed thing.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p>
+            wi_fi_simple_setup_configuration (capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.WiFiSimpleSetupConfiguration, optional): <p>The Wi-Fi Simple Setup configuration for the managed thing, which defines provisioning capabilities and timeout settings.</p>
+            brand (str, optional): <p>The brand of the device.</p>
+            model (str, optional): <p>The model of the device.</p>
+            name (str, optional): <p>The name of the managed thing representing the physical device.</p>
+            capability_report (capo_iot_managed_integrations.types.capability_report.CapabilityReport, optional): <p>A report of the capabilities for the managed thing.</p>
+            capability_schemas (list[capo_iot_managed_integrations.types.capability_schema_item.CapabilitySchemaItem], optional): <p>The updated capability schemas that define the functionality and features supported by the managed thing.</p>
+            capabilities (str, optional): <p>The capabilities of the device such as light bulb.</p>
+            classification (str, optional): <p>The classification of the managed thing such as light bulb or thermostat.</p>
+            hub_network_mode (capo_iot_managed_integrations.types.hub_network_mode.HubNetworkMode, optional): <p>The network mode for the hub-connected device.</p>
+            meta_data (dict[str, str], optional): <p>The metadata for the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1245,8 +1245,8 @@ class AsyncManagedThingResource:
         """<p>Delete a managed thing. For direct-connected and hub-connected devices connecting with Managed integrations via a controller, all of the devices connected to it will have their status changed to <code>PENDING</code>. It is not possible to remove a cloud-to-cloud device.</p>
 
         Args:
-            identifier: <p>The id of the managed thing.</p>
-            force: <p>When set to <code>TRUE</code>, a forceful deteletion of the managed thing will occur. When set to <code>FALSE</code>, a non-forceful deletion of the managed thing will occur.</p>
+            identifier (str): <p>The id of the managed thing.</p>
+            force (bool, optional): <p>When set to <code>TRUE</code>, a forceful deteletion of the managed thing will occur. When set to <code>FALSE</code>, a non-forceful deletion of the managed thing will occur.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1329,17 +1329,17 @@ class AsyncManagedThingResource:
         """<p>Listing all managed things with provision for filters.</p>
 
         Args:
-            owner_filter: <p>Filter on device owners when listing managed things.</p>
-            credential_locker_filter: <p>Filter on a credential locker for a managed thing.</p>
-            role_filter: <p>Filter on the type of device used. This will be the Amazon Web Services hub controller, cloud device, or IoT device.</p>
-            parent_controller_identifier_filter: <p>Filter on a parent controller id for a managed thing.</p>
-            connector_policy_id_filter: <p>Filter on a connector policy id for a managed thing.</p>
-            connector_destination_id_filter: <p>Filter managed things by the connector destination ID they are associated with.</p>
-            connector_device_id_filter: <p>Filter managed things by the connector device ID they are associated with. When specified, only managed things with this connector device ID will be returned.</p>
-            serial_number_filter: <p>Filter on the serial number of the device.</p>
-            provisioning_status_filter: <p>Filter on the status of the device. For more information, see <a href="https://docs.aws.amazon.com/iot-mi/latest/devguide/device-provisioning.html">Device Provisioning</a>.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            owner_filter (str, optional): <p>Filter on device owners when listing managed things.</p>
+            credential_locker_filter (str, optional): <p>Filter on a credential locker for a managed thing.</p>
+            role_filter (capo_iot_managed_integrations.types.role.Role, optional): <p>Filter on the type of device used. This will be the Amazon Web Services hub controller, cloud device, or IoT device.</p>
+            parent_controller_identifier_filter (str, optional): <p>Filter on a parent controller id for a managed thing.</p>
+            connector_policy_id_filter (str, optional): <p>Filter on a connector policy id for a managed thing.</p>
+            connector_destination_id_filter (str, optional): <p>Filter managed things by the connector destination ID they are associated with.</p>
+            connector_device_id_filter (str, optional): <p>Filter managed things by the connector device ID they are associated with. When specified, only managed things with this connector device ID will be returned.</p>
+            serial_number_filter (str, optional): <p>Filter on the serial number of the device.</p>
+            provisioning_status_filter (capo_iot_managed_integrations.types.provisioning_status.ProvisioningStatus, optional): <p>Filter on the status of the device. For more information, see <a href="https://docs.aws.amazon.com/iot-mi/latest/devguide/device-provisioning.html">Device Provisioning</a>.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1435,7 +1435,7 @@ class AsyncManagedThingResource:
         """<p>Get the capabilities for a managed thing using the device ID.</p>
 
         Args:
-            identifier: <p>The id of the device.</p>
+            identifier (str): <p>The id of the device.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1487,7 +1487,7 @@ class AsyncManagedThingResource:
         """<p>Retrieves the certificate PEM for a managed IoT thing.</p>
 
         Args:
-            identifier: <p>The identifier of the managed thing.</p>
+            identifier (str): <p>The identifier of the managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1544,7 +1544,7 @@ class AsyncManagedThingResource:
         """<p>Get the connectivity status of a managed thing.</p>
 
         Args:
-            identifier: <p>The identifier of a managed thing.</p>
+            identifier (str): <p>The identifier of a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1596,7 +1596,7 @@ class AsyncManagedThingResource:
         """<p>Get the metadata information for a managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
 
         Args:
-            identifier: <p>The managed thing id.</p>
+            identifier (str): <p>The managed thing id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -1660,11 +1660,11 @@ class AsyncManagedThingResource:
         """<p>List schemas associated with a managed thing.</p>
 
         Args:
-            identifier: <p>The managed thing id.</p>
-            endpoint_id_filter: <p>Filter on an endpoint id.</p>
-            capability_id_filter: <p>Filter on a capability id.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            identifier (str): <p>The managed thing id.</p>
+            endpoint_id_filter (str, optional): <p>Filter on an endpoint id.</p>
+            capability_id_filter (str, optional): <p>Filter on a capability id.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

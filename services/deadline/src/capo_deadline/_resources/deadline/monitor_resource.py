@@ -68,13 +68,13 @@ class MonitorResource:
         """<p>Creates an Amazon Web Services Deadline Cloud monitor that you can use to view your farms, queues, and fleets. After you submit a job, you can track the progress of the tasks and steps that make up the job, and then download the job's results. </p>
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The name that you give the monitor that is displayed in the Deadline Cloud console.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            identity_center_instance_arn: The Amazon Resource Name of the IAM Identity Center instance that authenticates monitor users.
-            identity_center_region: The Region where IAM Identity Center is enabled. Required when IAM Identity Center is in a different Region than the monitor.
-            subdomain: The subdomain to use when creating the monitor URL. The full URL of the monitor is subdomain.Region.deadlinecloud.amazonaws.com.
-            role_arn: The Amazon Resource Name of the IAM role that the monitor uses to connect to Deadline Cloud. Every user that signs in to the monitor using IAM Identity Center uses this role to access Deadline Cloud resources.
-            tags: The tags to add to your monitor. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The name that you give the monitor that is displayed in the Deadline Cloud console.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            identity_center_instance_arn (str): The Amazon Resource Name of the IAM Identity Center instance that authenticates monitor users.
+            identity_center_region (str, optional): The Region where IAM Identity Center is enabled. Required when IAM Identity Center is in a different Region than the monitor.
+            subdomain (str): The subdomain to use when creating the monitor URL. The full URL of the monitor is subdomain.Region.deadlinecloud.amazonaws.com.
+            role_arn (str): The Amazon Resource Name of the IAM role that the monitor uses to connect to Deadline Cloud. Every user that signs in to the monitor using IAM Identity Center uses this role to access Deadline Cloud resources.
+            tags (dict[str, str], optional): The tags to add to your monitor. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -133,7 +133,7 @@ class MonitorResource:
         """Gets information about the specified monitor.
 
         Args:
-            monitor_id: The unique identifier for the monitor. This ID is returned by the <code>CreateMonitor</code> operation.
+            monitor_id (str): The unique identifier for the monitor. This ID is returned by the <code>CreateMonitor</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -185,10 +185,10 @@ class MonitorResource:
         """Modifies the settings for a Deadline Cloud monitor. You can modify one or all of the settings when you call <code>UpdateMonitor</code>.
 
         Args:
-            monitor_id: The unique identifier of the monitor to update.
-            subdomain: The new value of the subdomain to use when forming the monitor URL.
-            display_name: <p>The new value to use for the monitor's display name.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            role_arn: The Amazon Resource Name of the new IAM role to use with the monitor.
+            monitor_id (str): The unique identifier of the monitor to update.
+            subdomain (str, optional): The new value of the subdomain to use when forming the monitor URL.
+            display_name (str, optional): <p>The new value to use for the monitor's display name.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            role_arn (str, optional): The Amazon Resource Name of the new IAM role to use with the monitor.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -243,7 +243,7 @@ class MonitorResource:
         """Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
 
         Args:
-            monitor_id: The unique identifier of the monitor to delete. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>GetMonitor</code> operation.
+            monitor_id (str): The unique identifier of the monitor to delete. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>GetMonitor</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -293,8 +293,8 @@ class MonitorResource:
         """Gets a list of your monitors in Deadline Cloud.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -344,7 +344,7 @@ class MonitorResource:
         """Gets the settings for a Deadline Cloud monitor.
 
         Args:
-            monitor_id: The unique identifier of the monitor. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>ListMonitors</code> operation.
+            monitor_id (str): The unique identifier of the monitor. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>ListMonitors</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -399,8 +399,8 @@ class MonitorResource:
         """Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
 
         Args:
-            monitor_id: The unique identifier of the monitor to update settings for.
-            settings: The monitor settings to update as key-value pairs. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
+            monitor_id (str): The unique identifier of the monitor to update settings for.
+            settings (dict[str, str]): The monitor settings to update as key-value pairs. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -466,13 +466,13 @@ class AsyncMonitorResource:
         """<p>Creates an Amazon Web Services Deadline Cloud monitor that you can use to view your farms, queues, and fleets. After you submit a job, you can track the progress of the tasks and steps that make up the job, and then download the job's results. </p>
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The name that you give the monitor that is displayed in the Deadline Cloud console.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            identity_center_instance_arn: The Amazon Resource Name of the IAM Identity Center instance that authenticates monitor users.
-            identity_center_region: The Region where IAM Identity Center is enabled. Required when IAM Identity Center is in a different Region than the monitor.
-            subdomain: The subdomain to use when creating the monitor URL. The full URL of the monitor is subdomain.Region.deadlinecloud.amazonaws.com.
-            role_arn: The Amazon Resource Name of the IAM role that the monitor uses to connect to Deadline Cloud. Every user that signs in to the monitor using IAM Identity Center uses this role to access Deadline Cloud resources.
-            tags: The tags to add to your monitor. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The name that you give the monitor that is displayed in the Deadline Cloud console.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            identity_center_instance_arn (str): The Amazon Resource Name of the IAM Identity Center instance that authenticates monitor users.
+            identity_center_region (str, optional): The Region where IAM Identity Center is enabled. Required when IAM Identity Center is in a different Region than the monitor.
+            subdomain (str): The subdomain to use when creating the monitor URL. The full URL of the monitor is subdomain.Region.deadlinecloud.amazonaws.com.
+            role_arn (str): The Amazon Resource Name of the IAM role that the monitor uses to connect to Deadline Cloud. Every user that signs in to the monitor using IAM Identity Center uses this role to access Deadline Cloud resources.
+            tags (dict[str, str], optional): The tags to add to your monitor. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -532,7 +532,7 @@ class AsyncMonitorResource:
         """Gets information about the specified monitor.
 
         Args:
-            monitor_id: The unique identifier for the monitor. This ID is returned by the <code>CreateMonitor</code> operation.
+            monitor_id (str): The unique identifier for the monitor. This ID is returned by the <code>CreateMonitor</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -585,10 +585,10 @@ class AsyncMonitorResource:
         """Modifies the settings for a Deadline Cloud monitor. You can modify one or all of the settings when you call <code>UpdateMonitor</code>.
 
         Args:
-            monitor_id: The unique identifier of the monitor to update.
-            subdomain: The new value of the subdomain to use when forming the monitor URL.
-            display_name: <p>The new value to use for the monitor's display name.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            role_arn: The Amazon Resource Name of the new IAM role to use with the monitor.
+            monitor_id (str): The unique identifier of the monitor to update.
+            subdomain (str, optional): The new value of the subdomain to use when forming the monitor URL.
+            display_name (str, optional): <p>The new value to use for the monitor's display name.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            role_arn (str, optional): The Amazon Resource Name of the new IAM role to use with the monitor.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -644,7 +644,7 @@ class AsyncMonitorResource:
         """Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
 
         Args:
-            monitor_id: The unique identifier of the monitor to delete. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>GetMonitor</code> operation.
+            monitor_id (str): The unique identifier of the monitor to delete. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>GetMonitor</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -695,8 +695,8 @@ class AsyncMonitorResource:
         """Gets a list of your monitors in Deadline Cloud.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -747,7 +747,7 @@ class AsyncMonitorResource:
         """Gets the settings for a Deadline Cloud monitor.
 
         Args:
-            monitor_id: The unique identifier of the monitor. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>ListMonitors</code> operation.
+            monitor_id (str): The unique identifier of the monitor. This ID is returned by the <code>CreateMonitor</code> operation, and is included in the response to the <code>ListMonitors</code> operation.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -803,8 +803,8 @@ class AsyncMonitorResource:
         """Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
 
         Args:
-            monitor_id: The unique identifier of the monitor to update settings for.
-            settings: The monitor settings to update as key-value pairs. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
+            monitor_id (str): The unique identifier of the monitor to update settings for.
+            settings (dict[str, str]): The monitor settings to update as key-value pairs. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.

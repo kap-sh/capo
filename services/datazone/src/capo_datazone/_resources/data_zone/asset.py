@@ -76,17 +76,17 @@ class Asset:
         """<p>Creates an asset in Amazon DataZone catalog.</p> <p>Before creating assets, make sure that the following requirements are met:</p> <ul> <li> <p> <code>--domain-identifier</code> must refer to an existing domain.</p> </li> <li> <p> <code>--owning-project-identifier</code> must be a valid project within the domain.</p> </li> <li> <p>Asset type must be created beforehand using <code>create-asset-type</code>, or be a supported system-defined type. For more information, see <a href="https://docs.aws.amazon.com/cli/latest/reference/datazone/create-asset-type.html">create-asset-type</a>.</p> </li> <li> <p> <code>--type-revision</code> (if used) must match a valid revision of the asset type.</p> </li> <li> <p> <code>formsInput</code> is required when it is associated as required in the <code>asset-type</code>. For more information, see <a href="https://docs.aws.amazon.com/cli/latest/reference/datazone/create-form-type.html">create-form-type</a>.</p> </li> <li> <p>Form content must include all required fields as per the form schema (e.g., <code>bucketArn</code>).</p> </li> </ul> <p>You must invoke the following pre-requisite commands before invoking this API:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/datazone/latest/APIReference/API_CreateFormType.html">CreateFormType</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/datazone/latest/APIReference/API_CreateAssetType.html">CreateAssetType</a> </p> </li> </ul>
 
         Args:
-            name: <p>Asset name.</p>
-            domain_identifier: <p>Amazon DataZone domain where the asset is created.</p>
-            external_identifier: <p>The external identifier of the asset.</p> <p>If the value for the <code>externalIdentifier</code> parameter is specified, it must be a unique value.</p>
-            type_identifier: <p>The unique identifier of this asset's type.</p>
-            type_revision: <p>The revision of this asset's type.</p>
-            description: <p>Asset description.</p>
-            glossary_terms: <p>Glossary terms attached to the asset.</p>
-            forms_input: <p>Metadata forms attached to the asset.</p>
-            owning_project_identifier: <p>The unique identifier of the project that owns this asset.</p>
-            prediction_configuration: <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>Asset name.</p>
+            domain_identifier (str): <p>Amazon DataZone domain where the asset is created.</p>
+            external_identifier (str, optional): <p>The external identifier of the asset.</p> <p>If the value for the <code>externalIdentifier</code> parameter is specified, it must be a unique value.</p>
+            type_identifier (str): <p>The unique identifier of this asset's type.</p>
+            type_revision (str, optional): <p>The revision of this asset's type.</p>
+            description (str, optional): <p>Asset description.</p>
+            glossary_terms (list[str], optional): <p>Glossary terms attached to the asset.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>Metadata forms attached to the asset.</p>
+            owning_project_identifier (str): <p>The unique identifier of the project that owns this asset.</p>
+            prediction_configuration (capo_datazone.types.prediction_configuration.PredictionConfiguration, optional): <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -175,9 +175,9 @@ class Asset:
         """<p>Gets an Amazon DataZone asset.</p> <p>An asset is the fundamental building block in Amazon DataZone, representing any data resource that needs to be cataloged and managed. It can take many forms, from Amazon S3 buckets and database tables to dashboards and machine learning models. Each asset contains comprehensive metadata about the resource, including its location, schema, ownership, and lineage information. Assets are essential for organizing and managing data resources across an organization, making them discoverable and usable while maintaining proper governance.</p> <p>Before using the Amazon DataZone GetAsset command, ensure the following prerequisites are met:</p> <ul> <li> <p>Domain identifier must exist and be valid</p> </li> <li> <p>Asset identifier must exist</p> </li> <li> <p>User must have the required permissions to perform the action</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain to which the asset belongs.</p>
-            identifier: <p>The ID of the Amazon DataZone asset.</p> <p>This parameter supports either the value of <code>assetId</code> or <code>externalIdentifier</code> as input. If you are passing the value of <code>externalIdentifier</code>, you must prefix this value with <code>externalIdentifer%2F</code>.</p>
-            revision: <p>The revision of the Amazon DataZone asset.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain to which the asset belongs.</p>
+            identifier (str): <p>The ID of the Amazon DataZone asset.</p> <p>This parameter supports either the value of <code>assetId</code> or <code>externalIdentifier</code> as input. If you are passing the value of <code>externalIdentifier</code>, you must prefix this value with <code>externalIdentifer%2F</code>.</p>
+            revision (str, optional): <p>The revision of the Amazon DataZone asset.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -236,8 +236,8 @@ class Asset:
         """<p>Deletes an asset in Amazon DataZone.</p> <ul> <li> <p>--domain-identifier must refer to a valid and existing domain. </p> </li> <li> <p>--identifier must refer to an existing asset in the specified domain.</p> </li> <li> <p>Asset must not be referenced in any existing asset filters.</p> </li> <li> <p>Asset must not be linked to any draft or published data product.</p> </li> <li> <p>User must have delete permissions for the domain and project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset is deleted.</p>
-            identifier: <p>The identifier of the asset that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset is deleted.</p>
+            identifier (str): <p>The identifier of the asset that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -303,15 +303,15 @@ class Asset:
         """<p>Creates a revision of the asset.</p> <p>Asset revisions represent new versions of existing assets, capturing changes to either the underlying data or its metadata. They maintain a historical record of how assets evolve over time, who made changes, and when those changes occurred. This versioning capability is crucial for governance and compliance, allowing organizations to track changes, understand their impact, and roll back if necessary.</p> <p>Prerequisites:</p> <ul> <li> <p>Asset must already exist in the domain with identifier. </p> </li> <li> <p> <code>formsInput</code> is required when asset has the form type. <code>typeRevision</code> should be the latest version of form type. </p> </li> <li> <p>The form content must include all required fields (e.g., <code>bucketArn</code> for <code>S3ObjectCollectionForm</code>).</p> </li> <li> <p>The owning project of the original asset must still exist and be active.</p> </li> <li> <p>User must have write access to the project and domain.</p> </li> </ul>
 
         Args:
-            name: <p>Te revised name of the asset.</p>
-            domain_identifier: <p>The unique identifier of the domain where the asset is being revised.</p>
-            identifier: <p>The identifier of the asset.</p>
-            type_revision: <p>The revision type of the asset.</p>
-            description: <p>The revised description of the asset.</p>
-            glossary_terms: <p>The glossary terms to be attached to the asset as part of asset revision.</p>
-            forms_input: <p>The metadata forms to be attached to the asset as part of asset revision.</p>
-            prediction_configuration: <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>Te revised name of the asset.</p>
+            domain_identifier (str): <p>The unique identifier of the domain where the asset is being revised.</p>
+            identifier (str): <p>The identifier of the asset.</p>
+            type_revision (str, optional): <p>The revision type of the asset.</p>
+            description (str, optional): <p>The revised description of the asset.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms to be attached to the asset as part of asset revision.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms to be attached to the asset as part of asset revision.</p>
+            prediction_configuration (capo_datazone.types.prediction_configuration.PredictionConfiguration, optional): <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -403,10 +403,10 @@ class Asset:
         """<p>Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project.</p> <p>The transfer runs asynchronously, and the operation returns HTTP status code 202. To follow the transfer, call <code>GetAsset</code> and check <code>ownershipTransfer.status</code> until it is <code>SUCCEEDED</code> or <code>FAILED</code>.</p> <p>You need to be an owner of the project that currently owns the asset. You can transfer an asset from the domain's administration project to any project. You can also transfer an asset from any project to the administration project.</p> <p>An asset can have only one ownership transfer in progress at a time. While a transfer is in progress, requests that change the asset or its listing fail with a <code>ConflictException</code>.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain that contains the asset.</p>
-            identifier: <p>The ID of the asset whose ownership is transferred.</p>
-            target_project_identifier: <p>The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset.</p> <p>If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain that contains the asset.</p>
+            identifier (str): <p>The ID of the asset whose ownership is transferred.</p>
+            target_project_identifier (str): <p>The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset.</p> <p>If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -486,17 +486,17 @@ class AsyncAsset:
         """<p>Creates an asset in Amazon DataZone catalog.</p> <p>Before creating assets, make sure that the following requirements are met:</p> <ul> <li> <p> <code>--domain-identifier</code> must refer to an existing domain.</p> </li> <li> <p> <code>--owning-project-identifier</code> must be a valid project within the domain.</p> </li> <li> <p>Asset type must be created beforehand using <code>create-asset-type</code>, or be a supported system-defined type. For more information, see <a href="https://docs.aws.amazon.com/cli/latest/reference/datazone/create-asset-type.html">create-asset-type</a>.</p> </li> <li> <p> <code>--type-revision</code> (if used) must match a valid revision of the asset type.</p> </li> <li> <p> <code>formsInput</code> is required when it is associated as required in the <code>asset-type</code>. For more information, see <a href="https://docs.aws.amazon.com/cli/latest/reference/datazone/create-form-type.html">create-form-type</a>.</p> </li> <li> <p>Form content must include all required fields as per the form schema (e.g., <code>bucketArn</code>).</p> </li> </ul> <p>You must invoke the following pre-requisite commands before invoking this API:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/datazone/latest/APIReference/API_CreateFormType.html">CreateFormType</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/datazone/latest/APIReference/API_CreateAssetType.html">CreateAssetType</a> </p> </li> </ul>
 
         Args:
-            name: <p>Asset name.</p>
-            domain_identifier: <p>Amazon DataZone domain where the asset is created.</p>
-            external_identifier: <p>The external identifier of the asset.</p> <p>If the value for the <code>externalIdentifier</code> parameter is specified, it must be a unique value.</p>
-            type_identifier: <p>The unique identifier of this asset's type.</p>
-            type_revision: <p>The revision of this asset's type.</p>
-            description: <p>Asset description.</p>
-            glossary_terms: <p>Glossary terms attached to the asset.</p>
-            forms_input: <p>Metadata forms attached to the asset.</p>
-            owning_project_identifier: <p>The unique identifier of the project that owns this asset.</p>
-            prediction_configuration: <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>Asset name.</p>
+            domain_identifier (str): <p>Amazon DataZone domain where the asset is created.</p>
+            external_identifier (str, optional): <p>The external identifier of the asset.</p> <p>If the value for the <code>externalIdentifier</code> parameter is specified, it must be a unique value.</p>
+            type_identifier (str): <p>The unique identifier of this asset's type.</p>
+            type_revision (str, optional): <p>The revision of this asset's type.</p>
+            description (str, optional): <p>Asset description.</p>
+            glossary_terms (list[str], optional): <p>Glossary terms attached to the asset.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>Metadata forms attached to the asset.</p>
+            owning_project_identifier (str): <p>The unique identifier of the project that owns this asset.</p>
+            prediction_configuration (capo_datazone.types.prediction_configuration.PredictionConfiguration, optional): <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -586,9 +586,9 @@ class AsyncAsset:
         """<p>Gets an Amazon DataZone asset.</p> <p>An asset is the fundamental building block in Amazon DataZone, representing any data resource that needs to be cataloged and managed. It can take many forms, from Amazon S3 buckets and database tables to dashboards and machine learning models. Each asset contains comprehensive metadata about the resource, including its location, schema, ownership, and lineage information. Assets are essential for organizing and managing data resources across an organization, making them discoverable and usable while maintaining proper governance.</p> <p>Before using the Amazon DataZone GetAsset command, ensure the following prerequisites are met:</p> <ul> <li> <p>Domain identifier must exist and be valid</p> </li> <li> <p>Asset identifier must exist</p> </li> <li> <p>User must have the required permissions to perform the action</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain to which the asset belongs.</p>
-            identifier: <p>The ID of the Amazon DataZone asset.</p> <p>This parameter supports either the value of <code>assetId</code> or <code>externalIdentifier</code> as input. If you are passing the value of <code>externalIdentifier</code>, you must prefix this value with <code>externalIdentifer%2F</code>.</p>
-            revision: <p>The revision of the Amazon DataZone asset.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain to which the asset belongs.</p>
+            identifier (str): <p>The ID of the Amazon DataZone asset.</p> <p>This parameter supports either the value of <code>assetId</code> or <code>externalIdentifier</code> as input. If you are passing the value of <code>externalIdentifier</code>, you must prefix this value with <code>externalIdentifer%2F</code>.</p>
+            revision (str, optional): <p>The revision of the Amazon DataZone asset.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -650,8 +650,8 @@ class AsyncAsset:
         """<p>Deletes an asset in Amazon DataZone.</p> <ul> <li> <p>--domain-identifier must refer to a valid and existing domain. </p> </li> <li> <p>--identifier must refer to an existing asset in the specified domain.</p> </li> <li> <p>Asset must not be referenced in any existing asset filters.</p> </li> <li> <p>Asset must not be linked to any draft or published data product.</p> </li> <li> <p>User must have delete permissions for the domain and project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset is deleted.</p>
-            identifier: <p>The identifier of the asset that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset is deleted.</p>
+            identifier (str): <p>The identifier of the asset that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -718,15 +718,15 @@ class AsyncAsset:
         """<p>Creates a revision of the asset.</p> <p>Asset revisions represent new versions of existing assets, capturing changes to either the underlying data or its metadata. They maintain a historical record of how assets evolve over time, who made changes, and when those changes occurred. This versioning capability is crucial for governance and compliance, allowing organizations to track changes, understand their impact, and roll back if necessary.</p> <p>Prerequisites:</p> <ul> <li> <p>Asset must already exist in the domain with identifier. </p> </li> <li> <p> <code>formsInput</code> is required when asset has the form type. <code>typeRevision</code> should be the latest version of form type. </p> </li> <li> <p>The form content must include all required fields (e.g., <code>bucketArn</code> for <code>S3ObjectCollectionForm</code>).</p> </li> <li> <p>The owning project of the original asset must still exist and be active.</p> </li> <li> <p>User must have write access to the project and domain.</p> </li> </ul>
 
         Args:
-            name: <p>Te revised name of the asset.</p>
-            domain_identifier: <p>The unique identifier of the domain where the asset is being revised.</p>
-            identifier: <p>The identifier of the asset.</p>
-            type_revision: <p>The revision type of the asset.</p>
-            description: <p>The revised description of the asset.</p>
-            glossary_terms: <p>The glossary terms to be attached to the asset as part of asset revision.</p>
-            forms_input: <p>The metadata forms to be attached to the asset as part of asset revision.</p>
-            prediction_configuration: <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>Te revised name of the asset.</p>
+            domain_identifier (str): <p>The unique identifier of the domain where the asset is being revised.</p>
+            identifier (str): <p>The identifier of the asset.</p>
+            type_revision (str, optional): <p>The revision type of the asset.</p>
+            description (str, optional): <p>The revised description of the asset.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms to be attached to the asset as part of asset revision.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms to be attached to the asset as part of asset revision.</p>
+            prediction_configuration (capo_datazone.types.prediction_configuration.PredictionConfiguration, optional): <p>The configuration of the automatically generated business-friendly metadata for the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -819,10 +819,10 @@ class AsyncAsset:
         """<p>Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project.</p> <p>The transfer runs asynchronously, and the operation returns HTTP status code 202. To follow the transfer, call <code>GetAsset</code> and check <code>ownershipTransfer.status</code> until it is <code>SUCCEEDED</code> or <code>FAILED</code>.</p> <p>You need to be an owner of the project that currently owns the asset. You can transfer an asset from the domain's administration project to any project. You can also transfer an asset from any project to the administration project.</p> <p>An asset can have only one ownership transfer in progress at a time. While a transfer is in progress, requests that change the asset or its listing fail with a <code>ConflictException</code>.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain that contains the asset.</p>
-            identifier: <p>The ID of the asset whose ownership is transferred.</p>
-            target_project_identifier: <p>The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset.</p> <p>If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain that contains the asset.</p>
+            identifier (str): <p>The ID of the asset whose ownership is transferred.</p>
+            target_project_identifier (str): <p>The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset.</p> <p>If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

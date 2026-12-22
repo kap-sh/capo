@@ -58,9 +58,9 @@ class DomainVerification:
         """<p> Starts the domain verification process for a custom domain name. </p>
 
         Args:
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
-            domain_name: <p> The domain name to verify ownership for. </p>
-            tags: <p> The tags for the domain verification. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
+            domain_name (str): <p> The domain name to verify ownership for. </p>
+            tags (dict[str, str], optional): <p> The tags for the domain verification. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -115,7 +115,7 @@ class DomainVerification:
         """<p> Retrieves information about a domain verification.ß </p>
 
         Args:
-            domain_verification_identifier: <p> The ID or ARN of the domain verification to retrieve. </p>
+            domain_verification_identifier (str): <p> The ID or ARN of the domain verification to retrieve. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -164,7 +164,7 @@ class DomainVerification:
         """<p> Deletes the specified domain verification. </p>
 
         Args:
-            domain_verification_identifier: <p> The ID of the domain verification to delete. </p>
+            domain_verification_identifier (str): <p> The ID of the domain verification to delete. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -214,8 +214,8 @@ class DomainVerification:
         """<p> Lists the domain verifications. </p>
 
         Args:
-            max_results: <p> The maximum number of results to return. </p>
-            next_token: <p> A pagination token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return. </p>
+            next_token (str, optional): <p> A pagination token for the next page of results. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -275,9 +275,9 @@ class AsyncDomainVerification:
         """<p> Starts the domain verification process for a custom domain name. </p>
 
         Args:
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
-            domain_name: <p> The domain name to verify ownership for. </p>
-            tags: <p> The tags for the domain verification. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
+            domain_name (str): <p> The domain name to verify ownership for. </p>
+            tags (dict[str, str], optional): <p> The tags for the domain verification. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -333,7 +333,7 @@ class AsyncDomainVerification:
         """<p> Retrieves information about a domain verification.ß </p>
 
         Args:
-            domain_verification_identifier: <p> The ID or ARN of the domain verification to retrieve. </p>
+            domain_verification_identifier (str): <p> The ID or ARN of the domain verification to retrieve. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -383,7 +383,7 @@ class AsyncDomainVerification:
         """<p> Deletes the specified domain verification. </p>
 
         Args:
-            domain_verification_identifier: <p> The ID of the domain verification to delete. </p>
+            domain_verification_identifier (str): <p> The ID of the domain verification to delete. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -434,8 +434,8 @@ class AsyncDomainVerification:
         """<p> Lists the domain verifications. </p>
 
         Args:
-            max_results: <p> The maximum number of results to return. </p>
-            next_token: <p> A pagination token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return. </p>
+            next_token (str, optional): <p> A pagination token for the next page of results. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

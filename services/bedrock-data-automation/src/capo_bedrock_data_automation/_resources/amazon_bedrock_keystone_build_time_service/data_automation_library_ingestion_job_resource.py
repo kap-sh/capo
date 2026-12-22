@@ -68,14 +68,14 @@ class DataAutomationLibraryIngestionJobResource:
         """Async API: Invoke data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            client_token: Idempotency token
-            input_configuration: Input configuration of DataAutomationLibraryIngestionJob request
-            entity_type: The entity type for which DataAutomationLibraryIngestionJob is being run
-            operation_type: The operation to be performed by DataAutomationLibraryIngestionJob
-            output_configuration: Output configuration of DataAutomationLibraryIngestionJob
-            notification_configuration: Notification configuration.
-            tags: List of tags
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            client_token (str, optional): Idempotency token
+            input_configuration (capo_bedrock_data_automation.types.input_configuration.InputConfiguration): Input configuration of DataAutomationLibraryIngestionJob request
+            entity_type (capo_bedrock_data_automation.types.entity_type.EntityType): The entity type for which DataAutomationLibraryIngestionJob is being run
+            operation_type (capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType): The operation to be performed by DataAutomationLibraryIngestionJob
+            output_configuration (capo_bedrock_data_automation.types.output_configuration.OutputConfiguration): Output configuration of DataAutomationLibraryIngestionJob
+            notification_configuration (capo_bedrock_data_automation.types.notification_configuration.NotificationConfiguration, optional): Notification configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -150,8 +150,8 @@ class DataAutomationLibraryIngestionJobResource:
         """API used to get status of data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            job_arn: ARN of the DataAutomationLibraryIngestionJob
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            job_arn (str): ARN of the DataAutomationLibraryIngestionJob
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -207,8 +207,8 @@ class DataAutomationLibraryIngestionJobResource:
         """Lists all data automation library ingestion jobs
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            next_token: Pagination token for retrieving the next set of results
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            next_token (str, optional): Pagination token for retrieving the next set of results
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -277,14 +277,14 @@ class AsyncDataAutomationLibraryIngestionJobResource:
         """Async API: Invoke data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            client_token: Idempotency token
-            input_configuration: Input configuration of DataAutomationLibraryIngestionJob request
-            entity_type: The entity type for which DataAutomationLibraryIngestionJob is being run
-            operation_type: The operation to be performed by DataAutomationLibraryIngestionJob
-            output_configuration: Output configuration of DataAutomationLibraryIngestionJob
-            notification_configuration: Notification configuration.
-            tags: List of tags
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            client_token (str, optional): Idempotency token
+            input_configuration (capo_bedrock_data_automation.types.input_configuration.InputConfiguration): Input configuration of DataAutomationLibraryIngestionJob request
+            entity_type (capo_bedrock_data_automation.types.entity_type.EntityType): The entity type for which DataAutomationLibraryIngestionJob is being run
+            operation_type (capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType): The operation to be performed by DataAutomationLibraryIngestionJob
+            output_configuration (capo_bedrock_data_automation.types.output_configuration.OutputConfiguration): Output configuration of DataAutomationLibraryIngestionJob
+            notification_configuration (capo_bedrock_data_automation.types.notification_configuration.NotificationConfiguration, optional): Notification configuration.
+            tags (list[capo_bedrock_data_automation.types.tag.Tag], optional): List of tags
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -360,8 +360,8 @@ class AsyncDataAutomationLibraryIngestionJobResource:
         """API used to get status of data automation library ingestion job
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            job_arn: ARN of the DataAutomationLibraryIngestionJob
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            job_arn (str): ARN of the DataAutomationLibraryIngestionJob
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -418,8 +418,8 @@ class AsyncDataAutomationLibraryIngestionJobResource:
         """Lists all data automation library ingestion jobs
 
         Args:
-            library_arn: ARN generated at the server side when a DataAutomationLibrary is created
-            next_token: Pagination token for retrieving the next set of results
+            library_arn (str): ARN generated at the server side when a DataAutomationLibrary is created
+            next_token (str, optional): Pagination token for retrieving the next set of results
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

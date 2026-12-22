@@ -252,20 +252,20 @@ class AsyncKafkaConnectClient:
         """<p>Creates a connector using the specified properties. </p>
 
         Args:
-            capacity: <p>Information about the capacity allocated to the connector. Exactly one of the two properties must be specified.</p>
-            connector_configuration: <p>A map of keys to values that represent the configuration for the connector.</p>
-            connector_description: <p>A summary description of the connector.</p>
-            connector_name: <p>The name of the connector.</p>
-            kafka_cluster: <p>Specifies which Apache Kafka cluster to connect to.</p>
-            kafka_cluster_client_authentication: <p>Details of the client authentication used by the Apache Kafka cluster.</p>
-            kafka_cluster_encryption_in_transit: <p>Details of encryption in transit to the Apache Kafka cluster.</p>
-            kafka_connect_version: <p>The version of Kafka Connect. It has to be compatible with both the Apache Kafka cluster's version and the plugins.</p>
-            log_delivery: <p>Details about log delivery.</p>
-            network_type: <p>The network type of the connector. It gives connectors connectivity to either IPv4 (IPV4) or IPv4 and IPv6 (DUAL) destinations. Defaults to IPV4.</p>
-            plugins: <important> <p>Amazon MSK Connect does not currently support specifying multiple plugins as a list. To use more than one plugin for your connector, you can create a single custom plugin using a ZIP file that bundles multiple plugins together.</p> </important> <p>Specifies which plugin to use for the connector. You must specify a single-element list containing one <code>customPlugin</code> object.</p>
-            service_execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role used by the connector to access the Amazon Web Services resources that it needs. The types of resources depends on the logic of the connector. For example, a connector that has Amazon S3 as a destination must have permissions that allow it to write to the S3 destination bucket.</p>
-            worker_configuration: <p>Specifies which worker configuration to use with the connector.</p>
-            tags: <p>The tags you want to attach to the connector.</p>
+            capacity (capo_kafkaconnect.types.capacity.Capacity): <p>Information about the capacity allocated to the connector. Exactly one of the two properties must be specified.</p>
+            connector_configuration (dict[str, str]): <p>A map of keys to values that represent the configuration for the connector.</p>
+            connector_description (str, optional): <p>A summary description of the connector.</p>
+            connector_name (str): <p>The name of the connector.</p>
+            kafka_cluster (capo_kafkaconnect.types.kafka_cluster.KafkaCluster): <p>Specifies which Apache Kafka cluster to connect to.</p>
+            kafka_cluster_client_authentication (capo_kafkaconnect.types.kafka_cluster_client_authentication.KafkaClusterClientAuthentication): <p>Details of the client authentication used by the Apache Kafka cluster.</p>
+            kafka_cluster_encryption_in_transit (capo_kafkaconnect.types.kafka_cluster_encryption_in_transit.KafkaClusterEncryptionInTransit): <p>Details of encryption in transit to the Apache Kafka cluster.</p>
+            kafka_connect_version (str): <p>The version of Kafka Connect. It has to be compatible with both the Apache Kafka cluster's version and the plugins.</p>
+            log_delivery (capo_kafkaconnect.types.log_delivery.LogDelivery, optional): <p>Details about log delivery.</p>
+            network_type (str, optional): <p>The network type of the connector. It gives connectors connectivity to either IPv4 (IPV4) or IPv4 and IPv6 (DUAL) destinations. Defaults to IPV4.</p>
+            plugins (list[capo_kafkaconnect.types.plugin.Plugin]): <important> <p>Amazon MSK Connect does not currently support specifying multiple plugins as a list. To use more than one plugin for your connector, you can create a single custom plugin using a ZIP file that bundles multiple plugins together.</p> </important> <p>Specifies which plugin to use for the connector. You must specify a single-element list containing one <code>customPlugin</code> object.</p>
+            service_execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role used by the connector to access the Amazon Web Services resources that it needs. The types of resources depends on the logic of the connector. For example, a connector that has Amazon S3 as a destination must have permissions that allow it to write to the S3 destination bucket.</p>
+            worker_configuration (capo_kafkaconnect.types.worker_configuration.WorkerConfiguration, optional): <p>Specifies which worker configuration to use with the connector.</p>
+            tags (dict[str, str], optional): <p>The tags you want to attach to the connector.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -352,11 +352,11 @@ class AsyncKafkaConnectClient:
         """<p>Creates a custom plugin using the specified properties.</p>
 
         Args:
-            content_type: <p>The type of the plugin file.</p>
-            description: <p>A summary description of the custom plugin.</p>
-            location: <p>Information about the location of a custom plugin.</p>
-            name: <p>The name of the custom plugin.</p>
-            tags: <p>The tags you want to attach to the custom plugin.</p>
+            content_type (str): <p>The type of the plugin file.</p>
+            description (str, optional): <p>A summary description of the custom plugin.</p>
+            location (capo_kafkaconnect.types.custom_plugin_location.CustomPluginLocation): <p>Information about the location of a custom plugin.</p>
+            name (str): <p>The name of the custom plugin.</p>
+            tags (dict[str, str], optional): <p>The tags you want to attach to the custom plugin.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -420,10 +420,10 @@ class AsyncKafkaConnectClient:
         """<p>Creates a worker configuration using the specified properties.</p>
 
         Args:
-            description: <p>A summary description of the worker configuration.</p>
-            name: <p>The name of the worker configuration.</p>
-            properties_file_content: <p>Base64 encoded contents of connect-distributed.properties file.</p>
-            tags: <p>The tags you want to attach to the worker configuration.</p>
+            description (str, optional): <p>A summary description of the worker configuration.</p>
+            name (str): <p>The name of the worker configuration.</p>
+            properties_file_content (str): <p>Base64 encoded contents of connect-distributed.properties file.</p>
+            tags (dict[str, str], optional): <p>The tags you want to attach to the worker configuration.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -492,8 +492,8 @@ class AsyncKafkaConnectClient:
         """<p>Deletes the specified connector.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to delete.</p>
-            current_version: <p>The current version of the connector that you want to delete.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to delete.</p>
+            current_version (str, optional): <p>The current version of the connector that you want to delete.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -547,7 +547,7 @@ class AsyncKafkaConnectClient:
         """<p>Deletes a custom plugin.</p>
 
         Args:
-            custom_plugin_arn: <p>The Amazon Resource Name (ARN) of the custom plugin that you want to delete.</p>
+            custom_plugin_arn (str): <p>The Amazon Resource Name (ARN) of the custom plugin that you want to delete.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -599,7 +599,7 @@ class AsyncKafkaConnectClient:
         """<p>Deletes the specified worker configuration.</p>
 
         Args:
-            worker_configuration_arn: <p>The Amazon Resource Name (ARN) of the worker configuration that you want to delete.</p>
+            worker_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the worker configuration that you want to delete.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -653,7 +653,7 @@ class AsyncKafkaConnectClient:
         """<p>Returns summary information about the connector.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to describe.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to describe.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -715,7 +715,7 @@ class AsyncKafkaConnectClient:
         """<p>Returns information about the specified connector's operations.</p>
 
         Args:
-            connector_operation_arn: <p>ARN of the connector operation to be described.</p>
+            connector_operation_arn (str): <p>ARN of the connector operation to be described.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -779,7 +779,7 @@ class AsyncKafkaConnectClient:
         """<p>A summary description of the custom plugin.</p>
 
         Args:
-            custom_plugin_arn: <p>Returns information about a custom plugin.</p>
+            custom_plugin_arn (str): <p>Returns information about a custom plugin.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -831,7 +831,7 @@ class AsyncKafkaConnectClient:
         """<p>Returns information about a worker configuration.</p>
 
         Args:
-            worker_configuration_arn: <p>The Amazon Resource Name (ARN) of the worker configuration that you want to get information about.</p>
+            worker_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the worker configuration that you want to get information about.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -897,9 +897,9 @@ class AsyncKafkaConnectClient:
         """<p>Lists information about a connector's operation(s).</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector for which to list operations.</p>
-            max_results: <p>Maximum number of connector operations to fetch in one get request.</p>
-            next_token: <p>If the response is truncated, it includes a NextToken. Send this NextToken in a subsequent request to continue listing from where it left off.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector for which to list operations.</p>
+            max_results (int, optional): <p>Maximum number of connector operations to fetch in one get request.</p>
+            next_token (str, optional): <p>If the response is truncated, it includes a NextToken. Send this NextToken in a subsequent request to continue listing from where it left off.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -983,9 +983,9 @@ class AsyncKafkaConnectClient:
         """<p>Returns a list of all the connectors in this account and Region. The list is limited to connectors whose name starts with the specified prefix. The response also includes a description of each of the listed connectors.</p>
 
         Args:
-            connector_name_prefix: <p>The name prefix that you want to use to search for and list connectors.</p>
-            max_results: <p>The maximum number of connectors to list in one response.</p>
-            next_token: <p>If the response of a ListConnectors operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
+            connector_name_prefix (str, optional): <p>The name prefix that you want to use to search for and list connectors.</p>
+            max_results (int, optional): <p>The maximum number of connectors to list in one response.</p>
+            next_token (str, optional): <p>If the response of a ListConnectors operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1071,9 +1071,9 @@ class AsyncKafkaConnectClient:
         """<p>Returns a list of all of the custom plugins in this account and Region.</p>
 
         Args:
-            max_results: <p>The maximum number of custom plugins to list in one response.</p>
-            next_token: <p>If the response of a ListCustomPlugins operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
-            name_prefix: <p>Lists custom plugin names that start with the specified text string.</p>
+            max_results (int, optional): <p>The maximum number of custom plugins to list in one response.</p>
+            next_token (str, optional): <p>If the response of a ListCustomPlugins operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
+            name_prefix (str, optional): <p>Lists custom plugin names that start with the specified text string.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1153,7 +1153,7 @@ class AsyncKafkaConnectClient:
         """<p>Lists all the tags attached to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to list all attached tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to list all attached tags.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1207,9 +1207,9 @@ class AsyncKafkaConnectClient:
         """<p>Returns a list of all of the worker configurations in this account and Region.</p>
 
         Args:
-            max_results: <p>The maximum number of worker configurations to list in one response.</p>
-            next_token: <p>If the response of a ListWorkerConfigurations operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
-            name_prefix: <p>Lists worker configuration names that start with the specified text string.</p>
+            max_results (int, optional): <p>The maximum number of worker configurations to list in one response.</p>
+            next_token (str, optional): <p>If the response of a ListWorkerConfigurations operation is truncated, it will include a NextToken. Send this NextToken in a subsequent request to continue listing from where the previous operation left off.</p>
+            name_prefix (str, optional): <p>Lists worker configuration names that start with the specified text string.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1289,7 +1289,7 @@ class AsyncKafkaConnectClient:
         """<p>Pauses the specified connector. The operation runs asynchronously. To track the pause, pass the connector operation ARN from the response to <code>DescribeConnectorOperation</code>.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to pause.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to pause.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1345,8 +1345,8 @@ class AsyncKafkaConnectClient:
         """<p>Restarts the specified connector. By default, this operation restarts the connector and all of its tasks. This operation is asynchronous and returns a connector operation ARN that you can pass to <code>DescribeConnectorOperation</code> to track the state of the restart.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to restart.</p>
-            only_failed_tasks: <p>Specifies whether to restart only the connector's failed tasks. If <code>true</code>, the operation restarts only the tasks that are currently in a failed state, and healthy tasks continue running. If <code>false</code> or not specified, the operation restarts the connector and all of its tasks.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to restart.</p>
+            only_failed_tasks (bool, optional): <p>Specifies whether to restart only the connector's failed tasks. If <code>true</code>, the operation restarts only the tasks that are currently in a failed state, and healthy tasks continue running. If <code>false</code> or not specified, the operation restarts the connector and all of its tasks.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1400,7 +1400,7 @@ class AsyncKafkaConnectClient:
         """<p>Resumes the specified paused connector. The operation runs asynchronously. To track the resume, pass the connector operation ARN from the response to <code>DescribeConnectorOperation</code>.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to resume.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to resume.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1454,8 +1454,8 @@ class AsyncKafkaConnectClient:
         """<p>Attaches tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which you want to attach tags.</p>
-            tags: <p>The tags that you want to attach to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which you want to attach tags.</p>
+            tags (dict[str, str]): <p>The tags that you want to attach to the resource.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1510,8 +1510,8 @@ class AsyncKafkaConnectClient:
         """<p>Removes tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which you want to remove tags.</p>
-            tag_keys: <p>The keys of the tags that you want to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which you want to remove tags.</p>
+            tag_keys (list[str]): <p>The keys of the tags that you want to remove from the resource.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>
@@ -1583,14 +1583,14 @@ class AsyncKafkaConnectClient:
         """<p>Updates the specified connector. In the request body, you can update either the connector's worker setting or its connector configuration, but not both in the same request. To update the worker setting, specify one or more of <code>capacity</code>, <code>plugins</code>, <code>workerConfiguration</code>, or <code>useDefaultWorkerConfiguration</code>. To update the connector configuration, specify only <code>connectorConfiguration</code>.</p>
 
         Args:
-            capacity: <p>The target capacity.</p>
-            connector_configuration: <p>A map of keys to values that represent the configuration for the connector.</p>
-            skip_health_validation: <p>Specifies whether the update bypasses connector-level and task-level health checks. If <code>true</code>, the update skips the health checks. The update stays in effect even if the connector or its tasks are unhealthy, and Amazon MSK Connect doesn't roll it back. If <code>false</code> or not specified, the health checks run. If they fail, MSK Connect automatically rolls the connector back to its previous configuration, and the update doesn't take effect. To update a connector that is in the <code>PAUSED</code> state, you must set this parameter to <code>true</code>.</p>
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector that you want to update.</p>
-            current_version: <p>The current version of the connector that you want to update.</p>
-            plugins: <important> <p>Amazon MSK Connect does not currently support specifying multiple plugins as a list. To use more than one plugin for your connector, you can create a single custom plugin using a ZIP file that bundles multiple plugins together.</p> </important> <p>Specifies which plugin to use for the connector. You must specify a single-element list containing one <code>customPlugin</code> object. If you don't specify this parameter, the connector keeps its current plugin.</p>
-            worker_configuration: <p>The worker configuration to use with the connector. Specify the Amazon Resource Name (ARN) and the revision of the worker configuration. You can't specify both <code>workerConfiguration</code> and <code>useDefaultWorkerConfiguration</code> in the same request. If you specify neither parameter, the connector keeps its current worker configuration.</p>
-            use_default_worker_configuration: <p>Specifies whether to switch the connector to the default worker configuration that Amazon MSK Connect provides. If <code>true</code>, the connector stops using its custom worker configuration and uses the default worker configuration instead. If <code>false</code> or not specified, the connector keeps its current worker configuration. You can't specify both <code>useDefaultWorkerConfiguration</code> and <code>workerConfiguration</code> in the same request.</p>
+            capacity (capo_kafkaconnect.types.capacity_update.CapacityUpdate, optional): <p>The target capacity.</p>
+            connector_configuration (dict[str, str], optional): <p>A map of keys to values that represent the configuration for the connector.</p>
+            skip_health_validation (bool, optional): <p>Specifies whether the update bypasses connector-level and task-level health checks. If <code>true</code>, the update skips the health checks. The update stays in effect even if the connector or its tasks are unhealthy, and Amazon MSK Connect doesn't roll it back. If <code>false</code> or not specified, the health checks run. If they fail, MSK Connect automatically rolls the connector back to its previous configuration, and the update doesn't take effect. To update a connector that is in the <code>PAUSED</code> state, you must set this parameter to <code>true</code>.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector that you want to update.</p>
+            current_version (str): <p>The current version of the connector that you want to update.</p>
+            plugins (list[capo_kafkaconnect.types.plugin_update.PluginUpdate], optional): <important> <p>Amazon MSK Connect does not currently support specifying multiple plugins as a list. To use more than one plugin for your connector, you can create a single custom plugin using a ZIP file that bundles multiple plugins together.</p> </important> <p>Specifies which plugin to use for the connector. You must specify a single-element list containing one <code>customPlugin</code> object. If you don't specify this parameter, the connector keeps its current plugin.</p>
+            worker_configuration (capo_kafkaconnect.types.worker_configuration_update.WorkerConfigurationUpdate, optional): <p>The worker configuration to use with the connector. Specify the Amazon Resource Name (ARN) and the revision of the worker configuration. You can't specify both <code>workerConfiguration</code> and <code>useDefaultWorkerConfiguration</code> in the same request. If you specify neither parameter, the connector keeps its current worker configuration.</p>
+            use_default_worker_configuration (bool, optional): <p>Specifies whether to switch the connector to the default worker configuration that Amazon MSK Connect provides. If <code>true</code>, the connector stops using its custom worker configuration and uses the default worker configuration instead. If <code>false</code> or not specified, the connector keeps its current worker configuration. You can't specify both <code>useDefaultWorkerConfiguration</code> and <code>workerConfiguration</code> in the same request.</p>
 
         Raises:
             capo_kafkaconnect.errors.bad_request_exception.BadRequestException: <p>HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.</p>

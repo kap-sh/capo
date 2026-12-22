@@ -56,9 +56,9 @@ class SchemaVersionResource:
         """<p>Gets a schema version with the provided information.</p>
 
         Args:
-            type: <p>The type of schema version.</p>
-            schema_versioned_id: <p>Schema id with a version specified. If the version is missing, it defaults to latest version.</p>
-            format: <p>The format of the schema version.</p>
+            type (capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType): <p>The type of schema version.</p>
+            schema_versioned_id (str): <p>Schema id with a version specified. If the version is missing, it defaults to latest version.</p>
+            format (capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat, optional): <p>The format of the schema version.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -141,13 +141,13 @@ class SchemaVersionResource:
         """<p>Lists schema versions with the provided information.</p>
 
         Args:
-            type: <p>Filter on the type of schema version.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            schema_id: <p>Filter on the id of the schema version.</p>
-            namespace: <p>Filter on the name of the schema version.</p>
-            visibility: <p>The visibility of the schema version.</p>
-            semantic_version: <p>The schema version. If this is left blank, it defaults to the latest version.</p>
+            type (capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType): <p>Filter on the type of schema version.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            schema_id (str, optional): <p>Filter on the id of the schema version.</p>
+            namespace (str, optional): <p>Filter on the name of the schema version.</p>
+            visibility (capo_iot_managed_integrations.types.schema_version_visibility.SchemaVersionVisibility, optional): <p>The visibility of the schema version.</p>
+            semantic_version (str, optional): <p>The schema version. If this is left blank, it defaults to the latest version.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -229,9 +229,9 @@ class AsyncSchemaVersionResource:
         """<p>Gets a schema version with the provided information.</p>
 
         Args:
-            type: <p>The type of schema version.</p>
-            schema_versioned_id: <p>Schema id with a version specified. If the version is missing, it defaults to latest version.</p>
-            format: <p>The format of the schema version.</p>
+            type (capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType): <p>The type of schema version.</p>
+            schema_versioned_id (str): <p>Schema id with a version specified. If the version is missing, it defaults to latest version.</p>
+            format (capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat, optional): <p>The format of the schema version.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -315,13 +315,13 @@ class AsyncSchemaVersionResource:
         """<p>Lists schema versions with the provided information.</p>
 
         Args:
-            type: <p>Filter on the type of schema version.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            schema_id: <p>Filter on the id of the schema version.</p>
-            namespace: <p>Filter on the name of the schema version.</p>
-            visibility: <p>The visibility of the schema version.</p>
-            semantic_version: <p>The schema version. If this is left blank, it defaults to the latest version.</p>
+            type (capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType): <p>Filter on the type of schema version.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            schema_id (str, optional): <p>Filter on the id of the schema version.</p>
+            namespace (str, optional): <p>Filter on the name of the schema version.</p>
+            visibility (capo_iot_managed_integrations.types.schema_version_visibility.SchemaVersionVisibility, optional): <p>The visibility of the schema version.</p>
+            semantic_version (str, optional): <p>The schema version. If this is left blank, it defaults to the latest version.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

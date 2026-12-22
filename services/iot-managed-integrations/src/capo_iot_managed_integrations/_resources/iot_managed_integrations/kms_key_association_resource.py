@@ -90,8 +90,8 @@ class KmsKeyAssociationResource:
         """<p>Sets the default encryption configuration for the Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/key-management.html">Key management</a> in the AWS IoT SiteWise User Guide.</p>
 
         Args:
-            encryption_type: <p>The type of encryption used for the encryption configuration.</p>
-            kms_key_arn: <p>The Key Amazon Resource Name (ARN) of the AWS KMS key used for KMS encryption if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
+            encryption_type (capo_iot_managed_integrations.types.encryption_type.EncryptionType): <p>The type of encryption used for the encryption configuration.</p>
+            kms_key_arn (str, optional): <p>The Key Amazon Resource Name (ARN) of the AWS KMS key used for KMS encryption if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -198,8 +198,8 @@ class AsyncKmsKeyAssociationResource:
         """<p>Sets the default encryption configuration for the Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/key-management.html">Key management</a> in the AWS IoT SiteWise User Guide.</p>
 
         Args:
-            encryption_type: <p>The type of encryption used for the encryption configuration.</p>
-            kms_key_arn: <p>The Key Amazon Resource Name (ARN) of the AWS KMS key used for KMS encryption if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
+            encryption_type (capo_iot_managed_integrations.types.encryption_type.EncryptionType): <p>The type of encryption used for the encryption configuration.</p>
+            kms_key_arn (str, optional): <p>The Key Amazon Resource Name (ARN) of the AWS KMS key used for KMS encryption if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

@@ -226,10 +226,10 @@ class repostspaceClient:
         """<p>Add role to multiple users or groups in a private re:Post channel.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
-            accessor_ids: <p>The user or group identifiers to add the role to.</p>
-            channel_role: <p>The channel role to add to the users or groups.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
+            accessor_ids (list[str]): <p>The user or group identifiers to add the role to.</p>
+            channel_role (capo_repostspace.types.channel_role.ChannelRole): <p>The channel role to add to the users or groups.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -288,9 +288,9 @@ class repostspaceClient:
         """<p>Add a role to multiple users or groups in a private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            accessor_ids: <p>The user or group accessor identifiers to add the role to.</p>
-            role: <p>The role to add to the users or groups.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            accessor_ids (list[str]): <p>The user or group accessor identifiers to add the role to.</p>
+            role (capo_repostspace.types.role.Role): <p>The role to add to the users or groups.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -349,10 +349,10 @@ class repostspaceClient:
         """<p>Remove a role from multiple users or groups in a private re:Post channel.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
-            accessor_ids: <p>The users or groups identifiers to remove the role from.</p>
-            channel_role: <p>The channel role to remove from the users or groups.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
+            accessor_ids (list[str]): <p>The users or groups identifiers to remove the role from.</p>
+            channel_role (capo_repostspace.types.channel_role.ChannelRole): <p>The channel role to remove from the users or groups.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -411,9 +411,9 @@ class repostspaceClient:
         """<p>Remove a role from multiple users or groups in a private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            accessor_ids: <p>The user or group accessor identifiers to remove the role from.</p>
-            role: <p>The role to remove from the users or groups.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            accessor_ids (list[str]): <p>The user or group accessor identifiers to remove the role from.</p>
+            role (capo_repostspace.types.role.Role): <p>The role to remove from the users or groups.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -473,9 +473,9 @@ class repostspaceClient:
         """<p>Creates a channel in an AWS re:Post Private private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_name: <p>The name for the channel. This must be unique per private re:Post.</p>
-            channel_description: <p>A description for the channel. This is used only to help you identify this channel.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_name (str): <p>The name for the channel. This must be unique per private re:Post.</p>
+            channel_description (str, optional): <p>A description for the channel. This is used only to help you identify this channel.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -553,14 +553,14 @@ class repostspaceClient:
         """<p>Creates an AWS re:Post Private private re:Post.</p>
 
         Args:
-            name: <p>The name for the private re:Post. This must be unique in your account.</p>
-            subdomain: <p>The subdomain that you use to access your AWS re:Post Private private re:Post. All custom subdomains must be approved by AWS before use. In addition to your custom subdomain, all private re:Posts are issued an AWS generated subdomain for immediate use.</p>
-            tier: <p>The pricing tier for the private re:Post.</p>
-            description: <p>A description for the private re:Post. This is used only to help you identify this private re:Post.</p>
-            user_kms_key: <p>The AWS KMS key ARN that’s used for the AWS KMS encryption. If you don't provide a key, your data is encrypted by default with a key that AWS owns and manages for you.</p>
-            tags: <p>The list of tags associated with the private re:Post.</p>
-            role_arn: <p>The IAM role that grants permissions to the private re:Post to convert unanswered questions into AWS support tickets.</p>
-            supported_email_domains: <p/>
+            name (str): <p>The name for the private re:Post. This must be unique in your account.</p>
+            subdomain (str): <p>The subdomain that you use to access your AWS re:Post Private private re:Post. All custom subdomains must be approved by AWS before use. In addition to your custom subdomain, all private re:Posts are issued an AWS generated subdomain for immediate use.</p>
+            tier (capo_repostspace.types.tier_level.TierLevel): <p>The pricing tier for the private re:Post.</p>
+            description (str, optional): <p>A description for the private re:Post. This is used only to help you identify this private re:Post.</p>
+            user_kms_key (str, optional): <p>The AWS KMS key ARN that’s used for the AWS KMS encryption. If you don't provide a key, your data is encrypted by default with a key that AWS owns and manages for you.</p>
+            tags (dict[str, str], optional): <p>The list of tags associated with the private re:Post.</p>
+            role_arn (str, optional): <p>The IAM role that grants permissions to the private re:Post to convert unanswered questions into AWS support tickets.</p>
+            supported_email_domains (capo_repostspace.types.supported_email_domains_parameters.SupportedEmailDomainsParameters, optional): <p/>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -631,7 +631,7 @@ class repostspaceClient:
         """<p>Deletes an AWS re:Post Private private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -679,8 +679,8 @@ class repostspaceClient:
         """<p>Removes the user or group from the list of administrators of the private re:Post.</p>
 
         Args:
-            space_id: <p>The ID of the private re:Post to remove the admin from.</p>
-            admin_id: <p>The ID of the admin to remove.</p>
+            space_id (str): <p>The ID of the private re:Post to remove the admin from.</p>
+            admin_id (str): <p>The ID of the admin to remove.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -729,8 +729,8 @@ class repostspaceClient:
         """<p>Displays information about a channel in a private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -797,11 +797,11 @@ class repostspaceClient:
         """Wait for channel_created.
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -859,11 +859,11 @@ class repostspaceClient:
         """Wait for channel_deleted.
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -919,7 +919,7 @@ class repostspaceClient:
         """<p>Displays information about the AWS re:Post Private private re:Post.</p>
 
         Args:
-            space_id: <p>The ID of the private re:Post.</p>
+            space_id (str): <p>The ID of the private re:Post.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -978,10 +978,10 @@ class repostspaceClient:
         """Wait for space_created.
 
         Args:
-            space_id: <p>The ID of the private re:Post.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The ID of the private re:Post.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1034,10 +1034,10 @@ class repostspaceClient:
         """Wait for space_deleted.
 
         Args:
-            space_id: <p>The ID of the private re:Post.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The ID of the private re:Post.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1093,9 +1093,9 @@ class repostspaceClient:
         """<p>Returns the list of channel within a private re:Post with some information about each channel.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            next_token: <p>The token for the next set of channel to return. You receive this token from a previous ListChannels operation.</p>
-            max_results: <p>The maximum number of channels to include in the results.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            next_token (str, optional): <p>The token for the next set of channel to return. You receive this token from a previous ListChannels operation.</p>
+            max_results (int, optional): <p>The maximum number of channels to include in the results.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1189,8 +1189,8 @@ class repostspaceClient:
         """<p>Returns a list of AWS re:Post Private private re:Posts in the account with some information about each private re:Post.</p>
 
         Args:
-            next_token: <p>The token for the next set of private re:Posts to return. You receive this token from a previous ListSpaces operation.</p>
-            max_results: <p>The maximum number of private re:Posts to include in the results.</p>
+            next_token (str, optional): <p>The token for the next set of private re:Posts to return. You receive this token from a previous ListSpaces operation.</p>
+            max_results (int, optional): <p>The maximum number of private re:Posts to include in the results.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1272,7 +1272,7 @@ class repostspaceClient:
         """<p>Returns the tags that are associated with the AWS re:Post Private resource specified by the resourceArn. The only resource that can be tagged is a private re:Post.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource that the tags are associated with.</p>
+            resource_arn (str): <p>The ARN of the resource that the tags are associated with.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1334,8 +1334,8 @@ class repostspaceClient:
         """<p>Adds a user or group to the list of administrators of the private re:Post.</p>
 
         Args:
-            space_id: <p>The ID of the private re:Post.</p>
-            admin_id: <p>The ID of the administrator.</p>
+            space_id (str): <p>The ID of the private re:Post.</p>
+            admin_id (str): <p>The ID of the administrator.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1386,10 +1386,10 @@ class repostspaceClient:
         """<p>Sends an invitation email to selected users and groups.</p>
 
         Args:
-            space_id: <p>The ID of the private re:Post.</p>
-            accessor_ids: <p>The array of identifiers for the users and groups.</p>
-            title: <p>The title of the invite.</p>
-            body: <p>The body of the invite.</p>
+            space_id (str): <p>The ID of the private re:Post.</p>
+            accessor_ids (list[str]): <p>The array of identifiers for the users and groups.</p>
+            title (str): <p>The title of the invite.</p>
+            body (str): <p>The body of the invite.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1448,8 +1448,8 @@ class repostspaceClient:
         """<p>Associates tags with an AWS re:Post Private resource. Currently, the only resource that can be tagged is the private re:Post. If you specify a new tag key for the resource, the tag is appended to the list of tags that are associated with the resource. If you specify a tag key that’s already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource that the tag is associated with.</p>
-            tags: <p>The list of tag keys and values that must be associated with the resource. You can associate tag keys only, tags (key and values) only, or a combination of tag keys and tags.</p>
+            resource_arn (str): <p>The ARN of the resource that the tag is associated with.</p>
+            tags (dict[str, str]): <p>The list of tag keys and values that must be associated with the resource. You can associate tag keys only, tags (key and values) only, or a combination of tag keys and tags.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1508,8 +1508,8 @@ class repostspaceClient:
         """<p>Removes the association of the tag with the AWS re:Post Private resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>The key values of the tag.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>The key values of the tag.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1564,10 +1564,10 @@ class repostspaceClient:
         """<p>Modifies an existing channel.</p>
 
         Args:
-            space_id: <p>The unique ID of the private re:Post.</p>
-            channel_id: <p>The unique ID of the private re:Post channel.</p>
-            channel_name: <p>The name for the channel. This must be unique per private re:Post.</p>
-            channel_description: <p>A description for the channel. This is used only to help you identify this channel.</p>
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
+            channel_name (str): <p>The name for the channel. This must be unique per private re:Post.</p>
+            channel_description (str, optional): <p>A description for the channel. This is used only to help you identify this channel.</p>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1642,11 +1642,11 @@ class repostspaceClient:
         """<p>Modifies an existing AWS re:Post Private private re:Post.</p>
 
         Args:
-            space_id: <p>The unique ID of this private re:Post.</p>
-            description: <p>A description for the private re:Post. This is used only to help you identify this private re:Post.</p>
-            tier: <p>The pricing tier of this private re:Post.</p>
-            role_arn: <p>The IAM role that grants permissions to the private re:Post to convert unanswered questions into AWS support tickets.</p>
-            supported_email_domains: <p/>
+            space_id (str): <p>The unique ID of this private re:Post.</p>
+            description (str, optional): <p>A description for the private re:Post. This is used only to help you identify this private re:Post.</p>
+            tier (capo_repostspace.types.tier_level.TierLevel, optional): <p>The pricing tier of this private re:Post.</p>
+            role_arn (str, optional): <p>The IAM role that grants permissions to the private re:Post to convert unanswered questions into AWS support tickets.</p>
+            supported_email_domains (capo_repostspace.types.supported_email_domains_parameters.SupportedEmailDomainsParameters, optional): <p/>
 
         Raises:
             capo_repostspace.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

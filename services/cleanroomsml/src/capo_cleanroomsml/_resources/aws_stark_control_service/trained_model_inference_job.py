@@ -87,20 +87,20 @@ class TrainedModelInferenceJob:
         """<p>Defines the information necessary to begin a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the membership that contains the trained model inference job.</p>
-            name: <p>The name of the trained model inference job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
-            resource_config: <p>Defines the resource configuration for the trained model inference job.</p>
-            output_configuration: <p>Defines the output configuration information for the trained model inference job.</p>
-            data_source: <p>Defines the data source that is used for the trained model inference job.</p>
-            description: <p>The description of the trained model inference job.</p>
-            container_execution_parameters: <p>The execution parameters for the container.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_inference_payer_account_id: <p>The account ID of the member that is responsible for paying for model inference costs.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the trained model inference job.</p>
+            name (str): <p>The name of the trained model inference job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
+            configured_model_algorithm_association_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
+            resource_config (capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig): <p>Defines the resource configuration for the trained model inference job.</p>
+            output_configuration (capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration): <p>Defines the output configuration information for the trained model inference job.</p>
+            data_source (capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource): <p>Defines the data source that is used for the trained model inference job.</p>
+            description (str, optional): <p>The description of the trained model inference job.</p>
+            container_execution_parameters (capo_cleanroomsml.types.inference_container_execution_parameters.InferenceContainerExecutionParameters, optional): <p>The execution parameters for the container.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_inference_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model inference costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -178,8 +178,8 @@ class TrainedModelInferenceJob:
         """<p>Returns information about a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
-            trained_model_inference_job_arn: <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
+            membership_identifier (str): <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
+            trained_model_inference_job_arn (str): <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -236,11 +236,11 @@ class TrainedModelInferenceJob:
         """<p>Returns a list of trained model inference jobs that match the request parameters.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership </p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership </p>
+            trained_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -298,8 +298,8 @@ class TrainedModelInferenceJob:
         """<p>Submits a request to cancel a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model inference job that you want to cancel.</p>
-            trained_model_inference_job_arn: <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
+            membership_identifier (str): <p>The membership ID of the trained model inference job that you want to cancel.</p>
+            trained_model_inference_job_arn (str): <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -377,20 +377,20 @@ class AsyncTrainedModelInferenceJob:
         """<p>Defines the information necessary to begin a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the membership that contains the trained model inference job.</p>
-            name: <p>The name of the trained model inference job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
-            resource_config: <p>Defines the resource configuration for the trained model inference job.</p>
-            output_configuration: <p>Defines the output configuration information for the trained model inference job.</p>
-            data_source: <p>Defines the data source that is used for the trained model inference job.</p>
-            description: <p>The description of the trained model inference job.</p>
-            container_execution_parameters: <p>The execution parameters for the container.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_inference_payer_account_id: <p>The account ID of the member that is responsible for paying for model inference costs.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the trained model inference job.</p>
+            name (str): <p>The name of the trained model inference job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
+            configured_model_algorithm_association_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
+            resource_config (capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig): <p>Defines the resource configuration for the trained model inference job.</p>
+            output_configuration (capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration): <p>Defines the output configuration information for the trained model inference job.</p>
+            data_source (capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource): <p>Defines the data source that is used for the trained model inference job.</p>
+            description (str, optional): <p>The description of the trained model inference job.</p>
+            container_execution_parameters (capo_cleanroomsml.types.inference_container_execution_parameters.InferenceContainerExecutionParameters, optional): <p>The execution parameters for the container.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_inference_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model inference costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -469,8 +469,8 @@ class AsyncTrainedModelInferenceJob:
         """<p>Returns information about a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
-            trained_model_inference_job_arn: <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
+            membership_identifier (str): <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
+            trained_model_inference_job_arn (str): <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -528,11 +528,11 @@ class AsyncTrainedModelInferenceJob:
         """<p>Returns a list of trained model inference jobs that match the request parameters.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership </p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership </p>
+            trained_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -591,8 +591,8 @@ class AsyncTrainedModelInferenceJob:
         """<p>Submits a request to cancel a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model inference job that you want to cancel.</p>
-            trained_model_inference_job_arn: <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
+            membership_identifier (str): <p>The membership ID of the trained model inference job that you want to cancel.</p>
+            trained_model_inference_job_arn (str): <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

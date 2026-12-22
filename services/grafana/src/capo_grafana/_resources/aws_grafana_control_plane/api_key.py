@@ -44,10 +44,10 @@ class ApiKey:
         """<p>Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html"/> for available APIs and example requests.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
 
         Args:
-            key_name: <p>Specifies the name of the key. Keynames must be unique to the workspace.</p>
-            key_role: <p>Specifies the permission level of the key.</p> <p> Valid values: <code>ADMIN</code>|<code>EDITOR</code>|<code>VIEWER</code> </p>
-            seconds_to_live: <p>Specifies the time in seconds until the key expires. Keys can be valid for up to 30 days.</p>
-            workspace_id: <p>The ID of the workspace to create an API key.</p>
+            key_name (str): <p>Specifies the name of the key. Keynames must be unique to the workspace.</p>
+            key_role (str): <p>Specifies the permission level of the key.</p> <p> Valid values: <code>ADMIN</code>|<code>EDITOR</code>|<code>VIEWER</code> </p>
+            seconds_to_live (int): <p>Specifies the time in seconds until the key expires. Keys can be valid for up to 30 days.</p>
+            workspace_id (str): <p>The ID of the workspace to create an API key.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -114,8 +114,8 @@ class ApiKey:
         """<p>Deletes a Grafana API key for the workspace.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
 
         Args:
-            key_name: <p>The name of the API key to delete.</p>
-            workspace_id: <p>The ID of the workspace to delete.</p>
+            key_name (str): <p>The name of the API key to delete.</p>
+            workspace_id (str): <p>The ID of the workspace to delete.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -174,10 +174,10 @@ class AsyncApiKey:
         """<p>Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html"/> for available APIs and example requests.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
 
         Args:
-            key_name: <p>Specifies the name of the key. Keynames must be unique to the workspace.</p>
-            key_role: <p>Specifies the permission level of the key.</p> <p> Valid values: <code>ADMIN</code>|<code>EDITOR</code>|<code>VIEWER</code> </p>
-            seconds_to_live: <p>Specifies the time in seconds until the key expires. Keys can be valid for up to 30 days.</p>
-            workspace_id: <p>The ID of the workspace to create an API key.</p>
+            key_name (str): <p>Specifies the name of the key. Keynames must be unique to the workspace.</p>
+            key_role (str): <p>Specifies the permission level of the key.</p> <p> Valid values: <code>ADMIN</code>|<code>EDITOR</code>|<code>VIEWER</code> </p>
+            seconds_to_live (int): <p>Specifies the time in seconds until the key expires. Keys can be valid for up to 30 days.</p>
+            workspace_id (str): <p>The ID of the workspace to create an API key.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -245,8 +245,8 @@ class AsyncApiKey:
         """<p>Deletes a Grafana API key for the workspace.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
 
         Args:
-            key_name: <p>The name of the API key to delete.</p>
-            workspace_id: <p>The ID of the workspace to delete.</p>
+            key_name (str): <p>The name of the API key to delete.</p>
+            workspace_id (str): <p>The ID of the workspace to delete.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>

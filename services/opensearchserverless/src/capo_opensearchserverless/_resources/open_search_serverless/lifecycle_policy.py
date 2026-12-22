@@ -61,12 +61,12 @@ class LifecyclePolicy:
         """<p>Updates an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-update">Updating data lifecycle policies</a>.</p>
 
         Args:
-            type: <p> The type of lifecycle policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the lifecycle policy.</p>
-            policy: <p>The JSON policy document to use as the content for the lifecycle policy.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p> The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the lifecycle policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the lifecycle policy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -128,9 +128,9 @@ class LifecyclePolicy:
         """<p>Deletes an OpenSearch Serverless lifecycle policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-delete">Deleting data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -187,10 +187,10 @@ class LifecyclePolicy:
         """<p>Returns a list of OpenSearch Serverless lifecycle policies. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            resources: <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
-            next_token: <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            resources (list[str], optional): <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
+            next_token (str, optional): <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -258,12 +258,12 @@ class AsyncLifecyclePolicy:
         """<p>Updates an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-update">Updating data lifecycle policies</a>.</p>
 
         Args:
-            type: <p> The type of lifecycle policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the lifecycle policy.</p>
-            policy: <p>The JSON policy document to use as the content for the lifecycle policy.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p> The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the lifecycle policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the lifecycle policy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -326,9 +326,9 @@ class AsyncLifecyclePolicy:
         """<p>Deletes an OpenSearch Serverless lifecycle policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-delete">Deleting data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -386,10 +386,10 @@ class AsyncLifecyclePolicy:
         """<p>Returns a list of OpenSearch Serverless lifecycle policies. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            resources: <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
-            next_token: <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            resources (list[str], optional): <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
+            next_token (str, optional): <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

@@ -267,7 +267,7 @@ class AsyncPartnerCentralChannelClient:
         """<p>Lists tags associated with a specific resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -323,8 +323,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Adds or updates tags for a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>Key-value pairs to associate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag]): <p>Key-value pairs to associate with the resource.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -385,8 +385,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Removes tags from a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -449,11 +449,11 @@ class AsyncPartnerCentralChannelClient:
         """<p>Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.</p>
 
         Args:
-            contract_type: <p>The type of channel contract to create (for example, managed services attestation).</p>
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            payload: <p>The payload containing specific details for the contract type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel contract.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>The type of channel contract to create (for example, managed services attestation).</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            payload (capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload): <p>The payload containing specific details for the contract type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel contract.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -528,8 +528,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Retrieves details of a specific channel contract.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -612,13 +612,13 @@ class AsyncPartnerCentralChannelClient:
         """<p>Lists channel contracts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter channel contracts.</p>
-            contract_type: <p>Filter results by contract type.</p>
-            statuses: <p>Filter results by channel contract status.</p>
-            contract_type_filters: <p>Type-specific filters for channel contracts.</p>
-            contract_type_sort: <p>Type-specific sorting options for channel contracts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter channel contracts.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>Filter results by contract type.</p>
+            statuses (list[capo_partnercentral_channel.types.channel_contract_status.ChannelContractStatus], optional): <p>Filter results by channel contract status.</p>
+            contract_type_filters (capo_partnercentral_channel.types.list_channel_contracts_type_filters.ListChannelContractsTypeFilters, optional): <p>Type-specific filters for channel contracts.</p>
+            contract_type_sort (capo_partnercentral_channel.types.list_channel_contracts_type_sort.ListChannelContractsTypeSort, optional): <p>Type-specific sorting options for channel contracts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -754,10 +754,10 @@ class AsyncPartnerCentralChannelClient:
         """<p>Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to cancel.</p>
-            reason: <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to cancel.</p>
+            reason (str, optional): <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -828,12 +828,12 @@ class AsyncPartnerCentralChannelClient:
         """<p>Creates a new channel handshake request to establish a partnership with another AWS account.</p>
 
         Args:
-            handshake_type: <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            associated_resource_identifier: <p>The identifier of the resource associated with this handshake.</p>
-            payload: <p>The payload containing specific details for the handshake type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel handshake.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            associated_resource_identifier (str): <p>The identifier of the resource associated with this handshake.</p>
+            payload (capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload, optional): <p>The payload containing specific details for the handshake type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel handshake.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -926,15 +926,15 @@ class AsyncPartnerCentralChannelClient:
         """<p>Lists channel handshakes based on specified criteria.</p>
 
         Args:
-            handshake_type: <p>Filter results by handshake type.</p>
-            catalog: <p>The catalog identifier to filter handshakes.</p>
-            participant_type: <p>Filter by participant type (sender or receiver).</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            statuses: <p>Filter results by handshake status.</p>
-            associated_resource_identifiers: <p>Filter by associated resource identifiers.</p>
-            handshake_type_filters: <p>Type-specific filters for handshakes.</p>
-            handshake_type_sort: <p>Type-specific sorting options for handshakes.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>Filter results by handshake type.</p>
+            catalog (str): <p>The catalog identifier to filter handshakes.</p>
+            participant_type (capo_partnercentral_channel.types.participant_type.ParticipantType): <p>Filter by participant type (sender or receiver).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            statuses (list[capo_partnercentral_channel.types.handshake_status.HandshakeStatus], optional): <p>Filter results by handshake status.</p>
+            associated_resource_identifiers (list[str], optional): <p>Filter by associated resource identifiers.</p>
+            handshake_type_filters (capo_partnercentral_channel.types.list_channel_handshakes_type_filters.ListChannelHandshakesTypeFilters, optional): <p>Type-specific filters for handshakes.</p>
+            handshake_type_sort (capo_partnercentral_channel.types.list_channel_handshakes_type_sort.ListChannelHandshakesTypeSort, optional): <p>Type-specific sorting options for handshakes.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1056,8 +1056,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to accept.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to accept.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1114,8 +1114,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Cancels a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to cancel.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to cancel.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1172,8 +1172,8 @@ class AsyncPartnerCentralChannelClient:
         """<p>Rejects a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to reject.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to reject.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1239,13 +1239,13 @@ class AsyncPartnerCentralChannelClient:
         """<p>Creates a new program management account for managing partner relationships.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            program: <p>The program type for the management account.</p>
-            display_name: <p>A human-readable name for the program management account.</p>
-            account_id: <p>The AWS account ID to associate with the program management account.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the program management account.</p>
-            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            program (capo_partnercentral_channel.types.program.Program): <p>The program type for the management account.</p>
+            display_name (str): <p>A human-readable name for the program management account.</p>
+            account_id (str): <p>The AWS account ID to associate with the program management account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the program management account.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1322,10 +1322,10 @@ class AsyncPartnerCentralChannelClient:
         """<p>Updates the properties of a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to update.</p>
-            revision: <p>The current revision number of the program management account.</p>
-            display_name: <p>The new display name for the program management account.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to update.</p>
+            revision (str, optional): <p>The current revision number of the program management account.</p>
+            display_name (str, optional): <p>The new display name for the program management account.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1390,9 +1390,9 @@ class AsyncPartnerCentralChannelClient:
         """<p>Deletes a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1474,15 +1474,15 @@ class AsyncPartnerCentralChannelClient:
         """<p>Lists program management accounts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter accounts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            display_names: <p>Filter by display names.</p>
-            programs: <p>Filter by program types.</p>
-            account_ids: <p>Filter by AWS account IDs.</p>
-            statuses: <p>Filter by program management account statuses.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
-            type: <p>Filter by program management account type.</p>
+            catalog (str): <p>The catalog identifier to filter accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            programs (list[capo_partnercentral_channel.types.program.Program], optional): <p>Filter by program types.</p>
+            account_ids (list[str], optional): <p>Filter by AWS account IDs.</p>
+            statuses (list[capo_partnercentral_channel.types.program_management_account_status.ProgramManagementAccountStatus], optional): <p>Filter by program management account statuses.</p>
+            sort (capo_partnercentral_channel.types.list_program_management_accounts_sort_base.ListProgramManagementAccountsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1626,18 +1626,18 @@ class AsyncPartnerCentralChannelClient:
         """<p>Creates a new partner relationship between accounts.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            association_type: <p>The type of association for the relationship (e.g., reseller, distributor).</p>
-            program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
-            associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
-            display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
-            sector: <p>The business sector for the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
-            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
-            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            association_type (capo_partnercentral_channel.types.association_type.AssociationType): <p>The type of association for the relationship (e.g., reseller, distributor).</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account for this relationship.</p>
+            associated_account_id (str, optional): <p>The AWS account ID to associate in this relationship.</p>
+            display_name (str): <p>A human-readable name for the relationship.</p>
+            resale_account_model (capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel, optional): <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
+            sector (capo_partnercentral_channel.types.sector.Sector): <p>The business sector for the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope (capo_partnercentral_channel.types.account_scope.AccountScope, optional): <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date (datetime.datetime, optional): <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1718,9 +1718,9 @@ class AsyncPartnerCentralChannelClient:
         """<p>Retrieves details of a specific partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1791,12 +1791,12 @@ class AsyncPartnerCentralChannelClient:
         """<p>Updates the properties of a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to update.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            revision: <p>The current revision number of the relationship.</p>
-            display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to update.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            revision (str, optional): <p>The current revision number of the relationship.</p>
+            display_name (str, optional): <p>The new display name for the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1865,10 +1865,10 @@ class AsyncPartnerCentralChannelClient:
         """<p>Deletes a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to delete.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to delete.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1948,14 +1948,14 @@ class AsyncPartnerCentralChannelClient:
         """<p>Lists partner relationships based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter relationships.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            associated_account_ids: <p>Filter by associated AWS account IDs.</p>
-            association_types: <p>Filter by association types.</p>
-            display_names: <p>Filter by display names.</p>
-            program_management_account_identifiers: <p>Filter by program management account identifiers.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter relationships.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            associated_account_ids (list[str], optional): <p>Filter by associated AWS account IDs.</p>
+            association_types (list[capo_partnercentral_channel.types.association_type.AssociationType], optional): <p>Filter by association types.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            program_management_account_identifiers (list[str], optional): <p>Filter by program management account identifiers.</p>
+            sort (capo_partnercentral_channel.types.list_relationships_sort_base.ListRelationshipsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

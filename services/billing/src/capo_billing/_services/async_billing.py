@@ -277,8 +277,8 @@ class AsyncBillingClient:
         """<p>Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract to associate with your account.</p>
-            contract_document_id: <p>The contract ID from the contract document. It can be found in the top right corner of your contract's pages. This value confirms that you have access to the contract you are associating.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract to associate with your account.</p>
+            contract_document_id (str): <p>The contract ID from the contract document. It can be found in the top right corner of your contract's pages. This value confirms that you have access to the contract you are associating.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -346,8 +346,8 @@ class AsyncBillingClient:
         """<p> Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the billing view to associate source views with. </p>
-            source_views: <p>A list of ARNs of the source billing views to associate. Source views can be of the following types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>CUSTOM</code> - A billing view that a customer creates from one or more source views.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul>
+            arn (str): <p> The Amazon Resource Name (ARN) of the billing view to associate source views with. </p>
+            source_views (list[str]): <p>A list of ARNs of the source billing views to associate. Source views can be of the following types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>CUSTOM</code> - A billing view that a customer creates from one or more source views.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -408,9 +408,9 @@ class AsyncBillingClient:
         """<p>Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its <code>isCancellable</code> value is <code>true</code>).</p>
 
         Args:
-            attestation_id: <p>The identifier of the investment attestation to cancel.</p>
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract that contains the attested investment.</p>
-            reason: <p>The reason for the cancellation. This value can be 1 to 80 characters.</p>
+            attestation_id (str): <p>The identifier of the investment attestation to cancel.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract that contains the attested investment.</p>
+            reason (str): <p>The reason for the cancellation. This value can be 1 to 80 characters.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -479,12 +479,12 @@ class AsyncBillingClient:
         """<p> Creates a billing view with the specified billing view attributes. </p>
 
         Args:
-            name: <p> The name of the billing view. </p>
-            description: <p> The description of the billing view. </p>
-            source_views: <p>A list of billing views used as the data source for the custom billing view. Source views can be of the following types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>CUSTOM</code> - A billing view that a customer creates from one or more source views.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul>
-            data_filter_expression: <p> See <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_Expression.html">Expression</a>. Billing view only supports <code>LINKED_ACCOUNT</code>, <code>Tags</code>, and <code>CostCategories</code>. </p>
-            client_token: <p>A unique, case-sensitive identifier you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. If the original request completes successfully, any subsequent retries complete successfully without performing any further actions with an idempotent request. </p>
-            resource_tags: <p>A list of key value map specifying tags associated to the billing view being created. </p>
+            name (str): <p> The name of the billing view. </p>
+            description (str, optional): <p> The description of the billing view. </p>
+            source_views (list[str]): <p>A list of billing views used as the data source for the custom billing view. Source views can be of the following types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>CUSTOM</code> - A billing view that a customer creates from one or more source views.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul>
+            data_filter_expression (capo_billing.types.expression.Expression, optional): <p> See <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_Expression.html">Expression</a>. Billing view only supports <code>LINKED_ACCOUNT</code>, <code>Tags</code>, and <code>CostCategories</code>. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. If the original request completes successfully, any subsequent retries complete successfully without performing any further actions with an idempotent request. </p>
+            resource_tags (list[capo_billing.types.resource_tag.ResourceTag], optional): <p>A list of key value map specifying tags associated to the billing view being created. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -574,15 +574,15 @@ class AsyncBillingClient:
         """<p>Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a <code>clientToken</code> to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an <code>attestationId</code> while the attestation is pending.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract that contains the investment being attested.</p>
-            investment_summary_id: <p>The identifier of the investment summary being attested. This is the parent to the investmentId.</p>
-            investment_id: <p>The identifier of the investment (outcome) being attested.</p>
-            contract_document_id: <p>The contract ID from the contract document, located in the top-right corner of the private pricing contract pages. This value confirms that you have access to the contract.</p>
-            approver_details: <p>The details of the executive who authorized the attestation, under the terms of the private pricing contract. The executive receives a click-to-accept email to confirm the attestation.</p>
-            investment_disbursed_at: <p>The date on which the investment is disbursed to the investment accounts. The disbursement date is subject to review timelines.</p>
-            attestation_details: <p>The details of the attestation, including the value being claimed and how the resulting investment is distributed across investment accounts.</p>
-            additional_recipients: <p>The email addresses to copy as viewers on the executive approval request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry completes without performing any further actions.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract that contains the investment being attested.</p>
+            investment_summary_id (str): <p>The identifier of the investment summary being attested. This is the parent to the investmentId.</p>
+            investment_id (str): <p>The identifier of the investment (outcome) being attested.</p>
+            contract_document_id (str): <p>The contract ID from the contract document, located in the top-right corner of the private pricing contract pages. This value confirms that you have access to the contract.</p>
+            approver_details (capo_billing.types.approver_details.ApproverDetails): <p>The details of the executive who authorized the attestation, under the terms of the private pricing contract. The executive receives a click-to-accept email to confirm the attestation.</p>
+            investment_disbursed_at (datetime.datetime, optional): <p>The date on which the investment is disbursed to the investment accounts. The disbursement date is subject to review timelines.</p>
+            attestation_details (capo_billing.types.attestation_details.AttestationDetails): <p>The details of the attestation, including the value being claimed and how the resulting investment is distributed across investment accounts.</p>
+            additional_recipients (list[capo_billing.types.additional_recipient.AdditionalRecipient], optional): <p>The email addresses to copy as viewers on the executive approval request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry completes without performing any further actions.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -669,8 +669,8 @@ class AsyncBillingClient:
         """<p>Deletes the specified billing view.</p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
-            force: <p> If set to true, forces deletion of the billing view even if it has derived resources (e.g. other billing views or budgets). Use with caution as this may break dependent resources. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
+            force (bool, optional): <p> If set to true, forces deletion of the billing view even if it has derived resources (e.g. other billing views or budgets). Use with caution as this may break dependent resources. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -729,7 +729,7 @@ class AsyncBillingClient:
         """<p>Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract to disassociate from your account.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract to disassociate from your account.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -785,8 +785,8 @@ class AsyncBillingClient:
         """<p> Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the billing view to disassociate source views from. </p>
-            source_views: <p> A list of ARNs of the source billing views to disassociate. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the billing view to disassociate source views from. </p>
+            source_views (list[str]): <p> A list of ARNs of the source billing views to disassociate. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -849,10 +849,10 @@ class AsyncBillingClient:
         """<p>Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, per-credit options, and which accounts an individual Reserved Instance or Savings Plan is shared with.</p>
 
         Args:
-            next_token: <p>Pagination token from a previous response. Pass the value returned in <code>nextToken</code> to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of records to return per page. Range: 1 to 50. Default: 50.</p>
-            features: <p>The feature to retrieve. Specify exactly one value. Valid values: <code>BILLING_ALERTS</code>, <code>RI_SHARING</code>, <code>RI_SHARING_HISTORY</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_SHARING_HISTORY</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>CREDIT_PREFERENCE_OPTIONS</code>, <code>BENEFIT_LEVEL_SHARING</code>.</p>
-            filters: <p>Filters to narrow results. Specify exactly one filter when supplied. The supported filter name is <code>PREFERENCE_KEY</code>, which accepts 1 to 10 values to match preference keys.</p> <p>For <code>BENEFIT_LEVEL_SHARING</code>, this filter is required. Specify exactly one value that identifies the Reserved Instance (RI) or Savings Plan (SP), in the form <code>benefit/{ri|sp}/{benefitId}</code>.</p>
+            next_token (str, optional): <p>Pagination token from a previous response. Pass the value returned in <code>nextToken</code> to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of records to return per page. Range: 1 to 50. Default: 50.</p>
+            features (list[capo_billing.types.billing_feature.BillingFeature]): <p>The feature to retrieve. Specify exactly one value. Valid values: <code>BILLING_ALERTS</code>, <code>RI_SHARING</code>, <code>RI_SHARING_HISTORY</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_SHARING_HISTORY</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>CREDIT_PREFERENCE_OPTIONS</code>, <code>BENEFIT_LEVEL_SHARING</code>.</p>
+            filters (list[capo_billing.types.billing_feature_filter.BillingFeatureFilter], optional): <p>Filters to narrow results. Specify exactly one filter when supplied. The supported filter name is <code>PREFERENCE_KEY</code>, which accepts 1 to 10 values to match preference keys.</p> <p>For <code>BENEFIT_LEVEL_SHARING</code>, this filter is required. Specify exactly one value that identifies the Reserved Instance (RI) or Savings Plan (SP), in the form <code>benefit/{ri|sp}/{benefitId}</code>.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -907,7 +907,7 @@ class AsyncBillingClient:
         """<p>Returns the metadata associated to the specified billing view ARN. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -970,7 +970,7 @@ class AsyncBillingClient:
         """<p>Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract to retrieve information about.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract to retrieve information about.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1042,12 +1042,12 @@ class AsyncBillingClient:
         """<p>Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID whose allocation history to retrieve. Must be a 12-digit numeric string.</p>
-            credit_id: <p>Filters the result to a single credit. When omitted, returns allocation entries for all credits.</p>
-            start_date: <p>The inclusive start date of the range, in Unix epoch seconds. This value must be earlier than <code>endDate</code>. You get credit allocations for bills whose billing period starts on or after <code>startDate</code> and before <code>endDate</code>. If <code>startDate</code> is in the middle of a billing period, that period isn't included. The range can't exceed 24 calendar months.</p>
-            end_date: <p>The exclusive end date of the range, in Unix epoch seconds. To get one billing month, set <code>startDate</code> to the first day of that month. Then set <code>endDate</code> to the first day of the next month. Use 00:00 UTC for both.</p>
-            next_token: <p>Pagination token from a previous response. Pass the value returned in <code>nextToken</code> to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of records to return per page. Range: 1 to 1000. Default: 100.</p>
+            account_id (str): <p>The Amazon Web Services account ID whose allocation history to retrieve. Must be a 12-digit numeric string.</p>
+            credit_id (int, optional): <p>Filters the result to a single credit. When omitted, returns allocation entries for all credits.</p>
+            start_date (datetime.datetime): <p>The inclusive start date of the range, in Unix epoch seconds. This value must be earlier than <code>endDate</code>. You get credit allocations for bills whose billing period starts on or after <code>startDate</code> and before <code>endDate</code>. If <code>startDate</code> is in the middle of a billing period, that period isn't included. The range can't exceed 24 calendar months.</p>
+            end_date (datetime.datetime): <p>The exclusive end date of the range, in Unix epoch seconds. To get one billing month, set <code>startDate</code> to the first day of that month. Then set <code>endDate</code> to the first day of the next month. Use 00:00 UTC for both.</p>
+            next_token (str, optional): <p>Pagination token from a previous response. Pass the value returned in <code>nextToken</code> to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of records to return per page. Range: 1 to 1000. Default: 100.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1137,10 +1137,10 @@ class AsyncBillingClient:
         """<p>Returns the list of Amazon Web Services account credits for the specified account. Each credit includes its identifier, type, monetary amounts, applicable products, expiration, sharing configuration, and current enabled status.</p> <p>When the caller is the management account of a consolidated billing family and <code>payerAccountFlag</code> is <code>true</code>, the response aggregates credits across the entire family. Otherwise, the response includes only credits owned by the account specified in <code>accountId</code>.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID. Must be a 12-digit numeric string.</p>
-            start_date: <p>The start date for the credit period as Unix epoch seconds. Must be a past date that is not more than one year before the current date.</p>
-            end_date: <p>The end date for the credit period as Unix epoch seconds. Must not be a future date and must be on or after <code>startDate</code>. Defaults to the current date when omitted.</p>
-            payer_account_flag: <p>When <code>true</code> and the caller is the management account, the response aggregates credits across the entire consolidated billing family. When <code>false</code> or omitted, returns only credits for the specified <code>accountId</code>.</p>
+            account_id (str): <p>The Amazon Web Services account ID. Must be a 12-digit numeric string.</p>
+            start_date (datetime.datetime): <p>The start date for the credit period as Unix epoch seconds. Must be a past date that is not more than one year before the current date.</p>
+            end_date (datetime.datetime, optional): <p>The end date for the credit period as Unix epoch seconds. Must not be a future date and must be on or after <code>startDate</code>. Defaults to the current date when omitted.</p>
+            payer_account_flag (bool, optional): <p>When <code>true</code> and the caller is the management account, the response aggregates credits across the entire consolidated billing family. When <code>false</code> or omitted, returns only credits for the specified <code>accountId</code>.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1194,7 +1194,7 @@ class AsyncBillingClient:
         """<p>Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile.</p>
 
         Args:
-            billing_month: <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
+            billing_month (str): <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1244,7 +1244,7 @@ class AsyncBillingClient:
         """<p>Returns Enterprise Support contract details.</p>
 
         Args:
-            billing_month: <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
+            billing_month (str): <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1294,7 +1294,7 @@ class AsyncBillingClient:
         """<p>Returns the resource-based policy document attached to the resource in <code>JSON</code> format. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the billing view resource to which the policy is attached to. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the billing view resource to which the policy is attached to. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1364,14 +1364,14 @@ class AsyncBillingClient:
         """<p>Lists the billing views available for a given time period. </p> <p>Every Amazon Web Services account has a unique <code>PRIMARY</code> billing view that represents the billing data available by default. Accounts that use Billing Conductor also have <code>BILLING_GROUP</code> billing views representing pro forma costs associated with each created billing group.</p>
 
         Args:
-            active_time_range: <p> The time range for the billing views listed. <code>PRIMARY</code> billing view is always listed. <code>BILLING_GROUP</code> billing views are listed for time ranges when the associated billing group resource in Billing Conductor is active. The time range must be within one calendar month. </p>
-            arns: <p>The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
-            billing_view_types: <p>The type of billing view.</p>
-            names: <p> Filters the list of billing views by name. You can specify search criteria to match billing view names based on the search option provided. </p>
-            owner_account_id: <p> The list of owners of the billing view. </p>
-            source_account_id: <p> Filters the results to include only billing views that use the specified account as a source. </p>
-            max_results: <p>The maximum number of billing views to retrieve. Default is 100. </p>
-            next_token: <p>The pagination token that is used on subsequent calls to list billing views.</p>
+            active_time_range (capo_billing.types.active_time_range.ActiveTimeRange, optional): <p> The time range for the billing views listed. <code>PRIMARY</code> billing view is always listed. <code>BILLING_GROUP</code> billing views are listed for time ranges when the associated billing group resource in Billing Conductor is active. The time range must be within one calendar month. </p>
+            arns (list[str], optional): <p>The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
+            billing_view_types (list[capo_billing.types.billing_view_type.BillingViewType], optional): <p>The type of billing view.</p>
+            names (list[capo_billing.types.string_search.StringSearch], optional): <p> Filters the list of billing views by name. You can specify search criteria to match billing view names based on the search option provided. </p>
+            owner_account_id (str, optional): <p> The list of owners of the billing view. </p>
+            source_account_id (str, optional): <p> Filters the results to include only billing views that use the specified account as a source. </p>
+            max_results (int, optional): <p>The maximum number of billing views to retrieve. Default is 100. </p>
+            next_token (str, optional): <p>The pagination token that is used on subsequent calls to list billing views.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1501,10 +1501,10 @@ class AsyncBillingClient:
         """<p>Lists the segments of a billing view over a given time period. Each segment identifies the billing domain (<code>PRO_FORMA</code> or <code>BILLABLE</code>) and the account relationships that apply during its time range.</p> <p>If you don't provide an <code>arn</code>, the response includes segments for the caller's <code>PRIMARY</code> billing view.</p> <p>If a mid-period change occurs, the response includes multiple segments, each with its own time range. The response omits hidden segments, so the segments it returns might not cover the entire requested time period.</p>
 
         Args:
-            time_range: <p> The billing period to query. If you don't provide a time range, the current billing period, which is the calendar month in UTC, is used. </p>
-            arn: <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul> <p> <code>CUSTOM</code> billing views aren't supported.</p> <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
-            max_results: <p> The number of entries a paginated response contains. Valid values range from 1 to 100. The default is 100. </p>
-            next_token: <p> The pagination token that is used on subsequent calls to list billing view segments. </p>
+            time_range (capo_billing.types.billing_view_segment_time_range.BillingViewSegmentTimeRange, optional): <p> The billing period to query. If you don't provide a time range, the current billing period, which is the calendar month in UTC, is used. </p>
+            arn (str, optional): <p>The Amazon Resource Name (ARN) of the billing view to query. If you don't provide an ARN, the request uses your <code>PRIMARY</code> billing view. The billing view must be one of the following valid types:</p> <ul> <li> <p> <code>PRIMARY</code> - The billing view that contains all cost management data associated with an account.</p> </li> <li> <p> <code>BILLING_GROUP</code> - The billing view for an Billing Conductor billing group.</p> </li> <li> <p> <code>BILLING_TRANSFER</code> - The billing view for the billing data that a bill transfer account is financially responsible for.</p> </li> <li> <p> <code>BILLING_TRANSFER_SHOWBACK</code> - The billing view for billing data configured for showback or chargeback purposes.</p> </li> </ul> <p> <code>CUSTOM</code> billing views aren't supported.</p> <p>In a billing transfer, the bill transfer account pays the bill of another organization, the bill source. The bill transfer account reads the bill source's segments from its own <code>BILLING_TRANSFER</code> and <code>BILLING_TRANSFER_SHOWBACK</code> views. It can't read the bill source's <code>PRIMARY</code> view.</p>
+            max_results (int, optional): <p> The number of entries a paginated response contains. Valid values range from 1 to 100. The default is 100. </p>
+            next_token (str, optional): <p> The pagination token that is used on subsequent calls to list billing view segments. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1602,10 +1602,10 @@ class AsyncBillingClient:
         """<p>Returns Business Support charges broken down at the linked account level for a given billing month.</p>
 
         Args:
-            billing_month: <p>The billing month to retrieve Business Support charges for, in YYYY-MM format. You can request the current month (charges will be estimated) or a past month (charges will be finalized).</p>
-            account_id: <p>The linked account ID to filter results to a specific account. If you don't specify a value, the response includes charges for all linked accounts.</p>
-            max_results: <p>The maximum number of results to return per page. Default is 100.</p>
-            next_token: <p>The pagination token for the next page of results.</p>
+            billing_month (str): <p>The billing month to retrieve Business Support charges for, in YYYY-MM format. You can request the current month (charges will be estimated) or a past month (charges will be finalized).</p>
+            account_id (str, optional): <p>The linked account ID to filter results to a specific account. If you don't specify a value, the response includes charges for all linked accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. Default is 100.</p>
+            next_token (str, optional): <p>The pagination token for the next page of results.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1694,12 +1694,12 @@ class AsyncBillingClient:
         """<p>Returns the history of Business Support subscription contracts across accounts.</p>
 
         Args:
-            billing_month: <p>The billing month to retrieve subscription contracts for, in YYYY-MM format. If you don't specify a value, defaults to the current month.</p>
-            account_id: <p>The account ID to filter results to a specific account. If you don't specify a value, the response includes subscription history for all accounts.</p>
-            start_date: <p>The start date to filter subscription contracts from.</p>
-            end_date: <p>The end date to filter subscription contracts to.</p>
-            max_results: <p>The maximum number of results to return per page. Default is 100.</p>
-            next_token: <p>The pagination token for the next page of results.</p>
+            billing_month (str, optional): <p>The billing month to retrieve subscription contracts for, in YYYY-MM format. If you don't specify a value, defaults to the current month.</p>
+            account_id (str, optional): <p>The account ID to filter results to a specific account. If you don't specify a value, the response includes subscription history for all accounts.</p>
+            start_date (datetime.datetime, optional): <p>The start date to filter subscription contracts from.</p>
+            end_date (datetime.datetime, optional): <p>The end date to filter subscription contracts to.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. Default is 100.</p>
+            next_token (str, optional): <p>The pagination token for the next page of results.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1792,8 +1792,8 @@ class AsyncBillingClient:
         """<p>Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated.</p>
 
         Args:
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of contracts to return in a single call. Minimum value of 1, maximum value of 100.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of contracts to return in a single call. Minimum value of 1, maximum value of 100.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1876,10 +1876,10 @@ class AsyncBillingClient:
         """<p>Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses <code>DISBURSED</code>, <code>REJECTED</code>, and <code>CANCELLED</code>. This operation is read-only and paginated.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract whose attestations you want to list.</p>
-            investment_summary_id: <p>The identifier of a specific investment summary to filter the attestations by. If omitted, attestations for all investment summaries in the contract are returned.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of attestations to return in a single call. Minimum value of 1, maximum value of 100.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract whose attestations you want to list.</p>
+            investment_summary_id (str, optional): <p>The identifier of a specific investment summary to filter the attestations by. If omitted, attestations for all investment summaries in the contract are returned.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of attestations to return in a single call. Minimum value of 1, maximum value of 100.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1973,10 +1973,10 @@ class AsyncBillingClient:
         """<p>Lists the investments within a specific investment summary. This operation is read-only and paginated.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract that contains the investment summary.</p>
-            investment_summary_id: <p>The identifier of the investment summary whose investments you want to list.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of investments to return in a single call. Minimum value of 1, maximum value of 100.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract that contains the investment summary.</p>
+            investment_summary_id (str): <p>The identifier of the investment summary whose investments you want to list.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of investments to return in a single call. Minimum value of 1, maximum value of 100.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2064,9 +2064,9 @@ class AsyncBillingClient:
         """<p>Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated.</p>
 
         Args:
-            contract_arn: <p>The Amazon Resource Name (ARN) of the contract whose investment summaries you want to list.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of investment summaries to return in a single call. Minimum value of 1, maximum value of 100.</p>
+            contract_arn (str): <p>The Amazon Resource Name (ARN) of the contract whose investment summaries you want to list.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of investment summaries to return in a single call. Minimum value of 1, maximum value of 100.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2152,10 +2152,10 @@ class AsyncBillingClient:
         """<p>Returns Support-eligible spend broken down at linked account level.</p>
 
         Args:
-            billing_month: <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
-            account_id: <p>The linked account ID to filter results to a specific account. If you don't specify a value, the response includes charges for all linked accounts.</p>
-            max_results: <p>The maximum number of results to return per page. Default is 100.</p>
-            next_token: <p>The pagination token for the next page of results.</p>
+            billing_month (str): <p>The billing month in YYYY-MM format. This must be a month in the past.</p>
+            account_id (str, optional): <p>The linked account ID to filter results to a specific account. If you don't specify a value, the response includes charges for all linked accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. Default is 100.</p>
+            next_token (str, optional): <p>The pagination token for the next page of results.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2242,9 +2242,9 @@ class AsyncBillingClient:
         """<p>Lists the source views (managed Amazon Web Services billing views) associated with the billing view. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
-            max_results: <p> The number of entries a paginated response contains. </p>
-            next_token: <p> The pagination token that is used on subsequent calls to list billing views. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
+            max_results (int, optional): <p> The number of entries a paginated response contains. </p>
+            next_token (str, optional): <p> The pagination token that is used on subsequent calls to list billing views. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2331,7 +2331,7 @@ class AsyncBillingClient:
         """<p>Lists tags associated with the billing view resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2386,7 +2386,7 @@ class AsyncBillingClient:
         """<p>Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order.</p>
 
         Args:
-            promo_code: <p>The promotional credit code to redeem.</p>
+            promo_code (str): <p>The promotional credit code to redeem.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2438,10 +2438,10 @@ class AsyncBillingClient:
         """<p>Splits the available balance of a credit into 2 to 99 new credits in the same account, and cancels the original credit. The new credits keep the original credit's end date and applicable products.</p> <p>The available balance is the remaining balance minus any amount reserved for a bill that isn't finalized. The portions must add up to exactly the available balance. Each portion must be at least 100.00 in the currency of the credit. For example, if the credit is in USD, each portion must be at least USD $100.00. A reserved amount stays on the original credit and still applies to that bill.</p> <p>A credit and every credit split from it count toward a limit of 100 credits. After a split, you can't split or transfer the original credit. You can split or transfer its new credits, and you can split a credit after you transfer it.</p> <p>You must own the credit or be the payer of the account that owns it. You can't undo a split. This operation is idempotent and supports a dry run.</p>
 
         Args:
-            credit_id: <p>The ID of the credit to split.</p>
-            portions: <p>The new credits to create, one for each portion, in the order listed.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a <code>ValidationException</code>.</p>
-            dry_run: <p>Specifies whether to validate the request and return the result without changing any credit.</p>
+            credit_id (str): <p>The ID of the credit to split.</p>
+            portions (list[capo_billing.types.split_portion.SplitPortion]): <p>The new credits to create, one for each portion, in the order listed.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a <code>ValidationException</code>.</p>
+            dry_run (bool, optional): <p>Specifies whether to validate the request and return the result without changing any credit.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2500,8 +2500,8 @@ class AsyncBillingClient:
         """<p> An API operation for adding one or more tags (key-value pairs) to a resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource. </p>
-            resource_tags: <p> A list of tag key value pairs that are associated with the resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource. </p>
+            resource_tags (list[capo_billing.types.resource_tag.ResourceTag]): <p> A list of tag key value pairs that are associated with the resource. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2561,10 +2561,10 @@ class AsyncBillingClient:
         """<p>Moves a credit to another account in the same consolidated billing family. The credit keeps its ID, balance, end date, and applicable products. Only the account that owns the credit changes.</p> <p>The transfer removes the credit's sharing settings. The new owner or the payer can set them again. Any amount reserved for a bill that isn't finalized moves with the credit and still applies to that bill.</p> <p>You must be the payer of both accounts. You can't transfer a credit that has ended, has no available balance, or is the original credit of a split. A transfer creates no credit, so it doesn't count toward the split limit, and the payer can transfer the credit back. This operation is idempotent and supports a dry run.</p>
 
         Args:
-            credit_id: <p>The ID of the credit to transfer.</p>
-            destination_account_id: <p>The Amazon Web Services account ID that becomes the owner of the credit. The account must be in your consolidated billing family and must not be the current owner.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a <code>ValidationException</code>.</p>
-            dry_run: <p>Specifies whether to validate the request and return the result without changing the credit.</p>
+            credit_id (str): <p>The ID of the credit to transfer.</p>
+            destination_account_id (str): <p>The Amazon Web Services account ID that becomes the owner of the credit. The account must be in your consolidated billing family and must not be the current owner.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a <code>ValidationException</code>.</p>
+            dry_run (bool, optional): <p>Specifies whether to validate the request and return the result without changing the credit.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2623,8 +2623,8 @@ class AsyncBillingClient:
         """<p> Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource. </p>
-            resource_tag_keys: <p> A list of tag key value pairs that are associated with the resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource. </p>
+            resource_tag_keys (list[str]): <p> A list of tag key value pairs that are associated with the resource. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2681,8 +2681,8 @@ class AsyncBillingClient:
         """<p>Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged.</p> <p>To set sharing keys (<code>RI_SHARING</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>BENEFIT_LEVEL_SHARING</code>, and sharing keys under <code>CREDIT_PREFERENCE_OPTIONS</code>), you must use the management account of a consolidated billing family. To set the <code>credit/{creditId}/status</code> key, you must own the credit or use the management account of its family.</p>
 
         Args:
-            feature: <p>The feature to update. Valid values: <code>BILLING_ALERTS</code>, <code>RI_SHARING</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>CREDIT_PREFERENCE_OPTIONS</code>, <code>BENEFIT_LEVEL_SHARING</code>. The history features (<code>RI_SHARING_HISTORY</code> and <code>CREDIT_SHARING_HISTORY</code>) are read-only and cannot be updated.</p>
-            billing_preferences_per_key: <p>Key/value pairs to apply. All keys in a single request must be valid for the specified <code>feature</code> and must not be duplicated. For <code>CREDIT_PREFERENCE_OPTIONS</code>, all keys must reference the same <code>creditId</code>.</p> <p>For <code>BENEFIT_LEVEL_SHARING</code>, all keys must reference the same Reserved Instance or Savings Plan. To share it with the accounts in one Cost Category rule, send these three keys with the value <code>ENABLED</code>:</p> <ul> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/costCategoryArn/{costCategoryArn}</code> </p> </li> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/ruleName/{ruleName}</code> </p> </li> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/mode/{prioritized|restricted}</code> </p> </li> </ul> <p>With <code>prioritized</code>, any benefit that the rule's accounts don't use goes to the rest of your consolidated billing family, following your family sharing settings. With <code>restricted</code>, only the owner and the rule's accounts receive it. The Cost Category must belong to your account. To stop sharing, send the same three keys with the value <code>DISABLED</code>.</p> <p>For <code>RI_SHARING</code> and <code>CREDIT_SHARING</code>, you can share benefits by account group. Each rule in a Cost Category is one group. Send exactly one of these group keys with the value <code>ENABLED</code>:</p> <ul> <li> <p> <code>open-sharing</code> - Share across the whole consolidated billing family, with no groups.</p> </li> <li> <p> <code>costcategory-prioritized/{costCategoryArn}</code> - Share within each group first, then with the rest of the family.</p> </li> <li> <p> <code>costcategory-restricted/{costCategoryArn}</code> - An account in a group shares only with accounts in the same group.</p> </li> </ul> <p>For <code>RI_SHARING</code>, the <code>costcategory-</code> keys use a Cost Category that supports the <code>billing:rispgroupsharing</code> resource type. To use a Cost Category that supports the <code>billing:benefitgroupsharing</code> resource type, use the <code>benefitgroup-prioritized/</code> or <code>benefitgroup-restricted/</code> prefix instead. For <code>CREDIT_SHARING</code>, the Cost Category must support the <code>billing:benefitgroupsharing</code> resource type. The Cost Category must belong to your account. <code>GetBillingPreferences</code> returns the group key that is in effect.</p>
+            feature (capo_billing.types.billing_feature.BillingFeature): <p>The feature to update. Valid values: <code>BILLING_ALERTS</code>, <code>RI_SHARING</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>CREDIT_PREFERENCE_OPTIONS</code>, <code>BENEFIT_LEVEL_SHARING</code>. The history features (<code>RI_SHARING_HISTORY</code> and <code>CREDIT_SHARING_HISTORY</code>) are read-only and cannot be updated.</p>
+            billing_preferences_per_key (list[capo_billing.types.billing_preference_for_key.BillingPreferenceForKey]): <p>Key/value pairs to apply. All keys in a single request must be valid for the specified <code>feature</code> and must not be duplicated. For <code>CREDIT_PREFERENCE_OPTIONS</code>, all keys must reference the same <code>creditId</code>.</p> <p>For <code>BENEFIT_LEVEL_SHARING</code>, all keys must reference the same Reserved Instance or Savings Plan. To share it with the accounts in one Cost Category rule, send these three keys with the value <code>ENABLED</code>:</p> <ul> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/costCategoryArn/{costCategoryArn}</code> </p> </li> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/ruleName/{ruleName}</code> </p> </li> <li> <p> <code>benefit/{ri|sp}/{benefitId}/sharing/mode/{prioritized|restricted}</code> </p> </li> </ul> <p>With <code>prioritized</code>, any benefit that the rule's accounts don't use goes to the rest of your consolidated billing family, following your family sharing settings. With <code>restricted</code>, only the owner and the rule's accounts receive it. The Cost Category must belong to your account. To stop sharing, send the same three keys with the value <code>DISABLED</code>.</p> <p>For <code>RI_SHARING</code> and <code>CREDIT_SHARING</code>, you can share benefits by account group. Each rule in a Cost Category is one group. Send exactly one of these group keys with the value <code>ENABLED</code>:</p> <ul> <li> <p> <code>open-sharing</code> - Share across the whole consolidated billing family, with no groups.</p> </li> <li> <p> <code>costcategory-prioritized/{costCategoryArn}</code> - Share within each group first, then with the rest of the family.</p> </li> <li> <p> <code>costcategory-restricted/{costCategoryArn}</code> - An account in a group shares only with accounts in the same group.</p> </li> </ul> <p>For <code>RI_SHARING</code>, the <code>costcategory-</code> keys use a Cost Category that supports the <code>billing:rispgroupsharing</code> resource type. To use a Cost Category that supports the <code>billing:benefitgroupsharing</code> resource type, use the <code>benefitgroup-prioritized/</code> or <code>benefitgroup-restricted/</code> prefix instead. For <code>CREDIT_SHARING</code>, the Cost Category must support the <code>billing:benefitgroupsharing</code> resource type. The Cost Category must belong to your account. <code>GetBillingPreferences</code> returns the group key that is in effect.</p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2739,10 +2739,10 @@ class AsyncBillingClient:
         """<p>An API to update the attributes of the billing view. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
-            name: <p> The name of the billing view. </p>
-            description: <p> The description of the billing view. </p>
-            data_filter_expression: <p>See <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_Expression.html">Expression</a>. Billing view only supports <code>LINKED_ACCOUNT</code>, <code>Tags</code>, and <code>CostCategories</code>. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) that can be used to uniquely identify the billing view. </p>
+            name (str, optional): <p> The name of the billing view. </p>
+            description (str, optional): <p> The description of the billing view. </p>
+            data_filter_expression (capo_billing.types.expression.Expression, optional): <p>See <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_Expression.html">Expression</a>. Billing view only supports <code>LINKED_ACCOUNT</code>, <code>Tags</code>, and <code>CostCategories</code>. </p>
 
         Raises:
             capo_billing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

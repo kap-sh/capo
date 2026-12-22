@@ -60,7 +60,7 @@ class NetworkConnector:
         """<p>Retrieves a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -118,10 +118,10 @@ class NetworkConnector:
         """<p>Updates a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the subnets.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            network_connector_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -177,7 +177,7 @@ class NetworkConnector:
         """<p>Deletes a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -231,9 +231,9 @@ class NetworkConnector:
         """<p>Returns a list of the network connectors.</p>
 
         Args:
-            status_filter: <p>Filters the results to network connectors with the specified status.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            status_filter (capo_amplifygen3.types.network_connector_status.NetworkConnectorStatus, optional): <p>Filters the results to network connectors with the specified status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -289,11 +289,11 @@ class NetworkConnector:
         """<p>Creates a network connector that provides a Gen 3 app with access to a virtual private cloud (VPC).</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
-            security_group_ids: <p>The IDs of the security groups for the network connector.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str]): <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
+            security_group_ids (list[str]): <p>The IDs of the security groups for the network connector.</p>
+            network_connector_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -350,9 +350,9 @@ class NetworkConnector:
         """<p>Returns a list of the environments that have a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -410,7 +410,7 @@ class AsyncNetworkConnector:
         """<p>Retrieves a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -469,10 +469,10 @@ class AsyncNetworkConnector:
         """<p>Updates a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the subnets.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            network_connector_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -529,7 +529,7 @@ class AsyncNetworkConnector:
         """<p>Deletes a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -584,9 +584,9 @@ class AsyncNetworkConnector:
         """<p>Returns a list of the network connectors.</p>
 
         Args:
-            status_filter: <p>Filters the results to network connectors with the specified status.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            status_filter (capo_amplifygen3.types.network_connector_status.NetworkConnectorStatus, optional): <p>Filters the results to network connectors with the specified status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -643,11 +643,11 @@ class AsyncNetworkConnector:
         """<p>Creates a network connector that provides a Gen 3 app with access to a virtual private cloud (VPC).</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
-            security_group_ids: <p>The IDs of the security groups for the network connector.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str]): <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
+            security_group_ids (list[str]): <p>The IDs of the security groups for the network connector.</p>
+            network_connector_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -705,9 +705,9 @@ class AsyncNetworkConnector:
         """<p>Returns a list of the environments that have a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

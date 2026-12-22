@@ -69,10 +69,10 @@ class Profile:
         """Creates a new profile. The profile name must be unique within the account.
 
         Args:
-            name: The name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
-            tags: Tags to assign to the profile.
+            name (str): The name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            tags (dict[str, str], optional): Tags to assign to the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -154,7 +154,7 @@ class Profile:
         """Retrieves a profile by its identifier (id or name).
 
         Args:
-            identifier: The identifier (id or name) of the profile.
+            identifier (str): The identifier (id or name) of the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -220,10 +220,10 @@ class Profile:
         """Updates a profile's mutable properties. Only provided fields are changed; omitted fields remain unchanged.
 
         Args:
-            identifier: The identifier (id or name) of the profile to update.
-            name: The new name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment. An empty string removes the description.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            identifier (str): The identifier (id or name) of the profile to update.
+            name (str, optional): The new name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment. An empty string removes the description.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -302,7 +302,7 @@ class Profile:
         """Deletes a profile and its profile entries.
 
         Args:
-            identifier: The identifier (id or name) of the profile to delete.
+            identifier (str): The identifier (id or name) of the profile to delete.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -354,9 +354,9 @@ class Profile:
         """Lists profiles in the account, optionally filtered by name.
 
         Args:
-            name: Optional filter to match profiles by name.
-            max_results: The maximum number of profiles to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            name (str, optional): Optional filter to match profiles by name.
+            max_results (int, optional): The maximum number of profiles to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -423,10 +423,10 @@ class AsyncProfile:
         """Creates a new profile. The profile name must be unique within the account.
 
         Args:
-            name: The name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
-            tags: Tags to assign to the profile.
+            name (str): The name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            tags (dict[str, str], optional): Tags to assign to the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -509,7 +509,7 @@ class AsyncProfile:
         """Retrieves a profile by its identifier (id or name).
 
         Args:
-            identifier: The identifier (id or name) of the profile.
+            identifier (str): The identifier (id or name) of the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -576,10 +576,10 @@ class AsyncProfile:
         """Updates a profile's mutable properties. Only provided fields are changed; omitted fields remain unchanged.
 
         Args:
-            identifier: The identifier (id or name) of the profile to update.
-            name: The new name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment. An empty string removes the description.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            identifier (str): The identifier (id or name) of the profile to update.
+            name (str, optional): The new name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment. An empty string removes the description.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -659,7 +659,7 @@ class AsyncProfile:
         """Deletes a profile and its profile entries.
 
         Args:
-            identifier: The identifier (id or name) of the profile to delete.
+            identifier (str): The identifier (id or name) of the profile to delete.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -712,9 +712,9 @@ class AsyncProfile:
         """Lists profiles in the account, optionally filtered by name.
 
         Args:
-            name: Optional filter to match profiles by name.
-            max_results: The maximum number of profiles to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            name (str, optional): Optional filter to match profiles by name.
+            max_results (int, optional): The maximum number of profiles to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.

@@ -208,9 +208,9 @@ class IotDeviceAdvisorClient:
         """<p>Creates a Device Advisor test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateSuiteDefinition</a> action.</p>
 
         Args:
-            suite_definition_configuration: <p>Creates a Device Advisor test suite with suite definition configuration.</p>
-            tags: <p>The tags to be attached to the suite definition.</p>
-            client_token: <p>The client token for the test suite definition creation. This token is used for tracking test suite definition creation using retries and obtaining its status. This parameter is optional.</p>
+            suite_definition_configuration (capo_iotdeviceadvisor.types.suite_definition_configuration.SuiteDefinitionConfiguration, optional): <p>Creates a Device Advisor test suite with suite definition configuration.</p>
+            tags (dict[str, str], optional): <p>The tags to be attached to the suite definition.</p>
+            client_token (str, optional): <p>The client token for the test suite definition creation. This token is used for tracking test suite definition creation using retries and obtaining its status. This parameter is optional.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -261,7 +261,7 @@ class IotDeviceAdvisorClient:
         """<p>Deletes a Device Advisor test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteSuiteDefinition</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite to be deleted.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite to be deleted.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -318,10 +318,10 @@ class IotDeviceAdvisorClient:
         """<p>Gets information about an Device Advisor endpoint.</p>
 
         Args:
-            thing_arn: <p>The thing ARN of the device. This is an optional parameter.</p>
-            certificate_arn: <p>The certificate ARN of the device. This is an optional parameter.</p>
-            device_role_arn: <p>The device role ARN of the device. This is an optional parameter.</p>
-            authentication_method: <p>The authentication method used during the device connection.</p>
+            thing_arn (str, optional): <p>The thing ARN of the device. This is an optional parameter.</p>
+            certificate_arn (str, optional): <p>The certificate ARN of the device. This is an optional parameter.</p>
+            device_role_arn (str, optional): <p>The device role ARN of the device. This is an optional parameter.</p>
+            authentication_method (capo_iotdeviceadvisor.types.authentication_method.AuthenticationMethod, optional): <p>The authentication method used during the device connection.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -377,8 +377,8 @@ class IotDeviceAdvisorClient:
         """<p>Gets information about a Device Advisor test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetSuiteDefinition</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite to get.</p>
-            suite_definition_version: <p>Suite definition version of the test suite to get.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite to get.</p>
+            suite_definition_version (str, optional): <p>Suite definition version of the test suite to get.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -428,8 +428,8 @@ class IotDeviceAdvisorClient:
         """<p>Gets information about a Device Advisor test suite run.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetSuiteRun</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID for the test suite run.</p>
-            suite_run_id: <p>Suite run ID for the test suite run.</p>
+            suite_definition_id (str): <p>Suite definition ID for the test suite run.</p>
+            suite_run_id (str): <p>Suite run ID for the test suite run.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -478,8 +478,8 @@ class IotDeviceAdvisorClient:
         """<p>Gets a report download link for a successful Device Advisor qualifying test suite run.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetSuiteRunReport</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite.</p>
-            suite_run_id: <p>Suite run ID of the test suite run.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite.</p>
+            suite_run_id (str): <p>Suite run ID of the test suite run.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -530,8 +530,8 @@ class IotDeviceAdvisorClient:
         """<p>Lists the Device Advisor test suites you have created.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListSuiteDefinitions</a> action.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at once.</p>
-            next_token: <p>A token used to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at once.</p>
+            next_token (str, optional): <p>A token used to get the next set of results.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -608,10 +608,10 @@ class IotDeviceAdvisorClient:
         """<p>Lists runs of the specified Device Advisor test suite. You can list all runs of the test suite, or the runs of a specific version of the test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListSuiteRuns</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Lists the test suite runs of the specified test suite based on suite definition ID.</p>
-            suite_definition_version: <p>Must be passed along with <code>suiteDefinitionId</code>. Lists the test suite runs of the specified test suite based on suite definition version.</p>
-            max_results: <p>The maximum number of results to return at once.</p>
-            next_token: <p>A token to retrieve the next set of results.</p>
+            suite_definition_id (str, optional): <p>Lists the test suite runs of the specified test suite based on suite definition ID.</p>
+            suite_definition_version (str, optional): <p>Must be passed along with <code>suiteDefinitionId</code>. Lists the test suite runs of the specified test suite based on suite definition version.</p>
+            max_results (int, optional): <p>The maximum number of results to return at once.</p>
+            next_token (str, optional): <p>A token to retrieve the next set of results.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -691,7 +691,7 @@ class IotDeviceAdvisorClient:
         """<p>Lists the tags attached to an IoT Device Advisor resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTagsForResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The resource ARN of the IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
+            resource_arn (str): <p>The resource ARN of the IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -745,10 +745,10 @@ class IotDeviceAdvisorClient:
         """<p>Starts a Device Advisor test suite run.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartSuiteRun</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite.</p>
-            suite_definition_version: <p>Suite definition version of the test suite.</p>
-            suite_run_configuration: <p>Suite run configuration.</p>
-            tags: <p>The tags to be attached to the suite run.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite.</p>
+            suite_definition_version (str, optional): <p>Suite definition version of the test suite.</p>
+            suite_run_configuration (capo_iotdeviceadvisor.types.suite_run_configuration.SuiteRunConfiguration, optional): <p>Suite run configuration.</p>
+            tags (dict[str, str], optional): <p>The tags to be attached to the suite run.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.conflict_exception.ConflictException: <p>Sends a Conflict Exception.</p>
@@ -802,8 +802,8 @@ class IotDeviceAdvisorClient:
         """<p>Stops a Device Advisor test suite run that is currently running.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StopSuiteRun</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite run to be stopped.</p>
-            suite_run_id: <p>Suite run ID of the test suite run to be stopped.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite run to be stopped.</p>
+            suite_run_id (str): <p>Suite run ID of the test suite run to be stopped.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -852,8 +852,8 @@ class IotDeviceAdvisorClient:
         """<p>Adds to and modifies existing tags of an IoT Device Advisor resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TagResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The resource ARN of an IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
-            tags: <p>The tags to be attached to the IoT Device Advisor resource.</p>
+            resource_arn (str): <p>The resource ARN of an IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
+            tags (dict[str, str], optional): <p>The tags to be attached to the IoT Device Advisor resource.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -905,8 +905,8 @@ class IotDeviceAdvisorClient:
         """<p>Removes tags from an IoT Device Advisor resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UntagResource</a> action.</p>
 
         Args:
-            resource_arn: <p>The resource ARN of an IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
-            tag_keys: <p>List of tag keys to remove from the IoT Device Advisor resource.</p>
+            resource_arn (str): <p>The resource ARN of an IoT Device Advisor resource. This can be SuiteDefinition ARN or SuiteRun ARN.</p>
+            tag_keys (list[str], optional): <p>List of tag keys to remove from the IoT Device Advisor resource.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>
@@ -958,8 +958,8 @@ class IotDeviceAdvisorClient:
         """<p>Updates a Device Advisor test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateSuiteDefinition</a> action.</p>
 
         Args:
-            suite_definition_id: <p>Suite definition ID of the test suite to be updated.</p>
-            suite_definition_configuration: <p>Updates a Device Advisor test suite with suite definition configuration.</p>
+            suite_definition_id (str): <p>Suite definition ID of the test suite to be updated.</p>
+            suite_definition_configuration (capo_iotdeviceadvisor.types.suite_definition_configuration.SuiteDefinitionConfiguration, optional): <p>Updates a Device Advisor test suite with suite definition configuration.</p>
 
         Raises:
             capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException: <p>Sends an Internal Failure exception.</p>

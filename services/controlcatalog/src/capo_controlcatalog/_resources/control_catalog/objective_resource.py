@@ -52,9 +52,9 @@ class ObjectiveResource:
         """<p>Returns a paginated list of objectives from the Control Catalog.</p> <p>You can apply an optional filter to see the objectives that belong to a specific domain. If you don’t provide a filter, the operation returns all objectives. </p>
 
         Args:
-            max_results: <p>The maximum number of results on a page or for an API request call.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            objective_filter: <p>An optional filter that narrows the results to a specific domain.</p> <p>This filter allows you to specify one domain ARN at a time. Passing multiple ARNs in the <code>ObjectiveFilter</code> isn’t supported.</p>
+            max_results (int, optional): <p>The maximum number of results on a page or for an API request call.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            objective_filter (capo_controlcatalog.types.objective_filter.ObjectiveFilter, optional): <p>An optional filter that narrows the results to a specific domain.</p> <p>This filter allows you to specify one domain ARN at a time. Passing multiple ARNs in the <code>ObjectiveFilter</code> isn’t supported.</p>
 
         Raises:
             capo_controlcatalog.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -119,9 +119,9 @@ class AsyncObjectiveResource:
         """<p>Returns a paginated list of objectives from the Control Catalog.</p> <p>You can apply an optional filter to see the objectives that belong to a specific domain. If you don’t provide a filter, the operation returns all objectives. </p>
 
         Args:
-            max_results: <p>The maximum number of results on a page or for an API request call.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            objective_filter: <p>An optional filter that narrows the results to a specific domain.</p> <p>This filter allows you to specify one domain ARN at a time. Passing multiple ARNs in the <code>ObjectiveFilter</code> isn’t supported.</p>
+            max_results (int, optional): <p>The maximum number of results on a page or for an API request call.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            objective_filter (capo_controlcatalog.types.objective_filter.ObjectiveFilter, optional): <p>An optional filter that narrows the results to a specific domain.</p> <p>This filter allows you to specify one domain ARN at a time. Passing multiple ARNs in the <code>ObjectiveFilter</code> isn’t supported.</p>
 
         Raises:
             capo_controlcatalog.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

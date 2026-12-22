@@ -60,7 +60,7 @@ class Domain:
         """<p>Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.</p> <important> <p>This will not associate your connect instance to Cases domain. Instead, use the Connect Customer <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIntegrationAssociation.html">CreateIntegrationAssociation</a> API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/required-permissions-iam-cases.html#onboard-cases-iam">Onboard to Cases</a>.</p> </important>
 
         Args:
-            name: <p>The name for your Cases domain. It must be unique for your Amazon Web Services account.</p>
+            name (str): <p>The name for your Cases domain. It must be unique for your Amazon Web Services account.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -110,7 +110,7 @@ class Domain:
         """<p>Returns information about a specific domain if it exists. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -159,7 +159,7 @@ class Domain:
         """<p>Deletes a Cases domain.</p> <note> <p>After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIntegrationAssociation.html">DeleteIntegrationAssociation</a>.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -210,8 +210,8 @@ class Domain:
         """<p>Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -261,7 +261,7 @@ class Domain:
         """<p>Returns the case event publishing configuration.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -311,8 +311,8 @@ class Domain:
         """<p>Adds case event publishing configuration. For a complete list of fields you can add to the event message, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html">Create case fields</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            event_bridge: <p>Configuration to enable EventBridge case event delivery and determine what data is delivered.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            event_bridge (capo_connectcases.types.event_bridge_configuration.EventBridgeConfiguration): <p>Configuration to enable EventBridge case event delivery and determine what data is delivered.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -371,11 +371,11 @@ class Domain:
         """<p>Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_SearchRelatedItems.html">SearchRelatedItems</a> API.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.</p> </li> <li> <p>Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey. </p> </li> <li> <p>Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetCase.html">GetCase</a> API for each returned case ID. </p> </li> <li> <p>This API searches across related items content, not case fields. Use the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_SearchCases.html">SearchCases</a> API to search within case field values.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            filters: <p>The list of types of related items and their parameters to use for filtering. The filters work as an OR condition: caller gets back related items that match any of the specified filter types.</p>
-            sorts: <p>A structured set of sort terms to specify the order in which related items should be returned. Supports sorting by association time or case ID. The sorts work in the order specified: first sort term takes precedence over subsequent terms.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            filters (list[capo_connectcases.types.related_item_type_filter.RelatedItemTypeFilter], optional): <p>The list of types of related items and their parameters to use for filtering. The filters work as an OR condition: caller gets back related items that match any of the specified filter types.</p>
+            sorts (list[capo_connectcases.types.search_all_related_items_sort.SearchAllRelatedItemsSort], optional): <p>A structured set of sort terms to specify the order in which related items should be returned. Supports sorting by association time or case ID. The sorts work in the order specified: first sort term takes precedence over subsequent terms.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -460,7 +460,7 @@ class AsyncDomain:
         """<p>Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.</p> <important> <p>This will not associate your connect instance to Cases domain. Instead, use the Connect Customer <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIntegrationAssociation.html">CreateIntegrationAssociation</a> API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/required-permissions-iam-cases.html#onboard-cases-iam">Onboard to Cases</a>.</p> </important>
 
         Args:
-            name: <p>The name for your Cases domain. It must be unique for your Amazon Web Services account.</p>
+            name (str): <p>The name for your Cases domain. It must be unique for your Amazon Web Services account.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -511,7 +511,7 @@ class AsyncDomain:
         """<p>Returns information about a specific domain if it exists. </p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -561,7 +561,7 @@ class AsyncDomain:
         """<p>Deletes a Cases domain.</p> <note> <p>After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIntegrationAssociation.html">DeleteIntegrationAssociation</a>.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -613,8 +613,8 @@ class AsyncDomain:
         """<p>Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -665,7 +665,7 @@ class AsyncDomain:
         """<p>Returns the case event publishing configuration.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -716,8 +716,8 @@ class AsyncDomain:
         """<p>Adds case event publishing configuration. For a complete list of fields you can add to the event message, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html">Create case fields</a> in the <i>Connect Customer Administrator Guide</i>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            event_bridge: <p>Configuration to enable EventBridge case event delivery and determine what data is delivered.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            event_bridge (capo_connectcases.types.event_bridge_configuration.EventBridgeConfiguration): <p>Configuration to enable EventBridge case event delivery and determine what data is delivered.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -777,11 +777,11 @@ class AsyncDomain:
         """<p>Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_SearchRelatedItems.html">SearchRelatedItems</a> API.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.</p> </li> <li> <p>Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey. </p> </li> <li> <p>Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetCase.html">GetCase</a> API for each returned case ID. </p> </li> <li> <p>This API searches across related items content, not case fields. Use the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_SearchCases.html">SearchCases</a> API to search within case field values.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            filters: <p>The list of types of related items and their parameters to use for filtering. The filters work as an OR condition: caller gets back related items that match any of the specified filter types.</p>
-            sorts: <p>A structured set of sort terms to specify the order in which related items should be returned. Supports sorting by association time or case ID. The sorts work in the order specified: first sort term takes precedence over subsequent terms.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            filters (list[capo_connectcases.types.related_item_type_filter.RelatedItemTypeFilter], optional): <p>The list of types of related items and their parameters to use for filtering. The filters work as an OR condition: caller gets back related items that match any of the specified filter types.</p>
+            sorts (list[capo_connectcases.types.search_all_related_items_sort.SearchAllRelatedItemsSort], optional): <p>A structured set of sort terms to specify the order in which related items should be returned. Supports sorting by association time or case ID. The sorts work in the order specified: first sort term takes precedence over subsequent terms.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

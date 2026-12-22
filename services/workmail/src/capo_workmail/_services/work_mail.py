@@ -432,9 +432,9 @@ class WorkMailClient:
         """<p>Adds a member (user or group) to the resource's set of delegates.</p>
 
         Args:
-            organization_id: <p>The organization under which the resource exists.</p>
-            resource_id: <p>The resource for which members (users or groups) are associated.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
-            entity_id: <p>The member (user or group) to associate to the resource.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity: entity</p> </li> </ul>
+            organization_id (str): <p>The organization under which the resource exists.</p>
+            resource_id (str): <p>The resource for which members (users or groups) are associated.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            entity_id (str): <p>The member (user or group) to associate to the resource.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity: entity</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -488,9 +488,9 @@ class WorkMailClient:
         """<p>Adds a member (user or group) to the group's set.</p>
 
         Args:
-            organization_id: <p>The organization under which the group exists.</p>
-            group_id: <p>The group to which the member (user or group) is associated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
-            member_id: <p>The member (user or group) to associate to the group.</p> <p>The member ID can accept <i>UserID or GroupId</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Member: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: member@domain.tld</p> </li> <li> <p>Member name: member</p> </li> </ul>
+            organization_id (str): <p>The organization under which the group exists.</p>
+            group_id (str): <p>The group to which the member (user or group) is associated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            member_id (str): <p>The member (user or group) to associate to the group.</p> <p>The member ID can accept <i>UserID or GroupId</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Member: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: member@domain.tld</p> </li> <li> <p>Member name: member</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -545,8 +545,8 @@ class WorkMailClient:
         """<p>Assumes an impersonation role for the given WorkMail organization. This method returns an authentication token you can use to make impersonated calls.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization under which the impersonation role will be assumed.</p>
-            impersonation_role_id: <p>The impersonation role ID to assume.</p>
+            organization_id (str): <p>The WorkMail organization under which the impersonation role will be assumed.</p>
+            impersonation_role_id (str): <p>The impersonation role ID to assume.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -599,9 +599,9 @@ class WorkMailClient:
         """<p>Cancels a mailbox export job.</p> <note> <p>If the mailbox export job is near completion, it might not be possible to cancel it.</p> </note>
 
         Args:
-            client_token: <p>The idempotency token for the client request.</p>
-            job_id: <p>The job ID.</p>
-            organization_id: <p>The organization ID.</p>
+            client_token (str, optional): <p>The idempotency token for the client request.</p>
+            job_id (str): <p>The job ID.</p>
+            organization_id (str): <p>The organization ID.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -655,9 +655,9 @@ class WorkMailClient:
         """<p>Adds an alias to the set of a given member (user or group) of WorkMail.</p>
 
         Args:
-            organization_id: <p>The organization under which the member (user or group) exists.</p>
-            entity_id: <p>The member (user or group) to which this alias is added.</p>
-            alias: <p>The alias to add to the member set.</p>
+            organization_id (str): <p>The organization under which the member (user or group) exists.</p>
+            entity_id (str): <p>The member (user or group) to which this alias is added.</p>
+            alias (str): <p>The alias to add to the member set.</p>
 
         Raises:
             capo_workmail.errors.email_address_in_use_exception.EmailAddressInUseException: <p>The email address that you're trying to assign is already created for a different user, group, or resource.</p>
@@ -722,11 +722,11 @@ class WorkMailClient:
         """<p>Creates an <code>AvailabilityConfiguration</code> for the given WorkMail organization and domain.</p>
 
         Args:
-            client_token: <p>An idempotent token that ensures that an API request is executed only once.</p>
-            organization_id: <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be created.</p>
-            domain_name: <p>The domain to which the provider applies.</p>
-            ews_provider: <p>Exchange Web Services (EWS) availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>.</p>
-            lambda_provider: <p>Lambda availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>.</p>
+            client_token (str, optional): <p>An idempotent token that ensures that an API request is executed only once.</p>
+            organization_id (str): <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be created.</p>
+            domain_name (str): <p>The domain to which the provider applies.</p>
+            ews_provider (capo_workmail.types.ews_availability_provider.EwsAvailabilityProvider, optional): <p>Exchange Web Services (EWS) availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>.</p>
+            lambda_provider (capo_workmail.types.lambda_availability_provider.LambdaAvailabilityProvider, optional): <p>Lambda availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -799,9 +799,9 @@ class WorkMailClient:
         """<p>Creates a group that can be used in WorkMail by calling the <a>RegisterToWorkMail</a> operation.</p>
 
         Args:
-            organization_id: <p>The organization under which the group is to be created.</p>
-            name: <p>The name of the group.</p>
-            hidden_from_global_address_list: <p>If this parameter is enabled, the group will be hidden from the address book.</p>
+            organization_id (str): <p>The organization under which the group is to be created.</p>
+            name (str): <p>The name of the group.</p>
+            hidden_from_global_address_list (bool, optional): <p>If this parameter is enabled, the group will be hidden from the address book.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -860,9 +860,9 @@ class WorkMailClient:
         """<p> Creates the WorkMail application in IAM Identity Center that can be used later in the WorkMail - IdC integration. For more information, see PutIdentityProviderConfiguration. This action does not affect the authentication settings for any WorkMail organizations. </p>
 
         Args:
-            name: <p> The name of the IAM Identity Center application. </p>
-            instance_arn: <p> The Amazon Resource Name (ARN) of the instance. </p>
-            client_token: <p> The idempotency token associated with the request. </p>
+            name (str): <p> The name of the IAM Identity Center application. </p>
+            instance_arn (str): <p> The Amazon Resource Name (ARN) of the instance. </p>
+            client_token (str, optional): <p> The idempotency token associated with the request. </p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -920,12 +920,12 @@ class WorkMailClient:
         """<p>Creates an impersonation role for the given WorkMail organization.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries also complete successfully without performing any further actions.</p>
 
         Args:
-            client_token: <p>The idempotency token for the client request.</p>
-            organization_id: <p>The WorkMail organization to create the new impersonation role within.</p>
-            name: <p>The name of the new impersonation role.</p>
-            type: <p>The impersonation role's type. The available impersonation role types are <code>READ_ONLY</code> or <code>FULL_ACCESS</code>.</p>
-            description: <p>The description of the new impersonation role.</p>
-            rules: <p>The list of rules for the impersonation role.</p>
+            client_token (str, optional): <p>The idempotency token for the client request.</p>
+            organization_id (str): <p>The WorkMail organization to create the new impersonation role within.</p>
+            name (str): <p>The name of the new impersonation role.</p>
+            type (capo_workmail.types.impersonation_role_type.ImpersonationRoleType): <p>The impersonation role's type. The available impersonation role types are <code>READ_ONLY</code> or <code>FULL_ACCESS</code>.</p>
+            description (str, optional): <p>The description of the new impersonation role.</p>
+            rules (list[capo_workmail.types.impersonation_rule.ImpersonationRule]): <p>The list of rules for the impersonation role.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -1015,19 +1015,19 @@ class WorkMailClient:
         """<p>Creates a new mobile device access rule for the specified WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization under which the rule will be created.</p>
-            client_token: <p>The idempotency token for the client request.</p>
-            name: <p>The rule name.</p>
-            description: <p>The rule description.</p>
-            effect: <p>The effect of the rule when it matches. Allowed values are <code>ALLOW</code> or <code>DENY</code>.</p>
-            device_types: <p>Device types that the rule will match.</p>
-            not_device_types: <p>Device types that the rule <b>will not</b> match. All other device types will match.</p>
-            device_models: <p>Device models that the rule will match.</p>
-            not_device_models: <p>Device models that the rule <b>will not</b> match. All other device models will match.</p>
-            device_operating_systems: <p>Device operating systems that the rule will match.</p>
-            not_device_operating_systems: <p>Device operating systems that the rule <b>will not</b> match. All other device operating systems will match.</p>
-            device_user_agents: <p>Device user agents that the rule will match.</p>
-            not_device_user_agents: <p>Device user agents that the rule <b>will not</b> match. All other device user agents will match.</p>
+            organization_id (str): <p>The WorkMail organization under which the rule will be created.</p>
+            client_token (str, optional): <p>The idempotency token for the client request.</p>
+            name (str): <p>The rule name.</p>
+            description (str, optional): <p>The rule description.</p>
+            effect (capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect): <p>The effect of the rule when it matches. Allowed values are <code>ALLOW</code> or <code>DENY</code>.</p>
+            device_types (list[str], optional): <p>Device types that the rule will match.</p>
+            not_device_types (list[str], optional): <p>Device types that the rule <b>will not</b> match. All other device types will match.</p>
+            device_models (list[str], optional): <p>Device models that the rule will match.</p>
+            not_device_models (list[str], optional): <p>Device models that the rule <b>will not</b> match. All other device models will match.</p>
+            device_operating_systems (list[str], optional): <p>Device operating systems that the rule will match.</p>
+            not_device_operating_systems (list[str], optional): <p>Device operating systems that the rule <b>will not</b> match. All other device operating systems will match.</p>
+            device_user_agents (list[str], optional): <p>Device user agents that the rule will match.</p>
+            not_device_user_agents (list[str], optional): <p>Device user agents that the rule <b>will not</b> match. All other device user agents will match.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1105,12 +1105,12 @@ class WorkMailClient:
         """<p>Creates a new WorkMail organization. Optionally, you can choose to associate an existing AWS Directory Service directory with your organization. If an AWS Directory Service directory ID is specified, the organization alias must match the directory alias. If you choose not to associate an existing directory with your organization, then we create a new WorkMail directory for you. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html">Adding an organization</a> in the <i>WorkMail Administrator Guide</i>.</p> <p>You can associate multiple email domains with an organization, then choose your default email domain from the WorkMail console. You can also associate a domain that is managed in an Amazon Route 53 public hosted zone. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/add_domain.html">Adding a domain</a> and <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/default_domain.html">Choosing the default domain</a> in the <i>WorkMail Administrator Guide</i>.</p> <p>Optionally, you can use a customer managed key from AWS Key Management Service (AWS KMS) to encrypt email for your organization. If you don't associate an AWS KMS key, WorkMail creates a default, AWS managed key for you.</p>
 
         Args:
-            directory_id: <p>The AWS Directory Service directory ID.</p>
-            alias: <p>The organization alias.</p>
-            client_token: <p>The idempotency token associated with the request.</p>
-            domains: <p>The email domains to associate with the organization.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of a customer managed key from AWS KMS.</p>
-            enable_interoperability: <p>When <code>true</code>, allows organization interoperability between WorkMail and Microsoft Exchange. If <code>true</code>, you must include a AD Connector directory ID in the request.</p>
+            directory_id (str, optional): <p>The AWS Directory Service directory ID.</p>
+            alias (str): <p>The organization alias.</p>
+            client_token (str, optional): <p>The idempotency token associated with the request.</p>
+            domains (list[capo_workmail.types.domain.Domain], optional): <p>The email domains to associate with the organization.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of a customer managed key from AWS KMS.</p>
+            enable_interoperability (bool, optional): <p>When <code>true</code>, allows organization interoperability between WorkMail and Microsoft Exchange. If <code>true</code>, you must include a AD Connector directory ID in the request.</p>
 
         Raises:
             capo_workmail.errors.directory_in_use_exception.DirectoryInUseException: <p>The directory is already in use by another WorkMail organization in the same account and Region.</p>
@@ -1178,11 +1178,11 @@ class WorkMailClient:
         """<p>Creates a new WorkMail resource.</p>
 
         Args:
-            organization_id: <p>The identifier associated with the organization for which the resource is created.</p>
-            name: <p>The name of the new resource.</p>
-            type: <p>The type of the new resource. The available types are <code>equipment</code> and <code>room</code>.</p>
-            description: <p>Resource description.</p>
-            hidden_from_global_address_list: <p>If this parameter is enabled, the resource will be hidden from the address book.</p>
+            organization_id (str): <p>The identifier associated with the organization for which the resource is created.</p>
+            name (str): <p>The name of the new resource.</p>
+            type (capo_workmail.types.resource_type.ResourceType): <p>The type of the new resource. The available types are <code>equipment</code> and <code>room</code>.</p>
+            description (str, optional): <p>Resource description.</p>
+            hidden_from_global_address_list (bool, optional): <p>If this parameter is enabled, the resource will be hidden from the address book.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -1260,15 +1260,15 @@ class WorkMailClient:
         """<p>Creates a user who can be used in WorkMail by calling the <a>RegisterToWorkMail</a> operation.</p>
 
         Args:
-            organization_id: <p>The identifier of the organization for which the user is created.</p>
-            name: <p>The name for the new user. WorkMail directory user names have a maximum length of 64. All others have a maximum length of 20.</p>
-            display_name: <p>The display name for the new user.</p>
-            password: <p>The password for the new user.</p>
-            role: <p>The role of the new user.</p> <p>You cannot pass <i>SYSTEM_USER</i> or <i>RESOURCE</i> role in a single request. When a user role is not selected, the default role of <i>USER</i> is selected.</p>
-            first_name: <p>The first name of the new user.</p>
-            last_name: <p>The last name of the new user. </p>
-            hidden_from_global_address_list: <p>If this parameter is enabled, the user will be hidden from the address book.</p>
-            identity_provider_user_id: <p>User ID from the IAM Identity Center. If this parameter is empty it will be updated automatically when the user logs in for the first time to the mailbox associated with WorkMail.</p>
+            organization_id (str): <p>The identifier of the organization for which the user is created.</p>
+            name (str): <p>The name for the new user. WorkMail directory user names have a maximum length of 64. All others have a maximum length of 20.</p>
+            display_name (str): <p>The display name for the new user.</p>
+            password (str, optional): <p>The password for the new user.</p>
+            role (capo_workmail.types.user_role.UserRole, optional): <p>The role of the new user.</p> <p>You cannot pass <i>SYSTEM_USER</i> or <i>RESOURCE</i> role in a single request. When a user role is not selected, the default role of <i>USER</i> is selected.</p>
+            first_name (str, optional): <p>The first name of the new user.</p>
+            last_name (str, optional): <p>The last name of the new user. </p>
+            hidden_from_global_address_list (bool, optional): <p>If this parameter is enabled, the user will be hidden from the address book.</p>
+            identity_provider_user_id (str, optional): <p>User ID from the IAM Identity Center. If this parameter is empty it will be updated automatically when the user logs in for the first time to the mailbox associated with WorkMail.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -1343,8 +1343,8 @@ class WorkMailClient:
         """<p>Deletes an access control rule for the specified WorkMail organization.</p> <note> <p>Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
 
         Args:
-            organization_id: <p>The identifier for the organization.</p>
-            name: <p>The name of the access control rule.</p>
+            organization_id (str): <p>The identifier for the organization.</p>
+            name (str): <p>The name of the access control rule.</p>
 
         Raises:
             capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException: <p>An operation received a valid organization identifier that either doesn't belong or exist in the system.</p>
@@ -1393,9 +1393,9 @@ class WorkMailClient:
         """<p>Remove one or more specified aliases from a set of aliases for a given user.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the user exists.</p>
-            entity_id: <p>The identifier for the member (user or group) from which to have the aliases removed.</p>
-            alias: <p>The aliases to be removed from the user's set of aliases. Duplicate entries in the list are collapsed into single entries (the list is transformed into a set).</p>
+            organization_id (str): <p>The identifier for the organization under which the user exists.</p>
+            entity_id (str): <p>The identifier for the member (user or group) from which to have the aliases removed.</p>
+            alias (str): <p>The aliases to be removed from the user's set of aliases. Duplicate entries in the list are collapsed into single entries (the list is transformed into a set).</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -1447,8 +1447,8 @@ class WorkMailClient:
         """<p>Deletes the <code>AvailabilityConfiguration</code> for the given WorkMail organization and domain.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be deleted.</p>
-            domain_name: <p>The domain for which the <code>AvailabilityConfiguration</code> will be deleted.</p>
+            organization_id (str): <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be deleted.</p>
+            domain_name (str): <p>The domain for which the <code>AvailabilityConfiguration</code> will be deleted.</p>
 
         Raises:
             capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException: <p>An operation received a valid organization identifier that either doesn't belong or exist in the system.</p>
@@ -1495,7 +1495,7 @@ class WorkMailClient:
         """<p>Deletes the email monitoring configuration for a specified organization.</p>
 
         Args:
-            organization_id: <p>The ID of the organization from which the email monitoring configuration is deleted.</p>
+            organization_id (str): <p>The ID of the organization from which the email monitoring configuration is deleted.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1543,8 +1543,8 @@ class WorkMailClient:
         """<p>Deletes a group from WorkMail.</p>
 
         Args:
-            organization_id: <p>The organization that contains the group.</p>
-            group_id: <p>The identifier of the group to be deleted.</p> <p>The identifier can be the <i>GroupId</i>, or <i>Groupname</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            organization_id (str): <p>The organization that contains the group.</p>
+            group_id (str): <p>The identifier of the group to be deleted.</p> <p>The identifier can be the <i>GroupId</i>, or <i>Groupname</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Group name: group</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -1596,7 +1596,7 @@ class WorkMailClient:
         """<p> Deletes the IAM Identity Center application from WorkMail. This action does not affect the authentication settings for any WorkMail organizations. </p>
 
         Args:
-            application_arn: <p> The Amazon Resource Name (ARN) of the application. </p>
+            application_arn (str): <p> The Amazon Resource Name (ARN) of the application. </p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1642,7 +1642,7 @@ class WorkMailClient:
         """<p> Disables the integration between IdC and WorkMail. Authentication will continue with the directory as it was before the IdC integration. You might have to reset your directory passwords and reconfigure your desktop and mobile email clients. </p>
 
         Args:
-            organization_id: <p> The Organization ID. </p>
+            organization_id (str): <p> The Organization ID. </p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1690,8 +1690,8 @@ class WorkMailClient:
         """<p>Deletes an impersonation role for the given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization from which to delete the impersonation role.</p>
-            impersonation_role_id: <p>The ID of the impersonation role to delete.</p>
+            organization_id (str): <p>The WorkMail organization from which to delete the impersonation role.</p>
+            impersonation_role_id (str): <p>The ID of the impersonation role to delete.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1741,9 +1741,9 @@ class WorkMailClient:
         """<p>Deletes permissions granted to a member (user or group).</p>
 
         Args:
-            organization_id: <p>The identifier of the organization under which the member (user or group) exists.</p>
-            entity_id: <p>The identifier of the entity that owns the mailbox.</p> <p>The identifier can be <i>UserId or Group Id</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            grantee_id: <p>The identifier of the entity for which to delete granted permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Grantee ID: 12345678-1234-1234-1234-123456789012,r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: grantee@domain.tld</p> </li> <li> <p>Grantee name: grantee</p> </li> </ul>
+            organization_id (str): <p>The identifier of the organization under which the member (user or group) exists.</p>
+            entity_id (str): <p>The identifier of the entity that owns the mailbox.</p> <p>The identifier can be <i>UserId or Group Id</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            grantee_id (str): <p>The identifier of the entity for which to delete granted permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Grantee ID: 12345678-1234-1234-1234-123456789012,r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: grantee@domain.tld</p> </li> <li> <p>Grantee name: grantee</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -1796,9 +1796,9 @@ class WorkMailClient:
         """<p>Deletes the mobile device access override for the given WorkMail organization, user, and device.</p> <note> <p>Deleting already deleted and non-existing overrides does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the access override will be deleted.</p>
-            user_id: <p>The WorkMail user for which you want to delete the override. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
-            device_id: <p>The mobile device for which you delete the override. <code>DeviceId</code> is case insensitive.</p>
+            organization_id (str): <p>The WorkMail organization for which the access override will be deleted.</p>
+            user_id (str): <p>The WorkMail user for which you want to delete the override. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
+            device_id (str): <p>The mobile device for which you delete the override. <code>DeviceId</code> is case insensitive.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -1849,8 +1849,8 @@ class WorkMailClient:
         """<p>Deletes a mobile device access rule for the specified WorkMail organization.</p> <note> <p>Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
 
         Args:
-            organization_id: <p>The WorkMail organization under which the rule will be deleted.</p>
-            mobile_device_access_rule_id: <p>The identifier of the rule to be deleted.</p>
+            organization_id (str): <p>The WorkMail organization under which the rule will be deleted.</p>
+            mobile_device_access_rule_id (str): <p>The identifier of the rule to be deleted.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1906,11 +1906,11 @@ class WorkMailClient:
         """<p>Deletes an WorkMail organization and all underlying AWS resources managed by WorkMail as part of the organization. You can choose whether to delete the associated directory. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/remove_organization.html">Removing an organization</a> in the <i>WorkMail Administrator Guide</i>.</p>
 
         Args:
-            client_token: <p>The idempotency token associated with the request.</p>
-            organization_id: <p>The organization ID.</p>
-            delete_directory: <p>If true, deletes the AWS Directory Service directory associated with the organization.</p>
-            force_delete: <p>Deletes a WorkMail organization even if the organization has enabled users.</p>
-            delete_identity_center_application: <p>Deletes IAM Identity Center application for WorkMail. This action does not affect authentication settings for any organization.</p>
+            client_token (str, optional): <p>The idempotency token associated with the request.</p>
+            organization_id (str): <p>The organization ID.</p>
+            delete_directory (bool): <p>If true, deletes the AWS Directory Service directory associated with the organization.</p>
+            force_delete (bool, optional): <p>Deletes a WorkMail organization even if the organization has enabled users.</p>
+            delete_identity_center_application (bool, optional): <p>Deletes IAM Identity Center application for WorkMail. This action does not affect authentication settings for any organization.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -1968,8 +1968,8 @@ class WorkMailClient:
         """<p> Deletes the Personal Access Token from the provided WorkMail Organization. </p>
 
         Args:
-            organization_id: <p> The Organization ID. </p>
-            personal_access_token_id: <p> The Personal Access Token ID.</p>
+            organization_id (str): <p> The Organization ID. </p>
+            personal_access_token_id (str): <p> The Personal Access Token ID.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -2018,8 +2018,8 @@ class WorkMailClient:
         """<p>Deletes the specified resource.</p>
 
         Args:
-            organization_id: <p>The identifier associated with the organization from which the resource is deleted.</p>
-            resource_id: <p>The identifier of the resource to be deleted.</p> <p>The identifier can accept <i>ResourceId</i>, or <i>Resourcename</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            organization_id (str): <p>The identifier associated with the organization from which the resource is deleted.</p>
+            resource_id (str): <p>The identifier of the resource to be deleted.</p> <p>The identifier can accept <i>ResourceId</i>, or <i>Resourcename</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_state_exception.EntityStateException: <p>You are performing an operation on a user, group, or resource that isn't in the expected state, such as trying to delete an active user.</p>
@@ -2070,8 +2070,8 @@ class WorkMailClient:
         """<p>Deletes the specified retention policy from the specified organization.</p>
 
         Args:
-            organization_id: <p>The organization ID.</p>
-            id: <p>The retention policy ID.</p>
+            organization_id (str): <p>The organization ID.</p>
+            id (str): <p>The retention policy ID.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -2120,8 +2120,8 @@ class WorkMailClient:
         """<p>Deletes a user from WorkMail and all subsequent systems. Before you can delete a user, the user state must be <code>DISABLED</code>. Use the <a>DescribeUser</a> action to confirm the user state.</p> <p>Deleting a user is permanent and cannot be undone. WorkMail archives user mailboxes for 30 days before they are permanently removed.</p>
 
         Args:
-            organization_id: <p>The organization that contains the user to be deleted.</p>
-            user_id: <p>The identifier of the user to be deleted.</p> <p>The identifier can be the <i>UserId</i> or <i>Username</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>User name: user</p> </li> </ul>
+            organization_id (str): <p>The organization that contains the user to be deleted.</p>
+            user_id (str): <p>The identifier of the user to be deleted.</p> <p>The identifier can be the <i>UserId</i> or <i>Username</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>User name: user</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -2174,8 +2174,8 @@ class WorkMailClient:
         """<p>Mark a user, group, or resource as no longer used in WorkMail. This action disassociates the mailbox and schedules it for clean-up. WorkMail keeps mailboxes for 30 days before they are permanently removed. The functionality in the console is <i>Disable</i>.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the WorkMail entity exists.</p>
-            entity_id: <p>The identifier for the member to be updated.</p> <p>The identifier can be <i>UserId, ResourceId, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            organization_id (str): <p>The identifier for the organization under which the WorkMail entity exists.</p>
+            entity_id (str): <p>The identifier for the member to be updated.</p> <p>The identifier can be <i>UserId, ResourceId, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2226,8 +2226,8 @@ class WorkMailClient:
         """<p>Removes a domain from WorkMail, stops email routing to WorkMail, and removes the authorization allowing WorkMail use. SES keeps the domain because other applications may use it. You must first remove any email address used by WorkMail entities before you remove the domain.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the domain will be deregistered.</p>
-            domain_name: <p>The domain to deregister in WorkMail and SES.</p>
+            organization_id (str): <p>The WorkMail organization for which the domain will be deregistered.</p>
+            domain_name (str): <p>The domain to deregister in WorkMail and SES.</p>
 
         Raises:
             capo_workmail.errors.invalid_custom_ses_configuration_exception.InvalidCustomSesConfigurationException: <p>You SES configuration has customizations that WorkMail cannot save. The error message lists the invalid setting. For examples of invalid settings, refer to <a href="https://docs.aws.amazon.com/ses/latest/APIReference/API_CreateReceiptRule.html">CreateReceiptRule</a>.</p>
@@ -2277,7 +2277,7 @@ class WorkMailClient:
         """<p>Describes the current email monitoring configuration for a specified organization.</p>
 
         Args:
-            organization_id: <p>The ID of the organization for which the email monitoring configuration is described.</p>
+            organization_id (str): <p>The ID of the organization for which the email monitoring configuration is described.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -2326,8 +2326,8 @@ class WorkMailClient:
         """<p>Returns basic details about an entity in WorkMail. </p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the entity exists.</p>
-            email: <p>The email under which the entity exists.</p>
+            organization_id (str): <p>The identifier for the organization under which the entity exists.</p>
+            email (str): <p>The email under which the entity exists.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2377,8 +2377,8 @@ class WorkMailClient:
         """<p>Returns the data available for the group.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the group exists.</p>
-            group_id: <p>The identifier for the group to be described.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            organization_id (str): <p>The identifier for the organization under which the group exists.</p>
+            group_id (str): <p>The identifier for the group to be described.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2427,7 +2427,7 @@ class WorkMailClient:
         """<p> Returns detailed information on the current IdC setup for the WorkMail organization. </p>
 
         Args:
-            organization_id: <p> The Organization ID. </p>
+            organization_id (str): <p> The Organization ID. </p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -2475,7 +2475,7 @@ class WorkMailClient:
         """<p>Lists the settings in a DMARC policy for a specified organization.</p>
 
         Args:
-            organization_id: <p>Lists the ID of the given organization.</p>
+            organization_id (str): <p>Lists the ID of the given organization.</p>
 
         Raises:
             capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException: <p>An operation received a valid organization identifier that either doesn't belong or exist in the system.</p>
@@ -2522,8 +2522,8 @@ class WorkMailClient:
         """<p>Describes the current status of a mailbox export job.</p>
 
         Args:
-            job_id: <p>The mailbox export job ID.</p>
-            organization_id: <p>The organization ID.</p>
+            job_id (str): <p>The mailbox export job ID.</p>
+            organization_id (str): <p>The organization ID.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2572,7 +2572,7 @@ class WorkMailClient:
         """<p>Provides more information regarding a given organization based on its identifier.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization to be described.</p>
+            organization_id (str): <p>The identifier for the organization to be described.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -2619,8 +2619,8 @@ class WorkMailClient:
         """<p>Returns the data available for the resource.</p>
 
         Args:
-            organization_id: <p>The identifier associated with the organization for which the resource is described.</p>
-            resource_id: <p>The identifier of the resource to be described.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            organization_id (str): <p>The identifier associated with the organization for which the resource is described.</p>
+            resource_id (str): <p>The identifier of the resource to be described.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2681,8 +2681,8 @@ class WorkMailClient:
         """<p>Provides information regarding the user.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the user exists.</p>
-            user_id: <p>The identifier for the user to be described.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul> <p></p>
+            organization_id (str): <p>The identifier for the organization under which the user exists.</p>
+            user_id (str): <p>The identifier for the user to be described.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul> <p></p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -2743,9 +2743,9 @@ class WorkMailClient:
         """<p>Removes a member from the resource's set of delegates.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the resource exists.</p>
-            resource_id: <p>The identifier of the resource from which delegates' set members are removed. </p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
-            entity_id: <p>The identifier for the member (user, group) to be removed from the resource's delegates.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity: entity</p> </li> </ul>
+            organization_id (str): <p>The identifier for the organization under which the resource exists.</p>
+            resource_id (str): <p>The identifier of the resource from which delegates' set members are removed. </p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            entity_id (str): <p>The identifier for the member (user, group) to be removed from the resource's delegates.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity: entity</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2799,9 +2799,9 @@ class WorkMailClient:
         """<p>Removes a member from a group.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the group exists.</p>
-            group_id: <p>The identifier for the group from which members are removed.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
-            member_id: <p>The identifier for the member to be removed from the group.</p> <p>The member ID can accept <i>UserID or GroupId</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Member ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: member@domain.tld</p> </li> <li> <p>Member name: member</p> </li> </ul>
+            organization_id (str): <p>The identifier for the organization under which the group exists.</p>
+            group_id (str): <p>The identifier for the group from which members are removed.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            member_id (str): <p>The identifier for the member to be removed from the group.</p> <p>The member ID can accept <i>UserID or GroupId</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Member ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: member@domain.tld</p> </li> <li> <p>Member name: member</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -2863,11 +2863,11 @@ class WorkMailClient:
         """<p>Gets the effects of an organization's access control rules as they apply to a specified IPv4 address, access protocol action, and user ID or impersonation role ID. You must provide either the user ID or impersonation role ID. Impersonation role ID can only be used with Action EWS.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization.</p>
-            ip_address: <p>The IPv4 address.</p>
-            action: <p>The access protocol action. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
-            user_id: <p>The user ID.</p>
-            impersonation_role_id: <p>The impersonation role ID.</p>
+            organization_id (str): <p>The identifier for the organization.</p>
+            ip_address (str): <p>The IPv4 address.</p>
+            action (str): <p>The access protocol action. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
+            user_id (str, optional): <p>The user ID.</p>
+            impersonation_role_id (str, optional): <p>The impersonation role ID.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2922,7 +2922,7 @@ class WorkMailClient:
         """<p>Gets the default retention policy details for the specified organization.</p>
 
         Args:
-            organization_id: <p>The organization ID.</p>
+            organization_id (str): <p>The organization ID.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -2971,8 +2971,8 @@ class WorkMailClient:
         """<p>Gets the impersonation role details for the given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization from which to retrieve the impersonation role.</p>
-            impersonation_role_id: <p>The impersonation role ID to retrieve.</p>
+            organization_id (str): <p>The WorkMail organization from which to retrieve the impersonation role.</p>
+            impersonation_role_id (str): <p>The impersonation role ID to retrieve.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3023,9 +3023,9 @@ class WorkMailClient:
         """<p>Tests whether the given impersonation role can impersonate a target user.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization where the impersonation role is defined.</p>
-            impersonation_role_id: <p>The impersonation role ID to test.</p>
-            target_user: <p>The WorkMail organization user chosen to test the impersonation role. The following identity formats are available:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
+            organization_id (str): <p>The WorkMail organization where the impersonation role is defined.</p>
+            impersonation_role_id (str): <p>The impersonation role ID to test.</p>
+            target_user (str): <p>The WorkMail organization user chosen to test the impersonation role. The following identity formats are available:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3078,8 +3078,8 @@ class WorkMailClient:
         """<p>Requests a user's mailbox details for a specified organization and user.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization that contains the user whose mailbox details are being requested.</p>
-            user_id: <p>The identifier for the user whose mailbox details are being requested.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
+            organization_id (str): <p>The identifier for the organization that contains the user whose mailbox details are being requested.</p>
+            user_id (str): <p>The identifier for the user whose mailbox details are being requested.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3129,8 +3129,8 @@ class WorkMailClient:
         """<p>Gets details for a mail domain, including domain records required to configure your domain with recommended security.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the domain is retrieved.</p>
-            domain_name: <p>The domain from which you want to retrieve details.</p>
+            organization_id (str): <p>The WorkMail organization for which the domain is retrieved.</p>
+            domain_name (str): <p>The domain from which you want to retrieve details.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3187,11 +3187,11 @@ class WorkMailClient:
         """<p>Simulates the effect of the mobile device access rules for the given attributes of a sample access event. Use this method to test the effects of the current set of mobile device access rules for the WorkMail organization for a particular user's attributes.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization to simulate the access effect for.</p>
-            device_type: <p>Device type the simulated user will report.</p>
-            device_model: <p>Device model the simulated user will report.</p>
-            device_operating_system: <p>Device operating system the simulated user will report.</p>
-            device_user_agent: <p>Device user agent the simulated user will report.</p>
+            organization_id (str): <p>The WorkMail organization to simulate the access effect for.</p>
+            device_type (str, optional): <p>Device type the simulated user will report.</p>
+            device_model (str, optional): <p>Device model the simulated user will report.</p>
+            device_operating_system (str, optional): <p>Device operating system the simulated user will report.</p>
+            device_user_agent (str, optional): <p>Device user agent the simulated user will report.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3248,9 +3248,9 @@ class WorkMailClient:
         """<p>Gets the mobile device access override for the given WorkMail organization, user, and device.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization to which you want to apply the override.</p>
-            user_id: <p>Identifies the WorkMail user for the override. Accepts the following types of user identities: </p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
-            device_id: <p>The mobile device to which the override applies. <code>DeviceId</code> is case insensitive.</p>
+            organization_id (str): <p>The WorkMail organization to which you want to apply the override.</p>
+            user_id (str): <p>Identifies the WorkMail user for the override. Accepts the following types of user identities: </p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
+            device_id (str): <p>The mobile device to which the override applies. <code>DeviceId</code> is case insensitive.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3302,8 +3302,8 @@ class WorkMailClient:
         """<p> Requests details of a specific Personal Access Token within the WorkMail organization. </p>
 
         Args:
-            organization_id: <p> The Organization ID. </p>
-            personal_access_token_id: <p> The Personal Access Token ID.</p>
+            organization_id (str): <p> The Organization ID. </p>
+            personal_access_token_id (str): <p> The Personal Access Token ID.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3352,7 +3352,7 @@ class WorkMailClient:
         """<p>Lists the access control rules for the specified organization.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization.</p>
+            organization_id (str): <p>The identifier for the organization.</p>
 
         Raises:
             capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException: <p>An operation received a valid organization identifier that either doesn't belong or exist in the system.</p>
@@ -3401,10 +3401,10 @@ class WorkMailClient:
         """<p>Creates a paginated call to list the aliases associated with a given entity.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the entity exists.</p>
-            entity_id: <p>The identifier for the entity for which to list the aliases.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The identifier for the organization under which the entity exists.</p>
+            entity_id (str): <p>The identifier for the entity for which to list the aliases.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3484,9 +3484,9 @@ class WorkMailClient:
         """<p>List all the <code>AvailabilityConfiguration</code>'s for the given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code>'s will be listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
+            organization_id (str): <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code>'s will be listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3564,10 +3564,10 @@ class WorkMailClient:
         """<p>Returns an overview of the members of a group. Users and groups can be members of a group.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the group exists.</p>
-            group_id: <p>The identifier for the group to which the members (users or groups) are associated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
-            next_token: <p> The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The identifier for the organization under which the group exists.</p>
+            group_id (str): <p>The identifier for the group to which the members (users or groups) are associated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            next_token (str, optional): <p> The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3650,10 +3650,10 @@ class WorkMailClient:
         """<p>Returns summaries of the organization's groups.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the groups exist.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            filters: <p>Limit the search results based on the filter criteria. Only one filter per request is supported.</p>
+            organization_id (str): <p>The identifier for the organization under which the groups exist.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            filters (capo_workmail.types.list_groups_filters.ListGroupsFilters, optional): <p>Limit the search results based on the filter criteria. Only one filter per request is supported.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3739,11 +3739,11 @@ class WorkMailClient:
         """<p>Returns all the groups to which an entity belongs.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the entity exists.</p>
-            entity_id: <p>The identifier for the entity.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            filters: <p>Limit the search results based on the filter criteria.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The identifier for the organization under which the entity exists.</p>
+            entity_id (str): <p>The identifier for the entity.</p> <p>The entity ID can accept <i>UserId or GroupID</i>, <i>Username or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            filters (capo_workmail.types.list_groups_for_entity_filters.ListGroupsForEntityFilters, optional): <p>Limit the search results based on the filter criteria.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -3829,9 +3829,9 @@ class WorkMailClient:
         """<p>Lists all the impersonation roles for the given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization to which the listed impersonation roles belong.</p>
-            next_token: <p>The token used to retrieve the next page of results. The first call doesn't require a token.</p>
-            max_results: <p>The maximum number of results returned in a single call.</p>
+            organization_id (str): <p>The WorkMail organization to which the listed impersonation roles belong.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results. The first call doesn't require a token.</p>
+            max_results (int, optional): <p>The maximum number of results returned in a single call.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3906,9 +3906,9 @@ class WorkMailClient:
         """<p>Lists the mailbox export jobs started for the specified organization within the last seven days.</p>
 
         Args:
-            organization_id: <p>The organization ID.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The organization ID.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -3984,10 +3984,10 @@ class WorkMailClient:
         """<p>Lists the mailbox permissions associated with a user, group, or resource mailbox.</p>
 
         Args:
-            organization_id: <p>The identifier of the organization under which the user, group, or resource exists.</p>
-            entity_id: <p>The identifier of the user, or resource for which to list mailbox permissions.</p> <p>The entity ID can accept <i>UserId or ResourceId</i>, <i>Username or Resourcename</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, or r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The identifier of the organization under which the user, group, or resource exists.</p>
+            entity_id (str): <p>The identifier of the user, or resource for which to list mailbox permissions.</p> <p>The entity ID can accept <i>UserId or ResourceId</i>, <i>Username or Resourcename</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, or r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -4066,9 +4066,9 @@ class WorkMailClient:
         """<p>Lists the mail domains in a given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which to list domains.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
+            organization_id (str): <p>The WorkMail organization for which to list domains.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4147,11 +4147,11 @@ class WorkMailClient:
         """<p>Lists all the mobile device access overrides for any given combination of WorkMail organization, user, or device.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization under which to list mobile device access overrides.</p>
-            user_id: <p>The WorkMail user under which you list the mobile device access overrides. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
-            device_id: <p>The mobile device to which the access override applies.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            organization_id (str): <p>The WorkMail organization under which to list mobile device access overrides.</p>
+            user_id (str, optional): <p>The WorkMail user under which you list the mobile device access overrides. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
+            device_id (str, optional): <p>The mobile device to which the access override applies.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not require a token.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -4235,7 +4235,7 @@ class WorkMailClient:
         """<p>Lists the mobile device access rules for the specified WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which to list the rules.</p>
+            organization_id (str): <p>The WorkMail organization for which to list the rules.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4283,8 +4283,8 @@ class WorkMailClient:
         """<p>Returns summaries of the customer's organizations.</p>
 
         Args:
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4356,10 +4356,10 @@ class WorkMailClient:
         """<p> Returns a summary of your Personal Access Tokens. </p>
 
         Args:
-            organization_id: <p> The Organization ID. </p>
-            user_id: <p> The WorkMail User ID. </p>
-            next_token: <p> The token from the previous response to query the next page.</p>
-            max_results: <p> The maximum amount of items that should be returned in a response. </p>
+            organization_id (str): <p> The Organization ID. </p>
+            user_id (str, optional): <p> The WorkMail User ID. </p>
+            next_token (str, optional): <p> The token from the previous response to query the next page.</p>
+            max_results (int, optional): <p> The maximum amount of items that should be returned in a response. </p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -4445,10 +4445,10 @@ class WorkMailClient:
         """<p>Lists the delegates associated with a resource. Users and groups can be resource delegates and answer requests on behalf of the resource.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization that contains the resource for which delegates are listed.</p>
-            resource_id: <p>The identifier for the resource whose delegates are listed.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
-            next_token: <p>The token used to paginate through the delegates associated with a resource.</p>
-            max_results: <p>The number of maximum results in a page.</p>
+            organization_id (str): <p>The identifier for the organization that contains the resource for which delegates are listed.</p>
+            resource_id (str): <p>The identifier for the resource whose delegates are listed.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            next_token (str, optional): <p>The token used to paginate through the delegates associated with a resource.</p>
+            max_results (int, optional): <p>The number of maximum results in a page.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -4532,10 +4532,10 @@ class WorkMailClient:
         """<p>Returns summaries of the organization's resources.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the resources exist.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            filters: <p>Limit the resource search results based on the filter criteria. You can only use one filter per request.</p>
+            organization_id (str): <p>The identifier for the organization under which the resources exist.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            filters (capo_workmail.types.list_resources_filters.ListResourcesFilters, optional): <p>Limit the resource search results based on the filter criteria. You can only use one filter per request.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4623,7 +4623,7 @@ class WorkMailClient:
         """<p>Lists the tags applied to an WorkMail organization resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
+            resource_arn (str): <p>The resource ARN.</p>
 
         Raises:
             capo_workmail.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource cannot be found.</p>
@@ -4673,10 +4673,10 @@ class WorkMailClient:
         """<p>Returns summaries of the organization's users.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the users exist.</p>
-            next_token: <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            filters: <p>Limit the user search results based on the filter criteria. You can only use one filter per request.</p>
+            organization_id (str): <p>The identifier for the organization under which the users exist.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. The first call does not contain any tokens.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            filters (capo_workmail.types.list_users_filters.ListUsersFilters, optional): <p>Limit the user search results based on the filter criteria. You can only use one filter per request.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4777,18 +4777,18 @@ class WorkMailClient:
         """<p>Adds a new access control rule for the specified organization. The rule allows or denies access to the organization for the specified IPv4 addresses, access protocol actions, user IDs and impersonation IDs. Adding a new rule with the same name as an existing rule replaces the older rule.</p>
 
         Args:
-            name: <p>The rule name.</p>
-            effect: <p>The rule effect.</p>
-            description: <p>The rule description.</p>
-            ip_ranges: <p>IPv4 CIDR ranges to include in the rule.</p>
-            not_ip_ranges: <p>IPv4 CIDR ranges to exclude from the rule.</p>
-            actions: <p>Access protocol actions to include in the rule. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
-            not_actions: <p>Access protocol actions to exclude from the rule. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
-            user_ids: <p>User IDs to include in the rule.</p>
-            not_user_ids: <p>User IDs to exclude from the rule.</p>
-            organization_id: <p>The identifier of the organization.</p>
-            impersonation_role_ids: <p>Impersonation role IDs to include in the rule.</p>
-            not_impersonation_role_ids: <p>Impersonation role IDs to exclude from the rule.</p>
+            name (str): <p>The rule name.</p>
+            effect (capo_workmail.types.access_control_rule_effect.AccessControlRuleEffect): <p>The rule effect.</p>
+            description (str): <p>The rule description.</p>
+            ip_ranges (list[str], optional): <p>IPv4 CIDR ranges to include in the rule.</p>
+            not_ip_ranges (list[str], optional): <p>IPv4 CIDR ranges to exclude from the rule.</p>
+            actions (list[str], optional): <p>Access protocol actions to include in the rule. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
+            not_actions (list[str], optional): <p>Access protocol actions to exclude from the rule. Valid values include <code>ActiveSync</code>, <code>AutoDiscover</code>, <code>EWS</code>, <code>IMAP</code>, <code>SMTP</code>, <code>WindowsOutlook</code>, and <code>WebMail</code>.</p>
+            user_ids (list[str], optional): <p>User IDs to include in the rule.</p>
+            not_user_ids (list[str], optional): <p>User IDs to exclude from the rule.</p>
+            organization_id (str): <p>The identifier of the organization.</p>
+            impersonation_role_ids (list[str], optional): <p>Impersonation role IDs to include in the rule.</p>
+            not_impersonation_role_ids (list[str], optional): <p>Impersonation role IDs to exclude from the rule.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -4859,9 +4859,9 @@ class WorkMailClient:
         """<p>Creates or updates the email monitoring configuration for a specified organization.</p>
 
         Args:
-            organization_id: <p>The ID of the organization for which the email monitoring configuration is set.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM Role associated with the email monitoring configuration. If absent, the IAM Role Arn of AWSServiceRoleForAmazonWorkMailEvents will be used.</p>
-            log_group_arn: <p>The Amazon Resource Name (ARN) of the CloudWatch Log group associated with the email monitoring configuration.</p>
+            organization_id (str): <p>The ID of the organization for which the email monitoring configuration is set.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM Role associated with the email monitoring configuration. If absent, the IAM Role Arn of AWSServiceRoleForAmazonWorkMailEvents will be used.</p>
+            log_group_arn (str): <p>The Amazon Resource Name (ARN) of the CloudWatch Log group associated with the email monitoring configuration.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4915,10 +4915,10 @@ class WorkMailClient:
         """<p> Enables integration between IAM Identity Center (IdC) and WorkMail to proxy authentication requests for mailbox users. You can connect your IdC directory or your external directory to WorkMail through IdC and manage access to WorkMail mailboxes in a single place. For enhanced protection, you could enable Multifactor Authentication (MFA) and Personal Access Tokens. </p>
 
         Args:
-            organization_id: <p> The ID of the WorkMail Organization. </p>
-            authentication_mode: <p> The authentication mode used in WorkMail.</p>
-            identity_center_configuration: <p> The details of the IAM Identity Center configuration.</p>
-            personal_access_token_configuration: <p> The details of the Personal Access Token configuration. </p>
+            organization_id (str): <p> The ID of the WorkMail Organization. </p>
+            authentication_mode (capo_workmail.types.identity_provider_authentication_mode.IdentityProviderAuthenticationMode): <p> The authentication mode used in WorkMail.</p>
+            identity_center_configuration (capo_workmail.types.identity_center_configuration.IdentityCenterConfiguration): <p> The details of the IAM Identity Center configuration.</p>
+            personal_access_token_configuration (capo_workmail.types.personal_access_token_configuration.PersonalAccessTokenConfiguration): <p> The details of the Personal Access Token configuration. </p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -4970,8 +4970,8 @@ class WorkMailClient:
         """<p>Enables or disables a DMARC policy for a given organization.</p>
 
         Args:
-            organization_id: <p>The ID of the organization that you are applying the DMARC policy to.</p>
-            enforced: <p>Enforces or suspends a policy after it's applied.</p>
+            organization_id (str): <p>The ID of the organization that you are applying the DMARC policy to.</p>
+            enforced (bool): <p>Enforces or suspends a policy after it's applied.</p>
 
         Raises:
             capo_workmail.errors.organization_not_found_exception.OrganizationNotFoundException: <p>An operation received a valid organization identifier that either doesn't belong or exist in the system.</p>
@@ -5021,10 +5021,10 @@ class WorkMailClient:
         """<p>Sets permissions for a user, group, or resource. This replaces any pre-existing permissions.</p>
 
         Args:
-            organization_id: <p>The identifier of the organization under which the user, group, or resource exists.</p>
-            entity_id: <p>The identifier of the user or resource for which to update mailbox permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            grantee_id: <p>The identifier of the user, group, or resource to which to grant the permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Grantee ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: grantee@domain.tld</p> </li> <li> <p>Grantee name: grantee</p> </li> </ul>
-            permission_values: <p>The permissions granted to the grantee. SEND_AS allows the grantee to send email as the owner of the mailbox (the grantee is not mentioned on these emails). SEND_ON_BEHALF allows the grantee to send email on behalf of the owner of the mailbox (the grantee is not mentioned as the physical sender of these emails). FULL_ACCESS allows the grantee full access to the mailbox, irrespective of other folder-level permissions set on the mailbox.</p>
+            organization_id (str): <p>The identifier of the organization under which the user, group, or resource exists.</p>
+            entity_id (str): <p>The identifier of the user or resource for which to update mailbox permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            grantee_id (str): <p>The identifier of the user, group, or resource to which to grant the permissions.</p> <p>The identifier can be <i>UserId, ResourceID, or Group Id</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>.</p> <ul> <li> <p>Grantee ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: grantee@domain.tld</p> </li> <li> <p>Grantee name: grantee</p> </li> </ul>
+            permission_values (list[capo_workmail.types.permission_type.PermissionType]): <p>The permissions granted to the grantee. SEND_AS allows the grantee to send email as the owner of the mailbox (the grantee is not mentioned on these emails). SEND_ON_BEHALF allows the grantee to send email on behalf of the owner of the mailbox (the grantee is not mentioned as the physical sender of these emails). FULL_ACCESS allows the grantee full access to the mailbox, irrespective of other folder-level permissions set on the mailbox.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5082,11 +5082,11 @@ class WorkMailClient:
         """<p>Creates or updates a mobile device access override for the given WorkMail organization, user, and device.</p>
 
         Args:
-            organization_id: <p>Identifies the WorkMail organization for which you create the override.</p>
-            user_id: <p>The WorkMail user for which you create the override. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
-            device_id: <p>The mobile device for which you create the override. <code>DeviceId</code> is case insensitive.</p>
-            effect: <p>The effect of the override, <code>ALLOW</code> or <code>DENY</code>.</p>
-            description: <p>A description of the override.</p>
+            organization_id (str): <p>Identifies the WorkMail organization for which you create the override.</p>
+            user_id (str): <p>The WorkMail user for which you create the override. Accepts the following types of user identities:</p> <ul> <li> <p>User ID: <code>12345678-1234-1234-1234-123456789012</code> or <code>S-1-1-12-1234567890-123456789-123456789-1234</code> </p> </li> <li> <p>Email address: <code>user@domain.tld</code> </p> </li> <li> <p>User name: <code>user</code> </p> </li> </ul>
+            device_id (str): <p>The mobile device for which you create the override. <code>DeviceId</code> is case insensitive.</p>
+            effect (capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect): <p>The effect of the override, <code>ALLOW</code> or <code>DENY</code>.</p>
+            description (str, optional): <p>A description of the override.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5146,11 +5146,11 @@ class WorkMailClient:
         """<p>Puts a retention policy to the specified organization.</p>
 
         Args:
-            organization_id: <p>The organization ID.</p>
-            id: <p>The retention policy ID.</p>
-            name: <p>The retention policy name.</p>
-            description: <p>The retention policy description.</p>
-            folder_configurations: <p>The retention policy folder configurations.</p>
+            organization_id (str): <p>The organization ID.</p>
+            id (str, optional): <p>The retention policy ID.</p>
+            name (str): <p>The retention policy name.</p>
+            description (str, optional): <p>The retention policy description.</p>
+            folder_configurations (list[capo_workmail.types.folder_configuration.FolderConfiguration]): <p>The retention policy folder configurations.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5218,9 +5218,9 @@ class WorkMailClient:
         """<p>Registers a new domain in WorkMail and SES, and configures it for use by WorkMail. Emails received by SES for this domain are routed to the specified WorkMail organization, and WorkMail has permanent permission to use the specified domain for sending your users' emails.</p>
 
         Args:
-            client_token: <p>Idempotency token used when retrying requests.</p>
-            organization_id: <p>The WorkMail organization under which you're creating the domain.</p>
-            domain_name: <p>The name of the mail domain to create in WorkMail and SES.</p>
+            client_token (str, optional): <p>Idempotency token used when retrying requests.</p>
+            organization_id (str): <p>The WorkMail organization under which you're creating the domain.</p>
+            domain_name (str): <p>The name of the mail domain to create in WorkMail and SES.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5277,9 +5277,9 @@ class WorkMailClient:
         """<p>Registers an existing and disabled user, group, or resource for WorkMail use by associating a mailbox and calendaring capabilities. It performs no change if the user, group, or resource is enabled and fails if the user, group, or resource is deleted. This operation results in the accumulation of costs. For more information, see <a href="https://aws.amazon.com/workmail/pricing">Pricing</a>. The equivalent console functionality for this operation is <i>Enable</i>.</p> <p>Users can either be created by calling the <a>CreateUser</a> API operation or they can be synchronized from your directory. For more information, see <a>DeregisterFromWorkMail</a>.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the user, group, or resource exists.</p>
-            entity_id: <p>The identifier for the user, group, or resource to be updated.</p> <p>The identifier can accept <i>UserId, ResourceId, or GroupId</i>, or <i>Username, Resourcename, or Groupname</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            email: <p>The email for the user, group, or resource to be updated.</p>
+            organization_id (str): <p>The identifier for the organization under which the user, group, or resource exists.</p>
+            entity_id (str): <p>The identifier for the user, group, or resource to be updated.</p> <p>The identifier can accept <i>UserId, ResourceId, or GroupId</i>, or <i>Username, Resourcename, or Groupname</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            email (str): <p>The email for the user, group, or resource to be updated.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -5339,9 +5339,9 @@ class WorkMailClient:
         """<p>Allows the administrator to reset the password for a user.</p>
 
         Args:
-            organization_id: <p>The identifier of the organization that contains the user for which the password is reset.</p>
-            user_id: <p>The identifier of the user for whom the password is reset.</p>
-            password: <p>The new password for the user.</p>
+            organization_id (str): <p>The identifier of the organization that contains the user for which the password is reset.</p>
+            user_id (str): <p>The identifier of the user for whom the password is reset.</p>
+            password (str): <p>The new password for the user.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -5413,14 +5413,14 @@ class WorkMailClient:
         """<p>Starts a mailbox export job to export MIME-format email messages and calendar items from the specified mailbox to the specified Amazon Simple Storage Service (Amazon S3) bucket. For more information, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html">Exporting mailbox content</a> in the <i>WorkMail Administrator Guide</i>.</p>
 
         Args:
-            client_token: <p>The idempotency token for the client request.</p>
-            organization_id: <p>The identifier associated with the organization.</p>
-            entity_id: <p>The identifier of the user or resource associated with the mailbox.</p> <p>The identifier can accept <i>UserId or ResourceId</i>, <i>Username or Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789 , or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            description: <p>The mailbox export job description.</p>
-            role_arn: <p>The ARN of the AWS Identity and Access Management (IAM) role that grants write permission to the S3 bucket.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the symmetric AWS Key Management Service (AWS KMS) key that encrypts the exported mailbox content.</p>
-            s3_bucket_name: <p>The name of the S3 bucket.</p>
-            s3_prefix: <p>The S3 bucket prefix.</p>
+            client_token (str, optional): <p>The idempotency token for the client request.</p>
+            organization_id (str): <p>The identifier associated with the organization.</p>
+            entity_id (str): <p>The identifier of the user or resource associated with the mailbox.</p> <p>The identifier can accept <i>UserId or ResourceId</i>, <i>Username or Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789 , or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            description (str, optional): <p>The mailbox export job description.</p>
+            role_arn (str): <p>The ARN of the AWS Identity and Access Management (IAM) role that grants write permission to the S3 bucket.</p>
+            kms_key_arn (str): <p>The Amazon Resource Name (ARN) of the symmetric AWS Key Management Service (AWS KMS) key that encrypts the exported mailbox content.</p>
+            s3_bucket_name (str): <p>The name of the S3 bucket.</p>
+            s3_prefix (str): <p>The S3 bucket prefix.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5480,8 +5480,8 @@ class WorkMailClient:
         """<p>Applies the specified tags to the specified WorkMailorganization resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tags: <p>The tag key-value pairs.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tags (list[capo_workmail.types.tag.Tag]): <p>The tag key-value pairs.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5537,8 +5537,8 @@ class WorkMailClient:
         """<p>Performs a test on an availability provider to ensure that access is allowed. For EWS, it verifies the provided credentials can be used to successfully log in. For Lambda, it verifies that the Lambda function can be invoked and that the resource access policy was configured to deny anonymous access. An anonymous invocation is one done without providing either a <code>SourceArn</code> or <code>SourceAccount</code> header.</p> <note> <p>The request must contain either one provider definition (<code>EwsProvider</code> or <code>LambdaProvider</code>) or the <code>DomainName</code> parameter. If the <code>DomainName</code> parameter is provided, the configuration stored under the <code>DomainName</code> will be tested.</p> </note>
 
         Args:
-            organization_id: <p>The WorkMail organization where the availability provider will be tested.</p>
-            domain_name: <p>The domain to which the provider applies. If this field is provided, a stored availability provider associated to this domain name will be tested.</p>
+            organization_id (str): <p>The WorkMail organization where the availability provider will be tested.</p>
+            domain_name (str, optional): <p>The domain to which the provider applies. If this field is provided, a stored availability provider associated to this domain name will be tested.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5605,8 +5605,8 @@ class WorkMailClient:
         """<p>Untags the specified tags from the specified WorkMail organization resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_workmail.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource cannot be found.</p>
@@ -5659,10 +5659,10 @@ class WorkMailClient:
         """<p>Updates an existing <code>AvailabilityConfiguration</code> for the given WorkMail organization and domain.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be updated.</p>
-            domain_name: <p>The domain to which the provider applies the availability configuration.</p>
-            ews_provider: <p>The EWS availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>. The previously stored provider will be overridden by the one provided.</p>
-            lambda_provider: <p>The Lambda availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>. The previously stored provider will be overridden by the one provided.</p>
+            organization_id (str): <p>The WorkMail organization for which the <code>AvailabilityConfiguration</code> will be updated.</p>
+            domain_name (str): <p>The domain to which the provider applies the availability configuration.</p>
+            ews_provider (capo_workmail.types.ews_availability_provider.EwsAvailabilityProvider, optional): <p>The EWS availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>. The previously stored provider will be overridden by the one provided.</p>
+            lambda_provider (capo_workmail.types.lambda_availability_provider.LambdaAvailabilityProvider, optional): <p>The Lambda availability provider definition. The request must contain exactly one provider definition, either <code>EwsProvider</code> or <code>LambdaProvider</code>. The previously stored provider will be overridden by the one provided.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5728,8 +5728,8 @@ class WorkMailClient:
         """<p>Updates the default mail domain for an organization. The default mail domain is used by the WorkMail AWS Console to suggest an email address when enabling a mail user. You can only have one default domain.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization for which to list domains.</p>
-            domain_name: <p>The domain name that will become the default domain.</p>
+            organization_id (str): <p>The WorkMail organization for which to list domains.</p>
+            domain_name (str): <p>The domain name that will become the default domain.</p>
 
         Raises:
             capo_workmail.errors.invalid_parameter_exception.InvalidParameterException: <p>One or more of the input parameters don't match the service's restrictions.</p>
@@ -5783,9 +5783,9 @@ class WorkMailClient:
         """<p>Updates attributes in a group.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the group exists.</p>
-            group_id: <p>The identifier for the group to be updated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
-            hidden_from_global_address_list: <p>If enabled, the group is hidden from the global address list.</p>
+            organization_id (str): <p>The identifier for the organization under which the group exists.</p>
+            group_id (str): <p>The identifier for the group to be updated.</p> <p>The identifier can accept <i>GroupId</i>, <i>Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Group ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: group@domain.tld</p> </li> <li> <p>Group name: group</p> </li> </ul>
+            hidden_from_global_address_list (bool, optional): <p>If enabled, the group is hidden from the global address list.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5845,12 +5845,12 @@ class WorkMailClient:
         """<p>Updates an impersonation role for the given WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization that contains the impersonation role to update.</p>
-            impersonation_role_id: <p>The ID of the impersonation role to update.</p>
-            name: <p>The updated impersonation role name.</p>
-            type: <p>The updated impersonation role type.</p>
-            description: <p>The updated impersonation role description.</p>
-            rules: <p>The updated list of rules.</p>
+            organization_id (str): <p>The WorkMail organization that contains the impersonation role to update.</p>
+            impersonation_role_id (str): <p>The ID of the impersonation role to update.</p>
+            name (str): <p>The updated impersonation role name.</p>
+            type (capo_workmail.types.impersonation_role_type.ImpersonationRoleType): <p>The updated impersonation role type.</p>
+            description (str, optional): <p>The updated impersonation role description.</p>
+            rules (list[capo_workmail.types.impersonation_rule.ImpersonationRule]): <p>The updated list of rules.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5909,9 +5909,9 @@ class WorkMailClient:
         """<p>Updates a user's current mailbox quota for a specified organization and user.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization that contains the user for whom to update the mailbox quota.</p>
-            user_id: <p>The identifer for the user for whom to update the mailbox quota.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
-            mailbox_quota: <p>The updated mailbox quota, in MB, for the specified user.</p>
+            organization_id (str): <p>The identifier for the organization that contains the user for whom to update the mailbox quota.</p>
+            user_id (str): <p>The identifer for the user for whom to update the mailbox quota.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
+            mailbox_quota (int): <p>The updated mailbox quota, in MB, for the specified user.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -5992,19 +5992,19 @@ class WorkMailClient:
         """<p>Updates a mobile device access rule for the specified WorkMail organization.</p>
 
         Args:
-            organization_id: <p>The WorkMail organization under which the rule will be updated.</p>
-            mobile_device_access_rule_id: <p>The identifier of the rule to be updated.</p>
-            name: <p>The updated rule name.</p>
-            description: <p>The updated rule description.</p>
-            effect: <p>The effect of the rule when it matches. Allowed values are <code>ALLOW</code> or <code>DENY</code>.</p>
-            device_types: <p>Device types that the updated rule will match.</p>
-            not_device_types: <p>Device types that the updated rule <b>will not</b> match. All other device types will match.</p>
-            device_models: <p>Device models that the updated rule will match.</p>
-            not_device_models: <p>Device models that the updated rule <b>will not</b> match. All other device models will match.</p>
-            device_operating_systems: <p>Device operating systems that the updated rule will match.</p>
-            not_device_operating_systems: <p>Device operating systems that the updated rule <b>will not</b> match. All other device operating systems will match.</p>
-            device_user_agents: <p>User agents that the updated rule will match.</p>
-            not_device_user_agents: <p>User agents that the updated rule <b>will not</b> match. All other user agents will match.</p>
+            organization_id (str): <p>The WorkMail organization under which the rule will be updated.</p>
+            mobile_device_access_rule_id (str): <p>The identifier of the rule to be updated.</p>
+            name (str): <p>The updated rule name.</p>
+            description (str, optional): <p>The updated rule description.</p>
+            effect (capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect): <p>The effect of the rule when it matches. Allowed values are <code>ALLOW</code> or <code>DENY</code>.</p>
+            device_types (list[str], optional): <p>Device types that the updated rule will match.</p>
+            not_device_types (list[str], optional): <p>Device types that the updated rule <b>will not</b> match. All other device types will match.</p>
+            device_models (list[str], optional): <p>Device models that the updated rule will match.</p>
+            not_device_models (list[str], optional): <p>Device models that the updated rule <b>will not</b> match. All other device models will match.</p>
+            device_operating_systems (list[str], optional): <p>Device operating systems that the updated rule will match.</p>
+            not_device_operating_systems (list[str], optional): <p>Device operating systems that the updated rule <b>will not</b> match. All other device operating systems will match.</p>
+            device_user_agents (list[str], optional): <p>User agents that the updated rule will match.</p>
+            not_device_user_agents (list[str], optional): <p>User agents that the updated rule <b>will not</b> match. All other user agents will match.</p>
 
         Raises:
             capo_workmail.errors.entity_not_found_exception.EntityNotFoundException: <p>The identifier supplied for the user, group, or resource does not exist in your organization.</p>
@@ -6075,9 +6075,9 @@ class WorkMailClient:
         """<p>Updates the primary email for a user, group, or resource. The current email is moved into the list of aliases (or swapped between an existing alias and the current primary email), and the email provided in the input is promoted as the primary.</p>
 
         Args:
-            organization_id: <p>The organization that contains the user, group, or resource to update.</p>
-            entity_id: <p>The user, group, or resource to update.</p> <p>The identifier can accept <i>UseriD, ResourceId, or GroupId</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
-            email: <p>The value of the email to be updated as primary.</p>
+            organization_id (str): <p>The organization that contains the user, group, or resource to update.</p>
+            entity_id (str): <p>The user, group, or resource to update.</p> <p>The identifier can accept <i>UseriD, ResourceId, or GroupId</i>, <i>Username, Resourcename, or Groupname</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Entity ID: 12345678-1234-1234-1234-123456789012, r-0123456789a0123456789b0123456789, or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: entity@domain.tld</p> </li> <li> <p>Entity name: entity</p> </li> </ul>
+            email (str): <p>The value of the email to be updated as primary.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>
@@ -6146,13 +6146,13 @@ class WorkMailClient:
         """<p>Updates data for the resource. To have the latest information, it must be preceded by a <a>DescribeResource</a> call. The dataset in the request should be the one expected when performing another <code>DescribeResource</code> call.</p>
 
         Args:
-            organization_id: <p>The identifier associated with the organization for which the resource is updated.</p>
-            resource_id: <p>The identifier of the resource to be updated.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
-            name: <p>The name of the resource to be updated.</p>
-            booking_options: <p>The resource's booking options to be updated.</p>
-            description: <p>Updates the resource description.</p>
-            type: <p>Updates the resource type.</p>
-            hidden_from_global_address_list: <p>If enabled, the resource is hidden from the global address list.</p>
+            organization_id (str): <p>The identifier associated with the organization for which the resource is updated.</p>
+            resource_id (str): <p>The identifier of the resource to be updated.</p> <p>The identifier can accept <i>ResourceId</i>, <i>Resourcename</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>Resource ID: r-0123456789a0123456789b0123456789</p> </li> <li> <p>Email address: resource@domain.tld</p> </li> <li> <p>Resource name: resource</p> </li> </ul>
+            name (str, optional): <p>The name of the resource to be updated.</p>
+            booking_options (capo_workmail.types.booking_options.BookingOptions, optional): <p>The resource's booking options to be updated.</p>
+            description (str, optional): <p>Updates the resource description.</p>
+            type (capo_workmail.types.resource_type.ResourceType, optional): <p>Updates the resource type.</p>
+            hidden_from_global_address_list (bool, optional): <p>If enabled, the resource is hidden from the global address list.</p>
 
         Raises:
             capo_workmail.errors.directory_unavailable_exception.DirectoryUnavailableException: <p>The directory is unavailable. It might be located in another Region or deleted.</p>
@@ -6250,24 +6250,24 @@ class WorkMailClient:
         """<p>Updates data for the user. To have the latest information, it must be preceded by a <a>DescribeUser</a> call. The dataset in the request should be the one expected when performing another <code>DescribeUser</code> call.</p>
 
         Args:
-            organization_id: <p>The identifier for the organization under which the user exists.</p>
-            user_id: <p>The identifier for the user to be updated.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
-            role: <p>Updates the user role.</p> <p>You cannot pass <i>SYSTEM_USER</i> or <i>RESOURCE</i>.</p>
-            display_name: <p>Updates the display name of the user.</p>
-            first_name: <p>Updates the user's first name.</p>
-            last_name: <p>Updates the user's last name.</p>
-            hidden_from_global_address_list: <p>If enabled, the user is hidden from the global address list.</p>
-            initials: <p>Updates the user's initials.</p>
-            telephone: <p>Updates the user's contact details.</p>
-            street: <p>Updates the user's street address.</p>
-            job_title: <p>Updates the user's job title.</p>
-            city: <p>Updates the user's city.</p>
-            company: <p>Updates the user's company.</p>
-            zip_code: <p>Updates the user's zip code.</p>
-            department: <p>Updates the user's department.</p>
-            country: <p>Updates the user's country.</p>
-            office: <p>Updates the user's office.</p>
-            identity_provider_user_id: <p>User ID from the IAM Identity Center. If this parameter is empty it will be updated automatically when the user logs in for the first time to the mailbox associated with WorkMail.</p>
+            organization_id (str): <p>The identifier for the organization under which the user exists.</p>
+            user_id (str): <p>The identifier for the user to be updated.</p> <p>The identifier can be the <i>UserId</i>, <i>Username</i>, or <i>email</i>. The following identity formats are available:</p> <ul> <li> <p>User ID: 12345678-1234-1234-1234-123456789012 or S-1-1-12-1234567890-123456789-123456789-1234</p> </li> <li> <p>Email address: user@domain.tld</p> </li> <li> <p>User name: user</p> </li> </ul>
+            role (capo_workmail.types.user_role.UserRole, optional): <p>Updates the user role.</p> <p>You cannot pass <i>SYSTEM_USER</i> or <i>RESOURCE</i>.</p>
+            display_name (str, optional): <p>Updates the display name of the user.</p>
+            first_name (str, optional): <p>Updates the user's first name.</p>
+            last_name (str, optional): <p>Updates the user's last name.</p>
+            hidden_from_global_address_list (bool, optional): <p>If enabled, the user is hidden from the global address list.</p>
+            initials (str, optional): <p>Updates the user's initials.</p>
+            telephone (str, optional): <p>Updates the user's contact details.</p>
+            street (str, optional): <p>Updates the user's street address.</p>
+            job_title (str, optional): <p>Updates the user's job title.</p>
+            city (str, optional): <p>Updates the user's city.</p>
+            company (str, optional): <p>Updates the user's company.</p>
+            zip_code (str, optional): <p>Updates the user's zip code.</p>
+            department (str, optional): <p>Updates the user's department.</p>
+            country (str, optional): <p>Updates the user's country.</p>
+            office (str, optional): <p>Updates the user's office.</p>
+            identity_provider_user_id (str, optional): <p>User ID from the IAM Identity Center. If this parameter is empty it will be updated automatically when the user logs in for the first time to the mailbox associated with WorkMail.</p>
 
         Raises:
             capo_workmail.errors.directory_service_authentication_failed_exception.DirectoryServiceAuthenticationFailedException: <p>The directory service doesn't recognize the credentials supplied by WorkMail.</p>

@@ -46,7 +46,7 @@ class TaggingResource:
         """<p>List the tags associated with the specified resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -96,8 +96,8 @@ class TaggingResource:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>Tags to associate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_bedrock.types.tag.Tag]): <p>Tags to associate with the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -149,8 +149,8 @@ class TaggingResource:
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
-            tag_keys: <p>Tag keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
+            tag_keys (list[str]): <p>Tag keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -207,7 +207,7 @@ class AsyncTaggingResource:
         """<p>List the tags associated with the specified resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -258,8 +258,8 @@ class AsyncTaggingResource:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>Tags to associate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_bedrock.types.tag.Tag]): <p>Tags to associate with the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -312,8 +312,8 @@ class AsyncTaggingResource:
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
-            tag_keys: <p>Tag keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
+            tag_keys (list[str]): <p>Tag keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

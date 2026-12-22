@@ -82,14 +82,14 @@ class AgentSpaceResource:
         """<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>
 
         Args:
-            name: <p>The name of the AgentSpace.</p>
-            description: <p>The description of the AgentSpace.</p>
-            locale: <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            client_token: <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
-            tags: <p>Tags to add to the AgentSpace at creation time.</p>
-            preferences: <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+            name (str): <p>The name of the AgentSpace.</p>
+            description (str, optional): <p>The description of the AgentSpace.</p>
+            locale (str, optional): <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            client_token (str, optional): <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the AgentSpace at creation time.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -183,8 +183,8 @@ class AgentSpaceResource:
         """<p>Retrieves detailed information about a specific AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            included_data: <p>How much data to include in the response.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -260,12 +260,12 @@ class AgentSpaceResource:
         """<p>Updates the information of an existing AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            name: <p>The updated name of the AgentSpace.</p>
-            description: <p>The updated description of the AgentSpace.</p>
-            locale: <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
-            preferences: <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            name (str, optional): <p>The updated name of the AgentSpace.</p>
+            description (str, optional): <p>The updated description of the AgentSpace.</p>
+            locale (str, optional): <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -351,7 +351,7 @@ class AgentSpaceResource:
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -405,8 +405,8 @@ class AgentSpaceResource:
         """<p>Disable the Operator App for the specified AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. idc</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow, optional): <p>The authentication flow configured for the operator App. e.g. idc</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -471,14 +471,14 @@ class AgentSpaceResource:
         """<p>Enable the Operator App to access the given AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
-            operator_app_role_arn: <p>The IAM role end users assume to access AIDevOps APIs</p>
-            idc_instance_arn: <p>The IdC instance Arn used to create an IdC auth application</p>
-            issuer_url: <p>The OIDC issuer URL of the external Identity Provider</p>
-            idp_client_id: <p>The OIDC client ID for the IdP application</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
-            provider: <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow): <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
+            operator_app_role_arn (str): <p>The IAM role end users assume to access AIDevOps APIs</p>
+            idc_instance_arn (str, optional): <p>The IdC instance Arn used to create an IdC auth application</p>
+            issuer_url (str, optional): <p>The OIDC issuer URL of the external Identity Provider</p>
+            idp_client_id (str, optional): <p>The OIDC client ID for the IdP application</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
+            provider (str, optional): <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -554,7 +554,7 @@ class AgentSpaceResource:
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -610,8 +610,8 @@ class AgentSpaceResource:
         """<p>Update the external Identity Provider configuration for the Operator App</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -680,9 +680,9 @@ class AgentSpaceResource:
         """<p>Lists all AgentSpaces with optional pagination.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            included_data: <p>How much data to include in the response.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -765,14 +765,14 @@ class AsyncAgentSpaceResource:
         """<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>
 
         Args:
-            name: <p>The name of the AgentSpace.</p>
-            description: <p>The description of the AgentSpace.</p>
-            locale: <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            client_token: <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
-            tags: <p>Tags to add to the AgentSpace at creation time.</p>
-            preferences: <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+            name (str): <p>The name of the AgentSpace.</p>
+            description (str, optional): <p>The description of the AgentSpace.</p>
+            locale (str, optional): <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            client_token (str, optional): <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the AgentSpace at creation time.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -867,8 +867,8 @@ class AsyncAgentSpaceResource:
         """<p>Retrieves detailed information about a specific AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            included_data: <p>How much data to include in the response.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -945,12 +945,12 @@ class AsyncAgentSpaceResource:
         """<p>Updates the information of an existing AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            name: <p>The updated name of the AgentSpace.</p>
-            description: <p>The updated description of the AgentSpace.</p>
-            locale: <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
-            preferences: <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            name (str, optional): <p>The updated name of the AgentSpace.</p>
+            description (str, optional): <p>The updated description of the AgentSpace.</p>
+            locale (str, optional): <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1037,7 +1037,7 @@ class AsyncAgentSpaceResource:
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1092,8 +1092,8 @@ class AsyncAgentSpaceResource:
         """<p>Disable the Operator App for the specified AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. idc</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow, optional): <p>The authentication flow configured for the operator App. e.g. idc</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1159,14 +1159,14 @@ class AsyncAgentSpaceResource:
         """<p>Enable the Operator App to access the given AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
-            operator_app_role_arn: <p>The IAM role end users assume to access AIDevOps APIs</p>
-            idc_instance_arn: <p>The IdC instance Arn used to create an IdC auth application</p>
-            issuer_url: <p>The OIDC issuer URL of the external Identity Provider</p>
-            idp_client_id: <p>The OIDC client ID for the IdP application</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
-            provider: <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow): <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
+            operator_app_role_arn (str): <p>The IAM role end users assume to access AIDevOps APIs</p>
+            idc_instance_arn (str, optional): <p>The IdC instance Arn used to create an IdC auth application</p>
+            issuer_url (str, optional): <p>The OIDC issuer URL of the external Identity Provider</p>
+            idp_client_id (str, optional): <p>The OIDC client ID for the IdP application</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
+            provider (str, optional): <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1243,7 +1243,7 @@ class AsyncAgentSpaceResource:
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1300,8 +1300,8 @@ class AsyncAgentSpaceResource:
         """<p>Update the external Identity Provider configuration for the Operator App</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1371,9 +1371,9 @@ class AsyncAgentSpaceResource:
         """<p>Lists all AgentSpaces with optional pagination.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            included_data: <p>How much data to include in the response.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>

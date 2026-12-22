@@ -487,10 +487,10 @@ class AsyncSecurityAgentClient:
         """<p>Uploads an artifact to an agent space. Artifacts provide additional context for security testing, such as architecture diagrams, API specifications, or configuration files.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to add the artifact to.</p>
-            artifact_content: <p>The binary content of the artifact to upload.</p>
-            artifact_type: <p>The file type of the artifact. Valid values include TXT, PNG, JPEG, MD, PDF, DOCX, DOC, JSON, and YAML.</p>
-            file_name: <p>The file name of the artifact.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to add the artifact to.</p>
+            artifact_content (bytes): <p>The binary content of the artifact to upload.</p>
+            artifact_type (capo_securityagent.types.artifact_type.ArtifactType): <p>The file type of the artifact. Valid values include TXT, PNG, JPEG, MD, PDF, DOCX, DOC, JSON, and YAML.</p>
+            file_name (str): <p>The file name of the artifact.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -544,8 +544,8 @@ class AsyncSecurityAgentClient:
         """<p>Batch creates security requirements in a customer managed pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to add requirements to.</p>
-            security_requirements: <p>The list of security requirements to create.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to add requirements to.</p>
+            security_requirements (list[capo_securityagent.types.create_security_requirement_entry.CreateSecurityRequirementEntry]): <p>The list of security requirements to create.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -599,8 +599,8 @@ class AsyncSecurityAgentClient:
         """<p>Deletes one or more code reviews from an agent space.</p>
 
         Args:
-            code_review_ids: <p>The list of code review identifiers to delete.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the code reviews to delete.</p>
+            code_review_ids (list[str]): <p>The list of code review identifiers to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the code reviews to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -647,8 +647,8 @@ class AsyncSecurityAgentClient:
         """<p>Deletes one or more pentests from an agent space.</p>
 
         Args:
-            pentest_ids: <p>The list of pentest identifiers to delete.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the pentests to delete.</p>
+            pentest_ids (list[str]): <p>The list of pentest identifiers to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the pentests to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -707,8 +707,8 @@ class AsyncSecurityAgentClient:
         """<p>Batch deletes security requirements from a customer managed pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to remove requirements from.</p>
-            security_requirement_names: <p>The list of security requirement names to delete.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to remove requirements from.</p>
+            security_requirement_names (list[str]): <p>The list of security requirement names to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -761,8 +761,8 @@ class AsyncSecurityAgentClient:
         """<p>Deletes one or more threat models from an agent space.</p>
 
         Args:
-            threat_model_ids: <p>The list of threat model identifiers to delete.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the threat models to delete.</p>
+            threat_model_ids (list[str]): <p>The list of threat model identifiers to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the threat models to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -811,10 +811,10 @@ class AsyncSecurityAgentClient:
         """<p>Disassociates a batch of findings from their linked issues.</p>
 
         Args:
-            agent_space_id: <p>The identifier of the agent space where the job exists.</p>
-            pentest_job_id: <p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>
-            code_review_job_id: <p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>
-            finding_ids: <p>The identifiers of the findings to disassociate from their issues. Each must belong to the specified job.</p>
+            agent_space_id (str): <p>The identifier of the agent space where the job exists.</p>
+            pentest_job_id (str, optional): <p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>
+            code_review_job_id (str, optional): <p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>
+            finding_ids (list[str]): <p>The identifiers of the findings to disassociate from their issues. Each must belong to the specified job.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -875,11 +875,11 @@ class AsyncSecurityAgentClient:
         """<p>Exports a batch of findings to the connected issue tracker as issues.</p>
 
         Args:
-            agent_space_id: <p>The identifier of the agent space where the job exists.</p>
-            pentest_job_id: <p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>
-            code_review_job_id: <p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>
-            issue_destination: <p>The destination issue-tracker project the findings are exported to. Must be a connected capability of the agent space.</p>
-            finding_ids: <p>The identifiers of the findings to export. Each must belong to the specified job.</p>
+            agent_space_id (str): <p>The identifier of the agent space where the job exists.</p>
+            pentest_job_id (str, optional): <p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>
+            code_review_job_id (str, optional): <p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>
+            issue_destination (capo_securityagent.types.issue_destination.IssueDestination): <p>The destination issue-tracker project the findings are exported to. Must be a connected capability of the agent space.</p>
+            finding_ids (list[str]): <p>The identifiers of the findings to export. Each must belong to the specified job.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -938,8 +938,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves metadata for one or more artifacts in an agent space.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the artifacts.</p>
-            artifact_ids: <p>The list of artifact identifiers to retrieve metadata for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the artifacts.</p>
+            artifact_ids (list[str]): <p>The list of artifact identifiers to retrieve metadata for.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -991,8 +991,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more code review jobs in an agent space.</p>
 
         Args:
-            code_review_job_ids: <p>The list of code review job identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the code review jobs.</p>
+            code_review_job_ids (list[str]): <p>The list of code review job identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the code review jobs.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1039,8 +1039,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more tasks within a code review job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the tasks.</p>
-            code_review_job_task_ids: <p>The list of task identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the tasks.</p>
+            code_review_job_task_ids (list[str]): <p>The list of task identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1087,8 +1087,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more code reviews in an agent space.</p>
 
         Args:
-            code_review_ids: <p>The list of code review identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the code reviews.</p>
+            code_review_ids (list[str]): <p>The list of code review identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the code reviews.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1147,8 +1147,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more security findings in an agent space.</p>
 
         Args:
-            finding_ids: <p>The list of finding identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the findings.</p>
+            finding_ids (list[str]): <p>The list of finding identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the findings.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1195,8 +1195,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more pentest jobs in an agent space.</p>
 
         Args:
-            pentest_job_ids: <p>The list of pentest job identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the pentest jobs.</p>
+            pentest_job_ids (list[str]): <p>The list of pentest job identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the pentest jobs.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1255,8 +1255,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more tasks within a pentest job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the tasks.</p>
-            task_ids: <p>The list of task identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the tasks.</p>
+            task_ids (list[str]): <p>The list of task identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1303,8 +1303,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more pentests in an agent space.</p>
 
         Args:
-            pentest_ids: <p>The list of pentest identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the pentests.</p>
+            pentest_ids (list[str]): <p>The list of pentest identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the pentests.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1361,8 +1361,8 @@ class AsyncSecurityAgentClient:
         """<p>Batch retrieves security requirements from a pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to retrieve requirements from.</p>
-            security_requirement_names: <p>The list of security requirement names to retrieve.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to retrieve requirements from.</p>
+            security_requirement_names (list[str]): <p>The list of security requirement names to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1414,8 +1414,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more threat model jobs in an agent space.</p>
 
         Args:
-            threat_model_job_ids: <p>The list of threat model job identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the threat model jobs.</p>
+            threat_model_job_ids (list[str]): <p>The list of threat model job identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the threat model jobs.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1462,8 +1462,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more tasks within a threat model job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the tasks.</p>
-            threat_model_job_task_ids: <p>The list of task identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the tasks.</p>
+            threat_model_job_task_ids (list[str]): <p>The list of task identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1510,8 +1510,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more threat models in an agent space.</p>
 
         Args:
-            threat_model_ids: <p>The list of threat model identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the threat models.</p>
+            threat_model_ids (list[str]): <p>The list of threat model identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the threat models.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1568,8 +1568,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more threats.</p>
 
         Args:
-            threat_ids: <p>The list of threat identifiers to retrieve.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
+            threat_ids (list[str]): <p>The list of threat identifiers to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1616,8 +1616,8 @@ class AsyncSecurityAgentClient:
         """<p>Batch updates security requirements within a customer managed pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack containing the requirements to update.</p>
-            security_requirements: <p>The list of security requirement updates to apply.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack containing the requirements to update.</p>
+            security_requirements (list[capo_securityagent.types.update_security_requirement_entry.UpdateSecurityRequirementEntry]): <p>The list of security requirement updates to apply.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1690,16 +1690,16 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new code review configuration in an agent space. A code review defines the parameters for automated security-focused code analysis.</p>
 
         Args:
-            title: <p>The title of the code review.</p>
-            agent_space_id: <p>The unique identifier of the agent space to create the code review in.</p>
-            assets: <p>The assets to include in the code review, such as documents and source code.</p>
-            service_role: <p>The IAM service role to use for the code review.</p>
-            log_config: <p>The CloudWatch Logs configuration for the code review.</p>
-            code_remediation_strategy: <p>The code remediation strategy for the code review. Valid values are AUTOMATIC and DISABLED.</p>
-            validation_mode: <p>The validation mode for the code review. Valid values are SIMULATED and DISABLED.</p>
-            max_task_hours: <p>The maximum number of billable task hours allowed for jobs started from this code review. Must be a positive number. If not set, jobs run to completion with no budget cap.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
-            report_filters: <p>The report-generation filters applied when the report is exported.</p>
+            title (str): <p>The title of the code review.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to create the code review in.</p>
+            assets (capo_securityagent.types.assets.Assets): <p>The assets to include in the code review, such as documents and source code.</p>
+            service_role (str, optional): <p>The IAM service role to use for the code review.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The CloudWatch Logs configuration for the code review.</p>
+            code_remediation_strategy (capo_securityagent.types.code_remediation_strategy.CodeRemediationStrategy, optional): <p>The code remediation strategy for the code review. Valid values are AUTOMATIC and DISABLED.</p>
+            validation_mode (capo_securityagent.types.validation_mode.ValidationMode, optional): <p>The validation mode for the code review. Valid values are SIMULATED and DISABLED.</p>
+            max_task_hours (float, optional): <p>The maximum number of billable task hours allowed for jobs started from this code review. Must be a positive number. If not set, jobs run to completion with no budget cap.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
+            report_filters (capo_securityagent.types.report_filters.ReportFilters, optional): <p>The report-generation filters applied when the report is exported.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1789,11 +1789,11 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new membership, granting a user or group access to an agent space within an application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application that contains the agent space.</p>
-            agent_space_id: <p>The unique identifier of the agent space to grant access to.</p>
-            membership_id: <p>The unique identifier for the membership.</p>
-            member_type: <p>The type of member. Use USER for an individual user or GROUP for an IAM Identity Center group. All members of a group have access to the agent space.</p>
-            config: <p>The configuration for the membership, such as the user role.</p>
+            application_id (str): <p>The unique identifier of the application that contains the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to grant access to.</p>
+            membership_id (str): <p>The unique identifier for the membership.</p>
+            member_type (capo_securityagent.types.membership_type.MembershipType): <p>The type of member. Use USER for an individual user or GROUP for an IAM Identity Center group. All members of a group have access to the agent space.</p>
+            config (capo_securityagent.types.membership_config.MembershipConfig, optional): <p>The configuration for the membership, such as the user role.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1878,21 +1878,21 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new pentest configuration in an agent space. A pentest defines the security test parameters, including target assets, risk type exclusions, and logging configuration.</p>
 
         Args:
-            title: <p>The title of the pentest.</p>
-            agent_space_id: <p>The unique identifier of the agent space to create the pentest in.</p>
-            assets: <p>The assets to include in the pentest, such as endpoints, actors, documents, and source code.</p>
-            exclude_risk_types: <p>The list of risk types to exclude from the pentest.</p>
-            service_role: <p>The IAM service role to use for the pentest.</p>
-            log_config: <p>The CloudWatch Logs configuration for the pentest.</p>
-            vpc_config: <p>The VPC configuration for the pentest.</p>
-            network_traffic_config: <p>The network traffic configuration for the pentest, including custom headers and traffic rules.</p>
-            code_remediation_strategy: <p>The code remediation strategy for the pentest. Valid values are AUTOMATIC and DISABLED.</p>
-            clean_up_strategy: <p>The strategy for cleaning up resources after pentest job completion. Valid values are BEST_EFFORT_DELETE and RETAIN_ALL.</p>
-            disable_managed_skills: <p>A list of managed skills to disable for this pentest. Valid values include FINDING_PERSONALIZATION and LOGIN_OPTIMIZATION.</p>
-            max_task_hours: <p>The maximum number of billable task hours allowed for jobs started from this pentest. Must be a positive number. If not set, jobs run to completion with no budget cap.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
-            report_filters: <p>The report-generation filters applied when the report is exported.</p>
-            cicd_configuration: <p>The CI/CD pentesting configuration to apply to the pentest.</p>
+            title (str): <p>The title of the pentest.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to create the pentest in.</p>
+            assets (capo_securityagent.types.assets.Assets, optional): <p>The assets to include in the pentest, such as endpoints, actors, documents, and source code.</p>
+            exclude_risk_types (list[capo_securityagent.types.risk_type.RiskType], optional): <p>The list of risk types to exclude from the pentest.</p>
+            service_role (str, optional): <p>The IAM service role to use for the pentest.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The CloudWatch Logs configuration for the pentest.</p>
+            vpc_config (capo_securityagent.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the pentest.</p>
+            network_traffic_config (capo_securityagent.types.network_traffic_config.NetworkTrafficConfig, optional): <p>The network traffic configuration for the pentest, including custom headers and traffic rules.</p>
+            code_remediation_strategy (capo_securityagent.types.code_remediation_strategy.CodeRemediationStrategy, optional): <p>The code remediation strategy for the pentest. Valid values are AUTOMATIC and DISABLED.</p>
+            clean_up_strategy (capo_securityagent.types.clean_up_strategy.CleanUpStrategy, optional): <p>The strategy for cleaning up resources after pentest job completion. Valid values are BEST_EFFORT_DELETE and RETAIN_ALL.</p>
+            disable_managed_skills (list[capo_securityagent.types.skill_type.SkillType], optional): <p>A list of managed skills to disable for this pentest. Valid values include FINDING_PERSONALIZATION and LOGIN_OPTIMIZATION.</p>
+            max_task_hours (float, optional): <p>The maximum number of billable task hours allowed for jobs started from this pentest. Must be a positive number. If not set, jobs run to completion with no budget cap.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
+            report_filters (capo_securityagent.types.report_filters.ReportFilters, optional): <p>The report-generation filters applied when the report is exported.</p>
+            cicd_configuration (capo_securityagent.types.ci_cd_configuration.CiCdConfiguration, optional): <p>The CI/CD pentesting configuration to apply to the pentest.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2016,22 +2016,22 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new threat under a threat model job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            threat_job_id: <p>The unique identifier of the threat model job the threat belongs to.</p>
-            title: <p>A short title summarizing the threat.</p>
-            statement: <p>The natural-language threat statement.</p>
-            severity: <p>The severity level of the threat.</p>
-            comments: <p>Optional customer comment on the threat.</p>
-            stride: <p>The STRIDE categories applicable to this threat.</p>
-            threat_source: <p>The actor or origin of the threat.</p>
-            prerequisites: <p>The conditions required for the threat to be exploitable.</p>
-            threat_action: <p>What the threat source can do.</p>
-            threat_impact: <p>The direct consequence of the threat action.</p>
-            impacted_goal: <p>The security goals affected by the threat.</p>
-            impacted_assets: <p>The specific assets affected by the threat.</p>
-            anchor: <p>The DFD element this threat is anchored to.</p>
-            evidence: <p>The source code files supporting the threat.</p>
-            recommendation: <p>The recommended mitigation guidance for this threat.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            threat_job_id (str): <p>The unique identifier of the threat model job the threat belongs to.</p>
+            title (str, optional): <p>A short title summarizing the threat.</p>
+            statement (str, optional): <p>The natural-language threat statement.</p>
+            severity (capo_securityagent.types.threat_severity.ThreatSeverity, optional): <p>The severity level of the threat.</p>
+            comments (str, optional): <p>Optional customer comment on the threat.</p>
+            stride (list[capo_securityagent.types.stride_category.StrideCategory], optional): <p>The STRIDE categories applicable to this threat.</p>
+            threat_source (str, optional): <p>The actor or origin of the threat.</p>
+            prerequisites (str, optional): <p>The conditions required for the threat to be exploitable.</p>
+            threat_action (str, optional): <p>What the threat source can do.</p>
+            threat_impact (str, optional): <p>The direct consequence of the threat action.</p>
+            impacted_goal (list[str], optional): <p>The security goals affected by the threat.</p>
+            impacted_assets (list[str], optional): <p>The specific assets affected by the threat.</p>
+            anchor (capo_securityagent.types.threat_anchor_shape.ThreatAnchorShape, optional): <p>The DFD element this threat is anchored to.</p>
+            evidence (list[capo_securityagent.types.threat_evidence_shape.ThreatEvidenceShape], optional): <p>The source code files supporting the threat.</p>
+            recommendation (str, optional): <p>The recommended mitigation guidance for this threat.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2118,14 +2118,14 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new threat model configuration in an agent space. A threat model defines the parameters for automated threat analysis.</p>
 
         Args:
-            title: <p>The title of the threat model.</p>
-            agent_space_id: <p>The unique identifier of the agent space to create the threat model in.</p>
-            description: <p>A description of the application or system being threat modeled.</p>
-            assets: <p>The assets to include in the threat model.</p>
-            scope_docs: <p>The scoped documents for the agent to focus on during threat modeling.</p>
-            service_role: <p>The IAM service role to use for the threat model.</p>
-            log_config: <p>The CloudWatch Logs configuration for the threat model.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
+            title (str): <p>The title of the threat model.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to create the threat model in.</p>
+            description (str, optional): <p>A description of the application or system being threat modeled.</p>
+            assets (capo_securityagent.types.assets.Assets, optional): <p>The assets to include in the threat model.</p>
+            scope_docs (list[capo_securityagent.types.document_info.DocumentInfo], optional): <p>The scoped documents for the agent to focus on during threat modeling.</p>
+            service_role (str): <p>The IAM service role to use for the threat model.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The CloudWatch Logs configuration for the threat model.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2206,8 +2206,8 @@ class AsyncSecurityAgentClient:
         """<p>Deletes an artifact from an agent space.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the artifact.</p>
-            artifact_id: <p>The unique identifier of the artifact to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the artifact.</p>
+            artifact_id (str): <p>The unique identifier of the artifact to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2263,10 +2263,10 @@ class AsyncSecurityAgentClient:
         """<p>Deletes a membership, revoking a user's or group's access to an agent space.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application that contains the agent space.</p>
-            agent_space_id: <p>The unique identifier of the agent space to revoke access from.</p>
-            membership_id: <p>The unique identifier of the membership to delete.</p>
-            member_type: <p>The type of member to remove.</p>
+            application_id (str): <p>The unique identifier of the application that contains the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to revoke access from.</p>
+            membership_id (str): <p>The unique identifier of the membership to delete.</p>
+            member_type (capo_securityagent.types.membership_type.MembershipType, optional): <p>The type of member to remove.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2316,8 +2316,8 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves an artifact from an agent space.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the artifact.</p>
-            artifact_id: <p>The unique identifier of the artifact to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the artifact.</p>
+            artifact_id (str): <p>The unique identifier of the artifact to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2369,8 +2369,8 @@ class AsyncSecurityAgentClient:
         """<p>Imports security requirements from uploaded documents into a customer managed security requirement pack. The import process asynchronously extracts and generates structured security requirements from the provided source files.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to import requirements into.</p>
-            input: <p>The import source containing the documents to extract security requirements from.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to import requirements into.</p>
+            input (capo_securityagent.types.import_source.ImportSource): <p>The import source containing the documents to extract security requirements from.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2439,11 +2439,11 @@ class AsyncSecurityAgentClient:
         """<p>Initiates the OAuth registration flow with a third-party provider. Returns a redirect URL and CSRF state token for completing the authorization.</p>
 
         Args:
-            provider: <p>The provider to initiate registration with.</p>
-            target_url: <p>The HTTPS URL of a self-managed provider instance. Omit for SaaS providers.</p>
-            organization_name: <p>The name of the organization to connect.</p>
-            client_id: <p>The client ID of the OAuth application registered on your self-managed provider instance.</p>
-            client_secret: <p>The client secret of the OAuth application registered on your self-managed provider instance.</p>
+            provider (capo_securityagent.types.provider.Provider): <p>The provider to initiate registration with.</p>
+            target_url (str, optional): <p>The HTTPS URL of a self-managed provider instance. Omit for SaaS providers.</p>
+            organization_name (str, optional): <p>The name of the organization to connect.</p>
+            client_id (str, optional): <p>The client ID of the OAuth application registered on your self-managed provider instance.</p>
+            client_secret (str, optional): <p>The client secret of the OAuth application registered on your self-managed provider instance.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2518,11 +2518,11 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of the email MFA messages received for an actor at its server-generated email address, most recent first.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            agent_space_id: <p>The unique identifier of the agent space that owns the pentest.</p>
-            pentest_id: <p>The unique identifier of the pentest that the actor belongs to.</p>
-            actor_identifier: <p>The identifier of the actor whose messages to list. The identifier is case-insensitive.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that owns the pentest.</p>
+            pentest_id (str): <p>The unique identifier of the pentest that the actor belongs to.</p>
+            actor_identifier (str): <p>The identifier of the actor whose messages to list. The identifier is case-insensitive.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2613,9 +2613,9 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of artifact summaries for the specified agent space.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to list artifacts for.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list artifacts for.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2696,10 +2696,10 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of code review job summaries for the specified code review configuration.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            code_review_id: <p>The unique identifier of the code review to list jobs for.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            code_review_id (str): <p>The unique identifier of the code review to list jobs for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2780,12 +2780,12 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of task summaries for the specified code review job, optionally filtered by step name or category.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            code_review_job_id: <p>The unique identifier of the code review job to list tasks for.</p>
-            step_name: <p>Filter tasks by step name.</p>
-            category_name: <p>Filter tasks by category name.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            code_review_job_id (str, optional): <p>The unique identifier of the code review job to list tasks for.</p>
+            step_name (capo_securityagent.types.step_name.StepName, optional): <p>Filter tasks by step name.</p>
+            category_name (str, optional): <p>Filter tasks by category name.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2872,9 +2872,9 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of code review summaries for the specified agent space.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            agent_space_id: <p>The unique identifier of the agent space to list code reviews for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list code reviews for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2953,11 +2953,11 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of endpoints discovered during a pentest job execution.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job to list discovered endpoints for.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            prefix: <p>A prefix to filter discovered endpoints by URI.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            pentest_job_id (str): <p>The unique identifier of the pentest job to list discovered endpoints for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            prefix (str, optional): <p>A prefix to filter discovered endpoints by URI.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3052,16 +3052,16 @@ class AsyncSecurityAgentClient:
         """<p>Lists the security findings for a pentest job.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job to list findings for.</p>
-            code_review_job_id: <p>The unique identifier of the code review job to list findings for. Mutually exclusive with pentestJobId.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            risk_type: <p>Filter findings by risk type.</p>
-            risk_level: <p>Filter findings by risk level.</p>
-            status: <p>Filter findings by status.</p>
-            confidence: <p>Filter findings by confidence level.</p>
-            name: <p>Filter findings by name.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            pentest_job_id (str, optional): <p>The unique identifier of the pentest job to list findings for.</p>
+            code_review_job_id (str, optional): <p>The unique identifier of the code review job to list findings for. Mutually exclusive with pentestJobId.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            risk_type (str, optional): <p>Filter findings by risk type.</p>
+            risk_level (capo_securityagent.types.risk_level.RiskLevel, optional): <p>Filter findings by risk level.</p>
+            status (capo_securityagent.types.finding_status.FindingStatus, optional): <p>Filter findings by status.</p>
+            confidence (capo_securityagent.types.confidence_level.ConfidenceLevel, optional): <p>Filter findings by confidence level.</p>
+            name (str, optional): <p>Filter findings by name.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3174,11 +3174,11 @@ class AsyncSecurityAgentClient:
         """<p>Lists the integrated resources for an agent space, optionally filtered by integration or resource type.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to list integrated resources for.</p>
-            integration_id: <p>The unique identifier of the integration to filter by.</p>
-            resource_type: <p>The type of resource to filter by.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list integrated resources for.</p>
+            integration_id (str, optional): <p>The unique identifier of the integration to filter by.</p>
+            resource_type (capo_securityagent.types.resource_type.ResourceType, optional): <p>The type of resource to filter by.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3274,11 +3274,11 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of membership summaries for the specified agent space within an application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application that contains the agent space.</p>
-            agent_space_id: <p>The unique identifier of the agent space to list memberships for.</p>
-            member_type: <p>Filter memberships by member type.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            application_id (str): <p>The unique identifier of the application that contains the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list memberships for.</p>
+            member_type (capo_securityagent.types.membership_type_filter.MembershipTypeFilter, optional): <p>Filter memberships by member type.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3364,11 +3364,11 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of pentest job summaries for the specified pentest configuration.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            pentest_id: <p>The unique identifier of the pentest to list jobs for.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            job_type: <p>Filters the returned pentest jobs to only those of the specified job type.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            pentest_id (str): <p>The unique identifier of the pentest to list jobs for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            job_type (capo_securityagent.types.job_type.JobType, optional): <p>Filters the returned pentest jobs to only those of the specified job type.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3455,12 +3455,12 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of task summaries for the specified pentest job, optionally filtered by step name or category.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job to list tasks for.</p>
-            step_name: <p>Filter tasks by step name. Valid values include PREFLIGHT, STATIC_ANALYSIS, PENTEST, VALIDATION, and FINALIZING.</p>
-            category_name: <p>Filter tasks by category name.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            pentest_job_id (str, optional): <p>The unique identifier of the pentest job to list tasks for.</p>
+            step_name (capo_securityagent.types.step_name.StepName, optional): <p>Filter tasks by step name. Valid values include PREFLIGHT, STATIC_ANALYSIS, PENTEST, VALIDATION, and FINALIZING.</p>
+            category_name (str, optional): <p>Filter tasks by category name.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3547,9 +3547,9 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of pentest summaries for the specified agent space.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            agent_space_id: <p>The unique identifier of the agent space to list pentests for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list pentests for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3624,9 +3624,9 @@ class AsyncSecurityAgentClient:
         """<p>Lists security requirements within a pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to list requirements for.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single request.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to list requirements for.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3704,7 +3704,7 @@ class AsyncSecurityAgentClient:
         """<p>Returns the tags associated with the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3752,10 +3752,10 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of threat model job summaries for the specified threat model.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            threat_model_id: <p>The unique identifier of the threat model to list jobs for.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            threat_model_id (str): <p>The unique identifier of the threat model to list jobs for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3834,10 +3834,10 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of task summaries for the specified threat model job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            threat_model_job_id: <p>The unique identifier of the threat model job to list tasks for.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            threat_model_job_id (str): <p>The unique identifier of the threat model job to list tasks for.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3915,9 +3915,9 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of threat model summaries for the specified agent space.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response.</p>
-            agent_space_id: <p>The unique identifier of the agent space to list threat models for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to list threat models for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3993,10 +3993,10 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of threats for a threat model job.</p>
 
         Args:
-            threat_job_id: <p>The unique identifier of the threat model job to list threats for.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            threat_job_id (str): <p>The unique identifier of the threat model job to list threats for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4080,13 +4080,13 @@ class AsyncSecurityAgentClient:
         """<p>Resumes a stopped or paused pentest job from its last saved checkpoint. The job keeps its pentest job identifier and continues as a new version, keeping the findings and progress from earlier runs. You can resume a job within 7 days of when it was created.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job to resume.</p>
-            actors: <p>The actors to use for the resumed job. When specified, replaces the actors the job used before it stopped.</p>
-            network_traffic_config: <p>The network traffic configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>
-            vpc_config: <p>The VPC configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>
-            max_task_hours: <p>The maximum number of task hours for the resumed job. To resume a job that stopped because it reached its task hours limit, specify a higher value.</p>
-            copy_config_from_pentest: <p>Specifies whether to copy the current actors, network traffic configuration, VPC configuration, and maximum task hours from the pentest to the resumed job. The job's scope, such as its target endpoints, is never changed. Values you specify in this request take precedence over copied values.</p>
+            agent_space_id (str, optional): <p>The unique identifier of the agent space.</p>
+            pentest_job_id (str, optional): <p>The unique identifier of the pentest job to resume.</p>
+            actors (list[capo_securityagent.types.actor.Actor], optional): <p>The actors to use for the resumed job. When specified, replaces the actors the job used before it stopped.</p>
+            network_traffic_config (capo_securityagent.types.network_traffic_config.NetworkTrafficConfig, optional): <p>The network traffic configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>
+            vpc_config (capo_securityagent.types.vpc_config.VpcConfig, optional): <p>The VPC configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>
+            max_task_hours (float, optional): <p>The maximum number of task hours for the resumed job. To resume a job that stopped because it reached its task hours limit, specify a higher value.</p>
+            copy_config_from_pentest (bool, optional): <p>Specifies whether to copy the current actors, network traffic configuration, VPC configuration, and maximum task hours from the pentest to the resumed job. The job's scope, such as its target endpoints, is never changed. Values you specify in this request take precedence over copied values.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4156,10 +4156,10 @@ class AsyncSecurityAgentClient:
         """<p>Initiates code remediation for one or more security findings. This creates pull requests in integrated repositories to fix the identified vulnerabilities.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job that produced the findings. Mutually exclusive with <code>codeReviewJobId</code>.</p>
-            code_review_job_id: <p>The unique identifier of the code review job that produced the findings. Mutually exclusive with <code>pentestJobId</code>.</p>
-            finding_ids: <p>The list of finding identifiers to initiate code remediation for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            pentest_job_id (str, optional): <p>The unique identifier of the pentest job that produced the findings. Mutually exclusive with <code>codeReviewJobId</code>.</p>
+            code_review_job_id (str, optional): <p>The unique identifier of the code review job that produced the findings. Mutually exclusive with <code>pentestJobId</code>.</p>
+            finding_ids (list[str]): <p>The list of finding identifiers to initiate code remediation for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4213,9 +4213,9 @@ class AsyncSecurityAgentClient:
         """<p>Starts a new code review job for a code review configuration. The job executes the security-focused code analysis defined in the code review.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            code_review_id: <p>The unique identifier of the code review to start a job for.</p>
-            diff_source: <p>Source of the diff for a differential scan. When present, the job analyzes only the changed lines instead of performing a full scan.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            code_review_id (str): <p>The unique identifier of the code review to start a job for.</p>
+            diff_source (capo_securityagent.types.diff_source.DiffSource, optional): <p>Source of the diff for a differential scan. When present, the job analyzes only the changed lines instead of performing a full scan.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4271,11 +4271,11 @@ class AsyncSecurityAgentClient:
         """<p>Starts a new pentest job for a pentest configuration. The job executes the security tests defined in the pentest.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            pentest_id: <p>The unique identifier of the pentest to start a job for.</p>
-            job_type: <p>The type of pentest job to start. Valid values are FULL, REVALIDATION, and CICD. When set to REVALIDATION, the selectedFindingIds parameter is required. When set to CICD, the scopeChanges parameter defines the code changes to test.</p>
-            selected_finding_ids: <p>The list of finding identifiers to revalidate. Required when jobType is REVALIDATION. Each finding must belong to the same agent space and pentest.</p>
-            scope_changes: <p>The code changes that define the scope of a CI/CD pentest job. Provide this when starting a job with jobType CICD to test only the changes in the current pipeline run.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            pentest_id (str): <p>The unique identifier of the pentest to start a job for.</p>
+            job_type (capo_securityagent.types.job_type.JobType, optional): <p>The type of pentest job to start. Valid values are FULL, REVALIDATION, and CICD. When set to REVALIDATION, the selectedFindingIds parameter is required. When set to CICD, the scopeChanges parameter defines the code changes to test.</p>
+            selected_finding_ids (list[str], optional): <p>The list of finding identifiers to revalidate. Required when jobType is REVALIDATION. Each finding must belong to the same agent space and pentest.</p>
+            scope_changes (list[capo_securityagent.types.scope_change.ScopeChange], optional): <p>The code changes that define the scope of a CI/CD pentest job. Provide this when starting a job with jobType CICD to test only the changes in the current pipeline run.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4328,8 +4328,8 @@ class AsyncSecurityAgentClient:
         """<p>Starts a new threat model job for a threat model configuration.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            threat_model_id: <p>The unique identifier of the threat model to start a job for.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            threat_model_id (str): <p>The unique identifier of the threat model to start a job for.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4376,8 +4376,8 @@ class AsyncSecurityAgentClient:
         """<p>Stops a running code review job. The job transitions to a stopping state and then to stopped after cleanup completes.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            code_review_job_id: <p>The unique identifier of the code review job to stop.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            code_review_job_id (str): <p>The unique identifier of the code review job to stop.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4425,9 +4425,9 @@ class AsyncSecurityAgentClient:
         """<p>Stops a running pentest job. The job transitions to a stopping state and then to stopped after cleanup completes.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            pentest_job_id: <p>The unique identifier of the pentest job to stop.</p>
-            pause: <p>Specifies whether to pause the job instead of stopping it. A paused job moves to <code>PAUSING</code> and then to <code>PAUSED</code>, and you can resume it later with <code>ResumePentestJob</code>. You can pause only a job that is <code>IN_PROGRESS</code>. The default is false.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            pentest_job_id (str): <p>The unique identifier of the pentest job to stop.</p>
+            pause (bool, optional): <p>Specifies whether to pause the job instead of stopping it. A paused job moves to <code>PAUSING</code> and then to <code>PAUSED</code>, and you can resume it later with <code>ResumePentestJob</code>. You can pause only a job that is <code>IN_PROGRESS</code>. The default is false.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4478,8 +4478,8 @@ class AsyncSecurityAgentClient:
         """<p>Stops a running threat model job.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            threat_model_job_id: <p>The unique identifier of the threat model job to stop.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            threat_model_job_id (str): <p>The unique identifier of the threat model job to stop.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4526,8 +4526,8 @@ class AsyncSecurityAgentClient:
         """<p>Adds tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>The tags to add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to add to the resource.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4574,8 +4574,8 @@ class AsyncSecurityAgentClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4643,17 +4643,17 @@ class AsyncSecurityAgentClient:
         """<p>Updates an existing code review configuration.</p>
 
         Args:
-            code_review_id: <p>The unique identifier of the code review to update.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the code review.</p>
-            title: <p>The updated title of the code review.</p>
-            assets: <p>The updated assets for the code review.</p>
-            service_role: <p>The updated IAM service role for the code review.</p>
-            log_config: <p>The updated CloudWatch Logs configuration for the code review.</p>
-            code_remediation_strategy: <p>The updated code remediation strategy for the code review.</p>
-            validation_mode: <p>The updated validation mode for the code review. Valid values are SIMULATED and DISABLED.</p>
-            max_task_hours: <p>The updated maximum number of billable task hours allowed for jobs started from this code review.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
-            report_filters: <p>The report-generation filters applied when the report is exported.</p>
+            code_review_id (str): <p>The unique identifier of the code review to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the code review.</p>
+            title (str, optional): <p>The updated title of the code review.</p>
+            assets (capo_securityagent.types.assets.Assets, optional): <p>The updated assets for the code review.</p>
+            service_role (str, optional): <p>The updated IAM service role for the code review.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The updated CloudWatch Logs configuration for the code review.</p>
+            code_remediation_strategy (capo_securityagent.types.code_remediation_strategy.CodeRemediationStrategy, optional): <p>The updated code remediation strategy for the code review.</p>
+            validation_mode (capo_securityagent.types.validation_mode.ValidationMode, optional): <p>The updated validation mode for the code review. Valid values are SIMULATED and DISABLED.</p>
+            max_task_hours (float, optional): <p>The updated maximum number of billable task hours allowed for jobs started from this code review.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
+            report_filters (capo_securityagent.types.report_filters.ReportFilters, optional): <p>The report-generation filters applied when the report is exported.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4752,17 +4752,17 @@ class AsyncSecurityAgentClient:
         """<p>Updates the status or risk level of a security finding.</p>
 
         Args:
-            finding_id: <p>The unique identifier of the finding to update.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the finding.</p>
-            name: <p>The updated name for the finding.</p>
-            description: <p>The updated description for the finding.</p>
-            risk_type: <p>The updated risk type for the finding.</p>
-            risk_level: <p>The updated risk level for the finding.</p>
-            risk_score: <p>The updated numerical risk score for the finding.</p>
-            attack_script: <p>The updated attack script for the finding.</p>
-            reasoning: <p>The updated reasoning for the finding.</p>
-            status: <p>The updated status for the finding.</p>
-            customer_note: <p>A customer-provided note on the finding.</p>
+            finding_id (str): <p>The unique identifier of the finding to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the finding.</p>
+            name (str, optional): <p>The updated name for the finding.</p>
+            description (str, optional): <p>The updated description for the finding.</p>
+            risk_type (str, optional): <p>The updated risk type for the finding.</p>
+            risk_level (capo_securityagent.types.risk_level.RiskLevel, optional): <p>The updated risk level for the finding.</p>
+            risk_score (str, optional): <p>The updated numerical risk score for the finding.</p>
+            attack_script (str, optional): <p>The updated attack script for the finding.</p>
+            reasoning (str, optional): <p>The updated reasoning for the finding.</p>
+            status (capo_securityagent.types.finding_status.FindingStatus, optional): <p>The updated status for the finding.</p>
+            customer_note (str, optional): <p>A customer-provided note on the finding.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4828,9 +4828,9 @@ class AsyncSecurityAgentClient:
         """<p>Updates the integrated resources for an agent space, including their capabilities.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            integration_id: <p>The unique identifier of the integration.</p>
-            items: <p>The list of integrated resource items to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            integration_id (str): <p>The unique identifier of the integration.</p>
+            items (list[capo_securityagent.types.integrated_resource_input_item.IntegratedResourceInputItem]): <p>The list of integrated resource items to update.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4919,22 +4919,22 @@ class AsyncSecurityAgentClient:
         """<p>Updates an existing pentest configuration.</p>
 
         Args:
-            pentest_id: <p>The unique identifier of the pentest to update.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the pentest.</p>
-            title: <p>The updated title of the pentest.</p>
-            assets: <p>The updated assets for the pentest.</p>
-            exclude_risk_types: <p>The updated list of risk types to exclude from the pentest.</p>
-            service_role: <p>The updated IAM service role for the pentest.</p>
-            log_config: <p>The updated CloudWatch Logs configuration for the pentest.</p>
-            vpc_config: <p>The updated VPC configuration for the pentest.</p>
-            network_traffic_config: <p>The updated network traffic configuration for the pentest.</p>
-            code_remediation_strategy: <p>The updated code remediation strategy for the pentest.</p>
-            clean_up_strategy: <p>The updated strategy for cleaning up resources after pentest job completion.</p>
-            disable_managed_skills: <p>The updated list of managed skills to disable for this pentest. Valid values include FINDING_PERSONALIZATION and LOGIN_OPTIMIZATION.</p>
-            max_task_hours: <p>The updated maximum number of billable task hours allowed for jobs started from this pentest.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
-            report_filters: <p>The report-generation filters applied when the report is exported.</p>
-            cicd_configuration: <p>The updated CI/CD pentesting configuration to apply to the pentest.</p>
+            pentest_id (str): <p>The unique identifier of the pentest to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the pentest.</p>
+            title (str, optional): <p>The updated title of the pentest.</p>
+            assets (capo_securityagent.types.assets.Assets, optional): <p>The updated assets for the pentest.</p>
+            exclude_risk_types (list[capo_securityagent.types.risk_type.RiskType], optional): <p>The updated list of risk types to exclude from the pentest.</p>
+            service_role (str, optional): <p>The updated IAM service role for the pentest.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The updated CloudWatch Logs configuration for the pentest.</p>
+            vpc_config (capo_securityagent.types.vpc_config.VpcConfig, optional): <p>The updated VPC configuration for the pentest.</p>
+            network_traffic_config (capo_securityagent.types.network_traffic_config.NetworkTrafficConfig, optional): <p>The updated network traffic configuration for the pentest.</p>
+            code_remediation_strategy (capo_securityagent.types.code_remediation_strategy.CodeRemediationStrategy, optional): <p>The updated code remediation strategy for the pentest.</p>
+            clean_up_strategy (capo_securityagent.types.clean_up_strategy.CleanUpStrategy, optional): <p>The updated strategy for cleaning up resources after pentest job completion.</p>
+            disable_managed_skills (list[capo_securityagent.types.skill_type.SkillType], optional): <p>The updated list of managed skills to disable for this pentest. Valid values include FINDING_PERSONALIZATION and LOGIN_OPTIMIZATION.</p>
+            max_task_hours (float, optional): <p>The updated maximum number of billable task hours allowed for jobs started from this pentest.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
+            report_filters (capo_securityagent.types.report_filters.ReportFilters, optional): <p>The report-generation filters applied when the report is exported.</p>
+            cicd_configuration (capo_securityagent.types.ci_cd_configuration.CiCdConfiguration, optional): <p>The updated CI/CD pentesting configuration to apply to the pentest.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5058,22 +5058,22 @@ class AsyncSecurityAgentClient:
         """<p>Updates a threat.</p>
 
         Args:
-            threat_id: <p>The unique identifier of the threat to update.</p>
-            agent_space_id: <p>The unique identifier of the agent space.</p>
-            title: <p>A short title summarizing the threat.</p>
-            status: <p>The updated status of the threat.</p>
-            comments: <p>Optional customer comment.</p>
-            statement: <p>The updated natural-language threat statement.</p>
-            severity: <p>The updated severity level of the threat.</p>
-            threat_source: <p>The updated actor or origin of the threat.</p>
-            prerequisites: <p>The updated conditions required for the threat to be exploitable.</p>
-            threat_action: <p>The updated description of what the threat source can do.</p>
-            threat_impact: <p>The updated direct consequence of the threat action.</p>
-            impacted_goal: <p>The updated security goals affected by the threat.</p>
-            impacted_assets: <p>The updated list of specific assets affected by the threat.</p>
-            anchor: <p>The updated DFD element this threat is anchored to.</p>
-            evidence: <p>The updated source code files supporting the threat.</p>
-            recommendation: <p>The updated recommended mitigation guidance for this threat.</p>
+            threat_id (str): <p>The unique identifier of the threat to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space.</p>
+            title (str, optional): <p>A short title summarizing the threat.</p>
+            status (capo_securityagent.types.threat_status.ThreatStatus, optional): <p>The updated status of the threat.</p>
+            comments (str, optional): <p>Optional customer comment.</p>
+            statement (str, optional): <p>The updated natural-language threat statement.</p>
+            severity (capo_securityagent.types.threat_severity.ThreatSeverity, optional): <p>The updated severity level of the threat.</p>
+            threat_source (str, optional): <p>The updated actor or origin of the threat.</p>
+            prerequisites (str, optional): <p>The updated conditions required for the threat to be exploitable.</p>
+            threat_action (str, optional): <p>The updated description of what the threat source can do.</p>
+            threat_impact (str, optional): <p>The updated direct consequence of the threat action.</p>
+            impacted_goal (list[str], optional): <p>The updated security goals affected by the threat.</p>
+            impacted_assets (list[str], optional): <p>The updated list of specific assets affected by the threat.</p>
+            anchor (capo_securityagent.types.threat_anchor_shape.ThreatAnchorShape, optional): <p>The updated DFD element this threat is anchored to.</p>
+            evidence (list[capo_securityagent.types.threat_evidence_shape.ThreatEvidenceShape], optional): <p>The updated source code files supporting the threat.</p>
+            recommendation (str, optional): <p>The updated recommended mitigation guidance for this threat.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5163,15 +5163,15 @@ class AsyncSecurityAgentClient:
         """<p>Updates an existing threat model configuration.</p>
 
         Args:
-            threat_model_id: <p>The unique identifier of the threat model to update.</p>
-            agent_space_id: <p>The unique identifier of the agent space that contains the threat model.</p>
-            title: <p>The updated title of the threat model.</p>
-            description: <p>The updated description of the application or system being threat modeled.</p>
-            assets: <p>The updated assets for the threat model.</p>
-            scope_docs: <p>The updated scoped documents for the agent to focus on during threat modeling.</p>
-            service_role: <p>The updated IAM service role for the threat model.</p>
-            log_config: <p>The updated CloudWatch Logs configuration for the threat model.</p>
-            report_destination: <p>The destination for publishing scan reports to an integrated document provider.</p>
+            threat_model_id (str): <p>The unique identifier of the threat model to update.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the threat model.</p>
+            title (str, optional): <p>The updated title of the threat model.</p>
+            description (str, optional): <p>The updated description of the application or system being threat modeled.</p>
+            assets (capo_securityagent.types.assets.Assets, optional): <p>The updated assets for the threat model.</p>
+            scope_docs (list[capo_securityagent.types.document_info.DocumentInfo], optional): <p>The updated scoped documents for the agent to focus on during threat modeling.</p>
+            service_role (str, optional): <p>The updated IAM service role for the threat model.</p>
+            log_config (capo_securityagent.types.cloud_watch_log.CloudWatchLog, optional): <p>The updated CloudWatch Logs configuration for the threat model.</p>
+            report_destination (capo_securityagent.types.report_destination.ReportDestination, optional): <p>The destination for publishing scan reports to an integrated document provider.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5256,7 +5256,7 @@ class AsyncSecurityAgentClient:
         """<p>Initiates verification of a target domain. This checks whether the domain ownership verification token has been properly configured.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to verify.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to verify.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5313,13 +5313,13 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new agent space. An agent space is a dedicated workspace for securing a specific application.</p>
 
         Args:
-            name: <p>The name of the agent space.</p>
-            description: <p>A description of the agent space.</p>
-            aws_resources: <p>The AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The code review settings for the agent space.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
-            tags: <p>The tags to associate with the agent space.</p>
+            name (str): <p>The name of the agent space.</p>
+            description (str, optional): <p>A description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The code review settings for the agent space.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5387,12 +5387,12 @@ class AsyncSecurityAgentClient:
         """<p>Updates the configuration of an existing agent space, including its name, description, AWS resources, target domains, and code review settings.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to update.</p>
-            name: <p>The updated name of the agent space.</p>
-            description: <p>The updated description of the agent space.</p>
-            aws_resources: <p>The updated AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The updated list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The updated code review settings for the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to update.</p>
+            name (str, optional): <p>The updated name of the agent space.</p>
+            description (str, optional): <p>The updated description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The updated AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The updated list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The updated code review settings for the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5447,7 +5447,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5493,8 +5493,8 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of agent space summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5565,7 +5565,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more agent spaces.</p>
 
         Args:
-            agent_space_ids: <p>The list of agent space identifiers to retrieve.</p>
+            agent_space_ids (list[str]): <p>The list of agent space identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5619,10 +5619,10 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new application. An application is the top-level organizational unit that supports IAM Identity Center integration.</p>
 
         Args:
-            idc_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
-            default_kms_key_id: <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
-            tags: <p>The tags to associate with the application.</p>
+            idc_instance_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
+            default_kms_key_id (str, optional): <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5673,7 +5673,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about an application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to retrieve.</p>
+            application_id (str): <p>The unique identifier of the application to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5724,9 +5724,9 @@ class AsyncSecurityAgentClient:
         """<p>Updates the configuration of an existing application, including the IAM role and default KMS key.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to update.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
-            default_kms_key_id: <p>The updated identifier of the default AWS KMS key for the application.</p>
+            application_id (str): <p>The unique identifier of the application to update.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
+            default_kms_key_id (str, optional): <p>The updated identifier of the default AWS KMS key for the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5775,7 +5775,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to delete.</p>
+            application_id (str): <p>The unique identifier of the application to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5819,8 +5819,8 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of application summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5898,12 +5898,12 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new integration with a third-party provider, such as GitHub, for code review and remediation.</p>
 
         Args:
-            provider: <p>The integration provider.</p>
-            input: <p>The provider-specific input required to create the integration.</p>
-            integration_display_name: <p>The display name for the integration.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
-            tags: <p>The tags to associate with the integration.</p>
-            private_connection_name: <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
+            provider (capo_securityagent.types.provider.Provider): <p>The integration provider.</p>
+            input (capo_securityagent.types.provider_input.ProviderInput): <p>The provider-specific input required to create the integration.</p>
+            integration_display_name (str): <p>The display name for the integration.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the integration.</p>
+            private_connection_name (str, optional): <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5972,7 +5972,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id (str): <p>The unique identifier of the integration to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6023,8 +6023,8 @@ class AsyncSecurityAgentClient:
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
 
         Args:
-            integration_id: <p>The ID of the integration whose webhook you want to create or rotate.</p>
-            webhook_action: <p>The action to perform on the integration's webhook.</p>
+            integration_id (str): <p>The ID of the integration whose webhook you want to create or rotate.</p>
+            webhook_action (capo_securityagent.types.webhook_action.WebhookAction): <p>The action to perform on the integration's webhook.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6086,7 +6086,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes an integration with a third-party provider.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id (str): <p>The unique identifier of the integration to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6141,9 +6141,9 @@ class AsyncSecurityAgentClient:
         """<p>Lists the integrations in your account, optionally filtered by provider or provider type.</p>
 
         Args:
-            filter: <p>A filter to apply to the list of integrations.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filter (capo_securityagent.types.integration_filter.IntegrationFilter, optional): <p>A filter to apply to the list of integrations.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6225,7 +6225,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves the details of a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to describe.</p>
+            private_connection_name (str): <p>The name of the private connection to describe.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6275,7 +6275,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to delete.</p>
+            private_connection_name (str): <p>The name of the private connection to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6327,8 +6327,8 @@ class AsyncSecurityAgentClient:
         """<p>Lists the private connections in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of private connections to return in a single response.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of private connections to return in a single response.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6403,9 +6403,9 @@ class AsyncSecurityAgentClient:
         """<p>Creates a private connection for reaching a self-hosted provider instance over private networking using Amazon VPC Lattice.</p>
 
         Args:
-            private_connection_name: <p>A unique name for the private connection within your account.</p>
-            mode: <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
-            tags: <p>The tags to attach to the private connection.</p>
+            private_connection_name (str): <p>A unique name for the private connection within your account.</p>
+            mode (capo_securityagent.types.private_connection_mode.PrivateConnectionMode): <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6470,8 +6470,8 @@ class AsyncSecurityAgentClient:
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to update.</p>
-            certificate: <p>The PEM-encoded certificate chain for the private connection.</p>
+            private_connection_name (str): <p>The name of the private connection to update.</p>
+            certificate (str): <p>The PEM-encoded certificate chain for the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6541,11 +6541,11 @@ class AsyncSecurityAgentClient:
         """<p>Creates a customer managed security requirement pack.</p>
 
         Args:
-            name: <p>The name of the security requirement pack.</p>
-            description: <p>A description of the security requirement pack.</p>
-            status: <p>The status of the pack. Defaults to ENABLED if not provided.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
-            tags: <p>The tags to associate with the security requirement pack.</p>
+            name (str): <p>The name of the security requirement pack.</p>
+            description (str, optional): <p>A description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The status of the pack. Defaults to ENABLED if not provided.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6604,7 +6604,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about a security requirement pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to retrieve.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6661,10 +6661,10 @@ class AsyncSecurityAgentClient:
         """<p>Updates a security requirement pack. For customer managed packs, both metadata and status can be updated. For AWS managed packs, only status can be updated.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to update.</p>
-            name: <p>The updated name of the security requirement pack.</p>
-            description: <p>The updated description of the security requirement pack.</p>
-            status: <p>The updated status of the security requirement pack.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to update.</p>
+            name (str, optional): <p>The updated name of the security requirement pack.</p>
+            description (str, optional): <p>The updated description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The updated status of the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6721,7 +6721,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to delete.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6776,9 +6776,9 @@ class AsyncSecurityAgentClient:
         """<p>Lists all security requirement packs in the caller's account.</p>
 
         Args:
-            filter: <p>The filter criteria for listing security requirement packs.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single request.</p>
+            filter (capo_securityagent.types.list_security_requirement_pack_filter.ListSecurityRequirementPackFilter, optional): <p>The filter criteria for listing security requirement packs.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6861,9 +6861,9 @@ class AsyncSecurityAgentClient:
         """<p>Creates a new target domain for penetration testing. A target domain is a web domain that must be registered and verified before it can be tested.</p>
 
         Args:
-            target_domain_name: <p>The domain name to register as a target domain.</p>
-            verification_method: <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
-            tags: <p>The tags to associate with the target domain.</p>
+            target_domain_name (str): <p>The domain name to register as a target domain.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -6914,8 +6914,8 @@ class AsyncSecurityAgentClient:
         """<p>Updates the verification method for a target domain.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to update.</p>
-            verification_method: <p>The updated verification method for the target domain.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to update.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The updated verification method for the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -6963,7 +6963,7 @@ class AsyncSecurityAgentClient:
         """<p>Deletes a target domain registration. After deletion, the domain can no longer be used for penetration testing.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to delete.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -7009,8 +7009,8 @@ class AsyncSecurityAgentClient:
         """<p>Returns a paginated list of target domain summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -7079,7 +7079,7 @@ class AsyncSecurityAgentClient:
         """<p>Retrieves information about one or more target domains.</p>
 
         Args:
-            target_domain_ids: <p>The list of target domain identifiers to retrieve.</p>
+            target_domain_ids (list[str]): <p>The list of target domain identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.

@@ -44,7 +44,7 @@ class ConnectionPreferences:
         """<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -97,10 +97,10 @@ class ConnectionPreferences:
         """<p>Updates the connection preferences for a partner account, modifying access settings and exclusions.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            revision: <p>The revision number of the connection preferences for optimistic locking.</p>
-            access_type: <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
-            excluded_participant_identifiers: <p>The updated list of participant identifiers to exclude from connections.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            revision (int): <p>The revision number of the connection preferences for optimistic locking.</p>
+            access_type (capo_partnercentral_account.types.access_type.AccessType): <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
+            excluded_participant_identifiers (list[str], optional): <p>The updated list of participant identifiers to exclude from connections.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -160,7 +160,7 @@ class AsyncConnectionPreferences:
         """<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -214,10 +214,10 @@ class AsyncConnectionPreferences:
         """<p>Updates the connection preferences for a partner account, modifying access settings and exclusions.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            revision: <p>The revision number of the connection preferences for optimistic locking.</p>
-            access_type: <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
-            excluded_participant_identifiers: <p>The updated list of participant identifiers to exclude from connections.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            revision (int): <p>The revision number of the connection preferences for optimistic locking.</p>
+            access_type (capo_partnercentral_account.types.access_type.AccessType): <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
+            excluded_participant_identifiers (list[str], optional): <p>The updated list of participant identifiers to exclude from connections.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>

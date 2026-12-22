@@ -82,18 +82,18 @@ class CloudExadataInfrastructureResource:
         """<p>Creates an Exadata infrastructure.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exadata infrastructure.</p>
-            shape: <p>The model name of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
-            availability_zone: <p>The name of the Availability Zone (AZ) where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>us-east-1a</code> </p>
-            availability_zone_id: <p>The AZ ID of the AZ where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>use1-az1</code> </p>
-            tags: <p>The list of resource tags to apply to the Exadata infrastructure.</p>
-            compute_count: <p>The number of database servers for the Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
-            customer_contacts_to_send_to_oci: <p>The email addresses of contacts to receive notification from Oracle about maintenance updates for the Exadata infrastructure.</p>
-            maintenance_window: <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
-            storage_count: <p>The number of storage servers to activate for this Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            database_server_type: <p>The database server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
-            storage_server_type: <p>The storage server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            display_name (str): <p>A user-friendly name for the Exadata infrastructure.</p>
+            shape (str): <p>The model name of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            availability_zone (str, optional): <p>The name of the Availability Zone (AZ) where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>us-east-1a</code> </p>
+            availability_zone_id (str, optional): <p>The AZ ID of the AZ where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>use1-az1</code> </p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exadata infrastructure.</p>
+            compute_count (int): <p>The number of database servers for the Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The email addresses of contacts to receive notification from Oracle about maintenance updates for the Exadata infrastructure.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
+            storage_count (int): <p>The number of storage servers to activate for this Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            database_server_type (str, optional): <p>The database server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            storage_server_type (str, optional): <p>The storage server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -177,7 +177,7 @@ class CloudExadataInfrastructureResource:
         """<p>Returns information about the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -248,11 +248,11 @@ class CloudExadataInfrastructureResource:
         """<p>Updates the properties of an Exadata infrastructure resource.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure to update.</p>
-            display_name: <p>A new user-friendly name for the Exadata infrastructure.</p>
-            compute_count: <p>The number of database servers for the Exadata infrastructure.</p>
-            maintenance_window: <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
-            storage_count: <p>The number of storage servers to activate for the Exadata infrastructure.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure to update.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exadata infrastructure.</p>
+            compute_count (int, optional): <p>The number of database servers for the Exadata infrastructure.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
+            storage_count (int, optional): <p>The number of storage servers to activate for the Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -310,7 +310,7 @@ class CloudExadataInfrastructureResource:
         """<p>Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure to delete.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -361,8 +361,8 @@ class CloudExadataInfrastructureResource:
         """<p>Returns information about the Exadata infrastructures owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -425,8 +425,8 @@ class CloudExadataInfrastructureResource:
         """<p>Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Cloud Exadata infrastructure for which to retrieve unallocated resources.</p>
-            db_servers: <p>The database servers to include in the unallocated resources query.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Cloud Exadata infrastructure for which to retrieve unallocated resources.</p>
+            db_servers (list[str], optional): <p>The database servers to include in the unallocated resources query.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -479,8 +479,8 @@ class CloudExadataInfrastructureResource:
         """<p>Returns information about the specified database server.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure that contains the database server.</p>
-            db_server_id: <p>The unique identifier of the database server to retrieve information about.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Oracle Exadata infrastructure that contains the database server.</p>
+            db_server_id (str): <p>The unique identifier of the database server to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -530,9 +530,9 @@ class CloudExadataInfrastructureResource:
         """<p>Returns information about the database servers that belong to the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure.</p>
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Oracle Exadata infrastructure.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -585,7 +585,7 @@ class CloudExadataInfrastructureResource:
         """<p>Adds storage capacity to the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -638,9 +638,9 @@ class CloudExadataInfrastructureResource:
         """<p>Configures or updates the Exascale storage on an Exadata infrastructure. After you configure Exascale storage, you can create Exascale storage vaults on the infrastructure and VM clusters that use Exascale storage.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
-            total_storage_size_in_g_bs: <p>The total amount of Exascale storage, in gigabytes (GB), to configure on the Exadata infrastructure.</p>
-            total_vm_storage_size_in_g_bs: <p>The total amount of Exascale storage, in gigabytes (GB), to allocate for VM storage on the Exadata infrastructure. VM clusters that store their VM file systems or VM backups in Exascale storage use this capacity.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
+            total_storage_size_in_g_bs (int): <p>The total amount of Exascale storage, in gigabytes (GB), to configure on the Exadata infrastructure.</p>
+            total_vm_storage_size_in_g_bs (int, optional): <p>The total amount of Exascale storage, in gigabytes (GB), to allocate for VM storage on the Exadata infrastructure. VM clusters that store their VM file systems or VM backups in Exascale storage use this capacity.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -720,18 +720,18 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Creates an Exadata infrastructure.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exadata infrastructure.</p>
-            shape: <p>The model name of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
-            availability_zone: <p>The name of the Availability Zone (AZ) where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>us-east-1a</code> </p>
-            availability_zone_id: <p>The AZ ID of the AZ where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>use1-az1</code> </p>
-            tags: <p>The list of resource tags to apply to the Exadata infrastructure.</p>
-            compute_count: <p>The number of database servers for the Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
-            customer_contacts_to_send_to_oci: <p>The email addresses of contacts to receive notification from Oracle about maintenance updates for the Exadata infrastructure.</p>
-            maintenance_window: <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
-            storage_count: <p>The number of storage servers to activate for this Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            database_server_type: <p>The database server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
-            storage_server_type: <p>The storage server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            display_name (str): <p>A user-friendly name for the Exadata infrastructure.</p>
+            shape (str): <p>The model name of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            availability_zone (str, optional): <p>The name of the Availability Zone (AZ) where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>us-east-1a</code> </p>
+            availability_zone_id (str, optional): <p>The AZ ID of the AZ where the Exadata infrastructure is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p> <p>Example: <code>use1-az1</code> </p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exadata infrastructure.</p>
+            compute_count (int): <p>The number of database servers for the Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
+            customer_contacts_to_send_to_oci (list[capo_odb.types.customer_contact.CustomerContact], optional): <p>The email addresses of contacts to receive notification from Oracle about maintenance updates for the Exadata infrastructure.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
+            storage_count (int): <p>The number of storage servers to activate for this Exadata infrastructure. Valid values for this parameter depend on the shape. To get information about the minimum and maximum values, use the <code>ListDbSystemShapes</code> operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            database_server_type (str, optional): <p>The database server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
+            storage_server_type (str, optional): <p>The storage server model type of the Exadata infrastructure. For the list of valid model names, use the <code>ListDbSystemShapes</code> operation.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -816,7 +816,7 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Returns information about the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -888,11 +888,11 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Updates the properties of an Exadata infrastructure resource.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure to update.</p>
-            display_name: <p>A new user-friendly name for the Exadata infrastructure.</p>
-            compute_count: <p>The number of database servers for the Exadata infrastructure.</p>
-            maintenance_window: <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
-            storage_count: <p>The number of storage servers to activate for the Exadata infrastructure.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure to update.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exadata infrastructure.</p>
+            compute_count (int, optional): <p>The number of database servers for the Exadata infrastructure.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>
+            storage_count (int, optional): <p>The number of storage servers to activate for the Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -951,7 +951,7 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure to delete.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1003,8 +1003,8 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Returns information about the Exadata infrastructures owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1068,8 +1068,8 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Cloud Exadata infrastructure for which to retrieve unallocated resources.</p>
-            db_servers: <p>The database servers to include in the unallocated resources query.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Cloud Exadata infrastructure for which to retrieve unallocated resources.</p>
+            db_servers (list[str], optional): <p>The database servers to include in the unallocated resources query.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1123,8 +1123,8 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Returns information about the specified database server.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure that contains the database server.</p>
-            db_server_id: <p>The unique identifier of the database server to retrieve information about.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Oracle Exadata infrastructure that contains the database server.</p>
+            db_server_id (str): <p>The unique identifier of the database server to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1177,9 +1177,9 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Returns information about the database servers that belong to the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure.</p>
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Oracle Exadata infrastructure.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1233,7 +1233,7 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Adds storage capacity to the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1287,9 +1287,9 @@ class AsyncCloudExadataInfrastructureResource:
         """<p>Configures or updates the Exascale storage on an Exadata infrastructure. After you configure Exascale storage, you can create Exascale storage vaults on the infrastructure and VM clusters that use Exascale storage.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
-            total_storage_size_in_g_bs: <p>The total amount of Exascale storage, in gigabytes (GB), to configure on the Exadata infrastructure.</p>
-            total_vm_storage_size_in_g_bs: <p>The total amount of Exascale storage, in gigabytes (GB), to allocate for VM storage on the Exadata infrastructure. VM clusters that store their VM file systems or VM backups in Exascale storage use this capacity.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>
+            total_storage_size_in_g_bs (int): <p>The total amount of Exascale storage, in gigabytes (GB), to configure on the Exadata infrastructure.</p>
+            total_vm_storage_size_in_g_bs (int, optional): <p>The total amount of Exascale storage, in gigabytes (GB), to allocate for VM storage on the Exadata infrastructure. VM clusters that store their VM file systems or VM backups in Exascale storage use this capacity.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

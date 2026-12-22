@@ -56,10 +56,10 @@ class EngagementByAcceptingInvitationTask:
         """<p>This action starts the engagement by accepting an <code>EngagementInvitation</code>. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an <code>Opportunity Created</code> event is generated, indicating that the opportunity has been successfully created in the partner's account.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the task. Use <code>AWS</code> for production engagements and <code>Sandbox</code> for testing scenarios.</p>
-            client_token: <p>A unique, case-sensitive identifier provided by the client that helps to ensure the idempotency of the request. This can be a random or meaningful string but must be unique for each request.</p>
-            identifier: <p>Specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier helps ensure that the correct engagement is processed.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign.</p>
+            catalog (str): <p>Specifies the catalog related to the task. Use <code>AWS</code> for production engagements and <code>Sandbox</code> for testing scenarios.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier provided by the client that helps to ensure the idempotency of the request. This can be a random or meaningful string but must be unique for each request.</p>
+            identifier (str): <p>Specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier helps ensure that the correct engagement is processed.</p>
+            tags (list[capo_partnercentral_selling.types.tag.Tag], optional): <p>A map of the key-value pairs of the tag or tags to assign.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -134,14 +134,14 @@ class EngagementByAcceptingInvitationTask:
         """<p>Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p>Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p>Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
-            sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
-            task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            opportunity_identifier: <p>Filters tasks by the identifiers of the opportunities they created or are associated with.</p>
-            engagement_invitation_identifier: <p>Filters tasks by the identifiers of the engagement invitations they are processing.</p>
-            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            max_results (int, optional): <p>Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token (str, optional): <p>Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
+            sort (capo_partnercentral_selling.types.list_tasks_sort_base.ListTasksSortBase, optional): <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
+            catalog (str): <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            task_status (list[capo_partnercentral_selling.types.task_status.TaskStatus], optional): <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
+            opportunity_identifier (list[str], optional): <p>Filters tasks by the identifiers of the opportunities they created or are associated with.</p>
+            engagement_invitation_identifier (list[str], optional): <p>Filters tasks by the identifiers of the engagement invitations they are processing.</p>
+            task_identifier (list[str], optional): <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -217,10 +217,10 @@ class AsyncEngagementByAcceptingInvitationTask:
         """<p>This action starts the engagement by accepting an <code>EngagementInvitation</code>. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an <code>Opportunity Created</code> event is generated, indicating that the opportunity has been successfully created in the partner's account.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the task. Use <code>AWS</code> for production engagements and <code>Sandbox</code> for testing scenarios.</p>
-            client_token: <p>A unique, case-sensitive identifier provided by the client that helps to ensure the idempotency of the request. This can be a random or meaningful string but must be unique for each request.</p>
-            identifier: <p>Specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier helps ensure that the correct engagement is processed.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign.</p>
+            catalog (str): <p>Specifies the catalog related to the task. Use <code>AWS</code> for production engagements and <code>Sandbox</code> for testing scenarios.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier provided by the client that helps to ensure the idempotency of the request. This can be a random or meaningful string but must be unique for each request.</p>
+            identifier (str): <p>Specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier helps ensure that the correct engagement is processed.</p>
+            tags (list[capo_partnercentral_selling.types.tag.Tag], optional): <p>A map of the key-value pairs of the tag or tags to assign.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -296,14 +296,14 @@ class AsyncEngagementByAcceptingInvitationTask:
         """<p>Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p>Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p>Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
-            sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
-            task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            opportunity_identifier: <p>Filters tasks by the identifiers of the opportunities they created or are associated with.</p>
-            engagement_invitation_identifier: <p>Filters tasks by the identifiers of the engagement invitations they are processing.</p>
-            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            max_results (int, optional): <p>Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token (str, optional): <p>Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
+            sort (capo_partnercentral_selling.types.list_tasks_sort_base.ListTasksSortBase, optional): <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
+            catalog (str): <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            task_status (list[capo_partnercentral_selling.types.task_status.TaskStatus], optional): <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
+            opportunity_identifier (list[str], optional): <p>Filters tasks by the identifiers of the opportunities they created or are associated with.</p>
+            engagement_invitation_identifier (list[str], optional): <p>Filters tasks by the identifiers of the engagement invitations they are processing.</p>
+            task_identifier (list[str], optional): <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

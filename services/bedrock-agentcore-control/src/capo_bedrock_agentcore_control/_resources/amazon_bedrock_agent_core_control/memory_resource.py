@@ -88,17 +88,17 @@ class MemoryResource:
         """<p>Creates a new Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            name: <p>The name of the memory. The name must be unique within your account.</p>
-            description: <p>The description of the memory.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
-            memory_execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_strategies: <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
-            indexed_keys: <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            name (str): <p>The name of the memory. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the memory.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
+            memory_execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
+            event_expiry_duration (int): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_strategies (list[capo_bedrock_agentcore_control.types.memory_strategy_input.MemoryStrategyInput], optional): <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
+            indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -193,8 +193,8 @@ class MemoryResource:
         """<p>Retrieve an existing Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory to retrieve.</p>
-            view: <p>The level of detail to return for the memory.</p>
+            memory_id (str): <p>The unique identifier of the memory to retrieve.</p>
+            view (capo_bedrock_agentcore_control.types.memory_view.MemoryView, optional): <p>The level of detail to return for the memory.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -279,15 +279,15 @@ class MemoryResource:
         """<p>Update an Amazon Bedrock AgentCore Memory resource memory.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to update.</p>
-            description: <p>The updated description of the AgentCore Memory resource.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_execution_role_arn: <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
-            memory_strategies: <p>The memory strategies to add, modify, or delete.</p>
-            add_indexed_keys: <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to update.</p>
+            description (str, optional): <p>The updated description of the AgentCore Memory resource.</p>
+            event_expiry_duration (int, optional): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_execution_role_arn (str, optional): <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
+            memory_strategies (capo_bedrock_agentcore_control.types.modify_memory_strategies.ModifyMemoryStrategies, optional): <p>The memory strategies to add, modify, or delete.</p>
+            add_indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -379,8 +379,8 @@ class MemoryResource:
         """<p>Deletes an Amazon Bedrock AgentCore Memory resource. When you delete a memory resource, it is permanently removed.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to delete.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -434,8 +434,8 @@ class MemoryResource:
         """<p>Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -517,17 +517,17 @@ class AsyncMemoryResource:
         """<p>Creates a new Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            name: <p>The name of the memory. The name must be unique within your account.</p>
-            description: <p>The description of the memory.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
-            memory_execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_strategies: <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
-            indexed_keys: <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            name (str): <p>The name of the memory. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the memory.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.</p>
+            memory_execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the memory to access Amazon Web Services services.</p>
+            event_expiry_duration (int): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_strategies (list[capo_bedrock_agentcore_control.types.memory_strategy_input.MemoryStrategyInput], optional): <p>The memory strategies to use for this memory. Strategies define how information is extracted, processed, and consolidated.</p>
+            indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with optional validation rules. Use these <code>namespaceKeys</code> in <code>namespaceTemplates</code> to control namespace hierarchy.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Memory. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -623,8 +623,8 @@ class AsyncMemoryResource:
         """<p>Retrieve an existing Amazon Bedrock AgentCore Memory resource.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory to retrieve.</p>
-            view: <p>The level of detail to return for the memory.</p>
+            memory_id (str): <p>The unique identifier of the memory to retrieve.</p>
+            view (capo_bedrock_agentcore_control.types.memory_view.MemoryView, optional): <p>The level of detail to return for the memory.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -710,15 +710,15 @@ class AsyncMemoryResource:
         """<p>Update an Amazon Bedrock AgentCore Memory resource memory.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to update.</p>
-            description: <p>The updated description of the AgentCore Memory resource.</p>
-            event_expiry_duration: <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
-            memory_execution_role_arn: <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
-            memory_strategies: <p>The memory strategies to add, modify, or delete.</p>
-            add_indexed_keys: <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
-            namespace_keys: <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
-            stream_delivery_resources: <p>Configuration for streaming memory record data to external resources.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to update.</p>
+            description (str, optional): <p>The updated description of the AgentCore Memory resource.</p>
+            event_expiry_duration (int, optional): <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
+            memory_execution_role_arn (str, optional): <p>The ARN of the IAM role that provides permissions for the AgentCore Memory resource.</p>
+            memory_strategies (capo_bedrock_agentcore_control.types.modify_memory_strategies.ModifyMemoryStrategies, optional): <p>The memory strategies to add, modify, or delete.</p>
+            add_indexed_keys (list[capo_bedrock_agentcore_control.types.indexed_key.IndexedKey], optional): <p>Additional metadata keys to index. Previously indexed keys cannot be removed.</p>
+            namespace_keys (list[capo_bedrock_agentcore_control.types.namespace_key_entry.NamespaceKeyEntry], optional): <p>The namespace variable key definitions with validation rules for this memory. This value fully replaces the existing set — any key you omit is removed. Any referenced <code>namespaceKey</code> omission will throw ValidationException.</p>
+            stream_delivery_resources (capo_bedrock_agentcore_control.types.stream_delivery_resources.StreamDeliveryResources, optional): <p>Configuration for streaming memory record data to external resources.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -811,8 +811,8 @@ class AsyncMemoryResource:
         """<p>Deletes an Amazon Bedrock AgentCore Memory resource. When you delete a memory resource, it is permanently removed.</p>
 
         Args:
-            client_token: <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
-            memory_id: <p>The unique identifier of the memory to delete.</p>
+            client_token (str, optional): <p>A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.</p>
+            memory_id (str): <p>The unique identifier of the memory to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -867,8 +867,8 @@ class AsyncMemoryResource:
         """<p>Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

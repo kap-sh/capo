@@ -508,7 +508,7 @@ class AsyncOpenSearchClient:
         """<p>Allows the destination Amazon OpenSearch Service domain owner to accept an inbound cross-cluster search connection request. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            connection_id: <p>The ID of the inbound connection to accept.</p>
+            connection_id (str): <p>The ID of the inbound connection to accept.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -561,10 +561,10 @@ class AsyncOpenSearchClient:
         """<p>Creates a new direct-query data source to the specified domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3-creating.html">Creating Amazon OpenSearch Service data source integrations with Amazon S3</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain to add the data source to.</p>
-            name: <p>A name for the data source.</p>
-            data_source_type: <p>The type of data source.</p>
-            description: <p>A description of the data source.</p>
+            domain_name (str): <p>The name of the domain to add the data source to.</p>
+            name (str): <p>A name for the data source.</p>
+            data_source_type (capo_opensearch.types.data_source_type.DataSourceType): <p>The type of data source.</p>
+            description (str, optional): <p>A description of the data source.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -631,11 +631,11 @@ class AsyncOpenSearchClient:
         """<p> Adds a new data source in Amazon OpenSearch Service so that you can perform direct queries on external data. </p>
 
         Args:
-            data_source_name: <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
-            data_source_type: <p> The supported Amazon Web Services service that you want to use as the source for direct queries in OpenSearch Service. </p>
-            description: <p> An optional text field for providing additional context and details about the data source. </p>
-            open_search_arns: <p> An optional list of Amazon Resource Names (ARNs) for the OpenSearch collections that are associated with the direct query data source. This field is required for CloudWatchLogs and SecurityLake datasource types. </p>
-            data_source_access_policy: <p> An optional IAM access policy document that defines the permissions for accessing the data source. The policy document must be in valid JSON format and follow IAM policy syntax.</p>
+            data_source_name (str): <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
+            data_source_type (capo_opensearch.types.direct_query_data_source_type.DirectQueryDataSourceType): <p> The supported Amazon Web Services service that you want to use as the source for direct queries in OpenSearch Service. </p>
+            description (str, optional): <p> An optional text field for providing additional context and details about the data source. </p>
+            open_search_arns (list[str], optional): <p> An optional list of Amazon Resource Names (ARNs) for the OpenSearch collections that are associated with the direct query data source. This field is required for CloudWatchLogs and SecurityLake datasource types. </p>
+            data_source_access_policy (str, optional): <p> An optional IAM access policy document that defines the permissions for accessing the data source. The policy document must be in valid JSON format and follow IAM policy syntax.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -699,8 +699,8 @@ class AsyncOpenSearchClient:
         """<p>Starts replicating a domain to a peer domain in another AWS Region. A domain can have one peer. The domain you call becomes the primary and the peer becomes the secondary, which receives a copy of the primary's indexes and serves read requests.</p> <p>Replication is established asynchronously. Use the <code>DescribeDomainReplication</code> operation to check whether the relationship has reached the <code>ACTIVE</code> state.</p>
 
         Args:
-            peer_domain_arn: <p>The Amazon Resource Name (ARN) of the domain to replicate to. The peer must be in a different Region from the domain you are calling, and in the same AWS account.</p>
-            dry_run: <p>When <code>true</code>, validates the request and reports whether replication could be established, without changing either domain.</p>
+            peer_domain_arn (str): <p>The Amazon Resource Name (ARN) of the domain to replicate to. The peer must be in a different Region from the domain you are calling, and in the same AWS account.</p>
+            dry_run (bool, optional): <p>When <code>true</code>, validates the request and reports whether replication could be established, without changing either domain.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -754,8 +754,8 @@ class AsyncOpenSearchClient:
         """<p>Attaches tags to an existing Amazon OpenSearch Service domain, data source, or application. </p> <p>Tags are a set of case-sensitive key-value pairs. A domain, data source, or application can have up to 10 tags. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-awsresourcetagging.html">Tagging Amazon OpenSearch Service resources</a>. </p>
 
         Args:
-            arn: <p>Amazon Resource Name (ARN) for the OpenSearch Service domain, data source, or application to which you want to attach resource tags.</p>
-            tag_list: <p>List of resource tags.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the OpenSearch Service domain, data source, or application to which you want to attach resource tags.</p>
+            tag_list (list[capo_opensearch.types.tag.Tag]): <p>List of resource tags.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -810,10 +810,10 @@ class AsyncOpenSearchClient:
         """<p>Associates a package with an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>Internal ID of the package to associate with a domain. Use <code>DescribePackages</code> to find this value. </p>
-            domain_name: <p>Name of the domain to associate the package with.</p>
-            prerequisite_package_id_list: <p>A list of package IDs that must be associated with the domain before the package specified in the request can be associated.</p>
-            association_configuration: <p>The configuration for associating a package with an Amazon OpenSearch Service domain.</p>
+            package_id (str): <p>Internal ID of the package to associate with a domain. Use <code>DescribePackages</code> to find this value. </p>
+            domain_name (str): <p>Name of the domain to associate the package with.</p>
+            prerequisite_package_id_list (list[str], optional): <p>A list of package IDs that must be associated with the domain before the package specified in the request can be associated.</p>
+            association_configuration (capo_opensearch.types.package_association_configuration.PackageAssociationConfiguration, optional): <p>The configuration for associating a package with an Amazon OpenSearch Service domain.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -870,7 +870,7 @@ class AsyncOpenSearchClient:
         """<p>Operation in the Amazon OpenSearch Service API for associating multiple packages with a domain simultaneously.</p>
 
         Args:
-            package_list: <p>A list of packages and their prerequisites to be associated with a domain.</p>
+            package_list (list[capo_opensearch.types.package_details_for_association.PackageDetailsForAssociation]): <p>A list of packages and their prerequisites to be associated with a domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -928,10 +928,10 @@ class AsyncOpenSearchClient:
         """<p>Attaches a data source to an OpenSearch application. The data source must be an Amazon OpenSearch Service domain. If both the application and the data source are active, the attachment completes immediately with a status of <code>ATTACHED</code>. Otherwise, the operation returns <code>PENDING</code> and completes the attachment automatically once both become active. If the attachment cannot be completed, its status becomes <code>FAILED</code>. This operation is idempotent: If the data source is already attached or pending, the operation returns the existing attachment.</p>
 
         Args:
-            id: <p>The unique identifier or name of the OpenSearch application to attach the data source to. This is the same identifier used with <code>UpdateApplication</code>, <code>GetApplication</code>, and <code>DeleteApplication</code>.</p>
-            workspace_id: <p>The identifier of an existing workspace to update with the new data source. Mutually exclusive with <code>workspaceConfiguration</code>.</p>
-            workspace_configuration: <p>Configuration for creating a new workspace during the attachment. If specified, a workspace is created and linked to the data source after the attachment completes. Mutually exclusive with <code>workspaceId</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. If you retry a request with the same client token and the same parameters, the retry succeeds without performing any further actions.</p>
+            id (str): <p>The unique identifier or name of the OpenSearch application to attach the data source to. This is the same identifier used with <code>UpdateApplication</code>, <code>GetApplication</code>, and <code>DeleteApplication</code>.</p>
+            workspace_id (str, optional): <p>The identifier of an existing workspace to update with the new data source. Mutually exclusive with <code>workspaceConfiguration</code>.</p>
+            workspace_configuration (capo_opensearch.types.workspace_configuration_input.WorkspaceConfigurationInput, optional): <p>Configuration for creating a new workspace during the attachment. If specified, a workspace is created and linked to the data source after the attachment completes. Mutually exclusive with <code>workspaceId</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. If you retry a request with the same client token and the same parameters, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -996,10 +996,10 @@ class AsyncOpenSearchClient:
         """<p>Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain to provide access to.</p>
-            account: <p>The Amazon Web Services account ID to grant access to.</p>
-            service: <p>The Amazon Web Services service SP to grant access to.</p>
-            service_options: <p>The options for the service, including the supported Regions for the endpoint access.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain to provide access to.</p>
+            account (str, optional): <p>The Amazon Web Services account ID to grant access to.</p>
+            service (capo_opensearch.types.aws_service_principal.AWSServicePrincipal, optional): <p>The Amazon Web Services service SP to grant access to.</p>
+            service_options (capo_opensearch.types.service_options.ServiceOptions, optional): <p>The options for the service, including the supported Regions for the endpoint access.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1057,7 +1057,7 @@ class AsyncOpenSearchClient:
         """<p>Cancels a pending configuration change on an Amazon OpenSearch Service domain.</p>
 
         Args:
-            dry_run: <p>When set to <code>True</code>, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.</p>
+            dry_run (bool, optional): <p>When set to <code>True</code>, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1112,8 +1112,8 @@ class AsyncOpenSearchClient:
         """<p>Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.</p>
 
         Args:
-            domain_name: <p>The name of the domain that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to cancel.</p>
+            domain_name (str): <p>The name of the domain that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to cancel.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1166,7 +1166,7 @@ class AsyncOpenSearchClient:
         """<p>Cancels a scheduled service software update for an Amazon OpenSearch Service domain. You can only perform this operation before the <code>AutomatedUpdateDate</code> and when the domain's <code>UpdateStatus</code> is <code>PENDING_UPDATE</code>. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">Service software updates in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>Name of the OpenSearch Service domain that you want to cancel the service software update on.</p>
+            domain_name (str): <p>Name of the OpenSearch Service domain that you want to cancel the service software update on.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1217,9 +1217,9 @@ class AsyncOpenSearchClient:
         """<p>Compares the metadata of two domains and reports where they differ. Use this operation to check that a secondary domain is configured consistently with its primary before you rely on it, because replication copies index data but does not copy domain metadata such as index templates, ingest pipelines, or security roles.</p> <p>You choose which categories to compare. The response reports, for each category, how many items match, how many exist on only one domain, and which fields diverge.</p>
 
         Args:
-            source_domain_arn: <p>The Amazon Resource Name (ARN) of the domain to compare from.</p>
-            target_domain_arn: <p>The Amazon Resource Name (ARN) of the domain to compare against.</p>
-            categories: <p>The metadata categories to compare. At least one is required, and only the categories you name are read and returned.</p> <ul> <li> <p> <code>aliases</code> </p> </li> <li> <p> <code>alerting_monitors</code> </p> </li> <li> <p> <code>cluster_settings</code> </p> </li> <li> <p> <code>component_templates</code> </p> </li> <li> <p> <code>ingest_pipelines</code> </p> </li> <li> <p> <code>ism_policies</code> — index state management policies</p> </li> <li> <p> <code>security_action_groups</code> </p> </li> <li> <p> <code>security_internal_users</code> </p> </li> <li> <p> <code>security_role_mappings</code> </p> </li> <li> <p> <code>security_roles</code> </p> </li> <li> <p> <code>templates</code> — index templates</p> </li> </ul> <p>The set of categories grows over time, so this list is not fixed. A category the service does not recognise is rejected with the supported categories named in the error message.</p>
+            source_domain_arn (str): <p>The Amazon Resource Name (ARN) of the domain to compare from.</p>
+            target_domain_arn (str): <p>The Amazon Resource Name (ARN) of the domain to compare against.</p>
+            categories (list[str]): <p>The metadata categories to compare. At least one is required, and only the categories you name are read and returned.</p> <ul> <li> <p> <code>aliases</code> </p> </li> <li> <p> <code>alerting_monitors</code> </p> </li> <li> <p> <code>cluster_settings</code> </p> </li> <li> <p> <code>component_templates</code> </p> </li> <li> <p> <code>ingest_pipelines</code> </p> </li> <li> <p> <code>ism_policies</code> — index state management policies</p> </li> <li> <p> <code>security_action_groups</code> </p> </li> <li> <p> <code>security_internal_users</code> </p> </li> <li> <p> <code>security_role_mappings</code> </p> </li> <li> <p> <code>security_roles</code> </p> </li> <li> <p> <code>templates</code> — index templates</p> </li> </ul> <p>The set of categories grows over time, so this list is not fixed. A category the service does not recognise is rejected with the supported categories named in the error message.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -1278,12 +1278,12 @@ class AsyncOpenSearchClient:
         """<p>Creates an OpenSearch UI application. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/application.html">Using the OpenSearch user interface in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            name: <p>The unique name of the OpenSearch application. Names must be unique within an Amazon Web Services Region for each account.</p>
-            data_sources: <p>The data sources to link to the OpenSearch application.</p>
-            iam_identity_center_options: <p>Configuration settings for integrating Amazon Web Services IAM Identity Center with the OpenSearch application.</p>
-            app_configs: <p>Configuration settings for the OpenSearch application, including administrative options.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the application's data at rest. If provided, the application uses your customer-managed key for encryption. If omitted, the application uses an AWS-managed key. The KMS key must be in the same region as the application.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>The unique name of the OpenSearch application. Names must be unique within an Amazon Web Services Region for each account.</p>
+            data_sources (list[capo_opensearch.types.data_source.DataSource], optional): <p>The data sources to link to the OpenSearch application.</p>
+            iam_identity_center_options (capo_opensearch.types.iam_identity_center_options_input.IamIdentityCenterOptionsInput, optional): <p>Configuration settings for integrating Amazon Web Services IAM Identity Center with the OpenSearch application.</p>
+            app_configs (list[capo_opensearch.types.app_config.AppConfig], optional): <p>Configuration settings for the OpenSearch application, including administrative options.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the application's data at rest. If provided, the application uses your customer-managed key for encryption. If omitted, the application uses an AWS-managed key. The KMS key must be in the same region as the application.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1414,32 +1414,32 @@ class AsyncOpenSearchClient:
         """<p>Creates an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html">Creating and managing Amazon OpenSearch Service domains</a>.</p>
 
         Args:
-            domain_name: <p>Name of the OpenSearch Service domain to create. Domain names are unique across the domains owned by an account within an Amazon Web Services Region.</p>
-            engine_version: <p>String of format Elasticsearch_X.Y or OpenSearch_X.Y to specify the engine version for the OpenSearch Service domain. For example, <code>OpenSearch_1.0</code> or <code>Elasticsearch_7.9</code>. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains">Creating and managing Amazon OpenSearch Service domains</a>.</p>
-            cluster_config: <p>Container for the cluster configuration of a domain.</p>
-            ebs_options: <p>Container for the parameters required to enable EBS-based storage for an OpenSearch Service domain.</p>
-            access_policies: <p>Identity and Access Management (IAM) policy document specifying the access policies for the new domain.</p>
-            ip_address_type: <p>Specify either dual stack or IPv4 as your IP address type. Dual stack allows you to share domain resources across IPv4 and IPv6 address types, and is the recommended option. If you set your IP address type to dual stack, you can't change your address type later.</p>
-            snapshot_options: <p>DEPRECATED. Container for the parameters required to configure automated snapshots of domain indexes.</p>
-            vpc_options: <p>Container for the values required to configure VPC access domains. If you don't specify these values, OpenSearch Service creates the domain with a public endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html">Launching your Amazon OpenSearch Service domains using a VPC</a>.</p>
-            cognito_options: <p>Key-value pairs to configure Amazon Cognito authentication. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cognito-auth.html">Configuring Amazon Cognito authentication for OpenSearch Dashboards</a>.</p>
-            encryption_at_rest_options: <p>Key-value pairs to enable encryption at rest.</p>
-            node_to_node_encryption_options: <p>Enables node-to-node encryption.</p>
-            advanced_options: <p>Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:</p> <ul> <li> <p> <code>"rest.action.multi.allow_explicit_index": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.</p> </li> <li> <p> <code>"indices.fielddata.cache.size": "80" </code> - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.</p> </li> <li> <p> <code>"indices.query.bool.max_clause_count": "1024"</code> - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a <code>TooManyClauses</code> error.</p> </li> <li> <p> <code>"override_main_response_version": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether the domain reports its version as 7.10 to allow Elasticsearch OSS clients and plugins to continue working with it. Default is false when creating a domain and true when upgrading a domain.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomain-configure-advanced-options">Advanced cluster parameters</a>.</p>
-            log_publishing_options: <p>Key-value pairs to configure log publishing.</p>
-            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
-            domain_endpoint_options: <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
-            advanced_security_options: <p>Options for fine-grained access control.</p>
-            identity_center_options: <p>Configuration options for enabling and managing IAM Identity Center integration within a domain.</p>
-            tag_list: <p>List of tags to add to the domain upon creation.</p>
-            auto_tune_options: <p>Options for Auto-Tune.</p>
-            off_peak_window_options: <p>Specifies a daily 10-hour time block during which OpenSearch Service can perform configuration changes on the domain, including service software updates and Auto-Tune enhancements that require a blue/green deployment. If no options are specified, the default start time of 10:00 P.M. local time (for the Region that the domain is created in) is used.</p>
-            software_update_options: <p>Software update options for the domain.</p>
-            aiml_options: <p>Options for all machine learning features for the specified domain.</p>
-            deployment_strategy_options: <p>Specifies the deployment strategy options for the domain.</p>
-            automated_snapshot_pause_options: <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
-            use_case: <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
-            engine_mode: <p>The engine mode for the domain. For valid values and requirements, see <code>EngineMode</code>.</p>
+            domain_name (str): <p>Name of the OpenSearch Service domain to create. Domain names are unique across the domains owned by an account within an Amazon Web Services Region.</p>
+            engine_version (str, optional): <p>String of format Elasticsearch_X.Y or OpenSearch_X.Y to specify the engine version for the OpenSearch Service domain. For example, <code>OpenSearch_1.0</code> or <code>Elasticsearch_7.9</code>. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains">Creating and managing Amazon OpenSearch Service domains</a>.</p>
+            cluster_config (capo_opensearch.types.cluster_config.ClusterConfig, optional): <p>Container for the cluster configuration of a domain.</p>
+            ebs_options (capo_opensearch.types.ebs_options.EBSOptions, optional): <p>Container for the parameters required to enable EBS-based storage for an OpenSearch Service domain.</p>
+            access_policies (str, optional): <p>Identity and Access Management (IAM) policy document specifying the access policies for the new domain.</p>
+            ip_address_type (capo_opensearch.types.ip_address_type.IPAddressType, optional): <p>Specify either dual stack or IPv4 as your IP address type. Dual stack allows you to share domain resources across IPv4 and IPv6 address types, and is the recommended option. If you set your IP address type to dual stack, you can't change your address type later.</p>
+            snapshot_options (capo_opensearch.types.snapshot_options.SnapshotOptions, optional): <p>DEPRECATED. Container for the parameters required to configure automated snapshots of domain indexes.</p>
+            vpc_options (capo_opensearch.types.vpc_options.VPCOptions, optional): <p>Container for the values required to configure VPC access domains. If you don't specify these values, OpenSearch Service creates the domain with a public endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html">Launching your Amazon OpenSearch Service domains using a VPC</a>.</p>
+            cognito_options (capo_opensearch.types.cognito_options.CognitoOptions, optional): <p>Key-value pairs to configure Amazon Cognito authentication. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cognito-auth.html">Configuring Amazon Cognito authentication for OpenSearch Dashboards</a>.</p>
+            encryption_at_rest_options (capo_opensearch.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Key-value pairs to enable encryption at rest.</p>
+            node_to_node_encryption_options (capo_opensearch.types.node_to_node_encryption_options.NodeToNodeEncryptionOptions, optional): <p>Enables node-to-node encryption.</p>
+            advanced_options (dict[str, str], optional): <p>Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:</p> <ul> <li> <p> <code>"rest.action.multi.allow_explicit_index": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.</p> </li> <li> <p> <code>"indices.fielddata.cache.size": "80" </code> - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.</p> </li> <li> <p> <code>"indices.query.bool.max_clause_count": "1024"</code> - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a <code>TooManyClauses</code> error.</p> </li> <li> <p> <code>"override_main_response_version": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether the domain reports its version as 7.10 to allow Elasticsearch OSS clients and plugins to continue working with it. Default is false when creating a domain and true when upgrading a domain.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomain-configure-advanced-options">Advanced cluster parameters</a>.</p>
+            log_publishing_options (dict[capo_opensearch.types.log_type.LogType, capo_opensearch.types.log_publishing_option.LogPublishingOption], optional): <p>Key-value pairs to configure log publishing.</p>
+            catalog_options (capo_opensearch.types.catalog_options.CatalogOptions, optional): <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
+            domain_endpoint_options (capo_opensearch.types.domain_endpoint_options.DomainEndpointOptions, optional): <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
+            advanced_security_options (capo_opensearch.types.advanced_security_options_input.AdvancedSecurityOptionsInput, optional): <p>Options for fine-grained access control.</p>
+            identity_center_options (capo_opensearch.types.identity_center_options_input.IdentityCenterOptionsInput, optional): <p>Configuration options for enabling and managing IAM Identity Center integration within a domain.</p>
+            tag_list (list[capo_opensearch.types.tag.Tag], optional): <p>List of tags to add to the domain upon creation.</p>
+            auto_tune_options (capo_opensearch.types.auto_tune_options_input.AutoTuneOptionsInput, optional): <p>Options for Auto-Tune.</p>
+            off_peak_window_options (capo_opensearch.types.off_peak_window_options.OffPeakWindowOptions, optional): <p>Specifies a daily 10-hour time block during which OpenSearch Service can perform configuration changes on the domain, including service software updates and Auto-Tune enhancements that require a blue/green deployment. If no options are specified, the default start time of 10:00 P.M. local time (for the Region that the domain is created in) is used.</p>
+            software_update_options (capo_opensearch.types.software_update_options.SoftwareUpdateOptions, optional): <p>Software update options for the domain.</p>
+            aiml_options (capo_opensearch.types.aiml_options_input.AIMLOptionsInput, optional): <p>Options for all machine learning features for the specified domain.</p>
+            deployment_strategy_options (capo_opensearch.types.deployment_strategy_options.DeploymentStrategyOptions, optional): <p>Specifies the deployment strategy options for the domain.</p>
+            automated_snapshot_pause_options (capo_opensearch.types.automated_snapshot_pause_request_options.AutomatedSnapshotPauseRequestOptions, optional): <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
+            use_case (capo_opensearch.types.domain_use_case.DomainUseCase, optional): <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
+            engine_mode (capo_opensearch.types.engine_mode.EngineMode, optional): <p>The engine mode for the domain. For valid values and requirements, see <code>EngineMode</code>.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1553,8 +1553,8 @@ class AsyncOpenSearchClient:
         """<p>Creates an OpenSearch index with optional automatic semantic enrichment for specified text fields. Automatic semantic enrichment enables semantic search capabilities without requiring machine learning expertise, improving search relevance by up to 20% by understanding search intent and contextual meaning beyond keyword matching. The semantic enrichment process has zero impact on search latency as sparse encodings are stored directly within the index during indexing. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/opensearch-semantic-enrichment.html">Automatic semantic enrichment</a>.</p>
 
         Args:
-            index_name: <p>The name of the index to create. Must be between 1 and 255 characters and follow OpenSearch naming conventions.</p>
-            index_schema: <p>The JSON schema defining index mappings, settings, and semantic enrichment configuration. The schema specifies which text fields should be automatically enriched for semantic search capabilities and includes OpenSearch index configuration parameters.</p>
+            index_name (str): <p>The name of the index to create. Must be between 1 and 255 characters and follow OpenSearch naming conventions.</p>
+            index_schema (object): <p>The JSON schema defining index mappings, settings, and semantic enrichment configuration. The schema specifies which text fields should be automatically enriched for semantic search capabilities and includes OpenSearch index configuration parameters.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1618,12 +1618,12 @@ class AsyncOpenSearchClient:
         """<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>
 
         Args:
-            domain_name: <p>The name of the domain to ingest data into.</p>
-            ingestion_job_name: <p>The name of the ingestion job. The name must be unique within the domain.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from.</p>
-            tag_list: <p>A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.</p>
+            domain_name (str): <p>The name of the domain to ingest data into.</p>
+            ingestion_job_name (str): <p>The name of the ingestion job. The name must be unique within the domain.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearch.types.ingestion_job_source.IngestionJobSource): <p>The Amazon S3 source to ingest data from.</p>
+            tag_list (list[capo_opensearch.types.tag.Tag], optional): <p>A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1693,13 +1693,13 @@ class AsyncOpenSearchClient:
         """<p>Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>
 
         Args:
-            domain_name: <p>The name of the domain to ingest data into.</p>
-            ingestion_stream_name: <p>The name of the ingestion stream. The name must be unique within the domain.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain.</p>
-            tag_list: <p>A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags.</p>
+            domain_name (str): <p>The name of the domain to ingest data into.</p>
+            ingestion_stream_name (str): <p>The name of the ingestion stream. The name must be unique within the domain.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearch.types.ingestion_stream_source.IngestionStreamSource): <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain.</p>
+            tag_list (list[capo_opensearch.types.tag.Tag], optional): <p>A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1770,11 +1770,11 @@ class AsyncOpenSearchClient:
         """<p>Creates a new cross-cluster search connection from a source Amazon OpenSearch Service domain to a destination domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            local_domain_info: <p>Name and Region of the source (local) domain.</p>
-            remote_domain_info: <p>Name and Region of the destination (remote) domain.</p>
-            connection_alias: <p>Name of the connection.</p>
-            connection_mode: <p>The connection mode.</p>
-            connection_properties: <p>The <code>ConnectionProperties</code> for the outbound connection.</p>
+            local_domain_info (capo_opensearch.types.domain_information_container.DomainInformationContainer): <p>Name and Region of the source (local) domain.</p>
+            remote_domain_info (capo_opensearch.types.domain_information_container.DomainInformationContainer): <p>Name and Region of the destination (remote) domain.</p>
+            connection_alias (str): <p>Name of the connection.</p>
+            connection_mode (capo_opensearch.types.connection_mode.ConnectionMode, optional): <p>The connection mode.</p>
+            connection_properties (capo_opensearch.types.connection_properties.ConnectionProperties, optional): <p>The <code>ConnectionProperties</code> for the outbound connection.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -1846,14 +1846,14 @@ class AsyncOpenSearchClient:
         """<p>Creates a package for use with Amazon OpenSearch Service domains. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_name: <p>Unique name for the package.</p>
-            package_type: <p>The type of package.</p>
-            package_description: <p>Description of the package.</p>
-            package_source: <p>The Amazon S3 location from which to import the package.</p>
-            package_configuration: <p> The configuration parameters for the package being created.</p>
-            engine_version: <p>The version of the Amazon OpenSearch Service engine for which is compatible with the package. This can only be specified for package type <code>ZIP-PLUGIN</code> </p>
-            package_vending_options: <p> The vending options for the package being created. They determine if the package can be vended to other users.</p>
-            package_encryption_options: <p>The encryption parameters for the package being created.</p>
+            package_name (str): <p>Unique name for the package.</p>
+            package_type (capo_opensearch.types.package_type.PackageType): <p>The type of package.</p>
+            package_description (str, optional): <p>Description of the package.</p>
+            package_source (capo_opensearch.types.package_source.PackageSource): <p>The Amazon S3 location from which to import the package.</p>
+            package_configuration (capo_opensearch.types.package_configuration.PackageConfiguration, optional): <p> The configuration parameters for the package being created.</p>
+            engine_version (str, optional): <p>The version of the Amazon OpenSearch Service engine for which is compatible with the package. This can only be specified for package type <code>ZIP-PLUGIN</code> </p>
+            package_vending_options (capo_opensearch.types.package_vending_options.PackageVendingOptions, optional): <p> The vending options for the package being created. They determine if the package can be vended to other users.</p>
+            package_encryption_options (capo_opensearch.types.package_encryption_options.PackageEncryptionOptions, optional): <p>The encryption parameters for the package being created.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -1919,9 +1919,9 @@ class AsyncOpenSearchClient:
         """<p>Creates an Amazon OpenSearch Service-managed VPC endpoint.</p>
 
         Args:
-            domain_arn: <p>The Amazon Resource Name (ARN) of the domain to create the endpoint for.</p>
-            vpc_options: <p>Options to specify the subnets and security groups for the endpoint.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            domain_arn (str): <p>The Amazon Resource Name (ARN) of the domain to create the endpoint for.</p>
+            vpc_options (capo_opensearch.types.vpc_options.VPCOptions): <p>Options to specify the subnets and security groups for the endpoint.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1975,7 +1975,7 @@ class AsyncOpenSearchClient:
         """<p>Deletes a specified OpenSearch application.</p>
 
         Args:
-            id: <p>The unique identifier of the OpenSearch application to delete.</p>
+            id (str): <p>The unique identifier of the OpenSearch application to delete.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2028,8 +2028,8 @@ class AsyncOpenSearchClient:
         """<p>Deletes a direct-query data source. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3-delete.html">Deleting an Amazon OpenSearch Service data source with Amazon S3</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            name: <p>The name of the data source to delete.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            name (str): <p>The name of the data source to delete.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2081,7 +2081,7 @@ class AsyncOpenSearchClient:
         """<p> Deletes a previously configured direct query data source from Amazon OpenSearch Service. </p>
 
         Args:
-            data_source_name: <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
+            data_source_name (str): <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2129,7 +2129,7 @@ class AsyncOpenSearchClient:
         """<p>Deletes an Amazon OpenSearch Service domain and all of its data. You can't recover a domain after you delete it.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to permanently delete.</p>
+            domain_name (str): <p>The name of the domain you want to permanently delete.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2178,7 +2178,7 @@ class AsyncOpenSearchClient:
         """<p>Allows the destination Amazon OpenSearch Service domain owner to delete an existing inbound cross-cluster search connection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            connection_id: <p>The ID of the inbound connection to permanently delete.</p>
+            connection_id (str): <p>The ID of the inbound connection to permanently delete.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -2226,7 +2226,7 @@ class AsyncOpenSearchClient:
         """<p>Deletes an OpenSearch index. This operation permanently removes the index and cannot be undone.</p>
 
         Args:
-            index_name: <p>The name of the index to delete.</p>
+            index_name (str): <p>The name of the index to delete.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2280,8 +2280,8 @@ class AsyncOpenSearchClient:
         """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
 
         Args:
-            domain_name: <p>The name of the domain that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to delete.</p>
+            domain_name (str): <p>The name of the domain that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to delete.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2334,7 +2334,7 @@ class AsyncOpenSearchClient:
         """<p>Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            connection_id: <p>The ID of the outbound connection you want to permanently delete.</p>
+            connection_id (str): <p>The ID of the outbound connection you want to permanently delete.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -2381,7 +2381,7 @@ class AsyncOpenSearchClient:
         """<p>Deletes an Amazon OpenSearch Service package. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>The internal ID of the package you want to delete. Use <code>DescribePackages</code> to find this value.</p>
+            package_id (str): <p>The internal ID of the package you want to delete. Use <code>DescribePackages</code> to find this value.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2432,7 +2432,7 @@ class AsyncOpenSearchClient:
         """<p>Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
 
         Args:
-            vpc_endpoint_id: <p>The unique identifier of the endpoint.</p>
+            vpc_endpoint_id (str): <p>The unique identifier of the endpoint.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2482,8 +2482,8 @@ class AsyncOpenSearchClient:
         """<p>Deregisters a capability from an OpenSearch UI application. This operation removes the capability and its associated configuration.</p>
 
         Args:
-            application_id: <p>The unique identifier of the OpenSearch UI application to deregister the capability from.</p>
-            capability_name: <p>The name of the capability to deregister.</p>
+            application_id (str): <p>The unique identifier of the OpenSearch UI application to deregister the capability from.</p>
+            capability_name (str): <p>The name of the capability to deregister.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2536,7 +2536,7 @@ class AsyncOpenSearchClient:
         """<p>Returns the current status and details of a specific data source attachment for an OpenSearch application. Throws a <code>ResourceNotFoundException</code> if no attachment record exists for the specified application and data source combination.</p>
 
         Args:
-            id: <p>The unique identifier or name of the OpenSearch application.</p>
+            id (str): <p>The unique identifier or name of the OpenSearch application.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -2587,7 +2587,7 @@ class AsyncOpenSearchClient:
         """<p>Describes the domain configuration for the specified Amazon OpenSearch Service domain, including the domain ID, domain service endpoint, and domain ARN.</p>
 
         Args:
-            domain_name: <p>The name of the domain that you want information about.</p>
+            domain_name (str): <p>The name of the domain that you want information about.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2638,9 +2638,9 @@ class AsyncOpenSearchClient:
         """<p>Returns the list of optimizations that Auto-Tune has made to an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/auto-tune.html">Auto-Tune for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>Name of the domain that you want Auto-Tune details about.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribeDomainAutoTunes</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeDomainAutoTunes</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>Name of the domain that you want Auto-Tune details about.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribeDomainAutoTunes</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeDomainAutoTunes</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2716,8 +2716,8 @@ class AsyncOpenSearchClient:
         """<p>Returns information about the current blue/green deployment happening on an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes.html">Making configuration changes in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain to get progress information for.</p>
-            change_id: <p>The specific change ID for which you want to get progress information. If omitted, the request returns information about the most recent configuration change.</p>
+            domain_name (str): <p>The name of the domain to get progress information for.</p>
+            change_id (str, optional): <p>The specific change ID for which you want to get progress information. If omitted, the request returns information about the most recent configuration change.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2768,7 +2768,7 @@ class AsyncOpenSearchClient:
         """<p>Returns the configuration of an Amazon OpenSearch Service domain.</p>
 
         Args:
-            domain_name: <p>Name of the OpenSearch Service domain configuration that you want to describe.</p>
+            domain_name (str): <p>Name of the OpenSearch Service domain configuration that you want to describe.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2817,7 +2817,7 @@ class AsyncOpenSearchClient:
         """<p>Returns information about domain and node health, the standby Availability Zone, number of nodes per Availability Zone, and shard count per node.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
+            domain_name (str): <p>The name of the domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2867,7 +2867,7 @@ class AsyncOpenSearchClient:
         """<p>Returns information about domain and nodes, including data nodes, master nodes, ultrawarm nodes, Availability Zone(s), standby nodes, node configurations, and node states.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
+            domain_name (str): <p>The name of the domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -2964,7 +2964,7 @@ class AsyncOpenSearchClient:
         """<p>Returns domain configuration information about the specified Amazon OpenSearch Service domains.</p>
 
         Args:
-            domain_names: <p>Array of OpenSearch Service domain names that you want information about. You must specify at least one domain name.</p>
+            domain_names (list[str]): <p>Array of OpenSearch Service domain names that you want information about. You must specify at least one domain name.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3014,9 +3014,9 @@ class AsyncOpenSearchClient:
         """<p>Describes the progress of a pre-update dry run analysis on an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#dryrun">Determining whether a change will cause a blue/green deployment</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            dry_run_id: <p>The unique identifier of the dry run.</p>
-            load_dry_run_config: <p>Whether to include the configuration of the dry run in the response. The configuration specifies the updates that you're planning to make on the domain.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            dry_run_id (str, optional): <p>The unique identifier of the dry run.</p>
+            load_dry_run_config (bool, optional): <p>Whether to include the configuration of the dry run in the response. The configuration specifies the updates that you're planning to make on the domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3072,9 +3072,9 @@ class AsyncOpenSearchClient:
         """<p>Lists all the inbound cross-cluster search connections for a destination (remote) Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            filters: <p> A list of filters used to match properties for inbound cross-cluster connections.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribeInboundConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeInboundConnections</code> operations, which returns results in the next page.</p>
+            filters (list[capo_opensearch.types.filter.Filter], optional): <p> A list of filters used to match properties for inbound cross-cluster connections.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribeInboundConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeInboundConnections</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -3149,9 +3149,9 @@ class AsyncOpenSearchClient:
         """<p>Describes the details of an existing insight for an Amazon OpenSearch Service domain. Returns detailed fields associated with the specified insight, such as text descriptions and metric data.</p>
 
         Args:
-            entity: <p>The entity for which to retrieve insight details. Specifies the type and value of the entity, such as a domain name or Amazon Web Services account ID.</p>
-            insight_id: <p>The unique identifier of the insight to describe.</p>
-            show_html_content: <p>Specifies whether to show response with HTML content in response or not.</p>
+            entity (capo_opensearch.types.insight_entity.InsightEntity): <p>The entity for which to retrieve insight details. Specifies the type and value of the entity, such as a domain name or Amazon Web Services account ID.</p>
+            insight_id (str): <p>The unique identifier of the insight to describe.</p>
+            show_html_content (bool, optional): <p>Specifies whether to show response with HTML content in response or not.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3207,9 +3207,9 @@ class AsyncOpenSearchClient:
         """<p>Describes the instance count, storage, and master node limits for a given OpenSearch or Elasticsearch version and instance type.</p>
 
         Args:
-            domain_name: <p>The name of the domain. Only specify if you need the limits for an existing domain.</p>
-            instance_type: <p>The OpenSearch Service instance type for which you need limit information.</p>
-            engine_version: <p>Version of OpenSearch or Elasticsearch, in the format Elasticsearch_X.Y or OpenSearch_X.Y. Defaults to the latest version of OpenSearch.</p>
+            domain_name (str, optional): <p>The name of the domain. Only specify if you need the limits for an existing domain.</p>
+            instance_type (capo_opensearch.types.open_search_partition_instance_type.OpenSearchPartitionInstanceType): <p>The OpenSearch Service instance type for which you need limit information.</p>
+            engine_version (str): <p>Version of OpenSearch or Elasticsearch, in the format Elasticsearch_X.Y or OpenSearch_X.Y. Defaults to the latest version of OpenSearch.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3265,9 +3265,9 @@ class AsyncOpenSearchClient:
         """<p>Lists all the outbound cross-cluster connections for a local (source) Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            filters: <p>List of filter names and values that you can use for requests.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribeOutboundConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeOutboundConnections</code> operations, which returns results in the next page.</p>
+            filters (list[capo_opensearch.types.filter.Filter], optional): <p>List of filter names and values that you can use for requests.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribeOutboundConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeOutboundConnections</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -3344,9 +3344,9 @@ class AsyncOpenSearchClient:
         """<p>Describes all packages available to OpenSearch Service. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            filters: <p>Only returns packages that match the <code>DescribePackagesFilterList</code> values.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribePackageFilters</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribePackageFilters</code> operations, which returns results in the next page.</p>
+            filters (list[capo_opensearch.types.describe_packages_filter.DescribePackagesFilter], optional): <p>Only returns packages that match the <code>DescribePackagesFilterList</code> values.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribePackageFilters</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribePackageFilters</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -3428,9 +3428,9 @@ class AsyncOpenSearchClient:
         """<p>Describes the available Amazon OpenSearch Service Reserved Instance offerings for a given Region. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ri.html">Reserved Instances in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            reserved_instance_offering_id: <p>The Reserved Instance identifier filter value. Use this parameter to show only the available instance types that match the specified reservation identifier.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribeReservedInstanceOfferings</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeReservedInstanceOfferings</code> operations, which returns results in the next page.</p>
+            reserved_instance_offering_id (str, optional): <p>The Reserved Instance identifier filter value. Use this parameter to show only the available instance types that match the specified reservation identifier.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribeReservedInstanceOfferings</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeReservedInstanceOfferings</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -3509,9 +3509,9 @@ class AsyncOpenSearchClient:
         """<p>Describes the Amazon OpenSearch Service instances that you have reserved in a given Region. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ri.html">Reserved Instances in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            reserved_instance_id: <p>The reserved instance identifier filter value. Use this parameter to show only the reservation that matches the specified reserved OpenSearch instance ID.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>DescribeReservedInstances</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeReservedInstances</code> operations, which returns results in the next page.</p>
+            reserved_instance_id (str, optional): <p>The reserved instance identifier filter value. Use this parameter to show only the reservation that matches the specified reserved OpenSearch instance ID.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>DescribeReservedInstances</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>DescribeReservedInstances</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -3586,7 +3586,7 @@ class AsyncOpenSearchClient:
         """<p>Describes one or more Amazon OpenSearch Service-managed VPC endpoints.</p>
 
         Args:
-            vpc_endpoint_ids: <p>The unique identifiers of the endpoints to get information about.</p>
+            vpc_endpoint_ids (list[str]): <p>The unique identifiers of the endpoints to get information about.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3636,7 +3636,7 @@ class AsyncOpenSearchClient:
         """<p>Removes a data source from an OpenSearch application. The application must be in the <code>ACTIVE</code> state. This operation removes the data source saved object from the application and deletes the attachment record. Throws a <code>ConflictException</code> if the specified data source has a <code>PENDING</code> attachment, and a <code>ResourceNotFoundException</code> if the data source is not currently attached to the application.</p>
 
         Args:
-            id: <p>The unique identifier or name of the OpenSearch application to detach the data source from.</p>
+            id (str): <p>The unique identifier or name of the OpenSearch application to detach the data source from.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -3689,8 +3689,8 @@ class AsyncOpenSearchClient:
         """<p>Removes a package from the specified Amazon OpenSearch Service domain. The package can't be in use with any OpenSearch index for the dissociation to succeed. The package is still available in OpenSearch Service for association later. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>Internal ID of the package to dissociate from the domain. Use <code>ListPackagesForDomain</code> to find this value.</p>
-            domain_name: <p>Name of the domain to dissociate the package from.</p>
+            package_id (str): <p>Internal ID of the package to dissociate from the domain. Use <code>ListPackagesForDomain</code> to find this value.</p>
+            domain_name (str): <p>Name of the domain to dissociate the package from.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -3745,7 +3745,7 @@ class AsyncOpenSearchClient:
         """<p>Dissociates multiple packages from a domain simultaneously.</p>
 
         Args:
-            package_list: <p>A list of package IDs to be dissociated from a domain.</p>
+            package_list (list[str]): <p>A list of package IDs to be dissociated from a domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -3799,8 +3799,8 @@ class AsyncOpenSearchClient:
         """<p>Promotes a secondary domain to primary without coordinating with the current primary. Use this operation when the primary is unreachable and you cannot wait for it to recover.</p> <p>Writes that had not yet replicated when the primary became unreachable are lost. You must set <code>AllowDataLoss</code> to acknowledge this. To promote a domain without losing writes, use the <code>SwitchoverReplication</code> operation instead.</p> <p>Call this operation in the Region of the domain you want to promote.</p>
 
         Args:
-            peer_domain_arn: <p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.</p>
-            allow_data_loss: <p>Acknowledges that writes which had not yet replicated are lost. You must set this to <code>true</code>; the request is rejected otherwise.</p>
+            peer_domain_arn (str): <p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.</p>
+            allow_data_loss (bool): <p>Acknowledges that writes which had not yet replicated are lost. You must set this to <code>true</code>; the request is rejected otherwise.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -3851,7 +3851,7 @@ class AsyncOpenSearchClient:
         """<p>Retrieves the configuration and status of an existing OpenSearch application.</p>
 
         Args:
-            id: <p>The unique identifier of the OpenSearch application to retrieve.</p>
+            id (str): <p>The unique identifier of the OpenSearch application to retrieve.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -3903,8 +3903,8 @@ class AsyncOpenSearchClient:
         """<p>Retrieves information about a registered capability for an OpenSearch UI application, including its configuration and current status.</p>
 
         Args:
-            application_id: <p>The unique identifier of the OpenSearch UI application.</p>
-            capability_name: <p>The name of the capability to retrieve information about.</p>
+            application_id (str): <p>The unique identifier of the OpenSearch UI application.</p>
+            capability_name (str): <p>The name of the capability to retrieve information about.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -3955,7 +3955,7 @@ class AsyncOpenSearchClient:
         """<p>Returns a map of OpenSearch or Elasticsearch versions and the versions you can upgrade them to.</p>
 
         Args:
-            domain_name: <p>The name of an existing domain. Provide this parameter to limit the results to a single domain.</p>
+            domain_name (str, optional): <p>The name of an existing domain. Provide this parameter to limit the results to a single domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4006,8 +4006,8 @@ class AsyncOpenSearchClient:
         """<p>Retrieves information about a direct query data source.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            name: <p>The name of the data source to get information about.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            name (str): <p>The name of the data source to get information about.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4100,7 +4100,7 @@ class AsyncOpenSearchClient:
         """<p> Returns detailed configuration information for a specific direct query data source in Amazon OpenSearch Service. </p>
 
         Args:
-            data_source_name: <p> A unique, user-defined label that identifies the data source within your OpenSearch Service environment. </p>
+            data_source_name (str): <p> A unique, user-defined label that identifies the data source within your OpenSearch Service environment. </p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4151,8 +4151,8 @@ class AsyncOpenSearchClient:
         """<p>The status of the maintenance action.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            maintenance_id: <p>The request ID of the maintenance action.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            maintenance_id (str): <p>The request ID of the maintenance action.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4204,7 +4204,7 @@ class AsyncOpenSearchClient:
         """<p>Retrieves information about an OpenSearch index including its schema and semantic enrichment configuration. Use this operation to view the current index structure and semantic search settings.</p>
 
         Args:
-            index_name: <p>The name of the index to retrieve information about.</p>
+            index_name (str): <p>The name of the index to retrieve information about.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4258,8 +4258,8 @@ class AsyncOpenSearchClient:
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
 
         Args:
-            domain_name: <p>The name of the domain that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to retrieve.</p>
+            domain_name (str): <p>The name of the domain that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to retrieve.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4314,8 +4314,8 @@ class AsyncOpenSearchClient:
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
 
         Args:
-            domain_name: <p>The name of the domain that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to retrieve.</p>
+            domain_name (str): <p>The name of the domain that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to retrieve.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4367,7 +4367,7 @@ class AsyncOpenSearchClient:
         """<p>Retrieves the current status and progress of a migration job, including the number of exported and imported objects and error details if the migration failed.</p>
 
         Args:
-            migration_id: <p>The unique identifier of the migration job to retrieve.</p>
+            migration_id (str): <p>The unique identifier of the migration job to retrieve.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4419,9 +4419,9 @@ class AsyncOpenSearchClient:
         """<p>Returns a list of Amazon OpenSearch Service package versions, along with their creation time, commit message, and plugin properties (if the package is a zip plugin package). For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>The unique identifier of the package.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>GetPackageVersionHistory</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>GetPackageVersionHistory</code> operations, which returns results in the next page. </p>
+            package_id (str): <p>The unique identifier of the package.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>GetPackageVersionHistory</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>GetPackageVersionHistory</code> operations, which returns results in the next page. </p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4499,9 +4499,9 @@ class AsyncOpenSearchClient:
         """<p>Retrieves the complete history of the last 10 upgrades performed on an Amazon OpenSearch Service domain.</p>
 
         Args:
-            domain_name: <p>The name of an existing domain.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>GetUpgradeHistory</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>GetUpgradeHistory</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of an existing domain.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>GetUpgradeHistory</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>GetUpgradeHistory</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4577,7 +4577,7 @@ class AsyncOpenSearchClient:
         """<p>Returns the most recent status of the last upgrade or upgrade eligibility check performed on an Amazon OpenSearch Service domain.</p>
 
         Args:
-            domain_name: <p>The domain of the domain to get upgrade status information for.</p>
+            domain_name (str): <p>The domain of the domain to get upgrade status information for.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4632,10 +4632,10 @@ class AsyncOpenSearchClient:
         """<p>Submits feedback for an existing insight in an Amazon OpenSearch Service domain. Allows users to provide a thumbs up or thumbs down rating and optional text feedback for a specific insight.</p>
 
         Args:
-            entity: <p>The entity for which to submit insight feedback. Specifies the type and value of the entity, such as a domain name.</p>
-            insight_id: <p>The unique identifier of the insight for which to submit feedback.</p>
-            thumbs: <p>The thumbs up or thumbs down feedback for the insight. Possible values are <code>Up</code> and <code>Down</code>.</p>
-            feedback_text: <p>Optional text feedback providing additional details about the insight. Maximum length is 1000 characters.</p>
+            entity (capo_opensearch.types.insight_feedback_entity.InsightFeedbackEntity): <p>The entity for which to submit insight feedback. Specifies the type and value of the entity, such as a domain name.</p>
+            insight_id (str): <p>The unique identifier of the insight for which to submit feedback.</p>
+            thumbs (capo_opensearch.types.insight_feedback_thumbs.InsightFeedbackThumbs): <p>The thumbs up or thumbs down feedback for the insight. Possible values are <code>Up</code> and <code>Down</code>.</p>
+            feedback_text (str, optional): <p>Optional text feedback providing additional details about the insight. Maximum length is 1000 characters.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4694,7 +4694,7 @@ class AsyncOpenSearchClient:
         """<p>Lists all OpenSearch applications under your account.</p>
 
         Args:
-            statuses: <p>Filters the list of OpenSearch applications by status. Possible values: <code>CREATING</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>FAILED</code>, <code>ACTIVE</code>, and <code>DELETED</code>.</p>
+            statuses (list[capo_opensearch.types.application_status.ApplicationStatus], optional): <p>Filters the list of OpenSearch applications by status. Possible values: <code>CREATING</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>FAILED</code>, <code>ACTIVE</code>, and <code>DELETED</code>.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4777,9 +4777,9 @@ class AsyncOpenSearchClient:
         """<p>Returns a paginated list of all data source attachments for an OpenSearch application, including attachments in all states (<code>PENDING</code>, <code>ATTACHED</code>, and <code>FAILED</code>).</p>
 
         Args:
-            id: <p>The unique identifier or name of the OpenSearch application to list attachments for.</p>
-            next_token: <p>The pagination token from a previous call to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page. The default is 50.</p>
+            id (str): <p>The unique identifier or name of the OpenSearch application to list attachments for.</p>
+            next_token (str, optional): <p>The pagination token from a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. The default is 50.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -4833,7 +4833,7 @@ class AsyncOpenSearchClient:
         """<p>Lists direct-query data sources for a specific domain. For more information, see For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3.html">Working with Amazon OpenSearch Service direct queries with Amazon S3</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
+            domain_name (str): <p>The name of the domain.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -4939,11 +4939,11 @@ class AsyncOpenSearchClient:
         """<p>A list of maintenance actions for the domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            action: <p>The name of the action.</p>
-            status: <p>The status of the action.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListDomainMaintenances</code> operation returns a <code>nextToken</code>, include the returned <code>nextToken</code> in subsequent <code>ListDomainMaintenances</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            action (capo_opensearch.types.maintenance_type.MaintenanceType, optional): <p>The name of the action.</p>
+            status (capo_opensearch.types.maintenance_status.MaintenanceStatus, optional): <p>The status of the action.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListDomainMaintenances</code> operation returns a <code>nextToken</code>, include the returned <code>nextToken</code> in subsequent <code>ListDomainMaintenances</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5031,7 +5031,7 @@ class AsyncOpenSearchClient:
         """<p>Returns the names of all Amazon OpenSearch Service domains owned by the current user in the active Region.</p>
 
         Args:
-            engine_type: <p>Filters the output by domain engine type.</p>
+            engine_type (capo_opensearch.types.engine_type.EngineType, optional): <p>Filters the output by domain engine type.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5080,9 +5080,9 @@ class AsyncOpenSearchClient:
         """<p>Lists all Amazon OpenSearch Service domains associated with a given package. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>The unique identifier of the package for which to list associated domains.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListDomainsForPackage</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListDomainsForPackage</code> operations, which returns results in the next page.</p>
+            package_id (str): <p>The unique identifier of the package for which to list associated domains.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListDomainsForPackage</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListDomainsForPackage</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -5162,9 +5162,9 @@ class AsyncOpenSearchClient:
         """<p>Returns a list of ingestion jobs in a domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain to list ingestion jobs for.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain to list ingestion jobs for.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -5251,9 +5251,9 @@ class AsyncOpenSearchClient:
         """<p>Returns a list of ingestion streams in a domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain to list ingestion streams for.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain to list ingestion streams for.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -5344,11 +5344,11 @@ class AsyncOpenSearchClient:
         """<p>Lists insights for an Amazon OpenSearch Service domain or Amazon Web Services account. Returns a paginated list of insights based on the specified entity, filters, time range, and sort order.</p>
 
         Args:
-            entity: <p>The entity for which to list insights. Specifies the type and value of the entity, such as a domain name or Amazon Web Services account ID.</p>
-            time_range: <p>The time range for filtering insights, specified as epoch millisecond timestamps.</p>
-            sort_order: <p>The sort order for the results. Possible values are <code>ASC</code> (ascending) and <code>DESC</code> (descending).</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>NextToken</code> to get the next page of results. Valid values are 1 to 500.</p>
-            next_token: <p>If your initial <code>ListInsights</code> operation returns a <code>NextToken</code>, include the returned <code>NextToken</code> in subsequent <code>ListInsights</code> operations to retrieve the next page of results.</p>
+            entity (capo_opensearch.types.insight_entity.InsightEntity): <p>The entity for which to list insights. Specifies the type and value of the entity, such as a domain name or Amazon Web Services account ID.</p>
+            time_range (capo_opensearch.types.insight_time_range.InsightTimeRange, optional): <p>The time range for filtering insights, specified as epoch millisecond timestamps.</p>
+            sort_order (capo_opensearch.types.insight_sort_order.InsightSortOrder, optional): <p>The sort order for the results. Possible values are <code>ASC</code> (ascending) and <code>DESC</code> (descending).</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>NextToken</code> to get the next page of results. Valid values are 1 to 500.</p>
+            next_token (str, optional): <p>If your initial <code>ListInsights</code> operation returns a <code>NextToken</code>, include the returned <code>NextToken</code> in subsequent <code>ListInsights</code> operations to retrieve the next page of results.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5414,12 +5414,12 @@ class AsyncOpenSearchClient:
         """<p>Lists all instance types and available features for a given OpenSearch or Elasticsearch version.</p>
 
         Args:
-            engine_version: <p>The version of OpenSearch or Elasticsearch, in the format Elasticsearch_X.Y or OpenSearch_X.Y. Defaults to the latest version of OpenSearch.</p>
-            domain_name: <p>The name of the domain.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListInstanceTypeDetails</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListInstanceTypeDetails</code> operations, which returns results in the next page.</p>
-            retrieve_a_zs: <p>An optional parameter that specifies the Availability Zones for the domain.</p>
-            instance_type: <p>An optional parameter that lists information for a given instance type.</p>
+            engine_version (str): <p>The version of OpenSearch or Elasticsearch, in the format Elasticsearch_X.Y or OpenSearch_X.Y. Defaults to the latest version of OpenSearch.</p>
+            domain_name (str, optional): <p>The name of the domain.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListInstanceTypeDetails</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListInstanceTypeDetails</code> operations, which returns results in the next page.</p>
+            retrieve_a_zs (bool, optional): <p>An optional parameter that specifies the Availability Zones for the domain.</p>
+            instance_type (str, optional): <p>An optional parameter that lists information for a given instance type.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5511,10 +5511,10 @@ class AsyncOpenSearchClient:
         """<p>Lists migration jobs for an Amazon OpenSearch Service application. You can filter results by migration status. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            application_id: <p>The unique identifier of the OpenSearch application to list migrations for.</p>
-            status: <p>Filters the results by migration status. Valid values are <code>PENDING</code>, <code>IN_PROGRESS</code>, <code>SUCCEEDED</code>, and <code>FAILED</code>.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call to retrieve the next set of results.</p>
+            application_id (str): <p>The unique identifier of the OpenSearch application to list migrations for.</p>
+            status (str, optional): <p>Filters the results by migration status. Valid values are <code>PENDING</code>, <code>IN_PROGRESS</code>, <code>SUCCEEDED</code>, and <code>FAILED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -5571,9 +5571,9 @@ class AsyncOpenSearchClient:
         """<p>Lists all packages associated with an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain for which you want to list associated packages.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListPackagesForDomain</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPackagesForDomain</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain for which you want to list associated packages.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListPackagesForDomain</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPackagesForDomain</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -5651,9 +5651,9 @@ class AsyncOpenSearchClient:
         """<p>Retrieves a list of configuration changes that are scheduled for a domain. These changes can be <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">service software updates</a> or <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/auto-tune.html#auto-tune-types">blue/green Auto-Tune enhancements</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListScheduledActions</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListScheduledActions</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListScheduledActions</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListScheduledActions</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5729,7 +5729,7 @@ class AsyncOpenSearchClient:
         """<p>Returns all resource tags for an Amazon OpenSearch Service domain, data source, or application. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-awsresourcetagging.html">Tagging Amazon OpenSearch Service resources</a>.</p>
 
         Args:
-            arn: <p>Amazon Resource Name (ARN) for the domain, data source, or application to view tags for.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the domain, data source, or application to view tags for.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5777,8 +5777,8 @@ class AsyncOpenSearchClient:
         """<p>Lists all versions of OpenSearch and Elasticsearch that Amazon OpenSearch Service supports.</p>
 
         Args:
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListVersions</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVersions</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListVersions</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVersions</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5850,8 +5850,8 @@ class AsyncOpenSearchClient:
         """<p>Retrieves information about each Amazon Web Services principal that is allowed to access a given Amazon OpenSearch Service domain through the use of an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain to retrieve access information for.</p>
-            next_token: <p>If your initial <code>ListVpcEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpointAccess</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain to retrieve access information for.</p>
+            next_token (str, optional): <p>If your initial <code>ListVpcEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpointAccess</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5902,7 +5902,7 @@ class AsyncOpenSearchClient:
         """<p>Retrieves all Amazon OpenSearch Service-managed VPC endpoints in the current Amazon Web Services account and Region.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListVpcEndpoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpoints</code> operations, which returns results in the next page.</p>
+            next_token (str, optional): <p>If your initial <code>ListVpcEndpoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpoints</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -5951,8 +5951,8 @@ class AsyncOpenSearchClient:
         """<p>Retrieves all Amazon OpenSearch Service-managed VPC endpoints associated with a particular domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain to list associated VPC endpoints for.</p>
-            next_token: <p>If your initial <code>ListEndpointsForDomain</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListEndpointsForDomain</code> operations, which returns results in the next page.</p>
+            domain_name (str): <p>The name of the domain to list associated VPC endpoints for.</p>
+            next_token (str, optional): <p>If your initial <code>ListEndpointsForDomain</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListEndpointsForDomain</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6007,9 +6007,9 @@ class AsyncOpenSearchClient:
         """<p>Allows you to purchase Amazon OpenSearch Service Reserved Instances.</p>
 
         Args:
-            reserved_instance_offering_id: <p>The ID of the Reserved Instance offering to purchase.</p>
-            reservation_name: <p>A customer-specified identifier to track this reservation.</p>
-            instance_count: <p>The number of OpenSearch instances to reserve.</p>
+            reserved_instance_offering_id (str): <p>The ID of the Reserved Instance offering to purchase.</p>
+            reservation_name (str): <p>A customer-specified identifier to track this reservation.</p>
+            instance_count (int, optional): <p>The number of OpenSearch instances to reserve.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -6064,7 +6064,7 @@ class AsyncOpenSearchClient:
         """<p>Sets the default application to the application with the specified ARN.</p> <p> To remove the default application, use the <code>GetDefaultApplicationSetting</code> operation to get the current default and then call the <code>PutDefaultApplicationSetting</code> with the current applications ARN and the <code>setAsDefault</code> parameter set to <code>false</code>.</p>
 
         Args:
-            set_as_default: <p>Set to true to set the specified ARN as the default application. Set to false to clear the default application.</p>
+            set_as_default (bool): <p>Set to true to set the specified ARN as the default application. Set to false to clear the default application.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -6118,9 +6118,9 @@ class AsyncOpenSearchClient:
         """<p>Registers a capability for an OpenSearch UI application. Use this operation to enable specific capabilities, such as AI features, for a given application. The capability configuration defines the type and settings of the capability to register. For more information about the AI features, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/application-ai-assistant.html">Agentic AI for OpenSearch UI</a>.</p>
 
         Args:
-            application_id: <p>The unique identifier of the OpenSearch UI application to register the capability for.</p>
-            capability_name: <p>The name of the capability to register. Must be between 3 and 30 characters and contain only alphanumeric characters and hyphens. This identifies the type of capability being enabled for the application. For registering AI Assistant capability, use <code>ai-capability</code> </p>
-            capability_config: <p>The configuration settings for the capability being registered. This includes capability-specific settings such as AI configuration.</p>
+            application_id (str): <p>The unique identifier of the OpenSearch UI application to register the capability for.</p>
+            capability_name (str): <p>The name of the capability to register. Must be between 3 and 30 characters and contain only alphanumeric characters and hyphens. This identifies the type of capability being enabled for the application. For registering AI Assistant capability, use <code>ai-capability</code> </p>
+            capability_config (capo_opensearch.types.capability_base_request_config.CapabilityBaseRequestConfig): <p>The configuration settings for the capability being registered. This includes capability-specific settings such as AI configuration.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -6174,7 +6174,7 @@ class AsyncOpenSearchClient:
         """<p>Allows the remote Amazon OpenSearch Service domain owner to reject an inbound cross-cluster connection request.</p>
 
         Args:
-            connection_id: <p>The unique identifier of the inbound connection to reject.</p>
+            connection_id (str): <p>The unique identifier of the inbound connection to reject.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -6222,7 +6222,7 @@ class AsyncOpenSearchClient:
         """<p>Stops replicating a domain to its peer. Replication ends for both domains, and each domain keeps the data it holds at that point. Neither domain is deleted.</p>
 
         Args:
-            peer_domain_arn: <p>The Amazon Resource Name (ARN) of the peer to stop replicating with. Both domains are named so that the request identifies exactly one replication relationship.</p>
+            peer_domain_arn (str): <p>The Amazon Resource Name (ARN) of the peer to stop replicating with. Both domains are named so that the request identifies exactly one replication relationship.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -6273,8 +6273,8 @@ class AsyncOpenSearchClient:
         """<p>Removes the specified set of tags from an Amazon OpenSearch Service domain, data source, or application. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains.html#managedomains-awsresorcetagging"> Tagging Amazon OpenSearch Service resources</a>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the domain, data source, or application from which you want to delete the specified tags.</p>
-            tag_keys: <p>The list of tag keys to remove from the domain, data source, or application.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the domain, data source, or application from which you want to delete the specified tags.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the domain, data source, or application.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6328,10 +6328,10 @@ class AsyncOpenSearchClient:
         """<p>Revokes access to an Amazon OpenSearch Service domain that was provided through an interface VPC endpoint.</p>
 
         Args:
-            domain_name: <p>The name of the OpenSearch Service domain.</p>
-            account: <p>The account ID to revoke access from.</p>
-            service: <p>The service SP to revoke access from.</p>
-            service_options: <p>The options for the service, including the supported Regions for the endpoint access.</p>
+            domain_name (str): <p>The name of the OpenSearch Service domain.</p>
+            account (str, optional): <p>The account ID to revoke access from.</p>
+            service (capo_opensearch.types.aws_service_principal.AWSServicePrincipal, optional): <p>The service SP to revoke access from.</p>
+            service_options (capo_opensearch.types.service_options.ServiceOptions, optional): <p>The options for the service, including the supported Regions for the endpoint access.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6387,7 +6387,7 @@ class AsyncOpenSearchClient:
         """<p>Rolls back a service software update for a domain to the previous version. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">Service software updates in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain to roll back the service software update on.</p>
+            domain_name (str): <p>The name of the domain to roll back the service software update on.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6439,9 +6439,9 @@ class AsyncOpenSearchClient:
         """<p>Starts the node maintenance process on the data node. These processes can include a node reboot, an Opensearch or Elasticsearch process restart, or a Dashboard or Kibana restart.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            action: <p>The name of the action.</p>
-            node_id: <p>The ID of the data node.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            action (capo_opensearch.types.maintenance_type.MaintenanceType): <p>The name of the action.</p>
+            node_id (str, optional): <p>The ID of the data node.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6496,9 +6496,9 @@ class AsyncOpenSearchClient:
         """<p>Initiates a migration job to migrate saved objects from a data source to an Amazon OpenSearch Service application workspace. Saved objects include dashboards, visualizations, index patterns, and searches. You can specify export filters to control the scope of the migration and a conflict resolution strategy for handling existing objects in the target workspace.</p>
 
         Args:
-            application_id: <p>The unique identifier of the OpenSearch application to migrate saved objects into.</p>
-            migration_options: <p>The configuration options for the migration, including the source data source, target workspace, export filters, and conflict resolution strategy.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon OpenSearch Service ignores the request but does not return an error.</p>
+            application_id (str): <p>The unique identifier of the OpenSearch application to migrate saved objects into.</p>
+            migration_options (capo_opensearch.types.migration_options.MigrationOptions): <p>The configuration options for the migration, including the source data source, target workspace, export filters, and conflict resolution strategy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon OpenSearch Service ignores the request but does not return an error.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -6554,9 +6554,9 @@ class AsyncOpenSearchClient:
         """<p>Schedules a service software update for an Amazon OpenSearch Service domain. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">Service software updates in Amazon OpenSearch Service</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain that you want to update to the latest service software.</p>
-            schedule_at: <p>When to start the service software update.</p> <ul> <li> <p> <code>NOW</code> - Immediately schedules the update to happen in the current hour if there's capacity available.</p> </li> <li> <p> <code>TIMESTAMP</code> - Lets you specify a custom date and time to apply the update. If you specify this value, you must also provide a value for <code>DesiredStartTime</code>.</p> </li> <li> <p> <code>OFF_PEAK_WINDOW</code> - Marks the update to be picked up during an upcoming off-peak window. There's no guarantee that the update will happen during the next immediate window. Depending on capacity, it might happen in subsequent days.</p> </li> </ul> <p>Default: <code>NOW</code> if you don't specify a value for <code>DesiredStartTime</code>, and <code>TIMESTAMP</code> if you do.</p>
-            desired_start_time: <p>The Epoch timestamp when you want the service software update to start. You only need to specify this parameter if you set <code>ScheduleAt</code> to <code>TIMESTAMP</code>.</p>
+            domain_name (str): <p>The name of the domain that you want to update to the latest service software.</p>
+            schedule_at (capo_opensearch.types.schedule_at.ScheduleAt, optional): <p>When to start the service software update.</p> <ul> <li> <p> <code>NOW</code> - Immediately schedules the update to happen in the current hour if there's capacity available.</p> </li> <li> <p> <code>TIMESTAMP</code> - Lets you specify a custom date and time to apply the update. If you specify this value, you must also provide a value for <code>DesiredStartTime</code>.</p> </li> <li> <p> <code>OFF_PEAK_WINDOW</code> - Marks the update to be picked up during an upcoming off-peak window. There's no guarantee that the update will happen during the next immediate window. Depending on capacity, it might happen in subsequent days.</p> </li> </ul> <p>Default: <code>NOW</code> if you don't specify a value for <code>DesiredStartTime</code>, and <code>TIMESTAMP</code> if you do.</p>
+            desired_start_time (int, optional): <p>The Epoch timestamp when you want the service software update to start. You only need to specify this parameter if you set <code>ScheduleAt</code> to <code>TIMESTAMP</code>.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6610,7 +6610,7 @@ class AsyncOpenSearchClient:
         """<p>Promotes a secondary domain to primary, coordinating with the current primary so that no writes are lost. Use this operation for planned role changes, such as testing your recovery procedure or moving write traffic to another Region.</p> <p>Call this operation in the Region of the domain you want to promote. If the current primary is unreachable, use the <code>FailoverReplication</code> operation instead.</p>
 
         Args:
-            peer_domain_arn: <p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.</p>
+            peer_domain_arn (str): <p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is rejected if this domain is no longer the peer of the domain you are calling.</p>
 
         Raises:
             capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
@@ -6665,10 +6665,10 @@ class AsyncOpenSearchClient:
         """<p>Updates the configuration and settings of an existing OpenSearch application.</p>
 
         Args:
-            id: <p>The unique identifier for the OpenSearch application to be updated.</p>
-            data_sources: <p>The data sources to associate with the OpenSearch application.</p>
-            app_configs: <p>The configuration settings to modify for the OpenSearch application.</p>
-            iam_identity_center_options: <p>Configuration settings for integrating IAM Identity Center with the OpenSearch application.</p>
+            id (str): <p>The unique identifier for the OpenSearch application to be updated.</p>
+            data_sources (list[capo_opensearch.types.data_source.DataSource], optional): <p>The data sources to associate with the OpenSearch application.</p>
+            app_configs (list[capo_opensearch.types.app_config.AppConfig], optional): <p>The configuration settings to modify for the OpenSearch application.</p>
+            iam_identity_center_options (capo_opensearch.types.iam_identity_center_options_input.IamIdentityCenterOptionsInput, optional): <p>Configuration settings for integrating IAM Identity Center with the OpenSearch application.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -6735,10 +6735,10 @@ class AsyncOpenSearchClient:
         """<p>Manages a cloned blue/green upgrade that is in progress on a domain. Use it to shift a percentage of search traffic to the cloned cluster, to cut over to the cloned cluster or back to the primary cluster, or to change the retention period. Specify exactly one of <code>TrafficSplitOptions</code>, <code>CutoverOptions</code>, or <code>RetentionOptions</code> in each request.</p>
 
         Args:
-            domain_name: <p>The name of the domain that has a cloned blue/green upgrade in progress.</p>
-            traffic_split_options: <p>Shifts a percentage of search traffic from the primary cluster to the cloned cluster.</p>
-            cutover_options: <p>Cuts the domain over to the cloned cluster or back to the primary cluster.</p>
-            retention_options: <p>Changes the retention period, or ends it after cutover completes.</p>
+            domain_name (str): <p>The name of the domain that has a cloned blue/green upgrade in progress.</p>
+            traffic_split_options (capo_opensearch.types.traffic_split_request_options.TrafficSplitRequestOptions, optional): <p>Shifts a percentage of search traffic from the primary cluster to the cloned cluster.</p>
+            cutover_options (capo_opensearch.types.cutover_request_options.CutoverRequestOptions, optional): <p>Cuts the domain over to the cloned cluster or back to the primary cluster.</p>
+            retention_options (capo_opensearch.types.retention_options.RetentionOptions, optional): <p>Changes the retention period, or ends it after cutover completes.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6802,11 +6802,11 @@ class AsyncOpenSearchClient:
         """<p>Updates a direct-query data source. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3-creating.html">Working with Amazon OpenSearch Service data source integrations with Amazon S3</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain.</p>
-            name: <p>The name of the data source to modify.</p>
-            data_source_type: <p>The type of data source.</p>
-            description: <p>A new description of the data source.</p>
-            status: <p>The status of the data source update.</p>
+            domain_name (str): <p>The name of the domain.</p>
+            name (str): <p>The name of the data source to modify.</p>
+            data_source_type (capo_opensearch.types.data_source_type.DataSourceType): <p>The type of data source.</p>
+            description (str, optional): <p>A new description of the data source.</p>
+            status (capo_opensearch.types.data_source_status.DataSourceStatus, optional): <p>The status of the data source update.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -6873,11 +6873,11 @@ class AsyncOpenSearchClient:
         """<p> Updates the configuration or properties of an existing direct query data source in Amazon OpenSearch Service. </p>
 
         Args:
-            data_source_name: <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
-            data_source_type: <p> The supported Amazon Web Services service that you want to use as the source for direct queries in OpenSearch Service. </p>
-            description: <p> An optional text field for providing additional context and details about the data source. </p>
-            open_search_arns: <p> An optional list of Amazon Resource Names (ARNs) for the OpenSearch collections that are associated with the direct query data source. This field is required for CloudWatchLogs and SecurityLake datasource types. </p>
-            data_source_access_policy: <p> An optional IAM access policy document that defines the updated permissions for accessing the direct query data source. The policy document must be in valid JSON format and follow IAM policy syntax. If not specified, the existing access policy if present remains unchanged. </p>
+            data_source_name (str): <p> A unique, user-defined label to identify the data source within your OpenSearch Service environment. </p>
+            data_source_type (capo_opensearch.types.direct_query_data_source_type.DirectQueryDataSourceType): <p> The supported Amazon Web Services service that you want to use as the source for direct queries in OpenSearch Service. </p>
+            description (str, optional): <p> An optional text field for providing additional context and details about the data source. </p>
+            open_search_arns (list[str], optional): <p> An optional list of Amazon Resource Names (ARNs) for the OpenSearch collections that are associated with the direct query data source. This field is required for CloudWatchLogs and SecurityLake datasource types. </p>
+            data_source_access_policy (str, optional): <p> An optional IAM access policy document that defines the updated permissions for accessing the direct query data source. The policy document must be in valid JSON format and follow IAM policy syntax. If not specified, the existing access policy if present remains unchanged. </p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -7005,32 +7005,32 @@ class AsyncOpenSearchClient:
         """<p>Modifies the cluster configuration of the specified Amazon OpenSearch Service domain.</p>
 
         Args:
-            domain_name: <p>The name of the domain that you're updating.</p>
-            cluster_config: <p>Changes that you want to make to the cluster configuration, such as the instance type and number of EC2 instances.</p>
-            ebs_options: <p>The type and size of the EBS volume to attach to instances in the domain.</p>
-            snapshot_options: <p>Option to set the time, in UTC format, for the daily automated snapshot. Default value is <code>0</code> hours. </p>
-            vpc_options: <p>Options to specify the subnets and security groups for a VPC endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html">Launching your Amazon OpenSearch Service domains using a VPC</a>.</p>
-            cognito_options: <p>Key-value pairs to configure Amazon Cognito authentication for OpenSearch Dashboards.</p>
-            advanced_options: <p>Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:</p> <ul> <li> <p> <code>"rest.action.multi.allow_explicit_index": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.</p> </li> <li> <p> <code>"indices.fielddata.cache.size": "80" </code> - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.</p> </li> <li> <p> <code>"indices.query.bool.max_clause_count": "1024"</code> - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a <code>TooManyClauses</code> error.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomain-configure-advanced-options">Advanced cluster parameters</a>.</p>
-            access_policies: <p>Identity and Access Management (IAM) access policy as a JSON-formatted string.</p>
-            ip_address_type: <p>Specify either dual stack or IPv4 as your IP address type. Dual stack allows you to share domain resources across IPv4 and IPv6 address types, and is the recommended option. If your IP address type is currently set to dual stack, you can't change it. </p>
-            log_publishing_options: <p>Options to publish OpenSearch logs to Amazon CloudWatch Logs.</p>
-            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
-            encryption_at_rest_options: <p>Encryption at rest options for the domain.</p>
-            domain_endpoint_options: <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
-            node_to_node_encryption_options: <p>Node-to-node encryption options for the domain.</p>
-            advanced_security_options: <p>Options for fine-grained access control.</p>
-            auto_tune_options: <p>Options for Auto-Tune.</p>
-            dry_run: <p>This flag, when set to True, specifies whether the <code>UpdateDomain</code> request should return the results of a dry run analysis without actually applying the change. A dry run determines what type of deployment the update will cause.</p>
-            dry_run_mode: <p>The type of dry run to perform.</p> <ul> <li> <p> <code>Basic</code> only returns the type of deployment (blue/green or dynamic) that the update will cause.</p> </li> <li> <p> <code>Verbose</code> runs an additional check to validate the changes you're making. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check">Validating a domain update</a>.</p> </li> </ul>
-            off_peak_window_options: <p>Off-peak window options for the domain.</p>
-            software_update_options: <p>Service software update options for the domain.</p>
-            aiml_options: <p>Options for all machine learning features for the specified domain.</p>
-            deployment_strategy_options: <p>Specifies the deployment strategy options for the domain.</p>
-            automated_snapshot_pause_options: <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
-            use_case: <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
-            engine_mode: <p>The engine mode for the domain. The engine mode can't be changed after the domain is created. For valid values, see <code>EngineMode</code>.</p>
-            accepted_warnings: <p>A list of advisory warning codes to accept for this configuration change. By default, any advisory warning blocks the change. Include the code of each warning you want to accept so the change can proceed. You can find warning codes in the <code>ValidationFailures</code> list returned by <code>DescribeDomainChangeProgress</code> and <code>DescribeDryRunProgress</code>. Critical validation failures cannot be accepted and always block the change. If you omit this parameter or pass an empty list, all warnings block the change. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check">Validating a domain update</a>.</p>
+            domain_name (str): <p>The name of the domain that you're updating.</p>
+            cluster_config (capo_opensearch.types.cluster_config.ClusterConfig, optional): <p>Changes that you want to make to the cluster configuration, such as the instance type and number of EC2 instances.</p>
+            ebs_options (capo_opensearch.types.ebs_options.EBSOptions, optional): <p>The type and size of the EBS volume to attach to instances in the domain.</p>
+            snapshot_options (capo_opensearch.types.snapshot_options.SnapshotOptions, optional): <p>Option to set the time, in UTC format, for the daily automated snapshot. Default value is <code>0</code> hours. </p>
+            vpc_options (capo_opensearch.types.vpc_options.VPCOptions, optional): <p>Options to specify the subnets and security groups for a VPC endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html">Launching your Amazon OpenSearch Service domains using a VPC</a>.</p>
+            cognito_options (capo_opensearch.types.cognito_options.CognitoOptions, optional): <p>Key-value pairs to configure Amazon Cognito authentication for OpenSearch Dashboards.</p>
+            advanced_options (dict[str, str], optional): <p>Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:</p> <ul> <li> <p> <code>"rest.action.multi.allow_explicit_index": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.</p> </li> <li> <p> <code>"indices.fielddata.cache.size": "80" </code> - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.</p> </li> <li> <p> <code>"indices.query.bool.max_clause_count": "1024"</code> - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a <code>TooManyClauses</code> error.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomain-configure-advanced-options">Advanced cluster parameters</a>.</p>
+            access_policies (str, optional): <p>Identity and Access Management (IAM) access policy as a JSON-formatted string.</p>
+            ip_address_type (capo_opensearch.types.ip_address_type.IPAddressType, optional): <p>Specify either dual stack or IPv4 as your IP address type. Dual stack allows you to share domain resources across IPv4 and IPv6 address types, and is the recommended option. If your IP address type is currently set to dual stack, you can't change it. </p>
+            log_publishing_options (dict[capo_opensearch.types.log_type.LogType, capo_opensearch.types.log_publishing_option.LogPublishingOption], optional): <p>Options to publish OpenSearch logs to Amazon CloudWatch Logs.</p>
+            catalog_options (capo_opensearch.types.catalog_options.CatalogOptions, optional): <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
+            encryption_at_rest_options (capo_opensearch.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Encryption at rest options for the domain.</p>
+            domain_endpoint_options (capo_opensearch.types.domain_endpoint_options.DomainEndpointOptions, optional): <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
+            node_to_node_encryption_options (capo_opensearch.types.node_to_node_encryption_options.NodeToNodeEncryptionOptions, optional): <p>Node-to-node encryption options for the domain.</p>
+            advanced_security_options (capo_opensearch.types.advanced_security_options_input.AdvancedSecurityOptionsInput, optional): <p>Options for fine-grained access control.</p>
+            auto_tune_options (capo_opensearch.types.auto_tune_options.AutoTuneOptions, optional): <p>Options for Auto-Tune.</p>
+            dry_run (bool, optional): <p>This flag, when set to True, specifies whether the <code>UpdateDomain</code> request should return the results of a dry run analysis without actually applying the change. A dry run determines what type of deployment the update will cause.</p>
+            dry_run_mode (capo_opensearch.types.dry_run_mode.DryRunMode, optional): <p>The type of dry run to perform.</p> <ul> <li> <p> <code>Basic</code> only returns the type of deployment (blue/green or dynamic) that the update will cause.</p> </li> <li> <p> <code>Verbose</code> runs an additional check to validate the changes you're making. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check">Validating a domain update</a>.</p> </li> </ul>
+            off_peak_window_options (capo_opensearch.types.off_peak_window_options.OffPeakWindowOptions, optional): <p>Off-peak window options for the domain.</p>
+            software_update_options (capo_opensearch.types.software_update_options.SoftwareUpdateOptions, optional): <p>Service software update options for the domain.</p>
+            aiml_options (capo_opensearch.types.aiml_options_input.AIMLOptionsInput, optional): <p>Options for all machine learning features for the specified domain.</p>
+            deployment_strategy_options (capo_opensearch.types.deployment_strategy_options.DeploymentStrategyOptions, optional): <p>Specifies the deployment strategy options for the domain.</p>
+            automated_snapshot_pause_options (capo_opensearch.types.automated_snapshot_pause_request_options.AutomatedSnapshotPauseRequestOptions, optional): <p>Specifies the automated snapshot pause options for the domain.</p> <important> <p>Suspending snapshots reduces data protection. You cannot restore your domain to points in time when snapshots are suspended. Use this feature only for short-term operational needs such as migrations or maintenance windows.</p> </important> <p>Maximum suspension duration: 3 days.</p>
+            use_case (capo_opensearch.types.domain_use_case.DomainUseCase, optional): <p>The primary use case for the domain. For valid values, see <code>DomainUseCase</code>.</p>
+            engine_mode (capo_opensearch.types.engine_mode.EngineMode, optional): <p>The engine mode for the domain. The engine mode can't be changed after the domain is created. For valid values, see <code>EngineMode</code>.</p>
+            accepted_warnings (list[str], optional): <p>A list of advisory warning codes to accept for this configuration change. By default, any advisory warning blocks the change. Include the code of each warning you want to accept so the change can proceed. You can find warning codes in the <code>ValidationFailures</code> list returned by <code>DescribeDomainChangeProgress</code> and <code>DescribeDryRunProgress</code>. Critical validation failures cannot be accepted and always block the change. If you omit this parameter or pass an empty list, all warnings block the change. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check">Validating a domain update</a>.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -7147,8 +7147,8 @@ class AsyncOpenSearchClient:
         """<p>Updates an existing OpenSearch index schema and semantic enrichment configuration. This operation allows modification of field mappings and semantic search settings for text fields. Changes to semantic enrichment configuration will apply to newly ingested documents.</p>
 
         Args:
-            index_name: <p>The name of the index to update.</p>
-            index_schema: <p>The updated JSON schema for the index including any changes to mappings, settings, and semantic enrichment configuration.</p>
+            index_name (str): <p>The name of the index to update.</p>
+            index_schema (object): <p>The updated JSON schema for the index including any changes to mappings, settings, and semantic enrichment configuration.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -7215,12 +7215,12 @@ class AsyncOpenSearchClient:
         """<p>Updates a package for use with Amazon OpenSearch Service domains. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
 
         Args:
-            package_id: <p>The unique identifier for the package.</p>
-            package_source: <p>Amazon S3 bucket and key for the package.</p>
-            package_description: <p>A new description of the package.</p>
-            commit_message: <p>Commit message for the updated file, which is shown as part of <code>GetPackageVersionHistoryResponse</code>.</p>
-            package_configuration: <p>The updated configuration details for a package.</p>
-            package_encryption_options: <p>Encryption options for a package.</p>
+            package_id (str): <p>The unique identifier for the package.</p>
+            package_source (capo_opensearch.types.package_source.PackageSource): <p>Amazon S3 bucket and key for the package.</p>
+            package_description (str, optional): <p>A new description of the package.</p>
+            commit_message (str, optional): <p>Commit message for the updated file, which is shown as part of <code>GetPackageVersionHistoryResponse</code>.</p>
+            package_configuration (capo_opensearch.types.package_configuration.PackageConfiguration, optional): <p>The updated configuration details for a package.</p>
+            package_encryption_options (capo_opensearch.types.package_encryption_options.PackageEncryptionOptions, optional): <p>Encryption options for a package.</p>
 
         Raises:
             capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
@@ -7284,9 +7284,9 @@ class AsyncOpenSearchClient:
         """<p>Updates the scope of a package. Scope of the package defines users who can view and associate a package.</p>
 
         Args:
-            package_id: <p>ID of the package whose scope is being updated.</p>
-            operation: <p> The operation to perform on the package scope (e.g., add/remove/override users).</p>
-            package_user_list: <p> List of users to be added or removed from the package scope.</p>
+            package_id (str): <p>ID of the package whose scope is being updated.</p>
+            operation (capo_opensearch.types.package_scope_operation_enum.PackageScopeOperationEnum): <p> The operation to perform on the package scope (e.g., add/remove/override users).</p>
+            package_user_list (list[str]): <p> List of users to be added or removed from the package scope.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -7342,11 +7342,11 @@ class AsyncOpenSearchClient:
         """<p>Reschedules a planned domain configuration change for a later time. This change can be a scheduled <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">service software update</a> or a <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/auto-tune.html#auto-tune-types">blue/green Auto-Tune enhancement</a>.</p>
 
         Args:
-            domain_name: <p>The name of the domain to reschedule an action for.</p>
-            action_id: <p>The unique identifier of the action to reschedule. To retrieve this ID, send a <a href="https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListScheduledActions.html">ListScheduledActions</a> request.</p>
-            action_type: <p>The type of action to reschedule. Can be one of <code>SERVICE_SOFTWARE_UPDATE</code>, <code>JVM_HEAP_SIZE_TUNING</code>, or <code>JVM_YOUNG_GEN_TUNING</code>. To retrieve this value, send a <a href="https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListScheduledActions.html">ListScheduledActions</a> request.</p>
-            schedule_at: <p>When to schedule the action.</p> <ul> <li> <p> <code>NOW</code> - Immediately schedules the update to happen in the current hour if there's capacity available.</p> </li> <li> <p> <code>TIMESTAMP</code> - Lets you specify a custom date and time to apply the update. If you specify this value, you must also provide a value for <code>DesiredStartTime</code>.</p> </li> <li> <p> <code>OFF_PEAK_WINDOW</code> - Marks the action to be picked up during an upcoming off-peak window. There's no guarantee that the change will be implemented during the next immediate window. Depending on capacity, it might happen in subsequent days.</p> </li> </ul>
-            desired_start_time: <p>The time to implement the change, in Coordinated Universal Time (UTC). Only specify this parameter if you set <code>ScheduleAt</code> to <code>TIMESTAMP</code>.</p>
+            domain_name (str): <p>The name of the domain to reschedule an action for.</p>
+            action_id (str): <p>The unique identifier of the action to reschedule. To retrieve this ID, send a <a href="https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListScheduledActions.html">ListScheduledActions</a> request.</p>
+            action_type (capo_opensearch.types.action_type.ActionType): <p>The type of action to reschedule. Can be one of <code>SERVICE_SOFTWARE_UPDATE</code>, <code>JVM_HEAP_SIZE_TUNING</code>, or <code>JVM_YOUNG_GEN_TUNING</code>. To retrieve this value, send a <a href="https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListScheduledActions.html">ListScheduledActions</a> request.</p>
+            schedule_at (capo_opensearch.types.schedule_at.ScheduleAt): <p>When to schedule the action.</p> <ul> <li> <p> <code>NOW</code> - Immediately schedules the update to happen in the current hour if there's capacity available.</p> </li> <li> <p> <code>TIMESTAMP</code> - Lets you specify a custom date and time to apply the update. If you specify this value, you must also provide a value for <code>DesiredStartTime</code>.</p> </li> <li> <p> <code>OFF_PEAK_WINDOW</code> - Marks the action to be picked up during an upcoming off-peak window. There's no guarantee that the change will be implemented during the next immediate window. Depending on capacity, it might happen in subsequent days.</p> </li> </ul>
+            desired_start_time (int, optional): <p>The time to implement the change, in Coordinated Universal Time (UTC). Only specify this parameter if you set <code>ScheduleAt</code> to <code>TIMESTAMP</code>.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -7404,8 +7404,8 @@ class AsyncOpenSearchClient:
         """<p>Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
 
         Args:
-            vpc_endpoint_id: <p>The unique identifier of the endpoint.</p>
-            vpc_options: <p>The security groups and/or subnets to add, remove, or modify.</p>
+            vpc_endpoint_id (str): <p>The unique identifier of the endpoint.</p>
+            vpc_options (capo_opensearch.types.vpc_options.VPCOptions): <p>The security groups and/or subnets to add, remove, or modify.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -7465,11 +7465,11 @@ class AsyncOpenSearchClient:
         """<p>Allows you to either upgrade your Amazon OpenSearch Service domain or perform an upgrade eligibility check to a compatible version of OpenSearch or Elasticsearch.</p>
 
         Args:
-            domain_name: <p>Name of the OpenSearch Service domain that you want to upgrade.</p>
-            target_version: <p>OpenSearch or Elasticsearch version to which you want to upgrade, in the format Opensearch_X.Y or Elasticsearch_X.Y.</p>
-            perform_check_only: <p>When true, indicates that an upgrade eligibility check needs to be performed. Does not actually perform the upgrade.</p>
-            advanced_options: <p>Only supports the <code>override_main_response_version</code> parameter and not other advanced options. You can only include this option when upgrading to an OpenSearch version. Specifies whether the domain reports its version as 7.10 so that it continues to work with Elasticsearch OSS clients and plugins.</p>
-            deployment_strategy_options: <p>Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set <code>DeploymentStrategy</code> to <code>ClonedBlueGreen</code>.</p>
+            domain_name (str): <p>Name of the OpenSearch Service domain that you want to upgrade.</p>
+            target_version (str): <p>OpenSearch or Elasticsearch version to which you want to upgrade, in the format Opensearch_X.Y or Elasticsearch_X.Y.</p>
+            perform_check_only (bool, optional): <p>When true, indicates that an upgrade eligibility check needs to be performed. Does not actually perform the upgrade.</p>
+            advanced_options (dict[str, str], optional): <p>Only supports the <code>override_main_response_version</code> parameter and not other advanced options. You can only include this option when upgrading to an OpenSearch version. Specifies whether the domain reports its version as 7.10 so that it continues to work with Elasticsearch OSS clients and plugins.</p>
+            deployment_strategy_options (capo_opensearch.types.deployment_strategy_override_options.DeploymentStrategyOverrideOptions, optional): <p>Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set <code>DeploymentStrategy</code> to <code>ClonedBlueGreen</code>.</p>
 
         Raises:
             capo_opensearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>

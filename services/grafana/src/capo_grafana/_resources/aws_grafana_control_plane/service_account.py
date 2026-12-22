@@ -48,9 +48,9 @@ class ServiceAccount:
         """<p>Creates a service account for the workspace. A service account can be used to call Grafana HTTP APIs, and run automated workloads. After creating the service account with the correct <code>GrafanaRole</code> for your use case, use <code>CreateWorkspaceServiceAccountToken</code> to create a token that can be used to authenticate and authorize Grafana HTTP API calls.</p> <p>You can only create service accounts for workspaces that are compatible with Grafana version 9 and above.</p> <note> <p>For more information about service accounts, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">Service accounts</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> <p>For more information about the Grafana HTTP APIs, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html">Using Grafana HTTP APIs</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
 
         Args:
-            name: <p>A name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.</p>
-            grafana_role: <p>The permission level to use for this service account.</p> <note> <p>For more information about the roles and the permissions each has, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html">User roles</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
-            workspace_id: <p>The ID of the workspace within which to create the service account.</p>
+            name (str): <p>A name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.</p>
+            grafana_role (str): <p>The permission level to use for this service account.</p> <note> <p>For more information about the roles and the permissions each has, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html">User roles</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
+            workspace_id (str): <p>The ID of the workspace within which to create the service account.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -104,8 +104,8 @@ class ServiceAccount:
         """<p>Deletes a workspace service account from the workspace.</p> <p>This will delete any tokens created for the service account, as well. If the tokens are currently in use, the will fail to authenticate / authorize after they are deleted.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            service_account_id: <p>The ID of the service account to delete.</p>
-            workspace_id: <p>The ID of the workspace where the service account resides.</p>
+            service_account_id (str): <p>The ID of the service account to delete.</p>
+            workspace_id (str): <p>The ID of the workspace where the service account resides.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -160,9 +160,9 @@ class ServiceAccount:
         """<p>Returns a list of service accounts for a workspace.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            max_results: <p>The maximum number of service accounts to include in the results.</p>
-            next_token: <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccounts</code> operation.)</p>
-            workspace_id: <p>The workspace for which to list service accounts.</p>
+            max_results (int, optional): <p>The maximum number of service accounts to include in the results.</p>
+            next_token (str, optional): <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccounts</code> operation.)</p>
+            workspace_id (str): <p>The workspace for which to list service accounts.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -223,9 +223,9 @@ class AsyncServiceAccount:
         """<p>Creates a service account for the workspace. A service account can be used to call Grafana HTTP APIs, and run automated workloads. After creating the service account with the correct <code>GrafanaRole</code> for your use case, use <code>CreateWorkspaceServiceAccountToken</code> to create a token that can be used to authenticate and authorize Grafana HTTP API calls.</p> <p>You can only create service accounts for workspaces that are compatible with Grafana version 9 and above.</p> <note> <p>For more information about service accounts, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">Service accounts</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> <p>For more information about the Grafana HTTP APIs, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html">Using Grafana HTTP APIs</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
 
         Args:
-            name: <p>A name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.</p>
-            grafana_role: <p>The permission level to use for this service account.</p> <note> <p>For more information about the roles and the permissions each has, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html">User roles</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
-            workspace_id: <p>The ID of the workspace within which to create the service account.</p>
+            name (str): <p>A name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.</p>
+            grafana_role (str): <p>The permission level to use for this service account.</p> <note> <p>For more information about the roles and the permissions each has, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html">User roles</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
+            workspace_id (str): <p>The ID of the workspace within which to create the service account.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -280,8 +280,8 @@ class AsyncServiceAccount:
         """<p>Deletes a workspace service account from the workspace.</p> <p>This will delete any tokens created for the service account, as well. If the tokens are currently in use, the will fail to authenticate / authorize after they are deleted.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            service_account_id: <p>The ID of the service account to delete.</p>
-            workspace_id: <p>The ID of the workspace where the service account resides.</p>
+            service_account_id (str): <p>The ID of the service account to delete.</p>
+            workspace_id (str): <p>The ID of the workspace where the service account resides.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -337,9 +337,9 @@ class AsyncServiceAccount:
         """<p>Returns a list of service accounts for a workspace.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
 
         Args:
-            max_results: <p>The maximum number of service accounts to include in the results.</p>
-            next_token: <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccounts</code> operation.)</p>
-            workspace_id: <p>The workspace for which to list service accounts.</p>
+            max_results (int, optional): <p>The maximum number of service accounts to include in the results.</p>
+            next_token (str, optional): <p>The token for the next set of service accounts to return. (You receive this token from a previous <code>ListWorkspaceServiceAccounts</code> operation.)</p>
+            workspace_id (str): <p>The workspace for which to list service accounts.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>

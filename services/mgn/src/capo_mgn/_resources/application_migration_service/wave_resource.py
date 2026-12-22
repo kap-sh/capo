@@ -57,10 +57,10 @@ class WaveResource:
         """<p>Create wave.</p>
 
         Args:
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            tags: <p>Wave tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            tags (dict[str, str], optional): <p>Wave tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -125,8 +125,8 @@ class WaveResource:
         """<p>Delete wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -180,10 +180,10 @@ class WaveResource:
         """<p>Retrieves all waves or multiple waves by ID.</p>
 
         Args:
-            filters: <p>Waves list filters.</p>
-            max_results: <p>Maximum results to return when listing waves.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Request account ID.</p>
+            filters (capo_mgn.types.list_waves_request_filters.ListWavesRequestFilters, optional): <p>Waves list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing waves.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Request account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -241,8 +241,8 @@ class WaveResource:
         """<p>Archive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -298,9 +298,9 @@ class WaveResource:
         """<p>Associate applications to wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -353,9 +353,9 @@ class WaveResource:
         """<p>Disassociate applications from wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -406,8 +406,8 @@ class WaveResource:
         """<p>Unarchive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -463,10 +463,10 @@ class WaveResource:
         """<p>Update wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            name (str, optional): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -531,10 +531,10 @@ class AsyncWaveResource:
         """<p>Create wave.</p>
 
         Args:
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            tags: <p>Wave tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            tags (dict[str, str], optional): <p>Wave tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -600,8 +600,8 @@ class AsyncWaveResource:
         """<p>Delete wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -656,10 +656,10 @@ class AsyncWaveResource:
         """<p>Retrieves all waves or multiple waves by ID.</p>
 
         Args:
-            filters: <p>Waves list filters.</p>
-            max_results: <p>Maximum results to return when listing waves.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Request account ID.</p>
+            filters (capo_mgn.types.list_waves_request_filters.ListWavesRequestFilters, optional): <p>Waves list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing waves.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Request account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -720,8 +720,8 @@ class AsyncWaveResource:
         """<p>Archive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -778,9 +778,9 @@ class AsyncWaveResource:
         """<p>Associate applications to wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -834,9 +834,9 @@ class AsyncWaveResource:
         """<p>Disassociate applications from wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -888,8 +888,8 @@ class AsyncWaveResource:
         """<p>Unarchive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -946,10 +946,10 @@ class AsyncWaveResource:
         """<p>Update wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            name (str, optional): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

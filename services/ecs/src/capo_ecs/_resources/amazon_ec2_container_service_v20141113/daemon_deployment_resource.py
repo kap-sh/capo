@@ -33,7 +33,7 @@ class DaemonDeploymentResource:
         """<p>Describes one or more of your daemon deployments.</p> <p>A daemon deployment orchestrates the progressive rollout of daemon task updates across container instances managed by the daemon's capacity providers. Each deployment includes circuit breaker and alarm-based rollback capabilities.</p>
 
         Args:
-            daemon_deployment_arns: <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
+            daemon_deployment_arns (list[str]): <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -94,7 +94,7 @@ class AsyncDaemonDeploymentResource:
         """<p>Describes one or more of your daemon deployments.</p> <p>A daemon deployment orchestrates the progressive rollout of daemon task updates across container instances managed by the daemon's capacity providers. Each deployment includes circuit breaker and alarm-based rollback capabilities.</p>
 
         Args:
-            daemon_deployment_arns: <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
+            daemon_deployment_arns (list[str]): <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>

@@ -59,10 +59,10 @@ class FormResource:
         """<p>Creates a new form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the form.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            form_to_create: <p>Represents the configuration of the form to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the form.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            form_to_create (capo_amplifyuibuilder.types.create_form_data.CreateFormData): <p>Represents the configuration of the form to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -117,9 +117,9 @@ class FormResource:
         """<p>Returns an existing form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the form.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -172,11 +172,11 @@ class FormResource:
         """<p>Updates an existing form.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the form.</p>
-            client_token: <p>The unique client token.</p>
-            updated_form: <p>The request accepts the following data in JSON format.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the form.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_form (capo_amplifyuibuilder.types.update_form_data.UpdateFormData): <p>The request accepts the following data in JSON format.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -231,9 +231,9 @@ class FormResource:
         """<p>Deletes a form from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the form to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the form to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the form to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -285,10 +285,10 @@ class FormResource:
         """<p>Retrieves a list of forms for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of forms to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of forms to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -341,9 +341,9 @@ class FormResource:
         """<p>Exports form configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export forms to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export forms to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -400,10 +400,10 @@ class AsyncFormResource:
         """<p>Creates a new form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the form.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            form_to_create: <p>Represents the configuration of the form to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the form.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            form_to_create (capo_amplifyuibuilder.types.create_form_data.CreateFormData): <p>Represents the configuration of the form to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -459,9 +459,9 @@ class AsyncFormResource:
         """<p>Returns an existing form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the form.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -515,11 +515,11 @@ class AsyncFormResource:
         """<p>Updates an existing form.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the form.</p>
-            client_token: <p>The unique client token.</p>
-            updated_form: <p>The request accepts the following data in JSON format.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the form.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_form (capo_amplifyuibuilder.types.update_form_data.UpdateFormData): <p>The request accepts the following data in JSON format.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -575,9 +575,9 @@ class AsyncFormResource:
         """<p>Deletes a form from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the form to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the form to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the form to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -630,10 +630,10 @@ class AsyncFormResource:
         """<p>Retrieves a list of forms for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of forms to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of forms to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -687,9 +687,9 @@ class AsyncFormResource:
         """<p>Exports form configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export forms to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export forms to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>

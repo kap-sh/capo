@@ -71,13 +71,13 @@ class ServiceResource:
         """<p>This operation registers the specified service</p>
 
         Args:
-            service_details: <p>Service-specific authorization configuration parameters</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            private_connection_name: <p>The name of the private connection to use for VPC connectivity.</p>
-            target_url_private_connection_name: <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
-            exchange_url_private_connection_name: <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
-            name: <p>The display name for the service registration.</p>
-            tags: <p>Tags to add to the Service at registration time.</p>
+            service_details (capo_devops_agent.types.service_details.ServiceDetails): <p>Service-specific authorization configuration parameters</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            private_connection_name (str, optional): <p>The name of the private connection to use for VPC connectivity.</p>
+            target_url_private_connection_name (str, optional): <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
+            exchange_url_private_connection_name (str, optional): <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
+            name (str, optional): <p>The display name for the service registration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Service at registration time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -157,7 +157,7 @@ class ServiceResource:
         """<p>Retrieves given service by it's unique identifier</p>
 
         Args:
-            service_id: <p>The unique identifier of the given service.</p>
+            service_id (str): <p>The unique identifier of the given service.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -218,7 +218,7 @@ class ServiceResource:
         """<p>Deregister a service</p>
 
         Args:
-            service_id: <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
+            service_id (str): <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -273,9 +273,9 @@ class ServiceResource:
         """<p>List a list of registered service on the account level.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            filter_service_type: <p>Optional filter to list only services of a specific type.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            filter_service_type (capo_devops_agent.types.service.Service, optional): <p>Optional filter to list only services of a specific type.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -360,13 +360,13 @@ class AsyncServiceResource:
         """<p>This operation registers the specified service</p>
 
         Args:
-            service_details: <p>Service-specific authorization configuration parameters</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            private_connection_name: <p>The name of the private connection to use for VPC connectivity.</p>
-            target_url_private_connection_name: <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
-            exchange_url_private_connection_name: <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
-            name: <p>The display name for the service registration.</p>
-            tags: <p>Tags to add to the Service at registration time.</p>
+            service_details (capo_devops_agent.types.service_details.ServiceDetails): <p>Service-specific authorization configuration parameters</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            private_connection_name (str, optional): <p>The name of the private connection to use for VPC connectivity.</p>
+            target_url_private_connection_name (str, optional): <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
+            exchange_url_private_connection_name (str, optional): <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
+            name (str, optional): <p>The display name for the service registration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Service at registration time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -447,7 +447,7 @@ class AsyncServiceResource:
         """<p>Retrieves given service by it's unique identifier</p>
 
         Args:
-            service_id: <p>The unique identifier of the given service.</p>
+            service_id (str): <p>The unique identifier of the given service.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -509,7 +509,7 @@ class AsyncServiceResource:
         """<p>Deregister a service</p>
 
         Args:
-            service_id: <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
+            service_id (str): <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -565,9 +565,9 @@ class AsyncServiceResource:
         """<p>List a list of registered service on the account level.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            filter_service_type: <p>Optional filter to list only services of a specific type.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            filter_service_type (capo_devops_agent.types.service.Service, optional): <p>Optional filter to list only services of a specific type.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>

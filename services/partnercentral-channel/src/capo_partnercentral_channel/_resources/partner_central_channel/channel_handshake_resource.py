@@ -70,12 +70,12 @@ class ChannelHandshakeResource:
         """<p>Creates a new channel handshake request to establish a partnership with another AWS account.</p>
 
         Args:
-            handshake_type: <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            associated_resource_identifier: <p>The identifier of the resource associated with this handshake.</p>
-            payload: <p>The payload containing specific details for the handshake type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel handshake.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            associated_resource_identifier (str): <p>The identifier of the resource associated with this handshake.</p>
+            payload (capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload, optional): <p>The payload containing specific details for the handshake type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel handshake.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -167,15 +167,15 @@ class ChannelHandshakeResource:
         """<p>Lists channel handshakes based on specified criteria.</p>
 
         Args:
-            handshake_type: <p>Filter results by handshake type.</p>
-            catalog: <p>The catalog identifier to filter handshakes.</p>
-            participant_type: <p>Filter by participant type (sender or receiver).</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            statuses: <p>Filter results by handshake status.</p>
-            associated_resource_identifiers: <p>Filter by associated resource identifiers.</p>
-            handshake_type_filters: <p>Type-specific filters for handshakes.</p>
-            handshake_type_sort: <p>Type-specific sorting options for handshakes.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>Filter results by handshake type.</p>
+            catalog (str): <p>The catalog identifier to filter handshakes.</p>
+            participant_type (capo_partnercentral_channel.types.participant_type.ParticipantType): <p>Filter by participant type (sender or receiver).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            statuses (list[capo_partnercentral_channel.types.handshake_status.HandshakeStatus], optional): <p>Filter results by handshake status.</p>
+            associated_resource_identifiers (list[str], optional): <p>Filter by associated resource identifiers.</p>
+            handshake_type_filters (capo_partnercentral_channel.types.list_channel_handshakes_type_filters.ListChannelHandshakesTypeFilters, optional): <p>Type-specific filters for handshakes.</p>
+            handshake_type_sort (capo_partnercentral_channel.types.list_channel_handshakes_type_sort.ListChannelHandshakesTypeSort, optional): <p>Type-specific sorting options for handshakes.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -250,8 +250,8 @@ class ChannelHandshakeResource:
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to accept.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to accept.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -307,8 +307,8 @@ class ChannelHandshakeResource:
         """<p>Cancels a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to cancel.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to cancel.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -364,8 +364,8 @@ class ChannelHandshakeResource:
         """<p>Rejects a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to reject.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to reject.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -434,12 +434,12 @@ class AsyncChannelHandshakeResource:
         """<p>Creates a new channel handshake request to establish a partnership with another AWS account.</p>
 
         Args:
-            handshake_type: <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            associated_resource_identifier: <p>The identifier of the resource associated with this handshake.</p>
-            payload: <p>The payload containing specific details for the handshake type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel handshake.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>The type of handshake to create (e.g., start service period, revoke service period).</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            associated_resource_identifier (str): <p>The identifier of the resource associated with this handshake.</p>
+            payload (capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload, optional): <p>The payload containing specific details for the handshake type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel handshake.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -532,15 +532,15 @@ class AsyncChannelHandshakeResource:
         """<p>Lists channel handshakes based on specified criteria.</p>
 
         Args:
-            handshake_type: <p>Filter results by handshake type.</p>
-            catalog: <p>The catalog identifier to filter handshakes.</p>
-            participant_type: <p>Filter by participant type (sender or receiver).</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            statuses: <p>Filter results by handshake status.</p>
-            associated_resource_identifiers: <p>Filter by associated resource identifiers.</p>
-            handshake_type_filters: <p>Type-specific filters for handshakes.</p>
-            handshake_type_sort: <p>Type-specific sorting options for handshakes.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            handshake_type (capo_partnercentral_channel.types.handshake_type.HandshakeType): <p>Filter results by handshake type.</p>
+            catalog (str): <p>The catalog identifier to filter handshakes.</p>
+            participant_type (capo_partnercentral_channel.types.participant_type.ParticipantType): <p>Filter by participant type (sender or receiver).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            statuses (list[capo_partnercentral_channel.types.handshake_status.HandshakeStatus], optional): <p>Filter results by handshake status.</p>
+            associated_resource_identifiers (list[str], optional): <p>Filter by associated resource identifiers.</p>
+            handshake_type_filters (capo_partnercentral_channel.types.list_channel_handshakes_type_filters.ListChannelHandshakesTypeFilters, optional): <p>Type-specific filters for handshakes.</p>
+            handshake_type_sort (capo_partnercentral_channel.types.list_channel_handshakes_type_sort.ListChannelHandshakesTypeSort, optional): <p>Type-specific sorting options for handshakes.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -616,8 +616,8 @@ class AsyncChannelHandshakeResource:
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to accept.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to accept.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -674,8 +674,8 @@ class AsyncChannelHandshakeResource:
         """<p>Cancels a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to cancel.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to cancel.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -732,8 +732,8 @@ class AsyncChannelHandshakeResource:
         """<p>Rejects a pending channel handshake request.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the handshake request.</p>
-            identifier: <p>The unique identifier of the channel handshake to reject.</p>
+            catalog (str): <p>The catalog identifier for the handshake request.</p>
+            identifier (str): <p>The unique identifier of the channel handshake to reject.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

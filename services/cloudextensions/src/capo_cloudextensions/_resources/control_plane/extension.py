@@ -53,8 +53,8 @@ class Extension:
         """Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.
 
         Args:
-            identifier: The id of the extension, such as aws:secretsmanager.
-            extension_version: The version to retrieve. Omit it to retrieve the latest release.
+            identifier (str): The id of the extension, such as aws:secretsmanager.
+            extension_version (str, optional): The version to retrieve. Omit it to retrieve the latest release.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -108,8 +108,8 @@ class Extension:
         """Lists released extensions. Returns the latest version of each extension.
 
         Args:
-            max_results: The maximum number of extensions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            max_results (int, optional): The maximum number of extensions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -166,10 +166,10 @@ class Extension:
         """Lists the released versions of an extension, newest first, optionally filtered by a version selector.
 
         Args:
-            identifier: The id of the extension whose versions to list.
-            version_selector: Optional selector that limits the results to matching versions, such as `1.x.x`.
-            max_results: The maximum number of versions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            identifier (str): The id of the extension whose versions to list.
+            version_selector (str, optional): Optional selector that limits the results to matching versions, such as `1.x.x`.
+            max_results (int, optional): The maximum number of versions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -232,8 +232,8 @@ class AsyncExtension:
         """Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.
 
         Args:
-            identifier: The id of the extension, such as aws:secretsmanager.
-            extension_version: The version to retrieve. Omit it to retrieve the latest release.
+            identifier (str): The id of the extension, such as aws:secretsmanager.
+            extension_version (str, optional): The version to retrieve. Omit it to retrieve the latest release.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -288,8 +288,8 @@ class AsyncExtension:
         """Lists released extensions. Returns the latest version of each extension.
 
         Args:
-            max_results: The maximum number of extensions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            max_results (int, optional): The maximum number of extensions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -347,10 +347,10 @@ class AsyncExtension:
         """Lists the released versions of an extension, newest first, optionally filtered by a version selector.
 
         Args:
-            identifier: The id of the extension whose versions to list.
-            version_selector: Optional selector that limits the results to matching versions, such as `1.x.x`.
-            max_results: The maximum number of versions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            identifier (str): The id of the extension whose versions to list.
+            version_selector (str, optional): Optional selector that limits the results to matching versions, such as `1.x.x`.
+            max_results (int, optional): The maximum number of versions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.

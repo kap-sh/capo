@@ -65,11 +65,11 @@ class IntegrationConfiguration:
         """<p>Creates an integration configuration that makes an external resource available to app environments. Amplify Gen 3 handles IAM permissions and credential management automatically, so there are no role assumptions in your application code.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            tags: <p>The tags to apply to the resource.</p>
-            environment_variables: <p>The environment variables.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -138,7 +138,7 @@ class IntegrationConfiguration:
         """<p>Retrieves an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -211,11 +211,11 @@ class IntegrationConfiguration:
         """<p>Updates an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            environment_variables: <p>The environment variables.</p>
-            remove_environment_variable_keys: <p>The keys of the environment variables to remove.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str, optional): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
+            remove_environment_variable_keys (list[str], optional): <p>The keys of the environment variables to remove.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -286,7 +286,7 @@ class IntegrationConfiguration:
         """<p>Deletes an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -337,8 +337,8 @@ class IntegrationConfiguration:
         """<p>Returns a list of the integration configurations in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -413,11 +413,11 @@ class AsyncIntegrationConfiguration:
         """<p>Creates an integration configuration that makes an external resource available to app environments. Amplify Gen 3 handles IAM permissions and credential management automatically, so there are no role assumptions in your application code.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            tags: <p>The tags to apply to the resource.</p>
-            environment_variables: <p>The environment variables.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -487,7 +487,7 @@ class AsyncIntegrationConfiguration:
         """<p>Retrieves an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -561,11 +561,11 @@ class AsyncIntegrationConfiguration:
         """<p>Updates an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            environment_variables: <p>The environment variables.</p>
-            remove_environment_variable_keys: <p>The keys of the environment variables to remove.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str, optional): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
+            remove_environment_variable_keys (list[str], optional): <p>The keys of the environment variables to remove.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -637,7 +637,7 @@ class AsyncIntegrationConfiguration:
         """<p>Deletes an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -689,8 +689,8 @@ class AsyncIntegrationConfiguration:
         """<p>Returns a list of the integration configurations in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

@@ -63,13 +63,13 @@ class AudienceModel:
         """<p>Defines the information necessary to create an audience model. An audience model is a machine learning model that Clean Rooms ML trains to measure similarity between users. Clean Rooms ML manages training and storing the audience model. The audience model can be used in multiple calls to the <a>StartAudienceGenerationJob</a> API.</p>
 
         Args:
-            training_data_start_time: <p>The start date and time of the training window.</p>
-            training_data_end_time: <p>The end date and time of the training window.</p>
-            name: <p>The name of the audience model resource.</p>
-            training_dataset_arn: <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            description: <p>The description of the audience model.</p>
+            training_data_start_time (datetime.datetime, optional): <p>The start date and time of the training window.</p>
+            training_data_end_time (datetime.datetime, optional): <p>The end date and time of the training window.</p>
+            name (str): <p>The name of the audience model resource.</p>
+            training_dataset_arn (str): <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            description (str, optional): <p>The description of the audience model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -130,7 +130,7 @@ class AudienceModel:
         """<p>Returns information about an audience model</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -178,7 +178,7 @@ class AudienceModel:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -226,8 +226,8 @@ class AudienceModel:
         """<p>Returns a list of audience models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -289,13 +289,13 @@ class AsyncAudienceModel:
         """<p>Defines the information necessary to create an audience model. An audience model is a machine learning model that Clean Rooms ML trains to measure similarity between users. Clean Rooms ML manages training and storing the audience model. The audience model can be used in multiple calls to the <a>StartAudienceGenerationJob</a> API.</p>
 
         Args:
-            training_data_start_time: <p>The start date and time of the training window.</p>
-            training_data_end_time: <p>The end date and time of the training window.</p>
-            name: <p>The name of the audience model resource.</p>
-            training_dataset_arn: <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            description: <p>The description of the audience model.</p>
+            training_data_start_time (datetime.datetime, optional): <p>The start date and time of the training window.</p>
+            training_data_end_time (datetime.datetime, optional): <p>The end date and time of the training window.</p>
+            name (str): <p>The name of the audience model resource.</p>
+            training_dataset_arn (str): <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            description (str, optional): <p>The description of the audience model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,7 +357,7 @@ class AsyncAudienceModel:
         """<p>Returns information about an audience model</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -406,7 +406,7 @@ class AsyncAudienceModel:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -455,8 +455,8 @@ class AsyncAudienceModel:
         """<p>Returns a list of audience models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

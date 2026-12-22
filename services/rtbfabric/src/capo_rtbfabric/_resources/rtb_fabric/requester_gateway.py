@@ -57,12 +57,12 @@ class RequesterGateway:
         """<p>Creates a requester gateway.</p>
 
         Args:
-            vpc_id: <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
-            subnet_ids: <p>The unique identifiers of the subnets.</p>
-            security_group_ids: <p>The unique identifiers of the security groups.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            description: <p>An optional description for the requester gateway.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            vpc_id (str): <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+            subnet_ids (list[str]): <p>The unique identifiers of the subnets.</p>
+            security_group_ids (list[str]): <p>The unique identifiers of the security groups.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -127,7 +127,7 @@ class RequesterGateway:
         """<p>Retrieves information about a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -182,7 +182,7 @@ class RequesterGateway:
         """<p>Deletes a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -240,9 +240,9 @@ class RequesterGateway:
         """<p>Updates a requester gateway.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            description: <p>An optional description for the requester gateway.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -313,12 +313,12 @@ class AsyncRequesterGateway:
         """<p>Creates a requester gateway.</p>
 
         Args:
-            vpc_id: <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
-            subnet_ids: <p>The unique identifiers of the subnets.</p>
-            security_group_ids: <p>The unique identifiers of the security groups.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            description: <p>An optional description for the requester gateway.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            vpc_id (str): <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+            subnet_ids (list[str]): <p>The unique identifiers of the subnets.</p>
+            security_group_ids (list[str]): <p>The unique identifiers of the security groups.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -384,7 +384,7 @@ class AsyncRequesterGateway:
         """<p>Retrieves information about a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -440,7 +440,7 @@ class AsyncRequesterGateway:
         """<p>Deletes a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -499,9 +499,9 @@ class AsyncRequesterGateway:
         """<p>Updates a requester gateway.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            description: <p>An optional description for the requester gateway.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>

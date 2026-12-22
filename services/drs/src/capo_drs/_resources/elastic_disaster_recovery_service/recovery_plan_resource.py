@@ -51,8 +51,8 @@ class RecoveryPlanResource:
         """<p>Creates a Recovery Plan to orchestrate multi-server disaster recovery.</p>
 
         Args:
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            tags: <p>The tags to apply to the Recovery Plan.</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -137,11 +137,11 @@ class RecoveryPlanResource:
         """<p>Starts executing a Recovery Plan in <code>DRILL</code> or <code>RECOVERY</code> mode. A plan cannot have more than one execution in a non-terminal status at a time.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to execute.</p>
-            mode: <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            source_servers: <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
-            tags: <p>The tags to apply to the Recovery Plan execution.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to execute.</p>
+            mode (str): <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            source_servers (list[capo_drs.types.recovery_plan_execution_source_server.RecoveryPlanExecutionSourceServer], optional): <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan execution.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -240,8 +240,8 @@ class AsyncRecoveryPlanResource:
         """<p>Creates a Recovery Plan to orchestrate multi-server disaster recovery.</p>
 
         Args:
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            tags: <p>The tags to apply to the Recovery Plan.</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -327,11 +327,11 @@ class AsyncRecoveryPlanResource:
         """<p>Starts executing a Recovery Plan in <code>DRILL</code> or <code>RECOVERY</code> mode. A plan cannot have more than one execution in a non-terminal status at a time.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to execute.</p>
-            mode: <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            source_servers: <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
-            tags: <p>The tags to apply to the Recovery Plan execution.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to execute.</p>
+            mode (str): <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            source_servers (list[capo_drs.types.recovery_plan_execution_source_server.RecoveryPlanExecutionSourceServer], optional): <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan execution.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

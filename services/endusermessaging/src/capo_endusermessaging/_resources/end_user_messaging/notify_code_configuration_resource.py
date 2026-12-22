@@ -71,12 +71,12 @@ class NotifyCodeConfigurationResource:
         """<p>Creates a notify code configuration. A notify code configuration is a reusable policy that defines how one-time passcodes are generated and rendered, including the code type, length, validity period, maximum number of attempts, and channel templates.</p>
 
         Args:
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
-            channel_parameters: <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            notify_code_configuration_name (str): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters, optional): <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
+            channel_parameters (capo_endusermessaging.types.channel_parameters.ChannelParameters, optional): <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -165,7 +165,7 @@ class NotifyCodeConfigurationResource:
         """<p>Retrieves a notify code configuration.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -241,11 +241,11 @@ class NotifyCodeConfigurationResource:
         """<p>Updates the mutable fields of a notify code configuration. Only the fields that you supply are changed. For the template and language fields, supplying an empty value clears the currently stored value.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
-            channel_parameters: <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_name (str, optional): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.update_code_configuration_parameters.UpdateCodeConfigurationParameters, optional): <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
+            channel_parameters (capo_endusermessaging.types.update_channel_parameters.UpdateChannelParameters, optional): <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -331,7 +331,7 @@ class NotifyCodeConfigurationResource:
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -389,8 +389,8 @@ class NotifyCodeConfigurationResource:
         """<p>Retrieves a paginated list of the notify code configurations in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,12 +473,12 @@ class AsyncNotifyCodeConfigurationResource:
         """<p>Creates a notify code configuration. A notify code configuration is a reusable policy that defines how one-time passcodes are generated and rendered, including the code type, length, validity period, maximum number of attempts, and channel templates.</p>
 
         Args:
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
-            channel_parameters: <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            notify_code_configuration_name (str): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters, optional): <p>The passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. Each member is optional. When you omit a member, no value is applied at create time and the default is applied when a passcode is sent.</p>
+            channel_parameters (capo_endusermessaging.types.channel_parameters.ChannelParameters, optional): <p>The channel-specific parameters used to render and deliver the one-time passcode. Provide parameters for any subset of channels. Each member configures one delivery route, and the route that is selected at send time uses the matching channel.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -568,7 +568,7 @@ class AsyncNotifyCodeConfigurationResource:
         """<p>Retrieves a notify code configuration.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -645,11 +645,11 @@ class AsyncNotifyCodeConfigurationResource:
         """<p>Updates the mutable fields of a notify code configuration. Only the fields that you supply are changed. For the template and language fields, supplying an empty value clears the currently stored value.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            notify_code_configuration_name: <p>The name of the notify code configuration.</p>
-            code_configuration_parameters: <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
-            channel_parameters: <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_name (str, optional): <p>The name of the notify code configuration.</p>
+            code_configuration_parameters (capo_endusermessaging.types.update_code_configuration_parameters.UpdateCodeConfigurationParameters, optional): <p>The updated passcode policy parameters, including the code type, length, validity period, and maximum number of attempts. When you omit a member, its current value is preserved.</p>
+            channel_parameters (capo_endusermessaging.types.update_channel_parameters.UpdateChannelParameters, optional): <p>The updated channel-specific parameters used to render and deliver the one-time passcode. This is a loose, nested update: when you omit a channel, that channel's parameters remain unchanged. Within a supplied channel, an empty string on a string member, or an empty map on the destination-country parameters, clears the currently stored value, and absent members preserve the current value.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -736,7 +736,7 @@ class AsyncNotifyCodeConfigurationResource:
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>
 
         Args:
-            notify_code_configuration_id: <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            notify_code_configuration_id (str): <p>The unique identifier of the notify code configuration. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -795,8 +795,8 @@ class AsyncNotifyCodeConfigurationResource:
         """<p>Retrieves a paginated list of the notify code configurations in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

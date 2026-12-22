@@ -194,14 +194,14 @@ class SustainabilityClient:
         """<p>Returns estimated carbon emission values based on customer grouping and filtering parameters. We recommend using pagination to ensure that the operation returns quickly and successfully. </p>
 
         Args:
-            time_period: <p> The date range for fetching estimated carbon emissions. The range must include the start date of a month for that month's data to be included in the response. </p>
-            group_by: <p>The dimensions available for grouping estimated carbon emissions.</p>
-            filter_by: <p> The criteria for filtering estimated carbon emissions. To determine which dimensions are available to be filtered by, you can first call <a>GetEstimatedCarbonEmissionsDimensionValues</a> </p>
-            emissions_types: <p>The emission types to include in the results. If absent, returns <code>TOTAL_LBM_CARBON_EMISSIONS</code> and <code>TOTAL_MBM_CARBON_EMISSIONS</code> emissions types. </p>
-            granularity: <p> The time granularity for the results. If absent, uses <code>MONTHLY</code> time granularity. The smallest supported granularity for carbon emissions is <code>MONTHLY</code>. </p> <p> If requesting partial time periods, data will be returned based on the smallest supported granularity. For example, requesting <code>2025-04-01T00:00:00Z</code> to <code>2026-04-01T00:00:00Z</code> with <code>YEARLY_CALENDAR</code> granularity will return the last 9 months for 2025 and the first 3 months of 2026. </p>
-            granularity_configuration: <p>Configuration for fiscal year calculations when using <code>YEARLY_FISCAL</code> or <code>QUARTERLY_FISCAL</code> granularity. </p>
-            max_results: <p>The maximum number of results to return in a single call. Default is 1000.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
+            time_period (capo_sustainability.types.time_period.TimePeriod): <p> The date range for fetching estimated carbon emissions. The range must include the start date of a month for that month's data to be included in the response. </p>
+            group_by (list[capo_sustainability.types.dimension.Dimension], optional): <p>The dimensions available for grouping estimated carbon emissions.</p>
+            filter_by (capo_sustainability.types.filter_expression.FilterExpression, optional): <p> The criteria for filtering estimated carbon emissions. To determine which dimensions are available to be filtered by, you can first call <a>GetEstimatedCarbonEmissionsDimensionValues</a> </p>
+            emissions_types (list[capo_sustainability.types.emissions_type.EmissionsType], optional): <p>The emission types to include in the results. If absent, returns <code>TOTAL_LBM_CARBON_EMISSIONS</code> and <code>TOTAL_MBM_CARBON_EMISSIONS</code> emissions types. </p>
+            granularity (capo_sustainability.types.time_granularity.TimeGranularity, optional): <p> The time granularity for the results. If absent, uses <code>MONTHLY</code> time granularity. The smallest supported granularity for carbon emissions is <code>MONTHLY</code>. </p> <p> If requesting partial time periods, data will be returned based on the smallest supported granularity. For example, requesting <code>2025-04-01T00:00:00Z</code> to <code>2026-04-01T00:00:00Z</code> with <code>YEARLY_CALENDAR</code> granularity will return the last 9 months for 2025 and the first 3 months of 2026. </p>
+            granularity_configuration (capo_sustainability.types.granularity_configuration.GranularityConfiguration, optional): <p>Configuration for fiscal year calculations when using <code>YEARLY_FISCAL</code> or <code>QUARTERLY_FISCAL</code> granularity. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Default is 1000.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
 
         Raises:
             capo_sustainability.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -319,10 +319,10 @@ class SustainabilityClient:
         """<p>Returns the possible dimension values available for a customer's account. We recommend using pagination to ensure that the operation returns quickly and successfully. </p>
 
         Args:
-            time_period: <p> The date range for fetching the dimension values. The range must include the start date of a month for that month's dimensions to be included in the response. </p>
-            dimensions: <p>The dimensions available for grouping estimated carbon emissions.</p>
-            max_results: <p>The maximum number of results to return in a single call. Default is 1000.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
+            time_period (capo_sustainability.types.time_period.TimePeriod): <p> The date range for fetching the dimension values. The range must include the start date of a month for that month's dimensions to be included in the response. </p>
+            dimensions (list[capo_sustainability.types.dimension.Dimension]): <p>The dimensions available for grouping estimated carbon emissions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Default is 1000.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
 
         Raises:
             capo_sustainability.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -425,13 +425,13 @@ class SustainabilityClient:
         """<p>Returns estimated water allocation values based on customer grouping and filtering parameters. We recommend using pagination to ensure that the operation returns quickly and successfully. </p>
 
         Args:
-            time_period: <p> The date range for fetching estimated water allocation. The range must include the start date of a year for that year's data to be included in the response. </p>
-            group_by: <p>The dimensions available for grouping estimated water allocation.</p>
-            filter_by: <p> The criteria for filtering estimated water allocation. To determine which dimensions are available to be filtered by, you can first call <a>GetEstimatedWaterAllocationDimensionValues</a> </p>
-            allocation_types: <p>The allocation types to include in the results. If absent, returns <code>TOTAL_WATER_WITHDRAWALS</code> allocation types. </p>
-            granularity: <p>The time granularity for the results. Only <code>YEARLY_CALENDAR</code> time granularity is currently supported for water allocation. Defaults to <code>YEARLY_CALENDAR</code> if absent.</p> <p> If requesting partial time periods, data will be returned based on the smallest supported granularity. For example, requesting <code>2025-04-01T00:00:00Z</code> to <code>2026-04-01T00:00:00Z</code> with <code>YEARLY_CALENDAR</code> will return all the data for 2026 only. </p>
-            max_results: <p>The maximum number of results to return in a single call. Default is 1000.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
+            time_period (capo_sustainability.types.time_period.TimePeriod): <p> The date range for fetching estimated water allocation. The range must include the start date of a year for that year's data to be included in the response. </p>
+            group_by (list[capo_sustainability.types.dimension.Dimension], optional): <p>The dimensions available for grouping estimated water allocation.</p>
+            filter_by (capo_sustainability.types.filter_expression.FilterExpression, optional): <p> The criteria for filtering estimated water allocation. To determine which dimensions are available to be filtered by, you can first call <a>GetEstimatedWaterAllocationDimensionValues</a> </p>
+            allocation_types (list[capo_sustainability.types.water_allocation_type.WaterAllocationType], optional): <p>The allocation types to include in the results. If absent, returns <code>TOTAL_WATER_WITHDRAWALS</code> allocation types. </p>
+            granularity (capo_sustainability.types.time_granularity.TimeGranularity, optional): <p>The time granularity for the results. Only <code>YEARLY_CALENDAR</code> time granularity is currently supported for water allocation. Defaults to <code>YEARLY_CALENDAR</code> if absent.</p> <p> If requesting partial time periods, data will be returned based on the smallest supported granularity. For example, requesting <code>2025-04-01T00:00:00Z</code> to <code>2026-04-01T00:00:00Z</code> with <code>YEARLY_CALENDAR</code> will return all the data for 2026 only. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Default is 1000.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
 
         Raises:
             capo_sustainability.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -543,10 +543,10 @@ class SustainabilityClient:
         """<p>Returns the possible dimension values available for a customer's account. We recommend using pagination to ensure that the operation returns quickly and successfully. </p>
 
         Args:
-            time_period: <p> The date range for fetching the dimension values. The range must include the start date of a year for that year's data to be included in the response. </p>
-            dimensions: <p>The dimensions available for grouping estimated water allocation.</p>
-            max_results: <p>The maximum number of results to return in a single call. Default is 1000.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
+            time_period (capo_sustainability.types.time_period.TimePeriod): <p> The date range for fetching the dimension values. The range must include the start date of a year for that year's data to be included in the response. </p>
+            dimensions (list[capo_sustainability.types.dimension.Dimension]): <p>The dimensions available for grouping estimated water allocation.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Default is 1000.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p>
 
         Raises:
             capo_sustainability.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

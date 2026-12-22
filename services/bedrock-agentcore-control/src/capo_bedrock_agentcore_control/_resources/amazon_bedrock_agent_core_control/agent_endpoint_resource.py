@@ -69,12 +69,12 @@ class AgentEndpointResource:
         """<p>Creates an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
-            name: <p>The name of the AgentCore Runtime endpoint.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to use for the endpoint.</p>
-            description: <p>The description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
+            name (str): <p>The name of the AgentCore Runtime endpoint.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to use for the endpoint.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -159,8 +159,8 @@ class AgentEndpointResource:
         """<p>Gets information about an Amazon Secure AgentEndpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -243,11 +243,11 @@ class AgentEndpointResource:
         """<p>Updates an existing Amazon Bedrock AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to update.</p>
-            agent_runtime_version: <p>The updated version of the AgentCore Runtime for the endpoint.</p>
-            description: <p>The updated description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to update.</p>
+            agent_runtime_version (str, optional): <p>The updated version of the AgentCore Runtime for the endpoint.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -320,9 +320,9 @@ class AgentEndpointResource:
         """<p>Deletes an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -404,9 +404,9 @@ class AgentEndpointResource:
         """<p>Lists all endpoints for a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -484,12 +484,12 @@ class AsyncAgentEndpointResource:
         """<p>Creates an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
-            name: <p>The name of the AgentCore Runtime endpoint.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to use for the endpoint.</p>
-            description: <p>The description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to create an endpoint for.</p>
+            name (str): <p>The name of the AgentCore Runtime endpoint.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to use for the endpoint.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime endpoint. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -575,8 +575,8 @@ class AsyncAgentEndpointResource:
         """<p>Gets information about an Amazon Secure AgentEndpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -660,11 +660,11 @@ class AsyncAgentEndpointResource:
         """<p>Updates an existing Amazon Bedrock AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to update.</p>
-            agent_runtime_version: <p>The updated version of the AgentCore Runtime for the endpoint.</p>
-            description: <p>The updated description of the AgentCore Runtime endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to update.</p>
+            agent_runtime_version (str, optional): <p>The updated version of the AgentCore Runtime for the endpoint.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -738,9 +738,9 @@ class AsyncAgentEndpointResource:
         """<p>Deletes an AgentCore Runtime endpoint.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
-            endpoint_name: <p>The name of the AgentCore Runtime endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime associated with the endpoint.</p>
+            endpoint_name (str): <p>The name of the AgentCore Runtime endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -823,9 +823,9 @@ class AsyncAgentEndpointResource:
         """<p>Lists all endpoints for a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list endpoints for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

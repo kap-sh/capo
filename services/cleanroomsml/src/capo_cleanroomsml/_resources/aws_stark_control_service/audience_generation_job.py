@@ -63,13 +63,13 @@ class AudienceGenerationJob:
         """<p>Information necessary to start the audience generation job.</p>
 
         Args:
-            name: <p>The name of the audience generation job.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
-            seed_audience: <p>The seed audience that is used to generate the audience.</p>
-            include_seed_in_output: <p>Whether the seed audience is included in the audience generation output.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation job.</p>
-            description: <p>The description of the audience generation job.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            name (str): <p>The name of the audience generation job.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
+            seed_audience (capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource): <p>The seed audience that is used to generate the audience.</p>
+            include_seed_in_output (bool, optional): <p>Whether the seed audience is included in the audience generation output.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation job.</p>
+            description (str, optional): <p>The description of the audience generation job.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -139,7 +139,7 @@ class AudienceGenerationJob:
         """<p>Returns information about an audience generation job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -197,7 +197,7 @@ class AudienceGenerationJob:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -249,10 +249,10 @@ class AudienceGenerationJob:
         """<p>Returns a list of audience generation jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            configured_audience_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -318,13 +318,13 @@ class AsyncAudienceGenerationJob:
         """<p>Information necessary to start the audience generation job.</p>
 
         Args:
-            name: <p>The name of the audience generation job.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
-            seed_audience: <p>The seed audience that is used to generate the audience.</p>
-            include_seed_in_output: <p>Whether the seed audience is included in the audience generation output.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation job.</p>
-            description: <p>The description of the audience generation job.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            name (str): <p>The name of the audience generation job.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
+            seed_audience (capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource): <p>The seed audience that is used to generate the audience.</p>
+            include_seed_in_output (bool, optional): <p>Whether the seed audience is included in the audience generation output.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation job.</p>
+            description (str, optional): <p>The description of the audience generation job.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -395,7 +395,7 @@ class AsyncAudienceGenerationJob:
         """<p>Returns information about an audience generation job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -454,7 +454,7 @@ class AsyncAudienceGenerationJob:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -507,10 +507,10 @@ class AsyncAudienceGenerationJob:
         """<p>Returns a list of audience generation jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            configured_audience_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

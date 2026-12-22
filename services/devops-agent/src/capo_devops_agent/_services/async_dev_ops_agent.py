@@ -386,11 +386,11 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a new asset in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space where the asset will be created</p>
-            asset_type: <p>The type of asset to create</p>
-            metadata: <p>The metadata describing this asset</p>
-            content: <p>The content for the asset. Provide a single file, a zip bundle, or a sourceUrl to import from an external source.</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent asset creation</p>
+            agent_space_id (str): <p>The unique identifier for the agent space where the asset will be created</p>
+            asset_type (str): <p>The type of asset to create</p>
+            metadata (object, optional): <p>The metadata describing this asset</p>
+            content (capo_devops_agent.types.asset_content.AssetContent): <p>The content for the asset. Provide a single file, a zip bundle, or a sourceUrl to import from an external source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent asset creation</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -456,12 +456,12 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a file in an asset</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset to create the file in</p>
-            path: <p>The path of the file within the asset</p>
-            content: <p>The content of the file to create</p>
-            metadata: <p>Optional metadata describing this file</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent asset file creation</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset to create the file in</p>
+            path (str): <p>The path of the file within the asset</p>
+            content (capo_devops_agent.types.asset_file_body.AssetFileBody): <p>The content of the file to create</p>
+            metadata (object, optional): <p>Optional metadata describing this file</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent asset file creation</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -535,13 +535,13 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a new backlog task in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space where the task will be created</p>
-            reference: <p>Optional reference information for the task</p>
-            task_type: <p>The type of task being created</p>
-            title: <p>The title of the backlog task</p>
-            description: <p>Optional detailed description of the task</p>
-            priority: <p>The priority level of the task</p>
-            client_token: <p>Client-provided token for idempotent operations</p>
+            agent_space_id (str): <p>The unique identifier for the agent space where the task will be created</p>
+            reference (capo_devops_agent.types.reference_input.ReferenceInput, optional): <p>Optional reference information for the task</p>
+            task_type (capo_devops_agent.types.task_type.TaskType): <p>The type of task being created</p>
+            title (str): <p>The title of the backlog task</p>
+            description (str, optional): <p>Optional detailed description of the task</p>
+            priority (capo_devops_agent.types.priority.Priority): <p>The priority level of the task</p>
+            client_token (str, optional): <p>Client-provided token for idempotent operations</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -607,9 +607,9 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a new chat execution in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space where the chat will be created.</p>
-            user_id: <p>The user identifier for the chat. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
-            user_type: <p>The authentication type of the user</p>
+            agent_space_id (str): <p>The unique identifier for the agent space where the chat will be created.</p>
+            user_id (str, optional): <p>The user identifier for the chat. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
+            user_type (capo_devops_agent.types.user_type.UserType, optional): <p>The authentication type of the user</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -672,12 +672,12 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a new Trigger in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space where the Trigger will be created</p>
-            type: <p>How the new Trigger fires</p>
-            condition: <p>The condition that fires the new Trigger</p>
-            action: <p>The action the new Trigger performs when it fires</p>
-            status: <p>The initial status of the Trigger</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent Trigger creation</p>
+            agent_space_id (str): <p>The unique identifier for the agent space where the Trigger will be created</p>
+            type (str): <p>How the new Trigger fires</p>
+            condition (capo_devops_agent.types.trigger_condition.TriggerCondition): <p>The condition that fires the new Trigger</p>
+            action (object): <p>The action the new Trigger performs when it fires</p>
+            status (str, optional): <p>The initial status of the Trigger</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent Trigger creation</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -740,8 +740,8 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes an asset and all its files from the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset to delete</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset to delete</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -798,9 +798,9 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes a file from an asset</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset containing the file</p>
-            path: <p>The path of the file within the asset to delete</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset containing the file</p>
+            path (str): <p>The path of the file within the asset to delete</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -857,8 +857,8 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes a Trigger from the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the Trigger</p>
-            trigger_id: <p>The unique identifier of the Trigger to delete</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the Trigger</p>
+            trigger_id (str): <p>The unique identifier of the Trigger to delete</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -961,9 +961,9 @@ class AsyncDevOpsAgentClient:
         """<p>Gets an asset from the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset to retrieve</p>
-            asset_version: <p>The specific version of the asset to retrieve. If omitted, the latest version is returned.</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset to retrieve</p>
+            asset_version (int, optional): <p>The specific version of the asset to retrieve. If omitted, the latest version is returned.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1022,9 +1022,9 @@ class AsyncDevOpsAgentClient:
         """<p>Gets an asset's content as a zip bundle</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset</p>
-            asset_version: <p>The specific asset version to export. If omitted, the latest version is returned.</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset</p>
+            asset_version (int, optional): <p>The specific asset version to export. If omitted, the latest version is returned.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1084,10 +1084,10 @@ class AsyncDevOpsAgentClient:
         """<p>Gets a file from an asset</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset containing the file</p>
-            path: <p>The path of the file within the asset to retrieve</p>
-            asset_version: <p>The specific asset version to retrieve the file from. If omitted, the latest version is returned.</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset containing the file</p>
+            path (str): <p>The path of the file within the asset to retrieve</p>
+            asset_version (int, optional): <p>The specific asset version to retrieve the file from. If omitted, the latest version is returned.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1146,8 +1146,8 @@ class AsyncDevOpsAgentClient:
         """<p>Gets a backlog task for the specified agent space and task id</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the task</p>
-            task_id: <p>The unique identifier of the task to retrieve</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the task</p>
+            task_id (str): <p>The unique identifier of the task to retrieve</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1203,8 +1203,8 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the chat execution.</p>
-            execution_id: <p>The unique identifier of the chat execution to retrieve.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the chat execution.</p>
+            execution_id (str): <p>The unique identifier of the chat execution to retrieve.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1263,9 +1263,9 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves a specific recommendation by its ID</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the recommendation</p>
-            recommendation_id: <p>The unique identifier for the recommendation to retrieve</p>
-            recommendation_version: <p>Specific version of the recommendation to retrieve. If not specified, returns the latest version.</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the recommendation</p>
+            recommendation_id (str): <p>The unique identifier for the recommendation to retrieve</p>
+            recommendation_version (int, optional): <p>Specific version of the recommendation to retrieve. If not specified, returns the latest version.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1323,8 +1323,8 @@ class AsyncDevOpsAgentClient:
         """<p>Gets a Trigger from the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the Trigger</p>
-            trigger_id: <p>The unique identifier of the Trigger to retrieve</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the Trigger</p>
+            trigger_id (str): <p>The unique identifier of the Trigger to retrieve</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1383,11 +1383,11 @@ class AsyncDevOpsAgentClient:
         """<p>Lists files in an asset</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset whose files to list</p>
-            asset_version: <p>The specific asset version to list files from. If omitted, files from the latest version are returned.</p>
-            next_token: <p>Pagination token from a previous response to retrieve the next page of results</p>
-            max_results: <p>The maximum number of results to return in a single response</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset whose files to list</p>
+            asset_version (int, optional): <p>The specific asset version to list files from. If omitted, files from the latest version are returned.</p>
+            next_token (str, optional): <p>Pagination token from a previous response to retrieve the next page of results</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1481,12 +1481,12 @@ class AsyncDevOpsAgentClient:
         """<p>Lists assets in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space to list assets from</p>
-            asset_type: <p>Filter results to only assets of this type</p>
-            updated_after: <p>Filter results to only assets updated after this timestamp</p>
-            updated_before: <p>Filter results to only assets updated before this timestamp</p>
-            next_token: <p>Pagination token from a previous response to retrieve the next page of results</p>
-            max_results: <p>The maximum number of results to return in a single response</p>
+            agent_space_id (str): <p>The unique identifier for the agent space to list assets from</p>
+            asset_type (str, optional): <p>Filter results to only assets of this type</p>
+            updated_after (datetime.datetime, optional): <p>Filter results to only assets updated after this timestamp</p>
+            updated_before (datetime.datetime, optional): <p>Filter results to only assets updated before this timestamp</p>
+            next_token (str, optional): <p>Pagination token from a previous response to retrieve the next page of results</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1581,8 +1581,8 @@ class AsyncDevOpsAgentClient:
         """<p>Lists the supported asset types</p>
 
         Args:
-            next_token: <p>Pagination token from a previous response to retrieve the next page of results</p>
-            max_results: <p>The maximum number of results to return in a single response</p>
+            next_token (str, optional): <p>Pagination token from a previous response to retrieve the next page of results</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1665,10 +1665,10 @@ class AsyncDevOpsAgentClient:
         """<p>Lists versions of an asset in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset whose versions to list</p>
-            max_results: <p>The maximum number of results to return in a single response</p>
-            next_token: <p>Pagination token from a previous response to retrieve the next page of results</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset whose versions to list</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response</p>
+            next_token (str, optional): <p>Pagination token from a previous response to retrieve the next page of results</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1760,12 +1760,12 @@ class AsyncDevOpsAgentClient:
         """<p>Lists backlog tasks in the specified agent space with optional filtering and sorting</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the tasks</p>
-            filter: <p>Filter criteria to apply when listing tasks Filtering restrictions: - Each filter field list is limited to a single value - Filtering by Priority and Status at the same time when not filtering by Type is not permitted - Timestamp filters (createdAfter, createdBefore) can be combined with other filters when not sorting by priority</p>
-            limit: <p>Maximum number of tasks to return in a single response (1-1000, default: 100)</p>
-            next_token: <p>Token for retrieving the next page of results</p>
-            sort_field: <p>Field to sort by Sorting restrictions: - Only sorting on createdAt is supported when using priority or status filters alone. - Sorting by priority is not supported when using Timestamp filters (createdAfter, createdBefore)</p>
-            order: <p>Sort order for the tasks based on sortField (default: DESC)</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the tasks</p>
+            filter (capo_devops_agent.types.task_filter.TaskFilter, optional): <p>Filter criteria to apply when listing tasks Filtering restrictions: - Each filter field list is limited to a single value - Filtering by Priority and Status at the same time when not filtering by Type is not permitted - Timestamp filters (createdAfter, createdBefore) can be combined with other filters when not sorting by priority</p>
+            limit (int, optional): <p>Maximum number of tasks to return in a single response (1-1000, default: 100)</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results</p>
+            sort_field (capo_devops_agent.types.task_sort_field.TaskSortField, optional): <p>Field to sort by Sorting restrictions: - Only sorting on createdAt is supported when using priority or status filters alone. - Sorting by priority is not supported when using Timestamp filters (createdAfter, createdBefore)</p>
+            order (capo_devops_agent.types.task_sort_order.TaskSortOrder, optional): <p>Sort order for the tasks based on sortField (default: DESC)</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1867,11 +1867,11 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves a paginated list of the user's recent chat executions</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space to list chats from.</p>
-            user_id: <p>The user identifier to list chats for. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
-            max_results: <p>Maximum number of results to return</p>
-            next_token: <p>Token for pagination</p>
-            archive_status: <p>The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.</p>
+            agent_space_id (str): <p>The unique identifier for the agent space to list chats from.</p>
+            user_id (str, optional): <p>The user identifier to list chats for. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
+            max_results (int, optional): <p>Maximum number of results to return</p>
+            next_token (str, optional): <p>Token for pagination</p>
+            archive_status (capo_devops_agent.types.chat_archive_status.ChatArchiveStatus, optional): <p>The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -1936,10 +1936,10 @@ class AsyncDevOpsAgentClient:
         """<p>List executions</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space</p>
-            task_id: <p>The unique identifier of the task whose executions to retrieve</p>
-            limit: <p>Maximum number of executions to return</p>
-            next_token: <p>Token for pagination to retrieve the next set of results</p>
+            agent_space_id (str): <p>The unique identifier for the agent space</p>
+            task_id (str): <p>The unique identifier of the task whose executions to retrieve</p>
+            limit (int, optional): <p>Maximum number of executions to return</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2028,11 +2028,11 @@ class AsyncDevOpsAgentClient:
         """<p>Lists goals in the specified agent space with optional filtering</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space</p>
-            status: <p>Filter goals by goal status</p>
-            goal_type: <p>Filter goals by goal type</p>
-            limit: <p>Maximum number of goals to return</p>
-            next_token: <p>Pagination token for the next set of results</p>
+            agent_space_id (str): <p>The unique identifier for the agent space</p>
+            status (capo_devops_agent.types.goal_status.GoalStatus, optional): <p>Filter goals by goal status</p>
+            goal_type (capo_devops_agent.types.goal_type.GoalType, optional): <p>Filter goals by goal type</p>
+            limit (int, optional): <p>Maximum number of goals to return</p>
+            next_token (str, optional): <p>Pagination token for the next set of results</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2127,12 +2127,12 @@ class AsyncDevOpsAgentClient:
         """<p>List journal records for a specific execution</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the execution</p>
-            execution_id: <p>The unique identifier of the execution whose journal records to retrieve</p>
-            limit: <p>Maximum number of records to return in a single response (1-100, default: 100)</p>
-            next_token: <p>Token for retrieving the next page of results</p>
-            record_type: <p>Filter records by type (empty string returns all types)</p>
-            order: <p>Sort order for the records based on timestamp (default: DESC)</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the execution</p>
+            execution_id (str): <p>The unique identifier of the execution whose journal records to retrieve</p>
+            limit (int, optional): <p>Maximum number of records to return in a single response (1-100, default: 100)</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results</p>
+            record_type (str, optional): <p>Filter records by type (empty string returns all types)</p>
+            order (capo_devops_agent.types.order_type.OrderType, optional): <p>Sort order for the records based on timestamp (default: DESC)</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2226,7 +2226,7 @@ class AsyncDevOpsAgentClient:
         """<p>List pending messages for a specific execution.</p>
 
         Args:
-            execution_id: <p>The unique identifier of the execution whose journal records to retrieve</p>
+            execution_id (str): <p>The unique identifier of the execution whose journal records to retrieve</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2291,13 +2291,13 @@ class AsyncDevOpsAgentClient:
         """<p>Lists recommendations for the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the recommendations</p>
-            task_id: <p>Optional task ID to filter recommendations by specific task</p>
-            goal_id: <p>Optional goal ID to filter recommendations by specific goal</p>
-            status: <p>Optional status to filter recommendations by their current status</p>
-            priority: <p>Optional priority to filter recommendations by priority level</p>
-            limit: <p>Maximum number of recommendations to return in a single response</p>
-            next_token: <p>Token for retrieving the next page of results</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the recommendations</p>
+            task_id (str, optional): <p>Optional task ID to filter recommendations by specific task</p>
+            goal_id (str, optional): <p>Optional goal ID to filter recommendations by specific goal</p>
+            status (capo_devops_agent.types.recommendation_status.RecommendationStatus, optional): <p>Optional status to filter recommendations by their current status</p>
+            priority (capo_devops_agent.types.recommendation_priority.RecommendationPriority, optional): <p>Optional priority to filter recommendations by priority level</p>
+            limit (int, optional): <p>Maximum number of recommendations to return in a single response</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2363,7 +2363,7 @@ class AsyncDevOpsAgentClient:
         """<p>Lists tags for the specified AWS Ops Agent resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2420,10 +2420,10 @@ class AsyncDevOpsAgentClient:
         """<p>Lists Triggers in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space whose Triggers should be listed</p>
-            status: <p>Filter results to Triggers in this status</p>
-            next_token: <p>Pagination token from a previous response to retrieve the next page of results</p>
-            max_results: <p>The maximum number of results to return in a single response</p>
+            agent_space_id (str): <p>The unique identifier for the agent space whose Triggers should be listed</p>
+            status (str, optional): <p>Filter results to Triggers in this status</p>
+            next_token (str, optional): <p>Pagination token from a previous response to retrieve the next page of results</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2518,13 +2518,13 @@ class AsyncDevOpsAgentClient:
         """<p>Sends a chat message and streams the response for the specified agent space execution</p>
 
         Args:
-            agent_space_id: <p>The agent space identifier</p>
-            execution_id: <p>The execution identifier for the chat session</p>
-            content: <p>The user message content</p>
-            context: <p>Optional context for the message</p>
-            user_id: <p>User identifier. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
-            asset_ids: <p>Optional list of asset identifiers to attach to the message</p>
-            model_tier: <p>Optional model tier selection. Valid values: smart, balanced, fast. Absent or unrecognized values default to balanced.</p>
+            agent_space_id (str): <p>The agent space identifier</p>
+            execution_id (str): <p>The execution identifier for the chat session</p>
+            content (str): <p>The user message content</p>
+            context (capo_devops_agent.types.send_message_context.SendMessageContext, optional): <p>Optional context for the message</p>
+            user_id (str, optional): <p>User identifier. This field is deprecated and will be ignored — the service resolves user identity from the authenticated session.</p>
+            asset_ids (list[str], optional): <p>Optional list of asset identifiers to attach to the message</p>
+            model_tier (str, optional): <p>Optional model tier selection. Valid values: smart, balanced, fast. Absent or unrecognized values default to balanced.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2602,8 +2602,8 @@ class AsyncDevOpsAgentClient:
         """<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to tag.</p>
-            tags: <p>Tags to add to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>Tags to add to the resource.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2659,8 +2659,8 @@ class AsyncDevOpsAgentClient:
         """<p>Removes tags from the specified AWS Ops Agent resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to untag.</p>
-            tag_keys: <p>Tag keys to remove.</p>
+            resource_arn (str): <p>The ARN of the resource to untag.</p>
+            tag_keys (list[str]): <p>Tag keys to remove.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2725,13 +2725,13 @@ class AsyncDevOpsAgentClient:
         """<p>Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum.</p>
 
         Args:
-            agent_space_id: <p>The agent space identifier — multi-tenant workspace scope. Bound from the request URI.</p>
-            approval_id: <p>Identifier of the approval request being resolved. A UUID. Bound from the request URI.</p>
-            action: <p>The action to take on the approval request — APPROVED or REJECTED.</p>
-            final_pattern: <p>The finalized pattern (tool + argumentPins) that scopes the approval. Required when `action` is APPROVED; must be absent when `action` is REJECTED. The pattern narrows, and must not widen, the invocation originally requested by the agent. This cross-field invariant is enforced by service-side validation.</p>
-            reason: <p>Optional free-text rationale for the decision. Permitted when `action` is REJECTED; ignored when `action` is APPROVED.</p>
-            ttl_seconds: <p>Approval lifetime in seconds, starting from when the decision is submitted. Required when `action` is APPROVED AND `singleUse` is false; must be absent when `action` is REJECTED or when `singleUse` is true (a single-use approval backs one executed action and the redemption window collapses). Cross-field invariants are enforced by service-side validation; the @range bound here is the operation-boundary check that always applies (a maximum of 4 hours).</p>
-            single_use: <p>Whether the approved action backs a single executed tool call (true) or is reusable within ttlSeconds (false). Required when `action` is APPROVED; must be absent when `action` is REJECTED. When true, ttlSeconds must be absent (the redemption window collapses to the single use). When false, ttlSeconds is required and bounds the reuse window. Cross-field invariants are enforced by service-side validation.</p>
+            agent_space_id (str): <p>The agent space identifier — multi-tenant workspace scope. Bound from the request URI.</p>
+            approval_id (str): <p>Identifier of the approval request being resolved. A UUID. Bound from the request URI.</p>
+            action (capo_devops_agent.types.approval_action_type.ApprovalActionType): <p>The action to take on the approval request — APPROVED or REJECTED.</p>
+            final_pattern (capo_devops_agent.types.approval_pattern.ApprovalPattern, optional): <p>The finalized pattern (tool + argumentPins) that scopes the approval. Required when `action` is APPROVED; must be absent when `action` is REJECTED. The pattern narrows, and must not widen, the invocation originally requested by the agent. This cross-field invariant is enforced by service-side validation.</p>
+            reason (str, optional): <p>Optional free-text rationale for the decision. Permitted when `action` is REJECTED; ignored when `action` is APPROVED.</p>
+            ttl_seconds (int, optional): <p>Approval lifetime in seconds, starting from when the decision is submitted. Required when `action` is APPROVED AND `singleUse` is false; must be absent when `action` is REJECTED or when `singleUse` is true (a single-use approval backs one executed action and the redemption window collapses). Cross-field invariants are enforced by service-side validation; the @range bound here is the operation-boundary check that always applies (a maximum of 4 hours).</p>
+            single_use (bool, optional): <p>Whether the approved action backs a single executed tool call (true) or is reusable within ttlSeconds (false). Required when `action` is APPROVED; must be absent when `action` is REJECTED. When true, ttlSeconds must be absent (the redemption window collapses to the single use). When false, ttlSeconds is required and bounds the reuse window. Cross-field invariants are enforced by service-side validation.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2799,11 +2799,11 @@ class AsyncDevOpsAgentClient:
         """<p>Updates an asset in the specified agent space</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset to update</p>
-            metadata: <p>Metadata fields to update. Only the fields present in this document are updated. Omitted fields retain their current values.</p>
-            content: <p>Optional content update. A single file adds or replaces one file; a zip replaces all files; a sourceUrl re-syncs from the original source.</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent asset update</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset to update</p>
+            metadata (object, optional): <p>Metadata fields to update. Only the fields present in this document are updated. Omitted fields retain their current values.</p>
+            content (capo_devops_agent.types.asset_content.AssetContent, optional): <p>Optional content update. A single file adds or replaces one file; a zip replaces all files; a sourceUrl re-syncs from the original source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent asset update</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2872,12 +2872,12 @@ class AsyncDevOpsAgentClient:
         """<p>Updates a file in an asset</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the asset</p>
-            asset_id: <p>The unique identifier of the asset containing the file</p>
-            path: <p>The path of the file within the asset to update</p>
-            content: <p>Updated file content. If omitted, the existing content is unchanged.</p>
-            metadata: <p>Metadata fields to update. Only the fields present in this document are updated. Omitted fields retain their current values.</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent asset file update</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the asset</p>
+            asset_id (str): <p>The unique identifier of the asset containing the file</p>
+            path (str): <p>The path of the file within the asset to update</p>
+            content (capo_devops_agent.types.asset_file_body.AssetFileBody, optional): <p>Updated file content. If omitted, the existing content is unchanged.</p>
+            metadata (object, optional): <p>Metadata fields to update. Only the fields present in this document are updated. Omitted fields retain their current values.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent asset file update</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -2945,10 +2945,10 @@ class AsyncDevOpsAgentClient:
         """<p>Update an existing backlog task.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the task</p>
-            task_id: <p>The unique identifier of the task to update</p>
-            task_status: <p>Updated task status</p>
-            client_token: <p>Client-provided token for idempotent operations</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the task</p>
+            task_id (str): <p>The unique identifier of the task to update</p>
+            task_status (capo_devops_agent.types.task_status.TaskStatus, optional): <p>Updated task status</p>
+            client_token (str, optional): <p>Client-provided token for idempotent operations</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3014,11 +3014,11 @@ class AsyncDevOpsAgentClient:
         """<p>Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.</p><p>Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space that contains the chat execution to update.</p>
-            execution_id: <p>The unique identifier of the chat execution to update.</p>
-            summary: <p>The new summary to set for the chat execution.</p>
-            archive_status: <p>The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space that contains the chat execution to update.</p>
+            execution_id (str): <p>The unique identifier of the chat execution to update.</p>
+            summary (str, optional): <p>The new summary to set for the chat execution.</p>
+            archive_status (capo_devops_agent.types.chat_archive_status.ChatArchiveStatus, optional): <p>The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3085,10 +3085,10 @@ class AsyncDevOpsAgentClient:
         """<p>Update an existing goal</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the goal</p>
-            goal_id: <p>The unique identifier of the goal to update</p>
-            evaluation_schedule: <p>Update goal schedule state</p>
-            client_token: <p>Client-provided token for idempotent operations</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the goal</p>
+            goal_id (str): <p>The unique identifier of the goal to update</p>
+            evaluation_schedule (capo_devops_agent.types.goal_schedule_input.GoalScheduleInput, optional): <p>Update goal schedule state</p>
+            client_token (str, optional): <p>Client-provided token for idempotent operations</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3154,11 +3154,11 @@ class AsyncDevOpsAgentClient:
         """<p>Updates an existing recommendation with new content, status, or metadata</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the recommendation</p>
-            recommendation_id: <p>The unique identifier for the recommendation to update</p>
-            status: <p>Current status of the recommendation</p>
-            additional_context: <p>Additional context for recommendation</p>
-            client_token: <p>A unique token that ensures idempotency of the request</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the recommendation</p>
+            recommendation_id (str): <p>The unique identifier for the recommendation to update</p>
+            status (capo_devops_agent.types.recommendation_status.RecommendationStatus, optional): <p>Current status of the recommendation</p>
+            additional_context (str, optional): <p>Additional context for recommendation</p>
+            client_token (str, optional): <p>A unique token that ensures idempotency of the request</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3223,10 +3223,10 @@ class AsyncDevOpsAgentClient:
         """<p>Updates the status of an existing Trigger</p>
 
         Args:
-            agent_space_id: <p>The unique identifier for the agent space containing the Trigger</p>
-            trigger_id: <p>The unique identifier of the Trigger to update</p>
-            status: <p>The new status for the Trigger</p>
-            client_token: <p>A unique, case-sensitive identifier used for idempotent Trigger update</p>
+            agent_space_id (str): <p>The unique identifier for the agent space containing the Trigger</p>
+            trigger_id (str): <p>The unique identifier of the Trigger to update</p>
+            status (str, optional): <p>The new status for the Trigger</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier used for idempotent Trigger update</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3297,14 +3297,14 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>
 
         Args:
-            name: <p>The name of the AgentSpace.</p>
-            description: <p>The description of the AgentSpace.</p>
-            locale: <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            client_token: <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
-            tags: <p>Tags to add to the AgentSpace at creation time.</p>
-            preferences: <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+            name (str): <p>The name of the AgentSpace.</p>
+            description (str, optional): <p>The description of the AgentSpace.</p>
+            locale (str, optional): <p>The locale for the AgentSpace, which determines the language used in agent responses.</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            client_token (str, optional): <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the AgentSpace at creation time.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3399,8 +3399,8 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves detailed information about a specific AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            included_data: <p>How much data to include in the response.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3477,12 +3477,12 @@ class AsyncDevOpsAgentClient:
         """<p>Updates the information of an existing AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            name: <p>The updated name of the AgentSpace.</p>
-            description: <p>The updated description of the AgentSpace.</p>
-            locale: <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
-            preferences: <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
-            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            name (str, optional): <p>The updated name of the AgentSpace.</p>
+            description (str, optional): <p>The updated description of the AgentSpace.</p>
+            locale (str, optional): <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
+            preferences (dict[capo_devops_agent.types.agent_space_preference_key.AgentSpacePreferenceKey, bool], optional): <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
+            aws_source_mode (capo_devops_agent.types.aws_source_mode.AwsSourceMode, optional): <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3569,7 +3569,7 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3624,8 +3624,8 @@ class AsyncDevOpsAgentClient:
         """<p>Disable the Operator App for the specified AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. idc</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow, optional): <p>The authentication flow configured for the operator App. e.g. idc</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3691,14 +3691,14 @@ class AsyncDevOpsAgentClient:
         """<p>Enable the Operator App to access the given AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            auth_flow: <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
-            operator_app_role_arn: <p>The IAM role end users assume to access AIDevOps APIs</p>
-            idc_instance_arn: <p>The IdC instance Arn used to create an IdC auth application</p>
-            issuer_url: <p>The OIDC issuer URL of the external Identity Provider</p>
-            idp_client_id: <p>The OIDC client ID for the IdP application</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
-            provider: <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            auth_flow (capo_devops_agent.types.auth_flow.AuthFlow): <p>The authentication flow configured for the operator App. e.g. iam or idc</p>
+            operator_app_role_arn (str): <p>The IAM role end users assume to access AIDevOps APIs</p>
+            idc_instance_arn (str, optional): <p>The IdC instance Arn used to create an IdC auth application</p>
+            issuer_url (str, optional): <p>The OIDC issuer URL of the external Identity Provider</p>
+            idp_client_id (str, optional): <p>The OIDC client ID for the IdP application</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
+            provider (str, optional): <p>The Identity Provider name (e.g., Entra, Okta, Google)</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3775,7 +3775,7 @@ class AsyncDevOpsAgentClient:
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3832,8 +3832,8 @@ class AsyncDevOpsAgentClient:
         """<p>Update the external Identity Provider configuration for the Operator App</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            idp_client_secret: <p>The OIDC client secret for the IdP application</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            idp_client_secret (str, optional): <p>The OIDC client secret for the IdP application</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -3903,9 +3903,9 @@ class AsyncDevOpsAgentClient:
         """<p>Lists all AgentSpaces with optional pagination.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            included_data: <p>How much data to include in the response.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            included_data (capo_devops_agent.types.included_data.IncludedData, optional): <p>How much data to include in the response.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4007,11 +4007,11 @@ class AsyncDevOpsAgentClient:
         """<p>Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            service_id: <p>The unique identifier of the service.</p>
-            configuration: <p>The configuration that directs how AgentSpace interacts with the given service.</p>
-            capabilities: <p>Enabled capabilities for this association.</p>
-            notification_policy: <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            service_id (str): <p>The unique identifier of the service.</p>
+            configuration (capo_devops_agent.types.service_configuration.ServiceConfiguration): <p>The configuration that directs how AgentSpace interacts with the given service.</p>
+            capabilities (dict[capo_devops_agent.types.capability_type.CapabilityType, capo_devops_agent.types.capability_configuration.CapabilityConfiguration], optional): <p>Enabled capabilities for this association.</p>
+            notification_policy (capo_devops_agent.types.notification_policy.NotificationPolicy, optional): <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4095,8 +4095,8 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves given associations configured for a specific AgentSpace.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            association_id: <p>The unique identifier of the given association.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            association_id (str): <p>The unique identifier of the given association.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4169,11 +4169,11 @@ class AsyncDevOpsAgentClient:
         """<p>Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            association_id: <p>The unique identifier of the given association.</p>
-            configuration: <p>The configuration that directs how AgentSpace interacts with the given service. The entire configuration is replaced on update.</p>
-            capabilities: <p>Enabled capabilities for this association.</p>
-            notification_policy: <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            association_id (str): <p>The unique identifier of the given association.</p>
+            configuration (capo_devops_agent.types.service_configuration.ServiceConfiguration): <p>The configuration that directs how AgentSpace interacts with the given service. The entire configuration is replaced on update.</p>
+            capabilities (dict[capo_devops_agent.types.capability_type.CapabilityType, capo_devops_agent.types.capability_configuration.CapabilityConfiguration], optional): <p>Enabled capabilities for this association.</p>
+            notification_policy (capo_devops_agent.types.notification_policy.NotificationPolicy, optional): <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4259,8 +4259,8 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes a specific service association from an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            association_id: <p>The unique identifier of the given association.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            association_id (str): <p>The unique identifier of the given association.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4316,8 +4316,8 @@ class AsyncDevOpsAgentClient:
         """<p>List all webhooks for given Association</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            association_id: <p>The unique identifier of the given association.</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            association_id (str): <p>The unique identifier of the given association.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4375,10 +4375,10 @@ class AsyncDevOpsAgentClient:
         """<p>List all associations for given AgentSpace</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            filter_service_types: <p>A comma-separated list of service types to filter list associations output</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            filter_service_types (str, optional): <p>A comma-separated list of service types to filter list associations output</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4474,7 +4474,7 @@ class AsyncDevOpsAgentClient:
         """<p>Validates an aws association and set status and returns a 204 No Content response on success.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the AgentSpace</p>
+            agent_space_id (str): <p>The unique identifier of the AgentSpace</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4530,9 +4530,9 @@ class AsyncDevOpsAgentClient:
         """<p>Creates a Private Connection to a target resource.</p>
 
         Args:
-            name: <p>Unique name for this Private Connection within the account.</p>
-            mode: <p>Private Connection mode configuration.</p>
-            tags: <p>Tags to add to the Private Connection at creation time.</p>
+            name (str): <p>Unique name for this Private Connection within the account.</p>
+            mode (capo_devops_agent.types.private_connection_mode.PrivateConnectionMode): <p>Private Connection mode configuration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Private Connection at creation time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4589,7 +4589,7 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves details of an existing Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4643,7 +4643,7 @@ class AsyncDevOpsAgentClient:
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4744,8 +4744,8 @@ class AsyncDevOpsAgentClient:
         """<p>Updates the certificate associated with a Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
-            certificate: <p>The new certificate for the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
+            certificate (str): <p>The new certificate for the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4815,13 +4815,13 @@ class AsyncDevOpsAgentClient:
         """<p>This operation registers the specified service</p>
 
         Args:
-            service_details: <p>Service-specific authorization configuration parameters</p>
-            kms_key_arn: <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
-            private_connection_name: <p>The name of the private connection to use for VPC connectivity.</p>
-            target_url_private_connection_name: <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
-            exchange_url_private_connection_name: <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
-            name: <p>The display name for the service registration.</p>
-            tags: <p>Tags to add to the Service at registration time.</p>
+            service_details (capo_devops_agent.types.service_details.ServiceDetails): <p>Service-specific authorization configuration parameters</p>
+            kms_key_arn (str, optional): <p>The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.</p>
+            private_connection_name (str, optional): <p>The name of the private connection to use for VPC connectivity.</p>
+            target_url_private_connection_name (str, optional): <p>The name of the private connection to use for API calls (target URL) only. Cannot be specified when privateConnectionName is provided.</p>
+            exchange_url_private_connection_name (str, optional): <p>The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when privateConnectionName is provided.</p>
+            name (str, optional): <p>The display name for the service registration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Service at registration time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4902,7 +4902,7 @@ class AsyncDevOpsAgentClient:
         """<p>Retrieves given service by it's unique identifier</p>
 
         Args:
-            service_id: <p>The unique identifier of the given service.</p>
+            service_id (str): <p>The unique identifier of the given service.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -4964,7 +4964,7 @@ class AsyncDevOpsAgentClient:
         """<p>Deregister a service</p>
 
         Args:
-            service_id: <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
+            service_id (str): <p>The service id to deregister. A service can only be deregistered if it is not associated with any AgentSpace.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -5020,9 +5020,9 @@ class AsyncDevOpsAgentClient:
         """<p>List a list of registered service on the account level.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next page of results.</p>
-            filter_service_type: <p>Optional filter to list only services of a specific type.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next page of results.</p>
+            filter_service_type (capo_devops_agent.types.service.Service, optional): <p>Optional filter to list only services of a specific type.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>

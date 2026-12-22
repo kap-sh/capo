@@ -37,7 +37,7 @@ class ModelResource:
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>
 
         Args:
-            client_compatibility_version: <p>The client compatibility version to filter models by compatibility.</p>
+            client_compatibility_version (int): <p>The client compatibility version to filter models by compatibility.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -89,7 +89,7 @@ class AsyncModelResource:
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>
 
         Args:
-            client_compatibility_version: <p>The client compatibility version to filter models by compatibility.</p>
+            client_compatibility_version (int): <p>The client compatibility version to filter models by compatibility.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

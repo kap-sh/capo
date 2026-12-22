@@ -51,9 +51,9 @@ class DataSourceRun:
         """<p>Start the run of the specified data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to start a data source run.</p>
-            data_source_identifier: <p>The identifier of the data source.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to start a data source run.</p>
+            data_source_identifier (str): <p>The identifier of the data source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -110,8 +110,8 @@ class DataSourceRun:
         """<p>Gets an Amazon DataZone data source run.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which this data source run was performed.</p>
-            identifier: <p>The ID of the data source run.</p>
+            domain_identifier (str): <p>The ID of the domain in which this data source run was performed.</p>
+            identifier (str): <p>The ID of the data source run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -172,11 +172,11 @@ class DataSourceRun:
         """<p>Lists data source runs in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to invoke the <code>ListDataSourceRuns</code> action.</p>
-            data_source_identifier: <p>The identifier of the data source.</p>
-            status: <p>The status of the data source.</p>
-            next_token: <p>When the number of runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
-            max_results: <p>The maximum number of runs to return in a single call to <code>ListDataSourceRuns</code>. When the number of runs to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to invoke the <code>ListDataSourceRuns</code> action.</p>
+            data_source_identifier (str): <p>The identifier of the data source.</p>
+            status (capo_datazone.types.data_source_run_status.DataSourceRunStatus, optional): <p>The status of the data source.</p>
+            next_token (str, optional): <p>When the number of runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
+            max_results (int, optional): <p>The maximum number of runs to return in a single call to <code>ListDataSourceRuns</code>. When the number of runs to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -242,9 +242,9 @@ class AsyncDataSourceRun:
         """<p>Start the run of the specified data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to start a data source run.</p>
-            data_source_identifier: <p>The identifier of the data source.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to start a data source run.</p>
+            data_source_identifier (str): <p>The identifier of the data source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -302,8 +302,8 @@ class AsyncDataSourceRun:
         """<p>Gets an Amazon DataZone data source run.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which this data source run was performed.</p>
-            identifier: <p>The ID of the data source run.</p>
+            domain_identifier (str): <p>The ID of the domain in which this data source run was performed.</p>
+            identifier (str): <p>The ID of the data source run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -365,11 +365,11 @@ class AsyncDataSourceRun:
         """<p>Lists data source runs in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to invoke the <code>ListDataSourceRuns</code> action.</p>
-            data_source_identifier: <p>The identifier of the data source.</p>
-            status: <p>The status of the data source.</p>
-            next_token: <p>When the number of runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
-            max_results: <p>The maximum number of runs to return in a single call to <code>ListDataSourceRuns</code>. When the number of runs to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to invoke the <code>ListDataSourceRuns</code> action.</p>
+            data_source_identifier (str): <p>The identifier of the data source.</p>
+            status (capo_datazone.types.data_source_run_status.DataSourceRunStatus, optional): <p>The status of the data source.</p>
+            next_token (str, optional): <p>When the number of runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
+            max_results (int, optional): <p>The maximum number of runs to return in a single call to <code>ListDataSourceRuns</code>. When the number of runs to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSourceRuns</code> to list the next set of runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

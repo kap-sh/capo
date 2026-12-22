@@ -53,12 +53,12 @@ class TrainedModelExportJob:
         """<p>Provides the information necessary to start a trained model export job.</p>
 
         Args:
-            name: <p>The name of the trained model export job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
-            membership_identifier: <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
-            output_configuration: <p>The output configuration information for the trained model export job.</p>
-            description: <p>The description of the trained model export job.</p>
+            name (str): <p>The name of the trained model export job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
+            membership_identifier (str): <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
+            output_configuration (capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration): <p>The output configuration information for the trained model export job.</p>
+            description (str, optional): <p>The description of the trained model export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -128,12 +128,12 @@ class AsyncTrainedModelExportJob:
         """<p>Provides the information necessary to start a trained model export job.</p>
 
         Args:
-            name: <p>The name of the trained model export job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
-            membership_identifier: <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
-            output_configuration: <p>The output configuration information for the trained model export job.</p>
-            description: <p>The description of the trained model export job.</p>
+            name (str): <p>The name of the trained model export job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
+            membership_identifier (str): <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
+            output_configuration (capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration): <p>The output configuration information for the trained model export job.</p>
+            description (str, optional): <p>The description of the trained model export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

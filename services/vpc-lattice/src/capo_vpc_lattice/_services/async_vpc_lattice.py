@@ -448,9 +448,9 @@ class AsyncVPCLatticeClient:
         """<p>Updates the listener rules in a batch. You can use this operation to change the priority of listener rules. This can be useful when bulk updating or swapping rule priority.</p> <p> <b>Required permissions:</b> <code>vpc-lattice:UpdateRule</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/security_iam_service-with-iam.html">How Amazon VPC Lattice works with IAM</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rules: <p>The rules for the specified listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rules (list[capo_vpc_lattice.types.rule_update.RuleUpdate]): <p>The rules for the specified listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -503,7 +503,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified auth policy. If an auth is set to <code>AWS_IAM</code> and the auth policy is deleted, all requests are denied. If you are trying to remove the auth policy completely, you must set the auth type to <code>NONE</code>. If auth is enabled on the resource, but no auth policy is set, all requests are denied.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the resource.</p>
+            resource_identifier (str): <p>The ID or ARN of the resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -553,7 +553,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified resource policy.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -603,7 +603,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the auth policy for the specified service or service network.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -655,7 +655,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified resource policy. The resource policy is an IAM policy created on behalf of the resource owner when they share a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the service network or service.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the service network or service.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -707,9 +707,9 @@ class AsyncVPCLatticeClient:
         """<p>Lists the associations between a service network and a VPC endpoint.</p>
 
         Args:
-            service_network_identifier: <p>The ID of the service network associated with the VPC endpoint.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
+            service_network_identifier (str): <p>The ID of the service network associated with the VPC endpoint.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -787,7 +787,7 @@ class AsyncVPCLatticeClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -837,8 +837,8 @@ class AsyncVPCLatticeClient:
         """<p>Creates or updates the auth policy. The policy string in JSON must not contain newlines or blank lines.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/auth-policies.html">Auth policies</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the service network or service for which the policy is created.</p>
-            policy: <p>The auth policy. The policy string in JSON must not contain newlines or blank lines.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service for which the policy is created.</p>
+            policy (str): <p>The auth policy. The policy string in JSON must not contain newlines or blank lines.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -892,8 +892,8 @@ class AsyncVPCLatticeClient:
         """<p>Attaches a resource-based permission policy to a service or service network. The policy must contain the same actions and condition statements as the Amazon Web Services Resource Access Manager permission for sharing services and service networks.</p>
 
         Args:
-            resource_arn: <p>The ID or ARN of the service network or service for which the policy is created.</p>
-            policy: <p>An IAM policy. The policy string in JSON must not contain newlines or blank lines.</p>
+            resource_arn (str): <p>The ID or ARN of the service network or service for which the policy is created.</p>
+            policy (str): <p>An IAM policy. The policy string in JSON must not contain newlines or blank lines.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -945,8 +945,8 @@ class AsyncVPCLatticeClient:
         """<p>Adds the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags for the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags for the resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -998,8 +998,8 @@ class AsyncVPCLatticeClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys of the tags to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys of the tags to remove.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1057,11 +1057,11 @@ class AsyncVPCLatticeClient:
         """<p>Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kinesis Data Firehose. The service network owner can use the access logs to audit the services in the network. The service network owner can only see access logs from clients and services that are associated with their service network. Access log entries represent traffic originated from VPCs associated with that network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/monitoring-access-logs.html">Access logs</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
-            service_network_log_type: <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
-            tags: <p>The tags for the access log subscription.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
+            service_network_log_type (str, optional): <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
+            tags (dict[str, str], optional): <p>The tags for the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1120,7 +1120,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1171,8 +1171,8 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the access log destination.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the access log destination.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1224,7 +1224,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1276,9 +1276,9 @@ class AsyncVPCLatticeClient:
         """<p>Lists the access log subscriptions for the specified service network or service.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1359,9 +1359,9 @@ class AsyncVPCLatticeClient:
         """<p> Starts the domain verification process for a custom domain name. </p>
 
         Args:
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
-            domain_name: <p> The domain name to verify ownership for. </p>
-            tags: <p> The tags for the domain verification. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails. </p>
+            domain_name (str): <p> The domain name to verify ownership for. </p>
+            tags (dict[str, str], optional): <p> The tags for the domain verification. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1417,7 +1417,7 @@ class AsyncVPCLatticeClient:
         """<p> Retrieves information about a domain verification.ß </p>
 
         Args:
-            domain_verification_identifier: <p> The ID or ARN of the domain verification to retrieve. </p>
+            domain_verification_identifier (str): <p> The ID or ARN of the domain verification to retrieve. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1467,7 +1467,7 @@ class AsyncVPCLatticeClient:
         """<p> Deletes the specified domain verification. </p>
 
         Args:
-            domain_verification_identifier: <p> The ID of the domain verification to delete. </p>
+            domain_verification_identifier (str): <p> The ID of the domain verification to delete. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1518,8 +1518,8 @@ class AsyncVPCLatticeClient:
         """<p> Lists the domain verifications. </p>
 
         Args:
-            max_results: <p> The maximum number of results to return. </p>
-            next_token: <p> A pagination token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return. </p>
+            next_token (str, optional): <p> A pagination token for the next page of results. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1601,13 +1601,13 @@ class AsyncVPCLatticeClient:
         """<p>Creates a listener for a service. Before you start using your Amazon VPC Lattice service, you must add one or more listeners. A listener is a process that checks for connection requests to your services. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html">Listeners</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            name: <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            protocol: <p>The listener protocol.</p>
-            port: <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
-            default_action: <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            name (str): <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            protocol (str): <p>The listener protocol.</p>
+            port (int, optional): <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1670,8 +1670,8 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1724,9 +1724,9 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            default_action: <p>The action for the default rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1781,8 +1781,8 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1836,9 +1836,9 @@ class AsyncVPCLatticeClient:
         """<p>Lists the listeners for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1944,19 +1944,19 @@ class AsyncVPCLatticeClient:
         """<p>Creates a resource configuration. A resource configuration defines a specific resource. You can associate a resource configuration with a service network or a VPC endpoint.</p>
 
         Args:
-            name: <p>The name of the resource configuration. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            type: <p>The type of resource configuration. A resource configuration can be one of the following types:</p> <ul> <li> <p> <b>SINGLE</b> - A single resource.</p> </li> <li> <p> <b>GROUP</b> - A group of resources. You must create a group resource configuration before you create a child resource configuration.</p> </li> <li> <p> <b>CHILD</b> - A single resource that is part of a group resource configuration.</p> </li> <li> <p> <b>ARN</b> - An Amazon Web Services resource.</p> </li> <li> <p> <b>CIDR</b> - A network segment, expressed as a range of IP addresses (a CIDR block). Use this type to share a portion of your network rather than an individual resource. A consumer accesses the resources within the CIDR range through a <code>Tunnel</code> VPC endpoint. You can't add a CIDR resource configuration to a service network. A CIDR resource configuration must be associated with a resource gateway whose DNS resolution is set to <code>IN_VPC</code>.</p> </li> </ul>
-            port_ranges: <p>(SINGLE, GROUP, CHILD, CIDR) The port ranges that a consumer can use to access a resource configuration (for example: 1-65535). You can separate port ranges using commas (for example: 1,2,22-30). To resolve DNS through a CIDR resource configuration, include port 53 in the port ranges.</p>
-            protocol: <p>(SINGLE, GROUP, CIDR) The protocol accepted by the resource configuration. The default is <code>TCP</code>. <code>TCP_UDP</code> is supported only for CIDR resource configurations; specify it for a CIDR resource configuration to allow DNS resolution, which uses UDP.</p>
-            resource_gateway_identifier: <p>(SINGLE, GROUP, ARN, CIDR) The ID or ARN of the resource gateway used to connect to the resource configuration. For a child resource configuration, this value is inherited from the parent resource configuration. For a CIDR resource configuration, the associated resource gateway must have its DNS resolution set to <code>IN_VPC</code> so that DNS queries resolve in the context of your VPC.</p>
-            resource_configuration_group_identifier: <p>(CHILD) The ID or ARN of the parent resource configuration of type <code>GROUP</code>. This is used to associate a child resource configuration with a group resource configuration.</p>
-            resource_configuration_definition: <p>Identifies the resource configuration in one of the following ways:</p> <ul> <li> <p> <b>Amazon Resource Name (ARN)</b> - Supported resource-types that are provisioned by Amazon Web Services services, such as RDS databases, can be identified by their ARN.</p> </li> <li> <p> <b>Domain name</b> - Any domain name that is publicly resolvable.</p> </li> <li> <p> <b>IP address</b> - For IPv4 and IPv6, only IP addresses in the VPC are supported.</p> </li> <li> <p> <b>CIDR range</b> - For a resource configuration of type CIDR, specify a <code>cidrResource</code> with one or more <code>cidrRanges</code> (for example, <code>10.0.0.0/16</code>) that cover the IP addresses of the resources you want to make accessible. You can specify up to 10 ranges, using IPv4, IPv6, or both, and each range must include a prefix length. To represent your entire network, specify <code>0.0.0.0/0</code> (IPv4) or <code>::/0</code> (IPv6) as the only range. You can't use reserved ranges such as <code>169.254.0.0/16</code>, <code>100.64.0.0/10</code>, <code>224.0.0.0/4</code>, <code>fe80::/10</code>, or <code>ff00::/8</code>.</p> </li> </ul>
-            allow_association_to_shareable_service_network: <p>(SINGLE, GROUP, ARN) Specifies whether the resource configuration can be associated with a sharable service network. The default is false.</p>
-            custom_domain_name: <p> A custom domain name for your resource configuration. Additionally, provide a DomainVerificationID to prove your ownership of a domain. </p>
-            group_domain: <p> (GROUP) The group domain for a group resource configuration. Any domains that you create for the child resource are subdomains of the group domain. Child resources inherit the verification status of the domain. </p>
-            domain_verification_identifier: <p> The domain verification ID of your verified custom domain name. If you don't provide an ID, you must configure the DNS settings yourself. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the resource configuration.</p>
+            name (str): <p>The name of the resource configuration. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            type (capo_vpc_lattice.types.resource_configuration_type.ResourceConfigurationType): <p>The type of resource configuration. A resource configuration can be one of the following types:</p> <ul> <li> <p> <b>SINGLE</b> - A single resource.</p> </li> <li> <p> <b>GROUP</b> - A group of resources. You must create a group resource configuration before you create a child resource configuration.</p> </li> <li> <p> <b>CHILD</b> - A single resource that is part of a group resource configuration.</p> </li> <li> <p> <b>ARN</b> - An Amazon Web Services resource.</p> </li> <li> <p> <b>CIDR</b> - A network segment, expressed as a range of IP addresses (a CIDR block). Use this type to share a portion of your network rather than an individual resource. A consumer accesses the resources within the CIDR range through a <code>Tunnel</code> VPC endpoint. You can't add a CIDR resource configuration to a service network. A CIDR resource configuration must be associated with a resource gateway whose DNS resolution is set to <code>IN_VPC</code>.</p> </li> </ul>
+            port_ranges (list[str], optional): <p>(SINGLE, GROUP, CHILD, CIDR) The port ranges that a consumer can use to access a resource configuration (for example: 1-65535). You can separate port ranges using commas (for example: 1,2,22-30). To resolve DNS through a CIDR resource configuration, include port 53 in the port ranges.</p>
+            protocol (capo_vpc_lattice.types.protocol_type.ProtocolType, optional): <p>(SINGLE, GROUP, CIDR) The protocol accepted by the resource configuration. The default is <code>TCP</code>. <code>TCP_UDP</code> is supported only for CIDR resource configurations; specify it for a CIDR resource configuration to allow DNS resolution, which uses UDP.</p>
+            resource_gateway_identifier (str, optional): <p>(SINGLE, GROUP, ARN, CIDR) The ID or ARN of the resource gateway used to connect to the resource configuration. For a child resource configuration, this value is inherited from the parent resource configuration. For a CIDR resource configuration, the associated resource gateway must have its DNS resolution set to <code>IN_VPC</code> so that DNS queries resolve in the context of your VPC.</p>
+            resource_configuration_group_identifier (str, optional): <p>(CHILD) The ID or ARN of the parent resource configuration of type <code>GROUP</code>. This is used to associate a child resource configuration with a group resource configuration.</p>
+            resource_configuration_definition (capo_vpc_lattice.types.resource_configuration_definition.ResourceConfigurationDefinition, optional): <p>Identifies the resource configuration in one of the following ways:</p> <ul> <li> <p> <b>Amazon Resource Name (ARN)</b> - Supported resource-types that are provisioned by Amazon Web Services services, such as RDS databases, can be identified by their ARN.</p> </li> <li> <p> <b>Domain name</b> - Any domain name that is publicly resolvable.</p> </li> <li> <p> <b>IP address</b> - For IPv4 and IPv6, only IP addresses in the VPC are supported.</p> </li> <li> <p> <b>CIDR range</b> - For a resource configuration of type CIDR, specify a <code>cidrResource</code> with one or more <code>cidrRanges</code> (for example, <code>10.0.0.0/16</code>) that cover the IP addresses of the resources you want to make accessible. You can specify up to 10 ranges, using IPv4, IPv6, or both, and each range must include a prefix length. To represent your entire network, specify <code>0.0.0.0/0</code> (IPv4) or <code>::/0</code> (IPv6) as the only range. You can't use reserved ranges such as <code>169.254.0.0/16</code>, <code>100.64.0.0/10</code>, <code>224.0.0.0/4</code>, <code>fe80::/10</code>, or <code>ff00::/8</code>.</p> </li> </ul>
+            allow_association_to_shareable_service_network (bool, optional): <p>(SINGLE, GROUP, ARN) Specifies whether the resource configuration can be associated with a sharable service network. The default is false.</p>
+            custom_domain_name (str, optional): <p> A custom domain name for your resource configuration. Additionally, provide a DomainVerificationID to prove your ownership of a domain. </p>
+            group_domain (str, optional): <p> (GROUP) The group domain for a group resource configuration. Any domains that you create for the child resource are subdomains of the group domain. Child resources inherit the verification status of the domain. </p>
+            domain_verification_identifier (str, optional): <p> The domain verification ID of your verified custom domain name. If you don't provide an ID, you must configure the DNS settings yourself. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the resource configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2038,7 +2038,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified resource configuration.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID of the resource configuration.</p>
+            resource_configuration_identifier (str): <p>The ID of the resource configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2097,10 +2097,10 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified resource configuration.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID of the resource configuration.</p>
-            resource_configuration_definition: <p>Identifies the resource configuration in one of the following ways:</p> <ul> <li> <p> <b>Amazon Resource Name (ARN)</b> - Supported resource-types that are provisioned by Amazon Web Services services, such as RDS databases, can be identified by their ARN.</p> </li> <li> <p> <b>Domain name</b> - Any domain name that is publicly resolvable.</p> </li> <li> <p> <b>IP address</b> - For IPv4 and IPv6, only IP addresses in the VPC are supported.</p> </li> </ul>
-            allow_association_to_shareable_service_network: <p>Indicates whether to add the resource configuration to service networks that are shared with other accounts.</p>
-            port_ranges: <p>The TCP port ranges that a consumer can use to access a resource configuration. You can separate port ranges with a comma. Example: 1-65535 or 1,2,22-30</p>
+            resource_configuration_identifier (str): <p>The ID of the resource configuration.</p>
+            resource_configuration_definition (capo_vpc_lattice.types.resource_configuration_definition.ResourceConfigurationDefinition, optional): <p>Identifies the resource configuration in one of the following ways:</p> <ul> <li> <p> <b>Amazon Resource Name (ARN)</b> - Supported resource-types that are provisioned by Amazon Web Services services, such as RDS databases, can be identified by their ARN.</p> </li> <li> <p> <b>Domain name</b> - Any domain name that is publicly resolvable.</p> </li> <li> <p> <b>IP address</b> - For IPv4 and IPv6, only IP addresses in the VPC are supported.</p> </li> </ul>
+            allow_association_to_shareable_service_network (bool, optional): <p>Indicates whether to add the resource configuration to service networks that are shared with other accounts.</p>
+            port_ranges (list[str], optional): <p>The TCP port ranges that a consumer can use to access a resource configuration. You can separate port ranges with a comma. Example: 1-65535 or 1,2,22-30</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2162,7 +2162,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified resource configuration.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID or ARN of the resource configuration.</p>
+            resource_configuration_identifier (str): <p>The ID or ARN of the resource configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2223,11 +2223,11 @@ class AsyncVPCLatticeClient:
         """<p>Lists the resource configurations owned by or shared with this account.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID of the resource gateway for the resource configuration.</p>
-            resource_configuration_group_identifier: <p>The ID of the resource configuration of type <code>Group</code>.</p>
-            domain_verification_identifier: <p> The domain verification ID. </p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_gateway_identifier (str, optional): <p>The ID of the resource gateway for the resource configuration.</p>
+            resource_configuration_group_identifier (str, optional): <p>The ID of the resource configuration of type <code>Group</code>.</p>
+            domain_verification_identifier (str, optional): <p> The domain verification ID. </p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2320,7 +2320,7 @@ class AsyncVPCLatticeClient:
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
 
         Args:
-            resource_endpoint_association_identifier: <p>The ID or ARN of the association.</p>
+            resource_endpoint_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2381,12 +2381,12 @@ class AsyncVPCLatticeClient:
         """<p>Lists the associations for the specified VPC endpoint.</p>
 
         Args:
-            resource_configuration_identifier: <p>The ID for the resource configuration associated with the VPC endpoint.</p>
-            resource_endpoint_association_identifier: <p>The ID of the association.</p>
-            vpc_endpoint_id: <p>The ID of the VPC endpoint in the association.</p>
-            vpc_endpoint_owner: <p>The owner of the VPC endpoint in the association.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_configuration_identifier (str): <p>The ID for the resource configuration associated with the VPC endpoint.</p>
+            resource_endpoint_association_identifier (str, optional): <p>The ID of the association.</p>
+            vpc_endpoint_id (str, optional): <p>The ID of the VPC endpoint in the association.</p>
+            vpc_endpoint_owner (str, optional): <p>The owner of the VPC endpoint in the association.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2501,15 +2501,15 @@ class AsyncVPCLatticeClient:
         """<p>A resource gateway is a point of ingress into the VPC where a resource resides. It spans multiple Availability Zones. For your resource to be accessible from all Availability Zones, you should create your resource gateways to span as many Availability Zones as possible. A VPC can have multiple resource gateways.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the resource gateway.</p>
-            vpc_identifier: <p>The ID of the VPC for the resource gateway.</p>
-            subnet_ids: <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
-            ip_address_type: <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
-            ipv4_addresses_per_eni: <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
-            tags: <p>The tags for the resource gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the resource gateway.</p>
+            vpc_identifier (str, optional): <p>The ID of the VPC for the resource gateway.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
+            ip_address_type (str, optional): <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
+            ipv4_addresses_per_eni (int, optional): <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2578,7 +2578,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2634,9 +2634,9 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups associated with the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups associated with the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2691,7 +2691,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2743,8 +2743,8 @@ class AsyncVPCLatticeClient:
         """<p>Lists the resource gateways that you own or that were shared with you.</p>
 
         Args:
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2826,14 +2826,14 @@ class AsyncVPCLatticeClient:
         """<p>Creates a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            name: <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
-            action: <p>The action for the default rule.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            name (str): <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch): <p>The rule match.</p>
+            priority (int): <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2897,9 +2897,9 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -2956,12 +2956,12 @@ class AsyncVPCLatticeClient:
         """<p>Updates a specified rule for the listener. You can't modify a default listener rule. To modify a default listener rule, use <code>UpdateListener</code>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
-            action: <p>Information about the action for the specified listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch, optional): <p>The rule match.</p>
+            priority (int, optional): <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction, optional): <p>Information about the action for the specified listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3023,9 +3023,9 @@ class AsyncVPCLatticeClient:
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3081,10 +3081,10 @@ class AsyncVPCLatticeClient:
         """<p>Lists the rules for the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3182,14 +3182,14 @@ class AsyncVPCLatticeClient:
         """<p>Creates a service. A service is any software application that can run on instances containers, or serverless functions within an account or virtual private cloud (VPC).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html">Services</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            tags: <p>The tags for the service.</p>
-            custom_domain_name: <p>The custom domain name of the service.</p>
-            certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
-            idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
-            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            tags (dict[str, str], optional): <p>The tags for the service.</p>
+            custom_domain_name (str, optional): <p>The custom domain name of the service.</p>
+            certificate_arn (str, optional): <p>The Amazon Resource Name (ARN) of the certificate.</p>
+            auth_type (str, optional): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            idle_timeout_seconds (int, optional): <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds (int, optional): <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3256,7 +3256,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3316,11 +3316,11 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            certificate_arn: <p>The Amazon Resource Name (ARN) of the certificate.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
-            idle_timeout_seconds: <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
-            max_request_duration_seconds: <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            certificate_arn (str, optional): <p>The Amazon Resource Name (ARN) of the certificate.</p>
+            auth_type (str, optional): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            idle_timeout_seconds (int, optional): <p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>
+            max_request_duration_seconds (int, optional): <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3380,7 +3380,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes a service. A service can't be deleted if it's associated with a service network. If you delete a service, all resources related to the service, such as the resource policy, auth policy, listeners, listener rules, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html#delete-service">Delete a service</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3432,8 +3432,8 @@ class AsyncVPCLatticeClient:
         """<p>Lists the services owned by the caller account or shared with the caller account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3514,11 +3514,11 @@ class AsyncVPCLatticeClient:
         """<p>Creates a service network. A service network is a logical boundary for a collection of services. You can associate services and VPCs with a service network.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html">Service networks</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
-            tags: <p>The tags for the service network.</p>
-            sharing_config: <p>Specify if the service network should be enabled for sharing.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the service network. The name must be unique to the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            auth_type (str, optional): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the service network.</p>
+            sharing_config (capo_vpc_lattice.types.sharing_config.SharingConfig, optional): <p>Specify if the service network should be enabled for sharing.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3581,7 +3581,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3632,8 +3632,8 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified service network.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            auth_type: <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
+            auth_type (str): <p>The type of IAM policy.</p> <ul> <li> <p> <code>NONE</code>: The resource does not use an IAM policy. This is the default.</p> </li> <li> <p> <code>AWS_IAM</code>: The resource uses an IAM policy. When this type is used, auth is enabled and an auth policy is required.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3685,7 +3685,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3737,8 +3737,8 @@ class AsyncVPCLatticeClient:
         """<p>Lists the service networks owned by or shared with this account. The account ID in the ARN shows which account owns the service network.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3817,11 +3817,11 @@ class AsyncVPCLatticeClient:
         """<p>Associates the specified service network with the specified resource configuration. This allows the resource configuration to receive connections through the service network, including through a service network VPC endpoint.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration to associate with the service network.</p>
-            service_network_identifier: <p>The ID of the service network to associate with the resource configuration.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the service network resource association. </p>
-            tags: <p>A key-value pair to associate with a resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_configuration_identifier (str): <p>The ID of the resource configuration to associate with the service network.</p>
+            service_network_identifier (str): <p>The ID of the service network to associate with the resource configuration.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the service network resource association. </p>
+            tags (dict[str, str], optional): <p>A key-value pair to associate with a resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3882,7 +3882,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3932,7 +3932,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -3992,11 +3992,11 @@ class AsyncVPCLatticeClient:
         """<p>Lists the associations between a service network and a resource configuration.</p>
 
         Args:
-            service_network_identifier: <p>The ID of the service network.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
-            include_children: <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
+            service_network_identifier (str, optional): <p>The ID of the service network.</p>
+            resource_configuration_identifier (str, optional): <p>The ID of the resource configuration.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
+            include_children (bool, optional): <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4092,10 +4092,10 @@ class AsyncVPCLatticeClient:
         """<p>Associates the specified service with the specified service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-service-associations">Manage service associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if the service and service network are already associated or if there is a disassociation or deletion in progress. If the association fails, you can retry the operation by deleting the association and recreating it.</p> <p>You cannot associate a service and service network that are shared with a caller. The caller must own either the service or the service network.</p> <p>As a result of this operation, the association is created in the service network account and the association owner account.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            tags: <p>The tags for the association.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4153,7 +4153,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified association between a service network and a service.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4203,7 +4203,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4261,10 +4261,10 @@ class AsyncVPCLatticeClient:
         """<p>Lists the associations between a service network and a service. You can filter the list either by service or service network. You must provide either the service network identifier or the service identifier.</p> <p>Every association in Amazon VPC Lattice has a unique Amazon Resource Name (ARN), such as when a service network is associated with a VPC or when a service is associated with a service network. If the association is for a resource is shared with another account, the association includes the local account ID as the prefix in the ARN.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            service_identifier (str, optional): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4359,13 +4359,13 @@ class AsyncVPCLatticeClient:
         """<p>Associates a VPC with a service network. When you associate a VPC with the service network, it enables all the resources within that VPC to be clients and communicate with other services in the service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-vpc-associations">Manage VPC associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if there is a disassociation in progress. If the association fails, retry by deleting the association and recreating it.</p> <p>As a result of this operation, the association gets created in the service network account and the VPC owner account.</p> <p>If you add a security group to the service network and VPC association, the association must continue to always have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and recreate it without security groups.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            vpc_identifier: <p>The ID of the VPC.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            security_group_ids: <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
-            tags: <p>The tags for the association.</p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            vpc_identifier (str): <p>The ID of the VPC.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4429,7 +4429,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4484,10 +4484,10 @@ class AsyncVPCLatticeClient:
         """<p>Updates the service network and VPC association. If you add a security group to the service network and VPC association, the association must continue to have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and then recreate it without security groups.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4544,7 +4544,7 @@ class AsyncVPCLatticeClient:
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4600,10 +4600,10 @@ class AsyncVPCLatticeClient:
         """<p>Lists the associations between a service network and a VPC. You can filter the list either by VPC or service network. You must provide either the ID of the service network identifier or the ID of the VPC.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4696,11 +4696,11 @@ class AsyncVPCLatticeClient:
         """<p>Creates a target group. A target group is a collection of targets, or compute resources, that run your application or service. A target group can only be used by a single service.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/target-groups.html">Target groups</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            type: <p>The type of target group.</p>
-            config: <p>The target group configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the target group.</p>
+            name (str): <p>The name of the target group. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            type (str): <p>The type of target group.</p>
+            config (capo_vpc_lattice.types.target_group_config.TargetGroupConfig, optional): <p>The target group configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4760,7 +4760,7 @@ class AsyncVPCLatticeClient:
         """<p>Retrieves information about the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4813,8 +4813,8 @@ class AsyncVPCLatticeClient:
         """<p>Updates the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            health_check: <p>The health check configuration.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            health_check (capo_vpc_lattice.types.health_check_config.HealthCheckConfig): <p>The health check configuration.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -4869,7 +4869,7 @@ class AsyncVPCLatticeClient:
         """<p>Deletes a target group. You can't delete a target group if it is used in a listener rule or if the target group creation is in progress.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
 
         Raises:
             capo_vpc_lattice.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Updating or deleting a resource can cause an inconsistent state.</p>
@@ -4924,10 +4924,10 @@ class AsyncVPCLatticeClient:
         """<p>Lists your target groups. You can narrow your search by using the filters below in your request.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            target_group_type: <p>The target group type.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            target_group_type (str, optional): <p>The target group type.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -5013,8 +5013,8 @@ class AsyncVPCLatticeClient:
         """<p>Deregisters the specified targets from the specified target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets to deregister.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets to deregister.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -5069,10 +5069,10 @@ class AsyncVPCLatticeClient:
         """<p>Lists the targets for the target group. By default, all targets are included. You can use this API to check the health status of targets. You can also ﬁlter the results by target.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
+            targets (list[capo_vpc_lattice.types.target.Target], optional): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -5155,8 +5155,8 @@ class AsyncVPCLatticeClient:
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>
 
         Args:
-            target_group_identifier: <p>The ID or ARN of the target group.</p>
-            targets: <p>The targets.</p>
+            target_group_identifier (str): <p>The ID or ARN of the target group.</p>
+            targets (list[capo_vpc_lattice.types.target.Target]): <p>The targets.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

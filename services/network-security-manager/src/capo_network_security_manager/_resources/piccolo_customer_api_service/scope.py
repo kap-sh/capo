@@ -79,13 +79,13 @@ class Scope:
         """<p>Creates a scope. A scope selects the accounts and resources that a deployment applies to. Use <code>isPublished</code> to create the scope in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            scope_name: <p>The name of the scope.</p>
-            scope_description: <p>A description of the scope.</p>
-            scope_configuration: <p>The configuration that defines which accounts and resources are in scope.</p>
-            specialized_scope_type: <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            scope_name (str): <p>The name of the scope.</p>
+            scope_description (str, optional): <p>A description of the scope.</p>
+            scope_configuration (capo_network_security_manager.types.scope_configuration.ScopeConfiguration): <p>The configuration that defines which accounts and resources are in scope.</p>
+            specialized_scope_type (capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType, optional): <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -155,7 +155,7 @@ class Scope:
         """<p>Retrieves the details of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -221,12 +221,12 @@ class Scope:
         """<p>Updates the specified scope. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the scope as a draft.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            scope_description: <p>A description of the scope.</p>
-            scope_configuration: <p>The configuration that defines which accounts and resources are in scope. If you don't include this member, the scope keeps its existing configuration.</p> <p>A new configuration can change which accounts and resources are selected, but it can't add or remove the account filter itself: a scope created for multi-account use stays multi-account, and a scope created for single-account use stays single-account.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            scope_description (str, optional): <p>A description of the scope.</p>
+            scope_configuration (capo_network_security_manager.types.scope_configuration.ScopeConfiguration, optional): <p>The configuration that defines which accounts and resources are in scope. If you don't include this member, the scope keeps its existing configuration.</p> <p>A new configuration can change which accounts and resources are selected, but it can't add or remove the account filter itself: a scope created for multi-account use stays multi-account, and a scope created for single-account use stays single-account.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -292,7 +292,7 @@ class Scope:
         """<p>Deletes the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -353,9 +353,9 @@ class Scope:
         """<p>Lists the scopes in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -417,9 +417,9 @@ class Scope:
         """<p>Creates a snapshot of the current published version of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -488,9 +488,9 @@ class Scope:
         """<p>Lists the snapshots of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -568,13 +568,13 @@ class AsyncScope:
         """<p>Creates a scope. A scope selects the accounts and resources that a deployment applies to. Use <code>isPublished</code> to create the scope in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            scope_name: <p>The name of the scope.</p>
-            scope_description: <p>A description of the scope.</p>
-            scope_configuration: <p>The configuration that defines which accounts and resources are in scope.</p>
-            specialized_scope_type: <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            scope_name (str): <p>The name of the scope.</p>
+            scope_description (str, optional): <p>A description of the scope.</p>
+            scope_configuration (capo_network_security_manager.types.scope_configuration.ScopeConfiguration): <p>The configuration that defines which accounts and resources are in scope.</p>
+            specialized_scope_type (capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType, optional): <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -645,7 +645,7 @@ class AsyncScope:
         """<p>Retrieves the details of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -712,12 +712,12 @@ class AsyncScope:
         """<p>Updates the specified scope. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the scope as a draft.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            scope_description: <p>A description of the scope.</p>
-            scope_configuration: <p>The configuration that defines which accounts and resources are in scope. If you don't include this member, the scope keeps its existing configuration.</p> <p>A new configuration can change which accounts and resources are selected, but it can't add or remove the account filter itself: a scope created for multi-account use stays multi-account, and a scope created for single-account use stays single-account.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            scope_description (str, optional): <p>A description of the scope.</p>
+            scope_configuration (capo_network_security_manager.types.scope_configuration.ScopeConfiguration, optional): <p>The configuration that defines which accounts and resources are in scope. If you don't include this member, the scope keeps its existing configuration.</p> <p>A new configuration can change which accounts and resources are selected, but it can't add or remove the account filter itself: a scope created for multi-account use stays multi-account, and a scope created for single-account use stays single-account.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -784,7 +784,7 @@ class AsyncScope:
         """<p>Deletes the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -846,9 +846,9 @@ class AsyncScope:
         """<p>Lists the scopes in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -911,9 +911,9 @@ class AsyncScope:
         """<p>Creates a snapshot of the current published version of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -983,9 +983,9 @@ class AsyncScope:
         """<p>Lists the snapshots of the specified scope.</p>
 
         Args:
-            scope_identifier: <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            scope_identifier (str): <p>The identifier of the scope. This is the scope's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

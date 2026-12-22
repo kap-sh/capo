@@ -586,8 +586,8 @@ class AsyncWorkSpacesClient:
         """<p>Accepts the account link invitation.</p> <important> <p>There's currently no unlinking capability after you accept the account linking invitation.</p> </important>
 
         Args:
-            link_id: <p>The identifier of the account link.</p>
-            client_token: <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
+            link_id (str): <p>The identifier of the account link.</p>
+            client_token (str, optional): <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -651,7 +651,7 @@ class AsyncWorkSpacesClient:
         """<p>Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            model_ids: <p>The identifiers of the models to add to your account's model list.</p>
+            model_ids (list[str]): <p>The identifiers of the models to add to your account's model list.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -721,8 +721,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            policy_id: <p>The identifier of the policy.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            policy_id (str): <p>The identifier of the policy.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -793,8 +793,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>
 
         Args:
-            alias_id: <p>The identifier of the connection alias.</p>
-            resource_id: <p>The identifier of the directory to associate the connection alias with.</p>
+            alias_id (str): <p>The identifier of the connection alias.</p>
+            resource_id (str): <p>The identifier of the directory to associate the connection alias with.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -859,8 +859,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates the specified IP access control group with the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            group_ids: <p>The identifiers of one or more IP access control groups.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            group_ids (list[str]): <p>The identifiers of one or more IP access control groups.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -925,8 +925,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call <code>UpdateAgenticConnectorActivationStatus</code>. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            agentic_connector_ids: <p>The identifiers of the connectors to associate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            agentic_connector_ids (list[str]): <p>The identifiers of the connectors to associate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -997,8 +997,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            agentic_context_ids: <p>The identifiers of the contexts to associate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            agentic_context_ids (list[str]): <p>The identifiers of the contexts to associate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1069,8 +1069,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates the specified application to the specified WorkSpace.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            application_id: <p>The identifier of the application.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            application_id (str): <p>The identifier of the application.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1139,8 +1139,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            policy_id: <p>The identifier of the policy.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            policy_id (str): <p>The identifier of the policy.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1211,8 +1211,8 @@ class AsyncWorkSpacesClient:
         """<p>Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            model_ids: <p>The identifiers of the models to associate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            model_ids (list[str]): <p>The identifiers of the models to associate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1283,8 +1283,8 @@ class AsyncWorkSpacesClient:
         """<p>Adds one or more rules to the specified IP access control group.</p> <p>This action gives users permission to access their WorkSpaces from the CIDR address ranges specified in the rules.</p>
 
         Args:
-            group_id: <p>The identifier of the group.</p>
-            user_rules: <p>The rules to add to the group.</p>
+            group_id (str): <p>The identifier of the group.</p>
+            user_rules (list[capo_workspaces.types.ip_rule_item.IpRuleItem]): <p>The rules to add to the group.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1347,7 +1347,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified agent-enforced policies.</p>
 
         Args:
-            policy_ids: <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            policy_ids (list[str]): <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1425,7 +1425,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified agentic connectors.</p>
 
         Args:
-            agentic_connector_ids: <p>The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            agentic_connector_ids (list[str]): <p>The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1491,7 +1491,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified agentic contexts, without their bodies. To get the body of a context, call <code>GetAgenticContext</code>. If you don't have permission to describe any one of the specified contexts, the operation returns <code>AccessDeniedException</code> and no results.</p>
 
         Args:
-            agentic_context_ids: <p>The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            agentic_context_ids (list[str]): <p>The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1557,7 +1557,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns <code>AccessDeniedException</code> and no results.</p>
 
         Args:
-            agentic_persona_configuration_ids: <p>The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            agentic_persona_configuration_ids (list[str]): <p>The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1623,7 +1623,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified agent runtimes.</p>
 
         Args:
-            agent_runtime_ids: <p>The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            agent_runtime_ids (list[str]): <p>The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1689,7 +1689,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified models from the supported model catalog.</p>
 
         Args:
-            model_ids: <p>The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            model_ids (list[str]): <p>The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1755,7 +1755,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified WorkSpace-enforced policies.</p>
 
         Args:
-            policy_ids: <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+            policy_ids (list[str]): <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1839,11 +1839,11 @@ class AsyncWorkSpacesClient:
         """<p>Copies the specified image from the specified Region to the current Region. For more information about copying images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/copy-custom-image.html"> Copy a Custom WorkSpaces Image</a>.</p> <p>In the China (Ningxia) Region, you can copy images only within the same Region.</p> <p>In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.</p> <important> <p>Before copying a shared image, be sure to verify that it has been shared from the correct Amazon Web Services account. To determine if an image has been shared and to see the ID of the Amazon Web Services account that owns an image, use the <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImages.html">DescribeWorkSpaceImages</a> and <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImagePermissions.html">DescribeWorkspaceImagePermissions</a> API operations. </p> </important>
 
         Args:
-            name: <p>The name of the image.</p>
-            description: <p>A description of the image.</p>
-            source_image_id: <p>The identifier of the source image.</p>
-            source_region: <p>The identifier of the source Region.</p>
-            tags: <p>The tags for the image.</p>
+            name (str): <p>The name of the image.</p>
+            description (str, optional): <p>A description of the image.</p>
+            source_image_id (str): <p>The identifier of the source image.</p>
+            source_region (str): <p>The identifier of the source Region.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags for the image.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1914,8 +1914,8 @@ class AsyncWorkSpacesClient:
         """<p>Creates the account link invitation.</p>
 
         Args:
-            target_account_id: <p>The identifier of the target account.</p>
-            client_token: <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
+            target_account_id (str): <p>The identifier of the target account.</p>
+            client_token (str, optional): <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -1983,10 +1983,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
-            name: <p>The name of the agent-enforced policy.</p>
-            policy_body: <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
-            tags: <p>The tags to add to the agent-enforced policy. Each tag key can appear only once.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+            name (str): <p>The name of the agent-enforced policy.</p>
+            policy_body (str): <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags to add to the agent-enforced policy. Each tag key can appear only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2084,13 +2084,13 @@ class AsyncWorkSpacesClient:
         r"""<p>Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the context created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
-            name: <p>The name of the context.</p>
-            description: <p>The description of the context.</p>
-            context_type: <p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>
-            target_file_path: <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be <code>.</code> or <code>..</code>.</p>
-            context_body: <p>The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.</p>
-            tags: <p>The tags to add to the context. Each tag key can appear only once.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the context created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+            name (str): <p>The name of the context.</p>
+            description (str, optional): <p>The description of the context.</p>
+            context_type (capo_workspaces.types.agentic_context_type.AgenticContextType): <p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>
+            target_file_path (str): <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be <code>.</code> or <code>..</code>.</p>
+            context_body (str, optional): <p>The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags to add to the context. Each tag key can appear only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2205,16 +2205,16 @@ class AsyncWorkSpacesClient:
         """<p>Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account.</p> <p>If the name is in use, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing persona configuration. If you exceed the persona or tag limit, it returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the persona configuration created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
-            name: <p>The name of the persona configuration.</p>
-            description: <p>The description of the persona configuration.</p>
-            model_ids: <p>The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.</p>
-            agentic_connector_ids: <p>The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.</p>
-            agentic_context_ids: <p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>
-            workspace_enforced_policy_id: <p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>
-            agent_enforced_policy_id: <p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>
-            agentic_management_mode: <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p> <ul> <li> <p> <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p> </li> <li> <p> <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p> </li> </ul> <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p> <p>You can't change the management mode after you create the configuration.</p>
-            tags: <p>The tags to add to the persona configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the persona configuration created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+            name (str): <p>The name of the persona configuration.</p>
+            description (str, optional): <p>The description of the persona configuration.</p>
+            model_ids (list[str]): <p>The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.</p>
+            agentic_connector_ids (list[str], optional): <p>The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.</p>
+            agentic_context_ids (list[str], optional): <p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>
+            workspace_enforced_policy_id (str, optional): <p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>
+            agent_enforced_policy_id (str, optional): <p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>
+            agentic_management_mode (capo_workspaces.types.agentic_management_mode.AgenticManagementMode, optional): <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p> <ul> <li> <p> <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p> </li> <li> <p> <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p> </li> </ul> <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p> <p>You can't change the management mode after you create the configuration.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags to add to the persona configuration.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2303,9 +2303,9 @@ class AsyncWorkSpacesClient:
         """<p>Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory.</p> <p>This client add-in allows WorkSpaces users to seamlessly connect to Connect Customer.</p>
 
         Args:
-            resource_id: <p>The directory identifier for which to configure the client add-in.</p>
-            name: <p>The name of the client add-in.</p>
-            url: <p>The endpoint URL of the Connect Customer client add-in.</p>
+            resource_id (str): <p>The directory identifier for which to configure the client add-in.</p>
+            name (str): <p>The name of the client add-in.</p>
+            url (str): <p>The endpoint URL of the Connect Customer client add-in.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2370,8 +2370,8 @@ class AsyncWorkSpacesClient:
         """<p>Creates the specified connection alias for use with cross-Region redirection. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p>
 
         Args:
-            connection_string: <p>A connection string in the form of a fully qualified domain name (FQDN), such as <code>www.example.com</code>.</p> <important> <p>After you create a connection string, it is always associated to your Amazon Web Services account. You cannot recreate the same connection string with a different account, even if you delete all instances of it from the original account. The connection string is globally reserved for your account.</p> </important>
-            tags: <p>The tags to associate with the connection alias.</p>
+            connection_string (str): <p>A connection string in the form of a fully qualified domain name (FQDN), such as <code>www.example.com</code>.</p> <important> <p>After you create a connection string, it is always associated to your Amazon Web Services account. You cannot recreate the same connection string with a different account, even if you delete all instances of it from the original account. The connection string is globally reserved for your account.</p> </important>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags to associate with the connection alias.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2439,10 +2439,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates an IP access control group.</p> <p>An IP access control group provides you with the ability to control the IP addresses from which users are allowed to access their WorkSpaces. To specify the CIDR address ranges, add rules to your IP access control group and then associate the group with your directory. You can add rules when you create the group or at any time using <a>AuthorizeIpRules</a>.</p> <p>There is a default IP access control group associated with your directory. If you don't associate an IP access control group with your directory, the default group is used. The default group includes a default rule that allows users to access their WorkSpaces from anywhere. You cannot modify the default IP access control group for your directory.</p>
 
         Args:
-            group_name: <p>The name of the group.</p>
-            group_desc: <p>The description of the group.</p>
-            user_rules: <p>The rules to add to the group.</p>
-            tags: <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
+            group_name (str): <p>The name of the group.</p>
+            group_desc (str, optional): <p>The description of the group.</p>
+            user_rules (list[capo_workspaces.types.ip_rule_item.IpRuleItem], optional): <p>The rules to add to the group.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2511,8 +2511,8 @@ class AsyncWorkSpacesClient:
         """<p>Creates a standby WorkSpace in a secondary Region.</p>
 
         Args:
-            primary_region: <p>The Region of the primary WorkSpace.</p>
-            standby_workspaces: <p>Information about the standby WorkSpace to be created.</p>
+            primary_region (str): <p>The Region of the primary WorkSpace.</p>
+            standby_workspaces (list[capo_workspaces.types.standby_workspace.StandbyWorkspace]): <p>Information about the standby WorkSpace to be created.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2576,8 +2576,8 @@ class AsyncWorkSpacesClient:
         """<p>Creates the specified tags for the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
-            tags: <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
+            resource_id (str): <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
+            tags (list[capo_workspaces.types.tag.Tag]): <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -2641,10 +2641,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the Amazon WorkSpaces components.</p> <p>To determine which WorkSpace images need to be updated with the latest Amazon WorkSpaces requirements, use <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImages.html"> DescribeWorkspaceImages</a>.</p> <note> <ul> <li> <p>Only Windows 10, Windows Server 2016, and Windows Server 2019 WorkSpace images can be programmatically updated at this time.</p> </li> <li> <p>Microsoft Windows updates and other application updates are not included in the update process.</p> </li> <li> <p>The source WorkSpace image is not deleted. You can delete the source image after you've verified your new updated image and created a new bundle. </p> </li> </ul> </note>
 
         Args:
-            name: <p>The name of the new updated WorkSpace image.</p>
-            description: <p>A description of whether updates for the WorkSpace image are available.</p>
-            source_image_id: <p>The identifier of the source WorkSpace image.</p>
-            tags: <p>The tags that you want to add to the new updated WorkSpace image.</p> <note> <p>To add tags at the same time when you're creating the updated image, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>
+            name (str): <p>The name of the new updated WorkSpace image.</p>
+            description (str): <p>A description of whether updates for the WorkSpace image are available.</p>
+            source_image_id (str): <p>The identifier of the source WorkSpace image.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags that you want to add to the new updated WorkSpace image.</p> <note> <p>To add tags at the same time when you're creating the updated image, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2718,10 +2718,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/create-custom-bundle.html"> Create a Custom WorkSpaces Image and Bundle</a>.</p>
 
         Args:
-            bundle_name: <p>The name of the bundle.</p>
-            bundle_description: <p>The description of the bundle.</p>
-            image_id: <p>The identifier of the image that is used to create the bundle.</p>
-            tags: <p>The tags associated with the bundle.</p> <note> <p>To add tags at the same time when you're creating the bundle, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>
+            bundle_name (str): <p>The name of the bundle.</p>
+            bundle_description (str): <p>The description of the bundle.</p>
+            image_id (str): <p>The identifier of the image that is used to create the bundle.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags associated with the bundle.</p> <note> <p>To add tags at the same time when you're creating the bundle, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2797,10 +2797,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
-            name: <p>The name of the WorkSpace-enforced policy.</p>
-            policy_body: <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
-            tags: <p>The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+            name (str): <p>The name of the WorkSpace-enforced policy.</p>
+            policy_body (str): <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2891,10 +2891,10 @@ class AsyncWorkSpacesClient:
         """<p>Creates a new WorkSpace image from an existing WorkSpace.</p>
 
         Args:
-            name: <p>The name of the new WorkSpace image.</p>
-            description: <p>The description of the new WorkSpace image.</p>
-            workspace_id: <p>The identifier of the source WorkSpace</p>
-            tags: <p>The tags that you want to add to the new WorkSpace image. To add tags when you're creating the image, you must create an IAM policy that grants your IAM user permission to use <code>workspaces:CreateTags</code>.</p>
+            name (str): <p>The name of the new WorkSpace image.</p>
+            description (str): <p>The description of the new WorkSpace image.</p>
+            workspace_id (str): <p>The identifier of the source WorkSpace</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags that you want to add to the new WorkSpace image. To add tags when you're creating the image, you must create an IAM policy that grants your IAM user permission to use <code>workspaces:CreateTags</code>.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -2962,7 +2962,7 @@ class AsyncWorkSpacesClient:
         """<p>Creates one or more WorkSpaces.</p> <p>This operation is asynchronous and returns before the WorkSpaces are created.</p> <note> <ul> <li> <p>The <code>MANUAL</code> running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.</p> </li> <li> <p>You don't need to specify the <code>PCOIP</code> protocol for Linux bundles because DCV (formerly WSP) is the default protocol for those bundles.</p> </li> <li> <p>User-decoupled WorkSpaces are only supported by Amazon WorkSpaces Core.</p> </li> <li> <p>Review your running mode to ensure you are using one that is optimal for your needs and budget. For more information on switching running modes, see <a href="http://aws.amazon.com/workspaces-family/workspaces/faqs/#:~:text=Can%20I%20switch%20between%20hourly%20and%20monthly%20billing%20on%20WorkSpaces%20Personal%3F"> Can I switch between hourly and monthly billing?</a> </p> </li> </ul> </note>
 
         Args:
-            workspaces: <p>The WorkSpaces to create. You can specify up to 25 WorkSpaces.</p>
+            workspaces (list[capo_workspaces.types.workspace_request.WorkspaceRequest]): <p>The WorkSpaces to create. You can specify up to 25 WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -3037,15 +3037,15 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Creates a pool of WorkSpaces.</p>
 
         Args:
-            pool_name: <p>The name of the pool.</p>
-            description: <p>The pool description.</p>
-            bundle_id: <p>The identifier of the bundle for the pool.</p>
-            directory_id: <p>The identifier of the directory for the pool.</p>
-            capacity: <p>The user capacity of the pool.</p>
-            tags: <p>The tags for the pool.</p>
-            application_settings: <p>Indicates the application settings of the pool.</p>
-            timeout_settings: <p>Indicates the timeout settings of the pool.</p>
-            running_mode: <p>The running mode for the pool.</p>
+            pool_name (str): <p>The name of the pool.</p>
+            description (str): <p>The pool description.</p>
+            bundle_id (str): <p>The identifier of the bundle for the pool.</p>
+            directory_id (str): <p>The identifier of the directory for the pool.</p>
+            capacity (capo_workspaces.types.capacity.Capacity): <p>The user capacity of the pool.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags for the pool.</p>
+            application_settings (capo_workspaces.types.application_settings_request.ApplicationSettingsRequest, optional): <p>Indicates the application settings of the pool.</p>
+            timeout_settings (capo_workspaces.types.timeout_settings.TimeoutSettings, optional): <p>Indicates the timeout settings of the pool.</p>
+            running_mode (capo_workspaces.types.pools_running_mode.PoolsRunningMode, optional): <p>The running mode for the pool.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3121,8 +3121,8 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the account link invitation.</p>
 
         Args:
-            link_id: <p>The identifier of the account link.</p>
-            client_token: <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
+            link_id (str): <p>The identifier of the account link.</p>
+            client_token (str, optional): <p>A string of up to 64 ASCII characters that Amazon WorkSpaces uses to ensure idempotent creation.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3186,7 +3186,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
 
         Args:
-            policy_id: <p>The identifier of the policy.</p>
+            policy_id (str): <p>The identifier of the policy.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3256,7 +3256,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the context.</p>
 
         Args:
-            agentic_context_id: <p>The identifier of the context.</p>
+            agentic_context_id (str): <p>The identifier of the context.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3324,7 +3324,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            agentic_persona_configuration_id: <p>The identifier of the persona configuration.</p>
+            agentic_persona_configuration_id (str): <p>The identifier of the persona configuration.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3395,8 +3395,8 @@ class AsyncWorkSpacesClient:
         """<p>Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <p>After you delete your customized client branding, your login portal reverts to the default client branding.</p>
 
         Args:
-            resource_id: <p>The directory identifier of the WorkSpace for which you want to delete client branding.</p>
-            platforms: <p>The device type for which you want to delete client branding.</p>
+            resource_id (str): <p>The directory identifier of the WorkSpace for which you want to delete client branding.</p>
+            platforms (list[capo_workspaces.types.client_device_type.ClientDeviceType]): <p>The device type for which you want to delete client branding.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3458,8 +3458,8 @@ class AsyncWorkSpacesClient:
         """<p>Deletes a client-add-in for Connect Customer that is configured within a directory.</p>
 
         Args:
-            add_in_id: <p>The identifier of the client add-in to delete.</p>
-            resource_id: <p>The directory identifier for which the client add-in is configured.</p>
+            add_in_id (str): <p>The identifier of the client add-in to delete.</p>
+            resource_id (str): <p>The directory identifier for which the client add-in is configured.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3520,7 +3520,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the specified connection alias. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <important> <p> <b>If you will no longer be using a fully qualified domain name (FQDN) as the registration code for your WorkSpaces users, you must take certain precautions to prevent potential security issues.</b> For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html#cross-region-redirection-security-considerations"> Security Considerations if You Stop Using Cross-Region Redirection</a>.</p> </important> <note> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </note>
 
         Args:
-            alias_id: <p>The identifier of the connection alias to delete.</p>
+            alias_id (str): <p>The identifier of the connection alias to delete.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3583,7 +3583,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the specified IP access control group.</p> <p>You cannot delete an IP access control group that is associated with a directory.</p>
 
         Args:
-            group_id: <p>The identifier of the IP access control group.</p>
+            group_id (str): <p>The identifier of the IP access control group.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3645,8 +3645,8 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the specified tags from the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_id (str): <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -3706,7 +3706,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/delete_bundle.html"> Delete a Custom WorkSpaces Bundle or Image</a>.</p>
 
         Args:
-            bundle_id: <p>The identifier of the bundle.</p>
+            bundle_id (str, optional): <p>The identifier of the bundle.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3767,7 +3767,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
 
         Args:
-            policy_id: <p>The identifier of the policy.</p>
+            policy_id (str): <p>The identifier of the policy.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3837,7 +3837,7 @@ class AsyncWorkSpacesClient:
         """<p>Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts. </p>
 
         Args:
-            image_id: <p>The identifier of the image.</p>
+            image_id (str): <p>The identifier of the image.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3898,8 +3898,8 @@ class AsyncWorkSpacesClient:
         """<p>Deploys associated applications to the specified WorkSpace</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            force: <p>Indicates whether the force flag is applied for the specified WorkSpace. When the force flag is enabled, it allows previously failed deployments to be retried.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            force (bool, optional): <p>Indicates whether the force flag is applied for the specified WorkSpace. When the force flag is enabled, it allows previously failed deployments to be retried.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -3964,7 +3964,7 @@ class AsyncWorkSpacesClient:
         """<p>Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href="http://aws.amazon.com/directoryservice/pricing/">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>
 
         Args:
-            directory_id: <p>The identifier of the directory. If any WorkSpaces are registered to this directory, you must remove them before you deregister the directory, or you will receive an OperationNotSupportedException error.</p>
+            directory_id (str): <p>The identifier of the directory. If any WorkSpaces are registered to this directory, you must remove them before you deregister the directory, or you will receive an OperationNotSupportedException error.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4078,7 +4078,7 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list that describes modifications to the configuration of Bring Your Own License (BYOL) for the specified account.</p>
 
         Args:
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4141,10 +4141,10 @@ class AsyncWorkSpacesClient:
         """<p>Describes the associations between the application and the specified associated resources.</p>
 
         Args:
-            max_results: <p>The maximum number of associations to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            application_id: <p>The identifier of the specified application.</p>
-            associated_resource_types: <p>The resource type of the associated resources.</p>
+            max_results (int, optional): <p>The maximum number of associations to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            application_id (str): <p>The identifier of the specified application.</p>
+            associated_resource_types (list[capo_workspaces.types.application_associated_resource_type.ApplicationAssociatedResourceType]): <p>The resource type of the associated resources.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4256,13 +4256,13 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified applications by filtering based on their compute types, license availability, operating systems, and owners.</p>
 
         Args:
-            application_ids: <p>The identifiers of one or more applications.</p>
-            compute_type_names: <p>The compute types supported by the applications.</p>
-            license_type: <p>The license availability for the applications.</p>
-            operating_system_names: <p>The operating systems supported by the applications.</p>
-            owner: <p>The owner of the applications.</p>
-            max_results: <p>The maximum number of applications to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            application_ids (list[str], optional): <p>The identifiers of one or more applications.</p>
+            compute_type_names (list[capo_workspaces.types.compute.Compute], optional): <p>The compute types supported by the applications.</p>
+            license_type (capo_workspaces.types.work_space_application_license_type.WorkSpaceApplicationLicenseType, optional): <p>The license availability for the applications.</p>
+            operating_system_names (list[capo_workspaces.types.operating_system_name.OperatingSystemName], optional): <p>The operating systems supported by the applications.</p>
+            owner (str, optional): <p>The owner of the applications.</p>
+            max_results (int, optional): <p>The maximum number of applications to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4378,8 +4378,8 @@ class AsyncWorkSpacesClient:
         """<p>Describes the associations between the applications and the specified bundle.</p>
 
         Args:
-            bundle_id: <p>The identifier of the bundle.</p>
-            associated_resource_types: <p>The resource types of the associated resource.</p>
+            bundle_id (str): <p>The identifier of the bundle.</p>
+            associated_resource_types (list[capo_workspaces.types.bundle_associated_resource_type.BundleAssociatedResourceType]): <p>The resource types of the associated resource.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4441,7 +4441,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <note> <p>Only device types that have branding information configured will be shown in the response.</p> </note>
 
         Args:
-            resource_id: <p>The directory identifier of the WorkSpace for which you want to view client branding information.</p>
+            resource_id (str): <p>The directory identifier of the WorkSpace for which you want to view client branding information.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4501,7 +4501,7 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list that describes one or more specified Amazon WorkSpaces clients.</p>
 
         Args:
-            resource_ids: <p>The resource identifier, in the form of directory IDs.</p>
+            resource_ids (list[str]): <p>The resource identifier, in the form of directory IDs.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4565,9 +4565,9 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list of Connect Customer client add-ins that have been created.</p>
 
         Args:
-            resource_id: <p>The directory identifier for which the client add-in is configured.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            resource_id (str): <p>The directory identifier for which the client add-in is configured.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4640,10 +4640,10 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list that describes the connection aliases used for cross-Region redirection. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p>
 
         Args:
-            alias_ids: <p>The identifiers of the connection aliases to describe.</p>
-            resource_id: <p>The identifier of the directory associated with the connection alias.</p>
-            limit: <p>The maximum number of connection aliases to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results. </p>
+            alias_ids (list[str], optional): <p>The identifiers of the connection aliases to describe.</p>
+            resource_id (str, optional): <p>The identifier of the directory associated with the connection alias.</p>
+            limit (int, optional): <p>The maximum number of connection aliases to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results. </p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4713,9 +4713,9 @@ class AsyncWorkSpacesClient:
         """<p>Describes the permissions that the owner of a connection alias has granted to another Amazon Web Services account for the specified connection alias. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p>
 
         Args:
-            alias_id: <p>The identifier of the connection alias.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results. </p>
-            max_results: <p>The maximum number of results to return.</p>
+            alias_id (str): <p>The identifier of the connection alias.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4780,7 +4780,7 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage.</p>
 
         Args:
-            image_id: <p>The identifier of the WorkSpace image.</p>
+            image_id (str): <p>The identifier of the WorkSpace image.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4840,8 +4840,8 @@ class AsyncWorkSpacesClient:
         """<p>Describes the associations between the applications and the specified image.</p>
 
         Args:
-            image_id: <p>The identifier of the image.</p>
-            associated_resource_types: <p>The resource types of the associated resource.</p>
+            image_id (str): <p>The identifier of the image.</p>
+            associated_resource_types (list[capo_workspaces.types.image_associated_resource_type.ImageAssociatedResourceType]): <p>The resource types of the associated resource.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4909,9 +4909,9 @@ class AsyncWorkSpacesClient:
         """<p>Describes one or more of your IP access control groups.</p>
 
         Args:
-            group_ids: <p>The identifiers of one or more IP access control groups.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            group_ids (list[str], optional): <p>The identifiers of one or more IP access control groups.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -4974,7 +4974,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified tags for the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
+            resource_id (str): <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
 
         Raises:
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
@@ -5033,8 +5033,8 @@ class AsyncWorkSpacesClient:
         """<p>Describes the associations betweens applications and the specified WorkSpace.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            associated_resource_types: <p>The resource types of the associated resources.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            associated_resource_types (list[capo_workspaces.types.work_space_associated_resource_type.WorkSpaceAssociatedResourceType]): <p>The resource types of the associated resources.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5102,9 +5102,9 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list that describes the available WorkSpace bundles.</p> <p>You can filter the results using either bundle ID or owner, but not both.</p>
 
         Args:
-            bundle_ids: <p>The identifiers of the bundles. You cannot combine this parameter with any other filter.</p>
-            owner: <p>The owner of the bundles. You cannot combine this parameter with any other filter.</p> <p>To describe the bundles provided by Amazon Web Services, specify <code>AMAZON</code>. To describe the bundles that belong to your account, don't specify a value.</p>
-            next_token: <p>The token for the next set of results. (You received this token from a previous call.)</p>
+            bundle_ids (list[str], optional): <p>The identifiers of the bundles. You cannot combine this parameter with any other filter.</p>
+            owner (str, optional): <p>The owner of the bundles. You cannot combine this parameter with any other filter.</p> <p>To describe the bundles provided by Amazon Web Services, specify <code>AMAZON</code>. To describe the bundles that belong to your account, don't specify a value.</p>
+            next_token (str, optional): <p>The token for the next set of results. (You received this token from a previous call.)</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -5206,11 +5206,11 @@ class AsyncWorkSpacesClient:
         """<p>Describes the available directories that are registered with Amazon WorkSpaces.</p>
 
         Args:
-            directory_ids: <p>The identifiers of the directories. If the value is null, all directories are retrieved.</p>
-            workspace_directory_names: <p>The names of the WorkSpace directories.</p>
-            limit: <p>The maximum number of directories to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            filters: <p>The filter condition for the WorkSpaces.</p>
+            directory_ids (list[str], optional): <p>The identifiers of the directories. If the value is null, all directories are retrieved.</p>
+            workspace_directory_names (list[str], optional): <p>The names of the WorkSpace directories.</p>
+            limit (int, optional): <p>The maximum number of directories to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            filters (list[capo_workspaces.types.describe_workspace_directories_filter.DescribeWorkspaceDirectoriesFilter], optional): <p>The filter condition for the WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -5316,9 +5316,9 @@ class AsyncWorkSpacesClient:
         """<p>Describes the permissions that the owner of an image has granted to other Amazon Web Services accounts for an image.</p>
 
         Args:
-            image_id: <p>The identifier of the image.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            image_id (str): <p>The identifier of the image.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5389,10 +5389,10 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described. </p>
 
         Args:
-            image_ids: <p>The identifier of the image.</p>
-            image_type: <p>The type (owned or shared) of the image.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            image_ids (list[str], optional): <p>The identifier of the image.</p>
+            image_type (capo_workspaces.types.image_type.ImageType, optional): <p>The type (owned or shared) of the image.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5468,13 +5468,13 @@ class AsyncWorkSpacesClient:
         """<p>Describes the specified WorkSpaces.</p> <p>You can filter the results by using the bundle identifier, directory identifier, or owner, but you can specify only one filter at a time.</p>
 
         Args:
-            workspace_ids: <p>The identifiers of the WorkSpaces. You cannot combine this parameter with any other filter.</p> <p>Because the <a>CreateWorkspaces</a> operation is asynchronous, the identifier it returns is not immediately available. If you immediately call <a>DescribeWorkspaces</a> with this identifier, no information is returned.</p>
-            directory_id: <p>The identifier of the directory. In addition, you can optionally specify a specific directory user (see <code>UserName</code>). You cannot combine this parameter with any other filter.</p>
-            user_name: <p>The name of the directory user. You must specify this parameter with <code>DirectoryId</code>.</p>
-            bundle_id: <p>The identifier of the bundle. All WorkSpaces that are created from this bundle are retrieved. You cannot combine this parameter with any other filter.</p>
-            limit: <p>The maximum number of items to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
-            workspace_name: <p>The name of the user-decoupled WorkSpace.</p>
+            workspace_ids (list[str], optional): <p>The identifiers of the WorkSpaces. You cannot combine this parameter with any other filter.</p> <p>Because the <a>CreateWorkspaces</a> operation is asynchronous, the identifier it returns is not immediately available. If you immediately call <a>DescribeWorkspaces</a> with this identifier, no information is returned.</p>
+            directory_id (str, optional): <p>The identifier of the directory. In addition, you can optionally specify a specific directory user (see <code>UserName</code>). You cannot combine this parameter with any other filter.</p>
+            user_name (str, optional): <p>The name of the directory user. You must specify this parameter with <code>DirectoryId</code>.</p>
+            bundle_id (str, optional): <p>The identifier of the bundle. All WorkSpaces that are created from this bundle are retrieved. You cannot combine this parameter with any other filter.</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            workspace_name (str, optional): <p>The name of the user-decoupled WorkSpace.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -5588,8 +5588,8 @@ class AsyncWorkSpacesClient:
         """<p>Describes the connection status of the specified WorkSpaces.</p>
 
         Args:
-            workspace_ids: <p>The identifiers of the WorkSpaces. You can specify up to 25 WorkSpaces.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            workspace_ids (list[str], optional): <p>The identifiers of the WorkSpaces. You can specify up to 25 WorkSpaces.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -5649,7 +5649,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the snapshots for the specified WorkSpace.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5718,10 +5718,10 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Describes the specified WorkSpaces Pools.</p>
 
         Args:
-            pool_ids: <p>The identifier of the WorkSpaces Pools.</p>
-            filters: <p>The filter conditions for the WorkSpaces Pool to return.</p>
-            limit: <p>The maximum number of items to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            pool_ids (list[str], optional): <p>The identifier of the WorkSpaces Pools.</p>
+            filters (list[capo_workspaces.types.describe_workspaces_pools_filter.DescribeWorkspacesPoolsFilter], optional): <p>The filter conditions for the WorkSpaces Pool to return.</p>
+            limit (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5794,10 +5794,10 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Retrieves a list that describes the streaming sessions for a specified pool.</p>
 
         Args:
-            pool_id: <p>The identifier of the pool.</p>
-            user_id: <p>The identifier of the user.</p>
-            limit: <p>The maximum size of each page of results. The default value is 20 and the maximum value is 50.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            pool_id (str): <p>The identifier of the pool.</p>
+            user_id (str, optional): <p>The identifier of the user.</p>
+            limit (int, optional): <p>The maximum size of each page of results. The default value is 20 and the maximum value is 50.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5863,7 +5863,7 @@ class AsyncWorkSpacesClient:
         """<p>Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>.</p>
 
         Args:
-            model_ids: <p>The identifiers of the models to remove from your account's model list.</p>
+            model_ids (list[str]): <p>The identifiers of the models to remove from your account's model list.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5930,7 +5930,7 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>
 
         Args:
-            alias_id: <p>The identifier of the connection alias to disassociate.</p>
+            alias_id (str): <p>The identifier of the connection alias to disassociate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -5995,8 +5995,8 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates the specified IP access control group from the specified directory.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory.</p>
-            group_ids: <p>The identifiers of one or more IP access control groups.</p>
+            directory_id (str): <p>The identifier of the directory.</p>
+            group_ids (list[str]): <p>The identifiers of one or more IP access control groups.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6060,8 +6060,8 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            agentic_connector_ids: <p>The identifiers of the connectors to disassociate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            agentic_connector_ids (list[str]): <p>The identifiers of the connectors to disassociate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6131,8 +6131,8 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            agentic_context_ids: <p>The identifiers of the contexts to disassociate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            agentic_context_ids (list[str]): <p>The identifiers of the contexts to disassociate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6202,8 +6202,8 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates the specified application from a WorkSpace.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            application_id: <p>The identifier of the application.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            application_id (str): <p>The identifier of the application.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6267,8 +6267,8 @@ class AsyncWorkSpacesClient:
         """<p>Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            model_ids: <p>The identifiers of the models to disassociate.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            model_ids (list[str]): <p>The identifiers of the models to disassociate.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6340,8 +6340,8 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves account link information.</p>
 
         Args:
-            link_id: <p>The identifier of the account to link.</p>
-            linked_account_id: <p>The identifier of the account link</p>
+            link_id (str, optional): <p>The identifier of the account to link.</p>
+            linked_account_id (str, optional): <p>The identifier of the account link</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6461,7 +6461,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes an agentic context, including its body.</p>
 
         Args:
-            agentic_context_id: <p>The identifier of the context.</p>
+            agentic_context_id (str): <p>The identifier of the context.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6538,7 +6538,7 @@ class AsyncWorkSpacesClient:
         """<p>Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6625,13 +6625,13 @@ class AsyncWorkSpacesClient:
         """<p>Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <p>After you import client branding, the default branding experience for the specified platform type is replaced with the imported experience</p> <note> <ul> <li> <p>You must specify at least one platform type when importing client branding.</p> </li> <li> <p>You can import up to 6 MB of data with each request. If your request exceeds this limit, you can import client branding for different platform types using separate requests.</p> </li> <li> <p>In each platform type, the <code>SupportEmail</code> and <code>SupportLink</code> parameters are mutually exclusive. You can specify only one parameter for each platform type, but not both.</p> </li> <li> <p>Imported data can take up to a minute to appear in the WorkSpaces client.</p> </li> </ul> </note>
 
         Args:
-            resource_id: <p>The directory identifier of the WorkSpace for which you want to import client branding.</p>
-            device_type_windows: <p>The branding information to import for Windows devices.</p>
-            device_type_osx: <p>The branding information to import for macOS devices.</p>
-            device_type_android: <p>The branding information to import for Android devices.</p>
-            device_type_ios: <p>The branding information to import for iOS devices.</p>
-            device_type_linux: <p>The branding information to import for Linux devices.</p>
-            device_type_web: <p>The branding information to import for web access.</p>
+            resource_id (str): <p>The directory identifier of the WorkSpace for which you want to import client branding.</p>
+            device_type_windows (capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes, optional): <p>The branding information to import for Windows devices.</p>
+            device_type_osx (capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes, optional): <p>The branding information to import for macOS devices.</p>
+            device_type_android (capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes, optional): <p>The branding information to import for Android devices.</p>
+            device_type_ios (capo_workspaces.types.ios_import_client_branding_attributes.IosImportClientBrandingAttributes, optional): <p>The branding information to import for iOS devices.</p>
+            device_type_linux (capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes, optional): <p>The branding information to import for Linux devices.</p>
+            device_type_web (capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes, optional): <p>The branding information to import for web access.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6715,16 +6715,16 @@ class AsyncWorkSpacesClient:
         """<p>Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html"> Bring Your Own Windows Desktop Licenses</a>. </p>
 
         Args:
-            image_name: <p>The name of the WorkSpace image.</p>
-            image_description: <p>The description of the WorkSpace image.</p>
-            compute_type: <p>The supported compute type for the WorkSpace image.</p>
-            protocol: <p>The supported protocol for the WorkSpace image. Windows 11 does not support PCOIP protocol.</p>
-            image_source: <p>The options for image import source.</p>
-            infrastructure_configuration_arn: <p>The infrastructure configuration ARN that specifies how the WorkSpace image is built.</p>
-            platform: <p>The platform for the WorkSpace image source.</p>
-            os_version: <p>The OS version for the WorkSpace image source.</p>
-            tags: <p>The resource tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
-            image_validation_mode: <p>The image validation mode for the WorkSpace image import.</p>
+            image_name (str): <p>The name of the WorkSpace image.</p>
+            image_description (str): <p>The description of the WorkSpace image.</p>
+            compute_type (capo_workspaces.types.image_compute_type.ImageComputeType): <p>The supported compute type for the WorkSpace image.</p>
+            protocol (capo_workspaces.types.custom_image_protocol.CustomImageProtocol): <p>The supported protocol for the WorkSpace image. Windows 11 does not support PCOIP protocol.</p>
+            image_source (capo_workspaces.types.image_source_identifier.ImageSourceIdentifier): <p>The options for image import source.</p>
+            infrastructure_configuration_arn (str): <p>The infrastructure configuration ARN that specifies how the WorkSpace image is built.</p>
+            platform (capo_workspaces.types.platform.Platform): <p>The platform for the WorkSpace image source.</p>
+            os_version (capo_workspaces.types.os_version.OSVersion): <p>The OS version for the WorkSpace image source.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The resource tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
+            image_validation_mode (capo_workspaces.types.image_validation_mode.ImageValidationMode, optional): <p>The image validation mode for the WorkSpace image import.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6807,12 +6807,12 @@ class AsyncWorkSpacesClient:
         """<p>Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html"> Bring Your Own Windows Desktop Licenses</a>.</p>
 
         Args:
-            ec2_image_id: <p>The identifier of the EC2 image.</p>
-            ingestion_process: <p>The ingestion process to be used when importing the image, depending on which protocol you want to use for your BYOL Workspace image, either PCoIP, WSP, or bring your own protocol (BYOP). To use DCV, specify a value that ends in <code>_WSP</code>. To use PCoIP, specify a value that does not end in <code>_WSP</code>. To use BYOP, specify a value that ends in <code>_BYOP</code>.</p> <p>For non-GPU-enabled bundles (bundles other than Graphics or GraphicsPro), specify <code>BYOL_REGULAR</code>, <code>BYOL_REGULAR_WSP</code>, or <code>BYOL_REGULAR_BYOP</code>, depending on the protocol.</p> <note> <p>The <code>BYOL_REGULAR_BYOP</code> and <code>BYOL_GRAPHICS_G4DN_BYOP</code> values are only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use these values. For more information, see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.</p> </note>
-            image_name: <p>The name of the WorkSpace image.</p>
-            image_description: <p>The description of the WorkSpace image.</p>
-            tags: <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
-            applications: <p>If specified, the version of Microsoft Office to subscribe to. Valid only for Windows 10 and 11 BYOL images. For more information about subscribing to Office for BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html"> Bring Your Own Windows Desktop Licenses</a>.</p> <note> <ul> <li> <p>Although this parameter is an array, only one item is allowed at this time.</p> </li> <li> <p>During the image import process, non-GPU DCV (formerly WSP) WorkSpaces with Windows 11 support only <code>Microsoft_Office_2019</code>. GPU DCV (formerly WSP) WorkSpaces with Windows 11 do not support Office installation.</p> </li> </ul> </note>
+            ec2_image_id (str): <p>The identifier of the EC2 image.</p>
+            ingestion_process (capo_workspaces.types.workspace_image_ingestion_process.WorkspaceImageIngestionProcess): <p>The ingestion process to be used when importing the image, depending on which protocol you want to use for your BYOL Workspace image, either PCoIP, WSP, or bring your own protocol (BYOP). To use DCV, specify a value that ends in <code>_WSP</code>. To use PCoIP, specify a value that does not end in <code>_WSP</code>. To use BYOP, specify a value that ends in <code>_BYOP</code>.</p> <p>For non-GPU-enabled bundles (bundles other than Graphics or GraphicsPro), specify <code>BYOL_REGULAR</code>, <code>BYOL_REGULAR_WSP</code>, or <code>BYOL_REGULAR_BYOP</code>, depending on the protocol.</p> <note> <p>The <code>BYOL_REGULAR_BYOP</code> and <code>BYOL_GRAPHICS_G4DN_BYOP</code> values are only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use these values. For more information, see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.</p> </note>
+            image_name (str): <p>The name of the WorkSpace image.</p>
+            image_description (str): <p>The description of the WorkSpace image.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
+            applications (list[capo_workspaces.types.application.Application], optional): <p>If specified, the version of Microsoft Office to subscribe to. Valid only for Windows 10 and 11 BYOL images. For more information about subscribing to Office for BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html"> Bring Your Own Windows Desktop Licenses</a>.</p> <note> <ul> <li> <p>Although this parameter is an array, only one item is allowed at this time.</p> </li> <li> <p>During the image import process, non-GPU DCV (formerly WSP) WorkSpaces with Windows 11 support only <code>Microsoft_Office_2019</code>. GPU DCV (formerly WSP) WorkSpaces with Windows 11 do not support Office installation.</p> </li> </ul> </note>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6888,9 +6888,9 @@ class AsyncWorkSpacesClient:
         """<p>Lists all account links.</p>
 
         Args:
-            link_status_filter: <p>Filters the account based on their link status.</p>
-            next_token: <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of accounts to return.</p>
+            link_status_filter (list[capo_workspaces.types.account_link_status_enum.AccountLinkStatusEnum], optional): <p>Filters the account based on their link status.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of accounts to return.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -6985,8 +6985,8 @@ class AsyncWorkSpacesClient:
         """<p>Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7084,9 +7084,9 @@ class AsyncWorkSpacesClient:
         """<p>Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            owner: <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            owner (capo_workspaces.types.resource_owner_type.ResourceOwnerType, optional): <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7190,9 +7190,9 @@ class AsyncWorkSpacesClient:
         """<p>Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            activation_status: <p>If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.</p>
-            max_results: <p>The maximum number of items to return. Valid range: 1–25. The default is 25.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            activation_status (capo_workspaces.types.agentic_connector_activation_status.AgenticConnectorActivationStatus, optional): <p>If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–25. The default is 25.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7296,9 +7296,9 @@ class AsyncWorkSpacesClient:
         """<p>Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            context_type: <p>If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than <code>MaxResults</code> items, or none, even when more results are available. Continue to call the operation until the response doesn't include a <code>NextToken</code>.</p>
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            context_type (capo_workspaces.types.agentic_context_type.AgenticContextType, optional): <p>If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than <code>MaxResults</code> items, or none, even when more results are available. Continue to call the operation until the response doesn't include a <code>NextToken</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7399,8 +7399,8 @@ class AsyncWorkSpacesClient:
         """<p>Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7500,9 +7500,9 @@ class AsyncWorkSpacesClient:
         """<p>Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL). </p> <p>This operation can be run only by Amazon Web Services accounts that are enabled for BYOL. If your account isn't enabled for BYOL, you'll receive an <code>AccessDeniedException</code> error.</p> <p>The management network interface is connected to a secure Amazon WorkSpaces management network. It is used for interactive streaming of the WorkSpace desktop to Amazon WorkSpaces clients, and to allow Amazon WorkSpaces to manage the WorkSpace.</p>
 
         Args:
-            management_cidr_range_constraint: <p>The IP address range to search. Specify an IP address range that is compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block).</p>
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            management_cidr_range_constraint (str): <p>The IP address range to search. Specify an IP address range that is compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block).</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7568,8 +7568,8 @@ class AsyncWorkSpacesClient:
         """<p>Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7667,9 +7667,9 @@ class AsyncWorkSpacesClient:
         """<p>Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
 
         Args:
-            owner: <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
-            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
-            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+            owner (capo_workspaces.types.resource_owner_type.ResourceOwnerType, optional): <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+            max_results (int, optional): <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token (str, optional): <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7768,8 +7768,8 @@ class AsyncWorkSpacesClient:
         r"""<p>Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume.</p> <p>The migration process recreates the WorkSpace by using a new root volume from the target bundle image and the user volume from the last available snapshot of the original WorkSpace. During migration, the original <code>D:\Users\%USERNAME%</code> user profile folder is renamed to <code>D:\Users\%USERNAME%MMddyyTHHmmss%.NotMigrated</code>. A new <code>D:\Users\%USERNAME%\</code> folder is generated by the new OS. Certain files in the old user profile are moved to the new user profile.</p> <p>For available migration scenarios, details about what happens during migration, and best practices, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/migrate-workspaces.html">Migrate a WorkSpace</a>.</p> <note> <p>If the source WorkSpace has nested virtualization enabled and the target bundle does not support nested virtualization, the migration fails.</p> </note>
 
         Args:
-            source_workspace_id: <p>The identifier of the WorkSpace to migrate from.</p>
-            bundle_id: <p>The identifier of the target bundle type to migrate the WorkSpace to.</p>
+            source_workspace_id (str): <p>The identifier of the WorkSpace to migrate from.</p>
+            bundle_id (str): <p>The identifier of the target bundle type to migrate the WorkSpace to.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7838,8 +7838,8 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the configuration of Bring Your Own License (BYOL) for the specified account.</p>
 
         Args:
-            dedicated_tenancy_support: <p>The status of BYOL.</p>
-            dedicated_tenancy_management_cidr_range: <p>The IP address range, specified as an IPv4 CIDR block, for the management network interface. Specify an IP address range that is compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block). The CIDR block size must be /16 (for example, 203.0.113.25/16). It must also be specified as available by the <code>ListAvailableManagementCidrRanges</code> operation.</p>
+            dedicated_tenancy_support (capo_workspaces.types.dedicated_tenancy_support_enum.DedicatedTenancySupportEnum, optional): <p>The status of BYOL.</p>
+            dedicated_tenancy_management_cidr_range (str, optional): <p>The IP address range, specified as an IPv4 CIDR block, for the management network interface. Specify an IP address range that is compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block). The CIDR block size must be /16 (for example, 203.0.113.25/16). It must also be specified as available by the <code>ListAvailableManagementCidrRanges</code> operation.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7911,9 +7911,9 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces.</p>
 
         Args:
-            resource_id: <p>The resource identifiers, in the form of directory IDs.</p>
-            certificate_based_auth_properties: <p>The properties of the certificate-based authentication.</p>
-            properties_to_delete: <p>The properties of the certificate-based authentication you want to delete.</p>
+            resource_id (str): <p>The resource identifiers, in the form of directory IDs.</p>
+            certificate_based_auth_properties (capo_workspaces.types.certificate_based_auth_properties.CertificateBasedAuthProperties, optional): <p>The properties of the certificate-based authentication.</p>
+            properties_to_delete (list[capo_workspaces.types.deletable_certificate_based_auth_property.DeletableCertificateBasedAuthProperty], optional): <p>The properties of the certificate-based authentication you want to delete.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -7981,8 +7981,8 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the properties of the specified Amazon WorkSpaces clients.</p>
 
         Args:
-            resource_id: <p>The resource identifiers, in the form of directory IDs.</p>
-            client_properties: <p>Information about the Amazon WorkSpaces client.</p>
+            resource_id (str): <p>The resource identifiers, in the form of directory IDs.</p>
+            client_properties (capo_workspaces.types.client_properties.ClientProperties): <p>Information about the Amazon WorkSpaces client.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8045,8 +8045,8 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode. </p>
 
         Args:
-            directory_id: <p> The identifier of the directory.</p>
-            endpoint_encryption_mode: <p>The encryption mode used for endpoint connections when streaming to WorkSpaces Personal or WorkSpace Pools.</p>
+            directory_id (str): <p> The identifier of the directory.</p>
+            endpoint_encryption_mode (capo_workspaces.types.endpoint_encryption_mode.EndpointEncryptionMode): <p>The encryption mode used for endpoint connections when streaming to WorkSpaces Personal or WorkSpace Pools.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8115,9 +8115,9 @@ class AsyncWorkSpacesClient:
         """<p>Modifies multiple properties related to SAML 2.0 authentication, including the enablement status, user access URL, and relay state parameter name that are used for configuring federation with an SAML 2.0 identity provider.</p>
 
         Args:
-            resource_id: <p>The directory identifier for which you want to configure SAML properties.</p>
-            saml_properties: <p>The properties for configuring SAML 2.0 authentication.</p>
-            properties_to_delete: <p>The SAML properties to delete as part of your request.</p> <p>Specify one of the following options:</p> <ul> <li> <p> <code>SAML_PROPERTIES_USER_ACCESS_URL</code> to delete the user access URL.</p> </li> <li> <p> <code>SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME</code> to delete the relay state parameter name.</p> </li> </ul>
+            resource_id (str): <p>The directory identifier for which you want to configure SAML properties.</p>
+            saml_properties (capo_workspaces.types.saml_properties.SamlProperties, optional): <p>The properties for configuring SAML 2.0 authentication.</p>
+            properties_to_delete (list[capo_workspaces.types.deletable_saml_property.DeletableSamlProperty], optional): <p>The SAML properties to delete as part of your request.</p> <p>Specify one of the following options:</p> <ul> <li> <p> <code>SAML_PROPERTIES_USER_ACCESS_URL</code> to delete the user access URL.</p> </li> <li> <p> <code>SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME</code> to delete the relay state parameter name.</p> </li> </ul>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8183,8 +8183,8 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the self-service WorkSpace management capabilities for your users. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/enable-user-self-service-workspace-management.html">Enable Self-Service WorkSpace Management Capabilities for Your Users</a>.</p>
 
         Args:
-            resource_id: <p>The identifier of the directory.</p>
-            selfservice_permissions: <p>The permissions to enable or disable self-service capabilities.</p>
+            resource_id (str): <p>The identifier of the directory.</p>
+            selfservice_permissions (capo_workspaces.types.selfservice_permissions.SelfservicePermissions): <p>The permissions to enable or disable self-service capabilities.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8249,8 +8249,8 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the specified streaming properties.</p>
 
         Args:
-            resource_id: <p>The identifier of the resource.</p>
-            streaming_properties: <p>The streaming properties to configure.</p>
+            resource_id (str): <p>The identifier of the resource.</p>
+            streaming_properties (capo_workspaces.types.streaming_properties.StreamingProperties, optional): <p>The streaming properties to configure.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8314,8 +8314,8 @@ class AsyncWorkSpacesClient:
         """<p>Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html#control-device-access"> Control Device Access</a>.</p>
 
         Args:
-            resource_id: <p>The identifier of the directory.</p>
-            workspace_access_properties: <p>The device types and operating systems to enable or disable for access.</p>
+            resource_id (str): <p>The identifier of the directory.</p>
+            workspace_access_properties (capo_workspaces.types.workspace_access_properties.WorkspaceAccessProperties): <p>The device types and operating systems to enable or disable for access.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8379,8 +8379,8 @@ class AsyncWorkSpacesClient:
         """<p>Modify the default properties used to create WorkSpaces.</p>
 
         Args:
-            resource_id: <p>The identifier of the directory.</p>
-            workspace_creation_properties: <p>The default properties for creating WorkSpaces.</p>
+            resource_id (str): <p>The identifier of the directory.</p>
+            workspace_creation_properties (capo_workspaces.types.workspace_creation_properties.WorkspaceCreationProperties): <p>The default properties for creating WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8448,9 +8448,9 @@ class AsyncWorkSpacesClient:
         """<p>Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/modify-workspaces.html"> Modify a WorkSpace</a>. </p> <note> <p>The <code>MANUAL</code> running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.</p> </note>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            workspace_properties: <p>The properties of the WorkSpace.</p>
-            data_replication: <p>Indicates the data replication status.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            workspace_properties (capo_workspaces.types.workspace_properties.WorkspaceProperties, optional): <p>The properties of the WorkSpace.</p>
+            data_replication (capo_workspaces.types.data_replication.DataReplication, optional): <p>Indicates the data replication status.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8521,8 +8521,8 @@ class AsyncWorkSpacesClient:
         """<p>Sets the state of the specified WorkSpace.</p> <p>To maintain a WorkSpace without being interrupted, set the WorkSpace state to <code>ADMIN_MAINTENANCE</code>. WorkSpaces in this state do not respond to requests to reboot, stop, start, rebuild, or restore. An AutoStop WorkSpace in this state is not stopped. Users cannot log into a WorkSpace in the <code>ADMIN_MAINTENANCE</code> state.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
-            workspace_state: <p>The WorkSpace state.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
+            workspace_state (capo_workspaces.types.target_workspace_state.TargetWorkspaceState): <p>The WorkSpace state.</p>
 
         Raises:
             capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
@@ -8584,7 +8584,7 @@ class AsyncWorkSpacesClient:
         """<p>Reboots the specified WorkSpaces.</p> <p>You cannot reboot a WorkSpace unless its state is <code>AVAILABLE</code>, <code>UNHEALTHY</code>, or <code>REBOOTING</code>. Reboot a WorkSpace in the <code>REBOOTING</code> state only if your WorkSpace has been stuck in the <code>REBOOTING</code> state for over 20 minutes.</p> <p>This operation is asynchronous and returns before the WorkSpaces have rebooted.</p>
 
         Args:
-            reboot_workspace_requests: <p>The WorkSpaces to reboot. You can specify up to 25 WorkSpaces.</p>
+            reboot_workspace_requests (list[capo_workspaces.types.reboot_request.RebootRequest]): <p>The WorkSpaces to reboot. You can specify up to 25 WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException: <p>This operation is not supported.</p>
@@ -8642,7 +8642,7 @@ class AsyncWorkSpacesClient:
         """<p>Rebuilds the specified WorkSpace.</p> <p>You cannot rebuild a WorkSpace unless its state is <code>AVAILABLE</code>, <code>ERROR</code>, <code>UNHEALTHY</code>, <code>STOPPED</code>, or <code>REBOOTING</code>.</p> <p>Rebuilding a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/reset-workspace.html">Rebuild a WorkSpace</a>.</p> <p>This operation is asynchronous and returns before the WorkSpaces have been completely rebuilt.</p>
 
         Args:
-            rebuild_workspace_requests: <p>The WorkSpace to rebuild. You can specify a single WorkSpace.</p>
+            rebuild_workspace_requests (list[capo_workspaces.types.rebuild_request.RebuildRequest]): <p>The WorkSpace to rebuild. You can specify a single WorkSpace.</p>
 
         Raises:
             capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException: <p>This operation is not supported.</p>
@@ -8728,19 +8728,19 @@ class AsyncWorkSpacesClient:
         """<p>Registers the specified directory. This operation is asynchronous and returns before the WorkSpace directory is registered. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role"> Creating the workspaces_DefaultRole Role</a>.</p>
 
         Args:
-            directory_id: <p>The identifier of the directory. You cannot register a directory if it does not have a status of Active. If the directory does not have a status of Active, you will receive an InvalidResourceStateException error. If you have already registered the maximum number of directories that you can register with Amazon WorkSpaces, you will receive a ResourceLimitExceededException error. Deregister directories that you are not using for WorkSpaces, and try again.</p>
-            subnet_ids: <p>The identifiers of the subnets for your virtual private cloud (VPC). Make sure that the subnets are in supported Availability Zones. The subnets must also be in separate Availability Zones. If these conditions are not met, you will receive an OperationNotSupportedException error.</p>
-            enable_self_service: <p>Indicates whether self-service capabilities are enabled or disabled.</p>
-            tenancy: <p>Indicates whether your WorkSpace directory is dedicated or shared. To use Bring Your Own License (BYOL) images, this value must be set to <code>DEDICATED</code> and your Amazon Web Services account must be enabled for BYOL. If your account has not been enabled for BYOL, you will receive an InvalidParameterValuesException error. For more information about BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html">Bring Your Own Windows Desktop Images</a>.</p>
-            tags: <p>The tags associated with the directory.</p>
-            workspace_directory_name: <p>The name of the directory to register.</p>
-            workspace_directory_description: <p>Description of the directory to register.</p>
-            user_identity_type: <p>The type of identity management the user is using.</p>
-            workspace_os_user_mode: <p>Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify <code>LOCAL_USER</code>.</p>
-            idc_instance_arn: <p>The Amazon Resource Name (ARN) of the identity center instance.</p>
-            microsoft_entra_config: <p>The details about Microsoft Entra config.</p>
-            workspace_type: <p>Indicates whether the directory's WorkSpace type is personal or pools.</p>
-            active_directory_config: <p>The active directory config of the directory.</p>
+            directory_id (str, optional): <p>The identifier of the directory. You cannot register a directory if it does not have a status of Active. If the directory does not have a status of Active, you will receive an InvalidResourceStateException error. If you have already registered the maximum number of directories that you can register with Amazon WorkSpaces, you will receive a ResourceLimitExceededException error. Deregister directories that you are not using for WorkSpaces, and try again.</p>
+            subnet_ids (list[str], optional): <p>The identifiers of the subnets for your virtual private cloud (VPC). Make sure that the subnets are in supported Availability Zones. The subnets must also be in separate Availability Zones. If these conditions are not met, you will receive an OperationNotSupportedException error.</p>
+            enable_self_service (bool, optional): <p>Indicates whether self-service capabilities are enabled or disabled.</p>
+            tenancy (capo_workspaces.types.tenancy.Tenancy, optional): <p>Indicates whether your WorkSpace directory is dedicated or shared. To use Bring Your Own License (BYOL) images, this value must be set to <code>DEDICATED</code> and your Amazon Web Services account must be enabled for BYOL. If your account has not been enabled for BYOL, you will receive an InvalidParameterValuesException error. For more information about BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html">Bring Your Own Windows Desktop Images</a>.</p>
+            tags (list[capo_workspaces.types.tag.Tag], optional): <p>The tags associated with the directory.</p>
+            workspace_directory_name (str, optional): <p>The name of the directory to register.</p>
+            workspace_directory_description (str, optional): <p>Description of the directory to register.</p>
+            user_identity_type (capo_workspaces.types.user_identity_type.UserIdentityType, optional): <p>The type of identity management the user is using.</p>
+            workspace_os_user_mode (capo_workspaces.types.workspace_os_user_mode.WorkspaceOSUserMode, optional): <p>Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify <code>LOCAL_USER</code>.</p>
+            idc_instance_arn (str, optional): <p>The Amazon Resource Name (ARN) of the identity center instance.</p>
+            microsoft_entra_config (capo_workspaces.types.microsoft_entra_config.MicrosoftEntraConfig, optional): <p>The details about Microsoft Entra config.</p>
+            workspace_type (capo_workspaces.types.workspace_type.WorkspaceType, optional): <p>Indicates whether the directory's WorkSpace type is personal or pools.</p>
+            active_directory_config (capo_workspaces.types.active_directory_config.ActiveDirectoryConfig, optional): <p>The active directory config of the directory.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8831,8 +8831,8 @@ class AsyncWorkSpacesClient:
         """<p>Rejects the account link invitation.</p>
 
         Args:
-            link_id: <p>The identifier of the account link</p>
-            client_token: <p>The client token of the account link invitation to reject.</p>
+            link_id (str): <p>The identifier of the account link</p>
+            client_token (str, optional): <p>The client token of the account link invitation to reject.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8896,7 +8896,7 @@ class AsyncWorkSpacesClient:
         """<p>Restores the specified WorkSpace to its last known healthy state.</p> <p>You cannot restore a WorkSpace unless its state is <code> AVAILABLE</code>, <code>ERROR</code>, <code>UNHEALTHY</code>, or <code>STOPPED</code>.</p> <p>Restoring a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/restore-workspace.html">Restore a WorkSpace</a>.</p> <p>This operation is asynchronous and returns before the WorkSpace is completely restored.</p>
 
         Args:
-            workspace_id: <p>The identifier of the WorkSpace.</p>
+            workspace_id (str): <p>The identifier of the WorkSpace.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -8958,8 +8958,8 @@ class AsyncWorkSpacesClient:
         """<p>Removes one or more rules from the specified IP access control group.</p>
 
         Args:
-            group_id: <p>The identifier of the group.</p>
-            user_rules: <p>The rules to remove from the group.</p>
+            group_id (str): <p>The identifier of the group.</p>
+            user_rules (list[str]): <p>The rules to remove from the group.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9023,7 +9023,7 @@ class AsyncWorkSpacesClient:
         """<p>Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call <code>GetAgenticAccountSetup</code>. If setup fails, this operation doesn't return an error. Instead, <code>GetAgenticAccountSetup</code> returns the <code>SETUP_FAILED</code> status.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is <code>NOT_SET_UP</code> or <code>SETUP_FAILED</code>; otherwise the current setup is returned.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is <code>NOT_SET_UP</code> or <code>SETUP_FAILED</code>; otherwise the current setup is returned.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9090,7 +9090,7 @@ class AsyncWorkSpacesClient:
         """<p>Starts the specified WorkSpaces.</p> <p>You cannot start a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>STOPPED</code>.</p>
 
         Args:
-            start_workspace_requests: <p>The WorkSpaces to start. You can specify up to 25 WorkSpaces.</p>
+            start_workspace_requests (list[capo_workspaces.types.start_request.StartRequest]): <p>The WorkSpaces to start. You can specify up to 25 WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -9147,7 +9147,7 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Starts the specified pool.</p> <p>You cannot start a pool unless it has a running mode of <code>AutoStop</code> and a state of <code>STOPPED</code>.</p>
 
         Args:
-            pool_id: <p>The identifier of the pool.</p>
+            pool_id (str): <p>The identifier of the pool.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9211,7 +9211,7 @@ class AsyncWorkSpacesClient:
         """<p>Stops the specified WorkSpaces.</p> <p>You cannot stop a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>AVAILABLE</code>, <code>IMPAIRED</code>, <code>UNHEALTHY</code>, or <code>ERROR</code>.</p>
 
         Args:
-            stop_workspace_requests: <p>The WorkSpaces to stop. You can specify up to 25 WorkSpaces.</p>
+            stop_workspace_requests (list[capo_workspaces.types.stop_request.StopRequest]): <p>The WorkSpaces to stop. You can specify up to 25 WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -9268,7 +9268,7 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Stops the specified pool.</p> <p>You cannot stop a WorkSpace pool unless it has a running mode of <code>AutoStop</code> and a state of <code>AVAILABLE</code>, <code>IMPAIRED</code>, <code>UNHEALTHY</code>, or <code>ERROR</code>.</p>
 
         Args:
-            pool_id: <p>The identifier of the pool.</p>
+            pool_id (str): <p>The identifier of the pool.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9330,7 +9330,7 @@ class AsyncWorkSpacesClient:
         """<p>Terminates the specified WorkSpaces.</p> <important> <p>Terminating a WorkSpace is a permanent action and cannot be undone. The user's data is destroyed. If you need to archive any user data, contact Amazon Web Services Support before terminating the WorkSpace.</p> </important> <p>You can terminate a WorkSpace that is in any state except <code>SUSPENDED</code>.</p> <p>This operation is asynchronous and returns before the WorkSpaces have been completely terminated. After a WorkSpace is terminated, the <code>TERMINATED</code> state is returned only briefly before the WorkSpace directory metadata is cleaned up, so this state is rarely returned. To confirm that a WorkSpace is terminated, check for the WorkSpace ID by using <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaces.html"> DescribeWorkSpaces</a>. If the WorkSpace ID isn't returned, then the WorkSpace has been successfully terminated.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href="http://aws.amazon.com/directoryservice/pricing/">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>
 
         Args:
-            terminate_workspace_requests: <p>The WorkSpaces to terminate. You can specify up to 25 WorkSpaces.</p>
+            terminate_workspace_requests (list[capo_workspaces.types.terminate_request.TerminateRequest]): <p>The WorkSpaces to terminate. You can specify up to 25 WorkSpaces.</p>
 
         Raises:
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -9387,7 +9387,7 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the specified pool.</p>
 
         Args:
-            pool_id: <p>The identifier of the pool.</p>
+            pool_id (str): <p>The identifier of the pool.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9449,7 +9449,7 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the pool session.</p>
 
         Args:
-            session_id: <p>The identifier of the pool session.</p>
+            session_id (str): <p>The identifier of the pool session.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9512,8 +9512,8 @@ class AsyncWorkSpacesClient:
         """<p>Activates or deactivates an agentic connector for your account. Your account setup must be <code>READY</code> first. The change is asynchronous. To track it, check the connector's <code>ActivationStatus</code>. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            agentic_connector_id: <p>The identifier of the connector.</p>
-            activation_status: <p>The activation status to set:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> </ul>
+            agentic_connector_id (str): <p>The identifier of the connector.</p>
+            activation_status (capo_workspaces.types.agentic_connector_target_activation_status.AgenticConnectorTargetActivationStatus): <p>The activation status to set:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> </ul>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9586,10 +9586,10 @@ class AsyncWorkSpacesClient:
         """<p>Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in.</p>
 
         Args:
-            add_in_id: <p>The identifier of the client add-in to update.</p>
-            resource_id: <p>The directory identifier for which the client add-in is configured.</p>
-            name: <p>The name of the client add-in.</p>
-            url: <p>The endpoint URL of the Connect Customer client add-in.</p>
+            add_in_id (str): <p>The identifier of the client add-in to update.</p>
+            resource_id (str): <p>The directory identifier for which the client add-in is configured.</p>
+            name (str, optional): <p>The name of the client add-in.</p>
+            url (str, optional): <p>The endpoint URL of the Connect Customer client add-in.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9655,8 +9655,8 @@ class AsyncWorkSpacesClient:
         """<p>Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <ul> <li> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </li> <li> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </li> </ul> </note>
 
         Args:
-            alias_id: <p>The identifier of the connection alias that you want to update permissions for.</p>
-            connection_alias_permission: <p>Indicates whether to share or unshare the connection alias with the specified Amazon Web Services account.</p>
+            alias_id (str): <p>The identifier of the connection alias that you want to update permissions for.</p>
+            connection_alias_permission (capo_workspaces.types.connection_alias_permission.ConnectionAliasPermission): <p>Indicates whether to share or unshare the connection alias with the specified Amazon Web Services account.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9722,8 +9722,8 @@ class AsyncWorkSpacesClient:
         """<p>Replaces the current rules of the specified IP access control group with the specified rules.</p>
 
         Args:
-            group_id: <p>The identifier of the group.</p>
-            user_rules: <p>One or more rules.</p>
+            group_id (str): <p>The identifier of the group.</p>
+            user_rules (list[capo_workspaces.types.ip_rule_item.IpRuleItem]): <p>One or more rules.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9789,8 +9789,8 @@ class AsyncWorkSpacesClient:
         """<p>Updates a WorkSpace bundle with a new image. For more information about updating WorkSpace bundles, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/update-custom-bundle.html"> Update a Custom WorkSpaces Bundle</a>.</p> <important> <p>Existing WorkSpaces aren't automatically updated when you update the bundle that they're based on. To update existing WorkSpaces that are based on a bundle that you've updated, you must either rebuild the WorkSpaces or delete and recreate them.</p> </important>
 
         Args:
-            bundle_id: <p>The identifier of the bundle.</p>
-            image_id: <p>The identifier of the image.</p>
+            bundle_id (str, optional): <p>The identifier of the bundle.</p>
+            image_id (str, optional): <p>The identifier of the image.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9856,9 +9856,9 @@ class AsyncWorkSpacesClient:
         """<p>Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account.</p> <p>After an image has been shared, the recipient account can copy the image to other Regions as needed.</p> <p>In the China (Ningxia) Region, you can copy images only within the same Region.</p> <p>In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.</p> <p>For more information about sharing images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/share-custom-image.html"> Share or Unshare a Custom WorkSpaces Image</a>.</p> <note> <ul> <li> <p>To delete an image that has been shared, you must unshare the image before you delete it.</p> </li> <li> <p>Sharing Bring Your Own License (BYOL) images across Amazon Web Services accounts isn't supported at this time in Amazon Web Services GovCloud (US). To share BYOL images across accounts in Amazon Web Services GovCloud (US), contact Amazon Web Services Support.</p> </li> </ul> </note>
 
         Args:
-            image_id: <p>The identifier of the image.</p>
-            allow_copy_image: <p>The permission to copy the image. This permission can be revoked only after an image has been shared.</p>
-            shared_account_id: <p>The identifier of the Amazon Web Services account to share or unshare the image with.</p> <important> <p>Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.</p> </important>
+            image_id (str): <p>The identifier of the image.</p>
+            allow_copy_image (bool): <p>The permission to copy the image. This permission can be revoked only after an image has been shared.</p>
+            shared_account_id (str): <p>The identifier of the Amazon Web Services account to share or unshare the image with.</p> <important> <p>Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.</p> </important>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
@@ -9939,14 +9939,14 @@ class AsyncWorkSpacesClient:
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Updates the specified pool.</p>
 
         Args:
-            pool_id: <p>The identifier of the specified pool to update.</p>
-            description: <p>Describes the specified pool to update.</p>
-            bundle_id: <p>The identifier of the bundle.</p>
-            directory_id: <p>The identifier of the directory.</p>
-            capacity: <p>The desired capacity for the pool.</p>
-            application_settings: <p>The persistent application settings for users in the pool.</p>
-            timeout_settings: <p>Indicates the timeout settings of the specified pool.</p>
-            running_mode: <p>The desired running mode for the pool. The running mode can only be updated when the pool is in a stopped state.</p>
+            pool_id (str): <p>The identifier of the specified pool to update.</p>
+            description (str, optional): <p>Describes the specified pool to update.</p>
+            bundle_id (str, optional): <p>The identifier of the bundle.</p>
+            directory_id (str, optional): <p>The identifier of the directory.</p>
+            capacity (capo_workspaces.types.capacity.Capacity, optional): <p>The desired capacity for the pool.</p>
+            application_settings (capo_workspaces.types.application_settings_request.ApplicationSettingsRequest, optional): <p>The persistent application settings for users in the pool.</p>
+            timeout_settings (capo_workspaces.types.timeout_settings.TimeoutSettings, optional): <p>Indicates the timeout settings of the specified pool.</p>
+            running_mode (capo_workspaces.types.pools_running_mode.PoolsRunningMode, optional): <p>The desired running mode for the pool. The running mode can only be updated when the pool is in a stopped state.</p>
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>

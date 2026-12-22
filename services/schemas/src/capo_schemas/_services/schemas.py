@@ -247,10 +247,10 @@ class schemasClient:
         """<p>Creates a discoverer.</p>
 
         Args:
-            description: <p>A description for the discoverer.</p>
-            source_arn: <p>The ARN of the event bus.</p>
-            cross_account: <p>Support discovery of schemas in events sent to the bus from another account. (default: true).</p>
-            tags: <p>Tags associated with the resource.</p>
+            description (str, optional): <p>A description for the discoverer.</p>
+            source_arn (str, optional): <p>The ARN of the event bus.</p>
+            cross_account (bool, optional): <p>Support discovery of schemas in events sent to the bus from another account. (default: true).</p>
+            tags (dict[str, str], optional): <p>Tags associated with the resource.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -310,9 +310,9 @@ class schemasClient:
         """<p>Creates a registry.</p>
 
         Args:
-            description: <p>A description of the registry to be created.</p>
-            registry_name: <p>The name of the registry.</p>
-            tags: <p>Tags to associate with the registry.</p>
+            description (str, optional): <p>A description of the registry to be created.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -375,12 +375,12 @@ class schemasClient:
         """<p>Creates a schema definition.</p> <note><p>Inactive schemas will be deleted after two years.</p></note>
 
         Args:
-            content: <p>The source of the schema definition.</p>
-            description: <p>A description of the schema.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            tags: <p>Tags associated with the schema.</p>
-            type: <p>The type of schema.</p>
+            content (str, optional): <p>The source of the schema definition.</p>
+            description (str, optional): <p>A description of the schema.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            tags (dict[str, str], optional): <p>Tags associated with the schema.</p>
+            type (capo_schemas.types.type.Type, optional): <p>The type of schema.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -437,7 +437,7 @@ class schemasClient:
         """<p>Deletes a discoverer.</p>
 
         Args:
-            discoverer_id: <p>The ID of the discoverer.</p>
+            discoverer_id (str): <p>The ID of the discoverer.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -485,7 +485,7 @@ class schemasClient:
         """<p>Deletes a Registry.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
+            registry_name (str): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -533,7 +533,7 @@ class schemasClient:
         """<p>Delete the resource-based policy attached to the specified registry.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
+            registry_name (str, optional): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -582,8 +582,8 @@ class schemasClient:
         """<p>Delete a schema definition.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -634,9 +634,9 @@ class schemasClient:
         """<p>Delete the schema version definition</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: The version number of the schema
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str): The version number of the schema
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -691,10 +691,10 @@ class schemasClient:
         """<p>Describe the code binding URI.</p>
 
         Args:
-            language: <p>The language of the code binding.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            language (str): <p>The language of the code binding.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -756,13 +756,13 @@ class schemasClient:
         """Wait until code binding is generated
 
         Args:
-            language: <p>The language of the code binding.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            language (str): <p>The language of the code binding.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -822,7 +822,7 @@ class schemasClient:
         """<p>Describes the discoverer.</p>
 
         Args:
-            discoverer_id: <p>The ID of the discoverer.</p>
+            discoverer_id (str): <p>The ID of the discoverer.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -872,7 +872,7 @@ class schemasClient:
         """<p>Describes the registry.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
+            registry_name (str): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -924,9 +924,9 @@ class schemasClient:
         """<p>Retrieve the schema definition.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -982,9 +982,9 @@ class schemasClient:
         """export_schema
 
         Args:
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1043,10 +1043,10 @@ class schemasClient:
         """<p>Get the code binding source URI.</p>
 
         Args:
-            language: <p>The language of the code binding.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            language (str): <p>The language of the code binding.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1105,8 +1105,8 @@ class schemasClient:
         """<p>Get the discovered schema that was generated based on sampled events.</p>
 
         Args:
-            events: <p>An array of strings where each string is a JSON event. These are the events that were used to generate the schema. The array includes a single type of event and has a maximum size of 10 events.</p>
-            type: <p>The type of event.</p>
+            events (list[str], optional): <p>An array of strings where each string is a JSON event. These are the events that were used to generate the schema. The array includes a single type of event and has a maximum size of 10 events.</p>
+            type (capo_schemas.types.type.Type, optional): <p>The type of event.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1157,7 +1157,7 @@ class schemasClient:
         """<p>Retrieves the resource-based policy attached to a given registry.</p>
 
         Args:
-            registry_name: <p>The name of the registry.</p>
+            registry_name (str, optional): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1210,9 +1210,9 @@ class schemasClient:
         """<p>List the discoverers.</p>
 
         Args:
-            discoverer_id_prefix: <p>Specifying this limits the results to only those discoverer IDs that start with the specified prefix.</p>
-            next_token: <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
-            source_arn_prefix: <p>Specifying this limits the results to only those ARNs that start with the specified prefix.</p>
+            discoverer_id_prefix (str, optional): <p>Specifying this limits the results to only those discoverer IDs that start with the specified prefix.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
+            source_arn_prefix (str, optional): <p>Specifying this limits the results to only those ARNs that start with the specified prefix.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1296,9 +1296,9 @@ class schemasClient:
         """<p>List the registries.</p>
 
         Args:
-            next_token: <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
-            registry_name_prefix: <p>Specifying this limits the results to only those registry names that start with the specified prefix.</p>
-            scope: <p>Can be set to Local or AWS to limit responses to your custom registries, or the ones provided by AWS.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
+            registry_name_prefix (str, optional): <p>Specifying this limits the results to only those registry names that start with the specified prefix.</p>
+            scope (str, optional): <p>Can be set to Local or AWS to limit responses to your custom registries, or the ones provided by AWS.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1382,9 +1382,9 @@ class schemasClient:
         """<p>List the schemas.</p>
 
         Args:
-            next_token: <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name_prefix: <p>Specifying this limits the results to only those schema names that start with the specified prefix.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name_prefix (str, optional): <p>Specifying this limits the results to only those schema names that start with the specified prefix.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1468,9 +1468,9 @@ class schemasClient:
         """<p>Provides a list of the schema versions and related information.</p>
 
         Args:
-            next_token: <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1553,7 +1553,7 @@ class schemasClient:
         """<p>Get tags for resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1604,10 +1604,10 @@ class schemasClient:
         """<p>Put code binding URI</p>
 
         Args:
-            language: <p>The language of the code binding.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+            language (str): <p>The language of the code binding.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1666,9 +1666,9 @@ class schemasClient:
         """<p>The name of the policy.</p>
 
         Args:
-            policy: <p>The resource-based policy.</p>
-            registry_name: <p>The name of the registry.</p>
-            revision_id: <p>The revision ID of the policy.</p>
+            policy (str, optional): <p>The resource-based policy.</p>
+            registry_name (str, optional): <p>The name of the registry.</p>
+            revision_id (str, optional): <p>The revision ID of the policy.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1726,9 +1726,9 @@ class schemasClient:
         """<p>Search the schemas</p>
 
         Args:
-            keywords: <p>Specifying this limits the results to only schemas that include the provided keywords.</p>
-            next_token: <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
-            registry_name: <p>The name of the registry.</p>
+            keywords (str, optional): <p>Specifying this limits the results to only schemas that include the provided keywords.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return. To request the first page, leave NextToken empty. The token will expire in 24 hours, and cannot be shared with other accounts.</p>
+            registry_name (str): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1809,7 +1809,7 @@ class schemasClient:
         """<p>Starts the discoverer</p>
 
         Args:
-            discoverer_id: <p>The ID of the discoverer.</p>
+            discoverer_id (str): <p>The ID of the discoverer.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1859,7 +1859,7 @@ class schemasClient:
         """<p>Stops the discoverer</p>
 
         Args:
-            discoverer_id: <p>The ID of the discoverer.</p>
+            discoverer_id (str): <p>The ID of the discoverer.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1910,8 +1910,8 @@ class schemasClient:
         """<p>Add tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tags: <p>Tags associated with the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tags (dict[str, str], optional): <p>Tags associated with the resource.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -1962,8 +1962,8 @@ class schemasClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>Keys of key-value pairs.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str], optional): <p>Keys of key-value pairs.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -2015,9 +2015,9 @@ class schemasClient:
         """<p>Updates the discoverer</p>
 
         Args:
-            description: <p>The description of the discoverer to update.</p>
-            discoverer_id: <p>The ID of the discoverer.</p>
-            cross_account: <p>Support discovery of schemas in events sent to the bus from another account. (default: true)</p>
+            description (str, optional): <p>The description of the discoverer to update.</p>
+            discoverer_id (str): <p>The ID of the discoverer.</p>
+            cross_account (bool, optional): <p>Support discovery of schemas in events sent to the bus from another account. (default: true)</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -2074,8 +2074,8 @@ class schemasClient:
         """<p>Updates a registry.</p>
 
         Args:
-            description: <p>The description of the registry to update.</p>
-            registry_name: <p>The name of the registry.</p>
+            description (str, optional): <p>The description of the registry to update.</p>
+            registry_name (str): <p>The name of the registry.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException
@@ -2138,12 +2138,12 @@ class schemasClient:
         """<p>Updates the schema definition</p> <note><p>Inactive schemas will be deleted after two years.</p></note>
 
         Args:
-            client_token_id: <p>The ID of the client token.</p>
-            content: <p>The source of the schema definition.</p>
-            description: <p>The description of the schema.</p>
-            registry_name: <p>The name of the registry.</p>
-            schema_name: <p>The name of the schema.</p>
-            type: <p>The schema type for the events schema.</p>
+            client_token_id (str, optional): <p>The ID of the client token.</p>
+            content (str, optional): <p>The source of the schema definition.</p>
+            description (str, optional): <p>The description of the schema.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
+            type (capo_schemas.types.type.Type, optional): <p>The schema type for the events schema.</p>
 
         Raises:
             capo_schemas.errors.bad_request_exception.BadRequestException

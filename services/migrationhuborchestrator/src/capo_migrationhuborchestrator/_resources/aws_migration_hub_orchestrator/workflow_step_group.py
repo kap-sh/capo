@@ -66,11 +66,11 @@ class WorkflowStepGroup:
         """<p>Create a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow that will contain the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow that will contain the step group.</p>
+            name (str): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -126,8 +126,8 @@ class WorkflowStepGroup:
         """<p>Get the step group of a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -190,12 +190,12 @@ class WorkflowStepGroup:
         """<p>Update the step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            name (str, optional): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -254,8 +254,8 @@ class WorkflowStepGroup:
         """<p>Delete a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -311,9 +311,9 @@ class WorkflowStepGroup:
         """<p>List the step groups in a migration workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -381,11 +381,11 @@ class AsyncWorkflowStepGroup:
         """<p>Create a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow that will contain the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow that will contain the step group.</p>
+            name (str): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -442,8 +442,8 @@ class AsyncWorkflowStepGroup:
         """<p>Get the step group of a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -507,12 +507,12 @@ class AsyncWorkflowStepGroup:
         """<p>Update the step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            name (str, optional): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -572,8 +572,8 @@ class AsyncWorkflowStepGroup:
         """<p>Delete a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -630,9 +630,9 @@ class AsyncWorkflowStepGroup:
         """<p>List the step groups in a migration workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

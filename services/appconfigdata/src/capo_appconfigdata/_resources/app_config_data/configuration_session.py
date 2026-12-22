@@ -47,10 +47,10 @@ class ConfigurationSession:
         """<p>Starts a configuration session used to retrieve a deployed configuration. For more information about this API action and to view example CLI commands that show how to use it with the <a>GetLatestConfiguration</a> API action, see <a href="http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-retrieving-the-configuration">Retrieving the configuration</a> in the <i>AppConfig User Guide</i>. </p>
 
         Args:
-            application_identifier: <p>The application ID or the application name.</p>
-            environment_identifier: <p>The environment ID or the environment name.</p>
-            configuration_profile_identifier: <p>The configuration profile ID or the configuration profile name.</p>
-            required_minimum_poll_interval_in_seconds: <p>Sets a constraint on a session. If you specify a value of, for example, 60 seconds, then the client that established the session can't call <a>GetLatestConfiguration</a> more frequently than every 60 seconds.</p>
+            application_identifier (str): <p>The application ID or the application name.</p>
+            environment_identifier (str): <p>The environment ID or the environment name.</p>
+            configuration_profile_identifier (str): <p>The configuration profile ID or the configuration profile name.</p>
+            required_minimum_poll_interval_in_seconds (int, optional): <p>Sets a constraint on a session. If you specify a value of, for example, 60 seconds, then the client that established the session can't call <a>GetLatestConfiguration</a> more frequently than every 60 seconds.</p>
 
         Raises:
             capo_appconfigdata.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by the service.</p>
@@ -114,10 +114,10 @@ class AsyncConfigurationSession:
         """<p>Starts a configuration session used to retrieve a deployed configuration. For more information about this API action and to view example CLI commands that show how to use it with the <a>GetLatestConfiguration</a> API action, see <a href="http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-retrieving-the-configuration">Retrieving the configuration</a> in the <i>AppConfig User Guide</i>. </p>
 
         Args:
-            application_identifier: <p>The application ID or the application name.</p>
-            environment_identifier: <p>The environment ID or the environment name.</p>
-            configuration_profile_identifier: <p>The configuration profile ID or the configuration profile name.</p>
-            required_minimum_poll_interval_in_seconds: <p>Sets a constraint on a session. If you specify a value of, for example, 60 seconds, then the client that established the session can't call <a>GetLatestConfiguration</a> more frequently than every 60 seconds.</p>
+            application_identifier (str): <p>The application ID or the application name.</p>
+            environment_identifier (str): <p>The environment ID or the environment name.</p>
+            configuration_profile_identifier (str): <p>The configuration profile ID or the configuration profile name.</p>
+            required_minimum_poll_interval_in_seconds (int, optional): <p>Sets a constraint on a session. If you specify a value of, for example, 60 seconds, then the client that established the session can't call <a>GetLatestConfiguration</a> more frequently than every 60 seconds.</p>
 
         Raises:
             capo_appconfigdata.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by the service.</p>

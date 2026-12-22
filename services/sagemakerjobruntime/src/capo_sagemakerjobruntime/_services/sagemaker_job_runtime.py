@@ -174,10 +174,10 @@ class SagemakerJobRuntimeClient:
         """Marks a rollout as complete, indicating that no further turns will be appended to the trajectory. After calling this operation, the trajectory is sealed and eligible for reward submission via the UpdateReward operation.
 
         Args:
-            job_arn: The job ARN.
-            trajectory_id: The trajectory ID to mark as complete.
-            status: The target status for the trajectory. Defaults to READY if not specified. Set to FAILED if the rollout encountered an error and the trajectory should not be used for processing.
-            client_token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            job_arn (str): The job ARN.
+            trajectory_id (str): The trajectory ID to mark as complete.
+            status (capo_sagemakerjobruntime.types.completion_status.CompletionStatus, optional): The target status for the trajectory. Defaults to READY if not specified. Set to FAILED if the rollout encountered an error and the trajectory should not be used for processing.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
 
         Raises:
             capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -242,9 +242,9 @@ class SagemakerJobRuntimeClient:
         """Sends an inference request to the model during a job execution. The request and response bodies are forwarded to and from the model without modification. Each turn (prompt and response) is captured for later use.
 
         Args:
-            job_arn: The job ARN that identifies which model session to route the inference request to.
-            trajectory_id: The trajectory ID for grouping turns into a single rollout. Each turn (prompt and response) is captured for later use.
-            body: The raw inference request body in OpenAI-compatible JSON format.
+            job_arn (str): The job ARN that identifies which model session to route the inference request to.
+            trajectory_id (str): The trajectory ID for grouping turns into a single rollout. Each turn (prompt and response) is captured for later use.
+            body (bytes): The raw inference request body in OpenAI-compatible JSON format.
 
         Raises:
             capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -326,9 +326,9 @@ class SagemakerJobRuntimeClient:
         """Sends a streaming inference request to the model during a job execution. Returns the response as a stream of payload chunks. Each turn is captured for later use.
 
         Args:
-            job_arn: The job ARN that identifies which model session to route the inference request to.
-            trajectory_id: The trajectory ID for grouping turns into a single rollout. Each turn is captured for later use.
-            body: The raw inference request body in OpenAI-compatible JSON format.
+            job_arn (str): The job ARN that identifies which model session to route the inference request to.
+            trajectory_id (str): The trajectory ID for grouping turns into a single rollout. Each turn is captured for later use.
+            body (bytes): The raw inference request body in OpenAI-compatible JSON format.
 
         Raises:
             capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -414,10 +414,10 @@ class SagemakerJobRuntimeClient:
         """Updates the reward values for a trajectory and transitions it to reward-received status, signaling that it is eligible for processing. Call this operation after CompleteRollout to provide the computed reward scores.
 
         Args:
-            job_arn: The job ARN.
-            trajectory_id: The trajectory ID to update with reward values.
-            rewards: The list of reward values to assign to this trajectory. Provide one reward value per turn in the trajectory.
-            client_token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            job_arn (str): The job ARN.
+            trajectory_id (str): The trajectory ID to update with reward values.
+            rewards (list[float]): The list of reward values to assign to this trajectory. Provide one reward value per turn in the trajectory.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
 
         Raises:
             capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

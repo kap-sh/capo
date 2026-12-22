@@ -77,14 +77,14 @@ class CodeInterpreterResource:
         """<p>Creates a custom code interpreter.</p>
 
         Args:
-            name: <p>The name of the code interpreter. The name must be unique within your account.</p>
-            description: <p>The description of the code interpreter.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
-            certificates: <p>A list of certificates to install in the code interpreter.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the code interpreter. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the code interpreter.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration): <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the code interpreter.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -158,7 +158,7 @@ class CodeInterpreterResource:
         """<p>Gets information about a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to retrieve.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -220,8 +220,8 @@ class CodeInterpreterResource:
         """<p>Deletes a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -283,9 +283,9 @@ class CodeInterpreterResource:
         """<p>Lists all custom code interpreters in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            type: <p>The type of code interpreters to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of code interpreters to list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -369,14 +369,14 @@ class AsyncCodeInterpreterResource:
         """<p>Creates a custom code interpreter.</p>
 
         Args:
-            name: <p>The name of the code interpreter. The name must be unique within your account.</p>
-            description: <p>The description of the code interpreter.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
-            certificates: <p>A list of certificates to install in the code interpreter.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the code interpreter. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the code interpreter.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration): <p>The network configuration for the code interpreter. This configuration specifies the network mode for the code interpreter.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the code interpreter.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the code interpreter. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the code interpreter. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -451,7 +451,7 @@ class AsyncCodeInterpreterResource:
         """<p>Gets information about a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to retrieve.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -514,8 +514,8 @@ class AsyncCodeInterpreterResource:
         """<p>Deletes a custom code interpreter.</p>
 
         Args:
-            code_interpreter_id: <p>The unique identifier of the code interpreter to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            code_interpreter_id (str): <p>The unique identifier of the code interpreter to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -578,9 +578,9 @@ class AsyncCodeInterpreterResource:
         """<p>Lists all custom code interpreters in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            type: <p>The type of code interpreters to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of code interpreters to list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

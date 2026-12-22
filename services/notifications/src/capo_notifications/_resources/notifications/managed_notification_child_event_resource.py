@@ -51,8 +51,8 @@ class ManagedNotificationChildEventResource:
         """<p>Returns the child event of a specific given <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -114,14 +114,14 @@ class ManagedNotificationChildEventResource:
         """<p>Returns a list of <code>ManagedNotificationChildEvents</code> for a specified aggregate <code>ManagedNotificationEvent</code>, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            aggregate_managed_notification_event_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
-            organizational_unit_id: <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            aggregate_managed_notification_event_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
+            organizational_unit_id (str, optional): <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -189,8 +189,8 @@ class AsyncManagedNotificationChildEventResource:
         """<p>Returns the child event of a specific given <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationChildEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationChildEvent</code>. The default locale is English <code>en_US</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -253,14 +253,14 @@ class AsyncManagedNotificationChildEventResource:
         """<p>Returns a list of <code>ManagedNotificationChildEvents</code> for a specified aggregate <code>ManagedNotificationEvent</code>, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            aggregate_managed_notification_event_arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
-            organizational_unit_id: <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            aggregate_managed_notification_event_arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code>.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>NotificationEvent</code>. The default locale is English.<code>en_US</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Child Events.</p>
+            organizational_unit_id (str, optional): <p>The identifier of the Amazon Web Services Organizations organizational unit (OU) associated with the Managed Notification Child Events.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

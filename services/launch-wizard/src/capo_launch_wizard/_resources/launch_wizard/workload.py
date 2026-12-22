@@ -46,7 +46,7 @@ class Workload:
         """<p>Returns information about a workload.</p>
 
         Args:
-            workload_name: <p>The name of the workload.</p>
+            workload_name (str): <p>The name of the workload.</p>
 
         Raises:
             capo_launch_wizard.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Retry your request, but if the problem persists, contact us with details by posting a question on <a href="https://repost.aws/">re:Post</a>.</p>
@@ -101,8 +101,8 @@ class Workload:
         """<p>Lists the available workload names. You can use the <a href="https://docs.aws.amazon.com/launchwizard/latest/APIReference/API_ListWorkloadDeploymentPatterns.html">ListWorkloadDeploymentPatterns</a> operation to discover the available deployment patterns for a given workload.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_launch_wizard.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Retry your request, but if the problem persists, contact us with details by posting a question on <a href="https://repost.aws/">re:Post</a>.</p>
@@ -160,7 +160,7 @@ class AsyncWorkload:
         """<p>Returns information about a workload.</p>
 
         Args:
-            workload_name: <p>The name of the workload.</p>
+            workload_name (str): <p>The name of the workload.</p>
 
         Raises:
             capo_launch_wizard.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Retry your request, but if the problem persists, contact us with details by posting a question on <a href="https://repost.aws/">re:Post</a>.</p>
@@ -216,8 +216,8 @@ class AsyncWorkload:
         """<p>Lists the available workload names. You can use the <a href="https://docs.aws.amazon.com/launchwizard/latest/APIReference/API_ListWorkloadDeploymentPatterns.html">ListWorkloadDeploymentPatterns</a> operation to discover the available deployment patterns for a given workload.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_launch_wizard.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Retry your request, but if the problem persists, contact us with details by posting a question on <a href="https://repost.aws/">re:Post</a>.</p>

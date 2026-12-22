@@ -329,8 +329,8 @@ class BCMPricingCalculatorClient:
         """<p> Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage. </p> <p> The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced. </p>
 
         Args:
-            usage: <p> The usage lines that you want to estimate. You can include up to 500 usage lines in a request. </p>
-            rate_type: <p> The type of pricing rates to use to estimate the cost of the usage lines. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS </p>
+            usage (list[capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input.GetUsageLinesEstimatedCostInput]): <p> The usage lines that you want to estimate. You can include up to 500 usage lines in a request. </p>
+            rate_type (capo_bcm_pricing_calculator.types.rate_type.RateType): <p> The type of pricing rates to use to estimate the cost of the usage lines. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -380,7 +380,7 @@ class BCMPricingCalculatorClient:
         """<p> Lists all tags associated with a specified resource. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the resource to list tags for. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the resource to list tags for. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -430,8 +430,8 @@ class BCMPricingCalculatorClient:
         """<p> Adds one or more tags to a specified resource. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the resource to add tags to. </p>
-            tags: <p> The tags to add to the resource. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the resource to add tags to. </p>
+            tags (dict[str, str]): <p> The tags to add to the resource. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -483,8 +483,8 @@ class BCMPricingCalculatorClient:
         """<p> Removes one or more tags from a specified resource. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the resource to remove tags from. </p>
-            tag_keys: <p> The keys of the tags to remove from the resource. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the resource to remove tags from. </p>
+            tag_keys (list[str]): <p> The keys of the tags to remove from the resource. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -542,9 +542,9 @@ class BCMPricingCalculatorClient:
         """<p> Updates the preferences for Pricing Calculator. </p>
 
         Args:
-            management_account_rate_type_selections: <p> The updated preferred rate types for the management account. </p>
-            member_account_rate_type_selections: <p> The updated preferred rate types for member accounts. </p>
-            standalone_account_rate_type_selections: <p> The updated preferred rate types for a standalone account. </p>
+            management_account_rate_type_selections (list[capo_bcm_pricing_calculator.types.rate_type.RateType], optional): <p> The updated preferred rate types for the management account. </p>
+            member_account_rate_type_selections (list[capo_bcm_pricing_calculator.types.rate_type.RateType], optional): <p> The updated preferred rate types for member accounts. </p>
+            standalone_account_rate_type_selections (list[capo_bcm_pricing_calculator.types.rate_type.RateType], optional): <p> The updated preferred rate types for a standalone account. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -609,10 +609,10 @@ class BCMPricingCalculatorClient:
         """<p> Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, usage changes, and usage removal. You can also model commitment addition and commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax cost for your consolidated billing family, incorporating all modeled usage and commitments alongside existing usage and commitments from your most recent completed anniversary bill, with any applicable discounts applied. </p>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
-            name: <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
-            tags: <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
+            name (str): <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -669,7 +669,7 @@ class BCMPricingCalculatorClient:
         """<p> Retrieves details of a specific bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -723,9 +723,9 @@ class BCMPricingCalculatorClient:
         """<p> Updates an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to update. </p>
-            name: <p> The new name for the bill estimate. </p>
-            expires_at: <p> The new expiration date for the bill estimate. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to update. </p>
+            name (str, optional): <p> The new name for the bill estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -780,7 +780,7 @@ class BCMPricingCalculatorClient:
         """<p> Deletes an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -844,11 +844,11 @@ class BCMPricingCalculatorClient:
         """<p> Lists all bill estimates for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill estimates. </p>
-            created_at_filter: <p> Filter bill estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter bill estimates based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_estimates_filter.ListBillEstimatesFilter], optional): <p> Filters to apply to the list of bill estimates. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -949,9 +949,9 @@ class BCMPricingCalculatorClient:
         """<p> Lists the commitments associated with a bill estimate. </p>
 
         Args:
-            bill_estimate_id: <p> The unique identifier of the bill estimate to list commitments for. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_estimate_id (str): <p> The unique identifier of the bill estimate to list commitments for. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1039,9 +1039,9 @@ class BCMPricingCalculatorClient:
         """<p> Lists the input commitment modifications associated with a bill estimate. </p>
 
         Args:
-            bill_estimate_id: <p> The unique identifier of the bill estimate to list input commitment modifications for. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_estimate_id (str): <p> The unique identifier of the bill estimate to list input commitment modifications for. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1133,10 +1133,10 @@ class BCMPricingCalculatorClient:
         """<p> Lists the input usage modifications associated with a bill estimate. </p>
 
         Args:
-            bill_estimate_id: <p> The unique identifier of the bill estimate to list input usage modifications for. </p>
-            filters: <p> Filters to apply to the list of input usage modifications. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_estimate_id (str): <p> The unique identifier of the bill estimate to list input usage modifications for. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_usage_filter.ListUsageFilter], optional): <p> Filters to apply to the list of input usage modifications. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1234,10 +1234,10 @@ class BCMPricingCalculatorClient:
         """<p> Lists the line items associated with a bill estimate. </p>
 
         Args:
-            bill_estimate_id: <p> The unique identifier of the bill estimate to list line items for. </p>
-            filters: <p> Filters to apply to the list of line items. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_estimate_id (str): <p> The unique identifier of the bill estimate to list line items for. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filter.ListBillEstimateLineItemsFilter], optional): <p> Filters to apply to the list of line items. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1335,11 +1335,11 @@ class BCMPricingCalculatorClient:
         """<p> Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs. </p>
 
         Args:
-            name: <p> A descriptive name for the bill scenario. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            tags: <p> The tags to apply to the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            name (str): <p> A descriptive name for the bill scenario. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1401,7 +1401,7 @@ class BCMPricingCalculatorClient:
         """<p> Retrieves details of a specific bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1461,11 +1461,11 @@ class BCMPricingCalculatorClient:
         """<p> Updates an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to update. </p>
-            name: <p> The new name for the bill scenario. </p>
-            expires_at: <p> The new expiration date for the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
-            cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
+            identifier (str): <p> The unique identifier of the bill scenario to update. </p>
+            name (str, optional): <p> The new name for the bill scenario. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill scenario. </p>
+            group_sharing_preference (capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum, optional): <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
+            cost_category_group_sharing_preference_arn (str, optional): <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1526,7 +1526,7 @@ class BCMPricingCalculatorClient:
         """<p> Deletes an existing bill scenario. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill scenario to delete. </p>
+            identifier (str): <p> The unique identifier of the bill scenario to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1590,11 +1590,11 @@ class BCMPricingCalculatorClient:
         """<p> Lists all bill scenarios for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill scenarios. </p>
-            created_at_filter: <p> Filter bill scenarios based on the creation date. </p>
-            expires_at_filter: <p> Filter bill scenarios based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_scenarios_filter.ListBillScenariosFilter], optional): <p> Filters to apply to the list of bill scenarios. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill scenarios based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1695,9 +1695,9 @@ class BCMPricingCalculatorClient:
         """<p> Lists the commitment modifications associated with a bill scenario. </p>
 
         Args:
-            bill_scenario_id: <p> The unique identifier of the bill scenario to list commitment modifications for. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_scenario_id (str): <p> The unique identifier of the bill scenario to list commitment modifications for. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1784,9 +1784,9 @@ class BCMPricingCalculatorClient:
         """<p> Create Compute Savings Plans, EC2 Instance Savings Plans, or EC2 Reserved Instances commitments that you want to model in a Bill Scenario. </p> <note> <p>The <code>BatchCreateBillScenarioCommitmentModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:CreateBillScenarioCommitmentModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to create the modeled commitment. </p>
-            commitment_modifications: <p> List of commitments that you want to model in the Bill Scenario. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to create the modeled commitment. </p>
+            commitment_modifications (list[capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_entry.BatchCreateBillScenarioCommitmentModificationEntry]): <p> List of commitments that you want to model in the Bill Scenario. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1843,8 +1843,8 @@ class BCMPricingCalculatorClient:
         """<p> Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html"> BillScenarioCommitmentModificationAction</a> of <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html"> BatchCreateBillScenarioCommitmentModification</a> operation. </p> <note> <p>The <code>BatchDeleteBillScenarioCommitmentModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteBillScenarioCommitmentModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to delete the modeled commitment. </p>
-            ids: <p> List of commitments that you want to delete from the Bill Scenario. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to delete the modeled commitment. </p>
+            ids (list[str]): <p> List of commitments that you want to delete from the Bill Scenario. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1898,8 +1898,8 @@ class BCMPricingCalculatorClient:
         """<p> Update a newly added or existing commitment. You can update the commitment group based on a commitment ID and a Bill scenario ID. </p> <note> <p>The <code>BatchUpdateBillScenarioCommitmentModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateBillScenarioCommitmentModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to modify the commitment group of a modeled commitment. </p>
-            commitment_modifications: <p> List of commitments that you want to update in a Bill Scenario. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to modify the commitment group of a modeled commitment. </p>
+            commitment_modifications (list[capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_entry.BatchUpdateBillScenarioCommitmentModificationEntry]): <p> List of commitments that you want to update in a Bill Scenario. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -1961,10 +1961,10 @@ class BCMPricingCalculatorClient:
         """<p> Lists the usage modifications associated with a bill scenario. </p>
 
         Args:
-            bill_scenario_id: <p> The unique identifier of the bill scenario to list usage modifications for. </p>
-            filters: <p> Filters to apply to the list of usage modifications. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            bill_scenario_id (str): <p> The unique identifier of the bill scenario to list usage modifications for. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_usage_filter.ListUsageFilter], optional): <p> Filters to apply to the list of usage modifications. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2056,9 +2056,9 @@ class BCMPricingCalculatorClient:
         """<p> Create Amazon Web Services service usage that you want to model in a Bill Scenario. </p> <note> <p>The <code>BatchCreateBillScenarioUsageModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:CreateBillScenarioUsageModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to create the modeled usage. </p>
-            usage_modifications: <p> List of usage that you want to model in the Bill Scenario. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to create the modeled usage. </p>
+            usage_modifications (list[capo_bcm_pricing_calculator.types.batch_create_bill_scenario_usage_modification_entry.BatchCreateBillScenarioUsageModificationEntry]): <p> List of usage that you want to model in the Bill Scenario. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2116,8 +2116,8 @@ class BCMPricingCalculatorClient:
         """<p> Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateBillScenarioUsageModification.html"> BatchUpdateBillScenarioUsageModification</a>. </p> <note> <p>The <code>BatchDeleteBillScenarioUsageModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteBillScenarioUsageModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to delete the modeled usage. </p>
-            ids: <p> List of usage that you want to delete from the Bill Scenario. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to delete the modeled usage. </p>
+            ids (list[str]): <p> List of usage that you want to delete from the Bill Scenario. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2172,8 +2172,8 @@ class BCMPricingCalculatorClient:
         """<p> Update a newly added or existing usage lines. You can update the usage amounts, usage hour, and usage group based on a usage ID and a Bill scenario ID. </p> <note> <p>The <code>BatchUpdateBillScenarioUsageModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateBillScenarioUsageModification</code> in your policies.</p> </note>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to modify the usage lines. </p>
-            usage_modifications: <p> List of usage lines that you want to update in a Bill Scenario identified by the usage ID. </p>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to modify the usage lines. </p>
+            usage_modifications (list[capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_entry.BatchUpdateBillScenarioUsageModificationEntry]): <p> List of usage lines that you want to update in a Bill Scenario identified by the usage ID. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2234,10 +2234,10 @@ class BCMPricingCalculatorClient:
         """<p> Creates a new workload estimate to model costs for a specific workload. </p>
 
         Args:
-            name: <p> A descriptive name for the workload estimate. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            rate_type: <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
-            tags: <p> The tags to apply to the workload estimate. </p>
+            name (str): <p> A descriptive name for the workload estimate. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            rate_type (capo_bcm_pricing_calculator.types.workload_estimate_rate_type.WorkloadEstimateRateType, optional): <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2295,7 +2295,7 @@ class BCMPricingCalculatorClient:
         """<p> Retrieves details of a specific workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2349,9 +2349,9 @@ class BCMPricingCalculatorClient:
         """<p> Updates an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to update. </p>
-            name: <p> The new name for the workload estimate. </p>
-            expires_at: <p> The new expiration date for the workload estimate. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to update. </p>
+            name (str, optional): <p> The new name for the workload estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2406,7 +2406,7 @@ class BCMPricingCalculatorClient:
         """<p> Deletes an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2469,11 +2469,11 @@ class BCMPricingCalculatorClient:
         """<p> Lists all workload estimates for the account. </p>
 
         Args:
-            created_at_filter: <p> Filter workload estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter workload estimates based on the expiration date. </p>
-            filters: <p> Filters to apply to the list of workload estimates. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the expiration date. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_workload_estimates_filter.ListWorkloadEstimatesFilter], optional): <p> Filters to apply to the list of workload estimates. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2577,10 +2577,10 @@ class BCMPricingCalculatorClient:
         """<p> Lists the usage associated with a workload estimate. </p>
 
         Args:
-            workload_estimate_id: <p> The unique identifier of the workload estimate to list usage for. </p>
-            filters: <p> Filters to apply to the list of usage items. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            workload_estimate_id (str): <p> The unique identifier of the workload estimate to list usage for. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_usage_filter.ListUsageFilter], optional): <p> Filters to apply to the list of usage items. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2672,9 +2672,9 @@ class BCMPricingCalculatorClient:
         """<p> Create Amazon Web Services service usage that you want to model in a Workload Estimate. </p> <note> <p>The <code>BatchCreateWorkloadEstimateUsage</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:CreateWorkloadEstimateUsage</code> in your policies.</p> </note>
 
         Args:
-            workload_estimate_id: <p> The ID of the Workload estimate for which you want to create the modeled usage. </p>
-            usage: <p> List of usage that you want to model in the Workload estimate. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            workload_estimate_id (str): <p> The ID of the Workload estimate for which you want to create the modeled usage. </p>
+            usage (list[capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_entry.BatchCreateWorkloadEstimateUsageEntry]): <p> List of usage that you want to model in the Workload estimate. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2731,8 +2731,8 @@ class BCMPricingCalculatorClient:
         """<p> Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html"> BatchUpdateWorkloadEstimateUsage</a>. </p> <note> <p>The <code>BatchDeleteWorkloadEstimateUsage</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteWorkloadEstimateUsage</code> in your policies.</p> </note>
 
         Args:
-            workload_estimate_id: <p> The ID of the Workload estimate for which you want to delete the modeled usage. </p>
-            ids: <p> List of usage that you want to delete from the Workload estimate. </p>
+            workload_estimate_id (str): <p> The ID of the Workload estimate for which you want to delete the modeled usage. </p>
+            ids (list[str]): <p> List of usage that you want to delete from the Workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -2785,8 +2785,8 @@ class BCMPricingCalculatorClient:
         """<p> Update a newly added or existing usage lines. You can update the usage amounts and usage group based on a usage ID and a Workload estimate ID. </p> <note> <p>The <code>BatchUpdateWorkloadEstimateUsage</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateWorkloadEstimateUsage</code> in your policies.</p> </note>
 
         Args:
-            workload_estimate_id: <p> The ID of the Workload estimate for which you want to modify the usage lines. </p>
-            usage: <p> List of usage line amounts and usage group that you want to update in a Workload estimate identified by the usage ID. </p>
+            workload_estimate_id (str): <p> The ID of the Workload estimate for which you want to modify the usage lines. </p>
+            usage (list[capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_entry.BatchUpdateWorkloadEstimateUsageEntry]): <p> List of usage line amounts and usage group that you want to update in a Workload estimate identified by the usage ID. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>

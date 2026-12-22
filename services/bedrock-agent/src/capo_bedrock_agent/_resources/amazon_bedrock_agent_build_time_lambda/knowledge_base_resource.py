@@ -83,11 +83,11 @@ class KnowledgeBaseResource:
         """<p>Associates a knowledge base with an agent. If a knowledge base is associated and its <code>indexState</code> is set to <code>Enabled</code>, the agent queries the knowledge base for information to augment its response to the user.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
-            agent_version: <p>The version of the agent with which you want to associate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to associate with the agent.</p>
-            description: <p>A description of what the agent should use the knowledge base for.</p>
-            knowledge_base_state: <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent with which you want to associate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to associate with the agent.</p>
+            description (str): <p>A description of what the agent should use the knowledge base for.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -161,15 +161,15 @@ class KnowledgeBaseResource:
         """<p>Creates a knowledge base. A knowledge base contains your data sources so that Large Language Models (LLMs) can use your data. To create a knowledge base, you must first set up your data sources and configure a supported vector store. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowlege-base-prereq.html">Set up a knowledge base</a>.</p> <note> <p>To create a managed knowledge base, provide a <code>managedKnowledgeBaseConfiguration</code> during creation. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Build a managed knowledge base</a>.</p> </note> <ul> <li> <p>Provide the <code>name</code> and an optional <code>description</code>.</p> </li> <li> <p>Provide the Amazon Resource Name (ARN) with permissions to create a knowledge base in the <code>roleArn</code> field.</p> </li> <li> <p>For managed knowledge bases, set <code>embeddingModelType</code> to <code>MANAGED</code> to use the service-managed embedding model, or <code>CUSTOM</code> with an <code>embeddingModelArn</code> to use your own. To use your own KMS key for encryption, provide the ARN in <code>serverSideEncryptionConfiguration</code>. No vector store configuration is required for managed knowledge bases.</p> </li> <li> <p>For self-managed knowledge bases, provide the embedding model to use in the <code>embeddingModelArn</code> field in the <code>knowledgeBaseConfiguration</code> object.</p> </li> <li> <p>For self-managed knowledge bases, provide the configuration for your vector store in the <code>storageConfiguration</code> object.</p> <ul> <li> <p>For an Amazon OpenSearch Service database, use the <code>opensearchServerlessConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html">Create a vector store in Amazon OpenSearch Service</a>.</p> </li> <li> <p>For an Amazon Aurora database, use the <code>RdsConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html">Create a vector store in Amazon Aurora</a>.</p> </li> <li> <p>For a Pinecone database, use the <code>pineconeConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html">Create a vector store in Pinecone</a>.</p> </li> <li> <p>For a Redis Enterprise Cloud database, use the <code>redisEnterpriseCloudConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html">Create a vector store in Redis Enterprise Cloud</a>.</p> </li> </ul> </li> </ul>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>A name for the knowledge base.</p>
-            description: <p>A description of the knowledge base.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Contains details about the embeddings model used for the knowledge base.</p>
-            storage_configuration: <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
-            tags: <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>A name for the knowledge base.</p>
+            description (str, optional): <p>A description of the knowledge base.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Contains details about the embeddings model used for the knowledge base.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+            tags (dict[str, str], optional): <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -259,7 +259,7 @@ class KnowledgeBaseResource:
         """<p>Deletes a knowledge base. Before deleting a knowledge base, you should disassociate the knowledge base from any agents that it is associated with by making a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DisassociateAgentKnowledgeBase.html">DisassociateAgentKnowledgeBase</a> request.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -311,9 +311,9 @@ class KnowledgeBaseResource:
         """<p>Disassociates a knowledge base from an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
-            agent_version: <p>The version of the agent from which to disassociate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to disassociate.</p>
+            agent_id (str): <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent from which to disassociate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to disassociate.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -367,9 +367,9 @@ class KnowledgeBaseResource:
         """<p>Gets information about a knowledge base associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which the knowledge base is associated.</p>
-            agent_version: <p>The version of the agent with which the knowledge base is associated.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base associated with the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent with which the knowledge base is associated.</p>
+            agent_version (str): <p>The version of the agent with which the knowledge base is associated.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base associated with the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -422,7 +422,7 @@ class KnowledgeBaseResource:
         """<p>Gets information about a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -486,10 +486,10 @@ class KnowledgeBaseResource:
         """<p>Lists knowledge bases associated with an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
-            agent_version: <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
+            agent_version (str): <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -544,8 +544,8 @@ class KnowledgeBaseResource:
         """<p>Lists the knowledge bases in an account. The list also includesinformation about each knowledge base.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -603,11 +603,11 @@ class KnowledgeBaseResource:
         """<p>Updates the configuration for a knowledge base that has been associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
-            agent_version: <p>The version of the agent associated with the knowledge base that you want to update.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
-            description: <p>Specifies a new description for the knowledge base associated with an agent.</p>
-            knowledge_base_state: <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
+            agent_version (str): <p>The version of the agent associated with the knowledge base that you want to update.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base associated with an agent.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -681,15 +681,15 @@ class KnowledgeBaseResource:
         """<p>Updates the configuration of a knowledge base with the fields that you specify. Because all fields will be overwritten, you must include the same values for fields that you want to keep the same.</p> <p>You can change the following fields:</p> <ul> <li> <p> <code>name</code> </p> </li> <li> <p> <code>description</code> </p> </li> <li> <p> <code>roleArn</code> </p> </li> </ul> <p>You can't change the <code>knowledgeBaseConfiguration</code> or <code>storageConfiguration</code> fields, so you must specify the same configurations as when you created the knowledge base. You can send a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetKnowledgeBase.html">GetKnowledgeBase</a> request and copy the same configurations.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to update.</p>
-            name: <p>Specifies a new name for the knowledge base.</p>
-            description: <p>Specifies a new description for the knowledge base.</p>
-            role_arn: <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            storage_configuration: <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            metadata_configurations: <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to update.</p>
+            name (str): <p>Specifies a new name for the knowledge base.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base.</p>
+            role_arn (str): <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            metadata_configurations (list[capo_bedrock_agent.types.metadata_configuration.MetadataConfiguration], optional): <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -788,11 +788,11 @@ class AsyncKnowledgeBaseResource:
         """<p>Associates a knowledge base with an agent. If a knowledge base is associated and its <code>indexState</code> is set to <code>Enabled</code>, the agent queries the knowledge base for information to augment its response to the user.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
-            agent_version: <p>The version of the agent with which you want to associate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to associate with the agent.</p>
-            description: <p>A description of what the agent should use the knowledge base for.</p>
-            knowledge_base_state: <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent with which you want to associate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to associate with the agent.</p>
+            description (str): <p>A description of what the agent should use the knowledge base for.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -867,15 +867,15 @@ class AsyncKnowledgeBaseResource:
         """<p>Creates a knowledge base. A knowledge base contains your data sources so that Large Language Models (LLMs) can use your data. To create a knowledge base, you must first set up your data sources and configure a supported vector store. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowlege-base-prereq.html">Set up a knowledge base</a>.</p> <note> <p>To create a managed knowledge base, provide a <code>managedKnowledgeBaseConfiguration</code> during creation. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Build a managed knowledge base</a>.</p> </note> <ul> <li> <p>Provide the <code>name</code> and an optional <code>description</code>.</p> </li> <li> <p>Provide the Amazon Resource Name (ARN) with permissions to create a knowledge base in the <code>roleArn</code> field.</p> </li> <li> <p>For managed knowledge bases, set <code>embeddingModelType</code> to <code>MANAGED</code> to use the service-managed embedding model, or <code>CUSTOM</code> with an <code>embeddingModelArn</code> to use your own. To use your own KMS key for encryption, provide the ARN in <code>serverSideEncryptionConfiguration</code>. No vector store configuration is required for managed knowledge bases.</p> </li> <li> <p>For self-managed knowledge bases, provide the embedding model to use in the <code>embeddingModelArn</code> field in the <code>knowledgeBaseConfiguration</code> object.</p> </li> <li> <p>For self-managed knowledge bases, provide the configuration for your vector store in the <code>storageConfiguration</code> object.</p> <ul> <li> <p>For an Amazon OpenSearch Service database, use the <code>opensearchServerlessConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html">Create a vector store in Amazon OpenSearch Service</a>.</p> </li> <li> <p>For an Amazon Aurora database, use the <code>RdsConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html">Create a vector store in Amazon Aurora</a>.</p> </li> <li> <p>For a Pinecone database, use the <code>pineconeConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html">Create a vector store in Pinecone</a>.</p> </li> <li> <p>For a Redis Enterprise Cloud database, use the <code>redisEnterpriseCloudConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html">Create a vector store in Redis Enterprise Cloud</a>.</p> </li> </ul> </li> </ul>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>A name for the knowledge base.</p>
-            description: <p>A description of the knowledge base.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Contains details about the embeddings model used for the knowledge base.</p>
-            storage_configuration: <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
-            tags: <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>A name for the knowledge base.</p>
+            description (str, optional): <p>A description of the knowledge base.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Contains details about the embeddings model used for the knowledge base.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+            tags (dict[str, str], optional): <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -966,7 +966,7 @@ class AsyncKnowledgeBaseResource:
         """<p>Deletes a knowledge base. Before deleting a knowledge base, you should disassociate the knowledge base from any agents that it is associated with by making a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DisassociateAgentKnowledgeBase.html">DisassociateAgentKnowledgeBase</a> request.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1019,9 +1019,9 @@ class AsyncKnowledgeBaseResource:
         """<p>Disassociates a knowledge base from an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
-            agent_version: <p>The version of the agent from which to disassociate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to disassociate.</p>
+            agent_id (str): <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent from which to disassociate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to disassociate.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1076,9 +1076,9 @@ class AsyncKnowledgeBaseResource:
         """<p>Gets information about a knowledge base associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which the knowledge base is associated.</p>
-            agent_version: <p>The version of the agent with which the knowledge base is associated.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base associated with the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent with which the knowledge base is associated.</p>
+            agent_version (str): <p>The version of the agent with which the knowledge base is associated.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base associated with the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1132,7 +1132,7 @@ class AsyncKnowledgeBaseResource:
         """<p>Gets information about a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1197,10 +1197,10 @@ class AsyncKnowledgeBaseResource:
         """<p>Lists knowledge bases associated with an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
-            agent_version: <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
+            agent_version (str): <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1256,8 +1256,8 @@ class AsyncKnowledgeBaseResource:
         """<p>Lists the knowledge bases in an account. The list also includesinformation about each knowledge base.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1316,11 +1316,11 @@ class AsyncKnowledgeBaseResource:
         """<p>Updates the configuration for a knowledge base that has been associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
-            agent_version: <p>The version of the agent associated with the knowledge base that you want to update.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
-            description: <p>Specifies a new description for the knowledge base associated with an agent.</p>
-            knowledge_base_state: <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
+            agent_version (str): <p>The version of the agent associated with the knowledge base that you want to update.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base associated with an agent.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1395,15 +1395,15 @@ class AsyncKnowledgeBaseResource:
         """<p>Updates the configuration of a knowledge base with the fields that you specify. Because all fields will be overwritten, you must include the same values for fields that you want to keep the same.</p> <p>You can change the following fields:</p> <ul> <li> <p> <code>name</code> </p> </li> <li> <p> <code>description</code> </p> </li> <li> <p> <code>roleArn</code> </p> </li> </ul> <p>You can't change the <code>knowledgeBaseConfiguration</code> or <code>storageConfiguration</code> fields, so you must specify the same configurations as when you created the knowledge base. You can send a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetKnowledgeBase.html">GetKnowledgeBase</a> request and copy the same configurations.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to update.</p>
-            name: <p>Specifies a new name for the knowledge base.</p>
-            description: <p>Specifies a new description for the knowledge base.</p>
-            role_arn: <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            storage_configuration: <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            metadata_configurations: <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to update.</p>
+            name (str): <p>Specifies a new name for the knowledge base.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base.</p>
+            role_arn (str): <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            metadata_configurations (list[capo_bedrock_agent.types.metadata_configuration.MetadataConfiguration], optional): <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

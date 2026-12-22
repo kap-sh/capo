@@ -58,7 +58,7 @@ class AsyncInvokeResource:
         """<p>Retrieve information about an asynchronous invocation.</p>
 
         Args:
-            invocation_arn: <p>The invocation's ARN.</p>
+            invocation_arn (str): <p>The invocation's ARN.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -136,13 +136,13 @@ class AsyncInvokeResource:
         """<p>Lists asynchronous invocations.</p>
 
         Args:
-            submit_time_after: <p>Include invocations submitted after this time.</p>
-            submit_time_before: <p>Include invocations submitted before this time.</p>
-            status_equals: <p>Filter invocations by status.</p>
-            max_results: <p>The maximum number of invocations to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            sort_by: <p>How to sort the response.</p>
-            sort_order: <p>The sorting order for the response.</p>
+            submit_time_after (datetime.datetime, optional): <p>Include invocations submitted after this time.</p>
+            submit_time_before (datetime.datetime, optional): <p>Include invocations submitted before this time.</p>
+            status_equals (capo_bedrock_runtime.types.async_invoke_status.AsyncInvokeStatus, optional): <p>Filter invocations by status.</p>
+            max_results (int, optional): <p>The maximum number of invocations to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            sort_by (capo_bedrock_runtime.types.sort_async_invocation_by.SortAsyncInvocationBy, optional): <p>How to sort the response.</p>
+            sort_order (capo_bedrock_runtime.types.sort_order.SortOrder, optional): <p>The sorting order for the response.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -220,11 +220,11 @@ class AsyncInvokeResource:
         """<p>Starts an asynchronous invocation.</p> <p>This operation requires permission for the <code>bedrock:InvokeModel</code> action.</p> <important> <p>To deny all inference access to resources that you specify in the modelId field, you need to deny access to the <code>bedrock:InvokeModel</code> and <code>bedrock:InvokeModelWithResponseStream</code> actions. Doing this also denies access to the resource through the Converse API actions (<a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html">Converse</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html">ConverseStream</a>). For more information see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference">Deny access for inference on specific models</a>. </p> </important>
 
         Args:
-            client_request_token: <p>Specify idempotency token to ensure that requests are not duplicated.</p>
-            model_id: <p>The model to invoke.</p>
-            model_input: <p>Input to send to the model.</p>
-            output_data_config: <p>Where to store the output.</p>
-            tags: <p>Tags to apply to the invocation.</p>
+            client_request_token (str, optional): <p>Specify idempotency token to ensure that requests are not duplicated.</p>
+            model_id (str): <p>The model to invoke.</p>
+            model_input (object): <p>Input to send to the model.</p>
+            output_data_config (capo_bedrock_runtime.types.async_invoke_output_data_config.AsyncInvokeOutputDataConfig): <p>Where to store the output.</p>
+            tags (list[capo_bedrock_runtime.types.tag.Tag], optional): <p>Tags to apply to the invocation.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -300,7 +300,7 @@ class AsyncAsyncInvokeResource:
         """<p>Retrieve information about an asynchronous invocation.</p>
 
         Args:
-            invocation_arn: <p>The invocation's ARN.</p>
+            invocation_arn (str): <p>The invocation's ARN.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -379,13 +379,13 @@ class AsyncAsyncInvokeResource:
         """<p>Lists asynchronous invocations.</p>
 
         Args:
-            submit_time_after: <p>Include invocations submitted after this time.</p>
-            submit_time_before: <p>Include invocations submitted before this time.</p>
-            status_equals: <p>Filter invocations by status.</p>
-            max_results: <p>The maximum number of invocations to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            sort_by: <p>How to sort the response.</p>
-            sort_order: <p>The sorting order for the response.</p>
+            submit_time_after (datetime.datetime, optional): <p>Include invocations submitted after this time.</p>
+            submit_time_before (datetime.datetime, optional): <p>Include invocations submitted before this time.</p>
+            status_equals (capo_bedrock_runtime.types.async_invoke_status.AsyncInvokeStatus, optional): <p>Filter invocations by status.</p>
+            max_results (int, optional): <p>The maximum number of invocations to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            sort_by (capo_bedrock_runtime.types.sort_async_invocation_by.SortAsyncInvocationBy, optional): <p>How to sort the response.</p>
+            sort_order (capo_bedrock_runtime.types.sort_order.SortOrder, optional): <p>The sorting order for the response.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>
@@ -464,11 +464,11 @@ class AsyncAsyncInvokeResource:
         """<p>Starts an asynchronous invocation.</p> <p>This operation requires permission for the <code>bedrock:InvokeModel</code> action.</p> <important> <p>To deny all inference access to resources that you specify in the modelId field, you need to deny access to the <code>bedrock:InvokeModel</code> and <code>bedrock:InvokeModelWithResponseStream</code> actions. Doing this also denies access to the resource through the Converse API actions (<a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html">Converse</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html">ConverseStream</a>). For more information see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference">Deny access for inference on specific models</a>. </p> </important>
 
         Args:
-            client_request_token: <p>Specify idempotency token to ensure that requests are not duplicated.</p>
-            model_id: <p>The model to invoke.</p>
-            model_input: <p>Input to send to the model.</p>
-            output_data_config: <p>Where to store the output.</p>
-            tags: <p>Tags to apply to the invocation.</p>
+            client_request_token (str, optional): <p>Specify idempotency token to ensure that requests are not duplicated.</p>
+            model_id (str): <p>The model to invoke.</p>
+            model_input (object): <p>Input to send to the model.</p>
+            output_data_config (capo_bedrock_runtime.types.async_invoke_output_data_config.AsyncInvokeOutputDataConfig): <p>Where to store the output.</p>
+            tags (list[capo_bedrock_runtime.types.tag.Tag], optional): <p>Tags to apply to the invocation.</p>
 
         Raises:
             capo_bedrock_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because you do not have sufficient permissions to perform the requested action. For troubleshooting this error, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html#ts-access-denied">AccessDeniedException</a> in the Amazon Bedrock User Guide</p>

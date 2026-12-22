@@ -60,10 +60,10 @@ class ServiceNetworkServiceAssociation:
         """<p>Associates the specified service with the specified service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-service-associations">Manage service associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if the service and service network are already associated or if there is a disassociation or deletion in progress. If the association fails, you can retry the operation by deleting the association and recreating it.</p> <p>You cannot associate a service and service network that are shared with a caller. The caller must own either the service or the service network.</p> <p>As a result of this operation, the association is created in the service network account and the association owner account.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            tags: <p>The tags for the association.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -120,7 +120,7 @@ class ServiceNetworkServiceAssociation:
         """<p>Retrieves information about the specified association between a service network and a service.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -169,7 +169,7 @@ class ServiceNetworkServiceAssociation:
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -226,10 +226,10 @@ class ServiceNetworkServiceAssociation:
         """<p>Lists the associations between a service network and a service. You can filter the list either by service or service network. You must provide either the service network identifier or the service identifier.</p> <p>Every association in Amazon VPC Lattice has a unique Amazon Resource Name (ARN), such as when a service network is associated with a VPC or when a service is associated with a service network. If the association is for a resource is shared with another account, the association includes the local account ID as the prefix in the ARN.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            service_identifier (str, optional): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -293,10 +293,10 @@ class AsyncServiceNetworkServiceAssociation:
         """<p>Associates the specified service with the specified service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-service-associations">Manage service associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if the service and service network are already associated or if there is a disassociation or deletion in progress. If the association fails, you can retry the operation by deleting the association and recreating it.</p> <p>You cannot associate a service and service network that are shared with a caller. The caller must own either the service or the service network.</p> <p>As a result of this operation, the association is created in the service network account and the association owner account.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            tags: <p>The tags for the association.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -354,7 +354,7 @@ class AsyncServiceNetworkServiceAssociation:
         """<p>Retrieves information about the specified association between a service network and a service.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -404,7 +404,7 @@ class AsyncServiceNetworkServiceAssociation:
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>
 
         Args:
-            service_network_service_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_service_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -462,10 +462,10 @@ class AsyncServiceNetworkServiceAssociation:
         """<p>Lists the associations between a service network and a service. You can filter the list either by service or service network. You must provide either the service network identifier or the service identifier.</p> <p>Every association in Amazon VPC Lattice has a unique Amazon Resource Name (ARN), such as when a service network is associated with a VPC or when a service is associated with a service network. If the association is for a resource is shared with another account, the association includes the local account ID as the prefix in the ARN.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            service_identifier (str, optional): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

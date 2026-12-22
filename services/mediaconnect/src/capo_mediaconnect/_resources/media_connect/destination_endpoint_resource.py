@@ -69,11 +69,11 @@ class DestinationEndpointResource:
         """<p>Registers a new destination endpoint in MediaConnect.</p>
 
         Args:
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The configuration settings for the destination endpoint.</p>
-            region_name: <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
-            tags: <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration): <p>The configuration settings for the destination endpoint.</p>
+            region_name (str, optional): <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -133,7 +133,7 @@ class DestinationEndpointResource:
         """<p>Retrieves information about a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -188,9 +188,9 @@ class DestinationEndpointResource:
         """<p>Updates the configuration of a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The updated configuration settings for the destination endpoint.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration, optional): <p>The updated configuration settings for the destination endpoint.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -245,7 +245,7 @@ class DestinationEndpointResource:
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -300,9 +300,9 @@ class DestinationEndpointResource:
         """<p>Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
-            filters: <p>The filters to apply to the list of destination endpoints.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+            filters (list[capo_mediaconnect.types.destination_endpoint_filter.DestinationEndpointFilter], optional): <p>The filters to apply to the list of destination endpoints.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -356,8 +356,8 @@ class DestinationEndpointResource:
         """<p>Connects a source endpoint to a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -410,8 +410,8 @@ class DestinationEndpointResource:
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -463,7 +463,7 @@ class DestinationEndpointResource:
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -523,11 +523,11 @@ class AsyncDestinationEndpointResource:
         """<p>Registers a new destination endpoint in MediaConnect.</p>
 
         Args:
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The configuration settings for the destination endpoint.</p>
-            region_name: <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
-            tags: <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration): <p>The configuration settings for the destination endpoint.</p>
+            region_name (str, optional): <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -588,7 +588,7 @@ class AsyncDestinationEndpointResource:
         """<p>Retrieves information about a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -644,9 +644,9 @@ class AsyncDestinationEndpointResource:
         """<p>Updates the configuration of a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The updated configuration settings for the destination endpoint.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration, optional): <p>The updated configuration settings for the destination endpoint.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -702,7 +702,7 @@ class AsyncDestinationEndpointResource:
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -758,9 +758,9 @@ class AsyncDestinationEndpointResource:
         """<p>Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
-            filters: <p>The filters to apply to the list of destination endpoints.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+            filters (list[capo_mediaconnect.types.destination_endpoint_filter.DestinationEndpointFilter], optional): <p>The filters to apply to the list of destination endpoints.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -815,8 +815,8 @@ class AsyncDestinationEndpointResource:
         """<p>Connects a source endpoint to a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -870,8 +870,8 @@ class AsyncDestinationEndpointResource:
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -924,7 +924,7 @@ class AsyncDestinationEndpointResource:
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

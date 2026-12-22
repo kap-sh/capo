@@ -46,7 +46,7 @@ class ManagedNotificationConfiguration:
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -99,9 +99,9 @@ class ManagedNotificationConfiguration:
         """<p>Returns a list of Managed Notification Configurations according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            channel_identifier: <p>The identifier or ARN of the notification channel to filter configurations by.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            channel_identifier (str, optional): <p>The identifier or ARN of the notification channel to filter configurations by.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -158,7 +158,7 @@ class AsyncManagedNotificationConfiguration:
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationConfiguration</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -212,9 +212,9 @@ class AsyncManagedNotificationConfiguration:
         """<p>Returns a list of Managed Notification Configurations according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            channel_identifier: <p>The identifier or ARN of the notification channel to filter configurations by.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
+            channel_identifier (str, optional): <p>The identifier or ARN of the notification channel to filter configurations by.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListManagedNotificationChannelAssociations call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

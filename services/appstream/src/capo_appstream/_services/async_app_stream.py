@@ -443,8 +443,8 @@ class AsyncAppStreamClient:
         """<p>Associates the specified app block builder with the specified app block.</p>
 
         Args:
-            app_block_arn: <p>The ARN of the app block.</p>
-            app_block_builder_name: <p>The name of the app block builder.</p>
+            app_block_arn (str, optional): <p>The ARN of the app block.</p>
+            app_block_builder_name (str, optional): <p>The name of the app block builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -509,8 +509,8 @@ class AsyncAppStreamClient:
         """<p>Associates the specified application with the specified fleet. This is only supported for Elastic fleets.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet.</p>
-            application_arn: <p>The ARN of the application.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            application_arn (str, optional): <p>The ARN of the application.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -576,9 +576,9 @@ class AsyncAppStreamClient:
         """<p>Associates an application to entitle.</p>
 
         Args:
-            stack_name: <p>The name of the stack.</p>
-            entitlement_name: <p>The name of the entitlement.</p>
-            application_identifier: <p>The identifier of the application.</p>
+            stack_name (str, optional): <p>The name of the stack.</p>
+            entitlement_name (str, optional): <p>The name of the entitlement.</p>
+            application_identifier (str, optional): <p>The identifier of the application.</p>
 
         Raises:
             capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>The entitlement can't be found.</p>
@@ -644,8 +644,8 @@ class AsyncAppStreamClient:
         """<p>Associates the specified fleet with the specified stack.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet. </p>
-            stack_name: <p>The name of the stack.</p>
+            fleet_name (str, optional): <p>The name of the fleet. </p>
+            stack_name (str, optional): <p>The name of the stack.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -711,8 +711,8 @@ class AsyncAppStreamClient:
         """<p>Associates license included application(s) with an existing image builder instance.</p>
 
         Args:
-            image_builder_name: <p>The name of the target image builder instance.</p>
-            software_names: <p>The list of license included applications to associate with the image builder.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
+            image_builder_name (str, optional): <p>The name of the target image builder instance.</p>
+            software_names (list[str], optional): <p>The list of license included applications to associate with the image builder.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -778,7 +778,7 @@ class AsyncAppStreamClient:
         """<p>Associates the specified users with the specified stacks. Users in a user pool cannot be assigned to stacks with fleets that are joined to an Active Directory domain.</p>
 
         Args:
-            user_stack_associations: <p>The list of UserStackAssociation objects.</p>
+            user_stack_associations (list[capo_appstream.types.user_stack_association.UserStackAssociation], optional): <p>The list of UserStackAssociation objects.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -864,7 +864,7 @@ class AsyncAppStreamClient:
         """<p>Disassociates the specified users from the specified stacks.</p>
 
         Args:
-            user_stack_associations: <p>The list of UserStackAssociation objects.</p>
+            user_stack_associations (list[capo_appstream.types.user_stack_association.UserStackAssociation], optional): <p>The list of UserStackAssociation objects.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -953,10 +953,10 @@ class AsyncAppStreamClient:
         """<p>Copies the image within the same region or to a new region within the same AWS account. Note that any tags you added to the image will not be copied.</p>
 
         Args:
-            source_image_name: <p>The name of the image to copy.</p>
-            destination_image_name: <p>The name that the image will have when it is copied to the destination.</p>
-            destination_region: <p>The destination region to which the image will be copied. This parameter is required, even if you are copying an image within the same region.</p>
-            destination_image_description: <p>The description that the image will have when it is copied to the destination.</p>
+            source_image_name (str, optional): <p>The name of the image to copy.</p>
+            destination_image_name (str, optional): <p>The name that the image will have when it is copied to the destination.</p>
+            destination_region (str, optional): <p>The destination region to which the image will be copied. This parameter is required, even if you are copying an image within the same region.</p>
+            destination_image_description (str, optional): <p>The description that the image will have when it is copied to the destination.</p>
 
         Raises:
             capo_appstream.errors.incompatible_image_exception.IncompatibleImageException: <p>The image can't be updated because it's not compatible for updates.</p>
@@ -1043,14 +1043,14 @@ class AsyncAppStreamClient:
         """<p>Creates an app block.</p> <p>App blocks are a WorkSpaces Applications resource that stores the details about the virtual hard disk in an S3 bucket. It also stores the setup script with details about how to mount the virtual hard disk. The virtual hard disk includes the application binaries and other files necessary to launch your applications. Multiple applications can be assigned to a single app block.</p> <p>This is only supported for Elastic fleets.</p>
 
         Args:
-            name: <p>The name of the app block.</p>
-            description: <p>The description of the app block.</p>
-            display_name: <p>The display name of the app block. This is not displayed to the user.</p>
-            source_s3_location: <p>The source S3 location of the app block.</p>
-            setup_script_details: <p>The setup script details of the app block. This must be provided for the <code>CUSTOM</code> PackagingType.</p>
-            tags: <p>The tags assigned to the app block.</p>
-            post_setup_script_details: <p>The post setup script details of the app block. This can only be provided for the <code>APPSTREAM2</code> PackagingType.</p>
-            packaging_type: <p>The packaging type of the app block.</p>
+            name (str, optional): <p>The name of the app block.</p>
+            description (str, optional): <p>The description of the app block.</p>
+            display_name (str, optional): <p>The display name of the app block. This is not displayed to the user.</p>
+            source_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The source S3 location of the app block.</p>
+            setup_script_details (capo_appstream.types.script_details.ScriptDetails, optional): <p>The setup script details of the app block. This must be provided for the <code>CUSTOM</code> PackagingType.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the app block.</p>
+            post_setup_script_details (capo_appstream.types.script_details.ScriptDetails, optional): <p>The post setup script details of the app block. This can only be provided for the <code>APPSTREAM2</code> PackagingType.</p>
+            packaging_type (capo_appstream.types.packaging_type.PackagingType, optional): <p>The packaging type of the app block.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1143,17 +1143,17 @@ class AsyncAppStreamClient:
         r"""<p>Creates an app block builder.</p>
 
         Args:
-            name: <p>The unique name for the app block builder.</p>
-            description: <p>The description of the app block builder.</p>
-            display_name: <p>The display name of the app block builder.</p>
-            tags: <p>The tags to associate with the app block builder. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            platform: <p>The platform of the app block builder.</p> <p> <code>WINDOWS_SERVER_2019</code> is the only valid value.</p>
-            instance_type: <p>The instance type to use when launching the app block builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
-            vpc_config: <p>The VPC configuration for the app block builder.</p> <p>App block builders require that you specify at least two subnets in different availability zones.</p>
-            enable_default_internet_access: <p>Enables or disables default internet access for the app block builder.</p>
-            iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To assume a role, the app block builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
+            name (str, optional): <p>The unique name for the app block builder.</p>
+            description (str, optional): <p>The description of the app block builder.</p>
+            display_name (str, optional): <p>The display name of the app block builder.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the app block builder. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            platform (capo_appstream.types.app_block_builder_platform_type.AppBlockBuilderPlatformType, optional): <p>The platform of the app block builder.</p> <p> <code>WINDOWS_SERVER_2019</code> is the only valid value.</p>
+            instance_type (str, optional): <p>The instance type to use when launching the app block builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
+            vpc_config (capo_appstream.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the app block builder.</p> <p>App block builders require that you specify at least two subnets in different availability zones.</p>
+            enable_default_internet_access (bool, optional): <p>Enables or disables default internet access for the app block builder.</p>
+            iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To assume a role, the app block builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            access_endpoints (list[capo_appstream.types.access_endpoint.AccessEndpoint], optional): <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>
+            disable_imdsv1 (bool, optional): <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1241,8 +1241,8 @@ class AsyncAppStreamClient:
         """<p>Creates a URL to start a create app block builder streaming session.</p>
 
         Args:
-            app_block_builder_name: <p>The name of the app block builder.</p>
-            validity: <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 3600 seconds.</p>
+            app_block_builder_name (str, optional): <p>The name of the app block builder.</p>
+            validity (int, optional): <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 3600 seconds.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -1331,17 +1331,17 @@ class AsyncAppStreamClient:
         """<p>Creates an application.</p> <p>Applications are a WorkSpaces Applications resource that stores the details about how to launch applications on Elastic fleet streaming instances. An application consists of the launch details, icon, and display name. Applications are associated with an app block that contains the application binaries and other files. The applications assigned to an Elastic fleet are the applications users can launch. </p> <p>This is only supported for Elastic fleets.</p>
 
         Args:
-            name: <p>The name of the application. This name is visible to users when display name is not specified.</p>
-            display_name: <p>The display name of the application. This name is visible to users in the application catalog.</p>
-            description: <p>The description of the application.</p>
-            icon_s3_location: <p>The location in S3 of the application icon.</p>
-            launch_path: <p>The launch path of the application.</p>
-            working_directory: <p>The working directory of the application.</p>
-            launch_parameters: <p>The launch parameters of the application.</p>
-            platforms: <p>The platforms the application supports. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets.</p>
-            instance_families: <p>The instance families the application supports. Valid values are GENERAL_PURPOSE and GRAPHICS_G4.</p>
-            app_block_arn: <p>The app block ARN to which the application should be associated</p>
-            tags: <p>The tags assigned to the application.</p>
+            name (str, optional): <p>The name of the application. This name is visible to users when display name is not specified.</p>
+            display_name (str, optional): <p>The display name of the application. This name is visible to users in the application catalog.</p>
+            description (str, optional): <p>The description of the application.</p>
+            icon_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The location in S3 of the application icon.</p>
+            launch_path (str, optional): <p>The launch path of the application.</p>
+            working_directory (str, optional): <p>The working directory of the application.</p>
+            launch_parameters (str, optional): <p>The launch parameters of the application.</p>
+            platforms (list[capo_appstream.types.platform_type.PlatformType], optional): <p>The platforms the application supports. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets.</p>
+            instance_families (list[str], optional): <p>The instance families the application supports. Valid values are GENERAL_PURPOSE and GRAPHICS_G4.</p>
+            app_block_arn (str, optional): <p>The app block ARN to which the application should be associated</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the application.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1434,10 +1434,10 @@ class AsyncAppStreamClient:
         """<p>Creates a Directory Config object in WorkSpaces Applications. This object includes the configuration information required to join fleets and image builders to Microsoft Active Directory domains.</p>
 
         Args:
-            directory_name: <p>The fully qualified name of the directory (for example, corp.example.com).</p>
-            organizational_unit_distinguished_names: <p>The distinguished names of the organizational units for computer accounts.</p>
-            service_account_credentials: <p>The credentials for the service account used by the fleet or image builder to connect to the directory.</p>
-            certificate_based_auth_properties: <p>The certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider (IdP) user identities to Active Directory domain-joined streaming instances. Fallback is turned on by default when certificate-based authentication is <b>Enabled</b> . Fallback allows users to log in using their AD domain password if certificate-based authentication is unsuccessful, or to unlock a desktop lock screen. <b>Enabled_no_directory_login_fallback</b> enables certificate-based authentication, but does not allow users to log in using their AD domain password. Users will be disconnected to re-authenticate using certificates.</p>
+            directory_name (str, optional): <p>The fully qualified name of the directory (for example, corp.example.com).</p>
+            organizational_unit_distinguished_names (list[str], optional): <p>The distinguished names of the organizational units for computer accounts.</p>
+            service_account_credentials (capo_appstream.types.service_account_credentials.ServiceAccountCredentials, optional): <p>The credentials for the service account used by the fleet or image builder to connect to the directory.</p>
+            certificate_based_auth_properties (capo_appstream.types.certificate_based_auth_properties.CertificateBasedAuthProperties, optional): <p>The certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider (IdP) user identities to Active Directory domain-joined streaming instances. Fallback is turned on by default when certificate-based authentication is <b>Enabled</b> . Fallback allows users to log in using their AD domain password if certificate-based authentication is unsuccessful, or to unlock a desktop lock screen. <b>Enabled_no_directory_login_fallback</b> enables certificate-based authentication, but does not allow users to log in using their AD domain password. Users will be disconnected to re-authenticate using certificates.</p>
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
@@ -1544,11 +1544,11 @@ class AsyncAppStreamClient:
         """<p>Creates a new entitlement. Entitlements control access to specific applications within a stack, based on user attributes. Entitlements apply to SAML 2.0 federated user identities. WorkSpaces Applications user pool and streaming URL users are entitled to all applications in a stack. Entitlements don't apply to the desktop stream view application, or to applications managed by a dynamic app provider using the Dynamic Application Framework.</p>
 
         Args:
-            name: <p>The name of the entitlement.</p>
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
-            description: <p>The description of the entitlement.</p>
-            app_visibility: <p>Specifies whether all or selected apps are entitled.</p>
-            attributes: <p>The attributes of the entitlement.</p>
+            name (str, optional): <p>The name of the entitlement.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
+            description (str, optional): <p>The description of the entitlement.</p>
+            app_visibility (capo_appstream.types.app_visibility.AppVisibility, optional): <p>Specifies whether all or selected apps are entitled.</p>
+            attributes (list[capo_appstream.types.entitlement_attribute.EntitlementAttribute], optional): <p>The attributes of the entitlement.</p>
 
         Raises:
             capo_appstream.errors.entitlement_already_exists_exception.EntitlementAlreadyExistsException: <p>The entitlement already exists.</p>
@@ -1623,11 +1623,11 @@ class AsyncAppStreamClient:
         """<p>Creates a task to export a WorkSpaces Applications image to an EC2 AMI. This allows you to use your customized WorkSpaces Applications images with other AWS services or for backup purposes.</p>
 
         Args:
-            image_name: <p>The name of the WorkSpaces Applications image to export. The image must be in an available state and owned by your account.</p>
-            ami_name: <p>The name for the exported EC2 AMI. This is a required field that must be unique within your account and region.</p>
-            iam_role_arn: <p>The ARN of the IAM role that allows WorkSpaces Applications to create the AMI. The role must have permissions to copy images, describe images, and create tags, with a trust relationship allowing appstream.amazonaws.com to assume the role.</p>
-            tag_specifications: <p>The tags to apply to the exported AMI. These tags help you organize and manage your EC2 AMIs.</p>
-            ami_description: <p>An optional description for the exported AMI. This description will be applied to the resulting EC2 AMI.</p>
+            image_name (str, optional): <p>The name of the WorkSpaces Applications image to export. The image must be in an available state and owned by your account.</p>
+            ami_name (str, optional): <p>The name for the exported EC2 AMI. This is a required field that must be unique within your account and region.</p>
+            iam_role_arn (str, optional): <p>The ARN of the IAM role that allows WorkSpaces Applications to create the AMI. The role must have permissions to copy images, describe images, and create tags, with a trust relationship allowing appstream.amazonaws.com to assume the role.</p>
+            tag_specifications (dict[str, str], optional): <p>The tags to apply to the exported AMI. These tags help you organize and manage your EC2 AMIs.</p>
+            ami_description (str, optional): <p>An optional description for the exported AMI. This description will be applied to the resulting EC2 AMI.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1748,30 +1748,30 @@ class AsyncAppStreamClient:
         r"""<p>Creates a fleet. A fleet consists of streaming instances that your users access for their applications and desktops.</p>
 
         Args:
-            name: <p>A unique name for the fleet.</p>
-            image_name: <p>The name of the image used to create the fleet.</p>
-            image_arn: <p>The ARN of the public, private, or shared image to use.</p>
-            instance_type: <p>The instance type to use when launching fleet instances. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul> <p>The following instance types are available for Elastic fleets:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
-            fleet_type: <p>The fleet type.</p> <dl> <dt>ALWAYS_ON</dt> <dd> <p>Provides users with instant-on access to their apps. You are charged for all running instances in your fleet, even if no users are streaming apps.</p> </dd> <dt>ON_DEMAND</dt> <dd> <p>Provide users with access to applications after they connect, which takes one to two minutes. You are charged for instance streaming when users are connected and a small hourly fee for instances that are not streaming apps.</p> </dd> </dl>
-            compute_capacity: <p>The desired capacity for the fleet. This is not allowed for Elastic fleets. For Elastic fleets, specify MaxConcurrentSessions instead.</p>
-            vpc_config: <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones.</p>
-            max_user_duration_in_seconds: <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
-            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
-            description: <p>The description to display.</p>
-            display_name: <p>The fleet name to display.</p>
-            enable_default_internet_access: <p>Enables or disables default internet access for the fleet.</p>
-            domain_join_info: <p>The name of the directory and organizational unit (OU) to use to join the fleet to a Microsoft Active Directory domain. This is not allowed for Elastic fleets. </p>
-            tags: <p>The tags to associate with the fleet. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            idle_disconnect_timeout_in_seconds: <p>The amount of time that users can be idle (inactive) before they are disconnected from their streaming session and the <code>DisconnectTimeoutInSeconds</code> time interval begins. Users are notified before they are disconnected due to inactivity. If they try to reconnect to the streaming session before the time interval specified in <code>DisconnectTimeoutInSeconds</code> elapses, they are connected to their previous session. Users are considered idle when they stop providing keyboard or mouse input during their streaming session. File uploads and downloads, audio in, audio out, and pixels changing do not qualify as user activity. If users continue to be idle after the time interval in <code>IdleDisconnectTimeoutInSeconds</code> elapses, they are disconnected.</p> <p>To prevent users from being disconnected due to inactivity, specify a value of 0. Otherwise, specify a value between 60 and 36000. The default value is 0.</p> <note> <p>If you enable this feature, we recommend that you specify a value that corresponds exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do this, the value is rounded to the nearest minute. For example, if you specify a value of 70, users are disconnected after 1 minute of inactivity. If you specify a value that is at the midpoint between two different minutes, the value is rounded up. For example, if you specify a value of 90, users are disconnected after 2 minutes of inactivity. </p> </note>
-            iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a fleet instance calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            stream_view: <p>The WorkSpaces Applications view that is displayed to your users when they stream from the fleet. When <code>APP</code> is specified, only the windows of applications opened by users display. When <code>DESKTOP</code> is specified, the standard desktop that is provided by the operating system displays.</p> <p>The default value is <code>APP</code>.</p>
-            platform: <p>The fleet platform. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets. </p>
-            max_concurrent_sessions: <p>The maximum concurrent sessions of the Elastic fleet. This is required for Elastic fleets, and not allowed for other fleet types.</p>
-            usb_device_filter_strings: <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
-            session_script_s3_location: <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets.</p>
-            max_sessions_per_instance: <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
-            root_volume_config: <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
+            name (str, optional): <p>A unique name for the fleet.</p>
+            image_name (str, optional): <p>The name of the image used to create the fleet.</p>
+            image_arn (str, optional): <p>The ARN of the public, private, or shared image to use.</p>
+            instance_type (str, optional): <p>The instance type to use when launching fleet instances. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul> <p>The following instance types are available for Elastic fleets:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
+            fleet_type (capo_appstream.types.fleet_type.FleetType, optional): <p>The fleet type.</p> <dl> <dt>ALWAYS_ON</dt> <dd> <p>Provides users with instant-on access to their apps. You are charged for all running instances in your fleet, even if no users are streaming apps.</p> </dd> <dt>ON_DEMAND</dt> <dd> <p>Provide users with access to applications after they connect, which takes one to two minutes. You are charged for instance streaming when users are connected and a small hourly fee for instances that are not streaming apps.</p> </dd> </dl>
+            compute_capacity (capo_appstream.types.compute_capacity.ComputeCapacity, optional): <p>The desired capacity for the fleet. This is not allowed for Elastic fleets. For Elastic fleets, specify MaxConcurrentSessions instead.</p>
+            vpc_config (capo_appstream.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones.</p>
+            max_user_duration_in_seconds (int, optional): <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
+            disconnect_timeout_in_seconds (int, optional): <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
+            description (str, optional): <p>The description to display.</p>
+            display_name (str, optional): <p>The fleet name to display.</p>
+            enable_default_internet_access (bool, optional): <p>Enables or disables default internet access for the fleet.</p>
+            domain_join_info (capo_appstream.types.domain_join_info.DomainJoinInfo, optional): <p>The name of the directory and organizational unit (OU) to use to join the fleet to a Microsoft Active Directory domain. This is not allowed for Elastic fleets. </p>
+            tags (dict[str, str], optional): <p>The tags to associate with the fleet. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            idle_disconnect_timeout_in_seconds (int, optional): <p>The amount of time that users can be idle (inactive) before they are disconnected from their streaming session and the <code>DisconnectTimeoutInSeconds</code> time interval begins. Users are notified before they are disconnected due to inactivity. If they try to reconnect to the streaming session before the time interval specified in <code>DisconnectTimeoutInSeconds</code> elapses, they are connected to their previous session. Users are considered idle when they stop providing keyboard or mouse input during their streaming session. File uploads and downloads, audio in, audio out, and pixels changing do not qualify as user activity. If users continue to be idle after the time interval in <code>IdleDisconnectTimeoutInSeconds</code> elapses, they are disconnected.</p> <p>To prevent users from being disconnected due to inactivity, specify a value of 0. Otherwise, specify a value between 60 and 36000. The default value is 0.</p> <note> <p>If you enable this feature, we recommend that you specify a value that corresponds exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do this, the value is rounded to the nearest minute. For example, if you specify a value of 70, users are disconnected after 1 minute of inactivity. If you specify a value that is at the midpoint between two different minutes, the value is rounded up. For example, if you specify a value of 90, users are disconnected after 2 minutes of inactivity. </p> </note>
+            iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a fleet instance calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            stream_view (capo_appstream.types.stream_view.StreamView, optional): <p>The WorkSpaces Applications view that is displayed to your users when they stream from the fleet. When <code>APP</code> is specified, only the windows of applications opened by users display. When <code>DESKTOP</code> is specified, the standard desktop that is provided by the operating system displays.</p> <p>The default value is <code>APP</code>.</p>
+            platform (capo_appstream.types.platform_type.PlatformType, optional): <p>The fleet platform. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets. </p>
+            max_concurrent_sessions (int, optional): <p>The maximum concurrent sessions of the Elastic fleet. This is required for Elastic fleets, and not allowed for other fleet types.</p>
+            usb_device_filter_strings (list[str], optional): <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
+            session_script_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets.</p>
+            max_sessions_per_instance (int, optional): <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
+            disable_imdsv1 (bool, optional): <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
+            root_volume_config (capo_appstream.types.volume_config.VolumeConfig, optional): <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -1922,24 +1922,24 @@ class AsyncAppStreamClient:
         r"""<p>Creates an image builder. An image builder is a virtual machine that is used to create an image.</p> <p>The initial state of the builder is <code>PENDING</code>. When it is ready, the state is <code>RUNNING</code>.</p>
 
         Args:
-            name: <p>A unique name for the image builder.</p>
-            image_name: <p>The name of the image used to create the image builder.</p>
-            image_arn: <p>The ARN of the public, private, or shared image to use.</p>
-            instance_type: <p>The instance type to use when launching the image builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul>
-            description: <p>The description to display.</p>
-            display_name: <p>The image builder name to display.</p>
-            vpc_config: <p>The VPC configuration for the image builder. You can specify only one subnet.</p>
-            iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the image builder. To assume a role, the image builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            enable_default_internet_access: <p>Enables or disables default internet access for the image builder.</p>
-            domain_join_info: <p>The name of the directory and organizational unit (OU) to use to join the image builder to a Microsoft Active Directory domain. </p>
-            appstream_agent_version: <p>The version of the WorkSpaces Applications agent to use for this image builder. To use the latest version of the WorkSpaces Applications agent, specify [LATEST]. </p>
-            tags: <p>The tags to associate with the image builder. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.</p>
-            root_volume_config: <p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
-            softwares_to_install: <p>The list of license included applications to install on the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
-            softwares_to_uninstall: <p>The list of license included applications to uninstall from the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
-            agent_access_config: <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
+            name (str, optional): <p>A unique name for the image builder.</p>
+            image_name (str, optional): <p>The name of the image used to create the image builder.</p>
+            image_arn (str, optional): <p>The ARN of the public, private, or shared image to use.</p>
+            instance_type (str, optional): <p>The instance type to use when launching the image builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul>
+            description (str, optional): <p>The description to display.</p>
+            display_name (str, optional): <p>The image builder name to display.</p>
+            vpc_config (capo_appstream.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the image builder. You can specify only one subnet.</p>
+            iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to apply to the image builder. To assume a role, the image builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            enable_default_internet_access (bool, optional): <p>Enables or disables default internet access for the image builder.</p>
+            domain_join_info (capo_appstream.types.domain_join_info.DomainJoinInfo, optional): <p>The name of the directory and organizational unit (OU) to use to join the image builder to a Microsoft Active Directory domain. </p>
+            appstream_agent_version (str, optional): <p>The version of the WorkSpaces Applications agent to use for this image builder. To use the latest version of the WorkSpaces Applications agent, specify [LATEST]. </p>
+            tags (dict[str, str], optional): <p>The tags to associate with the image builder. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            access_endpoints (list[capo_appstream.types.access_endpoint.AccessEndpoint], optional): <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.</p>
+            root_volume_config (capo_appstream.types.volume_config.VolumeConfig, optional): <p>The configuration for the root volume of the image builder. Use this to customize storage capacity from 200 GB up to 500 GB based on your application installation requirements.</p>
+            disable_imdsv1 (bool, optional): <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p> </note>
+            softwares_to_install (list[str], optional): <p>The list of license included applications to install on the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
+            softwares_to_uninstall (list[str], optional): <p>The list of license included applications to uninstall from the image builder during creation.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
+            agent_access_config (capo_appstream.types.image_builder_agent_access_config.ImageBuilderAgentAccessConfig, optional): <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2042,8 +2042,8 @@ class AsyncAppStreamClient:
         """<p>Creates a URL to start an image builder streaming session.</p>
 
         Args:
-            name: <p>The name of the image builder.</p>
-            validity: <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 3600 seconds.</p>
+            name (str, optional): <p>The name of the image builder.</p>
+            validity (int, optional): <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 3600 seconds.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -2141,17 +2141,17 @@ class AsyncAppStreamClient:
         """<p>Creates a custom WorkSpaces Applications image by importing an EC2 AMI. This allows you to use your own customized AMI to create WorkSpaces Applications images that support additional instance types beyond the standard stream.* instances.</p>
 
         Args:
-            name: <p>A unique name for the imported image. The name must be between 1 and 100 characters and can contain letters, numbers, underscores, periods, and hyphens.</p>
-            source_ami_id: <p>The ID of the EC2 AMI to import.</p>
-            workspace_image_id: <p>The ID of the Workspaces Image to import.</p>
-            iam_role_arn: <p>The ARN of the IAM role that allows WorkSpaces Applications to access your AMI. The role must have permissions to modify image attributes and describe images, with a trust relationship allowing appstream.amazonaws.com to assume the role.</p>
-            description: <p>An optional description for the imported image. The description must match approved regex patterns and can be up to 256 characters.</p>
-            display_name: <p>An optional display name for the imported image. The display name must match approved regex patterns and can be up to 100 characters.</p>
-            tags: <p>The tags to apply to the imported image. Tags help you organize and manage your WorkSpaces Applications resources.</p>
-            runtime_validation_config: <p>Configuration for runtime validation of the imported image. When specified, WorkSpaces Applications provisions an instance to test streaming functionality, which helps ensure the image is suitable for use.</p>
-            agent_software_version: <p>The version of the WorkSpaces Applications agent to use for the imported image. Choose CURRENT_LATEST to use the agent version available at the time of import, or ALWAYS_LATEST to automatically update to the latest agent version when new versions are released.</p>
-            app_catalog_config: <p>Configuration for the application catalog of the imported image. This allows you to specify applications available for streaming, including their paths, icons, and launch parameters. This field contains sensitive data.</p>
-            dry_run: <p>When set to true, performs validation checks without actually creating the imported image. Use this to verify your configuration before executing the actual import operation.</p>
+            name (str, optional): <p>A unique name for the imported image. The name must be between 1 and 100 characters and can contain letters, numbers, underscores, periods, and hyphens.</p>
+            source_ami_id (str, optional): <p>The ID of the EC2 AMI to import.</p>
+            workspace_image_id (str, optional): <p>The ID of the Workspaces Image to import.</p>
+            iam_role_arn (str, optional): <p>The ARN of the IAM role that allows WorkSpaces Applications to access your AMI. The role must have permissions to modify image attributes and describe images, with a trust relationship allowing appstream.amazonaws.com to assume the role.</p>
+            description (str, optional): <p>An optional description for the imported image. The description must match approved regex patterns and can be up to 256 characters.</p>
+            display_name (str, optional): <p>An optional display name for the imported image. The display name must match approved regex patterns and can be up to 100 characters.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the imported image. Tags help you organize and manage your WorkSpaces Applications resources.</p>
+            runtime_validation_config (capo_appstream.types.runtime_validation_config.RuntimeValidationConfig, optional): <p>Configuration for runtime validation of the imported image. When specified, WorkSpaces Applications provisions an instance to test streaming functionality, which helps ensure the image is suitable for use.</p>
+            agent_software_version (capo_appstream.types.agent_software_version.AgentSoftwareVersion, optional): <p>The version of the WorkSpaces Applications agent to use for the imported image. Choose CURRENT_LATEST to use the agent version available at the time of import, or ALWAYS_LATEST to automatically update to the latest agent version when new versions are released.</p>
+            app_catalog_config (list[capo_appstream.types.application_config.ApplicationConfig], optional): <p>Configuration for the application catalog of the imported image. This allows you to specify applications available for streaming, including their paths, icons, and launch parameters. This field contains sensitive data.</p>
+            dry_run (bool, optional): <p>When set to true, performs validation checks without actually creating the imported image. Use this to verify your configuration before executing the actual import operation.</p>
 
         Raises:
             capo_appstream.errors.dry_run_operation_exception.DryRunOperationException: <p>The exception that is thrown when a dry run operation is requested. This indicates that the validation checks have been performed successfully, but no actual resources were created or modified.</p>
@@ -2287,23 +2287,23 @@ class AsyncAppStreamClient:
         r"""<p>Creates a stack to start streaming applications to users. A stack consists of an associated fleet, user access policies, and storage configurations. </p>
 
         Args:
-            name: <p>The name of the stack.</p>
-            description: <p>The description to display.</p>
-            display_name: <p>The stack name to display.</p>
-            storage_connectors: <p>The storage connectors to enable.</p>
-            redirect_url: <p>The URL that users are redirected to after their streaming session ends.</p>
-            feedback_url: <p>The URL that users are redirected to after they click the Send Feedback link. If no URL is specified, no Send Feedback link is displayed.</p>
-            user_settings: <p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled. </p>
-            application_settings: <p>The persistent application settings for users of a stack. When these settings are enabled, changes that users make to applications and Windows settings are automatically saved after each session and applied to the next session.</p>
-            tags: <p>The tags to associate with the stack. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
-            embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
-            streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
-            content_redirection: <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
-            web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
-            agent_access_config: <p>The configuration for agent access on the stack. If specified, agent access is enabled for the stack.</p>
-            storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
-            network_optimizer_configuration: <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+            name (str, optional): <p>The name of the stack.</p>
+            description (str, optional): <p>The description to display.</p>
+            display_name (str, optional): <p>The stack name to display.</p>
+            storage_connectors (list[capo_appstream.types.storage_connector.StorageConnector], optional): <p>The storage connectors to enable.</p>
+            redirect_url (str, optional): <p>The URL that users are redirected to after their streaming session ends.</p>
+            feedback_url (str, optional): <p>The URL that users are redirected to after they click the Send Feedback link. If no URL is specified, no Send Feedback link is displayed.</p>
+            user_settings (list[capo_appstream.types.user_setting.UserSetting], optional): <p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled. </p>
+            application_settings (capo_appstream.types.application_settings.ApplicationSettings, optional): <p>The persistent application settings for users of a stack. When these settings are enabled, changes that users make to applications and Windows settings are automatically saved after each session and applied to the next session.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the stack. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            access_endpoints (list[capo_appstream.types.access_endpoint.AccessEndpoint], optional): <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
+            embed_host_domains (list[str], optional): <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
+            streaming_experience_settings (capo_appstream.types.streaming_experience_settings.StreamingExperienceSettings, optional): <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            content_redirection (capo_appstream.types.content_redirection.ContentRedirection, optional): <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
+            web_authn_redirection (capo_appstream.types.web_authn_redirection.WebAuthnRedirection, optional): <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
+            agent_access_config (capo_appstream.types.agent_access_config.AgentAccessConfig, optional): <p>The configuration for agent access on the stack. If specified, agent access is enabled for the stack.</p>
+            storage_connector_authentication (capo_appstream.types.storage_connector_authentication.StorageConnectorAuthentication, optional): <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
+            network_optimizer_configuration (capo_appstream.types.network_optimizer_configuration.NetworkOptimizerConfiguration, optional): <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2409,12 +2409,12 @@ class AsyncAppStreamClient:
         """<p>Creates a temporary URL to start an WorkSpaces Applications streaming session for the specified user. A streaming URL enables application streaming to be tested without user setup. </p>
 
         Args:
-            stack_name: <p>The name of the stack.</p>
-            fleet_name: <p>The name of the fleet.</p>
-            user_id: <p>The identifier of the user.</p>
-            application_id: <p>The name of the application to launch after the session starts. This is the name that you specified as <b>Name</b> in the Image Assistant. If your fleet is enabled for the <b>Desktop</b> stream view, you can also choose to launch directly to the operating system desktop. To do so, specify <b>Desktop</b>.</p>
-            validity: <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 60 seconds.</p>
-            session_context: <p>The session context. For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/managing-stacks-fleets.html#managing-stacks-fleets-parameters">Session Context</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            stack_name (str, optional): <p>The name of the stack.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            user_id (str, optional): <p>The identifier of the user.</p>
+            application_id (str, optional): <p>The name of the application to launch after the session starts. This is the name that you specified as <b>Name</b> in the Image Assistant. If your fleet is enabled for the <b>Desktop</b> stream view, you can also choose to launch directly to the operating system desktop. To do so, specify <b>Desktop</b>.</p>
+            validity (int, optional): <p>The time that the streaming URL will be valid, in seconds. Specify a value between 1 and 604800 seconds. The default is 60 seconds.</p>
+            session_context (str, optional): <p>The session context. For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/managing-stacks-fleets.html#managing-stacks-fleets-parameters">Session Context</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -2510,12 +2510,12 @@ class AsyncAppStreamClient:
         """<p>Creates custom branding that customizes the appearance of the streaming application catalog page.</p>
 
         Args:
-            stack_name: <p>The name of the stack for the theme.</p>
-            footer_links: <p>The links that are displayed in the footer of the streaming application catalog page. These links are helpful resources for users, such as the organization's IT support and product marketing sites.</p>
-            title_text: <p>The title that is displayed at the top of the browser tab during users' application streaming sessions.</p>
-            theme_styling: <p>The color theme that is applied to website links, text, and buttons. These colors are also applied as accents in the background for the streaming application catalog page.</p>
-            organization_logo_s3_location: <p>The organization logo that appears on the streaming application catalog page.</p>
-            favicon_s3_location: <p>The S3 location of the favicon. The favicon enables users to recognize their application streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the browser tab for the application streaming site during users' streaming sessions.</p>
+            stack_name (str, optional): <p>The name of the stack for the theme.</p>
+            footer_links (list[capo_appstream.types.theme_footer_link.ThemeFooterLink], optional): <p>The links that are displayed in the footer of the streaming application catalog page. These links are helpful resources for users, such as the organization's IT support and product marketing sites.</p>
+            title_text (str, optional): <p>The title that is displayed at the top of the browser tab during users' application streaming sessions.</p>
+            theme_styling (capo_appstream.types.theme_styling.ThemeStyling, optional): <p>The color theme that is applied to website links, text, and buttons. These colors are also applied as accents in the background for the streaming application catalog page.</p>
+            organization_logo_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The organization logo that appears on the streaming application catalog page.</p>
+            favicon_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The S3 location of the favicon. The favicon enables users to recognize their application streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the browser tab for the application streaming site during users' streaming sessions.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2597,12 +2597,12 @@ class AsyncAppStreamClient:
         r"""<p>Creates a new image with the latest Windows operating system updates, driver updates, and WorkSpaces Applications agent software.</p> <p>For more information, see the "Update an Image by Using Managed WorkSpaces Applications Image Updates" section in <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/administer-images.html">Administer Your WorkSpaces Applications Images</a>, in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
 
         Args:
-            existing_image_name: <p>The name of the image to update.</p>
-            new_image_name: <p>The name of the new image. The name must be unique within the AWS account and Region.</p>
-            new_image_description: <p>The description to display for the new image.</p>
-            new_image_display_name: <p>The name to display for the new image.</p>
-            new_image_tags: <p>The tags to associate with the new image. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            dry_run: <p>Indicates whether to display the status of image update availability before WorkSpaces Applications initiates the process of creating a new updated image. If this value is set to <code>true</code>, WorkSpaces Applications displays whether image updates are available. If this value is set to <code>false</code>, WorkSpaces Applications initiates the process of creating a new updated image without displaying whether image updates are available.</p>
+            existing_image_name (str, optional): <p>The name of the image to update.</p>
+            new_image_name (str, optional): <p>The name of the new image. The name must be unique within the AWS account and Region.</p>
+            new_image_description (str, optional): <p>The description to display for the new image.</p>
+            new_image_display_name (str, optional): <p>The name to display for the new image.</p>
+            new_image_tags (dict[str, str], optional): <p>The tags to associate with the new image. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            dry_run (bool, optional): <p>Indicates whether to display the status of image update availability before WorkSpaces Applications initiates the process of creating a new updated image. If this value is set to <code>true</code>, WorkSpaces Applications displays whether image updates are available. If this value is set to <code>false</code>, WorkSpaces Applications initiates the process of creating a new updated image without displaying whether image updates are available.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2743,11 +2743,11 @@ class AsyncAppStreamClient:
         """<p>Creates a new user in the user pool.</p>
 
         Args:
-            user_name: <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive. During login, if they specify an email address that doesn't use the same capitalization as the email address specified when their user pool account was created, a "user does not exist" error message displays.</p> </note>
-            message_action: <p>The action to take for the welcome email that is sent to a user after the user is created in the user pool. If you specify SUPPRESS, no email is sent. If you specify RESEND, do not specify the first name or last name of the user. If the value is null, the email is sent. </p> <note> <p>The temporary password in the welcome email is valid for only 7 days. If users don’t set their passwords within 7 days, you must send them a new welcome email.</p> </note>
-            first_name: <p>The first name, or given name, of the user.</p>
-            last_name: <p>The last name, or surname, of the user.</p>
-            authentication_type: <p>The authentication type for the user. You must specify USERPOOL. </p>
+            user_name (str, optional): <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive. During login, if they specify an email address that doesn't use the same capitalization as the email address specified when their user pool account was created, a "user does not exist" error message displays.</p> </note>
+            message_action (capo_appstream.types.message_action.MessageAction, optional): <p>The action to take for the welcome email that is sent to a user after the user is created in the user pool. If you specify SUPPRESS, no email is sent. If you specify RESEND, do not specify the first name or last name of the user. If the value is null, the email is sent. </p> <note> <p>The temporary password in the welcome email is valid for only 7 days. If users don’t set their passwords within 7 days, you must send them a new welcome email.</p> </note>
+            first_name (str, optional): <p>The first name, or given name, of the user.</p>
+            last_name (str, optional): <p>The last name, or surname, of the user.</p>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the user. You must specify USERPOOL. </p>
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
@@ -2824,7 +2824,7 @@ class AsyncAppStreamClient:
         """<p>Deletes an app block.</p>
 
         Args:
-            name: <p>The name of the app block.</p>
+            name (str, optional): <p>The name of the app block.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2884,7 +2884,7 @@ class AsyncAppStreamClient:
         """<p>Deletes an app block builder.</p> <p>An app block builder can only be deleted when it has no association with an app block.</p>
 
         Args:
-            name: <p>The name of the app block builder.</p>
+            name (str, optional): <p>The name of the app block builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -2945,7 +2945,7 @@ class AsyncAppStreamClient:
         """<p>Deletes an application.</p>
 
         Args:
-            name: <p>The name of the application.</p>
+            name (str, optional): <p>The name of the application.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3008,7 +3008,7 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified Directory Config object from WorkSpaces Applications. This object includes the information required to join streaming instances to an Active Directory domain.</p>
 
         Args:
-            directory_name: <p>The name of the directory configuration.</p>
+            directory_name (str, optional): <p>The name of the directory configuration.</p>
 
         Raises:
             capo_appstream.errors.resource_in_use_exception.ResourceInUseException: <p>The specified resource is in use.</p>
@@ -3068,8 +3068,8 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified entitlement.</p>
 
         Args:
-            name: <p>The name of the entitlement.</p>
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
+            name (str, optional): <p>The name of the entitlement.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3132,7 +3132,7 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified fleet.</p>
 
         Args:
-            name: <p>The name of the fleet.</p>
+            name (str, optional): <p>The name of the fleet.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3192,7 +3192,7 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified image. You cannot delete an image when it is in use. After you delete an image, you cannot provision new capacity using the image.</p>
 
         Args:
-            name: <p>The name of the image.</p>
+            name (str, optional): <p>The name of the image.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3253,7 +3253,7 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified image builder and releases the capacity.</p>
 
         Args:
-            name: <p>The name of the image builder.</p>
+            name (str, optional): <p>The name of the image builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3316,8 +3316,8 @@ class AsyncAppStreamClient:
         """<p>Deletes permissions for the specified private image. After you delete permissions for an image, AWS accounts to which you previously granted these permissions can no longer use the image.</p>
 
         Args:
-            name: <p>The name of the private image.</p>
-            shared_account_id: <p>The 12-digit identifier of the AWS account for which to delete image permissions.</p>
+            name (str, optional): <p>The name of the private image.</p>
+            shared_account_id (str, optional): <p>The 12-digit identifier of the AWS account for which to delete image permissions.</p>
 
         Raises:
             capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException: <p>The specified resource exists and is not in use, but isn't available.</p>
@@ -3378,7 +3378,7 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified stack. After the stack is deleted, the application streaming environment provided by the stack is no longer available to users. Also, any reservations made for application streaming sessions for the stack are released.</p>
 
         Args:
-            name: <p>The name of the stack.</p>
+            name (str, optional): <p>The name of the stack.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3439,7 +3439,7 @@ class AsyncAppStreamClient:
         """<p>Deletes custom branding that customizes the appearance of the streaming application catalog page.</p>
 
         Args:
-            stack_name: <p>The name of the stack for the theme.</p>
+            stack_name (str, optional): <p>The name of the stack for the theme.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -3553,8 +3553,8 @@ class AsyncAppStreamClient:
         """<p>Deletes a user from the user pool.</p>
 
         Args:
-            user_name: <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
-            authentication_type: <p>The authentication type for the user. You must specify USERPOOL.</p>
+            user_name (str, optional): <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the user. You must specify USERPOOL.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -3626,10 +3626,10 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more app block builder associations.</p>
 
         Args:
-            app_block_arn: <p>The ARN of the app block.</p>
-            app_block_builder_name: <p>The name of the app block builder.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            app_block_arn (str, optional): <p>The ARN of the app block.</p>
+            app_block_builder_name (str, optional): <p>The name of the app block builder.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -3723,9 +3723,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more app block builders.</p>
 
         Args:
-            names: <p>The names of the app block builders.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            max_results: <p>The maximum size of each page of results. The maximum value is 25.</p>
+            names (list[str], optional): <p>The names of the app block builders.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum size of each page of results. The maximum value is 25.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -3812,9 +3812,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more app blocks.</p>
 
         Args:
-            arns: <p>The ARNs of the app blocks.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            max_results: <p>The maximum size of each page of results.</p>
+            arns (list[str], optional): <p>The ARNs of the app blocks.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -3880,10 +3880,10 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more application fleet associations. Either ApplicationArn or FleetName must be specified.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet.</p>
-            application_arn: <p>The ARN of the application.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            application_arn (str, optional): <p>The ARN of the application.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -3950,9 +3950,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more applications.</p>
 
         Args:
-            arns: <p>The ARNs for the applications.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            max_results: <p>The maximum size of each page of results.</p>
+            arns (list[str], optional): <p>The ARNs for the applications.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -4017,9 +4017,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves license included application usage information.</p>
 
         Args:
-            billing_period: <p>Billing period for the usage record.</p> <p>Specify the value in <i>yyyy-mm</i> format. For example, for August 2025, use <i>2025-08</i>.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>Token for pagination of results.</p>
+            billing_period (str, optional): <p>Billing period for the usage record.</p> <p>Specify the value in <i>yyyy-mm</i> format. For example, for August 2025, use <i>2025-08</i>.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>Token for pagination of results.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -4087,9 +4087,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified Directory Config objects for WorkSpaces Applications, if the names for these objects are provided. Otherwise, all Directory Config objects in the account are described. These objects include the configuration information required to join fleets and image builders to Microsoft Active Directory domains. </p> <p>Although the response syntax in this topic includes the account password, this password is not returned in the actual response.</p>
 
         Args:
-            directory_names: <p>The directory names.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            directory_names (list[str], optional): <p>The directory names.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -4166,10 +4166,10 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one of more entitlements.</p>
 
         Args:
-            name: <p>The name of the entitlement.</p>
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            max_results: <p>The maximum size of each page of results.</p>
+            name (str, optional): <p>The name of the entitlement.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
 
         Raises:
             capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>The entitlement can't be found.</p>
@@ -4236,8 +4236,8 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified fleets, if the fleet names are provided. Otherwise, all fleets in the account are described.</p>
 
         Args:
-            names: <p>The names of the fleets to describe.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            names (list[str], optional): <p>The names of the fleets to describe.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -4301,11 +4301,11 @@ class AsyncAppStreamClient:
         """Wait for fleet_started.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            names: <p>The names of the fleets to describe.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            names (list[str], optional): <p>The names of the fleets to describe.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4370,11 +4370,11 @@ class AsyncAppStreamClient:
         """Wait for fleet_stopped.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            names: <p>The names of the fleets to describe.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            names (list[str], optional): <p>The names of the fleets to describe.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4437,9 +4437,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified image builders, if the image builder names are provided. Otherwise, all image builders in the account are described.</p> <p>The description of each image builder includes its agent access configuration, if agent access is enabled.</p>
 
         Args:
-            names: <p>The names of the image builders to describe.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            names (list[str], optional): <p>The names of the image builders to describe.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -4506,10 +4506,10 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes the permissions for shared AWS account IDs on a private image that you own. </p>
 
         Args:
-            name: <p>The name of the private image for which to describe permissions. The image must be one that you own. </p>
-            max_results: <p>The maximum size of each page of results.</p>
-            shared_aws_account_ids: <p>The 12-digit identifier of one or more AWS accounts with which the image is shared.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            name (str, optional): <p>The name of the private image for which to describe permissions. The image must be one that you own. </p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            shared_aws_account_ids (list[str], optional): <p>The 12-digit identifier of one or more AWS accounts with which the image is shared.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -4605,11 +4605,11 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified images, if the image names or image ARNs are provided. Otherwise, all images in the account are described.</p>
 
         Args:
-            names: <p>The names of the public or private images to describe.</p>
-            arns: <p>The ARNs of the public, private, and shared images to describe.</p>
-            type: <p>The type of image (public, private, or shared) to describe. </p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            max_results: <p>The maximum size of each page of results.</p>
+            names (list[str], optional): <p>The names of the public or private images to describe.</p>
+            arns (list[str], optional): <p>The ARNs of the public, private, and shared images to describe.</p>
+            type (capo_appstream.types.visibility_type.VisibilityType, optional): <p>The type of image (public, private, or shared) to describe. </p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -4712,13 +4712,13 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes the streaming sessions for a specified stack and fleet. If a UserId is provided for the stack and fleet, only streaming sessions for that user are described. If an authentication type is not provided, the default is to authenticate users using a streaming URL.</p>
 
         Args:
-            stack_name: <p>The name of the stack. This value is case-sensitive.</p>
-            fleet_name: <p>The name of the fleet. This value is case-sensitive.</p>
-            user_id: <p>The user identifier (ID). If you specify a user ID, you must also specify the authentication type.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            limit: <p>The size of each page of results. The default value is 20 and the maximum value is 50.</p>
-            authentication_type: <p>The authentication method. Specify <code>API</code> for a user authenticated using a streaming URL or <code>SAML</code> for a SAML federated user. The default is to authenticate users using a streaming URL.</p>
-            instance_id: <p>The identifier for the instance hosting the session.</p>
+            stack_name (str, optional): <p>The name of the stack. This value is case-sensitive.</p>
+            fleet_name (str, optional): <p>The name of the fleet. This value is case-sensitive.</p>
+            user_id (str, optional): <p>The user identifier (ID). If you specify a user ID, you must also specify the authentication type.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            limit (int, optional): <p>The size of each page of results. The default value is 20 and the maximum value is 50.</p>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication method. Specify <code>API</code> for a user authenticated using a streaming URL or <code>SAML</code> for a SAML federated user. The default is to authenticate users using a streaming URL.</p>
+            instance_id (str, optional): <p>The identifier for the instance hosting the session.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -4790,9 +4790,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves license included application associations for a specified resource.</p>
 
         Args:
-            associated_resource: <p>The ARN of the resource to describe software associations. Possible resources are Image and ImageBuilder.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation.</p>
+            associated_resource (str, optional): <p>The ARN of the resource to describe software associations. Possible resources are Image and ImageBuilder.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -4856,8 +4856,8 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified stacks, if the stack names are provided. Otherwise, all stacks in the account are described.</p>
 
         Args:
-            names: <p>The names of the stacks to describe.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            names (list[str], optional): <p>The names of the stacks to describe.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -4917,7 +4917,7 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes the theme for a specified stack. A theme is custom branding that customizes the appearance of the streaming application catalog page.</p>
 
         Args:
-            stack_name: <p>The name of the stack for the theme.</p>
+            stack_name (str, optional): <p>The name of the stack for the theme.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -4977,8 +4977,8 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more usage report subscriptions.</p>
 
         Args:
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
@@ -5043,9 +5043,9 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes one or more specified users in the user pool.</p>
 
         Args:
-            authentication_type: <p>The authentication type for the users in the user pool to describe. You must specify USERPOOL.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the users in the user pool to describe. You must specify USERPOOL.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -5123,11 +5123,11 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list that describes the UserStackAssociation objects. You must specify either or both of the following:</p> <ul> <li> <p>The stack name</p> </li> <li> <p>The user name (email address of the user associated with the stack) and the authentication type for the user</p> </li> </ul>
 
         Args:
-            stack_name: <p>The name of the stack that is associated with the user.</p>
-            user_name: <p>The email address of the user who is associated with the stack.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
-            authentication_type: <p>The authentication type for the user who is associated with the stack. You must specify USERPOOL.</p>
-            max_results: <p>The maximum size of each page of results.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            stack_name (str, optional): <p>The name of the stack that is associated with the user.</p>
+            user_name (str, optional): <p>The email address of the user who is associated with the stack.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the user who is associated with the stack. You must specify USERPOOL.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
@@ -5220,8 +5220,8 @@ class AsyncAppStreamClient:
         """<p>Disables the specified user in the user pool. Users can't sign in to WorkSpaces Applications until they are re-enabled. This action does not delete the user. </p>
 
         Args:
-            user_name: <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
-            authentication_type: <p>The authentication type for the user. You must specify USERPOOL.</p>
+            user_name (str, optional): <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive.</p> </note>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the user. You must specify USERPOOL.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -5292,8 +5292,8 @@ class AsyncAppStreamClient:
         """<p>Disassociates a specified app block builder from a specified app block.</p>
 
         Args:
-            app_block_arn: <p>The ARN of the app block.</p>
-            app_block_builder_name: <p>The name of the app block builder.</p>
+            app_block_arn (str, optional): <p>The ARN of the app block.</p>
+            app_block_builder_name (str, optional): <p>The name of the app block builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -5357,8 +5357,8 @@ class AsyncAppStreamClient:
         """<p>Disassociates the specified application from the fleet.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet.</p>
-            application_arn: <p>The ARN of the application.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            application_arn (str, optional): <p>The ARN of the application.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -5422,9 +5422,9 @@ class AsyncAppStreamClient:
         """<p>Deletes the specified application from the specified entitlement.</p>
 
         Args:
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
-            entitlement_name: <p>The name of the entitlement.</p>
-            application_identifier: <p>The identifier of the application to remove from the entitlement.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
+            entitlement_name (str, optional): <p>The name of the entitlement.</p>
+            application_identifier (str, optional): <p>The identifier of the application to remove from the entitlement.</p>
 
         Raises:
             capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>The entitlement can't be found.</p>
@@ -5489,8 +5489,8 @@ class AsyncAppStreamClient:
         """<p>Disassociates the specified fleet from the specified stack.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet.</p>
-            stack_name: <p>The name of the stack.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            stack_name (str, optional): <p>The name of the stack.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -5554,8 +5554,8 @@ class AsyncAppStreamClient:
         """<p>Removes license included application(s) association(s) from an image builder instance.</p>
 
         Args:
-            image_builder_name: <p>The name of the target image builder instance.</p>
-            software_names: <p>The list of license included applications to disassociate from the image builder.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
+            image_builder_name (str, optional): <p>The name of the target image builder instance.</p>
+            software_names (list[str], optional): <p>The list of license included applications to disassociate from the image builder.</p> <p>Possible values include the following:</p> <ul> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Professional_Plus_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Professional_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Professional_64Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Office_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2021_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_32Bit</p> </li> <li> <p>Microsoft_Visio_2024_LTSC_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2021_Standard_64Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_32Bit</p> </li> <li> <p>Microsoft_Project_2024_Standard_64Bit</p> </li> </ul>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -5620,7 +5620,7 @@ class AsyncAppStreamClient:
         """<p>Drains the instance hosting the specified streaming session. The instance stops accepting new sessions while existing sessions continue uninterrupted. Once all sessions end, the instance is reclaimed and replaced. This only applies to multi-session fleets.</p>
 
         Args:
-            session_id: <p>The identifier of the streaming session.</p>
+            session_id (str, optional): <p>The identifier of the streaming session.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -5683,8 +5683,8 @@ class AsyncAppStreamClient:
         """<p>Enables a user in the user pool. After being enabled, users can sign in to WorkSpaces Applications and open applications from the stacks to which they are assigned.</p>
 
         Args:
-            user_name: <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive. During login, if they specify an email address that doesn't use the same capitalization as the email address specified when their user pool account was created, a "user does not exist" error message displays. </p> </note>
-            authentication_type: <p>The authentication type for the user. You must specify USERPOOL.</p>
+            user_name (str, optional): <p>The email address of the user.</p> <note> <p>Users' email addresses are case-sensitive. During login, if they specify an email address that doesn't use the same capitalization as the email address specified when their user pool account was created, a "user does not exist" error message displays. </p> </note>
+            authentication_type (capo_appstream.types.authentication_type.AuthenticationType, optional): <p>The authentication type for the user. You must specify USERPOOL.</p>
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
@@ -5752,7 +5752,7 @@ class AsyncAppStreamClient:
         """<p>Immediately stops the specified streaming session.</p>
 
         Args:
-            session_id: <p>The identifier of the streaming session.</p>
+            session_id (str, optional): <p>The identifier of the streaming session.</p>
 
         Raises:
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5809,7 +5809,7 @@ class AsyncAppStreamClient:
         """<p>Retrieves information about an export image task, including its current state, progress, and any error details.</p>
 
         Args:
-            task_id: <p>The unique identifier of the export image task to retrieve information about.</p>
+            task_id (str, optional): <p>The unique identifier of the export image task to retrieve information about.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -5871,8 +5871,8 @@ class AsyncAppStreamClient:
         """<p>Retrieves the name of the fleet that is associated with the specified stack.</p>
 
         Args:
-            stack_name: <p>The name of the stack.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            stack_name (str, optional): <p>The name of the stack.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5934,8 +5934,8 @@ class AsyncAppStreamClient:
         """<p>Retrieves the name of the stack with which the specified fleet is associated.</p>
 
         Args:
-            fleet_name: <p>The name of the fleet.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            fleet_name (str, optional): <p>The name of the fleet.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_appstream.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -5997,10 +5997,10 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list of entitled applications.</p>
 
         Args:
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
-            entitlement_name: <p>The name of the entitlement.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            max_results: <p>The maximum size of each page of results.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
+            entitlement_name (str, optional): <p>The name of the entitlement.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum size of each page of results.</p>
 
         Raises:
             capo_appstream.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>The entitlement can't be found.</p>
@@ -6070,9 +6070,9 @@ class AsyncAppStreamClient:
         """<p>Lists export image tasks, with optional filtering and pagination. Use this operation to monitor the status of multiple export operations.</p>
 
         Args:
-            filters: <p>Optional filters to apply when listing export image tasks. Filters help you narrow down the results based on specific criteria.</p>
-            max_results: <p>The maximum number of export image tasks to return in a single request. The valid range is 1-500, with a default of 50.</p>
-            next_token: <p>The pagination token from a previous request. Use this to retrieve the next page of results when there are more tasks than the MaxResults limit.</p>
+            filters (list[capo_appstream.types.filter.Filter], optional): <p>Optional filters to apply when listing export image tasks. Filters help you narrow down the results based on specific criteria.</p>
+            max_results (int, optional): <p>The maximum number of export image tasks to return in a single request. The valid range is 1-500, with a default of 50.</p>
+            next_token (str, optional): <p>The pagination token from a previous request. Use this to retrieve the next page of results when there are more tasks than the MaxResults limit.</p>
 
         Raises:
             capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException: <p>The attempted operation is not permitted.</p>
@@ -6134,7 +6134,7 @@ class AsyncAppStreamClient:
         """<p>Retrieves a list of all tags for the specified WorkSpaces Applications resource. You can tag WorkSpaces Applications image builders, images, fleets, and stacks.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -6194,7 +6194,7 @@ class AsyncAppStreamClient:
         """<p>Starts an app block builder.</p> <p>An app block builder can only be started when it's associated with an app block.</p> <p>Starting an app block builder starts a new instance, which is equivalent to an elastic fleet instance with application builder assistance functionality.</p>
 
         Args:
-            name: <p>The name of the app block builder.</p>
+            name (str, optional): <p>The name of the app block builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6258,7 +6258,7 @@ class AsyncAppStreamClient:
         """<p>Starts the specified fleet.</p>
 
         Args:
-            name: <p>The name of the fleet.</p>
+            name (str, optional): <p>The name of the fleet.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6326,8 +6326,8 @@ class AsyncAppStreamClient:
         """<p>Starts the specified image builder.</p>
 
         Args:
-            name: <p>The name of the image builder.</p>
-            appstream_agent_version: <p>The version of the WorkSpaces Applications agent to use for this image builder. To use the latest version of the WorkSpaces Applications agent, specify [LATEST]. </p>
+            name (str, optional): <p>The name of the image builder.</p>
+            appstream_agent_version (str, optional): <p>The version of the WorkSpaces Applications agent to use for this image builder. To use the latest version of the WorkSpaces Applications agent, specify [LATEST]. </p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6397,8 +6397,8 @@ class AsyncAppStreamClient:
         """<p>Initiates license included applications deployment to an image builder instance.</p>
 
         Args:
-            image_builder_name: <p>The name of the target image builder instance.</p>
-            retry_failed_deployments: <p>Whether to retry previously failed license included application deployments.</p>
+            image_builder_name (str, optional): <p>The name of the target image builder instance.</p>
+            retry_failed_deployments (bool, optional): <p>Whether to retry previously failed license included application deployments.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6460,7 +6460,7 @@ class AsyncAppStreamClient:
         """<p>Stops an app block builder.</p> <p>Stopping an app block builder terminates the instance, and the instance state is not persisted.</p>
 
         Args:
-            name: <p>The name of the app block builder.</p>
+            name (str, optional): <p>The name of the app block builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6520,7 +6520,7 @@ class AsyncAppStreamClient:
         """<p>Stops the specified fleet.</p>
 
         Args:
-            name: <p>The name of the fleet.</p>
+            name (str, optional): <p>The name of the fleet.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6579,7 +6579,7 @@ class AsyncAppStreamClient:
         """<p>Stops the specified image builder.</p>
 
         Args:
-            name: <p>The name of the image builder.</p>
+            name (str, optional): <p>The name of the image builder.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6640,8 +6640,8 @@ class AsyncAppStreamClient:
         r"""<p>Adds or overwrites one or more tags for the specified WorkSpaces Applications resource. You can tag WorkSpaces Applications image builders, images, fleets, and stacks.</p> <p>Each tag consists of a key and an optional value. If a resource already has a tag with the same key, this operation updates its value.</p> <p>To list the current tags for your resources, use <a>ListTagsForResource</a>. To disassociate tags from your resources, use <a>UntagResource</a>.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags to associate. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str], optional): <p>The tags to associate. A tag is a key-value pair, and the value is optional. For example, Environment=Test. If you do not specify a value, Environment=. </p> <p>If you do not specify a value, the value is set to an empty string.</p> <p>Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following special characters: </p> <p>_ . : / = + \ - @</p>
 
         Raises:
             capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException: <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
@@ -6704,8 +6704,8 @@ class AsyncAppStreamClient:
         """<p>Disassociates one or more specified tags from the specified WorkSpaces Applications resource.</p> <p>To list the current tags for your resources, use <a>ListTagsForResource</a>.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html">Tagging Your Resources</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys for the tags to disassociate.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str], optional): <p>The tag keys for the tags to disassociate.</p>
 
         Raises:
             capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
@@ -6783,17 +6783,17 @@ class AsyncAppStreamClient:
         """<p>Updates an app block builder.</p> <p>If the app block builder is in the <code>STARTING</code> or <code>STOPPING</code> state, you can't update it. If the app block builder is in the <code>RUNNING</code> state, you can only update the DisplayName and Description. If the app block builder is in the <code>STOPPED</code> state, you can update any attribute except the Name.</p>
 
         Args:
-            name: <p>The unique name for the app block builder.</p>
-            description: <p>The description of the app block builder.</p>
-            display_name: <p>The display name of the app block builder.</p>
-            platform: <p>The platform of the app block builder.</p> <p> <code>WINDOWS_SERVER_2019</code> is the only valid value.</p>
-            instance_type: <p>The instance type to use when launching the app block builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
-            vpc_config: <p>The VPC configuration for the app block builder.</p> <p>App block builders require that you specify at least two subnets in different availability zones.</p>
-            enable_default_internet_access: <p>Enables or disables default internet access for the app block builder.</p>
-            iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To assume a role, the app block builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>
-            attributes_to_delete: <p>The attributes to delete from the app block builder.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+            name (str, optional): <p>The unique name for the app block builder.</p>
+            description (str, optional): <p>The description of the app block builder.</p>
+            display_name (str, optional): <p>The display name of the app block builder.</p>
+            platform (capo_appstream.types.platform_type.PlatformType, optional): <p>The platform of the app block builder.</p> <p> <code>WINDOWS_SERVER_2019</code> is the only valid value.</p>
+            instance_type (str, optional): <p>The instance type to use when launching the app block builder. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
+            vpc_config (capo_appstream.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the app block builder.</p> <p>App block builders require that you specify at least two subnets in different availability zones.</p>
+            enable_default_internet_access (bool, optional): <p>Enables or disables default internet access for the app block builder.</p>
+            iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To assume a role, the app block builder calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            access_endpoints (list[capo_appstream.types.access_endpoint.AccessEndpoint], optional): <p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the app block builder only through the specified endpoints.</p>
+            attributes_to_delete (list[capo_appstream.types.app_block_builder_attribute.AppBlockBuilderAttribute], optional): <p>The attributes to delete from the app block builder.</p>
+            disable_imdsv1 (bool, optional): <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6894,15 +6894,15 @@ class AsyncAppStreamClient:
         """<p>Updates the specified application.</p>
 
         Args:
-            name: <p>The name of the application. This name is visible to users when display name is not specified.</p>
-            display_name: <p>The display name of the application. This name is visible to users in the application catalog.</p>
-            description: <p>The description of the application.</p>
-            icon_s3_location: <p>The icon S3 location of the application.</p>
-            launch_path: <p>The launch path of the application.</p>
-            working_directory: <p>The working directory of the application.</p>
-            launch_parameters: <p>The launch parameters of the application.</p>
-            app_block_arn: <p>The ARN of the app block.</p>
-            attributes_to_delete: <p>The attributes to delete for an application.</p>
+            name (str, optional): <p>The name of the application. This name is visible to users when display name is not specified.</p>
+            display_name (str, optional): <p>The display name of the application. This name is visible to users in the application catalog.</p>
+            description (str, optional): <p>The description of the application.</p>
+            icon_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The icon S3 location of the application.</p>
+            launch_path (str, optional): <p>The launch path of the application.</p>
+            working_directory (str, optional): <p>The working directory of the application.</p>
+            launch_parameters (str, optional): <p>The launch parameters of the application.</p>
+            app_block_arn (str, optional): <p>The ARN of the app block.</p>
+            attributes_to_delete (list[capo_appstream.types.application_attribute.ApplicationAttribute], optional): <p>The attributes to delete for an application.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -6989,10 +6989,10 @@ class AsyncAppStreamClient:
         """<p>Updates the specified Directory Config object in WorkSpaces Applications. This object includes the configuration information required to join fleets and image builders to Microsoft Active Directory domains.</p>
 
         Args:
-            directory_name: <p>The name of the Directory Config object.</p>
-            organizational_unit_distinguished_names: <p>The distinguished names of the organizational units for computer accounts.</p>
-            service_account_credentials: <p>The credentials for the service account used by the fleet or image builder to connect to the directory.</p>
-            certificate_based_auth_properties: <p>The certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider (IdP) user identities to Active Directory domain-joined streaming instances. Fallback is turned on by default when certificate-based authentication is <b>Enabled</b> . Fallback allows users to log in using their AD domain password if certificate-based authentication is unsuccessful, or to unlock a desktop lock screen. <b>Enabled_no_directory_login_fallback</b> enables certificate-based authentication, but does not allow users to log in using their AD domain password. Users will be disconnected to re-authenticate using certificates.</p>
+            directory_name (str, optional): <p>The name of the Directory Config object.</p>
+            organizational_unit_distinguished_names (list[str], optional): <p>The distinguished names of the organizational units for computer accounts.</p>
+            service_account_credentials (capo_appstream.types.service_account_credentials.ServiceAccountCredentials, optional): <p>The credentials for the service account used by the fleet or image builder to connect to the directory.</p>
+            certificate_based_auth_properties (capo_appstream.types.certificate_based_auth_properties.CertificateBasedAuthProperties, optional): <p>The certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider (IdP) user identities to Active Directory domain-joined streaming instances. Fallback is turned on by default when certificate-based authentication is <b>Enabled</b> . Fallback allows users to log in using their AD domain password if certificate-based authentication is unsuccessful, or to unlock a desktop lock screen. <b>Enabled_no_directory_login_fallback</b> enables certificate-based authentication, but does not allow users to log in using their AD domain password. Users will be disconnected to re-authenticate using certificates.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7099,11 +7099,11 @@ class AsyncAppStreamClient:
         """<p>Updates the specified entitlement.</p>
 
         Args:
-            name: <p>The name of the entitlement.</p>
-            stack_name: <p>The name of the stack with which the entitlement is associated.</p>
-            description: <p>The description of the entitlement.</p>
-            app_visibility: <p>Specifies whether all or only selected apps are entitled.</p>
-            attributes: <p>The attributes of the entitlement.</p>
+            name (str, optional): <p>The name of the entitlement.</p>
+            stack_name (str, optional): <p>The name of the stack with which the entitlement is associated.</p>
+            description (str, optional): <p>The description of the entitlement.</p>
+            app_visibility (capo_appstream.types.app_visibility.AppVisibility, optional): <p>Specifies whether all or only selected apps are entitled.</p>
+            attributes (list[capo_appstream.types.entitlement_attribute.EntitlementAttribute], optional): <p>The attributes of the entitlement.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7221,30 +7221,30 @@ class AsyncAppStreamClient:
         """<p>Updates the specified fleet.</p> <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except the fleet name.</p> <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based on the fleet type:</p> <ul> <li> <p>Always-On and On-Demand fleet types</p> <p>You can update the <code>DisplayName</code>, <code>ComputeCapacity</code>, <code>ImageARN</code>, <code>ImageName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, and <code>RootVolumeConfig</code>, and <code>DisconnectTimeoutInSeconds</code> attributes.</p> </li> <li> <p>Elastic fleet type</p> <p>You can update the <code>DisplayName</code>, <code>IdleDisconnectTimeoutInSeconds</code>, <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code> and <code>UsbDeviceFilterStrings</code> attributes.</p> </li> </ul> <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>
 
         Args:
-            image_name: <p>The name of the image used to create the fleet.</p>
-            image_arn: <p>The ARN of the public, private, or shared image to use.</p>
-            name: <p>A unique name for the fleet.</p>
-            instance_type: <p>The instance type to use when launching fleet instances. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul> <p>The following instance types are available for Elastic fleets:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
-            compute_capacity: <p>The desired capacity for the fleet. This is not allowed for Elastic fleets.</p>
-            vpc_config: <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones. </p>
-            max_user_duration_in_seconds: <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
-            disconnect_timeout_in_seconds: <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
-            delete_vpc_config: <p>Deletes the VPC association for the specified fleet.</p>
-            description: <p>The description to display.</p>
-            display_name: <p>The fleet name to display.</p>
-            enable_default_internet_access: <p>Enables or disables default internet access for the fleet.</p>
-            domain_join_info: <p>The name of the directory and organizational unit (OU) to use to join the fleet to a Microsoft Active Directory domain. </p>
-            idle_disconnect_timeout_in_seconds: <p>The amount of time that users can be idle (inactive) before they are disconnected from their streaming session and the <code>DisconnectTimeoutInSeconds</code> time interval begins. Users are notified before they are disconnected due to inactivity. If users try to reconnect to the streaming session before the time interval specified in <code>DisconnectTimeoutInSeconds</code> elapses, they are connected to their previous session. Users are considered idle when they stop providing keyboard or mouse input during their streaming session. File uploads and downloads, audio in, audio out, and pixels changing do not qualify as user activity. If users continue to be idle after the time interval in <code>IdleDisconnectTimeoutInSeconds</code> elapses, they are disconnected. </p> <p>To prevent users from being disconnected due to inactivity, specify a value of 0. Otherwise, specify a value between 60 and 36000. The default value is 0.</p> <note> <p>If you enable this feature, we recommend that you specify a value that corresponds exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do this, the value is rounded to the nearest minute. For example, if you specify a value of 70, users are disconnected after 1 minute of inactivity. If you specify a value that is at the midpoint between two different minutes, the value is rounded up. For example, if you specify a value of 90, users are disconnected after 2 minutes of inactivity. </p> </note>
-            attributes_to_delete: <p>The fleet attributes to delete.</p>
-            iam_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a fleet instance calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
-            stream_view: <p>The WorkSpaces Applications view that is displayed to your users when they stream from the fleet. When <code>APP</code> is specified, only the windows of applications opened by users display. When <code>DESKTOP</code> is specified, the standard desktop that is provided by the operating system displays.</p> <p>The default value is <code>APP</code>.</p>
-            platform: <p>The platform of the fleet. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets. </p>
-            max_concurrent_sessions: <p>The maximum number of concurrent sessions for a fleet.</p>
-            usb_device_filter_strings: <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
-            session_script_s3_location: <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets. </p>
-            max_sessions_per_instance: <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
-            disable_imdsv1: <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>
-            root_volume_config: <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
+            image_name (str, optional): <p>The name of the image used to create the fleet.</p>
+            image_arn (str, optional): <p>The ARN of the public, private, or shared image to use.</p>
+            name (str, optional): <p>A unique name for the fleet.</p>
+            instance_type (str, optional): <p>The instance type to use when launching fleet instances. The following instance types are available:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> <li> <p>stream.compute.large</p> </li> <li> <p>stream.compute.xlarge</p> </li> <li> <p>stream.compute.2xlarge</p> </li> <li> <p>stream.compute.4xlarge</p> </li> <li> <p>stream.compute.8xlarge</p> </li> <li> <p>stream.memory.large</p> </li> <li> <p>stream.memory.xlarge</p> </li> <li> <p>stream.memory.2xlarge</p> </li> <li> <p>stream.memory.4xlarge</p> </li> <li> <p>stream.memory.8xlarge</p> </li> <li> <p>stream.memory.z1d.large</p> </li> <li> <p>stream.memory.z1d.xlarge</p> </li> <li> <p>stream.memory.z1d.2xlarge</p> </li> <li> <p>stream.memory.z1d.3xlarge</p> </li> <li> <p>stream.memory.z1d.6xlarge</p> </li> <li> <p>stream.memory.z1d.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.xlarge</p> </li> <li> <p>stream.graphics.g4dn.2xlarge</p> </li> <li> <p>stream.graphics.g4dn.4xlarge</p> </li> <li> <p>stream.graphics.g4dn.8xlarge</p> </li> <li> <p>stream.graphics.g4dn.12xlarge</p> </li> <li> <p>stream.graphics.g4dn.16xlarge</p> </li> <li> <p>stream.graphics.g5.xlarge</p> </li> <li> <p>stream.graphics.g5.2xlarge</p> </li> <li> <p>stream.graphics.g5.4xlarge</p> </li> <li> <p>stream.graphics.g5.8xlarge</p> </li> <li> <p>stream.graphics.g5.16xlarge</p> </li> <li> <p>stream.graphics.g5.12xlarge</p> </li> <li> <p>stream.graphics.g5.24xlarge</p> </li> <li> <p>stream.graphics.g6.xlarge</p> </li> <li> <p>stream.graphics.g6.2xlarge</p> </li> <li> <p>stream.graphics.g6.4xlarge</p> </li> <li> <p>stream.graphics.g6.8xlarge</p> </li> <li> <p>stream.graphics.g6.16xlarge</p> </li> <li> <p>stream.graphics.g6.12xlarge</p> </li> <li> <p>stream.graphics.g6.24xlarge</p> </li> <li> <p>stream.graphics.gr6.4xlarge</p> </li> <li> <p>stream.graphics.gr6.8xlarge</p> </li> <li> <p>stream.graphics.g6f.large</p> </li> <li> <p>stream.graphics.g6f.xlarge</p> </li> <li> <p>stream.graphics.g6f.2xlarge</p> </li> <li> <p>stream.graphics.g6f.4xlarge</p> </li> <li> <p>stream.graphics.gr6f.4xlarge</p> </li> <li> <p>stream.graphics.g7.2xlarge</p> </li> <li> <p>stream.graphics.g7.4xlarge</p> </li> <li> <p>stream.graphics.g7.8xlarge</p> </li> <li> <p>stream.graphics.g7.12xlarge</p> </li> <li> <p>stream.graphics.g7.24xlarge</p> </li> <li> <p>stream.graphics.g7.48xlarge</p> </li> </ul> <p>The following instance types are available for Elastic fleets:</p> <ul> <li> <p>stream.standard.small</p> </li> <li> <p>stream.standard.medium</p> </li> <li> <p>stream.standard.large</p> </li> <li> <p>stream.standard.xlarge</p> </li> <li> <p>stream.standard.2xlarge</p> </li> </ul>
+            compute_capacity (capo_appstream.types.compute_capacity.ComputeCapacity, optional): <p>The desired capacity for the fleet. This is not allowed for Elastic fleets.</p>
+            vpc_config (capo_appstream.types.vpc_config.VpcConfig, optional): <p>The VPC configuration for the fleet. This is required for Elastic fleets, but not required for other fleet types. Elastic fleets require that you specify at least two subnets in different availability zones. </p>
+            max_user_duration_in_seconds (int, optional): <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.</p> <p>Specify a value between 600 and 432000.</p>
+            disconnect_timeout_in_seconds (int, optional): <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p> <p>Specify a value between 60 and 432000.</p>
+            delete_vpc_config (bool, optional): <p>Deletes the VPC association for the specified fleet.</p>
+            description (str, optional): <p>The description to display.</p>
+            display_name (str, optional): <p>The fleet name to display.</p>
+            enable_default_internet_access (bool, optional): <p>Enables or disables default internet access for the fleet.</p>
+            domain_join_info (capo_appstream.types.domain_join_info.DomainJoinInfo, optional): <p>The name of the directory and organizational unit (OU) to use to join the fleet to a Microsoft Active Directory domain. </p>
+            idle_disconnect_timeout_in_seconds (int, optional): <p>The amount of time that users can be idle (inactive) before they are disconnected from their streaming session and the <code>DisconnectTimeoutInSeconds</code> time interval begins. Users are notified before they are disconnected due to inactivity. If users try to reconnect to the streaming session before the time interval specified in <code>DisconnectTimeoutInSeconds</code> elapses, they are connected to their previous session. Users are considered idle when they stop providing keyboard or mouse input during their streaming session. File uploads and downloads, audio in, audio out, and pixels changing do not qualify as user activity. If users continue to be idle after the time interval in <code>IdleDisconnectTimeoutInSeconds</code> elapses, they are disconnected. </p> <p>To prevent users from being disconnected due to inactivity, specify a value of 0. Otherwise, specify a value between 60 and 36000. The default value is 0.</p> <note> <p>If you enable this feature, we recommend that you specify a value that corresponds exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do this, the value is rounded to the nearest minute. For example, if you specify a value of 70, users are disconnected after 1 minute of inactivity. If you specify a value that is at the midpoint between two different minutes, the value is rounded up. For example, if you specify a value of 90, users are disconnected after 2 minutes of inactivity. </p> </note>
+            attributes_to_delete (list[capo_appstream.types.fleet_attribute.FleetAttribute], optional): <p>The fleet attributes to delete.</p>
+            iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a fleet instance calls the AWS Security Token Service (STS) <code>AssumeRole</code> API operation and passes the ARN of the role to use. The operation creates a new session with temporary credentials. WorkSpaces Applications retrieves the temporary credentials and creates the <b>appstream_machine_role</b> credential profile on the instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html">Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces Applications Streaming Instances</a> in the <i>Amazon WorkSpaces Applications Administration Guide</i>.</p>
+            stream_view (capo_appstream.types.stream_view.StreamView, optional): <p>The WorkSpaces Applications view that is displayed to your users when they stream from the fleet. When <code>APP</code> is specified, only the windows of applications opened by users display. When <code>DESKTOP</code> is specified, the standard desktop that is provided by the operating system displays.</p> <p>The default value is <code>APP</code>.</p>
+            platform (capo_appstream.types.platform_type.PlatformType, optional): <p>The platform of the fleet. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported for Elastic fleets. </p>
+            max_concurrent_sessions (int, optional): <p>The maximum number of concurrent sessions for a fleet.</p>
+            usb_device_filter_strings (list[str], optional): <p>The USB device filter strings that specify which USB devices a user can redirect to the fleet streaming session, when using the Windows native client. This is allowed but not required for Elastic fleets.</p>
+            session_script_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The S3 location of the session scripts configuration zip file. This only applies to Elastic fleets. </p>
+            max_sessions_per_instance (int, optional): <p>The maximum number of user sessions on an instance. This only applies to multi-session fleets.</p>
+            disable_imdsv1 (bool, optional): <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p> <note> <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p> </note>
+            root_volume_config (capo_appstream.types.volume_config.VolumeConfig, optional): <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7368,11 +7368,11 @@ class AsyncAppStreamClient:
         """<p>Updates the specified fields for the specified image builder. The image builder must be in the STOPPED state.</p>
 
         Args:
-            name: <p>The name of the image builder.</p>
-            description: <p>The description to display.</p>
-            display_name: <p>The image builder name to display.</p>
-            agent_access_config: <p>The configuration for agent access on the image builder. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
-            attributes_to_delete: <p>The image builder attributes to delete.</p>
+            name (str, optional): <p>The name of the image builder.</p>
+            description (str, optional): <p>The description to display.</p>
+            display_name (str, optional): <p>The image builder name to display.</p>
+            agent_access_config (capo_appstream.types.image_builder_agent_access_config_for_update.ImageBuilderAgentAccessConfigForUpdate, optional): <p>The configuration for agent access on the image builder. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
+            attributes_to_delete (list[capo_appstream.types.image_builder_attribute.ImageBuilderAttribute], optional): <p>The image builder attributes to delete.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7450,9 +7450,9 @@ class AsyncAppStreamClient:
         """<p>Adds or updates permissions for the specified private image. </p>
 
         Args:
-            name: <p>The name of the private image.</p>
-            shared_account_id: <p>The 12-digit identifier of the AWS account for which you want add or update image permissions.</p>
-            image_permissions: <p>The permissions for the image.</p>
+            name (str, optional): <p>The name of the private image.</p>
+            shared_account_id (str, optional): <p>The 12-digit identifier of the AWS account for which you want add or update image permissions.</p>
+            image_permissions (capo_appstream.types.image_permissions.ImagePermissions, optional): <p>The permissions for the image.</p>
 
         Raises:
             capo_appstream.errors.limit_exceeded_exception.LimitExceededException: <p>The requested limit exceeds the permitted limit for an account.</p>
@@ -7559,24 +7559,24 @@ class AsyncAppStreamClient:
         """<p>Updates the specified fields for the specified stack.</p>
 
         Args:
-            display_name: <p>The stack name to display.</p>
-            description: <p>The description to display.</p>
-            name: <p>The name of the stack.</p>
-            storage_connectors: <p>The storage connectors to enable.</p>
-            delete_storage_connectors: <p>Deletes the storage connectors currently enabled for the stack.</p>
-            redirect_url: <p>The URL that users are redirected to after their streaming session ends.</p>
-            feedback_url: <p>The URL that users are redirected to after they choose the Send Feedback link. If no URL is specified, no Send Feedback link is displayed.</p>
-            attributes_to_delete: <p>The stack attributes to delete.</p>
-            user_settings: <p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.</p>
-            application_settings: <p>The persistent application settings for users of a stack. When these settings are enabled, changes that users make to applications and Windows settings are automatically saved after each session and applied to the next session.</p>
-            access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
-            embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
-            streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
-            content_redirection: <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
-            web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>
-            agent_access_config: <p>The configuration for agent access on the stack. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
-            storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>
-            network_optimizer_configuration: <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+            display_name (str, optional): <p>The stack name to display.</p>
+            description (str, optional): <p>The description to display.</p>
+            name (str, optional): <p>The name of the stack.</p>
+            storage_connectors (list[capo_appstream.types.storage_connector.StorageConnector], optional): <p>The storage connectors to enable.</p>
+            delete_storage_connectors (bool, optional): <p>Deletes the storage connectors currently enabled for the stack.</p>
+            redirect_url (str, optional): <p>The URL that users are redirected to after their streaming session ends.</p>
+            feedback_url (str, optional): <p>The URL that users are redirected to after they choose the Send Feedback link. If no URL is specified, no Send Feedback link is displayed.</p>
+            attributes_to_delete (list[capo_appstream.types.stack_attribute.StackAttribute], optional): <p>The stack attributes to delete.</p>
+            user_settings (list[capo_appstream.types.user_setting.UserSetting], optional): <p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.</p>
+            application_settings (capo_appstream.types.application_settings.ApplicationSettings, optional): <p>The persistent application settings for users of a stack. When these settings are enabled, changes that users make to applications and Windows settings are automatically saved after each session and applied to the next session.</p>
+            access_endpoints (list[capo_appstream.types.access_endpoint.AccessEndpoint], optional): <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
+            embed_host_domains (list[str], optional): <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
+            streaming_experience_settings (capo_appstream.types.streaming_experience_settings.StreamingExperienceSettings, optional): <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            content_redirection (capo_appstream.types.content_redirection.ContentRedirection, optional): <p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>
+            web_authn_redirection (capo_appstream.types.web_authn_redirection.WebAuthnRedirection, optional): <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>
+            agent_access_config (capo_appstream.types.agent_access_config_for_update.AgentAccessConfigForUpdate, optional): <p>The configuration for agent access on the stack. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
+            storage_connector_authentication (capo_appstream.types.storage_connector_authentication.StorageConnectorAuthentication, optional): <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>
+            network_optimizer_configuration (capo_appstream.types.network_optimizer_configuration.NetworkOptimizerConfiguration, optional): <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>
@@ -7697,14 +7697,14 @@ class AsyncAppStreamClient:
         """<p>Updates custom branding that customizes the appearance of the streaming application catalog page.</p>
 
         Args:
-            stack_name: <p>The name of the stack for the theme.</p>
-            footer_links: <p>The links that are displayed in the footer of the streaming application catalog page. These links are helpful resources for users, such as the organization's IT support and product marketing sites.</p>
-            title_text: <p>The title that is displayed at the top of the browser tab during users' application streaming sessions.</p>
-            theme_styling: <p>The color theme that is applied to website links, text, and buttons. These colors are also applied as accents in the background for the streaming application catalog page.</p>
-            organization_logo_s3_location: <p>The organization logo that appears on the streaming application catalog page.</p>
-            favicon_s3_location: <p>The S3 location of the favicon. The favicon enables users to recognize their application streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the browser tab for the application streaming site during users' streaming sessions.</p>
-            state: <p>Specifies whether custom branding should be applied to catalog page or not.</p>
-            attributes_to_delete: <p>The attributes to delete.</p>
+            stack_name (str, optional): <p>The name of the stack for the theme.</p>
+            footer_links (list[capo_appstream.types.theme_footer_link.ThemeFooterLink], optional): <p>The links that are displayed in the footer of the streaming application catalog page. These links are helpful resources for users, such as the organization's IT support and product marketing sites.</p>
+            title_text (str, optional): <p>The title that is displayed at the top of the browser tab during users' application streaming sessions.</p>
+            theme_styling (capo_appstream.types.theme_styling.ThemeStyling, optional): <p>The color theme that is applied to website links, text, and buttons. These colors are also applied as accents in the background for the streaming application catalog page.</p>
+            organization_logo_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The organization logo that appears on the streaming application catalog page.</p>
+            favicon_s3_location (capo_appstream.types.s3_location.S3Location, optional): <p>The S3 location of the favicon. The favicon enables users to recognize their application streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the browser tab for the application streaming site during users' streaming sessions.</p>
+            state (capo_appstream.types.theme_state.ThemeState, optional): <p>Specifies whether custom branding should be applied to catalog page or not.</p>
+            attributes_to_delete (list[capo_appstream.types.theme_attribute.ThemeAttribute], optional): <p>The attributes to delete.</p>
 
         Raises:
             capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException: <p>An API error occurred. Wait a few minutes and try again.</p>

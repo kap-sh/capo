@@ -45,9 +45,9 @@ class DeploymentConfiguration:
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -119,9 +119,9 @@ class AsyncDeploymentConfiguration:
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

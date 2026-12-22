@@ -75,13 +75,13 @@ class EarthObservationJob:
         """<p>Use this operation to create an Earth observation job.</p>
 
         Args:
-            name: <p>The name of the Earth Observation job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            kms_key_id: <p>The Key Management Service key ID for server-side encryption.</p>
-            input_config: <p>Input configuration information for the Earth Observation job.</p>
-            job_config: <p>An object containing information about the job configuration.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            tags: <p>Each tag consists of a key and a value.</p>
+            name (str): <p>The name of the Earth Observation job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            kms_key_id (str, optional): <p>The Key Management Service key ID for server-side encryption.</p>
+            input_config (capo_sagemaker_geospatial.types.input_config_input.InputConfigInput): <p>Input configuration information for the Earth Observation job.</p>
+            job_config (capo_sagemaker_geospatial.types.job_config_input.JobConfigInput): <p>An object containing information about the job configuration.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            tags (dict[str, str], optional): <p>Each tag consists of a key and a value.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -165,7 +165,7 @@ class EarthObservationJob:
         """<p>Get the details for a previously initiated Earth Observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -224,7 +224,7 @@ class EarthObservationJob:
         """<p>Use this operation to delete an Earth Observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job being deleted.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job being deleted.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -284,11 +284,11 @@ class EarthObservationJob:
         """<p>Use this operation to get a list of the Earth Observation jobs associated with the calling Amazon Web Services account.</p>
 
         Args:
-            status_equals: <p>A filter that retrieves only jobs with a specific status.</p>
-            sort_order: <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
-            sort_by: <p>The parameter by which to sort the results.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The total number of items to return.</p>
+            status_equals (str, optional): <p>A filter that retrieves only jobs with a specific status.</p>
+            sort_order (str, optional): <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+            sort_by (str, optional): <p>The parameter by which to sort the results.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The total number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -372,11 +372,11 @@ class EarthObservationJob:
         """<p>Use this operation to export results of an Earth Observation job and optionally source images used as input to the EOJ to an Amazon S3 location.</p>
 
         Args:
-            arn: <p>The input Amazon Resource Name (ARN) of the Earth Observation job being exported.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            output_config: <p>An object containing information about the output file.</p>
-            export_source_images: <p>The source images provided to the Earth Observation job being exported.</p>
+            arn (str): <p>The input Amazon Resource Name (ARN) of the Earth Observation job being exported.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            output_config (capo_sagemaker_geospatial.types.output_config_input.OutputConfigInput): <p>An object containing information about the output file.</p>
+            export_source_images (bool, optional): <p>The source images provided to the Earth Observation job being exported.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -450,18 +450,18 @@ class EarthObservationJob:
         """<p>Gets a web mercator tile for the given Earth Observation job.</p>
 
         Args:
-            x: <p>The x coordinate of the tile input.</p>
-            y: <p>The y coordinate of the tile input.</p>
-            z: <p>The z coordinate of the tile input.</p>
-            image_assets: <p>The particular assets or bands to tile.</p>
-            target: <p>Determines what part of the Earth Observation job to tile. 'INPUT' or 'OUTPUT' are the valid options.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the tile operation.</p>
-            image_mask: <p>Determines whether or not to return a valid data mask.</p>
-            output_format: <p>The data format of the output tile. The formats include .npy, .png and .jpg.</p>
-            time_range_filter: <p>Time range filter applied to imagery to find the images to tile.</p>
-            property_filters: <p>Property filters for the imagery to tile.</p>
-            output_data_type: <p>The output data type of the tile operation.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specify.</p>
+            x (int): <p>The x coordinate of the tile input.</p>
+            y (int): <p>The y coordinate of the tile input.</p>
+            z (int): <p>The z coordinate of the tile input.</p>
+            image_assets (list[str]): <p>The particular assets or bands to tile.</p>
+            target (str): <p>Determines what part of the Earth Observation job to tile. 'INPUT' or 'OUTPUT' are the valid options.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the tile operation.</p>
+            image_mask (bool, optional): <p>Determines whether or not to return a valid data mask.</p>
+            output_format (str, optional): <p>The data format of the output tile. The formats include .npy, .png and .jpg.</p>
+            time_range_filter (str, optional): <p>Time range filter applied to imagery to find the images to tile.</p>
+            property_filters (str, optional): <p>Property filters for the imagery to tile.</p>
+            output_data_type (str, optional): <p>The output data type of the tile operation.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that you specify.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -538,7 +538,7 @@ class EarthObservationJob:
         """<p>Use this operation to stop an existing earth observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job being stopped.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job being stopped.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -599,13 +599,13 @@ class AsyncEarthObservationJob:
         """<p>Use this operation to create an Earth observation job.</p>
 
         Args:
-            name: <p>The name of the Earth Observation job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            kms_key_id: <p>The Key Management Service key ID for server-side encryption.</p>
-            input_config: <p>Input configuration information for the Earth Observation job.</p>
-            job_config: <p>An object containing information about the job configuration.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            tags: <p>Each tag consists of a key and a value.</p>
+            name (str): <p>The name of the Earth Observation job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            kms_key_id (str, optional): <p>The Key Management Service key ID for server-side encryption.</p>
+            input_config (capo_sagemaker_geospatial.types.input_config_input.InputConfigInput): <p>Input configuration information for the Earth Observation job.</p>
+            job_config (capo_sagemaker_geospatial.types.job_config_input.JobConfigInput): <p>An object containing information about the job configuration.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            tags (dict[str, str], optional): <p>Each tag consists of a key and a value.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -690,7 +690,7 @@ class AsyncEarthObservationJob:
         """<p>Get the details for a previously initiated Earth Observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -750,7 +750,7 @@ class AsyncEarthObservationJob:
         """<p>Use this operation to delete an Earth Observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job being deleted.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job being deleted.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -811,11 +811,11 @@ class AsyncEarthObservationJob:
         """<p>Use this operation to get a list of the Earth Observation jobs associated with the calling Amazon Web Services account.</p>
 
         Args:
-            status_equals: <p>A filter that retrieves only jobs with a specific status.</p>
-            sort_order: <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
-            sort_by: <p>The parameter by which to sort the results.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The total number of items to return.</p>
+            status_equals (str, optional): <p>A filter that retrieves only jobs with a specific status.</p>
+            sort_order (str, optional): <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+            sort_by (str, optional): <p>The parameter by which to sort the results.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The total number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -900,11 +900,11 @@ class AsyncEarthObservationJob:
         """<p>Use this operation to export results of an Earth Observation job and optionally source images used as input to the EOJ to an Amazon S3 location.</p>
 
         Args:
-            arn: <p>The input Amazon Resource Name (ARN) of the Earth Observation job being exported.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            output_config: <p>An object containing information about the output file.</p>
-            export_source_images: <p>The source images provided to the Earth Observation job being exported.</p>
+            arn (str): <p>The input Amazon Resource Name (ARN) of the Earth Observation job being exported.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            output_config (capo_sagemaker_geospatial.types.output_config_input.OutputConfigInput): <p>An object containing information about the output file.</p>
+            export_source_images (bool, optional): <p>The source images provided to the Earth Observation job being exported.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -981,18 +981,18 @@ class AsyncEarthObservationJob:
         """<p>Gets a web mercator tile for the given Earth Observation job.</p>
 
         Args:
-            x: <p>The x coordinate of the tile input.</p>
-            y: <p>The y coordinate of the tile input.</p>
-            z: <p>The z coordinate of the tile input.</p>
-            image_assets: <p>The particular assets or bands to tile.</p>
-            target: <p>Determines what part of the Earth Observation job to tile. 'INPUT' or 'OUTPUT' are the valid options.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the tile operation.</p>
-            image_mask: <p>Determines whether or not to return a valid data mask.</p>
-            output_format: <p>The data format of the output tile. The formats include .npy, .png and .jpg.</p>
-            time_range_filter: <p>Time range filter applied to imagery to find the images to tile.</p>
-            property_filters: <p>Property filters for the imagery to tile.</p>
-            output_data_type: <p>The output data type of the tile operation.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specify.</p>
+            x (int): <p>The x coordinate of the tile input.</p>
+            y (int): <p>The y coordinate of the tile input.</p>
+            z (int): <p>The z coordinate of the tile input.</p>
+            image_assets (list[str]): <p>The particular assets or bands to tile.</p>
+            target (str): <p>Determines what part of the Earth Observation job to tile. 'INPUT' or 'OUTPUT' are the valid options.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the tile operation.</p>
+            image_mask (bool, optional): <p>Determines whether or not to return a valid data mask.</p>
+            output_format (str, optional): <p>The data format of the output tile. The formats include .npy, .png and .jpg.</p>
+            time_range_filter (str, optional): <p>Time range filter applied to imagery to find the images to tile.</p>
+            property_filters (str, optional): <p>Property filters for the imagery to tile.</p>
+            output_data_type (str, optional): <p>The output data type of the tile operation.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that you specify.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1070,7 +1070,7 @@ class AsyncEarthObservationJob:
         """<p>Use this operation to stop an existing earth observation job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Earth Observation job being stopped.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Earth Observation job being stopped.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

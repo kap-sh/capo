@@ -288,14 +288,14 @@ class AsyncPanoramaClient:
         """<p>Creates an application instance and deploys it to a device.</p>
 
         Args:
-            name: <p>A name for the application instance.</p>
-            description: <p>A description for the application instance.</p>
-            manifest_payload: <p>The application's manifest document.</p>
-            manifest_overrides_payload: <p>Setting overrides for the application manifest.</p>
-            application_instance_id_to_replace: <p>The ID of an application instance to replace with the new instance.</p>
-            runtime_role_arn: <p>The ARN of a runtime role for the application instance.</p>
-            default_runtime_context_device: <p>A device's ID.</p>
-            tags: <p>Tags for the application instance.</p>
+            name (str, optional): <p>A name for the application instance.</p>
+            description (str, optional): <p>A description for the application instance.</p>
+            manifest_payload (capo_panorama.types.manifest_payload.ManifestPayload): <p>The application's manifest document.</p>
+            manifest_overrides_payload (capo_panorama.types.manifest_overrides_payload.ManifestOverridesPayload, optional): <p>Setting overrides for the application manifest.</p>
+            application_instance_id_to_replace (str, optional): <p>The ID of an application instance to replace with the new instance.</p>
+            runtime_role_arn (str, optional): <p>The ARN of a runtime role for the application instance.</p>
+            default_runtime_context_device (str): <p>A device's ID.</p>
+            tags (dict[str, str], optional): <p>Tags for the application instance.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -363,9 +363,9 @@ class AsyncPanoramaClient:
         """<p>Creates a job to run on a device. A job can update a device's software or reboot it.</p>
 
         Args:
-            device_ids: <p>ID of target device.</p>
-            device_job_config: <p>Configuration settings for a software update job.</p>
-            job_type: <p>The type of job to run.</p>
+            device_ids (list[str]): <p>ID of target device.</p>
+            device_job_config (capo_panorama.types.device_job_config.DeviceJobConfig, optional): <p>Configuration settings for a software update job.</p>
+            job_type (str): <p>The type of job to run.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -426,13 +426,13 @@ class AsyncPanoramaClient:
         """<p>Creates a camera stream node.</p>
 
         Args:
-            template_type: <p>The type of node.</p>
-            output_package_name: <p>An output package name for the node.</p>
-            output_package_version: <p>An output package version for the node.</p>
-            node_name: <p>A name for the node.</p>
-            node_description: <p>A description for the node.</p>
-            template_parameters: <p>Template parameters for the node.</p>
-            job_tags: <p>Tags for the job.</p>
+            template_type (str): <p>The type of node.</p>
+            output_package_name (str): <p>An output package name for the node.</p>
+            output_package_version (str): <p>An output package version for the node.</p>
+            node_name (str): <p>A name for the node.</p>
+            node_description (str, optional): <p>A description for the node.</p>
+            template_parameters (dict[str, str]): <p>Template parameters for the node.</p>
+            job_tags (list[capo_panorama.types.job_resource_tags.JobResourceTags], optional): <p>Tags for the job.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -500,8 +500,8 @@ class AsyncPanoramaClient:
         """<p>Creates a package and storage location in an Amazon S3 access point.</p>
 
         Args:
-            package_name: <p>A name for the package.</p>
-            tags: <p>Tags for the package.</p>
+            package_name (str): <p>A name for the package.</p>
+            tags (dict[str, str], optional): <p>Tags for the package.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -556,11 +556,11 @@ class AsyncPanoramaClient:
         """<p>Imports a node package.</p>
 
         Args:
-            job_type: <p>A job type for the package import job.</p>
-            input_config: <p>An input config for the package import job.</p>
-            output_config: <p>An output config for the package import job.</p>
-            client_token: <p>A client token for the package import job.</p>
-            job_tags: <p>Tags for the package import job.</p>
+            job_type (str): <p>A job type for the package import job.</p>
+            input_config (capo_panorama.types.package_import_job_input_config.PackageImportJobInputConfig): <p>An input config for the package import job.</p>
+            output_config (capo_panorama.types.package_import_job_output_config.PackageImportJobOutputConfig): <p>An output config for the package import job.</p>
+            client_token (str): <p>A client token for the package import job.</p>
+            job_tags (list[capo_panorama.types.job_resource_tags.JobResourceTags], optional): <p>Tags for the package import job.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -614,7 +614,7 @@ class AsyncPanoramaClient:
         """<p>Deletes a device.</p>
 
         Args:
-            device_id: <p>The device's ID.</p>
+            device_id (str): <p>The device's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -665,8 +665,8 @@ class AsyncPanoramaClient:
         """<p>Deletes a package.</p> <note> <p>To delete a package, you need permission to call <code>s3:DeleteObject</code> in addition to permissions for the AWS Panorama API.</p> </note>
 
         Args:
-            package_id: <p>The package's ID.</p>
-            force_delete: <p>Delete the package even if it has artifacts stored in its access point. Deletes the package's artifacts from Amazon S3.</p>
+            package_id (str): <p>The package's ID.</p>
+            force_delete (bool, optional): <p>Delete the package even if it has artifacts stored in its access point. Deletes the package's artifacts from Amazon S3.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -726,11 +726,11 @@ class AsyncPanoramaClient:
         """<p>Deregisters a package version.</p>
 
         Args:
-            owner_account: <p>An owner account.</p>
-            package_id: <p>A package ID.</p>
-            package_version: <p>A package version.</p>
-            patch_version: <p>A patch version.</p>
-            updated_latest_patch_version: <p>If the version was marked latest, the new version to maker as latest.</p>
+            owner_account (str, optional): <p>An owner account.</p>
+            package_id (str): <p>A package ID.</p>
+            package_version (str): <p>A package version.</p>
+            patch_version (str): <p>A patch version.</p>
+            updated_latest_patch_version (str, optional): <p>If the version was marked latest, the new version to maker as latest.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -786,7 +786,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about an application instance on a device.</p>
 
         Args:
-            application_instance_id: <p>The application instance's ID.</p>
+            application_instance_id (str): <p>The application instance's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -836,7 +836,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about an application instance's configuration manifest.</p>
 
         Args:
-            application_instance_id: <p>The application instance's ID.</p>
+            application_instance_id (str): <p>The application instance's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -886,7 +886,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about a device.</p>
 
         Args:
-            device_id: <p>The device's ID.</p>
+            device_id (str): <p>The device's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -935,7 +935,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about a device job.</p>
 
         Args:
-            job_id: <p>The job's ID.</p>
+            job_id (str): <p>The job's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -988,8 +988,8 @@ class AsyncPanoramaClient:
         """<p>Returns information about a node.</p>
 
         Args:
-            node_id: <p>The node's ID.</p>
-            owner_account: <p>The account ID of the node's owner.</p>
+            node_id (str): <p>The node's ID.</p>
+            owner_account (str, optional): <p>The account ID of the node's owner.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1041,7 +1041,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about a job to create a camera stream node.</p>
 
         Args:
-            job_id: <p>The job's ID.</p>
+            job_id (str): <p>The job's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1102,7 +1102,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about a package.</p>
 
         Args:
-            package_id: <p>The package's ID.</p>
+            package_id (str): <p>The package's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1152,7 +1152,7 @@ class AsyncPanoramaClient:
         """<p>Returns information about a package import job.</p>
 
         Args:
-            job_id: <p>The job's ID.</p>
+            job_id (str): <p>The job's ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1208,10 +1208,10 @@ class AsyncPanoramaClient:
         """<p>Returns information about a package version.</p>
 
         Args:
-            owner_account: <p>The version's owner account.</p>
-            package_id: <p>The version's ID.</p>
-            package_version: <p>The version's version.</p>
-            patch_version: <p>The version's patch version.</p>
+            owner_account (str, optional): <p>The version's owner account.</p>
+            package_id (str): <p>The version's ID.</p>
+            package_version (str): <p>The version's version.</p>
+            patch_version (str, optional): <p>The version's patch version.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1268,9 +1268,9 @@ class AsyncPanoramaClient:
         """<p>Returns a list of application instance dependencies.</p>
 
         Args:
-            application_instance_id: <p>The application instance's ID.</p>
-            max_results: <p>The maximum number of application instance dependencies to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            application_instance_id (str): <p>The application instance's ID.</p>
+            max_results (int, optional): <p>The maximum number of application instance dependencies to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1345,9 +1345,9 @@ class AsyncPanoramaClient:
         """<p>Returns a list of application node instances.</p>
 
         Args:
-            application_instance_id: <p>The node instances' application instance ID.</p>
-            max_results: <p>The maximum number of node instances to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            application_instance_id (str): <p>The node instances' application instance ID.</p>
+            max_results (int, optional): <p>The maximum number of node instances to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1425,10 +1425,10 @@ class AsyncPanoramaClient:
         """<p>Returns a list of application instances.</p>
 
         Args:
-            device_id: <p>The application instances' device ID.</p>
-            status_filter: <p>Only include instances with a specific status.</p>
-            max_results: <p>The maximum number of application instances to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            device_id (str, optional): <p>The application instances' device ID.</p>
+            status_filter (str, optional): <p>Only include instances with a specific status.</p>
+            max_results (int, optional): <p>The maximum number of application instances to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1516,12 +1516,12 @@ class AsyncPanoramaClient:
         """<p>Returns a list of devices.</p>
 
         Args:
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of devices to return in one page of results.</p>
-            sort_by: <p>The target column to be sorted on. Default column sort is CREATED_TIME.</p>
-            sort_order: <p>The sorting order for the returned list. SortOrder is DESCENDING by default based on CREATED_TIME. Otherwise, SortOrder is ASCENDING.</p>
-            name_filter: <p>Filter based on device's name. Prefixes supported.</p>
-            device_aggregated_status_filter: <p>Filter based on a device's status.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of devices to return in one page of results.</p>
+            sort_by (str, optional): <p>The target column to be sorted on. Default column sort is CREATED_TIME.</p>
+            sort_order (str, optional): <p>The sorting order for the returned list. SortOrder is DESCENDING by default based on CREATED_TIME. Otherwise, SortOrder is ASCENDING.</p>
+            name_filter (str, optional): <p>Filter based on device's name. Prefixes supported.</p>
+            device_aggregated_status_filter (str, optional): <p>Filter based on a device's status.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1614,9 +1614,9 @@ class AsyncPanoramaClient:
         """<p>Returns a list of jobs.</p>
 
         Args:
-            device_id: <p>Filter results by the job's target device ID.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of device jobs to return in one page of results.</p>
+            device_id (str, optional): <p>Filter results by the job's target device ID.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of device jobs to return in one page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1693,8 +1693,8 @@ class AsyncPanoramaClient:
         """<p>Returns a list of camera stream node jobs.</p>
 
         Args:
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of node from template jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of node from template jobs to return in one page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1779,13 +1779,13 @@ class AsyncPanoramaClient:
         """<p>Returns a list of nodes.</p>
 
         Args:
-            category: <p>Search for nodes by category.</p>
-            owner_account: <p>Search for nodes by the account ID of the nodes' owner.</p>
-            package_name: <p>Search for nodes by name.</p>
-            package_version: <p>Search for nodes by version.</p>
-            patch_version: <p>Search for nodes by patch version.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of nodes to return in one page of results.</p>
+            category (str, optional): <p>Search for nodes by category.</p>
+            owner_account (str, optional): <p>Search for nodes by the account ID of the nodes' owner.</p>
+            package_name (str, optional): <p>Search for nodes by name.</p>
+            package_version (str, optional): <p>Search for nodes by version.</p>
+            patch_version (str, optional): <p>Search for nodes by patch version.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of nodes to return in one page of results.</p>
 
         Raises:
             capo_panorama.errors.conflict_exception.ConflictException: <p>The target resource is in use.</p>
@@ -1884,8 +1884,8 @@ class AsyncPanoramaClient:
         """<p>Returns a list of package import jobs.</p>
 
         Args:
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of package import jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of package import jobs to return in one page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -1957,8 +1957,8 @@ class AsyncPanoramaClient:
         """<p>Returns a list of packages.</p>
 
         Args:
-            max_results: <p>The maximum number of packages to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of packages to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -2032,7 +2032,7 @@ class AsyncPanoramaClient:
         """<p>Returns a list of tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
 
         Raises:
             capo_panorama.errors.internal_server_exception.InternalServerException: <p>An internal error occurred.</p>
@@ -2085,10 +2085,10 @@ class AsyncPanoramaClient:
         """<p>Creates a device and returns a configuration archive. The configuration archive is a ZIP file that contains a provisioning certificate that is valid for 5 minutes. Name the configuration archive <code>certificates-omni_<i>device-name</i>.zip</code> and transfer it to the device within 5 minutes. Use the included USB storage device and connect it to the USB 3.0 port next to the HDMI output.</p>
 
         Args:
-            name: <p>A name for the device.</p>
-            description: <p>A description for the device.</p>
-            tags: <p>Tags for the device.</p>
-            networking_configuration: <p>A networking configuration for the device.</p>
+            name (str): <p>A name for the device.</p>
+            description (str, optional): <p>A description for the device.</p>
+            tags (dict[str, str], optional): <p>Tags for the device.</p>
+            networking_configuration (capo_panorama.types.network_payload.NetworkPayload, optional): <p>A networking configuration for the device.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -2152,11 +2152,11 @@ class AsyncPanoramaClient:
         """<p>Registers a package version.</p>
 
         Args:
-            owner_account: <p>An owner account.</p>
-            package_id: <p>A package ID.</p>
-            package_version: <p>A package version.</p>
-            patch_version: <p>A patch version.</p>
-            mark_latest: <p>Whether to mark the new version as the latest version.</p>
+            owner_account (str, optional): <p>An owner account.</p>
+            package_id (str): <p>A package ID.</p>
+            package_version (str): <p>A package version.</p>
+            patch_version (str): <p>A patch version.</p>
+            mark_latest (bool, optional): <p>Whether to mark the new version as the latest version.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -2211,7 +2211,7 @@ class AsyncPanoramaClient:
         """<p>Removes an application instance.</p>
 
         Args:
-            application_instance_id: <p>An application instance ID.</p>
+            application_instance_id (str): <p>An application instance ID.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -2262,8 +2262,8 @@ class AsyncPanoramaClient:
         """<p>Signal camera nodes to stop or resume.</p>
 
         Args:
-            application_instance_id: <p>An application instance ID.</p>
-            node_signals: <p>A list of signals.</p>
+            application_instance_id (str): <p>An application instance ID.</p>
+            node_signals (list[capo_panorama.types.node_signal.NodeSignal]): <p>A list of signals.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>
@@ -2314,8 +2314,8 @@ class AsyncPanoramaClient:
         """<p>Tags a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tags: <p>Tags for the resource.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tags (dict[str, str]): <p>Tags for the resource.</p>
 
         Raises:
             capo_panorama.errors.internal_server_exception.InternalServerException: <p>An internal error occurred.</p>
@@ -2365,8 +2365,8 @@ class AsyncPanoramaClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tag_keys: <p>Tag keys to remove.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tag_keys (list[str]): <p>Tag keys to remove.</p>
 
         Raises:
             capo_panorama.errors.internal_server_exception.InternalServerException: <p>An internal error occurred.</p>
@@ -2416,8 +2416,8 @@ class AsyncPanoramaClient:
         """<p>Updates a device's metadata.</p>
 
         Args:
-            device_id: <p>The device's ID.</p>
-            description: <p>A description for the device.</p>
+            device_id (str): <p>The device's ID.</p>
+            description (str, optional): <p>A description for the device.</p>
 
         Raises:
             capo_panorama.errors.access_denied_exception.AccessDeniedException: <p>The requestor does not have permission to access the target action or resource.</p>

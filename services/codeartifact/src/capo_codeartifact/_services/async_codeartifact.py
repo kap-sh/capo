@@ -317,10 +317,10 @@ class AsynccodeartifactClient:
         """<p>Adds an existing external connection to a repository. One external connection is allowed per repository.</p> <note> <p>A repository can have one or more upstream repositories, or an external connection.</p> </note>
 
         Args:
-            domain: <p>The name of the domain that contains the repository.</p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository to which the external connection is added. </p>
-            external_connection: <p> The name of the external connection to add to the repository. The following values are supported: </p> <ul> <li> <p> <code>public:npmjs</code> - for the npm public repository. </p> </li> <li> <p> <code>public:nuget-org</code> - for the NuGet Gallery. </p> </li> <li> <p> <code>public:pypi</code> - for the Python Package Index. </p> </li> <li> <p> <code>public:maven-central</code> - for Maven Central. </p> </li> <li> <p> <code>public:maven-googleandroid</code> - for the Google Android repository. </p> </li> <li> <p> <code>public:maven-gradleplugins</code> - for the Gradle plugins repository. </p> </li> <li> <p> <code>public:maven-commonsware</code> - for the CommonsWare Android repository. </p> </li> <li> <p> <code>public:maven-clojars</code> - for the Clojars repository. </p> </li> <li> <p> <code>public:ruby-gems-org</code> - for RubyGems.org. </p> </li> <li> <p> <code>public:crates-io</code> - for Crates.io. </p> </li> </ul>
+            domain (str): <p>The name of the domain that contains the repository.</p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository to which the external connection is added. </p>
+            external_connection (str): <p> The name of the external connection to add to the repository. The following values are supported: </p> <ul> <li> <p> <code>public:npmjs</code> - for the npm public repository. </p> </li> <li> <p> <code>public:nuget-org</code> - for the NuGet Gallery. </p> </li> <li> <p> <code>public:pypi</code> - for the Python Package Index. </p> </li> <li> <p> <code>public:maven-central</code> - for Maven Central. </p> </li> <li> <p> <code>public:maven-googleandroid</code> - for the Google Android repository. </p> </li> <li> <p> <code>public:maven-gradleplugins</code> - for the Gradle plugins repository. </p> </li> <li> <p> <code>public:maven-commonsware</code> - for the CommonsWare Android repository. </p> </li> <li> <p> <code>public:maven-clojars</code> - for the Clojars repository. </p> </li> <li> <p> <code>public:ruby-gems-org</code> - for RubyGems.org. </p> </li> <li> <p> <code>public:crates-io</code> - for Crates.io. </p> </li> </ul>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -398,17 +398,17 @@ class AsynccodeartifactClient:
         """<p> Copies package versions from one repository to another repository in the same domain. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>
 
         Args:
-            domain: <p> The name of the domain that contains the source and destination repositories. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            source_repository: <p> The name of the repository that contains the package versions to be copied. </p>
-            destination_repository: <p> The name of the repository into which package versions are copied. </p>
-            format: <p> The format of the package versions to be copied. </p>
-            namespace: <p>The namespace of the package versions to be copied. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when copying package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package that contains the versions to be copied. </p>
-            versions: <p> The versions of the package to be copied. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>
-            version_revisions: <p> A list of key-value pairs. The keys are package versions and the values are package version revisions. A <code>CopyPackageVersion</code> operation succeeds if the specified versions in the source repository match the specified package version revision. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>
-            allow_overwrite: <p> Set to true to overwrite a package version that already exists in the destination repository. If set to false and the package version already exists in the destination repository, the package version is returned in the <code>failedVersions</code> field of the response with an <code>ALREADY_EXISTS</code> error code. </p>
-            include_from_upstream: <p> Set to true to copy packages from repositories that are upstream from the source repository to the destination repository. The default setting is false. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
+            domain (str): <p> The name of the domain that contains the source and destination repositories. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            source_repository (str): <p> The name of the repository that contains the package versions to be copied. </p>
+            destination_repository (str): <p> The name of the repository into which package versions are copied. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package versions to be copied. </p>
+            namespace (str, optional): <p>The namespace of the package versions to be copied. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when copying package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package that contains the versions to be copied. </p>
+            versions (list[str], optional): <p> The versions of the package to be copied. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>
+            version_revisions (dict[str, str], optional): <p> A list of key-value pairs. The keys are package versions and the values are package version revisions. A <code>CopyPackageVersion</code> operation succeeds if the specified versions in the source repository match the specified package version revision. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>
+            allow_overwrite (bool, optional): <p> Set to true to overwrite a package version that already exists in the destination repository. If set to false and the package version already exists in the destination repository, the package version is returned in the <code>failedVersions</code> field of the response with an <code>ALREADY_EXISTS</code> error code. </p>
+            include_from_upstream (bool, optional): <p> Set to true to copy packages from repositories that are upstream from the source repository to the destination repository. The default setting is false. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -478,9 +478,9 @@ class AsynccodeartifactClient:
         """<p> Creates a domain. CodeArtifact <i>domains</i> make it easier to manage multiple repositories across an organization. You can use a domain to apply permissions across many repositories owned by different Amazon Web Services accounts. An asset is stored only once in a domain, even if it's in multiple repositories. </p> <p>Although you can have multiple domains, we recommend a single production domain that contains all published artifacts so that your development teams can find and share packages. You can use a second pre-production domain to test changes to the production domain configuration. </p>
 
         Args:
-            domain: <p> The name of the domain to create. All domain names in an Amazon Web Services Region that are in the same Amazon Web Services account must be unique. The domain name is used as the prefix in DNS hostnames. Do not use sensitive information in a domain name because it is publicly discoverable. </p>
-            encryption_key: <p> The encryption key for the domain. This is used to encrypt content stored in a domain. An encryption key can be a key ID, a key Amazon Resource Name (ARN), a key alias, or a key alias ARN. To specify an <code>encryptionKey</code>, your IAM role must have <code>kms:DescribeKey</code> and <code>kms:CreateGrant</code> permissions on the encryption key that is used. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestSyntax">DescribeKey</a> in the <i>Key Management Service API Reference</i> and <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">Key Management Service API Permissions Reference</a> in the <i>Key Management Service Developer Guide</i>. </p> <important> <p> CodeArtifact supports only symmetric CMKs. Do not associate an asymmetric CMK with your domain. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">Using symmetric and asymmetric keys</a> in the <i>Key Management Service Developer Guide</i>. </p> </important>
-            tags: <p>One or more tag key-value pairs for the domain.</p>
+            domain (str): <p> The name of the domain to create. All domain names in an Amazon Web Services Region that are in the same Amazon Web Services account must be unique. The domain name is used as the prefix in DNS hostnames. Do not use sensitive information in a domain name because it is publicly discoverable. </p>
+            encryption_key (str, optional): <p> The encryption key for the domain. This is used to encrypt content stored in a domain. An encryption key can be a key ID, a key Amazon Resource Name (ARN), a key alias, or a key alias ARN. To specify an <code>encryptionKey</code>, your IAM role must have <code>kms:DescribeKey</code> and <code>kms:CreateGrant</code> permissions on the encryption key that is used. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestSyntax">DescribeKey</a> in the <i>Key Management Service API Reference</i> and <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">Key Management Service API Permissions Reference</a> in the <i>Key Management Service Developer Guide</i>. </p> <important> <p> CodeArtifact supports only symmetric CMKs. Do not associate an asymmetric CMK with your domain. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">Using symmetric and asymmetric keys</a> in the <i>Key Management Service Developer Guide</i>. </p> </important>
+            tags (list[capo_codeartifact.types.tag.Tag], optional): <p>One or more tag key-value pairs for the domain.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -543,12 +543,12 @@ class AsynccodeartifactClient:
         """<p> Creates a package group. For more information about creating package groups, including example CLI commands, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/create-package-group.html">Create a package group</a> in the <i>CodeArtifact User Guide</i>. </p>
 
         Args:
-            domain: <p> The name of the domain in which you want to create a package group. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p>The pattern of the package group to create. The pattern is also the identifier of the package group. </p>
-            contact_info: <p> The contact information for the created package group. </p>
-            description: <p> A description of the package group. </p>
-            tags: <p>One or more tag key-value pairs for the package group.</p>
+            domain (str): <p> The name of the domain in which you want to create a package group. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p>The pattern of the package group to create. The pattern is also the identifier of the package group. </p>
+            contact_info (str, optional): <p> The contact information for the created package group. </p>
+            description (str, optional): <p> A description of the package group. </p>
+            tags (list[capo_codeartifact.types.tag.Tag], optional): <p>One or more tag key-value pairs for the package group.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -616,12 +616,12 @@ class AsynccodeartifactClient:
         """<p> Creates a repository. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the created repository. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p>The name of the repository to create. </p>
-            description: <p> A description of the created repository. </p>
-            upstreams: <p> A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
-            tags: <p>One or more tag key-value pairs for the repository.</p>
+            domain (str): <p> The name of the domain that contains the created repository. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p>The name of the repository to create. </p>
+            description (str, optional): <p> A description of the created repository. </p>
+            upstreams (list[capo_codeartifact.types.upstream_repository.UpstreamRepository], optional): <p> A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
+            tags (list[capo_codeartifact.types.tag.Tag], optional): <p>One or more tag key-value pairs for the repository.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -683,8 +683,8 @@ class AsynccodeartifactClient:
         """<p> Deletes a domain. You cannot delete a domain that contains repositories. If you want to delete a domain with repositories, first delete its repositories. </p>
 
         Args:
-            domain: <p> The name of the domain to delete. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            domain (str): <p> The name of the domain to delete. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -740,9 +740,9 @@ class AsynccodeartifactClient:
         """<p> Deletes the resource policy set on a domain. </p>
 
         Args:
-            domain: <p> The name of the domain associated with the resource policy to be deleted. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            policy_revision: <p> The current revision of the resource policy to be deleted. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy. </p>
+            domain (str): <p> The name of the domain associated with the resource policy to be deleted. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            policy_revision (str, optional): <p> The current revision of the resource policy to be deleted. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -804,12 +804,12 @@ class AsynccodeartifactClient:
         """<p>Deletes a package and all associated package versions. A deleted package cannot be restored. To delete one or more package versions, use the <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DeletePackageVersions.html">DeletePackageVersions</a> API.</p>
 
         Args:
-            domain: <p>The name of the domain that contains the package to delete.</p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p>The name of the repository that contains the package to delete.</p>
-            format: <p>The format of the requested package to delete.</p>
-            namespace: <p>The namespace of the package to delete. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p>The name of the package to delete.</p>
+            domain (str): <p>The name of the domain that contains the package to delete.</p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p>The name of the repository that contains the package to delete.</p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p>The format of the requested package to delete.</p>
+            namespace (str, optional): <p>The namespace of the package to delete. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p>The name of the package to delete.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -869,9 +869,9 @@ class AsynccodeartifactClient:
         """<p>Deletes a package group. Deleting a package group does not delete packages or package versions associated with the package group. When a package group is deleted, the direct child package groups will become children of the package group's direct parent package group. Therefore, if any of the child groups are inheriting any settings from the parent, those settings could change.</p>
 
         Args:
-            domain: <p> The domain that contains the package group to be deleted. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p>The pattern of the package group to be deleted.</p>
+            domain (str): <p> The domain that contains the package group to be deleted. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p>The pattern of the package group to be deleted.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -937,14 +937,14 @@ class AsynccodeartifactClient:
         """<p> Deletes one or more versions of a package. A deleted package version cannot be restored in your repository. If you want to remove a package version from your repository and be able to restore it later, set its status to <code>Archived</code>. Archived packages cannot be downloaded from a repository and don't show up with list package APIs (for example, <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html">ListPackageVersions</a>), but you can restore them using <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_UpdatePackageVersionsStatus.html">UpdatePackageVersionsStatus</a>. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the package to delete. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the package versions to delete. </p>
-            format: <p> The format of the package versions to delete. </p>
-            namespace: <p>The namespace of the package versions to be deleted. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package with the versions to delete. </p>
-            versions: <p> An array of strings that specify the versions of the package to delete. </p>
-            expected_status: <p> The expected status of the package version to delete. </p>
+            domain (str): <p> The name of the domain that contains the package to delete. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the package versions to delete. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package versions to delete. </p>
+            namespace (str, optional): <p>The namespace of the package versions to be deleted. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package with the versions to delete. </p>
+            versions (list[str]): <p> An array of strings that specify the versions of the package to delete. </p>
+            expected_status (capo_codeartifact.types.package_version_status.PackageVersionStatus, optional): <p> The expected status of the package version to delete. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1007,9 +1007,9 @@ class AsynccodeartifactClient:
         """<p> Deletes a repository. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository to delete. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository to delete. </p>
+            domain (str): <p> The name of the domain that contains the repository to delete. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository to delete. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1068,10 +1068,10 @@ class AsynccodeartifactClient:
         """<p> Deletes the resource policy that is set on a repository. After a resource policy is deleted, the permissions allowed and denied by the deleted policy are removed. The effect of deleting a resource policy might not be immediate. </p> <important> <p> Use <code>DeleteRepositoryPermissionsPolicy</code> with caution. After a policy is deleted, Amazon Web Services users, roles, and accounts lose permissions to perform the repository actions granted by the deleted policy. </p> </important>
 
         Args:
-            domain: <p> The name of the domain that contains the repository associated with the resource policy to be deleted. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that is associated with the resource policy to be deleted </p>
-            policy_revision: <p> The revision of the repository's resource policy to be deleted. This revision is used for optimistic locking, which prevents others from accidentally overwriting your changes to the repository's resource policy. </p>
+            domain (str): <p> The name of the domain that contains the repository associated with the resource policy to be deleted. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that is associated with the resource policy to be deleted </p>
+            policy_revision (str, optional): <p> The revision of the repository's resource policy to be deleted. This revision is used for optimistic locking, which prevents others from accidentally overwriting your changes to the repository's resource policy. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1128,8 +1128,8 @@ class AsynccodeartifactClient:
         """<p> Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DomainDescription.html">DomainDescription</a> object that contains information about the requested domain. </p>
 
         Args:
-            domain: <p> A string that specifies the name of the requested domain. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            domain (str): <p> A string that specifies the name of the requested domain. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1188,12 +1188,12 @@ class AsynccodeartifactClient:
         """<p> Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageDescription.html">PackageDescription</a> object that contains information about the requested package.</p>
 
         Args:
-            domain: <p>The name of the domain that contains the repository that contains the package.</p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p>The name of the repository that contains the requested package. </p>
-            format: <p>A format that specifies the type of the requested package.</p>
-            namespace: <p>The namespace of the requested package. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p>The name of the requested package.</p>
+            domain (str): <p>The name of the domain that contains the repository that contains the package.</p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p>The name of the repository that contains the requested package. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p>A format that specifies the type of the requested package.</p>
+            namespace (str, optional): <p>The namespace of the requested package. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p>The name of the requested package.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1252,9 +1252,9 @@ class AsynccodeartifactClient:
         """<p>Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageGroupDescription.html">PackageGroupDescription</a> object that contains information about the requested package group.</p>
 
         Args:
-            domain: <p> The name of the domain that contains the package group. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p>The pattern of the requested package group.</p>
+            domain (str): <p> The name of the domain that contains the package group. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p>The pattern of the requested package group.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1315,13 +1315,13 @@ class AsynccodeartifactClient:
         """<p> Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionDescription.html">PackageVersionDescription</a> object that contains information about the requested package version. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the package version. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the package version. </p>
-            format: <p> A format that specifies the type of the requested package version. </p>
-            namespace: <p>The namespace of the requested package version. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the requested package version. </p>
-            package_version: <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
+            domain (str): <p> The name of the domain that contains the repository that contains the package version. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the package version. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> A format that specifies the type of the requested package version. </p>
+            namespace (str, optional): <p>The namespace of the requested package version. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the requested package version. </p>
+            package_version (str): <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1382,9 +1382,9 @@ class AsynccodeartifactClient:
         """<p> Returns a <code>RepositoryDescription</code> object that contains detailed information about the requested repository. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository to describe. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> A string that specifies the name of the requested repository. </p>
+            domain (str): <p> The name of the domain that contains the repository to describe. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> A string that specifies the name of the requested repository. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1440,10 +1440,10 @@ class AsynccodeartifactClient:
         """<p> Removes an existing external connection from a repository. </p>
 
         Args:
-            domain: <p>The name of the domain that contains the repository from which to remove the external repository. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p>The name of the repository from which the external connection will be removed. </p>
-            external_connection: <p>The name of the external connection to be removed from the repository. </p>
+            domain (str): <p>The name of the domain that contains the repository from which to remove the external repository. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p>The name of the repository from which the external connection will be removed. </p>
+            external_connection (str): <p>The name of the external connection to be removed from the repository. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1513,15 +1513,15 @@ class AsynccodeartifactClient:
         """<p> Deletes the assets in package versions and sets the package versions' status to <code>Disposed</code>. A disposed package version cannot be restored in your repository because its assets are deleted. </p> <p> To view all disposed package versions in a repository, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html">ListPackageVersions</a> and set the <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html#API_ListPackageVersions_RequestSyntax">status</a> parameter to <code>Disposed</code>. </p> <p> To view information about a disposed package version, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DescribePackageVersion.html">DescribePackageVersion</a>. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository you want to dispose. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the package versions you want to dispose. </p>
-            format: <p> A format that specifies the type of package versions you want to dispose. </p>
-            namespace: <p>The namespace of the package versions to be disposed. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when disposing package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package with the versions you want to dispose. </p>
-            versions: <p> The versions of the package you want to dispose. </p>
-            version_revisions: <p> The revisions of the package versions you want to dispose. </p>
-            expected_status: <p> The expected status of the package version to dispose. </p>
+            domain (str): <p> The name of the domain that contains the repository you want to dispose. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the package versions you want to dispose. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> A format that specifies the type of package versions you want to dispose. </p>
+            namespace (str, optional): <p>The namespace of the package versions to be disposed. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when disposing package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package with the versions you want to dispose. </p>
+            versions (list[str]): <p> The versions of the package you want to dispose. </p>
+            version_revisions (dict[str, str], optional): <p> The revisions of the package versions you want to dispose. </p>
+            expected_status (capo_codeartifact.types.package_version_status.PackageVersionStatus, optional): <p> The expected status of the package version to dispose. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1590,11 +1590,11 @@ class AsynccodeartifactClient:
         """<p>Returns the most closely associated package group to the specified package. This API does not require that the package exist in any repository in the domain. As such, <code>GetAssociatedPackageGroup</code> can be used to see which package group's origin configuration applies to a package before that package is in a repository. This can be helpful to check if public packages are blocked without ingesting them.</p> <p>For information package group association and matching, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-group-definition-syntax-matching-behavior.html">Package group definition syntax and matching behavior</a> in the <i>CodeArtifact User Guide</i>.</p>
 
         Args:
-            domain: <p> The name of the domain that contains the package from which to get the associated package group. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            format: <p> The format of the package from which to get the associated package group. </p>
-            namespace: <p>The namespace of the package from which to get the associated package group. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when getting associated package groups from packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The package from which to get the associated package group. </p>
+            domain (str): <p> The name of the domain that contains the package from which to get the associated package group. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package from which to get the associated package group. </p>
+            namespace (str, optional): <p>The namespace of the package from which to get the associated package group. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when getting associated package groups from packages of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The package from which to get the associated package group. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1653,9 +1653,9 @@ class AsynccodeartifactClient:
         """<p> Generates a temporary authorization token for accessing repositories in the domain. This API requires the <code>codeartifact:GetAuthorizationToken</code> and <code>sts:GetServiceBearerToken</code> permissions. For more information about authorization tokens, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html">CodeArtifact authentication and tokens</a>. </p> <note> <p>CodeArtifact authorization tokens are valid for a period of 12 hours when created with the <code>login</code> command. You can call <code>login</code> periodically to refresh the token. When you create an authorization token with the <code>GetAuthorizationToken</code> API, you can set a custom authorization period, up to a maximum of 12 hours, with the <code>durationSeconds</code> parameter.</p> <p>The authorization period begins after <code>login</code> or <code>GetAuthorizationToken</code> is called. If <code>login</code> or <code>GetAuthorizationToken</code> is called while assuming a role, the token lifetime is independent of the maximum session duration of the role. For example, if you call <code>sts assume-role</code> and specify a session duration of 15 minutes, then generate a CodeArtifact authorization token, the token will be valid for the full authorization period even though this is longer than the 15-minute session duration.</p> <p>See <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html">Using IAM Roles</a> for more information on controlling session duration. </p> </note>
 
         Args:
-            domain: <p> The name of the domain that is in scope for the generated authorization token. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            duration_seconds: <p>The time, in seconds, that the generated authorization token is valid. Valid values are <code>0</code> and any number between <code>900</code> (15 minutes) and <code>43200</code> (12 hours). A value of <code>0</code> will set the expiration of the authorization token to the same expiration of the user's role's temporary credentials.</p>
+            domain (str): <p> The name of the domain that is in scope for the generated authorization token. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            duration_seconds (int, optional): <p>The time, in seconds, that the generated authorization token is valid. Valid values are <code>0</code> and any number between <code>900</code> (15 minutes) and <code>43200</code> (12 hours). A value of <code>0</code> will set the expiration of the authorization token to the same expiration of the user's role's temporary credentials.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1710,8 +1710,8 @@ class AsynccodeartifactClient:
         """<p> Returns the resource policy attached to the specified domain. </p> <note> <p> The policy is a resource-based policy, not an identity-based policy. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html">Identity-based policies and resource-based policies </a> in the <i>IAM User Guide</i>. </p> </note>
 
         Args:
-            domain: <p> The name of the domain to which the resource policy is attached. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            domain (str): <p> The name of the domain to which the resource policy is attached. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1776,15 +1776,15 @@ class AsynccodeartifactClient:
         """<p> Returns an asset (or file) that is in a package. For example, for a Maven package version, use <code>GetPackageVersionAsset</code> to download a <code>JAR</code> file, a <code>POM</code> file, or any other assets in the package version. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the package version with the requested asset. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The repository that contains the package version with the requested asset. </p>
-            format: <p> A format that specifies the type of the package version with the requested asset file. </p>
-            namespace: <p>The namespace of the package version with the requested asset file. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting assets from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package that contains the requested asset. </p>
-            package_version: <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
-            asset: <p> The name of the requested asset. </p>
-            package_version_revision: <p> The name of the package version revision that contains the requested asset. </p>
+            domain (str): <p> The name of the domain that contains the repository that contains the package version with the requested asset. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The repository that contains the package version with the requested asset. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> A format that specifies the type of the package version with the requested asset file. </p>
+            namespace (str, optional): <p>The namespace of the package version with the requested asset file. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting assets from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package that contains the requested asset. </p>
+            package_version (str): <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
+            asset (str): <p> The name of the requested asset. </p>
+            package_version_revision (str, optional): <p> The name of the package version revision that contains the requested asset. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1866,13 +1866,13 @@ class AsynccodeartifactClient:
         """<p> Gets the readme file or descriptive text for a package version. </p> <p> The returned text might contain formatting. For example, it might contain formatting for Markdown or reStructuredText. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the package version with the requested readme file. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The repository that contains the package with the requested readme file. </p>
-            format: <p> A format that specifies the type of the package version with the requested readme file. </p>
-            namespace: <p>The namespace of the package version with the requested readme file. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting the readme from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package version that contains the requested readme file. </p>
-            package_version: <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
+            domain (str): <p> The name of the domain that contains the repository that contains the package version with the requested readme file. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The repository that contains the package with the requested readme file. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> A format that specifies the type of the package version with the requested readme file. </p>
+            namespace (str, optional): <p>The namespace of the package version with the requested readme file. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when requesting the readme from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package version that contains the requested readme file. </p>
+            package_version (str): <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1936,11 +1936,11 @@ class AsynccodeartifactClient:
         """<p> Returns the endpoint of a repository for a specific package format. A repository has one endpoint for each package format: </p> <ul> <li> <p> <code>cargo</code> </p> </li> <li> <p> <code>generic</code> </p> </li> <li> <p> <code>maven</code> </p> </li> <li> <p> <code>npm</code> </p> </li> <li> <p> <code>nuget</code> </p> </li> <li> <p> <code>pypi</code> </p> </li> <li> <p> <code>ruby</code> </p> </li> <li> <p> <code>swift</code> </p> </li> </ul>
 
         Args:
-            domain: <p> The name of the domain that contains the repository. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain that contains the repository. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository. </p>
-            format: <p> Returns which endpoint of a repository to return. A repository has one endpoint for each package format. </p>
-            endpoint_type: <p>A string that specifies the type of endpoint.</p>
+            domain (str): <p> The name of the domain that contains the repository. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain that contains the repository. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> Returns which endpoint of a repository to return. A repository has one endpoint for each package format. </p>
+            endpoint_type (capo_codeartifact.types.endpoint_type.EndpointType, optional): <p>A string that specifies the type of endpoint.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -1998,9 +1998,9 @@ class AsynccodeartifactClient:
         """<p> Returns the resource policy that is set on a repository. </p>
 
         Args:
-            domain: <p> The name of the domain containing the repository whose associated resource policy is to be retrieved. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository whose associated resource policy is to be retrieved. </p>
+            domain (str): <p> The name of the domain containing the repository whose associated resource policy is to be retrieved. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository whose associated resource policy is to be retrieved. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2062,12 +2062,12 @@ class AsynccodeartifactClient:
         """<p>Lists the repositories in the added repositories list of the specified restriction type for a package group. For more information about restriction types and added repository lists, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-group-origin-controls.html">Package group origin controls</a> in the <i>CodeArtifact User Guide</i>. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the package group from which to list allowed repositories. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p>The pattern of the package group from which to list allowed repositories.</p>
-            origin_restriction_type: <p>The origin configuration restriction type of which to list allowed repositories.</p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            domain (str): <p> The name of the domain that contains the package group from which to list allowed repositories. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p>The pattern of the package group from which to list allowed repositories.</p>
+            origin_restriction_type (capo_codeartifact.types.package_group_origin_restriction_type.PackageGroupOriginRestrictionType): <p>The origin configuration restriction type of which to list allowed repositories.</p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2171,12 +2171,12 @@ class AsynccodeartifactClient:
         """<p>Returns a list of packages associated with the requested package group. For information package group association and matching, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-group-definition-syntax-matching-behavior.html">Package group definition syntax and matching behavior</a> in the <i>CodeArtifact User Guide</i>.</p>
 
         Args:
-            domain: <p> The name of the domain that contains the package group from which to list associated packages. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p> The pattern of the package group from which to list associated packages. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            preview: <p> When this flag is included, <code>ListAssociatedPackages</code> will return a list of packages that would be associated with a package group, even if it does not exist. </p>
+            domain (str): <p> The name of the domain that contains the package group from which to list associated packages. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p> The pattern of the package group from which to list associated packages. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            preview (bool, optional): <p> When this flag is included, <code>ListAssociatedPackages</code> will return a list of packages that would be associated with a package group, even if it does not exist. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2275,8 +2275,8 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionDescription.html">DomainSummary</a> objects for all domains owned by the Amazon Web Services account that makes this call. Each returned <code>DomainSummary</code> object contains information about a domain. </p>
 
         Args:
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2363,11 +2363,11 @@ class AsynccodeartifactClient:
         """<p>Returns a list of package groups in the requested domain.</p>
 
         Args:
-            domain: <p> The domain for which you want to list package groups. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            prefix: <p> A prefix for which to search package groups. When included, <code>ListPackageGroups</code> will return only package groups with patterns that match the prefix. </p>
+            domain (str): <p> The domain for which you want to list package groups. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            prefix (str, optional): <p> A prefix for which to search package groups. When included, <code>ListPackageGroups</code> will return only package groups with patterns that match the prefix. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2478,16 +2478,16 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageSummary.html">PackageSummary</a> objects for packages in a repository that match the request parameters. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the requested packages. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the requested packages. </p>
-            format: <p>The format used to filter requested packages. Only packages from the provided format will be returned.</p>
-            namespace: <p>The namespace prefix used to filter requested packages. Only packages with a namespace that starts with the provided string value are returned. Note that although this option is called <code>--namespace</code> and not <code>--namespace-prefix</code>, it has prefix-matching behavior.</p> <p>Each package format uses namespace as follows:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package_prefix: <p> A prefix used to filter requested packages. Only packages with names that start with <code>packagePrefix</code> are returned. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            publish: <p>The value of the <code>Publish</code> package origin control restriction used to filter requested packages. Only packages with the provided restriction are returned. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a>.</p>
-            upstream: <p>The value of the <code>Upstream</code> package origin control restriction used to filter requested packages. Only packages with the provided restriction are returned. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a>.</p>
+            domain (str): <p> The name of the domain that contains the repository that contains the requested packages. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the requested packages. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat, optional): <p>The format used to filter requested packages. Only packages from the provided format will be returned.</p>
+            namespace (str, optional): <p>The namespace prefix used to filter requested packages. Only packages with a namespace that starts with the provided string value are returned. Note that although this option is called <code>--namespace</code> and not <code>--namespace-prefix</code>, it has prefix-matching behavior.</p> <p>Each package format uses namespace as follows:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package_prefix (str, optional): <p> A prefix used to filter requested packages. Only packages with names that start with <code>packagePrefix</code> are returned. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            publish (capo_codeartifact.types.allow_publish.AllowPublish, optional): <p>The value of the <code>Publish</code> package origin control restriction used to filter requested packages. Only packages with the provided restriction are returned. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a>.</p>
+            upstream (capo_codeartifact.types.allow_upstream.AllowUpstream, optional): <p>The value of the <code>Upstream</code> package origin control restriction used to filter requested packages. Only packages with the provided restriction are returned. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a>.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2616,15 +2616,15 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_AssetSummary.html">AssetSummary</a> objects for assets in a package version. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository associated with the package version assets. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the package that contains the requested package version assets. </p>
-            format: <p> The format of the package that contains the requested package version assets. </p>
-            namespace: <p>The namespace of the package version that contains the requested package version assets. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required requesting assets from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package that contains the requested package version assets. </p>
-            package_version: <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            domain (str): <p> The name of the domain that contains the repository associated with the package version assets. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the package that contains the requested package version assets. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package that contains the requested package version assets. </p>
+            namespace (str, optional): <p>The namespace of the package version that contains the requested package version assets. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required requesting assets from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package that contains the requested package version assets. </p>
+            package_version (str): <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2739,14 +2739,14 @@ class AsynccodeartifactClient:
         """<p> Returns the direct dependencies for a package version. The dependencies are returned as <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageDependency.html">PackageDependency</a> objects. CodeArtifact extracts the dependencies for a package version from the metadata file for the package format (for example, the <code>package.json</code> file for npm packages and the <code>pom.xml</code> file for Maven). Any package version dependencies that are not listed in the configuration file are not returned. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the requested package version dependencies. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the requested package version. </p>
-            format: <p> The format of the package with the requested dependencies. </p>
-            namespace: <p>The namespace of the package version with the requested dependencies. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when listing dependencies from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm package version is its <code>scope</code>. </p> </li> <li> <p> Python and NuGet package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package versions' package. </p>
-            package_version: <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            domain (str): <p> The name of the domain that contains the repository that contains the requested package version dependencies. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the requested package version. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package with the requested dependencies. </p>
+            namespace (str, optional): <p>The namespace of the package version with the requested dependencies. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when listing dependencies from package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm package version is its <code>scope</code>. </p> </li> <li> <p> Python and NuGet package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package versions' package. </p>
+            package_version (str): <p> A string that contains the package version (for example, <code>3.5.2</code>). </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2830,17 +2830,17 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionSummary.html">PackageVersionSummary</a> objects for package versions in a repository that match the request parameters. Package versions of all statuses will be returned by default when calling <code>list-package-versions</code> with no <code>--status</code> parameter. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the requested package versions. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository that contains the requested package versions. </p>
-            format: <p> The format of the package versions you want to list. </p>
-            namespace: <p>The namespace of the package that contains the requested package versions. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package for which you want to request package versions. </p>
-            status: <p> A string that filters the requested package versions by status. </p>
-            sort_by: <p> How to sort the requested list of package versions. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            origin_type: <p>The <code>originType</code> used to filter package versions. Only package versions with the provided <code>originType</code> will be returned.</p>
+            domain (str): <p> The name of the domain that contains the repository that contains the requested package versions. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository that contains the requested package versions. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> The format of the package versions you want to list. </p>
+            namespace (str, optional): <p>The namespace of the package that contains the requested package versions. The package component that specifies its namespace depends on its type. For example:</p> <note> <p>The namespace is required when deleting package versions of the following formats:</p> <ul> <li> <p>Maven</p> </li> <li> <p>Swift</p> </li> <li> <p>generic</p> </li> </ul> </note> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package for which you want to request package versions. </p>
+            status (capo_codeartifact.types.package_version_status.PackageVersionStatus, optional): <p> A string that filters the requested package versions by status. </p>
+            sort_by (capo_codeartifact.types.package_version_sort_type.PackageVersionSortType, optional): <p> How to sort the requested list of package versions. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            origin_type (capo_codeartifact.types.package_version_origin_type.PackageVersionOriginType, optional): <p>The <code>originType</code> used to filter package versions. Only package versions with the provided <code>originType</code> will be returned.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -2967,9 +2967,9 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_RepositorySummary.html">RepositorySummary</a> objects. Each <code>RepositorySummary</code> contains information about a repository in the specified Amazon Web Services account and that matches the input parameters. </p>
 
         Args:
-            repository_prefix: <p> A prefix used to filter returned repositories. Only repositories with names that start with <code>repositoryPrefix</code> are returned.</p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            repository_prefix (str, optional): <p> A prefix used to filter returned repositories. Only repositories with names that start with <code>repositoryPrefix</code> are returned.</p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3065,12 +3065,12 @@ class AsynccodeartifactClient:
         """<p> Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_RepositorySummary.html">RepositorySummary</a> objects. Each <code>RepositorySummary</code> contains information about a repository in the specified domain and that matches the input parameters. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the returned list of repositories. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            administrator_account: <p> Filter the list of repositories to only include those that are managed by the Amazon Web Services account ID. </p>
-            repository_prefix: <p> A prefix used to filter returned repositories. Only repositories with names that start with <code>repositoryPrefix</code> are returned. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            domain (str): <p> The name of the domain that contains the returned list of repositories. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            administrator_account (str, optional): <p> Filter the list of repositories to only include those that are managed by the Amazon Web Services account ID. </p>
+            repository_prefix (str, optional): <p> A prefix used to filter returned repositories. Only repositories with names that start with <code>repositoryPrefix</code> are returned. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3176,11 +3176,11 @@ class AsynccodeartifactClient:
         """<p>Returns a list of direct children of the specified package group.</p> <p>For information package group hierarchy, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-group-definition-syntax-matching-behavior.html">Package group definition syntax and matching behavior</a> in the <i>CodeArtifact User Guide</i>.</p>
 
         Args:
-            domain: <p> The name of the domain which contains the package group from which to list sub package groups. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p> The pattern of the package group from which to list sub package groups. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
-            next_token: <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            domain (str): <p> The name of the domain which contains the package group from which to list sub package groups. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p> The pattern of the package group from which to list sub package groups. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
+            next_token (str, optional): <p> The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3269,7 +3269,7 @@ class AsynccodeartifactClient:
         """<p>Gets information about Amazon Web Services tags for a specified Amazon Resource Name (ARN) in CodeArtifact.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to get tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to get tags for.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3332,17 +3332,17 @@ class AsynccodeartifactClient:
         """<p>Creates a new package version containing one or more assets (or files).</p> <p>The <code>unfinished</code> flag can be used to keep the package version in the <code>Unfinished</code> state until all of its assets have been uploaded (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-version-status.html#package-version-status">Package version status</a> in the <i>CodeArtifact user guide</i>). To set the package version’s status to <code>Published</code>, omit the <code>unfinished</code> flag when uploading the final asset, or set the status using <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_UpdatePackageVersionsStatus.html">UpdatePackageVersionStatus</a>. Once a package version’s status is set to <code>Published</code>, it cannot change back to <code>Unfinished</code>.</p> <note> <p>Only generic packages can be published using this API. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/using-generic.html">Using generic packages</a> in the <i>CodeArtifact User Guide</i>.</p> </note>
 
         Args:
-            domain: <p>The name of the domain that contains the repository that contains the package version to publish.</p>
-            domain_owner: <p>The 12-digit account number of the AWS account that owns the domain. It does not include dashes or spaces.</p>
-            repository: <p>The name of the repository that the package version will be published to.</p>
-            format: <p>A format that specifies the type of the package version with the requested asset file.</p> <p>The only supported value is <code>generic</code>.</p>
-            namespace: <p>The namespace of the package version to publish.</p>
-            package: <p>The name of the package version to publish.</p>
-            package_version: <p>The package version to publish (for example, <code>3.5.2</code>).</p>
-            asset_content: <p>The content of the asset to publish.</p>
-            asset_name: <p>The name of the asset to publish. Asset names can include Unicode letters and numbers, and the following special characters: <code>~ ! @ ^ & ( ) - ` _ + [ ] { } ; , . `</code> </p>
-            asset_sha256: <p>The SHA256 hash of the <code>assetContent</code> to publish. This value must be calculated by the caller and provided with the request (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/using-generic.html#publishing-generic-packages">Publishing a generic package</a> in the <i>CodeArtifact User Guide</i>).</p> <p>This value is used as an integrity check to verify that the <code>assetContent</code> has not changed after it was originally sent.</p>
-            unfinished: <p>Specifies whether the package version should remain in the <code>unfinished</code> state. If omitted, the package version status will be set to <code>Published</code> (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-version-status">Package version status</a> in the <i>CodeArtifact User Guide</i>).</p> <p>Valid values: <code>unfinished</code> </p>
+            domain (str): <p>The name of the domain that contains the repository that contains the package version to publish.</p>
+            domain_owner (str, optional): <p>The 12-digit account number of the AWS account that owns the domain. It does not include dashes or spaces.</p>
+            repository (str): <p>The name of the repository that the package version will be published to.</p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p>A format that specifies the type of the package version with the requested asset file.</p> <p>The only supported value is <code>generic</code>.</p>
+            namespace (str, optional): <p>The namespace of the package version to publish.</p>
+            package (str): <p>The name of the package version to publish.</p>
+            package_version (str): <p>The package version to publish (for example, <code>3.5.2</code>).</p>
+            asset_content (Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes): <p>The content of the asset to publish.</p>
+            asset_name (str): <p>The name of the asset to publish. Asset names can include Unicode letters and numbers, and the following special characters: <code>~ ! @ ^ & ( ) - ` _ + [ ] { } ; , . `</code> </p>
+            asset_sha256 (str): <p>The SHA256 hash of the <code>assetContent</code> to publish. This value must be calculated by the caller and provided with the request (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/using-generic.html#publishing-generic-packages">Publishing a generic package</a> in the <i>CodeArtifact User Guide</i>).</p> <p>This value is used as an integrity check to verify that the <code>assetContent</code> has not changed after it was originally sent.</p>
+            unfinished (bool, optional): <p>Specifies whether the package version should remain in the <code>unfinished</code> state. If omitted, the package version status will be set to <code>Published</code> (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-version-status">Package version status</a> in the <i>CodeArtifact User Guide</i>).</p> <p>Valid values: <code>unfinished</code> </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3423,10 +3423,10 @@ class AsynccodeartifactClient:
         """<p> Sets a resource policy on a domain that specifies permissions to access it. </p> <p> When you call <code>PutDomainPermissionsPolicy</code>, the resource policy on the domain is ignored when evaluting permissions. This ensures that the owner of a domain cannot lock themselves out of the domain, which would prevent them from being able to update the resource policy. </p>
 
         Args:
-            domain: <p> The name of the domain on which to set the resource policy. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            policy_revision: <p> The current revision of the resource policy to be set. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy. </p>
-            policy_document: <p> A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided domain. </p>
+            domain (str): <p> The name of the domain on which to set the resource policy. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            policy_revision (str, optional): <p> The current revision of the resource policy to be set. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy. </p>
+            policy_document (str): <p> A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided domain. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3491,13 +3491,13 @@ class AsynccodeartifactClient:
         """<p>Sets the package origin configuration for a package.</p> <p>The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source. For more information about package origin controls and configuration, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html">Editing package origin controls</a> in the <i>CodeArtifact User Guide</i>.</p> <p> <code>PutPackageOriginConfiguration</code> can be called on a package that doesn't yet exist in the repository. When called on a package that does not exist, a package is created in the repository with no versions and the requested restrictions are set on the package. This can be used to preemptively block ingesting or retaining any versions from external connections or upstream repositories, or to block publishing any versions of the package into the repository before connecting any package managers or publishers to the repository.</p>
 
         Args:
-            domain: <p>The name of the domain that contains the repository that contains the package.</p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p>The name of the repository that contains the package.</p>
-            format: <p>A format that specifies the type of the package to be updated.</p>
-            namespace: <p>The namespace of the package to be updated. The package component that specifies its namespace depends on its type. For example:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p>The name of the package to be updated.</p>
-            restrictions: <p>A <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a> object that contains information about the <code>upstream</code> and <code>publish</code> package origin restrictions. The <code>upstream</code> restriction determines if new package versions can be ingested or retained from external connections or upstream repositories. The <code>publish</code> restriction determines if new package versions can be published directly to the repository.</p> <p>You must include both the desired <code>upstream</code> and <code>publish</code> restrictions.</p>
+            domain (str): <p>The name of the domain that contains the repository that contains the package.</p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p>The name of the repository that contains the package.</p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p>A format that specifies the type of the package to be updated.</p>
+            namespace (str, optional): <p>The namespace of the package to be updated. The package component that specifies its namespace depends on its type. For example:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p>The name of the package to be updated.</p>
+            restrictions (capo_codeartifact.types.package_origin_restrictions.PackageOriginRestrictions): <p>A <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageOriginRestrictions.html">PackageOriginRestrictions</a> object that contains information about the <code>upstream</code> and <code>publish</code> package origin restrictions. The <code>upstream</code> restriction determines if new package versions can be ingested or retained from external connections or upstream repositories. The <code>publish</code> restriction determines if new package versions can be published directly to the repository.</p> <p>You must include both the desired <code>upstream</code> and <code>publish</code> restrictions.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3561,11 +3561,11 @@ class AsynccodeartifactClient:
         """<p> Sets the resource policy on a repository that specifies permissions to access it. </p> <p> When you call <code>PutRepositoryPermissionsPolicy</code>, the resource policy on the repository is ignored when evaluting permissions. This ensures that the owner of a repository cannot lock themselves out of the repository, which would prevent them from being able to update the resource policy. </p>
 
         Args:
-            domain: <p> The name of the domain containing the repository to set the resource policy on. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository to set the resource policy on. </p>
-            policy_revision: <p> Sets the revision of the resource policy that specifies permissions to access the repository. This revision is used for optimistic locking, which prevents others from overwriting your changes to the repository's resource policy. </p>
-            policy_document: <p> A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided repository. </p>
+            domain (str): <p> The name of the domain containing the repository to set the resource policy on. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository to set the resource policy on. </p>
+            policy_revision (str, optional): <p> Sets the revision of the resource policy that specifies permissions to access the repository. This revision is used for optimistic locking, which prevents others from overwriting your changes to the repository's resource policy. </p>
+            policy_document (str): <p> A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided repository. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3624,8 +3624,8 @@ class AsynccodeartifactClient:
         """<p>Adds or updates tags for a resource in CodeArtifact.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to add or update tags for.</p>
-            tags: <p>The tags you want to modify or add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to add or update tags for.</p>
+            tags (list[capo_codeartifact.types.tag.Tag]): <p>The tags you want to modify or add to the resource.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3677,8 +3677,8 @@ class AsynccodeartifactClient:
         """<p>Removes tags from a resource in CodeArtifact.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
-            tag_keys: <p>The tag key for each tag that you want to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag key for each tag that you want to remove from the resource.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3734,11 +3734,11 @@ class AsynccodeartifactClient:
         """<p>Updates a package group. This API cannot be used to update a package group's origin configuration or pattern. To update a package group's origin configuration, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_UpdatePackageGroupOriginConfiguration.html">UpdatePackageGroupOriginConfiguration</a>.</p>
 
         Args:
-            domain: <p> The name of the domain which contains the package group to be updated. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p> The pattern of the package group to be updated. </p>
-            contact_info: <p> Contact information which you want to update the requested package group with. </p>
-            description: <p> The description you want to update the requested package group with. </p>
+            domain (str): <p> The name of the domain which contains the package group to be updated. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p> The pattern of the package group to be updated. </p>
+            contact_info (str, optional): <p> Contact information which you want to update the requested package group with. </p>
+            description (str, optional): <p> The description you want to update the requested package group with. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3807,12 +3807,12 @@ class AsynccodeartifactClient:
         """<p>Updates the package origin configuration for a package group.</p> <p>The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source. For more information about package group origin controls and configuration, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-group-origin-controls.html">Package group origin controls</a> in the <i>CodeArtifact User Guide</i>.</p>
 
         Args:
-            domain: <p> The name of the domain which contains the package group for which to update the origin configuration. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            package_group: <p> The pattern of the package group for which to update the origin configuration. </p>
-            restrictions: <p> The origin configuration settings that determine how package versions can enter repositories. </p>
-            add_allowed_repositories: <p>The repository name and restrictions to add to the allowed repository list of the specified package group.</p>
-            remove_allowed_repositories: <p>The repository name and restrictions to remove from the allowed repository list of the specified package group.</p>
+            domain (str): <p> The name of the domain which contains the package group for which to update the origin configuration. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            package_group (str): <p> The pattern of the package group for which to update the origin configuration. </p>
+            restrictions (dict[capo_codeartifact.types.package_group_origin_restriction_type.PackageGroupOriginRestrictionType, capo_codeartifact.types.package_group_origin_restriction_mode.PackageGroupOriginRestrictionMode], optional): <p> The origin configuration settings that determine how package versions can enter repositories. </p>
+            add_allowed_repositories (list[capo_codeartifact.types.package_group_allowed_repository.PackageGroupAllowedRepository], optional): <p>The repository name and restrictions to add to the allowed repository list of the specified package group.</p>
+            remove_allowed_repositories (list[capo_codeartifact.types.package_group_allowed_repository.PackageGroupAllowedRepository], optional): <p>The repository name and restrictions to remove from the allowed repository list of the specified package group.</p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3887,16 +3887,16 @@ class AsynccodeartifactClient:
         """<p> Updates the status of one or more versions of a package. Using <code>UpdatePackageVersionsStatus</code>, you can update the status of package versions to <code>Archived</code>, <code>Published</code>, or <code>Unlisted</code>. To set the status of a package version to <code>Disposed</code>, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DisposePackageVersions.html">DisposePackageVersions</a>. </p>
 
         Args:
-            domain: <p> The name of the domain that contains the repository that contains the package versions with a status to be updated. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The repository that contains the package versions with the status you want to update. </p>
-            format: <p> A format that specifies the type of the package with the statuses to update. </p>
-            namespace: <p>The namespace of the package version to be updated. The package component that specifies its namespace depends on its type. For example:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
-            package: <p> The name of the package with the version statuses to update. </p>
-            versions: <p> An array of strings that specify the versions of the package with the statuses to update. </p>
-            version_revisions: <p> A map of package versions and package version revisions. The map <code>key</code> is the package version (for example, <code>3.5.2</code>), and the map <code>value</code> is the package version revision. </p>
-            expected_status: <p> The package version’s expected status before it is updated. If <code>expectedStatus</code> is provided, the package version's status is updated only if its status at the time <code>UpdatePackageVersionsStatus</code> is called matches <code>expectedStatus</code>. </p>
-            target_status: <p> The status you want to change the package version status to. </p>
+            domain (str): <p> The name of the domain that contains the repository that contains the package versions with a status to be updated. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The repository that contains the package versions with the status you want to update. </p>
+            format (capo_codeartifact.types.package_format.PackageFormat): <p> A format that specifies the type of the package with the statuses to update. </p>
+            namespace (str, optional): <p>The namespace of the package version to be updated. The package component that specifies its namespace depends on its type. For example:</p> <ul> <li> <p> The namespace of a Maven package version is its <code>groupId</code>. </p> </li> <li> <p> The namespace of an npm or Swift package version is its <code>scope</code>. </p> </li> <li> <p>The namespace of a generic package is its <code>namespace</code>.</p> </li> <li> <p> Python, NuGet, Ruby, and Cargo package versions do not contain a corresponding component, package versions of those formats do not have a namespace. </p> </li> </ul>
+            package (str): <p> The name of the package with the version statuses to update. </p>
+            versions (list[str]): <p> An array of strings that specify the versions of the package with the statuses to update. </p>
+            version_revisions (dict[str, str], optional): <p> A map of package versions and package version revisions. The map <code>key</code> is the package version (for example, <code>3.5.2</code>), and the map <code>value</code> is the package version revision. </p>
+            expected_status (capo_codeartifact.types.package_version_status.PackageVersionStatus, optional): <p> The package version’s expected status before it is updated. If <code>expectedStatus</code> is provided, the package version's status is updated only if its status at the time <code>UpdatePackageVersionsStatus</code> is called matches <code>expectedStatus</code>. </p>
+            target_status (capo_codeartifact.types.package_version_status.PackageVersionStatus): <p> The status you want to change the package version status to. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>
@@ -3966,11 +3966,11 @@ class AsynccodeartifactClient:
         """<p> Update the properties of a repository. </p>
 
         Args:
-            domain: <p> The name of the domain associated with the repository to update. </p>
-            domain_owner: <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
-            repository: <p> The name of the repository to update. </p>
-            description: <p> An updated repository description. </p>
-            upstreams: <p> A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
+            domain (str): <p> The name of the domain associated with the repository to update. </p>
+            domain_owner (str, optional): <p> The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. </p>
+            repository (str): <p> The name of the repository to update. </p>
+            description (str, optional): <p> An updated repository description. </p>
+            upstreams (list[capo_codeartifact.types.upstream_repository.UpstreamRepository], optional): <p> A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. </p>
 
         Raises:
             capo_codeartifact.errors.access_denied_exception.AccessDeniedException: <p> The operation did not succeed because of an unauthorized access attempt. </p>

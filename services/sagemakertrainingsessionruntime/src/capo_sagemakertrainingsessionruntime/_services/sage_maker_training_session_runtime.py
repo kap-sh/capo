@@ -175,8 +175,8 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Submits an asynchronous sampling operation to generate text or compute log-probabilities from the model associated with the specified training session. The session must be in <code>Running</code> or <code>Blocked</code> state. Use <code>GetSamplingOperationResult</code> to poll for the result.</p>
 
         Args:
-            training_session_name: <p>The name of the training session to sample from.</p>
-            operation_config: <p>The configuration for the sample operation. Specify either a sample configuration to generate text or a computeLogprobs configuration to compute token log-probabilities.</p>
+            training_session_name (str): <p>The name of the training session to sample from.</p>
+            operation_config (capo_sagemakertrainingsessionruntime.types.sample_operation_config.SampleOperationConfig): <p>The configuration for the sample operation. Specify either a sample configuration to generate text or a computeLogprobs configuration to compute token log-probabilities.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.conflict_exception.ConflictException: <p>The training session is in a state that cannot accept new operations. The session must be in <code>Running</code> or <code>Blocked</code> state to accept requests.</p>
@@ -247,10 +247,10 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Submits an asynchronous training operation to the specified training session. The service executes operations in sequence number order. The session must be in <code>Running</code> or <code>Blocked</code> state. Use <code>GetTrainingOperationResult</code> to poll for the result. Supported operation types: <code>forward</code>, <code>forwardBackward</code>, <code>optimizerStep</code>, <code>saveWeights</code>, <code>saveState</code>, and <code>loadState</code>.</p>
 
         Args:
-            training_session_name: <p>The name of the training session to submit the operation to.</p>
-            sequence_number: <p>The monotonically increasing sequence number that determines execution order. The training session processes operations strictly in sequence number order. If a gap exists, the session blocks until the missing operation arrives or times out. Must be at least 1.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service ignores the request but does not return an error.</p>
-            operation_config: <p>The configuration that specifies the type and parameters of the training operation. Exactly one member of the union must be set.</p>
+            training_session_name (str): <p>The name of the training session to submit the operation to.</p>
+            sequence_number (int): <p>The monotonically increasing sequence number that determines execution order. The training session processes operations strictly in sequence number order. If a gap exists, the session blocks until the missing operation arrives or times out. Must be at least 1.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service ignores the request but does not return an error.</p>
+            operation_config (capo_sagemakertrainingsessionruntime.types.operation_config.OperationConfig): <p>The configuration that specifies the type and parameters of the training operation. Exactly one member of the union must be set.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.conflict_exception.ConflictException: <p>The training session is in a state that cannot accept new operations. The session must be in <code>Running</code> or <code>Blocked</code> state to accept requests.</p>
@@ -320,8 +320,8 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Retrieves the current status and result of a previously submitted sampling operation. Poll this operation until the status reaches a terminal state (Completed or Failed).</p>
 
         Args:
-            training_session_name: <p>The name of the training session that owns the sample operation.</p>
-            operation_id: <p>The unique identifier of the sample operation to retrieve, returned by <code>ExecuteSamplingOperation</code>.</p>
+            training_session_name (str): <p>The name of the training session that owns the sample operation.</p>
+            operation_id (str): <p>The unique identifier of the sample operation to retrieve, returned by <code>ExecuteSamplingOperation</code>.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred. Retry the request using exponential backoff.</p>
@@ -389,8 +389,8 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Retrieves the current status and result of a previously submitted training operation. Poll this operation until the status reaches a terminal state (Completed, Failed, or Skipped).</p>
 
         Args:
-            training_session_name: <p>The name of the training session that owns the operation.</p>
-            operation_id: <p>The unique identifier of the operation to retrieve, returned by <code>ExecuteTrainingOperation</code>.</p>
+            training_session_name (str): <p>The name of the training session that owns the operation.</p>
+            operation_id (str): <p>The unique identifier of the operation to retrieve, returned by <code>ExecuteTrainingOperation</code>.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred. Retry the request using exponential backoff.</p>
@@ -451,11 +451,11 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Sends an inference request to the model associated with the specified training session and returns the response synchronously. The service passes the request and response bodies to and from the model without modification.</p>
 
         Args:
-            training_session_name: <p>The name of the training session whose model to invoke.</p>
-            content_type: <p>The MIME type of the input data in the request body.</p>
-            accept: <p>The desired MIME type of the inference body in the response.</p>
-            model_package_arn: <p>The ARN of the model package whose checkpoint to invoke.</p>
-            body: <p>The raw inference request body.</p>
+            training_session_name (str): <p>The name of the training session whose model to invoke.</p>
+            content_type (str, optional): <p>The MIME type of the input data in the request body.</p>
+            accept (str, optional): <p>The desired MIME type of the inference body in the response.</p>
+            model_package_arn (str, optional): <p>The ARN of the model package whose checkpoint to invoke.</p>
+            body (bytes, optional): <p>The raw inference request body.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.conflict_exception.ConflictException: <p>The training session is in a state that cannot accept new operations. The session must be in <code>Running</code> or <code>Blocked</code> state to accept requests.</p>
@@ -548,11 +548,11 @@ class SageMakerTrainingSessionRuntimeClient:
         """<p>Streams inference responses from the model associated with the specified training session. Use this operation for real-time token-by-token generation. The service passes the request body to the model without modification.</p>
 
         Args:
-            training_session_name: <p>The name of the training session whose model to invoke.</p>
-            content_type: <p>The MIME type of the input data in the request body.</p>
-            accept: <p>The desired MIME type of the inference body in the response.</p>
-            model_package_arn: <p>The ARN of the model package whose checkpoint to invoke.</p>
-            body: <p>The raw inference request body.</p>
+            training_session_name (str): <p>The name of the training session whose model to invoke.</p>
+            content_type (str, optional): <p>The MIME type of the input data in the request body.</p>
+            accept (str, optional): <p>The desired MIME type of the inference body in the response.</p>
+            model_package_arn (str, optional): <p>The ARN of the model package whose checkpoint to invoke.</p>
+            body (bytes, optional): <p>The raw inference request body.</p>
 
         Raises:
             capo_sagemakertrainingsessionruntime.errors.conflict_exception.ConflictException: <p>The training session is in a state that cannot accept new operations. The session must be in <code>Running</code> or <code>Blocked</code> state to accept requests.</p>

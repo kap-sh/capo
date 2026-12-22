@@ -132,14 +132,14 @@ class MembershipResource:
         """<p>Creates a membership for a specific collaboration identifier and joins the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique ID for the associated collaboration.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
-            payment_configuration: <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
-            is_metrics_enabled: <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
+            collaboration_identifier (str): <p>The unique ID for the associated collaboration.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
+            payment_configuration (capo_cleanrooms.types.membership_payment_configuration.MembershipPaymentConfiguration, optional): <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -205,7 +205,7 @@ class MembershipResource:
         """<p>Retrieves a specified membership for an identifier.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -269,12 +269,12 @@ class MembershipResource:
         """<p>Updates a membership.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p> The default job result configuration.</p>
-            membership_payment_configuration: <p>The payment configuration to update for the membership.</p>
+            membership_identifier (str): <p>The unique identifier of the membership.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus, optional): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p> The default job result configuration.</p>
+            membership_payment_configuration (capo_cleanrooms.types.update_membership_payment_configuration.UpdateMembershipPaymentConfiguration, optional): <p>The payment configuration to update for the membership.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -338,7 +338,7 @@ class MembershipResource:
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -394,9 +394,9 @@ class MembershipResource:
         """<p>Lists all memberships resources within the caller's account.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            status: <p>A filter which will return only memberships in the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            status (str, optional): <p>A filter which will return only memberships in the specified status.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -450,9 +450,9 @@ class MembershipResource:
         """<p>Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
-            intermediate_table_name: <p>The name of the intermediate table to disallow.</p>
-            include_descendants: <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
+            intermediate_table_name (str): <p>The name of the intermediate table to disallow.</p>
+            include_descendants (bool, optional): <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -506,8 +506,8 @@ class MembershipResource:
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
-            analysis_log_export_identifier: <p>The unique identifier of the analysis log export to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
+            analysis_log_export_identifier (str): <p>The unique identifier of the analysis log export to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -558,8 +558,8 @@ class MembershipResource:
         """<p>Returns job processing metadata.</p>
 
         Args:
-            membership_identifier: <p> The identifier for a membership in a protected job instance.</p>
-            protected_job_identifier: <p> The identifier for the protected job instance.</p>
+            membership_identifier (str): <p> The identifier for a membership in a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier for the protected job instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -620,8 +620,8 @@ class MembershipResource:
         """<p>Returns query processing metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership in a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
+            membership_identifier (str): <p>The identifier for a membership in a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -689,11 +689,11 @@ class MembershipResource:
         """<p>Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
-            analysis_identifier: <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
-            status: <p>A filter on the status of the analysis log export.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
+            analysis_identifier (str, optional): <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
+            status (capo_cleanrooms.types.analysis_log_export_status.AnalysisLogExportStatus, optional): <p>A filter on the status of the analysis log export.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -758,11 +758,11 @@ class MembershipResource:
         """<p>Returns detailed information about the privacy budgets in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_type: <p>The privacy budget type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>The privacy budget type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -825,10 +825,10 @@ class MembershipResource:
         """<p>Lists protected jobs, sorted by most recent job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected job.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (capo_cleanrooms.types.protected_job_status.ProtectedJobStatus, optional): <p>A filter on the status of the protected job.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -892,10 +892,10 @@ class MembershipResource:
         """<p>Lists protected queries, sorted by the most recent query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected query.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (str, optional): <p>A filter on the status of the protected query.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -953,8 +953,8 @@ class MembershipResource:
         """<p>An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
-            parameters: <p>Specifies the desired epsilon and noise parameters to preview.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
+            parameters (capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput): <p>Specifies the desired epsilon and noise parameters to preview.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1007,10 +1007,10 @@ class MembershipResource:
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
-            analysis_id: <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
-            analysis_type: <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
-            result_configuration: <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
+            analysis_id (str): <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
+            analysis_type (capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType): <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
+            result_configuration (capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration): <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1074,12 +1074,12 @@ class MembershipResource:
         """<p>Creates a protected job that is started by Clean Rooms.</p>
 
         Args:
-            type: <p> The type of protected job to start.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
-            job_parameters: <p> The job parameters.</p>
-            result_configuration: <p>The details needed to write the job results.</p>
-            compute_configuration: <p>The compute configuration for the protected job.</p>
-            job_compute_payer_account_id: <p>The account ID of the member that pays for the job compute costs.</p>
+            type (capo_cleanrooms.types.protected_job_type.ProtectedJobType): <p> The type of protected job to start.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
+            job_parameters (capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters): <p> The job parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput, optional): <p>The details needed to write the job results.</p>
+            compute_configuration (capo_cleanrooms.types.protected_job_compute_configuration.ProtectedJobComputeConfiguration, optional): <p>The compute configuration for the protected job.</p>
+            job_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the job compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1171,12 +1171,12 @@ class MembershipResource:
         """<p>Creates a protected query that is started by Clean Rooms.</p>
 
         Args:
-            type: <p>The type of the protected query to be started.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
-            sql_parameters: <p>The protected SQL query parameters.</p>
-            result_configuration: <p>The details needed to write the query results.</p>
-            compute_configuration: <p> The compute configuration for the protected query.</p>
-            query_compute_payer_account_id: <p>The account ID of the member that pays for the query compute costs.</p>
+            type (str): <p>The type of the protected query to be started.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
+            sql_parameters (capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters): <p>The protected SQL query parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration, optional): <p>The details needed to write the query results.</p>
+            compute_configuration (capo_cleanrooms.types.compute_configuration.ComputeConfiguration, optional): <p> The compute configuration for the protected query.</p>
+            query_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the query compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1259,9 +1259,9 @@ class MembershipResource:
         """<p>Updates the processing of a currently running job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected job instance.</p>
-            protected_job_identifier: <p> The identifier of the protected job to update.</p>
-            target_status: <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier of the protected job to update.</p>
+            target_status (capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus): <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1327,9 +1327,9 @@ class MembershipResource:
         """<p>Updates the processing of a currently running query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
-            target_status: <p>The target status of a query. Used to update the execution status of a currently running query.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
+            target_status (str): <p>The target status of a query. Used to update the execution status of a currently running query.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1411,14 +1411,14 @@ class AsyncMembershipResource:
         """<p>Creates a membership for a specific collaboration identifier and joins the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique ID for the associated collaboration.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
-            payment_configuration: <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
-            is_metrics_enabled: <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
+            collaboration_identifier (str): <p>The unique ID for the associated collaboration.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
+            payment_configuration (capo_cleanrooms.types.membership_payment_configuration.MembershipPaymentConfiguration, optional): <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1485,7 +1485,7 @@ class AsyncMembershipResource:
         """<p>Retrieves a specified membership for an identifier.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1550,12 +1550,12 @@ class AsyncMembershipResource:
         """<p>Updates a membership.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p> The default job result configuration.</p>
-            membership_payment_configuration: <p>The payment configuration to update for the membership.</p>
+            membership_identifier (str): <p>The unique identifier of the membership.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus, optional): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p> The default job result configuration.</p>
+            membership_payment_configuration (capo_cleanrooms.types.update_membership_payment_configuration.UpdateMembershipPaymentConfiguration, optional): <p>The payment configuration to update for the membership.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1620,7 +1620,7 @@ class AsyncMembershipResource:
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1677,9 +1677,9 @@ class AsyncMembershipResource:
         """<p>Lists all memberships resources within the caller's account.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            status: <p>A filter which will return only memberships in the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            status (str, optional): <p>A filter which will return only memberships in the specified status.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1734,9 +1734,9 @@ class AsyncMembershipResource:
         """<p>Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
-            intermediate_table_name: <p>The name of the intermediate table to disallow.</p>
-            include_descendants: <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
+            intermediate_table_name (str): <p>The name of the intermediate table to disallow.</p>
+            include_descendants (bool, optional): <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1791,8 +1791,8 @@ class AsyncMembershipResource:
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
-            analysis_log_export_identifier: <p>The unique identifier of the analysis log export to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
+            analysis_log_export_identifier (str): <p>The unique identifier of the analysis log export to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1844,8 +1844,8 @@ class AsyncMembershipResource:
         """<p>Returns job processing metadata.</p>
 
         Args:
-            membership_identifier: <p> The identifier for a membership in a protected job instance.</p>
-            protected_job_identifier: <p> The identifier for the protected job instance.</p>
+            membership_identifier (str): <p> The identifier for a membership in a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier for the protected job instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1907,8 +1907,8 @@ class AsyncMembershipResource:
         """<p>Returns query processing metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership in a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
+            membership_identifier (str): <p>The identifier for a membership in a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1977,11 +1977,11 @@ class AsyncMembershipResource:
         """<p>Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
-            analysis_identifier: <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
-            status: <p>A filter on the status of the analysis log export.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
+            analysis_identifier (str, optional): <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
+            status (capo_cleanrooms.types.analysis_log_export_status.AnalysisLogExportStatus, optional): <p>A filter on the status of the analysis log export.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2047,11 +2047,11 @@ class AsyncMembershipResource:
         """<p>Returns detailed information about the privacy budgets in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_type: <p>The privacy budget type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>The privacy budget type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2115,10 +2115,10 @@ class AsyncMembershipResource:
         """<p>Lists protected jobs, sorted by most recent job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected job.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (capo_cleanrooms.types.protected_job_status.ProtectedJobStatus, optional): <p>A filter on the status of the protected job.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2183,10 +2183,10 @@ class AsyncMembershipResource:
         """<p>Lists protected queries, sorted by the most recent query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected query.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (str, optional): <p>A filter on the status of the protected query.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2245,8 +2245,8 @@ class AsyncMembershipResource:
         """<p>An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
-            parameters: <p>Specifies the desired epsilon and noise parameters to preview.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
+            parameters (capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput): <p>Specifies the desired epsilon and noise parameters to preview.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2300,10 +2300,10 @@ class AsyncMembershipResource:
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
-            analysis_id: <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
-            analysis_type: <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
-            result_configuration: <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
+            analysis_id (str): <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
+            analysis_type (capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType): <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
+            result_configuration (capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration): <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2368,12 +2368,12 @@ class AsyncMembershipResource:
         """<p>Creates a protected job that is started by Clean Rooms.</p>
 
         Args:
-            type: <p> The type of protected job to start.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
-            job_parameters: <p> The job parameters.</p>
-            result_configuration: <p>The details needed to write the job results.</p>
-            compute_configuration: <p>The compute configuration for the protected job.</p>
-            job_compute_payer_account_id: <p>The account ID of the member that pays for the job compute costs.</p>
+            type (capo_cleanrooms.types.protected_job_type.ProtectedJobType): <p> The type of protected job to start.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
+            job_parameters (capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters): <p> The job parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput, optional): <p>The details needed to write the job results.</p>
+            compute_configuration (capo_cleanrooms.types.protected_job_compute_configuration.ProtectedJobComputeConfiguration, optional): <p>The compute configuration for the protected job.</p>
+            job_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the job compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2466,12 +2466,12 @@ class AsyncMembershipResource:
         """<p>Creates a protected query that is started by Clean Rooms.</p>
 
         Args:
-            type: <p>The type of the protected query to be started.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
-            sql_parameters: <p>The protected SQL query parameters.</p>
-            result_configuration: <p>The details needed to write the query results.</p>
-            compute_configuration: <p> The compute configuration for the protected query.</p>
-            query_compute_payer_account_id: <p>The account ID of the member that pays for the query compute costs.</p>
+            type (str): <p>The type of the protected query to be started.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
+            sql_parameters (capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters): <p>The protected SQL query parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration, optional): <p>The details needed to write the query results.</p>
+            compute_configuration (capo_cleanrooms.types.compute_configuration.ComputeConfiguration, optional): <p> The compute configuration for the protected query.</p>
+            query_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the query compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2555,9 +2555,9 @@ class AsyncMembershipResource:
         """<p>Updates the processing of a currently running job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected job instance.</p>
-            protected_job_identifier: <p> The identifier of the protected job to update.</p>
-            target_status: <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier of the protected job to update.</p>
+            target_status (capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus): <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2624,9 +2624,9 @@ class AsyncMembershipResource:
         """<p>Updates the processing of a currently running query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
-            target_status: <p>The target status of a query. Used to update the execution status of a currently running query.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
+            target_status (str): <p>The target status of a query. Used to update the execution status of a currently running query.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

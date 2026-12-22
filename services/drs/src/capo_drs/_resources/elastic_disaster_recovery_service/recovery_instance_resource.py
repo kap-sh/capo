@@ -63,9 +63,9 @@ class RecoveryInstanceResource:
         """<p>Lists all Recovery Instances or multiple Recovery Instances by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Recovery Instances.</p>
-            max_results: <p>Maximum number of Recovery Instances to retrieve.</p>
-            next_token: <p>The token of the next Recovery Instance to retrieve.</p>
+            filters (capo_drs.types.describe_recovery_instances_request_filters.DescribeRecoveryInstancesRequestFilters, optional): <p>A set of filters by which to return Recovery Instances.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Instances to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Instance to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -127,7 +127,7 @@ class RecoveryInstanceResource:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to be deleted.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to be deleted.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -174,7 +174,7 @@ class RecoveryInstanceResource:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to disconnect.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to disconnect.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -222,7 +222,7 @@ class RecoveryInstanceResource:
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -270,7 +270,7 @@ class RecoveryInstanceResource:
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -321,7 +321,7 @@ class RecoveryInstanceResource:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance we want to stop failback for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance we want to stop failback for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -375,11 +375,11 @@ class RecoveryInstanceResource:
         """<p>Allows you to update the failback replication configuration of a Recovery Instance by ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance.</p>
-            name: <p>The name of the Failback Replication Configuration.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
-            use_private_ip: <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance.</p>
+            name (str, optional): <p>The name of the Failback Replication Configuration.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
+            use_private_ip (bool, optional): <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -435,8 +435,8 @@ class RecoveryInstanceResource:
         """<p>Initiates a Job for launching the machine that is being failed back to from the specified Recovery Instance. This will run conversion on the failback client and will reboot your machine, thus completing the failback process.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
-            tags: <p>The tags to be associated with the failback launch Job.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the failback launch Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -509,7 +509,7 @@ class RecoveryInstanceResource:
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instances that should be terminated.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instances that should be terminated.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -583,9 +583,9 @@ class AsyncRecoveryInstanceResource:
         """<p>Lists all Recovery Instances or multiple Recovery Instances by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Recovery Instances.</p>
-            max_results: <p>Maximum number of Recovery Instances to retrieve.</p>
-            next_token: <p>The token of the next Recovery Instance to retrieve.</p>
+            filters (capo_drs.types.describe_recovery_instances_request_filters.DescribeRecoveryInstancesRequestFilters, optional): <p>A set of filters by which to return Recovery Instances.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Instances to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Instance to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -648,7 +648,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to be deleted.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to be deleted.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -696,7 +696,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to disconnect.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to disconnect.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -745,7 +745,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -794,7 +794,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -846,7 +846,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance we want to stop failback for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance we want to stop failback for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -901,11 +901,11 @@ class AsyncRecoveryInstanceResource:
         """<p>Allows you to update the failback replication configuration of a Recovery Instance by ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance.</p>
-            name: <p>The name of the Failback Replication Configuration.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
-            use_private_ip: <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance.</p>
+            name (str, optional): <p>The name of the Failback Replication Configuration.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
+            use_private_ip (bool, optional): <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -962,8 +962,8 @@ class AsyncRecoveryInstanceResource:
         """<p>Initiates a Job for launching the machine that is being failed back to from the specified Recovery Instance. This will run conversion on the failback client and will reboot your machine, thus completing the failback process.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
-            tags: <p>The tags to be associated with the failback launch Job.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the failback launch Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1037,7 +1037,7 @@ class AsyncRecoveryInstanceResource:
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instances that should be terminated.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instances that should be terminated.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

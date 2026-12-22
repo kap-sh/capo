@@ -103,12 +103,12 @@ class Assistant:
         """<p>Creates an Amazon Q in Connect assistant.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            name: <p>The name of the assistant.</p>
-            type: <p>The type of assistant.</p>
-            description: <p>The description of the assistant.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            server_side_encryption_configuration: <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            name (str): <p>The name of the assistant.</p>
+            type (str): <p>The type of assistant.</p>
+            description (str, optional): <p>The description of the assistant.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            server_side_encryption_configuration (capo_qconnect.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -169,7 +169,7 @@ class Assistant:
         """<p>Retrieves information about an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -217,7 +217,7 @@ class Assistant:
         """<p>Deletes an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -266,8 +266,8 @@ class Assistant:
         """<p>Lists information about assistants.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -325,12 +325,12 @@ class Assistant:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Retrieves recommendations for the specified session. To avoid retrieving the same recommendations in subsequent calls, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_NotifyRecommendationsReceived.html">NotifyRecommendationsReceived</a>. This API supports long-polling behavior with the <code>waitTimeSeconds</code> parameter. Short poll is the default behavior and only returns recommendations already available. To perform a manual query against an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_QueryAssistant.html">QueryAssistant</a>.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            wait_time_seconds: <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
-            next_chunk_token: <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
-            recommendation_type: <p>The type of recommendation being requested.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            wait_time_seconds (int, optional): <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
+            next_chunk_token (str, optional): <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
+            recommendation_type (str, optional): <p>The type of recommendation being requested.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -404,11 +404,11 @@ class Assistant:
         """<p>Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
-            ai_prompt_type: <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
-            model_lifecycle: <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
+            ai_prompt_type (str, optional): <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
+            model_lifecycle (str, optional): <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -468,9 +468,9 @@ class Assistant:
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            recommendation_ids: <p>The identifiers of the recommendations.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            recommendation_ids (list[str]): <p>The identifiers of the recommendations.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -522,10 +522,10 @@ class Assistant:
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            target_id: <p>The identifier of the feedback target.</p>
-            target_type: <p>The type of the feedback target.</p>
-            content_feedback: <p>Information about the feedback provided.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            target_id (str): <p>The identifier of the feedback target.</p>
+            target_type (str): <p>The type of the feedback target.</p>
+            content_feedback (capo_qconnect.types.content_feedback_data.ContentFeedbackData): <p>Information about the feedback provided.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -588,14 +588,14 @@ class Assistant:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Performs a manual search against the specified assistant. To retrieve recommendations for an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a>. </p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_text: <p>The text to search for.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_condition: <p>Information about how to query content.</p>
-            query_input_data: <p>Information about the query.</p>
-            override_knowledge_base_search_type: <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_text (str, optional): <p>The text to search for.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            session_id (str, optional): <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_condition (list[capo_qconnect.types.query_condition.QueryCondition], optional): <p>Information about how to query content.</p>
+            query_input_data (capo_qconnect.types.query_input_data.QueryInputData, optional): <p>Information about the query.</p>
+            override_knowledge_base_search_type (str, optional): <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -680,9 +680,9 @@ class Assistant:
         """<p>Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            replica_kms_key: <p>The replica Region KMS key to register for the assistant.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            replica_kms_key (capo_qconnect.types.replica_kms_key.ReplicaKmsKey): <p>The replica Region KMS key to register for the assistant.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -740,9 +740,9 @@ class Assistant:
         """<p>Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being removed.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being removed.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -796,9 +796,9 @@ class Assistant:
         """<p>Retrieves content from knowledge sources based on a query.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
-            retrieval_configuration: <p>The configuration for the content retrieval operation.</p>
-            retrieval_query: <p>The query for content retrieval.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
+            retrieval_configuration (capo_qconnect.types.retrieval_configuration.RetrievalConfiguration): <p>The configuration for the content retrieval operation.</p>
+            retrieval_query (str): <p>The query for content retrieval.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -872,10 +872,10 @@ class Assistant:
         """<p>Searches for sessions.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression to filter results.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.search_expression.SearchExpression): <p>The search expression to filter results.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -933,10 +933,10 @@ class Assistant:
         """<p>Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            configuration: <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being added.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            configuration (capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData): <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being added.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1001,12 +1001,12 @@ class AsyncAssistant:
         """<p>Creates an Amazon Q in Connect assistant.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            name: <p>The name of the assistant.</p>
-            type: <p>The type of assistant.</p>
-            description: <p>The description of the assistant.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            server_side_encryption_configuration: <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            name (str): <p>The name of the assistant.</p>
+            type (str): <p>The type of assistant.</p>
+            description (str, optional): <p>The description of the assistant.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            server_side_encryption_configuration (capo_qconnect.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>The configuration information for the customer managed key used for encryption. </p> <p>The customer managed key must have a policy that allows <code>kms:CreateGrant</code>, <code> kms:DescribeKey</code>, <code>kms:Decrypt</code>, and <code>kms:GenerateDataKey*</code> permissions to the IAM identity using the key to invoke Amazon Q in Connect. To use Amazon Q in Connect with chat, the key policy must also allow <code>kms:Decrypt</code>, <code>kms:GenerateDataKey*</code>, and <code>kms:DescribeKey</code> permissions to the <code>connect.amazonaws.com</code> service principal. </p> <p>For more information about setting up a customer managed key for Amazon Q in Connect, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html">Enable Amazon Q in Connect for your instance</a>.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1068,7 +1068,7 @@ class AsyncAssistant:
         """<p>Retrieves information about an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1117,7 +1117,7 @@ class AsyncAssistant:
         """<p>Deletes an assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1167,8 +1167,8 @@ class AsyncAssistant:
         """<p>Lists information about assistants.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1227,12 +1227,12 @@ class AsyncAssistant:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Retrieves recommendations for the specified session. To avoid retrieving the same recommendations in subsequent calls, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_NotifyRecommendationsReceived.html">NotifyRecommendationsReceived</a>. This API supports long-polling behavior with the <code>waitTimeSeconds</code> parameter. Short poll is the default behavior and only returns recommendations already available. To perform a manual query against an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_QueryAssistant.html">QueryAssistant</a>.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            wait_time_seconds: <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
-            next_chunk_token: <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
-            recommendation_type: <p>The type of recommendation being requested.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            wait_time_seconds (int, optional): <p>The duration (in seconds) for which the call waits for a recommendation to be made available before returning. If a recommendation is available, the call returns sooner than <code>WaitTimeSeconds</code>. If no messages are available and the wait time expires, the call returns successfully with an empty list.</p>
+            next_chunk_token (str, optional): <p>The token for the next set of chunks. Use the value returned in the previous response in the next request to retrieve the next set of chunks.</p>
+            recommendation_type (str, optional): <p>The type of recommendation being requested.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1307,11 +1307,11 @@ class AsyncAssistant:
         """<p>Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
-            ai_prompt_type: <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
-            model_lifecycle: <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN. The assistant's region determines which models are available.</p>
+            ai_prompt_type (str, optional): <p>The type of the AI Prompt to filter models by. When specified, only models that support the given AI Prompt type are returned.</p>
+            model_lifecycle (str, optional): <p>The lifecycle status of models to filter by. When specified, only models with the given lifecycle status are returned.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1372,9 +1372,9 @@ class AsyncAssistant:
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            session_id: <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            recommendation_ids: <p>The identifiers of the recommendations.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            session_id (str): <p>The identifier of the session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            recommendation_ids (list[str]): <p>The identifiers of the recommendations.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1427,10 +1427,10 @@ class AsyncAssistant:
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            target_id: <p>The identifier of the feedback target.</p>
-            target_type: <p>The type of the feedback target.</p>
-            content_feedback: <p>Information about the feedback provided.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            target_id (str): <p>The identifier of the feedback target.</p>
+            target_type (str): <p>The type of the feedback target.</p>
+            content_feedback (capo_qconnect.types.content_feedback_data.ContentFeedbackData): <p>Information about the feedback provided.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1494,14 +1494,14 @@ class AsyncAssistant:
         """<important> <p>This API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024, you will need to create a new Assistant in the Connect Customer console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.</p> </important> <p>Performs a manual search against the specified assistant. To retrieve recommendations for an assistant, use <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a>. </p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_text: <p>The text to search for.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            session_id: <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            query_condition: <p>Information about how to query content.</p>
-            query_input_data: <p>Information about the query.</p>
-            override_knowledge_base_search_type: <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_text (str, optional): <p>The text to search for.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            session_id (str, optional): <p>The identifier of the Amazon Q in Connect session. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            query_condition (list[capo_qconnect.types.query_condition.QueryCondition], optional): <p>Information about how to query content.</p>
+            query_input_data (capo_qconnect.types.query_input_data.QueryInputData, optional): <p>Information about the query.</p>
+            override_knowledge_base_search_type (str, optional): <p>The search type to be used against the Knowledge Base for this request. The values can be <code>SEMANTIC</code> which uses vector embeddings or <code>HYBRID</code> which use vector embeddings and raw text.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1587,9 +1587,9 @@ class AsyncAssistant:
         """<p>Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant.</p>
-            replica_kms_key: <p>The replica Region KMS key to register for the assistant.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant.</p>
+            replica_kms_key (capo_qconnect.types.replica_kms_key.ReplicaKmsKey): <p>The replica Region KMS key to register for the assistant.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1648,9 +1648,9 @@ class AsyncAssistant:
         """<p>Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being removed.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being removed for use by default from the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being removed.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1705,9 +1705,9 @@ class AsyncAssistant:
         """<p>Retrieves content from knowledge sources based on a query.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
-            retrieval_configuration: <p>The configuration for the content retrieval operation.</p>
-            retrieval_query: <p>The query for content retrieval.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant for content retrieval.</p>
+            retrieval_configuration (capo_qconnect.types.retrieval_configuration.RetrievalConfiguration): <p>The configuration for the content retrieval operation.</p>
+            retrieval_query (str): <p>The query for content retrieval.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1782,10 +1782,10 @@ class AsyncAssistant:
         """<p>Searches for sessions.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            search_expression: <p>The search expression to filter results.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            search_expression (capo_qconnect.types.search_expression.SearchExpression): <p>The search expression to filter results.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1844,10 +1844,10 @@ class AsyncAssistant:
         """<p>Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.</p>
 
         Args:
-            assistant_id: <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-            ai_agent_type: <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            configuration: <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
-            orchestrator_use_case: <p>The orchestrator use case for the AI Agent being added.</p>
+            assistant_id (str): <p>The identifier of the Amazon Q in Connect assistant. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+            ai_agent_type (str): <p>The type of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            configuration (capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData): <p>The configuration of the AI Agent being updated for use by default on the Amazon Q in Connect Assistant.</p>
+            orchestrator_use_case (str, optional): <p>The orchestrator use case for the AI Agent being added.</p>
 
         Raises:
             capo_qconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

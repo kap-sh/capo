@@ -265,7 +265,7 @@ class AsyncMediaConvertClient:
         """Associates an AWS Certificate Manager (ACM) Amazon Resource Name (ARN) with AWS Elemental MediaConvert.
 
         Args:
-            arn: The ARN of the ACM certificate that you want to associate with your MediaConvert resource.
+            arn (str, optional): The ARN of the ACM certificate that you want to associate with your MediaConvert resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -317,7 +317,7 @@ class AsyncMediaConvertClient:
         """Permanently cancel a job. Once you have canceled a job, you can't start it again.
 
         Args:
-            id: The Job ID of the job to be cancelled.
+            id (str): The Job ID of the job to be cancelled.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -403,21 +403,21 @@ class AsyncMediaConvertClient:
         """Create a new transcoding job. For information about jobs and job settings, see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
         Args:
-            acceleration_settings: Optional. Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
-            billing_tags_source: Optionally choose a Billing tags source that AWS Billing and Cost Management will use to display tags for individual output costs on any billing report that you set up. Leave blank to use the default value, Job.
-            client_request_token: Prevent duplicate jobs from being created and ensure idempotency for your requests. A client request token can be any string that includes up to 64 ASCII characters. If you reuse a client request token within one minute of a successful request, the API returns the job details of the original request instead. For more information see https://docs.aws.amazon.com/mediaconvert/latest/apireference/idempotency.html.
-            elemental_inference_settings: The Elemental Inference settings used in this job.
-            hop_destinations: Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
-            job_engine_version: Use Job engine versions to run jobs for your production workflow on one version, while you test and validate the latest version. Job engine versions represent periodically grouped MediaConvert releases with new features, updates, improvements, and fixes. Job engine versions are in a YYYY-MM-DD format. Note that the Job engine version feature is not publicly available at this time. To request access, contact AWS support.
-            job_template: Optional. When you create a job, you can either specify a job template or specify the transcoding settings individually.
-            priority: Optional. Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
-            queue: Optional. When you create a job, you can specify a queue to send it to. If you don't specify, the job will go to the default queue. For more about queues, see the User Guide topic at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html.
-            role: Required. The IAM role you use for creating this job. For details about permissions, see the User Guide topic at the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html.
-            settings: JobSettings contains all the transcode settings for a job.
-            simulate_reserved_queue: Optional. Enable this setting when you run a test job to estimate how many reserved transcoding slots (RTS) you need. When this is enabled, MediaConvert runs your job from an on-demand queue with similar performance to what you will see with one RTS in a reserved queue. This setting is disabled by default.
-            status_update_interval: Optional. Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
-            tags: Optional. The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key. Use standard AWS tags on your job for automatic integration with AWS services and for custom integrations and workflows.
-            user_metadata: Optional. User-defined metadata that you want to associate with an MediaConvert job. You specify metadata in key/value pairs. Use only for existing integrations or workflows that rely on job metadata tags. Otherwise, we recommend that you use standard AWS tags.
+            acceleration_settings (capo_mediaconvert.types.acceleration_settings.AccelerationSettings, optional): Optional. Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
+            billing_tags_source (capo_mediaconvert.types.billing_tags_source.BillingTagsSource, optional): Optionally choose a Billing tags source that AWS Billing and Cost Management will use to display tags for individual output costs on any billing report that you set up. Leave blank to use the default value, Job.
+            client_request_token (str, optional): Prevent duplicate jobs from being created and ensure idempotency for your requests. A client request token can be any string that includes up to 64 ASCII characters. If you reuse a client request token within one minute of a successful request, the API returns the job details of the original request instead. For more information see https://docs.aws.amazon.com/mediaconvert/latest/apireference/idempotency.html.
+            elemental_inference_settings (capo_mediaconvert.types.elemental_inference_settings.ElementalInferenceSettings, optional): The Elemental Inference settings used in this job.
+            hop_destinations (list[capo_mediaconvert.types.hop_destination.HopDestination], optional): Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
+            job_engine_version (str, optional): Use Job engine versions to run jobs for your production workflow on one version, while you test and validate the latest version. Job engine versions represent periodically grouped MediaConvert releases with new features, updates, improvements, and fixes. Job engine versions are in a YYYY-MM-DD format. Note that the Job engine version feature is not publicly available at this time. To request access, contact AWS support.
+            job_template (str, optional): Optional. When you create a job, you can either specify a job template or specify the transcoding settings individually.
+            priority (int, optional): Optional. Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
+            queue (str, optional): Optional. When you create a job, you can specify a queue to send it to. If you don't specify, the job will go to the default queue. For more about queues, see the User Guide topic at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html.
+            role (str, optional): Required. The IAM role you use for creating this job. For details about permissions, see the User Guide topic at the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html.
+            settings (capo_mediaconvert.types.job_settings.JobSettings, optional): JobSettings contains all the transcode settings for a job.
+            simulate_reserved_queue (capo_mediaconvert.types.simulate_reserved_queue.SimulateReservedQueue, optional): Optional. Enable this setting when you run a test job to estimate how many reserved transcoding slots (RTS) you need. When this is enabled, MediaConvert runs your job from an on-demand queue with similar performance to what you will see with one RTS in a reserved queue. This setting is disabled by default.
+            status_update_interval (capo_mediaconvert.types.status_update_interval.StatusUpdateInterval, optional): Optional. Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
+            tags (dict[str, str], optional): Optional. The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key. Use standard AWS tags on your job for automatic integration with AWS services and for custom integrations and workflows.
+            user_metadata (dict[str, str], optional): Optional. User-defined metadata that you want to associate with an MediaConvert job. You specify metadata in key/value pairs. Use only for existing integrations or workflows that rely on job metadata tags. Otherwise, we recommend that you use standard AWS tags.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -524,17 +524,17 @@ class AsyncMediaConvertClient:
         """Create a new job template. For information about job templates see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
         Args:
-            acceleration_settings: Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
-            category: Optional. A category for the job template you are creating
-            description: Optional. A description of the job template you are creating.
-            elemental_inference_settings: The Elemental Inference settings used in this job.
-            hop_destinations: Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
-            name: The name of the job template you are creating.
-            priority: Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
-            queue: Optional. The queue that jobs created from this template are assigned to. If you don't specify this, jobs will go to the default queue.
-            settings: JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.
-            status_update_interval: Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
-            tags: The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
+            acceleration_settings (capo_mediaconvert.types.acceleration_settings.AccelerationSettings, optional): Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
+            category (str, optional): Optional. A category for the job template you are creating
+            description (str, optional): Optional. A description of the job template you are creating.
+            elemental_inference_settings (capo_mediaconvert.types.elemental_inference_settings.ElementalInferenceSettings, optional): The Elemental Inference settings used in this job.
+            hop_destinations (list[capo_mediaconvert.types.hop_destination.HopDestination], optional): Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
+            name (str, optional): The name of the job template you are creating.
+            priority (int, optional): Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
+            queue (str, optional): Optional. The queue that jobs created from this template are assigned to. If you don't specify this, jobs will go to the default queue.
+            settings (capo_mediaconvert.types.job_template_settings.JobTemplateSettings, optional): JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.
+            status_update_interval (capo_mediaconvert.types.status_update_interval.StatusUpdateInterval, optional): Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
+            tags (dict[str, str], optional): The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -614,11 +614,11 @@ class AsyncMediaConvertClient:
         """Create a new preset. For information about job templates see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
         Args:
-            category: Optional. A category for the preset you are creating.
-            description: Optional. A description of the preset you are creating.
-            name: The name of the preset you are creating.
-            settings: Settings for preset
-            tags: The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
+            category (str, optional): Optional. A category for the preset you are creating.
+            description (str, optional): Optional. A description of the preset you are creating.
+            name (str, optional): The name of the preset you are creating.
+            settings (capo_mediaconvert.types.preset_settings.PresetSettings, optional): Settings for preset
+            tags (dict[str, str], optional): The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -693,14 +693,14 @@ class AsyncMediaConvertClient:
         """Create a new transcoding queue. For information about queues, see Working With Queues in the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html
 
         Args:
-            concurrent_jobs: Specify the maximum number of jobs your queue can process concurrently. For on-demand queues, the value you enter is constrained by your service quotas for Maximum concurrent jobs, per on-demand queue and Maximum concurrent jobs, per account. For reserved queues, specify the number of jobs you can process concurrently in your reservation plan instead.
-            description: Optional. A description of the queue that you are creating.
-            maximum_concurrent_feeds: Specify the maximum number of Elemental Inference feeds MediaConvert can process concurrently.
-            name: The name of the queue that you are creating.
-            pricing_plan: Specifies whether the pricing plan for the queue is on-demand or reserved. For on-demand, you pay per minute, billed in increments of .01 minute. For reserved, you pay for the transcoding capacity of the entire queue, regardless of how much or how little you use it. Reserved pricing requires a 12-month commitment. When you use the API to create a queue, the default is on-demand.
-            reservation_plan_settings: Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.
-            status: Initial state of the queue. If you create a paused queue, then jobs in that queue won't begin.
-            tags: The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
+            concurrent_jobs (int, optional): Specify the maximum number of jobs your queue can process concurrently. For on-demand queues, the value you enter is constrained by your service quotas for Maximum concurrent jobs, per on-demand queue and Maximum concurrent jobs, per account. For reserved queues, specify the number of jobs you can process concurrently in your reservation plan instead.
+            description (str, optional): Optional. A description of the queue that you are creating.
+            maximum_concurrent_feeds (int, optional): Specify the maximum number of Elemental Inference feeds MediaConvert can process concurrently.
+            name (str, optional): The name of the queue that you are creating.
+            pricing_plan (capo_mediaconvert.types.pricing_plan.PricingPlan, optional): Specifies whether the pricing plan for the queue is on-demand or reserved. For on-demand, you pay per minute, billed in increments of .01 minute. For reserved, you pay for the transcoding capacity of the entire queue, regardless of how much or how little you use it. Reserved pricing requires a 12-month commitment. When you use the API to create a queue, the default is on-demand.
+            reservation_plan_settings (capo_mediaconvert.types.reservation_plan_settings.ReservationPlanSettings, optional): Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.
+            status (capo_mediaconvert.types.queue_status.QueueStatus, optional): Initial state of the queue. If you create a paused queue, then jobs in that queue won't begin.
+            tags (dict[str, str], optional): The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -767,8 +767,8 @@ class AsyncMediaConvertClient:
         """Create a new resource share request for MediaConvert resources with AWS Support.
 
         Args:
-            job_id: Specify MediaConvert Job ID or ARN to share
-            support_case_id: AWS Support case identifier
+            job_id (str, optional): Specify MediaConvert Job ID or ARN to share
+            support_case_id (str, optional): AWS Support case identifier
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -824,7 +824,7 @@ class AsyncMediaConvertClient:
         """Permanently delete a job template you have created.
 
         Args:
-            name: The name of the job template to be deleted.
+            name (str): The name of the job template to be deleted.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -920,7 +920,7 @@ class AsyncMediaConvertClient:
         """Permanently delete a preset you have created.
 
         Args:
-            name: The name of the preset to be deleted.
+            name (str): The name of the preset to be deleted.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -972,7 +972,7 @@ class AsyncMediaConvertClient:
         """Permanently delete a queue you have created.
 
         Args:
-            name: The name of the queue that you want to delete.
+            name (str): The name of the queue that you want to delete.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1030,9 +1030,9 @@ class AsyncMediaConvertClient:
         """Send a request with an empty body to the regional API endpoint to get your account API endpoint. Note that DescribeEndpoints is no longer required. We recommend that you send your requests directly to the regional endpoint instead.
 
         Args:
-            max_results: Optional. Max number of endpoints, up to twenty, that will be returned at one time.
-            mode: Optional field, defaults to DEFAULT. Specify DEFAULT for this operation to return your endpoints if any exist, or to create an endpoint for you and return it if one doesn't already exist. Specify GET_ONLY to return your endpoints if any exist, or an empty list if none exist.
-            next_token: Use this string, provided with the response to a previous request, to request the next batch of endpoints.
+            max_results (int, optional): Optional. Max number of endpoints, up to twenty, that will be returned at one time.
+            mode (capo_mediaconvert.types.describe_endpoints_mode.DescribeEndpointsMode, optional): Optional field, defaults to DEFAULT. Specify DEFAULT for this operation to return your endpoints if any exist, or to create an endpoint for you and return it if one doesn't already exist. Specify GET_ONLY to return your endpoints if any exist, or an empty list if none exist.
+            next_token (str, optional): Use this string, provided with the response to a previous request, to request the next batch of endpoints.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1114,7 +1114,7 @@ class AsyncMediaConvertClient:
         """Removes an association between the Amazon Resource Name (ARN) of an AWS Certificate Manager (ACM) certificate and an AWS Elemental MediaConvert resource.
 
         Args:
-            arn: The ARN of the ACM certificate that you want to disassociate from your MediaConvert resource.
+            arn (str): The ARN of the ACM certificate that you want to disassociate from your MediaConvert resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1166,7 +1166,7 @@ class AsyncMediaConvertClient:
         """Retrieve the JSON for a specific transcoding job.
 
         Args:
-            id: the job ID of the job.
+            id (str): the job ID of the job.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1216,7 +1216,7 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of up to twenty of your most recent jobs matched by a jobs query.
 
         Args:
-            id: The ID of the jobs query.
+            id (str): The ID of the jobs query.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1268,7 +1268,7 @@ class AsyncMediaConvertClient:
         """Retrieve the JSON for a specific job template.
 
         Args:
-            name: The name of the job template.
+            name (str): The name of the job template.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1364,7 +1364,7 @@ class AsyncMediaConvertClient:
         """Retrieve the JSON for a specific preset.
 
         Args:
-            name: The name of the preset.
+            name (str): The name of the preset.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1416,7 +1416,7 @@ class AsyncMediaConvertClient:
         """Retrieve the JSON for a specific queue.
 
         Args:
-            name: The name of the queue that you want information about.
+            name (str): The name of the queue that you want information about.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1474,11 +1474,11 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of up to twenty of your most recently created jobs. This array includes in-process, completed, and errored jobs. This will return the jobs themselves, not just a list of the jobs. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
 
         Args:
-            max_results: Optional. Number of jobs, up to twenty, that will be returned at one time.
-            next_token: Optional. Use this string, provided with the response to a previous request, to request the next batch of jobs.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
-            queue: Optional. Provide a queue name to get back only jobs from that queue.
-            status: Optional. A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR.
+            max_results (int, optional): Optional. Number of jobs, up to twenty, that will be returned at one time.
+            next_token (str, optional): Optional. Use this string, provided with the response to a previous request, to request the next batch of jobs.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            queue (str, optional): Optional. Provide a queue name to get back only jobs from that queue.
+            status (capo_mediaconvert.types.job_status.JobStatus, optional): Optional. A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1576,11 +1576,11 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of up to twenty of your job templates. This will return the templates themselves, not just a list of them. To retrieve the next twenty templates, use the nextToken string returned with the array
 
         Args:
-            category: Optionally, specify a job template category to limit responses to only job templates from that category.
-            list_by: Optional. When you request a list of job templates, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.
-            max_results: Optional. Number of job templates, up to twenty, that will be returned at one time.
-            next_token: Use this string, provided with the response to a previous request, to request the next batch of job templates.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            category (str, optional): Optionally, specify a job template category to limit responses to only job templates from that category.
+            list_by (capo_mediaconvert.types.job_template_list_by.JobTemplateListBy, optional): Optional. When you request a list of job templates, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.
+            max_results (int, optional): Optional. Number of job templates, up to twenty, that will be returned at one time.
+            next_token (str, optional): Use this string, provided with the response to a previous request, to request the next batch of job templates.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1678,11 +1678,11 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of up to twenty of your presets. This will return the presets themselves, not just a list of them. To retrieve the next twenty presets, use the nextToken string returned with the array.
 
         Args:
-            category: Optionally, specify a preset category to limit responses to only presets from that category.
-            list_by: Optional. When you request a list of presets, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.
-            max_results: Optional. Number of presets, up to twenty, that will be returned at one time
-            next_token: Use this string, provided with the response to a previous request, to request the next batch of presets.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            category (str, optional): Optionally, specify a preset category to limit responses to only presets from that category.
+            list_by (capo_mediaconvert.types.preset_list_by.PresetListBy, optional): Optional. When you request a list of presets, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.
+            max_results (int, optional): Optional. Number of presets, up to twenty, that will be returned at one time
+            next_token (str, optional): Use this string, provided with the response to a previous request, to request the next batch of presets.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1777,10 +1777,10 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of up to twenty of your queues. This will return the queues themselves, not just a list of them. To retrieve the next twenty queues, use the nextToken string returned with the array.
 
         Args:
-            list_by: Optional. When you request a list of queues, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by creation date.
-            max_results: Optional. Number of queues, up to twenty, that will be returned at one time.
-            next_token: Use this string, provided with the response to a previous request, to request the next batch of queues.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            list_by (capo_mediaconvert.types.queue_list_by.QueueListBy, optional): Optional. When you request a list of queues, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by creation date.
+            max_results (int, optional): Optional. Number of queues, up to twenty, that will be returned at one time.
+            next_token (str, optional): Use this string, provided with the response to a previous request, to request the next batch of queues.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1866,7 +1866,7 @@ class AsyncMediaConvertClient:
         """Retrieve the tags for a MediaConvert resource.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource that you want to list tags for. To get the ARN, send a GET request with the resource name.
+            arn (str): The Amazon Resource Name (ARN) of the resource that you want to list tags for. To get the ARN, send a GET request with the resource name.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -1921,8 +1921,8 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array of all available Job engine versions and the date they expire.
 
         Args:
-            max_results: Optional. Number of valid Job engine versions, up to twenty, that will be returned at one time.
-            next_token: Optional. Use this string, provided with the response to a previous request, to request the next batch of Job engine versions.
+            max_results (int, optional): Optional. Number of valid Job engine versions, up to twenty, that will be returned at one time.
+            next_token (str, optional): Optional. Use this string, provided with the response to a previous request, to request the next batch of Job engine versions.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2002,7 +2002,7 @@ class AsyncMediaConvertClient:
         """Use Probe to obtain detailed information about your input media files. Probe returns a JSON that includes container, codec, frame rate, resolution, track count, audio layout, captions, and more. You can use this information to learn more about your media files, or to help make decisions while automating your transcoding workflow. Probe supports the following input container formats: MP4, QuickTime (MOV), 3GP, 3G2, Matroska (MKV), WebM, MXF, MPEG-TS, MPEG-PS, AVI, WAV, MP3, FLAC, Ogg, and ASF (Windows Media / WMA). The fields that Probe returns vary by container and codec. A field isn't returned when the source doesn't contain it, or when it isn't available for that container and codec.
 
         Args:
-            input_files: Specify a media file to probe.
+            input_files (list[capo_mediaconvert.types.probe_input_file.ProbeInputFile], optional): Specify a media file to probe.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2055,7 +2055,7 @@ class AsyncMediaConvertClient:
         """Create or change your policy. For more information about policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
         Args:
-            policy: A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
+            policy (capo_mediaconvert.types.policy.Policy, optional): A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2114,12 +2114,12 @@ class AsyncMediaConvertClient:
         """Retrieve a JSON array that includes job details for up to twenty of your most recent jobs. Optionally filter results further according to input file, queue, or status. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
 
         Args:
-            input_file: Optional. Provide your input file URL or your partial input file name. The maximum length for an input file is 300 characters.
-            max_results: Optional. Number of jobs, up to twenty, that will be returned at one time.
-            next_token: Optional. Use this string, provided with the response to a previous request, to request the next batch of jobs.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
-            queue: Optional. Provide a queue name, or a queue ARN, to return only jobs from that queue.
-            status: Optional. A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR.
+            input_file (str, optional): Optional. Provide your input file URL or your partial input file name. The maximum length for an input file is 300 characters.
+            max_results (int, optional): Optional. Number of jobs, up to twenty, that will be returned at one time.
+            next_token (str, optional): Optional. Use this string, provided with the response to a previous request, to request the next batch of jobs.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            queue (str, optional): Optional. Provide a queue name, or a queue ARN, to return only jobs from that queue.
+            status (capo_mediaconvert.types.job_status.JobStatus, optional): Optional. A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2220,10 +2220,10 @@ class AsyncMediaConvertClient:
         """Start an asynchronous jobs query using the provided filters. To receive the list of jobs that match your query, call the GetJobsQueryResults API using the query ID returned by this API.
 
         Args:
-            filter_list: Optional. Provide an array of JobsQueryFilters for your StartJobsQuery request.
-            max_results: Optional. Number of jobs, up to twenty, that will be included in the jobs query.
-            next_token: Use this string to request the next batch of jobs matched by a jobs query.
-            order: Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
+            filter_list (list[capo_mediaconvert.types.jobs_query_filter.JobsQueryFilter], optional): Optional. Provide an array of JobsQueryFilters for your StartJobsQuery request.
+            max_results (int, optional): Optional. Number of jobs, up to twenty, that will be included in the jobs query.
+            next_token (str, optional): Use this string to request the next batch of jobs matched by a jobs query.
+            order (capo_mediaconvert.types.order.Order, optional): Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2284,8 +2284,8 @@ class AsyncMediaConvertClient:
         """Add tags to a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource that you want to tag. To get the ARN, send a GET request with the resource name.
-            tags: The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
+            arn (str, optional): The Amazon Resource Name (ARN) of the resource that you want to tag. To get the ARN, send a GET request with the resource name.
+            tags (dict[str, str], optional): The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2342,8 +2342,8 @@ class AsyncMediaConvertClient:
         """Remove tags from a MediaConvert queue, preset, job, or job template. For information about tagging, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/tagging-mediaconvert-resources.html.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource that you want to remove tags from. To get the ARN, send a GET request with the resource name.
-            tag_keys: The keys of the tags that you want to remove from the resource.
+            arn (str): The Amazon Resource Name (ARN) of the resource that you want to remove tags from. To get the ARN, send a GET request with the resource name.
+            tag_keys (list[str], optional): The keys of the tags that you want to remove from the resource.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2420,16 +2420,16 @@ class AsyncMediaConvertClient:
         """Modify one of your existing job templates.
 
         Args:
-            acceleration_settings: Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
-            category: The new category for the job template, if you are changing it.
-            description: The new description for the job template, if you are changing it.
-            elemental_inference_settings: The Elemental Inference settings used in this job.
-            hop_destinations: Optional list of hop destinations.
-            name: The name of the job template you are modifying
-            priority: Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
-            queue: The new queue for the job template, if you are changing it.
-            settings: JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.
-            status_update_interval: Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
+            acceleration_settings (capo_mediaconvert.types.acceleration_settings.AccelerationSettings, optional): Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.
+            category (str, optional): The new category for the job template, if you are changing it.
+            description (str, optional): The new description for the job template, if you are changing it.
+            elemental_inference_settings (capo_mediaconvert.types.elemental_inference_settings.ElementalInferenceSettings, optional): The Elemental Inference settings used in this job.
+            hop_destinations (list[capo_mediaconvert.types.hop_destination.HopDestination], optional): Optional list of hop destinations.
+            name (str): The name of the job template you are modifying
+            priority (int, optional): Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.
+            queue (str, optional): The new queue for the job template, if you are changing it.
+            settings (capo_mediaconvert.types.job_template_settings.JobTemplateSettings, optional): JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.
+            status_update_interval (capo_mediaconvert.types.status_update_interval.StatusUpdateInterval, optional): Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2504,10 +2504,10 @@ class AsyncMediaConvertClient:
         """Modify one of your existing presets.
 
         Args:
-            category: The new category for the preset, if you are changing it.
-            description: The new description for the preset, if you are changing it.
-            name: The name of the preset you are modifying.
-            settings: Settings for preset
+            category (str, optional): The new category for the preset, if you are changing it.
+            description (str, optional): The new description for the preset, if you are changing it.
+            name (str): The name of the preset you are modifying.
+            settings (capo_mediaconvert.types.preset_settings.PresetSettings, optional): Settings for preset
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.
@@ -2574,12 +2574,12 @@ class AsyncMediaConvertClient:
         """Modify one of your existing queues.
 
         Args:
-            concurrent_jobs: Specify the maximum number of jobs your queue can process concurrently. For on-demand queues, the value you enter is constrained by your service quotas for Maximum concurrent jobs, per on-demand queue and Maximum concurrent jobs, per account. For reserved queues, update your reservation plan instead in order to increase your yearly commitment.
-            description: The new description for the queue, if you are changing it.
-            maximum_concurrent_feeds: Specify the maximum number of Elemental Inference feeds MediaConvert can process concurrently.
-            name: The name of the queue that you are modifying.
-            reservation_plan_settings: The new details of your pricing plan for your reserved queue. When you set up a new pricing plan to replace an expired one, you enter into another 12-month commitment. When you add capacity to your queue by increasing the number of RTS, you extend the term of your commitment to 12 months from when you add capacity. After you make these commitments, you can't cancel them.
-            status: Pause or activate a queue by changing its status between ACTIVE and PAUSED. If you pause a queue, jobs in that queue won't begin. Jobs that are running when you pause the queue continue to run until they finish or result in an error.
+            concurrent_jobs (int, optional): Specify the maximum number of jobs your queue can process concurrently. For on-demand queues, the value you enter is constrained by your service quotas for Maximum concurrent jobs, per on-demand queue and Maximum concurrent jobs, per account. For reserved queues, update your reservation plan instead in order to increase your yearly commitment.
+            description (str, optional): The new description for the queue, if you are changing it.
+            maximum_concurrent_feeds (int, optional): Specify the maximum number of Elemental Inference feeds MediaConvert can process concurrently.
+            name (str): The name of the queue that you are modifying.
+            reservation_plan_settings (capo_mediaconvert.types.reservation_plan_settings.ReservationPlanSettings, optional): The new details of your pricing plan for your reserved queue. When you set up a new pricing plan to replace an expired one, you enter into another 12-month commitment. When you add capacity to your queue by increasing the number of RTS, you extend the term of your commitment to 12 months from when you add capacity. After you make these commitments, you can't cancel them.
+            status (capo_mediaconvert.types.queue_status.QueueStatus, optional): Pause or activate a queue by changing its status between ACTIVE and PAUSED. If you pause a queue, jobs in that queue won't begin. Jobs that are running when you pause the queue continue to run until they finish or result in an error.
 
         Raises:
             capo_mediaconvert.errors.bad_request_exception.BadRequestException: The service can't process your request because of a problem in the request. Please check your request form and syntax.

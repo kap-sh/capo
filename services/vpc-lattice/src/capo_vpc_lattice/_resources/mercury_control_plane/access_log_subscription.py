@@ -66,11 +66,11 @@ class AccessLogSubscription:
         """<p>Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kinesis Data Firehose. The service network owner can use the access logs to audit the services in the network. The service network owner can only see access logs from clients and services that are associated with their service network. Access log entries represent traffic originated from VPCs associated with that network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/monitoring-access-logs.html">Access logs</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
-            service_network_log_type: <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
-            tags: <p>The tags for the access log subscription.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
+            service_network_log_type (str, optional): <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
+            tags (dict[str, str], optional): <p>The tags for the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -128,7 +128,7 @@ class AccessLogSubscription:
         """<p>Retrieves information about the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -178,8 +178,8 @@ class AccessLogSubscription:
         """<p>Updates the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the access log destination.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the access log destination.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -230,7 +230,7 @@ class AccessLogSubscription:
         """<p>Deletes the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -281,9 +281,9 @@ class AccessLogSubscription:
         """<p>Lists the access log subscriptions for the specified service network or service.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -348,11 +348,11 @@ class AsyncAccessLogSubscription:
         """<p>Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kinesis Data Firehose. The service network owner can use the access logs to audit the services in the network. The service network owner can only see access logs from clients and services that are associated with their service network. Access log entries represent traffic originated from VPCs associated with that network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/monitoring-access-logs.html">Access logs</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
-            service_network_log_type: <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
-            tags: <p>The tags for the access log subscription.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the destination. The supported destination types are CloudWatch Log groups, Kinesis Data Firehose delivery streams, and Amazon S3 buckets.</p>
+            service_network_log_type (str, optional): <p>The type of log that monitors your Amazon VPC Lattice service networks.</p>
+            tags (dict[str, str], optional): <p>The tags for the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -411,7 +411,7 @@ class AsyncAccessLogSubscription:
         """<p>Retrieves information about the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -462,8 +462,8 @@ class AsyncAccessLogSubscription:
         """<p>Updates the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the access log destination.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the access log destination.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -515,7 +515,7 @@ class AsyncAccessLogSubscription:
         """<p>Deletes the specified access log subscription.</p>
 
         Args:
-            access_log_subscription_identifier: <p>The ID or ARN of the access log subscription.</p>
+            access_log_subscription_identifier (str): <p>The ID or ARN of the access log subscription.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -567,9 +567,9 @@ class AsyncAccessLogSubscription:
         """<p>Lists the access log subscriptions for the specified service network or service.</p>
 
         Args:
-            resource_identifier: <p>The ID or ARN of the service network or service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            resource_identifier (str): <p>The ID or ARN of the service network or service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

@@ -222,7 +222,7 @@ class AsyncMediaPackageClient:
         """Changes the Channel's properities to configure log subscription
 
         Args:
-            id: The ID of the channel to log subscription.
+            id (str): The ID of the channel to log subscription.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -289,8 +289,8 @@ class AsyncMediaPackageClient:
         """Creates a new Channel.
 
         Args:
-            description: A short text description of the Channel.
-            id: The ID of the Channel. The ID must be unique within the region and it cannot be changed after a Channel is created.
+            description (str, optional): A short text description of the Channel.
+            id (str, optional): The ID of the Channel. The ID must be unique within the region and it cannot be changed after a Channel is created.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -363,10 +363,10 @@ class AsyncMediaPackageClient:
         """Creates a new HarvestJob record.
 
         Args:
-            end_time: The end of the time-window which will be harvested
-            id: The ID of the HarvestJob. The ID must be unique within the region and it cannot be changed after the HarvestJob is submitted
-            origin_endpoint_id: The ID of the OriginEndpoint that the HarvestJob will harvest from. This cannot be changed after the HarvestJob is submitted.
-            start_time: The start of the time-window which will be harvested
+            end_time (str, optional): The end of the time-window which will be harvested
+            id (str, optional): The ID of the HarvestJob. The ID must be unique within the region and it cannot be changed after the HarvestJob is submitted
+            origin_endpoint_id (str, optional): The ID of the OriginEndpoint that the HarvestJob will harvest from. This cannot be changed after the HarvestJob is submitted.
+            start_time (str, optional): The start of the time-window which will be harvested
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -450,14 +450,14 @@ class AsyncMediaPackageClient:
         """Creates a new OriginEndpoint record.
 
         Args:
-            channel_id: The ID of the Channel that the OriginEndpoint will be associated with. This cannot be changed after the OriginEndpoint is created.
-            description: A short text description of the OriginEndpoint.
-            id: The ID of the OriginEndpoint. The ID must be unique within the region and it cannot be changed after the OriginEndpoint is created.
-            manifest_name: A short string that will be used as the filename of the OriginEndpoint URL (defaults to "index").
-            origination: Control whether origination of video is allowed for this OriginEndpoint. If set to ALLOW, the OriginEndpoint may by requested, pursuant to any other form of access control. If set to DENY, the OriginEndpoint may not be requested. This can be helpful for Live to VOD harvesting, or for temporarily disabling origination
-            startover_window_seconds: Maximum duration (seconds) of content to retain for startover playback. If not specified, startover playback will be disabled for the OriginEndpoint.
-            time_delay_seconds: Amount of delay (seconds) to enforce on the playback of live content. If not specified, there will be no time delay in effect for the OriginEndpoint.
-            whitelist: A list of source IP CIDR blocks that will be allowed to access the OriginEndpoint.
+            channel_id (str, optional): The ID of the Channel that the OriginEndpoint will be associated with. This cannot be changed after the OriginEndpoint is created.
+            description (str, optional): A short text description of the OriginEndpoint.
+            id (str, optional): The ID of the OriginEndpoint. The ID must be unique within the region and it cannot be changed after the OriginEndpoint is created.
+            manifest_name (str, optional): A short string that will be used as the filename of the OriginEndpoint URL (defaults to "index").
+            origination (capo_mediapackage.types.origination.Origination, optional): Control whether origination of video is allowed for this OriginEndpoint. If set to ALLOW, the OriginEndpoint may by requested, pursuant to any other form of access control. If set to DENY, the OriginEndpoint may not be requested. This can be helpful for Live to VOD harvesting, or for temporarily disabling origination
+            startover_window_seconds (int, optional): Maximum duration (seconds) of content to retain for startover playback. If not specified, startover playback will be disabled for the OriginEndpoint.
+            time_delay_seconds (int, optional): Amount of delay (seconds) to enforce on the playback of live content. If not specified, there will be no time delay in effect for the OriginEndpoint.
+            whitelist (list[str], optional): A list of source IP CIDR blocks that will be allowed to access the OriginEndpoint.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -534,7 +534,7 @@ class AsyncMediaPackageClient:
         """Deletes an existing Channel.
 
         Args:
-            id: The ID of the Channel to delete.
+            id (str): The ID of the Channel to delete.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -585,7 +585,7 @@ class AsyncMediaPackageClient:
         """Deletes an existing OriginEndpoint.
 
         Args:
-            id: The ID of the OriginEndpoint to delete.
+            id (str): The ID of the OriginEndpoint to delete.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -636,7 +636,7 @@ class AsyncMediaPackageClient:
         """Gets details about a Channel.
 
         Args:
-            id: The ID of a Channel.
+            id (str): The ID of a Channel.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -697,7 +697,7 @@ class AsyncMediaPackageClient:
         """Gets details about an existing HarvestJob.
 
         Args:
-            id: The ID of the HarvestJob.
+            id (str): The ID of the HarvestJob.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -748,7 +748,7 @@ class AsyncMediaPackageClient:
         """Gets details about an existing OriginEndpoint.
 
         Args:
-            id: The ID of the OriginEndpoint.
+            id (str): The ID of the OriginEndpoint.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -800,8 +800,8 @@ class AsyncMediaPackageClient:
         """Returns a collection of Channels.
 
         Args:
-            max_results: Upper bound on number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
+            max_results (int, optional): Upper bound on number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -891,10 +891,10 @@ class AsyncMediaPackageClient:
         """Returns a collection of HarvestJob records.
 
         Args:
-            include_channel_id: When specified, the request will return only HarvestJobs associated with the given Channel ID.
-            include_status: When specified, the request will return only HarvestJobs in the given status.
-            max_results: The upper bound on the number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
+            include_channel_id (str, optional): When specified, the request will return only HarvestJobs associated with the given Channel ID.
+            include_status (str, optional): When specified, the request will return only HarvestJobs in the given status.
+            max_results (int, optional): The upper bound on the number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -981,9 +981,9 @@ class AsyncMediaPackageClient:
         """Returns a collection of OriginEndpoint records.
 
         Args:
-            channel_id: When specified, the request will return only OriginEndpoints associated with the given Channel ID.
-            max_results: The upper bound on the number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
+            channel_id (str, optional): When specified, the request will return only OriginEndpoints associated with the given Channel ID.
+            max_results (int, optional): The upper bound on the number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -1098,7 +1098,7 @@ class AsyncMediaPackageClient:
         """Changes the Channel's first IngestEndpoint's username and password. WARNING - This API is deprecated. Please use RotateIngestEndpointCredentials instead
 
         Args:
-            id: The ID of the channel to update.
+            id (str): The ID of the channel to update.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -1160,8 +1160,8 @@ class AsyncMediaPackageClient:
         """Rotate the IngestEndpoint's username and password, as specified by the IngestEndpoint's id.
 
         Args:
-            id: The ID of the channel the IngestEndpoint is on.
-            ingest_endpoint_id: The id of the IngestEndpoint whose credentials should be rotated
+            id (str): The ID of the channel the IngestEndpoint is on.
+            ingest_endpoint_id (str): The id of the IngestEndpoint whose credentials should be rotated
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -1267,7 +1267,7 @@ class AsyncMediaPackageClient:
         """untag_resource
 
         Args:
-            tag_keys: The key(s) of tag to be deleted
+            tag_keys (list[str], optional): The key(s) of tag to be deleted
 
         Raises:
             capo_mediapackage.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1313,8 +1313,8 @@ class AsyncMediaPackageClient:
         """Updates an existing Channel.
 
         Args:
-            description: A short text description of the Channel.
-            id: The ID of the Channel to update.
+            description (str, optional): A short text description of the Channel.
+            id (str): The ID of the Channel to update.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -1400,13 +1400,13 @@ class AsyncMediaPackageClient:
         """Updates an existing OriginEndpoint.
 
         Args:
-            description: A short text description of the OriginEndpoint.
-            id: The ID of the OriginEndpoint to update.
-            manifest_name: A short string that will be appended to the end of the Endpoint URL.
-            origination: Control whether origination of video is allowed for this OriginEndpoint. If set to ALLOW, the OriginEndpoint may by requested, pursuant to any other form of access control. If set to DENY, the OriginEndpoint may not be requested. This can be helpful for Live to VOD harvesting, or for temporarily disabling origination
-            startover_window_seconds: Maximum duration (in seconds) of content to retain for startover playback. If not specified, startover playback will be disabled for the OriginEndpoint.
-            time_delay_seconds: Amount of delay (in seconds) to enforce on the playback of live content. If not specified, there will be no time delay in effect for the OriginEndpoint.
-            whitelist: A list of source IP CIDR blocks that will be allowed to access the OriginEndpoint.
+            description (str, optional): A short text description of the OriginEndpoint.
+            id (str): The ID of the OriginEndpoint to update.
+            manifest_name (str, optional): A short string that will be appended to the end of the Endpoint URL.
+            origination (capo_mediapackage.types.origination.Origination, optional): Control whether origination of video is allowed for this OriginEndpoint. If set to ALLOW, the OriginEndpoint may by requested, pursuant to any other form of access control. If set to DENY, the OriginEndpoint may not be requested. This can be helpful for Live to VOD harvesting, or for temporarily disabling origination
+            startover_window_seconds (int, optional): Maximum duration (in seconds) of content to retain for startover playback. If not specified, startover playback will be disabled for the OriginEndpoint.
+            time_delay_seconds (int, optional): Amount of delay (in seconds) to enforce on the playback of live content. If not specified, there will be no time delay in effect for the OriginEndpoint.
+            whitelist (list[str], optional): A list of source IP CIDR blocks that will be allowed to access the OriginEndpoint.
 
         Raises:
             capo_mediapackage.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.

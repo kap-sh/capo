@@ -50,11 +50,11 @@ class NotebookExport:
         """<p>Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to export the notebook.</p>
-            notebook_identifier: <p>The identifier of the notebook to export.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook.</p>
-            file_format: <p>The file format for the notebook export. Valid values are <code>PDF</code> and <code>IPYNB</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to export the notebook.</p>
+            notebook_identifier (str): <p>The identifier of the notebook to export.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook.</p>
+            file_format (capo_datazone.types.file_format.FileFormat): <p>The file format for the notebook export. Valid values are <code>PDF</code> and <code>IPYNB</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -113,8 +113,8 @@ class NotebookExport:
         """<p>Gets the details of a notebook export in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook export exists.</p>
-            identifier: <p>The identifier of the notebook export.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook export exists.</p>
+            identifier (str): <p>The identifier of the notebook export.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -184,11 +184,11 @@ class AsyncNotebookExport:
         """<p>Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to export the notebook.</p>
-            notebook_identifier: <p>The identifier of the notebook to export.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook.</p>
-            file_format: <p>The file format for the notebook export. Valid values are <code>PDF</code> and <code>IPYNB</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to export the notebook.</p>
+            notebook_identifier (str): <p>The identifier of the notebook to export.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook.</p>
+            file_format (capo_datazone.types.file_format.FileFormat): <p>The file format for the notebook export. Valid values are <code>PDF</code> and <code>IPYNB</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -248,8 +248,8 @@ class AsyncNotebookExport:
         """<p>Gets the details of a notebook export in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook export exists.</p>
-            identifier: <p>The identifier of the notebook export.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook export exists.</p>
+            identifier (str): <p>The identifier of the notebook export.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

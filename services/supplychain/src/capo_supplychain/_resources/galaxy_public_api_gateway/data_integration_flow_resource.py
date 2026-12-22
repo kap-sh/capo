@@ -62,12 +62,12 @@ class DataIntegrationFlowResource:
         """<p>Enables you to programmatically create a data pipeline to ingest data from source systems such as Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>Name of the DataIntegrationFlow.</p>
-            sources: <p>The source configurations for DataIntegrationFlow.</p>
-            transformation: <p>The transformation configurations for DataIntegrationFlow.</p>
-            target: <p>The target configurations for DataIntegrationFlow.</p>
-            tags: <p>The tags of the DataIntegrationFlow to be created</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>Name of the DataIntegrationFlow.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource]): <p>The source configurations for DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation): <p>The transformation configurations for DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget): <p>The target configurations for DataIntegrationFlow.</p>
+            tags (dict[str, str], optional): <p>The tags of the DataIntegrationFlow to be created</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -143,8 +143,8 @@ class DataIntegrationFlowResource:
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow created.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow created.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -221,11 +221,11 @@ class DataIntegrationFlowResource:
         """<p>Enables you to programmatically update an existing data pipeline to ingest data from the source systems such as, Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be updated.</p>
-            sources: <p>The new source configurations for the DataIntegrationFlow.</p>
-            transformation: <p>The new transformation configurations for the DataIntegrationFlow.</p>
-            target: <p>The new target configurations for the DataIntegrationFlow.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be updated.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource], optional): <p>The new source configurations for the DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation, optional): <p>The new transformation configurations for the DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget, optional): <p>The new target configurations for the DataIntegrationFlow.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -315,8 +315,8 @@ class DataIntegrationFlowResource:
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be deleted.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be deleted.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -379,9 +379,9 @@ class DataIntegrationFlowResource:
         """<p>Enables you to programmatically list all data pipelines for the provided Amazon Web Services Supply Chain instance.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
-            max_results: <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
+            max_results (int, optional): <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -461,12 +461,12 @@ class AsyncDataIntegrationFlowResource:
         """<p>Enables you to programmatically create a data pipeline to ingest data from source systems such as Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>Name of the DataIntegrationFlow.</p>
-            sources: <p>The source configurations for DataIntegrationFlow.</p>
-            transformation: <p>The transformation configurations for DataIntegrationFlow.</p>
-            target: <p>The target configurations for DataIntegrationFlow.</p>
-            tags: <p>The tags of the DataIntegrationFlow to be created</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>Name of the DataIntegrationFlow.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource]): <p>The source configurations for DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation): <p>The transformation configurations for DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget): <p>The target configurations for DataIntegrationFlow.</p>
+            tags (dict[str, str], optional): <p>The tags of the DataIntegrationFlow to be created</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -543,8 +543,8 @@ class AsyncDataIntegrationFlowResource:
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow created.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow created.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -622,11 +622,11 @@ class AsyncDataIntegrationFlowResource:
         """<p>Enables you to programmatically update an existing data pipeline to ingest data from the source systems such as, Amazon S3 buckets, to a predefined Amazon Web Services Supply Chain dataset (product, inbound_order) or a temporary dataset along with the data transformation query provided with the API.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be updated.</p>
-            sources: <p>The new source configurations for the DataIntegrationFlow.</p>
-            transformation: <p>The new transformation configurations for the DataIntegrationFlow.</p>
-            target: <p>The new target configurations for the DataIntegrationFlow.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be updated.</p>
+            sources (list[capo_supplychain.types.data_integration_flow_source.DataIntegrationFlowSource], optional): <p>The new source configurations for the DataIntegrationFlow.</p>
+            transformation (capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation, optional): <p>The new transformation configurations for the DataIntegrationFlow.</p>
+            target (capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget, optional): <p>The new target configurations for the DataIntegrationFlow.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -717,8 +717,8 @@ class AsyncDataIntegrationFlowResource:
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            name: <p>The name of the DataIntegrationFlow to be deleted.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            name (str): <p>The name of the DataIntegrationFlow to be deleted.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -782,9 +782,9 @@ class AsyncDataIntegrationFlowResource:
         """<p>Enables you to programmatically list all data pipelines for the provided Amazon Web Services Supply Chain instance.</p>
 
         Args:
-            instance_id: <p>The Amazon Web Services Supply Chain instance identifier.</p>
-            next_token: <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
-            max_results: <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
+            instance_id (str): <p>The Amazon Web Services Supply Chain instance identifier.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of the DataIntegrationFlows.</p>
+            max_results (int, optional): <p>Specify the maximum number of DataIntegrationFlows to fetch in one paginated request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>

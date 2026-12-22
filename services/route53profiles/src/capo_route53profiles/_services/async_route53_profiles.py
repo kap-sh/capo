@@ -218,11 +218,11 @@ class AsyncRoute53ProfilesClient:
         """<p> Associates a Route 53 Profiles profile with a VPC. A VPC can have up to two Profile associations. A Profile can be associated with up to 1,000 VPCs, and you can request a higher quota for the number of VPCs. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities-route53-profiles">Quotas on Route 53 Profiles</a>. </p> <p> Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest <code>Priority</code> value. If the VPC has no other Profile associations, you can omit <code>Priority</code>, and the association gets priority 100. When the VPC already has a Profile association, you must specify a <code>Priority</code>, and each Profile association for the VPC must have a unique priority. To change the priority of an existing association, use <code>UpdateProfileAssociation</code>. </p> <p>The request fails with a <code>ValidationException</code> in these cases:</p> <ul> <li> <p>You omit <code>Priority</code>, and the VPC already has a Profile association.</p> </li> <li> <p>Another Profile association for the VPC already uses the priority that you specify.</p> </li> <li> <p>The priority is outside the range 100–9900.</p> </li> <li> <p>The Profile is already associated with the VPC, and you specify a different <code>Name</code> or <code>Priority</code>. To change the priority, use <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53profiles_UpdateProfileAssociation.html">UpdateProfileAssociation</a>.</p> </li> </ul> <p> The request fails with a <code>LimitExceededException</code> if the VPC already has the maximum number of Profile associations. </p>
 
         Args:
-            profile_id: <p> ID of the Profile. </p>
-            resource_id: <p> The ID of the VPC. </p>
-            name: <p> A name for the association. </p>
-            tags: <p> A list of the tag keys and values that you want to identify the Profile association. </p>
-            priority: <p> The priority of the Profile association. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. </p> <p> When the VPC already has a Profile association, you must specify a priority that no other Profile association for the VPC uses. If you omit the priority for the first association with a VPC, the association gets priority 100. </p>
+            profile_id (str): <p> ID of the Profile. </p>
+            resource_id (str): <p> The ID of the VPC. </p>
+            name (str): <p> A name for the association. </p>
+            tags (list[capo_route53profiles.types.tag.Tag], optional): <p> A list of the tag keys and values that you want to identify the Profile association. </p>
+            priority (int, optional): <p> The priority of the Profile association. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. </p> <p> When the VPC already has a Profile association, you must specify a priority that no other Profile association for the VPC uses. If you omit the priority for the first association with a VPC, the association gets priority 100. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -286,10 +286,10 @@ class AsyncRoute53ProfilesClient:
         """<p> Associates a DNS resource configuration to a Route 53 Profile. </p>
 
         Args:
-            profile_id: <p> ID of the Profile. </p>
-            resource_arn: <p> Amazon resource number, ARN, of the resource to associate. Either a private hosted zone, DNS Firewall rule group, Resolver rule, or an interface VPC endpoint. </p>
-            name: <p> Name for the resource association. </p>
-            resource_properties: <p> If you are adding a DNS Firewall rule group, include also a priority. The priority indicates the processing order for the rule groups, starting with the priority assinged the lowest value. </p> <p>The allowed values for priority are between 100 and 9900.</p>
+            profile_id (str): <p> ID of the Profile. </p>
+            resource_arn (str): <p> Amazon resource number, ARN, of the resource to associate. Either a private hosted zone, DNS Firewall rule group, Resolver rule, or an interface VPC endpoint. </p>
+            name (str): <p> Name for the resource association. </p>
+            resource_properties (str, optional): <p> If you are adding a DNS Firewall rule group, include also a priority. The priority indicates the processing order for the rule groups, starting with the priority assinged the lowest value. </p> <p>The allowed values for priority are between 100 and 9900.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -350,9 +350,9 @@ class AsyncRoute53ProfilesClient:
         """<p> Creates an empty Route 53 Profile. </p>
 
         Args:
-            name: <p> A name for the Profile. </p>
-            client_token: <p> <code>ClientToken</code> is an idempotency token that ensures a call to <code>CreateProfile</code> completes only once. You choose the value to pass. For example, an issue might prevent you from getting a response from <code>CreateProfile</code>. In this case, safely retry your call to <code>CreateProfile</code> by using the same <code>CreateProfile</code> parameter value. </p>
-            tags: <p> A list of the tag keys and values that you want to associate with the Route 53 Profile. </p>
+            name (str): <p> A name for the Profile. </p>
+            client_token (str, optional): <p> <code>ClientToken</code> is an idempotency token that ensures a call to <code>CreateProfile</code> completes only once. You choose the value to pass. For example, an issue might prevent you from getting a response from <code>CreateProfile</code>. In this case, safely retry your call to <code>CreateProfile</code> by using the same <code>CreateProfile</code> parameter value. </p>
+            tags (list[capo_route53profiles.types.tag.Tag], optional): <p> A list of the tag keys and values that you want to associate with the Route 53 Profile. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -407,7 +407,7 @@ class AsyncRoute53ProfilesClient:
         """<p> Deletes the specified Route 53 Profile. Before you can delete a profile, you must first disassociate it from all VPCs. </p>
 
         Args:
-            profile_id: <p> The ID of the Profile that you want to delete. </p>
+            profile_id (str): <p> The ID of the Profile that you want to delete. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -458,8 +458,8 @@ class AsyncRoute53ProfilesClient:
         """<p> Dissociates a specified Route 53 Profile from the specified VPC. </p>
 
         Args:
-            profile_id: <p> ID of the Profile. </p>
-            resource_id: <p> The ID of the VPC. </p>
+            profile_id (str): <p> ID of the Profile. </p>
+            resource_id (str): <p> The ID of the VPC. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -512,8 +512,8 @@ class AsyncRoute53ProfilesClient:
         """<p> Dissoaciated a specified resource, from the Route 53 Profile. </p>
 
         Args:
-            profile_id: <p> The ID of the Profile. </p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. </p>
+            profile_id (str): <p> The ID of the Profile. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -567,7 +567,7 @@ class AsyncRoute53ProfilesClient:
         """<p> Returns information about a specified Route 53 Profile, such as whether whether the Profile is shared, and the current status of the Profile. </p>
 
         Args:
-            profile_id: <p> ID of the Profile. </p>
+            profile_id (str): <p> ID of the Profile. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -616,7 +616,7 @@ class AsyncRoute53ProfilesClient:
         """<p> Retrieves a Route 53 Profile association for a VPC. A VPC can have up to two Profile associations, and a Profile can be associated with up to 1,000 VPCs. </p>
 
         Args:
-            profile_association_id: <p> The identifier of the association you want to get information about. </p>
+            profile_association_id (str): <p> The identifier of the association you want to get information about. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -665,7 +665,7 @@ class AsyncRoute53ProfilesClient:
         """<p> Returns information about a specified Route 53 Profile resource association. </p>
 
         Args:
-            profile_resource_association_id: <p> The ID of the profile resource association that you want to get information about. </p>
+            profile_resource_association_id (str): <p> The ID of the profile resource association that you want to get information about. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -724,10 +724,10 @@ class AsyncRoute53ProfilesClient:
         """<p> Lists all the VPCs that the specified Route 53 Profile is associated with. </p>
 
         Args:
-            resource_id: <p> ID of the VPC. </p>
-            profile_id: <p> ID of the Profile. </p>
-            max_results: <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
-            next_token: <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
+            resource_id (str, optional): <p> ID of the VPC. </p>
+            profile_id (str, optional): <p> ID of the Profile. </p>
+            max_results (int, optional): <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
+            next_token (str, optional): <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -821,11 +821,11 @@ class AsyncRoute53ProfilesClient:
         """<p> Lists all the resource associations for the specified Route 53 Profile. </p>
 
         Args:
-            profile_id: <p> The ID of the Profile. </p>
-            resource_type: <p> ID of a resource if you want information on only one type. </p>
-            resource_arn: <p> The Amazon Resource Name (ARN) of a resource. If you specify this parameter, only the association with that resource is returned. </p>
-            max_results: <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
-            next_token: <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
+            profile_id (str): <p> The ID of the Profile. </p>
+            resource_type (str, optional): <p> ID of a resource if you want information on only one type. </p>
+            resource_arn (str, optional): <p> The Amazon Resource Name (ARN) of a resource. If you specify this parameter, only the association with that resource is returned. </p>
+            max_results (int, optional): <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
+            next_token (str, optional): <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -918,8 +918,8 @@ class AsyncRoute53ProfilesClient:
         """<p> Lists all the Route 53 Profiles associated with your Amazon Web Services account. </p>
 
         Args:
-            max_results: <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
-            next_token: <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
+            max_results (int, optional): <p> The maximum number of objects that you want to return for this request. If more objects are available, in the response, a <code>NextToken</code> value, which you can use in a subsequent call to get the next batch of objects, is provided.</p> <p> If you don't specify a value for <code>MaxResults</code>, up to 100 objects are returned. </p>
+            next_token (str, optional): <p> For the first call to this list request, omit this value. </p> <p>When you request a list of objects, at most the number of objects specified by <code>MaxResults</code> is returned. If more objects are available for retrieval, a <code>NextToken</code> value is returned in the response. To retrieve the next batch of objects, use the token that was returned for the prior request in your next request.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -995,7 +995,7 @@ class AsyncRoute53ProfilesClient:
         """<p> Lists the tags that you associated with the specified resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) for the resource that you want to list the tags for. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) for the resource that you want to list the tags for. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -1046,8 +1046,8 @@ class AsyncRoute53ProfilesClient:
         """<p> Adds one or more tags to a specified resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) for the resource that you want to add tags to. </p>
-            tags: <p> The tags that you want to add to the specified resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) for the resource that you want to add tags to. </p>
+            tags (dict[str, str]): <p> The tags that you want to add to the specified resource. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -1098,8 +1098,8 @@ class AsyncRoute53ProfilesClient:
         """<p> Removes one or more tags from a specified resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) for the resource that you want to remove tags from. </p>
-            tag_keys: <p> The tags that you want to remove to the specified resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) for the resource that you want to remove tags from. </p>
+            tag_keys (list[str]): <p> The tags that you want to remove to the specified resource. </p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -1152,9 +1152,9 @@ class AsyncRoute53ProfilesClient:
         """<p> Updates the name or priority of the specified Route 53 Profile association with a VPC. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. Only the account that created the association can update it. </p> <p> When you change the priority, the association status is <code>UPDATING</code> until the change propagates, and then <code>COMPLETE</code>. While the status is <code>UPDATING</code>, Route 53 VPC Resolver might still use the previous priority for some queries. When the status is <code>COMPLETE</code>, the new priority applies to all queries from the VPC. </p> <p> The request fails with a <code>ValidationException</code> if another Profile association for the VPC already uses the priority that you specify, or if the priority is outside the range 100–9900. </p> <p> You can update an association whose status is <code>CREATING</code>, <code>UPDATING</code>, or <code>COMPLETE</code>. The request fails with a <code>ConflictException</code> if the association status is <code>DELETING</code>, <code>DELETED</code>, or <code>FAILED</code>, or if the account that owns the association is inactive. </p>
 
         Args:
-            profile_association_id: <p> The ID of the Profile association to update. </p>
-            name: <p> The name of the Profile association. </p>
-            priority: <p> The new priority of the Profile association. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. </p> <p>The priority must be unique among the Profile associations for the VPC.</p>
+            profile_association_id (str): <p> The ID of the Profile association to update. </p>
+            name (str, optional): <p> The name of the Profile association. </p>
+            priority (int, optional): <p> The new priority of the Profile association. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. </p> <p>The priority must be unique among the Profile associations for the VPC.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
@@ -1215,9 +1215,9 @@ class AsyncRoute53ProfilesClient:
         """<p> Updates the specified Route 53 Profile resourse association. </p>
 
         Args:
-            profile_resource_association_id: <p> ID of the resource association. </p>
-            name: <p> Name of the resource association. </p>
-            resource_properties: <p> If you are adding a DNS Firewall rule group, include also a priority. The priority indicates the processing order for the rule groups, starting with the priority assinged the lowest value. </p> <p>The allowed values for priority are between 100 and 9900.</p>
+            profile_resource_association_id (str): <p> ID of the resource association. </p>
+            name (str, optional): <p> Name of the resource association. </p>
+            resource_properties (str, optional): <p> If you are adding a DNS Firewall rule group, include also a priority. The priority indicates the processing order for the rule groups, starting with the priority assinged the lowest value. </p> <p>The allowed values for priority are between 100 and 9900.</p>
 
         Raises:
             capo_route53profiles.errors.access_denied_exception.AccessDeniedException: <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>

@@ -44,7 +44,7 @@ class JobResource:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>The ID of the Job to be deleted.</p>
+            job_id (str): <p>The ID of the Job to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -95,9 +95,9 @@ class JobResource:
         """<p>Returns a list of Jobs. Use the JobsID and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDataTime - latest date first. Jobs are created by the StartRecovery, TerminateRecoveryInstances and StartFailbackLaunch APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Jobs.</p>
-            max_results: <p>Maximum number of Jobs to retrieve.</p>
-            next_token: <p>The token of the next Job to retrieve.</p>
+            filters (capo_drs.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>A set of filters by which to return Jobs.</p>
+            max_results (int, optional): <p>Maximum number of Jobs to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -161,9 +161,9 @@ class JobResource:
         """<p>Retrieves a detailed Job log with pagination.</p>
 
         Args:
-            job_id: <p>The ID of the Job for which Job log items will be retrieved.</p>
-            max_results: <p>Maximum number of Job log items to retrieve.</p>
-            next_token: <p>The token of the next Job log items to retrieve.</p>
+            job_id (str): <p>The ID of the Job for which Job log items will be retrieved.</p>
+            max_results (int, optional): <p>Maximum number of Job log items to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job log items to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -220,7 +220,7 @@ class AsyncJobResource:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>The ID of the Job to be deleted.</p>
+            job_id (str): <p>The ID of the Job to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -274,9 +274,9 @@ class AsyncJobResource:
         """<p>Returns a list of Jobs. Use the JobsID and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDataTime - latest date first. Jobs are created by the StartRecovery, TerminateRecoveryInstances and StartFailbackLaunch APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Jobs.</p>
-            max_results: <p>Maximum number of Jobs to retrieve.</p>
-            next_token: <p>The token of the next Job to retrieve.</p>
+            filters (capo_drs.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>A set of filters by which to return Jobs.</p>
+            max_results (int, optional): <p>Maximum number of Jobs to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -341,9 +341,9 @@ class AsyncJobResource:
         """<p>Retrieves a detailed Job log with pagination.</p>
 
         Args:
-            job_id: <p>The ID of the Job for which Job log items will be retrieved.</p>
-            max_results: <p>Maximum number of Job log items to retrieve.</p>
-            next_token: <p>The token of the next Job log items to retrieve.</p>
+            job_id (str): <p>The ID of the Job for which Job log items will be retrieved.</p>
+            max_results (int, optional): <p>Maximum number of Job log items to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job log items to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>

@@ -234,7 +234,7 @@ class AsyncCostOptimizationHubClient:
         """<p>Returns both the current and recommended resource configuration and the estimated cost impact for a recommendation.</p> <p>The <code>recommendationId</code> is only valid for up to a maximum of 24 hours as recommendations are refreshed daily. To retrieve the <code>recommendationId</code>, use the <code>ListRecommendations</code> API.</p>
 
         Args:
-            recommendation_id: <p>The ID for the recommendation.</p>
+            recommendation_id (str): <p>The ID for the recommendation.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -291,12 +291,12 @@ class AsyncCostOptimizationHubClient:
         """<p>Returns cost efficiency metrics aggregated over time and optionally grouped by a specified dimension. The metrics provide insights into your cost optimization progress by tracking estimated savings, spending, and measures how effectively you're optimizing your Cloud resources.</p> <p>The operation supports both daily and monthly time granularities and allows grouping results by account ID, Amazon Web Services Region. Results are returned as time-series data, enabling you to analyze trends in your cost optimization performance over the specified time period.</p>
 
         Args:
-            group_by: <p>The dimension by which to group the cost efficiency metrics. Valid values include account ID, Amazon Web Services Region. When no grouping is specified, metrics are aggregated across all resources in the specified time period.</p>
-            granularity: <p>The time granularity for the cost efficiency metrics. Specify <code>Daily</code> for metrics aggregated by day, or <code>Monthly</code> for metrics aggregated by month.</p>
-            time_period: <p>The time period for which to retrieve the cost efficiency metrics. The start date is inclusive and the end date is exclusive. Dates can be specified in either YYYY-MM-DD format or YYYY-MM format depending on the desired granularity.</p>
-            max_results: <p>The maximum number of groups to return in the response. Valid values range from 0 to 1000. Use in conjunction with <code>nextToken</code> to paginate through results when the total number of groups exceeds this limit.</p>
-            order_by: <p>The ordering specification for the results. Defines which dimension to sort by and whether to sort in ascending or descending order.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned in the response when the number of groups exceeds the specified <code>maxResults</code> value.</p>
+            group_by (str, optional): <p>The dimension by which to group the cost efficiency metrics. Valid values include account ID, Amazon Web Services Region. When no grouping is specified, metrics are aggregated across all resources in the specified time period.</p>
+            granularity (capo_cost_optimization_hub.types.granularity_type.GranularityType): <p>The time granularity for the cost efficiency metrics. Specify <code>Daily</code> for metrics aggregated by day, or <code>Monthly</code> for metrics aggregated by month.</p>
+            time_period (capo_cost_optimization_hub.types.time_period.TimePeriod): <p>The time period for which to retrieve the cost efficiency metrics. The start date is inclusive and the end date is exclusive. Dates can be specified in either YYYY-MM-DD format or YYYY-MM format depending on the desired granularity.</p>
+            max_results (int, optional): <p>The maximum number of groups to return in the response. Valid values range from 0 to 1000. Use in conjunction with <code>nextToken</code> to paginate through results when the total number of groups exceeds this limit.</p>
+            order_by (capo_cost_optimization_hub.types.order_by.OrderBy, optional): <p>The ordering specification for the results. Defines which dimension to sort by and whether to sort in ascending or descending order.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned in the response when the number of groups exceeds the specified <code>maxResults</code> value.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -393,10 +393,10 @@ class AsyncCostOptimizationHubClient:
         """<p>Retrieves the enrollment status for an account. It can also return the list of accounts that are enrolled under the organization.</p>
 
         Args:
-            include_organization_info: <p>Indicates whether to return the enrollment status for the organization.</p>
-            account_id: <p>The account ID of a member account in the organization.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of objects that are returned for the request.</p>
+            include_organization_info (bool, optional): <p>Indicates whether to return the enrollment status for the organization.</p>
+            account_id (str, optional): <p>The account ID of a member account in the organization.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of objects that are returned for the request.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -487,11 +487,11 @@ class AsyncCostOptimizationHubClient:
         """<p>Returns a list of recommendations.</p>
 
         Args:
-            filter: <p>The constraints that you want all returned recommendations to match.</p>
-            order_by: <p>The ordering of recommendations by a dimension.</p>
-            include_all_recommendations: <p>List of all recommendations for a resource, or a single recommendation if de-duped by <code>resourceId</code>.</p>
-            max_results: <p>The maximum number of recommendations that are returned for the request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            filter (capo_cost_optimization_hub.types.filter.Filter, optional): <p>The constraints that you want all returned recommendations to match.</p>
+            order_by (capo_cost_optimization_hub.types.order_by.OrderBy, optional): <p>The ordering of recommendations by a dimension.</p>
+            include_all_recommendations (bool, optional): <p>List of all recommendations for a resource, or a single recommendation if de-duped by <code>resourceId</code>.</p>
+            max_results (int, optional): <p>The maximum number of recommendations that are returned for the request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -588,10 +588,10 @@ class AsyncCostOptimizationHubClient:
         """<p>Returns a concise representation of savings estimates for resources. Also returns de-duped savings across different types of recommendations.</p> <note> <p>The following filters are not supported for this API: <code>recommendationIds</code>, <code>resourceArns</code>, and <code>resourceIds</code>.</p> </note>
 
         Args:
-            group_by: <p>The grouping of recommendations by a dimension.</p>
-            max_results: <p>The maximum number of recommendations to be returned for the request.</p>
-            metrics: <p>Additional metrics to be returned for the request. The only valid value is <code>savingsPercentage</code>.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            group_by (str): <p>The grouping of recommendations by a dimension.</p>
+            max_results (int, optional): <p>The maximum number of recommendations to be returned for the request.</p>
+            metrics (list[capo_cost_optimization_hub.types.summary_metrics.SummaryMetrics], optional): <p>Additional metrics to be returned for the request. The only valid value is <code>savingsPercentage</code>.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -681,8 +681,8 @@ class AsyncCostOptimizationHubClient:
         """<p>Updates the enrollment (opt in and opt out) status of an account to the Cost Optimization Hub service.</p> <p>If the account is a management account of an organization, this action can also be used to enroll member accounts of the organization.</p> <p>You must have the appropriate permissions to opt in to Cost Optimization Hub and to view its recommendations. When you opt in, Cost Optimization Hub automatically creates a service-linked role in your account to access its data.</p>
 
         Args:
-            status: <p>Sets the account status.</p>
-            include_member_accounts: <p>Indicates whether to enroll member accounts of the organization if the account is the management account or delegated administrator.</p>
+            status (capo_cost_optimization_hub.types.enrollment_status.EnrollmentStatus): <p>Sets the account status.</p>
+            include_member_accounts (bool, optional): <p>Indicates whether to enroll member accounts of the organization if the account is the management account or delegated administrator.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -741,9 +741,9 @@ class AsyncCostOptimizationHubClient:
         """<p>Updates a set of preferences for an account in order to add account-specific preferences into the service. These preferences impact how the savings associated with recommendations are presented.</p>
 
         Args:
-            savings_estimation_mode: <p>Sets the "savings estimation mode" preference.</p>
-            member_account_discount_visibility: <p>Sets the "member account discount visibility" preference.</p>
-            preferred_commitment: <p>Sets the preferences for how Reserved Instances and Savings Plans cost-saving opportunities are prioritized in terms of payment option and term length.</p>
+            savings_estimation_mode (capo_cost_optimization_hub.types.savings_estimation_mode.SavingsEstimationMode, optional): <p>Sets the "savings estimation mode" preference.</p>
+            member_account_discount_visibility (capo_cost_optimization_hub.types.member_account_discount_visibility.MemberAccountDiscountVisibility, optional): <p>Sets the "member account discount visibility" preference.</p>
+            preferred_commitment (capo_cost_optimization_hub.types.preferred_commitment.PreferredCommitment, optional): <p>Sets the preferences for how Reserved Instances and Savings Plans cost-saving opportunities are prioritized in terms of payment option and term length.</p>
 
         Raises:
             capo_cost_optimization_hub.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>

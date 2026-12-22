@@ -80,15 +80,15 @@ class ResourceGateway:
         """<p>A resource gateway is a point of ingress into the VPC where a resource resides. It spans multiple Availability Zones. For your resource to be accessible from all Availability Zones, you should create your resource gateways to span as many Availability Zones as possible. A VPC can have multiple resource gateways.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the resource gateway.</p>
-            vpc_identifier: <p>The ID of the VPC for the resource gateway.</p>
-            subnet_ids: <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
-            ip_address_type: <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
-            ipv4_addresses_per_eni: <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
-            tags: <p>The tags for the resource gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the resource gateway.</p>
+            vpc_identifier (str, optional): <p>The ID of the VPC for the resource gateway.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
+            ip_address_type (str, optional): <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
+            ipv4_addresses_per_eni (int, optional): <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -156,7 +156,7 @@ class ResourceGateway:
         """<p>Retrieves information about the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -211,9 +211,9 @@ class ResourceGateway:
         """<p>Updates the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups associated with the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups associated with the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -267,7 +267,7 @@ class ResourceGateway:
         """<p>Deletes the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -318,8 +318,8 @@ class ResourceGateway:
         """<p>Lists the resource gateways that you own or that were shared with you.</p>
 
         Args:
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -392,15 +392,15 @@ class AsyncResourceGateway:
         """<p>A resource gateway is a point of ingress into the VPC where a resource resides. It spans multiple Availability Zones. For your resource to be accessible from all Availability Zones, you should create your resource gateways to span as many Availability Zones as possible. A VPC can have multiple resource gateways.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            name: <p>The name of the resource gateway.</p>
-            vpc_identifier: <p>The ID of the VPC for the resource gateway.</p>
-            subnet_ids: <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
-            ip_address_type: <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
-            ipv4_addresses_per_eni: <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
-            tags: <p>The tags for the resource gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            name (str): <p>The name of the resource gateway.</p>
+            vpc_identifier (str, optional): <p>The ID of the VPC for the resource gateway.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the VPC subnets in which to create the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.</p>
+            ip_address_type (str, optional): <p>A resource gateway can have IPv4, IPv6 or dualstack addresses. The IP address type of a resource gateway must be compatible with the subnets of the resource gateway and the IP address type of the resource, as described here: </p> <ul> <li> <p> <b>IPv4</b>Assign IPv4 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have IPv4 address ranges, and the resource also has an IPv4 address.</p> </li> <li> <p> <b>IPv6</b>Assign IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets are IPv6 only subnets, and the resource also has an IPv6 address.</p> </li> <li> <p> <b>Dualstack</b>Assign both IPv4 and IPv6 addresses to your resource gateway network interfaces. This option is supported only if all selected subnets have both IPv4 and IPv6 address ranges, and the resource either has an IPv4 or IPv6 address.</p> </li> </ul> <p>The IP address type of the resource gateway is independent of the IP address type of the client or the VPC endpoint through which the resource is accessed.</p>
+            ipv4_addresses_per_eni (int, optional): <p>The number of IPv4 addresses in each ENI for the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is <code>PUBLIC</code>. To change the value after you create the resource gateway, use <code>UpdateResourceGateway</code>.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses <code>IN_VPC</code>, and an <code>IN_VPC</code> resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.</p> <p>DNS queries for an <code>IN_VPC</code> resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-config-dns-resolution">Resource Config DNS Resolution</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags for the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -469,7 +469,7 @@ class AsyncResourceGateway:
         """<p>Retrieves information about the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -525,9 +525,9 @@ class AsyncResourceGateway:
         """<p>Updates the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
-            security_group_ids: <p>The IDs of the security groups associated with the resource gateway.</p>
-            resource_config_dns_resolution: <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups associated with the resource gateway.</p>
+            resource_config_dns_resolution (str, optional): <p>Indicates how DNS is resolved for resource configurations associated with this resource gateway.</p> <ul> <li> <p> <code>IN_VPC</code> - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.</p> </li> <li> <p> <code>PUBLIC</code> - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.</p> </li> </ul>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -582,7 +582,7 @@ class AsyncResourceGateway:
         """<p>Deletes the specified resource gateway.</p>
 
         Args:
-            resource_gateway_identifier: <p>The ID or ARN of the resource gateway.</p>
+            resource_gateway_identifier (str): <p>The ID or ARN of the resource gateway.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -634,8 +634,8 @@ class AsyncResourceGateway:
         """<p>Lists the resource gateways that you own or that were shared with you.</p>
 
         Args:
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

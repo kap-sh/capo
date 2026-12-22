@@ -77,22 +77,22 @@ class ReplicationConfigurationTemplateResource:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            tags: <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            staging_area_subnet_id (str): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str]): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule]): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -226,23 +226,23 @@ class ReplicationConfigurationTemplateResource:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>The Replication Configuration Template ID.</p>
-            arn: <p>The Replication Configuration Template ARN.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            replication_configuration_template_id (str): <p>The Replication Configuration Template ID.</p>
+            arn (str, optional): <p>The Replication Configuration Template ARN.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -355,7 +355,7 @@ class ReplicationConfigurationTemplateResource:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>The ID of the Replication Configuration Template to be deleted.</p>
+            replication_configuration_template_id (str): <p>The ID of the Replication Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -410,9 +410,9 @@ class ReplicationConfigurationTemplateResource:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by Source Server IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
-            max_results: <p>Maximum number of Replication Configuration Templates to retrieve.</p>
-            next_token: <p>The token of the next Replication Configuration Template to retrieve.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
+            max_results (int, optional): <p>Maximum number of Replication Configuration Templates to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Replication Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -508,22 +508,22 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            tags: <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            staging_area_subnet_id (str): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str]): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule]): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -658,23 +658,23 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>The Replication Configuration Template ID.</p>
-            arn: <p>The Replication Configuration Template ARN.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            replication_configuration_template_id (str): <p>The Replication Configuration Template ID.</p>
+            arn (str, optional): <p>The Replication Configuration Template ARN.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -788,7 +788,7 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>The ID of the Replication Configuration Template to be deleted.</p>
+            replication_configuration_template_id (str): <p>The ID of the Replication Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -844,9 +844,9 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by Source Server IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
-            max_results: <p>Maximum number of Replication Configuration Templates to retrieve.</p>
-            next_token: <p>The token of the next Replication Configuration Template to retrieve.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
+            max_results (int, optional): <p>Maximum number of Replication Configuration Templates to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Replication Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>

@@ -70,14 +70,14 @@ class Notebook:
         """<p>Creates a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to create the notebook.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook.</p>
-            name: <p>The name of the notebook. The name must be between 1 and 256 characters.</p>
-            description: <p>The description of the notebook.</p>
-            type: <p>The type of the notebook.</p>
-            metadata: <p>The metadata for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            parameters: <p>The sensitive parameters for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to create the notebook.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook.</p>
+            name (str): <p>The name of the notebook. The name must be between 1 and 256 characters.</p>
+            description (str, optional): <p>The description of the notebook.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The type of the notebook.</p>
+            metadata (dict[str, str], optional): <p>The metadata for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            parameters (dict[str, str], optional): <p>The sensitive parameters for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -162,8 +162,8 @@ class Notebook:
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,17 +234,17 @@ class Notebook:
         """<p>Updates a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook to update.</p>
-            description: <p>The updated description of the notebook.</p>
-            status: <p>The updated status of the notebook.</p>
-            name: <p>The updated name of the notebook.</p>
-            cell_order: <p>The updated ordered list of cells in the notebook.</p>
-            type: <p>The updated type of the notebook.</p>
-            metadata: <p>The updated metadata for the notebook, specified as key-value pairs.</p>
-            parameters: <p>The updated sensitive parameters for the notebook, specified as key-value pairs.</p>
-            environment_configuration: <p>The updated environment configuration for the notebook.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook to update.</p>
+            description (str, optional): <p>The updated description of the notebook.</p>
+            status (capo_datazone.types.notebook_status.NotebookStatus, optional): <p>The updated status of the notebook.</p>
+            name (str, optional): <p>The updated name of the notebook.</p>
+            cell_order (list[capo_datazone.types.cell_information.CellInformation], optional): <p>The updated ordered list of cells in the notebook.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The updated type of the notebook.</p>
+            metadata (dict[str, str], optional): <p>The updated metadata for the notebook, specified as key-value pairs.</p>
+            parameters (dict[str, str], optional): <p>The updated sensitive parameters for the notebook, specified as key-value pairs.</p>
+            environment_configuration (capo_datazone.types.environment_config.EnvironmentConfig, optional): <p>The updated environment configuration for the notebook.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -335,8 +335,8 @@ class Notebook:
         """<p>Deletes a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook to delete.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook to delete.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -396,14 +396,14 @@ class Notebook:
         """<p>Lists <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebooks</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebooks.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebooks.</p>
-            max_results: <p>The maximum number of notebooks to return in a single call. When the number of notebooks exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
-            sort_order: <p>The sort order for the results.</p>
-            sort_by: <p>The field to sort the results by.</p>
-            status: <p>The status to filter notebooks by.</p>
-            type: <p>The type to filter notebooks by.</p>
-            next_token: <p>When the number of notebooks is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebooks, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebooks</code> to list the next set of notebooks.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebooks.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebooks.</p>
+            max_results (int, optional): <p>The maximum number of notebooks to return in a single call. When the number of notebooks exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
+            sort_order (capo_datazone.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
+            sort_by (capo_datazone.types.sort_key.SortKey, optional): <p>The field to sort the results by.</p>
+            status (capo_datazone.types.notebook_status.NotebookStatus, optional): <p>The status to filter notebooks by.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The type to filter notebooks by.</p>
+            next_token (str, optional): <p>When the number of notebooks is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebooks, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebooks</code> to list the next set of notebooks.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -485,14 +485,14 @@ class AsyncNotebook:
         """<p>Creates a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to create the notebook.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook.</p>
-            name: <p>The name of the notebook. The name must be between 1 and 256 characters.</p>
-            description: <p>The description of the notebook.</p>
-            type: <p>The type of the notebook.</p>
-            metadata: <p>The metadata for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            parameters: <p>The sensitive parameters for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to create the notebook.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook.</p>
+            name (str): <p>The name of the notebook. The name must be between 1 and 256 characters.</p>
+            description (str, optional): <p>The description of the notebook.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The type of the notebook.</p>
+            metadata (dict[str, str], optional): <p>The metadata for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            parameters (dict[str, str], optional): <p>The sensitive parameters for the notebook, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -578,8 +578,8 @@ class AsyncNotebook:
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -651,17 +651,17 @@ class AsyncNotebook:
         """<p>Updates a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook to update.</p>
-            description: <p>The updated description of the notebook.</p>
-            status: <p>The updated status of the notebook.</p>
-            name: <p>The updated name of the notebook.</p>
-            cell_order: <p>The updated ordered list of cells in the notebook.</p>
-            type: <p>The updated type of the notebook.</p>
-            metadata: <p>The updated metadata for the notebook, specified as key-value pairs.</p>
-            parameters: <p>The updated sensitive parameters for the notebook, specified as key-value pairs.</p>
-            environment_configuration: <p>The updated environment configuration for the notebook.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook to update.</p>
+            description (str, optional): <p>The updated description of the notebook.</p>
+            status (capo_datazone.types.notebook_status.NotebookStatus, optional): <p>The updated status of the notebook.</p>
+            name (str, optional): <p>The updated name of the notebook.</p>
+            cell_order (list[capo_datazone.types.cell_information.CellInformation], optional): <p>The updated ordered list of cells in the notebook.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The updated type of the notebook.</p>
+            metadata (dict[str, str], optional): <p>The updated metadata for the notebook, specified as key-value pairs.</p>
+            parameters (dict[str, str], optional): <p>The updated sensitive parameters for the notebook, specified as key-value pairs.</p>
+            environment_configuration (capo_datazone.types.environment_config.EnvironmentConfig, optional): <p>The updated environment configuration for the notebook.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -753,8 +753,8 @@ class AsyncNotebook:
         """<p>Deletes a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-            identifier: <p>The identifier of the notebook to delete.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+            identifier (str): <p>The identifier of the notebook to delete.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -815,14 +815,14 @@ class AsyncNotebook:
         """<p>Lists <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebooks</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebooks.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebooks.</p>
-            max_results: <p>The maximum number of notebooks to return in a single call. When the number of notebooks exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
-            sort_order: <p>The sort order for the results.</p>
-            sort_by: <p>The field to sort the results by.</p>
-            status: <p>The status to filter notebooks by.</p>
-            type: <p>The type to filter notebooks by.</p>
-            next_token: <p>When the number of notebooks is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebooks, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebooks</code> to list the next set of notebooks.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebooks.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebooks.</p>
+            max_results (int, optional): <p>The maximum number of notebooks to return in a single call. When the number of notebooks exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
+            sort_order (capo_datazone.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
+            sort_by (capo_datazone.types.sort_key.SortKey, optional): <p>The field to sort the results by.</p>
+            status (capo_datazone.types.notebook_status.NotebookStatus, optional): <p>The status to filter notebooks by.</p>
+            type (capo_datazone.types.notebook_type.NotebookType, optional): <p>The type to filter notebooks by.</p>
+            next_token (str, optional): <p>When the number of notebooks is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebooks, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebooks</code> to list the next set of notebooks.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

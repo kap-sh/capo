@@ -69,12 +69,12 @@ class HarnessEndpointResource:
         """<p>Operation to create a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to create an endpoint for.</p>
-            endpoint_name: <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            target_version: <p>The harness version that the endpoint points to and serves invocations from.</p>
-            description: <p>A description of the endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Tags to apply to the endpoint resource.</p>
+            harness_id (str): <p>The ID of the harness to create an endpoint for.</p>
+            endpoint_name (str): <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to and serves invocations from.</p>
+            description (str, optional): <p>A description of the endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the endpoint resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -139,9 +139,9 @@ class HarnessEndpointResource:
         """<p>Operation to delete a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -196,8 +196,8 @@ class HarnessEndpointResource:
         """<p>Operation to get a single harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to retrieve.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -253,9 +253,9 @@ class HarnessEndpointResource:
         """<p>Operation to list the endpoints of a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose endpoints are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose endpoints are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -318,11 +318,11 @@ class HarnessEndpointResource:
         """<p>Operation to update a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to update.</p>
-            target_version: <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
-            description: <p>A description of the endpoint. If not specified, the existing value is retained.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to update.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
+            description (str, optional): <p>A description of the endpoint. If not specified, the existing value is retained.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -397,12 +397,12 @@ class AsyncHarnessEndpointResource:
         """<p>Operation to create a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to create an endpoint for.</p>
-            endpoint_name: <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            target_version: <p>The harness version that the endpoint points to and serves invocations from.</p>
-            description: <p>A description of the endpoint.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Tags to apply to the endpoint resource.</p>
+            harness_id (str): <p>The ID of the harness to create an endpoint for.</p>
+            endpoint_name (str): <p>The name of the endpoint. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to and serves invocations from.</p>
+            description (str, optional): <p>A description of the endpoint.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the endpoint resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -468,9 +468,9 @@ class AsyncHarnessEndpointResource:
         """<p>Operation to delete a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -526,8 +526,8 @@ class AsyncHarnessEndpointResource:
         """<p>Operation to get a single harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to retrieve.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -584,9 +584,9 @@ class AsyncHarnessEndpointResource:
         """<p>Operation to list the endpoints of a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose endpoints are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose endpoints are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -650,11 +650,11 @@ class AsyncHarnessEndpointResource:
         """<p>Operation to update a harness endpoint.</p>
 
         Args:
-            harness_id: <p>The ID of the harness that the endpoint belongs to.</p>
-            endpoint_name: <p>The name of the endpoint to update.</p>
-            target_version: <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
-            description: <p>A description of the endpoint. If not specified, the existing value is retained.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            harness_id (str): <p>The ID of the harness that the endpoint belongs to.</p>
+            endpoint_name (str): <p>The name of the endpoint to update.</p>
+            target_version (str, optional): <p>The harness version that the endpoint points to. If not specified, the existing value is retained.</p>
+            description (str, optional): <p>A description of the endpoint. If not specified, the existing value is retained.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

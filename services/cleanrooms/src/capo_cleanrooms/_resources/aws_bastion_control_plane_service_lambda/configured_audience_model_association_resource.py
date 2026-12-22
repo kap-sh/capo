@@ -64,12 +64,12 @@ class ConfiguredAudienceModelAssociationResource:
         """<p>Provides the details necessary to create a configured audience model association.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            configured_audience_model_arn: <p>A unique identifier for the configured audience model that you want to associate.</p>
-            configured_audience_model_association_name: <p>The name of the configured audience model association.</p>
-            manage_resource_policies: <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            description: <p>A description of the configured audience model association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            configured_audience_model_arn (str): <p>A unique identifier for the configured audience model that you want to associate.</p>
+            configured_audience_model_association_name (str): <p>The name of the configured audience model association.</p>
+            manage_resource_policies (bool): <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            description (str, optional): <p>A description of the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -129,8 +129,8 @@ class ConfiguredAudienceModelAssociationResource:
         """<p>Returns information about a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
-            membership_identifier: <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -187,10 +187,10 @@ class ConfiguredAudienceModelAssociationResource:
         """<p>Provides the details necessary to update a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to update.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
-            description: <p>A new description for the configured audience model association.</p>
-            name: <p>A new name for the configured audience model association.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to update.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
+            description (str, optional): <p>A new description for the configured audience model association.</p>
+            name (str, optional): <p>A new name for the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -246,8 +246,8 @@ class ConfiguredAudienceModelAssociationResource:
         """<p>Provides the information necessary to delete a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier of the configured audience model association that you want to delete.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier of the configured audience model association that you want to delete.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -302,9 +302,9 @@ class ConfiguredAudienceModelAssociationResource:
         """<p>Lists information about requested configured audience model associations.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -370,12 +370,12 @@ class AsyncConfiguredAudienceModelAssociationResource:
         """<p>Provides the details necessary to create a configured audience model association.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            configured_audience_model_arn: <p>A unique identifier for the configured audience model that you want to associate.</p>
-            configured_audience_model_association_name: <p>The name of the configured audience model association.</p>
-            manage_resource_policies: <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            description: <p>A description of the configured audience model association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            configured_audience_model_arn (str): <p>A unique identifier for the configured audience model that you want to associate.</p>
+            configured_audience_model_association_name (str): <p>The name of the configured audience model association.</p>
+            manage_resource_policies (bool): <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            description (str, optional): <p>A description of the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -436,8 +436,8 @@ class AsyncConfiguredAudienceModelAssociationResource:
         """<p>Returns information about a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
-            membership_identifier: <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -495,10 +495,10 @@ class AsyncConfiguredAudienceModelAssociationResource:
         """<p>Provides the details necessary to update a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to update.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
-            description: <p>A new description for the configured audience model association.</p>
-            name: <p>A new name for the configured audience model association.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to update.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
+            description (str, optional): <p>A new description for the configured audience model association.</p>
+            name (str, optional): <p>A new name for the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -555,8 +555,8 @@ class AsyncConfiguredAudienceModelAssociationResource:
         """<p>Provides the information necessary to delete a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier of the configured audience model association that you want to delete.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier of the configured audience model association that you want to delete.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -612,9 +612,9 @@ class AsyncConfiguredAudienceModelAssociationResource:
         """<p>Lists information about requested configured audience model associations.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

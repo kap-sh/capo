@@ -242,11 +242,11 @@ class AsyncMedicalImagingClient:
         """<p>Copy an image set.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            source_image_set_id: <p>The source image set identifier.</p>
-            copy_image_set_information: <p>Copy image set information.</p>
-            force: <p>Providing this parameter will force completion of the <code>CopyImageSet</code> operation, even if there are inconsistent Patient, Study, and/or Series level metadata elements between the <code>sourceImageSet</code> and <code>destinationImageSet</code>.</p>
-            promote_to_primary: <p>Providing this parameter will configure the <code>CopyImageSet</code> operation to promote the given image set to the primary DICOM hierarchy. If successful, a new primary image set ID will be returned as the destination image set.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            source_image_set_id (str): <p>The source image set identifier.</p>
+            copy_image_set_information (capo_medical_imaging.types.copy_image_set_information.CopyImageSetInformation): <p>Copy image set information.</p>
+            force (bool, optional): <p>Providing this parameter will force completion of the <code>CopyImageSet</code> operation, even if there are inconsistent Patient, Study, and/or Series level metadata elements between the <code>sourceImageSet</code> and <code>destinationImageSet</code>.</p>
+            promote_to_primary (bool, optional): <p>Providing this parameter will configure the <code>CopyImageSet</code> operation to promote the given image set to the primary DICOM hierarchy. If successful, a new primary image set ID will be returned as the destination image set.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -315,8 +315,8 @@ class AsyncMedicalImagingClient:
         """<p>Delete an image set.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -369,8 +369,8 @@ class AsyncMedicalImagingClient:
         """<p>Get the import job properties to learn more about the job or job progress.</p> <note> <p>The <code>jobStatus</code> refers to the execution of the import job. Therefore, an import job can return a <code>jobStatus</code> as <code>COMPLETED</code> even if validation issues are discovered during the import process. If a <code>jobStatus</code> returns as <code>COMPLETED</code>, we still recommend you review the output manifests written to S3, as they provide details on the success or failure of individual P10 object imports.</p> </note>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            job_id: <p>The import job identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            job_id (str): <p>The import job identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -435,9 +435,9 @@ class AsyncMedicalImagingClient:
         """<p>Get an image frame (pixel data) for an image set.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
-            image_frame_information: <p>Information about the image frame (pixel data) identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
+            image_frame_information (capo_medical_imaging.types.image_frame_information.ImageFrameInformation): <p>Information about the image frame (pixel data) identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -508,9 +508,9 @@ class AsyncMedicalImagingClient:
         """<p>Get image set properties.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
-            version_id: <p>The image set version identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
+            version_id (str, optional): <p>The image set version identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -569,9 +569,9 @@ class AsyncMedicalImagingClient:
         """<p>Get metadata attributes for an image set.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
-            version_id: <p>The image set version identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
+            version_id (str, optional): <p>The image set version identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -640,10 +640,10 @@ class AsyncMedicalImagingClient:
         """<p>List import jobs created for a specific data store.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            job_status: <p>The filters for listing import jobs based on status.</p>
-            next_token: <p>The pagination token used to request the list of import jobs on the next page.</p>
-            max_results: <p>The max results count. The upper bound is determined by load testing.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            job_status (capo_medical_imaging.types.job_status.JobStatus, optional): <p>The filters for listing import jobs based on status.</p>
+            next_token (str, optional): <p>The pagination token used to request the list of import jobs on the next page.</p>
+            max_results (int, optional): <p>The max results count. The upper bound is determined by load testing.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -729,10 +729,10 @@ class AsyncMedicalImagingClient:
         """<p>List image set versions.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
-            next_token: <p>The pagination token used to request the list of image set versions on the next page.</p>
-            max_results: <p>The max results count.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
+            next_token (str, optional): <p>The pagination token used to request the list of image set versions on the next page.</p>
+            max_results (int, optional): <p>The max results count.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -814,7 +814,7 @@ class AsyncMedicalImagingClient:
         """<p>Lists all tags associated with a medical imaging resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the medical imaging resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the medical imaging resource to list tags for.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -871,10 +871,10 @@ class AsyncMedicalImagingClient:
         """<p>Search image sets based on defined input attributes.</p> <note> <p> <code>SearchImageSets</code> accepts a single search query parameter and returns a paginated response of all image sets that have the matching criteria. All date range queries must be input as <code>(lowerBound, upperBound)</code>.</p> <p>By default, <code>SearchImageSets</code> uses the <code>updatedAt</code> field for sorting in descending order from newest to oldest.</p> </note>
 
         Args:
-            datastore_id: <p>The identifier of the data store where the image sets reside.</p>
-            search_criteria: <p>The search criteria that filters by applying a maximum of 1 item to <code>SearchByAttribute</code>.</p>
-            max_results: <p>The maximum number of results that can be returned in a search.</p>
-            next_token: <p>The token used for pagination of results returned in the response. Use the token returned from the previous request to continue results where the previous request ended.</p>
+            datastore_id (str): <p>The identifier of the data store where the image sets reside.</p>
+            search_criteria (capo_medical_imaging.types.search_criteria.SearchCriteria, optional): <p>The search criteria that filters by applying a maximum of 1 item to <code>SearchByAttribute</code>.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned in a search.</p>
+            next_token (str, optional): <p>The token used for pagination of results returned in the response. Use the token returned from the previous request to continue results where the previous request ended.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -999,14 +999,14 @@ class AsyncMedicalImagingClient:
         """<p>Start importing bulk data into an <code>ACTIVE</code> data store. The import job imports DICOM P10 files or enhances existing DICOM files with JSON metadata. The <code>importConfiguration</code> parameter specifies the import type. The data is found in the S3 prefix specified by the <code>inputS3Uri</code> parameter. The import job stores processing results in the file specified by the <code>outputS3Uri</code> parameter.</p>
 
         Args:
-            job_name: <p>The import job name.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that grants permission to access medical imaging resources.</p>
-            client_token: <p>A unique identifier for API idempotency.</p>
-            datastore_id: <p>The data store identifier.</p>
-            input_s3_uri: <p>The input prefix path for the S3 bucket that contains the DICOM files to be imported.</p>
-            output_s3_uri: <p>The output prefix of the S3 bucket to upload the results of the DICOM import job.</p>
-            input_owner_account_id: <p>The account ID of the source S3 bucket owner.</p>
-            import_configuration: <p>The import configuration for the import job.</p>
+            job_name (str, optional): <p>The import job name.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that grants permission to access medical imaging resources.</p>
+            client_token (str, optional): <p>A unique identifier for API idempotency.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            input_s3_uri (str): <p>The input prefix path for the S3 bucket that contains the DICOM files to be imported.</p>
+            output_s3_uri (str): <p>The output prefix of the S3 bucket to upload the results of the DICOM import job.</p>
+            input_owner_account_id (str, optional): <p>The account ID of the source S3 bucket owner.</p>
+            import_configuration (capo_medical_imaging.types.import_configuration.ImportConfiguration, optional): <p>The import configuration for the import job.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1081,8 +1081,8 @@ class AsyncMedicalImagingClient:
         """<p>Adds a user-specifed key and value tag to a medical imaging resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the medical imaging resource that tags are being added to.</p>
-            tags: <p>The user-specified key and value tag pairs added to a medical imaging resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the medical imaging resource that tags are being added to.</p>
+            tags (dict[str, str]): <p>The user-specified key and value tag pairs added to a medical imaging resource.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1134,8 +1134,8 @@ class AsyncMedicalImagingClient:
         """<p>Removes tags from a medical imaging resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the medical imaging resource that tags are being removed from.</p>
-            tag_keys: <p>The keys for the tags to be removed from the medical imaging resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the medical imaging resource that tags are being removed from.</p>
+            tag_keys (list[str]): <p>The keys for the tags to be removed from the medical imaging resource.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1191,12 +1191,12 @@ class AsyncMedicalImagingClient:
         """<p>Update image set metadata attributes.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
-            image_set_id: <p>The image set identifier.</p>
-            latest_version_id: <p>The latest image set version identifier.</p>
-            force: <p>Setting this flag will force the <code>UpdateImageSetMetadata</code> operation for the following attributes:</p> <ul> <li> <p> <code>Tag.StudyInstanceUID</code>, <code>Tag.SeriesInstanceUID</code>, <code>Tag.SOPInstanceUID</code>, and <code>Tag.StudyID</code> </p> </li> <li> <p>Adding, removing, or updating private tags for an individual SOP Instance</p> </li> </ul>
-            include_study_image_sets: <p>Flag to apply the metadata updates to all image sets in the same Study as the requested image set ID.</p>
-            update_image_set_metadata_updates: <p>Update image set metadata updates.</p>
+            datastore_id (str): <p>The data store identifier.</p>
+            image_set_id (str): <p>The image set identifier.</p>
+            latest_version_id (str): <p>The latest image set version identifier.</p>
+            force (bool, optional): <p>Setting this flag will force the <code>UpdateImageSetMetadata</code> operation for the following attributes:</p> <ul> <li> <p> <code>Tag.StudyInstanceUID</code>, <code>Tag.SeriesInstanceUID</code>, <code>Tag.SOPInstanceUID</code>, and <code>Tag.StudyID</code> </p> </li> <li> <p>Adding, removing, or updating private tags for an individual SOP Instance</p> </li> </ul>
+            include_study_image_sets (bool, optional): <p>Flag to apply the metadata updates to all image sets in the same Study as the requested image set ID.</p>
+            update_image_set_metadata_updates (capo_medical_imaging.types.metadata_updates.MetadataUpdates): <p>Update image set metadata updates.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1280,12 +1280,12 @@ class AsyncMedicalImagingClient:
         """<p>Create a data store.</p>
 
         Args:
-            datastore_name: <p>The data store name.</p>
-            client_token: <p>A unique identifier for API idempotency.</p>
-            tags: <p>The tags provided when creating a data store.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
-            lambda_authorizer_arn: <p>The ARN of the authorizer's Lambda function.</p>
-            lossless_storage_format: <p>The lossless storage format for the datastore.</p>
+            datastore_name (str, optional): <p>The data store name.</p>
+            client_token (str, optional): <p>A unique identifier for API idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags provided when creating a data store.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
+            lambda_authorizer_arn (str, optional): <p>The ARN of the authorizer's Lambda function.</p>
+            lossless_storage_format (capo_medical_imaging.types.lossless_storage_format.LosslessStorageFormat, optional): <p>The lossless storage format for the datastore.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1349,7 +1349,7 @@ class AsyncMedicalImagingClient:
         """<p>Get data store properties.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1399,7 +1399,7 @@ class AsyncMedicalImagingClient:
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -1454,9 +1454,9 @@ class AsyncMedicalImagingClient:
         """<p>List data stores.</p>
 
         Args:
-            datastore_status: <p>The data store status.</p>
-            next_token: <p>The pagination token used to request the list of data stores on the next page.</p>
-            max_results: <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
+            datastore_status (capo_medical_imaging.types.datastore_status.DatastoreStatus, optional): <p>The data store status.</p>
+            next_token (str, optional): <p>The pagination token used to request the list of data stores on the next page.</p>
+            max_results (int, optional): <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

@@ -311,10 +311,10 @@ class KinesisAnalyticsV2Client:
         """<p>Adds an Amazon CloudWatch log stream to monitor application configuration errors.</p>
 
         Args:
-            application_name: <p>The Kinesis Data Analytics application name.</p>
-            current_application_version_id: <p>The version ID of the SQL-based Kinesis Data Analytics application. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>.You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            cloud_watch_logging_option: <p>Provides the Amazon CloudWatch log stream Amazon Resource Name (ARN). </p>
-            conditional_token: <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            application_name (str): <p>The Kinesis Data Analytics application name.</p>
+            current_application_version_id (int, optional): <p>The version ID of the SQL-based Kinesis Data Analytics application. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>.You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            cloud_watch_logging_option (capo_kinesis_analytics_v2.types.cloud_watch_logging_option.CloudWatchLoggingOption): <p>Provides the Amazon CloudWatch log stream Amazon Resource Name (ARN). </p>
+            conditional_token (str, optional): <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -371,9 +371,9 @@ class KinesisAnalyticsV2Client:
         """<p> Adds a streaming source to your SQL-based Kinesis Data Analytics application. </p> <p>You can add a streaming source when you create an application, or you can use this operation to add a streaming source after you create an application. For more information, see <a>CreateApplication</a>.</p> <p>Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a>DescribeApplication</a> operation to find the current application version. </p>
 
         Args:
-            application_name: <p>The name of your existing application to which you want to add the streaming source.</p>
-            current_application_version_id: <p>The current version of your application. You must provide the <code>ApplicationVersionID</code> or the <code>ConditionalToken</code>.You can use the <a>DescribeApplication</a> operation to find the current application version.</p>
-            input: <p>The <a>Input</a> to add.</p>
+            application_name (str): <p>The name of your existing application to which you want to add the streaming source.</p>
+            current_application_version_id (int): <p>The current version of your application. You must provide the <code>ApplicationVersionID</code> or the <code>ConditionalToken</code>.You can use the <a>DescribeApplication</a> operation to find the current application version.</p>
+            input (capo_kinesis_analytics_v2.types.input.Input): <p>The <a>Input</a> to add.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.code_validation_exception.CodeValidationException: <p>The user-provided application code (query) is not valid. This can be a simple syntax error.</p>
@@ -428,10 +428,10 @@ class KinesisAnalyticsV2Client:
         """<p>Adds an <a>InputProcessingConfiguration</a> to a SQL-based Kinesis Data Analytics application. An input processor pre-processes records on the input stream before the application's SQL code executes. Currently, the only input processor available is <a href="https://docs.aws.amazon.com/lambda/">Amazon Lambda</a>.</p>
 
         Args:
-            application_name: <p>The name of the application to which you want to add the input processing configuration.</p>
-            current_application_version_id: <p>The version of the application to which you want to add the input processing configuration. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
-            input_id: <p>The ID of the input configuration to add the input processing configuration to. You can get a list of the input IDs for an application using the <a>DescribeApplication</a> operation.</p>
-            input_processing_configuration: <p>The <a>InputProcessingConfiguration</a> to add to the application.</p>
+            application_name (str): <p>The name of the application to which you want to add the input processing configuration.</p>
+            current_application_version_id (int): <p>The version of the application to which you want to add the input processing configuration. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
+            input_id (str): <p>The ID of the input configuration to add the input processing configuration to. You can get a list of the input IDs for an application using the <a>DescribeApplication</a> operation.</p>
+            input_processing_configuration (capo_kinesis_analytics_v2.types.input_processing_configuration.InputProcessingConfiguration): <p>The <a>InputProcessingConfiguration</a> to add to the application.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -486,9 +486,9 @@ class KinesisAnalyticsV2Client:
         """<p>Adds an external destination to your SQL-based Kinesis Data Analytics application.</p> <p>If you want Kinesis Data Analytics to deliver data from an in-application stream within your application to an external destination (such as an Kinesis data stream, a Kinesis Data Firehose delivery stream, or an Amazon Lambda function), you add the relevant configuration to your application using this operation. You can configure one or more outputs for your application. Each output configuration maps an in-application stream and an external destination.</p> <p> You can use one of the output configurations to deliver data from your in-application error stream to an external destination so that you can analyze the errors. </p> <p> Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a>DescribeApplication</a> operation to find the current application version.</p>
 
         Args:
-            application_name: <p>The name of the application to which you want to add the output configuration.</p>
-            current_application_version_id: <p>The version of the application to which you want to add the output configuration. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
-            output: <p>An array of objects, each describing one output configuration. In the output configuration, you specify the name of an in-application stream, a destination (that is, a Kinesis data stream, a Kinesis Data Firehose delivery stream, or an Amazon Lambda function), and record the formation to use when writing to the destination.</p>
+            application_name (str): <p>The name of the application to which you want to add the output configuration.</p>
+            current_application_version_id (int): <p>The version of the application to which you want to add the output configuration. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
+            output (capo_kinesis_analytics_v2.types.output.Output): <p>An array of objects, each describing one output configuration. In the output configuration, you specify the name of an in-application stream, a destination (that is, a Kinesis data stream, a Kinesis Data Firehose delivery stream, or an Amazon Lambda function), and record the formation to use when writing to the destination.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -541,9 +541,9 @@ class KinesisAnalyticsV2Client:
         """<p>Adds a reference data source to an existing SQL-based Kinesis Data Analytics application.</p> <p>Kinesis Data Analytics reads reference data (that is, an Amazon S3 object) and creates an in-application table within your application. In the request, you provide the source (S3 bucket name and object key name), name of the in-application table to create, and the necessary mapping information that describes how data in an Amazon S3 object maps to columns in the resulting in-application table.</p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            current_application_version_id: <p>The version of the application for which you are adding the reference data source. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
-            reference_data_source: <p>The reference data source can be an object in your Amazon S3 bucket. Kinesis Data Analytics reads the object and copies the data into the in-application table that is created. You provide an S3 bucket, object key name, and the resulting in-application table that is created. </p>
+            application_name (str): <p>The name of an existing application.</p>
+            current_application_version_id (int): <p>The version of the application for which you are adding the reference data source. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
+            reference_data_source (capo_kinesis_analytics_v2.types.reference_data_source.ReferenceDataSource): <p>The reference data source can be an object in your Amazon S3 bucket. Kinesis Data Analytics reads the object and copies the data into the in-application table that is created. You provide an S3 bucket, object key name, and the resulting in-application table that is created. </p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -601,10 +601,10 @@ class KinesisAnalyticsV2Client:
         """<p>Adds a Virtual Private Cloud (VPC) configuration to the application. Applications can use VPCs to store and access resources securely.</p> <p>Note the following about VPC configurations for Managed Service for Apache Flink applications:</p> <ul> <li> <p>VPC configurations are not supported for SQL applications.</p> </li> <li> <p>When a VPC is added to a Managed Service for Apache Flink application, the application can no longer be accessed from the Internet directly. To enable Internet access to the application, add an Internet gateway to your VPC.</p> </li> </ul>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            current_application_version_id: <p>The version of the application to which you want to add the VPC configuration. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            vpc_configuration: <p>Description of the VPC to add to the application.</p>
-            conditional_token: <p>A value you use to implement strong concurrency for application updates. You must provide the <code>ApplicationVersionID</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            application_name (str): <p>The name of an existing application.</p>
+            current_application_version_id (int, optional): <p>The version of the application to which you want to add the VPC configuration. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            vpc_configuration (capo_kinesis_analytics_v2.types.vpc_configuration.VpcConfiguration): <p>Description of the VPC to add to the application.</p>
+            conditional_token (str, optional): <p>A value you use to implement strong concurrency for application updates. You must provide the <code>ApplicationVersionID</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -673,14 +673,14 @@ class KinesisAnalyticsV2Client:
         """<p>Creates a Managed Service for Apache Flink application. For information about creating a Managed Service for Apache Flink application, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/getting-started.html">Creating an Application</a>.</p>
 
         Args:
-            application_name: <p>The name of your application (for example, <code>sample-app</code>).</p>
-            application_description: <p>A summary description of the application.</p>
-            runtime_environment: <p>The runtime environment for the application.</p>
-            service_execution_role: <p>The IAM role used by the application to access Kinesis data streams, Kinesis Data Firehose delivery streams, Amazon S3 objects, and other external resources.</p>
-            application_configuration: <p>Use this parameter to configure the application.</p>
-            cloud_watch_logging_options: <p>Use this parameter to configure an Amazon CloudWatch log stream to monitor application configuration errors. </p>
-            tags: <p>A list of one or more tags to assign to the application. A tag is a key-value pair that identifies an application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
-            application_mode: <p>Use the <code>STREAMING</code> mode to create a Managed Service for Apache Flink application. To create a Managed Service for Apache Flink Studio notebook, use the <code>INTERACTIVE</code> mode.</p>
+            application_name (str): <p>The name of your application (for example, <code>sample-app</code>).</p>
+            application_description (str, optional): <p>A summary description of the application.</p>
+            runtime_environment (capo_kinesis_analytics_v2.types.runtime_environment.RuntimeEnvironment): <p>The runtime environment for the application.</p>
+            service_execution_role (str): <p>The IAM role used by the application to access Kinesis data streams, Kinesis Data Firehose delivery streams, Amazon S3 objects, and other external resources.</p>
+            application_configuration (capo_kinesis_analytics_v2.types.application_configuration.ApplicationConfiguration, optional): <p>Use this parameter to configure the application.</p>
+            cloud_watch_logging_options (list[capo_kinesis_analytics_v2.types.cloud_watch_logging_option.CloudWatchLoggingOption], optional): <p>Use this parameter to configure an Amazon CloudWatch log stream to monitor application configuration errors. </p>
+            tags (list[capo_kinesis_analytics_v2.types.tag.Tag], optional): <p>A list of one or more tags to assign to the application. A tag is a key-value pair that identifies an application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
+            application_mode (capo_kinesis_analytics_v2.types.application_mode.ApplicationMode, optional): <p>Use the <code>STREAMING</code> mode to create a Managed Service for Apache Flink application. To create a Managed Service for Apache Flink Studio notebook, use the <code>INTERACTIVE</code> mode.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.code_validation_exception.CodeValidationException: <p>The user-provided application code (query) is not valid. This can be a simple syntax error.</p>
@@ -748,9 +748,9 @@ class KinesisAnalyticsV2Client:
         """<p>Creates and returns a URL that you can use to connect to an application's extension.</p> <p>The IAM role or user used to call this API defines the permissions to access the extension. After the presigned URL is created, no additional permission is required to access this URL. IAM authorization policies for this API are also enforced for every HTTP request that attempts to connect to the extension. </p> <p>You control the amount of time that the URL will be valid using the <code>SessionExpirationDurationInSeconds</code> parameter. If you do not provide this parameter, the returned URL is valid for twelve hours.</p> <note> <p>The URL that you get from a call to CreateApplicationPresignedUrl must be used within 3 minutes to be valid. If you first try to use the URL after the 3-minute limit expires, the service returns an HTTP 403 Forbidden error.</p> </note>
 
         Args:
-            application_name: <p>The name of the application.</p>
-            url_type: <p>The type of the extension for which to create and return a URL. Currently, the only valid extension URL type is <code>FLINK_DASHBOARD_URL</code>. </p>
-            session_expiration_duration_in_seconds: <p>The duration in seconds for which the returned URL will be valid.</p>
+            application_name (str): <p>The name of the application.</p>
+            url_type (capo_kinesis_analytics_v2.types.url_type.UrlType): <p>The type of the extension for which to create and return a URL. Currently, the only valid extension URL type is <code>FLINK_DASHBOARD_URL</code>. </p>
+            session_expiration_duration_in_seconds (int, optional): <p>The duration in seconds for which the returned URL will be valid.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -803,8 +803,8 @@ class KinesisAnalyticsV2Client:
         """<p>Creates a snapshot of the application's state data.</p>
 
         Args:
-            application_name: <p>The name of an existing application</p>
-            snapshot_name: <p>An identifier for the application snapshot.</p>
+            application_name (str): <p>The name of an existing application</p>
+            snapshot_name (str): <p>An identifier for the application snapshot.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_application_configuration_exception.InvalidApplicationConfigurationException: <p>The user-provided application configuration is not valid.</p>
@@ -861,9 +861,9 @@ class KinesisAnalyticsV2Client:
         """<p>Creates an enhanced snapshot of the state data of a running Managed Service for Apache Flink application. The application must be in the <code>RUNNING</code> status, use Apache Flink version 1.20 or later, and use the <code>ENHANCED_SNAPSHOTS</code> snapshot mode.</p> <p>This operation is asynchronous. The response returns the snapshot ARN with the <code>CREATING</code> status. To check the status of the snapshot, use <code>DescribeSnapshot</code>. To track the progress of the operation, use <code>DescribeSnapshotOperation</code>.</p> <p>An application can have only one <code>CreateSnapshot</code> operation in progress at a time. For information about limits, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/limits.html">Managed Service for Apache Flink Quotas</a>. For more information about snapshots, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/how-snapshots.html">Enhanced Snapshots</a>.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot. The name must be unique among the snapshots in your account and Region. You can't reuse the name of an existing snapshot, including a snapshot in the <code>FAILED</code> status, until you delete that snapshot. Names that begin with <code>SYSTEMSNAPSHOT</code> are reserved.</p>
-            snapshot_description: <p>A summary description of the snapshot.</p>
-            tags: <p>A list of one or more tags to assign to the snapshot. A tag is a key-value pair that identifies a snapshot. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot. The name must be unique among the snapshots in your account and Region. You can't reuse the name of an existing snapshot, including a snapshot in the <code>FAILED</code> status, until you delete that snapshot. Names that begin with <code>SYSTEMSNAPSHOT</code> are reserved.</p>
+            snapshot_description (str, optional): <p>A summary description of the snapshot.</p>
+            tags (list[capo_kinesis_analytics_v2.types.tag.Tag], optional): <p>A list of one or more tags to assign to the snapshot. A tag is a key-value pair that identifies a snapshot. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -920,8 +920,8 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes the specified application. Managed Service for Apache Flink halts application execution and deletes the application.</p>
 
         Args:
-            application_name: <p>The name of the application to delete.</p>
-            create_timestamp: <p>Use the <code>DescribeApplication</code> operation to get this value.</p>
+            application_name (str): <p>The name of the application to delete.</p>
+            create_timestamp (datetime.datetime): <p>Use the <code>DescribeApplication</code> operation to get this value.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -979,10 +979,10 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes an Amazon CloudWatch log stream from an SQL-based Kinesis Data Analytics application. </p>
 
         Args:
-            application_name: <p>The application name.</p>
-            current_application_version_id: <p>The version ID of the application. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            cloud_watch_logging_option_id: <p>The <code>CloudWatchLoggingOptionId</code> of the Amazon CloudWatch logging option to delete. You can get the <code>CloudWatchLoggingOptionId</code> by using the <a>DescribeApplication</a> operation. </p>
-            conditional_token: <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            application_name (str): <p>The application name.</p>
+            current_application_version_id (int, optional): <p>The version ID of the application. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            cloud_watch_logging_option_id (str): <p>The <code>CloudWatchLoggingOptionId</code> of the Amazon CloudWatch logging option to delete. You can get the <code>CloudWatchLoggingOptionId</code> by using the <a>DescribeApplication</a> operation. </p>
+            conditional_token (str, optional): <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1040,9 +1040,9 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes an <a>InputProcessingConfiguration</a> from an input.</p>
 
         Args:
-            application_name: <p>The name of the application.</p>
-            current_application_version_id: <p>The application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
-            input_id: <p>The ID of the input configuration from which to delete the input processing configuration. You can get a list of the input IDs for an application by using the <a>DescribeApplication</a> operation.</p>
+            application_name (str): <p>The name of the application.</p>
+            current_application_version_id (int): <p>The application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
+            input_id (str): <p>The ID of the input configuration from which to delete the input processing configuration. You can get a list of the input IDs for an application by using the <a>DescribeApplication</a> operation.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1096,9 +1096,9 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes the output destination configuration from your SQL-based Kinesis Data Analytics application's configuration. Kinesis Data Analytics will no longer write data from the corresponding in-application stream to the external output destination.</p>
 
         Args:
-            application_name: <p>The application name.</p>
-            current_application_version_id: <p>The application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
-            output_id: <p>The ID of the configuration to delete. Each output configuration that is added to the application (either when the application is created or later) using the <a>AddApplicationOutput</a> operation has a unique ID. You need to provide the ID to uniquely identify the output configuration that you want to delete from the application configuration. You can use the <a>DescribeApplication</a> operation to get the specific <code>OutputId</code>. </p>
+            application_name (str): <p>The application name.</p>
+            current_application_version_id (int): <p>The application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned. </p>
+            output_id (str): <p>The ID of the configuration to delete. Each output configuration that is added to the application (either when the application is created or later) using the <a>AddApplicationOutput</a> operation has a unique ID. You need to provide the ID to uniquely identify the output configuration that you want to delete from the application configuration. You can use the <a>DescribeApplication</a> operation to get the specific <code>OutputId</code>. </p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1151,9 +1151,9 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes a reference data source configuration from the specified SQL-based Kinesis Data Analytics application's configuration.</p> <p>If the application is running, Kinesis Data Analytics immediately removes the in-application table that you created using the <a>AddApplicationReferenceDataSource</a> operation. </p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            current_application_version_id: <p>The current application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
-            reference_id: <p>The ID of the reference data source. When you add a reference data source to your application using the <a>AddApplicationReferenceDataSource</a>, Kinesis Data Analytics assigns an ID. You can use the <a>DescribeApplication</a> operation to get the reference ID. </p>
+            application_name (str): <p>The name of an existing application.</p>
+            current_application_version_id (int): <p>The current application version. You can use the <a>DescribeApplication</a> operation to get the current application version. If the version specified is not the current version, the <code>ConcurrentModificationException</code> is returned.</p>
+            reference_id (str): <p>The ID of the reference data source. When you add a reference data source to your application using the <a>AddApplicationReferenceDataSource</a>, Kinesis Data Analytics assigns an ID. You can use the <a>DescribeApplication</a> operation to get the reference ID. </p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1206,9 +1206,9 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes a snapshot of application state.</p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            snapshot_name: <p>The identifier for the snapshot delete.</p>
-            snapshot_creation_timestamp: <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</p>
+            application_name (str): <p>The name of an existing application.</p>
+            snapshot_name (str): <p>The identifier for the snapshot delete.</p>
+            snapshot_creation_timestamp (datetime.datetime): <p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1267,10 +1267,10 @@ class KinesisAnalyticsV2Client:
         """<p>Removes a VPC configuration from a Managed Service for Apache Flink application.</p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            current_application_version_id: <p>The current application version ID. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            vpc_configuration_id: <p>The ID of the VPC configuration to delete.</p>
-            conditional_token: <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            application_name (str): <p>The name of an existing application.</p>
+            current_application_version_id (int, optional): <p>The current application version ID. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            vpc_configuration_id (str): <p>The ID of the VPC configuration to delete.</p>
+            conditional_token (str, optional): <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1325,8 +1325,8 @@ class KinesisAnalyticsV2Client:
         """<p>Deletes an enhanced snapshot. Snapshots are not scoped to an application, so you can delete a snapshot independently of the application that it was created from.</p> <p>This operation is asynchronous. The response returns the snapshot ARN with the <code>DELETING</code> status. To track the progress of the operation, use <code>DescribeSnapshotOperation</code>.</p> <p>You can delete a snapshot in the <code>READY</code> or <code>FAILED</code> status. If a snapshot operation, such as an export, uses the snapshot, Managed Service for Apache Flink waits for that operation to finish before it deletes the snapshot. For a snapshot in any other status, <code>ResourceInUseException</code> is returned.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot to delete.</p>
-            snapshot_creation_timestamp: <p>The creation timestamp of the enhanced snapshot to delete. Use the <code>DescribeSnapshot</code> operation to get this value.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot to delete.</p>
+            snapshot_creation_timestamp (datetime.datetime): <p>The creation timestamp of the enhanced snapshot to delete. Use the <code>DescribeSnapshot</code> operation to get this value.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1379,8 +1379,8 @@ class KinesisAnalyticsV2Client:
         """<p>Returns information about a specific Managed Service for Apache Flink application.</p> <p>If you want to retrieve a list of all applications in your account, use the <a>ListApplications</a> operation.</p>
 
         Args:
-            application_name: <p>The name of the application.</p>
-            include_additional_details: <p>Displays verbose information about a Managed Service for Apache Flink application, including the application's job plan.</p>
+            application_name (str): <p>The name of the application.</p>
+            include_additional_details (bool, optional): <p>Displays verbose information about a Managed Service for Apache Flink application, including the application's job plan.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1476,8 +1476,8 @@ class KinesisAnalyticsV2Client:
         """<p>Returns information about a snapshot of application state data.</p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            snapshot_name: <p>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</p>
+            application_name (str): <p>The name of an existing application.</p>
+            snapshot_name (str): <p>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1526,8 +1526,8 @@ class KinesisAnalyticsV2Client:
         """<p>Provides a detailed description of a specified version of the application. To see a list of all the versions of an application, invoke the <a>ListApplicationVersions</a> operation.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>
 
         Args:
-            application_name: <p>The name of the application for which you want to get the version description.</p>
-            application_version_id: <p>The ID of the application version for which you want to get the description.</p>
+            application_name (str): <p>The name of the application for which you want to get the version description.</p>
+            application_version_id (int): <p>The ID of the application version for which you want to get the description.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1575,7 +1575,7 @@ class KinesisAnalyticsV2Client:
         """<p>Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use <code>ListSnapshots</code>.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot. You can retrieve this value using <code>ListSnapshots</code>.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot. You can retrieve this value using <code>ListSnapshots</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1623,8 +1623,8 @@ class KinesisAnalyticsV2Client:
         """<p>Provides a detailed description of a specified operation that was performed on an enhanced snapshot. To see a list of the operations of a snapshot, use <code>ListSnapshotOperations</code>.</p> <p>Snapshot operations are available for 90 days after they are created.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot.</p>
-            snapshot_operation_id: <p>The ID of the snapshot operation. You can retrieve this value using <code>ListSnapshotOperations</code>.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot.</p>
+            snapshot_operation_id (str): <p>The ID of the snapshot operation. You can retrieve this value using <code>ListSnapshotOperations</code>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1684,11 +1684,11 @@ class KinesisAnalyticsV2Client:
         """<p>Infers a schema for a SQL-based Kinesis Data Analytics application by evaluating sample records on the specified streaming source (Kinesis data stream or Kinesis Data Firehose delivery stream) or Amazon S3 object. In the response, the operation returns the inferred schema and also the sample records that the operation used to infer the schema.</p> <p> You can use the inferred schema when configuring a streaming source for your application. When you create an application using the Kinesis Data Analytics console, the console uses this operation to infer a schema and show it in the console user interface. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the streaming source.</p>
-            service_execution_role: <p>The ARN of the role that is used to access the streaming source.</p>
-            input_starting_position_configuration: <p>The point at which you want Kinesis Data Analytics to start reading records from the specified streaming source for discovery purposes.</p>
-            s3_configuration: <p>Specify this parameter to discover a schema from data in an Amazon S3 object.</p>
-            input_processing_configuration: <p>The <a>InputProcessingConfiguration</a> to use to preprocess the records before discovering the schema of the records.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the streaming source.</p>
+            service_execution_role (str): <p>The ARN of the role that is used to access the streaming source.</p>
+            input_starting_position_configuration (capo_kinesis_analytics_v2.types.input_starting_position_configuration.InputStartingPositionConfiguration, optional): <p>The point at which you want Kinesis Data Analytics to start reading records from the specified streaming source for discovery purposes.</p>
+            s3_configuration (capo_kinesis_analytics_v2.types.s3_configuration.S3Configuration, optional): <p>Specify this parameter to discover a schema from data in an Amazon S3 object.</p>
+            input_processing_configuration (capo_kinesis_analytics_v2.types.input_processing_configuration.InputProcessingConfiguration, optional): <p>The <a>InputProcessingConfiguration</a> to use to preprocess the records before discovering the schema of the records.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -1749,8 +1749,8 @@ class KinesisAnalyticsV2Client:
         """<p>Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you specify in <code>ExportDestinationConfiguration</code> to write the snapshot data. The snapshot must be in the <code>READY</code> status.</p> <p>This operation is asynchronous. To track the progress of the export, use <code>DescribeSnapshotOperation</code>.</p> <p>A snapshot can have only one export in progress at a time. If an export of the snapshot is already in progress, <code>LimitExceededException</code> is returned.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/snapshots-import-export.html">Import and export</a>.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot to export.</p>
-            export_destination_configuration: <p>Describes the location, IAM role, and encryption configuration of the export destination.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot to export.</p>
+            export_destination_configuration (capo_kinesis_analytics_v2.types.export_destination_configuration.ExportDestinationConfiguration): <p>Describes the location, IAM role, and encryption configuration of the export destination.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1812,12 +1812,12 @@ class KinesisAnalyticsV2Client:
         """<p>Imports an Apache Flink savepoint from an Amazon S3 location as an enhanced snapshot. Managed Service for Apache Flink assumes the IAM role that you specify in <code>ImportSourceConfiguration</code> to read the savepoint data.</p> <p>This operation is asynchronous. The response returns the snapshot ARN with the <code>CREATING</code> status. To track the progress of the import, use <code>DescribeSnapshotOperation</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/snapshots-import-export.html">Import and export</a>.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot. The name must be unique among the snapshots in your account and Region. You can't reuse the name of an existing snapshot, including a snapshot in the <code>FAILED</code> status, until you delete that snapshot. Names that begin with <code>SYSTEMSNAPSHOT</code> are reserved.</p>
-            import_source_configuration: <p>Describes the location, IAM role, and encryption configuration of the savepoint data to import.</p>
-            destination_encryption_configuration: <p>The encryption configuration of the imported snapshot. If you don't specify this parameter, the snapshot is encrypted using a key of type <code>AWS_OWNED_KEY</code>. If you specify a KMS key, you must specify the key ARN.</p>
-            snapshot_description: <p>A summary description of the snapshot.</p>
-            snapshot_format: <p>The format of the snapshot being imported.</p>
-            tags: <p>A list of one or more tags to assign to the snapshot. A tag is a key-value pair that identifies a snapshot. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot. The name must be unique among the snapshots in your account and Region. You can't reuse the name of an existing snapshot, including a snapshot in the <code>FAILED</code> status, until you delete that snapshot. Names that begin with <code>SYSTEMSNAPSHOT</code> are reserved.</p>
+            import_source_configuration (capo_kinesis_analytics_v2.types.import_source_configuration.ImportSourceConfiguration): <p>Describes the location, IAM role, and encryption configuration of the savepoint data to import.</p>
+            destination_encryption_configuration (capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.SnapshotEncryptionConfiguration, optional): <p>The encryption configuration of the imported snapshot. If you don't specify this parameter, the snapshot is encrypted using a key of type <code>AWS_OWNED_KEY</code>. If you specify a KMS key, you must specify the key ARN.</p>
+            snapshot_description (str, optional): <p>A summary description of the snapshot.</p>
+            snapshot_format (capo_kinesis_analytics_v2.types.snapshot_format.SnapshotFormat, optional): <p>The format of the snapshot being imported.</p>
+            tags (list[capo_kinesis_analytics_v2.types.tag.Tag], optional): <p>A list of one or more tags to assign to the snapshot. A tag is a key-value pair that identifies a snapshot. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -1983,8 +1983,8 @@ class KinesisAnalyticsV2Client:
         """<p>Returns a list of Managed Service for Apache Flink applications in your account. For each application, the response includes the application name, Amazon Resource Name (ARN), and status. </p> <p>If you want detailed information about a specific application, use <a>DescribeApplication</a>.</p>
 
         Args:
-            limit: <p>The maximum number of applications to list.</p>
-            next_token: <p>If a previous command returned a pagination token, pass it into this value to retrieve the next set of results. For more information about pagination, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/pagination.html">Using the Amazon Command Line Interface's Pagination Options</a>.</p>
+            limit (int, optional): <p>The maximum number of applications to list.</p>
+            next_token (str, optional): <p>If a previous command returned a pagination token, pass it into this value to retrieve the next set of results. For more information about pagination, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/pagination.html">Using the Amazon Command Line Interface's Pagination Options</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_request_exception.InvalidRequestException: <p>The request JSON is not valid for the operation.</p>
@@ -2063,9 +2063,9 @@ class KinesisAnalyticsV2Client:
         """<p>Lists information about the current application snapshots.</p>
 
         Args:
-            application_name: <p>The name of an existing application.</p>
-            limit: <p>The maximum number of application snapshots to list.</p>
-            next_token: <p>Use this parameter if you receive a <code>NextToken</code> response in a previous request that indicates that there is more output available. Set it to the value of the previous call's <code>NextToken</code> response to indicate where the output should continue from. </p>
+            application_name (str): <p>The name of an existing application.</p>
+            limit (int, optional): <p>The maximum number of application snapshots to list.</p>
+            next_token (str, optional): <p>Use this parameter if you receive a <code>NextToken</code> response in a previous request that indicates that there is more output available. Set it to the value of the previous call's <code>NextToken</code> response to indicate where the output should continue from. </p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -2149,9 +2149,9 @@ class KinesisAnalyticsV2Client:
         """<p>Lists all the versions for the specified application, including versions that were rolled back. The response also includes a summary of the configuration associated with each version.</p> <p>To get the complete description of a specific application version, invoke the <a>DescribeApplicationVersion</a> operation.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>
 
         Args:
-            application_name: <p>The name of the application for which you want to list all versions.</p>
-            limit: <p>The maximum number of versions to list in this invocation of the operation.</p>
-            next_token: <p>If a previous invocation of this operation returned a pagination token, pass it into this value to retrieve the next set of results. For more information about pagination, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/pagination.html">Using the Amazon Command Line Interface's Pagination Options</a>.</p>
+            application_name (str): <p>The name of the application for which you want to list all versions.</p>
+            limit (int, optional): <p>The maximum number of versions to list in this invocation of the operation.</p>
+            next_token (str, optional): <p>If a previous invocation of this operation returned a pagination token, pass it into this value to retrieve the next set of results. For more information about pagination, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/pagination.html">Using the Amazon Command Line Interface's Pagination Options</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -2242,10 +2242,10 @@ class KinesisAnalyticsV2Client:
         """<p>Lists the operations that were performed on the specified enhanced snapshot, such as <code>CreateSnapshot</code>, <code>ImportSnapshot</code>, and <code>ExportSnapshot</code>. The response includes a summary of each operation.</p> <p>You can specify only one of the <code>SnapshotOperation</code> or <code>SnapshotOperationStatus</code> filters in a request. If you specify both, <code>InvalidArgumentException</code> is returned.</p> <p>To get the complete description of a specific operation, use <code>DescribeSnapshotOperation</code>. Snapshot operations are available for 90 days after they are created.</p>
 
         Args:
-            snapshot_name: <p>The name of the enhanced snapshot.</p>
-            snapshot_operation: <p>Use this parameter to list only the operations of the specified type.</p>
-            snapshot_operation_status: <p>Use this parameter to list only the operations with the specified status.</p>
-            limit: <p>The maximum number of snapshot operations to list.</p>
+            snapshot_name (str): <p>The name of the enhanced snapshot.</p>
+            snapshot_operation (capo_kinesis_analytics_v2.types.snapshot_operation.SnapshotOperation, optional): <p>Use this parameter to list only the operations of the specified type.</p>
+            snapshot_operation_status (capo_kinesis_analytics_v2.types.snapshot_operation_status.SnapshotOperationStatus, optional): <p>Use this parameter to list only the operations with the specified status.</p>
+            limit (int, optional): <p>The maximum number of snapshot operations to list.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -2355,10 +2355,10 @@ class KinesisAnalyticsV2Client:
         """<p>Lists the enhanced snapshots in your account. Snapshots are not scoped to an application. To list the snapshots that were created from a specific application, use the <code>SourceApplicationName</code> parameter.</p> <p>You can specify only one of the following filters in a request: <code>SourceApplicationName</code>, <code>SnapshotInitiator</code>, <code>SnapshotInitiatorOperation</code>, or <code>SnapshotStatus</code>. If you specify more than one filter, <code>InvalidArgumentException</code> is returned.</p> <p>The results are sorted in descending order of snapshot creation timestamp. To get detailed information about a specific snapshot, use <code>DescribeSnapshot</code>.</p>
 
         Args:
-            snapshot_initiator: <p>Use this parameter to list only the snapshots with the specified initiator.</p>
-            snapshot_initiator_operation: <p>Use this parameter to list only the snapshots that were created by the specified operation.</p>
-            snapshot_status: <p>Use this parameter to list only the snapshots with the specified status.</p>
-            limit: <p>The maximum number of snapshots to list.</p>
+            snapshot_initiator (capo_kinesis_analytics_v2.types.snapshot_initiator.SnapshotInitiator, optional): <p>Use this parameter to list only the snapshots with the specified initiator.</p>
+            snapshot_initiator_operation (capo_kinesis_analytics_v2.types.snapshot_initiator_operation.SnapshotInitiatorOperation, optional): <p>Use this parameter to list only the snapshots that were created by the specified operation.</p>
+            snapshot_status (capo_kinesis_analytics_v2.types.snapshot_status.SnapshotStatus, optional): <p>Use this parameter to list only the snapshots with the specified status.</p>
+            limit (int, optional): <p>The maximum number of snapshots to list.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_argument_exception.InvalidArgumentException: <p>The specified input parameter value is not valid.</p>
@@ -2456,7 +2456,7 @@ class KinesisAnalyticsV2Client:
         """<p>Retrieves the list of key-value tags assigned to the application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the application for which to retrieve tags.</p>
+            resource_arn (str): <p>The ARN of the application for which to retrieve tags.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -2504,8 +2504,8 @@ class KinesisAnalyticsV2Client:
         """<p>Reverts the application to the previous running version. You can roll back an application if you suspect it is stuck in a transient status or in the running status. </p> <p>You can roll back an application only if it is in the <code>UPDATING</code>, <code>AUTOSCALING</code>, or <code>RUNNING</code> statuses.</p> <p>When you rollback an application, it loads state data from the last successful snapshot. If the application has no snapshots, Managed Service for Apache Flink rejects the rollback request.</p>
 
         Args:
-            application_name: <p>The name of the application.</p>
-            current_application_version_id: <p>The current application version ID. You can retrieve the application version ID using <a>DescribeApplication</a>.</p>
+            application_name (str): <p>The name of the application.</p>
+            current_application_version_id (int): <p>The current application version ID. You can retrieve the application version ID using <a>DescribeApplication</a>.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -2559,8 +2559,8 @@ class KinesisAnalyticsV2Client:
         """<p>Starts the specified Managed Service for Apache Flink application. After creating an application, you must exclusively call this operation to start your application.</p>
 
         Args:
-            application_name: <p>The name of the application.</p>
-            run_configuration: <p>Identifies the run configuration (start parameters) of a Managed Service for Apache Flink application.</p>
+            application_name (str): <p>The name of the application.</p>
+            run_configuration (capo_kinesis_analytics_v2.types.run_configuration.RunConfiguration, optional): <p>Identifies the run configuration (start parameters) of a Managed Service for Apache Flink application.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.invalid_application_configuration_exception.InvalidApplicationConfigurationException: <p>The user-provided application configuration is not valid.</p>
@@ -2615,8 +2615,8 @@ class KinesisAnalyticsV2Client:
         """<p>Stops the application from processing data. You can stop an application only if it is in the running status, unless you set the <code>Force</code> parameter to <code>true</code>.</p> <p>You can use the <a>DescribeApplication</a> operation to find the application status. </p> <p>Managed Service for Apache Flink takes a snapshot when the application is stopped, unless <code>Force</code> is set to <code>true</code>.</p>
 
         Args:
-            application_name: <p>The name of the running application to stop.</p>
-            force: <p>Set to <code>true</code> to force the application to stop. If you set <code>Force</code> to <code>true</code>, Managed Service for Apache Flink stops the application without taking a snapshot. </p> <note> <p>Force-stopping your application may lead to data loss or duplication. To prevent data loss or duplicate processing of data during application restarts, we recommend you to take frequent snapshots of your application.</p> </note> <p>You can only force stop a Managed Service for Apache Flink application. You can't force stop a SQL-based Kinesis Data Analytics application.</p> <p>The application must be in the <code>STARTING</code>, <code>UPDATING</code>, <code>STOPPING</code>, <code>AUTOSCALING</code>, or <code>RUNNING</code> status. </p>
+            application_name (str): <p>The name of the running application to stop.</p>
+            force (bool, optional): <p>Set to <code>true</code> to force the application to stop. If you set <code>Force</code> to <code>true</code>, Managed Service for Apache Flink stops the application without taking a snapshot. </p> <note> <p>Force-stopping your application may lead to data loss or duplication. To prevent data loss or duplicate processing of data during application restarts, we recommend you to take frequent snapshots of your application.</p> </note> <p>You can only force stop a Managed Service for Apache Flink application. You can't force stop a SQL-based Kinesis Data Analytics application.</p> <p>The application must be in the <code>STARTING</code>, <code>UPDATING</code>, <code>STOPPING</code>, <code>AUTOSCALING</code>, or <code>RUNNING</code> status. </p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -2669,8 +2669,8 @@ class KinesisAnalyticsV2Client:
         """<p>Adds one or more key-value tags to a Managed Service for Apache Flink application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the application to assign the tags.</p>
-            tags: <p>The key-value tags to assign to the application.</p>
+            resource_arn (str): <p>The ARN of the application to assign the tags.</p>
+            tags (list[capo_kinesis_analytics_v2.types.tag.Tag]): <p>The key-value tags to assign to the application.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -2723,8 +2723,8 @@ class KinesisAnalyticsV2Client:
         """<p>Removes one or more tags from a Managed Service for Apache Flink application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Managed Service for Apache Flink application from which to remove the tags.</p>
-            tag_keys: <p>A list of keys of tags to remove from the specified application.</p>
+            resource_arn (str): <p>The ARN of the Managed Service for Apache Flink application from which to remove the tags.</p>
+            tag_keys (list[str]): <p>A list of keys of tags to remove from the specified application.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>
@@ -2795,14 +2795,14 @@ class KinesisAnalyticsV2Client:
         """<p>Updates an existing Managed Service for Apache Flink application. Using this operation, you can update application code, input configuration, and output configuration. </p> <p>Managed Service for Apache Flink updates the <code>ApplicationVersionId</code> each time you update your application. </p>
 
         Args:
-            application_name: <p>The name of the application to update.</p>
-            current_application_version_id: <p>The current application version ID. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>.You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            application_configuration_update: <p>Describes application configuration updates.</p>
-            service_execution_role_update: <p>Describes updates to the service execution role.</p>
-            run_configuration_update: <p>Describes updates to the application's starting parameters.</p>
-            cloud_watch_logging_option_updates: <p>Describes application Amazon CloudWatch logging option updates. You can only update existing CloudWatch logging options with this action. To add a new CloudWatch logging option, use <a>AddApplicationCloudWatchLoggingOption</a>.</p>
-            conditional_token: <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
-            runtime_environment_update: <p>Updates the Managed Service for Apache Flink runtime environment used to run your code. To avoid issues you must:</p> <ul> <li> <p>Ensure your new jar and dependencies are compatible with the new runtime selected.</p> </li> <li> <p>Ensure your new code's state is compatible with the snapshot from which your application will start</p> </li> </ul>
+            application_name (str): <p>The name of the application to update.</p>
+            current_application_version_id (int, optional): <p>The current application version ID. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>.You can retrieve the application version ID using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            application_configuration_update (capo_kinesis_analytics_v2.types.application_configuration_update.ApplicationConfigurationUpdate, optional): <p>Describes application configuration updates.</p>
+            service_execution_role_update (str, optional): <p>Describes updates to the service execution role.</p>
+            run_configuration_update (capo_kinesis_analytics_v2.types.run_configuration_update.RunConfigurationUpdate, optional): <p>Describes updates to the application's starting parameters.</p>
+            cloud_watch_logging_option_updates (list[capo_kinesis_analytics_v2.types.cloud_watch_logging_option_update.CloudWatchLoggingOptionUpdate], optional): <p>Describes application Amazon CloudWatch logging option updates. You can only update existing CloudWatch logging options with this action. To add a new CloudWatch logging option, use <a>AddApplicationCloudWatchLoggingOption</a>.</p>
+            conditional_token (str, optional): <p>A value you use to implement strong concurrency for application updates. You must provide the <code>CurrentApplicationVersionId</code> or the <code>ConditionalToken</code>. You get the application's current <code>ConditionalToken</code> using <a>DescribeApplication</a>. For better concurrency support, use the <code>ConditionalToken</code> parameter instead of <code>CurrentApplicationVersionId</code>.</p>
+            runtime_environment_update (capo_kinesis_analytics_v2.types.runtime_environment.RuntimeEnvironment, optional): <p>Updates the Managed Service for Apache Flink runtime environment used to run your code. To avoid issues you must:</p> <ul> <li> <p>Ensure your new jar and dependencies are compatible with the new runtime selected.</p> </li> <li> <p>Ensure your new code's state is compatible with the snapshot from which your application will start</p> </li> </ul>
 
         Raises:
             capo_kinesis_analytics_v2.errors.code_validation_exception.CodeValidationException: <p>The user-provided application code (query) is not valid. This can be a simple syntax error.</p>
@@ -2874,8 +2874,8 @@ class KinesisAnalyticsV2Client:
         """<p>Updates the maintenance configuration of the Managed Service for Apache Flink application. </p> <p>You can invoke this operation on an application that is in one of the two following states: <code>READY</code> or <code>RUNNING</code>. If you invoke it when the application is in a state other than these two states, it throws a <code>ResourceInUseException</code>. The service makes use of the updated configuration the next time it schedules maintenance for the application. If you invoke this operation after the service schedules maintenance, the service will apply the configuration update the next time it schedules maintenance for the application. This means that you might not see the maintenance configuration update applied to the maintenance process that follows a successful invocation of this operation, but to the following maintenance process instead.</p> <p>To see the current maintenance configuration of your application, invoke the <a>DescribeApplication</a> operation.</p> <p>For information about application maintenance, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/maintenance.html">Managed Service for Apache Flink for Apache Flink Maintenance</a>.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>
 
         Args:
-            application_name: <p>The name of the application for which you want to update the maintenance configuration.</p>
-            application_maintenance_configuration_update: <p>Describes the application maintenance configuration update.</p>
+            application_name (str): <p>The name of the application for which you want to update the maintenance configuration.</p>
+            application_maintenance_configuration_update (capo_kinesis_analytics_v2.types.application_maintenance_configuration_update.ApplicationMaintenanceConfigurationUpdate): <p>Describes the application maintenance configuration update.</p>
 
         Raises:
             capo_kinesis_analytics_v2.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to modify an application without using the current application ID.</p>

@@ -205,7 +205,7 @@ class ManagedBlockchainQueryClient:
         """<p>Gets the token balance for a batch of tokens by using the <code>BatchGetTokenBalance</code> action for every token in the request.</p> <note> <p>Only the native tokens BTC and ETH, and the ERC-20, ERC-721, and ERC 1155 token standards are supported.</p> </note>
 
         Args:
-            get_token_balance_inputs: <p>An array of <code>BatchGetTokenBalanceInputItem</code> objects whose balance is being requested.</p>
+            get_token_balance_inputs (list[capo_managedblockchain_query.types.batch_get_token_balance_input_item.BatchGetTokenBalanceInputItem], optional): <p>An array of <code>BatchGetTokenBalanceInputItem</code> objects whose balance is being requested.</p>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -255,7 +255,7 @@ class ManagedBlockchainQueryClient:
         """<p>Gets the information about a specific contract deployed on the blockchain.</p> <note> <ul> <li> <p>The Bitcoin blockchain networks do not support this operation.</p> </li> <li> <p>Metadata is currently only available for some <code>ERC-20</code> contracts. Metadata will be available for additional contracts in the future.</p> </li> </ul> </note>
 
         Args:
-            contract_identifier: <p>Contains the blockchain address and network information about the contract.</p>
+            contract_identifier (capo_managedblockchain_query.types.contract_identifier.ContractIdentifier): <p>Contains the blockchain address and network information about the contract.</p>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -309,9 +309,9 @@ class ManagedBlockchainQueryClient:
         """<p>Gets the balance of a specific token, including native tokens, for a given address (wallet or contract) on the blockchain.</p> <note> <p>Only the native tokens BTC and ETH, and the ERC-20, ERC-721, and ERC 1155 token standards are supported.</p> </note>
 
         Args:
-            token_identifier: <p>The container for the identifier for the token, including the unique token ID and its blockchain network.</p>
-            owner_identifier: <p>The container for the identifier for the owner.</p>
-            at_blockchain_instant: <p>The time for when the TokenBalance is requested or the current time if a time is not provided in the request.</p> <note> <p>This time will only be recorded up to the second.</p> </note>
+            token_identifier (capo_managedblockchain_query.types.token_identifier.TokenIdentifier): <p>The container for the identifier for the token, including the unique token ID and its blockchain network.</p>
+            owner_identifier (capo_managedblockchain_query.types.owner_identifier.OwnerIdentifier): <p>The container for the identifier for the owner.</p>
+            at_blockchain_instant (capo_managedblockchain_query.types.blockchain_instant.BlockchainInstant, optional): <p>The time for when the TokenBalance is requested or the current time if a time is not provided in the request.</p> <note> <p>This time will only be recorded up to the second.</p> </note>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -372,9 +372,9 @@ class ManagedBlockchainQueryClient:
         """<p>Gets the details of a transaction.</p> <note> <p>This action will return transaction details for all transactions that are <i>confirmed</i> on the blockchain, even if they have not reached <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/key-concepts.html#finality">finality</a>. </p> </note>
 
         Args:
-            transaction_hash: <p>The hash of a transaction. It is generated when a transaction is created.</p>
-            transaction_id: <p>The identifier of a Bitcoin transaction. It is generated when a transaction is created.</p> <note> <p> <code>transactionId</code> is only supported on the Bitcoin networks.</p> </note>
-            network: <p>The blockchain network where the transaction occurred.</p>
+            transaction_hash (str, optional): <p>The hash of a transaction. It is generated when a transaction is created.</p>
+            transaction_id (str, optional): <p>The identifier of a Bitcoin transaction. It is generated when a transaction is created.</p> <note> <p> <code>transactionId</code> is only supported on the Bitcoin networks.</p> </note>
+            network (str): <p>The blockchain network where the transaction occurred.</p>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -432,9 +432,9 @@ class ManagedBlockchainQueryClient:
         """<p>Lists all the contracts for a given contract type deployed by an address (either a contract address or a wallet address).</p> <p>The Bitcoin blockchain networks do not support this operation.</p>
 
         Args:
-            contract_filter: <p>Contains the filter parameter for the request.</p>
-            next_token: <p> The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of contracts to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
+            contract_filter (capo_managedblockchain_query.types.contract_filter.ContractFilter): <p>Contains the filter parameter for the request.</p>
+            next_token (str, optional): <p> The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of contracts to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -530,13 +530,13 @@ class ManagedBlockchainQueryClient:
         """<p>Lists all the transaction events for an address on the blockchain.</p> <note> <p>This operation is only supported on the Bitcoin networks.</p> </note>
 
         Args:
-            network: <p>The blockchain network where the transaction occurred.</p> <p>Valid Values: <code>BITCOIN_MAINNET</code> | <code>BITCOIN_TESTNET</code> </p>
-            address_identifier_filter: <p>This is the unique public address on the blockchain for which the transaction events are being requested.</p>
-            time_filter: <p>This container specifies the time frame for the transaction events returned in the response.</p>
-            vout_filter: <p>This container specifies filtering attributes related to BITCOIN_VOUT event types</p>
-            sort: <p>The order by which the results will be sorted.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of transaction events to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
+            network (str): <p>The blockchain network where the transaction occurred.</p> <p>Valid Values: <code>BITCOIN_MAINNET</code> | <code>BITCOIN_TESTNET</code> </p>
+            address_identifier_filter (capo_managedblockchain_query.types.address_identifier_filter.AddressIdentifierFilter): <p>This is the unique public address on the blockchain for which the transaction events are being requested.</p>
+            time_filter (capo_managedblockchain_query.types.time_filter.TimeFilter, optional): <p>This container specifies the time frame for the transaction events returned in the response.</p>
+            vout_filter (capo_managedblockchain_query.types.vout_filter.VoutFilter, optional): <p>This container specifies filtering attributes related to BITCOIN_VOUT event types</p>
+            sort (capo_managedblockchain_query.types.list_filtered_transaction_events_sort.ListFilteredTransactionEventsSort, optional): <p>The order by which the results will be sorted.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of transaction events to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -649,10 +649,10 @@ class ManagedBlockchainQueryClient:
         """<p>This action returns the following for a given blockchain network:</p> <ul> <li> <p>Lists all token balances owned by an address (either a contract address or a wallet address).</p> </li> <li> <p>Lists all token balances for all tokens created by a contract.</p> </li> <li> <p>Lists all token balances for a given token.</p> </li> </ul> <note> <p>You must always specify the network property of the <code>tokenFilter</code> when using this operation.</p> </note>
 
         Args:
-            owner_filter: <p>The contract or wallet address on the blockchain network by which to filter the request. You must specify the <code>address</code> property of the <code>ownerFilter</code> when listing balances of tokens owned by the address.</p>
-            token_filter: <p>The contract address or a token identifier on the blockchain network by which to filter the request. You must specify the <code>contractAddress</code> property of this container when listing tokens minted by a contract.</p> <note> <p>You must always specify the network property of this container when using this operation.</p> </note>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of token balances to return.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
+            owner_filter (capo_managedblockchain_query.types.owner_filter.OwnerFilter, optional): <p>The contract or wallet address on the blockchain network by which to filter the request. You must specify the <code>address</code> property of the <code>ownerFilter</code> when listing balances of tokens owned by the address.</p>
+            token_filter (capo_managedblockchain_query.types.token_filter.TokenFilter): <p>The contract address or a token identifier on the blockchain network by which to filter the request. You must specify the <code>contractAddress</code> property of this container when listing tokens minted by a contract.</p> <note> <p>You must always specify the network property of this container when using this operation.</p> </note>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of token balances to return.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -747,11 +747,11 @@ class ManagedBlockchainQueryClient:
         """<p>Lists all the transaction events for a transaction </p> <note> <p>This action will return transaction details for all transactions that are <i>confirmed</i> on the blockchain, even if they have not reached <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/key-concepts.html#finality">finality</a>. </p> </note>
 
         Args:
-            transaction_hash: <p>The hash of a transaction. It is generated when a transaction is created.</p>
-            transaction_id: <p>The identifier of a Bitcoin transaction. It is generated when a transaction is created.</p> <note> <p> <code>transactionId</code> is only supported on the Bitcoin networks.</p> </note>
-            network: <p>The blockchain network where the transaction events occurred.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of transaction events to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
+            transaction_hash (str, optional): <p>The hash of a transaction. It is generated when a transaction is created.</p>
+            transaction_id (str, optional): <p>The identifier of a Bitcoin transaction. It is generated when a transaction is created.</p> <note> <p> <code>transactionId</code> is only supported on the Bitcoin networks.</p> </note>
+            network (str): <p>The blockchain network where the transaction events occurred.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of transaction events to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>
@@ -859,12 +859,12 @@ class ManagedBlockchainQueryClient:
         """<p>Lists all the transaction events for a transaction.</p>
 
         Args:
-            address: <p>The address (either a contract or wallet), whose transactions are being requested.</p>
-            network: <p>The blockchain network where the transactions occurred.</p>
-            sort: <p>The order by which the results will be sorted. </p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
-            max_results: <p>The maximum number of transactions to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
-            confirmation_status_filter: <p>This filter is used to include transactions in the response that haven't reached <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/key-concepts.html#finality"> <i>finality</i> </a>. Transactions that have reached finality are always part of the response.</p>
+            address (str): <p>The address (either a contract or wallet), whose transactions are being requested.</p>
+            network (str): <p>The blockchain network where the transactions occurred.</p>
+            sort (capo_managedblockchain_query.types.list_transactions_sort.ListTransactionsSort, optional): <p>The order by which the results will be sorted. </p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of transactions to list.</p> <p>Default: <code>100</code> </p> <note> <p>Even if additional results can be retrieved, the request can return less results than <code>maxResults</code> or an empty array of results.</p> <p>To retrieve the next set of results, make another request with the returned <code>nextToken</code> value. The value of <code>nextToken</code> is <code>null</code> when there are no more results to return</p> </note>
+            confirmation_status_filter (capo_managedblockchain_query.types.confirmation_status_filter.ConfirmationStatusFilter, optional): <p>This filter is used to include transactions in the response that haven't reached <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/key-concepts.html#finality"> <i>finality</i> </a>. Transactions that have reached finality are always part of the response.</p>
 
         Raises:
             capo_managedblockchain_query.errors.access_denied_exception.AccessDeniedException: <p>The Amazon Web Services account doesn’t have access to this resource. </p>

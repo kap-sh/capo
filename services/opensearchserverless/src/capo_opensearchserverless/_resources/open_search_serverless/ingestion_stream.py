@@ -65,14 +65,14 @@ class IngestionStream:
         """<p>Creates an ingestion stream that continuously ingests data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_stream_name: <p>The name of the ingestion stream. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_stream_name (str): <p>The name of the ingestion stream. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource): <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -133,8 +133,8 @@ class IngestionStream:
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -186,9 +186,9 @@ class IngestionStream:
         """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -242,9 +242,9 @@ class IngestionStream:
         """<p>Returns a list of ingestion streams in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion streams for.</p>
-            next_token: <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion streams for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -311,14 +311,14 @@ class AsyncIngestionStream:
         """<p>Creates an ingestion stream that continuously ingests data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_stream_name: <p>The name of the ingestion stream. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_stream_name (str): <p>The name of the ingestion stream. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource): <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -380,8 +380,8 @@ class AsyncIngestionStream:
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -434,9 +434,9 @@ class AsyncIngestionStream:
         """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -491,9 +491,9 @@ class AsyncIngestionStream:
         """<p>Returns a list of ingestion streams in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion streams for.</p>
-            next_token: <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion streams for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

@@ -63,11 +63,11 @@ class WorkflowRunResource:
         """<p>Creates a new execution instance of a workflow definition with specified parameters.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to execute.</p>
-            model_id: <p>The ID of the AI model to use for workflow execution.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            log_group_name: <p>The CloudWatch log group name for storing workflow execution logs.</p>
-            client_info: <p>Information about the client making the request, including compatibility version and SDK version.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to execute.</p>
+            model_id (str): <p>The ID of the AI model to use for workflow execution.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            log_group_name (str, optional): <p>The CloudWatch log group name for storing workflow execution logs.</p>
+            client_info (capo_nova_act.types.client_info.ClientInfo): <p>Information about the client making the request, including compatibility version and SDK version.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -125,8 +125,8 @@ class WorkflowRunResource:
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -179,9 +179,9 @@ class WorkflowRunResource:
         """<p>Updates the configuration or state of an active workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to update.</p>
-            status: <p>The new status to set for the workflow run.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to update.</p>
+            status (capo_nova_act.types.workflow_run_status.WorkflowRunStatus): <p>The new status to set for the workflow run.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -234,8 +234,8 @@ class WorkflowRunResource:
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -289,10 +289,10 @@ class WorkflowRunResource:
         """<p>Lists all workflow runs for a specific workflow definition with optional filtering and pagination.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to list workflow runs for.</p>
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow runs (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to list workflow runs for.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow runs (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -359,11 +359,11 @@ class AsyncWorkflowRunResource:
         """<p>Creates a new execution instance of a workflow definition with specified parameters.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to execute.</p>
-            model_id: <p>The ID of the AI model to use for workflow execution.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            log_group_name: <p>The CloudWatch log group name for storing workflow execution logs.</p>
-            client_info: <p>Information about the client making the request, including compatibility version and SDK version.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to execute.</p>
+            model_id (str): <p>The ID of the AI model to use for workflow execution.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            log_group_name (str, optional): <p>The CloudWatch log group name for storing workflow execution logs.</p>
+            client_info (capo_nova_act.types.client_info.ClientInfo): <p>Information about the client making the request, including compatibility version and SDK version.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -422,8 +422,8 @@ class AsyncWorkflowRunResource:
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -477,9 +477,9 @@ class AsyncWorkflowRunResource:
         """<p>Updates the configuration or state of an active workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to update.</p>
-            status: <p>The new status to set for the workflow run.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to update.</p>
+            status (capo_nova_act.types.workflow_run_status.WorkflowRunStatus): <p>The new status to set for the workflow run.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -533,8 +533,8 @@ class AsyncWorkflowRunResource:
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -589,10 +589,10 @@ class AsyncWorkflowRunResource:
         """<p>Lists all workflow runs for a specific workflow definition with optional filtering and pagination.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to list workflow runs for.</p>
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow runs (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to list workflow runs for.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow runs (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

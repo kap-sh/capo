@@ -85,7 +85,7 @@ class HubConfigurationResource:
         """<p>Update a hub configuration.</p>
 
         Args:
-            hub_token_timer_expiry_setting_in_seconds: <p>A user-defined integer value that represents the hub token timer expiry setting in seconds.</p>
+            hub_token_timer_expiry_setting_in_seconds (int): <p>A user-defined integer value that represents the hub token timer expiry setting in seconds.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -185,7 +185,7 @@ class AsyncHubConfigurationResource:
         """<p>Update a hub configuration.</p>
 
         Args:
-            hub_token_timer_expiry_setting_in_seconds: <p>A user-defined integer value that represents the hub token timer expiry setting in seconds.</p>
+            hub_token_timer_expiry_setting_in_seconds (int): <p>A user-defined integer value that represents the hub token timer expiry setting in seconds.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

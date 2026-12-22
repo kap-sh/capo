@@ -71,11 +71,11 @@ class CustomerAccount:
         """<p>Use <code>CreateCustomerAccount</code> to map a customer account from your records to an AWS customer. Provide details about the customer, such as the company name and website. AWS then matches the account to a customer and adds enrichment information about it.</p> <p>Matching runs asynchronously. The response returns the new customer account with a status of <code>PENDING</code>. Use <code>GetCustomerAccount</code> to check the result and read the enrichment information.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            account: <p>Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.</p>
-            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
-            tags: <p>Specifies the tags to add to the customer account. Each tag is a key-value pair.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            account (capo_partnercentral_selling.types.customer_account_data.CustomerAccountData): <p>Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.</p>
+            partner_account_identifier (str, optional): <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            tags (list[capo_partnercentral_selling.types.tag.Tag], optional): <p>Specifies the tags to add to the customer account. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -144,8 +144,8 @@ class CustomerAccount:
         """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -211,11 +211,11 @@ class CustomerAccount:
         """<p>Use <code>UpdateCustomerAccount</code> to replace the customer information on an existing customer account. AWS matches the account again with the updated information.</p> <p>To prevent concurrent changes from overwriting each other, specify the <code>LastModifiedDate</code> value that you last read for the account. If the account changed since then, the request fails with a <code>ConflictException</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
-            account: <p>Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.</p>
-            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
-            last_modified_date: <p>Specifies the <code>LastModifiedDate</code> of the customer account as you last read it. If it doesn't match the current value, the request fails with a <code>ConflictException</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
+            account (capo_partnercentral_selling.types.customer_account_data.CustomerAccountData): <p>Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.</p>
+            partner_account_identifier (str, optional): <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            last_modified_date (datetime.datetime): <p>Specifies the <code>LastModifiedDate</code> of the customer account as you last read it. If it doesn't match the current value, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -281,8 +281,8 @@ class CustomerAccount:
         """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -339,11 +339,11 @@ class CustomerAccount:
         """<p>Use <code>SearchCustomerAccounts</code> to find customer accounts in the specified catalog. You can filter the results by fields such as enrichment status, industry, geography, and creation date, and sort them by company name, date, or score.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.</p>
-            sort: <p>Specifies the field and direction used to sort the results.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.filter.Filter, optional): <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.</p>
+            sort (capo_partnercentral_selling.types.customer_account_sort.CustomerAccountSort, optional): <p>Specifies the field and direction used to sort the results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -414,10 +414,10 @@ class CustomerAccount:
         """<p>Use <code>GetCustomerAccountStatistics</code> to count your customer accounts and group them by fields such as industry, geography, or enrichment status. You can use the same filters as <code>SearchCustomerAccounts</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.</p>
-            aggregations: <p>Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.</p>
-            include_missing: <p>Specifies whether to include a group for customer accounts that have no value for the grouped field.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.filter.Filter, optional): <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.</p>
+            aggregations (list[capo_partnercentral_selling.types.aggregation_request.AggregationRequest], optional): <p>Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.</p>
+            include_missing (bool, optional): <p>Specifies whether to include a group for customer accounts that have no value for the grouped field.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -486,11 +486,11 @@ class AsyncCustomerAccount:
         """<p>Use <code>CreateCustomerAccount</code> to map a customer account from your records to an AWS customer. Provide details about the customer, such as the company name and website. AWS then matches the account to a customer and adds enrichment information about it.</p> <p>Matching runs asynchronously. The response returns the new customer account with a status of <code>PENDING</code>. Use <code>GetCustomerAccount</code> to check the result and read the enrichment information.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            account: <p>Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.</p>
-            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
-            tags: <p>Specifies the tags to add to the customer account. Each tag is a key-value pair.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            account (capo_partnercentral_selling.types.customer_account_data.CustomerAccountData): <p>Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.</p>
+            partner_account_identifier (str, optional): <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            tags (list[capo_partnercentral_selling.types.tag.Tag], optional): <p>Specifies the tags to add to the customer account. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -560,8 +560,8 @@ class AsyncCustomerAccount:
         """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -628,11 +628,11 @@ class AsyncCustomerAccount:
         """<p>Use <code>UpdateCustomerAccount</code> to replace the customer information on an existing customer account. AWS matches the account again with the updated information.</p> <p>To prevent concurrent changes from overwriting each other, specify the <code>LastModifiedDate</code> value that you last read for the account. If the account changed since then, the request fails with a <code>ConflictException</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
-            account: <p>Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.</p>
-            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
-            last_modified_date: <p>Specifies the <code>LastModifiedDate</code> of the customer account as you last read it. If it doesn't match the current value, the request fails with a <code>ConflictException</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
+            account (capo_partnercentral_selling.types.customer_account_data.CustomerAccountData): <p>Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.</p>
+            partner_account_identifier (str, optional): <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            last_modified_date (datetime.datetime): <p>Specifies the <code>LastModifiedDate</code> of the customer account as you last read it. If it doesn't match the current value, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -699,8 +699,8 @@ class AsyncCustomerAccount:
         """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the customer account.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -758,11 +758,11 @@ class AsyncCustomerAccount:
         """<p>Use <code>SearchCustomerAccounts</code> to find customer accounts in the specified catalog. You can filter the results by fields such as enrichment status, industry, geography, and creation date, and sort them by company name, date, or score.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.</p>
-            sort: <p>Specifies the field and direction used to sort the results.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.filter.Filter, optional): <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.</p>
+            sort (capo_partnercentral_selling.types.customer_account_sort.CustomerAccountSort, optional): <p>Specifies the field and direction used to sort the results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -834,10 +834,10 @@ class AsyncCustomerAccount:
         """<p>Use <code>GetCustomerAccountStatistics</code> to count your customer accounts and group them by fields such as industry, geography, or enrichment status. You can use the same filters as <code>SearchCustomerAccounts</code>.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.</p>
-            aggregations: <p>Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.</p>
-            include_missing: <p>Specifies whether to include a group for customer accounts that have no value for the grouped field.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.filter.Filter, optional): <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.</p>
+            aggregations (list[capo_partnercentral_selling.types.aggregation_request.AggregationRequest], optional): <p>Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.</p>
+            include_missing (bool, optional): <p>Specifies whether to include a group for customer accounts that have no value for the grouped field.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

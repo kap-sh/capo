@@ -69,12 +69,12 @@ class ProvisioningProfileResource:
         """<p>Create a provisioning profile for executing device provisioning flows. The provisioning profile is a document that defines the set of resources and policies applied to a device during the provisioning process.</p>
 
         Args:
-            provisioning_type: <p>The type of provisioning workflow the device uses for onboarding to IoT managed integrations.</p>
-            ca_certificate: <p>The body of the PEM-encoded certificate authority (CA) certificate.</p>
-            claim_certificate: <p>The body of the PEM-encoded claim certificate. If a claim certificate is provided, it will be used for the provisioning profile. Otherwise, a claim certificate will be generated.</p>
-            name: <p>The name of the provisioning profile.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the provisioning profile.</p>
+            provisioning_type (capo_iot_managed_integrations.types.provisioning_type.ProvisioningType): <p>The type of provisioning workflow the device uses for onboarding to IoT managed integrations.</p>
+            ca_certificate (str, optional): <p>The body of the PEM-encoded certificate authority (CA) certificate.</p>
+            claim_certificate (str, optional): <p>The body of the PEM-encoded claim certificate. If a claim certificate is provided, it will be used for the provisioning profile. Otherwise, a claim certificate will be generated.</p>
+            name (str, optional): <p>The name of the provisioning profile.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -160,7 +160,7 @@ class ProvisioningProfileResource:
         """<p>Get details of a provisioning profile.</p>
 
         Args:
-            identifier: <p>The id of a provisioning profile.</p>
+            identifier (str): <p>The id of a provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -221,7 +221,7 @@ class ProvisioningProfileResource:
         """<p>Delete a provisioning profile.</p>
 
         Args:
-            identifier: <p>The id of the provisioning profile.</p>
+            identifier (str): <p>The id of the provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -276,8 +276,8 @@ class ProvisioningProfileResource:
         """<p>List the provisioning profiles within the Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -347,12 +347,12 @@ class AsyncProvisioningProfileResource:
         """<p>Create a provisioning profile for executing device provisioning flows. The provisioning profile is a document that defines the set of resources and policies applied to a device during the provisioning process.</p>
 
         Args:
-            provisioning_type: <p>The type of provisioning workflow the device uses for onboarding to IoT managed integrations.</p>
-            ca_certificate: <p>The body of the PEM-encoded certificate authority (CA) certificate.</p>
-            claim_certificate: <p>The body of the PEM-encoded claim certificate. If a claim certificate is provided, it will be used for the provisioning profile. Otherwise, a claim certificate will be generated.</p>
-            name: <p>The name of the provisioning profile.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the provisioning profile.</p>
+            provisioning_type (capo_iot_managed_integrations.types.provisioning_type.ProvisioningType): <p>The type of provisioning workflow the device uses for onboarding to IoT managed integrations.</p>
+            ca_certificate (str, optional): <p>The body of the PEM-encoded certificate authority (CA) certificate.</p>
+            claim_certificate (str, optional): <p>The body of the PEM-encoded claim certificate. If a claim certificate is provided, it will be used for the provisioning profile. Otherwise, a claim certificate will be generated.</p>
+            name (str, optional): <p>The name of the provisioning profile.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -439,7 +439,7 @@ class AsyncProvisioningProfileResource:
         """<p>Get details of a provisioning profile.</p>
 
         Args:
-            identifier: <p>The id of a provisioning profile.</p>
+            identifier (str): <p>The id of a provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -501,7 +501,7 @@ class AsyncProvisioningProfileResource:
         """<p>Delete a provisioning profile.</p>
 
         Args:
-            identifier: <p>The id of the provisioning profile.</p>
+            identifier (str): <p>The id of the provisioning profile.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -557,8 +557,8 @@ class AsyncProvisioningProfileResource:
         """<p>List the provisioning profiles within the Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

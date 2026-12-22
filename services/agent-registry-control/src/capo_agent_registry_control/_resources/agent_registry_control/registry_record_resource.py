@@ -108,18 +108,18 @@ class RegistryRecordResource:
         """<p>Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in <code>artifact</code>, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the <code>CREATING</code> status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the <code>CREATE_PENDING_AUTH</code> status instead.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry in which to create the record (ARN or ID)</p>
-            name: <p>The name of the registry record</p>
-            display_name: <p>The human-readable display name of the registry record</p>
-            description: <p>The description of the registry record</p>
-            record_type: <p>The type of the registry record, which determines the descriptor format</p>
-            descriptors: <p>The typed descriptor content for the registry record</p>
-            artifact: <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
-            record_version: <p>The version of the registry record</p>
-            client_token: <p>Client token for idempotency</p>
-            provenance: <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
-            custom_metadata: <p>The custom metadata for the record. Values are strings or JSON booleans.</p>
-            tags: <p>Tags to associate with the registry record</p>
+            registry_id (str): <p>The identifier of the registry in which to create the record (ARN or ID)</p>
+            name (str): <p>The name of the registry record</p>
+            display_name (str, optional): <p>The human-readable display name of the registry record</p>
+            description (str, optional): <p>The description of the registry record</p>
+            record_type (capo_agent_registry_control.types.record_type.RecordType): <p>The type of the registry record, which determines the descriptor format</p>
+            descriptors (capo_agent_registry_control.types.descriptors.Descriptors, optional): <p>The typed descriptor content for the registry record</p>
+            artifact (capo_agent_registry_control.types.registry_record_artifact_upload.RegistryRecordArtifactUpload, optional): <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
+            record_version (str, optional): <p>The version of the registry record</p>
+            client_token (str, optional): <p>Client token for idempotency</p>
+            provenance (list[capo_agent_registry_control.types.provenance.Provenance], optional): <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
+            custom_metadata (object, optional): <p>The custom metadata for the record. Values are strings or JSON booleans.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the registry record</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -215,8 +215,8 @@ class RegistryRecordResource:
         """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to retrieve (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to retrieve (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -307,19 +307,19 @@ class RegistryRecordResource:
         """<p>Updates a registry record. The update is asynchronous: the operation returns the record with the <code>UPDATING</code> status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the <code>UPDATE_PENDING_AUTH</code> status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to update (ARN or ID)</p>
-            name: <p>The updated name of the registry record. Omit to leave the name unchanged.</p>
-            display_name: <p>The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.</p>
-            description: <p>The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.</p>
-            record_type: <p>The updated type of the registry record. Omit to leave the record type unchanged.</p>
-            descriptors: <p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>
-            artifact: <p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>
-            record_version: <p>The updated version of the registry record. Omit to leave the version unchanged.</p>
-            custom_metadata: <p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>
-            trigger_synchronization: <p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>
-            force_authentication: <p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>
-            provenance: <p>The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to update (ARN or ID)</p>
+            name (str, optional): <p>The updated name of the registry record. Omit to leave the name unchanged.</p>
+            display_name (capo_agent_registry_control.types.updated_display_name.UpdatedDisplayName, optional): <p>The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.</p>
+            description (capo_agent_registry_control.types.updated_description.UpdatedDescription, optional): <p>The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.</p>
+            record_type (capo_agent_registry_control.types.record_type.RecordType, optional): <p>The updated type of the registry record. Omit to leave the record type unchanged.</p>
+            descriptors (capo_agent_registry_control.types.updated_descriptors.UpdatedDescriptors, optional): <p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>
+            artifact (capo_agent_registry_control.types.updated_registry_record_artifact.UpdatedRegistryRecordArtifact, optional): <p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>
+            record_version (str, optional): <p>The updated version of the registry record. Omit to leave the version unchanged.</p>
+            custom_metadata (capo_agent_registry_control.types.updated_custom_metadata_map.UpdatedCustomMetadataMap, optional): <p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>
+            trigger_synchronization (bool, optional): <p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>
+            force_authentication (bool, optional): <p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>
+            provenance (list[capo_agent_registry_control.types.provenance.Provenance], optional): <p>The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -416,8 +416,8 @@ class RegistryRecordResource:
         """<p>Deletes a registry record</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to delete (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to delete (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -477,10 +477,10 @@ class RegistryRecordResource:
         """<p>Lists the registry records within a registry, with optional filtering by name, status, and record type</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to list records from (ARN or ID)</p>
-            max_results: <p>Maximum number of records to return</p>
-            next_token: <p>Token for pagination</p>
-            filters: <p>Filters to apply to the registry record list</p>
+            registry_id (str): <p>The identifier of the registry to list records from (ARN or ID)</p>
+            max_results (int, optional): <p>Maximum number of records to return</p>
+            next_token (str, optional): <p>Token for pagination</p>
+            filters (list[capo_agent_registry_control.types.registry_record_filter.RegistryRecordFilter], optional): <p>Filters to apply to the registry record list</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -548,9 +548,9 @@ class RegistryRecordResource:
         """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
-            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
-            reason: <p>The reason for quarantining the workload.</p>
+            registry_id (str): <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id (str): <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+            reason (str): <p>The reason for quarantining the workload.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -626,8 +626,8 @@ class RegistryRecordResource:
         """<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to submit for approval (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to submit for approval (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -679,8 +679,8 @@ class RegistryRecordResource:
         """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
-            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+            registry_id (str): <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id (str): <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -734,10 +734,10 @@ class RegistryRecordResource:
         """<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to update the status of (ARN or ID)</p>
-            status: <p>The target status for the registry record</p>
-            status_reason: <p>The reason for the status change, for example why the record was approved, rejected, or deprecated</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to update the status of (ARN or ID)</p>
+            status (capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus): <p>The target status for the registry record</p>
+            status_reason (str): <p>The reason for the status change, for example why the record was approved, rejected, or deprecated</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -822,18 +822,18 @@ class AsyncRegistryRecordResource:
         """<p>Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in <code>artifact</code>, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the <code>CREATING</code> status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the <code>CREATE_PENDING_AUTH</code> status instead.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry in which to create the record (ARN or ID)</p>
-            name: <p>The name of the registry record</p>
-            display_name: <p>The human-readable display name of the registry record</p>
-            description: <p>The description of the registry record</p>
-            record_type: <p>The type of the registry record, which determines the descriptor format</p>
-            descriptors: <p>The typed descriptor content for the registry record</p>
-            artifact: <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
-            record_version: <p>The version of the registry record</p>
-            client_token: <p>Client token for idempotency</p>
-            provenance: <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
-            custom_metadata: <p>The custom metadata for the record. Values are strings or JSON booleans.</p>
-            tags: <p>Tags to associate with the registry record</p>
+            registry_id (str): <p>The identifier of the registry in which to create the record (ARN or ID)</p>
+            name (str): <p>The name of the registry record</p>
+            display_name (str, optional): <p>The human-readable display name of the registry record</p>
+            description (str, optional): <p>The description of the registry record</p>
+            record_type (capo_agent_registry_control.types.record_type.RecordType): <p>The type of the registry record, which determines the descriptor format</p>
+            descriptors (capo_agent_registry_control.types.descriptors.Descriptors, optional): <p>The typed descriptor content for the registry record</p>
+            artifact (capo_agent_registry_control.types.registry_record_artifact_upload.RegistryRecordArtifactUpload, optional): <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
+            record_version (str, optional): <p>The version of the registry record</p>
+            client_token (str, optional): <p>Client token for idempotency</p>
+            provenance (list[capo_agent_registry_control.types.provenance.Provenance], optional): <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
+            custom_metadata (object, optional): <p>The custom metadata for the record. Values are strings or JSON booleans.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the registry record</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -930,8 +930,8 @@ class AsyncRegistryRecordResource:
         """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to retrieve (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to retrieve (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1023,19 +1023,19 @@ class AsyncRegistryRecordResource:
         """<p>Updates a registry record. The update is asynchronous: the operation returns the record with the <code>UPDATING</code> status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the <code>UPDATE_PENDING_AUTH</code> status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to update (ARN or ID)</p>
-            name: <p>The updated name of the registry record. Omit to leave the name unchanged.</p>
-            display_name: <p>The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.</p>
-            description: <p>The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.</p>
-            record_type: <p>The updated type of the registry record. Omit to leave the record type unchanged.</p>
-            descriptors: <p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>
-            artifact: <p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>
-            record_version: <p>The updated version of the registry record. Omit to leave the version unchanged.</p>
-            custom_metadata: <p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>
-            trigger_synchronization: <p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>
-            force_authentication: <p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>
-            provenance: <p>The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to update (ARN or ID)</p>
+            name (str, optional): <p>The updated name of the registry record. Omit to leave the name unchanged.</p>
+            display_name (capo_agent_registry_control.types.updated_display_name.UpdatedDisplayName, optional): <p>The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.</p>
+            description (capo_agent_registry_control.types.updated_description.UpdatedDescription, optional): <p>The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.</p>
+            record_type (capo_agent_registry_control.types.record_type.RecordType, optional): <p>The updated type of the registry record. Omit to leave the record type unchanged.</p>
+            descriptors (capo_agent_registry_control.types.updated_descriptors.UpdatedDescriptors, optional): <p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>
+            artifact (capo_agent_registry_control.types.updated_registry_record_artifact.UpdatedRegistryRecordArtifact, optional): <p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>
+            record_version (str, optional): <p>The updated version of the registry record. Omit to leave the version unchanged.</p>
+            custom_metadata (capo_agent_registry_control.types.updated_custom_metadata_map.UpdatedCustomMetadataMap, optional): <p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>
+            trigger_synchronization (bool, optional): <p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>
+            force_authentication (bool, optional): <p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>
+            provenance (list[capo_agent_registry_control.types.provenance.Provenance], optional): <p>The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1133,8 +1133,8 @@ class AsyncRegistryRecordResource:
         """<p>Deletes a registry record</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to delete (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to delete (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1195,10 +1195,10 @@ class AsyncRegistryRecordResource:
         """<p>Lists the registry records within a registry, with optional filtering by name, status, and record type</p>
 
         Args:
-            registry_id: <p>The identifier of the registry to list records from (ARN or ID)</p>
-            max_results: <p>Maximum number of records to return</p>
-            next_token: <p>Token for pagination</p>
-            filters: <p>Filters to apply to the registry record list</p>
+            registry_id (str): <p>The identifier of the registry to list records from (ARN or ID)</p>
+            max_results (int, optional): <p>Maximum number of records to return</p>
+            next_token (str, optional): <p>Token for pagination</p>
+            filters (list[capo_agent_registry_control.types.registry_record_filter.RegistryRecordFilter], optional): <p>Filters to apply to the registry record list</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1267,9 +1267,9 @@ class AsyncRegistryRecordResource:
         """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
-            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
-            reason: <p>The reason for quarantining the workload.</p>
+            registry_id (str): <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id (str): <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+            reason (str): <p>The reason for quarantining the workload.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1346,8 +1346,8 @@ class AsyncRegistryRecordResource:
         """<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to submit for approval (ARN or ID)</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to submit for approval (ARN or ID)</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1400,8 +1400,8 @@ class AsyncRegistryRecordResource:
         """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
 
         Args:
-            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
-            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+            registry_id (str): <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id (str): <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1456,10 +1456,10 @@ class AsyncRegistryRecordResource:
         """<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>
 
         Args:
-            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id: <p>The identifier of the registry record to update the status of (ARN or ID)</p>
-            status: <p>The target status for the registry record</p>
-            status_reason: <p>The reason for the status change, for example why the record was approved, rejected, or deprecated</p>
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to update the status of (ARN or ID)</p>
+            status (capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus): <p>The target status for the registry record</p>
+            status_reason (str): <p>The reason for the status change, for example why the record was approved, rejected, or deprecated</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>

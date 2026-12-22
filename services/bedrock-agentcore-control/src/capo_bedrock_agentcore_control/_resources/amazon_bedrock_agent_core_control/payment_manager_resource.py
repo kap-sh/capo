@@ -76,14 +76,14 @@ class PaymentManagerResource:
         """<p>Creates a new payment manager in your Amazon Web Services account. A payment manager serves as the top-level resource for managing payment processing capabilities, including payment connectors that integrate with supported payment providers.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the payment manager.</p>
-            description: <p>A description of the payment manager.</p>
-            authorizer_type: <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the payment manager.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>A map of tag keys and values to assign to the payment manager.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
+            name (str): <p>The name of the payment manager.</p>
+            description (str, optional): <p>A description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType): <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the payment manager.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the payment manager.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -146,7 +146,7 @@ class PaymentManagerResource:
         """<p>Retrieves information about a specific payment manager.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to retrieve.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -213,13 +213,13 @@ class PaymentManagerResource:
         """<p>Updates an existing payment manager. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to update.</p>
-            description: <p>The updated description of the payment manager.</p>
-            authorizer_type: <p>The updated authorizer type for the payment manager.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the payment manager.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            kms_key_arn: <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to update.</p>
+            description (str, optional): <p>The updated description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType, optional): <p>The updated authorizer type for the payment manager.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the payment manager.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            kms_key_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -286,8 +286,8 @@ class PaymentManagerResource:
         """<p>Deletes a payment manager. All payment connectors associated with the payment manager must be deleted before the payment manager can be deleted. This operation initiates the deletion process asynchronously.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -344,8 +344,8 @@ class PaymentManagerResource:
         """<p>Lists all payment managers in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -415,14 +415,14 @@ class AsyncPaymentManagerResource:
         """<p>Creates a new payment manager in your Amazon Web Services account. A payment manager serves as the top-level resource for managing payment processing capabilities, including payment connectors that integrate with supported payment providers.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
         Args:
-            name: <p>The name of the payment manager.</p>
-            description: <p>A description of the payment manager.</p>
-            authorizer_type: <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
-            authorizer_configuration: <p>The authorizer configuration for the payment manager.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>A map of tag keys and values to assign to the payment manager.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
+            name (str): <p>The name of the payment manager.</p>
+            description (str, optional): <p>A description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType): <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the payment manager.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the payment manager.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -486,7 +486,7 @@ class AsyncPaymentManagerResource:
         """<p>Retrieves information about a specific payment manager.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to retrieve.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -554,13 +554,13 @@ class AsyncPaymentManagerResource:
         """<p>Updates an existing payment manager. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to update.</p>
-            description: <p>The updated description of the payment manager.</p>
-            authorizer_type: <p>The updated authorizer type for the payment manager.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the payment manager.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            kms_key_arn: <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to update.</p>
+            description (str, optional): <p>The updated description of the payment manager.</p>
+            authorizer_type (capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType, optional): <p>The updated authorizer type for the payment manager.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the payment manager.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the payment manager.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            kms_key_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt sensitive payment manager data at rest.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -628,8 +628,8 @@ class AsyncPaymentManagerResource:
         """<p>Deletes a payment manager. All payment connectors associated with the payment manager must be deleted before the payment manager can be deleted. This operation initiates the deletion process asynchronously.</p>
 
         Args:
-            payment_manager_id: <p>The unique identifier of the payment manager to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            payment_manager_id (str): <p>The unique identifier of the payment manager to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -687,8 +687,8 @@ class AsyncPaymentManagerResource:
         """<p>Lists all payment managers in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

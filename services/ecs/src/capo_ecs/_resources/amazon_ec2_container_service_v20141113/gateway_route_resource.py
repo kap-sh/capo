@@ -38,7 +38,7 @@ class GatewayRouteResource:
         """<p>Describes a gateway route, including its status, the service it routes traffic to, and the service-specific infrastructure, such as target groups and listener rules, that the gateway manages for it.</p>
 
         Args:
-            gateway_route_arn: <p>The Amazon Resource Name (ARN) of the gateway route to describe.</p>
+            gateway_route_arn (str): <p>The Amazon Resource Name (ARN) of the gateway route to describe.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -102,13 +102,13 @@ class GatewayRouteResource:
         """<p>Returns a list of gateway routes. A gateway route represents the association between a service and a gateway and the service-specific infrastructure the gateway manages for it. You can filter the results by gateway, cluster, service, container port name, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
-            service: <p>The name or Amazon Resource Name (ARN) of a service to filter the results by. Because services can span clusters, a service name isn't necessarily unique and can match multiple services.</p>
-            service_container_port_name: <p>The name of a task definition container port to filter the results by.</p>
-            status: <p>The gateway route status to filter the results by.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str, optional): <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
+            cluster (str, optional): <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
+            service (str, optional): <p>The name or Amazon Resource Name (ARN) of a service to filter the results by. Because services can span clusters, a service name isn't necessarily unique and can match multiple services.</p>
+            service_container_port_name (str, optional): <p>The name of a task definition container port to filter the results by.</p>
+            status (list[capo_ecs.types.gateway_route_status.GatewayRouteStatus], optional): <p>The gateway route status to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -181,7 +181,7 @@ class AsyncGatewayRouteResource:
         """<p>Describes a gateway route, including its status, the service it routes traffic to, and the service-specific infrastructure, such as target groups and listener rules, that the gateway manages for it.</p>
 
         Args:
-            gateway_route_arn: <p>The Amazon Resource Name (ARN) of the gateway route to describe.</p>
+            gateway_route_arn (str): <p>The Amazon Resource Name (ARN) of the gateway route to describe.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -246,13 +246,13 @@ class AsyncGatewayRouteResource:
         """<p>Returns a list of gateway routes. A gateway route represents the association between a service and a gateway and the service-specific infrastructure the gateway manages for it. You can filter the results by gateway, cluster, service, container port name, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
-            service: <p>The name or Amazon Resource Name (ARN) of a service to filter the results by. Because services can span clusters, a service name isn't necessarily unique and can match multiple services.</p>
-            service_container_port_name: <p>The name of a task definition container port to filter the results by.</p>
-            status: <p>The gateway route status to filter the results by.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str, optional): <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
+            cluster (str, optional): <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
+            service (str, optional): <p>The name or Amazon Resource Name (ARN) of a service to filter the results by. Because services can span clusters, a service name isn't necessarily unique and can match multiple services.</p>
+            service_container_port_name (str, optional): <p>The name of a task definition container port to filter the results by.</p>
+            status (list[capo_ecs.types.gateway_route_status.GatewayRouteStatus], optional): <p>The gateway route status to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>

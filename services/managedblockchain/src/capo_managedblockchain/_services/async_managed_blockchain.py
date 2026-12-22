@@ -255,10 +255,10 @@ class AsyncManagedBlockchainClient:
         """<p>Creates a new accessor for use with Amazon Managed Blockchain service that supports token based access. The accessor contains information required for token based access.</p>
 
         Args:
-            client_request_token: <p>This is a unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than once. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the Amazon Web Services CLI.</p>
-            accessor_type: <p>The type of accessor.</p> <note> <p>Currently, accessor type is restricted to <code>BILLING_TOKEN</code>.</p> </note>
-            tags: <p>Tags to assign to the Accessor.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
-            network_type: <p>The blockchain network that the <code>Accessor</code> token is created for.</p> <note> <ul> <li> <p>Use the actual <code>networkType</code> value for the blockchain network that you are creating the <code>Accessor</code> token for.</p> </li> <li> <p>With the shut down of the <i>Ethereum Goerli</i> and <i>Polygon Mumbai Testnet</i> networks the following <code>networkType</code> values are no longer available for selection and use.</p> <ul> <li> <p> <code>ETHEREUM_MAINNET_AND_GOERLI</code> </p> </li> <li> <p> <code>ETHEREUM_GOERLI</code> </p> </li> <li> <p> <code>POLYGON_MUMBAI</code> </p> </li> </ul> <p>However, your existing <code>Accessor</code> tokens with these <code>networkType</code> values will remain unchanged.</p> </li> </ul> </note>
+            client_request_token (str, optional): <p>This is a unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than once. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the Amazon Web Services CLI.</p>
+            accessor_type (capo_managedblockchain.types.accessor_type.AccessorType): <p>The type of accessor.</p> <note> <p>Currently, accessor type is restricted to <code>BILLING_TOKEN</code>.</p> </note>
+            tags (dict[str, str], optional): <p>Tags to assign to the Accessor.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
+            network_type (capo_managedblockchain.types.accessor_network_type.AccessorNetworkType, optional): <p>The blockchain network that the <code>Accessor</code> token is created for.</p> <note> <ul> <li> <p>Use the actual <code>networkType</code> value for the blockchain network that you are creating the <code>Accessor</code> token for.</p> </li> <li> <p>With the shut down of the <i>Ethereum Goerli</i> and <i>Polygon Mumbai Testnet</i> networks the following <code>networkType</code> values are no longer available for selection and use.</p> <ul> <li> <p> <code>ETHEREUM_MAINNET_AND_GOERLI</code> </p> </li> <li> <p> <code>ETHEREUM_GOERLI</code> </p> </li> <li> <p> <code>POLYGON_MUMBAI</code> </p> </li> </ul> <p>However, your existing <code>Accessor</code> tokens with these <code>networkType</code> values will remain unchanged.</p> </li> </ul> </note>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -322,10 +322,10 @@ class AsyncManagedBlockchainClient:
         """<p>Creates a member within a Managed Blockchain network.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
-            invitation_id: <p>The unique identifier of the invitation that is sent to the member to join the network.</p>
-            network_id: <p>The unique identifier of the network in which the member is created.</p>
-            member_configuration: <p>Member configuration parameters.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
+            invitation_id (str): <p>The unique identifier of the invitation that is sent to the member to join the network.</p>
+            network_id (str): <p>The unique identifier of the network in which the member is created.</p>
+            member_configuration (capo_managedblockchain.types.member_configuration.MemberConfiguration): <p>Member configuration parameters.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -408,15 +408,15 @@ class AsyncManagedBlockchainClient:
         """<p>Creates a new blockchain network using Amazon Managed Blockchain.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            client_request_token: <p>This is a unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than once. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the Amazon Web Services CLI. </p>
-            name: <p>The name of the network.</p>
-            description: <p>An optional description for the network.</p>
-            framework: <p>The blockchain framework that the network uses.</p>
-            framework_version: <p>The version of the blockchain framework that the network uses.</p>
-            framework_configuration: <p> Configuration properties of the blockchain framework relevant to the network configuration. </p>
-            voting_policy: <p> The voting rules used by the network to determine if a proposal is approved. </p>
-            member_configuration: <p>Configuration properties for the first member within the network.</p>
-            tags: <p>Tags to assign to the network.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
+            client_request_token (str, optional): <p>This is a unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than once. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the Amazon Web Services CLI. </p>
+            name (str): <p>The name of the network.</p>
+            description (str, optional): <p>An optional description for the network.</p>
+            framework (capo_managedblockchain.types.framework.Framework): <p>The blockchain framework that the network uses.</p>
+            framework_version (str): <p>The version of the blockchain framework that the network uses.</p>
+            framework_configuration (capo_managedblockchain.types.network_framework_configuration.NetworkFrameworkConfiguration, optional): <p> Configuration properties of the blockchain framework relevant to the network configuration. </p>
+            voting_policy (capo_managedblockchain.types.voting_policy.VotingPolicy): <p> The voting rules used by the network to determine if a proposal is approved. </p>
+            member_configuration (capo_managedblockchain.types.member_configuration.MemberConfiguration): <p>Configuration properties for the first member within the network.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the network.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -499,11 +499,11 @@ class AsyncManagedBlockchainClient:
         """<p>Creates a node on the specified blockchain network.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
-            network_id: <p>The unique identifier of the network for the node.</p> <p>Ethereum public networks have the following <code>NetworkId</code>s:</p> <ul> <li> <p> <code>n-ethereum-mainnet</code> </p> </li> </ul>
-            member_id: <p>The unique identifier of the member that owns this node.</p> <p>Applies only to Hyperledger Fabric.</p>
-            node_configuration: <p>The properties of a node configuration.</p>
-            tags: <p>Tags to assign to the node.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
+            network_id (str): <p>The unique identifier of the network for the node.</p> <p>Ethereum public networks have the following <code>NetworkId</code>s:</p> <ul> <li> <p> <code>n-ethereum-mainnet</code> </p> </li> </ul>
+            member_id (str, optional): <p>The unique identifier of the member that owns this node.</p> <p>Applies only to Hyperledger Fabric.</p>
+            node_configuration (capo_managedblockchain.types.node_configuration.NodeConfiguration): <p>The properties of a node configuration.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the node.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -574,12 +574,12 @@ class AsyncManagedBlockchainClient:
         """<p>Creates a proposal for a change to the network that other members of the network can vote on, for example, a proposal to add a new member to the network. Any member can create a proposal.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
-            network_id: <p> The unique identifier of the network for which the proposal is made.</p>
-            member_id: <p>The unique identifier of the member that is creating the proposal. This identifier is especially useful for identifying the member making the proposal when multiple members exist in a single Amazon Web Services account.</p>
-            actions: <p>The type of actions proposed, such as inviting a member or removing a member. The types of <code>Actions</code> in a proposal are mutually exclusive. For example, a proposal with <code>Invitations</code> actions cannot also contain <code>Removals</code> actions.</p>
-            description: <p>A description for the proposal that is visible to voting members, for example, "Proposal to add Example Corp. as member."</p>
-            tags: <p>Tags to assign to the proposal.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the operation. An idempotent operation completes no more than one time. This identifier is required only if you make a service request directly using an HTTP client. It is generated automatically if you use an Amazon Web Services SDK or the CLI.</p>
+            network_id (str): <p> The unique identifier of the network for which the proposal is made.</p>
+            member_id (str): <p>The unique identifier of the member that is creating the proposal. This identifier is especially useful for identifying the member making the proposal when multiple members exist in a single Amazon Web Services account.</p>
+            actions (capo_managedblockchain.types.proposal_actions.ProposalActions): <p>The type of actions proposed, such as inviting a member or removing a member. The types of <code>Actions</code> in a proposal are mutually exclusive. For example, a proposal with <code>Invitations</code> actions cannot also contain <code>Removals</code> actions.</p>
+            description (str, optional): <p>A description for the proposal that is visible to voting members, for example, "Proposal to add Example Corp. as member."</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the proposal.</p> <p> Each tag consists of a key and an optional value. You can specify multiple key-value pairs in a single request with an overall maximum of 50 tags allowed per resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -640,7 +640,7 @@ class AsyncManagedBlockchainClient:
         """<p>Deletes an accessor that your Amazon Web Services account owns. An accessor object is a container that has the information required for token based access to your Ethereum nodes including, the <code>BILLING_TOKEN</code>. After an accessor is deleted, the status of the accessor changes from <code>AVAILABLE</code> to <code>PENDING_DELETION</code>. An accessor in the <code>PENDING_DELETION</code> state can’t be used for new WebSocket requests or HTTP requests. However, WebSocket connections that were initiated while the accessor was in the <code>AVAILABLE</code> state remain open until they expire (up to 2 hours).</p>
 
         Args:
-            accessor_id: <p>The unique identifier of the accessor.</p>
+            accessor_id (str): <p>The unique identifier of the accessor.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -691,8 +691,8 @@ class AsyncManagedBlockchainClient:
         """<p>Deletes a member. Deleting a member removes the member and all associated resources from the network. <code>DeleteMember</code> can only be called for a specified <code>MemberId</code> if the principal performing the action is associated with the Amazon Web Services account that owns the member. In all other cases, the <code>DeleteMember</code> action is carried out as the result of an approved proposal to remove a member. If <code>MemberId</code> is the last member in a network specified by the last Amazon Web Services account, the network is deleted also.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network from which the member is removed.</p>
-            member_id: <p>The unique identifier of the member to remove.</p>
+            network_id (str): <p>The unique identifier of the network from which the member is removed.</p>
+            member_id (str): <p>The unique identifier of the member to remove.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -748,9 +748,9 @@ class AsyncManagedBlockchainClient:
         """<p>Deletes a node that your Amazon Web Services account owns. All data on the node is lost and cannot be recovered.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network that the node is on.</p> <p>Ethereum public networks have the following <code>NetworkId</code>s:</p> <ul> <li> <p> <code>n-ethereum-mainnet</code> </p> </li> </ul>
-            member_id: <p>The unique identifier of the member that owns this node.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
-            node_id: <p>The unique identifier of the node.</p>
+            network_id (str): <p>The unique identifier of the network that the node is on.</p> <p>Ethereum public networks have the following <code>NetworkId</code>s:</p> <ul> <li> <p> <code>n-ethereum-mainnet</code> </p> </li> </ul>
+            member_id (str, optional): <p>The unique identifier of the member that owns this node.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
+            node_id (str): <p>The unique identifier of the node.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -804,7 +804,7 @@ class AsyncManagedBlockchainClient:
         """<p>Returns detailed information about an accessor. An accessor object is a container that has the information required for token based access to your Ethereum nodes.</p>
 
         Args:
-            accessor_id: <p>The unique identifier of the accessor.</p>
+            accessor_id (str): <p>The unique identifier of the accessor.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -855,8 +855,8 @@ class AsyncManagedBlockchainClient:
         """<p>Returns detailed information about a member.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network to which the member belongs.</p>
-            member_id: <p>The unique identifier of the member.</p>
+            network_id (str): <p>The unique identifier of the network to which the member belongs.</p>
+            member_id (str): <p>The unique identifier of the member.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -907,7 +907,7 @@ class AsyncManagedBlockchainClient:
         """<p>Returns detailed information about a network.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network to get information about.</p>
+            network_id (str): <p>The unique identifier of the network to get information about.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -961,9 +961,9 @@ class AsyncManagedBlockchainClient:
         """<p>Returns detailed information about a node.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network that the node is on.</p>
-            member_id: <p>The unique identifier of the member that owns the node.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
-            node_id: <p>The unique identifier of the node.</p>
+            network_id (str): <p>The unique identifier of the network that the node is on.</p>
+            member_id (str, optional): <p>The unique identifier of the member that owns the node.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
+            node_id (str): <p>The unique identifier of the node.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1017,8 +1017,8 @@ class AsyncManagedBlockchainClient:
         """<p>Returns detailed information about a proposal.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network for which the proposal is made.</p>
-            proposal_id: <p>The unique identifier of the proposal.</p>
+            network_id (str): <p>The unique identifier of the network for which the proposal is made.</p>
+            proposal_id (str): <p>The unique identifier of the proposal.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1077,9 +1077,9 @@ class AsyncManagedBlockchainClient:
         """<p>Returns a list of the accessors and their properties. Accessor objects are containers that have the information required for token based access to your Ethereum nodes.</p>
 
         Args:
-            max_results: <p> The maximum number of accessors to list.</p>
-            next_token: <p> The pagination token that indicates the next set of results to retrieve. </p>
-            network_type: <p>The blockchain network that the <code>Accessor</code> token is created for.</p> <note> <p>Use the value <code>ETHEREUM_MAINNET_AND_GOERLI</code> for all existing <code>Accessors</code> tokens that were created before the <code>networkType</code> property was introduced.</p> </note>
+            max_results (int, optional): <p> The maximum number of accessors to list.</p>
+            next_token (str, optional): <p> The pagination token that indicates the next set of results to retrieve. </p>
+            network_type (capo_managedblockchain.types.accessor_network_type.AccessorNetworkType, optional): <p>The blockchain network that the <code>Accessor</code> token is created for.</p> <note> <p>Use the value <code>ETHEREUM_MAINNET_AND_GOERLI</code> for all existing <code>Accessors</code> tokens that were created before the <code>networkType</code> property was introduced.</p> </note>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1167,8 +1167,8 @@ class AsyncManagedBlockchainClient:
         """<p>Returns a list of all invitations for the current Amazon Web Services account.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            max_results: <p>The maximum number of invitations to return.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of invitations to return.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1256,12 +1256,12 @@ class AsyncManagedBlockchainClient:
         """<p>Returns a list of the members in a network and properties of their configurations.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network for which to list members.</p>
-            name: <p>The optional name of the member to list.</p>
-            status: <p>An optional status specifier. If provided, only members currently in this status are listed.</p>
-            is_owned: <p>An optional Boolean value. If provided, the request is limited either to members that the current Amazon Web Services account owns (<code>true</code>) or that other Amazon Web Services accountsn own (<code>false</code>). If omitted, all members are listed.</p>
-            max_results: <p>The maximum number of members to return in the request.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            network_id (str): <p>The unique identifier of the network for which to list members.</p>
+            name (str, optional): <p>The optional name of the member to list.</p>
+            status (capo_managedblockchain.types.member_status.MemberStatus, optional): <p>An optional status specifier. If provided, only members currently in this status are listed.</p>
+            is_owned (bool, optional): <p>An optional Boolean value. If provided, the request is limited either to members that the current Amazon Web Services account owns (<code>true</code>) or that other Amazon Web Services accountsn own (<code>false</code>). If omitted, all members are listed.</p>
+            max_results (int, optional): <p>The maximum number of members to return in the request.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1364,11 +1364,11 @@ class AsyncManagedBlockchainClient:
         """<p>Returns information about the networks in which the current Amazon Web Services account participates.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            name: <p>The name of the network.</p>
-            framework: <p>An optional framework specifier. If provided, only networks of this framework type are listed.</p>
-            status: <p>An optional status specifier. If provided, only networks currently in this status are listed.</p> <p>Applies only to Hyperledger Fabric.</p>
-            max_results: <p>The maximum number of networks to list.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            name (str, optional): <p>The name of the network.</p>
+            framework (capo_managedblockchain.types.framework.Framework, optional): <p>An optional framework specifier. If provided, only networks of this framework type are listed.</p>
+            status (capo_managedblockchain.types.network_status.NetworkStatus, optional): <p>An optional status specifier. If provided, only networks currently in this status are listed.</p> <p>Applies only to Hyperledger Fabric.</p>
+            max_results (int, optional): <p>The maximum number of networks to list.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1467,11 +1467,11 @@ class AsyncManagedBlockchainClient:
         """<p>Returns information about the nodes within a network.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network for which to list nodes.</p>
-            member_id: <p>The unique identifier of the member who owns the nodes to list.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
-            status: <p>An optional status specifier. If provided, only nodes currently in this status are listed.</p>
-            max_results: <p>The maximum number of nodes to list.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            network_id (str): <p>The unique identifier of the network for which to list nodes.</p>
+            member_id (str, optional): <p>The unique identifier of the member who owns the nodes to list.</p> <p>Applies only to Hyperledger Fabric and is required for Hyperledger Fabric.</p>
+            status (capo_managedblockchain.types.node_status.NodeStatus, optional): <p>An optional status specifier. If provided, only nodes currently in this status are listed.</p>
+            max_results (int, optional): <p>The maximum number of nodes to list.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1568,9 +1568,9 @@ class AsyncManagedBlockchainClient:
         """<p>Returns a list of proposals for the network.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p> The unique identifier of the network. </p>
-            max_results: <p> The maximum number of proposals to return. </p>
-            next_token: <p> The pagination token that indicates the next set of results to retrieve. </p>
+            network_id (str): <p> The unique identifier of the network. </p>
+            max_results (int, optional): <p> The maximum number of proposals to return. </p>
+            next_token (str, optional): <p> The pagination token that indicates the next set of results to retrieve. </p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1657,10 +1657,10 @@ class AsyncManagedBlockchainClient:
         """<p>Returns the list of votes for a specified proposal, including the value of each vote and the unique identifier of the member that cast the vote.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p> The unique identifier of the network. </p>
-            proposal_id: <p> The unique identifier of the proposal. </p>
-            max_results: <p> The maximum number of votes to return. </p>
-            next_token: <p> The pagination token that indicates the next set of results to retrieve. </p>
+            network_id (str): <p> The unique identifier of the network. </p>
+            proposal_id (str): <p> The unique identifier of the proposal. </p>
+            max_results (int, optional): <p> The maximum number of votes to return. </p>
+            next_token (str, optional): <p> The pagination token that indicates the next set of results to retrieve. </p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1742,7 +1742,7 @@ class AsyncManagedBlockchainClient:
         """<p>Returns a list of tags for the specified resource. Each tag consists of a key and optional value.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Raises:
             capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1791,7 +1791,7 @@ class AsyncManagedBlockchainClient:
         """<p>Rejects an invitation to join a network. This action can be called by a principal in an Amazon Web Services account that has received an invitation to create a member and join a network.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            invitation_id: <p>The unique identifier of the invitation to reject.</p>
+            invitation_id (str): <p>The unique identifier of the invitation to reject.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1843,8 +1843,8 @@ class AsyncManagedBlockchainClient:
         """<p>Adds or overwrites the specified tags for the specified Amazon Managed Blockchain resource. Each tag consists of a key and optional value.</p> <p>When you specify a tag key that already exists, the tag value is overwritten with the new value. Use <code>UntagResource</code> to remove tag keys.</p> <p>A resource can have up to 50 tags. If you try to create more than 50 tags for a resource, your request fails and returns an error.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            tags: <p>The tags to assign to the specified resource. Tag values can be empty, for example, <code>"MyTagKey" : ""</code>. You can specify multiple key-value pairs in a single request, with an overall maximum of 50 tags added to each resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            tags (dict[str, str]): <p>The tags to assign to the specified resource. Tag values can be empty, for example, <code>"MyTagKey" : ""</code>. You can specify multiple key-value pairs in a single request, with an overall maximum of 50 tags added to each resource.</p>
 
         Raises:
             capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1896,8 +1896,8 @@ class AsyncManagedBlockchainClient:
         """<p>Removes the specified tags from the Amazon Managed Blockchain resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs and their format, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_managedblockchain.errors.internal_service_error_exception.InternalServiceErrorException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1951,9 +1951,9 @@ class AsyncManagedBlockchainClient:
         """<p>Updates a member configuration with new parameters.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the Managed Blockchain network to which the member belongs.</p>
-            member_id: <p>The unique identifier of the member.</p>
-            log_publishing_configuration: <p>Configuration properties for publishing to Amazon CloudWatch Logs.</p>
+            network_id (str): <p>The unique identifier of the Managed Blockchain network to which the member belongs.</p>
+            member_id (str): <p>The unique identifier of the member.</p>
+            log_publishing_configuration (capo_managedblockchain.types.member_log_publishing_configuration.MemberLogPublishingConfiguration, optional): <p>Configuration properties for publishing to Amazon CloudWatch Logs.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2013,10 +2013,10 @@ class AsyncManagedBlockchainClient:
         """<p>Updates a node configuration with new parameters.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p>The unique identifier of the network that the node is on.</p>
-            member_id: <p>The unique identifier of the member that owns the node.</p> <p>Applies only to Hyperledger Fabric.</p>
-            node_id: <p>The unique identifier of the node.</p>
-            log_publishing_configuration: <p>Configuration properties for publishing to Amazon CloudWatch Logs.</p>
+            network_id (str): <p>The unique identifier of the network that the node is on.</p>
+            member_id (str, optional): <p>The unique identifier of the member that owns the node.</p> <p>Applies only to Hyperledger Fabric.</p>
+            node_id (str): <p>The unique identifier of the node.</p>
+            log_publishing_configuration (capo_managedblockchain.types.node_log_publishing_configuration.NodeLogPublishingConfiguration, optional): <p>Configuration properties for publishing to Amazon CloudWatch Logs.</p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -2074,10 +2074,10 @@ class AsyncManagedBlockchainClient:
         """<p>Casts a vote for a specified <code>ProposalId</code> on behalf of a member. The member to vote as, specified by <code>VoterMemberId</code>, must be in the same Amazon Web Services account as the principal that calls the action.</p> <p>Applies only to Hyperledger Fabric.</p>
 
         Args:
-            network_id: <p> The unique identifier of the network. </p>
-            proposal_id: <p> The unique identifier of the proposal. </p>
-            voter_member_id: <p>The unique identifier of the member casting the vote. </p>
-            vote: <p> The value of the vote. </p>
+            network_id (str): <p> The unique identifier of the network. </p>
+            proposal_id (str): <p> The unique identifier of the proposal. </p>
+            voter_member_id (str): <p>The unique identifier of the member casting the vote. </p>
+            vote (capo_managedblockchain.types.vote_value.VoteValue): <p> The value of the vote. </p>
 
         Raises:
             capo_managedblockchain.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

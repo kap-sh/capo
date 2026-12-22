@@ -252,8 +252,8 @@ class AsyncEMRcontainersClient:
         """<p>Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
 
         Args:
-            id: <p>The ID of the job run to cancel.</p>
-            virtual_cluster_id: <p>The ID of the virtual cluster for which the job run will be canceled.</p>
+            id (str): <p>The ID of the job run to cancel.</p>
+            virtual_cluster_id (str): <p>The ID of the virtual cluster for which the job run will be canceled.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -307,11 +307,11 @@ class AsyncEMRcontainersClient:
         """<p>Creates a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
 
         Args:
-            name: <p>The specified name of the job template.</p>
-            client_token: <p>The client token of the job template.</p>
-            job_template_data: <p>The job template data which holds values of StartJobRun API request.</p>
-            tags: <p>The tags that are associated with the job template.</p>
-            kms_key_arn: <p>The KMS key ARN used to encrypt the job template.</p>
+            name (str): <p>The specified name of the job template.</p>
+            client_token (str, optional): <p>The client token of the job template.</p>
+            job_template_data (capo_emr_containers.types.job_template_data.JobTemplateData): <p>The job template data which holds values of StartJobRun API request.</p>
+            tags (dict[str, str], optional): <p>The tags that are associated with the job template.</p>
+            kms_key_arn (str, optional): <p>The KMS key ARN used to encrypt the job template.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -396,16 +396,16 @@ class AsyncEMRcontainersClient:
         """<p>Creates a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
 
         Args:
-            name: <p>The name of the managed endpoint.</p>
-            virtual_cluster_id: <p>The ID of the virtual cluster for which a managed endpoint is created.</p>
-            type: <p>The type of the managed endpoint.</p>
-            release_label: <p>The Amazon EMR release version.</p>
-            execution_role_arn: <p>The ARN of the execution role.</p>
-            certificate_arn: <p>The certificate ARN provided by users for the managed endpoint. This field is under deprecation and will be removed in future releases.</p>
-            configuration_overrides: <p>The configuration settings that will be used to override existing configurations.</p>
-            client_token: <p>The client idempotency token for this create call.</p>
-            tags: <p>The tags of the managed endpoint. </p>
-            session_idle_timeout_in_minutes: <p>The number of idle minutes before the managed endpoint session times out.</p>
+            name (str): <p>The name of the managed endpoint.</p>
+            virtual_cluster_id (str): <p>The ID of the virtual cluster for which a managed endpoint is created.</p>
+            type (str): <p>The type of the managed endpoint.</p>
+            release_label (str): <p>The Amazon EMR release version.</p>
+            execution_role_arn (str): <p>The ARN of the execution role.</p>
+            certificate_arn (str, optional): <p>The certificate ARN provided by users for the managed endpoint. This field is under deprecation and will be removed in future releases.</p>
+            configuration_overrides (capo_emr_containers.types.configuration_overrides.ConfigurationOverrides, optional): <p>The configuration settings that will be used to override existing configurations.</p>
+            client_token (str, optional): <p>The client idempotency token for this create call.</p>
+            tags (dict[str, str], optional): <p>The tags of the managed endpoint. </p>
+            session_idle_timeout_in_minutes (int, optional): <p>The number of idle minutes before the managed endpoint session times out.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -486,11 +486,11 @@ class AsyncEMRcontainersClient:
         """<p>Creates a security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.</p>
 
         Args:
-            client_token: <p>The client idempotency token to use when creating the security configuration.</p>
-            name: <p>The name of the security configuration.</p>
-            container_provider: <p>The container provider associated with the security configuration.</p>
-            security_configuration_data: <p>Security configuration input for the request.</p>
-            tags: <p>The tags to add to the security configuration.</p>
+            client_token (str, optional): <p>The client idempotency token to use when creating the security configuration.</p>
+            name (str): <p>The name of the security configuration.</p>
+            container_provider (capo_emr_containers.types.container_provider.ContainerProvider, optional): <p>The container provider associated with the security configuration.</p>
+            security_configuration_data (capo_emr_containers.types.security_configuration_data.SecurityConfigurationData): <p>Security configuration input for the request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the security configuration.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -557,13 +557,13 @@ class AsyncEMRcontainersClient:
         """<p>Creates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
 
         Args:
-            name: <p>The specified name of the virtual cluster.</p>
-            container_provider: <p>The container provider of the virtual cluster.</p>
-            client_token: <p>The client token of the virtual cluster.</p>
-            tags: <p>The tags assigned to the virtual cluster.</p>
-            security_configuration_id: <p>The ID of the security configuration.</p>
-            session_enabled: <p>Indicates whether the virtual cluster has session support enabled.</p>
-            scheduler_configuration: <p>The scheduler configuration (concurrency and queue limits) to apply to the virtual cluster at creation time. If you omit this field, the service applies a default limit of 1,000 concurrent job runs and does not limit queue depth.</p>
+            name (str): <p>The specified name of the virtual cluster.</p>
+            container_provider (capo_emr_containers.types.container_provider.ContainerProvider): <p>The container provider of the virtual cluster.</p>
+            client_token (str, optional): <p>The client token of the virtual cluster.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the virtual cluster.</p>
+            security_configuration_id (str, optional): <p>The ID of the security configuration.</p>
+            session_enabled (bool, optional): <p>Indicates whether the virtual cluster has session support enabled.</p>
+            scheduler_configuration (capo_emr_containers.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration (concurrency and queue limits) to apply to the virtual cluster at creation time. If you omit this field, the service applies a default limit of 1,000 concurrent job runs and does not limit queue depth.</p>
 
         Raises:
             capo_emr_containers.errors.eks_request_throttled_exception.EKSRequestThrottledException: <p>The request exceeded the Amazon EKS API operation limits.</p>
@@ -624,7 +624,7 @@ class AsyncEMRcontainersClient:
         """<p>Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
 
         Args:
-            id: <p>The ID of the job template that will be deleted.</p>
+            id (str): <p>The ID of the job template that will be deleted.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -672,8 +672,8 @@ class AsyncEMRcontainersClient:
         """<p>Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
 
         Args:
-            id: <p>The ID of the managed endpoint.</p>
-            virtual_cluster_id: <p>The ID of the endpoint's virtual cluster.</p>
+            id (str): <p>The ID of the managed endpoint.</p>
+            virtual_cluster_id (str): <p>The ID of the endpoint's virtual cluster.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -721,7 +721,7 @@ class AsyncEMRcontainersClient:
         """<p>Deletes a security configuration.</p>
 
         Args:
-            id: <p>The ID of the security configuration to delete.</p>
+            id (str): <p>The ID of the security configuration to delete.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -768,7 +768,7 @@ class AsyncEMRcontainersClient:
         """<p>Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
 
         Args:
-            id: <p>The ID of the virtual cluster that will be deleted.</p>
+            id (str): <p>The ID of the virtual cluster that will be deleted.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -816,8 +816,8 @@ class AsyncEMRcontainersClient:
         """<p>Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
 
         Args:
-            id: <p>The ID of the job run request. </p>
-            virtual_cluster_id: <p>The ID of the virtual cluster for which the job run is submitted.</p>
+            id (str): <p>The ID of the job run request. </p>
+            virtual_cluster_id (str): <p>The ID of the virtual cluster for which the job run is submitted.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -876,7 +876,7 @@ class AsyncEMRcontainersClient:
         """<p>Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
 
         Args:
-            id: <p>The ID of the job template that will be described.</p>
+            id (str): <p>The ID of the job template that will be described.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -935,8 +935,8 @@ class AsyncEMRcontainersClient:
         """<p>Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
 
         Args:
-            id: <p>This output displays ID of the managed endpoint.</p>
-            virtual_cluster_id: <p>The ID of the endpoint's virtual cluster.</p>
+            id (str): <p>This output displays ID of the managed endpoint.</p>
+            virtual_cluster_id (str): <p>The ID of the endpoint's virtual cluster.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -995,7 +995,7 @@ class AsyncEMRcontainersClient:
         """<p>Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.</p>
 
         Args:
-            id: <p>The ID of the security configuration.</p>
+            id (str): <p>The ID of the security configuration.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1043,7 +1043,7 @@ class AsyncEMRcontainersClient:
         """<p>Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
 
         Args:
-            id: <p>The ID of the virtual cluster that will be described.</p>
+            id (str): <p>The ID of the virtual cluster that will be described.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1103,13 +1103,13 @@ class AsyncEMRcontainersClient:
         """<p>Generate a session token to connect to a managed endpoint. </p>
 
         Args:
-            endpoint_identifier: <p>The ARN of the managed endpoint for which the request is submitted. </p>
-            virtual_cluster_identifier: <p>The ARN of the Virtual Cluster which the Managed Endpoint belongs to. </p>
-            execution_role_arn: <p>The IAM Execution Role ARN that will be used by the job run. </p>
-            credential_type: <p>Type of the token requested. Currently supported and default value of this field is “TOKEN.”</p>
-            duration_in_seconds: <p>Duration in seconds for which the session token is valid. The default duration is 15 minutes and the maximum is 12 hours.</p>
-            log_context: <p>String identifier used to separate sections of the execution logs uploaded to S3.</p>
-            client_token: <p>The client idempotency token of the job run request.</p>
+            endpoint_identifier (str): <p>The ARN of the managed endpoint for which the request is submitted. </p>
+            virtual_cluster_identifier (str): <p>The ARN of the Virtual Cluster which the Managed Endpoint belongs to. </p>
+            execution_role_arn (str): <p>The IAM Execution Role ARN that will be used by the job run. </p>
+            credential_type (str): <p>Type of the token requested. Currently supported and default value of this field is “TOKEN.”</p>
+            duration_in_seconds (int, optional): <p>Duration in seconds for which the session token is valid. The default duration is 15 minutes and the maximum is 12 hours.</p>
+            log_context (str, optional): <p>String identifier used to separate sections of the execution logs uploaded to S3.</p>
+            client_token (str, optional): <p>The client idempotency token of the job run request.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1192,13 +1192,13 @@ class AsyncEMRcontainersClient:
         """<p>Lists job runs based on a set of parameters. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
 
         Args:
-            virtual_cluster_id: <p>The ID of the virtual cluster for which to list the job run. </p>
-            created_before: <p>The date and time before which the job runs were submitted.</p>
-            created_after: <p>The date and time after which the job runs were submitted.</p>
-            name: <p>The name of the job run.</p>
-            states: <p>The states of the job run.</p>
-            max_results: <p>The maximum number of job runs that can be listed.</p>
-            next_token: <p>The token for the next set of job runs to return.</p>
+            virtual_cluster_id (str): <p>The ID of the virtual cluster for which to list the job run. </p>
+            created_before (datetime.datetime, optional): <p>The date and time before which the job runs were submitted.</p>
+            created_after (datetime.datetime, optional): <p>The date and time after which the job runs were submitted.</p>
+            name (str, optional): <p>The name of the job run.</p>
+            states (list[capo_emr_containers.types.job_run_state.JobRunState], optional): <p>The states of the job run.</p>
+            max_results (int, optional): <p>The maximum number of job runs that can be listed.</p>
+            next_token (str, optional): <p>The token for the next set of job runs to return.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1312,10 +1312,10 @@ class AsyncEMRcontainersClient:
         """<p>Lists job templates based on a set of parameters. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
 
         Args:
-            created_after: <p>The date and time after which the job templates were created.</p>
-            created_before: <p> The date and time before which the job templates were created.</p>
-            max_results: <p> The maximum number of job templates that can be listed.</p>
-            next_token: <p> The token for the next set of job templates to return.</p>
+            created_after (datetime.datetime, optional): <p>The date and time after which the job templates were created.</p>
+            created_before (datetime.datetime, optional): <p> The date and time before which the job templates were created.</p>
+            max_results (int, optional): <p> The maximum number of job templates that can be listed.</p>
+            next_token (str, optional): <p> The token for the next set of job templates to return.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1420,13 +1420,13 @@ class AsyncEMRcontainersClient:
         """<p>Lists managed endpoints based on a set of parameters. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
 
         Args:
-            virtual_cluster_id: <p>The ID of the virtual cluster.</p>
-            created_before: <p>The date and time before which the endpoints are created.</p>
-            created_after: <p> The date and time after which the endpoints are created.</p>
-            types: <p>The types of the managed endpoints.</p>
-            states: <p>The states of the managed endpoints.</p>
-            max_results: <p>The maximum number of managed endpoints that can be listed.</p>
-            next_token: <p> The token for the next set of managed endpoints to return. </p>
+            virtual_cluster_id (str): <p>The ID of the virtual cluster.</p>
+            created_before (datetime.datetime, optional): <p>The date and time before which the endpoints are created.</p>
+            created_after (datetime.datetime, optional): <p> The date and time after which the endpoints are created.</p>
+            types (list[str], optional): <p>The types of the managed endpoints.</p>
+            states (list[capo_emr_containers.types.endpoint_state.EndpointState], optional): <p>The states of the managed endpoints.</p>
+            max_results (int, optional): <p>The maximum number of managed endpoints that can be listed.</p>
+            next_token (str, optional): <p> The token for the next set of managed endpoints to return. </p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1538,10 +1538,10 @@ class AsyncEMRcontainersClient:
         """<p>Lists security configurations based on a set of parameters. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.</p>
 
         Args:
-            created_after: <p>The date and time after which the security configuration was created.</p>
-            created_before: <p>The date and time before which the security configuration was created.</p>
-            max_results: <p>The maximum number of security configurations the operation can list.</p>
-            next_token: <p>The token for the next set of security configurations to return.</p>
+            created_after (datetime.datetime, optional): <p>The date and time after which the security configuration was created.</p>
+            created_before (datetime.datetime, optional): <p>The date and time before which the security configuration was created.</p>
+            max_results (int, optional): <p>The maximum number of security configurations the operation can list.</p>
+            next_token (str, optional): <p>The token for the next set of security configurations to return.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1622,7 +1622,7 @@ class AsyncEMRcontainersClient:
         """<p>Lists the tags assigned to the resources.</p>
 
         Args:
-            resource_arn: <p>The ARN of tagged resources.</p>
+            resource_arn (str): <p>The ARN of tagged resources.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1687,14 +1687,14 @@ class AsyncEMRcontainersClient:
         """<p>Lists information about the specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
 
         Args:
-            container_provider_id: <p>The container provider ID of the virtual cluster.</p>
-            container_provider_type: <p>The container provider type of the virtual cluster. Amazon EKS is the only supported type as of now.</p>
-            created_after: <p>The date and time after which the virtual clusters are created.</p>
-            created_before: <p>The date and time before which the virtual clusters are created.</p>
-            states: <p>The states of the requested virtual clusters.</p>
-            max_results: <p>The maximum number of virtual clusters that can be listed.</p>
-            next_token: <p>The token for the next set of virtual clusters to return. </p>
-            eks_access_entry_integrated: <p>Optional Boolean that specifies whether the operation should return the virtual clusters that have the access entry integration enabled or disabled. If not specified, the operation returns all applicable virtual clusters.</p>
+            container_provider_id (str, optional): <p>The container provider ID of the virtual cluster.</p>
+            container_provider_type (capo_emr_containers.types.container_provider_type.ContainerProviderType, optional): <p>The container provider type of the virtual cluster. Amazon EKS is the only supported type as of now.</p>
+            created_after (datetime.datetime, optional): <p>The date and time after which the virtual clusters are created.</p>
+            created_before (datetime.datetime, optional): <p>The date and time before which the virtual clusters are created.</p>
+            states (list[capo_emr_containers.types.virtual_cluster_state.VirtualClusterState], optional): <p>The states of the requested virtual clusters.</p>
+            max_results (int, optional): <p>The maximum number of virtual clusters that can be listed.</p>
+            next_token (str, optional): <p>The token for the next set of virtual clusters to return. </p>
+            eks_access_entry_integrated (bool, optional): <p>Optional Boolean that specifies whether the operation should return the virtual clusters that have the access entry integration enabled or disabled. If not specified, the operation returns all applicable virtual clusters.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1825,17 +1825,17 @@ class AsyncEMRcontainersClient:
         """<p>Starts a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
 
         Args:
-            name: <p>The name of the job run.</p>
-            virtual_cluster_id: <p>The virtual cluster ID for which the job run request is submitted.</p>
-            client_token: <p>The client idempotency token of the job run request. </p>
-            execution_role_arn: <p>The execution role ARN for the job run.</p>
-            release_label: <p>The Amazon EMR release version to use for the job run.</p>
-            job_driver: <p>The job driver for the job run.</p>
-            configuration_overrides: <p>The configuration overrides for the job run.</p>
-            tags: <p>The tags assigned to job runs.</p>
-            job_template_id: <p>The job template ID to be used to start the job run.</p>
-            job_template_parameters: <p>The values of job template parameters to start a job run.</p>
-            retry_policy_configuration: <p>The retry policy configuration for the job run.</p>
+            name (str, optional): <p>The name of the job run.</p>
+            virtual_cluster_id (str): <p>The virtual cluster ID for which the job run request is submitted.</p>
+            client_token (str, optional): <p>The client idempotency token of the job run request. </p>
+            execution_role_arn (str, optional): <p>The execution role ARN for the job run.</p>
+            release_label (str, optional): <p>The Amazon EMR release version to use for the job run.</p>
+            job_driver (capo_emr_containers.types.job_driver.JobDriver, optional): <p>The job driver for the job run.</p>
+            configuration_overrides (capo_emr_containers.types.configuration_overrides.ConfigurationOverrides, optional): <p>The configuration overrides for the job run.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to job runs.</p>
+            job_template_id (str, optional): <p>The job template ID to be used to start the job run.</p>
+            job_template_parameters (dict[str, str], optional): <p>The values of job template parameters to start a job run.</p>
+            retry_policy_configuration (capo_emr_containers.types.retry_policy_configuration.RetryPolicyConfiguration, optional): <p>The retry policy configuration for the job run.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1915,8 +1915,8 @@ class AsyncEMRcontainersClient:
         """<p>Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add.</p>
 
         Args:
-            resource_arn: <p>The ARN of resources.</p>
-            tags: <p>The tags assigned to resources.</p>
+            resource_arn (str): <p>The ARN of resources.</p>
+            tags (dict[str, str]): <p>The tags assigned to resources.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -1966,8 +1966,8 @@ class AsyncEMRcontainersClient:
         """<p>Removes tags from resources.</p>
 
         Args:
-            resource_arn: <p>The ARN of resources.</p>
-            tag_keys: <p>The tag keys of the resources.</p>
+            resource_arn (str): <p>The ARN of resources.</p>
+            tag_keys (list[str]): <p>The tag keys of the resources.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>
@@ -2022,9 +2022,9 @@ class AsyncEMRcontainersClient:
         """<p>Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
 
         Args:
-            id: <p>The ID of the virtual cluster to update.</p>
-            scheduler_configuration: <p>The scheduler configuration to apply to the virtual cluster. The new configuration fully replaces the existing one. If you omit <code>maxInQueueJobRuns</code>, the service removes the queue-depth limit. If you omit <code>maxConcurrentJobRuns</code>, the service applies the default limit of 1,000 concurrent job runs.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            id (str): <p>The ID of the virtual cluster to update.</p>
+            scheduler_configuration (capo_emr_containers.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration to apply to the virtual cluster. The new configuration fully replaces the existing one. If you omit <code>maxInQueueJobRuns</code>, the service removes the queue-depth limit. If you omit <code>maxConcurrentJobRuns</code>, the service applies the default limit of 1,000 concurrent job runs.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_emr_containers.errors.internal_server_exception.InternalServerException: <p>This is an internal server exception.</p>

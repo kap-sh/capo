@@ -50,8 +50,8 @@ class Plugin:
         """<p>List AWS Migration Hub Orchestrator plugins.</p>
 
         Args:
-            max_results: <p>The maximum number of plugins that can be returned.</p>
-            next_token: <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of plugins that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -112,8 +112,8 @@ class AsyncPlugin:
         """<p>List AWS Migration Hub Orchestrator plugins.</p>
 
         Args:
-            max_results: <p>The maximum number of plugins that can be returned.</p>
-            next_token: <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of plugins that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

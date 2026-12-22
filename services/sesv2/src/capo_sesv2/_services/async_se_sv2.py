@@ -534,9 +534,9 @@ class AsyncSESv2Client:
         """<p>Associates an S/MIME certificate with an email identity. After the certificate is active, Amazon SES API v2 can add an S/MIME signature to messages that you send from the associated address when signing is enabled on the configuration set used to send the message.</p> <p>The certificate is an X.509 certificate that you manage in Certificate Manager (ACM). You identify it by its Amazon Resource Name (ARN).</p> <ul> <li> <p>If the email identity is a domain, you must specify a <code>FromAddress</code> that belongs to that domain or one of its subdomains. The certificate applies to messages sent from that address.</p> </li> <li> <p>If the email identity is an email address, <code>FromAddress</code> is optional. If you specify it, it must exactly match the email identity.</p> </li> </ul> <p>When the association is created, the certificate begins provisioning and its status is <code>PROVISIONING</code>. The status changes to <code>ACTIVE</code> when the certificate is ready to use for signing. Each email address can have only one certificate association. If an association already exists for the address, this operation returns an error, unless the existing association is in the <code>DEPROVISIONING</code> state.</p>
 
         Args:
-            email_identity: <p>The email identity, either an email address or a domain, to associate the certificate with.</p>
-            from_address: <p>The email address that the certificate applies to. This value is required when the email identity is a domain, and the address must belong to that domain or one of its subdomains. When the email identity is an email address, this value is optional. If you specify it, it must exactly match the email identity.</p>
-            certificate_arn: <p>The Amazon Resource Name (ARN) of the Certificate Manager (ACM) certificate to associate with the email identity.</p>
+            email_identity (str): <p>The email identity, either an email address or a domain, to associate the certificate with.</p>
+            from_address (str, optional): <p>The email address that the certificate applies to. This value is required when the email identity is a domain, and the address must belong to that domain or one of its subdomains. When the email identity is an email address, this value is optional. If you specify it, it must exactly match the email identity.</p>
+            certificate_arn (str): <p>The Amazon Resource Name (ARN) of the Certificate Manager (ACM) certificate to associate with the email identity.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -588,7 +588,7 @@ class AsyncSESv2Client:
         """<p>Retrieves batches of metric data collected based on your sending activity.</p> <p>You can execute this operation no more than 16 times per second, and with at most 160 queries from the batches per second (cumulative).</p>
 
         Args:
-            queries: <p>A list of queries for metrics to be retrieved.</p>
+            queries (list[capo_sesv2.types.batch_get_metric_data_query.BatchGetMetricDataQuery]): <p>A list of queries for metrics to be retrieved.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -637,7 +637,7 @@ class AsyncSESv2Client:
         """<p>Cancels an export job.</p>
 
         Args:
-            job_id: <p>The export job ID.</p>
+            job_id (str): <p>The export job ID.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -717,17 +717,17 @@ class AsyncSESv2Client:
         """<p>Create a configuration set. <i>Configuration sets</i> are groups of rules that you can apply to the emails that you send. You apply a configuration set to an email by specifying the name of the configuration set when you call the Amazon SES API v2. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email. </p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
-            tracking_options: <p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>
-            delivery_options: <p>An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.</p>
-            reputation_options: <p>An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.</p>
-            sending_options: <p>An object that defines whether or not Amazon SES can send email that you send using the configuration set.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the configuration set.</p>
-            suppression_options: <p>An object that contains information about the suppression list preferences for the configuration set. You can optionally include a <code>SuppressionScope</code> to override the tenant or account suppression scope for emails sent using this configuration set.</p>
-            vdm_options: <p>An object that defines the VDM options for emails that you send using the configuration set.</p>
-            archiving_options: <p>An object that defines the MailManager archiving options for emails that you send using the configuration set.</p>
-            message_security_options: <p>The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>
-            contact_list_options: <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+            configuration_set_name (str): <p>The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
+            tracking_options (capo_sesv2.types.tracking_options.TrackingOptions, optional): <p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>
+            delivery_options (capo_sesv2.types.delivery_options.DeliveryOptions, optional): <p>An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.</p>
+            reputation_options (capo_sesv2.types.reputation_options.ReputationOptions, optional): <p>An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.</p>
+            sending_options (capo_sesv2.types.sending_options.SendingOptions, optional): <p>An object that defines whether or not Amazon SES can send email that you send using the configuration set.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the configuration set.</p>
+            suppression_options (capo_sesv2.types.suppression_options.SuppressionOptions, optional): <p>An object that contains information about the suppression list preferences for the configuration set. You can optionally include a <code>SuppressionScope</code> to override the tenant or account suppression scope for emails sent using this configuration set.</p>
+            vdm_options (capo_sesv2.types.vdm_options.VdmOptions, optional): <p>An object that defines the VDM options for emails that you send using the configuration set.</p>
+            archiving_options (capo_sesv2.types.archiving_options.ArchivingOptions, optional): <p>An object that defines the MailManager archiving options for emails that you send using the configuration set.</p>
+            message_security_options (capo_sesv2.types.message_security_options.MessageSecurityOptions, optional): <p>The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.</p>
+            contact_list_options (capo_sesv2.types.contact_list_options.ContactListOptions, optional): <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -800,9 +800,9 @@ class AsyncSESv2Client:
         """<p>Create an event destination. <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p> <p>A single configuration set can include more than one event destination.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set .</p>
-            event_destination_name: <p>A name that identifies the event destination within the configuration set.</p>
-            event_destination: <p>An object that defines the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set .</p>
+            event_destination_name (str): <p>A name that identifies the event destination within the configuration set.</p>
+            event_destination (capo_sesv2.types.event_destination_definition.EventDestinationDefinition): <p>An object that defines the event destination.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -867,12 +867,12 @@ class AsyncSESv2Client:
         """<p>Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list to which the contact should be added.</p>
-            email_address: <p>The contact's email address.</p>
-            topic_preferences: <p>The contact's preferences for being opted-in to or opted-out of topics.</p>
-            unsubscribe_all: <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
-            attributes_data: <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't create the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
-            default_subscription_status: <p>The default subscription status of the contact. If you don't specify a value, the contact uses <code>INHERIT</code>.</p>
+            contact_list_name (str): <p>The name of the contact list to which the contact should be added.</p>
+            email_address (str): <p>The contact's email address.</p>
+            topic_preferences (list[capo_sesv2.types.topic_preference.TopicPreference], optional): <p>The contact's preferences for being opted-in to or opted-out of topics.</p>
+            unsubscribe_all (bool, optional): <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
+            attributes_data (str, optional): <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't create the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
+            default_subscription_status (capo_sesv2.types.default_contact_subscription_status.DefaultContactSubscriptionStatus, optional): <p>The default subscription status of the contact. If you don't specify a value, the contact uses <code>INHERIT</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -944,11 +944,11 @@ class AsyncSESv2Client:
         r"""<p>Creates a contact list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
-            topics: <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
-            description: <p>A description of what the contact list is about.</p>
-            tags: <p>The tags associated with a contact list.</p>
-            attributes_schema: <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is <code>ACTIVE</code> as soon as the contact list is created.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
+            topics (list[capo_sesv2.types.topic.Topic], optional): <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
+            description (str, optional): <p>A description of what the contact list is about.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>The tags associated with a contact list.</p>
+            attributes_schema (dict[str, capo_sesv2.types.contact_attribute_type.ContactAttributeType], optional): <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is <code>ACTIVE</code> as soon as the contact list is created.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1011,13 +1011,13 @@ class AsyncSESv2Client:
         """<p>Creates a new custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the custom verification email template.</p>
-            from_email_address: <p>The email address that the custom verification email is sent from.</p>
-            template_subject: <p>The subject line of the custom verification email.</p>
-            template_content: <p>The content of the custom verification email. The total size of the email must be less than 10 MB. The message body may contain HTML, with some limitations. For more information, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom-faq">Custom verification email frequently asked questions</a> in the <i>Amazon SES Developer Guide</i>.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the custom verification email template.</p>
-            success_redirection_url: <p>The URL that the recipient of the verification email is sent to if his or her address is successfully verified.</p>
-            failure_redirection_url: <p>The URL that the recipient of the verification email is sent to if his or her address is not successfully verified.</p>
+            template_name (str): <p>The name of the custom verification email template.</p>
+            from_email_address (str): <p>The email address that the custom verification email is sent from.</p>
+            template_subject (str): <p>The subject line of the custom verification email.</p>
+            template_content (str): <p>The content of the custom verification email. The total size of the email must be less than 10 MB. The message body may contain HTML, with some limitations. For more information, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom-faq">Custom verification email frequently asked questions</a> in the <i>Amazon SES Developer Guide</i>.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the custom verification email template.</p>
+            success_redirection_url (str): <p>The URL that the recipient of the verification email is sent to if his or her address is successfully verified.</p>
+            failure_redirection_url (str): <p>The URL that the recipient of the verification email is sent to if his or her address is not successfully verified.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1076,9 +1076,9 @@ class AsyncSESv2Client:
         """<p>Create a new pool of dedicated IP addresses. A pool can include one or more dedicated IP addresses that are associated with your Amazon Web Services account. You can associate a pool with a configuration set. When you send an email that uses that configuration set, the message is sent from one of the addresses in the associated pool.</p>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool.</p>
-            tags: <p>An object that defines the tags (keys and values) that you want to associate with the pool.</p>
-            scaling_mode: <p>The type of scaling mode.</p>
+            pool_name (str): <p>The name of the dedicated IP pool.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An object that defines the tags (keys and values) that you want to associate with the pool.</p>
+            scaling_mode (capo_sesv2.types.scaling_mode.ScalingMode, optional): <p>The type of scaling mode.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1135,10 +1135,10 @@ class AsyncSESv2Client:
         """<p>Create a new predictive inbox placement test. Predictive inbox placement tests can help you predict how your messages will be handled by various email providers around the world. When you perform a predictive inbox placement test, you provide a sample message that contains the content that you plan to send to your customers. Amazon SES then sends that message to special email addresses spread across several major email providers. After about 24 hours, the test is complete, and you can use the <code>GetDeliverabilityTestReport</code> operation to view the results of the test.</p>
 
         Args:
-            report_name: <p>A unique name that helps you to identify the predictive inbox placement test when you retrieve the results.</p>
-            from_email_address: <p>The email address that the predictive inbox placement test email was sent from.</p>
-            content: <p>The HTML body of the message that you sent when you performed the predictive inbox placement test.</p>
-            tags: <p>An array of objects that define the tags (keys and values) that you want to associate with the predictive inbox placement test.</p>
+            report_name (str, optional): <p>A unique name that helps you to identify the predictive inbox placement test when you retrieve the results.</p>
+            from_email_address (str): <p>The email address that the predictive inbox placement test email was sent from.</p>
+            content (capo_sesv2.types.email_content.EmailContent): <p>The HTML body of the message that you sent when you performed the predictive inbox placement test.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) that you want to associate with the predictive inbox placement test.</p>
 
         Raises:
             capo_sesv2.errors.account_suspended_exception.AccountSuspendedException: <p>The message can't be sent because the account's ability to send email has been permanently restricted.</p>
@@ -1206,12 +1206,12 @@ class AsyncSESv2Client:
         """<p>Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write any DNS records itself. Your DNS provider publishes them only after you approve them there.</p> <p>To choose which record sets to request, supply the matching block in the request. You can request the following record sets:</p> <ul> <li> <p> <code>Dkim</code> – Easy DKIM.</p> </li> <li> <p> <code>MailFrom</code> – A custom MAIL FROM domain.</p> </li> <li> <p> <code>Dmarc</code> – Domain-based Message Authentication, Reporting, and Conformance (DMARC).</p> </li> <li> <p> <code>Tracking</code> – Open and click tracking.</p> </li> <li> <p> <code>Bimi</code> – Brand Indicators for Message Identification (BIMI).</p> </li> </ul> <p>You must supply at least one of these blocks. If you don't, the request returns a <code>BadRequestException</code>.</p> <p>For each record set that you request, the <code>SetupRecords</code> field in the response reports whether that set was <code>INCLUDED</code> in the URL or <code>SKIPPED</code>. When a set is skipped, the field also reports the reason.</p> <p>Amazon SES skips a record set for one of the following reasons:</p> <ul> <li> <p>The records already exist, and Amazon SES keeps them.</p> </li> <li> <p>The records would conflict with records that Amazon SES manages, or Amazon SES can't resolve the DNS name.</p> </li> <li> <p>The identity has nothing to publish for the set.</p> </li> <li> <p>The identity doesn't use Easy DKIM for signing.</p> </li> </ul> <p>The response includes <code>SetupUrl</code> only when at least one requested record set is <code>INCLUDED</code>. When no record set is included, the response omits <code>SetupUrl</code> and reports the outcome for each requested set. For manual setup, get the DKIM tokens and MAIL FROM domain from <code>GetEmailIdentity</code>.</p> <p>The <code>EmailIdentity</code> that you specify must be a domain identity in your account. If you specify an email address identity, the request returns a <code>BadRequestException</code>. If the domain identity doesn't exist in your account, the request returns a <code>NotFoundException</code>.</p> <p>If the domain's DNS provider doesn't support automatic setup, the request returns a <code>DnsSetupNotSupportedException</code>.</p>
 
         Args:
-            email_identity: <p>The domain identity that the DNS records apply to. This must be a domain identity in your account.</p>
-            dkim: <p>Include this block to request the Easy DKIM CNAME records for the identity.</p>
-            mail_from: <p>Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.</p>
-            dmarc: <p>Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.</p>
-            tracking: <p>Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.</p>
-            bimi: <p>Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at <code>default._bimi</code> below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.</p>
+            email_identity (str): <p>The domain identity that the DNS records apply to. This must be a domain identity in your account.</p>
+            dkim (capo_sesv2.types.dns_setup_dkim.DnsSetupDkim, optional): <p>Include this block to request the Easy DKIM CNAME records for the identity.</p>
+            mail_from (capo_sesv2.types.dns_setup_mail_from.DnsSetupMailFrom, optional): <p>Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.</p>
+            dmarc (capo_sesv2.types.dns_setup_dmarc.DnsSetupDmarc, optional): <p>Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.</p>
+            tracking (capo_sesv2.types.dns_setup_tracking.DnsSetupTracking, optional): <p>Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.</p>
+            bimi (capo_sesv2.types.dns_setup_bimi.DnsSetupBimi, optional): <p>Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at <code>default._bimi</code> below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1288,10 +1288,10 @@ class AsyncSESv2Client:
         """<p>Starts the process of verifying an email identity. An <i>identity</i> is an email address or domain that you use when you send email. Before you can use an identity to send email, you first have to verify it. By verifying an identity, you demonstrate that you're the owner of the identity, and that you've given Amazon SES API v2 permission to send email from the identity.</p> <p>When you verify an email address, Amazon SES sends an email to the address. Your email address is verified as soon as you follow the link in the verification email. </p> <p>When you verify a domain without specifying the <code>DkimSigningAttributes</code> object, this operation provides a set of DKIM tokens. You can convert these tokens into CNAME records, which you then add to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. This verification method is known as <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p> <p>Alternatively, you can perform the verification process by providing your own public-private key pair. This verification method is known as Bring Your Own DKIM (BYODKIM). To use BYODKIM, your call to the <code>CreateEmailIdentity</code> operation has to include the <code>DkimSigningAttributes</code> object. When you specify this object, you provide a selector (a component of the DNS record name that identifies the public key to use for DKIM authentication) and a private key.</p> <p>When you verify a domain, this operation provides a set of DKIM tokens, which you can convert into CNAME tokens. You add these CNAME tokens to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. For some DNS providers, it can take 72 hours or more to complete the domain verification process.</p> <p>Additionally, you can associate an existing configuration set with the email identity that you're verifying.</p>
 
         Args:
-            email_identity: <p>The email address or domain to verify.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the email identity.</p>
-            dkim_signing_attributes: <p>If your request includes this object, Amazon SES configures the identity to use Bring Your Own DKIM (BYODKIM) for DKIM authentication purposes, or, configures the key length to be used for <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p> <p>You can only specify this object if the email identity is a domain, as opposed to an address.</p>
-            configuration_set_name: <p>The configuration set to use by default when sending from this identity. Note that any configuration set defined in the email sending request takes precedence. </p>
+            email_identity (str): <p>The email address or domain to verify.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the email identity.</p>
+            dkim_signing_attributes (capo_sesv2.types.dkim_signing_attributes.DkimSigningAttributes, optional): <p>If your request includes this object, Amazon SES configures the identity to use Bring Your Own DKIM (BYODKIM) for DKIM authentication purposes, or, configures the key length to be used for <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p> <p>You can only specify this object if the email identity is a domain, as opposed to an address.</p>
+            configuration_set_name (str, optional): <p>The configuration set to use by default when sending from this identity. Note that any configuration set defined in the email sending request takes precedence. </p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1360,9 +1360,9 @@ class AsyncSESv2Client:
         """<p>Creates the specified sending authorization policy for the given identity (an email address or a domain).</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            policy_name: <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
-            policy: <p>The text of the policy in JSON format. The policy cannot exceed 4 KB.</p> <p>For information about the syntax of sending authorization policies, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-policies.html">Amazon SES Developer Guide</a>.</p>
+            email_identity (str): <p>The email identity.</p>
+            policy_name (str): <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
+            policy (str): <p>The text of the policy in JSON format. The policy cannot exceed 4 KB.</p> <p>For information about the syntax of sending authorization policies, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-policies.html">Amazon SES Developer Guide</a>.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1416,9 +1416,9 @@ class AsyncSESv2Client:
         """<p>Creates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-personalized-email-api.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the template.</p>
-            template_content: <p>The content of the email template, composed of a subject line, an HTML part, and a text-only part.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the email template.</p>
+            template_name (str): <p>The name of the template.</p>
+            template_content (capo_sesv2.types.email_template_content.EmailTemplateContent): <p>The content of the email template, composed of a subject line, an HTML part, and a text-only part.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the email template.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1471,8 +1471,8 @@ class AsyncSESv2Client:
         """<p>Creates an export job for a data source and destination.</p> <p>Export jobs run asynchronously. This operation returns a <code>JobId</code>. Call <code>GetExportJob</code> with that ID until <code>JobStatus</code> is <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code>. When the status is <code>COMPLETED</code>, download the export file from the pre-signed URL in <code>ExportDestination.S3Url</code>. When the status is <code>FAILED</code>, see <code>FailureInfo</code>. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include <code>S3Url</code> in the request.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            export_data_source: <p>The data source for the export job.</p>
-            export_destination: <p>The destination for the export job. Specify only <code>DataFormat</code>. Do not include <code>S3Url</code> in this request. SES writes the export file to a location that it manages and returns the download URL in <code>GetExportJob</code>.</p>
+            export_data_source (capo_sesv2.types.export_data_source.ExportDataSource): <p>The data source for the export job.</p>
+            export_destination (capo_sesv2.types.export_destination.ExportDestination): <p>The destination for the export job. Specify only <code>DataFormat</code>. Do not include <code>S3Url</code> in this request. SES writes the export file to a location that it manages and returns the download URL in <code>GetExportJob</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1541,8 +1541,8 @@ class AsyncSESv2Client:
         """<p>Creates an import job for a data destination.</p>
 
         Args:
-            import_destination: <p>The destination for the import job.</p>
-            import_data_source: <p>The data source for the import job.</p>
+            import_destination (capo_sesv2.types.import_destination.ImportDestination): <p>The destination for the import job.</p>
+            import_data_source (capo_sesv2.types.import_data_source.ImportDataSource): <p>The data source for the import job.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1593,9 +1593,9 @@ class AsyncSESv2Client:
         """<p>Creates a multi-region endpoint (global-endpoint).</p> <p>The primary region is going to be the AWS-Region where the operation is executed. The secondary region has to be provided in request's parameters. From the data flow standpoint there is no difference between primary and secondary regions - sending traffic is divided between the two. The primary region is the region where the resource has been created and where it can be managed. </p>
 
         Args:
-            endpoint_name: <p>The name of the multi-region endpoint (global-endpoint).</p>
-            details: <p>Contains details of a multi-region endpoint (global-endpoint) being created.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the multi-region endpoint (global-endpoint).</p>
+            endpoint_name (str): <p>The name of the multi-region endpoint (global-endpoint).</p>
+            details (capo_sesv2.types.details.Details): <p>Contains details of a multi-region endpoint (global-endpoint) being created.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the multi-region endpoint (global-endpoint).</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1651,9 +1651,9 @@ class AsyncSESv2Client:
         """<p>Create a tenant.</p> <p> <i>Tenants</i> are logical containers that group related SES resources together. Each tenant can have its own set of resources like email identities, configuration sets, and templates, along with reputation metrics and sending status. This helps isolate and manage email sending for different customers or business units within your Amazon SES API v2 account.</p> <p>You can optionally specify <code>SuppressionAttributes</code> to configure tenant-level suppression at creation time. When tenant-level suppression is enabled, Amazon SES maintains a separate suppression list for the tenant instead of using the account-level suppression list.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to create. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
-            tags: <p>An array of objects that define the tags (keys and values) to associate with the tenant</p>
-            suppression_attributes: <p>An object that contains information about the suppression list preferences for the tenant. Use this to configure tenant-level suppression at creation time.</p>
+            tenant_name (str): <p>The name of the tenant to create. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.</p>
+            tags (list[capo_sesv2.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) to associate with the tenant</p>
+            suppression_attributes (capo_sesv2.types.tenant_suppression_attributes.TenantSuppressionAttributes, optional): <p>An object that contains information about the suppression list preferences for the tenant. Use this to configure tenant-level suppression at creation time.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1707,8 +1707,8 @@ class AsyncSESv2Client:
         """<p>Associate a resource with a tenant.</p> <p> <i>Resources</i> can be email identities, configuration sets, or email templates. When you associate a resource with a tenant, you can use that resource when sending emails on behalf of that tenant.</p> <p>A single resource can be associated with multiple tenants, allowing for resource sharing across different tenants while maintaining isolation in email sending operations.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to associate the resource with.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to associate with the tenant.</p>
+            tenant_name (str): <p>The name of the tenant to associate the resource with.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to associate with the tenant.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -1758,7 +1758,7 @@ class AsyncSESv2Client:
         """<p>Delete an existing configuration set.</p> <p> <i>Configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1808,8 +1808,8 @@ class AsyncSESv2Client:
         """<p>Delete an event destination.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination to delete.</p>
-            event_destination_name: <p>The name of the event destination to delete.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination to delete.</p>
+            event_destination_name (str): <p>The name of the event destination to delete.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1859,8 +1859,8 @@ class AsyncSESv2Client:
         """<p>Removes a contact from a contact list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list from which the contact should be removed.</p>
-            email_address: <p>The contact's email address.</p>
+            contact_list_name (str): <p>The name of the contact list from which the contact should be removed.</p>
+            email_address (str): <p>The contact's email address.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1909,7 +1909,7 @@ class AsyncSESv2Client:
         """<p>Deletes a contact list and all of the contacts on that list.</p> <p>While a configuration set uses the contact list in its <code>ContactListOptions</code>, the request fails.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1958,7 +1958,7 @@ class AsyncSESv2Client:
         """<p>Deletes an existing custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the custom verification email template that you want to delete.</p>
+            template_name (str): <p>The name of the custom verification email template that you want to delete.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2006,7 +2006,7 @@ class AsyncSESv2Client:
         """<p>Delete a dedicated IP pool.</p>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool that you want to delete.</p>
+            pool_name (str): <p>The name of the dedicated IP pool that you want to delete.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2055,7 +2055,7 @@ class AsyncSESv2Client:
         """<p>Deletes an email identity. An identity can be either an email address or a domain name.</p>
 
         Args:
-            email_identity: <p>The identity (that is, the email address or domain) to delete.</p>
+            email_identity (str): <p>The identity (that is, the email address or domain) to delete.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2105,8 +2105,8 @@ class AsyncSESv2Client:
         """<p>Deletes the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            policy_name: <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
+            email_identity (str): <p>The email identity.</p>
+            policy_name (str): <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2155,7 +2155,7 @@ class AsyncSESv2Client:
         """<p>Deletes an email template.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the template to be deleted.</p>
+            template_name (str): <p>The name of the template to be deleted.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2203,7 +2203,7 @@ class AsyncSESv2Client:
         """<p>Deletes a multi-region endpoint (global-endpoint).</p> <p>Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be deleted.</p>
 
         Args:
-            endpoint_name: <p>The name of the multi-region endpoint (global-endpoint) to be deleted.</p>
+            endpoint_name (str): <p>The name of the multi-region endpoint (global-endpoint) to be deleted.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2253,8 +2253,8 @@ class AsyncSESv2Client:
         """<p>Removes an email address from the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the <code>TenantName</code> parameter. If you omit <code>TenantName</code>, the address is removed from the account-level suppression list.</p>
 
         Args:
-            email_address: <p>The suppressed email destination to remove from the suppression list for your account or for the specified tenant.</p>
-            tenant_name: <p>The name of the tenant whose suppression list you want to remove the address from. If you omit this parameter, the address is removed from the account-level suppression list.</p>
+            email_address (str): <p>The suppressed email destination to remove from the suppression list for your account or for the specified tenant.</p>
+            tenant_name (str, optional): <p>The name of the tenant whose suppression list you want to remove the address from. If you omit this parameter, the address is removed from the account-level suppression list.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2304,7 +2304,7 @@ class AsyncSESv2Client:
         """<p>Delete an existing tenant.</p> <p>When you delete a tenant, its associations with resources are removed, but the resources themselves are not deleted.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to delete.</p>
+            tenant_name (str): <p>The name of the tenant to delete.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2353,8 +2353,8 @@ class AsyncSESv2Client:
         """<p>Delete an association between a tenant and a resource.</p> <p>When you delete a tenant-resource association, the resource itself is not deleted, only its association with the specific tenant is removed. After removal, the resource will no longer be available for use with that tenant's email sending operations.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to remove the resource association from.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove from the tenant association.</p>
+            tenant_name (str): <p>The name of the tenant to remove the resource association from.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove from the tenant association.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2404,8 +2404,8 @@ class AsyncSESv2Client:
         """<p>Removes the association between an S/MIME certificate and an email identity. After the association is removed, Amazon SES API v2 stops adding an S/MIME signature to messages sent from that address.</p> <p>If the email identity is a domain, specify the <code>FromAddress</code> whose certificate association you want to remove.</p> <p>This operation is idempotent. If the specified email identity exists but there's no matching certificate association, the operation succeeds without making any changes. Amazon SES API v2 returns a <code>NotFoundException</code> only when the specified email identity doesn't exist.</p>
 
         Args:
-            email_identity: <p>The email identity whose certificate association you want to remove.</p>
-            from_address: <p>The email address whose certificate association you want to remove. This value is required when the email identity is a domain. When the email identity is an email address, this value is optional.</p>
+            email_identity (str): <p>The email identity whose certificate association you want to remove.</p>
+            from_address (str, optional): <p>The email address whose certificate association you want to remove. This value is required when the email identity is a domain. When the email identity is an email address, this value is optional.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2502,7 +2502,7 @@ class AsyncSESv2Client:
         """<p>Retrieve a list of the blacklists that your dedicated IP addresses appear on.</p>
 
         Args:
-            blacklist_item_names: <p>A list of IP addresses that you want to retrieve blacklist information about. You can only specify the dedicated IP addresses that you use to send email using Amazon SES or Amazon Pinpoint.</p>
+            blacklist_item_names (list[str]): <p>A list of IP addresses that you want to retrieve blacklist information about. You can only specify the dedicated IP addresses that you use to send email using Amazon SES or Amazon Pinpoint.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2550,7 +2550,7 @@ class AsyncSESv2Client:
         """<p>Get information about an existing configuration set, including the dedicated IP pool that it's associated with, whether or not it's enabled for sending email, and more.</p> <p> <i>Configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2598,7 +2598,7 @@ class AsyncSESv2Client:
         """<p>Retrieve a list of event destinations that are associated with a configuration set.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2647,8 +2647,8 @@ class AsyncSESv2Client:
         """<p>Returns a contact from a contact list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list to which the contact belongs.</p>
-            email_address: <p>The contact's email address.</p>
+            contact_list_name (str): <p>The name of the contact list to which the contact belongs.</p>
+            email_address (str): <p>The contact's email address.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2705,7 +2705,7 @@ class AsyncSESv2Client:
         """<p>Returns contact list metadata. It does not return any information about the contacts present in the list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2753,7 +2753,7 @@ class AsyncSESv2Client:
         """<p>Returns the custom email verification template for the template name you specify.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the custom verification email template that you want to retrieve.</p>
+            template_name (str): <p>The name of the custom verification email template that you want to retrieve.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2801,7 +2801,7 @@ class AsyncSESv2Client:
         """<p>Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with, as well information about the automatic warm-up process for the address.</p>
 
         Args:
-            ip: <p>The IP address that you want to obtain more information about. The value you specify has to be a dedicated IP address that's assocaited with your Amazon Web Services account.</p>
+            ip (str): <p>The IP address that you want to obtain more information about. The value you specify has to be a dedicated IP address that's assocaited with your Amazon Web Services account.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2849,7 +2849,7 @@ class AsyncSESv2Client:
         """<p>Retrieve information about the dedicated pool.</p>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool to retrieve.</p>
+            pool_name (str): <p>The name of the dedicated IP pool to retrieve.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2899,9 +2899,9 @@ class AsyncSESv2Client:
         """<p>List the dedicated IP addresses that are associated with your Amazon Web Services account.</p>
 
         Args:
-            pool_name: <p>The name of the IP pool that the dedicated IP address is associated with.</p>
-            next_token: <p>A token returned from a previous call to <code>GetDedicatedIps</code> to indicate the position of the dedicated IP pool in the list of IP pools.</p>
-            page_size: <p>The number of results to show in a single call to <code>GetDedicatedIpsRequest</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            pool_name (str, optional): <p>The name of the IP pool that the dedicated IP address is associated with.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>GetDedicatedIps</code> to indicate the position of the dedicated IP pool in the list of IP pools.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>GetDedicatedIpsRequest</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3015,7 +3015,7 @@ class AsyncSESv2Client:
         """<p>Retrieve the results of a predictive inbox placement test.</p>
 
         Args:
-            report_id: <p>A unique string that identifies the predictive inbox placement test.</p>
+            report_id (str): <p>A unique string that identifies the predictive inbox placement test.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3063,7 +3063,7 @@ class AsyncSESv2Client:
         """<p>Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the campaign sent email by using a domain that the Deliverability dashboard is enabled for.</p>
 
         Args:
-            campaign_id: <p>The unique identifier for the campaign. The Deliverability dashboard automatically generates and assigns this identifier to a campaign.</p>
+            campaign_id (str): <p>The unique identifier for the campaign. The Deliverability dashboard automatically generates and assigns this identifier to a campaign.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3113,9 +3113,9 @@ class AsyncSESv2Client:
         """<p>Retrieve inbox placement and engagement rates for the domains that you use to send email.</p>
 
         Args:
-            domain: <p>The domain that you want to obtain deliverability metrics for.</p>
-            start_date: <p>The first day (in Unix time) that you want to obtain domain deliverability metrics for.</p>
-            end_date: <p>The last day (in Unix time) that you want to obtain domain deliverability metrics for. The <code>EndDate</code> that you specify has to be less than or equal to 30 days after the <code>StartDate</code>.</p>
+            domain (str): <p>The domain that you want to obtain deliverability metrics for.</p>
+            start_date (datetime.datetime): <p>The first day (in Unix time) that you want to obtain domain deliverability metrics for.</p>
+            end_date (datetime.datetime): <p>The last day (in Unix time) that you want to obtain domain deliverability metrics for. The <code>EndDate</code> that you specify has to be less than or equal to 30 days after the <code>StartDate</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3165,7 +3165,7 @@ class AsyncSESv2Client:
         """<p>Provides validation insights about a specific email address, including syntax validation, DNS record checks, mailbox existence, and other deliverability factors.</p>
 
         Args:
-            email_address: <p>The email address to analyze for validation insights.</p>
+            email_address (str): <p>The email address to analyze for validation insights.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3218,7 +3218,7 @@ class AsyncSESv2Client:
         """<p>Provides information about a specific identity, including the identity's verification status, sending authorization policies, its DKIM authentication status, and its custom Mail-From settings.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
+            email_identity (str): <p>The email identity.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3266,7 +3266,7 @@ class AsyncSESv2Client:
         """<p>Returns the requested sending authorization policies for the given identity (an email address or a domain). The policies are returned as a map of policy names to policy contents. You can retrieve a maximum of 20 policies at a time.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
+            email_identity (str): <p>The email identity.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3314,7 +3314,7 @@ class AsyncSESv2Client:
         """<p>Displays the template object (which includes the subject line, HTML part and text part) for the template you specify.</p> <p>You can execute this operation no more than 50 times per second.</p>
 
         Args:
-            template_name: <p>The name of the template.</p>
+            template_name (str): <p>The name of the template.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3362,7 +3362,7 @@ class AsyncSESv2Client:
         """<p>Provides information about an export job.</p> <p>When the job status is <code>COMPLETED</code>, the response includes a pre-signed URL in <code>ExportDestination.S3Url</code> that you use to download the export file.</p>
 
         Args:
-            job_id: <p>The export job ID.</p>
+            job_id (str): <p>The export job ID.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3459,7 +3459,7 @@ class AsyncSESv2Client:
         """<p>Provides information about an import job.</p>
 
         Args:
-            job_id: <p>The ID of the import job.</p>
+            job_id (str): <p>The ID of the import job.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3507,7 +3507,7 @@ class AsyncSESv2Client:
         """<p>Provides information about a specific message, including the from address, the subject, the recipient address, email tags, as well as events associated with the message.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            message_id: <p> A <code>MessageId</code> is a unique identifier for a message, and is returned when sending emails through Amazon SES. </p>
+            message_id (str): <p> A <code>MessageId</code> is a unique identifier for a message, and is returned when sending emails through Amazon SES. </p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3565,7 +3565,7 @@ class AsyncSESv2Client:
         """<p>Displays the multi-region endpoint (global-endpoint) configuration.</p> <p>Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be displayed.</p>
 
         Args:
-            endpoint_name: <p>The name of the multi-region endpoint (global-endpoint).</p>
+            endpoint_name (str): <p>The name of the multi-region endpoint (global-endpoint).</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3613,7 +3613,7 @@ class AsyncSESv2Client:
         """<p>Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.</p>
 
         Args:
-            recommendation_id: <p>The ID of the recommendation to retrieve.</p>
+            recommendation_id (str): <p>The ID of the recommendation to retrieve.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3663,8 +3663,8 @@ class AsyncSESv2Client:
         """<p>Retrieve information about a specific reputation entity, including its reputation management policy, customer-managed status, Amazon Web Services Amazon SES-managed status, and aggregate sending status.</p> <p> <i>Reputation entities</i> represent resources in your Amazon SES account that have reputation tracking and management capabilities. The reputation impact reflects the highest impact reputation finding for the entity. Reputation findings can be retrieved using the <code>ListRecommendations</code> operation.</p>
 
         Args:
-            reputation_entity_reference: <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
-            reputation_entity_type: <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
+            reputation_entity_reference (str): <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
+            reputation_entity_type (capo_sesv2.types.reputation_entity_type.ReputationEntityType): <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3714,8 +3714,8 @@ class AsyncSESv2Client:
         """<p>Retrieves information about a specific email address that's on the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the <code>TenantName</code> parameter. If you omit <code>TenantName</code>, the operation targets the account-level suppression list.</p>
 
         Args:
-            email_address: <p>The email address that's on the suppression list for your account or for the specified tenant.</p>
-            tenant_name: <p>The name of the tenant whose suppression list you want to query. If you omit this parameter, the operation targets the account-level suppression list.</p>
+            email_address (str): <p>The email address that's on the suppression list for your account or for the specified tenant.</p>
+            tenant_name (str, optional): <p>The name of the tenant whose suppression list you want to query. If you omit this parameter, the operation targets the account-level suppression list.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3765,7 +3765,7 @@ class AsyncSESv2Client:
         """<p>Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending status, and suppression attributes.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to retrieve information about.</p>
+            tenant_name (str): <p>The name of the tenant to retrieve information about.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3817,9 +3817,9 @@ class AsyncSESv2Client:
         """<p>List all of the configuration sets associated with your account in the current region.</p> <p> <i>Configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            filter: <p>An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.</p>
-            next_token: <p>A token returned from a previous call to <code>ListConfigurationSets</code> to indicate the position in the list of configuration sets.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListConfigurationSets</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            filter (dict[capo_sesv2.types.configuration_set_filter_key.ConfigurationSetFilterKey, str], optional): <p>An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListConfigurationSets</code> to indicate the position in the list of configuration sets.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListConfigurationSets</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3895,8 +3895,8 @@ class AsyncSESv2Client:
         """<p>Lists all of the contact lists available.</p> <p>If your output includes a "NextToken" field with a string value, this indicates there may be additional contacts on the filtered list - regardless of the number of contacts returned.</p>
 
         Args:
-            page_size: <p>Maximum number of contact lists to return at once. Use this parameter to paginate results. If additional contact lists exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional lists.</p>
-            next_token: <p>A string token indicating that there might be additional contact lists available to be listed. Use the token provided in the Response to use in the subsequent call to ListContactLists with the same parameters to retrieve the next page of contact lists.</p>
+            page_size (int, optional): <p>Maximum number of contact lists to return at once. Use this parameter to paginate results. If additional contact lists exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional lists.</p>
+            next_token (str, optional): <p>A string token indicating that there might be additional contact lists available to be listed. Use the token provided in the Response to use in the subsequent call to ListContactLists with the same parameters to retrieve the next page of contact lists.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -3973,11 +3973,11 @@ class AsyncSESv2Client:
         r"""<p>Lists the contacts present in a specific contact list.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
-            filter: <p>A filter that can be applied to a list of contacts.</p>
-            page_size: <p>The number of contacts that may be returned at once, which is dependent on if there are more or less contacts than the value of the PageSize. Use this parameter to paginate results. If additional contacts exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional contacts.</p>
-            next_token: <p>A string token indicating that there might be additional contacts available to be listed. Use the token provided in the Response to use in the subsequent call to ListContacts with the same parameters to retrieve the next page of contacts.</p>
-            attributes_to_get: <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p> <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>[</code>, <code>]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p> <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
+            filter (capo_sesv2.types.list_contacts_filter.ListContactsFilter, optional): <p>A filter that can be applied to a list of contacts.</p>
+            page_size (int, optional): <p>The number of contacts that may be returned at once, which is dependent on if there are more or less contacts than the value of the PageSize. Use this parameter to paginate results. If additional contacts exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional contacts.</p>
+            next_token (str, optional): <p>A string token indicating that there might be additional contacts available to be listed. Use the token provided in the Response to use in the subsequent call to ListContacts with the same parameters to retrieve the next page of contacts.</p>
+            attributes_to_get (list[str], optional): <p>The names of the contact attributes to return in the <code>AttributesData</code> of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, <code>ListContacts</code> doesn't return attribute data.</p> <p>To return every attribute in the contact attributes schema of the contact list, specify <code>*</code> as the only name in the list. If the list contains <code>*</code> and any other name, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has a contact attributes schema, each name other than <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p> <p>If the contact list has no schema, each name other than <code>*</code> must still be a valid attribute path, or Amazon SES API v2 rejects the request with a <code>BadRequestException</code>. A period (.) separates nesting levels, so <code>address.city</code> names the <code>city</code> value inside <code>address</code>, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain <code>[</code>, <code>]</code>, or <code>\</code>, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each contact. A stored key that itself contains a period can be returned only with <code>*</code>.</p> <p>A request that specifies one or more names also requires permission for <code>ses:GetContact</code> on the contact list, in addition to <code>ses:ListContacts</code>. Without that permission, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4081,8 +4081,8 @@ class AsyncSESv2Client:
         """<p>Lists the existing custom verification email templates for your account in the current Amazon Web Services Region.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListCustomVerificationEmailTemplates</code> to indicate the position in the list of custom verification email templates.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListCustomVerificationEmailTemplates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 50.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListCustomVerificationEmailTemplates</code> to indicate the position in the list of custom verification email templates.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListCustomVerificationEmailTemplates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 50.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4154,8 +4154,8 @@ class AsyncSESv2Client:
         """<p>List all of the dedicated IP pools that exist in your Amazon Web Services account in the current Region.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListDedicatedIpPools</code> to indicate the position in the list of dedicated IP pools.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListDedicatedIpPools</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListDedicatedIpPools</code> to indicate the position in the list of dedicated IP pools.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListDedicatedIpPools</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4225,8 +4225,8 @@ class AsyncSESv2Client:
         """<p>Show a list of the predictive inbox placement tests that you've performed, regardless of their statuses. For predictive inbox placement tests that are complete, you can use the <code>GetDeliverabilityTestReport</code> operation to view the results.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListDeliverabilityTestReports</code> to indicate the position in the list of predictive inbox placement tests.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListDeliverabilityTestReports</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListDeliverabilityTestReports</code> to indicate the position in the list of predictive inbox placement tests.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListDeliverabilityTestReports</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4300,11 +4300,11 @@ class AsyncSESv2Client:
         """<p>Retrieve deliverability data for all the campaigns that used a specific domain to send email during a specified time range. This data is available for a domain only if you enabled the Deliverability dashboard for the domain.</p>
 
         Args:
-            start_date: <p>The first day that you want to obtain deliverability data for.</p>
-            end_date: <p>The last day that you want to obtain deliverability data for. This value has to be less than or equal to 30 days after the value of the <code>StartDate</code> parameter.</p>
-            subscribed_domain: <p>The domain to obtain deliverability data for.</p>
-            next_token: <p>A token that’s returned from a previous call to the <code>ListDomainDeliverabilityCampaigns</code> operation. This token indicates the position of a campaign in the list of campaigns.</p>
-            page_size: <p>The maximum number of results to include in response to a single call to the <code>ListDomainDeliverabilityCampaigns</code> operation. If the number of results is larger than the number that you specify in this parameter, the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            start_date (datetime.datetime): <p>The first day that you want to obtain deliverability data for.</p>
+            end_date (datetime.datetime): <p>The last day that you want to obtain deliverability data for. This value has to be less than or equal to 30 days after the value of the <code>StartDate</code> parameter.</p>
+            subscribed_domain (str): <p>The domain to obtain deliverability data for.</p>
+            next_token (str, optional): <p>A token that’s returned from a previous call to the <code>ListDomainDeliverabilityCampaigns</code> operation. This token indicates the position of a campaign in the list of campaigns.</p>
+            page_size (int, optional): <p>The maximum number of results to include in response to a single call to the <code>ListDomainDeliverabilityCampaigns</code> operation. If the number of results is larger than the number that you specify in this parameter, the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4386,9 +4386,9 @@ class AsyncSESv2Client:
         """<p>Returns a list of all of the email identities that are associated with your Amazon Web Services account. An identity can be either an email address or a domain. This operation returns identities that are verified as well as those that aren't. This operation returns identities that are associated with Amazon SES and Amazon Pinpoint.</p>
 
         Args:
-            filter: <p>An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.</p>
-            next_token: <p>A token returned from a previous call to <code>ListEmailIdentities</code> to indicate the position in the list of identities.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListEmailIdentities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
+            filter (dict[capo_sesv2.types.identity_filter_key.IdentityFilterKey, str], optional): <p>An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListEmailIdentities</code> to indicate the position in the list of identities.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListEmailIdentities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4463,9 +4463,9 @@ class AsyncSESv2Client:
         """<p>Lists the S/MIME certificates that are associated with the specified email identity. The results include certificates in all states, such as <code>PROVISIONING</code>, <code>ACTIVE</code>, <code>INACTIVE</code>, <code>DEPROVISIONING</code>, and <code>FAILED</code>.</p> <p>If a certificate has passed its expiration time, it's returned with a status of <code>FAILED</code>.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully. When there are more results than fit in a single response, the response includes a <code>NextToken</code> value that you use in a subsequent call to retrieve the next set of results.</p>
 
         Args:
-            email_identity: <p>The email identity whose certificate associations you want to list.</p>
-            next_token: <p>A token returned from a previous call to <code>ListEmailIdentityCertificates</code> to indicate the position in the list of certificates.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListEmailIdentityCertificates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            email_identity (str): <p>The email identity whose certificate associations you want to list.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListEmailIdentityCertificates</code> to indicate the position in the list of certificates.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListEmailIdentityCertificates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4542,8 +4542,8 @@ class AsyncSESv2Client:
         """<p>Lists the email templates present in your Amazon SES account in the current Amazon Web Services Region.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListEmailTemplates</code> to indicate the position in the list of email templates.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListEmailTemplates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 100.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListEmailTemplates</code> to indicate the position in the list of email templates.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListEmailTemplates</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 100.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4617,10 +4617,10 @@ class AsyncSESv2Client:
         """<p>Lists all of the export jobs.</p>
 
         Args:
-            next_token: <p>The pagination token returned from a previous call to <code>ListExportJobs</code> to indicate the position in the list of export jobs.</p>
-            page_size: <p>Maximum number of export jobs to return at once. Use this parameter to paginate results. If additional export jobs exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent calls to <code>ListExportJobs</code> to retrieve additional export jobs.</p>
-            export_source_type: <p>A value used to list export jobs that have a certain <code>ExportSourceType</code>.</p>
-            job_status: <p>A value used to list export jobs that have a certain <code>JobStatus</code>.</p>
+            next_token (str, optional): <p>The pagination token returned from a previous call to <code>ListExportJobs</code> to indicate the position in the list of export jobs.</p>
+            page_size (int, optional): <p>Maximum number of export jobs to return at once. Use this parameter to paginate results. If additional export jobs exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent calls to <code>ListExportJobs</code> to retrieve additional export jobs.</p>
+            export_source_type (capo_sesv2.types.export_source_type.ExportSourceType, optional): <p>A value used to list export jobs that have a certain <code>ExportSourceType</code>.</p>
+            job_status (capo_sesv2.types.job_status.JobStatus, optional): <p>A value used to list export jobs that have a certain <code>JobStatus</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4703,9 +4703,9 @@ class AsyncSESv2Client:
         """<p>Lists all of the import jobs.</p>
 
         Args:
-            import_destination_type: <p>The destination of the import job, which can be used to list import jobs that have a certain <code>ImportDestinationType</code>.</p>
-            next_token: <p>A string token indicating that there might be additional import jobs available to be listed. Copy this token to a subsequent call to <code>ListImportJobs</code> with the same parameters to retrieve the next page of import jobs.</p>
-            page_size: <p>Maximum number of import jobs to return at once. Use this parameter to paginate results. If additional import jobs exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional addresses.</p>
+            import_destination_type (capo_sesv2.types.import_destination_type.ImportDestinationType, optional): <p>The destination of the import job, which can be used to list import jobs that have a certain <code>ImportDestinationType</code>.</p>
+            next_token (str, optional): <p>A string token indicating that there might be additional import jobs available to be listed. Copy this token to a subsequent call to <code>ListImportJobs</code> with the same parameters to retrieve the next page of import jobs.</p>
+            page_size (int, optional): <p>Maximum number of import jobs to return at once. Use this parameter to paginate results. If additional import jobs exist beyond the specified limit, the <code>NextToken</code> element is sent in the response. Use the <code>NextToken</code> value in subsequent requests to retrieve additional addresses.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4781,8 +4781,8 @@ class AsyncSESv2Client:
         """<p>List the multi-region endpoints (global-endpoints).</p> <p>Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed will be listed.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListMultiRegionEndpoints</code> to indicate the position in the list of multi-region endpoints (global-endpoints).</p>
-            page_size: <p>The number of results to show in a single call to <code>ListMultiRegionEndpoints</code>. If the number of results is larger than the number you specified in this parameter, the response includes a <code>NextToken</code> element that you can use to retrieve the next page of results. </p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListMultiRegionEndpoints</code> to indicate the position in the list of multi-region endpoints (global-endpoints).</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListMultiRegionEndpoints</code>. If the number of results is larger than the number you specified in this parameter, the response includes a <code>NextToken</code> element that you can use to retrieve the next page of results. </p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4859,11 +4859,11 @@ class AsyncSESv2Client:
         """<p>Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.</p>
 
         Args:
-            recommendation_id: <p>The ID of the recommendation whose history you want to list.</p>
-            type: <p>Lists only the events of this type. Without it, the list has every type.</p>
-            sort_order: <p>The order of the events by <code>Timestamp</code>. The default is <code>DESCENDING</code>, which lists the newest event first.</p>
-            next_token: <p>A token returned from a previous call to <code>ListRecommendationEvents</code> to indicate the position in the list of events.</p>
-            page_size: <p>The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a <code>NextToken</code>, use it to continue listing events.</p>
+            recommendation_id (str): <p>The ID of the recommendation whose history you want to list.</p>
+            type (capo_sesv2.types.recommendation_event_type.RecommendationEventType, optional): <p>Lists only the events of this type. Without it, the list has every type.</p>
+            sort_order (capo_sesv2.types.sort_order.SortOrder, optional): <p>The order of the events by <code>Timestamp</code>. The default is <code>DESCENDING</code>, which lists the newest event first.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListRecommendationEvents</code> to indicate the position in the list of events.</p>
+            page_size (int, optional): <p>The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a <code>NextToken</code>, use it to continue listing events.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -4966,9 +4966,9 @@ class AsyncSESv2Client:
         """<p>Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            filter: <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p> <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
-            next_token: <p>A token returned from a previous call to <code>ListRecommendations</code> to indicate the position in the list of recommendations.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListRecommendations</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 100.</p>
+            filter (dict[capo_sesv2.types.list_recommendations_filter_key.ListRecommendationsFilterKey, str], optional): <p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their values.</p> <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code> values to match any of the specified statuses. The filter <code>{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}</code> matches delivery recommendations with either status.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListRecommendations</code> to indicate the position in the list of recommendations.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListRecommendations</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 1, and can be no more than 100.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5048,9 +5048,9 @@ class AsyncSESv2Client:
         """<p>List reputation entities in your Amazon SES account in the current Amazon Web Services Region. You can filter the results by entity type, reputation impact, sending status, or entity reference prefix.</p> <p> <i>Reputation entities</i> represent resources in your account that have reputation tracking and management capabilities. Use this operation to get an overview of all entities and their current reputation status.</p>
 
         Args:
-            filter: <p>An object that contains filters to apply when listing reputation entities. You can filter by entity type, reputation impact, sending status, or entity reference prefix.</p>
-            next_token: <p>A token returned from a previous call to <code>ListReputationEntities</code> to indicate the position in the list of reputation entities.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListReputationEntities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            filter (dict[capo_sesv2.types.reputation_entity_filter_key.ReputationEntityFilterKey, str], optional): <p>An object that contains filters to apply when listing reputation entities. You can filter by entity type, reputation impact, sending status, or entity reference prefix.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListReputationEntities</code> to indicate the position in the list of reputation entities.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListReputationEntities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5129,9 +5129,9 @@ class AsyncSESv2Client:
         """<p>List all tenants associated with a specific resource.</p> <p>This operation returns a list of tenants that are associated with the specified resource. This is useful for understanding which tenants are currently using a particular resource such as an email identity, configuration set, or email template.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list associated tenants for.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListResourceTenants</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            next_token: <p>A token returned from a previous call to <code>ListResourceTenants</code> to indicate the position in the list of resource tenants.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list associated tenants for.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListResourceTenants</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListResourceTenants</code> to indicate the position in the list of resource tenants.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5214,12 +5214,12 @@ class AsyncSESv2Client:
         """<p>Retrieves a list of email addresses that are on the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the <code>TenantName</code> parameter. If you omit <code>TenantName</code>, the operation targets the account-level suppression list.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant whose suppression list you want to retrieve. If you omit this parameter, the operation targets the account-level suppression list.</p>
-            reasons: <p>The factors that caused the email address to be added to the suppression list for your account or for a specific tenant.</p>
-            start_date: <p>Used to filter the list of suppressed email destinations so that it only includes addresses that were added to the list after a specific date.</p>
-            end_date: <p>Used to filter the list of suppressed email destinations so that it only includes addresses that were added to the list before a specific date.</p>
-            next_token: <p>A token returned from a previous call to <code>ListSuppressedDestinations</code> to indicate the position in the list of suppressed email addresses.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListSuppressedDestinations</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            tenant_name (str, optional): <p>The name of the tenant whose suppression list you want to retrieve. If you omit this parameter, the operation targets the account-level suppression list.</p>
+            reasons (list[capo_sesv2.types.suppression_list_reason.SuppressionListReason], optional): <p>The factors that caused the email address to be added to the suppression list for your account or for a specific tenant.</p>
+            start_date (datetime.datetime, optional): <p>Used to filter the list of suppressed email destinations so that it only includes addresses that were added to the list after a specific date.</p>
+            end_date (datetime.datetime, optional): <p>Used to filter the list of suppressed email destinations so that it only includes addresses that were added to the list before a specific date.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListSuppressedDestinations</code> to indicate the position in the list of suppressed email addresses.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListSuppressedDestinations</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5308,7 +5308,7 @@ class AsyncSESv2Client:
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to retrieve tag information for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to retrieve tag information for.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5361,10 +5361,10 @@ class AsyncSESv2Client:
         """<p>List all resources associated with a specific tenant.</p> <p>This operation returns a list of resources (email identities, configuration sets, or email templates) that are associated with the specified tenant. You can optionally filter the results by resource type.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to list resources for.</p>
-            filter: <p>A map of filter keys and values for filtering the list of tenant resources. Currently, the only supported filter key is <code>RESOURCE_TYPE</code>.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListTenantResources</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            next_token: <p>A token returned from a previous call to <code>ListTenantResources</code> to indicate the position in the list of tenant resources.</p>
+            tenant_name (str): <p>The name of the tenant to list resources for.</p>
+            filter (dict[capo_sesv2.types.list_tenant_resources_filter_key.ListTenantResourcesFilterKey, str], optional): <p>A map of filter keys and values for filtering the list of tenant resources. Currently, the only supported filter key is <code>RESOURCE_TYPE</code>.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListTenantResources</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListTenantResources</code> to indicate the position in the list of tenant resources.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5450,9 +5450,9 @@ class AsyncSESv2Client:
         """<p>List all tenants associated with your account in the current Amazon Web Services Region.</p> <p>This operation returns basic information about each tenant, such as tenant name, ID, ARN, and creation timestamp.</p>
 
         Args:
-            filter: <p>An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.</p>
-            next_token: <p>A token returned from a previous call to <code>ListTenants</code> to indicate the position in the list of tenants.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListTenants</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            filter (dict[capo_sesv2.types.list_tenants_filter_key.ListTenantsFilterKey, str], optional): <p>An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListTenants</code> to indicate the position in the list of tenants.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListTenants</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5529,7 +5529,7 @@ class AsyncSESv2Client:
         """<p>Enable or disable the automatic warm-up feature for dedicated IP addresses.</p>
 
         Args:
-            auto_warmup_enabled: <p>Enables or disables the automatic warm-up feature for dedicated IP addresses that are associated with your Amazon SES account in the current Amazon Web Services Region. Set to <code>true</code> to enable the automatic warm-up feature, or set to <code>false</code> to disable it.</p>
+            auto_warmup_enabled (bool, optional): <p>Enables or disables the automatic warm-up feature for dedicated IP addresses that are associated with your Amazon SES account in the current Amazon Web Services Region. Set to <code>true</code> to enable the automatic warm-up feature, or set to <code>false</code> to disable it.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5576,7 +5576,7 @@ class AsyncSESv2Client:
         """<p>Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> <p>A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.</p>
 
         Args:
-            shared_pool_delivery_mode: <p>The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:</p> <ul> <li> <p> <code>GLOBAL</code> – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> </li> <li> <p> <code>REGIONAL</code> – Amazon SES delivers your email only from shared IP addresses in your sending Region.</p> </li> </ul>
+            shared_pool_delivery_mode (capo_sesv2.types.account_shared_pool_delivery_mode.AccountSharedPoolDeliveryMode): <p>The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:</p> <ul> <li> <p> <code>GLOBAL</code> – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> </li> <li> <p> <code>REGIONAL</code> – Amazon SES delivers your email only from shared IP addresses in your sending Region.</p> </li> </ul>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5636,12 +5636,12 @@ class AsyncSESv2Client:
         """<p>Update your Amazon SES account details.</p>
 
         Args:
-            mail_type: <p>The type of email your account will send.</p>
-            website_url: <p>The URL of your website. This information helps us better understand the type of content that you plan to send.</p>
-            contact_language: <p>The language you would prefer to be contacted with. The contact language can be one of <code>EN</code> or <code>JA</code>.</p>
-            use_case_description: <p>A description of the types of email that you plan to send.</p>
-            additional_contact_email_addresses: <p>Additional email addresses that you would like to be notified regarding Amazon SES matters.</p>
-            production_access_enabled: <p>Indicates whether or not your account should have production access in the current Amazon Web Services Region.</p> <p>If the value is <code>false</code>, then your account is in the <i>sandbox</i>. When your account is in the sandbox, you can only send email to verified identities. </p> <p>If the value is <code>true</code>, then your account has production access. When your account has production access, you can send email to any address. The sending quota and maximum sending rate for your account vary based on your specific use case.</p>
+            mail_type (capo_sesv2.types.mail_type.MailType): <p>The type of email your account will send.</p>
+            website_url (str): <p>The URL of your website. This information helps us better understand the type of content that you plan to send.</p>
+            contact_language (capo_sesv2.types.contact_language.ContactLanguage, optional): <p>The language you would prefer to be contacted with. The contact language can be one of <code>EN</code> or <code>JA</code>.</p>
+            use_case_description (str, optional): <p>A description of the types of email that you plan to send.</p>
+            additional_contact_email_addresses (list[str], optional): <p>Additional email addresses that you would like to be notified regarding Amazon SES matters.</p>
+            production_access_enabled (bool, optional): <p>Indicates whether or not your account should have production access in the current Amazon Web Services Region.</p> <p>If the value is <code>false</code>, then your account is in the <i>sandbox</i>. When your account is in the sandbox, you can only send email to verified identities. </p> <p>If the value is <code>true</code>, then your account has production access. When your account has production access, you can send email to any address. The sending quota and maximum sending rate for your account vary based on your specific use case.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5708,7 +5708,7 @@ class AsyncSESv2Client:
         """<p>Set the pricing plan for your Amazon SES account.</p>
 
         Args:
-            plan: <p>The pricing plan to apply to your Amazon SES account. For details about each plan, see <a href="http://aws.amazon.com/ses/pricing/">Amazon SES Pricing</a>. Can be one of the following:</p> <ul> <li> <p> <code>NONE</code> </p> </li> <li> <p> <code>ESSENTIALS</code> </p> </li> <li> <p> <code>PRO</code> </p> </li> <li> <p> <code>ENTERPRISE</code> </p> </li> </ul>
+            plan (capo_sesv2.types.pricing_plan.PricingPlan): <p>The pricing plan to apply to your Amazon SES account. For details about each plan, see <a href="http://aws.amazon.com/ses/pricing/">Amazon SES Pricing</a>. Can be one of the following:</p> <ul> <li> <p> <code>NONE</code> </p> </li> <li> <p> <code>ESSENTIALS</code> </p> </li> <li> <p> <code>PRO</code> </p> </li> <li> <p> <code>ENTERPRISE</code> </p> </li> </ul>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5756,7 +5756,7 @@ class AsyncSESv2Client:
         """<p>Enable or disable the ability of your account to send email.</p>
 
         Args:
-            sending_enabled: <p>Enables or disables your account's ability to send email. Set to <code>true</code> to enable email sending, or set to <code>false</code> to disable email sending.</p> <note> <p>If Amazon Web Services paused your account's ability to send email, you can't use this operation to resume your account's ability to send email.</p> </note>
+            sending_enabled (bool, optional): <p>Enables or disables your account's ability to send email. Set to <code>true</code> to enable email sending, or set to <code>false</code> to disable email sending.</p> <note> <p>If Amazon Web Services paused your account's ability to send email, you can't use this operation to resume your account's ability to send email.</p> </note>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5808,8 +5808,8 @@ class AsyncSESv2Client:
         """<p>Change the settings for the account-level suppression list.</p>
 
         Args:
-            suppressed_reasons: <p>A list that contains the reasons that email addresses will be automatically added to the suppression list for your account. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a hard bounce.</p> </li> </ul>
-            validation_attributes: <p>An object that contains additional suppression attributes for your account.</p>
+            suppressed_reasons (list[capo_sesv2.types.suppression_list_reason.SuppressionListReason], optional): <p>A list that contains the reasons that email addresses will be automatically added to the suppression list for your account. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a hard bounce.</p> </li> </ul>
+            validation_attributes (capo_sesv2.types.suppression_validation_attributes.SuppressionValidationAttributes, optional): <p>An object that contains additional suppression attributes for your account.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5858,7 +5858,7 @@ class AsyncSESv2Client:
         """<p>Update your Amazon SES account VDM attributes.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            vdm_attributes: <p>The VDM attributes that you wish to apply to your Amazon SES account.</p>
+            vdm_attributes (capo_sesv2.types.vdm_attributes.VdmAttributes): <p>The VDM attributes that you wish to apply to your Amazon SES account.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5906,8 +5906,8 @@ class AsyncSESv2Client:
         """<p>Associate the configuration set with a MailManager archive. When you send email using the <code>SendEmail</code> or <code>SendBulkEmail</code> operations the message as it will be given to the receiving SMTP server will be archived, along with the recipient information.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to associate with a MailManager archive.</p>
-            archive_arn: <p>The Amazon Resource Name (ARN) of the MailManager archive that the Amazon SES API v2 sends email to.</p>
+            configuration_set_name (str): <p>The name of the configuration set to associate with a MailManager archive.</p>
+            archive_arn (str, optional): <p>The Amazon Resource Name (ARN) of the MailManager archive that the Amazon SES API v2 sends email to.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -5973,11 +5973,11 @@ class AsyncSESv2Client:
         """<p>Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to change the delivery options for.</p>
-            tls_policy: <p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>REQUIRE</code>, messages are only delivered if a TLS connection can be established. If the value is <code>OPTIONAL</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>
-            sending_pool_name: <p>The name of the dedicated IP pool to associate with the configuration set.</p>
-            max_delivery_seconds: <p>The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes). </p>
-            shared_pool_delivery_mode: <p>The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:</p> <ul> <li> <p> <code>GLOBAL</code> – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> </li> <li> <p> <code>REGIONAL</code> – Amazon SES delivers your email only from shared IP addresses in your sending Region.</p> </li> <li> <p> <code>ACCOUNT</code> – The configuration set uses the shared pool delivery mode of your account.</p> </li> </ul> <p>If you don't specify a value, the current value doesn't change.</p>
+            configuration_set_name (str): <p>The name of the configuration set to change the delivery options for.</p>
+            tls_policy (capo_sesv2.types.tls_policy.TlsPolicy, optional): <p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>REQUIRE</code>, messages are only delivered if a TLS connection can be established. If the value is <code>OPTIONAL</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>
+            sending_pool_name (str, optional): <p>The name of the dedicated IP pool to associate with the configuration set.</p>
+            max_delivery_seconds (int, optional): <p>The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes). </p>
+            shared_pool_delivery_mode (capo_sesv2.types.shared_pool_delivery_mode.SharedPoolDeliveryMode, optional): <p>The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:</p> <ul> <li> <p> <code>GLOBAL</code> – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> </li> <li> <p> <code>REGIONAL</code> – Amazon SES delivers your email only from shared IP addresses in your sending Region.</p> </li> <li> <p> <code>ACCOUNT</code> – The configuration set uses the shared pool delivery mode of your account.</p> </li> </ul> <p>If you don't specify a value, the current value doesn't change.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6034,8 +6034,8 @@ class AsyncSESv2Client:
         """<p>Enable or disable collection of reputation metrics for emails that you send using a particular configuration set in a specific Amazon Web Services Region.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
-            reputation_metrics_enabled: <p>If <code>true</code>, tracking of reputation metrics is enabled for the configuration set. If <code>false</code>, tracking of reputation metrics is disabled for the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
+            reputation_metrics_enabled (bool, optional): <p>If <code>true</code>, tracking of reputation metrics is enabled for the configuration set. If <code>false</code>, tracking of reputation metrics is disabled for the configuration set.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6086,8 +6086,8 @@ class AsyncSESv2Client:
         """<p>Enable or disable email sending for messages that use a particular configuration set in a specific Amazon Web Services Region.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to enable or disable email sending for.</p>
-            sending_enabled: <p>If <code>true</code>, email sending is enabled for the configuration set. If <code>false</code>, email sending is disabled for the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set to enable or disable email sending for.</p>
+            sending_enabled (bool, optional): <p>If <code>true</code>, email sending is enabled for the configuration set. If <code>false</code>, email sending is disabled for the configuration set.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6146,10 +6146,10 @@ class AsyncSESv2Client:
         """<p>Specify the suppression list preferences for a configuration set. You can also use this operation to specify a <code>SuppressionScope</code> to override the suppression scope of the tenant or account for emails sent using this configuration set.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to change the suppression list preferences for.</p>
-            suppression_scope: <p>The suppression scope for the configuration set. This overrides the tenant or account suppression scope for emails sent using this configuration set. Can be one of the following:</p> <ul> <li> <p> <code>TENANT</code> – Use the tenant's suppression list.</p> </li> <li> <p> <code>ACCOUNT</code> – Use the account-level suppression list.</p> </li> </ul>
-            suppressed_reasons: <p>A list that contains the reasons that email addresses are automatically added to the suppression list for your account or for a specific tenant. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a hard bounce.</p> </li> </ul>
-            validation_options: <p>An object that contains information about the email address suppression preferences for the configuration set in the current Amazon Web Services Region.</p>
+            configuration_set_name (str): <p>The name of the configuration set to change the suppression list preferences for.</p>
+            suppression_scope (capo_sesv2.types.suppression_list_scope.SuppressionListScope, optional): <p>The suppression scope for the configuration set. This overrides the tenant or account suppression scope for emails sent using this configuration set. Can be one of the following:</p> <ul> <li> <p> <code>TENANT</code> – Use the tenant's suppression list.</p> </li> <li> <p> <code>ACCOUNT</code> – Use the account-level suppression list.</p> </li> </ul>
+            suppressed_reasons (list[capo_sesv2.types.suppression_list_reason.SuppressionListReason], optional): <p>A list that contains the reasons that email addresses are automatically added to the suppression list for your account or for a specific tenant. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to that address results in a hard bounce.</p> </li> </ul>
+            validation_options (capo_sesv2.types.suppression_validation_options.SuppressionValidationOptions, optional): <p>An object that contains information about the email address suppression preferences for the configuration set in the current Amazon Web Services Region.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6207,8 +6207,8 @@ class AsyncSESv2Client:
         """<p>Specify a custom domain to use for open and click tracking elements in email that you send.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
-            custom_redirect_domain: <p>The domain to use to track open and click events.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
+            custom_redirect_domain (str, optional): <p>The domain to use to track open and click events.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6261,8 +6261,8 @@ class AsyncSESv2Client:
         """<p>Specify VDM preferences for email that you send using the configuration set.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
-            vdm_options: <p>The VDM options to apply to the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
+            vdm_options (capo_sesv2.types.vdm_options.VdmOptions, optional): <p>The VDM options to apply to the configuration set.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6313,8 +6313,8 @@ class AsyncSESv2Client:
         """<p>Move a dedicated IP address to an existing dedicated IP pool.</p> <note> <p>The dedicated IP address that you specify must already exist, and must be associated with your Amazon Web Services account. </p> <p>The dedicated IP pool you specify must already exist. You can create a new pool by using the <code>CreateDedicatedIpPool</code> operation.</p> </note>
 
         Args:
-            ip: <p>The IP address that you want to move to the dedicated IP pool. The value you specify has to be a dedicated IP address that's associated with your Amazon Web Services account.</p>
-            destination_pool_name: <p>The name of the IP pool that you want to add the dedicated IP address to. You have to specify an IP pool that already exists.</p>
+            ip (str): <p>The IP address that you want to move to the dedicated IP pool. The value you specify has to be a dedicated IP address that's associated with your Amazon Web Services account.</p>
+            destination_pool_name (str): <p>The name of the IP pool that you want to add the dedicated IP address to. You have to specify an IP pool that already exists.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6364,8 +6364,8 @@ class AsyncSESv2Client:
         """<p>Used to convert a dedicated IP pool to a different scaling mode.</p> <note> <p> <code>MANAGED</code> pools cannot be converted to <code>STANDARD</code> scaling mode.</p> </note>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool.</p>
-            scaling_mode: <p>The scaling mode to apply to the dedicated IP pool.</p> <note> <p>Changing the scaling mode from <code>MANAGED</code> to <code>STANDARD</code> is not supported.</p> </note>
+            pool_name (str): <p>The name of the dedicated IP pool.</p>
+            scaling_mode (capo_sesv2.types.scaling_mode.ScalingMode): <p>The scaling mode to apply to the dedicated IP pool.</p> <note> <p>Changing the scaling mode from <code>MANAGED</code> to <code>STANDARD</code> is not supported.</p> </note>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6422,8 +6422,8 @@ class AsyncSESv2Client:
         """<p></p>
 
         Args:
-            ip: <p>The dedicated IP address that you want to update the warm-up attributes for.</p>
-            warmup_percentage: <p>The warm-up percentage that you want to associate with the dedicated IP address.</p>
+            ip (str): <p>The dedicated IP address that you want to update the warm-up attributes for.</p>
+            warmup_percentage (int): <p>The warm-up percentage that you want to associate with the dedicated IP address.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6475,8 +6475,8 @@ class AsyncSESv2Client:
         """<p>Enable or disable the Deliverability dashboard. When you enable the Deliverability dashboard, you gain access to reputation, deliverability, and other metrics for the domains that you use to send email. You also gain the ability to perform predictive inbox placement tests.</p> <p>When you use the Deliverability dashboard, you pay a monthly subscription charge, in addition to any other fees that you accrue by using Amazon SES and other Amazon Web Services services. For more information about the features and cost of a Deliverability dashboard subscription, see <a href="http://aws.amazon.com/ses/pricing/">Amazon SES Pricing</a>.</p>
 
         Args:
-            dashboard_enabled: <p>Specifies whether to enable the Deliverability dashboard. To enable the dashboard, set this value to <code>true</code>.</p>
-            subscribed_domains: <p>An array of objects, one for each verified domain that you use to send email and enabled the Deliverability dashboard for.</p>
+            dashboard_enabled (bool): <p>Specifies whether to enable the Deliverability dashboard. To enable the dashboard, set this value to <code>true</code>.</p>
+            subscribed_domains (list[capo_sesv2.types.domain_deliverability_tracking_option.DomainDeliverabilityTrackingOption], optional): <p>An array of objects, one for each verified domain that you use to send email and enabled the Deliverability dashboard for.</p>
 
         Raises:
             capo_sesv2.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -6531,8 +6531,8 @@ class AsyncSESv2Client:
         """<p>Used to associate a configuration set with an email identity.</p>
 
         Args:
-            email_identity: <p>The email address or domain to associate with a configuration set.</p>
-            configuration_set_name: <p>The configuration set to associate with an email identity.</p>
+            email_identity (str): <p>The email address or domain to associate with a configuration set.</p>
+            configuration_set_name (str, optional): <p>The configuration set to associate with an email identity.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6584,8 +6584,8 @@ class AsyncSESv2Client:
         """<p>Used to enable or disable DKIM authentication for an email identity.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            signing_enabled: <p>Sets the DKIM signing configuration for the identity.</p> <p>When you set this value <code>true</code>, then the messages that are sent from the identity are signed using DKIM. If you set this value to <code>false</code>, your messages are sent without DKIM signing.</p>
+            email_identity (str): <p>The email identity.</p>
+            signing_enabled (bool, optional): <p>Sets the DKIM signing configuration for the identity.</p> <p>When you set this value <code>true</code>, then the messages that are sent from the identity are signed using DKIM. If you set this value to <code>false</code>, your messages are sent without DKIM signing.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6639,9 +6639,9 @@ class AsyncSESv2Client:
         """<p>Used to configure or change the DKIM authentication settings for an email domain identity. You can use this operation to do any of the following:</p> <ul> <li> <p>Update the signing attributes for an identity that uses Bring Your Own DKIM (BYODKIM).</p> </li> <li> <p>Update the key length that should be used for Easy DKIM.</p> </li> <li> <p>Change from using no DKIM authentication to using Easy DKIM.</p> </li> <li> <p>Change from using no DKIM authentication to using BYODKIM.</p> </li> <li> <p>Change from using Easy DKIM to using BYODKIM.</p> </li> <li> <p>Change from using BYODKIM to using Easy DKIM.</p> </li> </ul>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            signing_attributes_origin: <p>The method to use to configure DKIM for the identity. There are the following possible values:</p> <ul> <li> <p> <code>AWS_SES</code> – Configure DKIM for the identity by using <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p> </li> <li> <p> <code>EXTERNAL</code> – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).</p> </li> </ul>
-            signing_attributes: <p>An object that contains information about the private key and selector that you want to use to configure DKIM for the identity for Bring Your Own DKIM (BYODKIM) for the identity, or, configures the key length to be used for <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p>
+            email_identity (str): <p>The email identity.</p>
+            signing_attributes_origin (capo_sesv2.types.dkim_signing_attributes_origin.DkimSigningAttributesOrigin): <p>The method to use to configure DKIM for the identity. There are the following possible values:</p> <ul> <li> <p> <code>AWS_SES</code> – Configure DKIM for the identity by using <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p> </li> <li> <p> <code>EXTERNAL</code> – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).</p> </li> </ul>
+            signing_attributes (capo_sesv2.types.dkim_signing_attributes.DkimSigningAttributes, optional): <p>An object that contains information about the private key and selector that you want to use to configure DKIM for the identity for Bring Your Own DKIM (BYODKIM) for the identity, or, configures the key length to be used for <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html">Easy DKIM</a>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6705,8 +6705,8 @@ class AsyncSESv2Client:
         """<p>Used to enable or disable feedback forwarding for an identity. This setting determines what happens when an identity is used to send an email that results in a bounce or complaint event.</p> <p>If the value is <code>true</code>, you receive email notifications when bounce or complaint events occur. These notifications are sent to the address that you specified in the <code>Return-Path</code> header of the original email.</p> <p>You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications (for example, by setting up an event destination), you receive an email notification when these events occur (even if this setting is disabled).</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            email_forwarding_enabled: <p>Sets the feedback forwarding configuration for the identity.</p> <p>If the value is <code>true</code>, you receive email notifications when bounce or complaint events occur. These notifications are sent to the address that you specified in the <code>Return-Path</code> header of the original email.</p> <p>You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications (for example, by setting up an event destination), you receive an email notification when these events occur (even if this setting is disabled).</p>
+            email_identity (str): <p>The email identity.</p>
+            email_forwarding_enabled (bool, optional): <p>Sets the feedback forwarding configuration for the identity.</p> <p>If the value is <code>true</code>, you receive email notifications when bounce or complaint events occur. These notifications are sent to the address that you specified in the <code>Return-Path</code> header of the original email.</p> <p>You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications (for example, by setting up an event destination), you receive an email notification when these events occur (even if this setting is disabled).</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6762,9 +6762,9 @@ class AsyncSESv2Client:
         """<p>Used to enable or disable the custom Mail-From domain configuration for an email identity.</p>
 
         Args:
-            email_identity: <p>The verified email identity.</p>
-            mail_from_domain: <p> The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:</p> <ul> <li> <p>It has to be a subdomain of the verified identity.</p> </li> <li> <p>It can't be used to receive email.</p> </li> <li> <p>It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.</p> </li> </ul>
-            behavior_on_mx_failure: <p>The action to take if the required MX record isn't found when you send an email. When you set this value to <code>USE_DEFAULT_VALUE</code>, the mail is sent using <i>amazonses.com</i> as the MAIL FROM domain. When you set this value to <code>REJECT_MESSAGE</code>, the Amazon SES API v2 returns a <code>MailFromDomainNotVerifiedException</code> error, and doesn't attempt to deliver the email.</p> <p>These behaviors are taken when the custom MAIL FROM domain configuration is in the <code>PENDING</code>, <code>FAILED</code>, and <code>TEMPORARY_FAILURE</code> states.</p>
+            email_identity (str): <p>The verified email identity.</p>
+            mail_from_domain (str, optional): <p> The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:</p> <ul> <li> <p>It has to be a subdomain of the verified identity.</p> </li> <li> <p>It can't be used to receive email.</p> </li> <li> <p>It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.</p> </li> </ul>
+            behavior_on_mx_failure (capo_sesv2.types.behavior_on_mx_failure.BehaviorOnMxFailure, optional): <p>The action to take if the required MX record isn't found when you send an email. When you set this value to <code>USE_DEFAULT_VALUE</code>, the mail is sent using <i>amazonses.com</i> as the MAIL FROM domain. When you set this value to <code>REJECT_MESSAGE</code>, the Amazon SES API v2 returns a <code>MailFromDomainNotVerifiedException</code> error, and doesn't attempt to deliver the email.</p> <p>These behaviors are taken when the custom MAIL FROM domain configuration is in the <code>PENDING</code>, <code>FAILED</code>, and <code>TEMPORARY_FAILURE</code> states.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6818,9 +6818,9 @@ class AsyncSESv2Client:
         """<p>Adds an email address to the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the <code>TenantName</code> parameter. If you omit <code>TenantName</code>, the address is added to the account-level suppression list.</p>
 
         Args:
-            email_address: <p>The email address that should be added to the suppression list for your account or for the specified tenant.</p>
-            reason: <p>The factors that should cause the email address to be added to the suppression list for your account or for the specified tenant.</p>
-            tenant_name: <p>The name of the tenant whose suppression list you want to add the address to. If you omit this parameter, the address is added to the account-level suppression list.</p>
+            email_address (str): <p>The email address that should be added to the suppression list for your account or for the specified tenant.</p>
+            reason (capo_sesv2.types.suppression_list_reason.SuppressionListReason): <p>The factors that should cause the email address to be added to the suppression list for your account or for the specified tenant.</p>
+            tenant_name (str, optional): <p>The name of the tenant whose suppression list you want to add the address to. If you omit this parameter, the address is added to the account-level suppression list.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6877,9 +6877,9 @@ class AsyncSESv2Client:
         """<p>Configure the suppression list preferences for a tenant. Use this operation to enable or disable tenant-level suppression, or to change the suppressed reasons for a tenant.</p> <p>When you set the suppression scope to <code>TENANT</code>, Amazon SES maintains a separate suppression list for the tenant. When you set the scope to <code>ACCOUNT</code>, the tenant uses the account-level suppression list.</p>
 
         Args:
-            tenant_name: <p>The name of the tenant to configure suppression list preferences for.</p>
-            suppressed_reasons: <p>A list that contains the reasons that email addresses are automatically added to the suppression list for the tenant. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list when a message sent to that address results in a hard bounce.</p> </li> </ul>
-            suppression_scope: <p>The suppression scope for the tenant. Specify <code>TENANT</code> to use the tenant's own suppression list, or <code>ACCOUNT</code> to use the account-level suppression list.</p> <note> <p>If you don't specify a suppression scope, the tenant defaults to <code>ACCOUNT</code> scope and uses the account-level suppression list.</p> </note>
+            tenant_name (str): <p>The name of the tenant to configure suppression list preferences for.</p>
+            suppressed_reasons (list[capo_sesv2.types.suppression_list_reason.SuppressionListReason], optional): <p>A list that contains the reasons that email addresses are automatically added to the suppression list for the tenant. This list can contain any or all of the following:</p> <ul> <li> <p> <code>COMPLAINT</code> – Amazon SES adds an email address to the suppression list when a message sent to that address results in a complaint.</p> </li> <li> <p> <code>BOUNCE</code> – Amazon SES adds an email address to the suppression list when a message sent to that address results in a hard bounce.</p> </li> </ul>
+            suppression_scope (capo_sesv2.types.suppression_list_scope.SuppressionListScope, optional): <p>The suppression scope for the tenant. Specify <code>TENANT</code> to use the tenant's own suppression list, or <code>ACCOUNT</code> to use the account-level suppression list.</p> <note> <p>If you don't specify a suppression scope, the tenant defaults to <code>ACCOUNT</code> scope and uses the account-level suppression list.</p> </note>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -6958,18 +6958,18 @@ class AsyncSESv2Client:
         """<p>Composes an email message to multiple destinations.</p>
 
         Args:
-            from_email_address: <p>The email address to use as the "From" address for the email. The address that you specify has to be verified.</p>
-            from_email_address_identity_arn: <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FromEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the <code>FromEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FromEmailAddress</code> to be sender@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
-            reply_to_addresses: <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
-            feedback_forwarding_email_address: <p>The address that you want bounce and complaint notifications to be sent to.</p>
-            feedback_forwarding_email_address_identity_arn: <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FeedbackForwardingEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the <code>FeedbackForwardingEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FeedbackForwardingEmailAddress</code> to be feedback@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
-            default_email_tags: <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendBulkEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.</p>
-            default_content: <p>An object that contains the body of the message. You can specify a template message.</p>
-            bulk_email_entries: <p>The list of bulk email entry objects.</p>
-            configuration_set_name: <p>The name of the configuration set to use when sending the email.</p>
-            endpoint_id: <p>The ID of the multi-region endpoint (global-endpoint).</p>
-            tenant_name: <p>The name of the tenant through which this bulk email will be sent.</p> <note> <p> The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant. </p> </note>
-            configuration_overrides: <p>An object that overrides, for the messages in this request only, settings that would otherwise apply to them. The overrides apply to every message in the request. Each setting that you don't override keeps the value that already applies.</p>
+            from_email_address (str, optional): <p>The email address to use as the "From" address for the email. The address that you specify has to be verified.</p>
+            from_email_address_identity_arn (str, optional): <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FromEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the <code>FromEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FromEmailAddress</code> to be sender@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
+            reply_to_addresses (list[str], optional): <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
+            feedback_forwarding_email_address (str, optional): <p>The address that you want bounce and complaint notifications to be sent to.</p>
+            feedback_forwarding_email_address_identity_arn (str, optional): <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FeedbackForwardingEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the <code>FeedbackForwardingEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FeedbackForwardingEmailAddress</code> to be feedback@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
+            default_email_tags (list[capo_sesv2.types.message_tag.MessageTag], optional): <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendBulkEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.</p>
+            default_content (capo_sesv2.types.bulk_email_content.BulkEmailContent): <p>An object that contains the body of the message. You can specify a template message.</p>
+            bulk_email_entries (list[capo_sesv2.types.bulk_email_entry.BulkEmailEntry]): <p>The list of bulk email entry objects.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use when sending the email.</p>
+            endpoint_id (str, optional): <p>The ID of the multi-region endpoint (global-endpoint).</p>
+            tenant_name (str, optional): <p>The name of the tenant through which this bulk email will be sent.</p> <note> <p> The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant. </p> </note>
+            configuration_overrides (capo_sesv2.types.configuration_overrides.ConfigurationOverrides, optional): <p>An object that overrides, for the messages in this request only, settings that would otherwise apply to them. The overrides apply to every message in the request. Each setting that you don't override keeps the value that already applies.</p>
 
         Raises:
             capo_sesv2.errors.account_suspended_exception.AccountSuspendedException: <p>The message can't be sent because the account's ability to send email has been permanently restricted.</p>
@@ -7051,9 +7051,9 @@ class AsyncSESv2Client:
         """<p>Adds an email address to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. As a result of executing this operation, a customized verification email is sent to the specified address.</p> <p>To use this operation, you must first create a custom verification email template. For more information about creating and using custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            email_address: <p>The email address to verify.</p>
-            template_name: <p>The name of the custom verification email template to use when sending the verification email.</p>
-            configuration_set_name: <p>Name of a configuration set to use when sending the verification email.</p>
+            email_address (str): <p>The email address to verify.</p>
+            template_name (str): <p>The name of the custom verification email template to use when sending the verification email.</p>
+            configuration_set_name (str, optional): <p>Name of a configuration set to use when sending the verification email.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7136,19 +7136,19 @@ class AsyncSESv2Client:
         """<p>Sends an email message. You can use the Amazon SES API v2 to send the following types of messages:</p> <ul> <li> <p> <b>Simple</b> – A standard email message. When you create this type of message, you specify the sender, the recipient, and the message body, and Amazon SES assembles the message for you.</p> </li> <li> <p> <b>Raw</b> – A raw, MIME-formatted email message. When you send this type of email, you have to specify all of the message headers, as well as the message body. You can use this message type to send messages that contain attachments. The message that you specify has to be a valid MIME message.</p> </li> <li> <p> <b>Templated</b> – A message that contains personalization tags. When you send this type of email, Amazon SES API v2 automatically replaces the tags with values that you specify.</p> </li> </ul>
 
         Args:
-            from_email_address: <p>The email address to use as the "From" address for the email. The address that you specify has to be verified. </p>
-            from_email_address_identity_arn: <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FromEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the <code>FromEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FromEmailAddress</code> to be sender@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>For Raw emails, the <code>FromEmailAddressIdentityArn</code> value overrides the X-SES-SOURCE-ARN and X-SES-FROM-ARN headers specified in raw email message content.</p>
-            destination: <p>An object that contains the recipients of the email message.</p>
-            reply_to_addresses: <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
-            feedback_forwarding_email_address: <p>The address that you want bounce and complaint notifications to be sent to.</p>
-            feedback_forwarding_email_address_identity_arn: <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FeedbackForwardingEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the <code>FeedbackForwardingEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FeedbackForwardingEmailAddress</code> to be feedback@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
-            content: <p>An object that contains the body of the message. You can send either a Simple message, Raw message, or a Templated message.</p>
-            email_tags: <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events. </p>
-            configuration_set_name: <p>The name of the configuration set to use when sending the email.</p>
-            endpoint_id: <p>The ID of the multi-region endpoint (global-endpoint).</p>
-            tenant_name: <p>The name of the tenant through which this email will be sent.</p> <note> <p>The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant. </p> </note>
-            list_management_options: <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
-            configuration_overrides: <p>An object that overrides, for this message only, settings that would otherwise apply to it. Each setting that you don't override keeps the value that already applies.</p>
+            from_email_address (str, optional): <p>The email address to use as the "From" address for the email. The address that you specify has to be verified. </p>
+            from_email_address_identity_arn (str, optional): <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FromEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the <code>FromEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FromEmailAddress</code> to be sender@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>For Raw emails, the <code>FromEmailAddressIdentityArn</code> value overrides the X-SES-SOURCE-ARN and X-SES-FROM-ARN headers specified in raw email message content.</p>
+            destination (capo_sesv2.types.destination.Destination, optional): <p>An object that contains the recipients of the email message.</p>
+            reply_to_addresses (list[str], optional): <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
+            feedback_forwarding_email_address (str, optional): <p>The address that you want bounce and complaint notifications to be sent to.</p>
+            feedback_forwarding_email_address_identity_arn (str, optional): <p>This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the <code>FeedbackForwardingEmailAddress</code> parameter.</p> <p>For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the <code>FeedbackForwardingEmailAddressIdentityArn</code> to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the <code>FeedbackForwardingEmailAddress</code> to be feedback@example.com.</p> <p>For more information about sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p>
+            content (capo_sesv2.types.email_content.EmailContent): <p>An object that contains the body of the message. You can send either a Simple message, Raw message, or a Templated message.</p>
+            email_tags (list[capo_sesv2.types.message_tag.MessageTag], optional): <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events. </p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use when sending the email.</p>
+            endpoint_id (str, optional): <p>The ID of the multi-region endpoint (global-endpoint).</p>
+            tenant_name (str, optional): <p>The name of the tenant through which this email will be sent.</p> <note> <p>The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant. </p> </note>
+            list_management_options (capo_sesv2.types.list_management_options.ListManagementOptions, optional): <p>An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies <code>ContactListOptions</code>, this value overrides it for this email.</p>
+            configuration_overrides (capo_sesv2.types.configuration_overrides.ConfigurationOverrides, optional): <p>An object that overrides, for this message only, settings that would otherwise apply to it. Each setting that you don't override keeps the value that already applies.</p>
 
         Raises:
             capo_sesv2.errors.account_suspended_exception.AccountSuspendedException: <p>The message can't be sent because the account's ability to send email has been permanently restricted.</p>
@@ -7230,8 +7230,8 @@ class AsyncSESv2Client:
         """<p>Add one or more tags (keys and values) to a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags.</p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to add one or more tags to.</p>
-            tags: <p>A list of the tags that you want to add to the resource. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to add one or more tags to.</p>
+            tags (list[capo_sesv2.types.tag.Tag]): <p>A list of the tags that you want to add to the resource. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7282,8 +7282,8 @@ class AsyncSESv2Client:
         """<p>Creates a preview of the MIME content of an email when provided with a template and a set of replacement data.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the template.</p>
-            template_data: <p>A list of replacement values to apply to the template. This parameter is a JSON object, typically consisting of key-value pairs in which the keys correspond to replacement tags in the email template.</p>
+            template_name (str): <p>The name of the template.</p>
+            template_data (str): <p>A list of replacement values to apply to the template. This parameter is a JSON object, typically consisting of key-value pairs in which the keys correspond to replacement tags in the email template.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7333,8 +7333,8 @@ class AsyncSESv2Client:
         """<p>Remove one or more tags (keys and values) from a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove one or more tags from.</p>
-            tag_keys: <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the resource, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. For example: <code>/v2/email/tags?ResourceArn=ResourceArn&TagKeys=Key1&TagKeys=Key2</code> </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove one or more tags from.</p>
+            tag_keys (list[str]): <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the resource, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. For example: <code>/v2/email/tags?ResourceArn=ResourceArn&TagKeys=Key1&TagKeys=Key2</code> </p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7393,10 +7393,10 @@ class AsyncSESv2Client:
         """<p>Updates an existing configuration set.</p> <p>This operation performs a partial update. Only the attributes that you include in the request are updated; any omitted attribute is left unchanged.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to update.</p>
-            message_security_options: <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
-            tracking_options: <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
-            contact_list_options: <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
+            configuration_set_name (str): <p>The name of the configuration set to update.</p>
+            message_security_options (capo_sesv2.types.message_security_options.MessageSecurityOptions, optional): <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
+            tracking_options (capo_sesv2.types.tracking_options.TrackingOptions, optional): <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+            contact_list_options (capo_sesv2.types.contact_list_options.ContactListOptions, optional): <p>An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify <code>NoContactListOptions</code>.</p> <p>If the contact list or the topic that you specify doesn't exist, the request fails with a <code>NotFoundException</code>.</p> <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7452,9 +7452,9 @@ class AsyncSESv2Client:
         """<p>Update the configuration of an event destination for a configuration set.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination to modify.</p>
-            event_destination_name: <p>The name of the event destination.</p>
-            event_destination: <p>An object that defines the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination to modify.</p>
+            event_destination_name (str): <p>The name of the event destination.</p>
+            event_destination (capo_sesv2.types.event_destination_definition.EventDestinationDefinition): <p>An object that defines the event destination.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7517,12 +7517,12 @@ class AsyncSESv2Client:
         """<p>Updates a contact's preferences for a list.</p> <note> <p>You must specify all existing topic preferences in the <code>TopicPreferences</code> object, not just the ones that need updating; otherwise, all your existing preferences will be removed.</p> </note>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
-            email_address: <p>The contact's email address.</p>
-            topic_preferences: <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
-            unsubscribe_all: <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
-            attributes_data: <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
-            default_subscription_status: <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
+            email_address (str): <p>The contact's email address.</p>
+            topic_preferences (list[capo_sesv2.types.topic_preference.TopicPreference], optional): <p>The contact's preference for being opted-in to or opted-out of a topic.</p>
+            unsubscribe_all (bool, optional): <p>A boolean value status noting if the contact is unsubscribed from all contact list topics.</p>
+            attributes_data (str, optional): <p>The attribute data attached to a contact. The value can have a maximum of 1,000 characters.</p> <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a <code>BadRequestException</code> and doesn't change the contact in any of the following cases:</p> <ul> <li> <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.</p> </li> <li> <p>The attribute data has a key, at any nesting level, that isn't in the schema.</p> </li> <li> <p>A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.</p> </li> <li> <p>A nested schema attribute is sent as one dotted key, such as <code>{"address.city": "Seattle"}</code> instead of <code>{"address": {"city": "Seattle"}}</code>.</p> </li> </ul> <p>Schema attributes are optional, and a null value counts as an absent attribute.</p>
+            default_subscription_status (capo_sesv2.types.default_contact_subscription_status.DefaultContactSubscriptionStatus, optional): <p>The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7593,10 +7593,10 @@ class AsyncSESv2Client:
         r"""<p>Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify <code>Description</code> or <code>Topics</code>, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you specify <code>AttributesSchema</code>.</p> <p>The request fails if it removes a topic that a configuration set uses in its <code>ContactListOptions</code>, or if it specifies a different <code>SubscriptionManagement</code> value for an existing topic.</p>
 
         Args:
-            contact_list_name: <p>The name of the contact list.</p>
-            topics: <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
-            description: <p>A description of what the contact list is about.</p>
-            attributes_schema: <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p> <ul> <li> <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p> </li> <li> <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p> </li> <li> <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p> </li> </ul> <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p> <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
+            contact_list_name (str): <p>The name of the contact list.</p>
+            topics (list[capo_sesv2.types.topic.Topic], optional): <p>An interest group, theme, or label within a list. A contact list can have multiple topics.</p>
+            description (str, optional): <p>A description of what the contact list is about.</p>
+            attributes_schema (dict[str, capo_sesv2.types.contact_attribute_type.ContactAttributeType], optional): <p>The contact attributes schema of the contact list. The schema maps each attribute name to its type.</p> <ul> <li> <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p> </li> <li> <p>If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.</p> </li> <li> <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.</p> </li> </ul> <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any attribute is <code>PENDING</code>, a request that changes the schema fails with a <code>ConcurrentModificationException</code>.</p> <p>Adding a schema to a contact list that already has contacts doesn't change those contacts.</p> <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with <code>ses:</code>. An attribute can't be named <code>*</code>, because <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each type must be <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a <code>BadRequestException</code>.</p> <p>In an attribute name, a period (.) separates nesting levels. For example, <code>address.city</code> names the <code>city</code> value inside <code>address</code>, written as <code>{"address": {"city": ...}}</code>. A name can have at most 5 levels, a level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\</code>, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as <code>address</code> together with <code>address.city</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7656,12 +7656,12 @@ class AsyncSESv2Client:
         """<p>Updates an existing custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the custom verification email template that you want to update.</p>
-            from_email_address: <p>The email address that the custom verification email is sent from.</p>
-            template_subject: <p>The subject line of the custom verification email.</p>
-            template_content: <p>The content of the custom verification email. The total size of the email must be less than 10 MB. The message body may contain HTML, with some limitations. For more information, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom-faq">Custom verification email frequently asked questions</a> in the <i>Amazon SES Developer Guide</i>.</p>
-            success_redirection_url: <p>The URL that the recipient of the verification email is sent to if his or her address is successfully verified.</p>
-            failure_redirection_url: <p>The URL that the recipient of the verification email is sent to if his or her address is not successfully verified.</p>
+            template_name (str): <p>The name of the custom verification email template that you want to update.</p>
+            from_email_address (str): <p>The email address that the custom verification email is sent from.</p>
+            template_subject (str): <p>The subject line of the custom verification email.</p>
+            template_content (str): <p>The content of the custom verification email. The total size of the email must be less than 10 MB. The message body may contain HTML, with some limitations. For more information, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom-faq">Custom verification email frequently asked questions</a> in the <i>Amazon SES Developer Guide</i>.</p>
+            success_redirection_url (str): <p>The URL that the recipient of the verification email is sent to if his or her address is successfully verified.</p>
+            failure_redirection_url (str): <p>The URL that the recipient of the verification email is sent to if his or her address is not successfully verified.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7716,9 +7716,9 @@ class AsyncSESv2Client:
         """<p>Updates the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            email_identity: <p>The email identity.</p>
-            policy_name: <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
-            policy: <p>The text of the policy in JSON format. The policy cannot exceed 4 KB.</p> <p> For information about the syntax of sending authorization policies, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-policies.html">Amazon SES Developer Guide</a>.</p>
+            email_identity (str): <p>The email identity.</p>
+            policy_name (str): <p>The name of the policy.</p> <p>The policy name cannot exceed 64 characters and can only include alphanumeric characters, dashes, and underscores.</p>
+            policy (str): <p>The text of the policy in JSON format. The policy cannot exceed 4 KB.</p> <p> For information about the syntax of sending authorization policies, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-policies.html">Amazon SES Developer Guide</a>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7769,8 +7769,8 @@ class AsyncSESv2Client:
         """<p>Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-personalized-email-api.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
 
         Args:
-            template_name: <p>The name of the template.</p>
-            template_content: <p>The content of the email template, composed of a subject line, an HTML part, and a text-only part.</p>
+            template_name (str): <p>The name of the template.</p>
+            template_content (capo_sesv2.types.email_template_content.EmailTemplateContent): <p>The content of the email template, composed of a subject line, an HTML part, and a text-only part.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7822,8 +7822,8 @@ class AsyncSESv2Client:
         """<p>Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. <code>ACCEPTED</code> lets Amazon SES make the change that the recommendation's action describes. <code>REJECTED</code> declines the change.</p> <p>A successful response confirms that your decision is recorded. Action execution is asynchronous. Use <code>GetRecommendation</code> to check progress. An action status of <code>SUCCESS</code> means the action completed. A recommendation status of <code>FIXED</code> means the success condition has been met.</p> <p>Retry a failed request with the same decision. Repeating a recorded decision preserves it. Retrying <code>ACCEPTED</code> can resume action execution.</p> <p> <code>ConflictException</code> indicates that the decision conflicts with the recommendation's current state. <code>BadRequestException</code> indicates a request with no decision to record, because it omits the optional <code>Status</code>. <code>NotFoundException</code> indicates that the recommendation or action is unavailable.</p>
 
         Args:
-            recommendation_id: <p>The ID of the recommendation that you decide on.</p>
-            status: <p>Your decision. Specify <code>ACCEPTED</code> or <code>REJECTED</code>. Omitting <code>Status</code> returns <code>BadRequestException</code>.</p> <p> <code>REVERTED</code> is reserved. Sending it for an existing action returns <code>ConflictException</code>.</p>
+            recommendation_id (str): <p>The ID of the recommendation that you decide on.</p>
+            status (capo_sesv2.types.recommendation_decision.RecommendationDecision, optional): <p>Your decision. Specify <code>ACCEPTED</code> or <code>REJECTED</code>. Omitting <code>Status</code> returns <code>BadRequestException</code>.</p> <p> <code>REVERTED</code> is reserved. Sending it for an existing action returns <code>ConflictException</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7877,9 +7877,9 @@ class AsyncSESv2Client:
         """<p>Update the customer-managed sending status for a reputation entity. This allows you to enable, disable, or reinstate sending for the entity.</p> <p>The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.</p>
 
         Args:
-            reputation_entity_type: <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
-            reputation_entity_reference: <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
-            sending_status: <p>The new customer-managed sending status for the reputation entity. This can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Allow sending for this entity.</p> </li> <li> <p> <code>DISABLED</code> – Prevent sending for this entity.</p> </li> <li> <p> <code>REINSTATED</code> – Allow sending even if there are active reputation findings.</p> </li> </ul>
+            reputation_entity_type (capo_sesv2.types.reputation_entity_type.ReputationEntityType): <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
+            reputation_entity_reference (str): <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
+            sending_status (capo_sesv2.types.sending_status.SendingStatus): <p>The new customer-managed sending status for the reputation entity. This can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Allow sending for this entity.</p> </li> <li> <p> <code>DISABLED</code> – Prevent sending for this entity.</p> </li> <li> <p> <code>REINSTATED</code> – Allow sending even if there are active reputation findings.</p> </li> </ul>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7932,9 +7932,9 @@ class AsyncSESv2Client:
         """<p>Update the reputation management policy for a reputation entity. The policy determines how the entity responds to reputation findings, such as automatically pausing sending when certain thresholds are exceeded.</p> <p>Reputation management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none, standard, and strict policies.</p>
 
         Args:
-            reputation_entity_type: <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
-            reputation_entity_reference: <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
-            reputation_entity_policy: <p>The Amazon Resource Name (ARN) of the reputation management policy to apply to this entity. This is an Amazon Web Services Amazon SES-managed policy.</p>
+            reputation_entity_type (capo_sesv2.types.reputation_entity_type.ReputationEntityType): <p>The type of reputation entity. Currently, only <code>RESOURCE</code> type entities are supported.</p>
+            reputation_entity_reference (str): <p>The unique identifier for the reputation entity. For resource-type entities, this is the Amazon Resource Name (ARN) of the resource.</p>
+            reputation_entity_policy (str): <p>The Amazon Resource Name (ARN) of the reputation management policy to apply to this entity. This is an Amazon Web Services Amazon SES-managed policy.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>

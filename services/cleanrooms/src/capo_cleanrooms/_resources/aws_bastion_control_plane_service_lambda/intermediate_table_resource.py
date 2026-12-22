@@ -85,13 +85,13 @@ class IntermediateTableResource:
         """<p>Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use <code>PopulateIntermediateTable</code>.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership where the intermediate table is created.</p>
-            name: <p>The display name for the intermediate table.</p>
-            description: <p>A description of the intermediate table.</p>
-            population_analysis_configuration: <p>The configuration that defines the analysis used to populate the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
-            retention_in_days: <p>The number of days to retain populated data versions.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>The unique identifier of the membership where the intermediate table is created.</p>
+            name (str): <p>The display name for the intermediate table.</p>
+            description (str, optional): <p>A description of the intermediate table.</p>
+            population_analysis_configuration (capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration): <p>The configuration that defines the analysis used to populate the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
+            retention_in_days (int, optional): <p>The number of days to retain populated data versions.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -182,8 +182,8 @@ class IntermediateTableResource:
         """<p>Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -251,11 +251,11 @@ class IntermediateTableResource:
         """<p>Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            description: <p>A new description for the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
-            columns: <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            description (str, optional): <p>A new description for the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
+            columns (list[capo_cleanrooms.types.intermediate_table_column.IntermediateTableColumn], optional): <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -324,8 +324,8 @@ class IntermediateTableResource:
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -380,9 +380,9 @@ class IntermediateTableResource:
         """<p>Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership for which to list intermediate tables.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership for which to list intermediate tables.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -438,10 +438,10 @@ class IntermediateTableResource:
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The analysis rule policy to apply to the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The analysis rule policy to apply to the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -497,9 +497,9 @@ class IntermediateTableResource:
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -553,9 +553,9 @@ class IntermediateTableResource:
         """<p>Retrieves the analysis rule for an intermediate table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -611,10 +611,10 @@ class IntermediateTableResource:
         """<p>Lists the version history of an intermediate table. Each call to <code>PopulateIntermediateTable</code> creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to list versions.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to list versions.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -676,11 +676,11 @@ class IntermediateTableResource:
         """<p>Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use <code>GetProtectedQuery</code> with the returned analysis ID to track progress. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            parameters: <p>The runtime parameter values that override the defaults in the stored query.</p>
-            compute_configuration: <p>The compute configuration for the population query execution.</p>
-            analysis_payer_account_id: <p>The account ID of the member that pays for the analysis compute costs.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            parameters (dict[str, str], optional): <p>The runtime parameter values that override the defaults in the stored query.</p>
+            compute_configuration (capo_cleanrooms.types.intermediate_table_compute_configuration.IntermediateTableComputeConfiguration, optional): <p>The compute configuration for the population query execution.</p>
+            analysis_payer_account_id (str, optional): <p>The account ID of the member that pays for the analysis compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -751,10 +751,10 @@ class IntermediateTableResource:
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The updated analysis rule policy for the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The updated analysis rule policy for the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -820,13 +820,13 @@ class AsyncIntermediateTableResource:
         """<p>Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use <code>PopulateIntermediateTable</code>.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership where the intermediate table is created.</p>
-            name: <p>The display name for the intermediate table.</p>
-            description: <p>A description of the intermediate table.</p>
-            population_analysis_configuration: <p>The configuration that defines the analysis used to populate the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
-            retention_in_days: <p>The number of days to retain populated data versions.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>The unique identifier of the membership where the intermediate table is created.</p>
+            name (str): <p>The display name for the intermediate table.</p>
+            description (str, optional): <p>A description of the intermediate table.</p>
+            population_analysis_configuration (capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration): <p>The configuration that defines the analysis used to populate the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
+            retention_in_days (int, optional): <p>The number of days to retain populated data versions.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -918,8 +918,8 @@ class AsyncIntermediateTableResource:
         """<p>Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -988,11 +988,11 @@ class AsyncIntermediateTableResource:
         """<p>Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            description: <p>A new description for the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
-            columns: <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            description (str, optional): <p>A new description for the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
+            columns (list[capo_cleanrooms.types.intermediate_table_column.IntermediateTableColumn], optional): <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1062,8 +1062,8 @@ class AsyncIntermediateTableResource:
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1119,9 +1119,9 @@ class AsyncIntermediateTableResource:
         """<p>Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership for which to list intermediate tables.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership for which to list intermediate tables.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1178,10 +1178,10 @@ class AsyncIntermediateTableResource:
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The analysis rule policy to apply to the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The analysis rule policy to apply to the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1238,9 +1238,9 @@ class AsyncIntermediateTableResource:
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1295,9 +1295,9 @@ class AsyncIntermediateTableResource:
         """<p>Retrieves the analysis rule for an intermediate table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1354,10 +1354,10 @@ class AsyncIntermediateTableResource:
         """<p>Lists the version history of an intermediate table. Each call to <code>PopulateIntermediateTable</code> creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to list versions.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to list versions.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1420,11 +1420,11 @@ class AsyncIntermediateTableResource:
         """<p>Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use <code>GetProtectedQuery</code> with the returned analysis ID to track progress. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            parameters: <p>The runtime parameter values that override the defaults in the stored query.</p>
-            compute_configuration: <p>The compute configuration for the population query execution.</p>
-            analysis_payer_account_id: <p>The account ID of the member that pays for the analysis compute costs.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            parameters (dict[str, str], optional): <p>The runtime parameter values that override the defaults in the stored query.</p>
+            compute_configuration (capo_cleanrooms.types.intermediate_table_compute_configuration.IntermediateTableComputeConfiguration, optional): <p>The compute configuration for the population query execution.</p>
+            analysis_payer_account_id (str, optional): <p>The account ID of the member that pays for the analysis compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1496,10 +1496,10 @@ class AsyncIntermediateTableResource:
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The updated analysis rule policy for the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The updated analysis rule policy for the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

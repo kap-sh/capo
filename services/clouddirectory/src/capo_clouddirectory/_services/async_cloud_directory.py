@@ -336,10 +336,10 @@ class AsyncCloudDirectoryClient:
         """<p>Adds a new <a>Facet</a> to an object. An object can have more than one facet applied on it.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            schema_facet: <p>Identifiers for the facet that you are adding to the object. See <a>SchemaFacet</a> for details.</p>
-            object_attribute_list: <p>Attributes on the facet that you are adding to the object.</p>
-            object_reference: <p>A reference to the object you are adding the specified facet to.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            schema_facet (capo_clouddirectory.types.schema_facet.SchemaFacet): <p>Identifiers for the facet that you are adding to the object. See <a>SchemaFacet</a> for details.</p>
+            object_attribute_list (list[capo_clouddirectory.types.attribute_key_and_value.AttributeKeyAndValue], optional): <p>Attributes on the facet that you are adding to the object.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object you are adding the specified facet to.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -403,8 +403,8 @@ class AsyncCloudDirectoryClient:
         """<p>Copies the input published schema, at the specified version, into the <a>Directory</a> with the same name and version as that of the published schema.</p>
 
         Args:
-            published_schema_arn: <p>Published schema Amazon Resource Name (ARN) that needs to be copied. For more information, see <a>arns</a>.</p>
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> into which the schema is copied. For more information, see <a>arns</a>.</p>
+            published_schema_arn (str): <p>Published schema Amazon Resource Name (ARN) that needs to be copied. For more information, see <a>arns</a>.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> into which the schema is copied. For more information, see <a>arns</a>.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -467,10 +467,10 @@ class AsyncCloudDirectoryClient:
         """<p>Attaches an existing object to another object. An object can be accessed in two ways:</p> <ol> <li> <p>Using the path</p> </li> <li> <p>Using <code>ObjectIdentifier</code> </p> </li> </ol>
 
         Args:
-            directory_arn: <p>Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
-            parent_reference: <p>The parent object reference.</p>
-            child_reference: <p>The child object reference to be attached to the object.</p>
-            link_name: <p>The link name with which the child object is attached to the parent.</p>
+            directory_arn (str): <p>Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
+            parent_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The parent object reference.</p>
+            child_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The child object reference to be attached to the object.</p>
+            link_name (str): <p>The link name with which the child object is attached to the parent.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -536,9 +536,9 @@ class AsyncCloudDirectoryClient:
         """<p>Attaches a policy object to a regular object. An object can have a limited number of attached policies.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
-            policy_reference: <p>The reference that is associated with the policy object.</p>
-            object_reference: <p>The reference that identifies the object to which the policy will be attached.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
+            policy_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that is associated with the policy object.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object to which the policy will be attached.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -601,9 +601,9 @@ class AsyncCloudDirectoryClient:
         """<p>Attaches the specified object to the specified index.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory where the object and index exist.</p>
-            index_reference: <p>A reference to the index that you are attaching the object to.</p>
-            target_reference: <p>A reference to the object that you are attaching to the index.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory where the object and index exist.</p>
+            index_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the index that you are attaching the object to.</p>
+            target_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object that you are attaching to the index.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -671,11 +671,11 @@ class AsyncCloudDirectoryClient:
         """<p>Attaches a typed link to a specified source and target object. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory where you want to attach the typed link.</p>
-            source_object_reference: <p>Identifies the source object that the typed link will attach to.</p>
-            target_object_reference: <p>Identifies the target object that the typed link will attach to.</p>
-            typed_link_facet: <p>Identifies the typed link facet that is associated with the typed link.</p>
-            attributes: <p>A set of attributes that are associated with the typed link.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory where you want to attach the typed link.</p>
+            source_object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Identifies the source object that the typed link will attach to.</p>
+            target_object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Identifies the target object that the typed link will attach to.</p>
+            typed_link_facet (capo_clouddirectory.types.typed_link_schema_and_facet_name.TypedLinkSchemaAndFacetName): <p>Identifies the typed link facet that is associated with the typed link.</p>
+            attributes (list[capo_clouddirectory.types.attribute_name_and_value.AttributeNameAndValue]): <p>A set of attributes that are associated with the typed link.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -743,9 +743,9 @@ class AsyncCloudDirectoryClient:
         """<p>Performs all the read operations in a batch. </p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
-            operations: <p>A list of operations that are part of the batch.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
+            operations (list[capo_clouddirectory.types.batch_read_operation.BatchReadOperation]): <p>A list of operations that are part of the batch.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -806,8 +806,8 @@ class AsyncCloudDirectoryClient:
         """<p>Performs all the write operations in a batch. Either all the operations succeed or none.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
-            operations: <p>A list of operations that are part of the batch.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
+            operations (list[capo_clouddirectory.types.batch_write_operation.BatchWriteOperation]): <p>A list of operations that are part of the batch.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -867,8 +867,8 @@ class AsyncCloudDirectoryClient:
         """<p>Creates a <a>Directory</a> by copying the published schema into the directory. A directory cannot be created without a schema.</p> <p>You can also quickly create a directory using a managed schema, called the <code>QuickStartSchema</code>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/schemas_managed.html">Managed Schema</a> in the <i>Amazon Cloud Directory Developer Guide</i>.</p>
 
         Args:
-            name: <p>The name of the <a>Directory</a>. Should be unique per account, per region.</p>
-            schema_arn: <p>The Amazon Resource Name (ARN) of the published schema that will be copied into the data <a>Directory</a>. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the <a>Directory</a>. Should be unique per account, per region.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the published schema that will be copied into the data <a>Directory</a>. For more information, see <a>arns</a>.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -937,11 +937,11 @@ class AsyncCloudDirectoryClient:
         """<p>Creates a new <a>Facet</a> in a schema. Facet creation is allowed only in development or applied schemas.</p>
 
         Args:
-            schema_arn: <p>The schema ARN in which the new <a>Facet</a> will be created. For more information, see <a>arns</a>.</p>
-            name: <p>The name of the <a>Facet</a>, which is unique for a given schema.</p>
-            attributes: <p>The attributes that are associated with the <a>Facet</a>.</p>
-            object_type: <p>Specifies whether a given object created from this facet is of type node, leaf node, policy or index.</p> <ul> <li> <p>Node: Can have multiple children but one parent.</p> </li> </ul> <ul> <li> <p>Leaf node: Cannot have children but can have multiple parents.</p> </li> </ul> <ul> <li> <p>Policy: Allows you to store a policy document and policy type. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/key_concepts_directory.html#key_concepts_policies">Policies</a>.</p> </li> </ul> <ul> <li> <p>Index: Can be created with the Index API.</p> </li> </ul>
-            facet_style: <p>There are two different styles that you can define on any given facet, <code>Static</code> and <code>Dynamic</code>. For static facets, all attributes must be defined in the schema. For dynamic facets, attributes can be defined during data plane operations.</p>
+            schema_arn (str): <p>The schema ARN in which the new <a>Facet</a> will be created. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the <a>Facet</a>, which is unique for a given schema.</p>
+            attributes (list[capo_clouddirectory.types.facet_attribute.FacetAttribute], optional): <p>The attributes that are associated with the <a>Facet</a>.</p>
+            object_type (capo_clouddirectory.types.object_type.ObjectType, optional): <p>Specifies whether a given object created from this facet is of type node, leaf node, policy or index.</p> <ul> <li> <p>Node: Can have multiple children but one parent.</p> </li> </ul> <ul> <li> <p>Leaf node: Cannot have children but can have multiple parents.</p> </li> </ul> <ul> <li> <p>Policy: Allows you to store a policy document and policy type. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/key_concepts_directory.html#key_concepts_policies">Policies</a>.</p> </li> </ul> <ul> <li> <p>Index: Can be created with the Index API.</p> </li> </ul>
+            facet_style (capo_clouddirectory.types.facet_style.FacetStyle, optional): <p>There are two different styles that you can define on any given facet, <code>Static</code> and <code>Dynamic</code>. For static facets, all attributes must be defined in the schema. For dynamic facets, attributes can be defined during data plane operations.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1014,11 +1014,11 @@ class AsyncCloudDirectoryClient:
         """<p>Creates an index object. See <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/indexing_search.html">Indexing and search</a> for more information.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory where the index should be created.</p>
-            ordered_indexed_attribute_list: <p>Specifies the attributes that should be indexed on. Currently only a single attribute is supported.</p>
-            is_unique: <p>Indicates whether the attribute that is being indexed has unique values or not.</p>
-            parent_reference: <p>A reference to the parent object that contains the index object.</p>
-            link_name: <p>The name of the link between the parent object and the index object.</p>
+            directory_arn (str): <p>The ARN of the directory where the index should be created.</p>
+            ordered_indexed_attribute_list (list[capo_clouddirectory.types.attribute_key.AttributeKey]): <p>Specifies the attributes that should be indexed on. Currently only a single attribute is supported.</p>
+            is_unique (bool): <p>Indicates whether the attribute that is being indexed has unique values or not.</p>
+            parent_reference (capo_clouddirectory.types.object_reference.ObjectReference, optional): <p>A reference to the parent object that contains the index object.</p>
+            link_name (str, optional): <p>The name of the link between the parent object and the index object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1093,11 +1093,11 @@ class AsyncCloudDirectoryClient:
         """<p>Creates an object in a <a>Directory</a>. Additionally attaches the object to a parent, if a parent reference and <code>LinkName</code> is specified. An object is simply a collection of <a>Facet</a> attributes. You can also use this API call to create a policy object, if the facet from which you create the object is a policy facet. </p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> in which the object will be created. For more information, see <a>arns</a>.</p>
-            schema_facets: <p>A list of schema facets to be associated with the object. Do not provide minor version components. See <a>SchemaFacet</a> for details.</p>
-            object_attribute_list: <p>The attribute map whose attribute ARN contains the key and attribute value as the map value.</p>
-            parent_reference: <p>If specified, the parent reference to which this object will be attached.</p>
-            link_name: <p>The name of link that is used to attach this object to a parent.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> in which the object will be created. For more information, see <a>arns</a>.</p>
+            schema_facets (list[capo_clouddirectory.types.schema_facet.SchemaFacet]): <p>A list of schema facets to be associated with the object. Do not provide minor version components. See <a>SchemaFacet</a> for details.</p>
+            object_attribute_list (list[capo_clouddirectory.types.attribute_key_and_value.AttributeKeyAndValue], optional): <p>The attribute map whose attribute ARN contains the key and attribute value as the map value.</p>
+            parent_reference (capo_clouddirectory.types.object_reference.ObjectReference, optional): <p>If specified, the parent reference to which this object will be attached.</p>
+            link_name (str, optional): <p>The name of link that is used to attach this object to a parent.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1165,7 +1165,7 @@ class AsyncCloudDirectoryClient:
         """<p>Creates a new schema in a development state. A schema can exist in three phases:</p> <ul> <li> <p> <i>Development:</i> This is a mutable phase of the schema. All new schemas are in the development phase. Once the schema is finalized, it can be published.</p> </li> <li> <p> <i>Published:</i> Published schemas are immutable and have a version associated with them.</p> </li> <li> <p> <i>Applied:</i> Applied schemas are mutable in a way that allows you to add new schema facets. You can also add new, nonrequired attributes to existing schema facets. You can apply only published schemas to directories. </p> </li> </ul>
 
         Args:
-            name: <p>The name that is associated with the schema. This is unique to each account and in each region.</p>
+            name (str): <p>The name that is associated with the schema. This is unique to each account and in each region.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1223,8 +1223,8 @@ class AsyncCloudDirectoryClient:
         """<p>Creates a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            facet: <p> <a>Facet</a> structure that is associated with the typed link facet.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            facet (capo_clouddirectory.types.typed_link_facet.TypedLinkFacet): <p> <a>Facet</a> structure that is associated with the typed link facet.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1285,7 +1285,7 @@ class AsyncCloudDirectoryClient:
         """<p>Deletes a directory. Only disabled directories can be deleted. A deleted directory cannot be undone. Exercise extreme caution when deleting directories.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory to delete.</p>
+            directory_arn (str): <p>The ARN of the directory to delete.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1345,8 +1345,8 @@ class AsyncCloudDirectoryClient:
         """<p>Deletes a given <a>Facet</a>. All attributes and <a>Rule</a>s that are associated with the facet will be deleted. Only development schema facets are allowed deletion.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
-            name: <p>The name of the facet to delete.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the facet to delete.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1407,8 +1407,8 @@ class AsyncCloudDirectoryClient:
         """<p>Deletes an object and its associated attributes. Only objects with no children and no parents can be deleted. The maximum number of attributes that can be deleted during an object deletion is 30. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/limits.html">Amazon Cloud Directory Limits</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            object_reference: <p>A reference that identifies the object.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference that identifies the object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1468,7 +1468,7 @@ class AsyncCloudDirectoryClient:
         """<p>Deletes a given schema. Schemas in a development and published state can only be deleted. </p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) of the development schema. For more information, see <a>arns</a>.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the development schema. For more information, see <a>arns</a>.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1527,8 +1527,8 @@ class AsyncCloudDirectoryClient:
         """<p>Deletes a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            name: <p>The unique name of the typed link facet.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            name (str): <p>The unique name of the typed link facet.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1589,9 +1589,9 @@ class AsyncCloudDirectoryClient:
         """<p>Detaches the specified object from the specified index.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory the index and object exist in.</p>
-            index_reference: <p>A reference to the index object.</p>
-            target_reference: <p>A reference to the object being detached from the index.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory the index and object exist in.</p>
+            index_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the index object.</p>
+            target_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object being detached from the index.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1655,9 +1655,9 @@ class AsyncCloudDirectoryClient:
         """<p>Detaches a given object from the parent object. The object that is to be detached from the parent is specified by the link name.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
-            parent_reference: <p>The parent reference from which the object with the specified link name is detached.</p>
-            link_name: <p>The link name associated with the object that needs to be detached.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
+            parent_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The parent reference from which the object with the specified link name is detached.</p>
+            link_name (str): <p>The link name associated with the object that needs to be detached.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1720,9 +1720,9 @@ class AsyncCloudDirectoryClient:
         """<p>Detaches a policy from an object.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
-            policy_reference: <p>Reference that identifies the policy object.</p>
-            object_reference: <p>Reference that identifies the object whose policy object will be detached.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where both objects reside. For more information, see <a>arns</a>.</p>
+            policy_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the policy object.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the object whose policy object will be detached.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1784,8 +1784,8 @@ class AsyncCloudDirectoryClient:
         """<p>Detaches a typed link from a specified source and target object. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory where you want to detach the typed link.</p>
-            typed_link_specifier: <p>Used to accept a typed link specifier as input.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory where you want to detach the typed link.</p>
+            typed_link_specifier (capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier): <p>Used to accept a typed link specifier as input.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1845,7 +1845,7 @@ class AsyncCloudDirectoryClient:
         """<p>Disables the specified directory. Disabled directories cannot be read or written to. Only enabled directories can be disabled. Disabled directories may be reenabled.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory to disable.</p>
+            directory_arn (str): <p>The ARN of the directory to disable.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1903,7 +1903,7 @@ class AsyncCloudDirectoryClient:
         """<p>Enables the specified directory. Only disabled directories can be enabled. Once enabled, the directory can then be read and written to.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory to enable.</p>
+            directory_arn (str): <p>The ARN of the directory to enable.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -1961,7 +1961,7 @@ class AsyncCloudDirectoryClient:
         """<p>Returns current applied schema version ARN, including the minor version in use.</p>
 
         Args:
-            schema_arn: <p>The ARN of the applied schema.</p>
+            schema_arn (str): <p>The ARN of the applied schema.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2013,7 +2013,7 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves metadata about a directory.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory.</p>
+            directory_arn (str): <p>The ARN of the directory.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2070,8 +2070,8 @@ class AsyncCloudDirectoryClient:
         """<p>Gets details of the <a>Facet</a>, such as facet name, attributes, <a>Rule</a>s, or <code>ObjectType</code>. You can call this on all kinds of schema facets -- published, development, or applied.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
-            name: <p>The name of the facet to retrieve.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the facet to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2135,10 +2135,10 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves attributes that are associated with a typed link.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the Directory where the typed link resides. For more information, see <a>arns</a> or <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
-            typed_link_specifier: <p>Allows a typed link specifier to be accepted as input.</p>
-            attribute_names: <p>A list of attribute names whose values will be retrieved.</p>
-            consistency_level: <p>The consistency level at which to retrieve the attributes on a typed link.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the Directory where the typed link resides. For more information, see <a>arns</a> or <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
+            typed_link_specifier (capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier): <p>Allows a typed link specifier to be accepted as input.</p>
+            attribute_names (list[str]): <p>A list of attribute names whose values will be retrieved.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level at which to retrieve the attributes on a typed link.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2202,11 +2202,11 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves attributes within a facet that are associated with an object.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides.</p>
-            object_reference: <p>Reference that identifies the object whose attributes will be retrieved.</p>
-            consistency_level: <p>The consistency level at which to retrieve the attributes on an object.</p>
-            schema_facet: <p>Identifier for the facet whose attributes will be retrieved. See <a>SchemaFacet</a> for details.</p>
-            attribute_names: <p>List of attribute names whose values will be retrieved.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the object whose attributes will be retrieved.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level at which to retrieve the attributes on an object.</p>
+            schema_facet (capo_clouddirectory.types.schema_facet.SchemaFacet): <p>Identifier for the facet whose attributes will be retrieved. See <a>SchemaFacet</a> for details.</p>
+            attribute_names (list[str]): <p>List of attribute names whose values will be retrieved.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2269,9 +2269,9 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves metadata about an object.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory being retrieved.</p>
-            object_reference: <p>A reference to the object.</p>
-            consistency_level: <p>The consistency level at which to retrieve the object information.</p>
+            directory_arn (str): <p>The ARN of the directory being retrieved.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level at which to retrieve the object information.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2334,7 +2334,7 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves a JSON representation of the schema. See <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/schemas_jsonformat.html#schemas_json">JSON Schema Format</a> for more information.</p>
 
         Args:
-            schema_arn: <p>The ARN of the schema to retrieve.</p>
+            schema_arn (str): <p>The ARN of the schema to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2392,8 +2392,8 @@ class AsyncCloudDirectoryClient:
         """<p>Returns the identity attribute order for a specific <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            name: <p>The unique name of the typed link facet.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            name (str): <p>The unique name of the typed link facet.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2458,10 +2458,10 @@ class AsyncCloudDirectoryClient:
         """<p>Lists schema major versions applied to a directory. If <code>SchemaArn</code> is provided, lists the minor version.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory you are listing.</p>
-            schema_arn: <p>The response for <code>ListAppliedSchemaArns</code> when this parameter is used will list all minor version ARNs for a major version.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            directory_arn (str): <p>The ARN of the directory you are listing.</p>
+            schema_arn (str, optional): <p>The response for <code>ListAppliedSchemaArns</code> when this parameter is used will list all minor version ARNs for a major version.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2559,11 +2559,11 @@ class AsyncCloudDirectoryClient:
         """<p>Lists indices attached to the specified object.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory.</p>
-            target_reference: <p>A reference to the object that has indices attached.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
-            consistency_level: <p>The consistency level to use for this operation.</p>
+            directory_arn (str): <p>The ARN of the directory.</p>
+            target_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object that has indices attached.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level to use for this operation.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2661,8 +2661,8 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves each Amazon Resource Name (ARN) of schemas in the development state.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2750,9 +2750,9 @@ class AsyncCloudDirectoryClient:
         """<p>Lists directories created within an account.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
-            state: <p>The state of the directories in the list. Can be either Enabled, Disabled, or Deleted.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
+            state (capo_clouddirectory.types.directory_state.DirectoryState, optional): <p>The state of the directories in the list. Can be either Enabled, Disabled, or Deleted.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2844,10 +2844,10 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves attributes attached to the facet.</p>
 
         Args:
-            schema_arn: <p>The ARN of the schema where the facet resides.</p>
-            name: <p>The name of the facet whose attributes will be retrieved.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str): <p>The ARN of the schema where the facet resides.</p>
+            name (str): <p>The name of the facet whose attributes will be retrieved.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -2941,9 +2941,9 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves the names of facets that exist in a schema.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) to retrieve facet names from.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) to retrieve facet names from.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3043,13 +3043,13 @@ class AsyncCloudDirectoryClient:
         """<p>Returns a paginated list of all the incoming <a>TypedLinkSpecifier</a> information for an object. It also supports filtering by typed link facet and identity attributes. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory where you want to list the typed links.</p>
-            object_reference: <p>Reference that identifies the object whose attributes will be listed.</p>
-            filter_attribute_ranges: <p>Provides range filters for multiple attributes. When providing ranges to typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range.</p>
-            filter_typed_link: <p>Filters are interpreted in the order of the attributes on the typed link facet, not the order in which they are supplied to any API calls.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
-            consistency_level: <p>The consistency level to execute the request at.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory where you want to list the typed links.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the object whose attributes will be listed.</p>
+            filter_attribute_ranges (list[capo_clouddirectory.types.typed_link_attribute_range.TypedLinkAttributeRange], optional): <p>Provides range filters for multiple attributes. When providing ranges to typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range.</p>
+            filter_typed_link (capo_clouddirectory.types.typed_link_schema_and_facet_name.TypedLinkSchemaAndFacetName, optional): <p>Filters are interpreted in the order of the attributes on the typed link facet, not the order in which they are supplied to any API calls.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level to execute the request at.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3131,12 +3131,12 @@ class AsyncCloudDirectoryClient:
         """<p>Lists objects attached to the specified index.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory that the index exists in.</p>
-            ranges_on_indexed_values: <p>Specifies the ranges of indexed values that you want to query.</p>
-            index_reference: <p>The reference to the index to list.</p>
-            max_results: <p>The maximum number of objects in a single page to retrieve from the index during a request. For more information, see <a href="http://docs.aws.amazon.com/clouddirectory/latest/developerguide/limits.html">Amazon Cloud Directory Limits</a>.</p>
-            next_token: <p>The pagination token.</p>
-            consistency_level: <p>The consistency level to execute the request at.</p>
+            directory_arn (str): <p>The ARN of the directory that the index exists in.</p>
+            ranges_on_indexed_values (list[capo_clouddirectory.types.object_attribute_range.ObjectAttributeRange], optional): <p>Specifies the ranges of indexed values that you want to query.</p>
+            index_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference to the index to list.</p>
+            max_results (int, optional): <p>The maximum number of objects in a single page to retrieve from the index during a request. For more information, see <a href="http://docs.aws.amazon.com/clouddirectory/latest/developerguide/limits.html">Amazon Cloud Directory Limits</a>.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level to execute the request at.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3246,9 +3246,9 @@ class AsyncCloudDirectoryClient:
         """<p>Lists the major version families of each managed schema. If a major version ARN is provided as SchemaArn, the minor version revisions in that family are listed instead.</p>
 
         Args:
-            schema_arn: <p>The response for ListManagedSchemaArns. When this parameter is used, all minor version ARNs for a major version are listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str, optional): <p>The response for ListManagedSchemaArns. When this parameter is used, all minor version ARNs for a major version are listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3338,12 +3338,12 @@ class AsyncCloudDirectoryClient:
         """<p>Lists all attributes that are associated with an object. </p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            object_reference: <p>The reference that identifies the object whose attributes will be listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
-            facet_filter: <p>Used to filter the list of object attributes that are associated with a certain facet.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object whose attributes will be listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            facet_filter (capo_clouddirectory.types.schema_facet.SchemaFacet, optional): <p>Used to filter the list of object attributes that are associated with a certain facet.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3454,11 +3454,11 @@ class AsyncCloudDirectoryClient:
         """<p>Returns a paginated list of child objects that are associated with a given object.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            object_reference: <p>The reference that identifies the object for which child objects are being listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object for which child objects are being listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3560,10 +3560,10 @@ class AsyncCloudDirectoryClient:
         """<p>Retrieves all available parent paths for any object type such as node, leaf node, policy node, and index node objects. For more information about objects, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/key_concepts_directorystructure.html">Directory Structure</a>.</p> <p>Use this API to evaluate all parents for an object. The call returns all objects from the root of the directory up to the requested object. The API returns the number of paths based on user-defined <code>MaxResults</code>, in case there are multiple paths to the parent. The order of the paths and nodes returned is consistent among multiple API calls unless the objects are deleted or moved. Paths not leading to the directory root are ignored from the target object.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory to which the parent path applies.</p>
-            object_reference: <p>The reference that identifies the object whose parent paths are listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            directory_arn (str): <p>The ARN of the directory to which the parent path applies.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object whose parent paths are listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3659,12 +3659,12 @@ class AsyncCloudDirectoryClient:
         """<p>Lists parent objects that are associated with a given object in pagination fashion.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            object_reference: <p>The reference that identifies the object for which parent objects are being listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
-            include_all_links_to_each_parent: <p>When set to True, returns all <a>ListObjectParentsResponse$ParentLinks</a>. There could be multiple links between a parent-child pair.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object for which parent objects are being listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            include_all_links_to_each_parent (bool, optional): <p>When set to True, returns all <a>ListObjectParentsResponse$ParentLinks</a>. There could be multiple links between a parent-child pair.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3772,11 +3772,11 @@ class AsyncCloudDirectoryClient:
         """<p>Returns policies attached to an object in pagination fashion.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
-            object_reference: <p>Reference that identifies the object for which policies will be listed.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the object for which policies will be listed.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3881,13 +3881,13 @@ class AsyncCloudDirectoryClient:
         """<p>Returns a paginated list of all the outgoing <a>TypedLinkSpecifier</a> information for an object. It also supports filtering by typed link facet and identity attributes. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) of the directory where you want to list the typed links.</p>
-            object_reference: <p>A reference that identifies the object whose attributes will be listed.</p>
-            filter_attribute_ranges: <p>Provides range filters for multiple attributes. When providing ranges to typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range.</p>
-            filter_typed_link: <p>Filters are interpreted in the order of the attributes defined on the typed link facet, not the order they are supplied to any API calls.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
-            consistency_level: <p>The consistency level to execute the request at.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) of the directory where you want to list the typed links.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference that identifies the object whose attributes will be listed.</p>
+            filter_attribute_ranges (list[capo_clouddirectory.types.typed_link_attribute_range.TypedLinkAttributeRange], optional): <p>Provides range filters for multiple attributes. When providing ranges to typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range.</p>
+            filter_typed_link (capo_clouddirectory.types.typed_link_schema_and_facet_name.TypedLinkSchemaAndFacetName, optional): <p>Filters are interpreted in the order of the attributes defined on the typed link facet, not the order they are supplied to any API calls.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>The consistency level to execute the request at.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -3961,11 +3961,11 @@ class AsyncCloudDirectoryClient:
         """<p>Returns all of the <code>ObjectIdentifiers</code> to which a given policy is attached.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
-            policy_reference: <p>The reference that identifies the policy object.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
-            consistency_level: <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where objects reside. For more information, see <a>arns</a>.</p>
+            policy_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the policy object.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            consistency_level (capo_clouddirectory.types.consistency_level.ConsistencyLevel, optional): <p>Represents the manner and timing in which the successful write or update of an object is reflected in a subsequent read operation of that same object.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4061,9 +4061,9 @@ class AsyncCloudDirectoryClient:
         """<p>Lists the major version families of each published schema. If a major version ARN is provided as <code>SchemaArn</code>, the minor version revisions in that family are listed instead.</p>
 
         Args:
-            schema_arn: <p>The response for <code>ListPublishedSchemaArns</code> when this parameter is used will list all minor version ARNs for a major version.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str, optional): <p>The response for <code>ListPublishedSchemaArns</code> when this parameter is used will list all minor version ARNs for a major version.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4148,9 +4148,9 @@ class AsyncCloudDirectoryClient:
         """<p>Returns tags for a resource. Tagging is currently supported only for directories with a limit of 50 tags per directory. All 50 tags are returned for a given directory with this API call.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
-            next_token: <p>The pagination token. This is for future use. Currently pagination is not supported for tagging.</p>
-            max_results: <p>The <code>MaxResults</code> parameter sets the maximum number of results returned in a single page. This is for future use and is not supported currently.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
+            next_token (str, optional): <p>The pagination token. This is for future use. Currently pagination is not supported for tagging.</p>
+            max_results (int, optional): <p>The <code>MaxResults</code> parameter sets the maximum number of results returned in a single page. This is for future use and is not supported currently.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4236,10 +4236,10 @@ class AsyncCloudDirectoryClient:
         """<p>Returns a paginated list of all attribute definitions for a particular <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            name: <p>The unique name of the typed link facet.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            name (str): <p>The unique name of the typed link facet.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4328,9 +4328,9 @@ class AsyncCloudDirectoryClient:
         """<p>Returns a paginated list of <code>TypedLink</code> facet names for a particular schema. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results to retrieve.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4416,10 +4416,10 @@ class AsyncCloudDirectoryClient:
         """<p>Lists all policies from the root of the <a>Directory</a> to the object specified. If there are no policies present, an empty list is returned. If policies are present, and if some objects don't have the policies attached, it returns the <code>ObjectIdentifier</code> for such objects. If policies are present, it returns <code>ObjectIdentifier</code>, <code>policyId</code>, and <code>policyType</code>. Paths that don't lead to the root from the target object are ignored. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/key_concepts_directory.html#key_concepts_policies">Policies</a>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
-            object_reference: <p>Reference that identifies the object whose policies will be looked up.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a>. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>Reference that identifies the object whose policies will be looked up.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of items to be retrieved in a single call. This is an approximate number.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4507,10 +4507,10 @@ class AsyncCloudDirectoryClient:
         """<p>Publishes a development schema with a major version and a recommended minor version.</p>
 
         Args:
-            development_schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the development schema. For more information, see <a>arns</a>.</p>
-            version: <p>The major version under which the schema will be published. Schemas have both a major and minor version associated with them.</p>
-            minor_version: <p>The minor version under which the schema will be published. This parameter is recommended. Schemas have both a major and minor version associated with them.</p>
-            name: <p>The new name under which the schema will be published. If this is not provided, the development schema is considered.</p>
+            development_schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the development schema. For more information, see <a>arns</a>.</p>
+            version (str): <p>The major version under which the schema will be published. Schemas have both a major and minor version associated with them.</p>
+            minor_version (str, optional): <p>The minor version under which the schema will be published. This parameter is recommended. Schemas have both a major and minor version associated with them.</p>
+            name (str, optional): <p>The new name under which the schema will be published. If this is not provided, the development schema is considered.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4569,8 +4569,8 @@ class AsyncCloudDirectoryClient:
         """<p>Allows a schema to be updated using JSON upload. Only available for development schemas. See <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/schemas_jsonformat.html#schemas_json">JSON Schema Format</a> for more information.</p>
 
         Args:
-            schema_arn: <p>The ARN of the schema to update.</p>
-            document: <p>The replacement JSON schema.</p>
+            schema_arn (str): <p>The ARN of the schema to update.</p>
+            document (str): <p>The replacement JSON schema.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4626,9 +4626,9 @@ class AsyncCloudDirectoryClient:
         """<p>Removes the specified facet from the specified object.</p>
 
         Args:
-            directory_arn: <p>The ARN of the directory in which the object resides.</p>
-            schema_facet: <p>The facet to remove. See <a>SchemaFacet</a> for details.</p>
-            object_reference: <p>A reference to the object to remove the facet from.</p>
+            directory_arn (str): <p>The ARN of the directory in which the object resides.</p>
+            schema_facet (capo_clouddirectory.types.schema_facet.SchemaFacet): <p>The facet to remove. See <a>SchemaFacet</a> for details.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>A reference to the object to remove the facet from.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4685,8 +4685,8 @@ class AsyncCloudDirectoryClient:
         """<p>An API operation for adding tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
-            tags: <p>A list of tag key-value pairs.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
+            tags (list[capo_clouddirectory.types.tag.Tag]): <p>A list of tag key-value pairs.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4741,8 +4741,8 @@ class AsyncCloudDirectoryClient:
         """<p>An API operation for removing tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
-            tag_keys: <p>Keys of the tag that need to be removed from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. Tagging is only supported for directories.</p>
+            tag_keys (list[str]): <p>Keys of the tag that need to be removed from the resource.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4803,10 +4803,10 @@ class AsyncCloudDirectoryClient:
         """<p>Does the following:</p> <ol> <li> <p>Adds new <code>Attributes</code>, <code>Rules</code>, or <code>ObjectTypes</code>.</p> </li> <li> <p>Updates existing <code>Attributes</code>, <code>Rules</code>, or <code>ObjectTypes</code>.</p> </li> <li> <p>Deletes existing <code>Attributes</code>, <code>Rules</code>, or <code>ObjectTypes</code>.</p> </li> </ol>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
-            name: <p>The name of the facet.</p>
-            attribute_updates: <p>List of attributes that need to be updated in a given schema <a>Facet</a>. Each attribute is followed by <code>AttributeAction</code>, which specifies the type of update operation to perform. </p>
-            object_type: <p>The object type that is associated with the facet. See <a>CreateFacetRequest$ObjectType</a> for more details.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Facet</a>. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the facet.</p>
+            attribute_updates (list[capo_clouddirectory.types.facet_attribute_update.FacetAttributeUpdate], optional): <p>List of attributes that need to be updated in a given schema <a>Facet</a>. Each attribute is followed by <code>AttributeAction</code>, which specifies the type of update operation to perform. </p>
+            object_type (capo_clouddirectory.types.object_type.ObjectType, optional): <p>The object type that is associated with the facet. See <a>CreateFacetRequest$ObjectType</a> for more details.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4869,9 +4869,9 @@ class AsyncCloudDirectoryClient:
         """<p>Updates a given typed link’s attributes. Attributes to be updated must not contribute to the typed link’s identity, as defined by its <code>IdentityAttributeOrder</code>.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the Directory where the updated typed link resides. For more information, see <a>arns</a> or <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
-            typed_link_specifier: <p>Allows a typed link specifier to be accepted as input.</p>
-            attribute_updates: <p>The attributes update structure.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the Directory where the updated typed link resides. For more information, see <a>arns</a> or <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
+            typed_link_specifier (capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier): <p>Allows a typed link specifier to be accepted as input.</p>
+            attribute_updates (list[capo_clouddirectory.types.link_attribute_update.LinkAttributeUpdate]): <p>The attributes update structure.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4929,9 +4929,9 @@ class AsyncCloudDirectoryClient:
         """<p>Updates a given object's attributes.</p>
 
         Args:
-            directory_arn: <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
-            object_reference: <p>The reference that identifies the object.</p>
-            attribute_updates: <p>The attributes update structure.</p>
+            directory_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the <a>Directory</a> where the object resides. For more information, see <a>arns</a>.</p>
+            object_reference (capo_clouddirectory.types.object_reference.ObjectReference): <p>The reference that identifies the object.</p>
+            attribute_updates (list[capo_clouddirectory.types.object_attribute_update.ObjectAttributeUpdate]): <p>The attributes update structure.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -4989,8 +4989,8 @@ class AsyncCloudDirectoryClient:
         """<p>Updates the schema name with a new name. Only development schema names can be updated.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) of the development schema. For more information, see <a>arns</a>.</p>
-            name: <p>The name of the schema.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the development schema. For more information, see <a>arns</a>.</p>
+            name (str): <p>The name of the schema.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -5046,10 +5046,10 @@ class AsyncCloudDirectoryClient:
         """<p>Updates a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
-            name: <p>The unique name of the typed link facet.</p>
-            attribute_updates: <p>Attributes update structure.</p>
-            identity_attribute_order: <p>The order of identity attributes for the facet, from most significant to least significant. The ability to filter typed links considers the order that the attributes are defined on the typed link facet. When providing ranges to a typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range. Filters are interpreted in the order of the attributes on the typed link facet, not the order in which they are supplied to any API calls. For more information about identity attributes, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) that is associated with the schema. For more information, see <a>arns</a>.</p>
+            name (str): <p>The unique name of the typed link facet.</p>
+            attribute_updates (list[capo_clouddirectory.types.typed_link_facet_attribute_update.TypedLinkFacetAttributeUpdate]): <p>Attributes update structure.</p>
+            identity_attribute_order (list[str]): <p>The order of identity attributes for the facet, from most significant to least significant. The ability to filter typed links considers the order that the attributes are defined on the typed link facet. When providing ranges to a typed link selection, any inexact ranges must be specified at the end. Any attributes that do not have a range specified are presumed to match the entire range. Filters are interpreted in the order of the attributes on the typed link facet, not the order in which they are supplied to any API calls. For more information about identity attributes, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -5110,9 +5110,9 @@ class AsyncCloudDirectoryClient:
         """<p>Upgrades a single directory in-place using the <code>PublishedSchemaArn</code> with schema updates found in <code>MinorVersion</code>. Backwards-compatible minor version upgrades are instantaneously available for readers on all objects in the directory. Note: This is a synchronous API call and upgrades only one schema on a given directory per call. To upgrade multiple directories from one schema, you would need to call this API on each directory.</p>
 
         Args:
-            published_schema_arn: <p>The revision of the published schema to upgrade the directory to.</p>
-            directory_arn: <p>The ARN for the directory to which the upgraded schema will be applied.</p>
-            dry_run: <p>Used for testing whether the major version schemas are backward compatible or not. If schema compatibility fails, an exception would be thrown else the call would succeed but no changes will be saved. This parameter is optional.</p>
+            published_schema_arn (str): <p>The revision of the published schema to upgrade the directory to.</p>
+            directory_arn (str): <p>The ARN for the directory to which the upgraded schema will be applied.</p>
+            dry_run (bool, optional): <p>Used for testing whether the major version schemas are backward compatible or not. If schema compatibility fails, an exception would be thrown else the call would succeed but no changes will be saved. This parameter is optional.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>
@@ -5172,10 +5172,10 @@ class AsyncCloudDirectoryClient:
         """<p>Upgrades a published schema under a new minor version revision using the current contents of <code>DevelopmentSchemaArn</code>.</p>
 
         Args:
-            development_schema_arn: <p>The ARN of the development schema with the changes used for the upgrade.</p>
-            published_schema_arn: <p>The ARN of the published schema to be upgraded.</p>
-            minor_version: <p>Identifies the minor version of the published schema that will be created. This parameter is NOT optional.</p>
-            dry_run: <p>Used for testing whether the Development schema provided is backwards compatible, or not, with the publish schema provided by the user to be upgraded. If schema compatibility fails, an exception would be thrown else the call would succeed. This parameter is optional and defaults to false.</p>
+            development_schema_arn (str): <p>The ARN of the development schema with the changes used for the upgrade.</p>
+            published_schema_arn (str): <p>The ARN of the published schema to be upgraded.</p>
+            minor_version (str): <p>Identifies the minor version of the published schema that will be created. This parameter is NOT optional.</p>
+            dry_run (bool, optional): <p>Used for testing whether the Development schema provided is backwards compatible, or not, with the publish schema provided by the user to be upgraded. If schema compatibility fails, an exception would be thrown else the call would succeed. This parameter is optional and defaults to false.</p>
 
         Raises:
             capo_clouddirectory.errors.access_denied_exception.AccessDeniedException: <p>Access denied or directory not found. Either you don't have permissions for this directory or the directory does not exist. Try calling <a>ListDirectories</a> and check your permissions.</p>

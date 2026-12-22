@@ -269,10 +269,10 @@ class KinesisVideoClient:
         """<p>Creates a signaling channel. </p> <p> <code>CreateSignalingChannel</code> is an asynchronous operation.</p>
 
         Args:
-            channel_name: <p>A name for the signaling channel that you are creating. It must be unique for each Amazon Web Services account and Amazon Web Services Region.</p>
-            channel_type: <p>A type of the signaling channel that you are creating. Currently, <code>SINGLE_MASTER</code> is the only supported channel type. </p>
-            single_master_configuration: <p>A structure containing the configuration for the <code>SINGLE_MASTER</code> channel type. The default configuration for the channel message's time to live is 60 seconds (1 minute).</p>
-            tags: <p>A set of tags (key-value pairs) that you want to associate with this channel.</p>
+            channel_name (str): <p>A name for the signaling channel that you are creating. It must be unique for each Amazon Web Services account and Amazon Web Services Region.</p>
+            channel_type (capo_kinesis_video.types.channel_type.ChannelType, optional): <p>A type of the signaling channel that you are creating. Currently, <code>SINGLE_MASTER</code> is the only supported channel type. </p>
+            single_master_configuration (capo_kinesis_video.types.single_master_configuration.SingleMasterConfiguration, optional): <p>A structure containing the configuration for the <code>SINGLE_MASTER</code> channel type. The default configuration for the channel message's time to live is 60 seconds (1 minute).</p>
+            tags (list[capo_kinesis_video.types.tag.Tag], optional): <p>A set of tags (key-value pairs) that you want to associate with this channel.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -338,13 +338,13 @@ class KinesisVideoClient:
         """<p>Creates a new Kinesis video stream. </p> <p>When you create a new stream, Kinesis Video Streams assigns it a version number. When you change the stream's metadata, Kinesis Video Streams updates the version. </p> <p> <code>CreateStream</code> is an asynchronous operation.</p> <p>For information about how the service works, see <a href="https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/how-it-works.html">How it Works</a>. </p> <p>You must have permissions for the <code>KinesisVideo:CreateStream</code> action.</p>
 
         Args:
-            device_name: <p>The name of the device that is writing to the stream. </p> <note> <p>In the current implementation, Kinesis Video Streams doesn't use this name.</p> </note>
-            stream_name: <p>A name for the stream that you are creating.</p> <p>The stream name is an identifier for the stream, and must be unique for each account and region.</p>
-            media_type: <p>The media type of the stream. Consumers of the stream can use this information when processing the stream. For more information about media types, see <a href="http://www.iana.org/assignments/media-types/media-types.xhtml">Media Types</a>. If you choose to specify the <code>MediaType</code>, see <a href="https://tools.ietf.org/html/rfc6838#section-4.2">Naming Requirements</a> for guidelines.</p> <p>Example valid values include "video/h264" and "video/h264,audio/aac".</p> <p>This parameter is optional; the default value is <code>null</code> (or empty in JSON).</p>
-            kms_key_id: <p>The ID of the Key Management Service (KMS) key that you want Kinesis Video Streams to use to encrypt stream data.</p> <p>If no key ID is specified, the default, Kinesis Video-managed key (<code>aws/kinesisvideo</code>) is used.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters">DescribeKey</a>. </p>
-            data_retention_in_hours: <p>The number of hours that you want to retain the data in the stream. Kinesis Video Streams retains the data in a data store that is associated with the stream.</p> <p>The default value is 0, indicating that the stream does not persist data. The minimum is 1 hour.</p> <p>When the <code>DataRetentionInHours</code> value is 0, consumers can still consume the fragments that remain in the service host buffer, which has a retention time limit of 5 minutes and a retention memory limit of 200 MB. Fragments are removed from the buffer when either limit is reached.</p>
-            tags: <p>A list of tags to associate with the specified stream. Each tag is a key-value pair (the value is optional).</p>
-            stream_storage_configuration: <p>The configuration for the stream's storage, including the default storage tier for stream data. This configuration determines how stream data is stored and accessed, with different tiers offering varying levels of performance and cost optimization.</p> <p>If not specified, the stream will use the default storage configuration with HOT tier for optimal performance.</p>
+            device_name (str, optional): <p>The name of the device that is writing to the stream. </p> <note> <p>In the current implementation, Kinesis Video Streams doesn't use this name.</p> </note>
+            stream_name (str): <p>A name for the stream that you are creating.</p> <p>The stream name is an identifier for the stream, and must be unique for each account and region.</p>
+            media_type (str, optional): <p>The media type of the stream. Consumers of the stream can use this information when processing the stream. For more information about media types, see <a href="http://www.iana.org/assignments/media-types/media-types.xhtml">Media Types</a>. If you choose to specify the <code>MediaType</code>, see <a href="https://tools.ietf.org/html/rfc6838#section-4.2">Naming Requirements</a> for guidelines.</p> <p>Example valid values include "video/h264" and "video/h264,audio/aac".</p> <p>This parameter is optional; the default value is <code>null</code> (or empty in JSON).</p>
+            kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key that you want Kinesis Video Streams to use to encrypt stream data.</p> <p>If no key ID is specified, the default, Kinesis Video-managed key (<code>aws/kinesisvideo</code>) is used.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters">DescribeKey</a>. </p>
+            data_retention_in_hours (int, optional): <p>The number of hours that you want to retain the data in the stream. Kinesis Video Streams retains the data in a data store that is associated with the stream.</p> <p>The default value is 0, indicating that the stream does not persist data. The minimum is 1 hour.</p> <p>When the <code>DataRetentionInHours</code> value is 0, consumers can still consume the fragments that remain in the service host buffer, which has a retention time limit of 5 minutes and a retention memory limit of 200 MB. Fragments are removed from the buffer when either limit is reached.</p>
+            tags (dict[str, str], optional): <p>A list of tags to associate with the specified stream. Each tag is a key-value pair (the value is optional).</p>
+            stream_storage_configuration (capo_kinesis_video.types.stream_storage_configuration.StreamStorageConfiguration, optional): <p>The configuration for the stream's storage, including the default storage tier for stream data. This configuration determines how stream data is stored and accessed, with different tiers offering varying levels of performance and cost optimization.</p> <p>If not specified, the stream will use the default storage configuration with HOT tier for optimal performance.</p>
 
         Raises:
             capo_kinesis_video.errors.account_stream_limit_exceeded_exception.AccountStreamLimitExceededException: <p>The number of streams created for the account is too high.</p>
@@ -410,8 +410,8 @@ class KinesisVideoClient:
         """<p>An asynchronous API that deletes a stream’s existing edge configuration, as well as the corresponding media from the Edge Agent.</p> <p>When you invoke this API, the sync status is set to <code>DELETING</code>. A deletion process starts, in which active edge jobs are stopped and all media is deleted from the edge device. The time to delete varies, depending on the total amount of stored media. If the deletion process fails, the sync status changes to <code>DELETE_FAILED</code>. You will need to re-try the deletion.</p> <p>When the deletion process has completed successfully, the edge configuration is no longer accessible.</p>
 
         Args:
-            stream_name: <p>The name of the stream from which to delete the edge configuration. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_name (str, optional): <p>The name of the stream from which to delete the edge configuration. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -463,8 +463,8 @@ class KinesisVideoClient:
         """<p>Deletes a specified signaling channel. <code>DeleteSignalingChannel</code> is an asynchronous operation. If you don't specify the channel's current version, the most recent version is deleted.</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the signaling channel that you want to delete.</p>
-            current_version: <p>The current version of the signaling channel that you want to delete. You can obtain the current version by invoking the <code>DescribeSignalingChannel</code> or <code>ListSignalingChannels</code> API operations.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the signaling channel that you want to delete.</p>
+            current_version (str, optional): <p>The current version of the signaling channel that you want to delete. You can obtain the current version by invoking the <code>DescribeSignalingChannel</code> or <code>ListSignalingChannels</code> API operations.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -517,8 +517,8 @@ class KinesisVideoClient:
         """<p>Deletes a Kinesis video stream and the data contained in the stream. </p> <p>This method marks the stream for deletion, and makes the data in the stream inaccessible immediately.</p> <p> </p> <p> To ensure that you have the latest version of the stream before deleting it, you can specify the stream version. Kinesis Video Streams assigns a version to each stream. When you update a stream, Kinesis Video Streams assigns a new version number. To get the latest stream version, use the <code>DescribeStream</code> API. </p> <p>This operation requires permission for the <code>KinesisVideo:DeleteStream</code> action.</p>
 
         Args:
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream that you want to delete. </p>
-            current_version: <p>Optional: The version of the stream that you want to delete. </p> <p>Specify the version as a safeguard to ensure that your are deleting the correct stream. To get the stream version, use the <code>DescribeStream</code> API.</p> <p>If not specified, only the <code>CreationTime</code> is checked before deleting the stream.</p>
+            stream_arn (str): <p>The Amazon Resource Name (ARN) of the stream that you want to delete. </p>
+            current_version (str, optional): <p>Optional: The version of the stream that you want to delete. </p> <p>Specify the version as a safeguard to ensure that your are deleting the correct stream. To get the stream version, use the <code>DescribeStream</code> API.</p> <p>If not specified, only the <code>CreationTime</code> is checked before deleting the stream.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -573,8 +573,8 @@ class KinesisVideoClient:
         """<p>Describes a stream’s edge configuration that was set using the <code>StartEdgeConfigurationUpdate</code> API and the latest status of the edge agent's recorder and uploader jobs. Use this API to get the status of the configuration to determine if the configuration is in sync with the Edge Agent. Use this API to evaluate the health of the Edge Agent.</p>
 
         Args:
-            stream_name: <p>The name of the stream whose edge configuration you want to update. Specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code>or the <code>StreamARN</code>.</p>
+            stream_name (str, optional): <p>The name of the stream whose edge configuration you want to update. Specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code>or the <code>StreamARN</code>.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -638,8 +638,8 @@ class KinesisVideoClient:
         """<p>Gets the <code>ImageGenerationConfiguration</code> for a given Kinesis video stream.</p>
 
         Args:
-            stream_name: <p>The name of the stream from which to retrieve the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the Kinesis video stream from which to retrieve the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_name (str, optional): <p>The name of the stream from which to retrieve the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Kinesis video stream from which to retrieve the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -696,10 +696,10 @@ class KinesisVideoClient:
         """<p>Returns the most current information about the stream. The <code>streamName</code> or <code>streamARN</code> should be provided in the input.</p>
 
         Args:
-            stream_name: <p>The name of the stream.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>The token to provide in your next request, to get another batch of results.</p>
+            stream_name (str, optional): <p>The name of the stream.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>The token to provide in your next request, to get another batch of results.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -788,8 +788,8 @@ class KinesisVideoClient:
         """<p>Returns the most current information about the channel. Specify the <code>ChannelName</code> or <code>ChannelARN</code> in the input.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            channel_arn: <p>The Amazon Resource Name (ARN) of the channel.</p>
+            channel_name (str, optional): <p>The name of the channel.</p>
+            channel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the channel.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -842,8 +842,8 @@ class KinesisVideoClient:
         """<p>Gets the <code>NotificationConfiguration</code> for a given Kinesis video stream.</p>
 
         Args:
-            stream_name: <p>The name of the stream from which to retrieve the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to retrieve the notification configuration. You must specify either the <code>StreamName</code> or the StreamARN.</p>
+            stream_name (str, optional): <p>The name of the stream from which to retrieve the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to retrieve the notification configuration. You must specify either the <code>StreamName</code> or the StreamARN.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -898,8 +898,8 @@ class KinesisVideoClient:
         """<p>Returns the most current information about the signaling channel. You must specify either the name or the Amazon Resource Name (ARN) of the channel that you want to describe.</p>
 
         Args:
-            channel_name: <p>The name of the signaling channel that you want to describe.</p>
-            channel_arn: <p>The ARN of the signaling channel that you want to describe.</p>
+            channel_name (str, optional): <p>The name of the signaling channel that you want to describe.</p>
+            channel_arn (str, optional): <p>The ARN of the signaling channel that you want to describe.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -952,8 +952,8 @@ class KinesisVideoClient:
         """<p>Returns the most current information about the specified stream. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
 
         Args:
-            stream_name: <p>The name of the stream.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream.</p>
+            stream_name (str, optional): <p>The name of the stream.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1006,8 +1006,8 @@ class KinesisVideoClient:
         """<p>Retrieves the current storage configuration for the specified Kinesis video stream.</p> <p>In the request, you must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p> <p>You must have permissions for the <code>KinesisVideo:DescribeStreamStorageConfiguration</code> action.</p>
 
         Args:
-            stream_name: <p>The name of the stream for which you want to retrieve the storage configuration.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream for which you want to retrieve the storage configuration.</p>
+            stream_name (str, optional): <p>The name of the stream for which you want to retrieve the storage configuration.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream for which you want to retrieve the storage configuration.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1061,9 +1061,9 @@ class KinesisVideoClient:
         """<p>Gets an endpoint for a specified stream for either reading or writing. Use this endpoint in your application to read from the specified stream (using the <code>GetMedia</code> or <code>GetMediaForFragmentList</code> operations) or write to it (using the <code>PutMedia</code> operation). </p> <note> <p>The returned endpoint does not have the API name appended. The client needs to add the API name to the returned endpoint.</p> </note> <p>In the request, specify the stream either by <code>StreamName</code> or <code>StreamARN</code>.</p>
 
         Args:
-            stream_name: <p>The name of the stream that you want to get the endpoint for. You must specify either this parameter or a <code>StreamARN</code> in the request.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream that you want to get the endpoint for. You must specify either this parameter or a <code>StreamName</code> in the request. </p>
-            api_name: <p>The name of the API action for which to get an endpoint.</p>
+            stream_name (str, optional): <p>The name of the stream that you want to get the endpoint for. You must specify either this parameter or a <code>StreamARN</code> in the request.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream that you want to get the endpoint for. You must specify either this parameter or a <code>StreamName</code> in the request. </p>
+            api_name (capo_kinesis_video.types.api_name.APIName): <p>The name of the API action for which to get an endpoint.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1118,8 +1118,8 @@ class KinesisVideoClient:
         """<p>Provides an endpoint for the specified signaling channel to send and receive messages. This API uses the <code>SingleMasterChannelEndpointConfiguration</code> input parameter, which consists of the <code>Protocols</code> and <code>Role</code> properties.</p> <p> <code>Protocols</code> is used to determine the communication mechanism. For example, if you specify <code>WSS</code> as the protocol, this API produces a secure websocket endpoint. If you specify <code>HTTPS</code> as the protocol, this API generates an HTTPS endpoint. If you specify <code>WEBRTC</code> as the protocol, but the signaling channel isn't configured for ingestion, you will receive the error <code>InvalidArgumentException</code>.</p> <p> <code>Role</code> determines the messaging permissions. A <code>MASTER</code> role results in this API generating an endpoint that a client can use to communicate with any of the viewers on the channel. A <code>VIEWER</code> role results in this API generating an endpoint that a client can use to communicate only with a <code>MASTER</code>. </p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the signalling channel for which you want to get an endpoint.</p>
-            single_master_channel_endpoint_configuration: <p>A structure containing the endpoint configuration for the <code>SINGLE_MASTER</code> channel type.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the signalling channel for which you want to get an endpoint.</p>
+            single_master_channel_endpoint_configuration (capo_kinesis_video.types.single_master_channel_endpoint_configuration.SingleMasterChannelEndpointConfiguration, optional): <p>A structure containing the endpoint configuration for the <code>SINGLE_MASTER</code> channel type.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1176,9 +1176,9 @@ class KinesisVideoClient:
         """<p>Returns an array of edge configurations associated with the specified Edge Agent.</p> <p>In the request, you must specify the Edge Agent <code>HubDeviceArn</code>.</p>
 
         Args:
-            hub_device_arn: <p>The "Internet of Things (IoT) Thing" Arn of the edge agent.</p>
-            max_results: <p>The maximum number of edge configurations to return in the response. The default is 5.</p>
-            next_token: <p>If you specify this parameter, when the result of a <code>ListEdgeAgentConfigurations</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of edge configurations, provide this token in your next request. </p>
+            hub_device_arn (str): <p>The "Internet of Things (IoT) Thing" Arn of the edge agent.</p>
+            max_results (int, optional): <p>The maximum number of edge configurations to return in the response. The default is 5.</p>
+            next_token (str, optional): <p>If you specify this parameter, when the result of a <code>ListEdgeAgentConfigurations</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of edge configurations, provide this token in your next request. </p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1273,9 +1273,9 @@ class KinesisVideoClient:
         """<p>Returns an array of <code>ChannelInfo</code> objects. Each object describes a signaling channel. To retrieve only those channels that satisfy a specific condition, you can specify a <code>ChannelNameCondition</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of channels to return in the response. The default is 500.</p>
-            next_token: <p>If you specify this parameter, when the result of a <code>ListSignalingChannels</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of channels, provide this token in your next request.</p>
-            channel_name_condition: <p>Optional: Returns only the channels that satisfy a specific condition.</p>
+            max_results (int, optional): <p>The maximum number of channels to return in the response. The default is 500.</p>
+            next_token (str, optional): <p>If you specify this parameter, when the result of a <code>ListSignalingChannels</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of channels, provide this token in your next request.</p>
+            channel_name_condition (capo_kinesis_video.types.channel_name_condition.ChannelNameCondition, optional): <p>Optional: Returns only the channels that satisfy a specific condition.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1360,9 +1360,9 @@ class KinesisVideoClient:
         """<p>Returns an array of <code>StreamInfo</code> objects. Each object describes a stream. To retrieve only streams that satisfy a specific condition, you can specify a <code>StreamNameCondition</code>. </p>
 
         Args:
-            max_results: <p>The maximum number of streams to return in the response. The default is 10,000.</p>
-            next_token: <p>If you specify this parameter, when the result of a <code>ListStreams</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of streams, provide this token in your next request.</p>
-            stream_name_condition: <p>Optional: Returns only streams that satisfy a specific condition. Currently, you can specify only the prefix of a stream name as a condition. </p>
+            max_results (int, optional): <p>The maximum number of streams to return in the response. The default is 10,000.</p>
+            next_token (str, optional): <p>If you specify this parameter, when the result of a <code>ListStreams</code> operation is truncated, the call returns the <code>NextToken</code> in the response. To get another batch of streams, provide this token in your next request.</p>
+            stream_name_condition (capo_kinesis_video.types.stream_name_condition.StreamNameCondition, optional): <p>Optional: Returns only streams that satisfy a specific condition. Currently, you can specify only the prefix of a stream name as a condition. </p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1441,8 +1441,8 @@ class KinesisVideoClient:
         """<p>Returns a list of tags associated with the specified signaling channel.</p>
 
         Args:
-            next_token: <p>If you specify this parameter and the result of a <code>ListTagsForResource</code> call is truncated, the response includes a token that you can use in the next request to fetch the next batch of tags. </p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the signaling channel for which you want to list tags.</p>
+            next_token (str, optional): <p>If you specify this parameter and the result of a <code>ListTagsForResource</code> call is truncated, the response includes a token that you can use in the next request to fetch the next batch of tags. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the signaling channel for which you want to list tags.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1496,9 +1496,9 @@ class KinesisVideoClient:
         """<p>Returns a list of tags associated with the specified stream.</p> <p>In the request, you must specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p>
 
         Args:
-            next_token: <p>If you specify this parameter and the result of a <code>ListTagsForStream</code> call is truncated, the response includes a token that you can use in the next request to fetch the next batch of tags.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream that you want to list tags for.</p>
-            stream_name: <p>The name of the stream that you want to list tags for.</p>
+            next_token (str, optional): <p>If you specify this parameter and the result of a <code>ListTagsForStream</code> call is truncated, the response includes a token that you can use in the next request to fetch the next batch of tags.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream that you want to list tags for.</p>
+            stream_name (str, optional): <p>The name of the stream that you want to list tags for.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1555,9 +1555,9 @@ class KinesisVideoClient:
         """<p>An asynchronous API that updates a stream’s existing edge configuration. The Kinesis Video Stream will sync the stream’s edge configuration with the Edge Agent IoT Greengrass component that runs on an IoT Hub Device, setup at your premise. The time to sync can vary and depends on the connectivity of the Hub Device. The <code>SyncStatus</code> will be updated as the edge configuration is acknowledged, and synced with the Edge Agent. </p> <p>If this API is invoked for the first time, a new edge configuration will be created for the stream, and the sync status will be set to <code>SYNCING</code>. You will have to wait for the sync status to reach a terminal state such as: <code>IN_SYNC</code>, or <code>SYNC_FAILED</code>, before using this API again. If you invoke this API during the syncing process, a <code>ResourceInUseException</code> will be thrown. The connectivity of the stream’s edge configuration and the Edge Agent will be retried for 15 minutes. After 15 minutes, the status will transition into the <code>SYNC_FAILED</code> state.</p> <p>To move an edge configuration from one device to another, use <a>DeleteEdgeConfiguration</a> to delete the current edge configuration. You can then invoke StartEdgeConfigurationUpdate with an updated Hub Device ARN.</p>
 
         Args:
-            stream_name: <p>The name of the stream whose edge configuration you want to update. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            stream_arn: <p> The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            edge_config: <p>The edge configuration details required to invoke the update process.</p>
+            stream_name (str, optional): <p>The name of the stream whose edge configuration you want to update. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_arn (str, optional): <p> The Amazon Resource Name (ARN) of the stream. Specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            edge_config (capo_kinesis_video.types.edge_config.EdgeConfig): <p>The edge configuration details required to invoke the update process.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1635,8 +1635,8 @@ class KinesisVideoClient:
         """<p>Adds one or more tags to a signaling channel. A <i>tag</i> is a key-value pair (the value is optional) that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management and Cost Management User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the signaling channel to which you want to add tags.</p>
-            tags: <p>A list of tags to associate with the specified signaling channel. Each tag is a key-value pair.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the signaling channel to which you want to add tags.</p>
+            tags (list[capo_kinesis_video.types.tag.Tag]): <p>A list of tags to associate with the specified signaling channel. Each tag is a key-value pair.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1690,9 +1690,9 @@ class KinesisVideoClient:
         """<p>Adds one or more tags to a stream. A <i>tag</i> is a key-value pair (the value is optional) that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management and Cost Management User Guide</i>. </p> <p>You must provide either the <code>StreamName</code> or the <code>StreamARN</code>.</p> <p>This operation requires permission for the <code>KinesisVideo:TagStream</code> action.</p> <p>A Kinesis video stream can support up to 50 tags.</p>
 
         Args:
-            stream_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to add the tag or tags to.</p>
-            stream_name: <p>The name of the stream that you want to add the tag or tags to.</p>
-            tags: <p>A list of tags to associate with the specified stream. Each tag is a key-value pair (the value is optional).</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the resource that you want to add the tag or tags to.</p>
+            stream_name (str, optional): <p>The name of the stream that you want to add the tag or tags to.</p>
+            tags (dict[str, str]): <p>A list of tags to associate with the specified stream. Each tag is a key-value pair (the value is optional).</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1747,8 +1747,8 @@ class KinesisVideoClient:
         """<p>Removes one or more tags from a signaling channel. In the request, specify only a tag key or keys; don't specify the value. If you specify a tag key that does not exist, it's ignored.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the signaling channel from which you want to remove tags.</p>
-            tag_key_list: <p>A list of the keys of the tags that you want to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the signaling channel from which you want to remove tags.</p>
+            tag_key_list (list[str]): <p>A list of the keys of the tags that you want to remove.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1801,9 +1801,9 @@ class KinesisVideoClient:
         """<p>Removes one or more tags from a stream. In the request, specify only a tag key or keys; don't specify the value. If you specify a tag key that does not exist, it's ignored.</p> <p>In the request, you must provide the <code>StreamName</code> or <code>StreamARN</code>.</p>
 
         Args:
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream that you want to remove tags from.</p>
-            stream_name: <p>The name of the stream that you want to remove tags from.</p>
-            tag_key_list: <p>A list of the keys of the tags that you want to remove.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream that you want to remove tags from.</p>
+            stream_name (str, optional): <p>The name of the stream that you want to remove tags from.</p>
+            tag_key_list (list[str]): <p>A list of the keys of the tags that you want to remove.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1862,11 +1862,11 @@ class KinesisVideoClient:
         """<p>Increases or decreases the stream's data retention period by the value that you specify. To indicate whether you want to increase or decrease the data retention period, specify the <code>Operation</code> parameter in the request body. In the request, you must specify either the <code>StreamName</code> or the <code>StreamARN</code>. </p> <p>This operation requires permission for the <code>KinesisVideo:UpdateDataRetention</code> action.</p> <p>Changing the data retention period affects the data in the stream as follows:</p> <ul> <li> <p>If the data retention period is increased, existing data is retained for the new retention period. For example, if the data retention period is increased from one hour to seven hours, all existing data is retained for seven hours.</p> </li> <li> <p>If the data retention period is decreased, existing data is retained for the new retention period. For example, if the data retention period is decreased from seven hours to one hour, all existing data is retained for one hour, and any data older than one hour is deleted immediately.</p> </li> </ul>
 
         Args:
-            stream_name: <p>The name of the stream whose retention period you want to change.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream whose retention period you want to change.</p>
-            current_version: <p>The version of the stream whose retention period you want to change. To get the version, call either the <code>DescribeStream</code> or the <code>ListStreams</code> API.</p>
-            operation: <p>Indicates whether you want to increase or decrease the retention period.</p>
-            data_retention_change_in_hours: <p>The number of hours to adjust the current retention by. The value you specify is added to or subtracted from the current value, depending on the <code>operation</code>.</p> <p>The minimum value for data retention is 0 and the maximum value is 87600 (ten years).</p>
+            stream_name (str, optional): <p>The name of the stream whose retention period you want to change.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream whose retention period you want to change.</p>
+            current_version (str): <p>The version of the stream whose retention period you want to change. To get the version, call either the <code>DescribeStream</code> or the <code>ListStreams</code> API.</p>
+            operation (capo_kinesis_video.types.update_data_retention_operation.UpdateDataRetentionOperation): <p>Indicates whether you want to increase or decrease the retention period.</p>
+            data_retention_change_in_hours (int): <p>The number of hours to adjust the current retention by. The value you specify is added to or subtracted from the current value, depending on the <code>operation</code>.</p> <p>The minimum value for data retention is 0 and the maximum value is 87600 (ten years).</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -1928,9 +1928,9 @@ class KinesisVideoClient:
         """<p>Updates the <code>StreamInfo</code> and <code>ImageProcessingConfiguration</code> fields.</p>
 
         Args:
-            stream_name: <p>The name of the stream from which to update the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to update the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            image_generation_configuration: <p>The structure that contains the information required for the KVS images delivery. If the structure is null, the configuration will be deleted from the stream.</p>
+            stream_name (str, optional): <p>The name of the stream from which to update the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to update the image generation configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            image_generation_configuration (capo_kinesis_video.types.image_generation_configuration.ImageGenerationConfiguration, optional): <p>The structure that contains the information required for the KVS images delivery. If the structure is null, the configuration will be deleted from the stream.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -1985,8 +1985,8 @@ class KinesisVideoClient:
         """<p>Associates a <code>SignalingChannel</code> to a stream to store the media. There are two signaling modes that you can specify :</p> <ul> <li> <p>If <code>StorageStatus</code> is enabled, the data will be stored in the <code>StreamARN</code> provided. In order for WebRTC Ingestion to work, the stream must have data retention enabled.</p> </li> <li> <p>If <code>StorageStatus</code> is disabled, no data will be stored, and the <code>StreamARN</code> parameter will not be needed. </p> </li> </ul> <important> <p>If <code>StorageStatus</code> is enabled, direct peer-to-peer (master-viewer) connections no longer occur. Peers connect directly to the storage session. You must call the <code>JoinStorageSession</code> API to trigger an SDP offer send and establish a connection between a peer and the storage session. </p> </important>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the channel.</p>
-            media_storage_configuration: <p>A structure that encapsulates, or contains, the media storage configuration properties.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the channel.</p>
+            media_storage_configuration (capo_kinesis_video.types.media_storage_configuration.MediaStorageConfiguration): <p>A structure that encapsulates, or contains, the media storage configuration properties.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -2043,9 +2043,9 @@ class KinesisVideoClient:
         """<p>Updates the notification information for a stream.</p>
 
         Args:
-            stream_name: <p>The name of the stream from which to update the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to update the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
-            notification_configuration: <p>The structure containing the information required for notifications. If the structure is null, the configuration will be deleted from the stream.</p>
+            stream_name (str, optional): <p>The name of the stream from which to update the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Kinesis video stream from where you want to update the notification configuration. You must specify either the <code>StreamName</code> or the <code>StreamARN</code>.</p>
+            notification_configuration (capo_kinesis_video.types.notification_configuration.NotificationConfiguration, optional): <p>The structure containing the information required for notifications. If the structure is null, the configuration will be deleted from the stream.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -2103,9 +2103,9 @@ class KinesisVideoClient:
         """<p>Updates the existing signaling channel. This is an asynchronous operation and takes time to complete. </p> <p>If the <code>MessageTtlSeconds</code> value is updated (either increased or reduced), it only applies to new messages sent via this channel after it's been updated. Existing messages are still expired as per the previous <code>MessageTtlSeconds</code> value.</p>
 
         Args:
-            channel_arn: <p>The Amazon Resource Name (ARN) of the signaling channel that you want to update.</p>
-            current_version: <p>The current version of the signaling channel that you want to update.</p>
-            single_master_configuration: <p>The structure containing the configuration for the <code>SINGLE_MASTER</code> type of the signaling channel that you want to update. This parameter and the channel message's time-to-live are required for channels with the <code>SINGLE_MASTER</code> channel type.</p>
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the signaling channel that you want to update.</p>
+            current_version (str): <p>The current version of the signaling channel that you want to update.</p>
+            single_master_configuration (capo_kinesis_video.types.single_master_configuration.SingleMasterConfiguration, optional): <p>The structure containing the configuration for the <code>SINGLE_MASTER</code> type of the signaling channel that you want to update. This parameter and the channel message's time-to-live are required for channels with the <code>SINGLE_MASTER</code> channel type.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>
@@ -2164,11 +2164,11 @@ class KinesisVideoClient:
         """<p>Updates stream metadata, such as the device name and media type.</p> <p>You must provide the stream name or the Amazon Resource Name (ARN) of the stream.</p> <p>To make sure that you have the latest version of the stream before updating it, you can specify the stream version. Kinesis Video Streams assigns a version to each stream. When you update a stream, Kinesis Video Streams assigns a new version number. To get the latest stream version, use the <code>DescribeStream</code> API. </p> <p> <code>UpdateStream</code> is an asynchronous operation, and takes time to complete.</p>
 
         Args:
-            stream_name: <p>The name of the stream whose metadata you want to update.</p> <p>The stream name is an identifier for the stream, and must be unique for each account and region.</p>
-            stream_arn: <p>The ARN of the stream whose metadata you want to update.</p>
-            current_version: <p>The version of the stream whose metadata you want to update.</p>
-            device_name: <p>The name of the device that is writing to the stream. </p> <note> <p> In the current implementation, Kinesis Video Streams does not use this name. </p> </note>
-            media_type: <p>The stream's media type. Use <code>MediaType</code> to specify the type of content that the stream contains to the consumers of the stream. For more information about media types, see <a href="http://www.iana.org/assignments/media-types/media-types.xhtml">Media Types</a>. If you choose to specify the <code>MediaType</code>, see <a href="https://tools.ietf.org/html/rfc6838#section-4.2">Naming Requirements</a>.</p> <p>To play video on the console, you must specify the correct video type. For example, if the video in the stream is H.264, specify <code>video/h264</code> as the <code>MediaType</code>.</p>
+            stream_name (str, optional): <p>The name of the stream whose metadata you want to update.</p> <p>The stream name is an identifier for the stream, and must be unique for each account and region.</p>
+            stream_arn (str, optional): <p>The ARN of the stream whose metadata you want to update.</p>
+            current_version (str): <p>The version of the stream whose metadata you want to update.</p>
+            device_name (str, optional): <p>The name of the device that is writing to the stream. </p> <note> <p> In the current implementation, Kinesis Video Streams does not use this name. </p> </note>
+            media_type (str, optional): <p>The stream's media type. Use <code>MediaType</code> to specify the type of content that the stream contains to the consumers of the stream. For more information about media types, see <a href="http://www.iana.org/assignments/media-types/media-types.xhtml">Media Types</a>. If you choose to specify the <code>MediaType</code>, see <a href="https://tools.ietf.org/html/rfc6838#section-4.2">Naming Requirements</a>.</p> <p>To play video on the console, you must specify the correct video type. For example, if the video in the stream is H.264, specify <code>video/h264</code> as the <code>MediaType</code>.</p>
 
         Raises:
             capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException: <p>Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.</p>
@@ -2231,10 +2231,10 @@ class KinesisVideoClient:
         """<p>Updates the storage configuration for an existing Kinesis video stream.</p> <p>This operation allows you to modify the storage tier settings for a stream, enabling you to optimize storage costs and performance based on your access patterns.</p> <p> <code>UpdateStreamStorageConfiguration</code> is an asynchronous operation.</p> <p>You must have permissions for the <code>KinesisVideo:UpdateStreamStorageConfiguration</code> action.</p>
 
         Args:
-            stream_name: <p>The name of the stream for which you want to update the storage configuration.</p>
-            stream_arn: <p>The Amazon Resource Name (ARN) of the stream for which you want to update the storage configuration.</p>
-            current_version: <p>The version of the stream whose storage configuration you want to change. To get the version, call either the <code>DescribeStream</code> or the <code>ListStreams</code> API.</p>
-            stream_storage_configuration: <p>The new storage configuration for the stream. This includes the default storage tier that determines how stream data is stored and accessed.</p> <p>Different storage tiers offer varying levels of performance and cost optimization to match your specific use case requirements.</p>
+            stream_name (str, optional): <p>The name of the stream for which you want to update the storage configuration.</p>
+            stream_arn (str, optional): <p>The Amazon Resource Name (ARN) of the stream for which you want to update the storage configuration.</p>
+            current_version (str): <p>The version of the stream whose storage configuration you want to change. To get the version, call either the <code>DescribeStream</code> or the <code>ListStreams</code> API.</p>
+            stream_storage_configuration (capo_kinesis_video.types.stream_storage_configuration.StreamStorageConfiguration): <p>The new storage configuration for the stream. This includes the default storage tier that determines how stream data is stored and accessed.</p> <p>Different storage tiers offer varying levels of performance and cost optimization to match your specific use case requirements.</p>
 
         Raises:
             capo_kinesis_video.errors.access_denied_exception.AccessDeniedException: <p>You do not have required permissions to perform this operation.</p>

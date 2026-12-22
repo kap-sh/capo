@@ -503,9 +503,9 @@ class IoTWirelessClient:
         """<p>Associates a partner account with your AWS account.</p>
 
         Args:
-            sidewalk: <p>The Sidewalk account credentials.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
-            tags: <p>The tags to attach to the specified resource. Tags are metadata that you can use to manage a resource.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_account_info.SidewalkAccountInfo): <p>The Sidewalk account credentials.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the specified resource. Tags are metadata that you can use to manage a resource.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -732,8 +732,8 @@ class IoTWirelessClient:
         """<p>Associates a wireless device with a thing.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            thing_arn: <p>The ARN of the thing to associate with the wireless device.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            thing_arn (str): <p>The ARN of the thing to associate with the wireless device.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -785,8 +785,8 @@ class IoTWirelessClient:
         """<p>Associates a wireless gateway with a certificate.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            iot_certificate_id: <p>The ID of the certificate to associate with the wireless gateway.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            iot_certificate_id (str): <p>The ID of the certificate to associate with the wireless gateway.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -839,8 +839,8 @@ class IoTWirelessClient:
         """<p>Associates a wireless gateway with a thing.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            thing_arn: <p>The ARN of the thing to associate with the wireless gateway.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            thing_arn (str): <p>The ARN of the thing to associate with the wireless gateway.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -948,13 +948,13 @@ class IoTWirelessClient:
         """<p>Creates a new destination that maps a device message to an AWS IoT rule.</p>
 
         Args:
-            name: <p>The name of the new resource.</p>
-            expression_type: <p>The type of value in <code>Expression</code>.</p>
-            expression: <p>The rule name or topic rule to send messages to.</p>
-            description: <p>The description of the new resource.</p>
-            role_arn: <p>The ARN of the IAM Role that authorizes the destination.</p>
-            tags: <p>The tags to attach to the new destination. Tags are metadata that you can use to manage a resource.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            name (str): <p>The name of the new resource.</p>
+            expression_type (capo_iot_wireless.types.expression_type.ExpressionType): <p>The type of value in <code>Expression</code>.</p>
+            expression (str): <p>The rule name or topic rule to send messages to.</p>
+            description (str, optional): <p>The description of the new resource.</p>
+            role_arn (str): <p>The ARN of the IAM Role that authorizes the destination.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the new destination. Tags are metadata that you can use to manage a resource.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1026,11 +1026,11 @@ class IoTWirelessClient:
         """<p>Creates a new device profile.</p>
 
         Args:
-            name: <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            lo_ra_wan: <p>The device profile information to use to create the device profile.</p>
-            tags: <p>The tags to attach to the new device profile. Tags are metadata that you can use to manage a resource.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
-            sidewalk: <p>The Sidewalk-related information for creating the Sidewalk device profile.</p>
+            name (str, optional): <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            lo_ra_wan (capo_iot_wireless.types.lo_ra_wan_device_profile.LoRaWANDeviceProfile, optional): <p>The device profile information to use to create the device profile.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the new device profile. Tags are metadata that you can use to manage a resource.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_create_device_profile.SidewalkCreateDeviceProfile, optional): <p>The Sidewalk-related information for creating the Sidewalk device profile.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1185,8 +1185,8 @@ class IoTWirelessClient:
         """<p>Creates a multicast group.</p>
 
         Args:
-            description: <p>The description of the multicast group.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            description (str, optional): <p>The description of the multicast group.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1262,9 +1262,9 @@ class IoTWirelessClient:
         """<p>Creates a new network analyzer configuration.</p>
 
         Args:
-            wireless_devices: <p>Wireless device resources to add to the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resource to add in the input array.</p>
-            wireless_gateways: <p>Wireless gateway resources to add to the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resource to add in the input array.</p>
-            multicast_groups: <p>Multicast Group resources to add to the network analyzer configruation. Provide the <code>MulticastGroupId</code> of the resource to add in the input array.</p>
+            wireless_devices (list[str], optional): <p>Wireless device resources to add to the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resource to add in the input array.</p>
+            wireless_gateways (list[str], optional): <p>Wireless gateway resources to add to the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resource to add in the input array.</p>
+            multicast_groups (list[str], optional): <p>Multicast Group resources to add to the network analyzer configruation. Provide the <code>MulticastGroupId</code> of the resource to add in the input array.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1338,10 +1338,10 @@ class IoTWirelessClient:
         """<p>Creates a new service profile.</p>
 
         Args:
-            name: <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            lo_ra_wan: <p>The service profile information to use to create the service profile.</p>
-            tags: <p>The tags to attach to the new service profile. Tags are metadata that you can use to manage a resource.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            name (str, optional): <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            lo_ra_wan (capo_iot_wireless.types.lo_ra_wan_service_profile.LoRaWANServiceProfile, optional): <p>The service profile information to use to create the service profile.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the new service profile. Tags are metadata that you can use to manage a resource.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1415,15 +1415,15 @@ class IoTWirelessClient:
         """<p>Provisions a wireless device.</p>
 
         Args:
-            type: <p>The wireless device type.</p>
-            name: <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            description: <p>The description of the new resource.</p>
-            destination_name: <p>The name of the destination to assign to the new wireless device.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
-            lo_ra_wan: <p>The device configuration information to use to create the wireless device.</p>
-            tags: <p>The tags to attach to the new wireless device. Tags are metadata that you can use to manage a resource.</p>
-            positioning: <p>The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.</p>
-            sidewalk: <p>The device configuration information to use to create the Sidewalk device.</p>
+            type (capo_iot_wireless.types.wireless_device_type.WirelessDeviceType): <p>The wireless device type.</p>
+            name (str, optional): <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            description (str, optional): <p>The description of the new resource.</p>
+            destination_name (str): <p>The name of the destination to assign to the new wireless device.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            lo_ra_wan (capo_iot_wireless.types.lo_ra_wan_device.LoRaWANDevice, optional): <p>The device configuration information to use to create the wireless device.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the new wireless device. Tags are metadata that you can use to manage a resource.</p>
+            positioning (capo_iot_wireless.types.positioning_config_status.PositioningConfigStatus, optional): <p>The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_create_wireless_device.SidewalkCreateWirelessDevice, optional): <p>The device configuration information to use to create the Sidewalk device.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1497,11 +1497,11 @@ class IoTWirelessClient:
         """<p>Provisions a wireless gateway.</p> <note> <p>When provisioning a wireless gateway, you might run into duplication errors for the following reasons.</p> <ul> <li> <p>If you specify a <code>GatewayEui</code> value that already exists.</p> </li> <li> <p>If you used a <code>ClientRequestToken</code> with the same parameters within the last 10 minutes.</p> </li> </ul> <p>To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.</p> </note>
 
         Args:
-            name: <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            description: <p>The description of the new resource.</p>
-            lo_ra_wan: <p>The gateway configuration information to use to create the wireless gateway.</p>
-            tags: <p>The tags to attach to the new wireless gateway. Tags are metadata that you can use to manage a resource.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            name (str, optional): <p>The name of the new resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            description (str, optional): <p>The description of the new resource.</p>
+            lo_ra_wan (capo_iot_wireless.types.lo_ra_wan_gateway.LoRaWANGateway): <p>The gateway configuration information to use to create the wireless gateway.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the new wireless gateway. Tags are metadata that you can use to manage a resource.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1560,8 +1560,8 @@ class IoTWirelessClient:
         """<p>Creates a task for a wireless gateway.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            wireless_gateway_task_definition_id: <p>The ID of the WirelessGatewayTaskDefinition.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            wireless_gateway_task_definition_id (str): <p>The ID of the WirelessGatewayTaskDefinition.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1622,11 +1622,11 @@ class IoTWirelessClient:
         """<p>Creates a gateway task definition.</p>
 
         Args:
-            auto_create_tasks: <p>Whether to automatically create tasks using this task definition for all gateways with the specified current version. If <code>false</code>, the task must me created by calling <code>CreateWirelessGatewayTask</code>.</p>
-            name: <p>The name of the new resource.</p>
-            update: <p>Information about the gateways to update.</p>
-            client_request_token: <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
-            tags: <p>The tags to attach to the specified resource. Tags are metadata that you can use to manage a resource.</p>
+            auto_create_tasks (bool): <p>Whether to automatically create tasks using this task definition for all gateways with the specified current version. If <code>false</code>, the task must me created by calling <code>CreateWirelessGatewayTask</code>.</p>
+            name (str, optional): <p>The name of the new resource.</p>
+            update (capo_iot_wireless.types.update_wireless_gateway_task_create.UpdateWirelessGatewayTaskCreate, optional): <p>Information about the gateways to update.</p>
+            client_request_token (str, optional): <p>Each resource must have a unique client request token. The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you try to create a new resource using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, AWS SDKs will automatically generate a unique client request. For more information about idempotency, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency in Amazon EC2 API requests</a>.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag], optional): <p>The tags to attach to the specified resource. Tags are metadata that you can use to manage a resource.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1687,7 +1687,7 @@ class IoTWirelessClient:
         """<p>Deletes a destination.</p>
 
         Args:
-            name: <p>The name of the resource to delete.</p>
+            name (str): <p>The name of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1737,7 +1737,7 @@ class IoTWirelessClient:
         """<p>Deletes a device profile.</p>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1931,9 +1931,9 @@ class IoTWirelessClient:
         """<p>Remove queued messages from the downlink queue.</p>
 
         Args:
-            id: <p>The ID of a given wireless device for which downlink messages will be deleted.</p>
-            message_id: <p>If message ID is <code>"*"</code>, it cleares the entire downlink queue for a given device, specified by the wireless device ID. Otherwise, the downlink message with the specified message ID will be deleted.</p>
-            wireless_device_type: <p>The wireless device type, which can be either Sidewalk or LoRaWAN.</p>
+            id (str): <p>The ID of a given wireless device for which downlink messages will be deleted.</p>
+            message_id (str): <p>If message ID is <code>"*"</code>, it cleares the entire downlink queue for a given device, specified by the wireless device ID. Otherwise, the downlink message with the specified message ID will be deleted.</p>
+            wireless_device_type (capo_iot_wireless.types.wireless_device_type.WirelessDeviceType, optional): <p>The wireless device type, which can be either Sidewalk or LoRaWAN.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -1985,7 +1985,7 @@ class IoTWirelessClient:
         """<p>Deletes a service profile.</p>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2035,7 +2035,7 @@ class IoTWirelessClient:
         """<p>Deletes a wireless device.</p>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2084,7 +2084,7 @@ class IoTWirelessClient:
         """<p>Delete an import task.</p>
 
         Args:
-            id: <p>The unique identifier of the import task to be deleted.</p>
+            id (str): <p>The unique identifier of the import task to be deleted.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2134,7 +2134,7 @@ class IoTWirelessClient:
         """<p>Deletes a wireless gateway.</p> <note> <p>When deleting a wireless gateway, you might run into duplication errors for the following reasons.</p> <ul> <li> <p>If you specify a <code>GatewayEui</code> value that already exists.</p> </li> <li> <p>If you used a <code>ClientRequestToken</code> with the same parameters within the last 10 minutes.</p> </li> </ul> <p>To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.</p> </note>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2183,7 +2183,7 @@ class IoTWirelessClient:
         """<p>Deletes a wireless gateway task.</p>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2232,7 +2232,7 @@ class IoTWirelessClient:
         """<p>Deletes a wireless gateway task definition. Deleting this task definition does not affect tasks that are currently in progress.</p>
 
         Args:
-            id: <p>The ID of the resource to delete.</p>
+            id (str): <p>The ID of the resource to delete.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2284,8 +2284,8 @@ class IoTWirelessClient:
         """<p>Deregister a wireless device from AWS IoT Wireless.</p>
 
         Args:
-            identifier: <p>The identifier of the wireless device to deregister from AWS IoT Wireless.</p>
-            wireless_device_type: <p>The type of wireless device to deregister from AWS IoT Wireless, which can be <code>LoRaWAN</code> or <code>Sidewalk</code>.</p>
+            identifier (str): <p>The identifier of the wireless device to deregister from AWS IoT Wireless.</p>
+            wireless_device_type (capo_iot_wireless.types.wireless_device_type.WirelessDeviceType, optional): <p>The type of wireless device to deregister from AWS IoT Wireless, which can be <code>LoRaWAN</code> or <code>Sidewalk</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -2336,8 +2336,8 @@ class IoTWirelessClient:
         """<p>Disassociates your AWS account from a partner account. If <code>PartnerAccountId</code> and <code>PartnerType</code> are <code>null</code>, disassociates your AWS account from all partner accounts.</p>
 
         Args:
-            partner_account_id: <p>The partner account ID to disassociate from the AWS account.</p>
-            partner_type: <p>The partner type.</p>
+            partner_account_id (str): <p>The partner account ID to disassociate from the AWS account.</p>
+            partner_type (capo_iot_wireless.types.partner_type.PartnerType): <p>The partner type.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -2535,7 +2535,7 @@ class IoTWirelessClient:
         """<p>Disassociates a wireless device from its currently associated thing.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
+            id (str): <p>The ID of the resource to update.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2585,7 +2585,7 @@ class IoTWirelessClient:
         """<p>Disassociates a wireless gateway from its currently associated certificate.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
+            id (str): <p>The ID of the resource to update.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2635,7 +2635,7 @@ class IoTWirelessClient:
         """<p>Disassociates a wireless gateway from its currently associated thing.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
+            id (str): <p>The ID of the resource to update.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2685,7 +2685,7 @@ class IoTWirelessClient:
         """<p>Gets information about a destination.</p>
 
         Args:
-            name: <p>The name of the resource to get.</p>
+            name (str): <p>The name of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2734,7 +2734,7 @@ class IoTWirelessClient:
         """<p>Gets information about a device profile.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -2963,7 +2963,7 @@ class IoTWirelessClient:
         """<p>Get the summary metrics for this AWS account.</p>
 
         Args:
-            summary_metric_queries: <p>The list of queries to retrieve the summary metrics.</p>
+            summary_metric_queries (list[capo_iot_wireless.types.summary_metric_query.SummaryMetricQuery], optional): <p>The list of queries to retrieve the summary metrics.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3156,8 +3156,8 @@ class IoTWirelessClient:
         """<p>Gets information about a partner account. If <code>PartnerAccountId</code> and <code>PartnerType</code> are <code>null</code>, returns all partner accounts.</p>
 
         Args:
-            partner_account_id: <p>The partner account ID to disassociate from the AWS account.</p>
-            partner_type: <p>The partner type.</p>
+            partner_account_id (str): <p>The partner account ID to disassociate from the AWS account.</p>
+            partner_type (capo_iot_wireless.types.partner_type.PartnerType): <p>The partner type.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -3219,8 +3219,8 @@ class IoTWirelessClient:
         """<p>Get the position information for a given resource.</p> <important> <p>This action is no longer supported. Calls to retrieve the position information should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetResourcePosition.html">GetResourcePosition</a> API operation instead.</p> </important>
 
         Args:
-            resource_identifier: <p>Resource identifier used to retrieve the position information.</p>
-            resource_type: <p>Resource type of the resource for which position information is retrieved.</p>
+            resource_identifier (str): <p>Resource identifier used to retrieve the position information.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>Resource type of the resource for which position information is retrieved.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3271,8 +3271,8 @@ class IoTWirelessClient:
         """<p>Get position configuration for a given resource.</p> <important> <p>This action is no longer supported. Calls to retrieve the position configuration should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetResourcePosition.html">GetResourcePosition</a> API operation instead.</p> </important>
 
         Args:
-            resource_identifier: <p>Resource identifier used in a position configuration.</p>
-            resource_type: <p>Resource type of the resource for which position configuration is retrieved.</p>
+            resource_identifier (str): <p>Resource identifier used in a position configuration.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>Resource type of the resource for which position configuration is retrieved.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3336,13 +3336,13 @@ class IoTWirelessClient:
         """<p>Get estimated position information as a payload in GeoJSON format. The payload measurement data is resolved using solvers that are provided by third-party vendors.</p>
 
         Args:
-            wi_fi_access_points: <p>Retrieves an estimated device position by resolving WLAN measurement data. The position is resolved using HERE's Wi-Fi based solver.</p>
-            cell_towers: <p>Retrieves an estimated device position by resolving measurement data from cellular radio towers. The position is resolved using HERE's cellular-based solver.</p>
-            ip: <p>Retrieves an estimated device position by resolving the IP address information from the device. The position is resolved using MaxMind's IP-based solver.</p>
-            gnss: <p>Retrieves an estimated device position by resolving the global navigation satellite system (GNSS) scan data. The position is resolved using the GNSS solver powered by LoRa Cloud. This field is mutually exclusive with the GnssMultiFrame field.</p>
-            gnss_multi_frame: <p>Retrieves an estimated device position by resolving multiple global navigation satellite system (GNSS) scan captures. The position is resolved using the multi-frame GNSS solver powered by LoRa Cloud. This field is mutually exclusive with the Gnss field.</p>
-            timestamp: <p>Optional information that specifies the time when the position information will be resolved. It uses the Unix timestamp format. If not specified, the time at which the request was received will be used.</p>
-            advanced_configuration: <p>Optional configuration for customizing position measurement data.</p>
+            wi_fi_access_points (list[capo_iot_wireless.types.wi_fi_access_point.WiFiAccessPoint], optional): <p>Retrieves an estimated device position by resolving WLAN measurement data. The position is resolved using HERE's Wi-Fi based solver.</p>
+            cell_towers (capo_iot_wireless.types.cell_towers.CellTowers, optional): <p>Retrieves an estimated device position by resolving measurement data from cellular radio towers. The position is resolved using HERE's cellular-based solver.</p>
+            ip (capo_iot_wireless.types.ip.Ip, optional): <p>Retrieves an estimated device position by resolving the IP address information from the device. The position is resolved using MaxMind's IP-based solver.</p>
+            gnss (capo_iot_wireless.types.gnss.Gnss, optional): <p>Retrieves an estimated device position by resolving the global navigation satellite system (GNSS) scan data. The position is resolved using the GNSS solver powered by LoRa Cloud. This field is mutually exclusive with the GnssMultiFrame field.</p>
+            gnss_multi_frame (capo_iot_wireless.types.gnss_multi_frame.GnssMultiFrame, optional): <p>Retrieves an estimated device position by resolving multiple global navigation satellite system (GNSS) scan captures. The position is resolved using the multi-frame GNSS solver powered by LoRa Cloud. This field is mutually exclusive with the Gnss field.</p>
+            timestamp (datetime.datetime, optional): <p>Optional information that specifies the time when the position information will be resolved. It uses the Unix timestamp format. If not specified, the time at which the request was received will be used.</p>
+            advanced_configuration (capo_iot_wireless.types.advanced_configuration.AdvancedConfiguration, optional): <p>Optional configuration for customizing position measurement data.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3407,9 +3407,9 @@ class IoTWirelessClient:
         """<p>Get the event configuration for a particular resource identifier.</p>
 
         Args:
-            identifier: <p>Resource identifier to opt in for event messaging.</p>
-            identifier_type: <p>Identifier type of the particular resource identifier for event configuration.</p>
-            partner_type: <p>Partner type of the resource if the identifier type is <code>PartnerAccountId</code>.</p>
+            identifier (str): <p>Resource identifier to opt in for event messaging.</p>
+            identifier_type (capo_iot_wireless.types.identifier_type.IdentifierType): <p>Identifier type of the particular resource identifier for event configuration.</p>
+            partner_type (capo_iot_wireless.types.event_notification_partner_type.EventNotificationPartnerType, optional): <p>Partner type of the resource if the identifier type is <code>PartnerAccountId</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3462,7 +3462,7 @@ class IoTWirelessClient:
         """<p>Fetches the log-level override, if any, for a given resource ID and resource type..</p>
 
         Args:
-            resource_type: <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
+            resource_type (str): <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3513,8 +3513,8 @@ class IoTWirelessClient:
         """<p>Get the position information for a given wireless device or a wireless gateway resource. The position information uses the <a href="https://gisgeography.com/wgs84-world-geodetic-system/"> World Geodetic System (WGS84)</a>.</p>
 
         Args:
-            resource_identifier: <p>The identifier of the resource for which position information is retrieved. It can be the wireless device ID or the wireless gateway ID, depending on the resource type.</p>
-            resource_type: <p>The type of resource for which position information is retrieved, which can be a wireless device or a wireless gateway.</p>
+            resource_identifier (str): <p>The identifier of the resource for which position information is retrieved. It can be the wireless device ID or the wireless gateway ID, depending on the resource type.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>The type of resource for which position information is retrieved, which can be a wireless device or a wireless gateway.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3566,7 +3566,7 @@ class IoTWirelessClient:
         """<p>Gets the account-specific endpoint for Configuration and Update Server (CUPS) protocol or LoRaWAN Network Server (LNS) connections.</p>
 
         Args:
-            service_type: <p>The service type for which to get endpoint information about. Can be <code>CUPS</code> for the Configuration and Update Server endpoint, or <code>LNS</code> for the LoRaWAN Network Server endpoint.</p>
+            service_type (capo_iot_wireless.types.wireless_gateway_service_type.WirelessGatewayServiceType, optional): <p>The service type for which to get endpoint information about. Can be <code>CUPS</code> for the Configuration and Update Server endpoint, or <code>LNS</code> for the LoRaWAN Network Server endpoint.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3616,7 +3616,7 @@ class IoTWirelessClient:
         """<p>Gets information about a service profile.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3668,8 +3668,8 @@ class IoTWirelessClient:
         """<p>Gets information about a wireless device.</p>
 
         Args:
-            identifier: <p>The identifier of the wireless device to get.</p>
-            identifier_type: <p>The type of identifier used in <code>identifier</code>.</p>
+            identifier (str): <p>The identifier of the wireless device to get.</p>
+            identifier_type (capo_iot_wireless.types.wireless_device_id_type.WirelessDeviceIdType): <p>The type of identifier used in <code>identifier</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3719,7 +3719,7 @@ class IoTWirelessClient:
         """<p>Get information about an import task and count of device onboarding summary information for the import task.</p>
 
         Args:
-            id: <p>The identifier of the import task for which information is requested.</p>
+            id (str): <p>The identifier of the import task for which information is requested.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3769,7 +3769,7 @@ class IoTWirelessClient:
         """<p>Gets operating information about a wireless device.</p>
 
         Args:
-            wireless_device_id: <p>The ID of the wireless device for which to get the data.</p>
+            wireless_device_id (str): <p>The ID of the wireless device for which to get the data.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3819,8 +3819,8 @@ class IoTWirelessClient:
         """<p>Gets information about a wireless gateway.</p>
 
         Args:
-            identifier: <p>The identifier of the wireless gateway to get.</p>
-            identifier_type: <p>The type of identifier used in <code>identifier</code>.</p>
+            identifier (str): <p>The identifier of the wireless gateway to get.</p>
+            identifier_type (capo_iot_wireless.types.wireless_gateway_id_type.WirelessGatewayIdType): <p>The type of identifier used in <code>identifier</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3870,7 +3870,7 @@ class IoTWirelessClient:
         """<p>Gets the ID of the certificate that is currently associated with a wireless gateway.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3919,7 +3919,7 @@ class IoTWirelessClient:
         """<p>Gets the firmware version and other information about a wireless gateway.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -3968,7 +3968,7 @@ class IoTWirelessClient:
         """<p>Gets operating information about a wireless gateway.</p>
 
         Args:
-            wireless_gateway_id: <p>The ID of the wireless gateway for which to get the data.</p>
+            wireless_gateway_id (str): <p>The ID of the wireless gateway for which to get the data.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4017,7 +4017,7 @@ class IoTWirelessClient:
         """<p>Gets information about a wireless gateway task.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4066,7 +4066,7 @@ class IoTWirelessClient:
         """<p>Gets information about a wireless gateway task definition.</p>
 
         Args:
-            id: <p>The ID of the resource to get.</p>
+            id (str): <p>The ID of the resource to get.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4116,8 +4116,8 @@ class IoTWirelessClient:
         """<p>Lists the destinations registered to your AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4191,9 +4191,9 @@ class IoTWirelessClient:
         """<p>Lists the device profiles registered to your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            device_profile_type: <p>A filter to list only device profiles that use this type, which can be <code>LoRaWAN</code> or <code>Sidewalk</code>.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            device_profile_type (capo_iot_wireless.types.device_profile_type.DeviceProfileType, optional): <p>A filter to list only device profiles that use this type, which can be <code>LoRaWAN</code> or <code>Sidewalk</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4272,9 +4272,9 @@ class IoTWirelessClient:
         """<p>List the Sidewalk devices in an import task and their onboarding status.</p>
 
         Args:
-            id: <p>The identifier of the import task for which wireless devices are listed.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
-            status: <p>The status of the devices in the import task.</p>
+            id (str): <p>The identifier of the import task for which wireless devices are listed.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
+            status (capo_iot_wireless.types.onboard_status.OnboardStatus, optional): <p>The status of the devices in the import task.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4332,8 +4332,8 @@ class IoTWirelessClient:
         """<p>List event configurations where at least one event topic has been enabled.</p>
 
         Args:
-            resource_type: <p>Resource type to filter event configurations.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            resource_type (capo_iot_wireless.types.event_notification_resource_type.EventNotificationResourceType): <p>Resource type to filter event configurations.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4386,7 +4386,7 @@ class IoTWirelessClient:
         """<p>Lists the FUOTA tasks registered to your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4457,7 +4457,7 @@ class IoTWirelessClient:
         """<p>Lists the multicast groups registered to your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4529,7 +4529,7 @@ class IoTWirelessClient:
         """<p>List all multicast groups associated with a FUOTA task.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4605,7 +4605,7 @@ class IoTWirelessClient:
         """<p>Lists the network analyzer configurations.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4676,8 +4676,8 @@ class IoTWirelessClient:
         """<p>Lists the partner accounts associated with your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -4743,8 +4743,8 @@ class IoTWirelessClient:
         """<p>List position configurations for a given resource, such as positioning solvers.</p> <important> <p>This action is no longer supported. Calls to retrieve position information should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetResourcePosition.html">GetResourcePosition</a> API operation instead.</p> </important>
 
         Args:
-            resource_type: <p>Resource type for which position configurations are listed.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType, optional): <p>Resource type for which position configurations are listed.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4825,10 +4825,10 @@ class IoTWirelessClient:
         """<p>List queued messages in the downlink queue.</p>
 
         Args:
-            id: <p>The ID of a given wireless device which the downlink message packets are being sent.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            wireless_device_type: <p>The wireless device type, whic can be either Sidewalk or LoRaWAN.</p>
+            id (str): <p>The ID of a given wireless device which the downlink message packets are being sent.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            wireless_device_type (capo_iot_wireless.types.wireless_device_type.WirelessDeviceType, optional): <p>The wireless device type, whic can be either Sidewalk or LoRaWAN.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4910,8 +4910,8 @@ class IoTWirelessClient:
         """<p>Lists the service profiles registered to your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -4981,7 +4981,7 @@ class IoTWirelessClient:
         """<p>Lists the tags (metadata) you have assigned to the resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which you want to list tags.</p>
+            resource_arn (str): <p>The ARN of the resource for which you want to list tags.</p>
 
         Raises:
             capo_iot_wireless.errors.conflict_exception.ConflictException: <p>Adding, updating, or deleting the resource can cause an inconsistent state.</p>
@@ -5031,7 +5031,7 @@ class IoTWirelessClient:
         """<p>List of import tasks and summary information of onboarding status of devices in each import task.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <code>null</code> to receive the first set of results.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5102,12 +5102,12 @@ class IoTWirelessClient:
         """<p>Lists the wireless devices registered to your AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            destination_name: <p>A filter to list only the wireless devices that use as uplink destination.</p>
-            device_profile_id: <p>A filter to list only the wireless devices that use this device profile.</p>
-            service_profile_id: <p>A filter to list only the wireless devices that use this service profile.</p>
-            wireless_device_type: <p>A filter to list only the wireless devices that use this wireless device type.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            destination_name (str, optional): <p>A filter to list only the wireless devices that use as uplink destination.</p>
+            device_profile_id (str, optional): <p>A filter to list only the wireless devices that use this device profile.</p>
+            service_profile_id (str, optional): <p>A filter to list only the wireless devices that use this service profile.</p>
+            wireless_device_type (capo_iot_wireless.types.wireless_device_type.WirelessDeviceType, optional): <p>A filter to list only the wireless devices that use this wireless device type.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5214,8 +5214,8 @@ class IoTWirelessClient:
         """<p>Lists the wireless gateways registered to your AWS account.</p>
 
         Args:
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            max_results: <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5289,9 +5289,9 @@ class IoTWirelessClient:
         """<p>List the wireless gateway tasks definitions registered to your AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this operation.</p>
-            next_token: <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
-            task_definition_type: <p>A filter to list only the wireless gateway task definitions that use this task definition type.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this operation.</p>
+            next_token (str, optional): <p>To retrieve the next set of results, the <code>nextToken</code> value from a previous response; otherwise <b>null</b> to receive the first set of results.</p>
+            task_definition_type (capo_iot_wireless.types.wireless_gateway_task_definition_type.WirelessGatewayTaskDefinitionType, optional): <p>A filter to list only the wireless gateway task definitions that use this task definition type.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5350,10 +5350,10 @@ class IoTWirelessClient:
         """<p>Put position configuration for a given resource.</p> <important> <p>This action is no longer supported. Calls to update the position configuration should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_UpdateResourcePosition.html">UpdateResourcePosition</a> API operation instead.</p> </important>
 
         Args:
-            resource_identifier: <p>Resource identifier used to update the position configuration.</p>
-            resource_type: <p>Resource type of the resource for which you want to update the position configuration.</p>
-            solvers: <p>The positioning solvers used to update the position configuration of the resource.</p>
-            destination: <p>The position data destination that describes the AWS IoT rule that processes the device's position data for use by AWS IoT Core for LoRaWAN.</p>
+            resource_identifier (str): <p>Resource identifier used to update the position configuration.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>Resource type of the resource for which you want to update the position configuration.</p>
+            solvers (capo_iot_wireless.types.position_solver_configurations.PositionSolverConfigurations, optional): <p>The positioning solvers used to update the position configuration of the resource.</p>
+            destination (str, optional): <p>The position data destination that describes the AWS IoT rule that processes the device's position data for use by AWS IoT Core for LoRaWAN.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5409,7 +5409,7 @@ class IoTWirelessClient:
         """<p>Sets the log-level override for a resource ID and resource type. A limit of 200 log level override can be set per account.</p>
 
         Args:
-            resource_type: <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
+            resource_type (str): <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5502,7 +5502,7 @@ class IoTWirelessClient:
         """<p>Removes the log-level override, if any, for a specific resource ID and resource type. It can be used for a wireless device, a wireless gateway, or a FUOTA task.</p>
 
         Args:
-            resource_type: <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
+            resource_type (str): <p>The type of resource, which can be <code>WirelessDevice</code>, <code>WirelessGateway</code>, or <code>FuotaTask</code>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5608,9 +5608,9 @@ class IoTWirelessClient:
         """<p>Sends a decrypted application data frame to a device.</p>
 
         Args:
-            id: <p>The ID of the wireless device to receive the data.</p>
-            transmit_mode: <p>The transmit mode to use to send data to the wireless device. Can be: <code>0</code> for UM (unacknowledge mode) or <code>1</code> for AM (acknowledge mode).</p>
-            wireless_metadata: <p>Metadata about the message request.</p>
+            id (str): <p>The ID of the wireless device to receive the data.</p>
+            transmit_mode (int): <p>The transmit mode to use to send data to the wireless device. Can be: <code>0</code> for UM (unacknowledge mode) or <code>1</code> for AM (acknowledge mode).</p>
+            wireless_metadata (capo_iot_wireless.types.wireless_metadata.WirelessMetadata, optional): <p>Metadata about the message request.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -5882,10 +5882,10 @@ class IoTWirelessClient:
         """<p>Start import task for a single wireless device.</p>
 
         Args:
-            destination_name: <p>The name of the Sidewalk destination that describes the IoT rule to route messages from the device in the import task that will be onboarded to AWS IoT Wireless.</p>
-            device_name: <p>The name of the wireless device for which an import task is being started.</p>
-            positioning: <p>The integration status of the Device Location feature for Sidewalk devices.</p>
-            sidewalk: <p>The Sidewalk-related parameters for importing a single wireless device.</p>
+            destination_name (str): <p>The name of the Sidewalk destination that describes the IoT rule to route messages from the device in the import task that will be onboarded to AWS IoT Wireless.</p>
+            device_name (str, optional): <p>The name of the wireless device for which an import task is being started.</p>
+            positioning (capo_iot_wireless.types.positioning_config_status.PositioningConfigStatus, optional): <p>The integration status of the Device Location feature for Sidewalk devices.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_single_start_import_info.SidewalkSingleStartImportInfo): <p>The Sidewalk-related parameters for importing a single wireless device.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -5953,9 +5953,9 @@ class IoTWirelessClient:
         """<p>Start import task for provisioning Sidewalk devices in bulk using an S3 CSV file.</p>
 
         Args:
-            destination_name: <p>The name of the Sidewalk destination that describes the IoT rule to route messages from the devices in the import task that are onboarded to AWS IoT Wireless.</p>
-            positioning: <p>The integration status of the Device Location feature for Sidewalk devices.</p>
-            sidewalk: <p>The Sidewalk-related parameters for importing wireless devices that need to be provisioned in bulk.</p>
+            destination_name (str): <p>The name of the Sidewalk destination that describes the IoT rule to route messages from the devices in the import task that are onboarded to AWS IoT Wireless.</p>
+            positioning (capo_iot_wireless.types.positioning_config_status.PositioningConfigStatus, optional): <p>The integration status of the Device Location feature for Sidewalk devices.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_start_import_info.SidewalkStartImportInfo): <p>The Sidewalk-related parameters for importing wireless devices that need to be provisioned in bulk.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6014,8 +6014,8 @@ class IoTWirelessClient:
         """<p>Adds a tag to a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to add tags to.</p>
-            tags: <p>Adds to or modifies the tags of the given resource. Tags are metadata that you can use to manage a resource.</p>
+            resource_arn (str): <p>The ARN of the resource to add tags to.</p>
+            tags (list[capo_iot_wireless.types.tag.Tag]): <p>Adds to or modifies the tags of the given resource. Tags are metadata that you can use to manage a resource.</p>
 
         Raises:
             capo_iot_wireless.errors.conflict_exception.ConflictException: <p>Adding, updating, or deleting the resource can cause an inconsistent state.</p>
@@ -6066,7 +6066,7 @@ class IoTWirelessClient:
         """<p>Simulates a provisioned device by sending an uplink data payload of <code>Hello</code>.</p>
 
         Args:
-            id: <p>The ID of the wireless device to test.</p>
+            id (str): <p>The ID of the wireless device to test.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -6115,8 +6115,8 @@ class IoTWirelessClient:
         """<p>Removes one or more tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to remove tags from.</p>
-            tag_keys: <p>A list of the keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>A list of the keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_iot_wireless.errors.conflict_exception.ConflictException: <p>Adding, updating, or deleting the resource can cause an inconsistent state.</p>
@@ -6174,11 +6174,11 @@ class IoTWirelessClient:
         """<p>Updates properties of a destination.</p>
 
         Args:
-            name: <p>The new name of the resource.</p>
-            expression_type: <p>The type of value in <code>Expression</code>.</p>
-            expression: <p>The new rule name or topic rule to send messages to.</p>
-            description: <p>A new description of the resource.</p>
-            role_arn: <p>The ARN of the IAM Role that authorizes the destination.</p>
+            name (str): <p>The new name of the resource.</p>
+            expression_type (capo_iot_wireless.types.expression_type.ExpressionType, optional): <p>The type of value in <code>Expression</code>.</p>
+            expression (str, optional): <p>The new rule name or topic rule to send messages to.</p>
+            description (str, optional): <p>A new description of the resource.</p>
+            role_arn (str, optional): <p>The ARN of the IAM Role that authorizes the destination.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6249,11 +6249,11 @@ class IoTWirelessClient:
         """<p>Update the event configuration based on resource types.</p>
 
         Args:
-            device_registration_state: <p>Device registration state resource type event configuration object for enabling and disabling wireless gateway topic.</p>
-            proximity: <p>Proximity resource type event configuration object for enabling and disabling wireless gateway topic.</p>
-            join: <p>Join resource type event configuration object for enabling and disabling wireless device topic.</p>
-            connection_status: <p>Connection status resource type event configuration object for enabling and disabling wireless gateway topic.</p>
-            message_delivery_status: <p>Message delivery status resource type event configuration object for enabling and disabling wireless device topic.</p>
+            device_registration_state (capo_iot_wireless.types.device_registration_state_resource_type_event_configuration.DeviceRegistrationStateResourceTypeEventConfiguration, optional): <p>Device registration state resource type event configuration object for enabling and disabling wireless gateway topic.</p>
+            proximity (capo_iot_wireless.types.proximity_resource_type_event_configuration.ProximityResourceTypeEventConfiguration, optional): <p>Proximity resource type event configuration object for enabling and disabling wireless gateway topic.</p>
+            join (capo_iot_wireless.types.join_resource_type_event_configuration.JoinResourceTypeEventConfiguration, optional): <p>Join resource type event configuration object for enabling and disabling wireless device topic.</p>
+            connection_status (capo_iot_wireless.types.connection_status_resource_type_event_configuration.ConnectionStatusResourceTypeEventConfiguration, optional): <p>Connection status resource type event configuration object for enabling and disabling wireless gateway topic.</p>
+            message_delivery_status (capo_iot_wireless.types.message_delivery_status_resource_type_event_configuration.MessageDeliveryStatusResourceTypeEventConfiguration, optional): <p>Message delivery status resource type event configuration object for enabling and disabling wireless device topic.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6464,7 +6464,7 @@ class IoTWirelessClient:
         """<p>Update the summary metric configuration.</p>
 
         Args:
-            summary_metric: <p>The value to be used to set summary metric configuration.</p>
+            summary_metric (capo_iot_wireless.types.summary_metric_configuration.SummaryMetricConfiguration, optional): <p>The value to be used to set summary metric configuration.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6596,12 +6596,12 @@ class IoTWirelessClient:
         """<p>Update network analyzer configuration.</p>
 
         Args:
-            wireless_devices_to_add: <p>Wireless device resources to add to the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resource to add in the input array.</p>
-            wireless_devices_to_remove: <p>Wireless device resources to remove from the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resources to remove in the input array.</p>
-            wireless_gateways_to_add: <p>Wireless gateway resources to add to the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resource to add in the input array.</p>
-            wireless_gateways_to_remove: <p>Wireless gateway resources to remove from the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resources to remove in the input array.</p>
-            multicast_groups_to_add: <p>Multicast group resources to add to the network analyzer configuration. Provide the <code>MulticastGroupId</code> of the resource to add in the input array.</p>
-            multicast_groups_to_remove: <p>Multicast group resources to remove from the network analyzer configuration. Provide the <code>MulticastGroupId</code> of the resources to remove in the input array.</p>
+            wireless_devices_to_add (list[str], optional): <p>Wireless device resources to add to the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resource to add in the input array.</p>
+            wireless_devices_to_remove (list[str], optional): <p>Wireless device resources to remove from the network analyzer configuration. Provide the <code>WirelessDeviceId</code> of the resources to remove in the input array.</p>
+            wireless_gateways_to_add (list[str], optional): <p>Wireless gateway resources to add to the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resource to add in the input array.</p>
+            wireless_gateways_to_remove (list[str], optional): <p>Wireless gateway resources to remove from the network analyzer configuration. Provide the <code>WirelessGatewayId</code> of the resources to remove in the input array.</p>
+            multicast_groups_to_add (list[str], optional): <p>Multicast group resources to add to the network analyzer configuration. Provide the <code>MulticastGroupId</code> of the resource to add in the input array.</p>
+            multicast_groups_to_remove (list[str], optional): <p>Multicast group resources to remove from the network analyzer configuration. Provide the <code>MulticastGroupId</code> of the resources to remove in the input array.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6668,9 +6668,9 @@ class IoTWirelessClient:
         """<p>Updates properties of a partner account.</p>
 
         Args:
-            sidewalk: <p>The Sidewalk account credentials.</p>
-            partner_account_id: <p>The ID of the partner account to update.</p>
-            partner_type: <p>The partner type.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_update_account.SidewalkUpdateAccount): <p>The Sidewalk account credentials.</p>
+            partner_account_id (str): <p>The ID of the partner account to update.</p>
+            partner_type (capo_iot_wireless.types.partner_type.PartnerType): <p>The partner type.</p>
 
         Raises:
             capo_iot_wireless.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing a request.</p>
@@ -6734,9 +6734,9 @@ class IoTWirelessClient:
         """<p>Update the position information of a resource.</p> <important> <p>This action is no longer supported. Calls to update the position information should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_UpdateResourcePosition.html">UpdateResourcePosition</a> API operation instead.</p> </important>
 
         Args:
-            resource_identifier: <p>Resource identifier of the resource for which position is updated.</p>
-            resource_type: <p>Resource type of the resource for which position is updated.</p>
-            position: <p>The position information of the resource.</p>
+            resource_identifier (str): <p>Resource identifier of the resource for which position is updated.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>Resource type of the resource for which position is updated.</p>
+            position (list[float]): <p>The position information of the resource.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6806,14 +6806,14 @@ class IoTWirelessClient:
         """<p>Update the event configuration for a particular resource identifier.</p>
 
         Args:
-            identifier: <p>Resource identifier to opt in for event messaging.</p>
-            identifier_type: <p>Identifier type of the particular resource identifier for event configuration.</p>
-            partner_type: <p>Partner type of the resource if the identifier type is <code>PartnerAccountId</code> </p>
-            device_registration_state: <p>Event configuration for the device registration state event.</p>
-            proximity: <p>Event configuration for the proximity event.</p>
-            join: <p>Event configuration for the join event.</p>
-            connection_status: <p>Event configuration for the connection status event.</p>
-            message_delivery_status: <p>Event configuration for the message delivery status event.</p>
+            identifier (str): <p>Resource identifier to opt in for event messaging.</p>
+            identifier_type (capo_iot_wireless.types.identifier_type.IdentifierType): <p>Identifier type of the particular resource identifier for event configuration.</p>
+            partner_type (capo_iot_wireless.types.event_notification_partner_type.EventNotificationPartnerType, optional): <p>Partner type of the resource if the identifier type is <code>PartnerAccountId</code> </p>
+            device_registration_state (capo_iot_wireless.types.device_registration_state_event_configuration.DeviceRegistrationStateEventConfiguration, optional): <p>Event configuration for the device registration state event.</p>
+            proximity (capo_iot_wireless.types.proximity_event_configuration.ProximityEventConfiguration, optional): <p>Event configuration for the proximity event.</p>
+            join (capo_iot_wireless.types.join_event_configuration.JoinEventConfiguration, optional): <p>Event configuration for the join event.</p>
+            connection_status (capo_iot_wireless.types.connection_status_event_configuration.ConnectionStatusEventConfiguration, optional): <p>Event configuration for the connection status event.</p>
+            message_delivery_status (capo_iot_wireless.types.message_delivery_status_event_configuration.MessageDeliveryStatusEventConfiguration, optional): <p>Event configuration for the message delivery status event.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6880,9 +6880,9 @@ class IoTWirelessClient:
         """<p>Update the position information of a given wireless device or a wireless gateway resource. The position coordinates are based on the <a href="https://gisgeography.com/wgs84-world-geodetic-system/"> World Geodetic System (WGS84)</a>.</p>
 
         Args:
-            resource_identifier: <p>The identifier of the resource for which position information is updated. It can be the wireless device ID or the wireless gateway ID, depending on the resource type.</p>
-            resource_type: <p>The type of resource for which position information is updated, which can be a wireless device or a wireless gateway.</p>
-            geo_json_payload: <p>The position information of the resource, displayed as a JSON payload. The payload uses the GeoJSON format, which a format that's used to encode geographic data structures. For more information, see <a href="https://geojson.org/">GeoJSON</a>.</p>
+            resource_identifier (str): <p>The identifier of the resource for which position information is updated. It can be the wireless device ID or the wireless gateway ID, depending on the resource type.</p>
+            resource_type (capo_iot_wireless.types.position_resource_type.PositionResourceType): <p>The type of resource for which position information is updated, which can be a wireless device or a wireless gateway.</p>
+            geo_json_payload (bytes, optional): <p>The position information of the resource, displayed as a JSON payload. The payload uses the GeoJSON format, which a format that's used to encode geographic data structures. For more information, see <a href="https://geojson.org/">GeoJSON</a>.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -6950,13 +6950,13 @@ class IoTWirelessClient:
         """<p>Updates properties of a wireless device.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            destination_name: <p>The name of the new destination for the device.</p>
-            name: <p>The new name of the resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            description: <p>A new description of the resource.</p>
-            lo_ra_wan: <p>The updated wireless device's configuration.</p>
-            positioning: <p>The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.</p>
-            sidewalk: <p>The updated sidewalk properties.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            destination_name (str, optional): <p>The name of the new destination for the device.</p>
+            name (str, optional): <p>The new name of the resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            description (str, optional): <p>A new description of the resource.</p>
+            lo_ra_wan (capo_iot_wireless.types.lo_ra_wan_update_device.LoRaWANUpdateDevice, optional): <p>The updated wireless device's configuration.</p>
+            positioning (capo_iot_wireless.types.positioning_config_status.PositioningConfigStatus, optional): <p>The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_update_wireless_device.SidewalkUpdateWirelessDevice, optional): <p>The updated sidewalk properties.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -7018,8 +7018,8 @@ class IoTWirelessClient:
         """<p>Update an import task to add more devices to the task.</p>
 
         Args:
-            id: <p>The identifier of the import task to be updated.</p>
-            sidewalk: <p>The Sidewalk-related parameters of the import task to be updated.</p>
+            id (str): <p>The identifier of the import task to be updated.</p>
+            sidewalk (capo_iot_wireless.types.sidewalk_update_import_info.SidewalkUpdateImportInfo): <p>The Sidewalk-related parameters of the import task to be updated.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>
@@ -7083,10 +7083,10 @@ class IoTWirelessClient:
         """<p>Updates properties of a wireless gateway.</p>
 
         Args:
-            id: <p>The ID of the resource to update.</p>
-            name: <p>The new name of the resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
-            description: <p>A new description of the resource.</p>
-            max_eirp: <p>The MaxEIRP value.</p>
+            id (str): <p>The ID of the resource to update.</p>
+            name (str, optional): <p>The new name of the resource.</p> <note> <p>The following special characters aren't accepted: <code>&lt;&gt;^#~$</code> </p> </note>
+            description (str, optional): <p>A new description of the resource.</p>
+            max_eirp (float, optional): <p>The MaxEIRP value.</p>
 
         Raises:
             capo_iot_wireless.errors.access_denied_exception.AccessDeniedException: <p>User does not have permission to perform this action.</p>

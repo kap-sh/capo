@@ -56,13 +56,13 @@ class Profile:
         """<p>Creates a customer profile. You can have up to five customer profiles, each representing a distinct private network. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            name: <p>Specifies the name of the profile.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
-            logging: <p>Specifies whether or not logging is enabled for this profile.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the profile.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str): <p>Specifies the name for the business associated with this profile.</p>
+            logging (capo_b2bi.types.logging.Logging): <p>Specifies whether or not logging is enabled for this profile.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -147,7 +147,7 @@ class Profile:
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -211,11 +211,11 @@ class Profile:
         """<p>Updates the specified parameters for a profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
-            name: <p>The name of the profile, used to identify it.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
+            name (str, optional): <p>The name of the profile, used to identify it.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str, optional): <p>Specifies the name for the business associated with this profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -298,7 +298,7 @@ class Profile:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -352,8 +352,8 @@ class Profile:
         """<p>Lists the profiles associated with your Amazon Web Services account for your current or specified region. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of profiles to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of profiles to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -419,13 +419,13 @@ class AsyncProfile:
         """<p>Creates a customer profile. You can have up to five customer profiles, each representing a distinct private network. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            name: <p>Specifies the name of the profile.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
-            logging: <p>Specifies whether or not logging is enabled for this profile.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the profile.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str): <p>Specifies the name for the business associated with this profile.</p>
+            logging (capo_b2bi.types.logging.Logging): <p>Specifies whether or not logging is enabled for this profile.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -511,7 +511,7 @@ class AsyncProfile:
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -578,11 +578,11 @@ class AsyncProfile:
         """<p>Updates the specified parameters for a profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
-            name: <p>The name of the profile, used to identify it.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
+            name (str, optional): <p>The name of the profile, used to identify it.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str, optional): <p>Specifies the name for the business associated with this profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -666,7 +666,7 @@ class AsyncProfile:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -721,8 +721,8 @@ class AsyncProfile:
         """<p>Lists the profiles associated with your Amazon Web Services account for your current or specified region. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of profiles to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of profiles to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

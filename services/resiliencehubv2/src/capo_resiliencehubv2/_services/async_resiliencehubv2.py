@@ -461,7 +461,7 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a resilience assertion for a service.</p>
 
         Args:
-            text: <p>The text content of the assertion.</p>
+            text (str): <p>The text content of the assertion.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -605,11 +605,11 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a resilience policy that defines availability and disaster recovery requirements.</p>
 
         Args:
-            availability_slo: <p>The availability SLO for the resilience policy.</p>
-            multi_az: <p>The multi-AZ disaster recovery targets for the resilience policy.</p>
-            multi_region: <p>The multi-Region disaster recovery targets for the resilience policy.</p>
-            data_recovery: <p>The data recovery targets for the resilience policy.</p>
-            sharing_enabled: <p>Specifies whether cross-account sharing is enabled for the policy. Only a delegated administrator or the management account can enable sharing.</p>
+            availability_slo (capo_resiliencehubv2.types.availability_slo.AvailabilitySlo, optional): <p>The availability SLO for the resilience policy.</p>
+            multi_az (capo_resiliencehubv2.types.multi_az_targets.MultiAzTargets, optional): <p>The multi-AZ disaster recovery targets for the resilience policy.</p>
+            multi_region (capo_resiliencehubv2.types.multi_region_targets.MultiRegionTargets, optional): <p>The multi-Region disaster recovery targets for the resilience policy.</p>
+            data_recovery (capo_resiliencehubv2.types.data_recovery_targets.DataRecoveryTargets, optional): <p>The data recovery targets for the resilience policy.</p>
+            sharing_enabled (bool, optional): <p>Specifies whether cross-account sharing is enabled for the policy. Only a delegated administrator or the management account can enable sharing.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -707,8 +707,8 @@ class Asyncresiliencehubv2Client:
         """<p>On-demand report creation. Idempotent — duplicate requests with same clientToken return existing result.</p>
 
         Args:
-            report_type: <p>The type of report to generate.</p>
-            test_run_id: <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+            report_type (capo_resiliencehubv2.types.report_type.ReportType): <p>The type of report to generate.</p>
+            test_run_id (str, optional): <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -788,10 +788,10 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a service.</p>
 
         Args:
-            associated_systems: <p>The systems to associate with the service.</p>
-            regions: <p>The Regions where the service operates.</p>
-            permission_model: <p>The permission model for the service.</p>
-            dev_ops_agent_configuration: <p>The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.</p>
+            associated_systems (list[capo_resiliencehubv2.types.associated_system.AssociatedSystem], optional): <p>The systems to associate with the service.</p>
+            regions (list[str]): <p>The Regions where the service operates.</p>
+            permission_model (capo_resiliencehubv2.types.permission_model.PermissionModel): <p>The permission model for the service.</p>
+            dev_ops_agent_configuration (capo_resiliencehubv2.types.dev_ops_agent_configuration.DevOpsAgentConfiguration, optional): <p>The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -894,7 +894,7 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a service function within a service.</p>
 
         Args:
-            criticality: <p>The criticality level of the service function.</p>
+            criticality (capo_resiliencehubv2.types.service_function_criticality.ServiceFunctionCriticality): <p>The criticality level of the service function.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -954,8 +954,8 @@ class Asyncresiliencehubv2Client:
         """<p>Associates resources with a service function.</p>
 
         Args:
-            service_function_id: <p>The identifier of the service function to associate resources with.</p>
-            resources: <p>The list of resources to associate with the service function.</p>
+            service_function_id (str): <p>The identifier of the service function to associate resources with.</p>
+            resources (list[str]): <p>The list of resources to associate with the service function.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1016,7 +1016,7 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a system that represents a logical grouping of services.</p>
 
         Args:
-            sharing_enabled: <p>Indicates whether cross-account sharing is enabled for the system.</p>
+            sharing_enabled (bool, optional): <p>Indicates whether cross-account sharing is enabled for the system.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1115,13 +1115,13 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a test for a service by configuring a test template. Each service has one test per template.</p>
 
         Args:
-            service_arn: <p>The ARN of the service to create the test for.</p>
-            test_template_arn: <p>The ARN of the test template to configure.</p>
-            logging_configuration: <p>The logging configuration for the test.</p>
-            stop_conditions: <p>The stop conditions for the test.</p>
-            role_name: <p>The name of the IAM execution role to use when running the test.</p>
-            parameters: <p>The parameter values for the test.</p>
-            test_template_version: <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+            service_arn (str): <p>The ARN of the service to create the test for.</p>
+            test_template_arn (str): <p>The ARN of the test template to configure.</p>
+            logging_configuration (capo_resiliencehubv2.types.logging_configuration.LoggingConfiguration, optional): <p>The logging configuration for the test.</p>
+            stop_conditions (list[capo_resiliencehubv2.types.stop_condition.StopCondition], optional): <p>The stop conditions for the test.</p>
+            role_name (str, optional): <p>The name of the IAM execution role to use when running the test.</p>
+            parameters (dict[str, list[str]], optional): <p>The parameter values for the test.</p>
+            test_template_version (str, optional): <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1191,14 +1191,14 @@ class Asyncresiliencehubv2Client:
         """<p>The <code>CreateTestTemplate</code> operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.</p> <p>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            name: <p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>
-            description: <p>A description of the test template. You must provide a description, and it can't be blank.</p>
-            test_boundary: <p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>
-            evaluation_criteria: <p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>
-            actions: <p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>
-            tags: <p>The tags to add to the test template.</p>
-            sharing_enabled: <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>
+            name (str): <p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>
+            description (str): <p>A description of the test template. You must provide a description, and it can't be blank.</p>
+            test_boundary (capo_resiliencehubv2.types.test_template_test_boundary.TestTemplateTestBoundary): <p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>
+            evaluation_criteria (capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria): <p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>
+            actions (list[capo_resiliencehubv2.types.test_template_action_input.TestTemplateActionInput]): <p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the test template.</p>
+            sharing_enabled (bool, optional): <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1295,11 +1295,11 @@ class Asyncresiliencehubv2Client:
         """<p>Creates a new version of a custom test template. You must specify at least one of <code>evaluationCriteria</code>, <code>actions</code>, or <code>versionDescription</code>. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.</p> <p>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.</p>
 
         Args:
-            test_template_arn: <p>The ARN of the test template to create a version of.</p>
-            evaluation_criteria: <p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>
-            actions: <p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>
-            version_description: <p>A description of the changes in this version.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>
+            test_template_arn (str): <p>The ARN of the test template to create a version of.</p>
+            evaluation_criteria (capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria, optional): <p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>
+            actions (list[capo_resiliencehubv2.types.test_template_action_input.TestTemplateActionInput], optional): <p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>
+            version_description (str, optional): <p>A description of the changes in this version.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1434,7 +1434,7 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes a resilience assertion from a service.</p>
 
         Args:
-            assertion_id: <p>The unique identifier of the assertion to delete.</p>
+            assertion_id (str): <p>The unique identifier of the assertion to delete.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1485,7 +1485,7 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes an input source.</p>
 
         Args:
-            input_source_id: <p>The identifier of the input source to delete.</p>
+            input_source_id (str): <p>The identifier of the input source to delete.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1630,7 +1630,7 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes a service function.</p>
 
         Args:
-            service_function_id: <p>The identifier of the service function to delete.</p>
+            service_function_id (str): <p>The identifier of the service function to delete.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1683,8 +1683,8 @@ class Asyncresiliencehubv2Client:
         """<p>Removes resources from a service function.</p>
 
         Args:
-            service_function_id: <p>The identifier of the service function to remove resources from.</p>
-            resources: <p>The list of resources to remove from the service function.</p>
+            service_function_id (str): <p>The identifier of the service function to remove resources from.</p>
+            resources (list[str]): <p>The list of resources to remove from the service function.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1784,8 +1784,8 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes a test.</p>
 
         Args:
-            test_id: <p>The identifier of the test to delete.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
+            test_id (str): <p>The identifier of the test to delete.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1838,9 +1838,9 @@ class Asyncresiliencehubv2Client:
         """<p>Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op.</p>
 
         Args:
-            test_id: <p>The identifier of the test to remove sources from.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
-            test_sources: <p>The monitoring sources to remove.</p>
+            test_id (str): <p>The identifier of the test to remove sources from.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
+            test_sources (list[capo_resiliencehubv2.types.test_source_input.TestSourceInput]): <p>The monitoring sources to remove.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1892,7 +1892,7 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes a custom test template and all of its versions. You can't delete recommended test templates.</p>
 
         Args:
-            test_template_arn: <p>The ARN of the test template to delete.</p>
+            test_template_arn (str): <p>The ARN of the test template to delete.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -1944,7 +1944,7 @@ class Asyncresiliencehubv2Client:
         """<p>Deletes a user journey.</p>
 
         Args:
-            user_journey_id: <p>The identifier of the user journey to delete.</p>
+            user_journey_id (str): <p>The identifier of the user journey to delete.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2043,7 +2043,7 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves a finding by findingId.</p>
 
         Args:
-            finding_id: <p>The unique identifier of the finding to retrieve.</p>
+            finding_id (str): <p>The unique identifier of the finding to retrieve.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2155,9 +2155,9 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.</p>
 
         Args:
-            service_arn: <p>The ARN of the service to retrieve the score for.</p>
-            signals: <p>The signal settings of a proposed scoring configuration to preview.</p>
-            score_thresholds: <p>The score thresholds of a proposed scoring configuration to preview.</p>
+            service_arn (str): <p>The ARN of the service to retrieve the score for.</p>
+            signals (capo_resiliencehubv2.types.scoring_signals.ScoringSignals, optional): <p>The signal settings of a proposed scoring configuration to preview.</p>
+            score_thresholds (capo_resiliencehubv2.types.score_thresholds.ScoreThresholds, optional): <p>The score thresholds of a proposed scoring configuration to preview.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2310,9 +2310,9 @@ class Asyncresiliencehubv2Client:
         """Wait until a service assessment completes successfully
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2365,9 +2365,9 @@ class Asyncresiliencehubv2Client:
         """Wait until service resource discovery completes
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2482,8 +2482,8 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves a test by ID.</p>
 
         Args:
-            test_id: <p>The identifier of the test to retrieve.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
+            test_id (str): <p>The identifier of the test to retrieve.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2534,8 +2534,8 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves a test run by ID, including its status, results, and the configuration snapshotted when the run started.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to retrieve.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
+            test_run_id (str): <p>The identifier of the test run to retrieve.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2590,8 +2590,8 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves a resilience test template by ARN, including the parameters it accepts and the fault actions it runs.</p>
 
         Args:
-            test_template_arn: <p>The ARN of the test template to retrieve.</p>
-            test_template_version: <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
+            test_template_arn (str): <p>The ARN of the test template to retrieve.</p>
+            test_template_version (str, optional): <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2656,7 +2656,7 @@ class Asyncresiliencehubv2Client:
         """<p>Retrieves a user journey.</p>
 
         Args:
-            user_journey_id: <p>The identifier of the user journey to retrieve.</p>
+            user_journey_id (str): <p>The identifier of the user journey to retrieve.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2716,8 +2716,8 @@ class Asyncresiliencehubv2Client:
         """<p>Imports a V1 app into the V2 resource model, creating a service with the same name.</p>
 
         Args:
-            skip_manually_added_resources: <p>Whether to skip manually added resources during import.</p>
-            associated_systems: <p>The systems to associate with the imported service.</p>
+            skip_manually_added_resources (bool, optional): <p>Whether to skip manually added resources during import.</p>
+            associated_systems (list[capo_resiliencehubv2.types.associated_system.AssociatedSystem], optional): <p>The systems to associate with the imported service.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2816,9 +2816,9 @@ class Asyncresiliencehubv2Client:
         """<p>Imports a V1 policy into V2, mapping RTO/RPO values from V1 scenarios.</p>
 
         Args:
-            availability_slo: <p>The availability SLO to set on the imported policy.</p>
-            multi_az_disaster_recovery_approach: <p>The multi-AZ disaster recovery approach for the imported policy.</p>
-            multi_region_disaster_recovery_approach: <p>The multi-Region disaster recovery approach for the imported policy.</p>
+            availability_slo (capo_resiliencehubv2.types.availability_slo.AvailabilitySlo, optional): <p>The availability SLO to set on the imported policy.</p>
+            multi_az_disaster_recovery_approach (capo_resiliencehubv2.types.multi_az_disaster_recovery_approach.MultiAzDisasterRecoveryApproach, optional): <p>The multi-AZ disaster recovery approach for the imported policy.</p>
+            multi_region_disaster_recovery_approach (capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.MultiRegionDisasterRecoveryApproach, optional): <p>The multi-Region disaster recovery approach for the imported policy.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -2914,7 +2914,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists resilience assertions for a service.</p>
 
         Args:
-            source: <p>Filter assertions by source type.</p>
+            source (capo_resiliencehubv2.types.assertion_source.AssertionSource, optional): <p>Filter assertions by source type.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3010,9 +3010,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists dependencies discovered for services.</p>
 
         Args:
-            query_range_start_time: <p>The start time for the dependency query range.</p>
-            query_range_end_time: <p>The end time for the dependency query range.</p>
-            query_range_granularity: <p>The granularity for the dependency query range.</p>
+            query_range_start_time (datetime.datetime, optional): <p>The start time for the dependency query range.</p>
+            query_range_end_time (datetime.datetime, optional): <p>The end time for the dependency query range.</p>
+            query_range_granularity (capo_resiliencehubv2.types.query_granularity.QueryGranularity, optional): <p>The granularity for the dependency query range.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3120,11 +3120,11 @@ class Asyncresiliencehubv2Client:
         """<p>Lists failure mode assessments.</p>
 
         Args:
-            assessment_statuses: <p>Specifies the assessment statuses to include in the results.</p>
-            started_after: <p>Specifies that only assessments that started at or after this timestamp appear in the results.</p>
-            ended_before: <p>Specifies that only assessments that ended at or before this timestamp appear in the results.</p>
-            sort_by: <p>The field to use for sorting failure mode assessments.</p>
-            sort_order: <p>The sort order for results.</p>
+            assessment_statuses (list[capo_resiliencehubv2.types.assessment_status.AssessmentStatus], optional): <p>Specifies the assessment statuses to include in the results.</p>
+            started_after (datetime.datetime, optional): <p>Specifies that only assessments that started at or after this timestamp appear in the results.</p>
+            ended_before (datetime.datetime, optional): <p>Specifies that only assessments that ended at or before this timestamp appear in the results.</p>
+            sort_by (capo_resiliencehubv2.types.assessment_sort_field.AssessmentSortField, optional): <p>The field to use for sorting failure mode assessments.</p>
+            sort_order (capo_resiliencehubv2.types.sort_order.SortOrder, optional): <p>The sort order for results.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3245,14 +3245,14 @@ class Asyncresiliencehubv2Client:
         """Wait until a failure mode assessment completes successfully
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            assessment_statuses: <p>Specifies the assessment statuses to include in the results.</p>
-            started_after: <p>Specifies that only assessments that started at or after this timestamp appear in the results.</p>
-            ended_before: <p>Specifies that only assessments that ended at or before this timestamp appear in the results.</p>
-            sort_by: <p>The field to use for sorting failure mode assessments.</p>
-            sort_order: <p>The sort order for results.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            assessment_statuses (list[capo_resiliencehubv2.types.assessment_status.AssessmentStatus], optional): <p>Specifies the assessment statuses to include in the results.</p>
+            started_after (datetime.datetime, optional): <p>Specifies that only assessments that started at or after this timestamp appear in the results.</p>
+            ended_before (datetime.datetime, optional): <p>Specifies that only assessments that ended at or before this timestamp appear in the results.</p>
+            sort_by (capo_resiliencehubv2.types.assessment_sort_field.AssessmentSortField, optional): <p>The field to use for sorting failure mode assessments.</p>
+            sort_order (capo_resiliencehubv2.types.sort_order.SortOrder, optional): <p>The sort order for results.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3331,9 +3331,9 @@ class Asyncresiliencehubv2Client:
         """<p>List findings.</p>
 
         Args:
-            severity: <p>Filter findings by severity.</p>
-            failure_category: <p>Filter findings by failure category.</p>
-            status: <p>Filter findings by status.</p>
+            severity (capo_resiliencehubv2.types.finding_severity.FindingSeverity, optional): <p>Filter findings by severity.</p>
+            failure_category (capo_resiliencehubv2.types.failure_category.FailureCategory, optional): <p>Filter findings by failure category.</p>
+            status (capo_resiliencehubv2.types.finding_status.FindingStatus, optional): <p>Filter findings by status.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3437,7 +3437,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists input sources for a service.</p>
 
         Args:
-            type: <p>Filter input sources by type.</p>
+            type (capo_resiliencehubv2.types.input_source_type.InputSourceType, optional): <p>Filter input sources by type.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3538,7 +3538,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists resilience policies.</p>
 
         Args:
-            account_id: <p>The identifier of the account that owns the policies to include in the results.</p>
+            account_id (str, optional): <p>The identifier of the account that owns the policies to include in the results.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3625,9 +3625,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists events for a resilience policy, including services that started or stopped using it, changes to cross-account sharing, and deletion of the policy.</p>
 
         Args:
-            event_types: <p>The type of events to include in the results.</p>
-            start_time: <p>The start time for filtering events.</p>
-            end_time: <p>The end time for filtering events.</p>
+            event_types (list[capo_resiliencehubv2.types.policy_event_type.PolicyEventType], optional): <p>The type of events to include in the results.</p>
+            start_time (datetime.datetime, optional): <p>The start time for filtering events.</p>
+            end_time (datetime.datetime, optional): <p>The end time for filtering events.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3730,8 +3730,8 @@ class Asyncresiliencehubv2Client:
         """<p>List reports for a service, or all reports owned by the account if serviceArn is not provided.</p>
 
         Args:
-            service_arn: <p>Optional. If not provided, lists all reports owned by the account.</p>
-            report_type: <p>Filter reports by type.</p>
+            service_arn (str, optional): <p>Optional. If not provided, lists all reports owned by the account.</p>
+            report_type (capo_resiliencehubv2.types.report_type.ReportType, optional): <p>Filter reports by type.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -3836,11 +3836,11 @@ class Asyncresiliencehubv2Client:
         """Wait until report generation succeeds
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            service_arn: <p>Optional. If not provided, lists all reports owned by the account.</p>
-            report_type: <p>Filter reports by type.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            service_arn (str, optional): <p>Optional. If not provided, lists all reports owned by the account.</p>
+            report_type (capo_resiliencehubv2.types.report_type.ReportType, optional): <p>Filter reports by type.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3908,8 +3908,8 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the AWS resources that AWS Fault Injection Service (AWS FIS) resolved as targets for a test run.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to list resolved target resources for.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
+            test_run_id (str): <p>The identifier of the test run to list resolved target resources for.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4003,10 +4003,10 @@ class Asyncresiliencehubv2Client:
         """<p>List resources.</p>
 
         Args:
-            service_function_id: <p>Filter resources by service function identifier.</p>
-            aws_region: <p>Filter resources by AWS Region.</p>
-            resource_types: <p>The CloudFormation resource types to include in the response.</p>
-            billable: <p>Specifies whether to filter non-billable resources. When true (the default), the operation returns only billable resources.</p>
+            service_function_id (str, optional): <p>Filter resources by service function identifier.</p>
+            aws_region (str, optional): <p>Filter resources by AWS Region.</p>
+            resource_types (list[str], optional): <p>The CloudFormation resource types to include in the response.</p>
+            billable (bool, optional): <p>Specifies whether to filter non-billable resources. When true (the default), the operation returns only billable resources.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4114,9 +4114,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists events for a service.</p>
 
         Args:
-            event_types: <p>The type of events to include in the results.</p>
-            start_time: <p>The start time for filtering events.</p>
-            end_time: <p>The end time for filtering events.</p>
+            event_types (list[capo_resiliencehubv2.types.service_event_type.ServiceEventType], optional): <p>The type of events to include in the results.</p>
+            start_time (datetime.datetime, optional): <p>The start time for filtering events.</p>
+            end_time (datetime.datetime, optional): <p>The end time for filtering events.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4302,10 +4302,10 @@ class Asyncresiliencehubv2Client:
         """<p>Lists services.</p>
 
         Args:
-            user_journey_id: <p>Filter services by user journey identifier.</p>
-            ou_id: <p>Filter services by organizational unit (OU) identifier.</p>
-            account_id: <p>Filter services by AWS account ID.</p>
-            assessment_status: <p>Filter services by assessment status.</p>
+            user_journey_id (str, optional): <p>Filter services by user journey identifier.</p>
+            ou_id (str, optional): <p>Filter services by organizational unit (OU) identifier.</p>
+            account_id (str, optional): <p>Filter services by AWS account ID.</p>
+            assessment_status (capo_resiliencehubv2.types.assessment_status.AssessmentStatus, optional): <p>Filter services by assessment status.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4413,11 +4413,11 @@ class Asyncresiliencehubv2Client:
         """<p>Lists score events for a service.</p>
 
         Args:
-            service_arn: <p>The ARN of the service to list score events for.</p>
-            start_time: <p>The start time for filtering events.</p>
-            end_time: <p>The end time for filtering events.</p>
-            max_results: <p>The maximum number of events to return, from 1 to 100. The default is 100.</p>
-            next_token: <p>The token for the next page of results.</p>
+            service_arn (str): <p>The ARN of the service to list score events for.</p>
+            start_time (datetime.datetime, optional): <p>The start time for filtering events.</p>
+            end_time (datetime.datetime, optional): <p>The end time for filtering events.</p>
+            max_results (int, optional): <p>The maximum number of events to return, from 1 to 100. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4592,9 +4592,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists events for a system.</p>
 
         Args:
-            event_types: <p>The type of events to include in the results.</p>
-            start_time: <p>The start time for filtering events.</p>
-            end_time: <p>The end time for filtering events.</p>
+            event_types (list[capo_resiliencehubv2.types.system_event_type.SystemEventType], optional): <p>The type of events to include in the results.</p>
+            start_time (datetime.datetime, optional): <p>The start time for filtering events.</p>
+            end_time (datetime.datetime, optional): <p>The end time for filtering events.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4691,7 +4691,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists systems.</p>
 
         Args:
-            ou_id: <p>Filter systems by organizational unit (OU) identifier.</p>
+            ou_id (str, optional): <p>Filter systems by organizational unit (OU) identifier.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4831,8 +4831,8 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the dependencies that a test run blocked. Each dependency reflects the discovered classification captured when the run started, so results do not change if a dependency is reclassified after the run.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to list dependencies for.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
+            test_run_id (str): <p>The identifier of the test run to list dependencies for.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -4921,10 +4921,10 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the events in a test run's timeline.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to list events for.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
-            started_at: <p>Return events at or after this timestamp.</p>
-            ended_at: <p>Return events at or before this timestamp.</p>
+            test_run_id (str): <p>The identifier of the test run to list events for.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
+            started_at (datetime.datetime, optional): <p>Return events at or after this timestamp.</p>
+            ended_at (datetime.datetime, optional): <p>Return events at or before this timestamp.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5019,8 +5019,8 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the runs of a test, or all test runs for a service.</p>
 
         Args:
-            service_arn: <p>The ARN of the service to list test runs for.</p>
-            test_id: <p>Filter test runs by test identifier.</p>
+            service_arn (str): <p>The ARN of the service to list test runs for.</p>
+            test_id (str, optional): <p>Filter test runs by test identifier.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5109,9 +5109,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the state-change events observed for a test run monitoring source. Events are returned for one source per call, in chronological order.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to list source events for.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
-            source_arn: <p>The ARN of the monitoring source to list events for, such as the ARN of a CloudWatch alarm. If the source was not monitored during the test run, the response is an empty list.</p>
+            test_run_id (str): <p>The identifier of the test run to list source events for.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
+            source_arn (str): <p>The ARN of the monitoring source to list events for, such as the ARN of a CloudWatch alarm. If the source was not monitored during the test run, the response is an empty list.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5204,9 +5204,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the monitoring source snapshots captured for a test run, optionally filtered by type.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to list sources for.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
-            type: <p>Filter sources by type.</p>
+            test_run_id (str): <p>The identifier of the test run to list sources for.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
+            type (capo_resiliencehubv2.types.test_run_source_type.TestRunSourceType, optional): <p>Filter sources by type.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5298,7 +5298,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the tests configured for a service.</p>
 
         Args:
-            service_arn: <p>The ARN of the service to list tests for.</p>
+            service_arn (str): <p>The ARN of the service to list tests for.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5387,9 +5387,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the monitoring sources attached to a test, optionally filtered by type.</p>
 
         Args:
-            test_id: <p>The identifier of the test to list sources for.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
-            type: <p>Filter sources by type.</p>
+            test_id (str): <p>The identifier of the test to list sources for.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
+            type (capo_resiliencehubv2.types.test_source_type.TestSourceType, optional): <p>Filter sources by type.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5483,7 +5483,7 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.</p>
 
         Args:
-            source: <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+            source (capo_resiliencehubv2.types.test_template_source.TestTemplateSource, optional): <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5568,9 +5568,9 @@ class Asyncresiliencehubv2Client:
         """<p>Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            test_template_arn: <p>The ARN of the test template to list versions for.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default is 100.</p>
-            next_token: <p>The token for the next page of results.</p>
+            test_template_arn (str): <p>The ARN of the test template to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5737,10 +5737,10 @@ class Asyncresiliencehubv2Client:
         """<p>Sets the resilience scoring configuration for your account.</p>
 
         Args:
-            status: <p>The enablement status of scoring for your account.</p>
-            scope: <p>The scope of the scoring configuration.</p>
-            signals: <p>The settings of the signals that contribute to the resilience score.</p>
-            score_thresholds: <p>The score thresholds that define the score bands.</p>
+            status (capo_resiliencehubv2.types.enablement_status.EnablementStatus): <p>The enablement status of scoring for your account.</p>
+            scope (capo_resiliencehubv2.types.scoring_configuration_scope.ScoringConfigurationScope): <p>The scope of the scoring configuration.</p>
+            signals (capo_resiliencehubv2.types.scoring_signals.ScoringSignals, optional): <p>The settings of the signals that contribute to the resilience score.</p>
+            score_thresholds (capo_resiliencehubv2.types.score_thresholds.ScoreThresholds, optional): <p>The score thresholds that define the score bands.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5795,9 +5795,9 @@ class Asyncresiliencehubv2Client:
         """<p>Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written.</p>
 
         Args:
-            test_id: <p>The identifier of the test to add sources to.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
-            test_sources: <p>The monitoring sources to add or update.</p>
+            test_id (str): <p>The identifier of the test to add sources to.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
+            test_sources (list[capo_resiliencehubv2.types.test_source_input.TestSourceInput]): <p>The monitoring sources to add or update.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -5959,8 +5959,8 @@ class Asyncresiliencehubv2Client:
         """<p>Starts a run of a test. Each run scopes to the current resources in the service and produces a pass or fail outcome.</p>
 
         Args:
-            test_id: <p>The identifier of the test to run.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
+            test_id (str): <p>The identifier of the test to run.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6012,8 +6012,8 @@ class Asyncresiliencehubv2Client:
         """<p>Stops an in-progress test run.</p>
 
         Args:
-            test_run_id: <p>The identifier of the test run to stop.</p>
-            service_arn: <p>The ARN of the service the test run belongs to.</p>
+            test_run_id (str): <p>The identifier of the test run to stop.</p>
+            service_arn (str): <p>The ARN of the service the test run belongs to.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6124,7 +6124,7 @@ class Asyncresiliencehubv2Client:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            tag_keys: <p>The tag keys to remove from the resource.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6189,8 +6189,8 @@ class Asyncresiliencehubv2Client:
         """<p>Updates a resilience assertion.</p>
 
         Args:
-            assertion_id: <p>The unique identifier of the assertion to update.</p>
-            text: <p>The updated text content of the assertion.</p>
+            assertion_id (str): <p>The unique identifier of the assertion to update.</p>
+            text (str, optional): <p>The updated text content of the assertion.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6250,9 +6250,9 @@ class Asyncresiliencehubv2Client:
         """<p>Updates a dependency classification.</p>
 
         Args:
-            dependency_id: <p>The identifier of the dependency to update.</p>
-            criticality: <p>The updated criticality level of the dependency.</p>
-            comment: <p>A comment about the dependency.</p>
+            dependency_id (str): <p>The identifier of the dependency to update.</p>
+            criticality (capo_resiliencehubv2.types.dependency_criticality.DependencyCriticality, optional): <p>The updated criticality level of the dependency.</p>
+            comment (str, optional): <p>A comment about the dependency.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6310,9 +6310,9 @@ class Asyncresiliencehubv2Client:
         """<p>Updates an existing finding.</p>
 
         Args:
-            finding_id: <p>The identifier of the finding to update.</p>
-            status: <p>The new status for the finding.</p>
-            comment: <p>A comment about the finding update.</p>
+            finding_id (str): <p>The identifier of the finding to update.</p>
+            status (capo_resiliencehubv2.types.finding_status.FindingStatus): <p>The new status for the finding.</p>
+            comment (str, optional): <p>A comment about the finding update.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6382,11 +6382,11 @@ class Asyncresiliencehubv2Client:
         """<p>Updates an existing resilience policy.</p>
 
         Args:
-            availability_slo: <p>The updated availability SLO for the policy.</p>
-            multi_az: <p>The updated multi-AZ disaster recovery targets for the policy.</p>
-            multi_region: <p>The updated multi-Region disaster recovery targets for the policy.</p>
-            data_recovery: <p>The updated data recovery targets for the policy.</p>
-            sharing_enabled: <p>Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.</p>
+            availability_slo (capo_resiliencehubv2.types.availability_slo.AvailabilitySlo, optional): <p>The updated availability SLO for the policy.</p>
+            multi_az (capo_resiliencehubv2.types.multi_az_targets.MultiAzTargets, optional): <p>The updated multi-AZ disaster recovery targets for the policy.</p>
+            multi_region (capo_resiliencehubv2.types.multi_region_targets.MultiRegionTargets, optional): <p>The updated multi-Region disaster recovery targets for the policy.</p>
+            data_recovery (capo_resiliencehubv2.types.data_recovery_targets.DataRecoveryTargets, optional): <p>The updated data recovery targets for the policy.</p>
+            sharing_enabled (bool, optional): <p>Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6478,10 +6478,10 @@ class Asyncresiliencehubv2Client:
         """<p>Updates an existing service.</p>
 
         Args:
-            associated_systems: <p>The updated systems to associate with the service.</p>
-            regions: <p>The updated AWS Regions where the service operates.</p>
-            permission_model: <p>The updated permission model for the service.</p>
-            dev_ops_agent_configuration: <p>The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.</p>
+            associated_systems (list[capo_resiliencehubv2.types.associated_system.AssociatedSystem], optional): <p>The updated systems to associate with the service.</p>
+            regions (list[str], optional): <p>The updated AWS Regions where the service operates.</p>
+            permission_model (capo_resiliencehubv2.types.permission_model.PermissionModel, optional): <p>The updated permission model for the service.</p>
+            dev_ops_agent_configuration (capo_resiliencehubv2.types.dev_ops_agent_configuration.DevOpsAgentConfiguration, optional): <p>The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6566,8 +6566,8 @@ class Asyncresiliencehubv2Client:
         """<p>Updates a service function.</p>
 
         Args:
-            service_function_id: <p>The identifier of the service function to update.</p>
-            criticality: <p>The updated criticality level of the service function.</p>
+            service_function_id (str): <p>The identifier of the service function to update.</p>
+            criticality (capo_resiliencehubv2.types.service_function_criticality.ServiceFunctionCriticality, optional): <p>The updated criticality level of the service function.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6628,7 +6628,7 @@ class Asyncresiliencehubv2Client:
         """<p>Updates an existing system.</p>
 
         Args:
-            sharing_enabled: <p>Whether cross-account sharing is enabled for the system.</p>
+            sharing_enabled (bool, optional): <p>Whether cross-account sharing is enabled for the system.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6708,13 +6708,13 @@ class Asyncresiliencehubv2Client:
         """<p>Updates the configuration of an existing test.</p>
 
         Args:
-            test_id: <p>The identifier of the test to update.</p>
-            service_arn: <p>The ARN of the service the test belongs to.</p>
-            logging_configuration: <p>The updated logging configuration for the test.</p>
-            stop_conditions: <p>The updated stop conditions for the test.</p>
-            role_name: <p>The updated IAM execution role name.</p>
-            parameters: <p>The updated parameter values for the test.</p>
-            test_template_version: <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+            test_id (str): <p>The identifier of the test to update.</p>
+            service_arn (str): <p>The ARN of the service the test belongs to.</p>
+            logging_configuration (capo_resiliencehubv2.types.logging_configuration.LoggingConfiguration, optional): <p>The updated logging configuration for the test.</p>
+            stop_conditions (list[capo_resiliencehubv2.types.stop_condition.StopCondition], optional): <p>The updated stop conditions for the test.</p>
+            role_name (str, optional): <p>The updated IAM execution role name.</p>
+            parameters (dict[str, list[str]], optional): <p>The updated parameter values for the test.</p>
+            test_template_version (str, optional): <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6779,9 +6779,9 @@ class Asyncresiliencehubv2Client:
         """<p>Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use <code>CreateTestTemplateVersion</code>.</p>
 
         Args:
-            test_template_arn: <p>The Amazon Resource Name (ARN) of the test template to update.</p>
-            description: <p>The new description of the test template.</p>
-            sharing_enabled: <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>
+            test_template_arn (str): <p>The Amazon Resource Name (ARN) of the test template to update.</p>
+            description (str, optional): <p>The new description of the test template.</p>
+            sharing_enabled (bool, optional): <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
@@ -6852,7 +6852,7 @@ class Asyncresiliencehubv2Client:
         """<p>Updates an existing user journey.</p>
 
         Args:
-            user_journey_id: <p>The identifier of the user journey to update.</p>
+            user_journey_id (str): <p>The identifier of the user journey to update.</p>
 
         Raises:
             capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>

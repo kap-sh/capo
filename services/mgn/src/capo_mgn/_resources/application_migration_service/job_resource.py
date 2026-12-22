@@ -46,8 +46,8 @@ class JobResource:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>Request to delete Job from service by Job ID.</p>
-            account_id: <p>Request to delete Job from service by Account ID.</p>
+            job_id (str): <p>Request to delete Job from service by Job ID.</p>
+            account_id (str, optional): <p>Request to delete Job from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -97,10 +97,10 @@ class JobResource:
         """<p>Returns a list of Jobs. Use the jobIDs and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDateTime - latest date first. Jobs are normally created by the StartTest, StartCutover, and TerminateTargetInstances APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>Request to describe Job log filters.</p>
-            max_results: <p>Request to describe job log items by max results.</p>
-            next_token: <p>Request to describe job log items by next token.</p>
-            account_id: <p>Request to describe job log items by Account ID.</p>
+            filters (capo_mgn.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>Request to describe Job log filters.</p>
+            max_results (int, optional): <p>Request to describe job log items by max results.</p>
+            next_token (str, optional): <p>Request to describe job log items by next token.</p>
+            account_id (str, optional): <p>Request to describe job log items by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -163,10 +163,10 @@ class JobResource:
         """<p>Retrieves detailed job log items with paging.</p>
 
         Args:
-            job_id: <p>Request to describe Job log job ID.</p>
-            max_results: <p>Request to describe Job log item maximum results.</p>
-            next_token: <p>Request to describe Job log next token.</p>
-            account_id: <p>Request to describe Job log Account ID.</p>
+            job_id (str): <p>Request to describe Job log job ID.</p>
+            max_results (int, optional): <p>Request to describe Job log item maximum results.</p>
+            next_token (str, optional): <p>Request to describe Job log next token.</p>
+            account_id (str, optional): <p>Request to describe Job log Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -224,8 +224,8 @@ class AsyncJobResource:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>Request to delete Job from service by Job ID.</p>
-            account_id: <p>Request to delete Job from service by Account ID.</p>
+            job_id (str): <p>Request to delete Job from service by Job ID.</p>
+            account_id (str, optional): <p>Request to delete Job from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -278,10 +278,10 @@ class AsyncJobResource:
         """<p>Returns a list of Jobs. Use the jobIDs and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDateTime - latest date first. Jobs are normally created by the StartTest, StartCutover, and TerminateTargetInstances APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>Request to describe Job log filters.</p>
-            max_results: <p>Request to describe job log items by max results.</p>
-            next_token: <p>Request to describe job log items by next token.</p>
-            account_id: <p>Request to describe job log items by Account ID.</p>
+            filters (capo_mgn.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>Request to describe Job log filters.</p>
+            max_results (int, optional): <p>Request to describe job log items by max results.</p>
+            next_token (str, optional): <p>Request to describe job log items by next token.</p>
+            account_id (str, optional): <p>Request to describe job log items by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -345,10 +345,10 @@ class AsyncJobResource:
         """<p>Retrieves detailed job log items with paging.</p>
 
         Args:
-            job_id: <p>Request to describe Job log job ID.</p>
-            max_results: <p>Request to describe Job log item maximum results.</p>
-            next_token: <p>Request to describe Job log next token.</p>
-            account_id: <p>Request to describe Job log Account ID.</p>
+            job_id (str): <p>Request to describe Job log job ID.</p>
+            max_results (int, optional): <p>Request to describe Job log item maximum results.</p>
+            next_token (str, optional): <p>Request to describe Job log next token.</p>
+            account_id (str, optional): <p>Request to describe Job log Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>

@@ -62,8 +62,8 @@ class Application:
         """<p>Creates an account access manager instance and its Amazon Web Services account access application in the associated IAM Identity Center instance. This operation is idempotent; calling it multiple times with the same parameters returns the existing application.</p>
 
         Args:
-            identity_source: <p>Specifies the identity source for the application. The identity source defines the IAM Identity Center instance that provides principals for entitlements.</p>
-            tags: <p>Specifies the tags to assign to the application.</p>
+            identity_source (capo_account_access.types.identity_source.IdentitySource): <p>Specifies the identity source for the application. The identity source defines the IAM Identity Center instance that provides principals for entitlements.</p>
+            tags (dict[str, str], optional): <p>Specifies the tags to assign to the application.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -115,7 +115,7 @@ class Application:
         """<p>Retrieves details about an account access manager application, including its status, identity source, and tags.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to retrieve.</p>
+            application_arn (str): <p>Specifies the ARN of the application to retrieve.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -164,7 +164,7 @@ class Application:
         """<p>Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to delete.</p>
+            application_arn (str): <p>Specifies the ARN of the application to delete.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -217,8 +217,8 @@ class Application:
         """<p>Lists the account access manager applications in your account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p>
-            next_token: <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -269,8 +269,8 @@ class Application:
         """<p>Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to create the entitlement for.</p>
-            entitlement: <p>Specifies the entitlement configuration, including the principal and the IAM role to grant access to.</p>
+            application_arn (str): <p>Specifies the ARN of the application to create the entitlement for.</p>
+            entitlement (capo_account_access.types.entitlement.Entitlement): <p>Specifies the entitlement configuration, including the principal and the IAM role to grant access to.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -323,8 +323,8 @@ class Application:
         """<p>Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that the entitlement belongs to.</p>
-            entitlement_id: <p>Specifies the unique identifier of the entitlement to delete.</p>
+            application_arn (str): <p>Specifies the ARN of the application that the entitlement belongs to.</p>
+            entitlement_id (str): <p>Specifies the unique identifier of the entitlement to delete.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -376,8 +376,8 @@ class Application:
         """<p>Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that the entitlement belongs to.</p>
-            entitlement_id: <p>Specifies the unique identifier of the entitlement to retrieve.</p>
+            application_arn (str): <p>Specifies the ARN of the application that the entitlement belongs to.</p>
+            entitlement_id (str): <p>Specifies the unique identifier of the entitlement to retrieve.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -432,10 +432,10 @@ class Application:
         """<p>Lists the entitlements for a specified account access manager application. You can filter results by principal, IAM role, or account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to list entitlements for.</p>
-            filter: <p>Specifies filter criteria to narrow the entitlements returned. You can filter by principal, IAM role, or account.</p>
-            next_token: <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p>
+            application_arn (str): <p>Specifies the ARN of the application to list entitlements for.</p>
+            filter (capo_account_access.types.entitlement_filter.EntitlementFilter): <p>Specifies filter criteria to narrow the entitlements returned. You can filter by principal, IAM role, or account.</p>
+            next_token (str, optional): <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -495,8 +495,8 @@ class AsyncApplication:
         """<p>Creates an account access manager instance and its Amazon Web Services account access application in the associated IAM Identity Center instance. This operation is idempotent; calling it multiple times with the same parameters returns the existing application.</p>
 
         Args:
-            identity_source: <p>Specifies the identity source for the application. The identity source defines the IAM Identity Center instance that provides principals for entitlements.</p>
-            tags: <p>Specifies the tags to assign to the application.</p>
+            identity_source (capo_account_access.types.identity_source.IdentitySource): <p>Specifies the identity source for the application. The identity source defines the IAM Identity Center instance that provides principals for entitlements.</p>
+            tags (dict[str, str], optional): <p>Specifies the tags to assign to the application.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -549,7 +549,7 @@ class AsyncApplication:
         """<p>Retrieves details about an account access manager application, including its status, identity source, and tags.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to retrieve.</p>
+            application_arn (str): <p>Specifies the ARN of the application to retrieve.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -599,7 +599,7 @@ class AsyncApplication:
         """<p>Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to delete.</p>
+            application_arn (str): <p>Specifies the ARN of the application to delete.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -653,8 +653,8 @@ class AsyncApplication:
         """<p>Lists the account access manager applications in your account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p>
-            next_token: <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -706,8 +706,8 @@ class AsyncApplication:
         """<p>Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to create the entitlement for.</p>
-            entitlement: <p>Specifies the entitlement configuration, including the principal and the IAM role to grant access to.</p>
+            application_arn (str): <p>Specifies the ARN of the application to create the entitlement for.</p>
+            entitlement (capo_account_access.types.entitlement.Entitlement): <p>Specifies the entitlement configuration, including the principal and the IAM role to grant access to.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -761,8 +761,8 @@ class AsyncApplication:
         """<p>Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that the entitlement belongs to.</p>
-            entitlement_id: <p>Specifies the unique identifier of the entitlement to delete.</p>
+            application_arn (str): <p>Specifies the ARN of the application that the entitlement belongs to.</p>
+            entitlement_id (str): <p>Specifies the unique identifier of the entitlement to delete.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -815,8 +815,8 @@ class AsyncApplication:
         """<p>Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that the entitlement belongs to.</p>
-            entitlement_id: <p>Specifies the unique identifier of the entitlement to retrieve.</p>
+            application_arn (str): <p>Specifies the ARN of the application that the entitlement belongs to.</p>
+            entitlement_id (str): <p>Specifies the unique identifier of the entitlement to retrieve.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>
@@ -872,10 +872,10 @@ class AsyncApplication:
         """<p>Lists the entitlements for a specified account access manager application. You can filter results by principal, IAM role, or account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to list entitlements for.</p>
-            filter: <p>Specifies filter criteria to narrow the entitlements returned. You can filter by principal, IAM role, or account.</p>
-            next_token: <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p>
+            application_arn (str): <p>Specifies the ARN of the application to list entitlements for.</p>
+            filter (capo_account_access.types.entitlement_filter.EntitlementFilter): <p>Specifies filter criteria to narrow the entitlements returned. You can filter by principal, IAM role, or account.</p>
+            next_token (str, optional): <p>Specifies the pagination token from a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p>
 
         Raises:
             capo_account_access.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this operation.</p>

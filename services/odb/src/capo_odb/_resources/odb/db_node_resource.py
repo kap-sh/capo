@@ -44,9 +44,9 @@ class DbNodeResource:
         """<p>Returns information about the specified DB node.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to retrieve information about.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -98,10 +98,10 @@ class DbNodeResource:
         """<p>Returns information about the DB nodes for the specified VM cluster.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -156,9 +156,9 @@ class DbNodeResource:
         """<p>Reboots the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to reboot.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to reboot.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -213,9 +213,9 @@ class DbNodeResource:
         """<p>Starts the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to start. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to start. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to start.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to start. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to start. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to start.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -268,9 +268,9 @@ class DbNodeResource:
         """<p>Stops the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to stop. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to stop. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to stop.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to stop. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to stop. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to stop.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -326,9 +326,9 @@ class AsyncDbNodeResource:
         """<p>Returns information about the specified DB node.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to retrieve information about.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -385,10 +385,10 @@ class AsyncDbNodeResource:
         """<p>Returns information about the DB nodes for the specified VM cluster.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -446,9 +446,9 @@ class AsyncDbNodeResource:
         """<p>Reboots the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to reboot.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to reboot. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to reboot.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -504,9 +504,9 @@ class AsyncDbNodeResource:
         """<p>Starts the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to start. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to start. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to start.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to start. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to start. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to start.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -562,9 +562,9 @@ class AsyncDbNodeResource:
         """<p>Stops the specified DB node in a VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster that contains the DB node to stop. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster that contains the DB node to stop. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
-            db_node_id: <p>The unique identifier of the DB node to stop.</p>
+            cloud_vm_cluster_id (str, optional): <p>The unique identifier of the VM cluster that contains the DB node to stop. You must specify either this parameter or <code>exadbVmClusterId</code>.</p>
+            exadb_vm_cluster_id (str, optional): <p>The unique identifier of the Exascale VM cluster that contains the DB node to stop. You must specify either this parameter or <code>cloudVmClusterId</code>.</p>
+            db_node_id (str): <p>The unique identifier of the DB node to stop.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

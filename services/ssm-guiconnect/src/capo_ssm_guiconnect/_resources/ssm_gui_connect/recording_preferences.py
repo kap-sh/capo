@@ -46,8 +46,8 @@ class RecordingPreferences:
         """<p>Updates the preferences for recording RDP connections.</p>
 
         Args:
-            connection_recording_preferences: <p>The set of preferences used for recording RDP connections in the requesting Amazon Web Services account and Amazon Web Services Region. This includes details such as which S3 bucket recordings are stored in.</p>
-            client_token: <p>User-provided idempotency token.</p>
+            connection_recording_preferences (capo_ssm_guiconnect.types.connection_recording_preferences.ConnectionRecordingPreferences): <p>The set of preferences used for recording RDP connections in the requesting Amazon Web Services account and Amazon Web Services Region. This includes details such as which S3 bucket recordings are stored in.</p>
+            client_token (str, optional): <p>User-provided idempotency token.</p>
 
         Raises:
             capo_ssm_guiconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -114,8 +114,8 @@ class AsyncRecordingPreferences:
         """<p>Updates the preferences for recording RDP connections.</p>
 
         Args:
-            connection_recording_preferences: <p>The set of preferences used for recording RDP connections in the requesting Amazon Web Services account and Amazon Web Services Region. This includes details such as which S3 bucket recordings are stored in.</p>
-            client_token: <p>User-provided idempotency token.</p>
+            connection_recording_preferences (capo_ssm_guiconnect.types.connection_recording_preferences.ConnectionRecordingPreferences): <p>The set of preferences used for recording RDP connections in the requesting Amazon Web Services account and Amazon Web Services Region. This includes details such as which S3 bucket recordings are stored in.</p>
+            client_token (str, optional): <p>User-provided idempotency token.</p>
 
         Raises:
             capo_ssm_guiconnect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -43,9 +43,9 @@ class ComponentOutputResource:
         """<p>Get a list of component Infrastructure as Code (IaC) outputs.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            component_name: <p>The name of the component whose outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            component_name (str): <p>The name of the component whose outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -117,9 +117,9 @@ class AsyncComponentOutputResource:
         """<p>Get a list of component Infrastructure as Code (IaC) outputs.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            component_name: <p>The name of the component whose outputs you want.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            component_name (str): <p>The name of the component whose outputs you want.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

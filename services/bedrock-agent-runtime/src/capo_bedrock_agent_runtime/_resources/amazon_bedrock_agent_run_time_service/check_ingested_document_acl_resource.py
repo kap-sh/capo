@@ -47,10 +47,10 @@ class CheckIngestedDocumentAclResource:
         """<p>Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the <code>bedrock:CheckIngestedDocumentAcl</code> permission.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that contains the document.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the document.</p>
-            document_id: <p>The unique identifier of the document to check access for.</p>
-            user_context: <p>The context object containing identity information for access control filtering, including user ID and optional group memberships used to evaluate the document access control list (ACL).</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that contains the document.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the document.</p>
+            document_id (str): <p>The unique identifier of the document to check access for.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext): <p>The context object containing identity information for access control filtering, including user ID and optional group memberships used to evaluate the document access control list (ACL).</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -120,10 +120,10 @@ class AsyncCheckIngestedDocumentAclResource:
         """<p>Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the <code>bedrock:CheckIngestedDocumentAcl</code> permission.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that contains the document.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the document.</p>
-            document_id: <p>The unique identifier of the document to check access for.</p>
-            user_context: <p>The context object containing identity information for access control filtering, including user ID and optional group memberships used to evaluate the document access control list (ACL).</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that contains the document.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the document.</p>
+            document_id (str): <p>The unique identifier of the document to check access for.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext): <p>The context object containing identity information for access control filtering, including user ID and optional group memberships used to evaluate the document access control list (ACL).</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

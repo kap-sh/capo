@@ -44,7 +44,7 @@ class PartnerAvailabilitySearchResource:
         """<p>Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they respond. While the search is still running, the response contains the results received so far.</p> <p>The search and its results remain available for 24 hours after the search starts.</p>
 
         Args:
-            search_identifier: <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
+            search_identifier (str): <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -120,8 +120,8 @@ class PartnerAvailabilitySearchResource:
         """<p>Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response. The default is 100.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response. The default is 100.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -191,7 +191,7 @@ class AsyncPartnerAvailabilitySearchResource:
         """<p>Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they respond. While the search is still running, the response contains the results received so far.</p> <p>The search and its results remain available for 24 hours after the search starts.</p>
 
         Args:
-            search_identifier: <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
+            search_identifier (str): <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -269,8 +269,8 @@ class AsyncPartnerAvailabilitySearchResource:
         """<p>Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response. The default is 100.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response. The default is 100.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>

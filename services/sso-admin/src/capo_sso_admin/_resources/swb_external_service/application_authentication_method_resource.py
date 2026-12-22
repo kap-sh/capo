@@ -46,9 +46,9 @@ class ApplicationAuthenticationMethodResource:
         """<p>Adds or updates an authentication method for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to add or update.</p>
-            authentication_method_type: <p>Specifies the type of the authentication method that you want to add or update.</p>
-            authentication_method: <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to add or update.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of the authentication method that you want to add or update.</p>
+            authentication_method (capo_sso_admin.types.authentication_method.AuthenticationMethod): <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -99,8 +99,8 @@ class ApplicationAuthenticationMethodResource:
         """<p>Retrieves details about an authentication method used by an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            authentication_method_type: <p>Specifies the type of authentication method for which you want details.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of authentication method for which you want details.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -151,8 +151,8 @@ class ApplicationAuthenticationMethodResource:
         """<p>Deletes an authentication method from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to delete.</p>
-            authentication_method_type: <p>Specifies the authentication method type to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to delete.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the authentication method type to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -202,8 +202,8 @@ class ApplicationAuthenticationMethodResource:
         """<p>Lists all of the authentication methods supported by the specified application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -261,9 +261,9 @@ class AsyncApplicationAuthenticationMethodResource:
         """<p>Adds or updates an authentication method for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to add or update.</p>
-            authentication_method_type: <p>Specifies the type of the authentication method that you want to add or update.</p>
-            authentication_method: <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to add or update.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of the authentication method that you want to add or update.</p>
+            authentication_method (capo_sso_admin.types.authentication_method.AuthenticationMethod): <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -315,8 +315,8 @@ class AsyncApplicationAuthenticationMethodResource:
         """<p>Retrieves details about an authentication method used by an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            authentication_method_type: <p>Specifies the type of authentication method for which you want details.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of authentication method for which you want details.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -368,8 +368,8 @@ class AsyncApplicationAuthenticationMethodResource:
         """<p>Deletes an authentication method from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to delete.</p>
-            authentication_method_type: <p>Specifies the authentication method type to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to delete.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the authentication method type to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -420,8 +420,8 @@ class AsyncApplicationAuthenticationMethodResource:
         """<p>Lists all of the authentication methods supported by the specified application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -44,9 +44,9 @@ class License:
         """<p>Assigns a Grafana Enterprise license to a workspace. To upgrade, you must use <code>ENTERPRISE</code> for the <code>licenseType</code>, and pass in a valid Grafana Labs token for the <code>grafanaToken</code>. Upgrading to Grafana Enterprise incurs additional fees. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html">Upgrade a workspace to Grafana Enterprise</a>.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace to associate the license with.</p>
-            license_type: <p>The type of license to associate with the workspace.</p> <note> <p> Amazon Managed Grafana workspaces no longer support Grafana Enterprise free trials.</p> </note>
-            grafana_token: <p>A token from Grafana Labs that ties your Amazon Web Services account with a Grafana Labs account. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html#AMG-workspace-register-enterprise">Link your account with Grafana Labs</a>.</p>
+            workspace_id (str): <p>The ID of the workspace to associate the license with.</p>
+            license_type (str): <p>The type of license to associate with the workspace.</p> <note> <p> Amazon Managed Grafana workspaces no longer support Grafana Enterprise free trials.</p> </note>
+            grafana_token (str, optional): <p>A token from Grafana Labs that ties your Amazon Web Services account with a Grafana Labs account. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html#AMG-workspace-register-enterprise">Link your account with Grafana Labs</a>.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -109,8 +109,8 @@ class License:
         """<p>Removes the Grafana Enterprise license from a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace to remove the Grafana Enterprise license from.</p>
-            license_type: <p>The type of license to remove from the workspace.</p>
+            workspace_id (str): <p>The ID of the workspace to remove the Grafana Enterprise license from.</p>
+            license_type (str): <p>The type of license to remove from the workspace.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -177,9 +177,9 @@ class AsyncLicense:
         """<p>Assigns a Grafana Enterprise license to a workspace. To upgrade, you must use <code>ENTERPRISE</code> for the <code>licenseType</code>, and pass in a valid Grafana Labs token for the <code>grafanaToken</code>. Upgrading to Grafana Enterprise incurs additional fees. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html">Upgrade a workspace to Grafana Enterprise</a>.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace to associate the license with.</p>
-            license_type: <p>The type of license to associate with the workspace.</p> <note> <p> Amazon Managed Grafana workspaces no longer support Grafana Enterprise free trials.</p> </note>
-            grafana_token: <p>A token from Grafana Labs that ties your Amazon Web Services account with a Grafana Labs account. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html#AMG-workspace-register-enterprise">Link your account with Grafana Labs</a>.</p>
+            workspace_id (str): <p>The ID of the workspace to associate the license with.</p>
+            license_type (str): <p>The type of license to associate with the workspace.</p> <note> <p> Amazon Managed Grafana workspaces no longer support Grafana Enterprise free trials.</p> </note>
+            grafana_token (str, optional): <p>A token from Grafana Labs that ties your Amazon Web Services account with a Grafana Labs account. For more information, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/upgrade-to-Grafana-Enterprise.html#AMG-workspace-register-enterprise">Link your account with Grafana Labs</a>.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -243,8 +243,8 @@ class AsyncLicense:
         """<p>Removes the Grafana Enterprise license from a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace to remove the Grafana Enterprise license from.</p>
-            license_type: <p>The type of license to remove from the workspace.</p>
+            workspace_id (str): <p>The ID of the workspace to remove the Grafana Enterprise license from.</p>
+            license_type (str): <p>The type of license to remove from the workspace.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>

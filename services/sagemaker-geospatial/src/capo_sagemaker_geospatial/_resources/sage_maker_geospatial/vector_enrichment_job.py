@@ -67,13 +67,13 @@ class VectorEnrichmentJob:
         """<p>Creates a Vector Enrichment job for the supplied job type. Currently, there are two supported job types: reverse geocoding and map matching.</p>
 
         Args:
-            name: <p>The name of the Vector Enrichment job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            kms_key_id: <p>The Key Management Service key ID for server-side encryption.</p>
-            input_config: <p>Input configuration information for the Vector Enrichment job.</p>
-            job_config: <p>An object containing information about the job configuration.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            tags: <p>Each tag consists of a key and a value.</p>
+            name (str): <p>The name of the Vector Enrichment job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            kms_key_id (str, optional): <p>The Key Management Service key ID for server-side encryption.</p>
+            input_config (capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.VectorEnrichmentJobInputConfig): <p>Input configuration information for the Vector Enrichment job.</p>
+            job_config (capo_sagemaker_geospatial.types.vector_enrichment_job_config.VectorEnrichmentJobConfig): <p>An object containing information about the job configuration.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            tags (dict[str, str], optional): <p>Each tag consists of a key and a value.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -134,7 +134,7 @@ class VectorEnrichmentJob:
         """<p>Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -183,7 +183,7 @@ class VectorEnrichmentJob:
         """<p>Use this operation to delete a Vector Enrichment job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job being deleted.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job being deleted.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -241,11 +241,11 @@ class VectorEnrichmentJob:
         """<p>Retrieves a list of vector enrichment jobs.</p>
 
         Args:
-            status_equals: <p>A filter that retrieves only jobs with a specific status.</p>
-            sort_order: <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
-            sort_by: <p>The parameter by which to sort the results.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            status_equals (str, optional): <p>A filter that retrieves only jobs with a specific status.</p>
+            sort_order (str, optional): <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+            sort_by (str, optional): <p>The parameter by which to sort the results.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -328,10 +328,10 @@ class VectorEnrichmentJob:
         """<p>Use this operation to copy results of a Vector Enrichment job to an Amazon S3 location.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM rolewith permission to upload to the location in OutputConfig.</p>
-            output_config: <p>Output location information for exporting Vector Enrichment Job results. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM rolewith permission to upload to the location in OutputConfig.</p>
+            output_config (capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.ExportVectorEnrichmentJobOutputConfig): <p>Output location information for exporting Vector Enrichment Job results. </p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -387,7 +387,7 @@ class VectorEnrichmentJob:
         """<p>Stops the Vector Enrichment job for a given job ARN.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -448,13 +448,13 @@ class AsyncVectorEnrichmentJob:
         """<p>Creates a Vector Enrichment job for the supplied job type. Currently, there are two supported job types: reverse geocoding and map matching.</p>
 
         Args:
-            name: <p>The name of the Vector Enrichment job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            kms_key_id: <p>The Key Management Service key ID for server-side encryption.</p>
-            input_config: <p>Input configuration information for the Vector Enrichment job.</p>
-            job_config: <p>An object containing information about the job configuration.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
-            tags: <p>Each tag consists of a key and a value.</p>
+            name (str): <p>The name of the Vector Enrichment job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            kms_key_id (str, optional): <p>The Key Management Service key ID for server-side encryption.</p>
+            input_config (capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.VectorEnrichmentJobInputConfig): <p>Input configuration information for the Vector Enrichment job.</p>
+            job_config (capo_sagemaker_geospatial.types.vector_enrichment_job_config.VectorEnrichmentJobConfig): <p>An object containing information about the job configuration.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that you specified for the job.</p>
+            tags (dict[str, str], optional): <p>Each tag consists of a key and a value.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -516,7 +516,7 @@ class AsyncVectorEnrichmentJob:
         """<p>Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -566,7 +566,7 @@ class AsyncVectorEnrichmentJob:
         """<p>Use this operation to delete a Vector Enrichment job.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job being deleted.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job being deleted.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -625,11 +625,11 @@ class AsyncVectorEnrichmentJob:
         """<p>Retrieves a list of vector enrichment jobs.</p>
 
         Args:
-            status_equals: <p>A filter that retrieves only jobs with a specific status.</p>
-            sort_order: <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
-            sort_by: <p>The parameter by which to sort the results.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The maximum number of items to return.</p>
+            status_equals (str, optional): <p>A filter that retrieves only jobs with a specific status.</p>
+            sort_order (str, optional): <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+            sort_by (str, optional): <p>The parameter by which to sort the results.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -713,10 +713,10 @@ class AsyncVectorEnrichmentJob:
         """<p>Use this operation to copy results of a Vector Enrichment job to an Amazon S3 location.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
-            client_token: <p>A unique token that guarantees that the call to this API is idempotent.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM rolewith permission to upload to the location in OutputConfig.</p>
-            output_config: <p>Output location information for exporting Vector Enrichment Job results. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            client_token (str, optional): <p>A unique token that guarantees that the call to this API is idempotent.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM rolewith permission to upload to the location in OutputConfig.</p>
+            output_config (capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.ExportVectorEnrichmentJobOutputConfig): <p>Output location information for exporting Vector Enrichment Job results. </p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -773,7 +773,7 @@ class AsyncVectorEnrichmentJob:
         """<p>Stops the Vector Enrichment job for a given job ARN.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Vector Enrichment job.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

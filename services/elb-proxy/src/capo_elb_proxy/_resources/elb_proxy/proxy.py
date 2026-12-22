@@ -95,16 +95,16 @@ class Proxy:
         """Creates a proxy. A proxy is a fully managed, Envoy-based proxy that runs your Envoy configuration on Amazon EC2 instances inside your own virtual private cloud (VPC). AWS provisions and scales the proxy, upgrades the Envoy version, patches the operating system, and monitors its health.
 
         Args:
-            name: The name of the proxy. The name must be unique within your account for the Region. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character.
-            type: The type of proxy.
-            proxy_version: The version of the proxy software, in `major.minor` format.
-            role_arn: The Amazon Resource Name (ARN) of the IAM role that provides permissions to the code that your Envoy configuration runs on the proxy, such as filters and extensions. These are the permissions that this code needs when it calls AWS services.
-            configuration: The configuration for the proxy.
-            network_configuration: The network configuration for the proxy.
-            attributes: The attributes for the proxy. Attributes can be changed after creation. Attributes that you don't specify are set to their default values.
-            customer_kms_key_arn: The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. If you don't specify a key, the default service-owned key is used.
-            tags: The tags for the proxy.
-            client_token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            name (str): The name of the proxy. The name must be unique within your account for the Region. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character.
+            type (capo_elb_proxy.types.proxy_type.ProxyType): The type of proxy.
+            proxy_version (str): The version of the proxy software, in `major.minor` format.
+            role_arn (str): The Amazon Resource Name (ARN) of the IAM role that provides permissions to the code that your Envoy configuration runs on the proxy, such as filters and extensions. These are the permissions that this code needs when it calls AWS services.
+            configuration (capo_elb_proxy.types.proxy_configuration.ProxyConfiguration): The configuration for the proxy.
+            network_configuration (capo_elb_proxy.types.proxy_network_user_configuration.ProxyNetworkUserConfiguration): The network configuration for the proxy.
+            attributes (list[capo_elb_proxy.types.attribute.Attribute], optional): The attributes for the proxy. Attributes can be changed after creation. Attributes that you don't specify are set to their default values.
+            customer_kms_key_arn (str, optional): The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. If you don't specify a key, the default service-owned key is used.
+            tags (dict[str, str], optional): The tags for the proxy.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -183,7 +183,7 @@ class Proxy:
         """Retrieves information about the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -237,7 +237,7 @@ class Proxy:
         """Deletes a proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -292,8 +292,8 @@ class Proxy:
         """Lists the proxies owned by the caller account.
 
         Args:
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -349,8 +349,8 @@ class Proxy:
         """Associates an ACM certificate with the specified Proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            certificate_identifier: The Amazon Resource Name (ARN) of the ACM certificate.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            certificate_identifier (str): The Amazon Resource Name (ARN) of the ACM certificate.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -409,8 +409,8 @@ class Proxy:
         """Disassociates an ACM certificate from the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            certificate_identifier: The Amazon Resource Name (ARN) of the ACM certificate.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            certificate_identifier (str): The Amazon Resource Name (ARN) of the ACM certificate.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -469,7 +469,7 @@ class Proxy:
         """Retrieves the attributes for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -525,9 +525,9 @@ class Proxy:
         """Retrieves the configuration file, the configuration archive, or both for the specified proxy. This operation is separate from GetProxy so that you can grant access to proxy metadata without granting access to the configuration content.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            include_config_file: Indicates whether to include the configuration file contents in the response. The default is `false`.
-            include_config_archive: Indicates whether to include the configuration archive contents in the response. The default is `false`.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            include_config_file (bool, optional): Indicates whether to include the configuration file contents in the response. The default is `false`.
+            include_config_archive (bool, optional): Indicates whether to include the configuration archive contents in the response. The default is `false`.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -599,8 +599,8 @@ class Proxy:
         """Retrieves information about the specified proxy update.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            update_identifier: The ID of the update.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            update_identifier (str): The ID of the update.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -658,9 +658,9 @@ class Proxy:
         """Lists the ACM certificate associations for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -721,9 +721,9 @@ class Proxy:
         """Lists the updates for the specified proxy, most recently submitted first.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -783,8 +783,8 @@ class Proxy:
         """Updates the attributes for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            attributes: The attributes to update. Attributes that you don't specify are unchanged.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            attributes (list[capo_elb_proxy.types.attribute.Attribute]): The attributes to update. Attributes that you don't specify are unchanged.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -862,12 +862,12 @@ class Proxy:
         """Updates the configuration for the specified proxy. You can update the configuration file, the configuration archive, or both.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            configuration_file: The updated configuration file for the proxy. If you don't specify a value, the existing configuration file is unchanged.
-            configuration_archive: The updated configuration archive for the proxy. If you don't specify a value, the existing configuration archive is unchanged.
-            reset_configuration_archive: Indicates whether to remove the configuration archive from the proxy.
-            customer_kms_key_arn: The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. Specify a new ARN to set or rotate the key. If you don't specify a value, the existing key is unchanged.
-            reset_customer_kms_key_arn: Indicates whether to remove the customer managed KMS key from the proxy and use the default service-owned key.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            configuration_file (capo_elb_proxy.types.configuration_file.ConfigurationFile, optional): The updated configuration file for the proxy. If you don't specify a value, the existing configuration file is unchanged.
+            configuration_archive (capo_elb_proxy.types.configuration_archive.ConfigurationArchive, optional): The updated configuration archive for the proxy. If you don't specify a value, the existing configuration archive is unchanged.
+            reset_configuration_archive (bool, optional): Indicates whether to remove the configuration archive from the proxy.
+            customer_kms_key_arn (str, optional): The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. Specify a new ARN to set or rotate the key. If you don't specify a value, the existing key is unchanged.
+            reset_customer_kms_key_arn (bool, optional): Indicates whether to remove the customer managed KMS key from the proxy and use the default service-owned key.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -944,8 +944,8 @@ class Proxy:
         """Updates the network configuration for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            vpc_configuration: The updated VPC configuration for the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            vpc_configuration (capo_elb_proxy.types.update_proxy_vpc_configuration.UpdateProxyVpcConfiguration): The updated VPC configuration for the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1019,16 +1019,16 @@ class AsyncProxy:
         """Creates a proxy. A proxy is a fully managed, Envoy-based proxy that runs your Envoy configuration on Amazon EC2 instances inside your own virtual private cloud (VPC). AWS provisions and scales the proxy, upgrades the Envoy version, patches the operating system, and monitors its health.
 
         Args:
-            name: The name of the proxy. The name must be unique within your account for the Region. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character.
-            type: The type of proxy.
-            proxy_version: The version of the proxy software, in `major.minor` format.
-            role_arn: The Amazon Resource Name (ARN) of the IAM role that provides permissions to the code that your Envoy configuration runs on the proxy, such as filters and extensions. These are the permissions that this code needs when it calls AWS services.
-            configuration: The configuration for the proxy.
-            network_configuration: The network configuration for the proxy.
-            attributes: The attributes for the proxy. Attributes can be changed after creation. Attributes that you don't specify are set to their default values.
-            customer_kms_key_arn: The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. If you don't specify a key, the default service-owned key is used.
-            tags: The tags for the proxy.
-            client_token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            name (str): The name of the proxy. The name must be unique within your account for the Region. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character.
+            type (capo_elb_proxy.types.proxy_type.ProxyType): The type of proxy.
+            proxy_version (str): The version of the proxy software, in `major.minor` format.
+            role_arn (str): The Amazon Resource Name (ARN) of the IAM role that provides permissions to the code that your Envoy configuration runs on the proxy, such as filters and extensions. These are the permissions that this code needs when it calls AWS services.
+            configuration (capo_elb_proxy.types.proxy_configuration.ProxyConfiguration): The configuration for the proxy.
+            network_configuration (capo_elb_proxy.types.proxy_network_user_configuration.ProxyNetworkUserConfiguration): The network configuration for the proxy.
+            attributes (list[capo_elb_proxy.types.attribute.Attribute], optional): The attributes for the proxy. Attributes can be changed after creation. Attributes that you don't specify are set to their default values.
+            customer_kms_key_arn (str, optional): The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. If you don't specify a key, the default service-owned key is used.
+            tags (dict[str, str], optional): The tags for the proxy.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1108,7 +1108,7 @@ class AsyncProxy:
         """Retrieves information about the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1163,7 +1163,7 @@ class AsyncProxy:
         """Deletes a proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1219,8 +1219,8 @@ class AsyncProxy:
         """Lists the proxies owned by the caller account.
 
         Args:
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1277,8 +1277,8 @@ class AsyncProxy:
         """Associates an ACM certificate with the specified Proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            certificate_identifier: The Amazon Resource Name (ARN) of the ACM certificate.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            certificate_identifier (str): The Amazon Resource Name (ARN) of the ACM certificate.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1338,8 +1338,8 @@ class AsyncProxy:
         """Disassociates an ACM certificate from the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            certificate_identifier: The Amazon Resource Name (ARN) of the ACM certificate.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            certificate_identifier (str): The Amazon Resource Name (ARN) of the ACM certificate.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1399,7 +1399,7 @@ class AsyncProxy:
         """Retrieves the attributes for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1456,9 +1456,9 @@ class AsyncProxy:
         """Retrieves the configuration file, the configuration archive, or both for the specified proxy. This operation is separate from GetProxy so that you can grant access to proxy metadata without granting access to the configuration content.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            include_config_file: Indicates whether to include the configuration file contents in the response. The default is `false`.
-            include_config_archive: Indicates whether to include the configuration archive contents in the response. The default is `false`.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            include_config_file (bool, optional): Indicates whether to include the configuration file contents in the response. The default is `false`.
+            include_config_archive (bool, optional): Indicates whether to include the configuration archive contents in the response. The default is `false`.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1531,8 +1531,8 @@ class AsyncProxy:
         """Retrieves information about the specified proxy update.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            update_identifier: The ID of the update.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            update_identifier (str): The ID of the update.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1591,9 +1591,9 @@ class AsyncProxy:
         """Lists the ACM certificate associations for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1655,9 +1655,9 @@ class AsyncProxy:
         """Lists the updates for the specified proxy, most recently submitted first.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            max_results: The maximum number of results to return.
-            next_token: A pagination token for the next page of results.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            max_results (int, optional): The maximum number of results to return.
+            next_token (str, optional): A pagination token for the next page of results.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1718,8 +1718,8 @@ class AsyncProxy:
         """Updates the attributes for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            attributes: The attributes to update. Attributes that you don't specify are unchanged.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            attributes (list[capo_elb_proxy.types.attribute.Attribute]): The attributes to update. Attributes that you don't specify are unchanged.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1798,12 +1798,12 @@ class AsyncProxy:
         """Updates the configuration for the specified proxy. You can update the configuration file, the configuration archive, or both.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            configuration_file: The updated configuration file for the proxy. If you don't specify a value, the existing configuration file is unchanged.
-            configuration_archive: The updated configuration archive for the proxy. If you don't specify a value, the existing configuration archive is unchanged.
-            reset_configuration_archive: Indicates whether to remove the configuration archive from the proxy.
-            customer_kms_key_arn: The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. Specify a new ARN to set or rotate the key. If you don't specify a value, the existing key is unchanged.
-            reset_customer_kms_key_arn: Indicates whether to remove the customer managed KMS key from the proxy and use the default service-owned key.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            configuration_file (capo_elb_proxy.types.configuration_file.ConfigurationFile, optional): The updated configuration file for the proxy. If you don't specify a value, the existing configuration file is unchanged.
+            configuration_archive (capo_elb_proxy.types.configuration_archive.ConfigurationArchive, optional): The updated configuration archive for the proxy. If you don't specify a value, the existing configuration archive is unchanged.
+            reset_configuration_archive (bool, optional): Indicates whether to remove the configuration archive from the proxy.
+            customer_kms_key_arn (str, optional): The Amazon Resource Name (ARN) of the customer managed KMS key used to encrypt the proxy's configuration content. Specify a new ARN to set or rotate the key. If you don't specify a value, the existing key is unchanged.
+            reset_customer_kms_key_arn (bool, optional): Indicates whether to remove the customer managed KMS key from the proxy and use the default service-owned key.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -1881,8 +1881,8 @@ class AsyncProxy:
         """Updates the network configuration for the specified proxy.
 
         Args:
-            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
-            vpc_configuration: The updated VPC configuration for the proxy.
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            vpc_configuration (capo_elb_proxy.types.update_proxy_vpc_configuration.UpdateProxyVpcConfiguration): The updated VPC configuration for the proxy.
 
         Raises:
             capo_elb_proxy.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.

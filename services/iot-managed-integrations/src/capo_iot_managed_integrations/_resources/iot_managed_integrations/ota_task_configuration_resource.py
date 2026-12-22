@@ -65,10 +65,10 @@ class OtaTaskConfigurationResource:
         """<p>Create a configuraiton for the over-the-air (OTA) task.</p>
 
         Args:
-            description: <p>A description of the over-the-air (OTA) task configuration.</p>
-            name: <p>The name of the over-the-air (OTA) task.</p>
-            push_config: <p>Describes the type of configuration used for the over-the-air (OTA) task.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            description (str, optional): <p>A description of the over-the-air (OTA) task configuration.</p>
+            name (str, optional): <p>The name of the over-the-air (OTA) task.</p>
+            push_config (capo_iot_managed_integrations.types.push_config.PushConfig, optional): <p>Describes the type of configuration used for the over-the-air (OTA) task.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -134,7 +134,7 @@ class OtaTaskConfigurationResource:
         """<p>Delete the over-the-air (OTA) task configuration.</p>
 
         Args:
-            identifier: <p>The identifier of the over-the-air (OTA) task configuration.</p>
+            identifier (str): <p>The identifier of the over-the-air (OTA) task configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -181,7 +181,7 @@ class OtaTaskConfigurationResource:
         """<p>Get a configuraiton for the over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task configuration id.</p>
+            identifier (str): <p>The over-the-air (OTA) task configuration id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -245,8 +245,8 @@ class OtaTaskConfigurationResource:
         """<p>List all of the over-the-air (OTA) task configurations.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -322,10 +322,10 @@ class AsyncOtaTaskConfigurationResource:
         """<p>Create a configuraiton for the over-the-air (OTA) task.</p>
 
         Args:
-            description: <p>A description of the over-the-air (OTA) task configuration.</p>
-            name: <p>The name of the over-the-air (OTA) task.</p>
-            push_config: <p>Describes the type of configuration used for the over-the-air (OTA) task.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            description (str, optional): <p>A description of the over-the-air (OTA) task configuration.</p>
+            name (str, optional): <p>The name of the over-the-air (OTA) task.</p>
+            push_config (capo_iot_managed_integrations.types.push_config.PushConfig, optional): <p>Describes the type of configuration used for the over-the-air (OTA) task.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -392,7 +392,7 @@ class AsyncOtaTaskConfigurationResource:
         """<p>Delete the over-the-air (OTA) task configuration.</p>
 
         Args:
-            identifier: <p>The identifier of the over-the-air (OTA) task configuration.</p>
+            identifier (str): <p>The identifier of the over-the-air (OTA) task configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -440,7 +440,7 @@ class AsyncOtaTaskConfigurationResource:
         """<p>Get a configuraiton for the over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task configuration id.</p>
+            identifier (str): <p>The over-the-air (OTA) task configuration id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -505,8 +505,8 @@ class AsyncOtaTaskConfigurationResource:
         """<p>List all of the over-the-air (OTA) task configurations.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

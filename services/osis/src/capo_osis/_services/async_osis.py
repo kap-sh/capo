@@ -242,16 +242,16 @@ class AsyncOSISClient:
         r"""<p>Creates an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html">Creating Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the OpenSearch Ingestion pipeline to create. Pipeline names are unique across the pipelines owned by an account within an Amazon Web Services Region.</p>
-            min_units: <p>The minimum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
-            max_units: <p>The maximum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
-            pipeline_configuration_body: <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
-            log_publishing_options: <p>Key-value pairs to configure log publishing.</p>
-            vpc_options: <p>Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint.</p>
-            buffer_options: <p>Key-value pairs to configure persistent buffering for the pipeline.</p>
-            encryption_at_rest_options: <p>Key-value pairs to configure encryption for data that is written to a persistent buffer.</p>
-            tags: <p>List of tags to add to the pipeline upon creation.</p>
-            pipeline_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that grants the pipeline permission to access Amazon Web Services resources.</p>
+            pipeline_name (str): <p>The name of the OpenSearch Ingestion pipeline to create. Pipeline names are unique across the pipelines owned by an account within an Amazon Web Services Region.</p>
+            min_units (int): <p>The minimum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
+            max_units (int): <p>The maximum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
+            pipeline_configuration_body (str): <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
+            log_publishing_options (capo_osis.types.log_publishing_options.LogPublishingOptions, optional): <p>Key-value pairs to configure log publishing.</p>
+            vpc_options (capo_osis.types.vpc_options.VpcOptions, optional): <p>Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint.</p>
+            buffer_options (capo_osis.types.buffer_options.BufferOptions, optional): <p>Key-value pairs to configure persistent buffering for the pipeline.</p>
+            encryption_at_rest_options (capo_osis.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Key-value pairs to configure encryption for data that is written to a persistent buffer.</p>
+            tags (list[capo_osis.types.tag.Tag], optional): <p>List of tags to add to the pipeline upon creation.</p>
+            pipeline_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that grants the pipeline permission to access Amazon Web Services resources.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -319,8 +319,8 @@ class AsyncOSISClient:
         """<p>Creates a VPC endpoint for an OpenSearch Ingestion pipeline. Pipeline endpoints allow you to ingest data from your VPC into pipelines that you have access to.</p>
 
         Args:
-            pipeline_arn: <p>The Amazon Resource Name (ARN) of the pipeline to create the endpoint for.</p>
-            vpc_options: <p>Container for the VPC configuration for the pipeline endpoint, including subnet IDs and security group IDs.</p>
+            pipeline_arn (str): <p>The Amazon Resource Name (ARN) of the pipeline to create the endpoint for.</p>
+            vpc_options (capo_osis.types.pipeline_endpoint_vpc_options.PipelineEndpointVpcOptions): <p>Container for the VPC configuration for the pipeline endpoint, including subnet IDs and security group IDs.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -372,7 +372,7 @@ class AsyncOSISClient:
         """<p>Deletes an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/delete-pipeline.html">Deleting Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline to delete.</p>
+            pipeline_name (str): <p>The name of the pipeline to delete.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -423,7 +423,7 @@ class AsyncOSISClient:
         """<p>Deletes a VPC endpoint for an OpenSearch Ingestion pipeline.</p>
 
         Args:
-            endpoint_id: <p>The unique identifier of the pipeline endpoint to delete.</p>
+            endpoint_id (str): <p>The unique identifier of the pipeline endpoint to delete.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -472,7 +472,7 @@ class AsyncOSISClient:
         """<p>Deletes a resource-based policy from an OpenSearch Ingestion resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to delete the policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to delete the policy.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -523,7 +523,7 @@ class AsyncOSISClient:
         """<p>Retrieves information about an OpenSearch Ingestion pipeline.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -574,8 +574,8 @@ class AsyncOSISClient:
         """<p>Retrieves information about a specific blueprint for OpenSearch Ingestion. Blueprints are templates for the configuration needed for a <code>CreatePipeline</code> request. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html#pipeline-blueprint">Using blueprints to create a pipeline</a>.</p>
 
         Args:
-            blueprint_name: <p>The name of the blueprint to retrieve.</p>
-            format: <p>The format format of the blueprint to retrieve.</p>
+            blueprint_name (str): <p>The name of the blueprint to retrieve.</p>
+            format (str, optional): <p>The format format of the blueprint to retrieve.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -627,7 +627,7 @@ class AsyncOSISClient:
         """<p>Returns progress information for the current change happening on an OpenSearch Ingestion pipeline. Currently, this operation only returns information when a pipeline is being created.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html#get-pipeline-progress">Tracking the status of pipeline creation</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -677,7 +677,7 @@ class AsyncOSISClient:
         """<p>Retrieves the resource-based policy attached to an OpenSearch Ingestion resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to retrieve the policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to retrieve the policy.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -771,8 +771,8 @@ class AsyncOSISClient:
         """<p>Lists the pipeline endpoints connected to pipelines in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of pipeline endpoint connections to return in the response.</p>
-            next_token: <p>If your initial <code>ListPipelineEndpointConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPipelineEndpointConnections</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of pipeline endpoint connections to return in the response.</p>
+            next_token (str, optional): <p>If your initial <code>ListPipelineEndpointConnections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPipelineEndpointConnections</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -849,8 +849,8 @@ class AsyncOSISClient:
         """<p>Lists all pipeline endpoints in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of pipeline endpoints to return in the response.</p>
-            next_token: <p>If your initial <code>ListPipelineEndpoints</code> operation returns a <code>NextToken</code>, you can include the returned <code>NextToken</code> in subsequent <code>ListPipelineEndpoints</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of pipeline endpoints to return in the response.</p>
+            next_token (str, optional): <p>If your initial <code>ListPipelineEndpoints</code> operation returns a <code>NextToken</code>, you can include the returned <code>NextToken</code> in subsequent <code>ListPipelineEndpoints</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -925,8 +925,8 @@ class AsyncOSISClient:
         """<p>Lists all OpenSearch Ingestion pipelines in the current Amazon Web Services account and Region. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/list-pipeline.html">Viewing Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
-            next_token: <p>If your initial <code>ListPipelines</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPipelines</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListPipelines</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListPipelines</code> operations, which returns results in the next page.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -998,7 +998,7 @@ class AsyncOSISClient:
         """<p>Lists all resource tags associated with an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pipeline to retrieve tags for.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pipeline to retrieve tags for.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1049,8 +1049,8 @@ class AsyncOSISClient:
         """<p>Attaches a resource-based policy to an OpenSearch Ingestion resource. Resource-based policies grant permissions to principals to perform actions on the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to attach the policy to.</p>
-            policy: <p>The resource-based policy document in JSON format.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to attach the policy to.</p>
+            policy (str): <p>The resource-based policy document in JSON format.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1103,8 +1103,8 @@ class AsyncOSISClient:
         """<p>Revokes pipeline endpoints from specified endpoint IDs.</p>
 
         Args:
-            pipeline_arn: <p>The Amazon Resource Name (ARN) of the pipeline from which to revoke endpoint connections.</p>
-            endpoint_ids: <p>A list of endpoint IDs for which to revoke access to the pipeline.</p>
+            pipeline_arn (str): <p>The Amazon Resource Name (ARN) of the pipeline from which to revoke endpoint connections.</p>
+            endpoint_ids (list[str]): <p>A list of endpoint IDs for which to revoke access to the pipeline.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1155,7 +1155,7 @@ class AsyncOSISClient:
         """<p>Starts an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/pipeline--stop-start.html#pipeline--start">Starting an OpenSearch Ingestion pipeline</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline to start.</p>
+            pipeline_name (str): <p>The name of the pipeline to start.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1206,7 +1206,7 @@ class AsyncOSISClient:
         """<p>Stops an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/pipeline--stop-start.html#pipeline--stop">Stopping an OpenSearch Ingestion pipeline</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline to stop.</p>
+            pipeline_name (str): <p>The name of the pipeline to stop.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1258,8 +1258,8 @@ class AsyncOSISClient:
         """<p>Tags an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pipeline to tag.</p>
-            tags: <p>The list of key-value tags to add to the pipeline.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pipeline to tag.</p>
+            tags (list[capo_osis.types.tag.Tag]): <p>The list of key-value tags to add to the pipeline.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1312,8 +1312,8 @@ class AsyncOSISClient:
         """<p>Removes one or more tags from an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pipeline to remove tags from.</p>
-            tag_keys: <p>The tag keys to remove.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pipeline to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag keys to remove.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1379,14 +1379,14 @@ class AsyncOSISClient:
         r"""<p>Updates an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/update-pipeline.html">Updating Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            pipeline_name: <p>The name of the pipeline to update.</p>
-            min_units: <p>The minimum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
-            max_units: <p>The maximum pipeline capacity, in Ingestion Compute Units (ICUs)</p>
-            pipeline_configuration_body: <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
-            log_publishing_options: <p>Key-value pairs to configure log publishing.</p>
-            buffer_options: <p>Key-value pairs to configure persistent buffering for the pipeline.</p>
-            encryption_at_rest_options: <p>Key-value pairs to configure encryption for data that is written to a persistent buffer.</p>
-            pipeline_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that grants the pipeline permission to access Amazon Web Services resources.</p>
+            pipeline_name (str): <p>The name of the pipeline to update.</p>
+            min_units (int, optional): <p>The minimum pipeline capacity, in Ingestion Compute Units (ICUs).</p>
+            max_units (int, optional): <p>The maximum pipeline capacity, in Ingestion Compute Units (ICUs)</p>
+            pipeline_configuration_body (str, optional): <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
+            log_publishing_options (capo_osis.types.log_publishing_options.LogPublishingOptions, optional): <p>Key-value pairs to configure log publishing.</p>
+            buffer_options (capo_osis.types.buffer_options.BufferOptions, optional): <p>Key-value pairs to configure persistent buffering for the pipeline.</p>
+            encryption_at_rest_options (capo_osis.types.encryption_at_rest_options.EncryptionAtRestOptions, optional): <p>Key-value pairs to configure encryption for data that is written to a persistent buffer.</p>
+            pipeline_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that grants the pipeline permission to access Amazon Web Services resources.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>
@@ -1451,7 +1451,7 @@ class AsyncOSISClient:
         r"""<p>Checks whether an OpenSearch Ingestion pipeline configuration is valid prior to creation. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html">Creating Amazon OpenSearch Ingestion pipelines</a>.</p>
 
         Args:
-            pipeline_configuration_body: <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
+            pipeline_configuration_body (str): <p>The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with <code>\n</code>.</p>
 
         Raises:
             capo_osis.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to access the resource.</p>

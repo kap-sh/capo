@@ -53,9 +53,9 @@ class AudienceExportJob:
         """<p>Export an audience of a specified size after you have generated an audience.</p>
 
         Args:
-            name: <p>The name of the audience export job.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
-            description: <p>The description of the audience export job.</p>
+            name (str): <p>The name of the audience export job.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
+            description (str, optional): <p>The description of the audience export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -111,9 +111,9 @@ class AudienceExportJob:
         """<p>Returns a list of the audience export jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            audience_generation_job_arn (str, optional): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -174,9 +174,9 @@ class AsyncAudienceExportJob:
         """<p>Export an audience of a specified size after you have generated an audience.</p>
 
         Args:
-            name: <p>The name of the audience export job.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
-            description: <p>The description of the audience export job.</p>
+            name (str): <p>The name of the audience export job.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
+            description (str, optional): <p>The description of the audience export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -233,9 +233,9 @@ class AsyncAudienceExportJob:
         """<p>Returns a list of the audience export jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            audience_generation_job_arn (str, optional): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

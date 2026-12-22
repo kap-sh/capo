@@ -75,23 +75,23 @@ class OdbNetworkResource:
         """<p>Creates an ODB network.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the ODB network.</p>
-            availability_zone: <p>The Amazon Web Services Availability Zone (AZ) where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
-            availability_zone_id: <p>The AZ ID of the AZ where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
-            client_subnet_cidr: <p>The CIDR range of the client subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the backup subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
-            backup_subnet_cidr: <p>The CIDR range of the backup subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the client subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
-            custom_domain_name: <p>The domain name to use for the resources in the ODB network.</p>
-            default_dns_prefix: <p>The DNS prefix to the default DNS domain name. The default DNS domain name is oraclevcn.com.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            s3_access: <p>Specifies the configuration for Amazon S3 access from the ODB network.</p>
-            zero_etl_access: <p>Specifies the configuration for Zero-ETL access from the ODB network.</p>
-            sts_access: <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
-            kms_access: <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
-            s3_policy_document: <p>Specifies the endpoint policy for Amazon S3 access from the ODB network.</p>
-            sts_policy_document: <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
-            kms_policy_document: <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
-            cross_region_s3_restore_sources_to_enable: <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
-            tags: <p>The list of resource tags to apply to the ODB network.</p>
+            display_name (str): <p>A user-friendly name for the ODB network.</p>
+            availability_zone (str, optional): <p>The Amazon Web Services Availability Zone (AZ) where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
+            availability_zone_id (str, optional): <p>The AZ ID of the AZ where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
+            client_subnet_cidr (str): <p>The CIDR range of the client subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the backup subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
+            backup_subnet_cidr (str, optional): <p>The CIDR range of the backup subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the client subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
+            custom_domain_name (str, optional): <p>The domain name to use for the resources in the ODB network.</p>
+            default_dns_prefix (str, optional): <p>The DNS prefix to the default DNS domain name. The default DNS domain name is oraclevcn.com.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            s3_access (capo_odb.types.access.Access, optional): <p>Specifies the configuration for Amazon S3 access from the ODB network.</p>
+            zero_etl_access (capo_odb.types.access.Access, optional): <p>Specifies the configuration for Zero-ETL access from the ODB network.</p>
+            sts_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
+            kms_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
+            s3_policy_document (str, optional): <p>Specifies the endpoint policy for Amazon S3 access from the ODB network.</p>
+            sts_policy_document (str, optional): <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
+            kms_policy_document (str, optional): <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
+            cross_region_s3_restore_sources_to_enable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -175,7 +175,7 @@ class OdbNetworkResource:
         """<p>Returns information about the specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -252,19 +252,19 @@ class OdbNetworkResource:
         """<p>Updates properties of a specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to update.</p>
-            display_name: <p>The new user-friendly name of the ODB network.</p>
-            peered_cidrs_to_be_added: <p>The list of CIDR ranges from the peered VPC that allow access to the ODB network.</p>
-            peered_cidrs_to_be_removed: <p>The list of CIDR ranges from the peered VPC to remove from the ODB network.</p>
-            s3_access: <p>Specifies the updated configuration for Amazon S3 access from the ODB network.</p>
-            zero_etl_access: <p>Specifies the updated configuration for Zero-ETL access from the ODB network.</p>
-            sts_access: <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
-            kms_access: <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
-            s3_policy_document: <p>Specifies the updated endpoint policy for Amazon S3 access from the ODB network.</p>
-            sts_policy_document: <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
-            kms_policy_document: <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
-            cross_region_s3_restore_sources_to_enable: <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
-            cross_region_s3_restore_sources_to_disable: <p>The cross-Region Amazon S3 restore sources to disable for the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to update.</p>
+            display_name (str, optional): <p>The new user-friendly name of the ODB network.</p>
+            peered_cidrs_to_be_added (list[str], optional): <p>The list of CIDR ranges from the peered VPC that allow access to the ODB network.</p>
+            peered_cidrs_to_be_removed (list[str], optional): <p>The list of CIDR ranges from the peered VPC to remove from the ODB network.</p>
+            s3_access (capo_odb.types.access.Access, optional): <p>Specifies the updated configuration for Amazon S3 access from the ODB network.</p>
+            zero_etl_access (capo_odb.types.access.Access, optional): <p>Specifies the updated configuration for Zero-ETL access from the ODB network.</p>
+            sts_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
+            kms_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
+            s3_policy_document (str, optional): <p>Specifies the updated endpoint policy for Amazon S3 access from the ODB network.</p>
+            sts_policy_document (str, optional): <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
+            kms_policy_document (str, optional): <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
+            cross_region_s3_restore_sources_to_enable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
+            cross_region_s3_restore_sources_to_disable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to disable for the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -343,8 +343,8 @@ class OdbNetworkResource:
         """<p>Deletes the specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to delete.</p>
-            delete_associated_resources: <p>Specifies whether to delete associated OCI networking resources along with the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to delete.</p>
+            delete_associated_resources (bool): <p>Specifies whether to delete associated OCI networking resources along with the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -395,8 +395,8 @@ class OdbNetworkResource:
         """<p>Returns information about the ODB networks owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -477,23 +477,23 @@ class AsyncOdbNetworkResource:
         """<p>Creates an ODB network.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the ODB network.</p>
-            availability_zone: <p>The Amazon Web Services Availability Zone (AZ) where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
-            availability_zone_id: <p>The AZ ID of the AZ where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
-            client_subnet_cidr: <p>The CIDR range of the client subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the backup subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
-            backup_subnet_cidr: <p>The CIDR range of the backup subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the client subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
-            custom_domain_name: <p>The domain name to use for the resources in the ODB network.</p>
-            default_dns_prefix: <p>The DNS prefix to the default DNS domain name. The default DNS domain name is oraclevcn.com.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            s3_access: <p>Specifies the configuration for Amazon S3 access from the ODB network.</p>
-            zero_etl_access: <p>Specifies the configuration for Zero-ETL access from the ODB network.</p>
-            sts_access: <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
-            kms_access: <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
-            s3_policy_document: <p>Specifies the endpoint policy for Amazon S3 access from the ODB network.</p>
-            sts_policy_document: <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
-            kms_policy_document: <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
-            cross_region_s3_restore_sources_to_enable: <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
-            tags: <p>The list of resource tags to apply to the ODB network.</p>
+            display_name (str): <p>A user-friendly name for the ODB network.</p>
+            availability_zone (str, optional): <p>The Amazon Web Services Availability Zone (AZ) where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
+            availability_zone_id (str, optional): <p>The AZ ID of the AZ where the ODB network is located.</p> <p>This operation requires that you specify a value for either <code>availabilityZone</code> or <code>availabilityZoneId</code>.</p>
+            client_subnet_cidr (str): <p>The CIDR range of the client subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the backup subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
+            backup_subnet_cidr (str, optional): <p>The CIDR range of the backup subnet for the ODB network.</p> <p>Constraints:</p> <ul> <li> <p>Must not overlap with the CIDR range of the client subnet.</p> </li> <li> <p>Must not overlap with the CIDR ranges of the VPCs that are connected to the ODB network.</p> </li> <li> <p>Must not use the following CIDR ranges that are reserved by OCI:</p> <ul> <li> <p> <code>100.106.0.0/16</code> and <code>100.107.0.0/16</code> </p> </li> <li> <p> <code>169.254.0.0/16</code> </p> </li> <li> <p> <code>224.0.0.0 - 239.255.255.255</code> </p> </li> <li> <p> <code>240.0.0.0 - 255.255.255.255</code> </p> </li> </ul> </li> </ul>
+            custom_domain_name (str, optional): <p>The domain name to use for the resources in the ODB network.</p>
+            default_dns_prefix (str, optional): <p>The DNS prefix to the default DNS domain name. The default DNS domain name is oraclevcn.com.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            s3_access (capo_odb.types.access.Access, optional): <p>Specifies the configuration for Amazon S3 access from the ODB network.</p>
+            zero_etl_access (capo_odb.types.access.Access, optional): <p>Specifies the configuration for Zero-ETL access from the ODB network.</p>
+            sts_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
+            kms_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
+            s3_policy_document (str, optional): <p>Specifies the endpoint policy for Amazon S3 access from the ODB network.</p>
+            sts_policy_document (str, optional): <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
+            kms_policy_document (str, optional): <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
+            cross_region_s3_restore_sources_to_enable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -578,7 +578,7 @@ class AsyncOdbNetworkResource:
         """<p>Returns information about the specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -656,19 +656,19 @@ class AsyncOdbNetworkResource:
         """<p>Updates properties of a specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to update.</p>
-            display_name: <p>The new user-friendly name of the ODB network.</p>
-            peered_cidrs_to_be_added: <p>The list of CIDR ranges from the peered VPC that allow access to the ODB network.</p>
-            peered_cidrs_to_be_removed: <p>The list of CIDR ranges from the peered VPC to remove from the ODB network.</p>
-            s3_access: <p>Specifies the updated configuration for Amazon S3 access from the ODB network.</p>
-            zero_etl_access: <p>Specifies the updated configuration for Zero-ETL access from the ODB network.</p>
-            sts_access: <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
-            kms_access: <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
-            s3_policy_document: <p>Specifies the updated endpoint policy for Amazon S3 access from the ODB network.</p>
-            sts_policy_document: <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
-            kms_policy_document: <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
-            cross_region_s3_restore_sources_to_enable: <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
-            cross_region_s3_restore_sources_to_disable: <p>The cross-Region Amazon S3 restore sources to disable for the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to update.</p>
+            display_name (str, optional): <p>The new user-friendly name of the ODB network.</p>
+            peered_cidrs_to_be_added (list[str], optional): <p>The list of CIDR ranges from the peered VPC that allow access to the ODB network.</p>
+            peered_cidrs_to_be_removed (list[str], optional): <p>The list of CIDR ranges from the peered VPC to remove from the ODB network.</p>
+            s3_access (capo_odb.types.access.Access, optional): <p>Specifies the updated configuration for Amazon S3 access from the ODB network.</p>
+            zero_etl_access (capo_odb.types.access.Access, optional): <p>Specifies the updated configuration for Zero-ETL access from the ODB network.</p>
+            sts_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Security Token Service (STS) access configuration for the ODB network.</p>
+            kms_access (capo_odb.types.access.Access, optional): <p>The Amazon Web Services Key Management Service (KMS) access configuration for the ODB network.</p>
+            s3_policy_document (str, optional): <p>Specifies the updated endpoint policy for Amazon S3 access from the ODB network.</p>
+            sts_policy_document (str, optional): <p>The Amazon Web Services Security Token Service (STS) policy document that defines permissions for token service usage within the ODB network.</p>
+            kms_policy_document (str, optional): <p>The Amazon Web Services Key Management Service (KMS) policy document that defines permissions for key usage within the ODB network.</p>
+            cross_region_s3_restore_sources_to_enable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to enable for the ODB network.</p>
+            cross_region_s3_restore_sources_to_disable (list[str], optional): <p>The cross-Region Amazon S3 restore sources to disable for the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -748,8 +748,8 @@ class AsyncOdbNetworkResource:
         """<p>Deletes the specified ODB network.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network to delete.</p>
-            delete_associated_resources: <p>Specifies whether to delete associated OCI networking resources along with the ODB network.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to delete.</p>
+            delete_associated_resources (bool): <p>Specifies whether to delete associated OCI networking resources along with the ODB network.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -801,8 +801,8 @@ class AsyncOdbNetworkResource:
         """<p>Returns information about the ODB networks owned by your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

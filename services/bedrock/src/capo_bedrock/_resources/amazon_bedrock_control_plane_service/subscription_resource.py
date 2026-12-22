@@ -47,8 +47,8 @@ class SubscriptionResource:
         """<p>Request a model access agreement for the specified model.</p>
 
         Args:
-            offer_token: <p>An offer token encapsulates the information for an offer.</p>
-            model_id: <p>Model Id of the model for the access request.</p>
+            offer_token (str): <p>An offer token encapsulates the information for an offer.</p>
+            model_id (str): <p>Model Id of the model for the access request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -99,7 +99,7 @@ class SubscriptionResource:
         """<p>Delete the model access agreement for the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the model access to delete.</p>
+            model_id (str): <p>Model Id of the model access to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -149,7 +149,7 @@ class SubscriptionResource:
         """<p>Get information about the Foundation model availability.</p>
 
         Args:
-            model_id: <p>The model Id of the foundation model.</p>
+            model_id (str): <p>The model Id of the foundation model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -199,8 +199,8 @@ class SubscriptionResource:
         """<p>Get the offers associated with the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the foundation model.</p>
-            offer_type: <p>Type of offer associated with the model.</p>
+            model_id (str): <p>Model Id of the foundation model.</p>
+            offer_type (capo_bedrock.types.offer_type.OfferType, optional): <p>Type of offer associated with the model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -257,8 +257,8 @@ class AsyncSubscriptionResource:
         """<p>Request a model access agreement for the specified model.</p>
 
         Args:
-            offer_token: <p>An offer token encapsulates the information for an offer.</p>
-            model_id: <p>Model Id of the model for the access request.</p>
+            offer_token (str): <p>An offer token encapsulates the information for an offer.</p>
+            model_id (str): <p>Model Id of the model for the access request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -310,7 +310,7 @@ class AsyncSubscriptionResource:
         """<p>Delete the model access agreement for the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the model access to delete.</p>
+            model_id (str): <p>Model Id of the model access to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -361,7 +361,7 @@ class AsyncSubscriptionResource:
         """<p>Get information about the Foundation model availability.</p>
 
         Args:
-            model_id: <p>The model Id of the foundation model.</p>
+            model_id (str): <p>The model Id of the foundation model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -412,8 +412,8 @@ class AsyncSubscriptionResource:
         """<p>Get the offers associated with the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the foundation model.</p>
-            offer_type: <p>Type of offer associated with the model.</p>
+            model_id (str): <p>Model Id of the foundation model.</p>
+            offer_type (capo_bedrock.types.offer_type.OfferType, optional): <p>Type of offer associated with the model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

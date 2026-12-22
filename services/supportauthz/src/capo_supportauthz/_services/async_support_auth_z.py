@@ -209,13 +209,13 @@ class AsyncSupportAuthZClient:
         """<p>Creates a support permit that authorizes an AWS support operator to perform specified actions on specified resources. The permit is cryptographically signed using a customer-managed AWS KMS key (ECC_NIST_P384, SIGN_VERIFY) to ensure non-repudiation.</p>
 
         Args:
-            permit: <p>The permit definition specifying the actions, resources, and time-window conditions that the support operator is authorized to use.</p>
-            name: <p>A customer-chosen name for the support permit. Must be between 1 and 256 alphanumeric characters.</p>
-            description: <p>A human-readable description of why this permit is being created. Maximum length of 1024 characters.</p>
-            signing_key_info: <p>The signing key information used to sign the permit. Must reference an AWS KMS key with key usage SIGN_VERIFY and key spec ECC_NIST_P384.</p>
-            support_case_display_id: <p>The display identifier of the AWS Support case associated with this permit.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the existing permit without creating a duplicate.</p>
-            tags: <p>The tags to associate with the support permit on creation.</p>
+            permit (capo_supportauthz.types.permit.Permit): <p>The permit definition specifying the actions, resources, and time-window conditions that the support operator is authorized to use.</p>
+            name (str): <p>A customer-chosen name for the support permit. Must be between 1 and 256 alphanumeric characters.</p>
+            description (str, optional): <p>A human-readable description of why this permit is being created. Maximum length of 1024 characters.</p>
+            signing_key_info (capo_supportauthz.types.signing_key_info.SigningKeyInfo): <p>The signing key information used to sign the permit. Must reference an AWS KMS key with key usage SIGN_VERIFY and key spec ECC_NIST_P384.</p>
+            support_case_display_id (str, optional): <p>The display identifier of the AWS Support case associated with this permit.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the existing permit without creating a duplicate.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the support permit on creation.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -279,7 +279,7 @@ class AsyncSupportAuthZClient:
         """<p>Deletes a support permit, revoking the authorization previously granted to the AWS support operator.</p>
 
         Args:
-            support_permit_identifier: <p>The Amazon Resource Name (ARN) or name of the support permit to delete.</p>
+            support_permit_identifier (str): <p>The Amazon Resource Name (ARN) or name of the support permit to delete.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -329,7 +329,7 @@ class AsyncSupportAuthZClient:
         """<p>Retrieves the description of a specific support action.</p>
 
         Args:
-            action: <p>The name of the support action to retrieve.</p>
+            action (str): <p>The name of the support action to retrieve.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -379,7 +379,7 @@ class AsyncSupportAuthZClient:
         """<p>Retrieves the details of a support permit by its ARN or name.</p>
 
         Args:
-            support_permit_identifier: <p>The ARN or name of the support permit to retrieve.</p>
+            support_permit_identifier (str): <p>The ARN or name of the support permit to retrieve.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -431,9 +431,9 @@ class AsyncSupportAuthZClient:
         """<p>Lists available support actions for a specified AWS service. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
-            service: <p>The name of the AWS service for which to list available support actions.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
+            service (str): <p>The name of the AWS service for which to list available support actions.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -514,9 +514,9 @@ class AsyncSupportAuthZClient:
         """<p>Lists permit requests from AWS support operators. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
-            support_case_display_id: <p>Filters the results by support case display identifier.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
+            support_case_display_id (str, optional): <p>Filters the results by support case display identifier.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -599,9 +599,9 @@ class AsyncSupportAuthZClient:
         """<p>Lists all support permits in the caller's account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
-            support_permit_statuses: <p>Filters the results by support permit status. Valid values: ACTIVE, INACTIVE, DELETING.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1 to 100.</p>
+            support_permit_statuses (list[capo_supportauthz.types.support_permit_status.SupportPermitStatus], optional): <p>Filters the results by support permit status. Valid values: ACTIVE, INACTIVE, DELETING.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -680,7 +680,7 @@ class AsyncSupportAuthZClient:
         """<p>Lists the tags associated with a support permit resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to list tags for.</p>
+            resource_arn (str): <p>The ARN of the resource to list tags for.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -730,7 +730,7 @@ class AsyncSupportAuthZClient:
         """<p>Rejects a permit request from an AWS support operator. The operator cannot proceed with the requested action.</p>
 
         Args:
-            request_arn: <p>The ARN of the permit request to reject.</p>
+            request_arn (str): <p>The ARN of the permit request to reject.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -782,8 +782,8 @@ class AsyncSupportAuthZClient:
         """<p>Adds or overwrites one or more tags for a support permit resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to tag.</p>
-            tags: <p>The tags to add to the resource. Maximum of 50 tags.</p>
+            resource_arn (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to add to the resource. Maximum of 50 tags.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>
@@ -835,8 +835,8 @@ class AsyncSupportAuthZClient:
         """<p>Removes one or more tags from a support permit resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to untag.</p>
-            tag_keys: <p>The tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to untag.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource.</p>
 
         Raises:
             capo_supportauthz.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this operation.</p>

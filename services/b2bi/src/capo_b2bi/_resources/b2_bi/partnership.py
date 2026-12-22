@@ -60,14 +60,14 @@ class Partnership:
         """<p>Creates a partnership between a customer and a trading partner, based on the supplied parameters. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            name: <p>Specifies a descriptive name for the partnership.</p>
-            email: <p>Specifies the email address associated with this trading partner.</p>
-            phone: <p>Specifies the phone number associated with the partnership.</p>
-            capabilities: <p>Specifies a list of the capabilities associated with this partnership.</p>
-            capability_options: <p>Specify the structure that contains the details for the associated capabilities.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            name (str): <p>Specifies a descriptive name for the partnership.</p>
+            email (str): <p>Specifies the email address associated with this trading partner.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the partnership.</p>
+            capabilities (list[str]): <p>Specifies a list of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>Specify the structure that contains the details for the associated capabilities.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -154,7 +154,7 @@ class Partnership:
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -223,10 +223,10 @@ class Partnership:
         """<p>Updates some of the parameters for a partnership between a customer and trading partner. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
-            name: <p>The name of the partnership, used to identify it.</p>
-            capabilities: <p>List of the capabilities associated with this partnership.</p>
-            capability_options: <p>To update, specify the structure that contains the details for the associated capabilities.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            name (str, optional): <p>The name of the partnership, used to identify it.</p>
+            capabilities (list[str], optional): <p>List of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>To update, specify the structure that contains the details for the associated capabilities.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -296,7 +296,7 @@ class Partnership:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -351,9 +351,9 @@ class Partnership:
         """<p>Lists the partnerships associated with your Amazon Web Services account for your current or specified region. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            profile_id (str, optional): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -425,14 +425,14 @@ class AsyncPartnership:
         """<p>Creates a partnership between a customer and a trading partner, based on the supplied parameters. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            name: <p>Specifies a descriptive name for the partnership.</p>
-            email: <p>Specifies the email address associated with this trading partner.</p>
-            phone: <p>Specifies the phone number associated with the partnership.</p>
-            capabilities: <p>Specifies a list of the capabilities associated with this partnership.</p>
-            capability_options: <p>Specify the structure that contains the details for the associated capabilities.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            name (str): <p>Specifies a descriptive name for the partnership.</p>
+            email (str): <p>Specifies the email address associated with this trading partner.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the partnership.</p>
+            capabilities (list[str]): <p>Specifies a list of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>Specify the structure that contains the details for the associated capabilities.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -520,7 +520,7 @@ class AsyncPartnership:
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -590,10 +590,10 @@ class AsyncPartnership:
         """<p>Updates some of the parameters for a partnership between a customer and trading partner. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
-            name: <p>The name of the partnership, used to identify it.</p>
-            capabilities: <p>List of the capabilities associated with this partnership.</p>
-            capability_options: <p>To update, specify the structure that contains the details for the associated capabilities.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            name (str, optional): <p>The name of the partnership, used to identify it.</p>
+            capabilities (list[str], optional): <p>List of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>To update, specify the structure that contains the details for the associated capabilities.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -664,7 +664,7 @@ class AsyncPartnership:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -720,9 +720,9 @@ class AsyncPartnership:
         """<p>Lists the partnerships associated with your Amazon Web Services account for your current or specified region. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            profile_id (str, optional): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

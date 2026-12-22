@@ -54,11 +54,11 @@ class SearchResultExportJob:
         """<p>This operations starts a job to export the results of search job to a designated S3 bucket.</p>
 
         Args:
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
-            export_specification: <p>This specification contains a required string of the destination bucket; optionally, you can include the destination prefix.</p>
-            client_token: <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
-            tags: <p>Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /. </p>
-            role_arn: <p>This parameter specifies the role ARN used to start the search results export jobs.</p>
+            search_job_identifier (str): <p>The unique string that specifies the search job.</p>
+            export_specification (capo_backupsearch.types.export_specification.ExportSpecification): <p>This specification contains a required string of the destination bucket; optionally, you can include the destination prefix.</p>
+            client_token (str, optional): <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
+            tags (dict[str, str | None], optional): <p>Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /. </p>
+            role_arn (str, optional): <p>This parameter specifies the role ARN used to start the search results export jobs.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -116,7 +116,7 @@ class SearchResultExportJob:
         """<p>This operation retrieves the metadata of an export job.</p> <p>An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file.</p> <p>An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.</p>
 
         Args:
-            export_job_identifier: <p>This is the unique string that identifies a specific export job.</p> <p>Required for this operation.</p>
+            export_job_identifier (str): <p>This is the unique string that identifies a specific export job.</p> <p>Required for this operation.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -172,10 +172,10 @@ class SearchResultExportJob:
         """<p>This operation exports search results of a search job to a specified destination S3 bucket.</p>
 
         Args:
-            status: <p>The search jobs to be included in the export job can be filtered by including this parameter.</p>
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
-            next_token: <p>The next item following a partial list of returned backups included in a search job.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
-            max_results: <p>The maximum number of resource list items to be returned.</p>
+            status (capo_backupsearch.types.export_job_status.ExportJobStatus, optional): <p>The search jobs to be included in the export job can be filtered by including this parameter.</p>
+            search_job_identifier (str, optional): <p>The unique string that specifies the search job.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned backups included in a search job.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of resource list items to be returned.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -240,11 +240,11 @@ class AsyncSearchResultExportJob:
         """<p>This operations starts a job to export the results of search job to a designated S3 bucket.</p>
 
         Args:
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
-            export_specification: <p>This specification contains a required string of the destination bucket; optionally, you can include the destination prefix.</p>
-            client_token: <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
-            tags: <p>Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /. </p>
-            role_arn: <p>This parameter specifies the role ARN used to start the search results export jobs.</p>
+            search_job_identifier (str): <p>The unique string that specifies the search job.</p>
+            export_specification (capo_backupsearch.types.export_specification.ExportSpecification): <p>This specification contains a required string of the destination bucket; optionally, you can include the destination prefix.</p>
+            client_token (str, optional): <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
+            tags (dict[str, str | None], optional): <p>Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /. </p>
+            role_arn (str, optional): <p>This parameter specifies the role ARN used to start the search results export jobs.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -303,7 +303,7 @@ class AsyncSearchResultExportJob:
         """<p>This operation retrieves the metadata of an export job.</p> <p>An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file.</p> <p>An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.</p>
 
         Args:
-            export_job_identifier: <p>This is the unique string that identifies a specific export job.</p> <p>Required for this operation.</p>
+            export_job_identifier (str): <p>This is the unique string that identifies a specific export job.</p> <p>Required for this operation.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -360,10 +360,10 @@ class AsyncSearchResultExportJob:
         """<p>This operation exports search results of a search job to a specified destination S3 bucket.</p>
 
         Args:
-            status: <p>The search jobs to be included in the export job can be filtered by including this parameter.</p>
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
-            next_token: <p>The next item following a partial list of returned backups included in a search job.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
-            max_results: <p>The maximum number of resource list items to be returned.</p>
+            status (capo_backupsearch.types.export_job_status.ExportJobStatus, optional): <p>The search jobs to be included in the export job can be filtered by including this parameter.</p>
+            search_job_identifier (str, optional): <p>The unique string that specifies the search job.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned backups included in a search job.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of resource list items to be returned.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -59,10 +59,10 @@ class KnowledgeBaseDocumentResource:
         """<p>Deletes documents from a data source and syncs the changes to the knowledge base that is connected to it. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -119,9 +119,9 @@ class KnowledgeBaseDocumentResource:
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -178,10 +178,10 @@ class KnowledgeBaseDocumentResource:
         """<p>Ingests documents directly into the knowledge base that is connected to the data source. The <code>dataSourceType</code> specified in the content for each document must match the type of the data source that you specify in the header. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to ingest the documents into.</p>
-            data_source_id: <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            documents: <p>A list of objects, each of which contains information about the documents to add.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to ingest the documents into.</p>
+            data_source_id (str): <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            documents (list[capo_bedrock_agent.types.knowledge_base_document.KnowledgeBaseDocument]): <p>A list of objects, each of which contains information about the documents to add.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -251,10 +251,10 @@ class KnowledgeBaseDocumentResource:
         """<p>Retrieves all the documents contained in a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -319,10 +319,10 @@ class AsyncKnowledgeBaseDocumentResource:
         """<p>Deletes documents from a data source and syncs the changes to the knowledge base that is connected to it. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -380,9 +380,9 @@ class AsyncKnowledgeBaseDocumentResource:
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -440,10 +440,10 @@ class AsyncKnowledgeBaseDocumentResource:
         """<p>Ingests documents directly into the knowledge base that is connected to the data source. The <code>dataSourceType</code> specified in the content for each document must match the type of the data source that you specify in the header. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to ingest the documents into.</p>
-            data_source_id: <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            documents: <p>A list of objects, each of which contains information about the documents to add.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to ingest the documents into.</p>
+            data_source_id (str): <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            documents (list[capo_bedrock_agent.types.knowledge_base_document.KnowledgeBaseDocument]): <p>A list of objects, each of which contains information about the documents to add.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -514,10 +514,10 @@ class AsyncKnowledgeBaseDocumentResource:
         """<p>Retrieves all the documents contained in a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

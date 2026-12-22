@@ -43,8 +43,8 @@ class TemplateStepGroup:
         """<p>Get a step group in a template.</p>
 
         Args:
-            template_id: <p>The ID of the template.</p>
-            id: <p>The ID of the step group.</p>
+            template_id (str): <p>The ID of the template.</p>
+            id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -100,8 +100,8 @@ class AsyncTemplateStepGroup:
         """<p>Get a step group in a template.</p>
 
         Args:
-            template_id: <p>The ID of the template.</p>
-            id: <p>The ID of the step group.</p>
+            template_id (str): <p>The ID of the template.</p>
+            id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

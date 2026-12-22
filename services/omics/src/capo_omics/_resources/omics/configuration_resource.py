@@ -58,11 +58,11 @@ class ConfigurationResource:
         """<p>Create a new configuration.</p>
 
         Args:
-            name: <p>User-friendly name for the configuration.</p>
-            description: <p>Optional description for the configuration.</p>
-            run_configurations: <p>Required run-specific configurations.</p>
-            tags: <p>Optional tags for the configuration.</p>
-            request_id: <p>Optional request idempotency token. If not specified, a universally unique identifier (UUID) will be automatically generated for the request.</p>
+            name (str): <p>User-friendly name for the configuration.</p>
+            description (str, optional): <p>Optional description for the configuration.</p>
+            run_configurations (capo_omics.types.run_configurations.RunConfigurations): <p>Required run-specific configurations.</p>
+            tags (dict[str, str], optional): <p>Optional tags for the configuration.</p>
+            request_id (str, optional): <p>Optional request idempotency token. If not specified, a universally unique identifier (UUID) will be automatically generated for the request.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -120,7 +120,7 @@ class ConfigurationResource:
         """<p>Retrieve configuration details for specified name.</p>
 
         Args:
-            name: <p>Configuration name to retrieve.</p>
+            name (str): <p>Configuration name to retrieve.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -172,7 +172,7 @@ class ConfigurationResource:
         """<p>Delete an existing configuration.</p>
 
         Args:
-            name: <p>Configuration name to delete.</p>
+            name (str): <p>Configuration name to delete.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -225,8 +225,8 @@ class ConfigurationResource:
         """<p>List all configurations for the account.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return.</p>
-            starting_token: <p>Pagination token for retrieving next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            starting_token (str, optional): <p>Pagination token for retrieving next page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -293,11 +293,11 @@ class AsyncConfigurationResource:
         """<p>Create a new configuration.</p>
 
         Args:
-            name: <p>User-friendly name for the configuration.</p>
-            description: <p>Optional description for the configuration.</p>
-            run_configurations: <p>Required run-specific configurations.</p>
-            tags: <p>Optional tags for the configuration.</p>
-            request_id: <p>Optional request idempotency token. If not specified, a universally unique identifier (UUID) will be automatically generated for the request.</p>
+            name (str): <p>User-friendly name for the configuration.</p>
+            description (str, optional): <p>Optional description for the configuration.</p>
+            run_configurations (capo_omics.types.run_configurations.RunConfigurations): <p>Required run-specific configurations.</p>
+            tags (dict[str, str], optional): <p>Optional tags for the configuration.</p>
+            request_id (str, optional): <p>Optional request idempotency token. If not specified, a universally unique identifier (UUID) will be automatically generated for the request.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -356,7 +356,7 @@ class AsyncConfigurationResource:
         """<p>Retrieve configuration details for specified name.</p>
 
         Args:
-            name: <p>Configuration name to retrieve.</p>
+            name (str): <p>Configuration name to retrieve.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -409,7 +409,7 @@ class AsyncConfigurationResource:
         """<p>Delete an existing configuration.</p>
 
         Args:
-            name: <p>Configuration name to delete.</p>
+            name (str): <p>Configuration name to delete.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -463,8 +463,8 @@ class AsyncConfigurationResource:
         """<p>List all configurations for the account.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return.</p>
-            starting_token: <p>Pagination token for retrieving next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            starting_token (str, optional): <p>Pagination token for retrieving next page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

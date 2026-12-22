@@ -52,11 +52,11 @@ class DeploymentResource:
         """<p>Get detailed data for a deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment that you want to get the detailed data for.</p>
-            environment_name: <p>The name of a environment that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service associated with the given deployment ID.</p>
-            service_instance_name: <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
-            component_name: <p>The name of a component that you want to get the detailed data for.</p>
+            id (str): <p>The ID of the deployment that you want to get the detailed data for.</p>
+            environment_name (str, optional): <p>The name of a environment that you want to get the detailed data for.</p>
+            service_name (str, optional): <p>The name of the service associated with the given deployment ID.</p>
+            service_instance_name (str, optional): <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
+            component_name (str, optional): <p>The name of a component that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -119,7 +119,7 @@ class DeploymentResource:
         """<p>Delete the deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment to delete.</p>
+            id (str): <p>The ID of the deployment to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -187,12 +187,12 @@ class DeploymentResource:
         """<p>List deployments. You can filter the result list by environment, service, or a single service instance.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
-            environment_name: <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
-            service_name: <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
-            service_instance_name: <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
-            component_name: <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
-            max_results: <p>The maximum number of deployments to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
+            environment_name (str, optional): <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
+            service_name (str, optional): <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
+            service_instance_name (str, optional): <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
+            component_name (str, optional): <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
+            max_results (int, optional): <p>The maximum number of deployments to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -264,11 +264,11 @@ class AsyncDeploymentResource:
         """<p>Get detailed data for a deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment that you want to get the detailed data for.</p>
-            environment_name: <p>The name of a environment that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service associated with the given deployment ID.</p>
-            service_instance_name: <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
-            component_name: <p>The name of a component that you want to get the detailed data for.</p>
+            id (str): <p>The ID of the deployment that you want to get the detailed data for.</p>
+            environment_name (str, optional): <p>The name of a environment that you want to get the detailed data for.</p>
+            service_name (str, optional): <p>The name of the service associated with the given deployment ID.</p>
+            service_instance_name (str, optional): <p>The name of the service instance associated with the given deployment ID. <code>serviceName</code> must be specified to identify the service instance.</p>
+            component_name (str, optional): <p>The name of a component that you want to get the detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -332,7 +332,7 @@ class AsyncDeploymentResource:
         """<p>Delete the deployment.</p>
 
         Args:
-            id: <p>The ID of the deployment to delete.</p>
+            id (str): <p>The ID of the deployment to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -401,12 +401,12 @@ class AsyncDeploymentResource:
         """<p>List deployments. You can filter the result list by environment, service, or a single service instance.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
-            environment_name: <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
-            service_name: <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
-            service_instance_name: <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
-            component_name: <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
-            max_results: <p>The maximum number of deployments to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next deployment in the array of deployment, after the list of deployment that was previously requested.</p>
+            environment_name (str, optional): <p>The name of an environment for result list filtering. Proton returns deployments associated with the environment.</p>
+            service_name (str, optional): <p>The name of a service for result list filtering. Proton returns deployments associated with service instances of the service.</p>
+            service_instance_name (str, optional): <p>The name of a service instance for result list filtering. Proton returns the deployments associated with the service instance.</p>
+            component_name (str, optional): <p>The name of a component for result list filtering. Proton returns deployments associated with that component.</p>
+            max_results (int, optional): <p>The maximum number of deployments to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

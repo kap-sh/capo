@@ -62,8 +62,8 @@ class GatewayResource:
         """<p>Associates a gateway with an Amazon ECS cluster. After a cluster is associated with a gateway, services in that cluster can use the gateway for ingress. No changes take effect until you update a service in the cluster to use the gateway. A single cluster can be associated with up to 5 gateways.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to associate.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of the cluster to associate the gateway with.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to associate.</p>
+            cluster (str): <p>The name or Amazon Resource Name (ARN) of the cluster to associate the gateway with.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -131,13 +131,13 @@ class GatewayResource:
         """<p>Creates a gateway. A gateway defines and dynamically manages ingress paths for your Amazon ECS services, handling traffic routing and infrastructure across multiple services while optimizing infrastructure usage. <code>CreateGateway</code> is a synchronous operation and the gateway is returned with a status of <code>ACTIVE</code>. The load balancers and other infrastructure that a gateway manages aren't created until a service in an associated cluster begins using the gateway.</p> <p>To use this operation, you must have the <code>iam:PassRole</code> permission for the infrastructure role that you specify in <code>infrastructureRoleArn</code>.</p>
 
         Args:
-            name: <p>The name for the gateway. The name must be unique within your account and can be up to 255 characters.</p>
-            infrastructure_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to create and manage infrastructure on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            deletion_protection: <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted, and the gateway propagates this setting to the load balancers it manages. The default is <code>true</code>.</p>
-            configuration: <p>The type-specific configuration for the gateway. Exactly one configuration variant must be set, and it determines the gateway type. For example, <code>hostSharedAlb</code> configures a gateway that uses Application Load Balancers with host-based routing.</p>
-            tags: <p>The metadata that you apply to the gateway to help you categorize and organize it. Each tag consists of a key and an optional value. Depending on <code>propagateTags</code>, these tags can be applied to the infrastructure the gateway manages.</p>
-            propagate_tags: <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. The default is <code>GATEWAY</code>.</p>
+            name (str): <p>The name for the gateway. The name must be unique within your account and can be up to 255 characters.</p>
+            infrastructure_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to create and manage infrastructure on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            deletion_protection (bool, optional): <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted, and the gateway propagates this setting to the load balancers it manages. The default is <code>true</code>.</p>
+            configuration (capo_ecs.types.gateway_configuration.GatewayConfiguration): <p>The type-specific configuration for the gateway. Exactly one configuration variant must be set, and it determines the gateway type. For example, <code>hostSharedAlb</code> configures a gateway that uses Application Load Balancers with host-based routing.</p>
+            tags (list[capo_ecs.types.tag.Tag], optional): <p>The metadata that you apply to the gateway to help you categorize and organize it. Each tag consists of a key and an optional value. Depending on <code>propagateTags</code>, these tags can be applied to the infrastructure the gateway manages.</p>
+            propagate_tags (capo_ecs.types.propagate_gateway_tags.PropagateGatewayTags, optional): <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. The default is <code>GATEWAY</code>.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -203,7 +203,7 @@ class GatewayResource:
         """<p>Deletes a gateway. Before you can delete a gateway, deletion protection must be disabled and the gateway must not have any cluster associations that are in the <code>ACTIVE</code> or <code>DISASSOCIATING</code> state. If associations exist, the operation fails; disassociate all clusters first. <code>DeleteGateway</code> is a synchronous operation. After you delete a gateway, subsequent requests for it return a <code>GatewayNotFoundException</code>.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to delete.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to delete.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -259,7 +259,7 @@ class GatewayResource:
         """<p>Describes a gateway, including its configuration, status, and the type-specific infrastructure settings that it uses.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to describe.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to describe.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -317,9 +317,9 @@ class GatewayResource:
         """<p>Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from top-level shared resources, such as load balancers, to the service-specific resources represented as gateway routes. Responses include only the Amazon Resource Names (ARNs) of gateway-managed infrastructure. For the current state of a resource, describe it with the corresponding Amazon Web Services service (Elastic Load Balancing, Amazon EC2, or Amazon Web Services Certificate Manager). The results are paginated.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The maximum value is 20 and the default is 10.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The maximum value is 20 and the default is 10.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -380,8 +380,8 @@ class GatewayResource:
         """<p>Removes the association between a gateway and an Amazon ECS cluster. The association remains in the <code>DISASSOCIATING</code> state until you remove all of the gateway routes for the cluster by updating the associated services. You can use <code>ListGatewayRoutes</code> with a cluster filter to determine which routes are preventing disassociation. No infrastructure changes are made until the affected services are updated.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to disassociate.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of the cluster to disassociate the gateway from.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to disassociate.</p>
+            cluster (str): <p>The name or Amazon Resource Name (ARN) of the cluster to disassociate the gateway from.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -446,11 +446,11 @@ class GatewayResource:
         """<p>Returns a list of the associations between gateways and clusters. You can filter the results by gateway, cluster, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
-            status: <p>The association status to filter the results by.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str, optional): <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
+            cluster (str, optional): <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
+            status (list[capo_ecs.types.gateway_cluster_association_status.GatewayClusterAssociationStatus], optional): <p>The association status to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -516,10 +516,10 @@ class GatewayResource:
         """<p>Returns a list of gateways in your account. You can filter the results by gateway name and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            names: <p>The gateway names to filter the results by. You can specify up to 10 names.</p>
-            status: <p>The gateway statuses to filter the results by.</p>
-            max_results: <p>The maximum number of gateway results that <code>ListGateways</code> returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated <code>ListGateways</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results.</p>
+            names (list[str], optional): <p>The gateway names to filter the results by. You can specify up to 10 names.</p>
+            status (list[capo_ecs.types.gateway_status.GatewayStatus], optional): <p>The gateway statuses to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of gateway results that <code>ListGateways</code> returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated <code>ListGateways</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -590,11 +590,11 @@ class GatewayResource:
         """<p>Modifies the configuration of a gateway. You can change only the properties that can be applied without interrupting traffic, and the configuration variant that you provide must match the gateway's type. <code>UpdateGateway</code> is an asynchronous operation: the changes are applied to each load balancer the gateway manages, and the gateway reports a status of <code>UPDATE_IN_PROGRESS</code> until the update completes. If Amazon ECS can't update one or more resources, it makes a best effort to update the rest and the gateway status changes to <code>UPDATE_FAILED</code>. Use <code>DescribeGateway</code> to inspect the gateway's <code>statusReason</code> and failures list, which gives the ARN of each load balancer that was not updated and the operation, error code, and message for each failure.</p> <p>If you specify <code>infrastructureRoleArn</code>, you must have the <code>iam:PassRole</code> permission for that role.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to update.</p>
-            infrastructure_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to manage infrastructure on your behalf.</p>
-            deletion_protection: <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted.</p>
-            configuration: <p>The updated type-specific configuration for the gateway. The configuration variant must match the gateway's existing type, and only mutable fields can be changed.</p>
-            propagate_tags: <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. If you don't specify a value, the gateway's existing setting is unchanged.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to update.</p>
+            infrastructure_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to manage infrastructure on your behalf.</p>
+            deletion_protection (bool, optional): <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted.</p>
+            configuration (capo_ecs.types.update_gateway_configuration.UpdateGatewayConfiguration, optional): <p>The updated type-specific configuration for the gateway. The configuration variant must match the gateway's existing type, and only mutable fields can be changed.</p>
+            propagate_tags (capo_ecs.types.propagate_gateway_tags.PropagateGatewayTags, optional): <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. If you don't specify a value, the gateway's existing setting is unchanged.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -664,8 +664,8 @@ class AsyncGatewayResource:
         """<p>Associates a gateway with an Amazon ECS cluster. After a cluster is associated with a gateway, services in that cluster can use the gateway for ingress. No changes take effect until you update a service in the cluster to use the gateway. A single cluster can be associated with up to 5 gateways.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to associate.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of the cluster to associate the gateway with.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to associate.</p>
+            cluster (str): <p>The name or Amazon Resource Name (ARN) of the cluster to associate the gateway with.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -734,13 +734,13 @@ class AsyncGatewayResource:
         """<p>Creates a gateway. A gateway defines and dynamically manages ingress paths for your Amazon ECS services, handling traffic routing and infrastructure across multiple services while optimizing infrastructure usage. <code>CreateGateway</code> is a synchronous operation and the gateway is returned with a status of <code>ACTIVE</code>. The load balancers and other infrastructure that a gateway manages aren't created until a service in an associated cluster begins using the gateway.</p> <p>To use this operation, you must have the <code>iam:PassRole</code> permission for the infrastructure role that you specify in <code>infrastructureRoleArn</code>.</p>
 
         Args:
-            name: <p>The name for the gateway. The name must be unique within your account and can be up to 255 characters.</p>
-            infrastructure_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to create and manage infrastructure on your behalf.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
-            deletion_protection: <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted, and the gateway propagates this setting to the load balancers it manages. The default is <code>true</code>.</p>
-            configuration: <p>The type-specific configuration for the gateway. Exactly one configuration variant must be set, and it determines the gateway type. For example, <code>hostSharedAlb</code> configures a gateway that uses Application Load Balancers with host-based routing.</p>
-            tags: <p>The metadata that you apply to the gateway to help you categorize and organize it. Each tag consists of a key and an optional value. Depending on <code>propagateTags</code>, these tags can be applied to the infrastructure the gateway manages.</p>
-            propagate_tags: <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. The default is <code>GATEWAY</code>.</p>
+            name (str): <p>The name for the gateway. The name must be unique within your account and can be up to 255 characters.</p>
+            infrastructure_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to create and manage infrastructure on your behalf.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            deletion_protection (bool, optional): <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted, and the gateway propagates this setting to the load balancers it manages. The default is <code>true</code>.</p>
+            configuration (capo_ecs.types.gateway_configuration.GatewayConfiguration): <p>The type-specific configuration for the gateway. Exactly one configuration variant must be set, and it determines the gateway type. For example, <code>hostSharedAlb</code> configures a gateway that uses Application Load Balancers with host-based routing.</p>
+            tags (list[capo_ecs.types.tag.Tag], optional): <p>The metadata that you apply to the gateway to help you categorize and organize it. Each tag consists of a key and an optional value. Depending on <code>propagateTags</code>, these tags can be applied to the infrastructure the gateway manages.</p>
+            propagate_tags (capo_ecs.types.propagate_gateway_tags.PropagateGatewayTags, optional): <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. The default is <code>GATEWAY</code>.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -807,7 +807,7 @@ class AsyncGatewayResource:
         """<p>Deletes a gateway. Before you can delete a gateway, deletion protection must be disabled and the gateway must not have any cluster associations that are in the <code>ACTIVE</code> or <code>DISASSOCIATING</code> state. If associations exist, the operation fails; disassociate all clusters first. <code>DeleteGateway</code> is a synchronous operation. After you delete a gateway, subsequent requests for it return a <code>GatewayNotFoundException</code>.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to delete.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to delete.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -864,7 +864,7 @@ class AsyncGatewayResource:
         """<p>Describes a gateway, including its configuration, status, and the type-specific infrastructure settings that it uses.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to describe.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to describe.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -923,9 +923,9 @@ class AsyncGatewayResource:
         """<p>Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from top-level shared resources, such as load balancers, to the service-specific resources represented as gateway routes. Responses include only the Amazon Resource Names (ARNs) of gateway-managed infrastructure. For the current state of a resource, describe it with the corresponding Amazon Web Services service (Elastic Load Balancing, Amazon EC2, or Amazon Web Services Certificate Manager). The results are paginated.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The maximum value is 20 and the default is 10.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The maximum value is 20 and the default is 10.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -987,8 +987,8 @@ class AsyncGatewayResource:
         """<p>Removes the association between a gateway and an Amazon ECS cluster. The association remains in the <code>DISASSOCIATING</code> state until you remove all of the gateway routes for the cluster by updating the associated services. You can use <code>ListGatewayRoutes</code> with a cluster filter to determine which routes are preventing disassociation. No infrastructure changes are made until the affected services are updated.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to disassociate.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of the cluster to disassociate the gateway from.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to disassociate.</p>
+            cluster (str): <p>The name or Amazon Resource Name (ARN) of the cluster to disassociate the gateway from.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -1054,11 +1054,11 @@ class AsyncGatewayResource:
         """<p>Returns a list of the associations between gateways and clusters. You can filter the results by gateway, cluster, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
-            cluster: <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
-            status: <p>The association status to filter the results by.</p>
-            max_results: <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
+            gateway (str, optional): <p>The name or Amazon Resource Name (ARN) of a gateway to filter the results by.</p>
+            cluster (str, optional): <p>The name or Amazon Resource Name (ARN) of a cluster to filter the results by.</p>
+            status (list[capo_ecs.types.gateway_cluster_association_status.GatewayClusterAssociationStatus], optional): <p>The association status to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of results that the operation returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated request.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -1125,10 +1125,10 @@ class AsyncGatewayResource:
         """<p>Returns a list of gateways in your account. You can filter the results by gateway name and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            names: <p>The gateway names to filter the results by. You can specify up to 10 names.</p>
-            status: <p>The gateway statuses to filter the results by.</p>
-            max_results: <p>The maximum number of gateway results that <code>ListGateways</code> returns in a single page. The default is 100.</p>
-            next_token: <p>The <code>nextToken</code> value returned from a previous paginated <code>ListGateways</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results.</p>
+            names (list[str], optional): <p>The gateway names to filter the results by. You can specify up to 10 names.</p>
+            status (list[capo_ecs.types.gateway_status.GatewayStatus], optional): <p>The gateway statuses to filter the results by.</p>
+            max_results (int, optional): <p>The maximum number of gateway results that <code>ListGateways</code> returns in a single page. The default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value returned from a previous paginated <code>ListGateways</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -1200,11 +1200,11 @@ class AsyncGatewayResource:
         """<p>Modifies the configuration of a gateway. You can change only the properties that can be applied without interrupting traffic, and the configuration variant that you provide must match the gateway's type. <code>UpdateGateway</code> is an asynchronous operation: the changes are applied to each load balancer the gateway manages, and the gateway reports a status of <code>UPDATE_IN_PROGRESS</code> until the update completes. If Amazon ECS can't update one or more resources, it makes a best effort to update the rest and the gateway status changes to <code>UPDATE_FAILED</code>. Use <code>DescribeGateway</code> to inspect the gateway's <code>statusReason</code> and failures list, which gives the ARN of each load balancer that was not updated and the operation, error code, and message for each failure.</p> <p>If you specify <code>infrastructureRoleArn</code>, you must have the <code>iam:PassRole</code> permission for that role.</p>
 
         Args:
-            gateway: <p>The name or Amazon Resource Name (ARN) of the gateway to update.</p>
-            infrastructure_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to manage infrastructure on your behalf.</p>
-            deletion_protection: <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted.</p>
-            configuration: <p>The updated type-specific configuration for the gateway. The configuration variant must match the gateway's existing type, and only mutable fields can be changed.</p>
-            propagate_tags: <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. If you don't specify a value, the gateway's existing setting is unchanged.</p>
+            gateway (str): <p>The name or Amazon Resource Name (ARN) of the gateway to update.</p>
+            infrastructure_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that the gateway assumes to manage infrastructure on your behalf.</p>
+            deletion_protection (bool, optional): <p>Specifies whether to enable deletion protection for the gateway. When enabled, the gateway can't be deleted.</p>
+            configuration (capo_ecs.types.update_gateway_configuration.UpdateGatewayConfiguration, optional): <p>The updated type-specific configuration for the gateway. The configuration variant must match the gateway's existing type, and only mutable fields can be changed.</p>
+            propagate_tags (capo_ecs.types.propagate_gateway_tags.PropagateGatewayTags, optional): <p>Specifies whether to propagate the tags from the gateway to the infrastructure that the gateway manages. If you don't specify a value, the gateway's existing setting is unchanged.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>

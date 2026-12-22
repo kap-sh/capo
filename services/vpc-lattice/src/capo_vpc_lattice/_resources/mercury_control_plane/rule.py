@@ -70,14 +70,14 @@ class Rule:
         """<p>Creates a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            name: <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
-            action: <p>The action for the default rule.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            name (str): <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch): <p>The rule match.</p>
+            priority (int): <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -140,9 +140,9 @@ class Rule:
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -198,12 +198,12 @@ class Rule:
         """<p>Updates a specified rule for the listener. You can't modify a default listener rule. To modify a default listener rule, use <code>UpdateListener</code>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
-            action: <p>Information about the action for the specified listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch, optional): <p>The rule match.</p>
+            priority (int, optional): <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction, optional): <p>Information about the action for the specified listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -264,9 +264,9 @@ class Rule:
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -321,10 +321,10 @@ class Rule:
         """<p>Lists the rules for the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -392,14 +392,14 @@ class AsyncRule:
         """<p>Creates a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            name: <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
-            action: <p>The action for the default rule.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            name (str): <p>The name of the rule. The name must be unique within the listener. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch): <p>The rule match.</p>
+            priority (int): <p>The priority assigned to the rule. Each rule for a specific listener must have a unique priority. The lower the priority number the higher the priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -463,9 +463,9 @@ class AsyncRule:
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -522,12 +522,12 @@ class AsyncRule:
         """<p>Updates a specified rule for the listener. You can't modify a default listener rule. To modify a default listener rule, use <code>UpdateListener</code>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
-            match: <p>The rule match.</p>
-            priority: <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
-            action: <p>Information about the action for the specified listener rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
+            match (capo_vpc_lattice.types.rule_match.RuleMatch, optional): <p>The rule match.</p>
+            priority (int, optional): <p>The rule priority. A listener can't have multiple rules with the same priority.</p>
+            action (capo_vpc_lattice.types.rule_action.RuleAction, optional): <p>Information about the action for the specified listener rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -589,9 +589,9 @@ class AsyncRule:
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            rule_identifier: <p>The ID or ARN of the rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            rule_identifier (str): <p>The ID or ARN of the rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -647,10 +647,10 @@ class AsyncRule:
         """<p>Lists the rules for the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

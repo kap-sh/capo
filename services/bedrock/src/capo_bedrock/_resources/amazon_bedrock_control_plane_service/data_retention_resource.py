@@ -80,7 +80,7 @@ class DataRetentionResource:
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>
 
         Args:
-            mode: <p>The data retention mode to set for the account.</p>
+            mode (capo_bedrock.types.data_retention_mode.DataRetentionMode): <p>The data retention mode to set for the account.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -174,7 +174,7 @@ class AsyncDataRetentionResource:
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>
 
         Args:
-            mode: <p>The data retention mode to set for the account.</p>
+            mode (capo_bedrock.types.data_retention_mode.DataRetentionMode): <p>The data retention mode to set for the account.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

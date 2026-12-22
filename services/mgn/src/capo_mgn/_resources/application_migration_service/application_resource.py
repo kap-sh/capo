@@ -60,10 +60,10 @@ class ApplicationResource:
         """<p>Create application.</p>
 
         Args:
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            tags: <p>Application tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            tags (dict[str, str], optional): <p>Application tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -134,8 +134,8 @@ class ApplicationResource:
         """<p>Delete application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -189,10 +189,10 @@ class ApplicationResource:
         """<p>Retrieves all applications or multiple applications by ID.</p>
 
         Args:
-            filters: <p>Applications list filters.</p>
-            max_results: <p>Maximum results to return when listing applications.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Applications list Account ID.</p>
+            filters (capo_mgn.types.list_applications_request_filters.ListApplicationsRequestFilters, optional): <p>Applications list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing applications.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Applications list Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -252,8 +252,8 @@ class ApplicationResource:
         """<p>Archive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -311,9 +311,9 @@ class ApplicationResource:
         """<p>Associate source servers to application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -366,9 +366,9 @@ class ApplicationResource:
         """<p>Disassociate source servers from application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -419,8 +419,8 @@ class ApplicationResource:
         """<p>Unarchive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -480,10 +480,10 @@ class ApplicationResource:
         """<p>Update application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            name (str, optional): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -552,10 +552,10 @@ class AsyncApplicationResource:
         """<p>Create application.</p>
 
         Args:
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            tags: <p>Application tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            tags (dict[str, str], optional): <p>Application tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -627,8 +627,8 @@ class AsyncApplicationResource:
         """<p>Delete application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -683,10 +683,10 @@ class AsyncApplicationResource:
         """<p>Retrieves all applications or multiple applications by ID.</p>
 
         Args:
-            filters: <p>Applications list filters.</p>
-            max_results: <p>Maximum results to return when listing applications.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Applications list Account ID.</p>
+            filters (capo_mgn.types.list_applications_request_filters.ListApplicationsRequestFilters, optional): <p>Applications list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing applications.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Applications list Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -747,8 +747,8 @@ class AsyncApplicationResource:
         """<p>Archive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -807,9 +807,9 @@ class AsyncApplicationResource:
         """<p>Associate source servers to application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -863,9 +863,9 @@ class AsyncApplicationResource:
         """<p>Disassociate source servers from application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -917,8 +917,8 @@ class AsyncApplicationResource:
         """<p>Unarchive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -979,10 +979,10 @@ class AsyncApplicationResource:
         """<p>Update application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            name (str, optional): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

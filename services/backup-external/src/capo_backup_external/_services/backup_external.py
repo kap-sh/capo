@@ -270,10 +270,10 @@ class BackupExternalClient:
         """Associates a disk with the specified appliance node for data or metadata storage.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            node_arn: The Amazon Resource Name (ARN) of the appliance node.
-            disk_identifier: The identifier of the disk attached to the appliance node.
-            disk_type: The type of storage provided by the disk.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            node_arn (str): The Amazon Resource Name (ARN) of the appliance node.
+            disk_identifier (str): The identifier of the disk attached to the appliance node.
+            disk_type (capo_backup_external.types.disk_type.DiskType): The type of storage provided by the disk.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -334,13 +334,13 @@ class BackupExternalClient:
         """Creates an appliance with the specified network configuration and returns its activation information.
 
         Args:
-            appliance_name: The name of the appliance.
-            environment_type: The environment in which the appliance runs.
-            appliance_iam_role_arn: The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.
-            node_fault_tolerance: The number of node failures that the appliance can tolerate.
-            network_configuration: The network configuration of the appliance.
-            client_token: A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.
-            tags: The tags to associate with the appliance.
+            appliance_name (str): The name of the appliance.
+            environment_type (capo_backup_external.types.appliance_environment_type.ApplianceEnvironmentType): The environment in which the appliance runs.
+            appliance_iam_role_arn (str): The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.
+            node_fault_tolerance (int): The number of node failures that the appliance can tolerate.
+            network_configuration (capo_backup_external.types.appliance_network_configuration_for_create.ApplianceNetworkConfigurationForCreate): The network configuration of the appliance.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.
+            tags (dict[str, str], optional): The tags to associate with the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -428,17 +428,17 @@ class BackupExternalClient:
         """Creates a resource provider on the specified appliance with configuration for the provider and its resource targets.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            client_token: A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.
-            name: The name of the resource provider.
-            provider_configuration: The configuration of the resource provider.
-            provider_type: The type of resource provider.
-            secret_configuration_arn: The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.
-            tags: The tags to associate with the resource provider.
-            target_configuration: The default backup configurations for the resource provider's resource targets, by target type.
-            target_tags_on_create: The tags to apply when the resource provider's resource targets are created.
-            target_tag_keys_to_sync: The tag keys whose values are synchronized from external resources to their resource targets.
-            auto_delete_not_found_targets_after_days: The number of days after which resource targets with a status of `NOT_FOUND` are automatically deleted.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            client_token (str, optional): A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.
+            name (str, optional): The name of the resource provider.
+            provider_configuration (capo_backup_external.types.resource_provider_configuration.ResourceProviderConfiguration): The configuration of the resource provider.
+            provider_type (capo_backup_external.types.resource_provider_type.ResourceProviderType): The type of resource provider.
+            secret_configuration_arn (str, optional): The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.
+            tags (dict[str, str], optional): The tags to associate with the resource provider.
+            target_configuration (capo_backup_external.types.resource_target_configurations.ResourceTargetConfigurations): The default backup configurations for the resource provider's resource targets, by target type.
+            target_tags_on_create (dict[str, str], optional): The tags to apply when the resource provider's resource targets are created.
+            target_tag_keys_to_sync (list[str], optional): The tag keys whose values are synchronized from external resources to their resource targets.
+            auto_delete_not_found_targets_after_days (int, optional): The number of days after which resource targets with a status of `NOT_FOUND` are automatically deleted.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -520,8 +520,8 @@ class BackupExternalClient:
         """Deletes the specified appliance.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            force: Specifies whether to delete the appliance without waiting for the appliance to confirm the deletion. You can force deletion only when the appliance management status is `DISCONNECTED` or `DELETE_FAILED`.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            force (bool, optional): Specifies whether to delete the appliance without waiting for the appliance to confirm the deletion. You can force deletion only when the appliance management status is `DISCONNECTED` or `DELETE_FAILED`.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -574,8 +574,8 @@ class BackupExternalClient:
         """Deletes the specified node from an appliance.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            node_arn: The Amazon Resource Name (ARN) of the appliance node.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            node_arn (str): The Amazon Resource Name (ARN) of the appliance node.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -626,7 +626,7 @@ class BackupExternalClient:
         """Deletes the specified resource provider.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -676,7 +676,7 @@ class BackupExternalClient:
         """Deletes the specified resource target.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource target.
+            arn (str): The Amazon Resource Name (ARN) of the resource target.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -726,7 +726,7 @@ class BackupExternalClient:
         """Returns activation credentials and image information for the specified appliance.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -787,8 +787,8 @@ class BackupExternalClient:
         """Returns the agent installer download URL and version for the specified appliance and platform.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            platform: The platform and installation format for the agent download.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            platform (capo_backup_external.types.agent_platform.AgentPlatform): The platform and installation format for the agent download.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -851,7 +851,7 @@ class BackupExternalClient:
         """Retrieves the current auto-upgrade settings for an appliance.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -901,7 +901,7 @@ class BackupExternalClient:
         """Returns the configuration and status of the specified appliance. To retrieve the nodes belonging to the appliance, use ListNodes.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -954,10 +954,10 @@ class BackupExternalClient:
         """Returns appliance sizing recommendations for the specified workloads and projection period.
 
         Args:
-            workloads: The workloads for which to calculate appliance sizing recommendations.
-            projection_years: The number of years for which to calculate appliance sizing projections.
-            node_fault_tolerance: The number of node failures that the appliance can tolerate.
-            node_type: The type of appliance node to use in the sizing calculation.
+            workloads (list[capo_backup_external.types.sizing_workload.SizingWorkload]): The workloads for which to calculate appliance sizing recommendations.
+            projection_years (int): The number of years for which to calculate appliance sizing projections.
+            node_fault_tolerance (int, optional): The number of node failures that the appliance can tolerate.
+            node_type (capo_backup_external.types.sizing_node_type.SizingNodeType): The type of appliance node to use in the sizing calculation.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1012,8 +1012,8 @@ class BackupExternalClient:
         """Returns information about the specified appliance node.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            node_arn: The Amazon Resource Name (ARN) of the appliance node.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            node_arn (str): The Amazon Resource Name (ARN) of the appliance node.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1064,7 +1064,7 @@ class BackupExternalClient:
         """Returns configuration, metadata, and status information for the specified resource provider.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1126,7 +1126,7 @@ class BackupExternalClient:
         """Returns configuration, metadata, and status information for the specified resource target.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource target.
+            arn (str): The Amazon Resource Name (ARN) of the resource target.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1189,8 +1189,8 @@ class BackupExternalClient:
         """Returns a list of appliances. Use the pagination token to retrieve additional results.
 
         Args:
-            max_results: The maximum number of results to return in a single response.
-            next_token: The token returned by a previous call to retrieve the next page of results.
+            max_results (int, optional): The maximum number of results to return in a single response.
+            next_token (str, optional): The token returned by a previous call to retrieve the next page of results.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1269,10 +1269,10 @@ class BackupExternalClient:
         """Returns a list of disks attached to the specified appliance node. Use the pagination token to retrieve additional results.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            node_arn: The Amazon Resource Name (ARN) of the appliance node.
-            max_results: The maximum number of results to return in a single response.
-            next_token: The token returned by a previous call to retrieve the next page of results.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            node_arn (str): The Amazon Resource Name (ARN) of the appliance node.
+            max_results (int, optional): The maximum number of results to return in a single response.
+            next_token (str, optional): The token returned by a previous call to retrieve the next page of results.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1355,9 +1355,9 @@ class BackupExternalClient:
         """Returns a list of nodes belonging to the specified appliance. Use the pagination token to retrieve additional results.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            max_results: The maximum number of results to return in a single response.
-            next_token: The token returned by a previous call to retrieve the next page of results.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            max_results (int, optional): The maximum number of results to return in a single response.
+            next_token (str, optional): The token returned by a previous call to retrieve the next page of results.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1442,10 +1442,10 @@ class BackupExternalClient:
         """Returns a list of resource providers, optionally filtered by appliance or provider type. Use the pagination token to retrieve additional results.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance by which to filter the results.
-            max_results: The maximum number of results to return in a single response.
-            next_token: The token returned by a previous call to retrieve the next page of results.
-            resource_provider_type: The resource provider type by which to filter the results.
+            appliance_arn (str, optional): The Amazon Resource Name (ARN) of the appliance by which to filter the results.
+            max_results (int, optional): The maximum number of results to return in a single response.
+            next_token (str, optional): The token returned by a previous call to retrieve the next page of results.
+            resource_provider_type (capo_backup_external.types.resource_provider_type.ResourceProviderType, optional): The resource provider type by which to filter the results.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1538,10 +1538,10 @@ class BackupExternalClient:
         """Returns a list of resource targets, optionally filtered by resource provider or target type. Use the pagination token to retrieve additional results.
 
         Args:
-            max_results: The maximum number of results to return in a single response.
-            next_token: The token returned by a previous call to retrieve the next page of results.
-            resource_provider_arn: The Amazon Resource Name (ARN) of the resource provider by which to filter the results.
-            resource_target_type: The resource target type by which to filter the results.
+            max_results (int, optional): The maximum number of results to return in a single response.
+            next_token (str, optional): The token returned by a previous call to retrieve the next page of results.
+            resource_provider_arn (str, optional): The Amazon Resource Name (ARN) of the resource provider by which to filter the results.
+            resource_target_type (capo_backup_external.types.resource_target_type.ResourceTargetType, optional): The resource target type by which to filter the results.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1627,7 +1627,7 @@ class BackupExternalClient:
         """Returns the tags associated with the specified resource.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1684,8 +1684,8 @@ class BackupExternalClient:
         """Configures per-appliance daily auto-upgrade settings. When `EnableAutoUpgrade` is true, `StartHourUtc` and `EndHourUtc` are required and define the daily UTC window during which the appliance may be upgraded automatically. The upgrade fires once daily at a random time within the configured window. Validation rules: - If EnableAutoUpgrade=true, StartHourUtc and EndHourUtc MUST both be provided. - If EnableAutoUpgrade=false, StartHourUtc and EndHourUtc are ignored. - Wrap-around is supported (e.g., StartHourUtc=22, EndHourUtc=4 means 10pm-4am UTC). - Window must be ≥1 hour (StartHourUtc != EndHourUtc).
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            enable_auto_upgrade: Specifies whether automatic agent upgrades are enabled for the appliance.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            enable_auto_upgrade (bool): Specifies whether automatic agent upgrades are enabled for the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1740,7 +1740,7 @@ class BackupExternalClient:
         """Starts an agent upgrade for the specified resource provider. Returns the date and time that the upgrade started.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1791,8 +1791,8 @@ class BackupExternalClient:
         """Starts migration of the specified resource provider to another appliance. Returns the date and time that migration started.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
-            destination_appliance_arn: The Amazon Resource Name (ARN) of the appliance to which the resource provider is migrated.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
+            destination_appliance_arn (str): The Amazon Resource Name (ARN) of the appliance to which the resource provider is migrated.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1843,7 +1843,7 @@ class BackupExternalClient:
         """Starts synchronization of the resource targets for the specified resource provider. Returns the date and time that synchronization started.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1894,8 +1894,8 @@ class BackupExternalClient:
         """Adds or updates tags on the specified resource.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
-            tags: The tags to add or update on the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
+            tags (dict[str, str]): The tags to add or update on the resource.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -1948,8 +1948,8 @@ class BackupExternalClient:
         """Removes the specified tags from a resource.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
-            tag_keys: The keys of the tags to remove from the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
+            tag_keys (list[str]): The keys of the tags to remove from the resource.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -2011,12 +2011,12 @@ class BackupExternalClient:
         """Updates the name, configuration, or operation mode of the specified appliance.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            appliance_name: The name of the appliance.
-            appliance_iam_role_arn: The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.
-            node_fault_tolerance: The number of node failures that the appliance can tolerate.
-            network_configuration: The network configuration of the appliance.
-            appliance_operation_mode: The operation mode of the appliance.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            appliance_name (str, optional): The name of the appliance.
+            appliance_iam_role_arn (str, optional): The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.
+            node_fault_tolerance (int, optional): The number of node failures that the appliance can tolerate.
+            network_configuration (capo_backup_external.types.appliance_network_configuration_for_update.ApplianceNetworkConfigurationForUpdate, optional): The network configuration of the appliance.
+            appliance_operation_mode (capo_backup_external.types.appliance_operation_mode_for_update.ApplianceOperationModeForUpdate, optional): The operation mode of the appliance.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -2093,14 +2093,14 @@ class BackupExternalClient:
         """Updates the configuration of the specified resource provider.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource provider.
-            name: The name of the resource provider.
-            provider_configuration: The configuration of the resource provider.
-            secret_configuration_arn: The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.
-            target_configuration: The default backup configurations for the resource provider's resource targets, by target type.
-            target_tags_on_create: The tags to apply when the resource provider's resource targets are created.
-            target_tag_keys_to_sync: The tag keys whose values are synchronized from external resources to their resource targets.
-            auto_delete_not_found_targets_after_days: The number of days after which resource targets with a status of `NOT_FOUND` are automatically deleted. Specify `-1` to disable automatic deletion.
+            arn (str): The Amazon Resource Name (ARN) of the resource provider.
+            name (str, optional): The name of the resource provider.
+            provider_configuration (capo_backup_external.types.resource_provider_configuration.ResourceProviderConfiguration, optional): The configuration of the resource provider.
+            secret_configuration_arn (str, optional): The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.
+            target_configuration (capo_backup_external.types.resource_target_configurations.ResourceTargetConfigurations, optional): The default backup configurations for the resource provider's resource targets, by target type.
+            target_tags_on_create (dict[str, str], optional): The tags to apply when the resource provider's resource targets are created.
+            target_tag_keys_to_sync (list[str], optional): The tag keys whose values are synchronized from external resources to their resource targets.
+            auto_delete_not_found_targets_after_days (int, optional): The number of days after which resource targets with a status of `NOT_FOUND` are automatically deleted. Specify `-1` to disable automatic deletion.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -2183,10 +2183,10 @@ class BackupExternalClient:
         """Updates the name or backup configuration of the specified resource target.
 
         Args:
-            arn: The Amazon Resource Name (ARN) of the resource target.
-            name: The name of the resource target.
-            target_configuration: The backup configuration for the resource target.
-            target_configuration_source: The source of the resource target's backup configuration.
+            arn (str): The Amazon Resource Name (ARN) of the resource target.
+            name (str, optional): The name of the resource target.
+            target_configuration (capo_backup_external.types.resource_target_configuration.ResourceTargetConfiguration, optional): The backup configuration for the resource target.
+            target_configuration_source (capo_backup_external.types.resource_target_configuration_source.ResourceTargetConfigurationSource, optional): The source of the resource target's backup configuration.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.
@@ -2253,8 +2253,8 @@ class BackupExternalClient:
         """Verifies the specified nodes, which must have a status of `PENDING_VERIFICATION`, so that they can be added to the appliance. Returns the updated management status of each node.
 
         Args:
-            appliance_arn: The Amazon Resource Name (ARN) of the appliance.
-            node_arns: The Amazon Resource Names (ARNs) of the appliance nodes to verify.
+            appliance_arn (str): The Amazon Resource Name (ARN) of the appliance.
+            node_arns (list[str]): The Amazon Resource Names (ARNs) of the appliance nodes to verify.
 
         Raises:
             capo_backup_external.errors.access_denied_exception.AccessDeniedException: The request was denied because you do not have permission to perform the requested operation.

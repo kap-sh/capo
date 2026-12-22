@@ -59,9 +59,9 @@ class TargetDomainResource:
         """<p>Creates a new target domain for penetration testing. A target domain is a web domain that must be registered and verified before it can be tested.</p>
 
         Args:
-            target_domain_name: <p>The domain name to register as a target domain.</p>
-            verification_method: <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
-            tags: <p>The tags to associate with the target domain.</p>
+            target_domain_name (str): <p>The domain name to register as a target domain.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -111,8 +111,8 @@ class TargetDomainResource:
         """<p>Updates the verification method for a target domain.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to update.</p>
-            verification_method: <p>The updated verification method for the target domain.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to update.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The updated verification method for the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -159,7 +159,7 @@ class TargetDomainResource:
         """<p>Deletes a target domain registration. After deletion, the domain can no longer be used for penetration testing.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to delete.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -204,8 +204,8 @@ class TargetDomainResource:
         """<p>Returns a paginated list of target domain summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -251,7 +251,7 @@ class TargetDomainResource:
         """<p>Retrieves information about one or more target domains.</p>
 
         Args:
-            target_domain_ids: <p>The list of target domain identifiers to retrieve.</p>
+            target_domain_ids (list[str]): <p>The list of target domain identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -304,9 +304,9 @@ class AsyncTargetDomainResource:
         """<p>Creates a new target domain for penetration testing. A target domain is a web domain that must be registered and verified before it can be tested.</p>
 
         Args:
-            target_domain_name: <p>The domain name to register as a target domain.</p>
-            verification_method: <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
-            tags: <p>The tags to associate with the target domain.</p>
+            target_domain_name (str): <p>The domain name to register as a target domain.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The method to use for verifying domain ownership. Valid values are DNS_TXT, HTTP_ROUTE, and PRIVATE_VPC.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -357,8 +357,8 @@ class AsyncTargetDomainResource:
         """<p>Updates the verification method for a target domain.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to update.</p>
-            verification_method: <p>The updated verification method for the target domain.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to update.</p>
+            verification_method (capo_securityagent.types.domain_verification_method.DomainVerificationMethod): <p>The updated verification method for the target domain.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -406,7 +406,7 @@ class AsyncTargetDomainResource:
         """<p>Deletes a target domain registration. After deletion, the domain can no longer be used for penetration testing.</p>
 
         Args:
-            target_domain_id: <p>The unique identifier of the target domain to delete.</p>
+            target_domain_id (str): <p>The unique identifier of the target domain to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -452,8 +452,8 @@ class AsyncTargetDomainResource:
         """<p>Returns a paginated list of target domain summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -500,7 +500,7 @@ class AsyncTargetDomainResource:
         """<p>Retrieves information about one or more target domains.</p>
 
         Args:
-            target_domain_ids: <p>The list of target domain identifiers to retrieve.</p>
+            target_domain_ids (list[str]): <p>The list of target domain identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.

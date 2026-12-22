@@ -216,10 +216,10 @@ class DocDBElasticClient:
         """<p>The type of pending maintenance action to be applied to the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon DocumentDB Amazon Resource Name (ARN) of the resource to which the pending maintenance action applies.</p>
-            apply_action: <p>The pending maintenance action to apply to the resource.</p> <p>Valid actions are:</p> <ul> <li> <p> <code>ENGINE_UPDATE<i/> </code> </p> </li> <li> <p> <code>ENGINE_UPGRADE</code> </p> </li> <li> <p> <code>SECURITY_UPDATE</code> </p> </li> <li> <p> <code>OS_UPDATE</code> </p> </li> <li> <p> <code>MASTER_USER_PASSWORD_UPDATE</code> </p> </li> </ul>
-            opt_in_type: <p>A value that specifies the type of opt-in request, or undoes an opt-in request. An opt-in request of type <code>IMMEDIATE</code> can't be undone.</p>
-            apply_on: <p>A specific date to apply the pending maintenance action. Required if opt-in-type is <code>APPLY_ON</code>. Format: <code>yyyy/MM/dd HH:mm-yyyy/MM/dd HH:mm</code> </p>
+            resource_arn (str): <p>The Amazon DocumentDB Amazon Resource Name (ARN) of the resource to which the pending maintenance action applies.</p>
+            apply_action (str): <p>The pending maintenance action to apply to the resource.</p> <p>Valid actions are:</p> <ul> <li> <p> <code>ENGINE_UPDATE<i/> </code> </p> </li> <li> <p> <code>ENGINE_UPGRADE</code> </p> </li> <li> <p> <code>SECURITY_UPDATE</code> </p> </li> <li> <p> <code>OS_UPDATE</code> </p> </li> <li> <p> <code>MASTER_USER_PASSWORD_UPDATE</code> </p> </li> </ul>
+            opt_in_type (str): <p>A value that specifies the type of opt-in request, or undoes an opt-in request. An opt-in request of type <code>IMMEDIATE</code> can't be undone.</p>
+            apply_on (str, optional): <p>A specific date to apply the pending maintenance action. Required if opt-in-type is <code>APPLY_ON</code>. Format: <code>yyyy/MM/dd HH:mm-yyyy/MM/dd HH:mm</code> </p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -277,11 +277,11 @@ class DocDBElasticClient:
         """<p>Copies a snapshot of an elastic cluster.</p>
 
         Args:
-            snapshot_arn: <p>The Amazon Resource Name (ARN) identifier of the elastic cluster snapshot.</p>
-            target_snapshot_name: <p>The identifier of the new elastic cluster snapshot to create from the source cluster snapshot. This parameter is not case sensitive.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul> <p>Example: <code>elastic-cluster-snapshot-5</code> </p>
-            kms_key_id: <p>The Amazon Web Services KMS key ID for an encrypted elastic cluster snapshot. The Amazon Web Services KMS key ID is the Amazon Resource Name (ARN), Amazon Web Services KMS key identifier, or the Amazon Web Services KMS key alias for the Amazon Web Services KMS encryption key.</p> <p>If you copy an encrypted elastic cluster snapshot from your Amazon Web Services account, you can specify a value for <code>KmsKeyId</code> to encrypt the copy with a new Amazon Web ServicesS KMS encryption key. If you don't specify a value for <code>KmsKeyId</code>, then the copy of the elastic cluster snapshot is encrypted with the same <code>AWS</code> KMS key as the source elastic cluster snapshot.</p> <p>To copy an encrypted elastic cluster snapshot to another Amazon Web Services region, set <code>KmsKeyId</code> to the Amazon Web Services KMS key ID that you want to use to encrypt the copy of the elastic cluster snapshot in the destination region. Amazon Web Services KMS encryption keys are specific to the Amazon Web Services region that they are created in, and you can't use encryption keys from one Amazon Web Services region in another Amazon Web Services region.</p> <p>If you copy an unencrypted elastic cluster snapshot and specify a value for the <code>KmsKeyId</code> parameter, an error is returned.</p>
-            copy_tags: <p>Set to <code>true</code> to copy all tags from the source cluster snapshot to the target elastic cluster snapshot. The default is <code>false</code>.</p>
-            tags: <p>The tags to be assigned to the elastic cluster snapshot.</p>
+            snapshot_arn (str): <p>The Amazon Resource Name (ARN) identifier of the elastic cluster snapshot.</p>
+            target_snapshot_name (str): <p>The identifier of the new elastic cluster snapshot to create from the source cluster snapshot. This parameter is not case sensitive.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul> <p>Example: <code>elastic-cluster-snapshot-5</code> </p>
+            kms_key_id (str, optional): <p>The Amazon Web Services KMS key ID for an encrypted elastic cluster snapshot. The Amazon Web Services KMS key ID is the Amazon Resource Name (ARN), Amazon Web Services KMS key identifier, or the Amazon Web Services KMS key alias for the Amazon Web Services KMS encryption key.</p> <p>If you copy an encrypted elastic cluster snapshot from your Amazon Web Services account, you can specify a value for <code>KmsKeyId</code> to encrypt the copy with a new Amazon Web ServicesS KMS encryption key. If you don't specify a value for <code>KmsKeyId</code>, then the copy of the elastic cluster snapshot is encrypted with the same <code>AWS</code> KMS key as the source elastic cluster snapshot.</p> <p>To copy an encrypted elastic cluster snapshot to another Amazon Web Services region, set <code>KmsKeyId</code> to the Amazon Web Services KMS key ID that you want to use to encrypt the copy of the elastic cluster snapshot in the destination region. Amazon Web Services KMS encryption keys are specific to the Amazon Web Services region that they are created in, and you can't use encryption keys from one Amazon Web Services region in another Amazon Web Services region.</p> <p>If you copy an unencrypted elastic cluster snapshot and specify a value for the <code>KmsKeyId</code> parameter, an error is returned.</p>
+            copy_tags (bool, optional): <p>Set to <code>true</code> to copy all tags from the source cluster snapshot to the target elastic cluster snapshot. The default is <code>false</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to be assigned to the elastic cluster snapshot.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -361,21 +361,21 @@ class DocDBElasticClient:
         """<p>Creates a new Amazon DocumentDB elastic cluster and returns its cluster structure.</p>
 
         Args:
-            cluster_name: <p>The name of the new elastic cluster. This parameter is stored as a lowercase string.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul> <p> <i>Example</i>: <code>my-cluster</code> </p>
-            auth_type: <p>The authentication type used to determine where to fetch the password used for accessing the elastic cluster. Valid types are <code>PLAIN_TEXT</code> or <code>SECRET_ARN</code>.</p>
-            admin_user_name: <p>The name of the Amazon DocumentDB elastic clusters administrator.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must be from 1 to 63 letters or numbers.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot be a reserved word.</p> </li> </ul>
-            admin_user_password: <p>The password for the Amazon DocumentDB elastic clusters administrator. The password can contain any printable ASCII characters.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must contain from 8 to 100 characters.</p> </li> <li> <p>Cannot contain a forward slash (/), double quote ("), or the "at" symbol (@).</p> </li> </ul>
-            shard_capacity: <p>The number of vCPUs assigned to each elastic cluster shard. Maximum is 64. Allowed values are 2, 4, 8, 16, 32, 64.</p>
-            shard_count: <p>The number of shards assigned to the elastic cluster. Maximum is 32.</p>
-            vpc_security_group_ids: <p>A list of EC2 VPC security groups to associate with the new elastic cluster.</p>
-            subnet_ids: <p>The Amazon EC2 subnet IDs for the new elastic cluster.</p>
-            kms_key_id: <p>The KMS key identifier to use to encrypt the new elastic cluster.</p> <p>The KMS key identifier is the Amazon Resource Name (ARN) for the KMS encryption key. If you are creating a cluster using the same Amazon account that owns this KMS encryption key, you can use the KMS key alias instead of the ARN as the KMS encryption key.</p> <p>If an encryption key is not specified, Amazon DocumentDB uses the default encryption key that KMS creates for your account. Your account has a different default encryption key for each Amazon Region.</p>
-            client_token: <p>The client token for the elastic cluster.</p>
-            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).</p> <p> <i>Format</i>: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p> <i>Default</i>: a 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week.</p> <p> <i>Valid days</i>: Mon, Tue, Wed, Thu, Fri, Sat, Sun</p> <p> <i>Constraints</i>: Minimum 30-minute window.</p>
-            tags: <p>The tags to be assigned to the new elastic cluster.</p>
-            backup_retention_period: <p>The number of days for which automatic snapshots are retained.</p>
-            preferred_backup_window: <p>The daily time range during which automated backups are created if automated backups are enabled, as determined by the <code>backupRetentionPeriod</code>.</p>
-            shard_instance_count: <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
+            cluster_name (str): <p>The name of the new elastic cluster. This parameter is stored as a lowercase string.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul> <p> <i>Example</i>: <code>my-cluster</code> </p>
+            auth_type (str): <p>The authentication type used to determine where to fetch the password used for accessing the elastic cluster. Valid types are <code>PLAIN_TEXT</code> or <code>SECRET_ARN</code>.</p>
+            admin_user_name (str): <p>The name of the Amazon DocumentDB elastic clusters administrator.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must be from 1 to 63 letters or numbers.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Cannot be a reserved word.</p> </li> </ul>
+            admin_user_password (str): <p>The password for the Amazon DocumentDB elastic clusters administrator. The password can contain any printable ASCII characters.</p> <p> <i>Constraints</i>:</p> <ul> <li> <p>Must contain from 8 to 100 characters.</p> </li> <li> <p>Cannot contain a forward slash (/), double quote ("), or the "at" symbol (@).</p> </li> </ul>
+            shard_capacity (int): <p>The number of vCPUs assigned to each elastic cluster shard. Maximum is 64. Allowed values are 2, 4, 8, 16, 32, 64.</p>
+            shard_count (int): <p>The number of shards assigned to the elastic cluster. Maximum is 32.</p>
+            vpc_security_group_ids (list[str], optional): <p>A list of EC2 VPC security groups to associate with the new elastic cluster.</p>
+            subnet_ids (list[str], optional): <p>The Amazon EC2 subnet IDs for the new elastic cluster.</p>
+            kms_key_id (str, optional): <p>The KMS key identifier to use to encrypt the new elastic cluster.</p> <p>The KMS key identifier is the Amazon Resource Name (ARN) for the KMS encryption key. If you are creating a cluster using the same Amazon account that owns this KMS encryption key, you can use the KMS key alias instead of the ARN as the KMS encryption key.</p> <p>If an encryption key is not specified, Amazon DocumentDB uses the default encryption key that KMS creates for your account. Your account has a different default encryption key for each Amazon Region.</p>
+            client_token (str, optional): <p>The client token for the elastic cluster.</p>
+            preferred_maintenance_window (str, optional): <p>The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).</p> <p> <i>Format</i>: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p> <i>Default</i>: a 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week.</p> <p> <i>Valid days</i>: Mon, Tue, Wed, Thu, Fri, Sat, Sun</p> <p> <i>Constraints</i>: Minimum 30-minute window.</p>
+            tags (dict[str, str], optional): <p>The tags to be assigned to the new elastic cluster.</p>
+            backup_retention_period (int, optional): <p>The number of days for which automatic snapshots are retained.</p>
+            preferred_backup_window (str, optional): <p>The daily time range during which automated backups are created if automated backups are enabled, as determined by the <code>backupRetentionPeriod</code>.</p>
+            shard_instance_count (int, optional): <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -461,9 +461,9 @@ class DocDBElasticClient:
         """<p>Creates a snapshot of an elastic cluster.</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster of which you want to create a snapshot.</p>
-            snapshot_name: <p>The name of the new elastic cluster snapshot.</p>
-            tags: <p>The tags to be assigned to the new elastic cluster snapshot.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster of which you want to create a snapshot.</p>
+            snapshot_name (str): <p>The name of the new elastic cluster snapshot.</p>
+            tags (dict[str, str], optional): <p>The tags to be assigned to the new elastic cluster snapshot.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -517,7 +517,7 @@ class DocDBElasticClient:
         """<p>Delete an elastic cluster.</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster that is to be deleted.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster that is to be deleted.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -567,7 +567,7 @@ class DocDBElasticClient:
         """<p>Delete an elastic cluster snapshot.</p>
 
         Args:
-            snapshot_arn: <p>The ARN identifier of the elastic cluster snapshot that is to be deleted.</p>
+            snapshot_arn (str): <p>The ARN identifier of the elastic cluster snapshot that is to be deleted.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -617,7 +617,7 @@ class DocDBElasticClient:
         """<p>Returns information about a specific elastic cluster.</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -668,7 +668,7 @@ class DocDBElasticClient:
         """<p>Returns information about a specific elastic cluster snapshot</p>
 
         Args:
-            snapshot_arn: <p>The ARN identifier of the elastic cluster snapshot.</p>
+            snapshot_arn (str): <p>The ARN identifier of the elastic cluster snapshot.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -717,7 +717,7 @@ class DocDBElasticClient:
         """<p>Retrieves all maintenance actions that are pending.</p>
 
         Args:
-            resource_arn: <p>Retrieves pending maintenance actions for a specific Amazon Resource Name (ARN).</p>
+            resource_arn (str): <p>Retrieves pending maintenance actions for a specific Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -770,8 +770,8 @@ class DocDBElasticClient:
         """<p>Returns information about provisioned Amazon DocumentDB elastic clusters.</p>
 
         Args:
-            next_token: <p>A pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond this token, up to the value specified by <code>max-results</code>.</p> <p>If there is no more data in the responce, the <code>nextToken</code> will not be returned.</p>
-            max_results: <p>The maximum number of elastic cluster snapshot results to receive in the response.</p>
+            next_token (str, optional): <p>A pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond this token, up to the value specified by <code>max-results</code>.</p> <p>If there is no more data in the responce, the <code>nextToken</code> will not be returned.</p>
+            max_results (int, optional): <p>The maximum number of elastic cluster snapshot results to receive in the response.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -850,10 +850,10 @@ class DocDBElasticClient:
         """<p>Returns information about snapshots for a specified elastic cluster.</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster.</p>
-            next_token: <p>A pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond this token, up to the value specified by <code>max-results</code>.</p> <p>If there is no more data in the responce, the <code>nextToken</code> will not be returned.</p>
-            max_results: <p>The maximum number of elastic cluster snapshot results to receive in the response.</p>
-            snapshot_type: <p>The type of cluster snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all cluster snapshots that Amazon DocumentDB has automatically created for your Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all cluster snapshots that you have manually created for your Amazon Web Services account.</p> </li> </ul>
+            cluster_arn (str, optional): <p>The ARN identifier of the elastic cluster.</p>
+            next_token (str, optional): <p>A pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond this token, up to the value specified by <code>max-results</code>.</p> <p>If there is no more data in the responce, the <code>nextToken</code> will not be returned.</p>
+            max_results (int, optional): <p>The maximum number of elastic cluster snapshot results to receive in the response.</p>
+            snapshot_type (str, optional): <p>The type of cluster snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all cluster snapshots that Amazon DocumentDB has automatically created for your Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all cluster snapshots that you have manually created for your Amazon Web Services account.</p> </li> </ul>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -938,8 +938,8 @@ class DocDBElasticClient:
         """<p>Retrieves a list of all maintenance actions that are pending.</p>
 
         Args:
-            next_token: <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>maxResults</code>.</p>
-            max_results: <p>The maximum number of results to include in the response. If more records exist than the specified <code>maxResults</code> value, a pagination token (marker) is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>maxResults</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more records exist than the specified <code>maxResults</code> value, a pagination token (marker) is included in the response so that the remaining results can be retrieved.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -1013,7 +1013,7 @@ class DocDBElasticClient:
         """<p>Lists all tags on a elastic cluster resource</p>
 
         Args:
-            resource_arn: <p>The ARN identifier of the elastic cluster resource.</p>
+            resource_arn (str): <p>The ARN identifier of the elastic cluster resource.</p>
 
         Raises:
             capo_docdb_elastic.errors.internal_server_exception.InternalServerException: <p>There was an internal server error.</p>
@@ -1070,14 +1070,14 @@ class DocDBElasticClient:
         """<p>Restores an elastic cluster from a snapshot.</p>
 
         Args:
-            cluster_name: <p>The name of the elastic cluster.</p>
-            snapshot_arn: <p>The ARN identifier of the elastic cluster snapshot.</p>
-            vpc_security_group_ids: <p>A list of EC2 VPC security groups to associate with the elastic cluster.</p>
-            subnet_ids: <p>The Amazon EC2 subnet IDs for the elastic cluster.</p>
-            kms_key_id: <p>The KMS key identifier to use to encrypt the new Amazon DocumentDB elastic clusters cluster.</p> <p>The KMS key identifier is the Amazon Resource Name (ARN) for the KMS encryption key. If you are creating a cluster using the same Amazon account that owns this KMS encryption key, you can use the KMS key alias instead of the ARN as the KMS encryption key.</p> <p>If an encryption key is not specified here, Amazon DocumentDB uses the default encryption key that KMS creates for your account. Your account has a different default encryption key for each Amazon Region.</p>
-            tags: <p>A list of the tag names to be assigned to the restored elastic cluster, in the form of an array of key-value pairs in which the key is the tag name and the value is the key value.</p>
-            shard_capacity: <p>The capacity of each shard in the new restored elastic cluster.</p>
-            shard_instance_count: <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
+            cluster_name (str): <p>The name of the elastic cluster.</p>
+            snapshot_arn (str): <p>The ARN identifier of the elastic cluster snapshot.</p>
+            vpc_security_group_ids (list[str], optional): <p>A list of EC2 VPC security groups to associate with the elastic cluster.</p>
+            subnet_ids (list[str], optional): <p>The Amazon EC2 subnet IDs for the elastic cluster.</p>
+            kms_key_id (str, optional): <p>The KMS key identifier to use to encrypt the new Amazon DocumentDB elastic clusters cluster.</p> <p>The KMS key identifier is the Amazon Resource Name (ARN) for the KMS encryption key. If you are creating a cluster using the same Amazon account that owns this KMS encryption key, you can use the KMS key alias instead of the ARN as the KMS encryption key.</p> <p>If an encryption key is not specified here, Amazon DocumentDB uses the default encryption key that KMS creates for your account. Your account has a different default encryption key for each Amazon Region.</p>
+            tags (dict[str, str], optional): <p>A list of the tag names to be assigned to the restored elastic cluster, in the form of an array of key-value pairs in which the key is the tag name and the value is the key value.</p>
+            shard_capacity (int, optional): <p>The capacity of each shard in the new restored elastic cluster.</p>
+            shard_instance_count (int, optional): <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -1141,7 +1141,7 @@ class DocDBElasticClient:
         """<p>Restarts the stopped elastic cluster that is specified by <code>clusterARN</code>.</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -1196,7 +1196,7 @@ class DocDBElasticClient:
         """<p>Stops the running elastic cluster that is specified by <code>clusterArn</code>. The elastic cluster must be in the <i>available</i> state. </p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>
@@ -1252,8 +1252,8 @@ class DocDBElasticClient:
         """<p>Adds metadata tags to an elastic cluster resource</p>
 
         Args:
-            resource_arn: <p>The ARN identifier of the elastic cluster resource.</p>
-            tags: <p>The tags that are assigned to the elastic cluster resource.</p>
+            resource_arn (str): <p>The ARN identifier of the elastic cluster resource.</p>
+            tags (dict[str, str]): <p>The tags that are assigned to the elastic cluster resource.</p>
 
         Raises:
             capo_docdb_elastic.errors.internal_server_exception.InternalServerException: <p>There was an internal server error.</p>
@@ -1303,8 +1303,8 @@ class DocDBElasticClient:
         """<p>Removes metadata tags from an elastic cluster resource</p>
 
         Args:
-            resource_arn: <p>The ARN identifier of the elastic cluster resource.</p>
-            tag_keys: <p>The tag keys to be removed from the elastic cluster resource.</p>
+            resource_arn (str): <p>The ARN identifier of the elastic cluster resource.</p>
+            tag_keys (list[str]): <p>The tag keys to be removed from the elastic cluster resource.</p>
 
         Raises:
             capo_docdb_elastic.errors.internal_server_exception.InternalServerException: <p>There was an internal server error.</p>
@@ -1368,18 +1368,18 @@ class DocDBElasticClient:
         """<p>Modifies an elastic cluster. This includes updating admin-username/password, upgrading the API version, and setting up a backup window and maintenance window</p>
 
         Args:
-            cluster_arn: <p>The ARN identifier of the elastic cluster.</p>
-            auth_type: <p>The authentication type used to determine where to fetch the password used for accessing the elastic cluster. Valid types are <code>PLAIN_TEXT</code> or <code>SECRET_ARN</code>.</p>
-            shard_capacity: <p>The number of vCPUs assigned to each elastic cluster shard. Maximum is 64. Allowed values are 2, 4, 8, 16, 32, 64.</p>
-            shard_count: <p>The number of shards assigned to the elastic cluster. Maximum is 32.</p>
-            vpc_security_group_ids: <p>A list of EC2 VPC security groups to associate with the elastic cluster.</p>
-            subnet_ids: <p>The Amazon EC2 subnet IDs for the elastic cluster.</p>
-            admin_user_password: <p>The password associated with the elastic cluster administrator. This password can contain any printable ASCII character except forward slash (/), double quote ("), or the "at" symbol (@).</p> <p> <i>Constraints</i>: Must contain from 8 to 100 characters.</p>
-            client_token: <p>The client token for the elastic cluster.</p>
-            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).</p> <p> <i>Format</i>: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p> <i>Default</i>: a 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week.</p> <p> <i>Valid days</i>: Mon, Tue, Wed, Thu, Fri, Sat, Sun</p> <p> <i>Constraints</i>: Minimum 30-minute window.</p>
-            backup_retention_period: <p>The number of days for which automatic snapshots are retained.</p>
-            preferred_backup_window: <p>The daily time range during which automated backups are created if automated backups are enabled, as determined by the <code>backupRetentionPeriod</code>.</p>
-            shard_instance_count: <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
+            cluster_arn (str): <p>The ARN identifier of the elastic cluster.</p>
+            auth_type (str, optional): <p>The authentication type used to determine where to fetch the password used for accessing the elastic cluster. Valid types are <code>PLAIN_TEXT</code> or <code>SECRET_ARN</code>.</p>
+            shard_capacity (int, optional): <p>The number of vCPUs assigned to each elastic cluster shard. Maximum is 64. Allowed values are 2, 4, 8, 16, 32, 64.</p>
+            shard_count (int, optional): <p>The number of shards assigned to the elastic cluster. Maximum is 32.</p>
+            vpc_security_group_ids (list[str], optional): <p>A list of EC2 VPC security groups to associate with the elastic cluster.</p>
+            subnet_ids (list[str], optional): <p>The Amazon EC2 subnet IDs for the elastic cluster.</p>
+            admin_user_password (str, optional): <p>The password associated with the elastic cluster administrator. This password can contain any printable ASCII character except forward slash (/), double quote ("), or the "at" symbol (@).</p> <p> <i>Constraints</i>: Must contain from 8 to 100 characters.</p>
+            client_token (str, optional): <p>The client token for the elastic cluster.</p>
+            preferred_maintenance_window (str, optional): <p>The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).</p> <p> <i>Format</i>: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p> <i>Default</i>: a 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week.</p> <p> <i>Valid days</i>: Mon, Tue, Wed, Thu, Fri, Sat, Sun</p> <p> <i>Constraints</i>: Minimum 30-minute window.</p>
+            backup_retention_period (int, optional): <p>The number of days for which automatic snapshots are retained.</p>
+            preferred_backup_window (str, optional): <p>The daily time range during which automated backups are created if automated backups are enabled, as determined by the <code>backupRetentionPeriod</code>.</p>
+            shard_instance_count (int, optional): <p>The number of replica instances applying to all shards in the elastic cluster. A <code>shardInstanceCount</code> value of 1 means there is one writer instance, and any additional instances are replicas that can be used for reads and to improve availability.</p>
 
         Raises:
             capo_docdb_elastic.errors.access_denied_exception.AccessDeniedException: <p>An exception that occurs when there are not sufficient permissions to perform an action.</p>

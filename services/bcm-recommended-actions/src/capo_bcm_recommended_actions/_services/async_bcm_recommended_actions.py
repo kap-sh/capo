@@ -169,9 +169,9 @@ class AsyncBCMRecommendedActionsClient:
         """<p>Returns a list of recommended actions that match the filter criteria.</p>
 
         Args:
-            filter: <p>The criteria that you want all returned recommended actions to match.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
+            filter (capo_bcm_recommended_actions.types.request_filter.RequestFilter, optional): <p>The criteria that you want all returned recommended actions to match.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
 
         Raises:
             capo_bcm_recommended_actions.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

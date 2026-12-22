@@ -71,13 +71,13 @@ class ProgramManagementAccountResource:
         """<p>Creates a new program management account for managing partner relationships.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            program: <p>The program type for the management account.</p>
-            display_name: <p>A human-readable name for the program management account.</p>
-            account_id: <p>The AWS account ID to associate with the program management account.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the program management account.</p>
-            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            program (capo_partnercentral_channel.types.program.Program): <p>The program type for the management account.</p>
+            display_name (str): <p>A human-readable name for the program management account.</p>
+            account_id (str): <p>The AWS account ID to associate with the program management account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the program management account.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -153,10 +153,10 @@ class ProgramManagementAccountResource:
         """<p>Updates the properties of a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to update.</p>
-            revision: <p>The current revision number of the program management account.</p>
-            display_name: <p>The new display name for the program management account.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to update.</p>
+            revision (str, optional): <p>The current revision number of the program management account.</p>
+            display_name (str, optional): <p>The new display name for the program management account.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -220,9 +220,9 @@ class ProgramManagementAccountResource:
         """<p>Deletes a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -303,15 +303,15 @@ class ProgramManagementAccountResource:
         """<p>Lists program management accounts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter accounts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            display_names: <p>Filter by display names.</p>
-            programs: <p>Filter by program types.</p>
-            account_ids: <p>Filter by AWS account IDs.</p>
-            statuses: <p>Filter by program management account statuses.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
-            type: <p>Filter by program management account type.</p>
+            catalog (str): <p>The catalog identifier to filter accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            programs (list[capo_partnercentral_channel.types.program.Program], optional): <p>Filter by program types.</p>
+            account_ids (list[str], optional): <p>Filter by AWS account IDs.</p>
+            statuses (list[capo_partnercentral_channel.types.program_management_account_status.ProgramManagementAccountStatus], optional): <p>Filter by program management account statuses.</p>
+            sort (capo_partnercentral_channel.types.list_program_management_accounts_sort_base.ListProgramManagementAccountsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -396,13 +396,13 @@ class AsyncProgramManagementAccountResource:
         """<p>Creates a new program management account for managing partner relationships.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            program: <p>The program type for the management account.</p>
-            display_name: <p>A human-readable name for the program management account.</p>
-            account_id: <p>The AWS account ID to associate with the program management account.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the program management account.</p>
-            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            program (capo_partnercentral_channel.types.program.Program): <p>The program type for the management account.</p>
+            display_name (str): <p>A human-readable name for the program management account.</p>
+            account_id (str): <p>The AWS account ID to associate with the program management account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the program management account.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -479,10 +479,10 @@ class AsyncProgramManagementAccountResource:
         """<p>Updates the properties of a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to update.</p>
-            revision: <p>The current revision number of the program management account.</p>
-            display_name: <p>The new display name for the program management account.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to update.</p>
+            revision (str, optional): <p>The current revision number of the program management account.</p>
+            display_name (str, optional): <p>The new display name for the program management account.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -547,9 +547,9 @@ class AsyncProgramManagementAccountResource:
         """<p>Deletes a program management account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the program management account.</p>
-            identifier: <p>The unique identifier of the program management account to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the program management account.</p>
+            identifier (str): <p>The unique identifier of the program management account to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -631,15 +631,15 @@ class AsyncProgramManagementAccountResource:
         """<p>Lists program management accounts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter accounts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            display_names: <p>Filter by display names.</p>
-            programs: <p>Filter by program types.</p>
-            account_ids: <p>Filter by AWS account IDs.</p>
-            statuses: <p>Filter by program management account statuses.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
-            type: <p>Filter by program management account type.</p>
+            catalog (str): <p>The catalog identifier to filter accounts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            programs (list[capo_partnercentral_channel.types.program.Program], optional): <p>Filter by program types.</p>
+            account_ids (list[str], optional): <p>Filter by AWS account IDs.</p>
+            statuses (list[capo_partnercentral_channel.types.program_management_account_status.ProgramManagementAccountStatus], optional): <p>Filter by program management account statuses.</p>
+            sort (capo_partnercentral_channel.types.list_program_management_accounts_sort_base.ListProgramManagementAccountsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
+            type (capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType, optional): <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

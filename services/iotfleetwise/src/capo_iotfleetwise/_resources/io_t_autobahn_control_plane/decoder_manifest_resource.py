@@ -81,13 +81,13 @@ class DecoderManifestResource:
         """<p>Creates the decoder manifest associated with a model manifest. To create a decoder manifest, the following must be true:</p> <ul> <li> <p>Every signal decoder has a unique name.</p> </li> <li> <p>Each signal decoder is associated with a network interface.</p> </li> <li> <p>Each network interface has a unique ID.</p> </li> <li> <p>The signal decoders are specified in the model manifest.</p> </li> </ul>
 
         Args:
-            name: <p> The unique name of the decoder manifest to create.</p>
-            description: <p>A brief description of the decoder manifest. </p>
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of the vehicle model (model manifest). </p>
-            signal_decoders: <p> A list of information about signal decoders. </p>
-            network_interfaces: <p> A list of information about available network interfaces. </p>
-            default_for_unmapped_signals: <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
-            tags: <p>Metadata that can be used to manage the decoder manifest.</p>
+            name (str): <p> The unique name of the decoder manifest to create.</p>
+            description (str, optional): <p>A brief description of the decoder manifest. </p>
+            model_manifest_arn (str): <p> The Amazon Resource Name (ARN) of the vehicle model (model manifest). </p>
+            signal_decoders (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of information about signal decoders. </p>
+            network_interfaces (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about available network interfaces. </p>
+            default_for_unmapped_signals (capo_iotfleetwise.types.default_for_unmapped_signals_type.DefaultForUnmappedSignalsType, optional): <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the decoder manifest.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -150,7 +150,7 @@ class DecoderManifestResource:
         """<p> Retrieves information about a created decoder manifest. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to retrieve information about. </p>
+            name (str): <p> The name of the decoder manifest to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -222,16 +222,16 @@ class DecoderManifestResource:
         """<p> Updates a decoder manifest.</p> <p>A decoder manifest can only be updated when the status is <code>DRAFT</code>. Only <code>ACTIVE</code> decoder manifests can be associated with vehicles.</p>
 
         Args:
-            name: <p> The name of the decoder manifest to update.</p>
-            description: <p> A brief description of the decoder manifest to update. </p>
-            signal_decoders_to_add: <p> A list of information about decoding additional signals to add to the decoder manifest. </p>
-            signal_decoders_to_update: <p> A list of updated information about decoding signals to update in the decoder manifest. </p>
-            signal_decoders_to_remove: <p> A list of signal decoders to remove from the decoder manifest. </p>
-            network_interfaces_to_add: <p> A list of information about the network interfaces to add to the decoder manifest. </p>
-            network_interfaces_to_update: <p> A list of information about the network interfaces to update in the decoder manifest. </p>
-            network_interfaces_to_remove: <p> A list of network interfaces to remove from the decoder manifest.</p>
-            status: <p> The state of the decoder manifest. If the status is <code>ACTIVE</code>, the decoder manifest can't be edited. If the status is <code>DRAFT</code>, you can edit the decoder manifest. </p>
-            default_for_unmapped_signals: <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
+            name (str): <p> The name of the decoder manifest to update.</p>
+            description (str, optional): <p> A brief description of the decoder manifest to update. </p>
+            signal_decoders_to_add (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of information about decoding additional signals to add to the decoder manifest. </p>
+            signal_decoders_to_update (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of updated information about decoding signals to update in the decoder manifest. </p>
+            signal_decoders_to_remove (list[str], optional): <p> A list of signal decoders to remove from the decoder manifest. </p>
+            network_interfaces_to_add (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about the network interfaces to add to the decoder manifest. </p>
+            network_interfaces_to_update (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about the network interfaces to update in the decoder manifest. </p>
+            network_interfaces_to_remove (list[str], optional): <p> A list of network interfaces to remove from the decoder manifest.</p>
+            status (capo_iotfleetwise.types.manifest_status.ManifestStatus, optional): <p> The state of the decoder manifest. If the status is <code>ACTIVE</code>, the decoder manifest can't be edited. If the status is <code>DRAFT</code>, you can edit the decoder manifest. </p>
+            default_for_unmapped_signals (capo_iotfleetwise.types.default_for_unmapped_signals_type.DefaultForUnmappedSignalsType, optional): <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -301,7 +301,7 @@ class DecoderManifestResource:
         """<p> Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to delete. </p>
+            name (str): <p> The name of the decoder manifest to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -355,10 +355,10 @@ class DecoderManifestResource:
         """<p> Lists decoder manifests. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest) associated with the decoder manifest. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: decoder manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            model_manifest_arn (str, optional): <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest) associated with the decoder manifest. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: decoder manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -413,8 +413,8 @@ class DecoderManifestResource:
         """<p> Creates a decoder manifest using your existing CAN DBC file from your local device. </p> <p>The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to import. </p>
-            network_file_definitions: <p> The file to load into an Amazon Web Services account. </p>
+            name (str): <p> The name of the decoder manifest to import. </p>
+            network_file_definitions (list[capo_iotfleetwise.types.network_file_definition.NetworkFileDefinition]): <p> The file to load into an Amazon Web Services account. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -469,9 +469,9 @@ class DecoderManifestResource:
         """<p> Lists the network interfaces specified in a decoder manifest. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the decoder manifest to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the decoder manifest to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -526,9 +526,9 @@ class DecoderManifestResource:
         """<p> A list of information about signal decoders specified in a decoder manifest. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the decoder manifest to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the decoder manifest to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -598,13 +598,13 @@ class AsyncDecoderManifestResource:
         """<p>Creates the decoder manifest associated with a model manifest. To create a decoder manifest, the following must be true:</p> <ul> <li> <p>Every signal decoder has a unique name.</p> </li> <li> <p>Each signal decoder is associated with a network interface.</p> </li> <li> <p>Each network interface has a unique ID.</p> </li> <li> <p>The signal decoders are specified in the model manifest.</p> </li> </ul>
 
         Args:
-            name: <p> The unique name of the decoder manifest to create.</p>
-            description: <p>A brief description of the decoder manifest. </p>
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of the vehicle model (model manifest). </p>
-            signal_decoders: <p> A list of information about signal decoders. </p>
-            network_interfaces: <p> A list of information about available network interfaces. </p>
-            default_for_unmapped_signals: <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
-            tags: <p>Metadata that can be used to manage the decoder manifest.</p>
+            name (str): <p> The unique name of the decoder manifest to create.</p>
+            description (str, optional): <p>A brief description of the decoder manifest. </p>
+            model_manifest_arn (str): <p> The Amazon Resource Name (ARN) of the vehicle model (model manifest). </p>
+            signal_decoders (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of information about signal decoders. </p>
+            network_interfaces (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about available network interfaces. </p>
+            default_for_unmapped_signals (capo_iotfleetwise.types.default_for_unmapped_signals_type.DefaultForUnmappedSignalsType, optional): <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the decoder manifest.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -668,7 +668,7 @@ class AsyncDecoderManifestResource:
         """<p> Retrieves information about a created decoder manifest. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to retrieve information about. </p>
+            name (str): <p> The name of the decoder manifest to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -741,16 +741,16 @@ class AsyncDecoderManifestResource:
         """<p> Updates a decoder manifest.</p> <p>A decoder manifest can only be updated when the status is <code>DRAFT</code>. Only <code>ACTIVE</code> decoder manifests can be associated with vehicles.</p>
 
         Args:
-            name: <p> The name of the decoder manifest to update.</p>
-            description: <p> A brief description of the decoder manifest to update. </p>
-            signal_decoders_to_add: <p> A list of information about decoding additional signals to add to the decoder manifest. </p>
-            signal_decoders_to_update: <p> A list of updated information about decoding signals to update in the decoder manifest. </p>
-            signal_decoders_to_remove: <p> A list of signal decoders to remove from the decoder manifest. </p>
-            network_interfaces_to_add: <p> A list of information about the network interfaces to add to the decoder manifest. </p>
-            network_interfaces_to_update: <p> A list of information about the network interfaces to update in the decoder manifest. </p>
-            network_interfaces_to_remove: <p> A list of network interfaces to remove from the decoder manifest.</p>
-            status: <p> The state of the decoder manifest. If the status is <code>ACTIVE</code>, the decoder manifest can't be edited. If the status is <code>DRAFT</code>, you can edit the decoder manifest. </p>
-            default_for_unmapped_signals: <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
+            name (str): <p> The name of the decoder manifest to update.</p>
+            description (str, optional): <p> A brief description of the decoder manifest to update. </p>
+            signal_decoders_to_add (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of information about decoding additional signals to add to the decoder manifest. </p>
+            signal_decoders_to_update (list[capo_iotfleetwise.types.signal_decoder.SignalDecoder], optional): <p> A list of updated information about decoding signals to update in the decoder manifest. </p>
+            signal_decoders_to_remove (list[str], optional): <p> A list of signal decoders to remove from the decoder manifest. </p>
+            network_interfaces_to_add (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about the network interfaces to add to the decoder manifest. </p>
+            network_interfaces_to_update (list[capo_iotfleetwise.types.network_interface.NetworkInterface], optional): <p> A list of information about the network interfaces to update in the decoder manifest. </p>
+            network_interfaces_to_remove (list[str], optional): <p> A list of network interfaces to remove from the decoder manifest.</p>
+            status (capo_iotfleetwise.types.manifest_status.ManifestStatus, optional): <p> The state of the decoder manifest. If the status is <code>ACTIVE</code>, the decoder manifest can't be edited. If the status is <code>DRAFT</code>, you can edit the decoder manifest. </p>
+            default_for_unmapped_signals (capo_iotfleetwise.types.default_for_unmapped_signals_type.DefaultForUnmappedSignalsType, optional): <p>Use default decoders for all unmapped signals in the model. You don't need to provide any detailed decoding information.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -821,7 +821,7 @@ class AsyncDecoderManifestResource:
         """<p> Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to delete. </p>
+            name (str): <p> The name of the decoder manifest to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -876,10 +876,10 @@ class AsyncDecoderManifestResource:
         """<p> Lists decoder manifests. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            model_manifest_arn: <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest) associated with the decoder manifest. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            list_response_scope: <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: decoder manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
+            model_manifest_arn (str, optional): <p> The Amazon Resource Name (ARN) of a vehicle model (model manifest) associated with the decoder manifest. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            list_response_scope (capo_iotfleetwise.types.list_response_scope.ListResponseScope, optional): <p>When you set the <code>listResponseScope</code> parameter to <code>METADATA_ONLY</code>, the list response includes: decoder manifest name, Amazon Resource Name (ARN), creation time, and last modification time.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -935,8 +935,8 @@ class AsyncDecoderManifestResource:
         """<p> Creates a decoder manifest using your existing CAN DBC file from your local device. </p> <p>The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file. </p>
 
         Args:
-            name: <p> The name of the decoder manifest to import. </p>
-            network_file_definitions: <p> The file to load into an Amazon Web Services account. </p>
+            name (str): <p> The name of the decoder manifest to import. </p>
+            network_file_definitions (list[capo_iotfleetwise.types.network_file_definition.NetworkFileDefinition]): <p> The file to load into an Amazon Web Services account. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -992,9 +992,9 @@ class AsyncDecoderManifestResource:
         """<p> Lists the network interfaces specified in a decoder manifest. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the decoder manifest to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the decoder manifest to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -1050,9 +1050,9 @@ class AsyncDecoderManifestResource:
         """<p> A list of information about signal decoders specified in a decoder manifest. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the decoder manifest to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            name (str): <p> The name of the decoder manifest to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>

@@ -268,7 +268,7 @@ class MediaPackageV2Client:
         """<p>Lists the tags assigned to a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the CloudWatch resource that you want to view tags for.</p>
+            resource_arn (str): <p>The ARN of the CloudWatch resource that you want to view tags for.</p>
 
         Raises:
             capo_mediapackagev2.errors.validation_exception.ValidationException: <p>The input failed to meet the constraints specified by the AWS service.</p>
@@ -319,8 +319,8 @@ class MediaPackageV2Client:
         """<p>Assigns one of more tags (key-value pairs) to the specified MediaPackage resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the TagResource operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
 
         Args:
-            resource_arn: <p>The ARN of the MediaPackage resource that you're adding tags to.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
+            resource_arn (str): <p>The ARN of the MediaPackage resource that you're adding tags to.</p>
+            tags (dict[str, str]): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
 
         Raises:
             capo_mediapackagev2.errors.validation_exception.ValidationException: <p>The input failed to meet the constraints specified by the AWS service.</p>
@@ -370,8 +370,8 @@ class MediaPackageV2Client:
         """<p>Removes one or more tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the MediaPackage resource that you're removing tags from.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the MediaPackage resource that you're removing tags from.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_mediapackagev2.errors.validation_exception.ValidationException: <p>The input failed to meet the constraints specified by the AWS service.</p>
@@ -427,10 +427,10 @@ class MediaPackageV2Client:
         """<p>Create a channel group to group your channels and origin endpoints. A channel group is the top-level resource that consists of channels and origin endpoints that are associated with it and that provides predictable URLs for stream delivery. All channels and origin endpoints within the channel group are guaranteed to share the DNS. You can create only one channel group with each request. </p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region. You can't use spaces in the name. You can't change the name after you create the channel group.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            description: <p>Enter any descriptive text that helps you to identify the channel group.</p>
-            tags: <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region. You can't use spaces in the name. You can't change the name after you create the channel group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>Enter any descriptive text that helps you to identify the channel group.</p>
+            tags (dict[str, str], optional): <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -493,7 +493,7 @@ class MediaPackageV2Client:
         """<p>Retrieves the specified channel group that's configured in AWS Elemental MediaPackage.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -551,9 +551,9 @@ class MediaPackageV2Client:
         """<p>Update the specified channel group. You can edit the description on a channel group for easier identification later from the AWS Elemental MediaPackage console. You can't edit the name of the channel group.</p> <p>Any edits you make that impact the video output may not be reflected for a few minutes.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            e_tag: <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
-            description: <p>Any descriptive information that you want to add to the channel group for future identification purposes.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            e_tag (str, optional): <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
+            description (str, optional): <p>Any descriptive information that you want to add to the channel group for future identification purposes.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -612,7 +612,7 @@ class MediaPackageV2Client:
         """<p>Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -669,8 +669,8 @@ class MediaPackageV2Client:
         """<p>Retrieves all channel groups that are configured in Elemental MediaPackage.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -770,16 +770,16 @@ class MediaPackageV2Client:
         """<p>Create a channel to start receiving content streams. The channel represents the input to MediaPackage for incoming live content from an encoder such as AWS Elemental MediaLive. The channel receives content, and after packaging it, outputs it through an origin endpoint to downstream devices (such as video players or CDNs) that request the content. You can create only one channel with each request. We recommend that you spread out channels between channel groups, such as putting redundant channels in the same AWS Region in different channel groups.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. You can't change the name after you create the channel.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            input_type: <p>The input type is an immutable field. It defines whether the channel allows CMAF ingest, HLS ingest, or server-side multiview output. Multiview channels receive no ingest of their own. If unprovided, the value defaults to HLS.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>HLS</code> - The HLS streaming specification (which defines M3U8 manifests and TS segments).</p> </li> <li> <p> <code>CMAF</code> - The DASH-IF CMAF Ingest specification (which defines CMAF segments with optional DASH manifests).</p> </li> <li> <p> <code>MULTIVIEW</code> – Server-side multiview. The channel receives no ingest of its own. Instead, it composites video from the source channels in its <code>MultiviewConfiguration</code> into a single tiled output stream.</p> </li> </ul>
-            description: <p>Enter any descriptive text that helps you to identify the channel.</p>
-            input_switch_configuration: <p>The configuration for input switching based on the media quality confidence score (MQCS) as provided from AWS Elemental MediaLive. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
-            output_header_configuration: <p>The settings for what common media server data (CMSD) headers AWS Elemental MediaPackage includes in responses to the CDN. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
-            multiview_configuration: <p>The multiview configuration for the channel. This setting is required when <code>InputType</code> is <code>MULTIVIEW</code>, and can't be set for any other input type.</p>
-            output_locking_mode: <p>The output locking mode for the channel. This setting is only valid when <code>InputType</code> is <code>CMAF</code>. This value is immutable after channel creation. If you don't specify a value, the default is <code>EPOCH_LOCKED</code>.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>EPOCH_LOCKED</code> - The channel uses epoch-locked behavior with deterministic sequence numbering and fixed segment boundaries aligned to epoch time. This mode supports cross-region synchronization and failover.</p> </li> <li> <p> <code>NON_EPOCH_LOCKED</code> - The channel uses non-epoch-locked behavior with duration-based segment combining and monotonically increasing sequence numbers starting from 0. This mode does not support cross-region synchronization or failover.</p> </li> </ul>
-            tags: <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. You can't change the name after you create the channel.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            input_type (capo_mediapackagev2.types.input_type.InputType, optional): <p>The input type is an immutable field. It defines whether the channel allows CMAF ingest, HLS ingest, or server-side multiview output. Multiview channels receive no ingest of their own. If unprovided, the value defaults to HLS.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>HLS</code> - The HLS streaming specification (which defines M3U8 manifests and TS segments).</p> </li> <li> <p> <code>CMAF</code> - The DASH-IF CMAF Ingest specification (which defines CMAF segments with optional DASH manifests).</p> </li> <li> <p> <code>MULTIVIEW</code> – Server-side multiview. The channel receives no ingest of its own. Instead, it composites video from the source channels in its <code>MultiviewConfiguration</code> into a single tiled output stream.</p> </li> </ul>
+            description (str, optional): <p>Enter any descriptive text that helps you to identify the channel.</p>
+            input_switch_configuration (capo_mediapackagev2.types.input_switch_configuration.InputSwitchConfiguration, optional): <p>The configuration for input switching based on the media quality confidence score (MQCS) as provided from AWS Elemental MediaLive. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
+            output_header_configuration (capo_mediapackagev2.types.output_header_configuration.OutputHeaderConfiguration, optional): <p>The settings for what common media server data (CMSD) headers AWS Elemental MediaPackage includes in responses to the CDN. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
+            multiview_configuration (capo_mediapackagev2.types.multiview_configuration.MultiviewConfiguration, optional): <p>The multiview configuration for the channel. This setting is required when <code>InputType</code> is <code>MULTIVIEW</code>, and can't be set for any other input type.</p>
+            output_locking_mode (capo_mediapackagev2.types.output_locking_mode.OutputLockingMode, optional): <p>The output locking mode for the channel. This setting is only valid when <code>InputType</code> is <code>CMAF</code>. This value is immutable after channel creation. If you don't specify a value, the default is <code>EPOCH_LOCKED</code>.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>EPOCH_LOCKED</code> - The channel uses epoch-locked behavior with deterministic sequence numbering and fixed segment boundaries aligned to epoch time. This mode supports cross-region synchronization and failover.</p> </li> <li> <p> <code>NON_EPOCH_LOCKED</code> - The channel uses non-epoch-locked behavior with duration-based segment combining and monotonically increasing sequence numbers starting from 0. This mode does not support cross-region synchronization or failover.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -857,8 +857,8 @@ class MediaPackageV2Client:
         """<p>Retrieves the specified channel that's configured in AWS Elemental MediaPackage.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -930,13 +930,13 @@ class MediaPackageV2Client:
         """<p>Update the specified channel. You can edit if MediaPackage sends ingest or egress access logs to the CloudWatch log group, if content will be encrypted, the description on a channel, and your channel's policy settings. You can't edit the name of the channel or CloudFront distribution details.</p> <p>Any edits you make that impact the video output may not be reflected for a few minutes.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            e_tag: <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
-            description: <p>Any descriptive information that you want to add to the channel for future identification purposes.</p>
-            input_switch_configuration: <p>The configuration for input switching based on the media quality confidence score (MQCS) as provided from AWS Elemental MediaLive. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
-            output_header_configuration: <p>The settings for what common media server data (CMSD) headers AWS Elemental MediaPackage includes in responses to the CDN. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
-            multiview_configuration: <p>The multiview configuration for the channel. This setting is required when the channel's <code>InputType</code> is <code>MULTIVIEW</code>, and can't be set for any other input type. Because <code>InputType</code> is immutable, you can change a multiview channel's sources and layouts. You can't add or remove the multiview configuration itself.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            e_tag (str, optional): <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
+            description (str, optional): <p>Any descriptive information that you want to add to the channel for future identification purposes.</p>
+            input_switch_configuration (capo_mediapackagev2.types.input_switch_configuration.InputSwitchConfiguration, optional): <p>The configuration for input switching based on the media quality confidence score (MQCS) as provided from AWS Elemental MediaLive. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
+            output_header_configuration (capo_mediapackagev2.types.output_header_configuration.OutputHeaderConfiguration, optional): <p>The settings for what common media server data (CMSD) headers AWS Elemental MediaPackage includes in responses to the CDN. This setting is valid only when <code>InputType</code> is <code>CMAF</code>.</p>
+            multiview_configuration (capo_mediapackagev2.types.multiview_configuration.MultiviewConfiguration, optional): <p>The multiview configuration for the channel. This setting is required when the channel's <code>InputType</code> is <code>MULTIVIEW</code>, and can't be set for any other input type. Because <code>InputType</code> is immutable, you can change a multiview channel's sources and layouts. You can't add or remove the multiview configuration itself.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1006,8 +1006,8 @@ class MediaPackageV2Client:
         """<p>Delete a channel to stop AWS Elemental MediaPackage from receiving further content. You must delete the channel's origin endpoints before you can delete the channel.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1066,9 +1066,9 @@ class MediaPackageV2Client:
         """<p>Retrieves all channels in a specific channel group that are configured in AWS Elemental MediaPackage.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1153,8 +1153,8 @@ class MediaPackageV2Client:
         """<p>Resetting the channel can help to clear errors from misconfigurations in the encoder. A reset refreshes the ingest stream and removes previous content. </p> <p> Be sure to stop the encoder before you reset the channel, and wait at least 30 seconds before you restart the encoder. </p>
 
         Args:
-            channel_group_name: <p>The name of the channel group that contains the channel that you are resetting.</p>
-            channel_name: <p>The name of the channel that you are resetting.</p>
+            channel_group_name (str): <p>The name of the channel group that contains the channel that you are resetting.</p>
+            channel_name (str): <p>The name of the channel that you are resetting.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1214,9 +1214,9 @@ class MediaPackageV2Client:
         """<p>Attaches an IAM policy to the specified channel. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources. You can attach only one policy with each request.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            policy: <p>The policy to attach to the specified channel.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            policy (str): <p>The policy to attach to the specified channel.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1276,8 +1276,8 @@ class MediaPackageV2Client:
         """<p>Retrieves the specified channel policy that's configured in AWS Elemental MediaPackage. With policies, you can specify who has access to AWS resources and what actions they can perform on those resources.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1333,8 +1333,8 @@ class MediaPackageV2Client:
         """<p>Delete a channel policy.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1422,22 +1422,22 @@ class MediaPackageV2Client:
         """<p>The endpoint is attached to a channel, and represents the output of the live content. You can associate multiple endpoints to a single channel. Each endpoint gives players and downstream CDNs (such as Amazon CloudFront) access to the content for playback. Content can't be served from a channel until it has an endpoint. You can create only one endpoint with each request. </p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and must be unique for your account in the AWS Region and channel. You can't use spaces in the name. You can't change the name after you create the endpoint.</p>
-            container_type: <p>The type of container to attach to this origin endpoint. A container type is a file format that encapsulates one or more media streams, such as audio and video, into a single file. You can't change the container type after you create the endpoint.</p>
-            segment: <p>The segment configuration, including the segment name, duration, and other configuration values.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            description: <p>Enter any descriptive text that helps you to identify the origin endpoint.</p>
-            startover_window_seconds: <p>The size of the window (in seconds) to create a window of the live stream that's available for on-demand viewing. Viewers can start-over or catch-up on content that falls within the window. The maximum startover window is 1,209,600 seconds (14 days).</p>
-            hls_manifests: <p>An HTTP live streaming (HLS) manifest configuration.</p>
-            low_latency_hls_manifests: <p>A low-latency HLS manifest configuration.</p>
-            dash_manifests: <p>A DASH manifest configuration.</p>
-            mss_manifests: <p>A list of Microsoft Smooth Streaming (MSS) manifest configurations for the origin endpoint. You can configure multiple MSS manifests to provide different streaming experiences or to support different client requirements.</p>
-            force_endpoint_error_configuration: <p>The failover settings for the endpoint.</p>
-            uri_separator: <p>The separator character to use in generated URIs for this origin endpoint. This setting applies to all manifest types on the endpoint. If you don't specify a value, the default is <code>UNDERSCORE</code>.</p>
-            stream_name_output_mode: <p>The output mode for stream names in egress manifests. This setting is valid only when the associated channel's <code>InputType</code> is <code>HLS</code>. You can't change the stream name output mode after you create the endpoint.</p> <p> <code>INDEX</code> uses numeric indices for stream names (for example, 1, 2, 3). <code>PASSTHROUGH_NAME</code> uses the stream names from the input manifest. If you don't specify a value, the default is <code>INDEX</code>.</p>
-            tags: <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and must be unique for your account in the AWS Region and channel. You can't use spaces in the name. You can't change the name after you create the endpoint.</p>
+            container_type (capo_mediapackagev2.types.container_type.ContainerType): <p>The type of container to attach to this origin endpoint. A container type is a file format that encapsulates one or more media streams, such as audio and video, into a single file. You can't change the container type after you create the endpoint.</p>
+            segment (capo_mediapackagev2.types.segment.Segment, optional): <p>The segment configuration, including the segment name, duration, and other configuration values.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>Enter any descriptive text that helps you to identify the origin endpoint.</p>
+            startover_window_seconds (int, optional): <p>The size of the window (in seconds) to create a window of the live stream that's available for on-demand viewing. Viewers can start-over or catch-up on content that falls within the window. The maximum startover window is 1,209,600 seconds (14 days).</p>
+            hls_manifests (list[capo_mediapackagev2.types.create_hls_manifest_configuration.CreateHlsManifestConfiguration], optional): <p>An HTTP live streaming (HLS) manifest configuration.</p>
+            low_latency_hls_manifests (list[capo_mediapackagev2.types.create_low_latency_hls_manifest_configuration.CreateLowLatencyHlsManifestConfiguration], optional): <p>A low-latency HLS manifest configuration.</p>
+            dash_manifests (list[capo_mediapackagev2.types.create_dash_manifest_configuration.CreateDashManifestConfiguration], optional): <p>A DASH manifest configuration.</p>
+            mss_manifests (list[capo_mediapackagev2.types.create_mss_manifest_configuration.CreateMssManifestConfiguration], optional): <p>A list of Microsoft Smooth Streaming (MSS) manifest configurations for the origin endpoint. You can configure multiple MSS manifests to provide different streaming experiences or to support different client requirements.</p>
+            force_endpoint_error_configuration (capo_mediapackagev2.types.force_endpoint_error_configuration.ForceEndpointErrorConfiguration, optional): <p>The failover settings for the endpoint.</p>
+            uri_separator (capo_mediapackagev2.types.uri_separator.UriSeparator, optional): <p>The separator character to use in generated URIs for this origin endpoint. This setting applies to all manifest types on the endpoint. If you don't specify a value, the default is <code>UNDERSCORE</code>.</p>
+            stream_name_output_mode (capo_mediapackagev2.types.stream_name_output_mode.StreamNameOutputMode, optional): <p>The output mode for stream names in egress manifests. This setting is valid only when the associated channel's <code>InputType</code> is <code>HLS</code>. You can't change the stream name output mode after you create the endpoint.</p> <p> <code>INDEX</code> uses numeric indices for stream names (for example, 1, 2, 3). <code>PASSTHROUGH_NAME</code> uses the stream names from the input manifest. If you don't specify a value, the default is <code>INDEX</code>.</p>
+            tags (dict[str, str], optional): <p>A comma-separated list of tag key:value pairs that you define. For example:</p> <p> <code>"Key1": "Value1",</code> </p> <p> <code>"Key2": "Value2"</code> </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1531,9 +1531,9 @@ class MediaPackageV2Client:
         """<p>Retrieves the specified origin endpoint that's configured in AWS Elemental MediaPackage to obtain its playback URL and to view the packaging settings that it's currently using.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1622,21 +1622,21 @@ class MediaPackageV2Client:
         """<p>Update the specified origin endpoint. Edit the packaging preferences on an endpoint to optimize the viewing experience. You can't edit the name of the endpoint.</p> <p>Any edits you make that impact the video output may not be reflected for a few minutes.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
-            container_type: <p>The type of container attached to this origin endpoint. A container type is a file format that encapsulates one or more media streams, such as audio and video, into a single file. </p>
-            segment: <p>The segment configuration, including the segment name, duration, and other configuration values.</p>
-            description: <p>Any descriptive information that you want to add to the origin endpoint for future identification purposes.</p>
-            startover_window_seconds: <p>The size of the window (in seconds) to create a window of the live stream that's available for on-demand viewing. Viewers can start-over or catch-up on content that falls within the window. The maximum startover window is 1,209,600 seconds (14 days).</p>
-            hls_manifests: <p>An HTTP live streaming (HLS) manifest configuration.</p>
-            low_latency_hls_manifests: <p>A low-latency HLS manifest configuration.</p>
-            dash_manifests: <p>A DASH manifest configuration.</p>
-            mss_manifests: <p>A list of Microsoft Smooth Streaming (MSS) manifest configurations to update for the origin endpoint. This replaces the existing MSS manifest configurations.</p>
-            force_endpoint_error_configuration: <p>The failover settings for the endpoint.</p>
-            uri_separator: <p>The separator character to use in generated URIs for this origin endpoint. This setting applies to all manifest types on the endpoint. If you don't specify a value in the update request, the current value is preserved.</p>
-            stream_name_output_mode: <p>The output mode for stream names in egress manifests. If you provide a value, it must match the current value. You can't change the stream name output mode after you create the endpoint.</p>
-            e_tag: <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            container_type (capo_mediapackagev2.types.container_type.ContainerType): <p>The type of container attached to this origin endpoint. A container type is a file format that encapsulates one or more media streams, such as audio and video, into a single file. </p>
+            segment (capo_mediapackagev2.types.segment.Segment, optional): <p>The segment configuration, including the segment name, duration, and other configuration values.</p>
+            description (str, optional): <p>Any descriptive information that you want to add to the origin endpoint for future identification purposes.</p>
+            startover_window_seconds (int, optional): <p>The size of the window (in seconds) to create a window of the live stream that's available for on-demand viewing. Viewers can start-over or catch-up on content that falls within the window. The maximum startover window is 1,209,600 seconds (14 days).</p>
+            hls_manifests (list[capo_mediapackagev2.types.create_hls_manifest_configuration.CreateHlsManifestConfiguration], optional): <p>An HTTP live streaming (HLS) manifest configuration.</p>
+            low_latency_hls_manifests (list[capo_mediapackagev2.types.create_low_latency_hls_manifest_configuration.CreateLowLatencyHlsManifestConfiguration], optional): <p>A low-latency HLS manifest configuration.</p>
+            dash_manifests (list[capo_mediapackagev2.types.create_dash_manifest_configuration.CreateDashManifestConfiguration], optional): <p>A DASH manifest configuration.</p>
+            mss_manifests (list[capo_mediapackagev2.types.create_mss_manifest_configuration.CreateMssManifestConfiguration], optional): <p>A list of Microsoft Smooth Streaming (MSS) manifest configurations to update for the origin endpoint. This replaces the existing MSS manifest configurations.</p>
+            force_endpoint_error_configuration (capo_mediapackagev2.types.force_endpoint_error_configuration.ForceEndpointErrorConfiguration, optional): <p>The failover settings for the endpoint.</p>
+            uri_separator (capo_mediapackagev2.types.uri_separator.UriSeparator, optional): <p>The separator character to use in generated URIs for this origin endpoint. This setting applies to all manifest types on the endpoint. If you don't specify a value in the update request, the current value is preserved.</p>
+            stream_name_output_mode (capo_mediapackagev2.types.stream_name_output_mode.StreamNameOutputMode, optional): <p>The output mode for stream names in egress manifests. If you provide a value, it must match the current value. You can't change the stream name output mode after you create the endpoint.</p>
+            e_tag (str, optional): <p>The expected current Entity Tag (ETag) for the resource. If the specified ETag does not match the resource's current entity tag, the update request will be rejected.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1724,9 +1724,9 @@ class MediaPackageV2Client:
         """<p>Origin endpoints can serve content until they're deleted. Delete the endpoint if it should no longer respond to playback requests. You must delete all endpoints from a channel before you can delete the channel.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1786,10 +1786,10 @@ class MediaPackageV2Client:
         """<p>Retrieves all origin endpoints in a specific channel that are configured in AWS Elemental MediaPackage.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>The pagination token from the GET list request. Use the token to fetch the next page of results.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1878,9 +1878,9 @@ class MediaPackageV2Client:
         """<p>Resetting the origin endpoint can help to resolve unexpected behavior and other content packaging issues. It also helps to preserve special events when you don't want the previous content to be available for viewing. A reset clears out all previous content from the origin endpoint.</p> <p>MediaPackage might return old content from this endpoint in the first 30 seconds after the endpoint reset. For best results, when possible, wait 30 seconds from endpoint reset to send playback requests to this endpoint. </p>
 
         Args:
-            channel_group_name: <p>The name of the channel group that contains the channel with the origin endpoint that you are resetting.</p>
-            channel_name: <p>The name of the channel with the origin endpoint that you are resetting.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint that you are resetting.</p>
+            channel_group_name (str): <p>The name of the channel group that contains the channel with the origin endpoint that you are resetting.</p>
+            channel_name (str): <p>The name of the channel with the origin endpoint that you are resetting.</p>
+            origin_endpoint_name (str): <p>The name of the origin endpoint that you are resetting.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -1943,11 +1943,11 @@ class MediaPackageV2Client:
         """<p>Attaches an IAM policy to the specified origin endpoint. You can attach only one policy with each request.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
-            policy: <p>The policy to attach to the specified origin endpoint.</p>
-            cdn_auth_configuration: <p>The settings for using authorization headers between the MediaPackage endpoint and your CDN. </p> <p>For information about CDN authorization, see <a href="https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth.html">CDN authorization in Elemental MediaPackage</a> in the MediaPackage user guide. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            policy (str): <p>The policy to attach to the specified origin endpoint.</p>
+            cdn_auth_configuration (capo_mediapackagev2.types.cdn_auth_configuration.CdnAuthConfiguration, optional): <p>The settings for using authorization headers between the MediaPackage endpoint and your CDN. </p> <p>For information about CDN authorization, see <a href="https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth.html">CDN authorization in Elemental MediaPackage</a> in the MediaPackage user guide. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2009,9 +2009,9 @@ class MediaPackageV2Client:
         """<p>Retrieves the specified origin endpoint policy that's configured in AWS Elemental MediaPackage.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2069,9 +2069,9 @@ class MediaPackageV2Client:
         """<p>Delete an origin endpoint policy.</p>
 
         Args:
-            channel_group_name: <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
-            channel_name: <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
-            origin_endpoint_name: <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
+            channel_group_name (str): <p>The name that describes the channel group. The name is the primary identifier for the channel group, and must be unique for your account in the AWS Region.</p>
+            channel_name (str): <p>The name that describes the channel. The name is the primary identifier for the channel, and must be unique for your account in the AWS Region and channel group. </p>
+            origin_endpoint_name (str): <p>The name that describes the origin endpoint. The name is the primary identifier for the origin endpoint, and and must be unique for your account in the AWS Region and channel. </p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2144,16 +2144,16 @@ class MediaPackageV2Client:
         """<p>Creates a new harvest job to export content from a MediaPackage v2 channel to an S3 bucket.</p>
 
         Args:
-            channel_group_name: <p>The name of the channel group containing the channel from which to harvest content.</p>
-            channel_name: <p>The name of the channel from which to harvest content.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint from which to harvest content.</p>
-            description: <p>An optional description for the harvest job.</p>
-            harvested_manifests: <p>A list of manifests to be harvested.</p>
-            schedule_configuration: <p>The configuration for when the harvest job should run, including start and end times.</p>
-            destination: <p>The S3 destination where the harvested content will be placed.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            harvest_job_name: <p>A name for the harvest job. This name must be unique within the channel.</p>
-            tags: <p>A collection of tags associated with the harvest job.</p>
+            channel_group_name (str): <p>The name of the channel group containing the channel from which to harvest content.</p>
+            channel_name (str): <p>The name of the channel from which to harvest content.</p>
+            origin_endpoint_name (str): <p>The name of the origin endpoint from which to harvest content.</p>
+            description (str, optional): <p>An optional description for the harvest job.</p>
+            harvested_manifests (capo_mediapackagev2.types.harvested_manifests.HarvestedManifests): <p>A list of manifests to be harvested.</p>
+            schedule_configuration (capo_mediapackagev2.types.harvester_schedule_configuration.HarvesterScheduleConfiguration): <p>The configuration for when the harvest job should run, including start and end times.</p>
+            destination (capo_mediapackagev2.types.destination.Destination): <p>The S3 destination where the harvested content will be placed.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            harvest_job_name (str, optional): <p>A name for the harvest job. This name must be unique within the channel.</p>
+            tags (dict[str, str], optional): <p>A collection of tags associated with the harvest job.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2226,10 +2226,10 @@ class MediaPackageV2Client:
         """<p>Retrieves the details of a specific harvest job.</p>
 
         Args:
-            channel_group_name: <p>The name of the channel group containing the channel associated with the harvest job.</p>
-            channel_name: <p>The name of the channel associated with the harvest job.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint associated with the harvest job.</p>
-            harvest_job_name: <p>The name of the harvest job to retrieve.</p>
+            channel_group_name (str): <p>The name of the channel group containing the channel associated with the harvest job.</p>
+            channel_name (str): <p>The name of the channel associated with the harvest job.</p>
+            origin_endpoint_name (str): <p>The name of the origin endpoint associated with the harvest job.</p>
+            harvest_job_name (str): <p>The name of the harvest job to retrieve.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2292,13 +2292,13 @@ class MediaPackageV2Client:
         """Wait for harvest_job_finished.
 
         Args:
-            channel_group_name: <p>The name of the channel group containing the channel associated with the harvest job.</p>
-            channel_name: <p>The name of the channel associated with the harvest job.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint associated with the harvest job.</p>
-            harvest_job_name: <p>The name of the harvest job to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_group_name (str): <p>The name of the channel group containing the channel associated with the harvest job.</p>
+            channel_name (str): <p>The name of the channel associated with the harvest job.</p>
+            origin_endpoint_name (str): <p>The name of the origin endpoint associated with the harvest job.</p>
+            harvest_job_name (str): <p>The name of the harvest job to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2366,11 +2366,11 @@ class MediaPackageV2Client:
         """<p>Cancels an in-progress harvest job.</p>
 
         Args:
-            channel_group_name: <p>The name of the channel group containing the channel from which the harvest job is running.</p>
-            channel_name: <p>The name of the channel from which the harvest job is running.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint that the harvest job is harvesting from. This cannot be changed after the harvest job is submitted.</p>
-            harvest_job_name: <p>The name of the harvest job to cancel. This name must be unique within the channel and cannot be changed after the harvest job is submitted.</p>
-            e_tag: <p>The current Entity Tag (ETag) associated with the harvest job. Used for concurrency control.</p>
+            channel_group_name (str): <p>The name of the channel group containing the channel from which the harvest job is running.</p>
+            channel_name (str): <p>The name of the channel from which the harvest job is running.</p>
+            origin_endpoint_name (str): <p>The name of the origin endpoint that the harvest job is harvesting from. This cannot be changed after the harvest job is submitted.</p>
+            harvest_job_name (str): <p>The name of the harvest job to cancel. This name must be unique within the channel and cannot be changed after the harvest job is submitted.</p>
+            e_tag (str, optional): <p>The current Entity Tag (ETag) associated with the harvest job. Used for concurrency control.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>
@@ -2443,12 +2443,12 @@ class MediaPackageV2Client:
         """<p>Retrieves a list of harvest jobs that match the specified criteria.</p>
 
         Args:
-            channel_group_name: <p>The name of the channel group to filter the harvest jobs by. If specified, only harvest jobs associated with channels in this group will be returned.</p>
-            channel_name: <p>The name of the channel to filter the harvest jobs by. If specified, only harvest jobs associated with this channel will be returned.</p>
-            origin_endpoint_name: <p>The name of the origin endpoint to filter the harvest jobs by. If specified, only harvest jobs associated with this origin endpoint will be returned.</p>
-            status: <p>The status to filter the harvest jobs by. If specified, only harvest jobs with this status will be returned.</p>
-            max_results: <p>The maximum number of harvest jobs to return in a single request. If not specified, a default value will be used.</p>
-            next_token: <p>A token used for pagination. Provide this value in subsequent requests to retrieve the next set of results.</p>
+            channel_group_name (str): <p>The name of the channel group to filter the harvest jobs by. If specified, only harvest jobs associated with channels in this group will be returned.</p>
+            channel_name (str, optional): <p>The name of the channel to filter the harvest jobs by. If specified, only harvest jobs associated with this channel will be returned.</p>
+            origin_endpoint_name (str, optional): <p>The name of the origin endpoint to filter the harvest jobs by. If specified, only harvest jobs associated with this origin endpoint will be returned.</p>
+            status (capo_mediapackagev2.types.harvest_job_status.HarvestJobStatus, optional): <p>The status to filter the harvest jobs by. If specified, only harvest jobs with this status will be returned.</p>
+            max_results (int, optional): <p>The maximum number of harvest jobs to return in a single request. If not specified, a default value will be used.</p>
+            next_token (str, optional): <p>A token used for pagination. Provide this value in subsequent requests to retrieve the next set of results.</p>
 
         Raises:
             capo_mediapackagev2.errors.access_denied_exception.AccessDeniedException: <p>Access is denied because either you don't have permissions to perform the requested operation or MediaPackage is getting throttling errors with CDN authorization. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access Management in the IAM User Guide. Or, if you're using CDN authorization, you will receive this exception if MediaPackage receives a throttling error from Secrets Manager.</p>

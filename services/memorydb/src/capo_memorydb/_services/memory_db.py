@@ -304,8 +304,8 @@ class MemoryDBClient:
         """<p>Apply the service update to a list of clusters supplied. For more information on service updates and applying them, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/managing-updates.html#applying-updates">Applying the service updates</a>.</p>
 
         Args:
-            cluster_names: <p>The cluster names to apply the updates.</p>
-            service_update: <p>The unique ID of the service update</p>
+            cluster_names (list[str]): <p>The cluster names to apply the updates.</p>
+            service_update (capo_memorydb.types.service_update_request.ServiceUpdateRequest, optional): <p>The unique ID of the service update</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>The specified parameter value is not valid.</p>
@@ -370,11 +370,11 @@ class MemoryDBClient:
         """<p>Makes a copy of an existing snapshot.</p>
 
         Args:
-            source_snapshot_name: <p>The name of an existing snapshot from which to make a copy.</p>
-            target_snapshot_name: <p>A name for the snapshot copy. MemoryDB does not permit overwriting a snapshot, therefore this name must be unique within its context - MemoryDB or an Amazon S3 bucket if exporting.</p>
-            target_bucket: <p>The Amazon S3 bucket to which the snapshot is exported. This parameter is used only when exporting a snapshot for external access. When using this parameter to export a snapshot, be sure MemoryDB has the needed permissions to this S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/snapshots-exporting.html">Step 2: Grant MemoryDB Access to Your Amazon S3 Bucket</a>. </p>
-            kms_key_id: <p>The ID of the KMS key used to encrypt the target snapshot.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            source_snapshot_name (str): <p>The name of an existing snapshot from which to make a copy.</p>
+            target_snapshot_name (str): <p>A name for the snapshot copy. MemoryDB does not permit overwriting a snapshot, therefore this name must be unique within its context - MemoryDB or an Amazon S3 bucket if exporting.</p>
+            target_bucket (str, optional): <p>The Amazon S3 bucket to which the snapshot is exported. This parameter is used only when exporting a snapshot for external access. When using this parameter to export a snapshot, be sure MemoryDB has the needed permissions to this S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/snapshots-exporting.html">Step 2: Grant MemoryDB Access to Your Amazon S3 Bucket</a>. </p>
+            kms_key_id (str, optional): <p>The ID of the KMS key used to encrypt the target snapshot.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -448,9 +448,9 @@ class MemoryDBClient:
         """<p>Creates an Access Control List. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html">Authenticating users with Access Contol Lists (ACLs)</a>.</p>
 
         Args:
-            acl_name: <p>The name of the Access Control List.</p>
-            user_names: <p>The list of users that belong to the Access Control List.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            acl_name (str): <p>The name of the Access Control List.</p>
+            user_names (list[str], optional): <p>The list of users that belong to the Access Control List.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.acl_already_exists_fault.ACLAlreadyExistsFault: <p>An ACL with the specified name already exists.</p>
@@ -557,32 +557,32 @@ class MemoryDBClient:
         """<p>Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster. This value must be unique as it also serves as the cluster identifier.</p>
-            node_type: <p>The compute and memory capacity of the nodes in the cluster.</p>
-            multi_region_cluster_name: <p>The name of the multi-Region cluster to be created.</p>
-            parameter_group_name: <p>The name of the parameter group associated with the cluster.</p>
-            description: <p>An optional description of the cluster.</p>
-            num_shards: <p>The number of shards the cluster will contain. The default value is 1. </p>
-            num_replicas_per_shard: <p>The number of replicas to apply to each shard. The default value is 1. The maximum is 5. </p>
-            subnet_group_name: <p>The name of the subnet group to be used for the cluster.</p>
-            security_group_ids: <p>A list of security group names to associate with this cluster.</p>
-            maintenance_window: <p>Specifies the weekly time range during which maintenance on the cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period.</p> <p>Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:23:00-mon:01:30</code> </p>
-            port: <p>The port number on which each of the nodes accepts connections.</p>
-            sns_topic_arn: <p>The Amazon Resource Name (ARN) of the Amazon Simple Notification Service (SNS) topic to which notifications are sent.</p>
-            tls_enabled: <p>A flag to enable in-transit encryption on the cluster.</p>
-            kms_key_id: <p>The ID of the KMS key used to encrypt the cluster.</p>
-            snapshot_arns: <p>A list of Amazon Resource Names (ARN) that uniquely identify the RDB snapshot files stored in Amazon S3. The snapshot files are used to populate the new cluster. The Amazon S3 object name in the ARN cannot contain any commas.</p>
-            snapshot_name: <p>The name of a snapshot from which to restore data into the new cluster. The snapshot status changes to restoring while the new cluster is being created.</p>
-            snapshot_retention_limit: <p>The number of days for which MemoryDB retains automatic snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, a snapshot that was taken today is retained for 5 days before being deleted.</p>
-            tags: <p>A list of tags to be added to this resource. Tags are comma-separated key,value pairs (e.g. Key=myKey, Value=myKeyValue. You can include multiple tags as shown following: Key=myKey, Value=myKeyValue Key=mySecondKey, Value=mySecondKeyValue.</p>
-            snapshot_window: <p>The daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of your shard.</p> <p> Example: 05:00-09:00</p> <p> If you do not specify this parameter, MemoryDB automatically chooses an appropriate time range.</p>
-            acl_name: <p>The name of the Access Control List to associate with the cluster.</p>
-            engine: <p>The name of the engine to be used for the cluster.</p>
-            engine_version: <p>The version number of the Redis OSS engine to be used for the cluster.</p>
-            auto_minor_version_upgrade: <p>When set to true, the cluster will automatically receive minor engine version upgrades after launch.</p>
-            data_tiering: <p>Enables data tiering. Data tiering is only supported for clusters using the r6gd node type. This parameter must be set when using r6gd nodes. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/data-tiering.html">Data tiering</a>.</p>
-            network_type: <p>Specifies the IP address type for the cluster. Valid values are 'ipv4', 'ipv6', or 'dual_stack'. When set to 'ipv4', the cluster will only be accessible via IPv4 addresses. When set to 'ipv6', the cluster will only be accessible via IPv6 addresses. When set to 'dual_stack', the cluster will be accessible via both IPv4 and IPv6 addresses. If not specified, the default is 'ipv4'.</p>
-            ip_discovery: <p>The mechanism for discovering IP addresses for the cluster discovery protocol. Valid values are 'ipv4' or 'ipv6'. When set to 'ipv4', cluster discovery functions such as cluster slots, cluster shards, and cluster nodes return IPv4 addresses for cluster nodes. When set to 'ipv6', the cluster discovery functions return IPv6 addresses for cluster nodes. The value must be compatible with the NetworkType parameter. If not specified, the default is 'ipv4'.</p>
+            cluster_name (str): <p>The name of the cluster. This value must be unique as it also serves as the cluster identifier.</p>
+            node_type (str): <p>The compute and memory capacity of the nodes in the cluster.</p>
+            multi_region_cluster_name (str, optional): <p>The name of the multi-Region cluster to be created.</p>
+            parameter_group_name (str, optional): <p>The name of the parameter group associated with the cluster.</p>
+            description (str, optional): <p>An optional description of the cluster.</p>
+            num_shards (int, optional): <p>The number of shards the cluster will contain. The default value is 1. </p>
+            num_replicas_per_shard (int, optional): <p>The number of replicas to apply to each shard. The default value is 1. The maximum is 5. </p>
+            subnet_group_name (str, optional): <p>The name of the subnet group to be used for the cluster.</p>
+            security_group_ids (list[str], optional): <p>A list of security group names to associate with this cluster.</p>
+            maintenance_window (str, optional): <p>Specifies the weekly time range during which maintenance on the cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period.</p> <p>Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:23:00-mon:01:30</code> </p>
+            port (int, optional): <p>The port number on which each of the nodes accepts connections.</p>
+            sns_topic_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Simple Notification Service (SNS) topic to which notifications are sent.</p>
+            tls_enabled (bool, optional): <p>A flag to enable in-transit encryption on the cluster.</p>
+            kms_key_id (str, optional): <p>The ID of the KMS key used to encrypt the cluster.</p>
+            snapshot_arns (list[str], optional): <p>A list of Amazon Resource Names (ARN) that uniquely identify the RDB snapshot files stored in Amazon S3. The snapshot files are used to populate the new cluster. The Amazon S3 object name in the ARN cannot contain any commas.</p>
+            snapshot_name (str, optional): <p>The name of a snapshot from which to restore data into the new cluster. The snapshot status changes to restoring while the new cluster is being created.</p>
+            snapshot_retention_limit (int, optional): <p>The number of days for which MemoryDB retains automatic snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, a snapshot that was taken today is retained for 5 days before being deleted.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. Tags are comma-separated key,value pairs (e.g. Key=myKey, Value=myKeyValue. You can include multiple tags as shown following: Key=myKey, Value=myKeyValue Key=mySecondKey, Value=mySecondKeyValue.</p>
+            snapshot_window (str, optional): <p>The daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of your shard.</p> <p> Example: 05:00-09:00</p> <p> If you do not specify this parameter, MemoryDB automatically chooses an appropriate time range.</p>
+            acl_name (str): <p>The name of the Access Control List to associate with the cluster.</p>
+            engine (str, optional): <p>The name of the engine to be used for the cluster.</p>
+            engine_version (str, optional): <p>The version number of the Redis OSS engine to be used for the cluster.</p>
+            auto_minor_version_upgrade (bool, optional): <p>When set to true, the cluster will automatically receive minor engine version upgrades after launch.</p>
+            data_tiering (bool, optional): <p>Enables data tiering. Data tiering is only supported for clusters using the r6gd node type. This parameter must be set when using r6gd nodes. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/data-tiering.html">Data tiering</a>.</p>
+            network_type (capo_memorydb.types.network_type.NetworkType, optional): <p>Specifies the IP address type for the cluster. Valid values are 'ipv4', 'ipv6', or 'dual_stack'. When set to 'ipv4', the cluster will only be accessible via IPv4 addresses. When set to 'ipv6', the cluster will only be accessible via IPv6 addresses. When set to 'dual_stack', the cluster will be accessible via both IPv4 and IPv6 addresses. If not specified, the default is 'ipv4'.</p>
+            ip_discovery (capo_memorydb.types.ip_discovery.IpDiscovery, optional): <p>The mechanism for discovering IP addresses for the cluster discovery protocol. Valid values are 'ipv4' or 'ipv6'. When set to 'ipv4', cluster discovery functions such as cluster slots, cluster shards, and cluster nodes return IPv4 addresses for cluster nodes. When set to 'ipv6', the cluster discovery functions return IPv6 addresses for cluster nodes. The value must be compatible with the NetworkType parameter. If not specified, the default is 'ipv4'.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -717,15 +717,15 @@ class MemoryDBClient:
         """<p>Creates a new multi-Region cluster.</p>
 
         Args:
-            multi_region_cluster_name_suffix: <p>A suffix to be added to the Multi-Region cluster name. Amazon MemoryDB automatically applies a prefix to the Multi-Region cluster Name when it is created. Each Amazon Region has its own prefix. For instance, a Multi-Region cluster Name created in the US-West-1 region will begin with "virxk", along with the suffix name you provide. The suffix guarantees uniqueness of the Multi-Region cluster name across multiple regions.</p>
-            description: <p>A description for the multi-Region cluster.</p>
-            engine: <p>The name of the engine to be used for the multi-Region cluster.</p>
-            engine_version: <p>The version of the engine to be used for the multi-Region cluster.</p>
-            node_type: <p>The node type to be used for the multi-Region cluster.</p>
-            multi_region_parameter_group_name: <p>The name of the multi-Region parameter group to be associated with the cluster.</p>
-            num_shards: <p>The number of shards for the multi-Region cluster.</p>
-            tls_enabled: <p>Whether to enable TLS encryption for the multi-Region cluster.</p>
-            tags: <p>A list of tags to be applied to the multi-Region cluster.</p>
+            multi_region_cluster_name_suffix (str): <p>A suffix to be added to the Multi-Region cluster name. Amazon MemoryDB automatically applies a prefix to the Multi-Region cluster Name when it is created. Each Amazon Region has its own prefix. For instance, a Multi-Region cluster Name created in the US-West-1 region will begin with "virxk", along with the suffix name you provide. The suffix guarantees uniqueness of the Multi-Region cluster name across multiple regions.</p>
+            description (str, optional): <p>A description for the multi-Region cluster.</p>
+            engine (str, optional): <p>The name of the engine to be used for the multi-Region cluster.</p>
+            engine_version (str, optional): <p>The version of the engine to be used for the multi-Region cluster.</p>
+            node_type (str): <p>The node type to be used for the multi-Region cluster.</p>
+            multi_region_parameter_group_name (str, optional): <p>The name of the multi-Region parameter group to be associated with the cluster.</p>
+            num_shards (int, optional): <p>The number of shards for the multi-Region cluster.</p>
+            tls_enabled (bool, optional): <p>Whether to enable TLS encryption for the multi-Region cluster.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be applied to the multi-Region cluster.</p>
 
         Raises:
             capo_memorydb.errors.cluster_quota_for_customer_exceeded_fault.ClusterQuotaForCustomerExceededFault: <p>The request cannot be processed because it would exceed the maximum number of clusters allowed for this customer.</p>
@@ -806,10 +806,10 @@ class MemoryDBClient:
         """<p>Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/parametergroups.html">Configuring engine parameters using parameter groups</a>. </p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group.</p>
-            family: <p>The name of the parameter group family that the parameter group can be used with.</p>
-            description: <p>An optional description of the parameter group.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            parameter_group_name (str): <p>The name of the parameter group.</p>
+            family (str): <p>The name of the parameter group family that the parameter group can be used with.</p>
+            description (str, optional): <p>An optional description of the parameter group.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -879,10 +879,10 @@ class MemoryDBClient:
         """<p>Creates a copy of an entire cluster at a specific moment in time.</p>
 
         Args:
-            cluster_name: <p>The snapshot is created from this cluster.</p>
-            snapshot_name: <p>A name for the snapshot being created.</p>
-            kms_key_id: <p>The ID of the KMS key used to encrypt the snapshot.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            cluster_name (str): <p>The snapshot is created from this cluster.</p>
+            snapshot_name (str): <p>A name for the snapshot being created.</p>
+            kms_key_id (str, optional): <p>The ID of the KMS key used to encrypt the snapshot.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The specified cluster does not exist.</p>
@@ -953,10 +953,10 @@ class MemoryDBClient:
         """<p>Creates a subnet group. A subnet group is a collection of subnets (typically private) that you can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment. When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that subnet group to choose a subnet and IP addresses within that subnet to associate with your nodes. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/subnetgroups.html">Subnets and subnet groups</a>.</p>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group.</p>
-            description: <p>A description for the subnet group.</p>
-            subnet_ids: <p>A list of VPC subnet IDs for the subnet group.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            subnet_group_name (str): <p>The name of the subnet group.</p>
+            description (str, optional): <p>A description for the subnet group.</p>
+            subnet_ids (list[str]): <p>A list of VPC subnet IDs for the subnet group.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.invalid_subnet.InvalidSubnet: <p>The specified subnet is not valid.</p>
@@ -1026,10 +1026,10 @@ class MemoryDBClient:
         """<p>Creates a MemoryDB user. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html">Authenticating users with Access Contol Lists (ACLs)</a>.</p>
 
         Args:
-            user_name: <p>The name of the user. This value must be unique as it also serves as the user identifier.</p>
-            authentication_mode: <p>Denotes the user's authentication properties, such as whether it requires a password to authenticate.</p>
-            access_string: <p>Access permissions string used for this user.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            user_name (str): <p>The name of the user. This value must be unique as it also serves as the user identifier.</p>
+            authentication_mode (capo_memorydb.types.authentication_mode.AuthenticationMode): <p>Denotes the user's authentication properties, such as whether it requires a password to authenticate.</p>
+            access_string (str): <p>Access permissions string used for this user.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault: <p>A user with the specified name already exists.</p>
@@ -1094,7 +1094,7 @@ class MemoryDBClient:
         """<p>Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html">Authenticating users with Access Contol Lists (ACLs)</a>.</p>
 
         Args:
-            acl_name: <p>The name of the Access Control List to delete.</p>
+            acl_name (str): <p>The name of the Access Control List to delete.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -1154,9 +1154,9 @@ class MemoryDBClient:
         """<p>Deletes a cluster. It also deletes all associated nodes and node endpoints.</p> <note> <p> <code>CreateSnapshot</code> permission is required to create a final snapshot. Without this permission, the API call will fail with an <code>Access Denied</code> exception.</p> </note>
 
         Args:
-            cluster_name: <p>The name of the cluster to be deleted</p>
-            multi_region_cluster_name: <p>The name of the multi-Region cluster to be deleted.</p>
-            final_snapshot_name: <p>The user-supplied name of a final cluster snapshot. This is the unique name that identifies the snapshot. MemoryDB creates the snapshot, and then deletes the cluster immediately afterward.</p>
+            cluster_name (str): <p>The name of the cluster to be deleted</p>
+            multi_region_cluster_name (str, optional): <p>The name of the multi-Region cluster to be deleted.</p>
+            final_snapshot_name (str, optional): <p>The user-supplied name of a final cluster snapshot. This is the unique name that identifies the snapshot. MemoryDB creates the snapshot, and then deletes the cluster immediately afterward.</p>
 
         Raises:
             capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The specified cluster does not exist.</p>
@@ -1221,7 +1221,7 @@ class MemoryDBClient:
         """<p>Deletes an existing multi-Region cluster.</p>
 
         Args:
-            multi_region_cluster_name: <p>The name of the multi-Region cluster to be deleted.</p>
+            multi_region_cluster_name (str): <p>The name of the multi-Region cluster to be deleted.</p>
 
         Raises:
             capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault: <p>The requested operation cannot be performed on the multi-Region cluster in its current state.</p>
@@ -1279,7 +1279,7 @@ class MemoryDBClient:
         """<p>Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters. You cannot delete the default parameter groups in your account.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group to delete.</p>
+            parameter_group_name (str): <p>The name of the parameter group to delete.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -1339,7 +1339,7 @@ class MemoryDBClient:
         """<p>Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to delete.</p>
+            snapshot_name (str): <p>The name of the snapshot to delete.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -1399,7 +1399,7 @@ class MemoryDBClient:
         """<p>Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters.</p>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group to delete.</p>
+            subnet_group_name (str): <p>The name of the subnet group to delete.</p>
 
         Raises:
             capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault: <p>The required service-linked role was not found.</p>
@@ -1457,7 +1457,7 @@ class MemoryDBClient:
         """<p>Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters.</p>
 
         Args:
-            user_name: <p>The name of the user to delete</p>
+            user_name (str): <p>The name of the user to delete</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>The specified parameter value is not valid.</p>
@@ -1519,9 +1519,9 @@ class MemoryDBClient:
         """<p>Returns a list of ACLs.</p>
 
         Args:
-            acl_name: <p>The name of the ACL.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            acl_name (str, optional): <p>The name of the ACL.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -1615,10 +1615,10 @@ class MemoryDBClient:
         """<p>Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cluster if a cluster name is supplied.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
-            show_shard_details: <p>An optional flag that can be included in the request to retrieve information about the individual shard(s).</p>
+            cluster_name (str, optional): <p>The name of the cluster.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            show_shard_details (bool, optional): <p>An optional flag that can be included in the request to retrieve information about the individual shard(s).</p>
 
         Raises:
             capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The specified cluster does not exist.</p>
@@ -1720,12 +1720,12 @@ class MemoryDBClient:
         """<p>Returns a list of the available Redis OSS engine versions.</p>
 
         Args:
-            engine: <p>The name of the engine for which to list available versions.</p>
-            engine_version: <p>The Redis OSS engine version</p>
-            parameter_group_family: <p>The name of a specific parameter group family to return details for.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
-            default_only: <p>If true, specifies that only the default version of the specified engine or engine and major version combination is to be returned.</p>
+            engine (str, optional): <p>The name of the engine for which to list available versions.</p>
+            engine_version (str, optional): <p>The Redis OSS engine version</p>
+            parameter_group_family (str, optional): <p>The name of a specific parameter group family to return details for.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            default_only (bool, optional): <p>If true, specifies that only the default version of the specified engine or engine and major version combination is to be returned.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -1835,13 +1835,13 @@ class MemoryDBClient:
         """<p>Returns events related to clusters, security groups, and parameter groups. You can obtain events specific to a particular cluster, security group, or parameter group by providing the name as a parameter. By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary.</p>
 
         Args:
-            source_name: <p>The identifier of the event source for which events are returned. If not specified, all sources are included in the response.</p>
-            source_type: <p>The event source to retrieve events for. If no value is specified, all events are returned.</p>
-            start_time: <p>The beginning of the time interval to retrieve events for, specified in ISO 8601 format. Example: 2017-03-30T07:03:49.555Z</p>
-            end_time: <p>The end of the time interval for which to retrieve events, specified in ISO 8601 format. Example: 2017-03-30T07:03:49.555Z</p>
-            duration: <p>The number of minutes worth of events to retrieve.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            source_name (str, optional): <p>The identifier of the event source for which events are returned. If not specified, all sources are included in the response.</p>
+            source_type (capo_memorydb.types.source_type.SourceType, optional): <p>The event source to retrieve events for. If no value is specified, all events are returned.</p>
+            start_time (datetime.datetime, optional): <p>The beginning of the time interval to retrieve events for, specified in ISO 8601 format. Example: 2017-03-30T07:03:49.555Z</p>
+            end_time (datetime.datetime, optional): <p>The end of the time interval for which to retrieve events, specified in ISO 8601 format. Example: 2017-03-30T07:03:49.555Z</p>
+            duration (int, optional): <p>The number of minutes worth of events to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -1954,10 +1954,10 @@ class MemoryDBClient:
         """<p>Returns details about one or more multi-Region clusters.</p>
 
         Args:
-            multi_region_cluster_name: <p>The name of a specific multi-Region cluster to describe.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A token to specify where to start paginating.</p>
-            show_cluster_details: <p>Details about the multi-Region cluster.</p>
+            multi_region_cluster_name (str, optional): <p>The name of a specific multi-Region cluster to describe.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating.</p>
+            show_cluster_details (bool, optional): <p>Details about the multi-Region cluster.</p>
 
         Raises:
             capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The specified cluster does not exist.</p>
@@ -2058,9 +2058,9 @@ class MemoryDBClient:
         """<p>Returns a list of multi-region parameter groups.</p>
 
         Args:
-            multi_region_parameter_group_name: <p>The request for information on a specific multi-region parameter group.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            multi_region_parameter_group_name (str, optional): <p>The request for information on a specific multi-region parameter group.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2130,10 +2130,10 @@ class MemoryDBClient:
         """<p>Returns the detailed parameter list for a particular multi-region parameter group.</p>
 
         Args:
-            multi_region_parameter_group_name: <p>The name of the multi-region parameter group to return details for.</p>
-            source: <p>The parameter types to return. Valid values: user | system | engine-default</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            multi_region_parameter_group_name (str): <p>The name of the multi-region parameter group to return details for.</p>
+            source (str, optional): <p>The parameter types to return. Valid values: user | system | engine-default</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2202,9 +2202,9 @@ class MemoryDBClient:
         """<p>Returns a list of parameter group descriptions. If a parameter group name is specified, the list contains only the descriptions for that group.</p>
 
         Args:
-            parameter_group_name: <p>The name of a specific parameter group to return details for.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            parameter_group_name (str, optional): <p>The name of a specific parameter group to return details for.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2297,9 +2297,9 @@ class MemoryDBClient:
         """<p>Returns the detailed parameter list for a particular parameter group.</p>
 
         Args:
-            parameter_group_name: <p>he name of a specific parameter group to return details for.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            parameter_group_name (str): <p>he name of a specific parameter group to return details for.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2398,13 +2398,13 @@ class MemoryDBClient:
         """<p>Returns information about reserved nodes for this account, or about a specified reserved node.</p>
 
         Args:
-            reservation_id: <p>The reserved node identifier filter value. Use this parameter to show only the reservation that matches the specified reservation ID.</p>
-            reserved_nodes_offering_id: <p>The offering identifier filter value. Use this parameter to show only purchased reservations matching the specified offering identifier.</p>
-            node_type: <p>The node type filter value. Use this parameter to show only those reservations matching the specified node type. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/nodes.reserved.html#reserved-nodes-supported">Supported node types</a>.</p>
-            duration: <p>The duration filter value, specified in years or seconds. Use this parameter to show only reservations for this duration.</p>
-            offering_type: <p>The offering type filter value. Use this parameter to show only the available offerings matching the specified offering type. Valid values: "All Upfront"|"Partial Upfront"| "No Upfront"</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a marker is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.</p>
+            reservation_id (str, optional): <p>The reserved node identifier filter value. Use this parameter to show only the reservation that matches the specified reservation ID.</p>
+            reserved_nodes_offering_id (str, optional): <p>The offering identifier filter value. Use this parameter to show only purchased reservations matching the specified offering identifier.</p>
+            node_type (str, optional): <p>The node type filter value. Use this parameter to show only those reservations matching the specified node type. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/nodes.reserved.html#reserved-nodes-supported">Supported node types</a>.</p>
+            duration (str, optional): <p>The duration filter value, specified in years or seconds. Use this parameter to show only reservations for this duration.</p>
+            offering_type (str, optional): <p>The offering type filter value. Use this parameter to show only the available offerings matching the specified offering type. Valid values: "All Upfront"|"Partial Upfront"| "No Upfront"</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a marker is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2520,12 +2520,12 @@ class MemoryDBClient:
         """<p>Lists available reserved node offerings.</p>
 
         Args:
-            reserved_nodes_offering_id: <p>The offering identifier filter value. Use this parameter to show only the available offering that matches the specified reservation identifier.</p>
-            node_type: <p>The node type for the reserved nodes. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/nodes.reserved.html#reserved-nodes-supported">Supported node types</a>.</p>
-            duration: <p>Duration filter value, specified in years or seconds. Use this parameter to show only reservations for a given duration.</p>
-            offering_type: <p>The offering type filter value. Use this parameter to show only the available offerings matching the specified offering type. Valid values: "All Upfront"|"Partial Upfront"| "No Upfront"</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a marker is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.</p>
+            reserved_nodes_offering_id (str, optional): <p>The offering identifier filter value. Use this parameter to show only the available offering that matches the specified reservation identifier.</p>
+            node_type (str, optional): <p>The node type for the reserved nodes. For more information, see <a href="https://docs.aws.amazon.com/memorydb/latest/devguide/nodes.reserved.html#reserved-nodes-supported">Supported node types</a>.</p>
+            duration (str, optional): <p>Duration filter value, specified in years or seconds. Use this parameter to show only reservations for a given duration.</p>
+            offering_type (str, optional): <p>The offering type filter value. Use this parameter to show only the available offerings matching the specified offering type. Valid values: "All Upfront"|"Partial Upfront"| "No Upfront"</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a marker is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2638,11 +2638,11 @@ class MemoryDBClient:
         """<p>Returns details of the service updates.</p>
 
         Args:
-            service_update_name: <p>The unique ID of the service update to describe.</p>
-            cluster_names: <p>The list of cluster names to identify service updates to apply.</p>
-            status: <p>The status(es) of the service updates to filter on.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            service_update_name (str, optional): <p>The unique ID of the service update to describe.</p>
+            cluster_names (list[str], optional): <p>The list of cluster names to identify service updates to apply.</p>
+            status (list[capo_memorydb.types.service_update_status.ServiceUpdateStatus], optional): <p>The status(es) of the service updates to filter on.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2750,12 +2750,12 @@ class MemoryDBClient:
         """<p>Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cluster.</p>
 
         Args:
-            cluster_name: <p>A user-supplied cluster identifier. If this parameter is specified, only snapshots associated with that specific cluster are described.</p>
-            snapshot_name: <p>A user-supplied name of the snapshot. If this parameter is specified, only this named snapshot is described.</p>
-            source: <p>If set to system, the output shows snapshots that were automatically created by MemoryDB. If set to user the output shows snapshots that were manually created. If omitted, the output shows both automatically and manually created snapshots.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            show_detail: <p>A Boolean value which if true, the shard configuration is included in the snapshot description.</p>
+            cluster_name (str, optional): <p>A user-supplied cluster identifier. If this parameter is specified, only snapshots associated with that specific cluster are described.</p>
+            snapshot_name (str, optional): <p>A user-supplied name of the snapshot. If this parameter is specified, only this named snapshot is described.</p>
+            source (str, optional): <p>If set to system, the output shows snapshots that were automatically created by MemoryDB. If set to user the output shows snapshots that were manually created. If omitted, the output shows both automatically and manually created snapshots.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            show_detail (bool, optional): <p>A Boolean value which if true, the shard configuration is included in the snapshot description.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -2862,9 +2862,9 @@ class MemoryDBClient:
         """<p>Returns a list of subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group.</p>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group to return details for.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            subnet_group_name (str, optional): <p>The name of the subnet group to return details for.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault: <p>The required service-linked role was not found.</p>
@@ -2956,10 +2956,10 @@ class MemoryDBClient:
         """<p>Returns a list of users.</p>
 
         Args:
-            user_name: <p>The name of the user.</p>
-            filters: <p>Filter to determine the list of users to return.</p>
-            max_results: <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
+            user_name (str, optional): <p>The name of the user.</p>
+            filters (list[capo_memorydb.types.filter.Filter], optional): <p>Filter to determine the list of users to return.</p>
+            max_results (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional argument to pass in case the total number of records exceeds the value of MaxResults. If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. </p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -3051,8 +3051,8 @@ class MemoryDBClient:
         """<p>Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API. </p>
 
         Args:
-            cluster_name: <p>The cluster being failed over.</p>
-            shard_name: <p>The name of the shard.</p>
+            cluster_name (str): <p>The cluster being failed over.</p>
+            shard_name (str): <p>The name of the shard.</p>
 
         Raises:
             capo_memorydb.errors.api_call_rate_for_customer_exceeded_fault.APICallRateForCustomerExceededFault: <p>The customer has exceeded the maximum number of API requests allowed per time period.</p>
@@ -3116,7 +3116,7 @@ class MemoryDBClient:
         """<p>Lists the allowed updates for a multi-Region cluster.</p>
 
         Args:
-            multi_region_cluster_name: <p>The name of the multi-Region cluster.</p>
+            multi_region_cluster_name (str): <p>The name of the multi-Region cluster.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -3174,7 +3174,7 @@ class MemoryDBClient:
         """<p>Lists all available node types that you can scale to from your cluster's current node type. When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster you want to scale. MemoryDB uses the cluster name to identify the current node type being used by this cluster, and from that to create a list of node types you can scale up to.</p>
+            cluster_name (str): <p>The name of the cluster you want to scale. MemoryDB uses the cluster name to identify the current node type being used by this cluster, and from that to create a list of node types you can scale up to.</p>
 
         Raises:
             capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The specified cluster does not exist.</p>
@@ -3233,7 +3233,7 @@ class MemoryDBClient:
         """<p>Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you add or remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p></p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want the list of tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want the list of tags.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -3304,10 +3304,10 @@ class MemoryDBClient:
         """<p>Allows you to purchase a reserved node offering. Reserved nodes are not eligible for cancellation and are non-refundable.</p>
 
         Args:
-            reserved_nodes_offering_id: <p>The ID of the reserved node offering to purchase.</p>
-            reservation_id: <p>A customer-specified identifier to track this reservation.</p>
-            node_count: <p>The number of node instances to reserve.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            reserved_nodes_offering_id (str): <p>The ID of the reserved node offering to purchase.</p>
+            reservation_id (str, optional): <p>A customer-specified identifier to track this reservation.</p>
+            node_count (int, optional): <p>The number of node instances to reserve.</p>
+            tags (list[capo_memorydb.types.tag.Tag], optional): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -3381,9 +3381,9 @@ class MemoryDBClient:
         """<p>Modifies the parameters of a parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire parameter group, specify the AllParameters and ParameterGroupName parameters.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group to reset.</p>
-            all_parameters: <p>If true, all parameters in the parameter group are reset to their default values. If false, only the parameters listed by ParameterNames are reset to their default values.</p>
-            parameter_names: <p>An array of parameter names to reset to their default values. If AllParameters is true, do not use ParameterNames. If AllParameters is false, you must specify the name of at least one parameter to reset.</p>
+            parameter_group_name (str): <p>The name of the parameter group to reset.</p>
+            all_parameters (bool, optional): <p>If true, all parameters in the parameter group are reset to their default values. If false, only the parameters listed by ParameterNames are reset to their default values.</p>
+            parameter_names (list[str], optional): <p>An array of parameter names to reset to their default values. If AllParameters is true, do not use ParameterNames. If AllParameters is false, you must specify the name of at least one parameter to reset.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -3448,8 +3448,8 @@ class MemoryDBClient:
         """<p> Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you add tags to multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories (such as cost centers, application names, or owners) to organize your costs across multiple services. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html">Using Cost Allocation Tags</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which the tags are to be added.</p>
-            tags: <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which the tags are to be added.</p>
+            tags (list[capo_memorydb.types.tag.Tag]): <p>A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be accompanied by a tag value, although null is accepted.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -3519,8 +3519,8 @@ class MemoryDBClient:
         """<p>Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories (such as cost centers, application names, or owners) to organize your costs across multiple services. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html">Using Cost Allocation Tags</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which the tags are to be removed.</p>
-            tag_keys: <p>The list of keys of the tags that are to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which the tags are to be removed.</p>
+            tag_keys (list[str]): <p>The list of keys of the tags that are to be removed.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -3595,9 +3595,9 @@ class MemoryDBClient:
         """<p>Changes the list of users that belong to the Access Control List.</p>
 
         Args:
-            acl_name: <p>The name of the Access Control List.</p>
-            user_names_to_add: <p>The list of users to add to the Access Control List.</p>
-            user_names_to_remove: <p>The list of users to remove from the Access Control List.</p>
+            acl_name (str): <p>The name of the Access Control List.</p>
+            user_names_to_add (list[str], optional): <p>The list of users to add to the Access Control List.</p>
+            user_names_to_remove (list[str], optional): <p>The list of users to remove from the Access Control List.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -3686,22 +3686,22 @@ class MemoryDBClient:
         """<p>Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration settings by specifying the settings and the new values.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster to update.</p>
-            description: <p>The description of the cluster to update.</p>
-            security_group_ids: <p>The SecurityGroupIds to update.</p>
-            maintenance_window: <p>Specifies the weekly time range during which maintenance on the cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period.</p> <p>Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:23:00-mon:01:30</code> </p>
-            sns_topic_arn: <p>The SNS topic ARN to update.</p>
-            sns_topic_status: <p>The status of the Amazon SNS notification topic. Notifications are sent only if the status is active.</p>
-            parameter_group_name: <p>The name of the parameter group to update.</p>
-            snapshot_window: <p>The daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of your cluster.</p>
-            snapshot_retention_limit: <p>The number of days for which MemoryDB retains automatic cluster snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, a snapshot that was taken today is retained for 5 days before being deleted.</p>
-            node_type: <p>A valid node type that you want to scale this cluster up or down to.</p>
-            engine: <p>The name of the engine to be used for the cluster.</p>
-            engine_version: <p>The upgraded version of the engine to be run on the nodes. You can upgrade to a newer engine version, but you cannot downgrade to an earlier engine version. If you want to use an earlier engine version, you must delete the existing cluster and create it anew with the earlier engine version.</p>
-            replica_configuration: <p>The number of replicas that will reside in each shard.</p>
-            shard_configuration: <p>The number of shards in the cluster.</p>
-            acl_name: <p>The Access Control List that is associated with the cluster.</p>
-            ip_discovery: <p>The mechanism for discovering IP addresses for the cluster discovery protocol. Valid values are 'ipv4' or 'ipv6'. When set to 'ipv4', cluster discovery functions such as cluster slots, cluster shards, and cluster nodes will return IPv4 addresses for cluster nodes. When set to 'ipv6', the cluster discovery functions return IPv6 addresses for cluster nodes. The value must be compatible with the NetworkType parameter. If not specified, the default is 'ipv4'.</p>
+            cluster_name (str): <p>The name of the cluster to update.</p>
+            description (str, optional): <p>The description of the cluster to update.</p>
+            security_group_ids (list[str], optional): <p>The SecurityGroupIds to update.</p>
+            maintenance_window (str, optional): <p>Specifies the weekly time range during which maintenance on the cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period.</p> <p>Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:23:00-mon:01:30</code> </p>
+            sns_topic_arn (str, optional): <p>The SNS topic ARN to update.</p>
+            sns_topic_status (str, optional): <p>The status of the Amazon SNS notification topic. Notifications are sent only if the status is active.</p>
+            parameter_group_name (str, optional): <p>The name of the parameter group to update.</p>
+            snapshot_window (str, optional): <p>The daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of your cluster.</p>
+            snapshot_retention_limit (int, optional): <p>The number of days for which MemoryDB retains automatic cluster snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, a snapshot that was taken today is retained for 5 days before being deleted.</p>
+            node_type (str, optional): <p>A valid node type that you want to scale this cluster up or down to.</p>
+            engine (str, optional): <p>The name of the engine to be used for the cluster.</p>
+            engine_version (str, optional): <p>The upgraded version of the engine to be run on the nodes. You can upgrade to a newer engine version, but you cannot downgrade to an earlier engine version. If you want to use an earlier engine version, you must delete the existing cluster and create it anew with the earlier engine version.</p>
+            replica_configuration (capo_memorydb.types.replica_configuration_request.ReplicaConfigurationRequest, optional): <p>The number of replicas that will reside in each shard.</p>
+            shard_configuration (capo_memorydb.types.shard_configuration_request.ShardConfigurationRequest, optional): <p>The number of shards in the cluster.</p>
+            acl_name (str, optional): <p>The Access Control List that is associated with the cluster.</p>
+            ip_discovery (capo_memorydb.types.ip_discovery.IpDiscovery, optional): <p>The mechanism for discovering IP addresses for the cluster discovery protocol. Valid values are 'ipv4' or 'ipv6'. When set to 'ipv4', cluster discovery functions such as cluster slots, cluster shards, and cluster nodes will return IPv4 addresses for cluster nodes. When set to 'ipv6', the cluster discovery functions return IPv6 addresses for cluster nodes. The value must be compatible with the NetworkType parameter. If not specified, the default is 'ipv4'.</p>
 
         Raises:
             capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault: <p>The specified ACL does not exist.</p>
@@ -3814,12 +3814,12 @@ class MemoryDBClient:
         """<p>Updates the configuration of an existing multi-Region cluster.</p>
 
         Args:
-            multi_region_cluster_name: <p>The name of the multi-Region cluster to be updated.</p>
-            node_type: <p>The new node type to be used for the multi-Region cluster.</p>
-            description: <p>A new description for the multi-Region cluster.</p>
-            engine_version: <p>The new engine version to be used for the multi-Region cluster.</p>
-            multi_region_parameter_group_name: <p>The new multi-Region parameter group to be associated with the cluster.</p>
-            update_strategy: <p>The strategy to use for the update operation. Supported values are "coordinated" or "uncoordinated".</p>
+            multi_region_cluster_name (str): <p>The name of the multi-Region cluster to be updated.</p>
+            node_type (str, optional): <p>The new node type to be used for the multi-Region cluster.</p>
+            description (str, optional): <p>A new description for the multi-Region cluster.</p>
+            engine_version (str, optional): <p>The new engine version to be used for the multi-Region cluster.</p>
+            multi_region_parameter_group_name (str, optional): <p>The new multi-Region parameter group to be associated with the cluster.</p>
+            update_strategy (capo_memorydb.types.update_strategy.UpdateStrategy, optional): <p>The strategy to use for the update operation. Supported values are "coordinated" or "uncoordinated".</p>
 
         Raises:
             capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault: <p>The requested operation cannot be performed on the multi-Region cluster in its current state.</p>
@@ -3894,8 +3894,8 @@ class MemoryDBClient:
         """<p>Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group to update.</p>
-            parameter_name_values: <p>An array of parameter names and values for the parameter update. You must supply at least one parameter name and value; subsequent arguments are optional. A maximum of 20 parameters may be updated per request.</p>
+            parameter_group_name (str): <p>The name of the parameter group to update.</p>
+            parameter_name_values (list[capo_memorydb.types.parameter_name_value.ParameterNameValue]): <p>An array of parameter names and values for the parameter update. You must supply at least one parameter name and value; subsequent arguments are optional. A maximum of 20 parameters may be updated per request.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>
@@ -3960,9 +3960,9 @@ class MemoryDBClient:
         """<p>Updates a subnet group. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/ubnetGroups.Modifying.html">Updating a subnet group</a> </p>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group</p>
-            description: <p>A description of the subnet group</p>
-            subnet_ids: <p>The EC2 subnet IDs for the subnet group.</p>
+            subnet_group_name (str): <p>The name of the subnet group</p>
+            description (str, optional): <p>A description of the subnet group</p>
+            subnet_ids (list[str], optional): <p>The EC2 subnet IDs for the subnet group.</p>
 
         Raises:
             capo_memorydb.errors.invalid_subnet.InvalidSubnet: <p>The specified subnet is not valid.</p>
@@ -4033,9 +4033,9 @@ class MemoryDBClient:
         """<p>Changes user password(s) and/or access string.</p>
 
         Args:
-            user_name: <p>The name of the user</p>
-            authentication_mode: <p>Denotes the user's authentication properties, such as whether it requires a password to authenticate.</p>
-            access_string: <p>Access permissions string used for this user.</p>
+            user_name (str): <p>The name of the user</p>
+            authentication_mode (capo_memorydb.types.authentication_mode.AuthenticationMode, optional): <p>Denotes the user's authentication properties, such as whether it requires a password to authenticate.</p>
+            access_string (str, optional): <p>Access permissions string used for this user.</p>
 
         Raises:
             capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>The specified parameter combination is not valid.</p>

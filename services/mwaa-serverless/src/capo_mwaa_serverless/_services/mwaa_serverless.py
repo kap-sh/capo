@@ -238,8 +238,8 @@ class MWAAServerlessClient:
         """<p>Creates a launch URL that opens the Apache Airflow UI for your workflows in Amazon Managed Workflows for Apache Airflow Serverless. The UI shows the workflows in your account in the current AWS Region. To start a UI session, open the URL in a browser before it expires.</p> <p>The UI runs with the permissions of the IAM identity that you use to call this operation. You see only the workflows, workflow runs, and logs that the identity can read, and you can start a workflow run only if the identity has permission to start one.</p> <p>The UI session uses the caller's permissions. The session works only from the network address that opened the URL. It ends at <code>SessionExpiresAt</code> or when you sign out from the UI.</p>
 
         Args:
-            expires_in_seconds: <p>Specifies the number of seconds that the launch URL stays valid. This value limits only the time to open the URL, not the length of the UI session. The default is 300.</p>
-            session_duration_in_seconds: <p>Specifies the number of seconds that the UI session lasts, starting from when you call this operation. The default is 43200 (12 hours).</p>
+            expires_in_seconds (int, optional): <p>Specifies the number of seconds that the launch URL stays valid. This value limits only the time to open the URL, not the length of the UI session. The default is 300.</p>
+            session_duration_in_seconds (int, optional): <p>Specifies the number of seconds that the UI session lasts, starting from when you call this operation. The default is 43200 (12 hours).</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -301,7 +301,7 @@ class MWAAServerlessClient:
         """<p>Lists all tags that are associated with a specified Amazon Managed Workflows for Apache Airflow Serverless resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -352,8 +352,8 @@ class MWAAServerlessClient:
         """<p>Adds tags to an Amazon Managed Workflows for Apache Airflow Serverless resource. Tags are key-value pairs that help you organize and categorize your resources.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which to add tags.</p>
-            tags: <p>A map of tags to add to the resource. Each tag consists of a key-value pair.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which to add tags.</p>
+            tags (dict[str, str]): <p>A map of tags to add to the resource. Each tag consists of a key-value pair.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -405,8 +405,8 @@ class MWAAServerlessClient:
         """<p>Removes tags from an Amazon Managed Workflows for Apache Airflow Serverless resource. This operation removes the specified tags from the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
-            tag_keys: <p>A list of tag keys to remove from the resource. Only the keys are required; the values are ignored.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the resource. Only the keys are required; the values are ignored.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -461,9 +461,9 @@ class MWAAServerlessClient:
         """<p>Retrieves detailed information about a specific task instance within a workflow run. Task instances represent individual tasks that are executed as part of a workflow in the Amazon Managed Workflows for Apache Airflow Serverless environment. Each task instance runs in an isolated ECS container with dedicated resources and security boundaries. The service tracks task execution state, retry attempts, and provides detailed timing and error information for troubleshooting and monitoring purposes.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
-            task_instance_id: <p>The unique identifier of the task instance to retrieve.</p>
-            run_id: <p>The unique identifier of the workflow run that contains the task instance.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
+            task_instance_id (str): <p>The unique identifier of the task instance to retrieve.</p>
+            run_id (str): <p>The unique identifier of the workflow run that contains the task instance.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -518,10 +518,10 @@ class MWAAServerlessClient:
         """<p>Lists all task instances for a specific workflow run, with optional pagination support.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
-            max_results: <p>The maximum number of task instances to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
+            max_results (int, optional): <p>The maximum number of task instances to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -634,20 +634,20 @@ class MWAAServerlessClient:
         """<p>Creates a new workflow in Amazon Managed Workflows for Apache Airflow Serverless. This operation initializes a workflow with the specified configuration including the workflow definition, execution role, and optional settings for encryption, logging, and networking. You must provide the workflow definition as a YAML file stored in Amazon S3 that defines the DAG structure using supported Amazon Web Services operators. Amazon Managed Workflows for Apache Airflow Serverless automatically creates the first version of the workflow and sets up the necessary execution environment with multi-tenant isolation and security controls.</p>
 
         Args:
-            name: <p>The name of the workflow. You must use unique workflow names within your Amazon Web Services account. The service generates a unique identifier that is appended to ensure temporal uniqueness across the account lifecycle.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow creation requests.</p>
-            definition_s3_location: <p>The Amazon S3 location where the workflow definition file is stored. This must point to a valid YAML file that defines the workflow structure using supported Amazon Web Services operators and tasks. Amazon Managed Workflows for Apache Airflow Serverless takes a snapshot of the definition at creation time, so subsequent changes to the Amazon S3 object will not affect the workflow unless you create a new version. In your YAML definition, include task dependencies, scheduling information, and operator configurations that are compatible with the Amazon Managed Workflows for Apache Airflow Serverless execution environment.</p>
-            code: <p>The location of code artifacts in Amazon S3 for the workflow. The service copies the code from this location at the time of the request.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when executing the workflow. This role must have the necessary permissions to access the required Amazon Web Services services and resources that your workflow tasks will interact with. The role is used for task execution in the isolated, multi-tenant environment and should follow the principle of least privilege. Amazon Managed Workflows for Apache Airflow Serverless validates role access during workflow creation but runtime permission checks are performed by the target services.</p>
-            description: <p>An optional description of the workflow that you can use to provide additional context about the workflow's purpose and functionality.</p>
-            encryption_configuration: <p>The configuration for encrypting workflow data at rest and in transit. Specifies the encryption type and optional KMS key for customer-managed encryption.</p>
-            logging_configuration: <p>The configuration for workflow logging. Specifies the CloudWatch log group where workflow execution logs are stored. Amazon Managed Workflows for Apache Airflow Serverless automatically exports worker logs and task-level information to the specified log group in your account using remote logging functionality. This provides comprehensive observability for debugging and monitoring workflow execution across the distributed, serverless environment.</p>
-            engine_version: <p>The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for this workflow. This determines the feature set, supported operators, and execution environment capabilities available to your workflow. Amazon Managed Workflows for Apache Airflow Serverless maintains backward compatibility across versions while introducing new features and improvements. Currently supports version 1 with plans for additional versions as the service evolves.</p>
-            network_configuration: <p>Network configuration for the workflow execution environment, including VPC security groups and subnets for secure network access. When specified, Amazon Managed Workflows for Apache Airflow Serverless deploys ECS worker tasks in your customer VPC to provide secure connectivity to your resources. If not specified, tasks run in the service's default worker VPC with network isolation from other customers. This configuration enables secure access to VPC-only resources like RDS databases or private endpoints.</p>
-            environment: <p>The environment variables to set for tasks in the workflow. If you don't specify this parameter, the workflow has no environment variables.</p>
-            tags: <p>A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.</p>
-            trigger_mode: <p>The trigger mode for the workflow execution.</p>
-            on_behalf_of: <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+            name (str): <p>The name of the workflow. You must use unique workflow names within your Amazon Web Services account. The service generates a unique identifier that is appended to ensure temporal uniqueness across the account lifecycle.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow creation requests.</p>
+            definition_s3_location (capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location): <p>The Amazon S3 location where the workflow definition file is stored. This must point to a valid YAML file that defines the workflow structure using supported Amazon Web Services operators and tasks. Amazon Managed Workflows for Apache Airflow Serverless takes a snapshot of the definition at creation time, so subsequent changes to the Amazon S3 object will not affect the workflow unless you create a new version. In your YAML definition, include task dependencies, scheduling information, and operator configurations that are compatible with the Amazon Managed Workflows for Apache Airflow Serverless execution environment.</p>
+            code (capo_mwaa_serverless.types.code.Code, optional): <p>The location of code artifacts in Amazon S3 for the workflow. The service copies the code from this location at the time of the request.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when executing the workflow. This role must have the necessary permissions to access the required Amazon Web Services services and resources that your workflow tasks will interact with. The role is used for task execution in the isolated, multi-tenant environment and should follow the principle of least privilege. Amazon Managed Workflows for Apache Airflow Serverless validates role access during workflow creation but runtime permission checks are performed by the target services.</p>
+            description (str, optional): <p>An optional description of the workflow that you can use to provide additional context about the workflow's purpose and functionality.</p>
+            encryption_configuration (capo_mwaa_serverless.types.encryption_configuration.EncryptionConfiguration, optional): <p>The configuration for encrypting workflow data at rest and in transit. Specifies the encryption type and optional KMS key for customer-managed encryption.</p>
+            logging_configuration (capo_mwaa_serverless.types.logging_configuration.LoggingConfiguration, optional): <p>The configuration for workflow logging. Specifies the CloudWatch log group where workflow execution logs are stored. Amazon Managed Workflows for Apache Airflow Serverless automatically exports worker logs and task-level information to the specified log group in your account using remote logging functionality. This provides comprehensive observability for debugging and monitoring workflow execution across the distributed, serverless environment.</p>
+            engine_version (capo_mwaa_serverless.types.engine_version.EngineVersion, optional): <p>The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for this workflow. This determines the feature set, supported operators, and execution environment capabilities available to your workflow. Amazon Managed Workflows for Apache Airflow Serverless maintains backward compatibility across versions while introducing new features and improvements. Currently supports version 1 with plans for additional versions as the service evolves.</p>
+            network_configuration (capo_mwaa_serverless.types.network_configuration.NetworkConfiguration, optional): <p>Network configuration for the workflow execution environment, including VPC security groups and subnets for secure network access. When specified, Amazon Managed Workflows for Apache Airflow Serverless deploys ECS worker tasks in your customer VPC to provide secure connectivity to your resources. If not specified, tasks run in the service's default worker VPC with network isolation from other customers. This configuration enables secure access to VPC-only resources like RDS databases or private endpoints.</p>
+            environment (capo_mwaa_serverless.types.environment.Environment, optional): <p>The environment variables to set for tasks in the workflow. If you don't specify this parameter, the workflow has no environment variables.</p>
+            tags (dict[str, str], optional): <p>A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.</p>
+            trigger_mode (str, optional): <p>The trigger mode for the workflow execution.</p>
+            on_behalf_of (capo_mwaa_serverless.types.on_behalf_of_identity.OnBehalfOfIdentity, optional): <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -736,8 +736,8 @@ class MWAAServerlessClient:
         """<p>Retrieves detailed information about a workflow, including its configuration, status, and metadata.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to retrieve.</p>
-            workflow_version: <p>Optional. The specific version of the workflow to retrieve. If not specified, the latest version is returned.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to retrieve.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow to retrieve. If not specified, the latest version is returned.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -823,17 +823,17 @@ class MWAAServerlessClient:
         """<p>Updates an existing workflow with new configuration settings. This operation allows you to modify the workflow definition, role, and other settings. When you update a workflow, Amazon Managed Workflows for Apache Airflow Serverless automatically creates a new version with the updated configuration and disables scheduling on all previous versions to ensure only one version is actively scheduled at a time. The update operation maintains workflow history while providing a clean transition to the new configuration.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to update.</p>
-            definition_s3_location: <p>The Amazon S3 location where the updated workflow definition file is stored.</p>
-            code: <p>The location of code artifacts in Amazon S3 for the updated workflow. The service copies the code from this location at the time of the request.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when it executes the updated workflow.</p>
-            description: <p>An updated description for the workflow.</p>
-            logging_configuration: <p>Updated logging configuration for the workflow.</p>
-            engine_version: <p>The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for the updated workflow.</p>
-            network_configuration: <p>Updated network configuration for the workflow execution environment.</p>
-            environment: <p>The environment variables to set for tasks in the workflow.</p> <important> <p>The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.</p> </important>
-            trigger_mode: <p>The trigger mode for the workflow execution.</p>
-            on_behalf_of: <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to update.</p>
+            definition_s3_location (capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location): <p>The Amazon S3 location where the updated workflow definition file is stored.</p>
+            code (capo_mwaa_serverless.types.code.Code, optional): <p>The location of code artifacts in Amazon S3 for the updated workflow. The service copies the code from this location at the time of the request.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when it executes the updated workflow.</p>
+            description (str, optional): <p>An updated description for the workflow.</p>
+            logging_configuration (capo_mwaa_serverless.types.logging_configuration.LoggingConfiguration, optional): <p>Updated logging configuration for the workflow.</p>
+            engine_version (capo_mwaa_serverless.types.engine_version.EngineVersion, optional): <p>The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for the updated workflow.</p>
+            network_configuration (capo_mwaa_serverless.types.network_configuration.NetworkConfiguration, optional): <p>Updated network configuration for the workflow execution environment.</p>
+            environment (capo_mwaa_serverless.types.environment.Environment, optional): <p>The environment variables to set for tasks in the workflow.</p> <important> <p>The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.</p> </important>
+            trigger_mode (str, optional): <p>The trigger mode for the workflow execution.</p>
+            on_behalf_of (capo_mwaa_serverless.types.on_behalf_of_identity.OnBehalfOfIdentity, optional): <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -916,8 +916,8 @@ class MWAAServerlessClient:
         """<p>Deletes a workflow. By default, this operation deletes the workflow and all of its versions. To delete only a specific version, provide the <code>WorkflowVersion</code> parameter. This operation is permanent and can't be undone.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to delete.</p>
-            workflow_version: <p>Optional. The specific version of the workflow to delete. If not specified, all versions of the workflow are deleted.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to delete.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow to delete. If not specified, all versions of the workflow are deleted.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -970,8 +970,8 @@ class MWAAServerlessClient:
         """<p>Lists all workflows in your account, with optional pagination support. This operation returns summary information for workflows, showing only the most recently created version of each workflow. Amazon Managed Workflows for Apache Airflow Serverless maintains workflow metadata in a highly available, distributed storage system that enables efficient querying and filtering. The service implements proper access controls to ensure you can only view workflows that you have permissions to access, supporting both individual and team-based workflow management scenarios.</p>
 
         Args:
-            max_results: <p>The maximum number of workflows you want to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflows</code>.</p>
+            max_results (int, optional): <p>The maximum number of workflows you want to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflows</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -1053,10 +1053,10 @@ class MWAAServerlessClient:
         """<p>Starts a new execution of a workflow. This operation creates a workflow run that executes the tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless schedules the workflow execution across its managed Airflow environment, automatically scaling ECS worker tasks based on the workload. The service handles task isolation, dependency resolution, and provides comprehensive monitoring and logging throughout the execution lifecycle.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
-            override_parameters: <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
-            workflow_version: <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
+            override_parameters (dict[str, object], optional): <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -1128,8 +1128,8 @@ class MWAAServerlessClient:
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -1195,8 +1195,8 @@ class MWAAServerlessClient:
         """<p>Stops a running workflow execution. This operation terminates all running tasks and prevents new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully shuts down the workflow execution by stopping task scheduling and terminating active ECS worker containers. The operation transitions the workflow run to a <code>STOPPING</code> state and then to <code>STOPPED</code> once all cleanup is complete. In-flight tasks may complete or be terminated depending on their current execution state.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
-            run_id: <p>The unique identifier of the workflow run to stop.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
+            run_id (str): <p>The unique identifier of the workflow run to stop.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -1252,10 +1252,10 @@ class MWAAServerlessClient:
         """<p>Lists all runs for a specified workflow, with optional pagination and filtering support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
-            workflow_version: <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -1340,9 +1340,9 @@ class MWAAServerlessClient:
         """<p>Lists all versions of a specified workflow, with optional pagination support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow versions to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
+            max_results (int, optional): <p>The maximum number of workflow versions to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>

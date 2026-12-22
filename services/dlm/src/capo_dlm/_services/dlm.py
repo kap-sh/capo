@@ -236,20 +236,20 @@ class DLMClient:
         """<p>Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:</p> <ul> <li> <p>Custom EBS snapshot policy</p> </li> <li> <p>Custom EBS-backed AMI policy</p> </li> <li> <p>Cross-account copy event policy</p> </li> <li> <p>Default policy for EBS snapshots</p> </li> <li> <p>Default policy for EBS-backed AMIs</p> </li> <li> <p>MultiAvailabilityZone policy for EBS snapshots</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html"> Default policies vs custom policies</a>.</p> <important> <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p> <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p> </important>
 
         Args:
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.</p>
-            description: <p>A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are supported.</p>
-            state: <p>The activation state of the lifecycle policy after creation.</p>
-            policy_details: <p>The configuration details of the lifecycle policy.</p> <important> <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p> <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p> </important>
-            tags: <p>The tags to apply to the lifecycle policy during creation.</p>
-            default_policy: <p> <b>[Default policies only]</b> Specify the type of default policy to create.</p> <ul> <li> <p>To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify <code>VOLUME</code>.</p> </li> <li> <p>To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify <code>INSTANCE</code>.</p> </li> </ul>
-            policy_class: <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p> <ul> <li> <p> <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p> </li> </ul>
-            create_interval: <p> <b>[Default policies only]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.</p> <p>Default: 1</p>
-            retain_interval: <p> <b>[Default policies only]</b> Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time. If you do not specify a value, the default is 7.</p> <p>Default: 7</p>
-            copy_tags: <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p> <p>Default: false</p>
-            extend_deletion: <p> <b>[Default policies only]</b> Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.</p> <p>By default (<b>ExtendDeletion=false</b>):</p> <ul> <li> <p>If a source resource is deleted, Amazon Data Lifecycle Manager will continue to delete previously created snapshots or AMIs, up to but not including the last one, based on the specified retention period. If you want Amazon Data Lifecycle Manager to delete all snapshots or AMIs, including the last one, specify <code>true</code>.</p> </li> <li> <p>If a policy enters the error, disabled, or deleted state, Amazon Data Lifecycle Manager stops deleting snapshots and AMIs. If you want Amazon Data Lifecycle Manager to continue deleting snapshots or AMIs, including the last one, if the policy enters one of these states, specify <code>true</code>.</p> </li> </ul> <p>If you enable extended deletion (<b>ExtendDeletion=true</b>), you override both default behaviors simultaneously.</p> <p>If you do not specify a value, the default is <code>false</code>.</p> <p>Default: false</p>
-            cross_region_copy_targets: <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p> <p> <b>[MultiAvailabilityZone policies only]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
-            cross_region_copy_configuration: <p> <b>[MultiAvailabilityZone policies only]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
-            exclusions: <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.</p>
+            description (str, optional): <p>A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are supported.</p>
+            state (capo_dlm.types.settable_policy_state_values.SettablePolicyStateValues, optional): <p>The activation state of the lifecycle policy after creation.</p>
+            policy_details (capo_dlm.types.policy_details.PolicyDetails, optional): <p>The configuration details of the lifecycle policy.</p> <important> <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p> <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p> </important>
+            tags (dict[str, str], optional): <p>The tags to apply to the lifecycle policy during creation.</p>
+            default_policy (capo_dlm.types.default_policy_type_values.DefaultPolicyTypeValues, optional): <p> <b>[Default policies only]</b> Specify the type of default policy to create.</p> <ul> <li> <p>To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify <code>VOLUME</code>.</p> </li> <li> <p>To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify <code>INSTANCE</code>.</p> </li> </ul>
+            policy_class (capo_dlm.types.policy_class_values.PolicyClassValues, optional): <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p> <ul> <li> <p> <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p> </li> </ul>
+            create_interval (int, optional): <p> <b>[Default policies only]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.</p> <p>Default: 1</p>
+            retain_interval (int, optional): <p> <b>[Default policies only]</b> Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time. If you do not specify a value, the default is 7.</p> <p>Default: 7</p>
+            copy_tags (bool, optional): <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p> <p>Default: false</p>
+            extend_deletion (bool, optional): <p> <b>[Default policies only]</b> Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.</p> <p>By default (<b>ExtendDeletion=false</b>):</p> <ul> <li> <p>If a source resource is deleted, Amazon Data Lifecycle Manager will continue to delete previously created snapshots or AMIs, up to but not including the last one, based on the specified retention period. If you want Amazon Data Lifecycle Manager to delete all snapshots or AMIs, including the last one, specify <code>true</code>.</p> </li> <li> <p>If a policy enters the error, disabled, or deleted state, Amazon Data Lifecycle Manager stops deleting snapshots and AMIs. If you want Amazon Data Lifecycle Manager to continue deleting snapshots or AMIs, including the last one, if the policy enters one of these states, specify <code>true</code>.</p> </li> </ul> <p>If you enable extended deletion (<b>ExtendDeletion=true</b>), you override both default behaviors simultaneously.</p> <p>If you do not specify a value, the default is <code>false</code>.</p> <p>Default: false</p>
+            cross_region_copy_targets (list[capo_dlm.types.cross_region_copy_target.CrossRegionCopyTarget], optional): <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p> <p> <b>[MultiAvailabilityZone policies only]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
+            cross_region_copy_configuration (capo_dlm.types.cross_region_copy_configuration.CrossRegionCopyConfiguration, optional): <p> <b>[MultiAvailabilityZone policies only]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+            exclusions (capo_dlm.types.exclusions.Exclusions, optional): <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -324,7 +324,7 @@ class DLMClient:
         """<p>Deletes the specified lifecycle policy and halts the automated operations that the policy specified.</p> <p>For more information about deleting a policy, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/view-modify-delete.html#delete">Delete lifecycle policies</a>.</p>
 
         Args:
-            policy_id: <p>The identifier of the lifecycle policy.</p>
+            policy_id (str): <p>The identifier of the lifecycle policy.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -389,13 +389,13 @@ class DLMClient:
         """<p>Gets summary information about all or the specified data lifecycle policies.</p> <p>To get complete information about a policy, use <a href="https://docs.aws.amazon.com/dlm/latest/APIReference/API_GetLifecyclePolicy.html">GetLifecyclePolicy</a>.</p>
 
         Args:
-            policy_ids: <p>The identifiers of the data lifecycle policies.</p>
-            state: <p>The activation state.</p>
-            resource_types: <p>The resource type.</p>
-            target_tags: <p>The target tag for a policy.</p> <p>Tags are strings in the format <code>key=value</code>.</p>
-            tags_to_add: <p>The tags to add to objects created by the policy.</p> <p>Tags are strings in the format <code>key=value</code>.</p> <p>These user-defined tags are added in addition to the Amazon Web Services-added lifecycle tags.</p>
-            default_policy_type: <p> <b>[Default policies only]</b> Specifies the type of default policy to get. Specify one of the following:</p> <ul> <li> <p> <code>VOLUME</code> - To get only the default policy for EBS snapshots</p> </li> <li> <p> <code>INSTANCE</code> - To get only the default policy for EBS-backed AMIs</p> </li> <li> <p> <code>ALL</code> - To get all default policies</p> </li> </ul>
-            policy_class: <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p> <ul> <li> <p> <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p> </li> </ul>
+            policy_ids (list[str], optional): <p>The identifiers of the data lifecycle policies.</p>
+            state (capo_dlm.types.gettable_policy_state_values.GettablePolicyStateValues, optional): <p>The activation state.</p>
+            resource_types (list[capo_dlm.types.resource_type_values.ResourceTypeValues], optional): <p>The resource type.</p>
+            target_tags (list[str], optional): <p>The target tag for a policy.</p> <p>Tags are strings in the format <code>key=value</code>.</p>
+            tags_to_add (list[str], optional): <p>The tags to add to objects created by the policy.</p> <p>Tags are strings in the format <code>key=value</code>.</p> <p>These user-defined tags are added in addition to the Amazon Web Services-added lifecycle tags.</p>
+            default_policy_type (capo_dlm.types.default_policies_type_values.DefaultPoliciesTypeValues, optional): <p> <b>[Default policies only]</b> Specifies the type of default policy to get. Specify one of the following:</p> <ul> <li> <p> <code>VOLUME</code> - To get only the default policy for EBS snapshots</p> </li> <li> <p> <code>INSTANCE</code> - To get only the default policy for EBS-backed AMIs</p> </li> <li> <p> <code>ALL</code> - To get all default policies</p> </li> </ul>
+            policy_class (capo_dlm.types.policy_class_values.PolicyClassValues, optional): <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p> <ul> <li> <p> <code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p> </li> </ul>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -455,7 +455,7 @@ class DLMClient:
         """<p>Gets detailed information about the specified lifecycle policy.</p>
 
         Args:
-            policy_id: <p>The identifier of the lifecycle policy.</p>
+            policy_id (str): <p>The identifier of the lifecycle policy.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -502,7 +502,7 @@ class DLMClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -551,8 +551,8 @@ class DLMClient:
         """<p>Adds the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>One or more tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str], optional): <p>One or more tags.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -603,8 +603,8 @@ class DLMClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str], optional): <p>The tag keys.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>
@@ -685,18 +685,18 @@ class DLMClient:
         """<p>Updates the specified lifecycle policy.</p> <p>For more information about updating a policy, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/view-modify-delete.html#modify">Modify lifecycle policies</a>.</p>
 
         Args:
-            policy_id: <p>The identifier of the lifecycle policy.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.</p>
-            state: <p>The desired activation state of the lifecycle policy after creation.</p>
-            description: <p>A description of the lifecycle policy.</p>
-            policy_details: <p>The configuration of the lifecycle policy. You cannot update the policy type or the resource type.</p>
-            create_interval: <p> <b>[Default policies only]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.</p>
-            retain_interval: <p> <b>[Default policies only]</b> Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time.</p>
-            copy_tags: <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
-            extend_deletion: <p> <b>[Default policies only]</b> Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.</p> <p>By default (<b>ExtendDeletion=false</b>):</p> <ul> <li> <p>If a source resource is deleted, Amazon Data Lifecycle Manager will continue to delete previously created snapshots or AMIs, up to but not including the last one, based on the specified retention period. If you want Amazon Data Lifecycle Manager to delete all snapshots or AMIs, including the last one, specify <code>true</code>.</p> </li> <li> <p>If a policy enters the error, disabled, or deleted state, Amazon Data Lifecycle Manager stops deleting snapshots and AMIs. If you want Amazon Data Lifecycle Manager to continue deleting snapshots or AMIs, including the last one, if the policy enters one of these states, specify <code>true</code>.</p> </li> </ul> <p>If you enable extended deletion (<b>ExtendDeletion=true</b>), you override both default behaviors simultaneously.</p> <p>Default: false</p>
-            cross_region_copy_targets: <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p> <p> <b>[MultiAvailabilityZone policies only]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
-            cross_region_copy_configuration: <p> <b>[MultiAvailabilityZone policies only]</b> Specifies a new <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy. To stop creating cross-Region copies, specify an empty configuration (<code>{}</code>). To leave the existing configuration unchanged, omit this parameter.</p>
-            exclusions: <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+            policy_id (str): <p>The identifier of the lifecycle policy.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.</p>
+            state (capo_dlm.types.settable_policy_state_values.SettablePolicyStateValues, optional): <p>The desired activation state of the lifecycle policy after creation.</p>
+            description (str, optional): <p>A description of the lifecycle policy.</p>
+            policy_details (capo_dlm.types.policy_details.PolicyDetails, optional): <p>The configuration of the lifecycle policy. You cannot update the policy type or the resource type.</p>
+            create_interval (int, optional): <p> <b>[Default policies only]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.</p>
+            retain_interval (int, optional): <p> <b>[Default policies only]</b> Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time.</p>
+            copy_tags (bool, optional): <p> <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
+            extend_deletion (bool, optional): <p> <b>[Default policies only]</b> Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.</p> <p>By default (<b>ExtendDeletion=false</b>):</p> <ul> <li> <p>If a source resource is deleted, Amazon Data Lifecycle Manager will continue to delete previously created snapshots or AMIs, up to but not including the last one, based on the specified retention period. If you want Amazon Data Lifecycle Manager to delete all snapshots or AMIs, including the last one, specify <code>true</code>.</p> </li> <li> <p>If a policy enters the error, disabled, or deleted state, Amazon Data Lifecycle Manager stops deleting snapshots and AMIs. If you want Amazon Data Lifecycle Manager to continue deleting snapshots or AMIs, including the last one, if the policy enters one of these states, specify <code>true</code>.</p> </li> </ul> <p>If you enable extended deletion (<b>ExtendDeletion=true</b>), you override both default behaviors simultaneously.</p> <p>Default: false</p>
+            cross_region_copy_targets (list[capo_dlm.types.cross_region_copy_target.CrossRegionCopyTarget], optional): <p> <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p> <p> <b>[MultiAvailabilityZone policies only]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
+            cross_region_copy_configuration (capo_dlm.types.cross_region_copy_configuration.CrossRegionCopyConfiguration, optional): <p> <b>[MultiAvailabilityZone policies only]</b> Specifies a new <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy. To stop creating cross-Region copies, specify an empty configuration (<code>{}</code>). To leave the existing configuration unchanged, omit this parameter.</p>
+            exclusions (capo_dlm.types.exclusions.Exclusions, optional): <p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
 
         Raises:
             capo_dlm.errors.internal_server_exception.InternalServerException: <p>The service failed in an unexpected way.</p>

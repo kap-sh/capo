@@ -265,7 +265,7 @@ class DataExchangeClient:
         """<p>This operation accepts a data grant.</p>
 
         Args:
-            data_grant_arn: <p>The Amazon Resource Name (ARN) of the data grant to accept.</p>
+            data_grant_arn (str): <p>The Amazon Resource Name (ARN) of the data grant to accept.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -315,7 +315,7 @@ class DataExchangeClient:
         """<p>This operation cancels a job. Jobs can be cancelled only when they are in the WAITING state.</p>
 
         Args:
-            job_id: <p>The unique identifier for a job.</p>
+            job_id (str): <p>The unique identifier for a job.</p>
 
         Raises:
             capo_dataexchange.errors.conflict_exception.ConflictException: <p>The request couldn't be completed because it conflicted with the current state of the resource.</p>
@@ -368,13 +368,13 @@ class DataExchangeClient:
         """<p>This operation creates a data grant.</p>
 
         Args:
-            name: <p>The name of the data grant.</p>
-            grant_distribution_scope: <p>The distribution scope of the data grant.</p>
-            receiver_principal: <p>The Amazon Web Services account ID of the data grant receiver.</p>
-            source_data_set_id: <p>The ID of the data set used to create the data grant.</p>
-            ends_at: <p>The timestamp of when access to the associated data set ends.</p>
-            description: <p>The description of the data grant.</p>
-            tags: <p>The tags to add to the data grant. A tag is a key-value pair.</p>
+            name (str): <p>The name of the data grant.</p>
+            grant_distribution_scope (str): <p>The distribution scope of the data grant.</p>
+            receiver_principal (str): <p>The Amazon Web Services account ID of the data grant receiver.</p>
+            source_data_set_id (str): <p>The ID of the data set used to create the data grant.</p>
+            ends_at (datetime.datetime, optional): <p>The timestamp of when access to the associated data set ends.</p>
+            description (str, optional): <p>The description of the data grant.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the data grant. A tag is a key-value pair.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -436,10 +436,10 @@ class DataExchangeClient:
         """<p>This operation creates a data set.</p>
 
         Args:
-            asset_type: <p>The type of asset that is added to a data set.</p>
-            description: <p>A description for the data set. This value can be up to 16,348 characters long.</p>
-            name: <p>The name of the data set.</p>
-            tags: <p>A data set tag is an optional label that you can assign to a data set when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to these data sets and revisions.</p>
+            asset_type (str): <p>The type of asset that is added to a data set.</p>
+            description (str): <p>A description for the data set. This value can be up to 16,348 characters long.</p>
+            name (str): <p>The name of the data set.</p>
+            tags (dict[str, str], optional): <p>A data set tag is an optional label that you can assign to a data set when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to these data sets and revisions.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -496,9 +496,9 @@ class DataExchangeClient:
         """<p>This operation creates an event action.</p>
 
         Args:
-            action: <p>What occurs after a certain event.</p>
-            event: <p>What occurs to start an action.</p>
-            tags: <p>Key-value pairs that you can associate with the event action.</p>
+            action (capo_dataexchange.types.action.Action): <p>What occurs after a certain event.</p>
+            event (capo_dataexchange.types.event.Event): <p>What occurs to start an action.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that you can associate with the event action.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -554,9 +554,9 @@ class DataExchangeClient:
         """<p>This operation creates a job.</p>
 
         Args:
-            asset_configuration: <p>The configuration for the asset, including tags to be applied to assets created by the job.</p>
-            details: <p>The details for the CreateJob request.</p>
-            type: <p>The type of job to be created.</p>
+            asset_configuration (capo_dataexchange.types.asset_configuration.AssetConfiguration, optional): <p>The configuration for the asset, including tags to be applied to assets created by the job.</p>
+            details (capo_dataexchange.types.request_details.RequestDetails): <p>The details for the CreateJob request.</p>
+            type (str): <p>The type of job to be created.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -613,9 +613,9 @@ class DataExchangeClient:
         """<p>This operation creates a revision for a data set.</p>
 
         Args:
-            comment: <p>An optional comment about the revision.</p>
-            data_set_id: <p>The unique identifier for a data set.</p>
-            tags: <p>A revision tag is an optional label that you can assign to a revision when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to these data sets and revisions.</p>
+            comment (str, optional): <p>An optional comment about the revision.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            tags (dict[str, str], optional): <p>A revision tag is an optional label that you can assign to a revision when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to these data sets and revisions.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -670,9 +670,9 @@ class DataExchangeClient:
         """<p>This operation deletes an asset.</p>
 
         Args:
-            asset_id: <p>The unique identifier for an asset.</p>
-            data_set_id: <p>The unique identifier for a data set.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            asset_id (str): <p>The unique identifier for an asset.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -722,7 +722,7 @@ class DataExchangeClient:
         """<p>This operation deletes a data grant.</p>
 
         Args:
-            data_grant_id: <p>The ID of the data grant to delete.</p>
+            data_grant_id (str): <p>The ID of the data grant to delete.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -769,7 +769,7 @@ class DataExchangeClient:
         """<p>This operation deletes a data set.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -817,7 +817,7 @@ class DataExchangeClient:
         """<p>This operation deletes the event action.</p>
 
         Args:
-            event_action_id: <p>The unique identifier for the event action.</p>
+            event_action_id (str): <p>The unique identifier for the event action.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -864,8 +864,8 @@ class DataExchangeClient:
         """<p>This operation deletes a revision.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -916,9 +916,9 @@ class DataExchangeClient:
         """<p>This operation returns information about an asset.</p>
 
         Args:
-            asset_id: <p>The unique identifier for an asset.</p>
-            data_set_id: <p>The unique identifier for a data set.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            asset_id (str): <p>The unique identifier for an asset.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -968,7 +968,7 @@ class DataExchangeClient:
         """<p>This operation returns information about a data grant.</p>
 
         Args:
-            data_grant_id: <p>The ID of the data grant.</p>
+            data_grant_id (str): <p>The ID of the data grant.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -1017,7 +1017,7 @@ class DataExchangeClient:
         """<p>This operation returns information about a data set.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1065,7 +1065,7 @@ class DataExchangeClient:
         """<p>This operation retrieves information about an event action.</p>
 
         Args:
-            event_action_id: <p>The unique identifier for the event action.</p>
+            event_action_id (str): <p>The unique identifier for the event action.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1113,7 +1113,7 @@ class DataExchangeClient:
         """<p>This operation returns information about a job.</p>
 
         Args:
-            job_id: <p>The unique identifier for a job.</p>
+            job_id (str): <p>The unique identifier for a job.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1161,7 +1161,7 @@ class DataExchangeClient:
         """<p>This operation returns information about a received data grant.</p>
 
         Args:
-            data_grant_arn: <p>The Amazon Resource Name (ARN) of the data grant.</p>
+            data_grant_arn (str): <p>The Amazon Resource Name (ARN) of the data grant.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -1211,8 +1211,8 @@ class DataExchangeClient:
         """<p>This operation returns information about a revision.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1262,8 +1262,8 @@ class DataExchangeClient:
         """<p>This operation returns information about all data grants.</p>
 
         Args:
-            max_results: <p>The maximum number of results to be included in the next page.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            max_results (int, optional): <p>The maximum number of results to be included in the next page.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -1338,9 +1338,9 @@ class DataExchangeClient:
         """<p>This operation lists a data set's revisions sorted by CreatedAt in descending order.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            max_results: <p>The maximum number of results returned by a single call.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1418,9 +1418,9 @@ class DataExchangeClient:
         """<p>This operation lists your data sets. When listing by origin OWNED, results are sorted by CreatedAt in descending order. When listing by origin ENTITLED, there is no order.</p>
 
         Args:
-            max_results: <p>The maximum number of results returned by a single call.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            origin: <p>A property that defines the data set as OWNED by the account (for providers) or ENTITLED to the account (for subscribers).</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            origin (str, optional): <p>A property that defines the data set as OWNED by the account (for providers) or ENTITLED to the account (for subscribers).</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1498,9 +1498,9 @@ class DataExchangeClient:
         """<p>This operation lists your event actions.</p>
 
         Args:
-            event_source_id: <p>The unique identifier for the event source.</p>
-            max_results: <p>The maximum number of results returned by a single call.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
+            event_source_id (str, optional): <p>The unique identifier for the event source.</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1579,10 +1579,10 @@ class DataExchangeClient:
         """<p>This operation lists your jobs sorted by CreatedAt in descending order.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            max_results: <p>The maximum number of results returned by a single call.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            data_set_id (str, optional): <p>The unique identifier for a data set.</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            revision_id (str, optional): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1666,9 +1666,9 @@ class DataExchangeClient:
         """<p>This operation returns information about all received data grants.</p>
 
         Args:
-            max_results: <p>The maximum number of results to be included in the next page.</p>
-            next_token: <p>The pagination token used to retrieve the next page of results for this operation.</p>
-            acceptance_state: <p>The acceptance state of the data grants to list.</p>
+            max_results (int, optional): <p>The maximum number of results to be included in the next page.</p>
+            next_token (str, optional): <p>The pagination token used to retrieve the next page of results for this operation.</p>
+            acceptance_state (list[str], optional): <p>The acceptance state of the data grants to list.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -1750,10 +1750,10 @@ class DataExchangeClient:
         """<p>This operation lists a revision's assets sorted alphabetically in descending order.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            max_results: <p>The maximum number of results returned by a single call.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1832,7 +1832,7 @@ class DataExchangeClient:
         """<p>This operation lists the tags on the resource.</p>
 
         Args:
-            resource_arn: <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
+            resource_arn (str): <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
 
         Raises:
             capo_dataexchange.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1878,9 +1878,9 @@ class DataExchangeClient:
         """<p>This operation revokes subscribers' access to a revision.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
-            revocation_comment: <p>A required comment to inform subscribers of the reason their access to the revision was revoked.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
+            revocation_comment (str): <p>A required comment to inform subscribers of the reason their access to the revision was revoked.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -1943,14 +1943,14 @@ class DataExchangeClient:
         """<p>This operation invokes an API Gateway API asset. The request is proxied to the provider’s API Gateway API.</p>
 
         Args:
-            body: <p>The request body.</p>
-            query_string_parameters: <p>Attach query string parameters to the end of the URI (for example, /v1/examplePath?exampleParam=exampleValue).</p>
-            asset_id: <p>Asset ID value for the API request.</p>
-            data_set_id: <p>Data set ID value for the API request.</p>
-            request_headers: <p>Any header value prefixed with x-amzn-dataexchange-header- will have that stripped before sending the Asset API request. Use this when you want to override a header that AWS Data Exchange uses. Alternatively, you can use the header without a prefix to the HTTP request.</p>
-            method: <p>HTTP method value for the API request. Alternatively, you can use the appropriate verb in your request.</p>
-            path: <p>URI path value for the API request. Alternatively, you can set the URI path directly by invoking /v1/{pathValue}.</p>
-            revision_id: <p>Revision ID value for the API request.</p>
+            body (str, optional): <p>The request body.</p>
+            query_string_parameters (dict[str, str], optional): <p>Attach query string parameters to the end of the URI (for example, /v1/examplePath?exampleParam=exampleValue).</p>
+            asset_id (str): <p>Asset ID value for the API request.</p>
+            data_set_id (str): <p>Data set ID value for the API request.</p>
+            request_headers (dict[str, str], optional): <p>Any header value prefixed with x-amzn-dataexchange-header- will have that stripped before sending the Asset API request. Use this when you want to override a header that AWS Data Exchange uses. Alternatively, you can use the header without a prefix to the HTTP request.</p>
+            method (str, optional): <p>HTTP method value for the API request. Alternatively, you can use the appropriate verb in your request.</p>
+            path (str, optional): <p>URI path value for the API request. Alternatively, you can set the URI path directly by invoking /v1/{pathValue}.</p>
+            revision_id (str): <p>Revision ID value for the API request.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2022,12 +2022,12 @@ class DataExchangeClient:
         """<p>The type of event associated with the data set.</p>
 
         Args:
-            scope: <p>Affected scope of this notification such as the underlying resources affected by the notification event.</p>
-            client_token: <p>Idempotency key for the notification, this key allows us to deduplicate notifications that are sent in quick succession erroneously.</p>
-            comment: <p>Free-form text field for providers to add information about their notifications.</p>
-            data_set_id: <p>Affected data set of the notification.</p>
-            details: <p>Extra details specific to this notification type.</p>
-            type: <p>The type of the notification. Describing the kind of event the notification is alerting you to.</p>
+            scope (capo_dataexchange.types.scope_details.ScopeDetails, optional): <p>Affected scope of this notification such as the underlying resources affected by the notification event.</p>
+            client_token (str, optional): <p>Idempotency key for the notification, this key allows us to deduplicate notifications that are sent in quick succession erroneously.</p>
+            comment (str, optional): <p>Free-form text field for providers to add information about their notifications.</p>
+            data_set_id (str): <p>Affected data set of the notification.</p>
+            details (capo_dataexchange.types.notification_details.NotificationDetails, optional): <p>Extra details specific to this notification type.</p>
+            type (str): <p>The type of the notification. Describing the kind of event the notification is alerting you to.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2087,7 +2087,7 @@ class DataExchangeClient:
         """<p>This operation starts a job.</p>
 
         Args:
-            job_id: <p>The unique identifier for a job.</p>
+            job_id (str): <p>The unique identifier for a job.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2138,8 +2138,8 @@ class DataExchangeClient:
         """<p>This operation tags a resource.</p>
 
         Args:
-            resource_arn: <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
-            tags: <p>A label that consists of a customer-defined key and an optional value.</p>
+            resource_arn (str): <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
+            tags (dict[str, str]): <p>A label that consists of a customer-defined key and an optional value.</p>
 
         Raises:
             capo_dataexchange.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2183,8 +2183,8 @@ class DataExchangeClient:
         """<p>This operation removes one or more tags from a resource.</p>
 
         Args:
-            resource_arn: <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
-            tag_keys: <p>The key tags.</p>
+            resource_arn (str): <p>An Amazon Resource Name (ARN) that uniquely identifies an AWS resource.</p>
+            tag_keys (list[str]): <p>The key tags.</p>
 
         Raises:
             capo_dataexchange.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2230,10 +2230,10 @@ class DataExchangeClient:
         """<p>This operation updates an asset.</p>
 
         Args:
-            asset_id: <p>The unique identifier for an asset.</p>
-            data_set_id: <p>The unique identifier for a data set.</p>
-            name: <p>The name of the asset. When importing from Amazon S3, the Amazon S3 object key is used as the asset name. When exporting to Amazon S3, the asset name is used as default target Amazon S3 object key. When importing from Amazon API Gateway API, the API name is used as the asset name. When importing from Amazon Redshift, the datashare name is used as the asset name. When importing from AWS Lake Formation, the static values of "Database(s) included in the LF-tag policy" or "Table(s) included in LF-tag policy" are used as the name.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            asset_id (str): <p>The unique identifier for an asset.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            name (str): <p>The name of the asset. When importing from Amazon S3, the Amazon S3 object key is used as the asset name. When exporting to Amazon S3, the asset name is used as default target Amazon S3 object key. When importing from Amazon API Gateway API, the API name is used as the asset name. When importing from Amazon Redshift, the datashare name is used as the asset name. When importing from AWS Lake Formation, the static values of "Database(s) included in the LF-tag policy" or "Table(s) included in LF-tag policy" are used as the name.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2288,9 +2288,9 @@ class DataExchangeClient:
         """<p>This operation updates a data set.</p>
 
         Args:
-            data_set_id: <p>The unique identifier for a data set.</p>
-            description: <p>The description for the data set.</p>
-            name: <p>The name of the data set.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            description (str, optional): <p>The description for the data set.</p>
+            name (str, optional): <p>The name of the data set.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2346,8 +2346,8 @@ class DataExchangeClient:
         """<p>This operation updates the event action.</p>
 
         Args:
-            action: <p>What occurs after a certain event.</p>
-            event_action_id: <p>The unique identifier for the event action.</p>
+            action (capo_dataexchange.types.action.Action, optional): <p>What occurs after a certain event.</p>
+            event_action_id (str): <p>The unique identifier for the event action.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>
@@ -2403,10 +2403,10 @@ class DataExchangeClient:
         """<p>This operation updates a revision.</p>
 
         Args:
-            comment: <p>An optional comment about the revision.</p>
-            data_set_id: <p>The unique identifier for a data set.</p>
-            finalized: <p>Finalizing a revision tells AWS Data Exchange that your changes to the assets in the revision are complete. After it's in this read-only state, you can publish the revision to your products.</p>
-            revision_id: <p>The unique identifier for a revision.</p>
+            comment (str, optional): <p>An optional comment about the revision.</p>
+            data_set_id (str): <p>The unique identifier for a data set.</p>
+            finalized (bool, optional): <p>Finalizing a revision tells AWS Data Exchange that your changes to the assets in the revision are complete. After it's in this read-only state, you can publish the revision to your products.</p>
+            revision_id (str): <p>The unique identifier for a revision.</p>
 
         Raises:
             capo_dataexchange.errors.access_denied_exception.AccessDeniedException: <p>Access to the resource is denied.</p>

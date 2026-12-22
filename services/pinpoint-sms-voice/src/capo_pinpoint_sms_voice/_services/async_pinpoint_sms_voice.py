@@ -184,7 +184,7 @@ class AsyncPinpointSMSVoiceClient:
         """Create a new configuration set. After you create the configuration set, you can add one or more event destinations to it.
 
         Args:
-            configuration_set_name: The name that you want to give the configuration set.
+            configuration_set_name (str, optional): The name that you want to give the configuration set.
 
         Raises:
             capo_pinpoint_sms_voice.errors.already_exists_exception.AlreadyExistsException: The resource specified in your request already exists.
@@ -240,8 +240,8 @@ class AsyncPinpointSMSVoiceClient:
         """Create a new event destination in a configuration set.
 
         Args:
-            configuration_set_name: ConfigurationSetName
-            event_destination_name: A name that identifies the event destination.
+            configuration_set_name (str): ConfigurationSetName
+            event_destination_name (str, optional): A name that identifies the event destination.
 
         Raises:
             capo_pinpoint_sms_voice.errors.already_exists_exception.AlreadyExistsException: The resource specified in your request already exists.
@@ -296,7 +296,7 @@ class AsyncPinpointSMSVoiceClient:
         """Deletes an existing configuration set.
 
         Args:
-            configuration_set_name: ConfigurationSetName
+            configuration_set_name (str): ConfigurationSetName
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.
@@ -346,8 +346,8 @@ class AsyncPinpointSMSVoiceClient:
         """Deletes an event destination in a configuration set.
 
         Args:
-            configuration_set_name: ConfigurationSetName
-            event_destination_name: EventDestinationName
+            configuration_set_name (str): ConfigurationSetName
+            event_destination_name (str): EventDestinationName
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.
@@ -397,7 +397,7 @@ class AsyncPinpointSMSVoiceClient:
         """Obtain information about an event destination, including the types of events it reports, the Amazon Resource Name (ARN) of the destination, and the name of the event destination.
 
         Args:
-            configuration_set_name: ConfigurationSetName
+            configuration_set_name (str): ConfigurationSetName
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.
@@ -447,8 +447,8 @@ class AsyncPinpointSMSVoiceClient:
         """List all of the configuration sets associated with your Amazon Pinpoint account in the current region.
 
         Args:
-            next_token: A token returned from a previous call to the API that indicates the position in the list of results.
-            page_size: Used to specify the number of items that should be returned in the response.
+            next_token (str, optional): A token returned from a previous call to the API that indicates the position in the list of results.
+            page_size (str, optional): Used to specify the number of items that should be returned in the response.
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.
@@ -510,10 +510,10 @@ class AsyncPinpointSMSVoiceClient:
         """Create a new voice message and send it to a recipient's phone number.
 
         Args:
-            caller_id: The phone number that appears on recipients' devices when they receive the message.
-            configuration_set_name: The name of the configuration set that you want to use to send the message.
-            destination_phone_number: The phone number that you want to send the voice message to.
-            origination_phone_number: The phone number that Amazon Pinpoint should use to send the voice message. This isn't necessarily the phone number that appears on recipients' devices when they receive the message, because you can specify a CallerId parameter in the request.
+            caller_id (str, optional): The phone number that appears on recipients' devices when they receive the message.
+            configuration_set_name (str, optional): The name of the configuration set that you want to use to send the message.
+            destination_phone_number (str, optional): The phone number that you want to send the voice message to.
+            origination_phone_number (str, optional): The phone number that Amazon Pinpoint should use to send the voice message. This isn't necessarily the phone number that appears on recipients' devices when they receive the message, because you can specify a CallerId parameter in the request.
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.
@@ -573,8 +573,8 @@ class AsyncPinpointSMSVoiceClient:
         """Update an event destination in a configuration set. An event destination is a location that you publish information about your voice calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.
 
         Args:
-            configuration_set_name: ConfigurationSetName
-            event_destination_name: EventDestinationName
+            configuration_set_name (str): ConfigurationSetName
+            event_destination_name (str): EventDestinationName
 
         Raises:
             capo_pinpoint_sms_voice.errors.bad_request_exception.BadRequestException: The input you provided is invalid.

@@ -65,12 +65,12 @@ class WebAppResource:
         """<p>Creates a web app based on specified parameters, and returns the ID for the new web app. You can configure the web app to be publicly accessible or hosted within a VPC.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            identity_provider_details: <p>You can provide a structure that contains the details for the identity provider to use with your web app.</p> <p>For more details about this parameter, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html">Configure your identity provider for Transfer Family web apps</a>.</p>
-            access_endpoint: <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p> <p>Before you enter a custom URL for this parameter, follow the steps described in <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html">Update your access endpoint with a custom URL</a>.</p>
-            web_app_units: <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
-            tags: <p>Key-value pairs that can be used to group and search for web apps.</p>
-            web_app_endpoint_policy: <p> Setting for the type of endpoint policy for the web app. The default value is <code>STANDARD</code>. </p> <p>If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can set this parameter to <code>FIPS</code>.</p>
-            endpoint_details: <p>The endpoint configuration for the web app. You can specify whether the web app endpoint is publicly accessible or hosted within a VPC.</p>
+            identity_provider_details (capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails): <p>You can provide a structure that contains the details for the identity provider to use with your web app.</p> <p>For more details about this parameter, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html">Configure your identity provider for Transfer Family web apps</a>.</p>
+            access_endpoint (str, optional): <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p> <p>Before you enter a custom URL for this parameter, follow the steps described in <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html">Update your access endpoint with a custom URL</a>.</p>
+            web_app_units (capo_transfer.types.web_app_units.WebAppUnits, optional): <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
+            tags (list[capo_transfer.types.tag.Tag], optional): <p>Key-value pairs that can be used to group and search for web apps.</p>
+            web_app_endpoint_policy (capo_transfer.types.web_app_endpoint_policy.WebAppEndpointPolicy, optional): <p> Setting for the type of endpoint policy for the web app. The default value is <code>STANDARD</code>. </p> <p>If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can set this parameter to <code>FIPS</code>.</p>
+            endpoint_details (capo_transfer.types.web_app_endpoint_details.WebAppEndpointDetails, optional): <p>The endpoint configuration for the web app. You can specify whether the web app endpoint is publicly accessible or hosted within a VPC.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -129,7 +129,7 @@ class WebAppResource:
         """<p>Describes the web app that's identified by <code>WebAppId</code>. The response includes endpoint configuration details such as whether the web app is publicly accessible or VPC hosted.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -188,11 +188,11 @@ class WebAppResource:
         """<p>Assigns new properties to a web app. You can modify the access point, identity provider details, endpoint configuration, and the web app units.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            web_app_id: <p>Provide the identifier of the web app that you are updating.</p>
-            identity_provider_details: <p>Provide updated identity provider values in a <code>WebAppIdentityProviderDetails</code> object.</p>
-            access_endpoint: <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p>
-            web_app_units: <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
-            endpoint_details: <p>The updated endpoint configuration for the web app. You can modify the endpoint type and VPC configuration settings.</p>
+            web_app_id (str): <p>Provide the identifier of the web app that you are updating.</p>
+            identity_provider_details (capo_transfer.types.update_web_app_identity_provider_details.UpdateWebAppIdentityProviderDetails, optional): <p>Provide updated identity provider values in a <code>WebAppIdentityProviderDetails</code> object.</p>
+            access_endpoint (str, optional): <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p>
+            web_app_units (capo_transfer.types.web_app_units.WebAppUnits, optional): <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
+            endpoint_details (capo_transfer.types.update_web_app_endpoint_details.UpdateWebAppEndpointDetails, optional): <p>The updated endpoint configuration for the web app. You can modify the endpoint type and VPC configuration settings.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -250,7 +250,7 @@ class WebAppResource:
         """<p>Deletes the specified web app.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app that you are deleting.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -298,8 +298,8 @@ class WebAppResource:
         """<p>Lists all web apps associated with your Amazon Web Services account for your current region. The response includes the endpoint type for each web app, showing whether it is publicly accessible or VPC hosted.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>Returns the <code>NextToken</code> parameter in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional web apps.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>Returns the <code>NextToken</code> parameter in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional web apps.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -365,12 +365,12 @@ class AsyncWebAppResource:
         """<p>Creates a web app based on specified parameters, and returns the ID for the new web app. You can configure the web app to be publicly accessible or hosted within a VPC.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            identity_provider_details: <p>You can provide a structure that contains the details for the identity provider to use with your web app.</p> <p>For more details about this parameter, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html">Configure your identity provider for Transfer Family web apps</a>.</p>
-            access_endpoint: <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p> <p>Before you enter a custom URL for this parameter, follow the steps described in <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html">Update your access endpoint with a custom URL</a>.</p>
-            web_app_units: <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
-            tags: <p>Key-value pairs that can be used to group and search for web apps.</p>
-            web_app_endpoint_policy: <p> Setting for the type of endpoint policy for the web app. The default value is <code>STANDARD</code>. </p> <p>If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can set this parameter to <code>FIPS</code>.</p>
-            endpoint_details: <p>The endpoint configuration for the web app. You can specify whether the web app endpoint is publicly accessible or hosted within a VPC.</p>
+            identity_provider_details (capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails): <p>You can provide a structure that contains the details for the identity provider to use with your web app.</p> <p>For more details about this parameter, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html">Configure your identity provider for Transfer Family web apps</a>.</p>
+            access_endpoint (str, optional): <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p> <p>Before you enter a custom URL for this parameter, follow the steps described in <a href="https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html">Update your access endpoint with a custom URL</a>.</p>
+            web_app_units (capo_transfer.types.web_app_units.WebAppUnits, optional): <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
+            tags (list[capo_transfer.types.tag.Tag], optional): <p>Key-value pairs that can be used to group and search for web apps.</p>
+            web_app_endpoint_policy (capo_transfer.types.web_app_endpoint_policy.WebAppEndpointPolicy, optional): <p> Setting for the type of endpoint policy for the web app. The default value is <code>STANDARD</code>. </p> <p>If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can set this parameter to <code>FIPS</code>.</p>
+            endpoint_details (capo_transfer.types.web_app_endpoint_details.WebAppEndpointDetails, optional): <p>The endpoint configuration for the web app. You can specify whether the web app endpoint is publicly accessible or hosted within a VPC.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -430,7 +430,7 @@ class AsyncWebAppResource:
         """<p>Describes the web app that's identified by <code>WebAppId</code>. The response includes endpoint configuration details such as whether the web app is publicly accessible or VPC hosted.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -490,11 +490,11 @@ class AsyncWebAppResource:
         """<p>Assigns new properties to a web app. You can modify the access point, identity provider details, endpoint configuration, and the web app units.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            web_app_id: <p>Provide the identifier of the web app that you are updating.</p>
-            identity_provider_details: <p>Provide updated identity provider values in a <code>WebAppIdentityProviderDetails</code> object.</p>
-            access_endpoint: <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p>
-            web_app_units: <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
-            endpoint_details: <p>The updated endpoint configuration for the web app. You can modify the endpoint type and VPC configuration settings.</p>
+            web_app_id (str): <p>Provide the identifier of the web app that you are updating.</p>
+            identity_provider_details (capo_transfer.types.update_web_app_identity_provider_details.UpdateWebAppIdentityProviderDetails, optional): <p>Provide updated identity provider values in a <code>WebAppIdentityProviderDetails</code> object.</p>
+            access_endpoint (str, optional): <p>The <code>AccessEndpoint</code> is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.</p>
+            web_app_units (capo_transfer.types.web_app_units.WebAppUnits, optional): <p>A union that contains the value for number of concurrent connections or the user sessions on your web app.</p>
+            endpoint_details (capo_transfer.types.update_web_app_endpoint_details.UpdateWebAppEndpointDetails, optional): <p>The updated endpoint configuration for the web app. You can modify the endpoint type and VPC configuration settings.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -553,7 +553,7 @@ class AsyncWebAppResource:
         """<p>Deletes the specified web app.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app that you are deleting.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -602,8 +602,8 @@ class AsyncWebAppResource:
         """<p>Lists all web apps associated with your Amazon Web Services account for your current region. The response includes the endpoint type for each web app, showing whether it is publicly accessible or VPC hosted.</p> <p>For more information about using VPC endpoints with Transfer Family, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html">Create a Transfer Family web app in a VPC</a>.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>Returns the <code>NextToken</code> parameter in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional web apps.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>Returns the <code>NextToken</code> parameter in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional web apps.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>

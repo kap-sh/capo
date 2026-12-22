@@ -69,14 +69,14 @@ class DataProduct:
         """<p>Creates a data product.</p> <p>A data product is a comprehensive package that combines data assets with their associated metadata, documentation, and access controls. It's designed to serve specific business needs or use cases, making it easier for users to find and consume data appropriately. Data products include important information about data quality, freshness, and usage guidelines, effectively bridging the gap between data producers and consumers while ensuring proper governance.</p> <p>Prerequisites:</p> <ul> <li> <p>The domain must exist and be accessible. </p> </li> <li> <p>The owning project must be valid and active.</p> </li> <li> <p>The name must be unique within the domain (no existing data product with the same name).</p> </li> <li> <p>User must have create permissions for data products in the project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product is created.</p>
-            name: <p>The name of the data product.</p>
-            owning_project_identifier: <p>The ID of the owning project of the data product.</p>
-            description: <p>The description of the data product.</p>
-            glossary_terms: <p>The glossary terms of the data product.</p>
-            forms_input: <p>The metadata forms of the data product.</p>
-            items: <p>The data assets of the data product.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product is created.</p>
+            name (str): <p>The name of the data product.</p>
+            owning_project_identifier (str): <p>The ID of the owning project of the data product.</p>
+            description (str, optional): <p>The description of the data product.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms of the data product.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms of the data product.</p>
+            items (list[capo_datazone.types.data_product_item.DataProductItem], optional): <p>The data assets of the data product.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -166,9 +166,9 @@ class DataProduct:
         """<p>Gets the data product.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product ID must exist. </p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>User must have read or discovery permissions for the data product.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product lives.</p>
-            identifier: <p>The ID of the data product.</p>
-            revision: <p>The revision of the data product.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product lives.</p>
+            identifier (str): <p>The ID of the data product.</p>
+            revision (str, optional): <p>The revision of the data product.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -230,8 +230,8 @@ class DataProduct:
         """<p>Deletes a data product in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product must exist and not be deleted or archived. </p> </li> <li> <p>The user must have delete permissions for the data product.</p> </li> <li> <p>Domain and project must be active.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data product is deleted.</p>
-            identifier: <p>The identifier of the data product that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data product is deleted.</p>
+            identifier (str): <p>The identifier of the data product that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -298,14 +298,14 @@ class DataProduct:
         """<p>Creates a data product revision.</p> <p>Prerequisites:</p> <ul> <li> <p>The original data product must exist in the given domain. </p> </li> <li> <p>User must have permissions on the data product.</p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>The new revision name must comply with naming constraints (if required).</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product revision is created.</p>
-            identifier: <p>The ID of the data product revision.</p>
-            name: <p>The name of the data product revision.</p>
-            description: <p>The description of the data product revision.</p>
-            glossary_terms: <p>The glossary terms of the data product revision.</p>
-            items: <p>The data assets of the data product revision.</p>
-            forms_input: <p>The metadata forms of the data product revision.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product revision is created.</p>
+            identifier (str): <p>The ID of the data product revision.</p>
+            name (str): <p>The name of the data product revision.</p>
+            description (str, optional): <p>The description of the data product revision.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms of the data product revision.</p>
+            items (list[capo_datazone.types.data_product_item.DataProductItem], optional): <p>The data assets of the data product revision.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms of the data product revision.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -414,14 +414,14 @@ class AsyncDataProduct:
         """<p>Creates a data product.</p> <p>A data product is a comprehensive package that combines data assets with their associated metadata, documentation, and access controls. It's designed to serve specific business needs or use cases, making it easier for users to find and consume data appropriately. Data products include important information about data quality, freshness, and usage guidelines, effectively bridging the gap between data producers and consumers while ensuring proper governance.</p> <p>Prerequisites:</p> <ul> <li> <p>The domain must exist and be accessible. </p> </li> <li> <p>The owning project must be valid and active.</p> </li> <li> <p>The name must be unique within the domain (no existing data product with the same name).</p> </li> <li> <p>User must have create permissions for data products in the project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product is created.</p>
-            name: <p>The name of the data product.</p>
-            owning_project_identifier: <p>The ID of the owning project of the data product.</p>
-            description: <p>The description of the data product.</p>
-            glossary_terms: <p>The glossary terms of the data product.</p>
-            forms_input: <p>The metadata forms of the data product.</p>
-            items: <p>The data assets of the data product.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product is created.</p>
+            name (str): <p>The name of the data product.</p>
+            owning_project_identifier (str): <p>The ID of the owning project of the data product.</p>
+            description (str, optional): <p>The description of the data product.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms of the data product.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms of the data product.</p>
+            items (list[capo_datazone.types.data_product_item.DataProductItem], optional): <p>The data assets of the data product.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -512,9 +512,9 @@ class AsyncDataProduct:
         """<p>Gets the data product.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product ID must exist. </p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>User must have read or discovery permissions for the data product.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product lives.</p>
-            identifier: <p>The ID of the data product.</p>
-            revision: <p>The revision of the data product.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product lives.</p>
+            identifier (str): <p>The ID of the data product.</p>
+            revision (str, optional): <p>The revision of the data product.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -577,8 +577,8 @@ class AsyncDataProduct:
         """<p>Deletes a data product in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product must exist and not be deleted or archived. </p> </li> <li> <p>The user must have delete permissions for the data product.</p> </li> <li> <p>Domain and project must be active.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data product is deleted.</p>
-            identifier: <p>The identifier of the data product that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data product is deleted.</p>
+            identifier (str): <p>The identifier of the data product that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -646,14 +646,14 @@ class AsyncDataProduct:
         """<p>Creates a data product revision.</p> <p>Prerequisites:</p> <ul> <li> <p>The original data product must exist in the given domain. </p> </li> <li> <p>User must have permissions on the data product.</p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>The new revision name must comply with naming constraints (if required).</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the domain where the data product revision is created.</p>
-            identifier: <p>The ID of the data product revision.</p>
-            name: <p>The name of the data product revision.</p>
-            description: <p>The description of the data product revision.</p>
-            glossary_terms: <p>The glossary terms of the data product revision.</p>
-            items: <p>The data assets of the data product revision.</p>
-            forms_input: <p>The metadata forms of the data product revision.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where the data product revision is created.</p>
+            identifier (str): <p>The ID of the data product revision.</p>
+            name (str): <p>The name of the data product revision.</p>
+            description (str, optional): <p>The description of the data product revision.</p>
+            glossary_terms (list[str], optional): <p>The glossary terms of the data product revision.</p>
+            items (list[capo_datazone.types.data_product_item.DataProductItem], optional): <p>The data assets of the data product revision.</p>
+            forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms of the data product revision.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

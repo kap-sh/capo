@@ -61,10 +61,10 @@ class LandingZoneResource:
         """<p>Creates a new landing zone. This API call starts an asynchronous operation that creates and configures a landing zone, based on the parameters specified in the manifest JSON file.</p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.0.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
-            tags: <p>Tags to be applied to the landing zone. </p>
-            manifest: <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
+            version (str): <p>The landing zone version, for example, 3.0.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the landing zone. </p>
+            manifest (object, optional): <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -119,7 +119,7 @@ class LandingZoneResource:
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -173,10 +173,10 @@ class LandingZoneResource:
         """<p>This API call updates the landing zone. It starts an asynchronous operation that updates the landing zone based on the new landing zone version, or on the changed parameters specified in the updated manifest file. </p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.2.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
-            manifest: <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
+            version (str): <p>The landing zone version, for example, 3.2.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
+            manifest (object, optional): <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -231,7 +231,7 @@ class LandingZoneResource:
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -284,8 +284,8 @@ class LandingZoneResource:
         """<p>Returns the landing zone ARN for the landing zone deployed in your managed account. This API also creates an ARN for existing accounts that do not yet have a landing zone ARN. </p> <p>Returns one landing zone ARN.</p>
 
         Args:
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>The maximum number of returned landing zone ARNs, which is one.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>The maximum number of returned landing zone ARNs, which is one.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -335,7 +335,7 @@ class LandingZoneResource:
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -395,10 +395,10 @@ class AsyncLandingZoneResource:
         """<p>Creates a new landing zone. This API call starts an asynchronous operation that creates and configures a landing zone, based on the parameters specified in the manifest JSON file.</p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.0.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
-            tags: <p>Tags to be applied to the landing zone. </p>
-            manifest: <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
+            version (str): <p>The landing zone version, for example, 3.0.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the landing zone. </p>
+            manifest (object, optional): <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -454,7 +454,7 @@ class AsyncLandingZoneResource:
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -509,10 +509,10 @@ class AsyncLandingZoneResource:
         """<p>This API call updates the landing zone. It starts an asynchronous operation that updates the landing zone based on the new landing zone version, or on the changed parameters specified in the updated manifest file. </p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.2.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
-            manifest: <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
+            version (str): <p>The landing zone version, for example, 3.2.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
+            manifest (object, optional): <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -568,7 +568,7 @@ class AsyncLandingZoneResource:
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -622,8 +622,8 @@ class AsyncLandingZoneResource:
         """<p>Returns the landing zone ARN for the landing zone deployed in your managed account. This API also creates an ARN for existing accounts that do not yet have a landing zone ARN. </p> <p>Returns one landing zone ARN.</p>
 
         Args:
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>The maximum number of returned landing zone ARNs, which is one.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>The maximum number of returned landing zone ARNs, which is one.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -674,7 +674,7 @@ class AsyncLandingZoneResource:
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

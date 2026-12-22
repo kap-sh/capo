@@ -232,11 +232,11 @@ class AsyncTimestreamWriteClient:
         """<p>Creates a new Timestream batch load task. A batch load task processes data from a CSV source in an S3 location and writes to a Timestream table. A mapping from source to target is defined in a batch load task. Errors and events are written to a report at an S3 location. For the report, if the KMS key is not specified, the report will be encrypted with an S3 managed key when <code>SSE_S3</code> is the option. Otherwise an error is thrown. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk">Amazon Web Services managed keys</a>. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. For details, see <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-batch-load.html">code sample</a>.</p>
 
         Args:
-            client_token: <p></p>
-            data_source_configuration: <p>Defines configuration details about the data source for a batch load task.</p>
-            target_database_name: <p>Target Timestream database for a batch load task.</p>
-            target_table_name: <p>Target Timestream table for a batch load task.</p>
-            record_version: <p></p>
+            client_token (str, optional): <p></p>
+            data_source_configuration (capo_timestream_write.types.data_source_configuration.DataSourceConfiguration): <p>Defines configuration details about the data source for a batch load task.</p>
+            target_database_name (str): <p>Target Timestream database for a batch load task.</p>
+            target_table_name (str): <p>Target Timestream table for a batch load task.</p>
+            record_version (int, optional): <p></p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -313,9 +313,9 @@ class AsyncTimestreamWriteClient:
         """<p>Creates a new Timestream database. If the KMS key is not specified, the database will be encrypted with a Timestream managed KMS key located in your account. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk">Amazon Web Services managed keys</a>. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. For details, see <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-db.html">code sample</a>. </p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            kms_key_id: <p>The KMS key for the database. If the KMS key is not specified, the database will be encrypted with a Timestream managed KMS key located in your account. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk">Amazon Web Services managed keys</a>.</p>
-            tags: <p> A list of key-value pairs to label the table. </p>
+            database_name (str): <p>The name of the Timestream database.</p>
+            kms_key_id (str, optional): <p>The KMS key for the database. If the KMS key is not specified, the database will be encrypted with a Timestream managed KMS key located in your account. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk">Amazon Web Services managed keys</a>.</p>
+            tags (list[capo_timestream_write.types.tag.Tag], optional): <p> A list of key-value pairs to label the table. </p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -380,12 +380,12 @@ class AsyncTimestreamWriteClient:
         """<p>Adds a new table to an existing database in your account. In an Amazon Web Services account, table names must be at least unique within each Region if they are in the same database. You might have identical table names in the same Region if the tables are in separate databases. While creating the table, you must specify the table name, database name, and the retention properties. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-table.html">code sample</a> for details. </p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            table_name: <p>The name of the Timestream table.</p>
-            retention_properties: <p>The duration for which your time-series data must be stored in the memory store and the magnetic store.</p>
-            tags: <p> A list of key-value pairs to label the table. </p>
-            magnetic_store_write_properties: <p>Contains properties to set on the table when enabling magnetic store writes.</p>
-            schema: <p> The schema of the table. </p>
+            database_name (str): <p>The name of the Timestream database.</p>
+            table_name (str): <p>The name of the Timestream table.</p>
+            retention_properties (capo_timestream_write.types.retention_properties.RetentionProperties, optional): <p>The duration for which your time-series data must be stored in the memory store and the magnetic store.</p>
+            tags (list[capo_timestream_write.types.tag.Tag], optional): <p> A list of key-value pairs to label the table. </p>
+            magnetic_store_write_properties (capo_timestream_write.types.magnetic_store_write_properties.MagneticStoreWriteProperties, optional): <p>Contains properties to set on the table when enabling magnetic store writes.</p>
+            schema (capo_timestream_write.types.schema.Schema, optional): <p> The schema of the table. </p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -447,7 +447,7 @@ class AsyncTimestreamWriteClient:
         """<p>Deletes a given Timestream database. <i>This is an irreversible operation. After a database is deleted, the time-series data from its tables cannot be recovered.</i> </p> <note> <p>All tables in the database must be deleted first, or a ValidationException error will be thrown. </p> <p>Due to the nature of distributed retries, the operation can return either success or a ResourceNotFoundException. Clients should consider them equivalent.</p> </note> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-db.html">code sample</a> for details.</p>
 
         Args:
-            database_name: <p>The name of the Timestream database to be deleted.</p>
+            database_name (str): <p>The name of the Timestream database to be deleted.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -497,8 +497,8 @@ class AsyncTimestreamWriteClient:
         """<p>Deletes a given Timestream table. This is an irreversible operation. After a Timestream database table is deleted, the time-series data stored in the table cannot be recovered. </p> <note> <p>Due to the nature of distributed retries, the operation can return either success or a ResourceNotFoundException. Clients should consider them equivalent.</p> </note> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-table.html">code sample</a> for details.</p>
 
         Args:
-            database_name: <p>The name of the database where the Timestream database is to be deleted.</p>
-            table_name: <p>The name of the Timestream table to be deleted.</p>
+            database_name (str): <p>The name of the database where the Timestream database is to be deleted.</p>
+            table_name (str): <p>The name of the Timestream table to be deleted.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -548,7 +548,7 @@ class AsyncTimestreamWriteClient:
         """<p>Returns information about the batch load task, including configurations, mappings, progress, and other details. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-batch-load.html">code sample</a> for details.</p>
 
         Args:
-            task_id: <p>The ID of the batch load task.</p>
+            task_id (str): <p>The ID of the batch load task.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -598,7 +598,7 @@ class AsyncTimestreamWriteClient:
         """<p>Returns information about the database, including the database name, time that the database was created, and the total number of tables found within the database. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-db.html">code sample</a> for details.</p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
+            database_name (str): <p>The name of the Timestream database.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -690,8 +690,8 @@ class AsyncTimestreamWriteClient:
         """<p>Returns information about the table, including the table name, database name, retention duration of the memory store and the magnetic store. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-table.html">code sample</a> for details. </p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            table_name: <p>The name of the Timestream table.</p>
+            database_name (str): <p>The name of the Timestream database.</p>
+            table_name (str): <p>The name of the Timestream table.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -749,9 +749,9 @@ class AsyncTimestreamWriteClient:
         """<p>Provides a list of batch load tasks, along with the name, status, when the task is resumable until, and other details. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-batch-load-tasks.html">code sample</a> for details.</p>
 
         Args:
-            next_token: <p>A token to specify where to start paginating. This is the NextToken from a previously truncated response.</p>
-            max_results: <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
-            task_status: <p>Status of the batch load task.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the NextToken from a previously truncated response.</p>
+            max_results (int, optional): <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            task_status (capo_timestream_write.types.batch_load_status.BatchLoadStatus, optional): <p>Status of the batch load task.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -834,8 +834,8 @@ class AsyncTimestreamWriteClient:
         """<p>Returns a list of your Timestream databases. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-db.html">code sample</a> for details. </p>
 
         Args:
-            next_token: <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
-            max_results: <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -915,9 +915,9 @@ class AsyncTimestreamWriteClient:
         """<p>Provides a list of tables, along with the name, status, and retention properties of each table. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-table.html">code sample</a> for details. </p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            next_token: <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
-            max_results: <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            database_name (str, optional): <p>The name of the Timestream database.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The total number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -998,7 +998,7 @@ class AsyncTimestreamWriteClient:
         """<p> Lists all tags on a Timestream resource. </p>
 
         Args:
-            resource_arn: <p> The Timestream resource with tags to be listed. This value is an Amazon Resource Name (ARN). </p>
+            resource_arn (str): <p> The Timestream resource with tags to be listed. This value is an Amazon Resource Name (ARN). </p>
 
         Raises:
             capo_timestream_write.errors.invalid_endpoint_exception.InvalidEndpointException: <p>The requested endpoint was not valid.</p>
@@ -1047,7 +1047,7 @@ class AsyncTimestreamWriteClient:
         """<p> </p>
 
         Args:
-            task_id: <p>The ID of the batch load task to resume.</p>
+            task_id (str): <p>The ID of the batch load task to resume.</p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -1099,8 +1099,8 @@ class AsyncTimestreamWriteClient:
         """<p> Associates a set of tags with a Timestream resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. </p>
 
         Args:
-            resource_arn: <p> Identifies the Timestream resource to which tags should be added. This value is an Amazon Resource Name (ARN). </p>
-            tags: <p> The tags to be assigned to the Timestream resource. </p>
+            resource_arn (str): <p> Identifies the Timestream resource to which tags should be added. This value is an Amazon Resource Name (ARN). </p>
+            tags (list[capo_timestream_write.types.tag.Tag]): <p> The tags to be assigned to the Timestream resource. </p>
 
         Raises:
             capo_timestream_write.errors.invalid_endpoint_exception.InvalidEndpointException: <p>The requested endpoint was not valid.</p>
@@ -1152,8 +1152,8 @@ class AsyncTimestreamWriteClient:
         """<p> Removes the association of tags from a Timestream resource. </p>
 
         Args:
-            resource_arn: <p> The Timestream resource that the tags will be removed from. This value is an Amazon Resource Name (ARN). </p>
-            tag_keys: <p> A list of tags keys. Existing tags of the resource whose keys are members of this list will be removed from the Timestream resource. </p>
+            resource_arn (str): <p> The Timestream resource that the tags will be removed from. This value is an Amazon Resource Name (ARN). </p>
+            tag_keys (list[str]): <p> A list of tags keys. Existing tags of the resource whose keys are members of this list will be removed from the Timestream resource. </p>
 
         Raises:
             capo_timestream_write.errors.invalid_endpoint_exception.InvalidEndpointException: <p>The requested endpoint was not valid.</p>
@@ -1205,8 +1205,8 @@ class AsyncTimestreamWriteClient:
         """<p> Modifies the KMS key for an existing database. While updating the database, you must specify the database name and the identifier of the new KMS key to be used (<code>KmsKeyId</code>). If there are any concurrent <code>UpdateDatabase</code> requests, first writer wins. </p> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-db.html">code sample</a> for details.</p>
 
         Args:
-            database_name: <p> The name of the database. </p>
-            kms_key_id: <p> The identifier of the new KMS key (<code>KmsKeyId</code>) to be used to encrypt the data stored in the database. If the <code>KmsKeyId</code> currently registered with the database is the same as the <code>KmsKeyId</code> in the request, there will not be any update. </p> <p>You can specify the <code>KmsKeyId</code> using any of the following:</p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias ARN: <code>arn:aws:kms:us-east-1:111122223333:alias/ExampleAlias</code> </p> </li> </ul>
+            database_name (str): <p> The name of the database. </p>
+            kms_key_id (str): <p> The identifier of the new KMS key (<code>KmsKeyId</code>) to be used to encrypt the data stored in the database. If the <code>KmsKeyId</code> currently registered with the database is the same as the <code>KmsKeyId</code> in the request, there will not be any update. </p> <p>You can specify the <code>KmsKeyId</code> using any of the following:</p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias ARN: <code>arn:aws:kms:us-east-1:111122223333:alias/ExampleAlias</code> </p> </li> </ul>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -1267,11 +1267,11 @@ class AsyncTimestreamWriteClient:
         """<p>Modifies the retention duration of the memory store and magnetic store for your Timestream table. Note that the change in retention duration takes effect immediately. For example, if the retention period of the memory store was initially set to 2 hours and then changed to 24 hours, the memory store will be capable of holding 24 hours of data, but will be populated with 24 hours of data 22 hours after this change was made. Timestream does not retrieve data from the magnetic store to populate the memory store. </p> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-table.html">code sample</a> for details.</p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            table_name: <p>The name of the Timestream table.</p>
-            retention_properties: <p>The retention duration of the memory store and the magnetic store.</p>
-            magnetic_store_write_properties: <p>Contains properties to set on the table when enabling magnetic store writes.</p>
-            schema: <p> The schema of the table. </p>
+            database_name (str): <p>The name of the Timestream database.</p>
+            table_name (str): <p>The name of the Timestream table.</p>
+            retention_properties (capo_timestream_write.types.retention_properties.RetentionProperties, optional): <p>The retention duration of the memory store and the magnetic store.</p>
+            magnetic_store_write_properties (capo_timestream_write.types.magnetic_store_write_properties.MagneticStoreWriteProperties, optional): <p>Contains properties to set on the table when enabling magnetic store writes.</p>
+            schema (capo_timestream_write.types.schema.Schema, optional): <p> The schema of the table. </p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>
@@ -1332,10 +1332,10 @@ class AsyncTimestreamWriteClient:
         """<p>Enables you to write your time-series data into Timestream. You can specify a single data point or a batch of data points to be inserted into the system. Timestream offers you a flexible schema that auto detects the column names and data types for your Timestream tables based on the dimension names and data types of the data points you specify when invoking writes into the database. </p> <p>Timestream supports eventual consistency read semantics. This means that when you query data immediately after writing a batch of data into Timestream, the query results might not reflect the results of a recently completed write operation. The results may also include some stale data. If you repeat the query request after a short time, the results should return the latest data. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. </p> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.write.html">code sample</a> for details.</p> <p> <b>Upserts</b> </p> <p>You can use the <code>Version</code> parameter in a <code>WriteRecords</code> request to update data points. Timestream tracks a version number with each record. <code>Version</code> defaults to <code>1</code> when it's not specified for the record in the request. Timestream updates an existing record’s measure value along with its <code>Version</code> when it receives a write request with a higher <code>Version</code> number for that record. When it receives an update request where the measure value is the same as that of the existing record, Timestream still updates <code>Version</code>, if it is greater than the existing value of <code>Version</code>. You can update a data point as many times as desired, as long as the value of <code>Version</code> continuously increases. </p> <p> For example, suppose you write a new record without indicating <code>Version</code> in the request. Timestream stores this record, and set <code>Version</code> to <code>1</code>. Now, suppose you try to update this record with a <code>WriteRecords</code> request of the same record with a different measure value but, like before, do not provide <code>Version</code>. In this case, Timestream will reject this update with a <code>RejectedRecordsException</code> since the updated record’s version is not greater than the existing value of Version. </p> <p>However, if you were to resend the update request with <code>Version</code> set to <code>2</code>, Timestream would then succeed in updating the record’s value, and the <code>Version</code> would be set to <code>2</code>. Next, suppose you sent a <code>WriteRecords</code> request with this same record and an identical measure value, but with <code>Version</code> set to <code>3</code>. In this case, Timestream would only update <code>Version</code> to <code>3</code>. Any further updates would need to send a version number greater than <code>3</code>, or the update requests would receive a <code>RejectedRecordsException</code>. </p>
 
         Args:
-            database_name: <p>The name of the Timestream database.</p>
-            table_name: <p>The name of the Timestream table.</p>
-            common_attributes: <p>A record that contains the common measure, dimension, time, and version attributes shared across all the records in the request. The measure and dimension attributes specified will be merged with the measure and dimension attributes in the records object when the data is written into Timestream. Dimensions may not overlap, or a <code>ValidationException</code> will be thrown. In other words, a record must contain dimensions with unique names. </p>
-            records: <p>An array of records that contain the unique measure, dimension, time, and version attributes for each time-series data point. </p>
+            database_name (str): <p>The name of the Timestream database.</p>
+            table_name (str): <p>The name of the Timestream table.</p>
+            common_attributes (capo_timestream_write.types.record.Record, optional): <p>A record that contains the common measure, dimension, time, and version attributes shared across all the records in the request. The measure and dimension attributes specified will be merged with the measure and dimension attributes in the records object when the data is written into Timestream. Dimensions may not overlap, or a <code>ValidationException</code> will be thrown. In other words, a record must contain dimensions with unique names. </p>
+            records (list[capo_timestream_write.types.record.Record]): <p>An array of records that contain the unique measure, dimension, time, and version attributes for each time-series data point. </p>
 
         Raises:
             capo_timestream_write.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to perform this action.</p>

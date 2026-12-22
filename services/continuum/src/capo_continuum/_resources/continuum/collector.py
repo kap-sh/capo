@@ -71,10 +71,10 @@ class Collector:
         """<p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
 
         Args:
-            type: <p>The type.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: Tags to add to the Collector when it is created.
+            type (capo_continuum.types.collector_type.CollectorType, optional): <p>The type.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_configuration.KubernetesClusterRoleConfiguration, optional): <p>The kubernetes Cluster Role.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): Tags to add to the Collector when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -139,7 +139,7 @@ class Collector:
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -192,9 +192,9 @@ class Collector:
         """<p>Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            name: <p>The name of the resource.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            name (str, optional): <p>The name of the resource.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_update.KubernetesClusterRoleUpdate, optional): <p>The kubernetes Cluster Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -256,7 +256,7 @@ class Collector:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -348,9 +348,9 @@ class Collector:
         """<p>Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.</p>
 
         Args:
-            account_id: <p>The identifier of the account.</p>
-            collector_id: <p>The identifier of the collector.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
+            account_id (str): <p>The identifier of the account.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -403,9 +403,9 @@ class Collector:
         """<p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            max_results: Maximum number of Environment associations to return.
-            next_token: Pagination token returned by a prior request.
+            collector_id (str): <p>The identifier of the collector.</p>
+            max_results (int, optional): Maximum number of Environment associations to return.
+            next_token (str, optional): Pagination token returned by a prior request.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -470,10 +470,10 @@ class AsyncCollector:
         """<p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
 
         Args:
-            type: <p>The type.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: Tags to add to the Collector when it is created.
+            type (capo_continuum.types.collector_type.CollectorType, optional): <p>The type.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_configuration.KubernetesClusterRoleConfiguration, optional): <p>The kubernetes Cluster Role.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): Tags to add to the Collector when it is created.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -539,7 +539,7 @@ class AsyncCollector:
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -593,9 +593,9 @@ class AsyncCollector:
         """<p>Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            name: <p>The name of the resource.</p>
-            kubernetes_cluster_role: <p>The kubernetes Cluster Role.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            name (str, optional): <p>The name of the resource.</p>
+            kubernetes_cluster_role (capo_continuum.types.kubernetes_cluster_role_update.KubernetesClusterRoleUpdate, optional): <p>The kubernetes Cluster Role.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -658,7 +658,7 @@ class AsyncCollector:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -752,9 +752,9 @@ class AsyncCollector:
         """<p>Authorizes an Environment's access to a Collector's data. Continuum calls this operation with the Environment's Collector data-access role before it reads the Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector in another account, in the Collector's resource policy. The operation evaluates the action against the exact Collector ARN and the Collector's current resource policy using IAM and the caller's authenticated request context, with environmentArn as the continuum:EnvironmentArn condition key. A successful request returns HTTP 200 with no response members. If access is not granted, the operation returns AccessDeniedException without disclosing Collector existence, ownership, or the policy layer that denied access. The service does not reinterpret the policy using only an account ID.</p>
 
         Args:
-            account_id: <p>The identifier of the account.</p>
-            collector_id: <p>The identifier of the collector.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
+            account_id (str): <p>The identifier of the account.</p>
+            collector_id (str): <p>The identifier of the collector.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
@@ -808,9 +808,9 @@ class AsyncCollector:
         """<p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
 
         Args:
-            collector_id: <p>The identifier of the collector.</p>
-            max_results: Maximum number of Environment associations to return.
-            next_token: Pagination token returned by a prior request.
+            collector_id (str): <p>The identifier of the collector.</p>
+            max_results (int, optional): Maximum number of Environment associations to return.
+            next_token (str, optional): Pagination token returned by a prior request.
 
         Raises:
             capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>

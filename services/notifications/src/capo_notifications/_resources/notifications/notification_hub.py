@@ -47,7 +47,7 @@ class NotificationHub:
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
 
         Args:
-            notification_hub_region: <p>The Region of the <code>NotificationHub</code>.</p>
+            notification_hub_region (str): <p>The Region of the <code>NotificationHub</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -97,7 +97,7 @@ class NotificationHub:
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>
 
         Args:
-            notification_hub_region: <p>The <code>NotificationHub</code> Region.</p>
+            notification_hub_region (str): <p>The <code>NotificationHub</code> Region.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -148,8 +148,8 @@ class NotificationHub:
         """<p>Returns a list of <code>NotificationHubs</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of records to list in a single response.</p>
-            next_token: <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
+            max_results (int, optional): <p>The maximum number of records to list in a single response.</p>
+            next_token (str, optional): <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -204,7 +204,7 @@ class AsyncNotificationHub:
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
 
         Args:
-            notification_hub_region: <p>The Region of the <code>NotificationHub</code>.</p>
+            notification_hub_region (str): <p>The Region of the <code>NotificationHub</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -255,7 +255,7 @@ class AsyncNotificationHub:
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>
 
         Args:
-            notification_hub_region: <p>The <code>NotificationHub</code> Region.</p>
+            notification_hub_region (str): <p>The <code>NotificationHub</code> Region.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -307,8 +307,8 @@ class AsyncNotificationHub:
         """<p>Returns a list of <code>NotificationHubs</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of records to list in a single response.</p>
-            next_token: <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
+            max_results (int, optional): <p>The maximum number of records to list in a single response.</p>
+            next_token (str, optional): <p>A pagination token. Set to null to start listing notification hubs from the start.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

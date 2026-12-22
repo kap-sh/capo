@@ -70,15 +70,15 @@ class Domain:
         """<p>Creates an Amazon DataZone domain.</p>
 
         Args:
-            name: <p>The name of the Amazon DataZone domain.</p>
-            description: <p>The description of the Amazon DataZone domain.</p>
-            single_sign_on: <p>The single-sign on configuration of the Amazon DataZone domain.</p>
-            domain_execution_role: <p>The domain execution role that is created when an Amazon DataZone domain is created. The domain execution role is created in the Amazon Web Services account that houses the Amazon DataZone domain.</p>
-            kms_key_identifier: <p>The identifier of the Amazon Web Services Key Management Service (KMS) key that is used to encrypt the Amazon DataZone domain, metadata, and reporting data. </p>
-            tags: <p>The tags specified for the Amazon DataZone domain.</p>
-            domain_version: <p>The version of the domain that is created.</p>
-            service_role: <p>The service role of the domain that is created.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the Amazon DataZone domain.</p>
+            description (str, optional): <p>The description of the Amazon DataZone domain.</p>
+            single_sign_on (capo_datazone.types.single_sign_on.SingleSignOn, optional): <p>The single-sign on configuration of the Amazon DataZone domain.</p>
+            domain_execution_role (str, optional): <p>The domain execution role that is created when an Amazon DataZone domain is created. The domain execution role is created in the Amazon Web Services account that houses the Amazon DataZone domain.</p>
+            kms_key_identifier (str, optional): <p>The identifier of the Amazon Web Services Key Management Service (KMS) key that is used to encrypt the Amazon DataZone domain, metadata, and reporting data. </p>
+            tags (dict[str, str], optional): <p>The tags specified for the Amazon DataZone domain.</p>
+            domain_version (capo_datazone.types.domain_version.DomainVersion, optional): <p>The version of the domain that is created.</p>
+            service_role (str, optional): <p>The service role of the domain that is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -147,7 +147,7 @@ class Domain:
         """<p>Gets an Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The identifier of the specified Amazon DataZone domain.</p>
+            identifier (str): <p>The identifier of the specified Amazon DataZone domain.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -204,13 +204,13 @@ class Domain:
         """<p>Updates a Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The ID of the Amazon Web Services domain that is to be updated.</p>
-            description: <p>The description to be updated as part of the <code>UpdateDomain</code> action.</p>
-            single_sign_on: <p>The single sign-on option to be updated as part of the <code>UpdateDomain</code> action.</p>
-            domain_execution_role: <p>The domain execution role to be updated as part of the <code>UpdateDomain</code> action.</p>
-            service_role: <p>The service role of the domain.</p>
-            name: <p>The name to be updated as part of the <code>UpdateDomain</code> action.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            identifier (str): <p>The ID of the Amazon Web Services domain that is to be updated.</p>
+            description (str, optional): <p>The description to be updated as part of the <code>UpdateDomain</code> action.</p>
+            single_sign_on (capo_datazone.types.single_sign_on.SingleSignOn, optional): <p>The single sign-on option to be updated as part of the <code>UpdateDomain</code> action.</p>
+            domain_execution_role (str, optional): <p>The domain execution role to be updated as part of the <code>UpdateDomain</code> action.</p>
+            service_role (str, optional): <p>The service role of the domain.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateDomain</code> action.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -278,10 +278,10 @@ class Domain:
         """<p>Deletes a Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The identifier of the Amazon Web Services domain that is to be deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
-            skip_deletion_check: <p>Specifies whether to skip the check that prevents deletion of a domain that still contains resources. When you use this parameter, Amazon DataZone deletes the domain but might not remove its associated resources, which can leave orphaned resources behind. To delete a domain and fully clean up its associated resources, use <code>cascadeDelete</code> instead. You can't use this parameter together with <code>cascadeDelete</code>.</p>
-            cascade_delete: <p>Specifies whether to delete the domain along with all of its associated resources. When you use this parameter, Amazon DataZone deletes the domain and cleanly removes its associated resources without leaving orphaned resources behind. Amazon DataZone reports deletion progress in the <code>deleteProgress</code> field. Amazon DataZone reports any resources that it can't delete in the <code>failureReasons</code> field of the <code>GetDomain</code> response. You can't use this parameter together with <code>skipDeletionCheck</code>. If you don't specify a value, the default is <code>false</code>.</p>
+            identifier (str): <p>The identifier of the Amazon Web Services domain that is to be deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            skip_deletion_check (bool, optional): <p>Specifies whether to skip the check that prevents deletion of a domain that still contains resources. When you use this parameter, Amazon DataZone deletes the domain but might not remove its associated resources, which can leave orphaned resources behind. To delete a domain and fully clean up its associated resources, use <code>cascadeDelete</code> instead. You can't use this parameter together with <code>cascadeDelete</code>.</p>
+            cascade_delete (bool, optional): <p>Specifies whether to delete the domain along with all of its associated resources. When you use this parameter, Amazon DataZone deletes the domain and cleanly removes its associated resources without leaving orphaned resources behind. Amazon DataZone reports deletion progress in the <code>deleteProgress</code> field. Amazon DataZone reports any resources that it can't delete in the <code>failureReasons</code> field of the <code>GetDomain</code> response. You can't use this parameter together with <code>skipDeletionCheck</code>. If you don't specify a value, the default is <code>false</code>.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -345,9 +345,9 @@ class Domain:
         """<p>Lists Amazon DataZone domains.</p>
 
         Args:
-            status: <p>The status of the data source.</p>
-            max_results: <p>The maximum number of domains to return in a single call to <code>ListDomains</code>. When the number of domains to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
-            next_token: <p>When the number of domains is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of domains, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
+            status (capo_datazone.types.domain_status.DomainStatus, optional): <p>The status of the data source.</p>
+            max_results (int, optional): <p>The maximum number of domains to return in a single call to <code>ListDomains</code>. When the number of domains to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
+            next_token (str, optional): <p>When the number of domains is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of domains, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -430,15 +430,15 @@ class AsyncDomain:
         """<p>Creates an Amazon DataZone domain.</p>
 
         Args:
-            name: <p>The name of the Amazon DataZone domain.</p>
-            description: <p>The description of the Amazon DataZone domain.</p>
-            single_sign_on: <p>The single-sign on configuration of the Amazon DataZone domain.</p>
-            domain_execution_role: <p>The domain execution role that is created when an Amazon DataZone domain is created. The domain execution role is created in the Amazon Web Services account that houses the Amazon DataZone domain.</p>
-            kms_key_identifier: <p>The identifier of the Amazon Web Services Key Management Service (KMS) key that is used to encrypt the Amazon DataZone domain, metadata, and reporting data. </p>
-            tags: <p>The tags specified for the Amazon DataZone domain.</p>
-            domain_version: <p>The version of the domain that is created.</p>
-            service_role: <p>The service role of the domain that is created.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the Amazon DataZone domain.</p>
+            description (str, optional): <p>The description of the Amazon DataZone domain.</p>
+            single_sign_on (capo_datazone.types.single_sign_on.SingleSignOn, optional): <p>The single-sign on configuration of the Amazon DataZone domain.</p>
+            domain_execution_role (str, optional): <p>The domain execution role that is created when an Amazon DataZone domain is created. The domain execution role is created in the Amazon Web Services account that houses the Amazon DataZone domain.</p>
+            kms_key_identifier (str, optional): <p>The identifier of the Amazon Web Services Key Management Service (KMS) key that is used to encrypt the Amazon DataZone domain, metadata, and reporting data. </p>
+            tags (dict[str, str], optional): <p>The tags specified for the Amazon DataZone domain.</p>
+            domain_version (capo_datazone.types.domain_version.DomainVersion, optional): <p>The version of the domain that is created.</p>
+            service_role (str, optional): <p>The service role of the domain that is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -508,7 +508,7 @@ class AsyncDomain:
         """<p>Gets an Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The identifier of the specified Amazon DataZone domain.</p>
+            identifier (str): <p>The identifier of the specified Amazon DataZone domain.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -568,13 +568,13 @@ class AsyncDomain:
         """<p>Updates a Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The ID of the Amazon Web Services domain that is to be updated.</p>
-            description: <p>The description to be updated as part of the <code>UpdateDomain</code> action.</p>
-            single_sign_on: <p>The single sign-on option to be updated as part of the <code>UpdateDomain</code> action.</p>
-            domain_execution_role: <p>The domain execution role to be updated as part of the <code>UpdateDomain</code> action.</p>
-            service_role: <p>The service role of the domain.</p>
-            name: <p>The name to be updated as part of the <code>UpdateDomain</code> action.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            identifier (str): <p>The ID of the Amazon Web Services domain that is to be updated.</p>
+            description (str, optional): <p>The description to be updated as part of the <code>UpdateDomain</code> action.</p>
+            single_sign_on (capo_datazone.types.single_sign_on.SingleSignOn, optional): <p>The single sign-on option to be updated as part of the <code>UpdateDomain</code> action.</p>
+            domain_execution_role (str, optional): <p>The domain execution role to be updated as part of the <code>UpdateDomain</code> action.</p>
+            service_role (str, optional): <p>The service role of the domain.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateDomain</code> action.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -643,10 +643,10 @@ class AsyncDomain:
         """<p>Deletes a Amazon DataZone domain.</p>
 
         Args:
-            identifier: <p>The identifier of the Amazon Web Services domain that is to be deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
-            skip_deletion_check: <p>Specifies whether to skip the check that prevents deletion of a domain that still contains resources. When you use this parameter, Amazon DataZone deletes the domain but might not remove its associated resources, which can leave orphaned resources behind. To delete a domain and fully clean up its associated resources, use <code>cascadeDelete</code> instead. You can't use this parameter together with <code>cascadeDelete</code>.</p>
-            cascade_delete: <p>Specifies whether to delete the domain along with all of its associated resources. When you use this parameter, Amazon DataZone deletes the domain and cleanly removes its associated resources without leaving orphaned resources behind. Amazon DataZone reports deletion progress in the <code>deleteProgress</code> field. Amazon DataZone reports any resources that it can't delete in the <code>failureReasons</code> field of the <code>GetDomain</code> response. You can't use this parameter together with <code>skipDeletionCheck</code>. If you don't specify a value, the default is <code>false</code>.</p>
+            identifier (str): <p>The identifier of the Amazon Web Services domain that is to be deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            skip_deletion_check (bool, optional): <p>Specifies whether to skip the check that prevents deletion of a domain that still contains resources. When you use this parameter, Amazon DataZone deletes the domain but might not remove its associated resources, which can leave orphaned resources behind. To delete a domain and fully clean up its associated resources, use <code>cascadeDelete</code> instead. You can't use this parameter together with <code>cascadeDelete</code>.</p>
+            cascade_delete (bool, optional): <p>Specifies whether to delete the domain along with all of its associated resources. When you use this parameter, Amazon DataZone deletes the domain and cleanly removes its associated resources without leaving orphaned resources behind. Amazon DataZone reports deletion progress in the <code>deleteProgress</code> field. Amazon DataZone reports any resources that it can't delete in the <code>failureReasons</code> field of the <code>GetDomain</code> response. You can't use this parameter together with <code>skipDeletionCheck</code>. If you don't specify a value, the default is <code>false</code>.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -711,9 +711,9 @@ class AsyncDomain:
         """<p>Lists Amazon DataZone domains.</p>
 
         Args:
-            status: <p>The status of the data source.</p>
-            max_results: <p>The maximum number of domains to return in a single call to <code>ListDomains</code>. When the number of domains to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
-            next_token: <p>When the number of domains is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of domains, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
+            status (capo_datazone.types.domain_status.DomainStatus, optional): <p>The status of the data source.</p>
+            max_results (int, optional): <p>The maximum number of domains to return in a single call to <code>ListDomains</code>. When the number of domains to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
+            next_token (str, optional): <p>When the number of domains is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of domains, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDomains</code> to list the next set of domains.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

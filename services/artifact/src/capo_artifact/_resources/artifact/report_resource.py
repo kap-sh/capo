@@ -54,8 +54,8 @@ class ReportResource:
         """<p>Get the metadata for a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -119,8 +119,8 @@ class ReportResource:
         """<p>List available reports.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -182,9 +182,9 @@ class ReportResource:
         """<p>Get the content for a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
-            term_token: <p>Unique download token provided by GetTermForReport API.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
+            term_token (str): <p>Unique download token provided by GetTermForReport API.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -250,8 +250,8 @@ class ReportResource:
         """<p>Get the Term content associated with a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -317,9 +317,9 @@ class ReportResource:
         """<p>List available report versions for a given report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -388,8 +388,8 @@ class AsyncReportResource:
         """<p>Get the metadata for a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -454,8 +454,8 @@ class AsyncReportResource:
         """<p>List available reports.</p>
 
         Args:
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -518,9 +518,9 @@ class AsyncReportResource:
         """<p>Get the content for a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
-            term_token: <p>Unique download token provided by GetTermForReport API.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
+            term_token (str): <p>Unique download token provided by GetTermForReport API.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -587,8 +587,8 @@ class AsyncReportResource:
         """<p>Get the Term content associated with a single report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            report_version: <p>Version for the report resource.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            report_version (int, optional): <p>Version for the report resource.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -655,9 +655,9 @@ class AsyncReportResource:
         """<p>List available report versions for a given report.</p>
 
         Args:
-            report_id: <p>Unique resource ID for the report resource.</p>
-            max_results: <p>Maximum number of resources to return in the paginated response.</p>
-            next_token: <p>Pagination token to request the next page of resources.</p>
+            report_id (str): <p>Unique resource ID for the report resource.</p>
+            max_results (int, optional): <p>Maximum number of resources to return in the paginated response.</p>
+            next_token (str, optional): <p>Pagination token to request the next page of resources.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

@@ -47,7 +47,7 @@ class TaggingResource:
         """<p>List all the tags for the resource you specify.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -97,8 +97,8 @@ class TaggingResource:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -150,8 +150,8 @@ class TaggingResource:
         """<p>Remove tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
-            tag_keys: <p>A list of keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
+            tag_keys (list[str]): <p>A list of keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -206,7 +206,7 @@ class AsyncTaggingResource:
         """<p>List all the tags for the resource you specify.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -257,8 +257,8 @@ class AsyncTaggingResource:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -311,8 +311,8 @@ class AsyncTaggingResource:
         """<p>Remove tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
-            tag_keys: <p>A list of keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
+            tag_keys (list[str]): <p>A list of keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

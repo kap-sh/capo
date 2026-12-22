@@ -45,9 +45,9 @@ class EnvironmentOutputResource:
         """<p>List the infrastructure as code outputs for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -121,9 +121,9 @@ class AsyncEnvironmentOutputResource:
         """<p>List the infrastructure as code outputs for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment output in the array of environment outputs, after the list of environment outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

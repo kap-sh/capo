@@ -65,12 +65,12 @@ class MetadataGenerationRun:
         """<p>Starts the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>Asset must be created and belong to the specified domain and project. </p> </li> <li> <p>Asset type must be supported for metadata generation (e.g., Amazon Web Services Glue table).</p> </li> <li> <p>Asset must have a structured schema with valid rows and columns.</p> </li> <li> <p>Valid values for --type: BUSINESS_DESCRIPTIONS, BUSINESS_NAMES, BUSINESS_GLOSSARY_ASSOCIATIONS.</p> </li> <li> <p>The user must have permission to run metadata generation in the domain/project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
-            type: <p>The type of the metadata generation run.</p>
-            types: <p>The types of the metadata generation run.</p>
-            target: <p>The asset for which you want to start a metadata generation run.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
-            owning_project_identifier: <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation run.</p>
+            types (list[capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType], optional): <p>The types of the metadata generation run.</p>
+            target (capo_datazone.types.metadata_generation_run_target.MetadataGenerationRunTarget): <p>The asset for which you want to start a metadata generation run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            owning_project_identifier (str): <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -135,9 +135,9 @@ class MetadataGenerationRun:
         """<p>Gets a metadata generation run in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Valid domain and run identifier. </p> </li> <li> <p>The metadata generation run must exist.</p> </li> <li> <p>User must have read access to the metadata run.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain the metadata generation run of which you want to get.</p>
-            identifier: <p>The identifier of the metadata generation run.</p>
-            type: <p>The type of the metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain the metadata generation run of which you want to get.</p>
+            identifier (str): <p>The identifier of the metadata generation run.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -191,8 +191,8 @@ class MetadataGenerationRun:
         """<p>Cancels the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS). </p> </li> <li> <p>Runs in SUCCEEDED status cannot be cancelled.</p> </li> <li> <p>User must have access to the run and cancel permissions.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the metadata generation run is to be cancelled.</p>
-            identifier: <p>The ID of the metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the metadata generation run is to be cancelled.</p>
+            identifier (str): <p>The ID of the metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -255,12 +255,12 @@ class MetadataGenerationRun:
         """<p>Lists all metadata generation runs.</p> <p>Metadata generation runs represent automated processes that leverage AI/ML capabilities to create or enhance asset metadata at scale. This feature helps organizations maintain comprehensive and consistent metadata across large numbers of assets without manual intervention. It can automatically generate business descriptions, tags, and other metadata elements, significantly reducing the time and effort required for metadata management while improving consistency and completeness.</p> <p>Prerequisites:</p> <ul> <li> <p>Valid domain identifier. </p> </li> <li> <p>User must have access to metadata generation runs in the domain.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where you want to list metadata generation runs.</p>
-            status: <p>The status of the metadata generation runs.</p>
-            type: <p>The type of the metadata generation runs.</p>
-            next_token: <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
-            max_results: <p>The maximum number of metadata generation runs to return in a single call to ListMetadataGenerationRuns. When the number of metadata generation runs to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
-            target_identifier: <p>The target ID for which you want to list metadata generation runs.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where you want to list metadata generation runs.</p>
+            status (capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus, optional): <p>The status of the metadata generation runs.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation runs.</p>
+            next_token (str, optional): <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
+            max_results (int, optional): <p>The maximum number of metadata generation runs to return in a single call to ListMetadataGenerationRuns. When the number of metadata generation runs to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
+            target_identifier (str, optional): <p>The target ID for which you want to list metadata generation runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -334,12 +334,12 @@ class AsyncMetadataGenerationRun:
         """<p>Starts the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>Asset must be created and belong to the specified domain and project. </p> </li> <li> <p>Asset type must be supported for metadata generation (e.g., Amazon Web Services Glue table).</p> </li> <li> <p>Asset must have a structured schema with valid rows and columns.</p> </li> <li> <p>Valid values for --type: BUSINESS_DESCRIPTIONS, BUSINESS_NAMES, BUSINESS_GLOSSARY_ASSOCIATIONS.</p> </li> <li> <p>The user must have permission to run metadata generation in the domain/project.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
-            type: <p>The type of the metadata generation run.</p>
-            types: <p>The types of the metadata generation run.</p>
-            target: <p>The asset for which you want to start a metadata generation run.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
-            owning_project_identifier: <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation run.</p>
+            types (list[capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType], optional): <p>The types of the metadata generation run.</p>
+            target (capo_datazone.types.metadata_generation_run_target.MetadataGenerationRunTarget): <p>The asset for which you want to start a metadata generation run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            owning_project_identifier (str): <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -405,9 +405,9 @@ class AsyncMetadataGenerationRun:
         """<p>Gets a metadata generation run in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Valid domain and run identifier. </p> </li> <li> <p>The metadata generation run must exist.</p> </li> <li> <p>User must have read access to the metadata run.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain the metadata generation run of which you want to get.</p>
-            identifier: <p>The identifier of the metadata generation run.</p>
-            type: <p>The type of the metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain the metadata generation run of which you want to get.</p>
+            identifier (str): <p>The identifier of the metadata generation run.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -462,8 +462,8 @@ class AsyncMetadataGenerationRun:
         """<p>Cancels the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS). </p> </li> <li> <p>Runs in SUCCEEDED status cannot be cancelled.</p> </li> <li> <p>User must have access to the run and cancel permissions.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the metadata generation run is to be cancelled.</p>
-            identifier: <p>The ID of the metadata generation run.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the metadata generation run is to be cancelled.</p>
+            identifier (str): <p>The ID of the metadata generation run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -527,12 +527,12 @@ class AsyncMetadataGenerationRun:
         """<p>Lists all metadata generation runs.</p> <p>Metadata generation runs represent automated processes that leverage AI/ML capabilities to create or enhance asset metadata at scale. This feature helps organizations maintain comprehensive and consistent metadata across large numbers of assets without manual intervention. It can automatically generate business descriptions, tags, and other metadata elements, significantly reducing the time and effort required for metadata management while improving consistency and completeness.</p> <p>Prerequisites:</p> <ul> <li> <p>Valid domain identifier. </p> </li> <li> <p>User must have access to metadata generation runs in the domain.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where you want to list metadata generation runs.</p>
-            status: <p>The status of the metadata generation runs.</p>
-            type: <p>The type of the metadata generation runs.</p>
-            next_token: <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
-            max_results: <p>The maximum number of metadata generation runs to return in a single call to ListMetadataGenerationRuns. When the number of metadata generation runs to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
-            target_identifier: <p>The target ID for which you want to list metadata generation runs.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where you want to list metadata generation runs.</p>
+            status (capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus, optional): <p>The status of the metadata generation runs.</p>
+            type (capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType, optional): <p>The type of the metadata generation runs.</p>
+            next_token (str, optional): <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
+            max_results (int, optional): <p>The maximum number of metadata generation runs to return in a single call to ListMetadataGenerationRuns. When the number of metadata generation runs to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
+            target_identifier (str, optional): <p>The target ID for which you want to list metadata generation runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

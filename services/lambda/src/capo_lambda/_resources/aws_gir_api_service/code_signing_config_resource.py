@@ -61,10 +61,10 @@ class CodeSigningConfigResource:
         """<p>Creates a code signing configuration. A <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html">code signing configuration</a> defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail). </p>
 
         Args:
-            description: <p>Descriptive name for this code signing configuration.</p>
-            allowed_publishers: <p>Signing profiles for this code signing configuration.</p>
-            code_signing_policies: <p>The code signing policies define the actions to take if the validation checks fail. </p>
-            tags: <p>A list of tags to add to the code signing configuration.</p>
+            description (str, optional): <p>Descriptive name for this code signing configuration.</p>
+            allowed_publishers (capo_lambda.types.allowed_publishers.AllowedPublishers): <p>Signing profiles for this code signing configuration.</p>
+            code_signing_policies (capo_lambda.types.code_signing_policies.CodeSigningPolicies, optional): <p>The code signing policies define the actions to take if the validation checks fail. </p>
+            tags (dict[str, str], optional): <p>A list of tags to add to the code signing configuration.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -117,8 +117,8 @@ class CodeSigningConfigResource:
         """<p>Returns a list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuring-codesigning.html">code signing configurations</a>. A request returns up to 10,000 configurations per call. You can use the <code>MaxItems</code> parameter to return fewer configurations per call. </p>
 
         Args:
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>Maximum number of items to return.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>Maximum number of items to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -166,7 +166,7 @@ class CodeSigningConfigResource:
         """<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -214,7 +214,7 @@ class CodeSigningConfigResource:
         """<p>Returns information about the specified code signing configuration.</p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration. </p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration. </p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -263,9 +263,9 @@ class CodeSigningConfigResource:
         """<p>List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it.</p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>Maximum number of items to return.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>Maximum number of items to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -323,10 +323,10 @@ class CodeSigningConfigResource:
         """<p>Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
-            description: <p>Descriptive name for this code signing configuration.</p>
-            allowed_publishers: <p>Signing profiles for this code signing configuration.</p>
-            code_signing_policies: <p>The code signing policy.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            description (str, optional): <p>Descriptive name for this code signing configuration.</p>
+            allowed_publishers (capo_lambda.types.allowed_publishers.AllowedPublishers, optional): <p>Signing profiles for this code signing configuration.</p>
+            code_signing_policies (capo_lambda.types.code_signing_policies.CodeSigningPolicies, optional): <p>The code signing policy.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -389,10 +389,10 @@ class AsyncCodeSigningConfigResource:
         """<p>Creates a code signing configuration. A <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html">code signing configuration</a> defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail). </p>
 
         Args:
-            description: <p>Descriptive name for this code signing configuration.</p>
-            allowed_publishers: <p>Signing profiles for this code signing configuration.</p>
-            code_signing_policies: <p>The code signing policies define the actions to take if the validation checks fail. </p>
-            tags: <p>A list of tags to add to the code signing configuration.</p>
+            description (str, optional): <p>Descriptive name for this code signing configuration.</p>
+            allowed_publishers (capo_lambda.types.allowed_publishers.AllowedPublishers): <p>Signing profiles for this code signing configuration.</p>
+            code_signing_policies (capo_lambda.types.code_signing_policies.CodeSigningPolicies, optional): <p>The code signing policies define the actions to take if the validation checks fail. </p>
+            tags (dict[str, str], optional): <p>A list of tags to add to the code signing configuration.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -446,8 +446,8 @@ class AsyncCodeSigningConfigResource:
         """<p>Returns a list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuring-codesigning.html">code signing configurations</a>. A request returns up to 10,000 configurations per call. You can use the <code>MaxItems</code> parameter to return fewer configurations per call. </p>
 
         Args:
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>Maximum number of items to return.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>Maximum number of items to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -496,7 +496,7 @@ class AsyncCodeSigningConfigResource:
         """<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -545,7 +545,7 @@ class AsyncCodeSigningConfigResource:
         """<p>Returns information about the specified code signing configuration.</p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration. </p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration. </p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -595,9 +595,9 @@ class AsyncCodeSigningConfigResource:
         """<p>List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it.</p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>Maximum number of items to return.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>Maximum number of items to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -656,10 +656,10 @@ class AsyncCodeSigningConfigResource:
         """<p>Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>
 
         Args:
-            code_signing_config_arn: <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
-            description: <p>Descriptive name for this code signing configuration.</p>
-            allowed_publishers: <p>Signing profiles for this code signing configuration.</p>
-            code_signing_policies: <p>The code signing policy.</p>
+            code_signing_config_arn (str): <p>The The Amazon Resource Name (ARN) of the code signing configuration.</p>
+            description (str, optional): <p>Descriptive name for this code signing configuration.</p>
+            allowed_publishers (capo_lambda.types.allowed_publishers.AllowedPublishers, optional): <p>Signing profiles for this code signing configuration.</p>
+            code_signing_policies (capo_lambda.types.code_signing_policies.CodeSigningPolicies, optional): <p>The code signing policy.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>

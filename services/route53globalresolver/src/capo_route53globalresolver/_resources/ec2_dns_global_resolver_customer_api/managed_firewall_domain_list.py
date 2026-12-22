@@ -44,7 +44,7 @@ class ManagedFirewallDomainList:
         """<p>Retrieves information about an Amazon Web Services-managed firewall domain list. Managed domain lists contain domains associated with malicious activity, content categories, or specific threats.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            managed_firewall_domain_list_id: <p>ID of the Managed Domain List.</p>
+            managed_firewall_domain_list_id (str): <p>ID of the Managed Domain List.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -95,9 +95,9 @@ class ManagedFirewallDomainList:
         """<p>Returns a paginated list of the Amazon Web Services Managed DNS Lists and the categories for DNS Firewall. The categories are either <code>THREAT</code> or <code>CONTENT</code>.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            managed_firewall_domain_list_type: <p>The category of the Manage DNS list either <code>THREAT</code> or <code>CONTENT</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            managed_firewall_domain_list_type (str): <p>The category of the Manage DNS list either <code>THREAT</code> or <code>CONTENT</code>.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -154,7 +154,7 @@ class AsyncManagedFirewallDomainList:
         """<p>Retrieves information about an Amazon Web Services-managed firewall domain list. Managed domain lists contain domains associated with malicious activity, content categories, or specific threats.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            managed_firewall_domain_list_id: <p>ID of the Managed Domain List.</p>
+            managed_firewall_domain_list_id (str): <p>ID of the Managed Domain List.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -206,9 +206,9 @@ class AsyncManagedFirewallDomainList:
         """<p>Returns a paginated list of the Amazon Web Services Managed DNS Lists and the categories for DNS Firewall. The categories are either <code>THREAT</code> or <code>CONTENT</code>.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            managed_firewall_domain_list_type: <p>The category of the Manage DNS list either <code>THREAT</code> or <code>CONTENT</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            managed_firewall_domain_list_type (str): <p>The category of the Manage DNS list either <code>THREAT</code> or <code>CONTENT</code>.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

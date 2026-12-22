@@ -256,13 +256,13 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Creates an Amazon Web Services Migration Hub Refactor Spaces application. The account that owns the environment also owns the applications created inside the environment, regardless of the account that creates the application. Refactor Spaces provisions an Amazon API Gateway, API Gateway VPC link, and Network Load Balancer for the application proxy inside your account.</p> <p>In environments created with a <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/API_CreateEnvironment.html#migrationhubrefactorspaces-CreateEnvironment-request-NetworkFabricType">CreateEnvironment:NetworkFabricType</a> of <code>NONE</code> you need to configure <a href="https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/amazon-vpc-to-amazon-vpc-connectivity-options.html"> VPC to VPC connectivity</a> between your service VPC and the application proxy VPC to route traffic through the application proxy to a service with a private URL endpoint. For more information, see <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/getting-started-create-application.html"> Create an application</a> in the <i>Refactor Spaces User Guide</i>. </p>
 
         Args:
-            name: <p>The name to use for the application. </p>
-            environment_identifier: <p>The unique identifier of the environment.</p>
-            vpc_id: <p>The ID of the virtual private cloud (VPC).</p>
-            proxy_type: <p>The proxy type of the proxy created within the application. </p>
-            api_gateway_proxy: <p>A wrapper object holding the API Gateway endpoint type and stage name for the proxy. </p>
-            tags: <p>The tags to assign to the application. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name to use for the application. </p>
+            environment_identifier (str): <p>The unique identifier of the environment.</p>
+            vpc_id (str): <p>The ID of the virtual private cloud (VPC).</p>
+            proxy_type (str): <p>The proxy type of the proxy created within the application. </p>
+            api_gateway_proxy (capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input.ApiGatewayProxyInput, optional): <p>A wrapper object holding the API Gateway endpoint type and stage name for the proxy. </p>
+            tags (dict[str, str], optional): <p>The tags to assign to the application. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -357,11 +357,11 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Creates an Amazon Web Services Migration Hub Refactor Spaces environment. The caller owns the environment resource, and all Refactor Spaces applications, services, and routes created within the environment. They are referred to as the <i>environment owner</i>. The environment owner has cross-account visibility and control of Refactor Spaces resources that are added to the environment by other accounts that the environment is shared with.</p> <p>When creating an environment with a <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/API_CreateEnvironment.html#migrationhubrefactorspaces-CreateEnvironment-request-NetworkFabricType">CreateEnvironment:NetworkFabricType</a> of <code>TRANSIT_GATEWAY</code>, Refactor Spaces provisions a transit gateway to enable services in VPCs to communicate directly across accounts. If <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/API_CreateEnvironment.html#migrationhubrefactorspaces-CreateEnvironment-request-NetworkFabricType">CreateEnvironment:NetworkFabricType</a> is <code>NONE</code>, Refactor Spaces does not create a transit gateway and you must use your network infrastructure to route traffic to services with private URL endpoints.</p>
 
         Args:
-            name: <p>The name of the environment.</p>
-            description: <p>The description of the environment.</p>
-            network_fabric_type: <p>The network fabric type of the environment.</p>
-            tags: <p>The tags to assign to the environment. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the environment.</p>
+            description (str, optional): <p>The description of the environment.</p>
+            network_fabric_type (str): <p>The network fabric type of the environment.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the environment. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -459,14 +459,14 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Creates an Amazon Web Services Migration Hub Refactor Spaces route. The account owner of the service resource is always the environment owner, regardless of which account creates the route. Routes target a service in the application. If an application does not have any routes, then the first route must be created as a <code>DEFAULT</code> <code>RouteType</code>.</p> <p>When created, the default route defaults to an active state so state is not a required input. However, like all other state values the state of the default route can be updated after creation, but only when all other routes are also inactive. Conversely, no route can be active without the default route also being active.</p> <p>When you create a route, Refactor Spaces configures the Amazon API Gateway to send traffic to the target service as follows:</p> <ul> <li> <p> <b>URL Endpoints</b> </p> <p>If the service has a URL endpoint, and the endpoint resolves to a private IP address, Refactor Spaces routes traffic using the API Gateway VPC link. If a service endpoint resolves to a public IP address, Refactor Spaces routes traffic over the public internet. Services can have HTTP or HTTPS URL endpoints. For HTTPS URLs, publicly-signed certificates are supported. Private Certificate Authorities (CAs) are permitted only if the CA's domain is also publicly resolvable. </p> <p>Refactor Spaces automatically resolves the public Domain Name System (DNS) names that are set in <code>CreateService:UrlEndpoint </code>when you create a service. The DNS names resolve when the DNS time-to-live (TTL) expires, or every 60 seconds for TTLs less than 60 seconds. This periodic DNS resolution ensures that the route configuration remains up-to-date. </p> <p/> <p> <b>One-time health check</b> </p> <p>A one-time health check is performed on the service when either the route is updated from inactive to active, or when it is created with an active state. If the health check fails, the route transitions the route state to <code>FAILED</code>, an error code of <code>SERVICE_ENDPOINT_HEALTH_CHECK_FAILURE</code> is provided, and no traffic is sent to the service.</p> <p>For private URLs, a target group is created on the Network Load Balancer and the load balancer target group runs default target health checks. By default, the health check is run against the service endpoint URL. Optionally, the health check can be performed against a different protocol, port, and/or path using the <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/API_CreateService.html#migrationhubrefactorspaces-CreateService-request-UrlEndpoint">CreateService:UrlEndpoint</a> parameter. All other health check settings for the load balancer use the default values described in the <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">Health checks for your target groups</a> in the <i>Elastic Load Balancing guide</i>. The health check is considered successful if at least one target within the target group transitions to a healthy state.</p> <p/> </li> <li> <p> <b>Lambda function endpoints</b> </p> <p>If the service has an Lambda function endpoint, then Refactor Spaces configures the Lambda function's resource policy to allow the application's API Gateway to invoke the function.</p> <p>The Lambda function state is checked. If the function is not active, the function configuration is updated so that Lambda resources are provisioned. If the Lambda state is <code>Failed</code>, then the route creation fails. For more information, see the <a href="https://docs.aws.amazon.com/lambda/latest/dg/API_GetFunctionConfiguration.html#SSS-GetFunctionConfiguration-response-State">GetFunctionConfiguration's State response parameter</a> in the <i>Lambda Developer Guide</i>.</p> <p>A check is performed to determine that a Lambda function with the specified ARN exists. If it does not exist, the health check fails. For public URLs, a connection is opened to the public endpoint. If the URL is not reachable, the health check fails. </p> </li> </ul> <p> <b>Environments without a network bridge</b> </p> <p>When you create environments without a network bridge (<a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/API_CreateEnvironment.html#migrationhubrefactorspaces-CreateEnvironment-request-NetworkFabricType">CreateEnvironment:NetworkFabricType</a> is <code>NONE)</code> and you use your own networking infrastructure, you need to configure <a href="https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/amazon-vpc-to-amazon-vpc-connectivity-options.html">VPC to VPC connectivity</a> between your network and the application proxy VPC. Route creation from the application proxy to service endpoints will fail if your network is not configured to connect to the application proxy VPC. For more information, see <a href="https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/getting-started-create-role.html"> Create a route</a> in the <i>Refactor Spaces User Guide</i>.</p> <p/>
 
         Args:
-            environment_identifier: <p>The ID of the environment in which the route is created.</p>
-            application_identifier: <p>The ID of the application within which the route is being created.</p>
-            service_identifier: <p>The ID of the service in which the route is created. Traffic that matches this route is forwarded to this service.</p>
-            route_type: <p>The route type of the route. <code>DEFAULT</code> indicates that all traffic that does not match another route is forwarded to the default route. Applications must have a default route before any other routes can be created. <code>URI_PATH</code> indicates a route that is based on a URI path.</p>
-            default_route: <p> Configuration for the default route type. </p>
-            uri_path_route: <p>The configuration for the URI path route type. </p>
-            tags: <p>The tags to assign to the route. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            environment_identifier (str): <p>The ID of the environment in which the route is created.</p>
+            application_identifier (str): <p>The ID of the application within which the route is being created.</p>
+            service_identifier (str): <p>The ID of the service in which the route is created. Traffic that matches this route is forwarded to this service.</p>
+            route_type (str): <p>The route type of the route. <code>DEFAULT</code> indicates that all traffic that does not match another route is forwarded to the default route. Applications must have a default route before any other routes can be created. <code>URI_PATH</code> indicates a route that is based on a URI path.</p>
+            default_route (capo_migration_hub_refactor_spaces.types.default_route_input.DefaultRouteInput, optional): <p> Configuration for the default route type. </p>
+            uri_path_route (capo_migration_hub_refactor_spaces.types.uri_path_route_input.UriPathRouteInput, optional): <p>The configuration for the URI path route type. </p>
+            tags (dict[str, str], optional): <p>The tags to assign to the route. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -572,16 +572,16 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Creates an Amazon Web Services Migration Hub Refactor Spaces service. The account owner of the service is always the environment owner, regardless of which account in the environment creates the service. Services have either a URL endpoint in a virtual private cloud (VPC), or a Lambda function endpoint.</p> <important> <p>If an Amazon Web Services resource is launched in a service VPC, and you want it to be accessible to all of an environment’s services with VPCs and routes, apply the <code>RefactorSpacesSecurityGroup</code> to the resource. Alternatively, to add more cross-account constraints, apply your own security group.</p> </important>
 
         Args:
-            name: <p>The name of the service.</p>
-            description: <p>The description of the service.</p>
-            environment_identifier: <p>The ID of the environment in which the service is created.</p>
-            application_identifier: <p>The ID of the application which the service is created.</p>
-            vpc_id: <p>The ID of the VPC.</p>
-            endpoint_type: <p>The type of endpoint to use for the service. The type can be a URL in a VPC or an Lambda function.</p>
-            url_endpoint: <p>The configuration for the URL endpoint type. When creating a route to a service, Refactor Spaces automatically resolves the address in the <code>UrlEndpointInput</code> object URL when the Domain Name System (DNS) time-to-live (TTL) expires, or every 60 seconds for TTLs less than 60 seconds.</p>
-            lambda_endpoint: <p>The configuration for the Lambda endpoint type.</p>
-            tags: <p>The tags to assign to the service. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the service.</p>
+            description (str, optional): <p>The description of the service.</p>
+            environment_identifier (str): <p>The ID of the environment in which the service is created.</p>
+            application_identifier (str): <p>The ID of the application which the service is created.</p>
+            vpc_id (str, optional): <p>The ID of the VPC.</p>
+            endpoint_type (str): <p>The type of endpoint to use for the service. The type can be a URL in a VPC or an Lambda function.</p>
+            url_endpoint (capo_migration_hub_refactor_spaces.types.url_endpoint_input.UrlEndpointInput, optional): <p>The configuration for the URL endpoint type. When creating a route to a service, Refactor Spaces automatically resolves the address in the <code>UrlEndpointInput</code> object URL when the Domain Name System (DNS) time-to-live (TTL) expires, or every 60 seconds for TTLs less than 60 seconds.</p>
+            lambda_endpoint (capo_migration_hub_refactor_spaces.types.lambda_endpoint_input.LambdaEndpointInput, optional): <p>The configuration for the Lambda endpoint type.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the service. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key-value pair.. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -673,8 +673,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces application. Before you can delete an application, you must first delete any services or routes within the application.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            application_identifier: <p>The ID of the application.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            application_identifier (str): <p>The ID of the application.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -726,7 +726,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces environment. Before you can delete an environment, you must first delete any applications and services within the environment.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
+            environment_identifier (str): <p>The ID of the environment. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -777,7 +777,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Deletes the resource policy set for the environment. </p>
 
         Args:
-            identifier: <p>Amazon Resource Name (ARN) of the resource associated with the policy. </p>
+            identifier (str): <p>Amazon Resource Name (ARN) of the resource associated with the policy. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -829,9 +829,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces route.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment to delete the route from.</p>
-            application_identifier: <p>The ID of the application to delete the route from.</p>
-            route_identifier: <p>The ID of the route to delete.</p>
+            environment_identifier (str): <p>The ID of the environment to delete the route from.</p>
+            application_identifier (str): <p>The ID of the application to delete the route from.</p>
+            route_identifier (str): <p>The ID of the route to delete.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -886,9 +886,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces service. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment that the service is in.</p>
-            application_identifier: <p>Deletes a Refactor Spaces service.</p> <note> <p>The <code>RefactorSpacesSecurityGroup</code> security group must be removed from all Amazon Web Services resources in the virtual private cloud (VPC) prior to deleting a service with a URL endpoint in a VPC.</p> </note>
-            service_identifier: <p>The ID of the service to delete.</p>
+            environment_identifier (str): <p>The ID of the environment that the service is in.</p>
+            application_identifier (str): <p>Deletes a Refactor Spaces service.</p> <note> <p>The <code>RefactorSpacesSecurityGroup</code> security group must be removed from all Amazon Web Services resources in the virtual private cloud (VPC) prior to deleting a service with a URL endpoint in a VPC.</p> </note>
+            service_identifier (str): <p>The ID of the service to delete.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -942,8 +942,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces application.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            application_identifier: <p>The ID of the application.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            application_identifier (str): <p>The ID of the application.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1004,7 +1004,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces environment.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment.</p>
+            environment_identifier (str): <p>The ID of the environment.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1064,7 +1064,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Gets the resource-based permission policy that is set for the given environment. </p>
 
         Args:
-            identifier: <p>The Amazon Resource Name (ARN) of the resource associated with the policy. </p>
+            identifier (str): <p>The Amazon Resource Name (ARN) of the resource associated with the policy. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1116,9 +1116,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces route.</p>
 
         Args:
-            environment_identifier: <p>The ID of the environment.</p>
-            application_identifier: <p>The ID of the application. </p>
-            route_identifier: <p>The ID of the route.</p>
+            environment_identifier (str): <p>The ID of the environment.</p>
+            application_identifier (str): <p>The ID of the application. </p>
+            route_identifier (str): <p>The ID of the route.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1181,9 +1181,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces service. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment.</p>
-            application_identifier: <p>The ID of the application.</p>
-            service_identifier: <p>The ID of the service.</p>
+            environment_identifier (str): <p>The ID of the environment.</p>
+            application_identifier (str): <p>The ID of the application.</p>
+            service_identifier (str): <p>The ID of the service.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1251,9 +1251,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists all the Amazon Web Services Migration Hub Refactor Spaces applications within an environment. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1352,8 +1352,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists Amazon Web Services Migration Hub Refactor Spaces environments owned by a caller account or shared with the caller account. </p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1447,9 +1447,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists all Amazon Web Services Migration Hub Refactor Spaces service virtual private clouds (VPCs) that are part of the environment. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1538,10 +1538,10 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists all the Amazon Web Services Migration Hub Refactor Spaces routes within an application. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            application_identifier: <p>The ID of the application. </p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            application_identifier (str): <p>The ID of the application. </p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1645,10 +1645,10 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists all the Amazon Web Services Migration Hub Refactor Spaces services within an application. </p>
 
         Args:
-            environment_identifier: <p>The ID of the environment. </p>
-            application_identifier: <p>The ID of the application. </p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            environment_identifier (str): <p>The ID of the environment. </p>
+            application_identifier (str): <p>The ID of the application. </p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1745,7 +1745,7 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Lists the tags of a resource. The caller account must be the same as the resource’s <code>OwnerAccountId</code>. Listing tags in other accounts is not supported. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -1804,8 +1804,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Attaches a resource-based permission policy to the Amazon Web Services Migration Hub Refactor Spaces environment. The policy must contain the same actions and condition statements as the <code>arn:aws:ram::aws:permission/AWSRAMDefaultPermissionRefactorSpacesEnvironment</code> permission in Resource Access Manager. The policy must not contain new lines or blank lines. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which the policy is being attached. </p>
-            policy: <p>A JSON-formatted string for an Amazon Web Services resource-based policy. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which the policy is being attached. </p>
+            policy (str): <p>A JSON-formatted string for an Amazon Web Services resource-based policy. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>
@@ -1858,8 +1858,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Removes the tags of a given resource. Tags are metadata which can be used to manage a resource. To tag a resource, the caller account must be the same as the resource’s <code>OwnerAccountId</code>. Tagging resources in other accounts is not supported.</p> <note> <p>Amazon Web Services Migration Hub Refactor Spaces does not propagate tags to orchestrated resources, such as an environment’s transit gateway.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The new or modified tags for the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The new or modified tags for the resource.</p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -1919,8 +1919,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource. To untag a resource, the caller account must be the same as the resource’s <code>OwnerAccountId</code>. Untagging resources across accounts is not supported. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. </p>
-            tag_keys: <p>The list of keys of the tags to be removed from the resource. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. </p>
+            tag_keys (list[str]): <p>The list of keys of the tags to be removed from the resource. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -1982,10 +1982,10 @@ class AsyncMigrationHubRefactorSpacesClient:
         """<p> Updates an Amazon Web Services Migration Hub Refactor Spaces route. </p>
 
         Args:
-            environment_identifier: <p> The ID of the environment in which the route is being updated. </p>
-            application_identifier: <p> The ID of the application within which the route is being updated. </p>
-            route_identifier: <p> The unique identifier of the route to update. </p>
-            activation_state: <p> If set to <code>ACTIVE</code>, traffic is forwarded to this route’s service after the route is updated. </p>
+            environment_identifier (str): <p> The ID of the environment in which the route is being updated. </p>
+            application_identifier (str): <p> The ID of the application within which the route is being updated. </p>
+            route_identifier (str): <p> The unique identifier of the route to update. </p>
+            activation_state (str): <p> If set to <code>ACTIVE</code>, traffic is forwarded to this route’s service after the route is updated. </p>
 
         Raises:
             capo_migration_hub_refactor_spaces.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action. </p>

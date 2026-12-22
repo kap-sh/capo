@@ -42,9 +42,9 @@ class WorkflowVersionResource:
         """<p>Lists all versions of a specified workflow, with optional pagination support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow versions to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
+            max_results (int, optional): <p>The maximum number of workflow versions to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -104,9 +104,9 @@ class AsyncWorkflowVersionResource:
         """<p>Lists all versions of a specified workflow, with optional pagination support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow versions to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
+            max_results (int, optional): <p>The maximum number of workflow versions to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowVersions</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want to list versions.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>

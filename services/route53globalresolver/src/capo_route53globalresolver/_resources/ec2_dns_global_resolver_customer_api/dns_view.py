@@ -79,14 +79,14 @@ class DNSView:
         """<p>Creates a DNS view within a Route 53 Global Resolver. A DNS view models end users, user groups, networks, and devices, and serves as a parent resource that holds configurations controlling access, authorization, DNS firewall rules, and forwarding rules.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver to associate with this DNS view.</p>
-            client_token: <p>A unique string that identifies the request and ensures idempotency.</p>
-            name: <p>A descriptive name for the DNS view.</p>
-            dnssec_validation: <p>Whether to enable DNSSEC validation for DNS queries in this DNS view. When enabled, the resolver verifies the authenticity and integrity of DNS responses from public name servers for DNSSEC-signed domains.</p>
-            edns_client_subnet: <p>Whether to enable EDNS Client Subnet injection for DNS queries in this DNS view. When enabled, client subnet information is forwarded to provide more accurate geographic-based DNS responses.</p>
-            firewall_rules_fail_open: <p>Determines the behavior when Route 53 Global Resolver cannot apply DNS firewall rules due to service impairment. When enabled, DNS queries are allowed through; when disabled, queries are blocked.</p>
-            description: <p>An optional description for the DNS view.</p>
-            tags: <p>Tags to associate with the DNS view.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver to associate with this DNS view.</p>
+            client_token (str, optional): <p>A unique string that identifies the request and ensures idempotency.</p>
+            name (str): <p>A descriptive name for the DNS view.</p>
+            dnssec_validation (capo_route53globalresolver.types.dns_sec_validation_type.DnsSecValidationType, optional): <p>Whether to enable DNSSEC validation for DNS queries in this DNS view. When enabled, the resolver verifies the authenticity and integrity of DNS responses from public name servers for DNSSEC-signed domains.</p>
+            edns_client_subnet (capo_route53globalresolver.types.edns_client_subnet_type.EdnsClientSubnetType, optional): <p>Whether to enable EDNS Client Subnet injection for DNS queries in this DNS view. When enabled, client subnet information is forwarded to provide more accurate geographic-based DNS responses.</p>
+            firewall_rules_fail_open (capo_route53globalresolver.types.firewall_rules_fail_open_type.FirewallRulesFailOpenType, optional): <p>Determines the behavior when Route 53 Global Resolver cannot apply DNS firewall rules due to service impairment. When enabled, DNS queries are allowed through; when disabled, queries are blocked.</p>
+            description (str, optional): <p>An optional description for the DNS view.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the DNS view.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -151,7 +151,7 @@ class DNSView:
         """<p>Retrieves information about a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The ID of the DNS view to retrieve information about.</p>
+            dns_view_id (str): <p>The ID of the DNS view to retrieve information about.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -215,12 +215,12 @@ class DNSView:
         """<p>Updates the configuration of a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to update.</p>
-            name: <p>The name of the DNS view.</p>
-            description: <p>A description of the DNS view.</p>
-            dnssec_validation: <p>Whether to enable DNSSEC validation for the DNS view.</p>
-            edns_client_subnet: <p>Whether to enable EDNS Client Subnet injection for the DNS view.</p>
-            firewall_rules_fail_open: <p>Whether firewall rules should fail open when they cannot be evaluated.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to update.</p>
+            name (str, optional): <p>The name of the DNS view.</p>
+            description (str, optional): <p>A description of the DNS view.</p>
+            dnssec_validation (capo_route53globalresolver.types.dns_sec_validation_type.DnsSecValidationType, optional): <p>Whether to enable DNSSEC validation for the DNS view.</p>
+            edns_client_subnet (capo_route53globalresolver.types.edns_client_subnet_type.EdnsClientSubnetType, optional): <p>Whether to enable EDNS Client Subnet injection for the DNS view.</p>
+            firewall_rules_fail_open (capo_route53globalresolver.types.firewall_rules_fail_open_type.FirewallRulesFailOpenType, optional): <p>Whether firewall rules should fail open when they cannot be evaluated.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -281,7 +281,7 @@ class DNSView:
         """<p>Deletes a DNS view. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to delete.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -333,9 +333,9 @@ class DNSView:
         """<p>Lists all DNS views for a Route 53 Global Resolver with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            global_resolver_id: <p>The Global Resolver ID.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            global_resolver_id (str): <p>The Global Resolver ID.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -390,7 +390,7 @@ class DNSView:
         """<p>Disables a DNS view, preventing it from serving DNS queries.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to disable.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to disable.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -441,7 +441,7 @@ class DNSView:
         """<p>Enables a disabled DNS view, allowing it to serve DNS queries again.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to enable.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to enable.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -514,14 +514,14 @@ class AsyncDNSView:
         """<p>Creates a DNS view within a Route 53 Global Resolver. A DNS view models end users, user groups, networks, and devices, and serves as a parent resource that holds configurations controlling access, authorization, DNS firewall rules, and forwarding rules.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver to associate with this DNS view.</p>
-            client_token: <p>A unique string that identifies the request and ensures idempotency.</p>
-            name: <p>A descriptive name for the DNS view.</p>
-            dnssec_validation: <p>Whether to enable DNSSEC validation for DNS queries in this DNS view. When enabled, the resolver verifies the authenticity and integrity of DNS responses from public name servers for DNSSEC-signed domains.</p>
-            edns_client_subnet: <p>Whether to enable EDNS Client Subnet injection for DNS queries in this DNS view. When enabled, client subnet information is forwarded to provide more accurate geographic-based DNS responses.</p>
-            firewall_rules_fail_open: <p>Determines the behavior when Route 53 Global Resolver cannot apply DNS firewall rules due to service impairment. When enabled, DNS queries are allowed through; when disabled, queries are blocked.</p>
-            description: <p>An optional description for the DNS view.</p>
-            tags: <p>Tags to associate with the DNS view.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver to associate with this DNS view.</p>
+            client_token (str, optional): <p>A unique string that identifies the request and ensures idempotency.</p>
+            name (str): <p>A descriptive name for the DNS view.</p>
+            dnssec_validation (capo_route53globalresolver.types.dns_sec_validation_type.DnsSecValidationType, optional): <p>Whether to enable DNSSEC validation for DNS queries in this DNS view. When enabled, the resolver verifies the authenticity and integrity of DNS responses from public name servers for DNSSEC-signed domains.</p>
+            edns_client_subnet (capo_route53globalresolver.types.edns_client_subnet_type.EdnsClientSubnetType, optional): <p>Whether to enable EDNS Client Subnet injection for DNS queries in this DNS view. When enabled, client subnet information is forwarded to provide more accurate geographic-based DNS responses.</p>
+            firewall_rules_fail_open (capo_route53globalresolver.types.firewall_rules_fail_open_type.FirewallRulesFailOpenType, optional): <p>Determines the behavior when Route 53 Global Resolver cannot apply DNS firewall rules due to service impairment. When enabled, DNS queries are allowed through; when disabled, queries are blocked.</p>
+            description (str, optional): <p>An optional description for the DNS view.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the DNS view.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -587,7 +587,7 @@ class AsyncDNSView:
         """<p>Retrieves information about a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The ID of the DNS view to retrieve information about.</p>
+            dns_view_id (str): <p>The ID of the DNS view to retrieve information about.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -652,12 +652,12 @@ class AsyncDNSView:
         """<p>Updates the configuration of a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to update.</p>
-            name: <p>The name of the DNS view.</p>
-            description: <p>A description of the DNS view.</p>
-            dnssec_validation: <p>Whether to enable DNSSEC validation for the DNS view.</p>
-            edns_client_subnet: <p>Whether to enable EDNS Client Subnet injection for the DNS view.</p>
-            firewall_rules_fail_open: <p>Whether firewall rules should fail open when they cannot be evaluated.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to update.</p>
+            name (str, optional): <p>The name of the DNS view.</p>
+            description (str, optional): <p>A description of the DNS view.</p>
+            dnssec_validation (capo_route53globalresolver.types.dns_sec_validation_type.DnsSecValidationType, optional): <p>Whether to enable DNSSEC validation for the DNS view.</p>
+            edns_client_subnet (capo_route53globalresolver.types.edns_client_subnet_type.EdnsClientSubnetType, optional): <p>Whether to enable EDNS Client Subnet injection for the DNS view.</p>
+            firewall_rules_fail_open (capo_route53globalresolver.types.firewall_rules_fail_open_type.FirewallRulesFailOpenType, optional): <p>Whether firewall rules should fail open when they cannot be evaluated.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -719,7 +719,7 @@ class AsyncDNSView:
         """<p>Deletes a DNS view. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to delete.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -772,9 +772,9 @@ class AsyncDNSView:
         """<p>Lists all DNS views for a Route 53 Global Resolver with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            global_resolver_id: <p>The Global Resolver ID.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            global_resolver_id (str): <p>The Global Resolver ID.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -830,7 +830,7 @@ class AsyncDNSView:
         """<p>Disables a DNS view, preventing it from serving DNS queries.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to disable.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to disable.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -882,7 +882,7 @@ class AsyncDNSView:
         """<p>Enables a disabled DNS view, allowing it to serve DNS queries again.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            dns_view_id: <p>The unique identifier of the DNS view to enable.</p>
+            dns_view_id (str): <p>The unique identifier of the DNS view to enable.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

@@ -289,9 +289,9 @@ class ControlTowerClient:
         """<p>This API call turns off a control. It starts an asynchronous operation that deletes Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources will vary according to the control that you specify. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            control_identifier: <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            target_identifier: <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            enabled_control_identifier: <p>The ARN of the enabled control to be disabled, which uniquely identifies the control instance on the target organizational unit.</p>
+            control_identifier (str, optional): <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            target_identifier (str, optional): <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            enabled_control_identifier (str, optional): <p>The ARN of the enabled control to be disabled, which uniquely identifies the control instance on the target organizational unit.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -346,7 +346,7 @@ class ControlTowerClient:
         """<p>Returns the details of an asynchronous baseline operation, as initiated by any of these APIs: <code>EnableBaseline</code>, <code>DisableBaseline</code>, <code>UpdateEnabledBaseline</code>, <code>ResetEnabledBaseline</code>. A status message is displayed in case of operation failure. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            operation_identifier: <p>The operation ID returned from mutating asynchronous APIs (Enable, Disable, Update, Reset).</p>
+            operation_identifier (str): <p>The operation ID returned from mutating asynchronous APIs (Enable, Disable, Update, Reset).</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -395,7 +395,7 @@ class ControlTowerClient:
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_identifier: <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
+            baseline_identifier (str): <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -447,8 +447,8 @@ class ControlTowerClient:
         """<p>Returns a summary list of all available baselines. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -524,7 +524,7 @@ class ControlTowerClient:
         """<p>Returns the status of a particular <code>EnableControl</code> or <code>DisableControl</code> operation. Displays a message in case of error. Details for an operation are available for 90 days. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            operation_identifier: <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
+            operation_identifier (str): <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -581,9 +581,9 @@ class ControlTowerClient:
         """<p>Provides a list of operations in progress or queued. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html#list-control-operations-api-examples">ListControlOperation examples</a>.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            filter (capo_controltower.types.control_operation_filter.ControlOperationFilter, optional): <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -671,11 +671,11 @@ class ControlTowerClient:
         """<p>Enable (apply) a <code>Baseline</code> to a Target. This API starts an asynchronous operation to deploy resources specified by the <code>Baseline</code> to the specified Target. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>The specific version to be enabled of the specified baseline.</p>
-            parameters: <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
-            baseline_identifier: <p>The ARN of the baseline to be enabled.</p>
-            target_identifier: <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
-            tags: <p>Tags associated with input to <code>EnableBaseline</code>.</p>
+            baseline_version (str): <p>The specific version to be enabled of the specified baseline.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
+            baseline_identifier (str): <p>The ARN of the baseline to be enabled.</p>
+            target_identifier (str): <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
+            tags (dict[str, str], optional): <p>Tags associated with input to <code>EnableBaseline</code>.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -732,7 +732,7 @@ class ControlTowerClient:
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -785,9 +785,9 @@ class ControlTowerClient:
         """<p>Updates an <code>EnabledBaseline</code> resource's applied parameters or version. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
-            parameters: <p>Parameters to apply when making an update.</p>
-            enabled_baseline_identifier: <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
+            baseline_version (str): <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>Parameters to apply when making an update.</p>
+            enabled_baseline_identifier (str): <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -841,7 +841,7 @@ class ControlTowerClient:
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -901,10 +901,10 @@ class ControlTowerClient:
         """<p>Returns a list of summaries describing <code>EnabledBaseline</code> resources. You can filter the list by the corresponding <code>Baseline</code> or <code>Target</code> of the <code>EnabledBaseline</code> resources. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            filter: <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
-            include_children: <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
+            filter (capo_controltower.types.enabled_baseline_filter.EnabledBaselineFilter, optional): <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
+            include_children (bool, optional): <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -990,7 +990,7 @@ class ControlTowerClient:
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1046,10 +1046,10 @@ class ControlTowerClient:
         """<p>This API call activates a control. It starts an asynchronous operation that creates Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources created will vary according to the control that you specify. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            control_identifier: <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            target_identifier: <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            tags: <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
-            parameters: <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
+            control_identifier (str): <p>The ARN of the control. Only <b>Strongly recommended</b> and <b>Elective</b> controls are permitted, with the exception of the <b>Region deny</b> control. For information on how to find the <code>controlIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            target_identifier (str): <p>The ARN of the organizational unit. For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the <code>EnabledControl</code> resource.</p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter], optional): <p>A list of input parameter values, which are specified to configure the control when you enable it.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1105,7 +1105,7 @@ class ControlTowerClient:
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            enabled_control_identifier: <p>The <code>controlIdentifier</code> of the enabled control.</p>
+            enabled_control_identifier (str): <p>The <code>controlIdentifier</code> of the enabled control.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1155,8 +1155,8 @@ class ControlTowerClient:
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
 
         Args:
-            parameters: <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
-            enabled_control_identifier: <p> The ARN of the enabled control that will be updated. </p>
+            parameters (list[capo_controltower.types.enabled_control_parameter.EnabledControlParameter]): <p>A key/value pair, where <code>Key</code> is of type <code>String</code> and <code>Value</code> is of type <code>Document</code>.</p>
+            enabled_control_identifier (str): <p> The ARN of the enabled control that will be updated. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1218,11 +1218,11 @@ class ControlTowerClient:
         """<p>Lists the controls enabled by Amazon Web Services Control Tower on the specified organizational unit and the accounts it contains. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            target_identifier: <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
-            filter: <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
-            include_children: <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
+            target_identifier (str, optional): <p>The ARN of the target. The value depends on the target type:</p> <ul> <li> <p>Organizational unit (OU) – Specify the ARN of the OU.</p> </li> <li> <p>Account – Specify the ARN of the account.</p> </li> </ul> <p>For information on how to find the <code>targetIdentifier</code>, see <a href="https://docs.aws.amazon.com/controltower/latest/APIReference/Welcome.html">the overview page</a>.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.enabled_control_filter.EnabledControlFilter, optional): <p>An input filter for the <code>ListEnabledControls</code> API that lets you select the types of control operations to view.</p>
+            include_children (bool, optional): <p>Specifies whether to include enabled controls from child organizational units and child accounts in the response.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1313,7 +1313,7 @@ class ControlTowerClient:
         """<p>Resets an enabled control. Does not work for controls implemented with SCPs.</p>
 
         Args:
-            enabled_control_identifier: <p>The ARN of the enabled control to be reset.</p>
+            enabled_control_identifier (str): <p>The ARN of the enabled control to be reset.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1364,7 +1364,7 @@ class ControlTowerClient:
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>
 
         Args:
-            operation_identifier: <p>A unique identifier assigned to a landing zone operation.</p>
+            operation_identifier (str): <p>A unique identifier assigned to a landing zone operation.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1419,9 +1419,9 @@ class ControlTowerClient:
         """<p>Lists all landing zone operations from the past 90 days. Results are sorted by time, with the most recent operation first.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.landing_zone_operation_filter.LandingZoneOperationFilter, optional): <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1506,10 +1506,10 @@ class ControlTowerClient:
         """<p>Creates a new landing zone. This API call starts an asynchronous operation that creates and configures a landing zone, based on the parameters specified in the manifest JSON file.</p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.0.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
-            tags: <p>Tags to be applied to the landing zone. </p>
-            manifest: <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
+            version (str): <p>The landing zone version, for example, 3.0.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when creating the landing zone, such as automatic drift correction or compliance enforcement.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the landing zone. </p>
+            manifest (object, optional): <p>The manifest JSON file is a text file that describes your Amazon Web Services resources. For examples, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. </p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1564,7 +1564,7 @@ class ControlTowerClient:
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1618,10 +1618,10 @@ class ControlTowerClient:
         """<p>This API call updates the landing zone. It starts an asynchronous operation that updates the landing zone based on the new landing zone version, or on the changed parameters specified in the updated manifest file. </p>
 
         Args:
-            version: <p>The landing zone version, for example, 3.2.</p>
-            remediation_types: <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
-            manifest: <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
+            version (str): <p>The landing zone version, for example, 3.2.</p>
+            remediation_types (list[capo_controltower.types.remediation_type.RemediationType], optional): <p>Specifies the types of remediation actions to apply when updating the landing zone configuration.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
+            manifest (object, optional): <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1676,7 +1676,7 @@ class ControlTowerClient:
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1729,8 +1729,8 @@ class ControlTowerClient:
         """<p>Returns the landing zone ARN for the landing zone deployed in your managed account. This API also creates an ARN for existing accounts that do not yet have a landing zone ARN. </p> <p>Returns one landing zone ARN.</p>
 
         Args:
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>The maximum number of returned landing zone ARNs, which is one.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>The maximum number of returned landing zone ARNs, which is one.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1804,7 +1804,7 @@ class ControlTowerClient:
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>
 
         Args:
-            landing_zone_identifier: <p>The unique identifier of the landing zone.</p>
+            landing_zone_identifier (str): <p>The unique identifier of the landing zone.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1854,7 +1854,7 @@ class ControlTowerClient:
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p> The ARN of the resource.</p>
+            resource_arn (str): <p> The ARN of the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -1902,8 +1902,8 @@ class ControlTowerClient:
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be tagged.</p>
-            tags: <p>Tags to be applied to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to be tagged.</p>
+            tags (dict[str, str]): <p>Tags to be applied to the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -1952,8 +1952,8 @@ class ControlTowerClient:
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>Tag keys to be removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>Tag keys to be removed from the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>

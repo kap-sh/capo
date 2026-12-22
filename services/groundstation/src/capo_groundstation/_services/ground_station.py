@@ -321,8 +321,8 @@ class GroundStationClient:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets a presigned URL for uploading agent task response logs.</p>
 
         Args:
-            agent_id: <p>UUID of agent requesting the response URL.</p>
-            task_id: <p>GUID of the agent task for which the response URL is being requested.</p>
+            agent_id (str): <p>UUID of agent requesting the response URL.</p>
+            task_id (str): <p>GUID of the agent task for which the response URL is being requested.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -371,8 +371,8 @@ class GroundStationClient:
         """<p>Returns the number of reserved minutes used by account.</p>
 
         Args:
-            month: <p>The month being requested, with a value of 1-12.</p>
-            year: <p>The year being requested, in the format of YYYY.</p>
+            month (int): <p>The month being requested, with a value of 1-12.</p>
+            year (int): <p>The year being requested, in the format of YYYY.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -420,7 +420,7 @@ class GroundStationClient:
         """<p>Returns a list of tags for a specified resource.</p>
 
         Args:
-            resource_arn: <p>ARN of a resource.</p>
+            resource_arn (str): <p>ARN of a resource.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -468,8 +468,8 @@ class GroundStationClient:
         """<p>Assigns a tag to a resource.</p>
 
         Args:
-            resource_arn: <p>ARN of a resource tag.</p>
-            tags: <p>Tags assigned to a resource.</p>
+            resource_arn (str): <p>ARN of a resource tag.</p>
+            tags (dict[str, str]): <p>Tags assigned to a resource.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -518,8 +518,8 @@ class GroundStationClient:
         """<p>Deassigns a resource tag.</p>
 
         Args:
-            resource_arn: <p>ARN of a resource.</p>
-            tag_keys: <p>Keys of a resource tag.</p>
+            resource_arn (str): <p>ARN of a resource.</p>
+            tag_keys (list[str]): <p>Keys of a resource tag.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -569,9 +569,9 @@ class GroundStationClient:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p> Registers a new agent with AWS Ground Station. </p>
 
         Args:
-            discovery_data: <p>Data for associating an agent with the capabilities it is managing.</p>
-            agent_details: <p>Detailed information about the agent being registered.</p>
-            tags: <p>Tags assigned to an <code>Agent</code>.</p>
+            discovery_data (capo_groundstation.types.discovery_data.DiscoveryData): <p>Data for associating an agent with the capabilities it is managing.</p>
+            agent_details (capo_groundstation.types.agent_details.AgentDetails): <p>Detailed information about the agent being registered.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an <code>Agent</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -621,7 +621,7 @@ class GroundStationClient:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to get configuration information for.</p>
+            agent_id (str): <p>UUID of agent to get configuration information for.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -671,10 +671,10 @@ class GroundStationClient:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to update.</p>
-            task_id: <p>GUID of agent task.</p>
-            aggregate_status: <p>Aggregate status for agent.</p>
-            component_statuses: <p>List of component statuses for agent.</p>
+            agent_id (str): <p>UUID of agent to update.</p>
+            task_id (str): <p>GUID of agent task.</p>
+            aggregate_status (capo_groundstation.types.aggregate_status.AggregateStatus): <p>Aggregate status for agent.</p>
+            component_statuses (list[capo_groundstation.types.component_status_data.ComponentStatusData]): <p>List of component statuses for agent.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -726,9 +726,9 @@ class GroundStationClient:
         """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
 
         Args:
-            name: <p>Name of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
-            tags: <p>Tags assigned to a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -780,8 +780,8 @@ class GroundStationClient:
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -832,10 +832,10 @@ class GroundStationClient:
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            name: <p>Name of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -886,8 +886,8 @@ class GroundStationClient:
         """<p>Deletes a <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -940,8 +940,8 @@ class GroundStationClient:
         """<p>Returns a list of <code>Config</code> objects.</p>
 
         Args:
-            max_results: <p>Maximum number of <code>Configs</code> returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of <code>Configs</code> returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1026,13 +1026,13 @@ class GroundStationClient:
         """<p>Reserves a contact using specified parameters.</p>
 
         Args:
-            mission_profile_arn: <p>ARN of a mission profile.</p>
-            satellite_arn: <p>ARN of a satellite</p>
-            start_time: <p>Start time of a contact in UTC.</p>
-            end_time: <p>End time of a contact in UTC.</p>
-            ground_station: <p>Name of a ground station.</p>
-            tags: <p>Tags assigned to a contact.</p>
-            tracking_overrides: <p>Tracking configuration overrides for the contact.</p>
+            mission_profile_arn (str): <p>ARN of a mission profile.</p>
+            satellite_arn (str, optional): <p>ARN of a satellite</p>
+            start_time (datetime.datetime): <p>Start time of a contact in UTC.</p>
+            end_time (datetime.datetime): <p>End time of a contact in UTC.</p>
+            ground_station (str): <p>Name of a ground station.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a contact.</p>
+            tracking_overrides (capo_groundstation.types.tracking_overrides.TrackingOverrides, optional): <p>Tracking configuration overrides for the contact.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1089,7 +1089,7 @@ class GroundStationClient:
         """<p>Describes an existing contact.</p>
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
+            contact_id (str): <p>UUID of a contact.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1139,10 +1139,10 @@ class GroundStationClient:
         """Waits until a contact has been scheduled
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            contact_id (str): <p>UUID of a contact.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1201,9 +1201,9 @@ class GroundStationClient:
         """<p>Updates a specific contact.</p>
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
-            client_token: <p>A client token is a unique, case-sensitive string of up to 64 ASCII characters. It is generated by the client to ensure idempotent operations, allowing safe retries without unintended side effects.</p>
-            satellite_arn: <p>ARN of a satellite.</p>
+            contact_id (str): <p>UUID of a contact.</p>
+            client_token (str, optional): <p>A client token is a unique, case-sensitive string of up to 64 ASCII characters. It is generated by the client to ensure idempotent operations, allowing safe retries without unintended side effects.</p>
+            satellite_arn (str, optional): <p>ARN of a satellite.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1258,7 +1258,7 @@ class GroundStationClient:
         """<p>Cancels or stops a contact with a specified contact ID based on its position in the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html">contact lifecycle</a>.</p> <p>For contacts that:</p> <ul> <li> <p>Have yet to start, the contact will be cancelled.</p> </li> <li> <p>Have started but have yet to finish, the contact will be stopped.</p> </li> </ul>
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
+            contact_id (str): <p>UUID of a contact.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1325,15 +1325,15 @@ class GroundStationClient:
         """<p>Returns a list of contacts.</p> <p>If <code>statusList</code> contains AVAILABLE, the request must include <code> groundStation</code>, <code>missionprofileArn</code>, and <code>satelliteArn</code>. </p>
 
         Args:
-            max_results: <p>Maximum number of contacts returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListContacts</code> call. Used to get the next page of results.</p>
-            status_list: <p>Status of a contact reservation.</p>
-            start_time: <p>Start time of a contact in UTC.</p>
-            end_time: <p>End time of a contact in UTC.</p>
-            ground_station: <p>Name of a ground station.</p>
-            satellite_arn: <p>ARN of a satellite.</p>
-            mission_profile_arn: <p>ARN of a mission profile.</p>
-            ephemeris: <p>Filter for selecting contacts that use a specific ephemeris".</p>
+            max_results (int, optional): <p>Maximum number of contacts returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListContacts</code> call. Used to get the next page of results.</p>
+            status_list (list[capo_groundstation.types.contact_status.ContactStatus]): <p>Status of a contact reservation.</p>
+            start_time (datetime.datetime): <p>Start time of a contact in UTC.</p>
+            end_time (datetime.datetime): <p>End time of a contact in UTC.</p>
+            ground_station (str, optional): <p>Name of a ground station.</p>
+            satellite_arn (str, optional): <p>ARN of a satellite.</p>
+            mission_profile_arn (str, optional): <p>ARN of a mission profile.</p>
+            ephemeris (capo_groundstation.types.ephemeris_filter.EphemerisFilter, optional): <p>Filter for selecting contacts that use a specific ephemeris".</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1443,8 +1443,8 @@ class GroundStationClient:
         """<p>Describes a specific version of a contact.</p>
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
-            version_id: <p>Version ID of a contact.</p>
+            contact_id (str): <p>UUID of a contact.</p>
+            version_id (int): <p>Version ID of a contact.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1496,11 +1496,11 @@ class GroundStationClient:
         """Waits until a contact has been updated
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
-            version_id: <p>Version ID of a contact.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            contact_id (str): <p>UUID of a contact.</p>
+            version_id (int): <p>Version ID of a contact.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1556,9 +1556,9 @@ class GroundStationClient:
         """<p>Returns a list of versions for a specified contact.</p>
 
         Args:
-            contact_id: <p>UUID of a contact.</p>
-            max_results: <p>Maximum number of contact versions returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListContactVersions</code> call. Used to get the next page of results.</p>
+            contact_id (str): <p>UUID of a contact.</p>
+            max_results (int, optional): <p>Maximum number of contact versions returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListContactVersions</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1644,10 +1644,10 @@ class GroundStationClient:
         """<p>Creates a <code>DataflowEndpoint</code> group containing the specified list of <code> DataflowEndpoint</code> objects.</p> <p>The <code>name</code> field in each endpoint is used in your mission profile <code> DataflowEndpointConfig</code> to specify which endpoints to use during a contact.</p> <p>When a contact uses multiple <code>DataflowEndpointConfig</code> objects, each <code> Config</code> must match a <code>DataflowEndpoint</code> in the same group.</p>
 
         Args:
-            endpoint_details: <p>Endpoint details of each endpoint in the dataflow endpoint group. All dataflow endpoints within a single dataflow endpoint group must be of the same type. You cannot mix <a href="https://docs.aws.amazon.com/ground-station/latest/APIReference/API_AwsGroundStationAgentEndpoint.html"> AWS Ground Station Agent endpoints</a> with <a href="https://docs.aws.amazon.com/ground-station/latest/APIReference/API_DataflowEndpoint.html">Dataflow endpoints</a> in the same group. If your use case requires both types of endpoints, you must create separate dataflow endpoint groups for each type. </p>
-            tags: <p>Tags of a dataflow endpoint group.</p>
-            contact_pre_pass_duration_seconds: <p> Amount of time, in seconds, before a contact starts that the Ground Station Dataflow Endpoint Group will be in a <code>PREPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>PREPASS</code> state. </p>
-            contact_post_pass_duration_seconds: <p> Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a <code>POSTPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>POSTPASS</code> state. </p>
+            endpoint_details (list[capo_groundstation.types.endpoint_details.EndpointDetails]): <p>Endpoint details of each endpoint in the dataflow endpoint group. All dataflow endpoints within a single dataflow endpoint group must be of the same type. You cannot mix <a href="https://docs.aws.amazon.com/ground-station/latest/APIReference/API_AwsGroundStationAgentEndpoint.html"> AWS Ground Station Agent endpoints</a> with <a href="https://docs.aws.amazon.com/ground-station/latest/APIReference/API_DataflowEndpoint.html">Dataflow endpoints</a> in the same group. If your use case requires both types of endpoints, you must create separate dataflow endpoint groups for each type. </p>
+            tags (dict[str, str], optional): <p>Tags of a dataflow endpoint group.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p> Amount of time, in seconds, before a contact starts that the Ground Station Dataflow Endpoint Group will be in a <code>PREPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>PREPASS</code> state. </p>
+            contact_post_pass_duration_seconds (int, optional): <p> Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a <code>POSTPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>POSTPASS</code> state. </p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1704,7 +1704,7 @@ class GroundStationClient:
         """<p>Returns the dataflow endpoint group.</p>
 
         Args:
-            dataflow_endpoint_group_id: <p>UUID of a dataflow endpoint group.</p>
+            dataflow_endpoint_group_id (str): <p>UUID of a dataflow endpoint group.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1751,7 +1751,7 @@ class GroundStationClient:
         """<p>Deletes a dataflow endpoint group.</p>
 
         Args:
-            dataflow_endpoint_group_id: <p>UUID of a dataflow endpoint group.</p>
+            dataflow_endpoint_group_id (str): <p>UUID of a dataflow endpoint group.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1803,8 +1803,8 @@ class GroundStationClient:
         """<p>Returns a list of <code>DataflowEndpoint</code> groups.</p>
 
         Args:
-            max_results: <p>Maximum number of dataflow endpoint groups returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListDataflowEndpointGroups</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of dataflow endpoint groups returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListDataflowEndpointGroups</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1886,10 +1886,10 @@ class GroundStationClient:
         """<p>Creates a <code>DataflowEndpoint</code> group containing the specified list of Ground Station Agent based endpoints.</p> <p>The <code>name</code> field in each endpoint is used in your mission profile <code> DataflowEndpointConfig</code> to specify which endpoints to use during a contact.</p> <p>When a contact uses multiple <code>DataflowEndpointConfig</code> objects, each <code> Config</code> must match a <code>DataflowEndpoint</code> in the same group.</p>
 
         Args:
-            endpoints: <p>Dataflow endpoint group's endpoint definitions</p>
-            contact_pre_pass_duration_seconds: <p> Amount of time, in seconds, before a contact starts that the Ground Station Dataflow Endpoint Group will be in a <code>PREPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>PREPASS</code> state. </p>
-            contact_post_pass_duration_seconds: <p> Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a <code>POSTPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>POSTPASS</code> state. </p>
-            tags: <p>Tags of a V2 dataflow endpoint group.</p>
+            endpoints (list[capo_groundstation.types.create_endpoint_details.CreateEndpointDetails]): <p>Dataflow endpoint group's endpoint definitions</p>
+            contact_pre_pass_duration_seconds (int, optional): <p> Amount of time, in seconds, before a contact starts that the Ground Station Dataflow Endpoint Group will be in a <code>PREPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>PREPASS</code> state. </p>
+            contact_post_pass_duration_seconds (int, optional): <p> Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a <code>POSTPASS</code> state. A <a href="https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.automating-events.html">Ground Station Dataflow Endpoint Group State Change event</a> will be emitted when the Dataflow Endpoint Group enters and exits the <code>POSTPASS</code> state. </p>
+            tags (dict[str, str], optional): <p>Tags of a V2 dataflow endpoint group.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -1958,14 +1958,14 @@ class GroundStationClient:
         """<p>Create an ephemeris with your specified <a>EphemerisData</a>.</p>
 
         Args:
-            satellite_id: <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
-            enabled: <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
-            expiration_time: <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            kms_key_arn: <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
-            ephemeris: <p>Ephemeris data.</p>
-            tags: <p>Tags assigned to an ephemeris.</p>
+            satellite_id (str, optional): <p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>
+            enabled (bool, optional): <p>Set to <code>true</code> to enable the ephemeris after validation. Set to <code>false</code> to keep it disabled.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            expiration_time (datetime.datetime, optional): <p>An overall expiration time for the ephemeris in UTC, after which it will become <code>EXPIRED</code>.</p>
+            name (str): <p>A name that you can use to identify the ephemeris.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key to use for encrypting the ephemeris.</p>
+            ephemeris (capo_groundstation.types.ephemeris_data.EphemerisData, optional): <p>Ephemeris data.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an ephemeris.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2028,7 +2028,7 @@ class GroundStationClient:
         """<p>Retrieve information about an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2080,10 +2080,10 @@ class GroundStationClient:
         """<p>Update an existing ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
-            enabled: <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
-            name: <p>A name that you can use to identify the ephemeris.</p>
-            priority: <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
+            enabled (bool): <p>Enable or disable the ephemeris. Changing this value doesn't require re-validation.</p>
+            name (str, optional): <p>A name that you can use to identify the ephemeris.</p>
+            priority (int, optional): <p>A priority score that determines which ephemeris to use when multiple ephemerides overlap.</p> <p>Higher numbers take precedence. The default is 1. Must be 1 or greater.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2135,7 +2135,7 @@ class GroundStationClient:
         """<p>Delete an ephemeris.</p>
 
         Args:
-            ephemeris_id: <p>The AWS Ground Station ephemeris ID.</p>
+            ephemeris_id (str): <p>The AWS Ground Station ephemeris ID.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2197,13 +2197,13 @@ class GroundStationClient:
         """<p>List your existing ephemerides.</p>
 
         Args:
-            satellite_id: <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
-            ephemeris_type: <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
-            start_time: <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            end_time: <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
-            status_list: <p>The list of ephemeris status to return.</p>
-            max_results: <p>Maximum number of ephemerides to return.</p>
-            next_token: <p>Pagination token.</p>
+            satellite_id (str, optional): <p>The AWS Ground Station satellite ID to list ephemeris for.</p>
+            ephemeris_type (capo_groundstation.types.ephemeris_type.EphemerisType, optional): <p>Filter ephemerides by type. If not specified, all ephemeris types will be returned.</p>
+            start_time (datetime.datetime): <p>The start time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            end_time (datetime.datetime): <p>The end time for the list operation in UTC. Returns ephemerides with expiration times within your specified time range.</p>
+            status_list (list[capo_groundstation.types.ephemeris_status.EphemerisStatus], optional): <p>The list of ephemeris status to return.</p>
+            max_results (int, optional): <p>Maximum number of ephemerides to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2307,9 +2307,9 @@ class GroundStationClient:
         """<p>Returns a list of ground stations. </p>
 
         Args:
-            satellite_id: <p>Satellite ID to retrieve on-boarded ground stations.</p>
-            max_results: <p>Maximum number of ground stations returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
+            satellite_id (str, optional): <p>Satellite ID to retrieve on-boarded ground stations.</p>
+            max_results (int, optional): <p>Maximum number of ground stations returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2394,9 +2394,9 @@ class GroundStationClient:
         """<p>Returns a list of antennas at a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            max_results: <p>Maximum number of antennas returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            max_results (int, optional): <p>Maximum number of antennas returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2485,12 +2485,12 @@ class GroundStationClient:
         """<p>Returns a list of reservations for a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            start_time: <p>Start time of the reservation window in UTC.</p>
-            end_time: <p>End time of the reservation window in UTC.</p>
-            reservation_types: <p>Types of reservations to filter by.</p>
-            max_results: <p>Maximum number of ground station reservations returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            start_time (datetime.datetime): <p>Start time of the reservation window in UTC.</p>
+            end_time (datetime.datetime): <p>End time of the reservation window in UTC.</p>
+            reservation_types (list[capo_groundstation.types.reservation_type.ReservationType], optional): <p>Types of reservations to filter by.</p>
+            max_results (int, optional): <p>Maximum number of ground station reservations returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2597,16 +2597,16 @@ class GroundStationClient:
         """<p>Creates a mission profile.</p> <p> <code>dataflowEdges</code> is a list of lists of strings. Each lower level list of strings has two elements: a <i>from</i> ARN and a <i>to</i> ARN.</p>
 
         Args:
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            tags: <p>Tags assigned to a mission profile.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            name (str): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]]): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a mission profile.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2672,7 +2672,7 @@ class GroundStationClient:
         """<p>Returns a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2742,16 +2742,16 @@ class GroundStationClient:
         """<p>Updates a mission profile.</p> <p>Updating a mission profile will not update the execution parameters for existing future contacts.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
-            name: <p>Name of a mission profile.</p>
-            contact_pre_pass_duration_seconds: <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
-            contact_post_pass_duration_seconds: <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
-            minimum_viable_contact_duration_seconds: <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
-            dataflow_edges: <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
-            tracking_config_arn: <p>ARN of a tracking <code>Config</code>.</p>
-            telemetry_sink_config_arn: <p>ARN of a telemetry sink <code>Config</code>.</p>
-            streams_kms_key: <p>KMS key to use for encrypting streams.</p>
-            streams_kms_role: <p>Role to use for encrypting streams with KMS key.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
+            name (str, optional): <p>Name of a mission profile.</p>
+            contact_pre_pass_duration_seconds (int, optional): <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
+            contact_post_pass_duration_seconds (int, optional): <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+            minimum_viable_contact_duration_seconds (int, optional): <p>Smallest amount of time in seconds that you'd like to see for an available contact. AWS Ground Station will not present you with contacts shorter than this duration.</p>
+            dataflow_edges (list[list[str]], optional): <p>A list of lists of ARNs. Each list of ARNs is an edge, with a <i>from</i> <code> Config</code> and a <i>to</i> <code>Config</code>.</p>
+            tracking_config_arn (str, optional): <p>ARN of a tracking <code>Config</code>.</p>
+            telemetry_sink_config_arn (str, optional): <p>ARN of a telemetry sink <code>Config</code>.</p>
+            streams_kms_key (capo_groundstation.types.kms_key.KmsKey, optional): <p>KMS key to use for encrypting streams.</p>
+            streams_kms_role (str, optional): <p>Role to use for encrypting streams with KMS key.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2824,7 +2824,7 @@ class GroundStationClient:
         """<p>Deletes a mission profile.</p>
 
         Args:
-            mission_profile_id: <p>UUID of a mission profile.</p>
+            mission_profile_id (str): <p>UUID of a mission profile.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2876,8 +2876,8 @@ class GroundStationClient:
         """<p>Returns a list of mission profiles.</p>
 
         Args:
-            max_results: <p>Maximum number of mission profiles returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of mission profiles returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListMissionProfiles</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -2952,7 +2952,7 @@ class GroundStationClient:
         """<p>Returns a satellite.</p>
 
         Args:
-            satellite_id: <p>UUID of a satellite.</p>
+            satellite_id (str): <p>UUID of a satellite.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -3004,8 +3004,8 @@ class GroundStationClient:
         """<p>Returns a list of satellites.</p>
 
         Args:
-            max_results: <p>Maximum number of satellites returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
+            max_results (int, optional): <p>Maximum number of satellites returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of satellites.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

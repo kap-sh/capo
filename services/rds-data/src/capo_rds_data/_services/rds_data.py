@@ -189,13 +189,13 @@ class RDSDataClient:
         """<p>Runs a batch SQL statement over an array of data.</p> <p>You can run bulk update and insert operations for multiple records using a DML statement with different parameter sets. Bulk operations can provide a significant performance improvement over individual insert and update operations.</p> <note> <p>If a call isn't part of a transaction because it doesn't include the <code>transactionID</code> parameter, changes that result from the call are committed automatically.</p> <p>There isn't a fixed upper limit on the number of parameter sets. However, the maximum size of the HTTP request submitted through the Data API is 4 MiB. If the request exceeds this limit, the Data API returns an error and doesn't process the request. This 4-MiB limit includes the size of the HTTP headers and the JSON notation in the request. Thus, the number of parameter sets that you can include depends on a combination of factors, such as the size of the SQL statement and the size of each parameter set.</p> <p>The response size limit is 1 MiB. If the call returns more than 1 MiB of response data, the call is terminated.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
-            secret_arn: <p>The ARN of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p>
-            sql: <p>The SQL statement to run. Don't include a semicolon (;) at the end of the SQL statement.</p>
-            database: <p>The name of the database.</p>
-            schema: <p>The name of the database schema.</p> <note> <p>Currently, the <code>schema</code> parameter isn't supported.</p> </note>
-            parameter_sets: <p>The parameter set for the batch operation.</p> <p>The SQL statement is executed as many times as the number of parameter sets provided. To execute a SQL statement with no parameters, use one of the following options:</p> <ul> <li> <p>Specify one or more empty parameter sets.</p> </li> <li> <p>Use the <code>ExecuteStatement</code> operation instead of the <code>BatchExecuteStatement</code> operation.</p> </li> </ul> <note> <p>Array parameters are not supported.</p> </note>
-            transaction_id: <p>The identifier of a transaction that was started by using the <code>BeginTransaction</code> operation. Specify the transaction ID of the transaction that you want to include the SQL statement in.</p> <p>If the SQL statement is not part of a transaction, don't set this parameter.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
+            secret_arn (str): <p>The ARN of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p>
+            sql (str): <p>The SQL statement to run. Don't include a semicolon (;) at the end of the SQL statement.</p>
+            database (str, optional): <p>The name of the database.</p>
+            schema (str, optional): <p>The name of the database schema.</p> <note> <p>Currently, the <code>schema</code> parameter isn't supported.</p> </note>
+            parameter_sets (list[list[capo_rds_data.types.sql_parameter.SqlParameter]], optional): <p>The parameter set for the batch operation.</p> <p>The SQL statement is executed as many times as the number of parameter sets provided. To execute a SQL statement with no parameters, use one of the following options:</p> <ul> <li> <p>Specify one or more empty parameter sets.</p> </li> <li> <p>Use the <code>ExecuteStatement</code> operation instead of the <code>BatchExecuteStatement</code> operation.</p> </li> </ul> <note> <p>Array parameters are not supported.</p> </note>
+            transaction_id (str, optional): <p>The identifier of a transaction that was started by using the <code>BeginTransaction</code> operation. Specify the transaction ID of the transaction that you want to include the SQL statement in.</p> <p>If the SQL statement is not part of a transaction, don't set this parameter.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -267,10 +267,10 @@ class RDSDataClient:
         """<p>Starts a SQL transaction.</p> <note> <p>A transaction can run for a maximum of 24 hours. A transaction is terminated and rolled back automatically after 24 hours.</p> <p>A transaction times out if no calls use its transaction ID in three minutes. If a transaction times out before it's committed, it's rolled back automatically.</p> <p>For Aurora MySQL, DDL statements inside a transaction cause an implicit commit. We recommend that you run each MySQL DDL statement in a separate <code>ExecuteStatement</code> call with <code>continueAfterTimeout</code> enabled.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
-            secret_arn: <p>The name or ARN of the secret that enables access to the DB cluster.</p>
-            database: <p>The name of the database.</p>
-            schema: <p>The name of the database schema.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
+            secret_arn (str): <p>The name or ARN of the secret that enables access to the DB cluster.</p>
+            database (str, optional): <p>The name of the database.</p>
+            schema (str, optional): <p>The name of the database schema.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -336,9 +336,9 @@ class RDSDataClient:
         """<p>Ends a SQL transaction started with the <code>BeginTransaction</code> operation and commits the changes.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
-            secret_arn: <p>The name or ARN of the secret that enables access to the DB cluster.</p>
-            transaction_id: <p>The identifier of the transaction to end and commit.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
+            secret_arn (str): <p>The name or ARN of the secret that enables access to the DB cluster.</p>
+            transaction_id (str): <p>The identifier of the transaction to end and commit.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -403,11 +403,11 @@ class RDSDataClient:
         """<p>Runs one or more SQL statements.</p> <note> <p>This operation is deprecated. Please use the <code>BatchExecuteStatement</code> or <code>ExecuteStatement</code> operation.</p> </note>
 
         Args:
-            db_cluster_or_instance_arn: <p>The ARN of the Aurora Serverless DB cluster.</p>
-            aws_secret_store_arn: <p>The Amazon Resource Name (ARN) of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p>
-            sql_statements: <p>One or more SQL statements to run on the DB cluster.</p> <p>You can separate SQL statements from each other with a semicolon (;). Any valid SQL statement is permitted, including data definition, data manipulation, and commit statements. </p>
-            database: <p>The name of the database.</p>
-            schema: <p>The name of the database schema.</p>
+            db_cluster_or_instance_arn (str): <p>The ARN of the Aurora Serverless DB cluster.</p>
+            aws_secret_store_arn (str): <p>The Amazon Resource Name (ARN) of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p>
+            sql_statements (str): <p>One or more SQL statements to run on the DB cluster.</p> <p>You can separate SQL statements from each other with a semicolon (;). Any valid SQL statement is permitted, including data definition, data manipulation, and commit statements. </p>
+            database (str, optional): <p>The name of the database.</p>
+            schema (str, optional): <p>The name of the database schema.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -478,17 +478,17 @@ class RDSDataClient:
         r"""<p>Runs a SQL statement against a database.</p> <note> <p>If a call isn't part of a transaction because it doesn't include the <code>transactionID</code> parameter, changes that result from the call are committed automatically.</p> <p>If the binary response data from the database is more than 1 MB, the call is terminated.</p> </note>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
-            secret_arn: <p>The ARN of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p> <note> <p>When you use the CLI on Linux to reference a secret created in the RDS console, the ARN might include special characters like <code>rds!cluster</code>. If you enclose the ARN in double quotes, the <code>!</code> character might trigger a shell expansion error, such as <code>-bash: !cluster: event not found</code>. To avoid this, escape the exclamation mark (\!) in the ARN or enclose the entire ARN in single quotes (') instead of double quotes.</p> <p>Alternatively, disable shell history expansion by running <code>set +H</code> before you execute the command.</p> </note>
-            sql: <p>The SQL statement to run.</p>
-            database: <p>The name of the database.</p>
-            schema: <p>The name of the database schema.</p> <note> <p>Currently, the <code>schema</code> parameter isn't supported.</p> </note>
-            parameters: <p>The parameters for the SQL statement.</p> <note> <p>Array parameters are not supported.</p> </note>
-            transaction_id: <p>The identifier of a transaction that was started by using the <code>BeginTransaction</code> operation. Specify the transaction ID of the transaction that you want to include the SQL statement in.</p> <p>If the SQL statement is not part of a transaction, don't set this parameter.</p>
-            include_result_metadata: <p>A value that indicates whether to include metadata in the results.</p>
-            continue_after_timeout: <p>A value that indicates whether to continue running the statement after the call times out. By default, the statement stops running when the call times out.</p> <note> <p>For DDL statements, we recommend continuing to run the statement after the call times out. When a DDL statement terminates before it is finished running, it can result in errors and possibly corrupted data structures.</p> </note>
-            result_set_options: <p>Options that control how the result set is returned.</p>
-            format_records_as: <p>A value that indicates whether to format the result set as a single JSON string. This parameter only applies to <code>SELECT</code> statements and is ignored for other types of statements. Allowed values are <code>NONE</code> and <code>JSON</code>. The default value is <code>NONE</code>. The result is returned in the <code>formattedRecords</code> field.</p> <p>For usage information about the JSON format for result sets, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html">Using the Data API</a> in the <i>Amazon Aurora User Guide</i>.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
+            secret_arn (str): <p>The ARN of the secret that enables access to the DB cluster. Enter the database user name and password for the credentials in the secret.</p> <p>For information about creating the secret, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_database_secret.html">Create a database secret</a>.</p> <note> <p>When you use the CLI on Linux to reference a secret created in the RDS console, the ARN might include special characters like <code>rds!cluster</code>. If you enclose the ARN in double quotes, the <code>!</code> character might trigger a shell expansion error, such as <code>-bash: !cluster: event not found</code>. To avoid this, escape the exclamation mark (\!) in the ARN or enclose the entire ARN in single quotes (') instead of double quotes.</p> <p>Alternatively, disable shell history expansion by running <code>set +H</code> before you execute the command.</p> </note>
+            sql (str): <p>The SQL statement to run.</p>
+            database (str, optional): <p>The name of the database.</p>
+            schema (str, optional): <p>The name of the database schema.</p> <note> <p>Currently, the <code>schema</code> parameter isn't supported.</p> </note>
+            parameters (list[capo_rds_data.types.sql_parameter.SqlParameter], optional): <p>The parameters for the SQL statement.</p> <note> <p>Array parameters are not supported.</p> </note>
+            transaction_id (str, optional): <p>The identifier of a transaction that was started by using the <code>BeginTransaction</code> operation. Specify the transaction ID of the transaction that you want to include the SQL statement in.</p> <p>If the SQL statement is not part of a transaction, don't set this parameter.</p>
+            include_result_metadata (bool, optional): <p>A value that indicates whether to include metadata in the results.</p>
+            continue_after_timeout (bool, optional): <p>A value that indicates whether to continue running the statement after the call times out. By default, the statement stops running when the call times out.</p> <note> <p>For DDL statements, we recommend continuing to run the statement after the call times out. When a DDL statement terminates before it is finished running, it can result in errors and possibly corrupted data structures.</p> </note>
+            result_set_options (capo_rds_data.types.result_set_options.ResultSetOptions, optional): <p>Options that control how the result set is returned.</p>
+            format_records_as (capo_rds_data.types.records_format_type.RecordsFormatType, optional): <p>A value that indicates whether to format the result set as a single JSON string. This parameter only applies to <code>SELECT</code> statements and is ignored for other types of statements. Allowed values are <code>NONE</code> and <code>JSON</code>. The default value is <code>NONE</code>. The result is returned in the <code>formattedRecords</code> field.</p> <p>For usage information about the JSON format for result sets, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html">Using the Data API</a> in the <i>Amazon Aurora User Guide</i>.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -570,9 +570,9 @@ class RDSDataClient:
         """<p>Performs a rollback of a transaction. Rolling back a transaction cancels its changes.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
-            secret_arn: <p>The name or ARN of the secret that enables access to the DB cluster.</p>
-            transaction_id: <p>The identifier of the transaction to roll back.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Aurora Serverless DB cluster.</p>
+            secret_arn (str): <p>The name or ARN of the secret that enables access to the DB cluster.</p>
+            transaction_id (str): <p>The identifier of the transaction to roll back.</p>
 
         Raises:
             capo_rds_data.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

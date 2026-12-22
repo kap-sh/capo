@@ -265,8 +265,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.</p> <p>Requests that include an account to which an organization enrollment configuration applies are rejected.</p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            account_ids: <p> The IDs of the member accounts to associate. You can specify up to 50 account IDs. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation. </p>
+            account_ids (list[str]): <p> The IDs of the member accounts to associate. You can specify up to 50 account IDs. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -356,17 +356,17 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Creates a new automation rule to apply recommended actions to resources based on specified criteria. </p>
 
         Args:
-            name: <p> The name of the automation rule. </p>
-            description: <p> A description of the automation rule. </p>
-            rule_type: <p> The type of rule. </p> <note> <p>Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.</p> </note>
-            organization_configuration: <p> Configuration for organization-level rules. Required for OrganizationRule type. </p>
-            priority: <p>A string representation of a decimal number between 0 and 1 (having up to 30 digits after the decimal point) that determines the priority of the rule. When multiple rules match the same recommended action, Compute Optimizer assigns the action to the rule with the lowest priority value (highest priority), even if that rule is scheduled to run later than other matching rules. </p>
-            recommended_action_types: <p> The types of recommended actions this rule will automate. </p>
-            criteria: <p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>
-            schedule: <p> The schedule for when the rule should run. </p>
-            status: <p>The status of the rule </p>
-            tags: <p> The tags to associate with the rule. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+            name (str): <p> The name of the automation rule. </p>
+            description (str, optional): <p> A description of the automation rule. </p>
+            rule_type (capo_compute_optimizer_automation.types.rule_type.RuleType): <p> The type of rule. </p> <note> <p>Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.</p> </note>
+            organization_configuration (capo_compute_optimizer_automation.types.organization_configuration.OrganizationConfiguration, optional): <p> Configuration for organization-level rules. Required for OrganizationRule type. </p>
+            priority (str, optional): <p>A string representation of a decimal number between 0 and 1 (having up to 30 digits after the decimal point) that determines the priority of the rule. When multiple rules match the same recommended action, Compute Optimizer assigns the action to the rule with the lowest priority value (highest priority), even if that rule is scheduled to run later than other matching rules. </p>
+            recommended_action_types (list[capo_compute_optimizer_automation.types.recommended_action_type.RecommendedActionType]): <p> The types of recommended actions this rule will automate. </p>
+            criteria (capo_compute_optimizer_automation.types.criteria.Criteria, optional): <p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>
+            schedule (capo_compute_optimizer_automation.types.schedule.Schedule): <p> The schedule for when the rule should run. </p>
+            status (capo_compute_optimizer_automation.types.rule_status.RuleStatus): <p>The status of the rule </p>
+            tags (list[capo_compute_optimizer_automation.types.tag.Tag], optional): <p> The tags to associate with the rule. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -455,9 +455,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Deletes an existing automation rule. </p>
 
         Args:
-            rule_arn: <p> The ARN of the rule to delete. </p>
-            rule_revision: <p> The revision number of the rule to delete. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+            rule_arn (str): <p> The ARN of the rule to delete. </p>
+            rule_revision (int): <p> The revision number of the rule to delete. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -532,9 +532,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            target: <p> The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete. </p>
-            configuration_types: <p> The organization enrollment configuration types to delete from the target. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+            target (capo_compute_optimizer_automation.types.organization_target.OrganizationTarget): <p> The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete. </p>
+            configuration_types (list[capo_compute_optimizer_automation.types.organization_enrollment_configuration_type.OrganizationEnrollmentConfigurationType]): <p> The organization enrollment configuration types to delete from the target. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -609,8 +609,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account. </p> <p>Requests that include an account to which an organization enrollment configuration applies are rejected.</p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            account_ids: <p> The IDs of the member accounts to disassociate. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+            account_ids (list[str]): <p> The IDs of the member accounts to disassociate. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -680,7 +680,7 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Retrieves details about a specific automation event. </p>
 
         Args:
-            event_id: <p> The ID of the automation event to retrieve. </p>
+            event_id (str): <p> The ID of the automation event to retrieve. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -745,7 +745,7 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Retrieves details about a specific automation rule. </p>
 
         Args:
-            rule_arn: <p> The ARN of the rule to retrieve. </p>
+            rule_arn (str): <p> The ARN of the rule to retrieve. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -872,8 +872,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the accounts in your organization that are enrolled in Compute Optimizer and whether they have enabled Automation. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            max_results: <p> The maximum number of results to return in a single call. </p>
-            next_token: <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return in a single call. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -975,12 +975,12 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Lists automation events based on specified filters. You can retrieve events that were created within the past year. </p>
 
         Args:
-            filters: <p> The filters to apply to the list of automation events. </p>
-            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
-            start_time_inclusive: <p> The start of the time range to query for events. </p>
-            end_time_exclusive: <p> The end of the time range to query for events. </p>
-            max_results: <p> The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100. </p>
-            next_token: <p> The token for the next page of results. </p>
+            filters (list[capo_compute_optimizer_automation.types.automation_event_filter.AutomationEventFilter], optional): <p> The filters to apply to the list of automation events. </p>
+            organizational_unit_ids (list[str], optional): <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            start_time_inclusive (datetime.datetime, optional): <p> The start of the time range to query for events. </p>
+            end_time_exclusive (datetime.datetime, optional): <p> The end of the time range to query for events. </p>
+            max_results (int, optional): <p> The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1094,9 +1094,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Lists the steps for a specific automation event. You can only list steps for events created within the past year. </p>
 
         Args:
-            event_id: <p> The ID of the automation event. </p>
-            max_results: <p>The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            event_id (str): <p> The ID of the automation event. </p>
+            max_results (int, optional): <p>The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1202,12 +1202,12 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Provides a summary of automation events based on specified filters. Only events created within the past year will be included in the summary. </p>
 
         Args:
-            filters: <p> The filters to apply to the list of automation event summaries. </p>
-            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
-            start_date_inclusive: <p>The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.</p>
-            end_date_exclusive: <p>The end date for filtering automation event summaries, exclusive. Events created before this date will be included.</p>
-            max_results: <p>The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            filters (list[capo_compute_optimizer_automation.types.automation_event_filter.AutomationEventFilter], optional): <p> The filters to apply to the list of automation event summaries. </p>
+            organizational_unit_ids (list[str], optional): <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            start_date_inclusive (str, optional): <p>The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.</p>
+            end_date_exclusive (str, optional): <p>The end date for filtering automation event summaries, exclusive. Events created before this date will be included.</p>
+            max_results (int, optional): <p>The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1328,12 +1328,12 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Returns a preview of the recommended actions that match your Automation rule's configuration and criteria. </p>
 
         Args:
-            rule_type: <p> The type of rule. </p> <note> <p>Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.</p> </note>
-            organization_scope: <p> The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>. </p>
-            recommended_action_types: <p> The types of recommended actions to include in the preview. </p>
-            criteria: <p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>
-            max_results: <p>The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            rule_type (capo_compute_optimizer_automation.types.rule_type.RuleType): <p> The type of rule. </p> <note> <p>Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.</p> </note>
+            organization_scope (capo_compute_optimizer_automation.types.organization_scope.OrganizationScope, optional): <p> The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>. </p>
+            recommended_action_types (list[capo_compute_optimizer_automation.types.recommended_action_type.RecommendedActionType]): <p> The types of recommended actions to include in the preview. </p>
+            criteria (capo_compute_optimizer_automation.types.criteria.Criteria, optional): <p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>
+            max_results (int, optional): <p>The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1453,11 +1453,11 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Returns a summary of the recommended actions that match your rule preview configuration and criteria. </p>
 
         Args:
-            rule_type: <p>The type of rule.</p>
-            organization_scope: <p>The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>.</p>
-            recommended_action_types: <p>The types of recommended actions to include in the preview.</p>
-            max_results: <p>The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            rule_type (capo_compute_optimizer_automation.types.rule_type.RuleType): <p>The type of rule.</p>
+            organization_scope (capo_compute_optimizer_automation.types.organization_scope.OrganizationScope, optional): <p>The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>.</p>
+            recommended_action_types (list[capo_compute_optimizer_automation.types.recommended_action_type.RecommendedActionType]): <p>The types of recommended actions to include in the preview.</p>
+            max_results (int, optional): <p>The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1572,9 +1572,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the automation rules that match specified filters. </p>
 
         Args:
-            filters: <p> The filters to apply to the list of automation rules. </p>
-            max_results: <p>The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            filters (list[capo_compute_optimizer_automation.types.filter.Filter], optional): <p> The filters to apply to the list of automation rules. </p>
+            max_results (int, optional): <p>The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1676,9 +1676,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU. </p>
-            max_results: <p> The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000. </p>
-            next_token: <p> The token to use to retrieve the next page of results. </p>
+            organizational_unit_ids (list[str], optional): <p> The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU. </p>
+            max_results (int, optional): <p> The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000. </p>
+            next_token (str, optional): <p> The token to use to retrieve the next page of results. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1780,9 +1780,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
-            target_type: <p> The target type to use to filter the results. If you specify <code>OrganizationalUnit</code>, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type. </p>
-            max_results: <p> The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000. </p>
-            next_token: <p> The token to use to retrieve the next page of results. </p>
+            target_type (capo_compute_optimizer_automation.types.organization_target_type.OrganizationTargetType, optional): <p> The target type to use to filter the results. If you specify <code>OrganizationalUnit</code>, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type. </p>
+            max_results (int, optional): <p> The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000. </p>
+            next_token (str, optional): <p> The token to use to retrieve the next page of results. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -1890,10 +1890,10 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the recommended actions that match the specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended actions for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
-            filters: <p> The filters to apply to the list of recommended actions. </p>
-            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
-            max_results: <p>The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            filters (list[capo_compute_optimizer_automation.types.recommended_action_filter.RecommendedActionFilter], optional): <p> The filters to apply to the list of recommended actions. </p>
+            organizational_unit_ids (list[str], optional): <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            max_results (int, optional): <p>The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2004,10 +2004,10 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Provides a summary of recommended actions based on specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended action summaries for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
-            filters: <p>A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.</p>
-            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
-            max_results: <p>The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.</p>
-            next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
+            filters (list[capo_compute_optimizer_automation.types.recommended_action_filter.RecommendedActionFilter], optional): <p>A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.</p>
+            organizational_unit_ids (list[str], optional): <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            max_results (int, optional): <p>The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2109,7 +2109,7 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Lists the tags for a specified resource. </p>
 
         Args:
-            resource_arn: <p> The ARN of the resource to list tags for. </p>
+            resource_arn (str): <p> The ARN of the resource to list tags for. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2180,9 +2180,9 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by <code>AssociateAccounts</code> and <code>DisassociateAccounts</code>. You must specify at least one configuration in the request. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> <p>Organization enrollment configurations can't be created for the management account.</p> </note>
 
         Args:
-            target: <p> The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account. </p>
-            organization_rule_mode: <p> The organization rule mode to set on the target. An organization enrollment configuration with either <code>AnyAllowed</code> or <code>NoneAllowed</code> enables Automation for affected member accounts. <code>AnyAllowed</code> permits organization rules to apply to those accounts, while <code>NoneAllowed</code> doesn't. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+            target (capo_compute_optimizer_automation.types.organization_target.OrganizationTarget): <p> The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account. </p>
+            organization_rule_mode (capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode, optional): <p> The organization rule mode to set on the target. An organization enrollment configuration with either <code>AnyAllowed</code> or <code>NoneAllowed</code> enables Automation for affected member accounts. <code>AnyAllowed</code> permits organization rules to apply to those accounts, while <code>NoneAllowed</code> doesn't. </p>
+            client_token (str, optional): <p> A unique identifier to ensure idempotency of the request. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2257,8 +2257,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Initiates a rollback for a completed automation event. </p> <note> <p>Management accounts and delegated administrators can initiate a rollback for events belonging to member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
-            event_id: <p> The ID of the automation event to roll back. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            event_id (str): <p> The ID of the automation event to roll back. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2331,8 +2331,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Initiates a one-time, on-demand automation for the specified recommended action. </p> <note> <p>Management accounts and delegated administrators can initiate recommended actions for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
-            recommended_action_id: <p> The ID of the recommended action to automate. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            recommended_action_id (str): <p> The ID of the recommended action to automate. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2408,10 +2408,10 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Adds tags to the specified resource. </p>
 
         Args:
-            resource_arn: <p> The ARN of the resource to tag. </p>
-            rule_revision: <p>The revision number of the automation rule to tag. This ensures you're tagging the correct version of the rule.</p>
-            tags: <p> The tags to add to the resource. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            resource_arn (str): <p> The ARN of the resource to tag. </p>
+            rule_revision (int): <p>The revision number of the automation rule to tag. This ensures you're tagging the correct version of the rule.</p>
+            tags (list[capo_compute_optimizer_automation.types.tag.Tag]): <p> The tags to add to the resource. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2488,10 +2488,10 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Removes tags from the specified resource. </p>
 
         Args:
-            resource_arn: <p> The ARN of the resource to untag. </p>
-            rule_revision: <p>The revision number of the automation rule to untag. This ensures you're untagging the correct version of the rule.</p>
-            tag_keys: <p> The keys of the tags to remove from the resource. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            resource_arn (str): <p> The ARN of the resource to untag. </p>
+            rule_revision (int): <p>The revision number of the automation rule to untag. This ensures you're untagging the correct version of the rule.</p>
+            tag_keys (list[str]): <p> The keys of the tags to remove from the resource. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2592,17 +2592,17 @@ class AsyncComputeOptimizerAutomationClient:
         """<p> Updates an existing automation rule. </p>
 
         Args:
-            rule_arn: <p> The ARN of the rule to update. </p>
-            rule_revision: <p> The revision number of the rule to update. </p>
-            name: <p>The updated name of the automation rule. Must be 1-128 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
-            description: <p>The updated description of the automation rule. Can be up to 1024 characters long and contain alphanumeric characters, underscores, hyphens, spaces, and certain special characters.</p>
-            rule_type: <p>The updated type of automation rule. Can be either OrganizationRule for organization-wide rules or AccountRule for account-specific rules.</p>
-            organization_configuration: <p>Updated configuration settings for organization-wide rules, including rule application order and target account IDs.</p>
-            priority: <p>The updated priority level of the automation rule, used to determine execution order when multiple rules apply to the same resource.</p>
-            recommended_action_types: <p>Updated list of recommended action types that this rule can execute, such as SnapshotAndDeleteUnattachedEbsVolume or UpgradeEbsVolumeType.</p>
-            schedule: <p>The updated schedule configuration for when the automation rule should execute, including cron expression, timezone, and execution window.</p>
-            status: <p>The updated status of the automation rule. Can be Active or Inactive.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            rule_arn (str): <p> The ARN of the rule to update. </p>
+            rule_revision (int): <p> The revision number of the rule to update. </p>
+            name (str, optional): <p>The updated name of the automation rule. Must be 1-128 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            description (str, optional): <p>The updated description of the automation rule. Can be up to 1024 characters long and contain alphanumeric characters, underscores, hyphens, spaces, and certain special characters.</p>
+            rule_type (capo_compute_optimizer_automation.types.rule_type.RuleType, optional): <p>The updated type of automation rule. Can be either OrganizationRule for organization-wide rules or AccountRule for account-specific rules.</p>
+            organization_configuration (capo_compute_optimizer_automation.types.organization_configuration.OrganizationConfiguration, optional): <p>Updated configuration settings for organization-wide rules, including rule application order and target account IDs.</p>
+            priority (str, optional): <p>The updated priority level of the automation rule, used to determine execution order when multiple rules apply to the same resource.</p>
+            recommended_action_types (list[capo_compute_optimizer_automation.types.recommended_action_type.RecommendedActionType], optional): <p>Updated list of recommended action types that this rule can execute, such as SnapshotAndDeleteUnattachedEbsVolume or UpgradeEbsVolumeType.</p>
+            schedule (capo_compute_optimizer_automation.types.schedule.Schedule, optional): <p>The updated schedule configuration for when the automation rule should execute, including cron expression, timezone, and execution window.</p>
+            status (capo_compute_optimizer_automation.types.rule_status.RuleStatus, optional): <p>The updated status of the automation rule. Can be Active or Inactive.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -2694,8 +2694,8 @@ class AsyncComputeOptimizerAutomationClient:
         """<p>Updates your account’s Compute Optimizer Automation enrollment configuration. </p>
 
         Args:
-            status: <p>The desired enrollment status. </p> <ul> <li> <p>Active - Enables the Automation feature for your account.</p> </li> <li> <p>Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.</p> </li> </ul> <note> <p>The <code>Pending</code> and <code>Failed</code> options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account.</p> <p>If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is <code>AnyAllowed</code>. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable.</p> </note>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
+            status (capo_compute_optimizer_automation.types.enrollment_status.EnrollmentStatus): <p>The desired enrollment status. </p> <ul> <li> <p>Active - Enables the Automation feature for your account.</p> </li> <li> <p>Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.</p> </li> </ul> <note> <p>The <code>Pending</code> and <code>Failed</code> options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account.</p> <p>If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is <code>AnyAllowed</code>. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable.</p> </note>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>

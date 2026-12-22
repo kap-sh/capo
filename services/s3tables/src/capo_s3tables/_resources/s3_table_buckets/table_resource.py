@@ -105,7 +105,7 @@ class TableResource:
         """<p>Completes the migration of a table. The table's most recent migration must be in the <code>succeeded</code>, <code>failed</code> or <code>cancelled</code> state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a <code>ConflictException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CompleteTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the migrated table to complete the migration of.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the migrated table to complete the migration of.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -165,14 +165,14 @@ class TableResource:
         """<p>Creates a new table associated with the given namespace in a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html">Creating an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CreateTable</code> permission to use this operation. </p> </li> <li> <p>If you use this operation with the optional <code>metadata</code> request parameter you must have the <code>s3tables:PutTableData</code> permission. </p> </li> <li> <p>If you use this operation with the optional <code>encryptionConfiguration</code> request parameter you must have the <code>s3tables:PutTableEncryption</code> permission. </p> </li> <li> <p>If you use this operation with the <code>storageClassConfiguration</code> request parameter, you must have the <code>s3tables:PutTableStorageClass</code> permission.</p> </li> <li> <p>To create a table with tags, you must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission.</p> </li> </ul> <note> <p>Additionally, If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>. </p> </note> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to create the table in.</p>
-            namespace: <p>The namespace to associated with the table.</p>
-            name: <p>The name for the table.</p>
-            format: <p>The format for the table.</p>
-            metadata: <p>The metadata for the table.</p>
-            encryption_configuration: <p>The encryption configuration to use for the table. This configuration specifies the encryption algorithm and, if using SSE-KMS, the KMS key to use for encrypting the table. </p> <note> <p>If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </note>
-            storage_class_configuration: <p>The storage class configuration for the table. If not specified, the table inherits the storage class configuration from its table bucket. Specify this parameter to override the bucket's default storage class for this table.</p>
-            tags: <p>A map of user-defined tags that you would like to apply to the table that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission to create a table with tags.</p> </note>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket to create the table in.</p>
+            namespace (str): <p>The namespace to associated with the table.</p>
+            name (str): <p>The name for the table.</p>
+            format (capo_s3tables.types.open_table_format.OpenTableFormat): <p>The format for the table.</p>
+            metadata (capo_s3tables.types.table_metadata.TableMetadata, optional): <p>The metadata for the table.</p>
+            encryption_configuration (capo_s3tables.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration to use for the table. This configuration specifies the encryption algorithm and, if using SSE-KMS, the KMS key to use for encrypting the table. </p> <note> <p>If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </note>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration, optional): <p>The storage class configuration for the table. If not specified, the table inherits the storage class configuration from its table bucket. Specify this parameter to override the bucket's default storage class for this table.</p>
+            tags (dict[str, str], optional): <p>A map of user-defined tags that you would like to apply to the table that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission to create a table with tags.</p> </note>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -238,10 +238,10 @@ class TableResource:
         """<p>Deletes a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html">Deleting an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
-            version_token: <p>The version token of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
+            version_token (str, optional): <p>The version token of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -294,8 +294,8 @@ class TableResource:
         """<p>Gets the current state of a table's channel in Amazon S3 Tables.</p> <p>The operation returns the following information about the channel:</p> <ul> <li> <p>The state of the channel</p> </li> <li> <p>The approximate number of rows that the channel has buffered and not yet committed to the table</p> </li> <li> <p>An error code and a message that describe the error, if an error blocks commits</p> </li> </ul> <p>The default channel is created the first time that <code>PutRows</code> writes to the table. Until then, <code>GetChannel</code> fails with a <code>NotFoundException</code> error.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have the <code>s3tables:GetChannel</code> permission on the table.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table that the channel belongs to.</p>
-            channel_id: <p>The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table that the channel belongs to.</p>
+            channel_id (str, optional): <p>The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -352,10 +352,10 @@ class TableResource:
         """<p>Gets details about a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the table.</p>
-            namespace: <p>The name of the namespace the table is associated with.</p>
-            name: <p>The name of the table.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table bucket associated with the table.</p>
+            namespace (str, optional): <p>The name of the namespace the table is associated with.</p>
+            name (str, optional): <p>The name of the table.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -414,9 +414,9 @@ class TableResource:
         """<p>Gets details about the maintenance configuration of a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:GetTableMaintenanceConfiguration</code> permission to use this operation. </p> </li> <li> <p>You must have the <code>s3tables:GetTableData</code> permission to use set the compaction strategy to <code>sort</code> or <code>zorder</code>.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -470,9 +470,9 @@ class TableResource:
         """<p>Gets the status of a maintenance job for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMaintenanceJobStatus</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The name of the namespace the table is associated with. </p>
-            name: <p>The name of the table containing the maintenance job status you want to check.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The name of the namespace the table is associated with. </p>
+            name (str): <p>The name of the table containing the maintenance job status you want to check.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -526,9 +526,9 @@ class TableResource:
         """<p>Gets the location of the table metadata.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -581,8 +581,8 @@ class TableResource:
         """<p>Gets the details of a migration, including its state, the reason it failed, its statistics and the location of its reports. Identify the migration by its <code>migrationId</code>, or specify the <code>tableARN</code> of a destination table to get that table's most recent migration.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:GetTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            migration_id: <p>The ID of the migration to get. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
+            migration_id (str, optional): <p>The ID of the migration to get. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -634,7 +634,7 @@ class TableResource:
         """<p>Retrieves the expiration configuration settings for records in a table, and the status of the configuration. If the status of the configuration is <code>enabled</code>, records expire and are automatically removed from the table after the specified number of days.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -684,7 +684,7 @@ class TableResource:
         """<p>Retrieves the status, metrics, and details of the latest record expiration job for a table. This includes when the job ran, and whether it succeeded or failed. If the job ran successfully, this also includes statistics about the records that were removed.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationJobStatus</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -736,9 +736,9 @@ class TableResource:
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -803,14 +803,14 @@ class TableResource:
         """<p>Lists the migrations whose destination is in a table bucket, a namespace or a table. Specify a <code>tableBucketARN</code> to list the migrations into a table bucket, and add a <code>namespace</code>, or a <code>namespace</code> and a <code>name</code>, to narrow the list. Or specify a <code>tableARN</code> to list the migrations into a table.</p> <p>Migrations are listed newest first. Results are paginated: use <code>maxResults</code> to set the page size, and pass the <code>nextToken</code> from a response to retrieve the next page of results. A page can contain fewer migrations than <code>maxResults</code>, or none, and still return a <code>nextToken</code>. Continue until a response has no <code>nextToken</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:ListTableMigrations</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to list migrations for.</p>
-            namespace: <p>The namespace to list migrations for. Requires <code>tableBucketARN</code>.</p>
-            name: <p>The name of the table to list migrations for. Requires <code>tableBucketARN</code> and <code>namespace</code>.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify <code>tableBucketARN</code>, <code>namespace</code> and <code>name</code> instead. Specify either <code>tableARN</code> or <code>tableBucketARN</code>, not both.</p>
-            state: <p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>
-            has_valid_plan: <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
-            max_results: <p>The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.</p>
-            next_token: <p>The <code>nextToken</code> from a previous response, to get the next page of results.</p>
+            table_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table bucket to list migrations for.</p>
+            namespace (str, optional): <p>The namespace to list migrations for. Requires <code>tableBucketARN</code>.</p>
+            name (str, optional): <p>The name of the table to list migrations for. Requires <code>tableBucketARN</code> and <code>namespace</code>.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify <code>tableBucketARN</code>, <code>namespace</code> and <code>name</code> instead. Specify either <code>tableARN</code> or <code>tableBucketARN</code>, not both.</p>
+            state (capo_s3tables.types.migration_state.MigrationState, optional): <p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>
+            has_valid_plan (bool, optional): <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
+            max_results (int, optional): <p>The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> from a previous response, to get the next page of results.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -880,11 +880,11 @@ class TableResource:
         """<p>List tables in the given table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListTables</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace of the tables.</p>
-            prefix: <p>The prefix of the tables.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_tables: <p>The maximum number of tables to return.</p>
+            table_bucket_arn (str): <p>The Amazon resource Name (ARN) of the table bucket.</p>
+            namespace (str, optional): <p>The namespace of the tables.</p>
+            prefix (str, optional): <p>The prefix of the tables.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_tables (int, optional): <p>The maximum number of tables to return.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -948,11 +948,11 @@ class TableResource:
         """<p>The <code>PutRows</code> operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.</p> <p>The following limits apply to each request:</p> <ul> <li> <p>The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>Only the <code>default</code> channel is supported. If you specify any other <code>channelId</code>, the request fails with a <code>BadRequestException</code> error.</p> </li> </ul> <p>You can gzip-compress the request body and set <code>Content-Encoding: gzip</code>. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.</p> <p>To send Avro, set <code>payloadFormat</code> to <code>AVRO</code>. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate <code>s3tables:PutRows</code> permission.</p> <ul> <li> <p> <code>s3tables:GetTableData</code> </p> </li> <li> <p> <code>s3tables:PutTableData</code> </p> </li> <li> <p> <code>s3tables:GetTableMetadataLocation</code> </p> </li> <li> <p> <code>s3tables:UpdateTableMetadataLocation</code> </p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table to write rows to.</p>
-            channel_id: <p>The identifier of the channel to write rows to. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
-            payload: <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
-            payload_format: <p>Specifies the format of the rows in <code>payload</code>. The following values are valid:</p> <ul> <li> <p> <code>JSON</code> – Newline-delimited JSON: each row is one JSON object on its own line.</p> </li> <li> <p> <code>AVRO</code> – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.</p> </li> </ul>
-            checksum_algorithm: <p>(Optional) The algorithm to use to calculate the checksum of the payload. Each <code>PutRows</code> request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a <code>BadRequestException</code> error.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table to write rows to.</p>
+            channel_id (str, optional): <p>The identifier of the channel to write rows to. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+            payload (bytes): <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
+            payload_format (capo_s3tables.types.payload_format.PayloadFormat): <p>Specifies the format of the rows in <code>payload</code>. The following values are valid:</p> <ul> <li> <p> <code>JSON</code> – Newline-delimited JSON: each row is one JSON object on its own line.</p> </li> <li> <p> <code>AVRO</code> – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.</p> </li> </ul>
+            checksum_algorithm (capo_s3tables.types.checksum_algorithm.ChecksumAlgorithm, optional): <p>(Optional) The algorithm to use to calculate the checksum of the payload. Each <code>PutRows</code> request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a <code>BadRequestException</code> error.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1010,11 +1010,11 @@ class TableResource:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table associated with the maintenance configuration.</p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
-            type: <p>The type of the maintenance configuration.</p>
-            value: <p>Defines the values of the maintenance configuration for the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table associated with the maintenance configuration.</p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
+            type (capo_s3tables.types.table_maintenance_type.TableMaintenanceType): <p>The type of the maintenance configuration.</p>
+            value (capo_s3tables.types.table_maintenance_configuration_value.TableMaintenanceConfigurationValue): <p>Defines the values of the maintenance configuration for the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1067,8 +1067,8 @@ class TableResource:
         """<p>Creates or updates the expiration configuration settings for records in a table, including the status of the configuration. If you enable record expiration for a table, records expire and are automatically removed from the table after the number of days that you specify.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
-            value: <p>The record expiration configuration to apply to the table, including the status (<code>enabled</code> or <code>disabled</code>) and retention period in days.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
+            value (capo_s3tables.types.table_record_expiration_configuration_value.TableRecordExpirationConfigurationValue): <p>The record expiration configuration to apply to the table, including the status (<code>enabled</code> or <code>disabled</code>) and retention period in days.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1126,12 +1126,12 @@ class TableResource:
         """<p>Renames a table or a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:RenameTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket. </p>
-            namespace: <p>The namespace associated with the table. </p>
-            name: <p>The current name of the table.</p>
-            new_namespace_name: <p>The new name for the namespace.</p>
-            new_name: <p>The new name for the table.</p>
-            version_token: <p>The version token of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket. </p>
+            namespace (str): <p>The namespace associated with the table. </p>
+            name (str): <p>The current name of the table.</p>
+            new_namespace_name (str, optional): <p>The new name for the namespace.</p>
+            new_name (str, optional): <p>The new name for the table.</p>
+            version_token (str, optional): <p>The version token of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1197,13 +1197,13 @@ class TableResource:
         """<p>Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with <code>GetTableMigration</code>.</p> <p>The namespace must already exist. If a table with the specified name already exists, the request fails with a <code>ConflictException</code>. The request has no client token. If a request times out, call <code>ListTableMigrations</code> to check whether the migration started before you retry.</p> <p>The migration creates the table during planning and commits data to it as it runs. Until you call <code>CompleteTableMigration</code>, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.</p> <p>The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in <code>migrationOutput</code>. If you set <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in the <code>pendingReview</code> state so that you can review the reports, and continues only when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:StartTableMigration</code> permission to use this operation.</p> </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table bucket ARN.</p> </li> <li> <p>If <code>destinationTable</code> specifies SSE-KMS encryption, you must have the <code>kms:DescribeKey</code> and <code>kms:GenerateDataKey</code> permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </li> </ul> </dd> </dl>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
-            destination_table: <p>The table to create and migrate the source into.</p>
-            source_type: <p>The type of the source. It must match the member that you set in <code>source</code>.</p>
-            source: <p>The source table to migrate.</p>
-            data_migration: <p>The maintenance settings and migration policies for the destination table.</p>
-            review_migration_plan: <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The migration continues without waiting for review. This is the default.</p> </li> </ul>
-            migration_output: <p>The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
+            destination_table (capo_s3tables.types.destination_table.DestinationTable): <p>The table to create and migrate the source into.</p>
+            source_type (capo_s3tables.types.migration_source_type.MigrationSourceType): <p>The type of the source. It must match the member that you set in <code>source</code>.</p>
+            source (capo_s3tables.types.source_configuration.SourceConfiguration): <p>The source table to migrate.</p>
+            data_migration (capo_s3tables.types.data_migration_settings.DataMigrationSettings, optional): <p>The maintenance settings and migration policies for the destination table.</p>
+            review_migration_plan (bool, optional): <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The migration continues without waiting for review. This is the default.</p> </li> </ul>
+            migration_output (capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration): <p>The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1265,10 +1265,10 @@ class TableResource:
         """<p>Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with <code>GetTableMigration</code>.</p> <p>A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as <code>StartTableMigration</code>. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (<code>hasValidPlan</code>). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call <code>CompleteTableMigration</code> for it.</p> <p>If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:SyncTableMigration</code> permission to use this operation.</p> </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table ARN.</p> </li> </ul> </dd> </dl>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called <code>CompleteTableMigration</code> for it.</p>
-            review_migration_plan: <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync continues without waiting for review. This is the default.</p> </li> </ul>
-            migration_output: <p>The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called <code>CompleteTableMigration</code> for it.</p>
+            review_migration_plan (bool, optional): <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync continues without waiting for review. This is the default.</p> </li> </ul>
+            migration_output (capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration): <p>The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1327,11 +1327,11 @@ class TableResource:
         """<p>Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with <code>.metadata.json</code>, or if the metadata file is Gzip-compressed, <code>.metadata.json.gz</code>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:UpdateTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket. </p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
-            version_token: <p>The version token of the table. </p>
-            metadata_location: <p>The new metadata location for the table. </p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket. </p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
+            version_token (str): <p>The version token of the table. </p>
+            metadata_location (str): <p>The new metadata location for the table. </p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1388,10 +1388,10 @@ class TableResource:
         """<p>Requests a state change for a migration. Identify the migration by its <code>migrationId</code> or by the <code>tableARN</code> of its destination table.</p> <p>Set <code>requestedState</code> to <code>queued</code> to continue a migration in the <code>pendingReview</code> state. The migration then moves to <code>queued</code> or <code>migrating</code>. Set it to <code>cancelled</code> to cancel a migration that's <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code>. A migration in the <code>new</code> state moves directly to <code>cancelled</code>. From the other states, the migration moves to <code>cancelling</code> and finishes the work in progress. It then ends in the <code>cancelled</code> state, or in the <code>failed</code> state if any objects failed to migrate. Data that the migration already committed stays in the destination table.</p> <p>If you request <code>queued</code> for a migration that's already <code>queued</code> or <code>migrating</code>, the request fails with a <code>ConflictException</code>. From any other state except <code>pendingReview</code>, it fails with a <code>BadRequestException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:UpdateTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify <code>migrationId</code>. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
-            migration_id: <p>The ID of the migration to update. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
-            requested_state: <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
-            update_description: <p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify <code>migrationId</code>. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
+            migration_id (str, optional): <p>The ID of the migration to update. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
+            requested_state (capo_s3tables.types.migration_requested_state.MigrationRequestedState): <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
+            update_description (str, optional): <p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1453,7 +1453,7 @@ class AsyncTableResource:
         """<p>Completes the migration of a table. The table's most recent migration must be in the <code>succeeded</code>, <code>failed</code> or <code>cancelled</code> state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a <code>ConflictException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CompleteTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the migrated table to complete the migration of.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the migrated table to complete the migration of.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1514,14 +1514,14 @@ class AsyncTableResource:
         """<p>Creates a new table associated with the given namespace in a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html">Creating an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CreateTable</code> permission to use this operation. </p> </li> <li> <p>If you use this operation with the optional <code>metadata</code> request parameter you must have the <code>s3tables:PutTableData</code> permission. </p> </li> <li> <p>If you use this operation with the optional <code>encryptionConfiguration</code> request parameter you must have the <code>s3tables:PutTableEncryption</code> permission. </p> </li> <li> <p>If you use this operation with the <code>storageClassConfiguration</code> request parameter, you must have the <code>s3tables:PutTableStorageClass</code> permission.</p> </li> <li> <p>To create a table with tags, you must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission.</p> </li> </ul> <note> <p>Additionally, If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>. </p> </note> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to create the table in.</p>
-            namespace: <p>The namespace to associated with the table.</p>
-            name: <p>The name for the table.</p>
-            format: <p>The format for the table.</p>
-            metadata: <p>The metadata for the table.</p>
-            encryption_configuration: <p>The encryption configuration to use for the table. This configuration specifies the encryption algorithm and, if using SSE-KMS, the KMS key to use for encrypting the table. </p> <note> <p>If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </note>
-            storage_class_configuration: <p>The storage class configuration for the table. If not specified, the table inherits the storage class configuration from its table bucket. Specify this parameter to override the bucket's default storage class for this table.</p>
-            tags: <p>A map of user-defined tags that you would like to apply to the table that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission to create a table with tags.</p> </note>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket to create the table in.</p>
+            namespace (str): <p>The namespace to associated with the table.</p>
+            name (str): <p>The name for the table.</p>
+            format (capo_s3tables.types.open_table_format.OpenTableFormat): <p>The format for the table.</p>
+            metadata (capo_s3tables.types.table_metadata.TableMetadata, optional): <p>The metadata for the table.</p>
+            encryption_configuration (capo_s3tables.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration to use for the table. This configuration specifies the encryption algorithm and, if using SSE-KMS, the KMS key to use for encrypting the table. </p> <note> <p>If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </note>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration, optional): <p>The storage class configuration for the table. If not specified, the table inherits the storage class configuration from its table bucket. Specify this parameter to override the bucket's default storage class for this table.</p>
+            tags (dict[str, str], optional): <p>A map of user-defined tags that you would like to apply to the table that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTable</code> permission to create a table with tags.</p> </note>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1588,10 +1588,10 @@ class AsyncTableResource:
         """<p>Deletes a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html">Deleting an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
-            version_token: <p>The version token of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
+            version_token (str, optional): <p>The version token of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1645,8 +1645,8 @@ class AsyncTableResource:
         """<p>Gets the current state of a table's channel in Amazon S3 Tables.</p> <p>The operation returns the following information about the channel:</p> <ul> <li> <p>The state of the channel</p> </li> <li> <p>The approximate number of rows that the channel has buffered and not yet committed to the table</p> </li> <li> <p>An error code and a message that describe the error, if an error blocks commits</p> </li> </ul> <p>The default channel is created the first time that <code>PutRows</code> writes to the table. Until then, <code>GetChannel</code> fails with a <code>NotFoundException</code> error.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have the <code>s3tables:GetChannel</code> permission on the table.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table that the channel belongs to.</p>
-            channel_id: <p>The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table that the channel belongs to.</p>
+            channel_id (str, optional): <p>The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1704,10 +1704,10 @@ class AsyncTableResource:
         """<p>Gets details about a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the table.</p>
-            namespace: <p>The name of the namespace the table is associated with.</p>
-            name: <p>The name of the table.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table bucket associated with the table.</p>
+            namespace (str, optional): <p>The name of the namespace the table is associated with.</p>
+            name (str, optional): <p>The name of the table.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1767,9 +1767,9 @@ class AsyncTableResource:
         """<p>Gets details about the maintenance configuration of a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:GetTableMaintenanceConfiguration</code> permission to use this operation. </p> </li> <li> <p>You must have the <code>s3tables:GetTableData</code> permission to use set the compaction strategy to <code>sort</code> or <code>zorder</code>.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1824,9 +1824,9 @@ class AsyncTableResource:
         """<p>Gets the status of a maintenance job for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMaintenanceJobStatus</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The name of the namespace the table is associated with. </p>
-            name: <p>The name of the table containing the maintenance job status you want to check.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The name of the namespace the table is associated with. </p>
+            name (str): <p>The name of the table containing the maintenance job status you want to check.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1881,9 +1881,9 @@ class AsyncTableResource:
         """<p>Gets the location of the table metadata.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1937,8 +1937,8 @@ class AsyncTableResource:
         """<p>Gets the details of a migration, including its state, the reason it failed, its statistics and the location of its reports. Identify the migration by its <code>migrationId</code>, or specify the <code>tableARN</code> of a destination table to get that table's most recent migration.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:GetTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            migration_id: <p>The ID of the migration to get. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
+            migration_id (str, optional): <p>The ID of the migration to get. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1991,7 +1991,7 @@ class AsyncTableResource:
         """<p>Retrieves the expiration configuration settings for records in a table, and the status of the configuration. If the status of the configuration is <code>enabled</code>, records expire and are automatically removed from the table after the specified number of days.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2042,7 +2042,7 @@ class AsyncTableResource:
         """<p>Retrieves the status, metrics, and details of the latest record expiration job for a table. This includes when the job ran, and whether it succeeded or failed. If the job ran successfully, this also includes statistics about the records that were removed.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationJobStatus</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2095,9 +2095,9 @@ class AsyncTableResource:
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket that contains the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -2163,14 +2163,14 @@ class AsyncTableResource:
         """<p>Lists the migrations whose destination is in a table bucket, a namespace or a table. Specify a <code>tableBucketARN</code> to list the migrations into a table bucket, and add a <code>namespace</code>, or a <code>namespace</code> and a <code>name</code>, to narrow the list. Or specify a <code>tableARN</code> to list the migrations into a table.</p> <p>Migrations are listed newest first. Results are paginated: use <code>maxResults</code> to set the page size, and pass the <code>nextToken</code> from a response to retrieve the next page of results. A page can contain fewer migrations than <code>maxResults</code>, or none, and still return a <code>nextToken</code>. Continue until a response has no <code>nextToken</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:ListTableMigrations</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket to list migrations for.</p>
-            namespace: <p>The namespace to list migrations for. Requires <code>tableBucketARN</code>.</p>
-            name: <p>The name of the table to list migrations for. Requires <code>tableBucketARN</code> and <code>namespace</code>.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify <code>tableBucketARN</code>, <code>namespace</code> and <code>name</code> instead. Specify either <code>tableARN</code> or <code>tableBucketARN</code>, not both.</p>
-            state: <p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>
-            has_valid_plan: <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
-            max_results: <p>The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.</p>
-            next_token: <p>The <code>nextToken</code> from a previous response, to get the next page of results.</p>
+            table_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table bucket to list migrations for.</p>
+            namespace (str, optional): <p>The namespace to list migrations for. Requires <code>tableBucketARN</code>.</p>
+            name (str, optional): <p>The name of the table to list migrations for. Requires <code>tableBucketARN</code> and <code>namespace</code>.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify <code>tableBucketARN</code>, <code>namespace</code> and <code>name</code> instead. Specify either <code>tableARN</code> or <code>tableBucketARN</code>, not both.</p>
+            state (capo_s3tables.types.migration_state.MigrationState, optional): <p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>
+            has_valid_plan (bool, optional): <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
+            max_results (int, optional): <p>The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> from a previous response, to get the next page of results.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -2241,11 +2241,11 @@ class AsyncTableResource:
         """<p>List tables in the given table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListTables</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon resource Name (ARN) of the table bucket.</p>
-            namespace: <p>The namespace of the tables.</p>
-            prefix: <p>The prefix of the tables.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_tables: <p>The maximum number of tables to return.</p>
+            table_bucket_arn (str): <p>The Amazon resource Name (ARN) of the table bucket.</p>
+            namespace (str, optional): <p>The namespace of the tables.</p>
+            prefix (str, optional): <p>The prefix of the tables.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_tables (int, optional): <p>The maximum number of tables to return.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2310,11 +2310,11 @@ class AsyncTableResource:
         """<p>The <code>PutRows</code> operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.</p> <p>The following limits apply to each request:</p> <ul> <li> <p>The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>Only the <code>default</code> channel is supported. If you specify any other <code>channelId</code>, the request fails with a <code>BadRequestException</code> error.</p> </li> </ul> <p>You can gzip-compress the request body and set <code>Content-Encoding: gzip</code>. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.</p> <p>To send Avro, set <code>payloadFormat</code> to <code>AVRO</code>. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate <code>s3tables:PutRows</code> permission.</p> <ul> <li> <p> <code>s3tables:GetTableData</code> </p> </li> <li> <p> <code>s3tables:PutTableData</code> </p> </li> <li> <p> <code>s3tables:GetTableMetadataLocation</code> </p> </li> <li> <p> <code>s3tables:UpdateTableMetadataLocation</code> </p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table to write rows to.</p>
-            channel_id: <p>The identifier of the channel to write rows to. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
-            payload: <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
-            payload_format: <p>Specifies the format of the rows in <code>payload</code>. The following values are valid:</p> <ul> <li> <p> <code>JSON</code> – Newline-delimited JSON: each row is one JSON object on its own line.</p> </li> <li> <p> <code>AVRO</code> – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.</p> </li> </ul>
-            checksum_algorithm: <p>(Optional) The algorithm to use to calculate the checksum of the payload. Each <code>PutRows</code> request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a <code>BadRequestException</code> error.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table to write rows to.</p>
+            channel_id (str, optional): <p>The identifier of the channel to write rows to. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+            payload (bytes): <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
+            payload_format (capo_s3tables.types.payload_format.PayloadFormat): <p>Specifies the format of the rows in <code>payload</code>. The following values are valid:</p> <ul> <li> <p> <code>JSON</code> – Newline-delimited JSON: each row is one JSON object on its own line.</p> </li> <li> <p> <code>AVRO</code> – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.</p> </li> </ul>
+            checksum_algorithm (capo_s3tables.types.checksum_algorithm.ChecksumAlgorithm, optional): <p>(Optional) The algorithm to use to calculate the checksum of the payload. Each <code>PutRows</code> request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a <code>BadRequestException</code> error.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -2375,11 +2375,11 @@ class AsyncTableResource:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table associated with the maintenance configuration.</p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
-            type: <p>The type of the maintenance configuration.</p>
-            value: <p>Defines the values of the maintenance configuration for the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table associated with the maintenance configuration.</p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
+            type (capo_s3tables.types.table_maintenance_type.TableMaintenanceType): <p>The type of the maintenance configuration.</p>
+            value (capo_s3tables.types.table_maintenance_configuration_value.TableMaintenanceConfigurationValue): <p>Defines the values of the maintenance configuration for the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2433,8 +2433,8 @@ class AsyncTableResource:
         """<p>Creates or updates the expiration configuration settings for records in a table, including the status of the configuration. If you enable record expiration for a table, records expire and are automatically removed from the table after the number of days that you specify.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the table.</p>
-            value: <p>The record expiration configuration to apply to the table, including the status (<code>enabled</code> or <code>disabled</code>) and retention period in days.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the table.</p>
+            value (capo_s3tables.types.table_record_expiration_configuration_value.TableRecordExpirationConfigurationValue): <p>The record expiration configuration to apply to the table, including the status (<code>enabled</code> or <code>disabled</code>) and retention period in days.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2493,12 +2493,12 @@ class AsyncTableResource:
         """<p>Renames a table or a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html">S3 Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:RenameTable</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket. </p>
-            namespace: <p>The namespace associated with the table. </p>
-            name: <p>The current name of the table.</p>
-            new_namespace_name: <p>The new name for the namespace.</p>
-            new_name: <p>The new name for the table.</p>
-            version_token: <p>The version token of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket. </p>
+            namespace (str): <p>The namespace associated with the table. </p>
+            name (str): <p>The current name of the table.</p>
+            new_namespace_name (str, optional): <p>The new name for the namespace.</p>
+            new_name (str, optional): <p>The new name for the table.</p>
+            version_token (str, optional): <p>The version token of the table.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2565,13 +2565,13 @@ class AsyncTableResource:
         """<p>Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with <code>GetTableMigration</code>.</p> <p>The namespace must already exist. If a table with the specified name already exists, the request fails with a <code>ConflictException</code>. The request has no client token. If a request times out, call <code>ListTableMigrations</code> to check whether the migration started before you retry.</p> <p>The migration creates the table during planning and commits data to it as it runs. Until you call <code>CompleteTableMigration</code>, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.</p> <p>The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in <code>migrationOutput</code>. If you set <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in the <code>pendingReview</code> state so that you can review the reports, and continues only when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:StartTableMigration</code> permission to use this operation.</p> </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table bucket ARN.</p> </li> <li> <p>If <code>destinationTable</code> specifies SSE-KMS encryption, you must have the <code>kms:DescribeKey</code> and <code>kms:GenerateDataKey</code> permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </li> </ul> </dd> </dl>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
-            destination_table: <p>The table to create and migrate the source into.</p>
-            source_type: <p>The type of the source. It must match the member that you set in <code>source</code>.</p>
-            source: <p>The source table to migrate.</p>
-            data_migration: <p>The maintenance settings and migration policies for the destination table.</p>
-            review_migration_plan: <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The migration continues without waiting for review. This is the default.</p> </li> </ul>
-            migration_output: <p>The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
+            destination_table (capo_s3tables.types.destination_table.DestinationTable): <p>The table to create and migrate the source into.</p>
+            source_type (capo_s3tables.types.migration_source_type.MigrationSourceType): <p>The type of the source. It must match the member that you set in <code>source</code>.</p>
+            source (capo_s3tables.types.source_configuration.SourceConfiguration): <p>The source table to migrate.</p>
+            data_migration (capo_s3tables.types.data_migration_settings.DataMigrationSettings, optional): <p>The maintenance settings and migration policies for the destination table.</p>
+            review_migration_plan (bool, optional): <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The migration continues without waiting for review. This is the default.</p> </li> </ul>
+            migration_output (capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration): <p>The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -2634,10 +2634,10 @@ class AsyncTableResource:
         """<p>Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with <code>GetTableMigration</code>.</p> <p>A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as <code>StartTableMigration</code>. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (<code>hasValidPlan</code>). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call <code>CompleteTableMigration</code> for it.</p> <p>If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:SyncTableMigration</code> permission to use this operation.</p> </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table ARN.</p> </li> </ul> </dd> </dl>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called <code>CompleteTableMigration</code> for it.</p>
-            review_migration_plan: <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync continues without waiting for review. This is the default.</p> </li> </ul>
-            migration_output: <p>The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow <code>migration.s3tables.amazonaws.com</code> to assume it. You can limit the trust policy to the destination table bucket with the <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> condition keys.</p>
+            table_arn (str): <p>The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called <code>CompleteTableMigration</code> for it.</p>
+            review_migration_plan (bool, optional): <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync continues without waiting for review. This is the default.</p> </li> </ul>
+            migration_output (capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration): <p>The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -2697,11 +2697,11 @@ class AsyncTableResource:
         """<p>Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with <code>.metadata.json</code>, or if the metadata file is Gzip-compressed, <code>.metadata.json.gz</code>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:UpdateTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket. </p>
-            namespace: <p>The namespace of the table.</p>
-            name: <p>The name of the table.</p>
-            version_token: <p>The version token of the table. </p>
-            metadata_location: <p>The new metadata location for the table. </p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket. </p>
+            namespace (str): <p>The namespace of the table.</p>
+            name (str): <p>The name of the table.</p>
+            version_token (str): <p>The version token of the table. </p>
+            metadata_location (str): <p>The new metadata location for the table. </p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -2759,10 +2759,10 @@ class AsyncTableResource:
         """<p>Requests a state change for a migration. Identify the migration by its <code>migrationId</code> or by the <code>tableARN</code> of its destination table.</p> <p>Set <code>requestedState</code> to <code>queued</code> to continue a migration in the <code>pendingReview</code> state. The migration then moves to <code>queued</code> or <code>migrating</code>. Set it to <code>cancelled</code> to cancel a migration that's <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code>. A migration in the <code>new</code> state moves directly to <code>cancelled</code>. From the other states, the migration moves to <code>cancelling</code> and finishes the work in progress. It then ends in the <code>cancelled</code> state, or in the <code>failed</code> state if any objects failed to migrate. Data that the migration already committed stays in the destination table.</p> <p>If you request <code>queued</code> for a migration that's already <code>queued</code> or <code>migrating</code>, the request fails with a <code>ConflictException</code>. From any other state except <code>pendingReview</code>, it fails with a <code>BadRequestException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:UpdateTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
 
         Args:
-            table_arn: <p>The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify <code>migrationId</code>. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
-            migration_id: <p>The ID of the migration to update. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
-            requested_state: <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
-            update_description: <p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>
+            table_arn (str, optional): <p>The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify <code>migrationId</code>. Specify either <code>tableARN</code> or <code>migrationId</code>, not both.</p>
+            migration_id (str, optional): <p>The ID of the migration to update. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
+            requested_state (capo_s3tables.types.migration_requested_state.MigrationRequestedState): <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
+            update_description (str, optional): <p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>

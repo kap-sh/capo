@@ -64,11 +64,11 @@ class RouterNetworkInterfaceResource:
         """<p>Creates a new router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router network interface.</p>
-            configuration: <p>The configuration settings for the router network interface.</p>
-            region_name: <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
+            name (str): <p>The name of the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration): <p>The configuration settings for the router network interface.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -127,7 +127,7 @@ class RouterNetworkInterfaceResource:
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -182,9 +182,9 @@ class RouterNetworkInterfaceResource:
         """<p>Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
-            name: <p>The updated name for the router network interface.</p>
-            configuration: <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
+            name (str, optional): <p>The updated name for the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration, optional): <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -238,7 +238,7 @@ class RouterNetworkInterfaceResource:
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -293,9 +293,9 @@ class RouterNetworkInterfaceResource:
         """<p>Retrieves a list of router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router network interfaces to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router network interfaces.</p>
+            max_results (int, optional): <p>The maximum number of router network interfaces to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_network_interface_filter.RouterNetworkInterfaceFilter], optional): <p>The filters to apply when retrieving the list of router network interfaces.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -348,7 +348,7 @@ class RouterNetworkInterfaceResource:
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -408,11 +408,11 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Creates a new router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router network interface.</p>
-            configuration: <p>The configuration settings for the router network interface.</p>
-            region_name: <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
+            name (str): <p>The name of the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration): <p>The configuration settings for the router network interface.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -472,7 +472,7 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -528,9 +528,9 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
-            name: <p>The updated name for the router network interface.</p>
-            configuration: <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
+            name (str, optional): <p>The updated name for the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration, optional): <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -585,7 +585,7 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -641,9 +641,9 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Retrieves a list of router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router network interfaces to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router network interfaces.</p>
+            max_results (int, optional): <p>The maximum number of router network interfaces to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_network_interface_filter.RouterNetworkInterfaceFilter], optional): <p>The filters to apply when retrieving the list of router network interfaces.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -697,7 +697,7 @@ class AsyncRouterNetworkInterfaceResource:
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

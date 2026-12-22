@@ -46,7 +46,7 @@ class InternetEventResource:
         """<p>Gets information that Amazon CloudWatch Internet Monitor has generated about an internet event. Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>The information returned here includes the impacted location, when the event started and (if the event is over) ended, the type of event (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>), and the status (<code>ACTIVE</code> or <code>RESOLVED</code>).</p>
 
         Args:
-            event_id: <p>The <code>EventId</code> of the internet event to return information for. </p>
+            event_id (str): <p>The <code>EventId</code> of the internet event to return information for. </p>
 
         Raises:
             capo_internetmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -101,12 +101,12 @@ class InternetEventResource:
         """<p>Lists internet events that cause performance or availability issues for client locations. Amazon CloudWatch Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>You can constrain the list of internet events returned by providing a start time and end time to define a total time frame for events you want to list. Both start time and end time specify the time when an event started. End time is optional. If you don't include it, the default end time is the current time.</p> <p>You can also limit the events returned to a specific status (<code>ACTIVE</code> or <code>RESOLVED</code>) or type (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>).</p>
 
         Args:
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of query results that you want to return with this call.</p>
-            start_time: <p>The start time of the time window that you want to get a list of internet events for.</p>
-            end_time: <p>The end time of the time window that you want to get a list of internet events for.</p>
-            event_status: <p>The status of an internet event.</p>
-            event_type: <p>The type of network impairment.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of query results that you want to return with this call.</p>
+            start_time (datetime.datetime, optional): <p>The start time of the time window that you want to get a list of internet events for.</p>
+            end_time (datetime.datetime, optional): <p>The end time of the time window that you want to get a list of internet events for.</p>
+            event_status (str, optional): <p>The status of an internet event.</p>
+            event_type (str, optional): <p>The type of network impairment.</p>
 
         Raises:
             capo_internetmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -169,7 +169,7 @@ class AsyncInternetEventResource:
         """<p>Gets information that Amazon CloudWatch Internet Monitor has generated about an internet event. Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>The information returned here includes the impacted location, when the event started and (if the event is over) ended, the type of event (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>), and the status (<code>ACTIVE</code> or <code>RESOLVED</code>).</p>
 
         Args:
-            event_id: <p>The <code>EventId</code> of the internet event to return information for. </p>
+            event_id (str): <p>The <code>EventId</code> of the internet event to return information for. </p>
 
         Raises:
             capo_internetmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>
@@ -225,12 +225,12 @@ class AsyncInternetEventResource:
         """<p>Lists internet events that cause performance or availability issues for client locations. Amazon CloudWatch Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>You can constrain the list of internet events returned by providing a start time and end time to define a total time frame for events you want to list. Both start time and end time specify the time when an event started. End time is optional. If you don't include it, the default end time is the current time.</p> <p>You can also limit the events returned to a specific status (<code>ACTIVE</code> or <code>RESOLVED</code>) or type (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>).</p>
 
         Args:
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
-            max_results: <p>The number of query results that you want to return with this call.</p>
-            start_time: <p>The start time of the time window that you want to get a list of internet events for.</p>
-            end_time: <p>The end time of the time window that you want to get a list of internet events for.</p>
-            event_status: <p>The status of an internet event.</p>
-            event_type: <p>The type of network impairment.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of query results that you want to return with this call.</p>
+            start_time (datetime.datetime, optional): <p>The start time of the time window that you want to get a list of internet events for.</p>
+            end_time (datetime.datetime, optional): <p>The end time of the time window that you want to get a list of internet events for.</p>
+            event_status (str, optional): <p>The status of an internet event.</p>
+            event_type (str, optional): <p>The type of network impairment.</p>
 
         Raises:
             capo_internetmonitor.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permission to perform this action.</p>

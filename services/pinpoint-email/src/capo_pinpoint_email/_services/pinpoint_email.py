@@ -293,12 +293,12 @@ class PinpointEmailClient:
         """<p>Create a configuration set. <i>Configuration sets</i> are groups of rules that you can apply to the emails you send using Amazon Pinpoint. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email. </p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set.</p>
-            tracking_options: <p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>
-            delivery_options: <p>An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.</p>
-            reputation_options: <p>An object that defines whether or not Amazon Pinpoint collects reputation metrics for the emails that you send that use the configuration set.</p>
-            sending_options: <p>An object that defines whether or not Amazon Pinpoint can send email that you send using the configuration set.</p>
-            tags: <p>An array of objects that define the tags (keys and values) that you want to associate with the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set.</p>
+            tracking_options (capo_pinpoint_email.types.tracking_options.TrackingOptions, optional): <p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>
+            delivery_options (capo_pinpoint_email.types.delivery_options.DeliveryOptions, optional): <p>An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.</p>
+            reputation_options (capo_pinpoint_email.types.reputation_options.ReputationOptions, optional): <p>An object that defines whether or not Amazon Pinpoint collects reputation metrics for the emails that you send that use the configuration set.</p>
+            sending_options (capo_pinpoint_email.types.sending_options.SendingOptions, optional): <p>An object that defines whether or not Amazon Pinpoint can send email that you send using the configuration set.</p>
+            tags (list[capo_pinpoint_email.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) that you want to associate with the configuration set.</p>
 
         Raises:
             capo_pinpoint_email.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -360,9 +360,9 @@ class PinpointEmailClient:
         """<p>Create an event destination. In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p> <p>A single configuration set can include more than one event destination.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to add an event destination to.</p>
-            event_destination_name: <p>A name that identifies the event destination within the configuration set.</p>
-            event_destination: <p>An object that defines the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to add an event destination to.</p>
+            event_destination_name (str): <p>A name that identifies the event destination within the configuration set.</p>
+            event_destination (capo_pinpoint_email.types.event_destination_definition.EventDestinationDefinition): <p>An object that defines the event destination.</p>
 
         Raises:
             capo_pinpoint_email.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -414,8 +414,8 @@ class PinpointEmailClient:
         """<p>Create a new pool of dedicated IP addresses. A pool can include one or more dedicated IP addresses that are associated with your Amazon Pinpoint account. You can associate a pool with a configuration set. When you send an email that uses that configuration set, Amazon Pinpoint sends it using only the IP addresses in the associated pool.</p>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool.</p>
-            tags: <p>An object that defines the tags (keys and values) that you want to associate with the pool.</p>
+            pool_name (str): <p>The name of the dedicated IP pool.</p>
+            tags (list[capo_pinpoint_email.types.tag.Tag], optional): <p>An object that defines the tags (keys and values) that you want to associate with the pool.</p>
 
         Raises:
             capo_pinpoint_email.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -471,10 +471,10 @@ class PinpointEmailClient:
         """<p>Create a new predictive inbox placement test. Predictive inbox placement tests can help you predict how your messages will be handled by various email providers around the world. When you perform a predictive inbox placement test, you provide a sample message that contains the content that you plan to send to your customers. Amazon Pinpoint then sends that message to special email addresses spread across several major email providers. After about 24 hours, the test is complete, and you can use the <code>GetDeliverabilityTestReport</code> operation to view the results of the test.</p>
 
         Args:
-            report_name: <p>A unique name that helps you to identify the predictive inbox placement test when you retrieve the results.</p>
-            from_email_address: <p>The email address that the predictive inbox placement test email was sent from.</p>
-            content: <p>The HTML body of the message that you sent when you performed the predictive inbox placement test.</p>
-            tags: <p>An array of objects that define the tags (keys and values) that you want to associate with the predictive inbox placement test.</p>
+            report_name (str, optional): <p>A unique name that helps you to identify the predictive inbox placement test when you retrieve the results.</p>
+            from_email_address (str): <p>The email address that the predictive inbox placement test email was sent from.</p>
+            content (capo_pinpoint_email.types.email_content.EmailContent): <p>The HTML body of the message that you sent when you performed the predictive inbox placement test.</p>
+            tags (list[capo_pinpoint_email.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) that you want to associate with the predictive inbox placement test.</p>
 
         Raises:
             capo_pinpoint_email.errors.account_suspended_exception.AccountSuspendedException: <p>The message can't be sent because the account's ability to send email has been permanently restricted.</p>
@@ -533,8 +533,8 @@ class PinpointEmailClient:
         """<p>Verifies an email identity for use with Amazon Pinpoint. In Amazon Pinpoint, an identity is an email address or domain that you use when you send email. Before you can use an identity to send email with Amazon Pinpoint, you first have to verify it. By verifying an address, you demonstrate that you're the owner of the address, and that you've given Amazon Pinpoint permission to send email from the address.</p> <p>When you verify an email address, Amazon Pinpoint sends an email to the address. Your email address is verified as soon as you follow the link in the verification email. </p> <p>When you verify a domain, this operation provides a set of DKIM tokens, which you can convert into CNAME tokens. You add these CNAME tokens to the DNS configuration for your domain. Your domain is verified when Amazon Pinpoint detects these records in the DNS configuration for your domain. It usually takes around 72 hours to complete the domain verification process.</p>
 
         Args:
-            email_identity: <p>The email address or domain that you want to verify.</p>
-            tags: <p>An array of objects that define the tags (keys and values) that you want to associate with the email identity.</p>
+            email_identity (str): <p>The email address or domain that you want to verify.</p>
+            tags (list[capo_pinpoint_email.types.tag.Tag], optional): <p>An array of objects that define the tags (keys and values) that you want to associate with the email identity.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -584,7 +584,7 @@ class PinpointEmailClient:
         """<p>Delete an existing configuration set.</p> <p>In Amazon Pinpoint, <i>configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to delete.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to delete.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -633,8 +633,8 @@ class PinpointEmailClient:
         """<p>Delete an event destination.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination that you want to delete.</p>
-            event_destination_name: <p>The name of the event destination that you want to delete.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination that you want to delete.</p>
+            event_destination_name (str): <p>The name of the event destination that you want to delete.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -682,7 +682,7 @@ class PinpointEmailClient:
         """<p>Delete a dedicated IP pool.</p>
 
         Args:
-            pool_name: <p>The name of the dedicated IP pool that you want to delete.</p>
+            pool_name (str): <p>The name of the dedicated IP pool that you want to delete.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -730,7 +730,7 @@ class PinpointEmailClient:
         """<p>Deletes an email identity that you previously verified for use with Amazon Pinpoint. An identity can be either an email address or a domain name.</p>
 
         Args:
-            email_identity: <p>The identity (that is, the email address or domain) that you want to delete from your Amazon Pinpoint account.</p>
+            email_identity (str): <p>The identity (that is, the email address or domain) that you want to delete from your Amazon Pinpoint account.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -816,7 +816,7 @@ class PinpointEmailClient:
         """<p>Retrieve a list of the blacklists that your dedicated IP addresses appear on.</p>
 
         Args:
-            blacklist_item_names: <p>A list of IP addresses that you want to retrieve blacklist information about. You can only specify the dedicated IP addresses that you use to send email using Amazon Pinpoint or Amazon SES.</p>
+            blacklist_item_names (list[str]): <p>A list of IP addresses that you want to retrieve blacklist information about. You can only specify the dedicated IP addresses that you use to send email using Amazon Pinpoint or Amazon SES.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -863,7 +863,7 @@ class PinpointEmailClient:
         """<p>Get information about an existing configuration set, including the dedicated IP pool that it's associated with, whether or not it's enabled for sending email, and more.</p> <p>In Amazon Pinpoint, <i>configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to obtain more information about.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to obtain more information about.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -910,7 +910,7 @@ class PinpointEmailClient:
         """<p>Retrieve a list of event destinations that are associated with a configuration set.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -957,7 +957,7 @@ class PinpointEmailClient:
         """<p>Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with, as well information about the automatic warm-up process for the address.</p>
 
         Args:
-            ip: <p>The IP address that you want to obtain more information about. The value you specify has to be a dedicated IP address that's assocaited with your Amazon Pinpoint account.</p>
+            ip (str): <p>The IP address that you want to obtain more information about. The value you specify has to be a dedicated IP address that's assocaited with your Amazon Pinpoint account.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1006,9 +1006,9 @@ class PinpointEmailClient:
         """<p>List the dedicated IP addresses that are associated with your Amazon Pinpoint account.</p>
 
         Args:
-            pool_name: <p>The name of the IP pool that the dedicated IP address is associated with.</p>
-            next_token: <p>A token returned from a previous call to <code>GetDedicatedIps</code> to indicate the position of the dedicated IP pool in the list of IP pools.</p>
-            page_size: <p>The number of results to show in a single call to <code>GetDedicatedIpsRequest</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            pool_name (str, optional): <p>The name of the IP pool that the dedicated IP address is associated with.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>GetDedicatedIps</code> to indicate the position of the dedicated IP pool in the list of IP pools.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>GetDedicatedIpsRequest</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1120,7 +1120,7 @@ class PinpointEmailClient:
         """<p>Retrieve the results of a predictive inbox placement test.</p>
 
         Args:
-            report_id: <p>A unique string that identifies the predictive inbox placement test.</p>
+            report_id (str): <p>A unique string that identifies the predictive inbox placement test.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1167,7 +1167,7 @@ class PinpointEmailClient:
         """<p>Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the campaign sent email by using a domain that the Deliverability dashboard is enabled for (<code>PutDeliverabilityDashboardOption</code> operation).</p>
 
         Args:
-            campaign_id: <p>The unique identifier for the campaign. Amazon Pinpoint automatically generates and assigns this identifier to a campaign. This value is not the same as the campaign identifier that Amazon Pinpoint assigns to campaigns that you create and manage by using the Amazon Pinpoint API or the Amazon Pinpoint console.</p>
+            campaign_id (str): <p>The unique identifier for the campaign. Amazon Pinpoint automatically generates and assigns this identifier to a campaign. This value is not the same as the campaign identifier that Amazon Pinpoint assigns to campaigns that you create and manage by using the Amazon Pinpoint API or the Amazon Pinpoint console.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1216,9 +1216,9 @@ class PinpointEmailClient:
         """<p>Retrieve inbox placement and engagement rates for the domains that you use to send email.</p>
 
         Args:
-            domain: <p>The domain that you want to obtain deliverability metrics for.</p>
-            start_date: <p>The first day (in Unix time) that you want to obtain domain deliverability metrics for.</p>
-            end_date: <p>The last day (in Unix time) that you want to obtain domain deliverability metrics for. The <code>EndDate</code> that you specify has to be less than or equal to 30 days after the <code>StartDate</code>.</p>
+            domain (str): <p>The domain that you want to obtain deliverability metrics for.</p>
+            start_date (datetime.datetime): <p>The first day (in Unix time) that you want to obtain domain deliverability metrics for.</p>
+            end_date (datetime.datetime): <p>The last day (in Unix time) that you want to obtain domain deliverability metrics for. The <code>EndDate</code> that you specify has to be less than or equal to 30 days after the <code>StartDate</code>.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1269,7 +1269,7 @@ class PinpointEmailClient:
         """<p>Provides information about a specific identity associated with your Amazon Pinpoint account, including the identity's verification status, its DKIM authentication status, and its custom Mail-From settings.</p>
 
         Args:
-            email_identity: <p>The email identity that you want to retrieve details for.</p>
+            email_identity (str): <p>The email identity that you want to retrieve details for.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1317,8 +1317,8 @@ class PinpointEmailClient:
         """<p>List all of the configuration sets associated with your Amazon Pinpoint account in the current region.</p> <p>In Amazon Pinpoint, <i>configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListConfigurationSets</code> to indicate the position in the list of configuration sets.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListConfigurationSets</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListConfigurationSets</code> to indicate the position in the list of configuration sets.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListConfigurationSets</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1387,8 +1387,8 @@ class PinpointEmailClient:
         """<p>List all of the dedicated IP pools that exist in your Amazon Pinpoint account in the current AWS Region.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListDedicatedIpPools</code> to indicate the position in the list of dedicated IP pools.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListDedicatedIpPools</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListDedicatedIpPools</code> to indicate the position in the list of dedicated IP pools.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListDedicatedIpPools</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1457,8 +1457,8 @@ class PinpointEmailClient:
         """<p>Show a list of the predictive inbox placement tests that you've performed, regardless of their statuses. For predictive inbox placement tests that are complete, you can use the <code>GetDeliverabilityTestReport</code> operation to view the results.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListDeliverabilityTestReports</code> to indicate the position in the list of predictive inbox placement tests.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListDeliverabilityTestReports</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListDeliverabilityTestReports</code> to indicate the position in the list of predictive inbox placement tests.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListDeliverabilityTestReports</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1531,11 +1531,11 @@ class PinpointEmailClient:
         """<p>Retrieve deliverability data for all the campaigns that used a specific domain to send email during a specified time range. This data is available for a domain only if you enabled the Deliverability dashboard (<code>PutDeliverabilityDashboardOption</code> operation) for the domain.</p>
 
         Args:
-            start_date: <p>The first day, in Unix time format, that you want to obtain deliverability data for.</p>
-            end_date: <p>The last day, in Unix time format, that you want to obtain deliverability data for. This value has to be less than or equal to 30 days after the value of the <code>StartDate</code> parameter.</p>
-            subscribed_domain: <p>The domain to obtain deliverability data for.</p>
-            next_token: <p>A token that’s returned from a previous call to the <code>ListDomainDeliverabilityCampaigns</code> operation. This token indicates the position of a campaign in the list of campaigns.</p>
-            page_size: <p>The maximum number of results to include in response to a single call to the <code>ListDomainDeliverabilityCampaigns</code> operation. If the number of results is larger than the number that you specify in this parameter, the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            start_date (datetime.datetime): <p>The first day, in Unix time format, that you want to obtain deliverability data for.</p>
+            end_date (datetime.datetime): <p>The last day, in Unix time format, that you want to obtain deliverability data for. This value has to be less than or equal to 30 days after the value of the <code>StartDate</code> parameter.</p>
+            subscribed_domain (str): <p>The domain to obtain deliverability data for.</p>
+            next_token (str, optional): <p>A token that’s returned from a previous call to the <code>ListDomainDeliverabilityCampaigns</code> operation. This token indicates the position of a campaign in the list of campaigns.</p>
+            page_size (int, optional): <p>The maximum number of results to include in response to a single call to the <code>ListDomainDeliverabilityCampaigns</code> operation. If the number of results is larger than the number that you specify in this parameter, the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1615,8 +1615,8 @@ class PinpointEmailClient:
         """<p>Returns a list of all of the email identities that are associated with your Amazon Pinpoint account. An identity can be either an email address or a domain. This operation returns identities that are verified as well as those that aren't.</p>
 
         Args:
-            next_token: <p>A token returned from a previous call to <code>ListEmailIdentities</code> to indicate the position in the list of identities.</p>
-            page_size: <p>The number of results to show in a single call to <code>ListEmailIdentities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
+            next_token (str, optional): <p>A token returned from a previous call to <code>ListEmailIdentities</code> to indicate the position in the list of identities.</p>
+            page_size (int, optional): <p>The number of results to show in a single call to <code>ListEmailIdentities</code>. If the number of results is larger than the number you specified in this parameter, then the response includes a <code>NextToken</code> element, which you can use to obtain additional results.</p> <p>The value you specify has to be at least 0, and can be no more than 1000.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1684,7 +1684,7 @@ class PinpointEmailClient:
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource in Amazon Pinpoint. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to retrieve tag information for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to retrieve tag information for.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1733,7 +1733,7 @@ class PinpointEmailClient:
         """<p>Enable or disable the automatic warm-up feature for dedicated IP addresses.</p>
 
         Args:
-            auto_warmup_enabled: <p>Enables or disables the automatic warm-up feature for dedicated IP addresses that are associated with your Amazon Pinpoint account in the current AWS Region. Set to <code>true</code> to enable the automatic warm-up feature, or set to <code>false</code> to disable it.</p>
+            auto_warmup_enabled (bool, optional): <p>Enables or disables the automatic warm-up feature for dedicated IP addresses that are associated with your Amazon Pinpoint account in the current AWS Region. Set to <code>true</code> to enable the automatic warm-up feature, or set to <code>false</code> to disable it.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1779,7 +1779,7 @@ class PinpointEmailClient:
         """<p>Enable or disable the ability of your account to send email.</p>
 
         Args:
-            sending_enabled: <p>Enables or disables your account's ability to send email. Set to <code>true</code> to enable email sending, or set to <code>false</code> to disable email sending.</p> <note> <p>If AWS paused your account's ability to send email, you can't use this operation to resume your account's ability to send email.</p> </note>
+            sending_enabled (bool, optional): <p>Enables or disables your account's ability to send email. Set to <code>true</code> to enable email sending, or set to <code>false</code> to disable email sending.</p> <note> <p>If AWS paused your account's ability to send email, you can't use this operation to resume your account's ability to send email.</p> </note>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1829,9 +1829,9 @@ class PinpointEmailClient:
         """<p>Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to associate with a dedicated IP pool.</p>
-            tls_policy: <p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>Require</code>, messages are only delivered if a TLS connection can be established. If the value is <code>Optional</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>
-            sending_pool_name: <p>The name of the dedicated IP pool that you want to associate with the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to associate with a dedicated IP pool.</p>
+            tls_policy (capo_pinpoint_email.types.tls_policy.TlsPolicy, optional): <p>Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is <code>Require</code>, messages are only delivered if a TLS connection can be established. If the value is <code>Optional</code>, messages can be delivered in plain text if a TLS connection can't be established.</p>
+            sending_pool_name (str, optional): <p>The name of the dedicated IP pool that you want to associate with the configuration set.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1885,8 +1885,8 @@ class PinpointEmailClient:
         """<p>Enable or disable collection of reputation metrics for emails that you send using a particular configuration set in a specific AWS Region.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to enable or disable reputation metric tracking for.</p>
-            reputation_metrics_enabled: <p>If <code>true</code>, tracking of reputation metrics is enabled for the configuration set. If <code>false</code>, tracking of reputation metrics is disabled for the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to enable or disable reputation metric tracking for.</p>
+            reputation_metrics_enabled (bool, optional): <p>If <code>true</code>, tracking of reputation metrics is enabled for the configuration set. If <code>false</code>, tracking of reputation metrics is disabled for the configuration set.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1936,8 +1936,8 @@ class PinpointEmailClient:
         """<p>Enable or disable email sending for messages that use a particular configuration set in a specific AWS Region.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to enable or disable email sending for.</p>
-            sending_enabled: <p>If <code>true</code>, email sending is enabled for the configuration set. If <code>false</code>, email sending is disabled for the configuration set.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to enable or disable email sending for.</p>
+            sending_enabled (bool, optional): <p>If <code>true</code>, email sending is enabled for the configuration set. If <code>false</code>, email sending is disabled for the configuration set.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -1989,8 +1989,8 @@ class PinpointEmailClient:
         """<p>Specify a custom domain to use for open and click tracking elements in email that you send using Amazon Pinpoint.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that you want to add a custom tracking domain to.</p>
-            custom_redirect_domain: <p>The domain that you want to use to track open and click events.</p>
+            configuration_set_name (str): <p>The name of the configuration set that you want to add a custom tracking domain to.</p>
+            custom_redirect_domain (str, optional): <p>The domain that you want to use to track open and click events.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2040,8 +2040,8 @@ class PinpointEmailClient:
         """<p>Move a dedicated IP address to an existing dedicated IP pool.</p> <note> <p>The dedicated IP address that you specify must already exist, and must be associated with your Amazon Pinpoint account. </p> <p>The dedicated IP pool you specify must already exist. You can create a new pool by using the <code>CreateDedicatedIpPool</code> operation.</p> </note>
 
         Args:
-            ip: <p>The IP address that you want to move to the dedicated IP pool. The value you specify has to be a dedicated IP address that's associated with your Amazon Pinpoint account.</p>
-            destination_pool_name: <p>The name of the IP pool that you want to add the dedicated IP address to. You have to specify an IP pool that already exists.</p>
+            ip (str): <p>The IP address that you want to move to the dedicated IP pool. The value you specify has to be a dedicated IP address that's associated with your Amazon Pinpoint account.</p>
+            destination_pool_name (str): <p>The name of the IP pool that you want to add the dedicated IP address to. You have to specify an IP pool that already exists.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2090,8 +2090,8 @@ class PinpointEmailClient:
         """<p></p>
 
         Args:
-            ip: <p>The dedicated IP address that you want to update the warm-up attributes for.</p>
-            warmup_percentage: <p>The warm-up percentage that you want to associate with the dedicated IP address.</p>
+            ip (str): <p>The dedicated IP address that you want to update the warm-up attributes for.</p>
+            warmup_percentage (int): <p>The warm-up percentage that you want to associate with the dedicated IP address.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2142,8 +2142,8 @@ class PinpointEmailClient:
         """<p>Enable or disable the Deliverability dashboard for your Amazon Pinpoint account. When you enable the Deliverability dashboard, you gain access to reputation, deliverability, and other metrics for the domains that you use to send email using Amazon Pinpoint. You also gain the ability to perform predictive inbox placement tests.</p> <p>When you use the Deliverability dashboard, you pay a monthly subscription charge, in addition to any other fees that you accrue by using Amazon Pinpoint. For more information about the features and cost of a Deliverability dashboard subscription, see <a href="http://aws.amazon.com/pinpoint/pricing/">Amazon Pinpoint Pricing</a>.</p>
 
         Args:
-            dashboard_enabled: <p>Specifies whether to enable the Deliverability dashboard for your Amazon Pinpoint account. To enable the dashboard, set this value to <code>true</code>.</p>
-            subscribed_domains: <p>An array of objects, one for each verified domain that you use to send email and enabled the Deliverability dashboard for.</p>
+            dashboard_enabled (bool): <p>Specifies whether to enable the Deliverability dashboard for your Amazon Pinpoint account. To enable the dashboard, set this value to <code>true</code>.</p>
+            subscribed_domains (list[capo_pinpoint_email.types.domain_deliverability_tracking_option.DomainDeliverabilityTrackingOption], optional): <p>An array of objects, one for each verified domain that you use to send email and enabled the Deliverability dashboard for.</p>
 
         Raises:
             capo_pinpoint_email.errors.already_exists_exception.AlreadyExistsException: <p>The resource specified in your request already exists.</p>
@@ -2195,8 +2195,8 @@ class PinpointEmailClient:
         """<p>Used to enable or disable DKIM authentication for an email identity.</p>
 
         Args:
-            email_identity: <p>The email identity that you want to change the DKIM settings for.</p>
-            signing_enabled: <p>Sets the DKIM signing configuration for the identity.</p> <p>When you set this value <code>true</code>, then the messages that Amazon Pinpoint sends from the identity are DKIM-signed. When you set this value to <code>false</code>, then the messages that Amazon Pinpoint sends from the identity aren't DKIM-signed.</p>
+            email_identity (str): <p>The email identity that you want to change the DKIM settings for.</p>
+            signing_enabled (bool, optional): <p>Sets the DKIM signing configuration for the identity.</p> <p>When you set this value <code>true</code>, then the messages that Amazon Pinpoint sends from the identity are DKIM-signed. When you set this value to <code>false</code>, then the messages that Amazon Pinpoint sends from the identity aren't DKIM-signed.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2248,8 +2248,8 @@ class PinpointEmailClient:
         """<p>Used to enable or disable feedback forwarding for an identity. This setting determines what happens when an identity is used to send an email that results in a bounce or complaint event.</p> <p>When you enable feedback forwarding, Amazon Pinpoint sends you email notifications when bounce or complaint events occur. Amazon Pinpoint sends this notification to the address that you specified in the Return-Path header of the original email.</p> <p>When you disable feedback forwarding, Amazon Pinpoint sends notifications through other mechanisms, such as by notifying an Amazon SNS topic. You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications, Amazon Pinpoint sends an email notification when these events occur (even if this setting is disabled).</p>
 
         Args:
-            email_identity: <p>The email identity that you want to configure bounce and complaint feedback forwarding for.</p>
-            email_forwarding_enabled: <p>Sets the feedback forwarding configuration for the identity.</p> <p>If the value is <code>true</code>, Amazon Pinpoint sends you email notifications when bounce or complaint events occur. Amazon Pinpoint sends this notification to the address that you specified in the Return-Path header of the original email.</p> <p>When you set this value to <code>false</code>, Amazon Pinpoint sends notifications through other mechanisms, such as by notifying an Amazon SNS topic or another event destination. You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications, Amazon Pinpoint sends an email notification when these events occur (even if this setting is disabled).</p>
+            email_identity (str): <p>The email identity that you want to configure bounce and complaint feedback forwarding for.</p>
+            email_forwarding_enabled (bool, optional): <p>Sets the feedback forwarding configuration for the identity.</p> <p>If the value is <code>true</code>, Amazon Pinpoint sends you email notifications when bounce or complaint events occur. Amazon Pinpoint sends this notification to the address that you specified in the Return-Path header of the original email.</p> <p>When you set this value to <code>false</code>, Amazon Pinpoint sends notifications through other mechanisms, such as by notifying an Amazon SNS topic or another event destination. You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications, Amazon Pinpoint sends an email notification when these events occur (even if this setting is disabled).</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2304,9 +2304,9 @@ class PinpointEmailClient:
         """<p>Used to enable or disable the custom Mail-From domain configuration for an email identity.</p>
 
         Args:
-            email_identity: <p>The verified email identity that you want to set up the custom MAIL FROM domain for.</p>
-            mail_from_domain: <p> The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:</p> <ul> <li> <p>It has to be a subdomain of the verified identity.</p> </li> <li> <p>It can't be used to receive email.</p> </li> <li> <p>It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.</p> </li> </ul>
-            behavior_on_mx_failure: <p>The action that you want Amazon Pinpoint to take if it can't read the required MX record when you send an email. When you set this value to <code>UseDefaultValue</code>, Amazon Pinpoint uses <i>amazonses.com</i> as the MAIL FROM domain. When you set this value to <code>RejectMessage</code>, Amazon Pinpoint returns a <code>MailFromDomainNotVerified</code> error, and doesn't attempt to deliver the email.</p> <p>These behaviors are taken when the custom MAIL FROM domain configuration is in the <code>Pending</code>, <code>Failed</code>, and <code>TemporaryFailure</code> states.</p>
+            email_identity (str): <p>The verified email identity that you want to set up the custom MAIL FROM domain for.</p>
+            mail_from_domain (str, optional): <p> The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:</p> <ul> <li> <p>It has to be a subdomain of the verified identity.</p> </li> <li> <p>It can't be used to receive email.</p> </li> <li> <p>It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.</p> </li> </ul>
+            behavior_on_mx_failure (capo_pinpoint_email.types.behavior_on_mx_failure.BehaviorOnMxFailure, optional): <p>The action that you want Amazon Pinpoint to take if it can't read the required MX record when you send an email. When you set this value to <code>UseDefaultValue</code>, Amazon Pinpoint uses <i>amazonses.com</i> as the MAIL FROM domain. When you set this value to <code>RejectMessage</code>, Amazon Pinpoint returns a <code>MailFromDomainNotVerified</code> error, and doesn't attempt to deliver the email.</p> <p>These behaviors are taken when the custom MAIL FROM domain configuration is in the <code>Pending</code>, <code>Failed</code>, and <code>TemporaryFailure</code> states.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2373,13 +2373,13 @@ class PinpointEmailClient:
         """<p>Sends an email message. You can use the Amazon Pinpoint Email API to send two types of messages:</p> <ul> <li> <p> <b>Simple</b> – A standard email message. When you create this type of message, you specify the sender, the recipient, and the message body, and Amazon Pinpoint assembles the message for you.</p> </li> <li> <p> <b>Raw</b> – A raw, MIME-formatted email message. When you send this type of email, you have to specify all of the message headers, as well as the message body. You can use this message type to send messages that contain attachments. The message that you specify has to be a valid MIME message.</p> </li> </ul>
 
         Args:
-            from_email_address: <p>The email address that you want to use as the "From" address for the email. The address that you specify has to be verified. </p>
-            destination: <p>An object that contains the recipients of the email message.</p>
-            reply_to_addresses: <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
-            feedback_forwarding_email_address: <p>The address that Amazon Pinpoint should send bounce and complaint notifications to.</p>
-            content: <p>An object that contains the body of the message. You can send either a Simple message or a Raw message.</p>
-            email_tags: <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events. </p>
-            configuration_set_name: <p>The name of the configuration set that you want to use when sending the email.</p>
+            from_email_address (str, optional): <p>The email address that you want to use as the "From" address for the email. The address that you specify has to be verified. </p>
+            destination (capo_pinpoint_email.types.destination.Destination): <p>An object that contains the recipients of the email message.</p>
+            reply_to_addresses (list[str], optional): <p>The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.</p>
+            feedback_forwarding_email_address (str, optional): <p>The address that Amazon Pinpoint should send bounce and complaint notifications to.</p>
+            content (capo_pinpoint_email.types.email_content.EmailContent): <p>An object that contains the body of the message. You can send either a Simple message or a Raw message.</p>
+            email_tags (list[capo_pinpoint_email.types.message_tag.MessageTag], optional): <p>A list of tags, in the form of name/value pairs, to apply to an email that you send using the <code>SendEmail</code> operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events. </p>
+            configuration_set_name (str, optional): <p>The name of the configuration set that you want to use when sending the email.</p>
 
         Raises:
             capo_pinpoint_email.errors.account_suspended_exception.AccountSuspendedException: <p>The message can't be sent because the account's ability to send email has been permanently restricted.</p>
@@ -2445,8 +2445,8 @@ class PinpointEmailClient:
         """<p>Add one or more tags (keys and values) to a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource in Amazon Pinpoint. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags.</p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to add one or more tags to.</p>
-            tags: <p>A list of the tags that you want to add to the resource. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to add one or more tags to.</p>
+            tags (list[capo_pinpoint_email.types.tag.Tag]): <p>A list of the tags that you want to add to the resource. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2496,8 +2496,8 @@ class PinpointEmailClient:
         """<p>Remove one or more tags (keys and values) from a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove one or more tags from.</p>
-            tag_keys: <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the resource, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. For example: <code>/v1/email/tags?ResourceArn=ResourceArn&TagKeys=Key1&TagKeys=Key2</code> </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove one or more tags from.</p>
+            tag_keys (list[str]): <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the resource, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. For example: <code>/v1/email/tags?ResourceArn=ResourceArn&TagKeys=Key1&TagKeys=Key2</code> </p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -2548,9 +2548,9 @@ class PinpointEmailClient:
         """<p>Update the configuration of an event destination for a configuration set.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set that contains the event destination that you want to modify.</p>
-            event_destination_name: <p>The name of the event destination that you want to modify.</p>
-            event_destination: <p>An object that defines the event destination.</p>
+            configuration_set_name (str): <p>The name of the configuration set that contains the event destination that you want to modify.</p>
+            event_destination_name (str): <p>The name of the event destination that you want to modify.</p>
+            event_destination (capo_pinpoint_email.types.event_destination_definition.EventDestinationDefinition): <p>An object that defines the event destination.</p>
 
         Raises:
             capo_pinpoint_email.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>

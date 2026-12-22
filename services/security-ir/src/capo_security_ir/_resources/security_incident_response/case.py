@@ -112,18 +112,18 @@ class Case:
         """<p>Creates a new case.</p>
 
         Args:
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            resolver_type: <p>Required element used in combination with CreateCase to identify the resolver type.</p>
-            title: <p>Required element used in combination with CreateCase to provide a title for the new case.</p>
-            description: <p>Required element used in combination with CreateCase</p> <p>to provide a description for the new case.</p>
-            engagement_type: <p>Required element used in combination with CreateCase to provide an engagement type for the new cases. Available engagement types include Security Incident | Investigation </p>
-            reported_incident_start_date: <p>Required element used in combination with CreateCase to provide an initial start date for the unauthorized activity. </p>
-            impacted_accounts: <p>Required element used in combination with CreateCase to provide a list of impacted accounts.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            watchers: <p>Required element used in combination with CreateCase to provide a list of entities to receive notifications for case updates. </p>
-            threat_actor_ip_addresses: <p>An optional element used in combination with CreateCase to provide a list of suspicious internet protocol addresses associated with unauthorized activity. </p>
-            impacted_services: <p>An optional element used in combination with CreateCase to provide a list of services impacted.</p>
-            impacted_aws_regions: <p>An optional element used in combination with CreateCase to provide a list of impacted regions.</p>
-            tags: <p>An optional element used in combination with CreateCase to add customer specified tags to a case.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            resolver_type (capo_security_ir.types.resolver_type.ResolverType): <p>Required element used in combination with CreateCase to identify the resolver type.</p>
+            title (str): <p>Required element used in combination with CreateCase to provide a title for the new case.</p>
+            description (str): <p>Required element used in combination with CreateCase</p> <p>to provide a description for the new case.</p>
+            engagement_type (capo_security_ir.types.engagement_type.EngagementType): <p>Required element used in combination with CreateCase to provide an engagement type for the new cases. Available engagement types include Security Incident | Investigation </p>
+            reported_incident_start_date (datetime.datetime): <p>Required element used in combination with CreateCase to provide an initial start date for the unauthorized activity. </p>
+            impacted_accounts (list[str]): <p>Required element used in combination with CreateCase to provide a list of impacted accounts.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            watchers (list[capo_security_ir.types.watcher.Watcher]): <p>Required element used in combination with CreateCase to provide a list of entities to receive notifications for case updates. </p>
+            threat_actor_ip_addresses (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>An optional element used in combination with CreateCase to provide a list of suspicious internet protocol addresses associated with unauthorized activity. </p>
+            impacted_services (list[str], optional): <p>An optional element used in combination with CreateCase to provide a list of services impacted.</p>
+            impacted_aws_regions (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>An optional element used in combination with CreateCase to provide a list of impacted regions.</p>
+            tags (dict[str, str], optional): <p>An optional element used in combination with CreateCase to add customer specified tags to a case.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -205,7 +205,7 @@ class Case:
         """<p>Returns the attributes of a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCase to identify the requested case ID.</p>
+            case_id (str): <p>Required element for GetCase to identify the requested case ID.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -308,23 +308,23 @@ class Case:
         """<p>Updates an existing case.</p>
 
         Args:
-            case_id: <p>Required element for UpdateCase to identify the case ID for updates.</p>
-            title: <p>Optional element for UpdateCase to provide content for the title field.</p>
-            description: <p>Optional element for UpdateCase to provide content for the description field.</p>
-            reported_incident_start_date: <p>Optional element for UpdateCase to provide content for the customer reported incident start date field. </p>
-            actual_incident_start_date: <p>Optional element for UpdateCase to provide content for the incident start date field.</p>
-            engagement_type: <p>Optional element for UpdateCase to provide content for the engagement type field. <code>Available engagement types include Security Incident | Investigation</code>. </p>
-            watchers_to_add: <p>Optional element for UpdateCase to provide content to add additional watchers to a case.</p>
-            watchers_to_delete: <p>Optional element for UpdateCase to provide content to remove existing watchers from a case.</p>
-            threat_actor_ip_addresses_to_add: <p>Optional element for UpdateCase to provide content to add additional suspicious IP addresses related to a case. </p>
-            threat_actor_ip_addresses_to_delete: <p>Optional element for UpdateCase to provide content to remove suspicious IP addresses from a case.</p>
-            impacted_services_to_add: <p>Optional element for UpdateCase to provide content to add services impacted.</p>
-            impacted_services_to_delete: <p>Optional element for UpdateCase to provide content to remove services impacted.</p>
-            impacted_aws_regions_to_add: <p>Optional element for UpdateCase to provide content to add regions impacted.</p>
-            impacted_aws_regions_to_delete: <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
-            impacted_accounts_to_add: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            impacted_accounts_to_delete: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            case_metadata: <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
+            case_id (str): <p>Required element for UpdateCase to identify the case ID for updates.</p>
+            title (str, optional): <p>Optional element for UpdateCase to provide content for the title field.</p>
+            description (str, optional): <p>Optional element for UpdateCase to provide content for the description field.</p>
+            reported_incident_start_date (datetime.datetime, optional): <p>Optional element for UpdateCase to provide content for the customer reported incident start date field. </p>
+            actual_incident_start_date (datetime.datetime, optional): <p>Optional element for UpdateCase to provide content for the incident start date field.</p>
+            engagement_type (capo_security_ir.types.engagement_type.EngagementType, optional): <p>Optional element for UpdateCase to provide content for the engagement type field. <code>Available engagement types include Security Incident | Investigation</code>. </p>
+            watchers_to_add (list[capo_security_ir.types.watcher.Watcher], optional): <p>Optional element for UpdateCase to provide content to add additional watchers to a case.</p>
+            watchers_to_delete (list[capo_security_ir.types.watcher.Watcher], optional): <p>Optional element for UpdateCase to provide content to remove existing watchers from a case.</p>
+            threat_actor_ip_addresses_to_add (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>Optional element for UpdateCase to provide content to add additional suspicious IP addresses related to a case. </p>
+            threat_actor_ip_addresses_to_delete (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>Optional element for UpdateCase to provide content to remove suspicious IP addresses from a case.</p>
+            impacted_services_to_add (list[str], optional): <p>Optional element for UpdateCase to provide content to add services impacted.</p>
+            impacted_services_to_delete (list[str], optional): <p>Optional element for UpdateCase to provide content to remove services impacted.</p>
+            impacted_aws_regions_to_add (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>Optional element for UpdateCase to provide content to add regions impacted.</p>
+            impacted_aws_regions_to_delete (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
+            impacted_accounts_to_add (list[str], optional): <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            impacted_accounts_to_delete (list[str], optional): <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            case_metadata (list[capo_security_ir.types.case_metadata_entry.CaseMetadataEntry], optional): <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -426,8 +426,8 @@ class Case:
         """<p>Lists all cases the requester has access to.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCases. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element for ListCases to limit the number of responses.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCases. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element for ListCases to limit the number of responses.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -495,7 +495,7 @@ class Case:
         """<p>Closes an existing case.</p>
 
         Args:
-            case_id: <p>Required element used in combination with CloseCase to identify the case ID to close.</p>
+            case_id (str): <p>Required element used in combination with CloseCase to identify the case ID to close.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -557,9 +557,9 @@ class Case:
         """<p>Adds a comment to an existing case.</p>
 
         Args:
-            case_id: <p>Required element used in combination with CreateCaseComment to specify a case ID.</p>
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            body: <p>Required element used in combination with CreateCaseComment to add content for the new comment.</p>
+            case_id (str): <p>Required element used in combination with CreateCaseComment to specify a case ID.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            body (str): <p>Required element used in combination with CreateCaseComment to add content for the new comment.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -632,8 +632,8 @@ class Case:
         """<p>Returns a Pre-Signed URL for uploading attachments into a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCaseAttachmentDownloadUrl to identify the case ID for downloading an attachment from. </p>
-            attachment_id: <p>Required element for GetCaseAttachmentDownloadUrl to identify the attachment ID for downloading an attachment. </p>
+            case_id (str): <p>Required element for GetCaseAttachmentDownloadUrl to identify the case ID for downloading an attachment from. </p>
+            attachment_id (str): <p>Required element for GetCaseAttachmentDownloadUrl to identify the attachment ID for downloading an attachment. </p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -707,10 +707,10 @@ class Case:
         """<p>Uploads an attachment to a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCaseAttachmentUploadUrl to identify the case ID for uploading an attachment. </p>
-            file_name: <p>Required element for GetCaseAttachmentUploadUrl to identify the file name of the attachment to upload. </p>
-            content_length: <p>Required element for GetCaseAttachmentUploadUrl to identify the size of the file attachment.</p>
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            case_id (str): <p>Required element for GetCaseAttachmentUploadUrl to identify the case ID for uploading an attachment. </p>
+            file_name (str): <p>Required element for GetCaseAttachmentUploadUrl to identify the file name of the attachment to upload. </p>
+            content_length (int): <p>Required element for GetCaseAttachmentUploadUrl to identify the size of the file attachment.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -798,9 +798,9 @@ class Case:
         """<p>Views the case history for edits made to a designated case.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCaseEdits. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element to identify how many results to obtain. There is a maximum value of 25.</p>
-            case_id: <p>Required element used with ListCaseEdits to identify the case to query.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCaseEdits. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element to identify how many results to obtain. There is a maximum value of 25.</p>
+            case_id (str): <p>Required element used with ListCaseEdits to identify the case to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -864,9 +864,9 @@ class Case:
         """<p>Returns comments for a designated case.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListComments. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element for ListComments to limit the number of responses.</p>
-            case_id: <p>Required element for ListComments to designate the case to query.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListComments. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element for ListComments to limit the number of responses.</p>
+            case_id (str): <p>Required element for ListComments to designate the case to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -942,9 +942,9 @@ class Case:
         """<p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
-            max_results: <p>Optional element for ListInvestigations to limit the number of responses.</p>
-            case_id: <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
+            max_results (int, optional): <p>Optional element for ListInvestigations to limit the number of responses.</p>
+            case_id (str): <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1011,10 +1011,10 @@ class Case:
         """<p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>
 
         Args:
-            case_id: <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
-            result_id: <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
-            usefulness: <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
-            comment: <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
+            case_id (str): <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
+            result_id (str): <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
+            usefulness (capo_security_ir.types.usefulness_rating.UsefulnessRating): <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
+            comment (str, optional): <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1083,9 +1083,9 @@ class Case:
         """<p>Updates an existing case comment.</p>
 
         Args:
-            case_id: <p>Required element for UpdateCaseComment to identify the case ID containing the comment to be updated. </p>
-            comment_id: <p>Required element for UpdateCaseComment to identify the case ID to be updated.</p>
-            body: <p>Required element for UpdateCaseComment to identify the content for the comment to be updated.</p>
+            case_id (str): <p>Required element for UpdateCaseComment to identify the case ID containing the comment to be updated. </p>
+            comment_id (str): <p>Required element for UpdateCaseComment to identify the case ID to be updated.</p>
+            body (str): <p>Required element for UpdateCaseComment to identify the content for the comment to be updated.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1169,8 +1169,8 @@ class Case:
         """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
 
         Args:
-            case_id: <p>Required element for UpdateCaseStatus to identify the case to update.</p>
-            case_status: <p>Required element for UpdateCaseStatus to identify the status for a case. Options include <code>Submitted | Detection and Analysis | Containment, Eradication and Recovery | Post-incident Activities</code>. </p>
+            case_id (str): <p>Required element for UpdateCaseStatus to identify the case to update.</p>
+            case_status (capo_security_ir.types.self_managed_case_status.SelfManagedCaseStatus): <p>Required element for UpdateCaseStatus to identify the status for a case. Options include <code>Submitted | Detection and Analysis | Containment, Eradication and Recovery | Post-incident Activities</code>. </p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1230,8 +1230,8 @@ class Case:
         """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
 
         Args:
-            case_id: <p>Required element for UpdateResolverType to identify the case to update.</p>
-            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
+            case_id (str): <p>Required element for UpdateResolverType to identify the case to update.</p>
+            resolver_type (capo_security_ir.types.resolver_type.ResolverType): <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1312,18 +1312,18 @@ class AsyncCase:
         """<p>Creates a new case.</p>
 
         Args:
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            resolver_type: <p>Required element used in combination with CreateCase to identify the resolver type.</p>
-            title: <p>Required element used in combination with CreateCase to provide a title for the new case.</p>
-            description: <p>Required element used in combination with CreateCase</p> <p>to provide a description for the new case.</p>
-            engagement_type: <p>Required element used in combination with CreateCase to provide an engagement type for the new cases. Available engagement types include Security Incident | Investigation </p>
-            reported_incident_start_date: <p>Required element used in combination with CreateCase to provide an initial start date for the unauthorized activity. </p>
-            impacted_accounts: <p>Required element used in combination with CreateCase to provide a list of impacted accounts.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            watchers: <p>Required element used in combination with CreateCase to provide a list of entities to receive notifications for case updates. </p>
-            threat_actor_ip_addresses: <p>An optional element used in combination with CreateCase to provide a list of suspicious internet protocol addresses associated with unauthorized activity. </p>
-            impacted_services: <p>An optional element used in combination with CreateCase to provide a list of services impacted.</p>
-            impacted_aws_regions: <p>An optional element used in combination with CreateCase to provide a list of impacted regions.</p>
-            tags: <p>An optional element used in combination with CreateCase to add customer specified tags to a case.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            resolver_type (capo_security_ir.types.resolver_type.ResolverType): <p>Required element used in combination with CreateCase to identify the resolver type.</p>
+            title (str): <p>Required element used in combination with CreateCase to provide a title for the new case.</p>
+            description (str): <p>Required element used in combination with CreateCase</p> <p>to provide a description for the new case.</p>
+            engagement_type (capo_security_ir.types.engagement_type.EngagementType): <p>Required element used in combination with CreateCase to provide an engagement type for the new cases. Available engagement types include Security Incident | Investigation </p>
+            reported_incident_start_date (datetime.datetime): <p>Required element used in combination with CreateCase to provide an initial start date for the unauthorized activity. </p>
+            impacted_accounts (list[str]): <p>Required element used in combination with CreateCase to provide a list of impacted accounts.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            watchers (list[capo_security_ir.types.watcher.Watcher]): <p>Required element used in combination with CreateCase to provide a list of entities to receive notifications for case updates. </p>
+            threat_actor_ip_addresses (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>An optional element used in combination with CreateCase to provide a list of suspicious internet protocol addresses associated with unauthorized activity. </p>
+            impacted_services (list[str], optional): <p>An optional element used in combination with CreateCase to provide a list of services impacted.</p>
+            impacted_aws_regions (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>An optional element used in combination with CreateCase to provide a list of impacted regions.</p>
+            tags (dict[str, str], optional): <p>An optional element used in combination with CreateCase to add customer specified tags to a case.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1406,7 +1406,7 @@ class AsyncCase:
         """<p>Returns the attributes of a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCase to identify the requested case ID.</p>
+            case_id (str): <p>Required element for GetCase to identify the requested case ID.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1510,23 +1510,23 @@ class AsyncCase:
         """<p>Updates an existing case.</p>
 
         Args:
-            case_id: <p>Required element for UpdateCase to identify the case ID for updates.</p>
-            title: <p>Optional element for UpdateCase to provide content for the title field.</p>
-            description: <p>Optional element for UpdateCase to provide content for the description field.</p>
-            reported_incident_start_date: <p>Optional element for UpdateCase to provide content for the customer reported incident start date field. </p>
-            actual_incident_start_date: <p>Optional element for UpdateCase to provide content for the incident start date field.</p>
-            engagement_type: <p>Optional element for UpdateCase to provide content for the engagement type field. <code>Available engagement types include Security Incident | Investigation</code>. </p>
-            watchers_to_add: <p>Optional element for UpdateCase to provide content to add additional watchers to a case.</p>
-            watchers_to_delete: <p>Optional element for UpdateCase to provide content to remove existing watchers from a case.</p>
-            threat_actor_ip_addresses_to_add: <p>Optional element for UpdateCase to provide content to add additional suspicious IP addresses related to a case. </p>
-            threat_actor_ip_addresses_to_delete: <p>Optional element for UpdateCase to provide content to remove suspicious IP addresses from a case.</p>
-            impacted_services_to_add: <p>Optional element for UpdateCase to provide content to add services impacted.</p>
-            impacted_services_to_delete: <p>Optional element for UpdateCase to provide content to remove services impacted.</p>
-            impacted_aws_regions_to_add: <p>Optional element for UpdateCase to provide content to add regions impacted.</p>
-            impacted_aws_regions_to_delete: <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
-            impacted_accounts_to_add: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            impacted_accounts_to_delete: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            case_metadata: <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
+            case_id (str): <p>Required element for UpdateCase to identify the case ID for updates.</p>
+            title (str, optional): <p>Optional element for UpdateCase to provide content for the title field.</p>
+            description (str, optional): <p>Optional element for UpdateCase to provide content for the description field.</p>
+            reported_incident_start_date (datetime.datetime, optional): <p>Optional element for UpdateCase to provide content for the customer reported incident start date field. </p>
+            actual_incident_start_date (datetime.datetime, optional): <p>Optional element for UpdateCase to provide content for the incident start date field.</p>
+            engagement_type (capo_security_ir.types.engagement_type.EngagementType, optional): <p>Optional element for UpdateCase to provide content for the engagement type field. <code>Available engagement types include Security Incident | Investigation</code>. </p>
+            watchers_to_add (list[capo_security_ir.types.watcher.Watcher], optional): <p>Optional element for UpdateCase to provide content to add additional watchers to a case.</p>
+            watchers_to_delete (list[capo_security_ir.types.watcher.Watcher], optional): <p>Optional element for UpdateCase to provide content to remove existing watchers from a case.</p>
+            threat_actor_ip_addresses_to_add (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>Optional element for UpdateCase to provide content to add additional suspicious IP addresses related to a case. </p>
+            threat_actor_ip_addresses_to_delete (list[capo_security_ir.types.threat_actor_ip.ThreatActorIp], optional): <p>Optional element for UpdateCase to provide content to remove suspicious IP addresses from a case.</p>
+            impacted_services_to_add (list[str], optional): <p>Optional element for UpdateCase to provide content to add services impacted.</p>
+            impacted_services_to_delete (list[str], optional): <p>Optional element for UpdateCase to provide content to remove services impacted.</p>
+            impacted_aws_regions_to_add (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>Optional element for UpdateCase to provide content to add regions impacted.</p>
+            impacted_aws_regions_to_delete (list[capo_security_ir.types.impacted_aws_region.ImpactedAwsRegion], optional): <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
+            impacted_accounts_to_add (list[str], optional): <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            impacted_accounts_to_delete (list[str], optional): <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            case_metadata (list[capo_security_ir.types.case_metadata_entry.CaseMetadataEntry], optional): <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1629,8 +1629,8 @@ class AsyncCase:
         """<p>Lists all cases the requester has access to.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCases. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element for ListCases to limit the number of responses.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCases. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element for ListCases to limit the number of responses.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1699,7 +1699,7 @@ class AsyncCase:
         """<p>Closes an existing case.</p>
 
         Args:
-            case_id: <p>Required element used in combination with CloseCase to identify the case ID to close.</p>
+            case_id (str): <p>Required element used in combination with CloseCase to identify the case ID to close.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1762,9 +1762,9 @@ class AsyncCase:
         """<p>Adds a comment to an existing case.</p>
 
         Args:
-            case_id: <p>Required element used in combination with CreateCaseComment to specify a case ID.</p>
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            body: <p>Required element used in combination with CreateCaseComment to add content for the new comment.</p>
+            case_id (str): <p>Required element used in combination with CreateCaseComment to specify a case ID.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            body (str): <p>Required element used in combination with CreateCaseComment to add content for the new comment.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1838,8 +1838,8 @@ class AsyncCase:
         """<p>Returns a Pre-Signed URL for uploading attachments into a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCaseAttachmentDownloadUrl to identify the case ID for downloading an attachment from. </p>
-            attachment_id: <p>Required element for GetCaseAttachmentDownloadUrl to identify the attachment ID for downloading an attachment. </p>
+            case_id (str): <p>Required element for GetCaseAttachmentDownloadUrl to identify the case ID for downloading an attachment from. </p>
+            attachment_id (str): <p>Required element for GetCaseAttachmentDownloadUrl to identify the attachment ID for downloading an attachment. </p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1914,10 +1914,10 @@ class AsyncCase:
         """<p>Uploads an attachment to a case.</p>
 
         Args:
-            case_id: <p>Required element for GetCaseAttachmentUploadUrl to identify the case ID for uploading an attachment. </p>
-            file_name: <p>Required element for GetCaseAttachmentUploadUrl to identify the file name of the attachment to upload. </p>
-            content_length: <p>Required element for GetCaseAttachmentUploadUrl to identify the size of the file attachment.</p>
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            case_id (str): <p>Required element for GetCaseAttachmentUploadUrl to identify the case ID for uploading an attachment. </p>
+            file_name (str): <p>Required element for GetCaseAttachmentUploadUrl to identify the file name of the attachment to upload. </p>
+            content_length (int): <p>Required element for GetCaseAttachmentUploadUrl to identify the size of the file attachment.</p>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2006,9 +2006,9 @@ class AsyncCase:
         """<p>Views the case history for edits made to a designated case.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCaseEdits. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element to identify how many results to obtain. There is a maximum value of 25.</p>
-            case_id: <p>Required element used with ListCaseEdits to identify the case to query.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListCaseEdits. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element to identify how many results to obtain. There is a maximum value of 25.</p>
+            case_id (str): <p>Required element used with ListCaseEdits to identify the case to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2073,9 +2073,9 @@ class AsyncCase:
         """<p>Returns comments for a designated case.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListComments. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Optional element for ListComments to limit the number of responses.</p>
-            case_id: <p>Required element for ListComments to designate the case to query.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListComments. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Optional element for ListComments to limit the number of responses.</p>
+            case_id (str): <p>Required element for ListComments to designate the case to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2152,9 +2152,9 @@ class AsyncCase:
         """<p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
-            max_results: <p>Optional element for ListInvestigations to limit the number of responses.</p>
-            case_id: <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
+            max_results (int, optional): <p>Optional element for ListInvestigations to limit the number of responses.</p>
+            case_id (str): <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2222,10 +2222,10 @@ class AsyncCase:
         """<p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>
 
         Args:
-            case_id: <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
-            result_id: <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
-            usefulness: <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
-            comment: <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
+            case_id (str): <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
+            result_id (str): <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
+            usefulness (capo_security_ir.types.usefulness_rating.UsefulnessRating): <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
+            comment (str, optional): <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2295,9 +2295,9 @@ class AsyncCase:
         """<p>Updates an existing case comment.</p>
 
         Args:
-            case_id: <p>Required element for UpdateCaseComment to identify the case ID containing the comment to be updated. </p>
-            comment_id: <p>Required element for UpdateCaseComment to identify the case ID to be updated.</p>
-            body: <p>Required element for UpdateCaseComment to identify the content for the comment to be updated.</p>
+            case_id (str): <p>Required element for UpdateCaseComment to identify the case ID containing the comment to be updated. </p>
+            comment_id (str): <p>Required element for UpdateCaseComment to identify the case ID to be updated.</p>
+            body (str): <p>Required element for UpdateCaseComment to identify the content for the comment to be updated.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2382,8 +2382,8 @@ class AsyncCase:
         """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
 
         Args:
-            case_id: <p>Required element for UpdateCaseStatus to identify the case to update.</p>
-            case_status: <p>Required element for UpdateCaseStatus to identify the status for a case. Options include <code>Submitted | Detection and Analysis | Containment, Eradication and Recovery | Post-incident Activities</code>. </p>
+            case_id (str): <p>Required element for UpdateCaseStatus to identify the case to update.</p>
+            case_status (capo_security_ir.types.self_managed_case_status.SelfManagedCaseStatus): <p>Required element for UpdateCaseStatus to identify the status for a case. Options include <code>Submitted | Detection and Analysis | Containment, Eradication and Recovery | Post-incident Activities</code>. </p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -2444,8 +2444,8 @@ class AsyncCase:
         """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
 
         Args:
-            case_id: <p>Required element for UpdateResolverType to identify the case to update.</p>
-            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
+            case_id (str): <p>Required element for UpdateResolverType to identify the case to update.</p>
+            resolver_type (capo_security_ir.types.resolver_type.ResolverType): <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>

@@ -233,12 +233,12 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Modifies an existing benefit application by applying amendments to specific fields while maintaining revision control.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the amendment request.</p>
-            revision: <p>The current revision number of the benefit application to ensure optimistic concurrency control.</p>
-            identifier: <p>The unique identifier of the benefit application to be amended.</p>
-            amendment_reason: <p>A descriptive reason explaining why the benefit application is being amended.</p>
-            amendments: <p>A list of specific field amendments to apply to the benefit application.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure idempotent processing of the amendment request.</p>
+            revision (str): <p>The current revision number of the benefit application to ensure optimistic concurrency control.</p>
+            identifier (str): <p>The unique identifier of the benefit application to be amended.</p>
+            amendment_reason (str): <p>A descriptive reason explaining why the benefit application is being amended.</p>
+            amendments (list[capo_partnercentral_benefits.types.amendment.Amendment]): <p>A list of specific field amendments to apply to the benefit application.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -296,9 +296,9 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Links an AWS resource to an existing benefit application for tracking and management purposes.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            benefit_application_identifier: <p>The unique identifier of the benefit application to associate the resource with.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the AWS resource to associate with the benefit application.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            benefit_application_identifier (str): <p>The unique identifier of the benefit application to associate the resource with.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the AWS resource to associate with the benefit application.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -354,10 +354,10 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Cancels a benefit application that is currently in progress, preventing further processing.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the cancellation request.</p>
-            identifier: <p>The unique identifier of the benefit application to cancel.</p>
-            reason: <p>A descriptive reason explaining why the benefit application is being cancelled.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure idempotent processing of the cancellation request.</p>
+            identifier (str): <p>The unique identifier of the benefit application to cancel.</p>
+            reason (str, optional): <p>A descriptive reason explaining why the benefit application is being cancelled.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -434,17 +434,17 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Creates a new benefit application for a partner to request access to AWS benefits and programs.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog to create the application in.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the creation request.</p>
-            name: <p>A human-readable name for the benefit application.</p>
-            description: <p>A detailed description of the benefit application and its intended use.</p>
-            benefit_identifier: <p>The unique identifier of the benefit being requested in this application.</p>
-            fulfillment_types: <p>The types of fulfillment requested for this benefit application (e.g., credits, access, disbursement).</p>
-            benefit_application_details: <p>Detailed information and requirements specific to the benefit being requested.</p>
-            tags: <p>Key-value pairs to categorize and organize the benefit application.</p>
-            associated_resources: <p>AWS resources that are associated with this benefit application.</p>
-            partner_contacts: <p>Contact information for partner representatives responsible for this benefit application.</p>
-            file_details: <p>Supporting documents and files attached to the benefit application.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog to create the application in.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure idempotent processing of the creation request.</p>
+            name (str, optional): <p>A human-readable name for the benefit application.</p>
+            description (str, optional): <p>A detailed description of the benefit application and its intended use.</p>
+            benefit_identifier (str): <p>The unique identifier of the benefit being requested in this application.</p>
+            fulfillment_types (list[capo_partnercentral_benefits.types.fulfillment_type.FulfillmentType], optional): <p>The types of fulfillment requested for this benefit application (e.g., credits, access, disbursement).</p>
+            benefit_application_details (object, optional): <p>Detailed information and requirements specific to the benefit being requested.</p>
+            tags (list[capo_partnercentral_benefits.types.tag.Tag], optional): <p>Key-value pairs to categorize and organize the benefit application.</p>
+            associated_resources (list[str], optional): <p>AWS resources that are associated with this benefit application.</p>
+            partner_contacts (list[capo_partnercentral_benefits.types.contact.Contact], optional): <p>Contact information for partner representatives responsible for this benefit application.</p>
+            file_details (list[capo_partnercentral_benefits.types.file_input.FileInput], optional): <p>Supporting documents and files attached to the benefit application.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -525,9 +525,9 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Removes the association between an AWS resource and a benefit application.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            benefit_application_identifier: <p>The unique identifier of the benefit application to disassociate the resource from.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the AWS resource to disassociate from the benefit application.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            benefit_application_identifier (str): <p>The unique identifier of the benefit application to disassociate the resource from.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the AWS resource to disassociate from the benefit application.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -581,8 +581,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves detailed information about a specific benefit available in the partner catalog.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog to query.</p>
-            identifier: <p>The unique identifier of the benefit to retrieve.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog to query.</p>
+            identifier (str): <p>The unique identifier of the benefit to retrieve.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -634,8 +634,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves detailed information about a specific benefit allocation that has been granted to a partner.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog to query.</p>
-            identifier: <p>The unique identifier of the benefit allocation to retrieve.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog to query.</p>
+            identifier (str): <p>The unique identifier of the benefit allocation to retrieve.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -687,8 +687,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves detailed information about a specific benefit application.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog to query.</p>
-            identifier: <p>The unique identifier of the benefit application to retrieve.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog to query.</p>
+            identifier (str): <p>The unique identifier of the benefit application to retrieve.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -764,13 +764,13 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves a paginated list of benefit allocations based on specified filter criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter benefit allocations by catalog.</p>
-            fulfillment_types: <p>Filter benefit allocations by specific fulfillment types.</p>
-            benefit_identifiers: <p>Filter benefit allocations by specific benefit identifiers.</p>
-            benefit_application_identifiers: <p>Filter benefit allocations by specific benefit application identifiers.</p>
-            status: <p>Filter benefit allocations by their current status.</p>
-            max_results: <p>The maximum number of benefit allocations to return in a single response.</p>
-            next_token: <p>A pagination token to retrieve the next set of results from a previous request.</p>
+            catalog (str): <p>The catalog identifier to filter benefit allocations by catalog.</p>
+            fulfillment_types (list[capo_partnercentral_benefits.types.fulfillment_type.FulfillmentType], optional): <p>Filter benefit allocations by specific fulfillment types.</p>
+            benefit_identifiers (list[str], optional): <p>Filter benefit allocations by specific benefit identifiers.</p>
+            benefit_application_identifiers (list[str], optional): <p>Filter benefit allocations by specific benefit application identifiers.</p>
+            status (list[capo_partnercentral_benefits.types.benefit_allocation_status.BenefitAllocationStatus], optional): <p>Filter benefit allocations by their current status.</p>
+            max_results (int, optional): <p>The maximum number of benefit allocations to return in a single response.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results from a previous request.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -891,16 +891,16 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves a paginated list of benefit applications based on specified filter criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter benefit applications by catalog.</p>
-            programs: <p>Filter benefit applications by specific AWS partner programs.</p>
-            fulfillment_types: <p>Filter benefit applications by specific fulfillment types.</p>
-            benefit_identifiers: <p>Filter benefit applications by specific benefit identifiers.</p>
-            status: <p>Filter benefit applications by their current processing status.</p>
-            stages: <p>Filter benefit applications by their current processing stage.</p>
-            associated_resources: <p>Filter benefit applications by associated AWS resources.</p>
-            associated_resource_arns: <p>Filter benefit applications by specific AWS resource ARNs.</p>
-            max_results: <p>The maximum number of benefit applications to return in a single response.</p>
-            next_token: <p>A pagination token to retrieve the next set of results from a previous request.</p>
+            catalog (str): <p>The catalog identifier to filter benefit applications by catalog.</p>
+            programs (list[str], optional): <p>Filter benefit applications by specific AWS partner programs.</p>
+            fulfillment_types (list[capo_partnercentral_benefits.types.fulfillment_type.FulfillmentType], optional): <p>Filter benefit applications by specific fulfillment types.</p>
+            benefit_identifiers (list[str], optional): <p>Filter benefit applications by specific benefit identifiers.</p>
+            status (list[capo_partnercentral_benefits.types.benefit_application_status.BenefitApplicationStatus], optional): <p>Filter benefit applications by their current processing status.</p>
+            stages (list[str], optional): <p>Filter benefit applications by their current processing stage.</p>
+            associated_resources (list[capo_partnercentral_benefits.types.associated_resource.AssociatedResource], optional): <p>Filter benefit applications by associated AWS resources.</p>
+            associated_resource_arns (list[str], optional): <p>Filter benefit applications by specific AWS resource ARNs.</p>
+            max_results (int, optional): <p>The maximum number of benefit applications to return in a single response.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results from a previous request.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1027,12 +1027,12 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves a paginated list of available benefits based on specified filter criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter benefits by catalog.</p>
-            programs: <p>Filter benefits by specific AWS partner programs.</p>
-            fulfillment_types: <p>Filter benefits by specific fulfillment types.</p>
-            status: <p>Filter benefits by their current status.</p>
-            max_results: <p>The maximum number of benefits to return in a single response.</p>
-            next_token: <p>A pagination token to retrieve the next set of results from a previous request.</p>
+            catalog (str): <p>The catalog identifier to filter benefits by catalog.</p>
+            programs (list[str], optional): <p>Filter benefits by specific AWS partner programs.</p>
+            fulfillment_types (list[capo_partnercentral_benefits.types.fulfillment_type.FulfillmentType], optional): <p>Filter benefits by specific fulfillment types.</p>
+            status (list[capo_partnercentral_benefits.types.benefit_status.BenefitStatus], optional): <p>Filter benefits by their current status.</p>
+            max_results (int, optional): <p>The maximum number of benefits to return in a single response.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results from a previous request.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1128,7 +1128,7 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Retrieves all tags associated with a specific resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1181,10 +1181,10 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Recalls a submitted benefit application, returning it to draft status for further modifications.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the recall request.</p>
-            identifier: <p>The unique identifier of the benefit application to recall.</p>
-            reason: <p>A descriptive reason explaining why the benefit application is being recalled.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotent processing of the recall request.</p>
+            identifier (str): <p>The unique identifier of the benefit application to recall.</p>
+            reason (str): <p>A descriptive reason explaining why the benefit application is being recalled.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1240,8 +1240,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Submits a benefit application for review and processing by AWS.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            identifier: <p>The unique identifier of the benefit application to submit.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            identifier (str): <p>The unique identifier of the benefit application to submit.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1294,8 +1294,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Adds or updates tags for a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to add tags to.</p>
-            tags: <p>A list of key-value pairs to add as tags to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to add tags to.</p>
+            tags (list[capo_partnercentral_benefits.types.tag.Tag]): <p>A list of key-value pairs to add as tags to the resource.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1349,8 +1349,8 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Removes specified tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>A list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>
@@ -1419,15 +1419,15 @@ class AsyncPartnerCentralBenefitsClient:
         """<p>Updates an existing benefit application with new information while maintaining revision control.</p>
 
         Args:
-            catalog: <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the update request.</p>
-            name: <p>The updated human-readable name for the benefit application.</p>
-            description: <p>The updated detailed description of the benefit application.</p>
-            identifier: <p>The unique identifier of the benefit application to update.</p>
-            revision: <p>The current revision number of the benefit application to ensure optimistic concurrency control.</p>
-            benefit_application_details: <p>Updated detailed information and requirements specific to the benefit being requested.</p>
-            partner_contacts: <p>Updated contact information for partner representatives responsible for this benefit application.</p>
-            file_details: <p>Updated supporting documents and files attached to the benefit application.</p>
+            catalog (str): <p>The catalog identifier that specifies which benefit catalog the application belongs to.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure idempotent processing of the update request.</p>
+            name (str, optional): <p>The updated human-readable name for the benefit application.</p>
+            description (str, optional): <p>The updated detailed description of the benefit application.</p>
+            identifier (str): <p>The unique identifier of the benefit application to update.</p>
+            revision (str): <p>The current revision number of the benefit application to ensure optimistic concurrency control.</p>
+            benefit_application_details (object, optional): <p>Updated detailed information and requirements specific to the benefit being requested.</p>
+            partner_contacts (list[capo_partnercentral_benefits.types.contact.Contact], optional): <p>Updated contact information for partner representatives responsible for this benefit application.</p>
+            file_details (list[capo_partnercentral_benefits.types.file_input.FileInput], optional): <p>Updated supporting documents and files attached to the benefit application.</p>
 
         Raises:
             capo_partnercentral_benefits.errors.access_denied_exception.AccessDeniedException: <p>Thrown when the caller does not have sufficient permissions to perform the requested operation.</p>

@@ -70,13 +70,13 @@ class AgentCollaboratorResource:
         """<p>Makes an agent a collaborator for another agent.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>An agent version.</p>
-            agent_descriptor: <p>The alias of the collaborator agent.</p>
-            collaborator_name: <p>A name for the collaborator.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
-            client_token: <p>A client token.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>An agent version.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>The alias of the collaborator agent.</p>
+            collaborator_name (str): <p>A name for the collaborator.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
+            client_token (str, optional): <p>A client token.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -161,9 +161,9 @@ class AgentCollaboratorResource:
         """<p>Disassociates an agent collaborator.</p>
 
         Args:
-            agent_id: <p>An agent ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>An agent ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -217,9 +217,9 @@ class AgentCollaboratorResource:
         """<p>Retrieves information about an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -283,10 +283,10 @@ class AgentCollaboratorResource:
         """<p>Retrieve a list of an agent's collaborators.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            max_results: <p>The maximum number of agent collaborators to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            max_results (int, optional): <p>The maximum number of agent collaborators to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -358,13 +358,13 @@ class AgentCollaboratorResource:
         """<p>Updates an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
-            agent_descriptor: <p>An agent descriptor for the agent collaborator.</p>
-            collaborator_name: <p>The collaborator's name.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>An agent descriptor for the agent collaborator.</p>
+            collaborator_name (str): <p>The collaborator's name.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -460,13 +460,13 @@ class AsyncAgentCollaboratorResource:
         """<p>Makes an agent a collaborator for another agent.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>An agent version.</p>
-            agent_descriptor: <p>The alias of the collaborator agent.</p>
-            collaborator_name: <p>A name for the collaborator.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
-            client_token: <p>A client token.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>An agent version.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>The alias of the collaborator agent.</p>
+            collaborator_name (str): <p>A name for the collaborator.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
+            client_token (str, optional): <p>A client token.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -552,9 +552,9 @@ class AsyncAgentCollaboratorResource:
         """<p>Disassociates an agent collaborator.</p>
 
         Args:
-            agent_id: <p>An agent ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>An agent ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -609,9 +609,9 @@ class AsyncAgentCollaboratorResource:
         """<p>Retrieves information about an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -676,10 +676,10 @@ class AsyncAgentCollaboratorResource:
         """<p>Retrieve a list of an agent's collaborators.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            max_results: <p>The maximum number of agent collaborators to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            max_results (int, optional): <p>The maximum number of agent collaborators to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -752,13 +752,13 @@ class AsyncAgentCollaboratorResource:
         """<p>Updates an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
-            agent_descriptor: <p>An agent descriptor for the agent collaborator.</p>
-            collaborator_name: <p>The collaborator's name.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>An agent descriptor for the agent collaborator.</p>
+            collaborator_name (str): <p>The collaborator's name.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

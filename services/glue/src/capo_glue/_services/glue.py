@@ -1141,11 +1141,11 @@ class GlueClient:
         """<p>Associates one or more glossary terms with an asset in Glue Data Catalog.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset to associate glossary terms with.</p>
-            iterable_form_name: <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the glossary terms are associated with an item within the iterable form rather than the asset itself.</p>
-            item_identifier: <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
-            glossary_term_identifiers: <p>The list of glossary term identifiers to associate with the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            asset_identifier (str): <p>The unique identifier of the asset to associate glossary terms with.</p>
+            iterable_form_name (str, optional): <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the glossary terms are associated with an item within the iterable form rather than the asset itself.</p>
+            item_identifier (str, optional): <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
+            glossary_term_identifiers (list[str]): <p>The list of glossary term identifiers to associate with the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1208,10 +1208,10 @@ class GlueClient:
         """<p>Creates one or more partitions in a batch operation.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog in which the partition is to be created. Currently, this should be the Amazon Web Services account ID.</p>
-            database_name: <p>The name of the metadata database in which the partition is to be created.</p>
-            table_name: <p>The name of the metadata table in which the partition is to be created.</p>
-            partition_input_list: <p>A list of <code>PartitionInput</code> structures that define the partitions to be created.</p>
+            catalog_id (str, optional): <p>The ID of the catalog in which the partition is to be created. Currently, this should be the Amazon Web Services account ID.</p>
+            database_name (str): <p>The name of the metadata database in which the partition is to be created.</p>
+            table_name (str): <p>The name of the metadata table in which the partition is to be created.</p>
+            partition_input_list (list[capo_glue.types.partition_input.PartitionInput]): <p>A list of <code>PartitionInput</code> structures that define the partitions to be created.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -1272,8 +1272,8 @@ class GlueClient:
         """<p>Deletes a list of connection definitions from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            connection_name_list: <p>A list of names of the connections to delete.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            connection_name_list (list[str]): <p>A list of names of the connections to delete.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1326,10 +1326,10 @@ class GlueClient:
         """<p>Deletes one or more partitions in a batch operation.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partition to be deleted resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the table in question resides.</p>
-            table_name: <p>The name of the table that contains the partitions to be deleted.</p>
-            partitions_to_delete: <p>A list of <code>PartitionInput</code> structures that define the partitions to be deleted.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partition to be deleted resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the table in question resides.</p>
+            table_name (str): <p>The name of the table that contains the partitions to be deleted.</p>
+            partitions_to_delete (list[capo_glue.types.partition_value_list.PartitionValueList]): <p>A list of <code>PartitionInput</code> structures that define the partitions to be deleted.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -1389,10 +1389,10 @@ class GlueClient:
         """<p>Deletes multiple tables at once.</p> <note> <p>After completing this operation, you no longer have access to the table versions and partitions that belong to the deleted table. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources, before calling <code>BatchDeleteTable</code>, use <code>DeleteTableVersion</code> or <code>BatchDeleteTableVersion</code>, and <code>DeletePartition</code> or <code>BatchDeletePartition</code>, to delete any resources that belong to the table.</p> </note>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the tables to delete reside. For Hive compatibility, this name is entirely lowercase.</p>
-            tables_to_delete: <p>A list of the table to delete.</p>
-            transaction_id: <p>The transaction ID at which to delete the table contents.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the tables to delete reside. For Hive compatibility, this name is entirely lowercase.</p>
+            tables_to_delete (list[str]): <p>A list of the table to delete.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to delete the table contents.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -1453,10 +1453,10 @@ class GlueClient:
         """<p>Deletes a specified batch of versions of a table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            table_name: <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
-            version_ids: <p>A list of the IDs of versions to be deleted. A <code>VersionId</code> is a string representation of an integer. Each version is incremented by 1.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            table_name (str): <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
+            version_ids (list[str]): <p>A list of the IDs of versions to be deleted. A <code>VersionId</code> is a string representation of an integer. Each version is incremented by 1.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -1514,9 +1514,9 @@ class GlueClient:
         """<p>Retrieves information about a list of blueprints.</p>
 
         Args:
-            names: <p>A list of blueprint names.</p>
-            include_blueprint: <p>Specifies whether or not to include the blueprint in the response.</p>
-            include_parameter_spec: <p>Specifies whether or not to include the parameters, as a JSON string, for the blueprint in the response.</p>
+            names (list[str]): <p>A list of blueprint names.</p>
+            include_blueprint (bool, optional): <p>Specifies whether or not to include the blueprint in the response.</p>
+            include_parameter_spec (bool, optional): <p>Specifies whether or not to include the parameters, as a JSON string, for the blueprint in the response.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1567,7 +1567,7 @@ class GlueClient:
         """<p>Returns a list of resource metadata for a given list of crawler names. After calling the <code>ListCrawlers</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
 
         Args:
-            crawler_names: <p>A list of crawler names, which might be the names returned from the <code>ListCrawlers</code> operation.</p>
+            crawler_names (list[str]): <p>A list of crawler names, which might be the names returned from the <code>ListCrawlers</code> operation.</p>
 
         Raises:
             capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
@@ -1613,7 +1613,7 @@ class GlueClient:
         """<p>Retrieves the details for the custom patterns specified by a list of names.</p>
 
         Args:
-            names: <p>A list of names of the custom patterns that you want to retrieve.</p>
+            names (list[str]): <p>A list of names of the custom patterns that you want to retrieve.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1660,7 +1660,7 @@ class GlueClient:
         """<p>Retrieves a list of data quality results for the specified result IDs.</p>
 
         Args:
-            result_ids: <p>A list of unique result IDs for the data quality results.</p>
+            result_ids (list[str]): <p>A list of unique result IDs for the data quality results.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1719,7 +1719,7 @@ class GlueClient:
         """<p>Retrieves a list of data quality results for the specified result IDs. You can specify up to 100 result IDs in a single request.</p>
 
         Args:
-            result_ids: <p>A list of unique result IDs for the data quality results.</p>
+            result_ids (list[str]): <p>A list of unique result IDs for the data quality results.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1778,7 +1778,7 @@ class GlueClient:
         """<p>Retrieves the details of multiple evaluation runs in a single request.</p>
 
         Args:
-            run_ids: <p>A list of unique run identifiers for the evaluation runs to retrieve.</p>
+            run_ids (list[str]): <p>A list of unique run identifiers for the evaluation runs to retrieve.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1828,7 +1828,7 @@ class GlueClient:
         """<p>Returns a list of resource metadata for a given list of development endpoint names. After calling the <code>ListDevEndpoints</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
 
         Args:
-            dev_endpoint_names: <p>The list of <code>DevEndpoint</code> names, which might be the names returned from the <code>ListDevEndpoint</code> operation.</p>
+            dev_endpoint_names (list[str]): <p>The list of <code>DevEndpoint</code> names, which might be the names returned from the <code>ListDevEndpoint</code> operation.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1878,9 +1878,9 @@ class GlueClient:
         """<p>Retrieves multiple items from an iterable form on an asset in Glue Data Catalog in a single request.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset.</p>
-            iterable_form_name: <p>The name of the iterable form to retrieve items from.</p>
-            item_identifiers: <p>The list of item identifiers to retrieve. Each identifier can be an item ID or item name.</p>
+            asset_identifier (str): <p>The unique identifier of the asset.</p>
+            iterable_form_name (str): <p>The name of the iterable form to retrieve items from.</p>
+            item_identifiers (list[str]): <p>The list of item identifiers to retrieve. Each identifier can be an item ID or item name.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1931,7 +1931,7 @@ class GlueClient:
         """<p>Returns a list of resource metadata for a given list of job names. After calling the <code>ListJobs</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. </p>
 
         Args:
-            job_names: <p>A list of job names, which might be the names returned from the <code>ListJobs</code> operation.</p>
+            job_names (list[str]): <p>A list of job names, which might be the names returned from the <code>ListJobs</code> operation.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -1995,10 +1995,10 @@ class GlueClient:
         """<p>Retrieves partitions in a batch request.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            partitions_to_get: <p>A list of partition values identifying the partitions to retrieve.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            partitions_to_get (list[capo_glue.types.partition_value_list.PartitionValueList]): <p>A list of partition values identifying the partitions to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -2058,7 +2058,7 @@ class GlueClient:
         """<p>Returns the configuration for the specified table optimizers.</p>
 
         Args:
-            entries: <p>A list of <code>BatchGetTableOptimizerEntry</code> objects specifying the table optimizers to retrieve.</p>
+            entries (list[capo_glue.types.batch_get_table_optimizer_entry.BatchGetTableOptimizerEntry]): <p>A list of <code>BatchGetTableOptimizerEntry</code> objects specifying the table optimizers to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2107,7 +2107,7 @@ class GlueClient:
         """<p>Returns a list of resource metadata for a given list of trigger names. After calling the <code>ListTriggers</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
 
         Args:
-            trigger_names: <p>A list of trigger names, which may be the names returned from the <code>ListTriggers</code> operation.</p>
+            trigger_names (list[str]): <p>A list of trigger names, which may be the names returned from the <code>ListTriggers</code> operation.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -2157,8 +2157,8 @@ class GlueClient:
         """<p>Returns a list of resource metadata for a given list of workflow names. After calling the <code>ListWorkflows</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
 
         Args:
-            names: <p>A list of workflow names, which may be the names returned from the <code>ListWorkflows</code> operation.</p>
-            include_graph: <p>Specifies whether to include a graph when returning the workflow resource metadata.</p>
+            names (list[str]): <p>A list of workflow names, which may be the names returned from the <code>ListWorkflows</code> operation.</p>
+            include_graph (bool, optional): <p>Specifies whether to include a graph when returning the workflow resource metadata.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -2208,8 +2208,8 @@ class GlueClient:
         """<p>Annotate datapoints over time for a specific data quality statistic. The API requires both profileID and statisticID as part of the InclusionAnnotation input. The API only works for a single statisticId across multiple profiles.</p>
 
         Args:
-            inclusion_annotations: <p>A list of <code>DatapointInclusionAnnotation</code>'s. The InclusionAnnotations must contain a profileId and statisticId. If there are multiple InclusionAnnotations, the list must refer to a single statisticId across multiple profileIds.</p>
-            client_token: <p>Client Token.</p>
+            inclusion_annotations (list[capo_glue.types.datapoint_inclusion_annotation.DatapointInclusionAnnotation]): <p>A list of <code>DatapointInclusionAnnotation</code>'s. The InclusionAnnotations must contain a profileId and statisticId. If there are multiple InclusionAnnotations, the list must refer to a single statisticId across multiple profileIds.</p>
+            client_token (str, optional): <p>Client Token.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -2260,8 +2260,8 @@ class GlueClient:
         """<p>Stops one or more job runs for a specified job definition.</p>
 
         Args:
-            job_name: <p>The name of the job definition for which to stop job runs.</p>
-            job_run_ids: <p>A list of the <code>JobRunIds</code> that should be stopped for that job definition.</p>
+            job_name (str): <p>The name of the job definition for which to stop job runs.</p>
+            job_run_ids (list[str]): <p>A list of the <code>JobRunIds</code> that should be stopped for that job definition.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -2314,10 +2314,10 @@ class GlueClient:
         """<p>Updates one or more partitions in a batch operation.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog in which the partition is to be updated. Currently, this should be the Amazon Web Services account ID.</p>
-            database_name: <p>The name of the metadata database in which the partition is to be updated.</p>
-            table_name: <p>The name of the metadata table in which the partition is to be updated.</p>
-            entries: <p>A list of up to 100 <code>BatchUpdatePartitionRequestEntry</code> objects to update.</p>
+            catalog_id (str, optional): <p>The ID of the catalog in which the partition is to be updated. Currently, this should be the Amazon Web Services account ID.</p>
+            database_name (str): <p>The name of the metadata database in which the partition is to be updated.</p>
+            table_name (str): <p>The name of the metadata table in which the partition is to be updated.</p>
+            entries (list[capo_glue.types.batch_update_partition_request_entry.BatchUpdatePartitionRequestEntry]): <p>A list of up to 100 <code>BatchUpdatePartitionRequestEntry</code> objects to update.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -2371,7 +2371,7 @@ class GlueClient:
         """<p>Cancels the specified recommendation run that was being used to generate rules.</p>
 
         Args:
-            run_id: <p>The unique run identifier associated with this run.</p>
+            run_id (str): <p>The unique run identifier associated with this run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -2419,7 +2419,7 @@ class GlueClient:
         """<p>Cancels a run where a ruleset is being evaluated against a data source.</p>
 
         Args:
-            run_id: <p>The unique run identifier associated with this run.</p>
+            run_id (str): <p>The unique run identifier associated with this run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -2468,8 +2468,8 @@ class GlueClient:
         """<p>Cancels (stops) a task run. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can cancel a machine learning task run at any time by calling <code>CancelMLTaskRun</code> with a task run's parent transform's <code>TransformID</code> and the task run's <code>TaskRunId</code>. </p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            task_run_id: <p>A unique identifier for the task run.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            task_run_id (str): <p>A unique identifier for the task run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -2522,9 +2522,9 @@ class GlueClient:
         """<p>Cancels the statement.</p>
 
         Args:
-            session_id: <p>The Session ID of the statement to be cancelled.</p>
-            id: <p>The ID of the statement to be cancelled.</p>
-            request_origin: <p>The origin of the request to cancel the statement.</p>
+            session_id (str): <p>The Session ID of the statement to be cancelled.</p>
+            id (int): <p>The ID of the statement to be cancelled.</p>
+            request_origin (str, optional): <p>The origin of the request to cancel the statement.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2578,8 +2578,8 @@ class GlueClient:
         """<p>Validates the supplied schema. This call has no side effects, it simply validates using the supplied schema using <code>DataFormat</code> as the format. Since it does not take a schema set name, no compatibility checks are performed.</p>
 
         Args:
-            data_format: <p>The data format of the schema definition. Currently <code>AVRO</code>, <code>JSON</code> and <code>PROTOBUF</code> are supported.</p>
-            schema_definition: <p>The definition of the schema that has to be validated.</p>
+            data_format (capo_glue.types.data_format.DataFormat): <p>The data format of the schema definition. Currently <code>AVRO</code>, <code>JSON</code> and <code>PROTOBUF</code> are supported.</p>
+            schema_definition (str): <p>The definition of the schema that has to be validated.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2632,10 +2632,10 @@ class GlueClient:
         """<p>Registers a blueprint with Glue.</p>
 
         Args:
-            name: <p>The name of the blueprint.</p>
-            description: <p>A description of the blueprint.</p>
-            blueprint_location: <p>Specifies a path in Amazon S3 where the blueprint is published.</p>
-            tags: <p>The tags to be applied to this blueprint.</p>
+            name (str): <p>The name of the blueprint.</p>
+            description (str, optional): <p>A description of the blueprint.</p>
+            blueprint_location (str): <p>Specifies a path in Amazon S3 where the blueprint is published.</p>
+            tags (dict[str, str], optional): <p>The tags to be applied to this blueprint.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -2691,9 +2691,9 @@ class GlueClient:
         """<p>Creates a new catalog in the Glue Data Catalog.</p>
 
         Args:
-            name: <p>The name of the catalog to create.</p>
-            catalog_input: <p>A <code>CatalogInput</code> object that defines the metadata for the catalog.</p>
-            tags: <p>A map array of key-value pairs, not more than 50 pairs. Each key is a UTF-8 string, not less than 1 or more than 128 bytes long. Each value is a UTF-8 string, not more than 256 bytes long. The tags you assign to the catalog.</p>
+            name (str): <p>The name of the catalog to create.</p>
+            catalog_input (capo_glue.types.catalog_input.CatalogInput): <p>A <code>CatalogInput</code> object that defines the metadata for the catalog.</p>
+            tags (dict[str, str], optional): <p>A map array of key-value pairs, not more than 50 pairs. Each key is a UTF-8 string, not less than 1 or more than 128 bytes long. Each value is a UTF-8 string, not more than 256 bytes long. The tags you assign to the catalog.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2762,10 +2762,10 @@ class GlueClient:
         """<p>Creates a classifier in the user's account. This can be a <code>GrokClassifier</code>, an <code>XMLClassifier</code>, a <code>JsonClassifier</code>, or a <code>CsvClassifier</code>, depending on which field of the request is present.</p>
 
         Args:
-            grok_classifier: <p>A <code>GrokClassifier</code> object specifying the classifier to create.</p>
-            xml_classifier: <p>An <code>XMLClassifier</code> object specifying the classifier to create.</p>
-            json_classifier: <p>A <code>JsonClassifier</code> object specifying the classifier to create.</p>
-            csv_classifier: <p>A <code>CsvClassifier</code> object specifying the classifier to create.</p>
+            grok_classifier (capo_glue.types.create_grok_classifier_request.CreateGrokClassifierRequest, optional): <p>A <code>GrokClassifier</code> object specifying the classifier to create.</p>
+            xml_classifier (capo_glue.types.create_xml_classifier_request.CreateXMLClassifierRequest, optional): <p>An <code>XMLClassifier</code> object specifying the classifier to create.</p>
+            json_classifier (capo_glue.types.create_json_classifier_request.CreateJsonClassifierRequest, optional): <p>A <code>JsonClassifier</code> object specifying the classifier to create.</p>
+            csv_classifier (capo_glue.types.create_csv_classifier_request.CreateCsvClassifierRequest, optional): <p>A <code>CsvClassifier</code> object specifying the classifier to create.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -2834,15 +2834,15 @@ class GlueClient:
         """<p>Creates settings for a column statistics task.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to generate column statistics.</p>
-            role: <p>The role used for running the column statistics.</p>
-            schedule: <p>A schedule for running the column statistics, specified in CRON syntax.</p>
-            column_name_list: <p>A list of column names for which to run statistics.</p>
-            sample_size: <p>The percentage of data to sample.</p>
-            catalog_id: <p>The ID of the Data Catalog in which the database resides.</p>
-            security_configuration: <p>Name of the security configuration that is used to encrypt CloudWatch logs.</p>
-            tags: <p>A map of tags.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to generate column statistics.</p>
+            role (str): <p>The role used for running the column statistics.</p>
+            schedule (str, optional): <p>A schedule for running the column statistics, specified in CRON syntax.</p>
+            column_name_list (list[str], optional): <p>A list of column names for which to run statistics.</p>
+            sample_size (float, optional): <p>The percentage of data to sample.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the database resides.</p>
+            security_configuration (str, optional): <p>Name of the security configuration that is used to encrypt CloudWatch logs.</p>
+            tags (dict[str, str], optional): <p>A map of tags.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2911,9 +2911,9 @@ class GlueClient:
         """<p>Creates a connection definition in the Data Catalog.</p> <p>Connections used for creating federated resources require the IAM <code>glue:PassConnection</code> permission.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which to create the connection. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            connection_input: <p>A <code>ConnectionInput</code> object defining the connection to create.</p>
-            tags: <p>The tags you assign to the connection.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to create the connection. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            connection_input (capo_glue.types.connection_input.ConnectionInput): <p>A <code>ConnectionInput</code> object defining the connection to create.</p>
+            tags (dict[str, str], optional): <p>The tags you assign to the connection.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -3005,22 +3005,22 @@ class GlueClient:
         """<p>Creates a new crawler with specified targets, role, configuration, and optional schedule. At least one crawl target must be specified, in the <code>s3Targets</code> field, the <code>jdbcTargets</code> field, or the <code>DynamoDBTargets</code> field.</p>
 
         Args:
-            name: <p>Name of the new crawler.</p>
-            role: <p>The IAM role or Amazon Resource Name (ARN) of an IAM role used by the new crawler to access customer resources.</p>
-            database_name: <p>The Glue database where results are written, such as: <code>arn:aws:daylight:us-east-1::database/sometable/*</code>.</p>
-            description: <p>A description of the new crawler.</p>
-            targets: <p>A list of collection of targets to crawl.</p>
-            schedule: <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
-            classifiers: <p>A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.</p>
-            table_prefix: <p>The table prefix used for catalog tables that are created.</p>
-            schema_change_policy: <p>The policy for the crawler's update and deletion behavior.</p>
-            recrawl_policy: <p>A policy that specifies whether to crawl the entire dataset again, or to crawl only folders that were added since the last crawler run.</p>
-            lineage_configuration: <p>Specifies data lineage configuration settings for the crawler.</p>
-            lake_formation_configuration: <p>Specifies Lake Formation configuration settings for the crawler.</p>
-            configuration: <p>Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/crawler-configuration.html">Setting crawler configuration options</a>.</p>
-            crawler_security_configuration: <p>The name of the <code>SecurityConfiguration</code> structure to be used by this crawler.</p>
-            tags: <p>The tags to use with this crawler request. You may use tags to limit access to the crawler. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
-            catalog_id: <p>The ID of the Data Catalog in which to store the crawler's output. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>Name of the new crawler.</p>
+            role (str): <p>The IAM role or Amazon Resource Name (ARN) of an IAM role used by the new crawler to access customer resources.</p>
+            database_name (str, optional): <p>The Glue database where results are written, such as: <code>arn:aws:daylight:us-east-1::database/sometable/*</code>.</p>
+            description (str, optional): <p>A description of the new crawler.</p>
+            targets (capo_glue.types.crawler_targets.CrawlerTargets): <p>A list of collection of targets to crawl.</p>
+            schedule (str, optional): <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
+            classifiers (list[str], optional): <p>A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.</p>
+            table_prefix (str, optional): <p>The table prefix used for catalog tables that are created.</p>
+            schema_change_policy (capo_glue.types.schema_change_policy.SchemaChangePolicy, optional): <p>The policy for the crawler's update and deletion behavior.</p>
+            recrawl_policy (capo_glue.types.recrawl_policy.RecrawlPolicy, optional): <p>A policy that specifies whether to crawl the entire dataset again, or to crawl only folders that were added since the last crawler run.</p>
+            lineage_configuration (capo_glue.types.lineage_configuration.LineageConfiguration, optional): <p>Specifies data lineage configuration settings for the crawler.</p>
+            lake_formation_configuration (capo_glue.types.lake_formation_configuration.LakeFormationConfiguration, optional): <p>Specifies Lake Formation configuration settings for the crawler.</p>
+            configuration (str, optional): <p>Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/crawler-configuration.html">Setting crawler configuration options</a>.</p>
+            crawler_security_configuration (str, optional): <p>The name of the <code>SecurityConfiguration</code> structure to be used by this crawler.</p>
+            tags (dict[str, str], optional): <p>The tags to use with this crawler request. You may use tags to limit access to the crawler. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to store the crawler's output. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -3099,10 +3099,10 @@ class GlueClient:
         """<p>Creates a custom pattern that is used to detect sensitive data across the columns and rows of your structured data.</p> <p>Each custom pattern you create specifies a regular expression and an optional list of context words. If no context words are passed only a regular expression is checked.</p>
 
         Args:
-            name: <p>A name for the custom pattern that allows it to be retrieved or deleted later. This name must be unique per Amazon Web Services account.</p>
-            regex_string: <p>A regular expression string that is used for detecting sensitive data in a custom pattern.</p>
-            context_words: <p>A list of context words. If none of these context words are found within the vicinity of the regular expression the data will not be detected as sensitive data.</p> <p>If no context words are passed only a regular expression is checked.</p>
-            tags: <p>A list of tags applied to the custom entity type.</p>
+            name (str): <p>A name for the custom pattern that allows it to be retrieved or deleted later. This name must be unique per Amazon Web Services account.</p>
+            regex_string (str): <p>A regular expression string that is used for detecting sensitive data in a custom pattern.</p>
+            context_words (list[str], optional): <p>A list of context words. If none of these context words are found within the vicinity of the regular expression the data will not be detected as sensitive data.</p> <p>If no context words are passed only a regular expression is checked.</p>
+            tags (dict[str, str], optional): <p>A list of tags applied to the custom entity type.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3162,9 +3162,9 @@ class GlueClient:
         """<p>Creates a new database in a Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which to create the database. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_input: <p>The metadata for the database.</p>
-            tags: <p>The tags you assign to the database.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to create the database. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_input (capo_glue.types.database_input.DatabaseInput): <p>The metadata for the database.</p>
+            tags (dict[str, str], optional): <p>The tags you assign to the database.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -3251,22 +3251,22 @@ class GlueClient:
         """<p>Creates a data quality evaluation configuration, which evaluates the data quality of a collection of tables in the Glue Data Catalog once, on a schedule, or when table metadata changes. A configuration applies to a catalog, a database, or a single table, and evaluates every table in scope, including tables added later, without per-table setup.</p> <p>When configurations at more than one level apply to the same table, the most specific configuration applies. Each table is evaluated at most once an hour, whichever triggers you choose.</p>
 
         Args:
-            name: <p>A name for the data quality evaluation configuration. The name must be unique within your account.</p>
-            level: <p>The Glue Data Catalog hierarchical level that the configuration applies to. Valid values are <code>CATALOG</code>, <code>DATABASE</code>, and <code>TABLE</code>.</p>
-            data_source: <p>The catalog, database, or table that the configuration applies to, as specified by <code>Level</code>.</p>
-            ruleset_name: <p>The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the <code>CreateDataQualityRuleset</code> API. Specify either <code>RulesetName</code> or <code>ManagedRulesetName</code>, not both.</p>
-            managed_ruleset_name: <p>A built-in ruleset that profiles each table, used when <code>RulesetName</code> is not set. The default is <code>SIMPLE</code>. Choose from the following built-in rulesets:</p> <dl> <dt>SIMPLE</dt> <dd> <p>Row count and column count, completeness, minimum, and maximum for every column, mean, sum, and standard deviation for numeric columns, and column length for string columns.</p> </dd> <dt>ADVANCED</dt> <dd> <p>Every statistic in <code>SIMPLE</code>, plus distribution, uniqueness, and distinct values count.</p> </dd> </dl>
-            triggers: <p>When the configuration evaluates tables. You can choose one or more triggers, and each table is evaluated at most once an hour. The default is <code>ONCE</code>. Choose from the following triggers:</p> <dl> <dt>ONCE</dt> <dd> <p>Evaluates each table one time, including when tables are added to a database or catalog.</p> </dd> <dt>SCHEDULE</dt> <dd> <p>Evaluates each table on the cron or rate expression in <code>ScheduleExpression</code>, between the optional <code>StartAt</code> and <code>EndAt</code> times.</p> </dd> <dt>METADATA_CHANGE</dt> <dd> <p>Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.</p> </dd> </dl>
-            schedule_expression: <p>A cron or rate expression, in UTC, for the <code>SCHEDULE</code> trigger, for example <code>cron(0 6 * * ? *)</code>. The schedule can run at most once an hour.</p>
-            start_at: <p>The time from which the schedule runs, inclusive.</p>
-            end_at: <p>The time at which the schedule stops running, exclusive.</p>
-            role: <p>The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN).</p> <p>The role must allow the <code>glue.amazonaws.com</code> service principal to assume it, and needs permissions to read the catalog (<code>glue:GetCatalog</code>, <code>glue:GetDatabase</code>, <code>glue:GetTable</code>, <code>glue:SearchTables</code>, and <code>glue:GetPartitions</code>), read and create rulesets (<code>glue:GetDataQualityRuleset</code> and <code>glue:CreateDataQualityRuleset</code>), start evaluations (<code>glue:StartDataQualityRulesetEvaluationRun</code>, <code>glue:PublishDataQuality</code>, and <code>iam:PassRole</code> on the role itself), read the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs. If a catalog-level or database-level configuration applies to an Amazon S3 Tables catalog, the role also needs <code>s3tables:ListTableBuckets</code> and <code>s3tables:ListTables</code>. If you use Lake Formation, the role needs the <code>DESCRIBE</code> permission on the tables.</p>
-            number_of_workers: <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
-            timeout: <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            additional_run_options: <p>Additional run options you can specify for an evaluation run.</p>
-            additional_data_sources: <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
-            tags: <p>A list of tags applied to the data quality evaluation configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            name (str): <p>A name for the data quality evaluation configuration. The name must be unique within your account.</p>
+            level (capo_glue.types.data_quality_evaluation_config_level.DataQualityEvaluationConfigLevel): <p>The Glue Data Catalog hierarchical level that the configuration applies to. Valid values are <code>CATALOG</code>, <code>DATABASE</code>, and <code>TABLE</code>.</p>
+            data_source (capo_glue.types.data_quality_evaluation_config_data_source.DataQualityEvaluationConfigDataSource): <p>The catalog, database, or table that the configuration applies to, as specified by <code>Level</code>.</p>
+            ruleset_name (str, optional): <p>The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the <code>CreateDataQualityRuleset</code> API. Specify either <code>RulesetName</code> or <code>ManagedRulesetName</code>, not both.</p>
+            managed_ruleset_name (capo_glue.types.data_quality_evaluation_config_managed_ruleset.DataQualityEvaluationConfigManagedRuleset, optional): <p>A built-in ruleset that profiles each table, used when <code>RulesetName</code> is not set. The default is <code>SIMPLE</code>. Choose from the following built-in rulesets:</p> <dl> <dt>SIMPLE</dt> <dd> <p>Row count and column count, completeness, minimum, and maximum for every column, mean, sum, and standard deviation for numeric columns, and column length for string columns.</p> </dd> <dt>ADVANCED</dt> <dd> <p>Every statistic in <code>SIMPLE</code>, plus distribution, uniqueness, and distinct values count.</p> </dd> </dl>
+            triggers (list[capo_glue.types.data_quality_evaluation_config_trigger.DataQualityEvaluationConfigTrigger], optional): <p>When the configuration evaluates tables. You can choose one or more triggers, and each table is evaluated at most once an hour. The default is <code>ONCE</code>. Choose from the following triggers:</p> <dl> <dt>ONCE</dt> <dd> <p>Evaluates each table one time, including when tables are added to a database or catalog.</p> </dd> <dt>SCHEDULE</dt> <dd> <p>Evaluates each table on the cron or rate expression in <code>ScheduleExpression</code>, between the optional <code>StartAt</code> and <code>EndAt</code> times.</p> </dd> <dt>METADATA_CHANGE</dt> <dd> <p>Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.</p> </dd> </dl>
+            schedule_expression (str, optional): <p>A cron or rate expression, in UTC, for the <code>SCHEDULE</code> trigger, for example <code>cron(0 6 * * ? *)</code>. The schedule can run at most once an hour.</p>
+            start_at (datetime.datetime, optional): <p>The time from which the schedule runs, inclusive.</p>
+            end_at (datetime.datetime, optional): <p>The time at which the schedule stops running, exclusive.</p>
+            role (str): <p>The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN).</p> <p>The role must allow the <code>glue.amazonaws.com</code> service principal to assume it, and needs permissions to read the catalog (<code>glue:GetCatalog</code>, <code>glue:GetDatabase</code>, <code>glue:GetTable</code>, <code>glue:SearchTables</code>, and <code>glue:GetPartitions</code>), read and create rulesets (<code>glue:GetDataQualityRuleset</code> and <code>glue:CreateDataQualityRuleset</code>), start evaluations (<code>glue:StartDataQualityRulesetEvaluationRun</code>, <code>glue:PublishDataQuality</code>, and <code>iam:PassRole</code> on the role itself), read the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs. If a catalog-level or database-level configuration applies to an Amazon S3 Tables catalog, the role also needs <code>s3tables:ListTableBuckets</code> and <code>s3tables:ListTables</code>. If you use Lake Formation, the role needs the <code>DESCRIBE</code> permission on the tables.</p>
+            number_of_workers (int, optional): <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
+            timeout (int, optional): <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            additional_run_options (capo_glue.types.data_quality_evaluation_config_additional_run_options.DataQualityEvaluationConfigAdditionalRunOptions, optional): <p>Additional run options you can specify for an evaluation run.</p>
+            additional_data_sources (dict[str, capo_glue.types.data_source.DataSource], optional): <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
+            tags (dict[str, str], optional): <p>A list of tags applied to the data quality evaluation configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3358,13 +3358,13 @@ class GlueClient:
         """<p>Creates a data quality ruleset with DQDL rules applied to a specified Glue table.</p> <p>You create the ruleset using the Data Quality Definition Language (DQDL). For more information, see the Glue developer guide.</p>
 
         Args:
-            name: <p>A unique name for the data quality ruleset.</p>
-            description: <p>A description of the data quality ruleset.</p>
-            ruleset: <p>A Data Quality Definition Language (DQDL) ruleset. For more information, see the Glue developer guide.</p>
-            tags: <p>A list of tags applied to the data quality ruleset.</p>
-            target_table: <p>A target table associated with the data quality ruleset.</p>
-            data_quality_security_configuration: <p>The name of the security configuration created with the data quality encryption option.</p>
-            client_token: <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
+            name (str): <p>A unique name for the data quality ruleset.</p>
+            description (str, optional): <p>A description of the data quality ruleset.</p>
+            ruleset (str): <p>A Data Quality Definition Language (DQDL) ruleset. For more information, see the Glue developer guide.</p>
+            tags (dict[str, str], optional): <p>A list of tags applied to the data quality ruleset.</p>
+            target_table (capo_glue.types.data_quality_target_table.DataQualityTargetTable, optional): <p>A target table associated with the data quality ruleset.</p>
+            data_quality_security_configuration (str, optional): <p>The name of the security configuration created with the data quality encryption option.</p>
+            client_token (str, optional): <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -3450,21 +3450,21 @@ class GlueClient:
         """<p>Creates a new development endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name to be assigned to the new <code>DevEndpoint</code>.</p>
-            role_arn: <p>The IAM role for the <code>DevEndpoint</code>.</p>
-            security_group_ids: <p>Security group IDs for the security groups to be used by the new <code>DevEndpoint</code>.</p>
-            subnet_id: <p>The subnet ID for the new <code>DevEndpoint</code> to use.</p>
-            public_key: <p>The public key to be used by this <code>DevEndpoint</code> for authentication. This attribute is provided for backward compatibility because the recommended attribute to use is public keys.</p>
-            public_keys: <p>A list of public keys to be used by the development endpoints for authentication. The use of this attribute is preferred over a single public key because the public keys allow you to have a different private key per client.</p> <note> <p>If you previously created an endpoint with a public key, you must remove that key to be able to set a list of public keys. Call the <code>UpdateDevEndpoint</code> API with the public key content in the <code>deletePublicKeys</code> attribute, and the list of new keys in the <code>addPublicKeys</code> attribute.</p> </note>
-            number_of_nodes: <p>The number of Glue Data Processing Units (DPUs) to allocate to this <code>DevEndpoint</code>.</p>
-            worker_type: <p>The type of predefined worker that is allocated to the development endpoint. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPU, 16 GB of memory, 64 GB disk), and provides 1 executor per worker. We recommend this worker type for memory-intensive jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPU, 32 GB of memory, 128 GB disk), and provides 1 executor per worker. We recommend this worker type for memory-intensive jobs.</p> </li> </ul> <p>Known issue: when a development endpoint is created with the <code>G.2X</code> <code>WorkerType</code> configuration, the Spark drivers for the development endpoint will run on 4 vCPU, 16 GB of memory, and a 64 GB disk. </p>
-            glue_version: <p>Glue version determines the versions of Apache Spark and Python that Glue supports. The Python version indicates the version supported for running your ETL scripts on development endpoints. </p> <p>For more information about the available Glue versions and corresponding Spark and Python versions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Glue version</a> in the developer guide.</p> <p>Development endpoints that are created without specifying a Glue version default to Glue 0.9.</p> <p>You can specify a version of Python support for development endpoints by using the <code>Arguments</code> parameter in the <code>CreateDevEndpoint</code> or <code>UpdateDevEndpoint</code> APIs. If no arguments are provided, the version defaults to Python 2.</p>
-            number_of_workers: <p>The number of workers of a defined <code>workerType</code> that are allocated to the development endpoint.</p> <p>The maximum number of workers you can define are 299 for <code>G.1X</code>, and 149 for <code>G.2X</code>. </p>
-            extra_python_libs_s3_path: <p>The paths to one or more Python libraries in an Amazon S3 bucket that should be loaded in your <code>DevEndpoint</code>. Multiple values must be complete paths separated by a comma.</p> <note> <p>You can only use pure Python libraries with a <code>DevEndpoint</code>. Libraries that rely on C extensions, such as the <a href="http://pandas.pydata.org/">pandas</a> Python data analysis library, are not yet supported.</p> </note>
-            extra_jars_s3_path: <p>The path to one or more Java <code>.jar</code> files in an S3 bucket that should be loaded in your <code>DevEndpoint</code>.</p>
-            security_configuration: <p>The name of the <code>SecurityConfiguration</code> structure to be used with this <code>DevEndpoint</code>.</p>
-            tags: <p>The tags to use with this DevEndpoint. You may use tags to limit access to the DevEndpoint. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
-            arguments: <p>A map of arguments used to configure the <code>DevEndpoint</code>.</p>
+            endpoint_name (str): <p>The name to be assigned to the new <code>DevEndpoint</code>.</p>
+            role_arn (str): <p>The IAM role for the <code>DevEndpoint</code>.</p>
+            security_group_ids (list[str], optional): <p>Security group IDs for the security groups to be used by the new <code>DevEndpoint</code>.</p>
+            subnet_id (str, optional): <p>The subnet ID for the new <code>DevEndpoint</code> to use.</p>
+            public_key (str, optional): <p>The public key to be used by this <code>DevEndpoint</code> for authentication. This attribute is provided for backward compatibility because the recommended attribute to use is public keys.</p>
+            public_keys (list[str], optional): <p>A list of public keys to be used by the development endpoints for authentication. The use of this attribute is preferred over a single public key because the public keys allow you to have a different private key per client.</p> <note> <p>If you previously created an endpoint with a public key, you must remove that key to be able to set a list of public keys. Call the <code>UpdateDevEndpoint</code> API with the public key content in the <code>deletePublicKeys</code> attribute, and the list of new keys in the <code>addPublicKeys</code> attribute.</p> </note>
+            number_of_nodes (int, optional): <p>The number of Glue Data Processing Units (DPUs) to allocate to this <code>DevEndpoint</code>.</p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated to the development endpoint. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPU, 16 GB of memory, 64 GB disk), and provides 1 executor per worker. We recommend this worker type for memory-intensive jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPU, 32 GB of memory, 128 GB disk), and provides 1 executor per worker. We recommend this worker type for memory-intensive jobs.</p> </li> </ul> <p>Known issue: when a development endpoint is created with the <code>G.2X</code> <code>WorkerType</code> configuration, the Spark drivers for the development endpoint will run on 4 vCPU, 16 GB of memory, and a 64 GB disk. </p>
+            glue_version (str, optional): <p>Glue version determines the versions of Apache Spark and Python that Glue supports. The Python version indicates the version supported for running your ETL scripts on development endpoints. </p> <p>For more information about the available Glue versions and corresponding Spark and Python versions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Glue version</a> in the developer guide.</p> <p>Development endpoints that are created without specifying a Glue version default to Glue 0.9.</p> <p>You can specify a version of Python support for development endpoints by using the <code>Arguments</code> parameter in the <code>CreateDevEndpoint</code> or <code>UpdateDevEndpoint</code> APIs. If no arguments are provided, the version defaults to Python 2.</p>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>workerType</code> that are allocated to the development endpoint.</p> <p>The maximum number of workers you can define are 299 for <code>G.1X</code>, and 149 for <code>G.2X</code>. </p>
+            extra_python_libs_s3_path (str, optional): <p>The paths to one or more Python libraries in an Amazon S3 bucket that should be loaded in your <code>DevEndpoint</code>. Multiple values must be complete paths separated by a comma.</p> <note> <p>You can only use pure Python libraries with a <code>DevEndpoint</code>. Libraries that rely on C extensions, such as the <a href="http://pandas.pydata.org/">pandas</a> Python data analysis library, are not yet supported.</p> </note>
+            extra_jars_s3_path (str, optional): <p>The path to one or more Java <code>.jar</code> files in an S3 bucket that should be loaded in your <code>DevEndpoint</code>.</p>
+            security_configuration (str, optional): <p>The name of the <code>SecurityConfiguration</code> structure to be used with this <code>DevEndpoint</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to use with this DevEndpoint. You may use tags to limit access to the DevEndpoint. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
+            arguments (dict[str, str], optional): <p>A map of arguments used to configure the <code>DevEndpoint</code>.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3547,9 +3547,9 @@ class GlueClient:
         """<p>Creates a business glossary in Glue Data Catalog. A glossary is a container for glossary terms that define business concepts.</p>
 
         Args:
-            name: <p>The name of the glossary.</p>
-            description: <p>The description of the glossary.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the glossary.</p>
+            description (str, optional): <p>The description of the glossary.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3612,11 +3612,11 @@ class GlueClient:
         """<p>Creates a glossary term within a business glossary in Glue Data Catalog.</p>
 
         Args:
-            glossary_identifier: <p>The unique identifier of the glossary in which to create the term.</p>
-            name: <p>The name of the glossary term.</p>
-            short_description: <p>A short description of the glossary term.</p>
-            long_description: <p>A long description of the glossary term.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            glossary_identifier (str): <p>The unique identifier of the glossary in which to create the term.</p>
+            name (str): <p>The name of the glossary term.</p>
+            short_description (str, optional): <p>A short description of the glossary term.</p>
+            long_description (str, optional): <p>A long description of the glossary term.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3681,9 +3681,9 @@ class GlueClient:
         """<p>Creates a new Glue Identity Center configuration to enable integration between Glue and Amazon Web Services IAM Identity Center for authentication and authorization.</p>
 
         Args:
-            instance_arn: <p>The Amazon Resource Name (ARN) of the Identity Center instance to be associated with the Glue configuration.</p>
-            scopes: <p>A list of Identity Center scopes that define the permissions and access levels for the Glue configuration.</p>
-            user_background_sessions_enabled: <p>Specifies whether users can run background sessions when using Identity Center authentication with Glue services.</p>
+            instance_arn (str): <p>The Amazon Resource Name (ARN) of the Identity Center instance to be associated with the Glue configuration.</p>
+            scopes (list[str], optional): <p>A list of Identity Center scopes that define the permissions and access levels for the Glue configuration.</p>
+            user_background_sessions_enabled (bool, optional): <p>Specifies whether users can run background sessions when using Identity Center authentication with Glue services.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3755,15 +3755,15 @@ class GlueClient:
         """<p>Creates a Zero-ETL integration in the caller's account between two resources with Amazon Resource Names (ARNs): the <code>SourceArn</code> and <code>TargetArn</code>.</p>
 
         Args:
-            integration_name: <p>A unique name for an integration in Glue.</p>
-            source_arn: <p>The ARN of the source resource for the integration.</p>
-            target_arn: <p>The ARN of the target resource for the integration.</p>
-            description: <p>A description of the integration.</p>
-            data_filter: <p>Selects source tables for the integration using Maxwell filter syntax.</p>
-            kms_key_id: <p>The ARN of a KMS key used for encrypting the channel.</p>
-            additional_encryption_context: <p>An optional set of non-secret key–value pairs that contains additional contextual information for encryption. This can only be provided if <code>KMSKeyId</code> is provided.</p>
-            tags: <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
-            integration_config: <p>The configuration settings.</p>
+            integration_name (str): <p>A unique name for an integration in Glue.</p>
+            source_arn (str): <p>The ARN of the source resource for the integration.</p>
+            target_arn (str): <p>The ARN of the target resource for the integration.</p>
+            description (str, optional): <p>A description of the integration.</p>
+            data_filter (str, optional): <p>Selects source tables for the integration using Maxwell filter syntax.</p>
+            kms_key_id (str, optional): <p>The ARN of a KMS key used for encrypting the channel.</p>
+            additional_encryption_context (dict[str, str], optional): <p>An optional set of non-secret key–value pairs that contains additional contextual information for encryption. This can only be provided if <code>KMSKeyId</code> is provided.</p>
+            tags (list[capo_glue.types.tag.Tag], optional): <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
+            integration_config (capo_glue.types.integration_config.IntegrationConfig, optional): <p>The configuration settings.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3842,10 +3842,10 @@ class GlueClient:
         """<p>This API can be used for setting up the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. To set both source and target properties the same API needs to be invoked with the Glue connection ARN as <code>ResourceArn</code> with <code>SourceProcessingProperties</code> and the Glue database ARN as <code>ResourceArn</code> with <code>TargetProcessingProperties</code> respectively.</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
-            source_processing_properties: <p>The resource properties associated with the integration source.</p>
-            target_processing_properties: <p>The resource properties associated with the integration target.</p>
-            tags: <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
+            source_processing_properties (capo_glue.types.source_processing_properties.SourceProcessingProperties, optional): <p>The resource properties associated with the integration source.</p>
+            target_processing_properties (capo_glue.types.target_processing_properties.TargetProcessingProperties, optional): <p>The resource properties associated with the integration target.</p>
+            tags (list[capo_glue.types.tag.Tag], optional): <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3910,10 +3910,10 @@ class GlueClient:
         """<p>This API is used to provide optional override properties for the the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as <code>ResourceArn</code> with <code>SourceTableConfig</code>, and the Glue database ARN as <code>ResourceArn</code> with <code>TargetTableConfig</code> respectively.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the target table for which to create integration table properties. Currently, this API only supports creating integration table properties for target tables, and the provided ARN should be the ARN of the target table in the Glue Data Catalog. Support for creating integration table properties for source connections (using the connection ARN) is not yet implemented and will be added in a future release. </p>
-            table_name: <p>The name of the table to be replicated.</p>
-            source_table_config: <p>A structure for the source table configuration. See the <code>SourceTableConfig</code> structure to see list of supported source properties.</p>
-            target_table_config: <p>A structure for the target table configuration.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the target table for which to create integration table properties. Currently, this API only supports creating integration table properties for target tables, and the provided ARN should be the ARN of the target table in the Glue Data Catalog. Support for creating integration table properties for source connections (using the connection ARN) is not yet implemented and will be added in a future release. </p>
+            table_name (str): <p>The name of the table to be replicated.</p>
+            source_table_config (capo_glue.types.source_table_config.SourceTableConfig, optional): <p>A structure for the source table configuration. See the <code>SourceTableConfig</code> structure to see list of supported source properties.</p>
+            target_table_config (capo_glue.types.target_table_config.TargetTableConfig, optional): <p>A structure for the target table configuration.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4021,31 +4021,31 @@ class GlueClient:
         """<p>Creates a new job definition.</p>
 
         Args:
-            name: <p>The name you assign to this job definition. It must be unique in your account.</p>
-            job_mode: <p>A mode that describes how a job was created. Valid values are:</p> <ul> <li> <p> <code>SCRIPT</code> - The job was created using the Glue Studio script editor.</p> </li> <li> <p> <code>VISUAL</code> - The job was created using the Glue Studio visual editor.</p> </li> <li> <p> <code>NOTEBOOK</code> - The job was created using an interactive sessions notebook.</p> </li> </ul> <p>When the <code>JobMode</code> field is missing or null, <code>SCRIPT</code> is assigned as the default value.</p>
-            job_run_queuing_enabled: <p>Specifies whether job run queuing is enabled for the job runs for this job.</p> <p>A value of true means job run queuing is enabled for the job runs. If false or not populated, the job runs will not be considered for queueing.</p> <p>If this field does not match the value set in the job run, then the value from the job run field will be used.</p>
-            description: <p>Description of the job being defined.</p>
-            log_uri: <p>This field is reserved for future use.</p>
-            role: <p>The name or Amazon Resource Name (ARN) of the IAM role associated with this job.</p>
-            execution_property: <p>An <code>ExecutionProperty</code> specifying the maximum number of concurrent runs allowed for this job.</p>
-            command: <p>The <code>JobCommand</code> that runs this job.</p>
-            default_arguments: <p>The default arguments for every run of this job, specified as name-value pairs.</p> <p>You can specify arguments here that your own job-execution script consumes, as well as arguments that Glue itself consumes.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Secrets Manager or other secret management mechanism if you intend to keep them within the Job. </p> <p>For information about how to specify and consume your own Job arguments, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-calling.html">Calling Glue APIs in Python</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Spark jobs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Special Parameters Used by Glue</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Ray jobs, see <a href="https://docs.aws.amazon.com/glue/latest/dg/author-job-ray-job-parameters.html">Using job parameters in Ray jobs</a> in the developer guide.</p>
-            non_overridable_arguments: <p>Arguments for this job that are not overridden when providing job arguments in a job run, specified as name-value pairs.</p>
-            connections: <p>The connections used for this job.</p>
-            max_retries: <p>The maximum number of times to retry this job if it fails.</p>
-            allocated_capacity: <p>This parameter is deprecated. Use <code>MaxCapacity</code> instead.</p> <p>The number of Glue data processing units (DPUs) to allocate to this Job. You can allocate a minimum of 2 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>.</p>
-            timeout: <p>The job timeout in minutes. This is the maximum time that a job run can consume resources before it is terminated and enters <code>TIMEOUT</code> status.</p> <p>Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception.</p> <p>When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later.</p> <p>Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day.</p> <p>For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.</p>
-            max_capacity: <p>For Glue version 1.0 or earlier jobs, using the standard worker type, the number of Glue data processing units (DPUs) that can be allocated when this job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/"> Glue pricing page</a>.</p> <p>For Glue version 2.0+ jobs, you cannot specify a <code>Maximum capacity</code>. Instead, you should specify a <code>Worker type</code> and the <code>Number of workers</code>.</p> <p>Do not set <code>MaxCapacity</code> if using <code>WorkerType</code> and <code>NumberOfWorkers</code>.</p> <p>The value that can be allocated for <code>MaxCapacity</code> depends on whether you are running a Python shell job, an Apache Spark ETL job, or an Apache Spark streaming ETL job:</p> <ul> <li> <p>When you specify a Python shell job (<code>JobCommand.Name</code>="pythonshell"), you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.</p> </li> <li> <p>When you specify an Apache Spark ETL job (<code>JobCommand.Name</code>="glueetl") or Apache Spark streaming ETL job (<code>JobCommand.Name</code>="gluestreaming"), you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job type cannot have a fractional DPU allocation.</p> </li> </ul>
-            security_configuration: <p>The name of the <code>SecurityConfiguration</code> structure to be used with this job.</p>
-            tags: <p>The tags to use with this job. You may use tags to limit access to the job. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
-            notification_property: <p>Specifies configuration properties of a job notification.</p>
-            glue_version: <p>In Spark jobs, <code>GlueVersion</code> determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark. </p> <p>Ray jobs should set <code>GlueVersion</code> to <code>4.0</code> or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the <code>Runtime</code> parameter of the Job command.</p> <p>For more information about the available Glue versions and corresponding Spark and Python versions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Glue version</a> in the developer guide.</p> <p>Jobs that are created without specifying a Glue version default to Glue 6.0.</p> <p>Set <code>GlueVersion</code> to <code>auto</code> to turn on automatic version upgrades for the job. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html">Automatic version upgrades for Glue jobs</a> in the developer guide. For the job requirements, see <a href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html#auto-version-upgrades-before-you-start">Before you start</a>.</p>
-            number_of_workers: <p>The number of workers of a defined <code>workerType</code> that are allocated when a job runs.</p>
-            worker_type: <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.</p> <ul> <li> <p>For the <code>G.025X</code> worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
-            code_gen_configuration_nodes: <p>The representation of a directed acyclic graph on which both the Glue Studio visual component and Glue Studio code generation is based.</p>
-            execution_class: <p>Indicates whether the job is run with a standard or flexible execution class. The standard execution-class is ideal for time-sensitive workloads that require fast job startup and dedicated resources.</p> <p>The flexible execution class is appropriate for time-insensitive jobs whose start and completion times may vary. </p> <p>Only jobs with Glue version 3.0 and above and command type <code>glueetl</code> will be allowed to set <code>ExecutionClass</code> to <code>FLEX</code>. The flexible execution class is available for Spark jobs.</p>
-            source_control_details: <p>The details for a source control configuration for a job, allowing synchronization of job artifacts to or from a remote repository.</p>
-            maintenance_window: <p>This field specifies a day of the week and hour for a maintenance window for streaming jobs. Glue periodically performs maintenance activities. During these maintenance windows, Glue will need to restart your streaming jobs.</p> <p>Glue will restart the job within 3 hours of the specified maintenance window. For instance, if you set up the maintenance window for Monday at 10:00AM GMT, your jobs will be restarted between 10:00AM GMT to 1:00PM GMT.</p>
+            name (str): <p>The name you assign to this job definition. It must be unique in your account.</p>
+            job_mode (capo_glue.types.job_mode.JobMode, optional): <p>A mode that describes how a job was created. Valid values are:</p> <ul> <li> <p> <code>SCRIPT</code> - The job was created using the Glue Studio script editor.</p> </li> <li> <p> <code>VISUAL</code> - The job was created using the Glue Studio visual editor.</p> </li> <li> <p> <code>NOTEBOOK</code> - The job was created using an interactive sessions notebook.</p> </li> </ul> <p>When the <code>JobMode</code> field is missing or null, <code>SCRIPT</code> is assigned as the default value.</p>
+            job_run_queuing_enabled (bool, optional): <p>Specifies whether job run queuing is enabled for the job runs for this job.</p> <p>A value of true means job run queuing is enabled for the job runs. If false or not populated, the job runs will not be considered for queueing.</p> <p>If this field does not match the value set in the job run, then the value from the job run field will be used.</p>
+            description (str, optional): <p>Description of the job being defined.</p>
+            log_uri (str, optional): <p>This field is reserved for future use.</p>
+            role (str): <p>The name or Amazon Resource Name (ARN) of the IAM role associated with this job.</p>
+            execution_property (capo_glue.types.execution_property.ExecutionProperty, optional): <p>An <code>ExecutionProperty</code> specifying the maximum number of concurrent runs allowed for this job.</p>
+            command (capo_glue.types.job_command.JobCommand): <p>The <code>JobCommand</code> that runs this job.</p>
+            default_arguments (dict[str, str], optional): <p>The default arguments for every run of this job, specified as name-value pairs.</p> <p>You can specify arguments here that your own job-execution script consumes, as well as arguments that Glue itself consumes.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Secrets Manager or other secret management mechanism if you intend to keep them within the Job. </p> <p>For information about how to specify and consume your own Job arguments, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-calling.html">Calling Glue APIs in Python</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Spark jobs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Special Parameters Used by Glue</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Ray jobs, see <a href="https://docs.aws.amazon.com/glue/latest/dg/author-job-ray-job-parameters.html">Using job parameters in Ray jobs</a> in the developer guide.</p>
+            non_overridable_arguments (dict[str, str], optional): <p>Arguments for this job that are not overridden when providing job arguments in a job run, specified as name-value pairs.</p>
+            connections (capo_glue.types.connections_list.ConnectionsList, optional): <p>The connections used for this job.</p>
+            max_retries (int, optional): <p>The maximum number of times to retry this job if it fails.</p>
+            allocated_capacity (int, optional): <p>This parameter is deprecated. Use <code>MaxCapacity</code> instead.</p> <p>The number of Glue data processing units (DPUs) to allocate to this Job. You can allocate a minimum of 2 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>.</p>
+            timeout (int, optional): <p>The job timeout in minutes. This is the maximum time that a job run can consume resources before it is terminated and enters <code>TIMEOUT</code> status.</p> <p>Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception.</p> <p>When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later.</p> <p>Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day.</p> <p>For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.</p>
+            max_capacity (float, optional): <p>For Glue version 1.0 or earlier jobs, using the standard worker type, the number of Glue data processing units (DPUs) that can be allocated when this job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/"> Glue pricing page</a>.</p> <p>For Glue version 2.0+ jobs, you cannot specify a <code>Maximum capacity</code>. Instead, you should specify a <code>Worker type</code> and the <code>Number of workers</code>.</p> <p>Do not set <code>MaxCapacity</code> if using <code>WorkerType</code> and <code>NumberOfWorkers</code>.</p> <p>The value that can be allocated for <code>MaxCapacity</code> depends on whether you are running a Python shell job, an Apache Spark ETL job, or an Apache Spark streaming ETL job:</p> <ul> <li> <p>When you specify a Python shell job (<code>JobCommand.Name</code>="pythonshell"), you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.</p> </li> <li> <p>When you specify an Apache Spark ETL job (<code>JobCommand.Name</code>="glueetl") or Apache Spark streaming ETL job (<code>JobCommand.Name</code>="gluestreaming"), you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job type cannot have a fractional DPU allocation.</p> </li> </ul>
+            security_configuration (str, optional): <p>The name of the <code>SecurityConfiguration</code> structure to be used with this job.</p>
+            tags (dict[str, str], optional): <p>The tags to use with this job. You may use tags to limit access to the job. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
+            notification_property (capo_glue.types.notification_property.NotificationProperty, optional): <p>Specifies configuration properties of a job notification.</p>
+            glue_version (str, optional): <p>In Spark jobs, <code>GlueVersion</code> determines the versions of Apache Spark and Python that Glue available in a job. The Python version indicates the version supported for jobs of type Spark. </p> <p>Ray jobs should set <code>GlueVersion</code> to <code>4.0</code> or greater. However, the versions of Ray, Python and additional libraries available in your Ray job are determined by the <code>Runtime</code> parameter of the Job command.</p> <p>For more information about the available Glue versions and corresponding Spark and Python versions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Glue version</a> in the developer guide.</p> <p>Jobs that are created without specifying a Glue version default to Glue 6.0.</p> <p>Set <code>GlueVersion</code> to <code>auto</code> to turn on automatic version upgrades for the job. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html">Automatic version upgrades for Glue jobs</a> in the developer guide. For the job requirements, see <a href="https://docs.aws.amazon.com/glue/latest/dg/auto-version-upgrades.html#auto-version-upgrades-before-you-start">Before you start</a>.</p>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>workerType</code> that are allocated when a job runs.</p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.</p> <ul> <li> <p>For the <code>G.025X</code> worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
+            code_gen_configuration_nodes (dict[str, capo_glue.types.code_gen_configuration_node.CodeGenConfigurationNode], optional): <p>The representation of a directed acyclic graph on which both the Glue Studio visual component and Glue Studio code generation is based.</p>
+            execution_class (capo_glue.types.execution_class.ExecutionClass, optional): <p>Indicates whether the job is run with a standard or flexible execution class. The standard execution-class is ideal for time-sensitive workloads that require fast job startup and dedicated resources.</p> <p>The flexible execution class is appropriate for time-insensitive jobs whose start and completion times may vary. </p> <p>Only jobs with Glue version 3.0 and above and command type <code>glueetl</code> will be allowed to set <code>ExecutionClass</code> to <code>FLEX</code>. The flexible execution class is available for Spark jobs.</p>
+            source_control_details (capo_glue.types.source_control_details.SourceControlDetails, optional): <p>The details for a source control configuration for a job, allowing synchronization of job artifacts to or from a remote repository.</p>
+            maintenance_window (str, optional): <p>This field specifies a day of the week and hour for a maintenance window for streaming jobs. Glue periodically performs maintenance activities. During these maintenance windows, Glue will need to restart your streaming jobs.</p> <p>Glue will restart the job within 3 hours of the specified maintenance window. For instance, if you set up the maintenance window for Monday at 10:00AM GMT, your jobs will be restarted between 10:00AM GMT to 1:00PM GMT.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4169,19 +4169,19 @@ class GlueClient:
         """<p>Creates an Glue machine learning transform. This operation creates the transform and all the necessary parameters to train it.</p> <p>Call this operation as the first step in the process of using a machine learning transform (such as the <code>FindMatches</code> transform) for deduplicating data. You can provide an optional <code>Description</code>, in addition to the parameters that you want to use for your algorithm.</p> <p>You must also specify certain parameters for the tasks that Glue runs on your behalf as part of learning from your data and creating a high-quality machine learning transform. These parameters include <code>Role</code>, and optionally, <code>AllocatedCapacity</code>, <code>Timeout</code>, and <code>MaxRetries</code>. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html">Jobs</a>.</p>
 
         Args:
-            name: <p>The unique name that you give the transform when you create it.</p>
-            description: <p>A description of the machine learning transform that is being defined. The default is an empty string.</p>
-            input_record_tables: <p>A list of Glue table definitions used by the transform.</p>
-            parameters: <p>The algorithmic parameters that are specific to the transform type used. Conditionally dependent on the transform type.</p>
-            role: <p>The name or Amazon Resource Name (ARN) of the IAM role with the required permissions. The required permissions include both Glue service role permissions to Glue resources, and Amazon S3 permissions required by the transform. </p> <ul> <li> <p>This role needs Glue service role permissions to allow access to resources in Glue. See <a href="https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html">Attach a Policy to IAM Users That Access Glue</a>.</p> </li> <li> <p>This role needs permission to your Amazon Simple Storage Service (Amazon S3) sources, targets, temporary directory, scripts, and any libraries used by the task run for this transform.</p> </li> </ul>
-            glue_version: <p>This value determines which version of Glue this machine learning transform is compatible with. Glue 1.0 is recommended for most customers. If the value is not set, the Glue compatibility defaults to Glue 0.9. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/release-notes.html#release-notes-versions">Glue Versions</a> in the developer guide.</p>
-            max_capacity: <p>The number of Glue data processing units (DPUs) that are allocated to task runs for this transform. You can allocate from 2 to 100 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>. </p> <p> <code>MaxCapacity</code> is a mutually exclusive option with <code>NumberOfWorkers</code> and <code>WorkerType</code>.</p> <ul> <li> <p>If either <code>NumberOfWorkers</code> or <code>WorkerType</code> is set, then <code>MaxCapacity</code> cannot be set.</p> </li> <li> <p>If <code>MaxCapacity</code> is set then neither <code>NumberOfWorkers</code> or <code>WorkerType</code> can be set.</p> </li> <li> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p> </li> <li> <p> <code>MaxCapacity</code> and <code>NumberOfWorkers</code> must both be at least 1.</p> </li> </ul> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p>
-            worker_type: <p>The type of predefined worker that is allocated when this task runs. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 64GB disk, and 1 executor per worker.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker provides 8 vCPU, 32 GB of memory and a 128GB disk, and 1 executor per worker.</p> </li> </ul> <p> <code>MaxCapacity</code> is a mutually exclusive option with <code>NumberOfWorkers</code> and <code>WorkerType</code>.</p> <ul> <li> <p>If either <code>NumberOfWorkers</code> or <code>WorkerType</code> is set, then <code>MaxCapacity</code> cannot be set.</p> </li> <li> <p>If <code>MaxCapacity</code> is set then neither <code>NumberOfWorkers</code> or <code>WorkerType</code> can be set.</p> </li> <li> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p> </li> <li> <p> <code>MaxCapacity</code> and <code>NumberOfWorkers</code> must both be at least 1.</p> </li> </ul>
-            number_of_workers: <p>The number of workers of a defined <code>workerType</code> that are allocated when this task runs.</p> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p>
-            timeout: <p>The timeout of the task run for this transform in minutes. This is the maximum time that a task run for this transform can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            max_retries: <p>The maximum number of times to retry a task for this transform after a task run fails.</p>
-            tags: <p>The tags to use with this machine learning transform. You may use tags to limit access to the machine learning transform. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
-            transform_encryption: <p>The encryption-at-rest settings of the transform that apply to accessing user data. Machine learning transforms can access user data encrypted in Amazon S3 using KMS.</p>
+            name (str): <p>The unique name that you give the transform when you create it.</p>
+            description (str, optional): <p>A description of the machine learning transform that is being defined. The default is an empty string.</p>
+            input_record_tables (list[capo_glue.types.glue_table.GlueTable]): <p>A list of Glue table definitions used by the transform.</p>
+            parameters (capo_glue.types.transform_parameters.TransformParameters): <p>The algorithmic parameters that are specific to the transform type used. Conditionally dependent on the transform type.</p>
+            role (str): <p>The name or Amazon Resource Name (ARN) of the IAM role with the required permissions. The required permissions include both Glue service role permissions to Glue resources, and Amazon S3 permissions required by the transform. </p> <ul> <li> <p>This role needs Glue service role permissions to allow access to resources in Glue. See <a href="https://docs.aws.amazon.com/glue/latest/dg/attach-policy-iam-user.html">Attach a Policy to IAM Users That Access Glue</a>.</p> </li> <li> <p>This role needs permission to your Amazon Simple Storage Service (Amazon S3) sources, targets, temporary directory, scripts, and any libraries used by the task run for this transform.</p> </li> </ul>
+            glue_version (str, optional): <p>This value determines which version of Glue this machine learning transform is compatible with. Glue 1.0 is recommended for most customers. If the value is not set, the Glue compatibility defaults to Glue 0.9. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/release-notes.html#release-notes-versions">Glue Versions</a> in the developer guide.</p>
+            max_capacity (float, optional): <p>The number of Glue data processing units (DPUs) that are allocated to task runs for this transform. You can allocate from 2 to 100 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>. </p> <p> <code>MaxCapacity</code> is a mutually exclusive option with <code>NumberOfWorkers</code> and <code>WorkerType</code>.</p> <ul> <li> <p>If either <code>NumberOfWorkers</code> or <code>WorkerType</code> is set, then <code>MaxCapacity</code> cannot be set.</p> </li> <li> <p>If <code>MaxCapacity</code> is set then neither <code>NumberOfWorkers</code> or <code>WorkerType</code> can be set.</p> </li> <li> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p> </li> <li> <p> <code>MaxCapacity</code> and <code>NumberOfWorkers</code> must both be at least 1.</p> </li> </ul> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated when this task runs. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 64GB disk, and 1 executor per worker.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker provides 8 vCPU, 32 GB of memory and a 128GB disk, and 1 executor per worker.</p> </li> </ul> <p> <code>MaxCapacity</code> is a mutually exclusive option with <code>NumberOfWorkers</code> and <code>WorkerType</code>.</p> <ul> <li> <p>If either <code>NumberOfWorkers</code> or <code>WorkerType</code> is set, then <code>MaxCapacity</code> cannot be set.</p> </li> <li> <p>If <code>MaxCapacity</code> is set then neither <code>NumberOfWorkers</code> or <code>WorkerType</code> can be set.</p> </li> <li> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p> </li> <li> <p> <code>MaxCapacity</code> and <code>NumberOfWorkers</code> must both be at least 1.</p> </li> </ul>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>workerType</code> that are allocated when this task runs.</p> <p>If <code>WorkerType</code> is set, then <code>NumberOfWorkers</code> is required (and vice versa).</p>
+            timeout (int, optional): <p>The timeout of the task run for this transform in minutes. This is the maximum time that a task run for this transform can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            max_retries (int, optional): <p>The maximum number of times to retry a task for this transform after a task run fails.</p>
+            tags (dict[str, str], optional): <p>The tags to use with this machine learning transform. You may use tags to limit access to the machine learning transform. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide.</p>
+            transform_encryption (capo_glue.types.transform_encryption.TransformEncryption, optional): <p>The encryption-at-rest settings of the transform that apply to accessing user data. Machine learning transforms can access user data encrypted in Amazon S3 using KMS.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4258,10 +4258,10 @@ class GlueClient:
         """<p>Creates a new partition.</p>
 
         Args:
-            catalog_id: <p>The Amazon Web Services account ID of the catalog in which the partition is to be created.</p>
-            database_name: <p>The name of the metadata database in which the partition is to be created.</p>
-            table_name: <p>The name of the metadata table in which the partition is to be created.</p>
-            partition_input: <p>A <code>PartitionInput</code> structure defining the partition to be created.</p>
+            catalog_id (str, optional): <p>The Amazon Web Services account ID of the catalog in which the partition is to be created.</p>
+            database_name (str): <p>The name of the metadata database in which the partition is to be created.</p>
+            table_name (str): <p>The name of the metadata table in which the partition is to be created.</p>
+            partition_input (capo_glue.types.partition_input.PartitionInput): <p>A <code>PartitionInput</code> structure defining the partition to be created.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4321,10 +4321,10 @@ class GlueClient:
         """<p>Creates a specified partition index in an existing table.</p>
 
         Args:
-            catalog_id: <p>The catalog ID where the table resides.</p>
-            database_name: <p>Specifies the name of a database in which you want to create a partition index.</p>
-            table_name: <p>Specifies the name of a table in which you want to create a partition index.</p>
-            partition_index: <p>Specifies a <code>PartitionIndex</code> structure to create a partition index in an existing table.</p>
+            catalog_id (str, optional): <p>The catalog ID where the table resides.</p>
+            database_name (str): <p>Specifies the name of a database in which you want to create a partition index.</p>
+            table_name (str): <p>Specifies the name of a table in which you want to create a partition index.</p>
+            partition_index (capo_glue.types.partition_index.PartitionIndex): <p>Specifies a <code>PartitionIndex</code> structure to create a partition index in an existing table.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4383,9 +4383,9 @@ class GlueClient:
         """<p>Creates a new registry which may be used to hold a collection of schemas.</p>
 
         Args:
-            registry_name: <p>Name of the registry to be created of max length of 255, and may only contain letters, numbers, hyphen, underscore, dollar sign, or hash mark. No whitespace.</p>
-            description: <p>A description of the registry. If description is not provided, there will not be any default value for this.</p>
-            tags: <p>Amazon Web Services tags that contain a key value pair and may be searched by console, command line, or API.</p>
+            registry_name (str): <p>Name of the registry to be created of max length of 255, and may only contain letters, numbers, hyphen, underscore, dollar sign, or hash mark. No whitespace.</p>
+            description (str, optional): <p>A description of the registry. If description is not provided, there will not be any default value for this.</p>
+            tags (dict[str, str], optional): <p>Amazon Web Services tags that contain a key value pair and may be searched by console, command line, or API.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4449,13 +4449,13 @@ class GlueClient:
         """<p>Creates a new schema set and registers the schema definition. Returns an error if the schema set already exists without actually registering the version.</p> <p>When the schema set is created, a version checkpoint will be set to the first version. Compatibility mode "DISABLED" restricts any additional schema versions from being added after the first schema version. For all other compatibility modes, validation of compatibility settings will be applied only from the second version onwards when the <code>RegisterSchemaVersion</code> API is used.</p> <p>When this API is called without a <code>RegistryId</code>, this will create an entry for a "default-registry" in the registry database tables, if it is not already present.</p>
 
         Args:
-            registry_id: <p> This is a wrapper shape to contain the registry identity fields. If this is not provided, the default registry will be used. The ARN format for the same will be: <code>arn:aws:glue:us-east-2:<customer id>:registry/default-registry:random-5-letter-id</code>.</p>
-            schema_name: <p>Name of the schema to be created of max length of 255, and may only contain letters, numbers, hyphen, underscore, dollar sign, or hash mark. No whitespace.</p>
-            data_format: <p>The data format of the schema definition. Currently <code>AVRO</code>, <code>JSON</code> and <code>PROTOBUF</code> are supported.</p>
-            compatibility: <p>The compatibility mode of the schema. The possible values are:</p> <ul> <li> <p> <i>NONE</i>: No compatibility mode applies. You can use this choice in development scenarios or if you do not know the compatibility mode that you want to apply to schemas. Any new version added will be accepted without undergoing a compatibility check.</p> </li> <li> <p> <i>DISABLED</i>: This compatibility choice prevents versioning for a particular schema. You can use this choice to prevent future versioning of a schema.</p> </li> <li> <p> <i>BACKWARD</i>: This compatibility choice is recommended as it allows data receivers to read both the current and one previous schema version. This means that for instance, a new schema version cannot drop data fields or change the type of these fields, so they can't be read by readers using the previous version.</p> </li> <li> <p> <i>BACKWARD_ALL</i>: This compatibility choice allows data receivers to read both the current and all previous schema versions. You can use this choice when you need to delete fields or add optional fields, and check compatibility against all previous schema versions. </p> </li> <li> <p> <i>FORWARD</i>: This compatibility choice allows data receivers to read both the current and one next schema version, but not necessarily later versions. You can use this choice when you need to add fields or delete optional fields, but only check compatibility against the last schema version.</p> </li> <li> <p> <i>FORWARD_ALL</i>: This compatibility choice allows data receivers to read written by producers of any new registered schema. You can use this choice when you need to add fields or delete optional fields, and check compatibility against all previous schema versions.</p> </li> <li> <p> <i>FULL</i>: This compatibility choice allows data receivers to read data written by producers using the previous or next version of the schema, but not necessarily earlier or later versions. You can use this choice when you need to add or remove optional fields, but only check compatibility against the last schema version.</p> </li> <li> <p> <i>FULL_ALL</i>: This compatibility choice allows data receivers to read data written by producers using all previous schema versions. You can use this choice when you need to add or remove optional fields, and check compatibility against all previous schema versions.</p> </li> </ul>
-            description: <p>An optional description of the schema. If description is not provided, there will not be any automatic default value for this.</p>
-            tags: <p>Amazon Web Services tags that contain a key value pair and may be searched by console, command line, or API. If specified, follows the Amazon Web Services tags-on-create pattern.</p>
-            schema_definition: <p>The schema definition using the <code>DataFormat</code> setting for <code>SchemaName</code>.</p>
+            registry_id (capo_glue.types.registry_id.RegistryId, optional): <p> This is a wrapper shape to contain the registry identity fields. If this is not provided, the default registry will be used. The ARN format for the same will be: <code>arn:aws:glue:us-east-2:<customer id>:registry/default-registry:random-5-letter-id</code>.</p>
+            schema_name (str): <p>Name of the schema to be created of max length of 255, and may only contain letters, numbers, hyphen, underscore, dollar sign, or hash mark. No whitespace.</p>
+            data_format (capo_glue.types.data_format.DataFormat): <p>The data format of the schema definition. Currently <code>AVRO</code>, <code>JSON</code> and <code>PROTOBUF</code> are supported.</p>
+            compatibility (capo_glue.types.compatibility.Compatibility, optional): <p>The compatibility mode of the schema. The possible values are:</p> <ul> <li> <p> <i>NONE</i>: No compatibility mode applies. You can use this choice in development scenarios or if you do not know the compatibility mode that you want to apply to schemas. Any new version added will be accepted without undergoing a compatibility check.</p> </li> <li> <p> <i>DISABLED</i>: This compatibility choice prevents versioning for a particular schema. You can use this choice to prevent future versioning of a schema.</p> </li> <li> <p> <i>BACKWARD</i>: This compatibility choice is recommended as it allows data receivers to read both the current and one previous schema version. This means that for instance, a new schema version cannot drop data fields or change the type of these fields, so they can't be read by readers using the previous version.</p> </li> <li> <p> <i>BACKWARD_ALL</i>: This compatibility choice allows data receivers to read both the current and all previous schema versions. You can use this choice when you need to delete fields or add optional fields, and check compatibility against all previous schema versions. </p> </li> <li> <p> <i>FORWARD</i>: This compatibility choice allows data receivers to read both the current and one next schema version, but not necessarily later versions. You can use this choice when you need to add fields or delete optional fields, but only check compatibility against the last schema version.</p> </li> <li> <p> <i>FORWARD_ALL</i>: This compatibility choice allows data receivers to read written by producers of any new registered schema. You can use this choice when you need to add fields or delete optional fields, and check compatibility against all previous schema versions.</p> </li> <li> <p> <i>FULL</i>: This compatibility choice allows data receivers to read data written by producers using the previous or next version of the schema, but not necessarily earlier or later versions. You can use this choice when you need to add or remove optional fields, but only check compatibility against the last schema version.</p> </li> <li> <p> <i>FULL_ALL</i>: This compatibility choice allows data receivers to read data written by producers using all previous schema versions. You can use this choice when you need to add or remove optional fields, and check compatibility against all previous schema versions.</p> </li> </ul>
+            description (str, optional): <p>An optional description of the schema. If description is not provided, there will not be any automatic default value for this.</p>
+            tags (dict[str, str], optional): <p>Amazon Web Services tags that contain a key value pair and may be searched by console, command line, or API. If specified, follows the Amazon Web Services tags-on-create pattern.</p>
+            schema_definition (str, optional): <p>The schema definition using the <code>DataFormat</code> setting for <code>SchemaName</code>.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4519,9 +4519,9 @@ class GlueClient:
         """<p>Transforms a directed acyclic graph (DAG) into code.</p>
 
         Args:
-            dag_nodes: <p>A list of the nodes in the DAG.</p>
-            dag_edges: <p>A list of the edges in the DAG.</p>
-            language: <p>The programming language of the resulting code from the DAG.</p>
+            dag_nodes (list[capo_glue.types.code_gen_node.CodeGenNode], optional): <p>A list of the nodes in the DAG.</p>
+            dag_edges (list[capo_glue.types.code_gen_edge.CodeGenEdge], optional): <p>A list of the edges in the DAG.</p>
+            language (capo_glue.types.language.Language, optional): <p>The programming language of the resulting code from the DAG.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -4573,8 +4573,8 @@ class GlueClient:
         """<p>Creates a new security configuration. A security configuration is a set of security properties that can be used by Glue. You can use a security configuration to encrypt data at rest. For information about using security configurations in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html">Encrypting Data Written by Crawlers, Jobs, and Development Endpoints</a>.</p>
 
         Args:
-            name: <p>The name for the new security configuration.</p>
-            encryption_configuration: <p>The encryption configuration for the new security configuration.</p>
+            name (str): <p>The name for the new security configuration.</p>
+            encryption_configuration (capo_glue.types.encryption_configuration.EncryptionConfiguration): <p>The encryption configuration for the new security configuration.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4653,22 +4653,22 @@ class GlueClient:
         """<p>Creates a new session.</p>
 
         Args:
-            id: <p>The ID of the session request. </p>
-            description: <p>The description of the session. </p>
-            role: <p>The IAM Role ARN </p>
-            command: <p>The <code>SessionCommand</code> that runs the job. </p>
-            timeout: <p> The number of minutes before session times out. Default for Spark ETL jobs is 48 hours (2880 minutes). Consult the documentation for other job types. </p>
-            idle_timeout: <p> The number of minutes when idle before session times out. Default for Spark ETL jobs is value of Timeout. Consult the documentation for other job types. </p>
-            default_arguments: <p>A map array of key-value pairs. Max is 75 pairs. </p>
-            connections: <p>The number of connections to use for the session. </p>
-            max_capacity: <p>The number of Glue data processing units (DPUs) that can be allocated when the job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB memory. </p>
-            number_of_workers: <p>The number of workers of a defined <code>WorkerType</code> to use for the session. </p>
-            worker_type: <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray notebooks.</p> <ul> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
-            security_configuration: <p>The name of the SecurityConfiguration structure to be used with the session </p>
-            glue_version: <p>The Glue version determines the versions of Apache Spark and Python that Glue supports. The GlueVersion must be greater than 2.0. </p>
-            tags: <p>The map of key value pairs (tags) belonging to the session.</p>
-            request_origin: <p>The origin of the request. </p>
-            session_type: <p>The type of session to create.</p>
+            id (str): <p>The ID of the session request. </p>
+            description (str, optional): <p>The description of the session. </p>
+            role (str): <p>The IAM Role ARN </p>
+            command (capo_glue.types.session_command.SessionCommand): <p>The <code>SessionCommand</code> that runs the job. </p>
+            timeout (int, optional): <p> The number of minutes before session times out. Default for Spark ETL jobs is 48 hours (2880 minutes). Consult the documentation for other job types. </p>
+            idle_timeout (int, optional): <p> The number of minutes when idle before session times out. Default for Spark ETL jobs is value of Timeout. Consult the documentation for other job types. </p>
+            default_arguments (dict[str, str], optional): <p>A map array of key-value pairs. Max is 75 pairs. </p>
+            connections (capo_glue.types.connections_list.ConnectionsList, optional): <p>The number of connections to use for the session. </p>
+            max_capacity (float, optional): <p>The number of Glue data processing units (DPUs) that can be allocated when the job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB memory. </p>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>WorkerType</code> to use for the session. </p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray notebooks.</p> <ul> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
+            security_configuration (str, optional): <p>The name of the SecurityConfiguration structure to be used with the session </p>
+            glue_version (str, optional): <p>The Glue version determines the versions of Apache Spark and Python that Glue supports. The GlueVersion must be greater than 2.0. </p>
+            tags (dict[str, str], optional): <p>The map of key value pairs (tags) belonging to the session.</p>
+            request_origin (str, optional): <p>The origin of the request. </p>
+            session_type (capo_glue.types.session_type.SessionType, optional): <p>The type of session to create.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4763,13 +4763,13 @@ class GlueClient:
         """<p>Creates a new table definition in the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which to create the <code>Table</code>. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The catalog database in which to create the new table. For Hive compatibility, this name is entirely lowercase.</p>
-            name: <p>The unique identifier for the table within the specified database that will be created in the Glue Data Catalog.</p>
-            table_input: <p>The <code>TableInput</code> object that defines the metadata table to create in the catalog.</p>
-            partition_indexes: <p>A list of partition indexes, <code>PartitionIndex</code> structures, to create in the table.</p>
-            transaction_id: <p>The ID of the transaction.</p>
-            open_table_format_input: <p>Specifies an <code>OpenTableFormatInput</code> structure when creating an open format table.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to create the <code>Table</code>. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The catalog database in which to create the new table. For Hive compatibility, this name is entirely lowercase.</p>
+            name (str, optional): <p>The unique identifier for the table within the specified database that will be created in the Glue Data Catalog.</p>
+            table_input (capo_glue.types.table_input.TableInput, optional): <p>The <code>TableInput</code> object that defines the metadata table to create in the catalog.</p>
+            partition_indexes (list[capo_glue.types.partition_index.PartitionIndex], optional): <p>A list of partition indexes, <code>PartitionIndex</code> structures, to create in the table.</p>
+            transaction_id (str, optional): <p>The ID of the transaction.</p>
+            open_table_format_input (capo_glue.types.open_table_format_input.OpenTableFormatInput, optional): <p>Specifies an <code>OpenTableFormatInput</code> structure when creating an open format table.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4840,11 +4840,11 @@ class GlueClient:
         """<p>Creates a new table optimizer for a specific function. </p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            type: <p>The type of table optimizer.</p>
-            table_optimizer_configuration: <p>A <code>TableOptimizerConfiguration</code> object representing the configuration of a table optimizer.</p>
+            catalog_id (str): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            type (capo_glue.types.table_optimizer_type.TableOptimizerType): <p>The type of table optimizer.</p>
+            table_optimizer_configuration (capo_glue.types.table_optimizer_configuration.TableOptimizerConfiguration): <p>A <code>TableOptimizerConfiguration</code> object representing the configuration of a table optimizer.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4914,16 +4914,16 @@ class GlueClient:
         """<p>Creates a new trigger.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.</p>
 
         Args:
-            name: <p>The name of the trigger.</p>
-            workflow_name: <p>The name of the workflow associated with the trigger.</p>
-            type: <p>The type of the new trigger.</p>
-            schedule: <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p> <p>This field is required when the trigger type is SCHEDULED.</p>
-            predicate: <p>A predicate to specify when the new trigger should fire.</p> <p>This field is required when the trigger type is <code>CONDITIONAL</code>.</p>
-            actions: <p>The actions initiated by this trigger when it fires.</p>
-            description: <p>A description of the new trigger.</p>
-            start_on_creation: <p>Set to <code>true</code> to start <code>SCHEDULED</code> and <code>CONDITIONAL</code> triggers when created. True is not supported for <code>ON_DEMAND</code> triggers.</p>
-            tags: <p>The tags to use with this trigger. You may use tags to limit access to the trigger. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide. </p>
-            event_batching_condition: <p>Batch condition that must be met (specified number of events received or batch time window expired) before EventBridge event trigger fires.</p>
+            name (str): <p>The name of the trigger.</p>
+            workflow_name (str, optional): <p>The name of the workflow associated with the trigger.</p>
+            type (capo_glue.types.trigger_type.TriggerType): <p>The type of the new trigger.</p>
+            schedule (str, optional): <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p> <p>This field is required when the trigger type is SCHEDULED.</p>
+            predicate (capo_glue.types.predicate.Predicate, optional): <p>A predicate to specify when the new trigger should fire.</p> <p>This field is required when the trigger type is <code>CONDITIONAL</code>.</p>
+            actions (list[capo_glue.types.action.Action]): <p>The actions initiated by this trigger when it fires.</p>
+            description (str, optional): <p>A description of the new trigger.</p>
+            start_on_creation (bool, optional): <p>Set to <code>true</code> to start <code>SCHEDULED</code> and <code>CONDITIONAL</code> triggers when created. True is not supported for <code>ON_DEMAND</code> triggers.</p>
+            tags (dict[str, str], optional): <p>The tags to use with this trigger. You may use tags to limit access to the trigger. For more information about tags in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a> in the developer guide. </p>
+            event_batching_condition (capo_glue.types.event_batching_condition.EventBatchingCondition, optional): <p>Batch condition that must be met (specified number of events received or batch time window expired) before EventBridge event trigger fires.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -4996,10 +4996,10 @@ class GlueClient:
         """<p>Creates an Glue usage profile.</p>
 
         Args:
-            name: <p>The name of the usage profile.</p>
-            description: <p>A description of the usage profile.</p>
-            configuration: <p>A <code>ProfileConfiguration</code> object specifying the job and session values for the profile.</p>
-            tags: <p>A list of tags applied to the usage profile.</p>
+            name (str): <p>The name of the usage profile.</p>
+            description (str, optional): <p>A description of the usage profile.</p>
+            configuration (capo_glue.types.profile_configuration.ProfileConfiguration): <p>A <code>ProfileConfiguration</code> object specifying the job and session values for the profile.</p>
+            tags (dict[str, str], optional): <p>A list of tags applied to the usage profile.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -5058,9 +5058,9 @@ class GlueClient:
         """<p>Creates a new function definition in the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which to create the function. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which to create the function.</p>
-            function_input: <p>A <code>FunctionInput</code> object that defines the function to create in the Data Catalog.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to create the function. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which to create the function.</p>
+            function_input (capo_glue.types.user_defined_function_input.UserDefinedFunctionInput): <p>A <code>FunctionInput</code> object that defines the function to create in the Data Catalog.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -5124,11 +5124,11 @@ class GlueClient:
         """<p>Creates a new workflow.</p>
 
         Args:
-            name: <p>The name to be assigned to the workflow. It should be unique within your account.</p>
-            description: <p>A description of the workflow.</p>
-            default_run_properties: <p>A collection of properties to be used as part of each execution of the workflow.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
-            tags: <p>The tags to be used with this workflow.</p>
-            max_concurrent_runs: <p>You can use this parameter to prevent unwanted multiple updates to data, to control costs, or in some cases, to prevent exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.</p>
+            name (str): <p>The name to be assigned to the workflow. It should be unique within your account.</p>
+            description (str, optional): <p>A description of the workflow.</p>
+            default_run_properties (dict[str, str], optional): <p>A collection of properties to be used as part of each execution of the workflow.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
+            tags (dict[str, str], optional): <p>The tags to be used with this workflow.</p>
+            max_concurrent_runs (int, optional): <p>You can use this parameter to prevent unwanted multiple updates to data, to control costs, or in some cases, to prevent exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -5186,7 +5186,7 @@ class GlueClient:
         """<p>Deletes an asset from Glue Data Catalog.</p>
 
         Args:
-            identifier: <p>The unique identifier of the asset to delete.</p>
+            identifier (str): <p>The unique identifier of the asset to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5242,10 +5242,10 @@ class GlueClient:
         """<p>Deletes a form attachment from an asset in Glue Data Catalog.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset from which to delete the attachment.</p>
-            iterable_form_name: <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the attachment is deleted from an item within the iterable form rather than from the asset itself.</p>
-            item_identifier: <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
-            attachment_name: <p>The name of the attachment to delete.</p>
+            asset_identifier (str): <p>The unique identifier of the asset from which to delete the attachment.</p>
+            iterable_form_name (str, optional): <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the attachment is deleted from an item within the iterable form rather than from the asset itself.</p>
+            item_identifier (str, optional): <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
+            attachment_name (str): <p>The name of the attachment to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5300,7 +5300,7 @@ class GlueClient:
         """<p>Deletes an existing blueprint.</p>
 
         Args:
-            name: <p>The name of the blueprint to delete.</p>
+            name (str): <p>The name of the blueprint to delete.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -5347,7 +5347,7 @@ class GlueClient:
         """<p>Removes the specified catalog from the Glue Data Catalog.</p> <p>After completing this operation, you no longer have access to the databases, tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted catalog. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources before calling the <code>DeleteCatalog</code> operation, use <code>DeleteTableVersion</code> (or <code>BatchDeleteTableVersion</code>), <code>DeletePartition</code> (or <code>BatchDeletePartition</code>), <code>DeleteTable</code> (or <code>BatchDeleteTable</code>), <code>DeleteUserDefinedFunction</code> and <code>DeleteDatabase</code> to delete any resources that belong to the catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog.</p>
+            catalog_id (str): <p>The ID of the catalog.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5399,7 +5399,7 @@ class GlueClient:
         """<p>Removes a classifier from the Data Catalog.</p>
 
         Args:
-            name: <p>Name of the classifier to remove.</p>
+            name (str): <p>Name of the classifier to remove.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5451,11 +5451,11 @@ class GlueClient:
         """<p>Delete the partition column statistics of a column.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>DeletePartition</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            partition_values: <p>A list of partition values identifying the partition.</p>
-            column_name: <p>Name of the column.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            partition_values (list[str]): <p>A list of partition values identifying the partition.</p>
+            column_name (str): <p>Name of the column.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5514,10 +5514,10 @@ class GlueClient:
         """<p>Retrieves table statistics of columns.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>DeleteTable</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            column_name: <p>The name of the column.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            column_name (str): <p>The name of the column.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5574,9 +5574,9 @@ class GlueClient:
         """<p>Deletes settings for a column statistics task.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to delete column statistics.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to delete column statistics.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5629,8 +5629,8 @@ class GlueClient:
         """<p>Deletes a connection from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            connection_name: <p>The name of the connection to delete.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            connection_name (str): <p>The name of the connection to delete.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5678,7 +5678,7 @@ class GlueClient:
         """<p>Deletes a custom connection type in Glue.</p> <p>The connection type must exist and be registered before it can be deleted. This operation supports cleanup of connection type resources and helps maintain proper lifecycle management of custom connection types.</p>
 
         Args:
-            connection_type: <p>The name of the connection type to delete. Must reference an existing registered connection type.</p>
+            connection_type (str): <p>The name of the connection type to delete. Must reference an existing registered connection type.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5728,7 +5728,7 @@ class GlueClient:
         """<p>Removes a specified crawler from the Glue Data Catalog, unless the crawler state is <code>RUNNING</code>.</p>
 
         Args:
-            name: <p>The name of the crawler to remove.</p>
+            name (str): <p>The name of the crawler to remove.</p>
 
         Raises:
             capo_glue.errors.crawler_running_exception.CrawlerRunningException: <p>The operation cannot be performed because the crawler is already running.</p>
@@ -5776,7 +5776,7 @@ class GlueClient:
         """<p>Deletes a custom pattern by specifying its name.</p>
 
         Args:
-            name: <p>The name of the custom pattern that you want to delete.</p>
+            name (str): <p>The name of the custom pattern that you want to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5828,8 +5828,8 @@ class GlueClient:
         """<p>Removes a specified database from a Data Catalog.</p> <note> <p>After completing this operation, you no longer have access to the tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted database. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources, before calling <code>DeleteDatabase</code>, use <code>DeleteTableVersion</code> or <code>BatchDeleteTableVersion</code>, <code>DeletePartition</code> or <code>BatchDeletePartition</code>, <code>DeleteUserDefinedFunction</code>, and <code>DeleteTable</code> or <code>BatchDeleteTable</code>, to delete any resources that belong to the database.</p> </note>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            name: <p>The name of the database to delete. For Hive compatibility, this must be all lowercase.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>The name of the database to delete. For Hive compatibility, this must be all lowercase.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -5882,7 +5882,7 @@ class GlueClient:
         """<p>Deletes a data quality evaluation configuration.</p>
 
         Args:
-            name: <p>The name of the data quality evaluation configuration to delete.</p>
+            name (str): <p>The name of the data quality evaluation configuration to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5931,7 +5931,7 @@ class GlueClient:
         """<p>Deletes a data quality ruleset.</p>
 
         Args:
-            name: <p>A name for the data quality ruleset.</p>
+            name (str): <p>A name for the data quality ruleset.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -5979,7 +5979,7 @@ class GlueClient:
         """<p>Deletes a specified development endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the <code>DevEndpoint</code>.</p>
+            endpoint_name (str): <p>The name of the <code>DevEndpoint</code>.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -6027,7 +6027,7 @@ class GlueClient:
         """<p>Deletes a form type from Glue Data Catalog. A form type cannot be deleted if it is still referenced by an asset type.</p>
 
         Args:
-            identifier: <p>The identifier of the form type to delete.</p>
+            identifier (str): <p>The identifier of the form type to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6077,7 +6077,7 @@ class GlueClient:
         """<p>Deletes a business glossary from Glue Data Catalog. A glossary cannot be deleted if it still contains glossary terms.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary to delete.</p>
+            identifier (str): <p>The unique identifier of the glossary to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6127,7 +6127,7 @@ class GlueClient:
         """<p>Deletes a glossary term from Glue Data Catalog.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary term to delete.</p>
+            identifier (str): <p>The unique identifier of the glossary term to delete.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6219,7 +6219,7 @@ class GlueClient:
         """<p>Deletes the specified Zero-ETL integration.</p>
 
         Args:
-            integration_identifier: <p>The Amazon Resource Name (ARN) for the integration.</p>
+            integration_identifier (str): <p>The Amazon Resource Name (ARN) for the integration.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6274,7 +6274,7 @@ class GlueClient:
         """<p>This API is used for deleting the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target).</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6326,8 +6326,8 @@ class GlueClient:
         """<p>Deletes the table properties that have been created for the tables that need to be replicated.</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
-            table_name: <p>The name of the table to be replicated.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
+            table_name (str): <p>The name of the table to be replicated.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6379,7 +6379,7 @@ class GlueClient:
         """<p>Deletes a specified job definition. If the job definition is not found, no exception is thrown.</p>
 
         Args:
-            job_name: <p>The name of the job definition to delete.</p>
+            job_name (str): <p>The name of the job definition to delete.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -6424,7 +6424,7 @@ class GlueClient:
         """<p>Deletes an Glue machine learning transform. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. If you no longer need a transform, you can delete it by calling <code>DeleteMLTransforms</code>. However, any Glue jobs that still reference the deleted transform will no longer succeed.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the transform to delete.</p>
+            transform_id (str): <p>The unique identifier of the transform to delete.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -6477,10 +6477,10 @@ class GlueClient:
         """<p>Deletes a specified partition.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partition to be deleted resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the table in question resides.</p>
-            table_name: <p>The name of the table that contains the partition to be deleted.</p>
-            partition_values: <p>The values that define the partition.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partition to be deleted resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the table in question resides.</p>
+            table_name (str): <p>The name of the table that contains the partition to be deleted.</p>
+            partition_values (list[str]): <p>The values that define the partition.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -6537,10 +6537,10 @@ class GlueClient:
         """<p>Deletes a specified partition index from an existing table.</p>
 
         Args:
-            catalog_id: <p>The catalog ID where the table resides.</p>
-            database_name: <p>Specifies the name of a database from which you want to delete a partition index.</p>
-            table_name: <p>Specifies the name of a table from which you want to delete a partition index.</p>
-            index_name: <p>The name of the partition index to be deleted.</p>
+            catalog_id (str, optional): <p>The catalog ID where the table resides.</p>
+            database_name (str): <p>Specifies the name of a database from which you want to delete a partition index.</p>
+            table_name (str): <p>Specifies the name of a table from which you want to delete a partition index.</p>
+            index_name (str): <p>The name of the partition index to be deleted.</p>
 
         Raises:
             capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
@@ -6594,7 +6594,7 @@ class GlueClient:
         """<p>Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the <code>GetRegistry</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the <code>UpdateRegistry</code>, <code>CreateSchema</code>, <code>UpdateSchema</code>, and <code>RegisterSchemaVersion</code> APIs. </p>
 
         Args:
-            registry_id: <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
+            registry_id (capo_glue.types.registry_id.RegistryId): <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6647,8 +6647,8 @@ class GlueClient:
         """<p>Deletes a specified policy.</p> <p>To restrict who can delete the Data Catalog resource policy, use a <code>Deny</code> statement for <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal.</p>
 
         Args:
-            policy_hash_condition: <p>The hash value returned when this policy was set.</p>
-            resource_arn: <p>The ARN of the Glue resource for the resource policy to be deleted.</p>
+            policy_hash_condition (str, optional): <p>The hash value returned when this policy was set.</p>
+            resource_arn (str, optional): <p>The ARN of the Glue resource for the resource policy to be deleted.</p>
 
         Raises:
             capo_glue.errors.condition_check_failure_exception.ConditionCheckFailureException: <p>A specified condition was not satisfied.</p>
@@ -6699,7 +6699,7 @@ class GlueClient:
         """<p>Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call <code>GetSchema</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the <code>GetSchemaByDefinition</code>, and <code>RegisterSchemaVersion</code> APIs.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6748,8 +6748,8 @@ class GlueClient:
         """<p>Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned. Calling the <code>GetSchemaVersions</code> API after this call will list the status of the deleted versions.</p> <p>When the range of version numbers contain check pointed version, the API will return a 409 conflict and will not proceed with the deletion. You have to remove the checkpoint first using the <code>DeleteSchemaCheckpoint</code> API before using this API.</p> <p>You cannot use the <code>DeleteSchemaVersions</code> API to delete the first schema version in the schema set. The first schema version can only be deleted by the <code>DeleteSchema</code> API. This operation will also delete the attached <code>SchemaVersionMetadata</code> under the schema versions. Hard deletes will be enforced on the database.</p> <p>If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
-            versions: <p>A version range may be supplied which may be of the format:</p> <ul> <li> <p>a single version number, 5</p> </li> <li> <p>a range, 5-8 : deletes versions 5, 6, 7, 8</p> </li> </ul>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
+            versions (str): <p>A version range may be supplied which may be of the format:</p> <ul> <li> <p>a single version number, 5</p> </li> <li> <p>a range, 5-8 : deletes versions 5, 6, 7, 8</p> </li> </ul>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6798,7 +6798,7 @@ class GlueClient:
         """<p>Deletes a specified security configuration.</p>
 
         Args:
-            name: <p>The name of the security configuration to delete.</p>
+            name (str): <p>The name of the security configuration to delete.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -6849,8 +6849,8 @@ class GlueClient:
         """<p>Deletes the session.</p>
 
         Args:
-            id: <p>The ID of the session to be deleted.</p>
-            request_origin: <p>The name of the origin of the delete session request.</p>
+            id (str): <p>The ID of the session to be deleted.</p>
+            request_origin (str, optional): <p>The name of the origin of the delete session request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -6907,10 +6907,10 @@ class GlueClient:
         """<p>Removes a table definition from the Data Catalog.</p> <note> <p>After completing this operation, you no longer have access to the table versions and partitions that belong to the deleted table. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources, before calling <code>DeleteTable</code>, use <code>DeleteTableVersion</code> or <code>BatchDeleteTableVersion</code>, and <code>DeletePartition</code> or <code>BatchDeletePartition</code>, to delete any resources that belong to the table.</p> </note>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            name: <p>The name of the table to be deleted. For Hive compatibility, this name is entirely lowercase.</p>
-            transaction_id: <p>The transaction ID at which to delete the table contents.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            name (str): <p>The name of the table to be deleted. For Hive compatibility, this name is entirely lowercase.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to delete the table contents.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -6970,10 +6970,10 @@ class GlueClient:
         """<p>Deletes an optimizer and all associated metadata for a table. The optimization will no longer be performed on the table.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            type: <p>The type of table optimizer.</p>
+            catalog_id (str): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            type (capo_glue.types.table_optimizer_type.TableOptimizerType): <p>The type of table optimizer.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7030,10 +7030,10 @@ class GlueClient:
         """<p>Deletes a specified version of a table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            table_name: <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
-            version_id: <p>The ID of the table version to be deleted. A <code>VersionID</code> is a string representation of an integer. Each version is incremented by 1.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            table_name (str): <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
+            version_id (str): <p>The ID of the table version to be deleted. A <code>VersionID</code> is a string representation of an integer. Each version is incremented by 1.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -7085,7 +7085,7 @@ class GlueClient:
         """<p>Deletes a specified trigger. If the trigger is not found, no exception is thrown.</p>
 
         Args:
-            name: <p>The name of the trigger to delete.</p>
+            name (str): <p>The name of the trigger to delete.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -7133,7 +7133,7 @@ class GlueClient:
         """<p>Deletes the Glue specified usage profile.</p>
 
         Args:
-            name: <p>The name of the usage profile to delete.</p>
+            name (str): <p>The name of the usage profile to delete.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -7185,9 +7185,9 @@ class GlueClient:
         """<p>Deletes an existing function definition from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the function to be deleted is located. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the function is located.</p>
-            function_name: <p>The name of the function definition to be deleted.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the function to be deleted is located. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the function is located.</p>
+            function_name (str): <p>The name of the function definition to be deleted.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -7238,7 +7238,7 @@ class GlueClient:
         """<p>Deletes a workflow.</p>
 
         Args:
-            name: <p>Name of the workflow to be deleted.</p>
+            name (str): <p>Name of the workflow to be deleted.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -7286,7 +7286,7 @@ class GlueClient:
         """<p>The <code>DescribeConnectionType</code> API provides full details of the supported options for a given connection type in Glue. The response includes authentication configuration details that show supported authentication types and properties, and RestConfiguration for custom REST-based connection types registered via <code>RegisterConnectionType</code>.</p> <p>See also: <code>ListConnectionTypes</code>, <code>RegisterConnectionType</code>, <code>DeleteConnectionType</code> </p>
 
         Args:
-            connection_type: <p>The name of the connection type to be described.</p>
+            connection_type (str): <p>The name of the connection type to be described.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7342,11 +7342,11 @@ class GlueClient:
         """<p>Provides details regarding the entity used with the connection type, with a description of the data model for each field in the selected entity.</p> <p> The response includes all the fields which make up the entity.</p>
 
         Args:
-            connection_name: <p>The name of the connection that contains the connection type credentials.</p>
-            catalog_id: <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
-            entity_name: <p>The name of the entity that you want to describe from the connection type.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            data_store_api_version: <p>The version of the API used for the data store.</p>
+            connection_name (str): <p>The name of the connection that contains the connection type credentials.</p>
+            catalog_id (str, optional): <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
+            entity_name (str): <p>The name of the entity that you want to describe from the connection type.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            data_store_api_version (str, optional): <p>The version of the API used for the data store.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7441,10 +7441,10 @@ class GlueClient:
         """<p>Returns a list of inbound integrations for the specified integration.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration.</p>
-            marker: <p>A token to specify where to start paginating. This is the marker from a previously truncated response.</p>
-            max_records: <p>The total number of items to return in the output.</p>
-            target_arn: <p>The Amazon Resource Name (ARN) of the target resource in the integration.</p>
+            integration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the integration.</p>
+            marker (str, optional): <p>A token to specify where to start paginating. This is the marker from a previously truncated response.</p>
+            max_records (int, optional): <p>The total number of items to return in the output.</p>
+            target_arn (str, optional): <p>The Amazon Resource Name (ARN) of the target resource in the integration.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7510,10 +7510,10 @@ class GlueClient:
         """<p>The API is used to retrieve a list of integrations.</p>
 
         Args:
-            integration_identifier: <p>The Amazon Resource Name (ARN) for the integration.</p>
-            marker: <p>A value that indicates the starting point for the next set of response records in a subsequent request.</p>
-            max_records: <p>The total number of items to return in the output.</p>
-            filters: <p>A list of key and values, to filter down the results. Supported keys are "Status", "IntegrationName", and "SourceArn". IntegrationName is limited to only one value.</p>
+            integration_identifier (str, optional): <p>The Amazon Resource Name (ARN) for the integration.</p>
+            marker (str, optional): <p>A value that indicates the starting point for the next set of response records in a subsequent request.</p>
+            max_records (int, optional): <p>The total number of items to return in the output.</p>
+            filters (list[capo_glue.types.integration_filter.IntegrationFilter], optional): <p>A list of key and values, to filter down the results. Supported keys are "Status", "IntegrationName", and "SourceArn". IntegrationName is limited to only one value.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7578,11 +7578,11 @@ class GlueClient:
         """<p>Removes the association of one or more glossary terms from an asset in Glue Data Catalog.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset to disassociate glossary terms from.</p>
-            iterable_form_name: <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the glossary terms are disassociated from an item within the iterable form rather than the asset itself.</p>
-            item_identifier: <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
-            glossary_term_identifiers: <p>The list of glossary term identifiers to disassociate from the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            asset_identifier (str): <p>The unique identifier of the asset to disassociate glossary terms from.</p>
+            iterable_form_name (str, optional): <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the glossary terms are disassociated from an item within the iterable form rather than the asset itself.</p>
+            item_identifier (str, optional): <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
+            glossary_term_identifiers (list[str]): <p>The list of glossary term identifiers to disassociate from the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7640,7 +7640,7 @@ class GlueClient:
         """<p>Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional attachments, and associated glossary terms.</p>
 
         Args:
-            identifier: <p>The unique identifier of the asset to retrieve.</p>
+            identifier (str): <p>The unique identifier of the asset to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7685,7 +7685,7 @@ class GlueClient:
         """<p>Retrieves an asset type in Glue Data Catalog by its identifier.</p>
 
         Args:
-            identifier: <p>The identifier of the asset type to retrieve.</p>
+            identifier (str): <p>The identifier of the asset type to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -7740,9 +7740,9 @@ class GlueClient:
         """<p>Retrieves the details of a blueprint.</p>
 
         Args:
-            name: <p>The name of the blueprint.</p>
-            include_blueprint: <p>Specifies whether or not to include the blueprint in the response.</p>
-            include_parameter_spec: <p>Specifies whether or not to include the parameter specification.</p>
+            name (str): <p>The name of the blueprint.</p>
+            include_blueprint (bool, optional): <p>Specifies whether or not to include the blueprint in the response.</p>
+            include_parameter_spec (bool, optional): <p>Specifies whether or not to include the parameter specification.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -7795,8 +7795,8 @@ class GlueClient:
         """<p>Retrieves the details of a blueprint run.</p>
 
         Args:
-            blueprint_name: <p>The name of the blueprint.</p>
-            run_id: <p>The run ID for the blueprint run you want to retrieve.</p>
+            blueprint_name (str): <p>The name of the blueprint.</p>
+            run_id (str): <p>The run ID for the blueprint run you want to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -7846,9 +7846,9 @@ class GlueClient:
         """<p>Retrieves the details of blueprint runs for a specified blueprint.</p>
 
         Args:
-            blueprint_name: <p>The name of the blueprint.</p>
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
+            blueprint_name (str): <p>The name of the blueprint.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -7924,7 +7924,7 @@ class GlueClient:
         """<p>The name of the Catalog to retrieve. This should be all lowercase.</p>
 
         Args:
-            catalog_id: <p>The ID of the parent catalog in which the catalog resides. If none is provided, the Amazon Web Services Account Number is used by default.</p>
+            catalog_id (str): <p>The ID of the parent catalog in which the catalog resides. If none is provided, the Amazon Web Services Account Number is used by default.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -8017,7 +8017,7 @@ class GlueClient:
         """<p>Retrieves the status of a migration operation.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog to migrate. Currently, this should be the Amazon Web Services account ID.</p>
+            catalog_id (str, optional): <p>The ID of the catalog to migrate. Currently, this should be the Amazon Web Services account ID.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -8074,12 +8074,12 @@ class GlueClient:
         """<p>Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated catalog use case, this operation returns the list of catalogs mapped to Redshift databases in the Redshift namespace catalog.</p>
 
         Args:
-            parent_catalog_id: <p>The ID of the parent catalog in which the catalog resides. If none is provided, the Amazon Web Services Account Number is used by default.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum number of catalogs to return in one response.</p>
-            recursive: <p>Whether to list all catalogs across the catalog hierarchy, starting from the <code>ParentCatalogId</code>. Defaults to <code>false</code> . When <code>true</code>, all catalog objects in the <code>ParentCatalogID</code> hierarchy are enumerated in the response.</p>
-            include_root: <p>Whether to list the default catalog in the account and region in the response. Defaults to <code>false</code>. When <code>true</code> and <code>ParentCatalogId = NULL | Amazon Web Services Account ID</code>, all catalogs and the default catalog are enumerated in the response.</p> <p>When the <code>ParentCatalogId</code> is not equal to null, and this attribute is passed as <code>false</code> or <code>true</code>, an <code>InvalidInputException</code> is thrown.</p>
-            has_databases: <p>When <code>true</code>, the response only includes catalogs that can contain databases. Some catalogs are organizational containers that hold only other catalogs, not databases. When this parameter is set to <code>true</code>, those container-only catalogs are excluded, and only catalogs capable of containing databases are returned. Defaults to <code>false</code>.</p>
+            parent_catalog_id (str, optional): <p>The ID of the parent catalog in which the catalog resides. If none is provided, the Amazon Web Services Account Number is used by default.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of catalogs to return in one response.</p>
+            recursive (bool, optional): <p>Whether to list all catalogs across the catalog hierarchy, starting from the <code>ParentCatalogId</code>. Defaults to <code>false</code> . When <code>true</code>, all catalog objects in the <code>ParentCatalogID</code> hierarchy are enumerated in the response.</p>
+            include_root (bool, optional): <p>Whether to list the default catalog in the account and region in the response. Defaults to <code>false</code>. When <code>true</code> and <code>ParentCatalogId = NULL | Amazon Web Services Account ID</code>, all catalogs and the default catalog are enumerated in the response.</p> <p>When the <code>ParentCatalogId</code> is not equal to null, and this attribute is passed as <code>false</code> or <code>true</code>, an <code>InvalidInputException</code> is thrown.</p>
+            has_databases (bool, optional): <p>When <code>true</code>, the response only includes catalogs that can contain databases. Some catalogs are organizational containers that hold only other catalogs, not databases. When this parameter is set to <code>true</code>, those container-only catalogs are excluded, and only catalogs capable of containing databases are returned. Defaults to <code>false</code>.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -8141,7 +8141,7 @@ class GlueClient:
         """<p>Retrieve a classifier by name.</p>
 
         Args:
-            name: <p>Name of the classifier to retrieve.</p>
+            name (str): <p>Name of the classifier to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8188,8 +8188,8 @@ class GlueClient:
         """<p>Lists all classifier objects in the Data Catalog.</p>
 
         Args:
-            max_results: <p>The size of the list to return (optional).</p>
-            next_token: <p>An optional continuation token.</p>
+            max_results (int, optional): <p>The size of the list to return (optional).</p>
+            next_token (str, optional): <p>An optional continuation token.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -8262,11 +8262,11 @@ class GlueClient:
         """<p>Retrieves partition statistics of columns.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>GetPartition</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            partition_values: <p>A list of partition values identifying the partition.</p>
-            column_names: <p>A list of the column names.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            partition_values (list[str]): <p>A list of partition values identifying the partition.</p>
+            column_names (list[str]): <p>A list of the column names.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8325,10 +8325,10 @@ class GlueClient:
         """<p>Retrieves table statistics of columns.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>GetTable</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            column_names: <p>A list of the column names.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            column_names (list[str]): <p>A list of the column names.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8381,7 +8381,7 @@ class GlueClient:
         """<p>Get the associated metadata/information for a task run, given a task run ID.</p>
 
         Args:
-            column_statistics_task_run_id: <p>The identifier for the particular column statistics task run.</p>
+            column_statistics_task_run_id (str): <p>The identifier for the particular column statistics task run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8434,11 +8434,11 @@ class GlueClient:
         """<p>Retrieves information about all runs associated with the specified table.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            max_results: <p>The maximum size of the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -8522,9 +8522,9 @@ class GlueClient:
         """<p>Gets settings for a column statistics task.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to retrieve column statistics.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to retrieve column statistics.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8581,10 +8581,10 @@ class GlueClient:
         """<p>Retrieves a connection definition from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            name: <p>The name of the connection definition to retrieve.</p>
-            hide_password: <p>Allows you to retrieve the connection metadata without returning the password. For instance, the Glue console uses this flag to retrieve the connection, and does not display the password. Set this parameter when the caller might not have permission to use the KMS key to decrypt the password, but it does have permission to access the rest of the connection properties.</p>
-            apply_override_for_compute_environment: <p>For connections that may be used in multiple services, specifies returning properties for the specified compute environment.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>The name of the connection definition to retrieve.</p>
+            hide_password (bool, optional): <p>Allows you to retrieve the connection metadata without returning the password. For instance, the Glue console uses this flag to retrieve the connection, and does not display the password. Set this parameter when the caller might not have permission to use the KMS key to decrypt the password, but it does have permission to access the rest of the connection properties.</p>
+            apply_override_for_compute_environment (capo_glue.types.compute_environment.ComputeEnvironment, optional): <p>For connections that may be used in multiple services, specifies returning properties for the specified compute environment.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8648,11 +8648,11 @@ class GlueClient:
         """<p>Retrieves a list of connection definitions from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            filter: <p>A filter that controls which connections are returned.</p>
-            hide_password: <p>Allows you to retrieve the connection metadata without returning the password. For instance, the Glue console uses this flag to retrieve the connection, and does not display the password. Set this parameter when the caller might not have permission to use the KMS key to decrypt the password, but it does have permission to access the rest of the connection properties.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum number of connections to return in one response.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            filter (capo_glue.types.get_connections_filter.GetConnectionsFilter, optional): <p>A filter that controls which connections are returned.</p>
+            hide_password (bool, optional): <p>Allows you to retrieve the connection metadata without returning the password. For instance, the Glue console uses this flag to retrieve the connection, and does not display the password. Set this parameter when the caller might not have permission to use the KMS key to decrypt the password, but it does have permission to access the rest of the connection properties.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of connections to return in one response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8738,7 +8738,7 @@ class GlueClient:
         """<p>Retrieves metadata for a specified crawler.</p>
 
         Args:
-            name: <p>The name of the crawler to retrieve metadata for.</p>
+            name (str): <p>The name of the crawler to retrieve metadata for.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -8786,9 +8786,9 @@ class GlueClient:
         """<p>Retrieves metrics about specified crawlers.</p>
 
         Args:
-            crawler_name_list: <p>A list of the names of crawlers about which to retrieve metrics.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            crawler_name_list (list[str], optional): <p>A list of the names of crawlers about which to retrieve metrics.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -8862,8 +8862,8 @@ class GlueClient:
         """<p>Retrieves metadata for all crawlers defined in the customer account.</p>
 
         Args:
-            max_results: <p>The number of crawlers to return on each call.</p>
-            next_token: <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The number of crawlers to return on each call.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -8930,7 +8930,7 @@ class GlueClient:
         """<p>Retrieves the details of a custom pattern by specifying its name.</p>
 
         Args:
-            name: <p>The name of the custom pattern that you want to retrieve.</p>
+            name (str): <p>The name of the custom pattern that you want to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -8983,9 +8983,9 @@ class GlueClient:
         """<p>Retrieves the URL for the Spark monitoring dashboard for a Glue resource.</p>
 
         Args:
-            resource_id: <p>The unique identifier of the resource for which to retrieve the dashboard URL.</p>
-            resource_type: <p>The type of the resource. Valid values are <code>SESSION</code> and <code>JOB</code>.</p>
-            request_origin: <p>The origin of the request. </p>
+            resource_id (str): <p>The unique identifier of the resource for which to retrieve the dashboard URL.</p>
+            resource_type (capo_glue.types.glue_resource_type.GlueResourceType): <p>The type of the resource. Valid values are <code>SESSION</code> and <code>JOB</code>.</p>
+            request_origin (str, optional): <p>The origin of the request. </p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -9048,8 +9048,8 @@ class GlueClient:
         """<p>Retrieves the definition of a specified database.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            name: <p>The name of the database to retrieve. For Hive compatibility, this should be all lowercase.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>The name of the database to retrieve. For Hive compatibility, this should be all lowercase.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9112,11 +9112,11 @@ class GlueClient:
         """<p>Retrieves all databases defined in a given Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog from which to retrieve <code>Databases</code>. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum number of databases to return in one response.</p>
-            resource_share_type: <p>Allows you to specify that you want to list the databases shared with your account. The allowable values are <code>FEDERATED</code>, <code>FOREIGN</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FEDERATED</code>, will list the federated databases (referencing an external entity) shared with your account.</p> </li> <li> <p>If set to <code>FOREIGN</code>, will list the databases shared with your account. </p> </li> <li> <p>If set to <code>ALL</code>, will list the databases shared with your account, as well as the databases in yor local account. </p> </li> </ul>
-            attributes_to_get: <p>Specifies the database fields returned by the <code>GetDatabases</code> call. This parameter doesn’t accept an empty list. The request must include the <code>NAME</code>.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog from which to retrieve <code>Databases</code>. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of databases to return in one response.</p>
+            resource_share_type (capo_glue.types.resource_share_type.ResourceShareType, optional): <p>Allows you to specify that you want to list the databases shared with your account. The allowable values are <code>FEDERATED</code>, <code>FOREIGN</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FEDERATED</code>, will list the federated databases (referencing an external entity) shared with your account.</p> </li> <li> <p>If set to <code>FOREIGN</code>, will list the databases shared with your account. </p> </li> <li> <p>If set to <code>ALL</code>, will list the databases shared with your account, as well as the databases in yor local account. </p> </li> </ul>
+            attributes_to_get (list[capo_glue.types.database_attributes.DatabaseAttributes], optional): <p>Specifies the database fields returned by the <code>GetDatabases</code> call. This parameter doesn’t accept an empty list. The request must include the <code>NAME</code>.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9211,7 +9211,7 @@ class GlueClient:
         """<p>Retrieves the security configuration for a specified catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog to retrieve the security configuration for. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog to retrieve the security configuration for. If none is provided, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -9299,7 +9299,7 @@ class GlueClient:
         """<p>Transforms a Python script into a directed acyclic graph (DAG). </p>
 
         Args:
-            python_script: <p>The Python script to transform.</p>
+            python_script (str, optional): <p>The Python script to transform.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -9346,7 +9346,7 @@ class GlueClient:
         """<p>Retrieves a data quality evaluation configuration.</p>
 
         Args:
-            name: <p>The name of the data quality evaluation configuration.</p>
+            name (str): <p>The name of the data quality evaluation configuration.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -9396,8 +9396,8 @@ class GlueClient:
         """<p>Retrieve the training status of the model along with more information (CompletedOn, StartedOn, FailureReason).</p>
 
         Args:
-            statistic_id: <p>The Statistic ID.</p>
-            profile_id: <p>The Profile ID.</p>
+            statistic_id (str, optional): <p>The Statistic ID.</p>
+            profile_id (str): <p>The Profile ID.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9448,8 +9448,8 @@ class GlueClient:
         """<p>Retrieve a statistic's predictions for a given Profile ID.</p>
 
         Args:
-            statistic_id: <p>The Statistic ID.</p>
-            profile_id: <p>The Profile ID.</p>
+            statistic_id (str): <p>The Statistic ID.</p>
+            profile_id (str): <p>The Profile ID.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9500,7 +9500,7 @@ class GlueClient:
         """<p>Retrieves the result of a data quality rule evaluation.</p>
 
         Args:
-            result_id: <p>A unique result ID for the data quality result.</p>
+            result_id (str): <p>A unique result ID for the data quality result.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9558,7 +9558,7 @@ class GlueClient:
         """<p>Retrieves the result of a data quality rule evaluation published from any supported data platform.</p>
 
         Args:
-            result_id: <p>A unique result ID for the data quality result.</p>
+            result_id (str): <p>A unique result ID for the data quality result.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9616,7 +9616,7 @@ class GlueClient:
         """<p>Gets the specified recommendation run that was used to generate rules.</p>
 
         Args:
-            run_id: <p>The unique run identifier associated with this run.</p>
+            run_id (str): <p>The unique run identifier associated with this run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9664,7 +9664,7 @@ class GlueClient:
         """<p>Returns an existing ruleset by identifier or name.</p>
 
         Args:
-            name: <p>The name of the ruleset.</p>
+            name (str): <p>The name of the ruleset.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9712,7 +9712,7 @@ class GlueClient:
         """<p>Retrieves a specific run where a ruleset is evaluated against a data source.</p>
 
         Args:
-            run_id: <p>The unique run identifier associated with this run.</p>
+            run_id (str): <p>The unique run identifier associated with this run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9760,7 +9760,7 @@ class GlueClient:
         """<p>Retrieves information about a specified development endpoint.</p> <note> <p>When you create a development endpoint in a virtual private cloud (VPC), Glue returns only a private IP address, and the public IP address field is not populated. When you create a non-VPC development endpoint, Glue returns only a public IP address.</p> </note>
 
         Args:
-            endpoint_name: <p>Name of the <code>DevEndpoint</code> to retrieve information for.</p>
+            endpoint_name (str): <p>Name of the <code>DevEndpoint</code> to retrieve information for.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9809,8 +9809,8 @@ class GlueClient:
         """<p>Retrieves all the development endpoints in this Amazon Web Services account.</p> <note> <p>When you create a development endpoint in a virtual private cloud (VPC), Glue returns only a private IP address and the public IP address field is not populated. When you create a non-VPC development endpoint, Glue returns only a public IP address.</p> </note>
 
         Args:
-            max_results: <p>The maximum size of information to return.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum size of information to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -9899,16 +9899,16 @@ class GlueClient:
         """<p>This API is used to query preview data from a given connection type or from a native Amazon S3 based Glue Data Catalog.</p> <p>Returns records as an array of JSON blobs. Each record is formatted using Jackson JsonNode based on the field type defined by the <code>DescribeEntity</code> API.</p> <p>Spark connectors generate schemas according to the same data type mapping as in the <code>DescribeEntity</code> API. Spark connectors convert data to the appropriate data types matching the schema when returning rows.</p>
 
         Args:
-            connection_name: <p>The name of the connection that contains the connection type credentials.</p>
-            catalog_id: <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
-            entity_name: <p>Name of the entity that we want to query the preview data from the given connection type.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            data_store_api_version: <p>The API version of the SaaS connector.</p>
-            connection_options: <p>Connector options that are required to query the data.</p>
-            filter_predicate: <p>A filter predicate that you can apply in the query request.</p>
-            limit: <p>Limits the number of records fetched with the request.</p>
-            order_by: <p>A parameter that orders the response preview data.</p>
-            selected_fields: <p> List of fields that we want to fetch as part of preview data.</p>
+            connection_name (str, optional): <p>The name of the connection that contains the connection type credentials.</p>
+            catalog_id (str, optional): <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
+            entity_name (str): <p>Name of the entity that we want to query the preview data from the given connection type.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            data_store_api_version (str, optional): <p>The API version of the SaaS connector.</p>
+            connection_options (dict[str, str], optional): <p>Connector options that are required to query the data.</p>
+            filter_predicate (str, optional): <p>A filter predicate that you can apply in the query request.</p>
+            limit (int): <p>Limits the number of records fetched with the request.</p>
+            order_by (str, optional): <p>A parameter that orders the response preview data.</p>
+            selected_fields (list[str], optional): <p> List of fields that we want to fetch as part of preview data.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -9984,7 +9984,7 @@ class GlueClient:
         """<p>Retrieves a form type in Glue Data Catalog by its identifier.</p>
 
         Args:
-            identifier: <p>The identifier of the form type to retrieve.</p>
+            identifier (str): <p>The identifier of the form type to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10033,7 +10033,7 @@ class GlueClient:
         """<p>Retrieves a business glossary in Glue Data Catalog by its identifier.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary to retrieve.</p>
+            identifier (str): <p>The unique identifier of the glossary to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10082,7 +10082,7 @@ class GlueClient:
         """<p>Retrieves a glossary term in Glue Data Catalog by its identifier.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary term to retrieve.</p>
+            identifier (str): <p>The unique identifier of the glossary term to retrieve.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10173,7 +10173,7 @@ class GlueClient:
         """<p>This API is used for fetching the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target)</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10225,8 +10225,8 @@ class GlueClient:
         """<p>This API is used to retrieve optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partition for source and target tables.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the target table for which to retrieve integration table properties. Currently, this API only supports retrieving properties for target tables, and the provided ARN should be the ARN of the target table in the Glue Data Catalog. Support for retrieving integration table properties for source connections (using the connection ARN) is not yet implemented and will be added in a future release. </p>
-            table_name: <p>The name of the table to be replicated.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the target table for which to retrieve integration table properties. Currently, this API only supports retrieving properties for target tables, and the provided ARN should be the ARN of the target table in the Glue Data Catalog. Support for retrieving integration table properties for source connections (using the connection ARN) is not yet implemented and will be added in a future release. </p>
+            table_name (str): <p>The name of the table to be replicated.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10278,7 +10278,7 @@ class GlueClient:
         """<p>Retrieves an existing job definition.</p>
 
         Args:
-            job_name: <p>The name of the job definition to retrieve.</p>
+            job_name (str): <p>The name of the job definition to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10328,8 +10328,8 @@ class GlueClient:
         """<p>Returns information on a job bookmark entry.</p> <p>For more information about enabling and using job bookmarks, see:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html">Tracking processed data using job bookmarks</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Job parameters used by Glue</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job">Job structure</a> </p> </li> </ul>
 
         Args:
-            job_name: <p>The name of the job in question.</p>
-            run_id: <p>The unique run identifier associated with this job run.</p>
+            job_name (str): <p>The name of the job in question.</p>
+            run_id (str, optional): <p>The unique run identifier associated with this job run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10384,9 +10384,9 @@ class GlueClient:
         """<p>Retrieves the metadata for a given job run. Job run history is accessible for 365 days for your workflow and job run.</p>
 
         Args:
-            job_name: <p>Name of the job definition being run.</p>
-            run_id: <p>The ID of the job run.</p>
-            predecessors_included: <p>True if a list of predecessor runs should be returned.</p>
+            job_name (str): <p>Name of the job definition being run.</p>
+            run_id (str): <p>The ID of the job run.</p>
+            predecessors_included (bool, optional): <p>True if a list of predecessor runs should be returned.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10441,9 +10441,9 @@ class GlueClient:
         """<p>Retrieves metadata for all runs of a given job definition.</p> <p> <code>GetJobRuns</code> returns the job runs in chronological order, with the newest jobs returned first.</p>
 
         Args:
-            job_name: <p>The name of the job definition for which to retrieve all job runs.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum size of the response.</p>
+            job_name (str): <p>The name of the job definition for which to retrieve all job runs.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10522,8 +10522,8 @@ class GlueClient:
         """<p>Retrieves all current job definitions.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum size of the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10599,8 +10599,8 @@ class GlueClient:
         """<p>Retrieves the current status and results of an upgrade analysis.</p>
 
         Args:
-            analysis_id: <p>The unique identifier of the upgrade analysis to retrieve.</p>
-            job_name: <p>The name of the job associated with the analysis.</p>
+            analysis_id (str): <p>The unique identifier of the upgrade analysis to retrieve.</p>
+            job_name (str): <p>The name of the job associated with the analysis.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10650,7 +10650,7 @@ class GlueClient:
         """<p>Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph.</p>
 
         Args:
-            identifier: <p>The identifier of the lineage node that you want to get. Both a lineage node identifier and the <code>SourceIdentifier</code> of the lineage node are supported.</p>
+            identifier (str): <p>The identifier of the lineage node that you want to get. Both a lineage node identifier and the <code>SourceIdentifier</code> of the lineage node are supported.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10701,9 +10701,9 @@ class GlueClient:
         """<p>Creates mappings.</p>
 
         Args:
-            source: <p>Specifies the source table.</p>
-            sinks: <p>A list of target tables.</p>
-            location: <p>Parameters for the mapping.</p>
+            source (capo_glue.types.catalog_entry.CatalogEntry): <p>Specifies the source table.</p>
+            sinks (list[capo_glue.types.catalog_entry.CatalogEntry], optional): <p>A list of target tables.</p>
+            location (capo_glue.types.location.Location, optional): <p>Parameters for the mapping.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10756,8 +10756,8 @@ class GlueClient:
         """<p>Get the associated metadata/information for a task run, given a task run ID.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the account ID is used by default.</p>
-            materialized_view_refresh_task_run_id: <p>The identifier for the particular materialized view refresh task run.</p>
+            catalog_id (str): <p>The ID of the Data Catalog where the table resides. If none is supplied, the account ID is used by default.</p>
+            materialized_view_refresh_task_run_id (str): <p>The identifier for the particular materialized view refresh task run.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -10807,8 +10807,8 @@ class GlueClient:
         """<p>Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling <code>GetMLTaskRun</code> with the <code>TaskRunID</code> and its parent transform's <code>TransformID</code>.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            task_run_id: <p>The unique identifier of the task run.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            task_run_id (str): <p>The unique identifier of the task run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10865,11 +10865,11 @@ class GlueClient:
         """<p>Gets a list of runs for a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can get a sortable, filterable list of machine learning task runs by calling <code>GetMLTaskRuns</code> with their parent transform's <code>TransformID</code> and other optional parameters as documented in this section.</p> <p>This operation returns a list of historic runs and must be paginated.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            next_token: <p>A token for pagination of the results. The default is empty.</p>
-            max_results: <p>The maximum number of results to return. </p>
-            filter: <p>The filter criteria, in the <code>TaskRunFilterCriteria</code> structure, for the task run.</p>
-            sort: <p>The sorting criteria, in the <code>TaskRunSortCriteria</code> structure, for the task run.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            next_token (str, optional): <p>A token for pagination of the results. The default is empty.</p>
+            max_results (int, optional): <p>The maximum number of results to return. </p>
+            filter (capo_glue.types.task_run_filter_criteria.TaskRunFilterCriteria, optional): <p>The filter criteria, in the <code>TaskRunFilterCriteria</code> structure, for the task run.</p>
+            sort (capo_glue.types.task_run_sort_criteria.TaskRunSortCriteria, optional): <p>The sorting criteria, in the <code>TaskRunSortCriteria</code> structure, for the task run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -10955,7 +10955,7 @@ class GlueClient:
         """<p>Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling <code>GetMLTransform</code>.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the transform, generated at the time that the transform was created.</p>
+            transform_id (str): <p>The unique identifier of the transform, generated at the time that the transform was created.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11010,10 +11010,10 @@ class GlueClient:
         """<p>Gets a sortable, filterable list of existing Glue machine learning transforms. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue, and you can retrieve their metadata by calling <code>GetMLTransforms</code>.</p>
 
         Args:
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            filter: <p>The filter transformation criteria.</p>
-            sort: <p>The sorting criteria.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            filter (capo_glue.types.transform_filter_criteria.TransformFilterCriteria, optional): <p>The filter transformation criteria.</p>
+            sort (capo_glue.types.transform_sort_criteria.TransformSortCriteria, optional): <p>The sorting criteria.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11101,10 +11101,10 @@ class GlueClient:
         """<p>Retrieves information about a specified partition.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partition in question resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partition resides.</p>
-            table_name: <p>The name of the partition's table.</p>
-            partition_values: <p>The values that define the partition.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partition in question resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partition resides.</p>
+            table_name (str): <p>The name of the partition's table.</p>
+            partition_values (list[str]): <p>The values that define the partition.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11166,10 +11166,10 @@ class GlueClient:
         """<p>Retrieves the partition indexes associated with a table.</p>
 
         Args:
-            catalog_id: <p>The catalog ID where the table resides.</p>
-            database_name: <p>Specifies the name of a database from which you want to retrieve partition indexes.</p>
-            table_name: <p>Specifies the name of a table for which you want to retrieve the partition indexes.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
+            catalog_id (str, optional): <p>The catalog ID where the table resides.</p>
+            database_name (str): <p>Specifies the name of a database from which you want to retrieve partition indexes.</p>
+            table_name (str): <p>Specifies the name of a table for which you want to retrieve the partition indexes.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
@@ -11269,16 +11269,16 @@ class GlueClient:
         """<p>Retrieves information about the partitions in a table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            expression: <p>An expression that filters the partitions to be returned.</p> <p>The expression uses SQL syntax similar to the SQL <code>WHERE</code> filter clause. The SQL statement parser <a href="http://jsqlparser.sourceforge.net/home.php">JSQLParser</a> parses the expression. </p> <p> <i>Operators</i>: The following are the operators that you can use in the <code>Expression</code> API call:</p> <dl> <dt>=</dt> <dd> <p>Checks whether the values of the two operands are equal; if yes, then the condition becomes true.</p> <p>Example: Assume 'variable a' holds 10 and 'variable b' holds 20. </p> <p>(a = b) is not true.</p> </dd> <dt>< ></dt> <dd> <p>Checks whether the values of two operands are equal; if the values are not equal, then the condition becomes true.</p> <p>Example: (a < > b) is true.</p> </dd> <dt>></dt> <dd> <p>Checks whether the value of the left operand is greater than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a > b) is not true.</p> </dd> <dt><</dt> <dd> <p>Checks whether the value of the left operand is less than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a < b) is true.</p> </dd> <dt>>=</dt> <dd> <p>Checks whether the value of the left operand is greater than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a >= b) is not true.</p> </dd> <dt><=</dt> <dd> <p>Checks whether the value of the left operand is less than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a <= b) is true.</p> </dd> <dt>AND, OR, IN, BETWEEN, LIKE, NOT, IS NULL</dt> <dd> <p>Logical operators.</p> </dd> </dl> <p> <i>Supported Partition Key Types</i>: The following are the supported partition keys.</p> <ul> <li> <p> <code>string</code> </p> </li> <li> <p> <code>date</code> </p> </li> <li> <p> <code>timestamp</code> </p> </li> <li> <p> <code>int</code> </p> </li> <li> <p> <code>bigint</code> </p> </li> <li> <p> <code>long</code> </p> </li> <li> <p> <code>tinyint</code> </p> </li> <li> <p> <code>smallint</code> </p> </li> <li> <p> <code>decimal</code> </p> </li> </ul> <p>If an type is encountered that is not valid, an exception is thrown. </p> <p>The following list shows the valid operators on each type. When you define a crawler, the <code>partitionKey</code> type is created as a <code>STRING</code>, to be compatible with the catalog partitions. </p> <p> <i>Sample API Call</i>: </p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve these partitions.</p>
-            segment: <p>The segment of the table's partitions to scan in this request.</p>
-            max_results: <p>The maximum number of partitions to return in a single response.</p>
-            exclude_column_schema: <p>When true, specifies not returning the partition column schema. Useful when you are interested only in other partition attributes such as partition values or location. This approach avoids the problem of a large response by not returning duplicate data.</p>
-            transaction_id: <p>The transaction ID at which to read the partition contents.</p>
-            query_as_of_time: <p>The time as of when to read the partition contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            expression (str, optional): <p>An expression that filters the partitions to be returned.</p> <p>The expression uses SQL syntax similar to the SQL <code>WHERE</code> filter clause. The SQL statement parser <a href="http://jsqlparser.sourceforge.net/home.php">JSQLParser</a> parses the expression. </p> <p> <i>Operators</i>: The following are the operators that you can use in the <code>Expression</code> API call:</p> <dl> <dt>=</dt> <dd> <p>Checks whether the values of the two operands are equal; if yes, then the condition becomes true.</p> <p>Example: Assume 'variable a' holds 10 and 'variable b' holds 20. </p> <p>(a = b) is not true.</p> </dd> <dt>< ></dt> <dd> <p>Checks whether the values of two operands are equal; if the values are not equal, then the condition becomes true.</p> <p>Example: (a < > b) is true.</p> </dd> <dt>></dt> <dd> <p>Checks whether the value of the left operand is greater than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a > b) is not true.</p> </dd> <dt><</dt> <dd> <p>Checks whether the value of the left operand is less than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a < b) is true.</p> </dd> <dt>>=</dt> <dd> <p>Checks whether the value of the left operand is greater than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a >= b) is not true.</p> </dd> <dt><=</dt> <dd> <p>Checks whether the value of the left operand is less than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a <= b) is true.</p> </dd> <dt>AND, OR, IN, BETWEEN, LIKE, NOT, IS NULL</dt> <dd> <p>Logical operators.</p> </dd> </dl> <p> <i>Supported Partition Key Types</i>: The following are the supported partition keys.</p> <ul> <li> <p> <code>string</code> </p> </li> <li> <p> <code>date</code> </p> </li> <li> <p> <code>timestamp</code> </p> </li> <li> <p> <code>int</code> </p> </li> <li> <p> <code>bigint</code> </p> </li> <li> <p> <code>long</code> </p> </li> <li> <p> <code>tinyint</code> </p> </li> <li> <p> <code>smallint</code> </p> </li> <li> <p> <code>decimal</code> </p> </li> </ul> <p>If an type is encountered that is not valid, an exception is thrown. </p> <p>The following list shows the valid operators on each type. When you define a crawler, the <code>partitionKey</code> type is created as a <code>STRING</code>, to be compatible with the catalog partitions. </p> <p> <i>Sample API Call</i>: </p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve these partitions.</p>
+            segment (capo_glue.types.segment.Segment, optional): <p>The segment of the table's partitions to scan in this request.</p>
+            max_results (int, optional): <p>The maximum number of partitions to return in a single response.</p>
+            exclude_column_schema (bool, optional): <p>When true, specifies not returning the partition column schema. Useful when you are interested only in other partition attributes such as partition values or location. This approach avoids the problem of a large response by not returning duplicate data.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to read the partition contents.</p>
+            query_as_of_time (datetime.datetime, optional): <p>The time as of when to read the partition contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11401,12 +11401,12 @@ class GlueClient:
         """<p>Gets code to perform a specified mapping.</p>
 
         Args:
-            mapping: <p>The list of mappings from a source table to target tables.</p>
-            source: <p>The source table.</p>
-            sinks: <p>The target tables.</p>
-            location: <p>The parameters for the mapping.</p>
-            language: <p>The programming language of the code to perform the mapping.</p>
-            additional_plan_options_map: <p>A map to hold additional optional key-value parameters.</p> <p>Currently, these key-value pairs are supported:</p> <ul> <li> <p> <code>inferSchema</code> — Specifies whether to set <code>inferSchema</code> to true or false for the default script generated by an Glue job. For example, to set <code>inferSchema</code> to true, pass the following key value pair:</p> <p> <code>--additional-plan-options-map '{"inferSchema":"true"}'</code> </p> </li> </ul>
+            mapping (list[capo_glue.types.mapping_entry.MappingEntry]): <p>The list of mappings from a source table to target tables.</p>
+            source (capo_glue.types.catalog_entry.CatalogEntry): <p>The source table.</p>
+            sinks (list[capo_glue.types.catalog_entry.CatalogEntry], optional): <p>The target tables.</p>
+            location (capo_glue.types.location.Location, optional): <p>The parameters for the mapping.</p>
+            language (capo_glue.types.language.Language, optional): <p>The programming language of the code to perform the mapping.</p>
+            additional_plan_options_map (dict[str, str], optional): <p>A map to hold additional optional key-value parameters.</p> <p>Currently, these key-value pairs are supported:</p> <ul> <li> <p> <code>inferSchema</code> — Specifies whether to set <code>inferSchema</code> to true or false for the default script generated by an Glue job. For example, to set <code>inferSchema</code> to true, pass the following key value pair:</p> <p> <code>--additional-plan-options-map '{"inferSchema":"true"}'</code> </p> </li> </ul>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -11458,7 +11458,7 @@ class GlueClient:
         """<p>Describes the specified registry in detail.</p>
 
         Args:
-            registry_id: <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
+            registry_id (capo_glue.types.registry_id.RegistryId): <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -11507,8 +11507,8 @@ class GlueClient:
         """<p>Retrieves the resource policies set on individual resources by Resource Access Manager during cross-account permission grants. Also retrieves the Data Catalog resource policy.</p> <p>If you enabled metadata encryption in Data Catalog settings, and you do not have permission on the KMS key, the operation can't return the Data Catalog resource policy.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
 
         Raises:
             capo_glue.errors.glue_encryption_exception.GlueEncryptionException: <p>An encryption operation failed.</p>
@@ -11582,7 +11582,7 @@ class GlueClient:
         """<p>Retrieves a specified resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Glue resource for which to retrieve the resource policy. If not supplied, the Data Catalog resource policy is returned. Use <code>GetResourcePolicies</code> to view all existing resource policies. For more information see <a href="https://docs.aws.amazon.com/glue/latest/dg/glue-specifying-resource-arns.html">Specifying Glue Resource ARNs</a>. </p>
+            resource_arn (str, optional): <p>The ARN of the Glue resource for which to retrieve the resource policy. If not supplied, the Data Catalog resource policy is returned. Use <code>GetResourcePolicies</code> to view all existing resource policies. For more information see <a href="https://docs.aws.amazon.com/glue/latest/dg/glue-specifying-resource-arns.html">Specifying Glue Resource ARNs</a>. </p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11630,7 +11630,7 @@ class GlueClient:
         """<p>Describes the specified schema in detail.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -11677,8 +11677,8 @@ class GlueClient:
         """<p>Retrieves a schema by the <code>SchemaDefinition</code>. The schema definition is sent to the Schema Registry, canonicalized, and hashed. If the hash is matched within the scope of the <code>SchemaName</code> or ARN (or the default registry, if none is supplied), that schema’s metadata is returned. Otherwise, a 404 or NotFound error is returned. Schema versions in <code>Deleted</code> statuses will not be included in the results.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
-            schema_definition: <p>The definition of the schema for which schema details are required.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
+            schema_definition (str): <p>The definition of the schema for which schema details are required.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -11733,9 +11733,9 @@ class GlueClient:
         """<p>Get the specified schema by its unique ID assigned when a version of the schema is created or registered. Schema versions in Deleted status will not be included in the results.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
-            schema_version_id: <p>The <code>SchemaVersionId</code> of the schema version. This field is required for fetching by schema ID. Either this or the <code>SchemaId</code> wrapper has to be provided.</p>
-            schema_version_number: <p>The version number of the schema.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId, optional): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
+            schema_version_id (str, optional): <p>The <code>SchemaVersionId</code> of the schema version. This field is required for fetching by schema ID. Either this or the <code>SchemaId</code> wrapper has to be provided.</p>
+            schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber, optional): <p>The version number of the schema.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -11790,10 +11790,10 @@ class GlueClient:
         """<p>Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema Registry.</p> <p>This API allows you to compare two schema versions between two schema definitions under the same schema.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
-            first_schema_version_number: <p>The first of the two schema versions to be compared.</p>
-            second_schema_version_number: <p>The second of the two schema versions to be compared.</p>
-            schema_diff_type: <p>Refers to <code>SYNTAX_DIFF</code>, which is the currently supported diff type.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
+            first_schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber): <p>The first of the two schema versions to be compared.</p>
+            second_schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber): <p>The second of the two schema versions to be compared.</p>
+            schema_diff_type (capo_glue.types.schema_diff_type.SchemaDiffType): <p>Refers to <code>SYNTAX_DIFF</code>, which is the currently supported diff type.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -11844,7 +11844,7 @@ class GlueClient:
         """<p>Retrieves a specified security configuration.</p>
 
         Args:
-            name: <p>The name of the security configuration to retrieve.</p>
+            name (str): <p>The name of the security configuration to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11893,8 +11893,8 @@ class GlueClient:
         """<p>Retrieves a list of all security configurations.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -11969,8 +11969,8 @@ class GlueClient:
         """<p>Retrieves the session.</p>
 
         Args:
-            id: <p>The ID of the session. </p>
-            request_origin: <p>The origin of the request. </p>
+            id (str): <p>The ID of the session. </p>
+            request_origin (str, optional): <p>The origin of the request. </p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12019,7 +12019,7 @@ class GlueClient:
         """<p>Returns the Spark Connect endpoint URL and authentication token for an interactive session.</p>
 
         Args:
-            session_id: <p>The unique identifier of the interactive session.</p>
+            session_id (str): <p>The unique identifier of the interactive session.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12084,9 +12084,9 @@ class GlueClient:
         """<p>Retrieves the statement.</p>
 
         Args:
-            session_id: <p>The Session ID of the statement.</p>
-            id: <p>The Id of the statement.</p>
-            request_origin: <p>The origin of the request.</p>
+            session_id (str): <p>The Session ID of the statement.</p>
+            id (int): <p>The Id of the statement.</p>
+            request_origin (str, optional): <p>The origin of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12140,8 +12140,8 @@ class GlueClient:
         """<p>Retrieves the system logs for a job run.</p>
 
         Args:
-            job_name: <p>The name of the job.</p>
-            run_id: <p>The ID of the job run.</p>
+            job_name (str): <p>The name of the job.</p>
+            run_id (str): <p>The ID of the job run.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12191,7 +12191,7 @@ class GlueClient:
         """<p>Retrieves the system logs for an interactive session.</p>
 
         Args:
-            id: <p>The ID of the session.</p>
+            id (str): <p>The ID of the session.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12239,7 +12239,7 @@ class GlueClient:
         """<p>Retrieves the status and configuration of a single Glue system table for the account in the current Region.</p>
 
         Args:
-            system_table_type: <p>The type of the system table to retrieve. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+            system_table_type (str): <p>The type of the system table to retrieve. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12303,14 +12303,14 @@ class GlueClient:
         """<p>Retrieves the <code>Table</code> definition in a Data Catalog for a specified table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            name: <p>The name of the table for which to retrieve the definition. For Hive compatibility, this name is entirely lowercase.</p>
-            transaction_id: <p>The transaction ID at which to read the table contents. </p>
-            query_as_of_time: <p>The time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
-            audit_context: <p>A structure containing the Lake Formation <a href="https://docs.aws.amazon.com/glue/latest/webapi/API_AuditContext.html">audit context</a>.</p>
-            include_status_details: <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
-            attributes_to_get: <p>Specifies the table fields returned by the <code>GetTable</code> call. This parameter doesn't accept an empty list.</p> <p>The following are the valid combinations of values:</p> <ul> <li> <p> <code>DEFAULT</code> - Returns the Hive-style table definition only.</p> </li> <li> <p> <code>LATEST_ICEBERG_METADATA</code> - Returns only the latest Apache Iceberg table metadata.</p> </li> <li> <p> <code>DEFAULT</code>, <code>LATEST_ICEBERG_METADATA</code> - Returns both the Hive-style table definition and the latest Apache Iceberg table metadata.</p> </li> </ul>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            name (str): <p>The name of the table for which to retrieve the definition. For Hive compatibility, this name is entirely lowercase.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to read the table contents. </p>
+            query_as_of_time (datetime.datetime, optional): <p>The time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
+            audit_context (capo_glue.types.audit_context.AuditContext, optional): <p>A structure containing the Lake Formation <a href="https://docs.aws.amazon.com/glue/latest/webapi/API_AuditContext.html">audit context</a>.</p>
+            include_status_details (bool, optional): <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
+            attributes_to_get (list[capo_glue.types.table_attributes.TableAttributes], optional): <p>Specifies the table fields returned by the <code>GetTable</code> call. This parameter doesn't accept an empty list.</p> <p>The following are the valid combinations of values:</p> <ul> <li> <p> <code>DEFAULT</code> - Returns the Hive-style table definition only.</p> </li> <li> <p> <code>LATEST_ICEBERG_METADATA</code> - Returns only the latest Apache Iceberg table metadata.</p> </li> <li> <p> <code>DEFAULT</code>, <code>LATEST_ICEBERG_METADATA</code> - Returns both the Hive-style table definition and the latest Apache Iceberg table metadata.</p> </li> </ul>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12374,10 +12374,10 @@ class GlueClient:
         """<p>Returns the configuration of all optimizers associated with a specified table.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            type: <p>The type of table optimizer.</p>
+            catalog_id (str): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            type (capo_glue.types.table_optimizer_type.TableOptimizerType): <p>The type of table optimizer.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -12451,17 +12451,17 @@ class GlueClient:
         """<p>Retrieves the definitions of some or all of the tables in a given <code>Database</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The database in the catalog whose tables to list. For Hive compatibility, this name is entirely lowercase.</p>
-            expression: <p>A regular expression pattern. If present, only those tables whose names match the pattern are returned.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            max_results: <p>The maximum number of tables to return in a single response.</p>
-            transaction_id: <p>The transaction ID at which to read the table contents.</p>
-            query_as_of_time: <p>The time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
-            audit_context: <p>A structure containing the Lake Formation <a href="https://docs.aws.amazon.com/glue/latest/webapi/API_AuditContext.html">audit context</a>.</p>
-            resource_share_type: <p>Specifies which tables the <code>GetTables</code> call returns. The allowable values are <code>FEDERATED</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FEDERATED</code>, returns only federated tables, which reference an entity outside the Glue Data Catalog.</p> </li> <li> <p>If set to <code>ALL</code>, returns all tables in the database, both federated and non-federated. </p> </li> </ul>
-            include_status_details: <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
-            attributes_to_get: <p> Specifies the table fields returned by the <code>GetTables</code> call. This parameter doesn’t accept an empty list. The request must include <code>NAME</code>.</p> <p>The following are the valid combinations of values:</p> <ul> <li> <p> <code>NAME</code> - Names of all tables in the database.</p> </li> <li> <p> <code>NAME</code>, <code>TABLE_TYPE</code> - Names of all tables and the table types.</p> </li> </ul>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The database in the catalog whose tables to list. For Hive compatibility, this name is entirely lowercase.</p>
+            expression (str, optional): <p>A regular expression pattern. If present, only those tables whose names match the pattern are returned.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of tables to return in a single response.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to read the table contents.</p>
+            query_as_of_time (datetime.datetime, optional): <p>The time as of when to read the table contents. If not set, the most recent transaction commit time will be used. Cannot be specified along with <code>TransactionId</code>.</p>
+            audit_context (capo_glue.types.audit_context.AuditContext, optional): <p>A structure containing the Lake Formation <a href="https://docs.aws.amazon.com/glue/latest/webapi/API_AuditContext.html">audit context</a>.</p>
+            resource_share_type (capo_glue.types.table_resource_share_type.TableResourceShareType, optional): <p>Specifies which tables the <code>GetTables</code> call returns. The allowable values are <code>FEDERATED</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FEDERATED</code>, returns only federated tables, which reference an entity outside the Glue Data Catalog.</p> </li> <li> <p>If set to <code>ALL</code>, returns all tables in the database, both federated and non-federated. </p> </li> </ul>
+            include_status_details (bool, optional): <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
+            attributes_to_get (list[capo_glue.types.table_attributes.TableAttributes], optional): <p> Specifies the table fields returned by the <code>GetTables</code> call. This parameter doesn’t accept an empty list. The request must include <code>NAME</code>.</p> <p>The following are the valid combinations of values:</p> <ul> <li> <p> <code>NAME</code> - Names of all tables in the database.</p> </li> <li> <p> <code>NAME</code>, <code>TABLE_TYPE</code> - Names of all tables and the table types.</p> </li> </ul>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12586,10 +12586,10 @@ class GlueClient:
         """<p>Retrieves a specified version of a table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            table_name: <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
-            version_id: <p>The ID value of the table version to be retrieved. A <code>VersionID</code> is a string representation of an integer. Each version is incremented by 1. </p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            table_name (str): <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
+            version_id (str, optional): <p>The ID value of the table version to be retrieved. A <code>VersionID</code> is a string representation of an integer. Each version is incremented by 1. </p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12654,11 +12654,11 @@ class GlueClient:
         """<p>Retrieves a list of strings that identify available versions of a specified table.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            table_name: <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
-            next_token: <p>A continuation token, if this is not the first call.</p>
-            max_results: <p>The maximum number of table versions to return in one response.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the tables reside. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The database in the catalog in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            table_name (str): <p>The name of the table. For Hive compatibility, this name is entirely lowercase.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call.</p>
+            max_results (int, optional): <p>The maximum number of table versions to return in one response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12750,7 +12750,7 @@ class GlueClient:
         """<p>Retrieves a list of tags associated with a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to retrieve tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to retrieve tags.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12794,7 +12794,7 @@ class GlueClient:
         """<p>Retrieves the definition of a trigger.</p>
 
         Args:
-            name: <p>The name of the trigger to retrieve.</p>
+            name (str): <p>The name of the trigger to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12844,9 +12844,9 @@ class GlueClient:
         """<p>Gets all the triggers associated with a job.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            dependent_job_name: <p>The name of the job to retrieve triggers for. The trigger that can start this job is returned, and if there is no such trigger, all triggers are returned.</p>
-            max_results: <p>The maximum size of the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            dependent_job_name (str, optional): <p>The name of the job to retrieve triggers for. The trigger that can start this job is returned, and if there is no such trigger, all triggers are returned.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -12933,14 +12933,14 @@ class GlueClient:
         """<p>Retrieves partition metadata from the Data Catalog that contains unfiltered metadata.</p> <p>For IAM authorization, the public IAM action associated with this API is <code>glue:GetPartition</code>.</p>
 
         Args:
-            region: <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
-            catalog_id: <p>The catalog ID where the partition resides.</p>
-            database_name: <p>(Required) Specifies the name of a database that contains the partition.</p>
-            table_name: <p>(Required) Specifies the name of a table that contains the partition.</p>
-            partition_values: <p>(Required) A list of partition key values.</p>
-            audit_context: <p>A structure containing Lake Formation audit context information.</p>
-            supported_permission_types: <p>(Required) A list of supported permission types. </p>
-            query_session_context: <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
+            region (str, optional): <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
+            catalog_id (str): <p>The catalog ID where the partition resides.</p>
+            database_name (str): <p>(Required) Specifies the name of a database that contains the partition.</p>
+            table_name (str): <p>(Required) Specifies the name of a table that contains the partition.</p>
+            partition_values (list[str]): <p>(Required) A list of partition key values.</p>
+            audit_context (capo_glue.types.audit_context.AuditContext, optional): <p>A structure containing Lake Formation audit context information.</p>
+            supported_permission_types (list[capo_glue.types.permission_type.PermissionType]): <p>(Required) A list of supported permission types. </p>
+            query_session_context (capo_glue.types.query_session_context.QuerySessionContext, optional): <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13014,17 +13014,17 @@ class GlueClient:
         """<p>Retrieves partition metadata from the Data Catalog that contains unfiltered metadata.</p> <p>For IAM authorization, the public IAM action associated with this API is <code>glue:GetPartitions</code>.</p>
 
         Args:
-            region: <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is provided, the AWS account ID is used by default. </p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the table that contains the partition.</p>
-            expression: <p>An expression that filters the partitions to be returned.</p> <p>The expression uses SQL syntax similar to the SQL <code>WHERE</code> filter clause. The SQL statement parser <a href="http://jsqlparser.sourceforge.net/home.php">JSQLParser</a> parses the expression. </p> <p> <i>Operators</i>: The following are the operators that you can use in the <code>Expression</code> API call:</p> <dl> <dt>=</dt> <dd> <p>Checks whether the values of the two operands are equal; if yes, then the condition becomes true.</p> <p>Example: Assume 'variable a' holds 10 and 'variable b' holds 20. </p> <p>(a = b) is not true.</p> </dd> <dt>< ></dt> <dd> <p>Checks whether the values of two operands are equal; if the values are not equal, then the condition becomes true.</p> <p>Example: (a < > b) is true.</p> </dd> <dt>></dt> <dd> <p>Checks whether the value of the left operand is greater than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a > b) is not true.</p> </dd> <dt><</dt> <dd> <p>Checks whether the value of the left operand is less than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a < b) is true.</p> </dd> <dt>>=</dt> <dd> <p>Checks whether the value of the left operand is greater than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a >= b) is not true.</p> </dd> <dt><=</dt> <dd> <p>Checks whether the value of the left operand is less than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a <= b) is true.</p> </dd> <dt>AND, OR, IN, BETWEEN, LIKE, NOT, IS NULL</dt> <dd> <p>Logical operators.</p> </dd> </dl> <p> <i>Supported Partition Key Types</i>: The following are the supported partition keys.</p> <ul> <li> <p> <code>string</code> </p> </li> <li> <p> <code>date</code> </p> </li> <li> <p> <code>timestamp</code> </p> </li> <li> <p> <code>int</code> </p> </li> <li> <p> <code>bigint</code> </p> </li> <li> <p> <code>long</code> </p> </li> <li> <p> <code>tinyint</code> </p> </li> <li> <p> <code>smallint</code> </p> </li> <li> <p> <code>decimal</code> </p> </li> </ul> <p>If an type is encountered that is not valid, an exception is thrown. </p>
-            audit_context: <p>A structure containing Lake Formation audit context information.</p>
-            supported_permission_types: <p>A list of supported permission types. </p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve these partitions.</p>
-            segment: <p>The segment of the table's partitions to scan in this request.</p>
-            max_results: <p>The maximum number of partitions to return in a single response.</p>
-            query_session_context: <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
+            region (str, optional): <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
+            catalog_id (str): <p>The ID of the Data Catalog where the partitions in question reside. If none is provided, the AWS account ID is used by default. </p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the table that contains the partition.</p>
+            expression (str, optional): <p>An expression that filters the partitions to be returned.</p> <p>The expression uses SQL syntax similar to the SQL <code>WHERE</code> filter clause. The SQL statement parser <a href="http://jsqlparser.sourceforge.net/home.php">JSQLParser</a> parses the expression. </p> <p> <i>Operators</i>: The following are the operators that you can use in the <code>Expression</code> API call:</p> <dl> <dt>=</dt> <dd> <p>Checks whether the values of the two operands are equal; if yes, then the condition becomes true.</p> <p>Example: Assume 'variable a' holds 10 and 'variable b' holds 20. </p> <p>(a = b) is not true.</p> </dd> <dt>< ></dt> <dd> <p>Checks whether the values of two operands are equal; if the values are not equal, then the condition becomes true.</p> <p>Example: (a < > b) is true.</p> </dd> <dt>></dt> <dd> <p>Checks whether the value of the left operand is greater than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a > b) is not true.</p> </dd> <dt><</dt> <dd> <p>Checks whether the value of the left operand is less than the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a < b) is true.</p> </dd> <dt>>=</dt> <dd> <p>Checks whether the value of the left operand is greater than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a >= b) is not true.</p> </dd> <dt><=</dt> <dd> <p>Checks whether the value of the left operand is less than or equal to the value of the right operand; if yes, then the condition becomes true.</p> <p>Example: (a <= b) is true.</p> </dd> <dt>AND, OR, IN, BETWEEN, LIKE, NOT, IS NULL</dt> <dd> <p>Logical operators.</p> </dd> </dl> <p> <i>Supported Partition Key Types</i>: The following are the supported partition keys.</p> <ul> <li> <p> <code>string</code> </p> </li> <li> <p> <code>date</code> </p> </li> <li> <p> <code>timestamp</code> </p> </li> <li> <p> <code>int</code> </p> </li> <li> <p> <code>bigint</code> </p> </li> <li> <p> <code>long</code> </p> </li> <li> <p> <code>tinyint</code> </p> </li> <li> <p> <code>smallint</code> </p> </li> <li> <p> <code>decimal</code> </p> </li> </ul> <p>If an type is encountered that is not valid, an exception is thrown. </p>
+            audit_context (capo_glue.types.audit_context.AuditContext, optional): <p>A structure containing Lake Formation audit context information.</p>
+            supported_permission_types (list[capo_glue.types.permission_type.PermissionType]): <p>A list of supported permission types. </p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve these partitions.</p>
+            segment (capo_glue.types.segment.Segment, optional): <p>The segment of the table's partitions to scan in this request.</p>
+            max_results (int, optional): <p>The maximum number of partitions to return in a single response.</p>
+            query_session_context (capo_glue.types.query_session_context.QuerySessionContext, optional): <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13147,17 +13147,17 @@ class GlueClient:
         """<p>Allows a third-party analytical engine to retrieve unfiltered table metadata from the Data Catalog.</p> <p>For IAM authorization, the public IAM action associated with this API is <code>glue:GetTable</code>.</p>
 
         Args:
-            region: <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
-            catalog_id: <p>The catalog ID where the table resides.</p>
-            database_name: <p>(Required) Specifies the name of a database that contains the table.</p>
-            name: <p>(Required) Specifies the name of a table for which you are requesting metadata.</p>
-            audit_context: <p>A structure containing Lake Formation audit context information.</p>
-            supported_permission_types: <p>Indicates the level of filtering a third-party analytical engine is capable of enforcing when calling the <code>GetUnfilteredTableMetadata</code> API operation. Accepted values are:</p> <ul> <li> <p> <code>COLUMN_PERMISSION</code> - Column permissions ensure that users can access only specific columns in the table. If there are particular columns contain sensitive data, data lake administrators can define column filters that exclude access to specific columns.</p> </li> <li> <p> <code>CELL_FILTER_PERMISSION</code> - Cell-level filtering combines column filtering (include or exclude columns) and row filter expressions to restrict access to individual elements in the table.</p> </li> <li> <p> <code>NESTED_PERMISSION</code> - Nested permissions combines cell-level filtering and nested column filtering to restrict access to columns and/or nested columns in specific rows based on row filter expressions.</p> </li> <li> <p> <code>NESTED_CELL_PERMISSION</code> - Nested cell permissions combines nested permission with nested cell-level filtering. This allows different subsets of nested columns to be restricted based on an array of row filter expressions. </p> </li> </ul> <p>Note: Each of these permission types follows a hierarchical order where each subsequent permission type includes all permission of the previous type.</p> <p>Important: If you provide a supported permission type that doesn't match the user's level of permissions on the table, then Lake Formation raises an exception. For example, if the third-party engine calling the <code>GetUnfilteredTableMetadata</code> operation can enforce only column-level filtering, and the user has nested cell filtering applied on the table, Lake Formation throws an exception, and will not return unfiltered table metadata and data access credentials.</p>
-            parent_resource_arn: <p>The resource ARN of the view.</p>
-            root_resource_arn: <p>The resource ARN of the root view in a chain of nested views.</p>
-            supported_dialect: <p>A structure specifying the dialect and dialect version used by the query engine.</p>
-            permissions: <p>The Lake Formation data permissions of the caller on the table. Used to authorize the call when no view context is found.</p>
-            query_session_context: <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
+            region (str, optional): <p>Specified only if the base tables belong to a different Amazon Web Services Region.</p>
+            catalog_id (str): <p>The catalog ID where the table resides.</p>
+            database_name (str): <p>(Required) Specifies the name of a database that contains the table.</p>
+            name (str): <p>(Required) Specifies the name of a table for which you are requesting metadata.</p>
+            audit_context (capo_glue.types.audit_context.AuditContext, optional): <p>A structure containing Lake Formation audit context information.</p>
+            supported_permission_types (list[capo_glue.types.permission_type.PermissionType]): <p>Indicates the level of filtering a third-party analytical engine is capable of enforcing when calling the <code>GetUnfilteredTableMetadata</code> API operation. Accepted values are:</p> <ul> <li> <p> <code>COLUMN_PERMISSION</code> - Column permissions ensure that users can access only specific columns in the table. If there are particular columns contain sensitive data, data lake administrators can define column filters that exclude access to specific columns.</p> </li> <li> <p> <code>CELL_FILTER_PERMISSION</code> - Cell-level filtering combines column filtering (include or exclude columns) and row filter expressions to restrict access to individual elements in the table.</p> </li> <li> <p> <code>NESTED_PERMISSION</code> - Nested permissions combines cell-level filtering and nested column filtering to restrict access to columns and/or nested columns in specific rows based on row filter expressions.</p> </li> <li> <p> <code>NESTED_CELL_PERMISSION</code> - Nested cell permissions combines nested permission with nested cell-level filtering. This allows different subsets of nested columns to be restricted based on an array of row filter expressions. </p> </li> </ul> <p>Note: Each of these permission types follows a hierarchical order where each subsequent permission type includes all permission of the previous type.</p> <p>Important: If you provide a supported permission type that doesn't match the user's level of permissions on the table, then Lake Formation raises an exception. For example, if the third-party engine calling the <code>GetUnfilteredTableMetadata</code> operation can enforce only column-level filtering, and the user has nested cell filtering applied on the table, Lake Formation throws an exception, and will not return unfiltered table metadata and data access credentials.</p>
+            parent_resource_arn (str, optional): <p>The resource ARN of the view.</p>
+            root_resource_arn (str, optional): <p>The resource ARN of the root view in a chain of nested views.</p>
+            supported_dialect (capo_glue.types.supported_dialect.SupportedDialect, optional): <p>A structure specifying the dialect and dialect version used by the query engine.</p>
+            permissions (list[capo_glue.types.permission.Permission], optional): <p>The Lake Formation data permissions of the caller on the table. Used to authorize the call when no view context is found.</p>
+            query_session_context (capo_glue.types.query_session_context.QuerySessionContext, optional): <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13226,7 +13226,7 @@ class GlueClient:
         """<p>Retrieves information about the specified Glue usage profile.</p>
 
         Args:
-            name: <p>The name of the usage profile to retrieve.</p>
+            name (str): <p>The name of the usage profile to retrieve.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13279,9 +13279,9 @@ class GlueClient:
         """<p>Retrieves a specified function definition from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the function to be retrieved is located. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the function is located.</p>
-            function_name: <p>The name of the function.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the function to be retrieved is located. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the function is located.</p>
+            function_name (str): <p>The name of the function.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13342,12 +13342,12 @@ class GlueClient:
         """<p>Retrieves multiple function definitions from the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the functions to be retrieved are located. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the functions are located. If none is provided, functions from all the databases across the catalog will be returned.</p>
-            pattern: <p>An optional function-name pattern string that filters the function definitions returned.</p>
-            function_type: <p>An optional function-type pattern string that filters the function definitions returned from Amazon Redshift Federated Permissions Catalog.</p> <p>Specify a value of <code>REGULAR_FUNCTION</code> or <code>STORED_PROCEDURE</code>. The <code>STORED_PROCEDURE</code> function type is only compatible with Amazon Redshift Federated Permissions Catalog. </p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum number of functions to return in one response.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the functions to be retrieved are located. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str, optional): <p>The name of the catalog database where the functions are located. If none is provided, functions from all the databases across the catalog will be returned.</p>
+            pattern (str): <p>An optional function-name pattern string that filters the function definitions returned.</p>
+            function_type (capo_glue.types.function_type.FunctionType, optional): <p>An optional function-type pattern string that filters the function definitions returned from Amazon Redshift Federated Permissions Catalog.</p> <p>Specify a value of <code>REGULAR_FUNCTION</code> or <code>STORED_PROCEDURE</code>. The <code>STORED_PROCEDURE</code> function type is only compatible with Amazon Redshift Federated Permissions Catalog. </p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of functions to return in one response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13441,8 +13441,8 @@ class GlueClient:
         """<p>Retrieves resource metadata for a workflow.</p>
 
         Args:
-            name: <p>The name of the workflow to retrieve.</p>
-            include_graph: <p>Specifies whether to include a graph when returning the workflow resource metadata.</p>
+            name (str): <p>The name of the workflow to retrieve.</p>
+            include_graph (bool, optional): <p>Specifies whether to include a graph when returning the workflow resource metadata.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13494,9 +13494,9 @@ class GlueClient:
         """<p>Retrieves the metadata for a given workflow run. Job run history is accessible for 90 days for your workflow and job run.</p>
 
         Args:
-            name: <p>Name of the workflow being run.</p>
-            run_id: <p>The ID of the workflow run.</p>
-            include_graph: <p>Specifies whether to include the workflow graph in response or not.</p>
+            name (str): <p>Name of the workflow being run.</p>
+            run_id (str): <p>The ID of the workflow run.</p>
+            include_graph (bool, optional): <p>Specifies whether to include the workflow graph in response or not.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13548,8 +13548,8 @@ class GlueClient:
         """<p>Retrieves the workflow run properties which were set during the run.</p>
 
         Args:
-            name: <p>Name of the workflow which was run.</p>
-            run_id: <p>The ID of the workflow run whose run properties should be returned.</p>
+            name (str): <p>Name of the workflow which was run.</p>
+            run_id (str): <p>The ID of the workflow run whose run properties should be returned.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13603,10 +13603,10 @@ class GlueClient:
         """<p>Retrieves metadata for all runs of a given workflow.</p>
 
         Args:
-            name: <p>Name of the workflow whose metadata of runs should be returned.</p>
-            include_graph: <p>Specifies whether to include the workflow graph in response or not.</p>
-            next_token: <p>The maximum size of the response.</p>
-            max_results: <p>The maximum number of workflow runs to be included in the response.</p>
+            name (str): <p>Name of the workflow whose metadata of runs should be returned.</p>
+            include_graph (bool, optional): <p>Specifies whether to include the workflow graph in response or not.</p>
+            next_token (str, optional): <p>The maximum size of the response.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to be included in the response.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -13690,7 +13690,7 @@ class GlueClient:
         """<p>Imports an existing Amazon Athena Data Catalog to Glue.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog to import. Currently, this should be the Amazon Web Services account ID.</p>
+            catalog_id (str, optional): <p>The ID of the catalog to import. Currently, this should be the Amazon Web Services account ID.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -13739,8 +13739,8 @@ class GlueClient:
         """<p>Lists the asset types defined in Glue Data Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -13818,9 +13818,9 @@ class GlueClient:
         """<p>Lists all the blueprint names in an account.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            tags: <p>Filters the list by an Amazon Web Services resource tag.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            tags (dict[str, str], optional): <p>Filters the list by an Amazon Web Services resource tag.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -13898,8 +13898,8 @@ class GlueClient:
         """<p>List all task runs for a particular account.</p>
 
         Args:
-            max_results: <p>The maximum size of the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -13967,8 +13967,8 @@ class GlueClient:
         """<p>The <code>ListConnectionTypes</code> API provides a discovery mechanism to learn available connection types in Glue. The response contains a list of connection types with high-level details of what is supported for each connection type, including both built-in connection types and custom connection types registered via <code>RegisterConnectionType</code>. The connection types listed are the set of supported options for the <code>ConnectionType</code> value in the <code>CreateConnection</code> API.</p> <p>See also: <code>DescribeConnectionType</code>, <code>RegisterConnectionType</code>, <code>DeleteConnectionType</code> </p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -14040,9 +14040,9 @@ class GlueClient:
         """<p>Retrieves the names of all crawler resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names.</p> <p>This operation takes the optional <code>Tags</code> field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.</p>
 
         Args:
-            max_results: <p>The maximum size of a list to return.</p>
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            tags: <p>Specifies to return only these tagged resources.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            tags (dict[str, str], optional): <p>Specifies to return only these tagged resources.</p>
 
         Raises:
             capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
@@ -14116,10 +14116,10 @@ class GlueClient:
         """<p>Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since the launch date of the crawler history feature, and only retains up to 12 months of crawls. Older crawls will not be returned.</p> <p>You may use this API to:</p> <ul> <li> <p>Retrive all the crawls of a specified crawler.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler within a limited count.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler in a specific time range.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler with a particular state, crawl ID, or DPU hour value.</p> </li> </ul>
 
         Args:
-            crawler_name: <p>The name of the crawler whose runs you want to retrieve.</p>
-            max_results: <p>The maximum number of results to return. The default is 20, and maximum is 100.</p>
-            filters: <p>Filters the crawls by the criteria you specify in a list of <code>CrawlsFilter</code> objects.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            crawler_name (str): <p>The name of the crawler whose runs you want to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of results to return. The default is 20, and maximum is 100.</p>
+            filters (list[capo_glue.types.crawls_filter.CrawlsFilter], optional): <p>Filters the crawls by the criteria you specify in a list of <code>CrawlsFilter</code> objects.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -14174,9 +14174,9 @@ class GlueClient:
         """<p>Lists all the custom patterns that have been created.</p>
 
         Args:
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            tags: <p>A list of key-value pair tags.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pair tags.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14255,9 +14255,9 @@ class GlueClient:
         """<p>Lists the data quality evaluation configurations in your account, optionally filtered by level.</p>
 
         Args:
-            level: <p>Lists only the configurations that apply to this level.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A paginated token to offset the results. If you don't specify a token, the operation returns results starting from the beginning of the list.</p>
+            level (capo_glue.types.data_quality_evaluation_config_level.DataQualityEvaluationConfigLevel, optional): <p>Lists only the configurations that apply to this level.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A paginated token to offset the results. If you don't specify a token, the operation returns results starting from the beginning of the list.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -14341,9 +14341,9 @@ class GlueClient:
         """<p>Returns all data quality execution results for your account.</p>
 
         Args:
-            filter: <p>The filter criteria.</p>
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            filter (capo_glue.types.data_quality_result_filter_criteria.DataQualityResultFilterCriteria, optional): <p>The filter criteria.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14422,9 +14422,9 @@ class GlueClient:
         """<p>Returns a paginated list of data quality execution results for your account, filtered by the specified criteria. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            filter: <p>The filter criteria.</p>
-            next_token: <p>A pagination token to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return. If you don't specify a value, the operation uses the default number of results.</p>
+            filter (capo_glue.types.data_quality_results_v2_filter_criteria.DataQualityResultsV2FilterCriteria, optional): <p>The filter criteria.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return. If you don't specify a value, the operation uses the default number of results.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14506,10 +14506,10 @@ class GlueClient:
         """<p>Lists the recommendation runs meeting the filter criteria.</p>
 
         Args:
-            filter: <p>The filter criteria.</p>
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            tags: <p>A list of key-value pair tags to filter recommendation runs.</p>
+            filter (capo_glue.types.data_quality_rule_recommendation_run_filter.DataQualityRuleRecommendationRunFilter, optional): <p>The filter criteria.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pair tags to filter recommendation runs.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14592,9 +14592,9 @@ class GlueClient:
         """<p>Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data source.</p>
 
         Args:
-            filter: <p>The filter criteria.</p>
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            filter (capo_glue.types.data_quality_ruleset_evaluation_run_filter.DataQualityRulesetEvaluationRunFilter, optional): <p>The filter criteria.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14674,10 +14674,10 @@ class GlueClient:
         """<p>Returns a paginated list of rulesets for the specified list of Glue tables.</p>
 
         Args:
-            next_token: <p>A paginated token to offset the results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            filter: <p>The filter criteria. </p>
-            tags: <p>A list of key-value pair tags.</p>
+            next_token (str, optional): <p>A paginated token to offset the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            filter (capo_glue.types.data_quality_ruleset_filter_criteria.DataQualityRulesetFilterCriteria, optional): <p>The filter criteria. </p>
+            tags (dict[str, str], optional): <p>A list of key-value pair tags.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -14763,11 +14763,11 @@ class GlueClient:
         """<p>Retrieve annotations for a data quality statistic.</p>
 
         Args:
-            statistic_id: <p>The Statistic ID.</p>
-            profile_id: <p>The Profile ID.</p>
-            timestamp_filter: <p>A timestamp filter.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p>A pagination token to retrieve the next set of results.</p>
+            statistic_id (str, optional): <p>The Statistic ID.</p>
+            profile_id (str, optional): <p>The Profile ID.</p>
+            timestamp_filter (capo_glue.types.timestamp_filter.TimestampFilter, optional): <p>A timestamp filter.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -14827,11 +14827,11 @@ class GlueClient:
         """<p>Retrieves a list of data quality statistics.</p>
 
         Args:
-            statistic_id: <p>The Statistic ID.</p>
-            profile_id: <p>The Profile ID.</p>
-            timestamp_filter: <p>A timestamp filter.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p>A pagination token to request the next page of results.</p>
+            statistic_id (str, optional): <p>The Statistic ID.</p>
+            profile_id (str, optional): <p>The Profile ID.</p>
+            timestamp_filter (capo_glue.types.timestamp_filter.TimestampFilter, optional): <p>A timestamp filter.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A pagination token to request the next page of results.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -14900,9 +14900,9 @@ class GlueClient:
         """<p>Retrieves the names of all <code>DevEndpoint</code> resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names.</p> <p>This operation takes the optional <code>Tags</code> field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            tags: <p>Specifies to return only these tagged resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            tags (dict[str, str], optional): <p>Specifies to return only these tagged resources.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -14986,11 +14986,11 @@ class GlueClient:
         """<p>Returns the available entities supported by the connection type. </p>
 
         Args:
-            connection_name: <p>A name for the connection that has required credentials to query any connection type.</p>
-            catalog_id: <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
-            parent_entity_name: <p>Name of the parent entity for which you want to list the children. This parameter takes a fully-qualified path of the entity in order to list the child entities.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            data_store_api_version: <p>The API version of the SaaS connector.</p>
+            connection_name (str, optional): <p>A name for the connection that has required credentials to query any connection type.</p>
+            catalog_id (str, optional): <p>The catalog ID of the catalog that contains the connection. This can be null, By default, the Amazon Web Services Account ID is the catalog ID.</p>
+            parent_entity_name (str, optional): <p>Name of the parent entity for which you want to list the children. This parameter takes a fully-qualified path of the entity in order to list the child entities.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            data_store_api_version (str, optional): <p>The API version of the SaaS connector.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15084,8 +15084,8 @@ class GlueClient:
         """<p>Lists the form types defined in Glue Data Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15162,8 +15162,8 @@ class GlueClient:
         """<p>Lists business glossaries in Glue Data Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15241,9 +15241,9 @@ class GlueClient:
         """<p>Lists glossary terms within a business glossary in Glue Data Catalog.</p>
 
         Args:
-            glossary_identifier: <p>The unique identifier of the glossary whose terms to list.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            glossary_identifier (str): <p>The unique identifier of the glossary whose terms to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15327,9 +15327,9 @@ class GlueClient:
         """<p>List integration resource properties for a single customer. It supports the filters, maxRecords and markers.</p>
 
         Args:
-            marker: <p>This is the pagination token for next page, initial value is <code>null</code>.</p>
-            filters: <p>A list of filters, supported filter Key is <code>SourceArn</code> and <code>TargetArn</code>.</p>
-            max_records: <p>This is total number of items to be evaluated.</p>
+            marker (str, optional): <p>This is the pagination token for next page, initial value is <code>null</code>.</p>
+            filters (list[capo_glue.types.integration_resource_property_filter.IntegrationResourcePropertyFilter], optional): <p>A list of filters, supported filter Key is <code>SourceArn</code> and <code>TargetArn</code>.</p>
+            max_records (int, optional): <p>This is total number of items to be evaluated.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15390,9 +15390,9 @@ class GlueClient:
         """<p>Lists the integration table properties in your account. This operation supports filtering and pagination.</p>
 
         Args:
-            marker: <p>The pagination token for the next page of results. The initial value is <code>null</code>.</p>
-            filters: <p>A list of filters. Supported filter keys are <code>SourceArn</code>, <code>TargetArn</code>, <code>SourceTableName</code>, and <code>TargetTableName</code>.</p>
-            max_records: <p>The maximum number of records to return in the response.</p>
+            marker (str, optional): <p>The pagination token for the next page of results. The initial value is <code>null</code>.</p>
+            filters (list[capo_glue.types.integration_table_properties_filter.IntegrationTablePropertiesFilter], optional): <p>A list of filters. Supported filter keys are <code>SourceArn</code>, <code>TargetArn</code>, <code>SourceTableName</code>, and <code>TargetTableName</code>.</p>
+            max_records (int, optional): <p>The maximum number of records to return in the response.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15450,10 +15450,10 @@ class GlueClient:
         """<p>Lists the items in an iterable form on an asset in Glue Data Catalog. For example, lists the columns of a table asset.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset.</p>
-            iterable_form_name: <p>The name of the iterable form to list items from.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            asset_identifier (str): <p>The unique identifier of the asset.</p>
+            iterable_form_name (str): <p>The name of the iterable form to list items from.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15535,9 +15535,9 @@ class GlueClient:
         """<p>Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names.</p> <p>This operation takes the optional <code>Tags</code> field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            tags: <p>Specifies to return only these tagged resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            tags (dict[str, str], optional): <p>Specifies to return only these tagged resources.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -15613,11 +15613,11 @@ class GlueClient:
         """<p>List all task runs for a particular account.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the account ID is used by default.</p>
-            database_name: <p>The database where the table resides.</p>
-            table_name: <p>The name of the materialized view.</p>
-            max_results: <p>The maximum size of the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            catalog_id (str): <p>The ID of the Data Catalog where the table resides. If none is supplied, the account ID is used by default.</p>
+            database_name (str, optional): <p>The database where the table resides.</p>
+            table_name (str, optional): <p>The name of the materialized view.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15708,11 +15708,11 @@ class GlueClient:
         """<p> Retrieves a sortable, filterable list of existing Glue machine learning transforms in this Amazon Web Services account, or the resources with the specified tag. This operation takes the optional <code>Tags</code> field, which you can use as a filter of the responses so that tagged resources can be retrieved as a group. If you choose to use tag filtering, only resources with the tags are retrieved. </p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            filter: <p>A <code>TransformFilterCriteria</code> used to filter the machine learning transforms.</p>
-            sort: <p>A <code>TransformSortCriteria</code> used to sort the machine learning transforms.</p>
-            tags: <p>Specifies to return only these tagged resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            filter (capo_glue.types.transform_filter_criteria.TransformFilterCriteria, optional): <p>A <code>TransformFilterCriteria</code> used to filter the machine learning transforms.</p>
+            sort (capo_glue.types.transform_sort_criteria.TransformSortCriteria, optional): <p>A <code>TransformSortCriteria</code> used to sort the machine learning transforms.</p>
+            tags (dict[str, str], optional): <p>Specifies to return only these tagged resources.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -15805,8 +15805,8 @@ class GlueClient:
         """<p>Returns a list of registries that you have created, with minimal registry information. Registries in the <code>Deleting</code> status will not be included in the results. Empty results will be returned if there are no registries available.</p>
 
         Args:
-            max_results: <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15887,9 +15887,9 @@ class GlueClient:
         """<p>Returns a list of schemas with minimal details. Schemas in Deleting status will not be included in the results. Empty results will be returned if there are no schemas available.</p> <p>When the <code>RegistryId</code> is not provided, all the schemas across registries will be part of the API response.</p>
 
         Args:
-            registry_id: <p>A wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
-            max_results: <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            registry_id (capo_glue.types.registry_id.RegistryId, optional): <p>A wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -15975,9 +15975,9 @@ class GlueClient:
         """<p>Returns a list of schema versions that you have created, with minimal information. Schema versions in Deleted status will not be included in the results. Empty results will be returned if there are no schema versions available.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
-            max_results: <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
+            max_results (int, optional): <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16064,10 +16064,10 @@ class GlueClient:
         """<p>Retrieve a list of sessions.</p>
 
         Args:
-            next_token: <p>The token for the next set of results, or null if there are no more result. </p>
-            max_results: <p>The maximum number of results. </p>
-            tags: <p>Tags belonging to the session. </p>
-            request_origin: <p>The origin of the request. </p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more result. </p>
+            max_results (int, optional): <p>The maximum number of results. </p>
+            tags (dict[str, str], optional): <p>Tags belonging to the session. </p>
+            request_origin (str, optional): <p>The origin of the request. </p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16155,9 +16155,9 @@ class GlueClient:
         """<p>Lists statements for the session.</p>
 
         Args:
-            session_id: <p>The Session ID of the statements.</p>
-            request_origin: <p>The origin of the request to list statements.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            session_id (str): <p>The Session ID of the statements.</p>
+            request_origin (str, optional): <p>The origin of the request to list statements.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16220,12 +16220,12 @@ class GlueClient:
         """<p>Lists the history of previous optimizer runs for a specific table.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            type: <p>The type of table optimizer.</p>
-            max_results: <p>The maximum number of optimizer runs to return on each call.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            catalog_id (str): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            type (capo_glue.types.table_optimizer_type.TableOptimizerType): <p>The type of table optimizer.</p>
+            max_results (int, optional): <p>The maximum number of optimizer runs to return on each call.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16321,10 +16321,10 @@ class GlueClient:
         """<p>Retrieves the names of all trigger resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names.</p> <p>This operation takes the optional <code>Tags</code> field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            dependent_job_name: <p> The name of the job for which to retrieve triggers. The trigger that can start this job is returned. If there is no such trigger, all triggers are returned.</p>
-            max_results: <p>The maximum size of a list to return.</p>
-            tags: <p>Specifies to return only these tagged resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            dependent_job_name (str, optional): <p> The name of the job for which to retrieve triggers. The trigger that can start this job is returned. If there is no such trigger, all triggers are returned.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
+            tags (dict[str, str], optional): <p>Specifies to return only these tagged resources.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -16411,8 +16411,8 @@ class GlueClient:
         """<p>List all the Glue usage profiles.</p>
 
         Args:
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            max_results: <p>The maximum number of usage profiles to return in a single response.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of usage profiles to return in a single response.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -16491,8 +16491,8 @@ class GlueClient:
         """<p>Lists names of workflows created in the account.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation request.</p>
-            max_results: <p>The maximum size of a list to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation request.</p>
+            max_results (int, optional): <p>The maximum size of a list to return.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -16573,11 +16573,11 @@ class GlueClient:
         """<p>Modifies a Zero-ETL integration in the caller's account.</p>
 
         Args:
-            integration_identifier: <p>The Amazon Resource Name (ARN) for the integration.</p>
-            description: <p>A description of the integration.</p>
-            data_filter: <p>Selects source tables for the integration using Maxwell filter syntax.</p>
-            integration_config: <p>The configuration settings for the integration. Currently, only the RefreshInterval can be modified. </p>
-            integration_name: <p>A unique name for an integration in Glue.</p>
+            integration_identifier (str): <p>The Amazon Resource Name (ARN) for the integration.</p>
+            description (str, optional): <p>A description of the integration.</p>
+            data_filter (str, optional): <p>Selects source tables for the integration using Maxwell filter syntax.</p>
+            integration_config (capo_glue.types.integration_config.IntegrationConfig, optional): <p>The configuration settings for the integration. Currently, only the RefreshInterval can be modified. </p>
+            integration_name (str, optional): <p>A unique name for an integration in Glue.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16640,7 +16640,7 @@ class GlueClient:
         """<p>Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with <code>GetLineageNode</code>.</p>
 
         Args:
-            event: <p>The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.</p>
+            event (str): <p>The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16734,23 +16734,23 @@ class GlueClient:
         """<note> <p>This operation is intended for internal use. Do not call it directly.</p> </note> <p>AWS Glue Data Quality uses this operation to publish a data quality result.</p>
 
         Args:
-            dimensions: <p>The dimensions for the result.</p>
-            tags: <p>The tags for the result.</p>
-            execution_started_on: <p>The time execution started for the result.</p>
-            execution_completed_on: <p>The time execution completed for the result.</p>
-            score: <p>The score for the result.</p>
-            rule_results: <p>The rule level results.</p>
-            analyzer_results: <p>The analyzer level results.</p>
-            observations: <p>The observations for the result.</p>
-            aggregated_metrics: <p>The aggregated metrics for the result.</p>
-            statistics: <p>The statistics for the result.</p>
-            run_configuration: <p>The run configuration for the result.</p>
-            client_token: <p>The client token for the request.</p>
-            evaluation_context: <p>The evaluation context for the result.</p>
-            descriptors: <p>The descriptors for the result.</p>
-            ruleset_name: <p>The ruleset name for the result.</p>
-            data_quality_security_configuration: <p>The security configuration for the result.</p>
-            telemetry: <p></p>
+            dimensions (dict[str, str]): <p>The dimensions for the result.</p>
+            tags (dict[str, str], optional): <p>The tags for the result.</p>
+            execution_started_on (datetime.datetime, optional): <p>The time execution started for the result.</p>
+            execution_completed_on (datetime.datetime, optional): <p>The time execution completed for the result.</p>
+            score (float): <p>The score for the result.</p>
+            rule_results (list[capo_glue.types.data_quality_rule_result.DataQualityRuleResult]): <p>The rule level results.</p>
+            analyzer_results (list[capo_glue.types.data_quality_analyzer_result.DataQualityAnalyzerResult], optional): <p>The analyzer level results.</p>
+            observations (list[capo_glue.types.data_quality_observation.DataQualityObservation], optional): <p>The observations for the result.</p>
+            aggregated_metrics (capo_glue.types.data_quality_aggregated_metrics.DataQualityAggregatedMetrics, optional): <p>The aggregated metrics for the result.</p>
+            statistics (list[capo_glue.types.statistic_summary.StatisticSummary], optional): <p>The statistics for the result.</p>
+            run_configuration (capo_glue.types.data_quality_configuration_v2.DataQualityConfigurationV2, optional): <p>The run configuration for the result.</p>
+            client_token (str, optional): <p>The client token for the request.</p>
+            evaluation_context (str): <p>The evaluation context for the result.</p>
+            descriptors (dict[str, str], optional): <p>The descriptors for the result.</p>
+            ruleset_name (str, optional): <p>The ruleset name for the result.</p>
+            data_quality_security_configuration (str, optional): <p>The security configuration for the result.</p>
+            telemetry (capo_glue.types.data_quality_telemetry.DataQualityTelemetry, optional): <p></p>
 
         Raises:
             capo_glue.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>The same unique identifier was associated with two different records.</p>
@@ -16852,12 +16852,12 @@ class GlueClient:
         """<p>Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created.</p>
 
         Args:
-            asset_type_identifier: <p>The identifier of the asset type for the asset. This field is required.</p>
-            identifier: <p>The unique identifier of the asset. If an asset with this identifier already exists, it is updated.</p>
-            name: <p>The name of the asset.</p>
-            description: <p>The description of the asset.</p>
-            forms: <p>The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            asset_type_identifier (str, optional): <p>The identifier of the asset type for the asset. This field is required.</p>
+            identifier (str): <p>The unique identifier of the asset. If an asset with this identifier already exists, it is updated.</p>
+            name (str): <p>The name of the asset.</p>
+            description (str, optional): <p>The description of the asset.</p>
+            forms (dict[str, capo_glue.types.asset_form_input.AssetFormInput]): <p>The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16924,13 +16924,13 @@ class GlueClient:
         """<p>Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment with the same name already exists, it is overwritten.</p>
 
         Args:
-            asset_identifier: <p>The unique identifier of the asset to attach the form to.</p>
-            iterable_form_name: <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the attachment targets an item within the iterable form rather than the asset itself.</p>
-            item_identifier: <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
-            attachment_name: <p>The name of the attachment.</p>
-            content: <p>The JSON content of the form, conforming to the schema of the specified form type.</p>
-            form_type_identifier: <p>The identifier of the form type for this attachment. This field is required.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            asset_identifier (str): <p>The unique identifier of the asset to attach the form to.</p>
+            iterable_form_name (str, optional): <p>The name of the iterable form. When specified along with <code>itemIdentifier</code>, the attachment targets an item within the iterable form rather than the asset itself.</p>
+            item_identifier (str, optional): <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
+            attachment_name (str): <p>The name of the attachment.</p>
+            content (str): <p>The JSON content of the form, conforming to the schema of the specified form type.</p>
+            form_type_identifier (str, optional): <p>The identifier of the form type for this attachment. This field is required.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -16993,7 +16993,7 @@ class GlueClient:
         """<p>Turns business context and search on or off for the Glue Data Catalog in your account. Set <code>Mode</code> to <code>OPTED_IN</code> to turn it on, or to <code>OPTED_OUT</code> to turn it off.</p> <p>A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a <code>ConflictException</code>.</p>
 
         Args:
-            mode: <p>The catalog discovery mode to set. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>. This field is required.</p>
+            mode (capo_glue.types.catalog_discovery_mode.CatalogDiscoveryMode, optional): <p>The catalog discovery mode to set. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>. This field is required.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17045,8 +17045,8 @@ class GlueClient:
         """<p>Sets the security configuration for a specified catalog. After the configuration has been set, the specified encryption is applied to every catalog write thereafter.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog to set the security configuration for. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            data_catalog_encryption_settings: <p>The security configuration to set.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog to set the security configuration for. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            data_catalog_encryption_settings (capo_glue.types.data_catalog_encryption_settings.DataCatalogEncryptionSettings): <p>The security configuration to set.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -17103,11 +17103,11 @@ class GlueClient:
         """<p>Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            s3_tables_configuration: <p>The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.</p>
-            assets: <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
-            lineage: <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
-            data_quality: <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            s3_tables_configuration (capo_glue.types.s3_tables_configuration.S3TablesConfiguration, optional): <p>The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.</p>
+            assets (capo_glue.types.assets_export.AssetsExport, optional): <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
+            lineage (capo_glue.types.lineage_export.LineageExport, optional): <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+            data_quality (capo_glue.types.data_quality_export.DataQualityExport, optional): <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17166,8 +17166,8 @@ class GlueClient:
         """<p>Annotate all datapoints for a Profile.</p>
 
         Args:
-            profile_id: <p>The ID of the data quality monitoring profile to annotate.</p>
-            inclusion_annotation: <p>The inclusion annotation value to apply to the profile.</p>
+            profile_id (str): <p>The ID of the data quality monitoring profile to annotate.</p>
+            inclusion_annotation (capo_glue.types.inclusion_annotation_value.InclusionAnnotationValue): <p>The inclusion annotation value to apply to the profile.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -17217,9 +17217,9 @@ class GlueClient:
         """<p>Creates or updates a form type in Glue Data Catalog. A form type defines the schema for structured metadata that can be attached to assets.</p>
 
         Args:
-            name: <p>The name of the form type. Must start with an uppercase letter.</p>
-            schema: <p>The Smithy IDL schema definition for the form type.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the form type. Must start with an uppercase letter.</p>
+            schema (str): <p>The Smithy IDL schema definition for the form type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17284,11 +17284,11 @@ class GlueClient:
         """<p>Sets the Data Catalog resource policy for access control.</p>
 
         Args:
-            policy_in_json: <p>Contains the policy document to set, in JSON format.</p>
-            resource_arn: <p>Do not use. For internal use only.</p>
-            policy_hash_condition: <p>The hash value returned when the previous policy was set using <code>PutResourcePolicy</code>. Its purpose is to prevent concurrent modifications of a policy. Do not use this parameter if no previous policy has been set.</p>
-            policy_exists_condition: <p>A value of <code>MUST_EXIST</code> is used to update a policy. A value of <code>NOT_EXIST</code> is used to create a new policy. If a value of <code>NONE</code> or a null value is used, the call does not depend on the existence of a policy.</p>
-            enable_hybrid: <p>If <code>'TRUE'</code>, indicates that you are using both methods to grant cross-account access to Data Catalog resources:</p> <ul> <li> <p>By directly updating the resource policy with <code>PutResourePolicy</code> </p> </li> <li> <p>By using the <b>Grant permissions</b> command on the Amazon Web Services Management Console.</p> </li> </ul> <p>Must be set to <code>'TRUE'</code> if you have already used the Management Console to grant cross-account access, otherwise the call fails. Default is 'FALSE'.</p>
+            policy_in_json (str): <p>Contains the policy document to set, in JSON format.</p>
+            resource_arn (str, optional): <p>Do not use. For internal use only.</p>
+            policy_hash_condition (str, optional): <p>The hash value returned when the previous policy was set using <code>PutResourcePolicy</code>. Its purpose is to prevent concurrent modifications of a policy. Do not use this parameter if no previous policy has been set.</p>
+            policy_exists_condition (capo_glue.types.exist_condition.ExistCondition, optional): <p>A value of <code>MUST_EXIST</code> is used to update a policy. A value of <code>NOT_EXIST</code> is used to create a new policy. If a value of <code>NONE</code> or a null value is used, the call does not depend on the existence of a policy.</p>
+            enable_hybrid (capo_glue.types.enable_hybrid_values.EnableHybridValues, optional): <p>If <code>'TRUE'</code>, indicates that you are using both methods to grant cross-account access to Data Catalog resources:</p> <ul> <li> <p>By directly updating the resource policy with <code>PutResourePolicy</code> </p> </li> <li> <p>By using the <b>Grant permissions</b> command on the Amazon Web Services Management Console.</p> </li> </ul> <p>Must be set to <code>'TRUE'</code> if you have already used the Management Console to grant cross-account access, otherwise the call fails. Default is 'FALSE'.</p>
 
         Raises:
             capo_glue.errors.condition_check_failure_exception.ConditionCheckFailureException: <p>A specified condition was not satisfied.</p>
@@ -17352,10 +17352,10 @@ class GlueClient:
         """<p>Puts the metadata key value pair for a specified schema version ID. A maximum of 10 key value pairs will be allowed per schema version. They can be added over one or more calls.</p>
 
         Args:
-            schema_id: <p>The unique ID for the schema.</p>
-            schema_version_number: <p>The version number of the schema.</p>
-            schema_version_id: <p>The unique version ID of the schema version.</p>
-            metadata_key_value: <p>The metadata key's corresponding value.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId, optional): <p>The unique ID for the schema.</p>
+            schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber, optional): <p>The version number of the schema.</p>
+            schema_version_id (str, optional): <p>The unique version ID of the schema version.</p>
+            metadata_key_value (capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair): <p>The metadata key's corresponding value.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17412,9 +17412,9 @@ class GlueClient:
         """<p>Puts the specified workflow run properties for the given workflow run. If a property already exists for the specified run, then it overrides the value otherwise adds the property to existing properties.</p>
 
         Args:
-            name: <p>Name of the workflow which was run.</p>
-            run_id: <p>The ID of the workflow run for which the run properties should be updated.</p>
-            run_properties: <p>The properties to put for the specified run.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
+            name (str): <p>Name of the workflow which was run.</p>
+            run_id (str): <p>The ID of the workflow run for which the run properties should be updated.</p>
+            run_properties (dict[str, str]): <p>The properties to put for the specified run.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -17480,12 +17480,12 @@ class GlueClient:
         """<p>Queries for the schema version metadata information. </p>
 
         Args:
-            schema_id: <p>A wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
-            schema_version_number: <p>The version number of the schema.</p>
-            schema_version_id: <p>The unique version ID of the schema version.</p>
-            metadata_list: <p>Search key-value pairs for metadata, if they are not provided all the metadata information will be fetched.</p>
-            max_results: <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId, optional): <p>A wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
+            schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber, optional): <p>The version number of the schema.</p>
+            schema_version_id (str, optional): <p>The unique version ID of the schema version.</p>
+            metadata_list (list[capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair], optional): <p>Search key-value pairs for metadata, if they are not provided all the metadata information will be fetched.</p>
+            max_results (int, optional): <p>Maximum number of results required per page. If the value is not supplied, this will be defaulted to 25 per page.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17548,13 +17548,13 @@ class GlueClient:
         """<p>Registers a custom connection type in Glue based on the configuration provided. This operation enables customers to configure custom connectors for any data source with REST-based APIs, eliminating the need for building custom Lambda connectors.</p> <p>The registered connection type stores details about how requests and responses are interpreted by REST sources, including connection properties, authentication configuration, and REST configuration with entity definitions. Once registered, customers can create connections using this connection type and work with them the same way as natively supported Glue connectors.</p> <p>Supports multiple authentication types including Basic, OAuth2 (Client Credentials, JWT Bearer, Authorization Code), and Custom Auth configurations.</p>
 
         Args:
-            connection_type: <p>The name of the connection type. Must be between 1 and 255 characters and must be prefixed with "REST-" to indicate it is a REST-based connector.</p>
-            integration_type: <p>The integration type for the connection. Currently only "REST" protocol is supported.</p>
-            description: <p>A description of the connection type. Can be up to 2048 characters and provides details about the purpose and functionality of the connection type.</p>
-            connection_properties: <p>Defines the base URL and additional request parameters needed during connection creation for this connection type.</p>
-            connector_authentication_configuration: <p>Defines the supported authentication types and required properties for this connection type, including Basic, OAuth2, and Custom authentication methods.</p>
-            rest_configuration: <p>Defines the HTTP request and response configuration, validation endpoint, and entity configurations for REST API interactions.</p>
-            tags: <p>The tags you assign to the connection type.</p>
+            connection_type (str): <p>The name of the connection type. Must be between 1 and 255 characters and must be prefixed with "REST-" to indicate it is a REST-based connector.</p>
+            integration_type (capo_glue.types.integration_type.IntegrationType): <p>The integration type for the connection. Currently only "REST" protocol is supported.</p>
+            description (str, optional): <p>A description of the connection type. Can be up to 2048 characters and provides details about the purpose and functionality of the connection type.</p>
+            connection_properties (capo_glue.types.connection_properties_configuration.ConnectionPropertiesConfiguration): <p>Defines the base URL and additional request parameters needed during connection creation for this connection type.</p>
+            connector_authentication_configuration (capo_glue.types.connector_authentication_configuration.ConnectorAuthenticationConfiguration): <p>Defines the supported authentication types and required properties for this connection type, including Basic, OAuth2, and Custom authentication methods.</p>
+            rest_configuration (capo_glue.types.rest_configuration.RestConfiguration): <p>Defines the HTTP request and response configuration, validation endpoint, and entity configurations for REST API interactions.</p>
+            tags (dict[str, str], optional): <p>The tags you assign to the connection type.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17615,8 +17615,8 @@ class GlueClient:
         """<p>Adds a new version to the existing schema. Returns an error if new version of schema does not meet the compatibility requirements of the schema set. This API will not create a new schema set and will return a 404 error if the schema set is not already present in the Schema Registry.</p> <p>If this is the first schema definition to be registered in the Schema Registry, this API will store the schema version and return immediately. Otherwise, this call has the potential to run longer than other operations due to compatibility modes. You can call the <code>GetSchemaVersion</code> API with the <code>SchemaVersionId</code> to check compatibility modes.</p> <p>If the same schema definition is already stored in Schema Registry as a version, the schema ID of the existing schema is returned to the caller.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
-            schema_definition: <p>The schema definition using the <code>DataFormat</code> setting for the <code>SchemaName</code>.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. Either <code>SchemaArn</code> or <code>SchemaName</code> and <code>RegistryName</code> has to be provided.</p> </li> </ul>
+            schema_definition (str): <p>The schema definition using the <code>DataFormat</code> setting for the <code>SchemaName</code>.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17674,10 +17674,10 @@ class GlueClient:
         """<p>Removes a key value pair from the schema version metadata for the specified schema version ID.</p>
 
         Args:
-            schema_id: <p>A wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
-            schema_version_number: <p>The version number of the schema.</p>
-            schema_version_id: <p>The unique version ID of the schema version.</p>
-            metadata_key_value: <p>The value of the metadata key.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId, optional): <p>A wrapper structure that may contain the schema name and Amazon Resource Name (ARN).</p>
+            schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber, optional): <p>The version number of the schema.</p>
+            schema_version_id (str, optional): <p>The unique version ID of the schema version.</p>
+            metadata_key_value (capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair): <p>The value of the metadata key.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17731,8 +17731,8 @@ class GlueClient:
         """<p>Resets a bookmark entry.</p> <p>For more information about enabling and using job bookmarks, see:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html">Tracking processed data using job bookmarks</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Job parameters used by Glue</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-Job">Job structure</a> </p> </li> </ul>
 
         Args:
-            job_name: <p>The name of the job in question.</p>
-            run_id: <p>The unique run identifier associated with this job run.</p>
+            job_name (str): <p>The name of the job in question.</p>
+            run_id (str, optional): <p>The unique run identifier associated with this job run.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -17784,9 +17784,9 @@ class GlueClient:
         """<p>Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. The selected nodes and all nodes that are downstream from the selected nodes are run.</p>
 
         Args:
-            name: <p>The name of the workflow to resume.</p>
-            run_id: <p>The ID of the workflow run to resume.</p>
-            node_ids: <p>A list of the node IDs for the nodes you want to restart. The nodes that are to be restarted must have a run attempt in the original run.</p>
+            name (str): <p>The name of the workflow to resume.</p>
+            run_id (str): <p>The ID of the workflow run to resume.</p>
+            node_ids (list[str]): <p>A list of the node IDs for the nodes you want to restart. The nodes that are to be restarted must have a run attempt in the original run.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -17842,9 +17842,9 @@ class GlueClient:
         """<p>Executes the statement.</p>
 
         Args:
-            session_id: <p>The Session Id of the statement to be run.</p>
-            code: <p>The statement code to be run.</p>
-            request_origin: <p>The origin of the request.</p>
+            session_id (str): <p>The Session Id of the statement to be run.</p>
+            code (str): <p>The statement code to be run.</p>
+            request_origin (str, optional): <p>The origin of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17911,11 +17911,11 @@ class GlueClient:
         """<p>Searches for assets in Glue Data Catalog using full-text search, filters, and sorting. Returns matching assets with relevance-ranked results.</p>
 
         Args:
-            search_text: <p>The text to search for. At least one of <code>searchText</code> or <code>filterClause</code> must be provided.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            sort: <p>The sort criteria for the search results.</p>
-            filter_clause: <p>The filter clause to apply to the search. Supports nested AND/OR logic with attribute-level and map-level filters.</p>
+            search_text (str, optional): <p>The text to search for. At least one of <code>searchText</code> or <code>filterClause</code> must be provided.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            sort (capo_glue.types.search_sort.SearchSort, optional): <p>The sort criteria for the search results.</p>
+            filter_clause (capo_glue.types.search_filter_clause.SearchFilterClause, optional): <p>The filter clause to apply to the search. Supports nested AND/OR logic with attribute-level and map-level filters.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -18020,14 +18020,14 @@ class GlueClient:
         """<p>Searches a set of tables based on properties in the table metadata as well as on the parent database. You can search against text or filter conditions. </p> <p>You can only get tables that you have access to based on the security policies defined in Lake Formation. You need at least a read-only access to the table for it to be returned. If you do not have access to all the columns in the table, these columns will not be searched against when returning the list of tables back to you. If you have access to the columns but not the data in the columns, those columns and the associated metadata for those columns will be included in the search. </p>
 
         Args:
-            catalog_id: <p>A unique identifier, consisting of <code> <i>account_id</i> </code>.</p>
-            next_token: <p>A continuation token, included if this is a continuation call.</p>
-            filters: <p>A list of key-value pairs, and a comparator used to filter the search results. Returns all entities matching the predicate.</p> <p>The <code>Comparator</code> member of the <code>PropertyPredicate</code> struct is used only for time fields, and can be omitted for other field types. Also, when comparing string values, such as when <code>Key=Name</code>, a fuzzy match algorithm is used. The <code>Key</code> field (for example, the value of the <code>Name</code> field) is split on certain punctuation characters, for example, -, :, #, etc. into tokens. Then each token is exact-match compared with the <code>Value</code> member of <code>PropertyPredicate</code>. For example, if <code>Key=Name</code> and <code>Value=link</code>, tables named <code>customer-link</code> and <code>xx-link-yy</code> are returned, but <code>xxlinkyy</code> is not returned.</p>
-            search_text: <p>A string used for a text search.</p> <p>Specifying a value in quotes filters based on an exact match to the value.</p>
-            sort_criteria: <p>A list of criteria for sorting the results by a field name, in an ascending or descending order.</p>
-            max_results: <p>The maximum number of tables to return in a single response.</p>
-            resource_share_type: <p>Allows you to specify that you want to search the tables shared with your account. The allowable values are <code>FOREIGN</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FOREIGN</code>, will search the tables shared with your account. </p> </li> <li> <p>If set to <code>ALL</code>, will search the tables shared with your account, as well as the tables in yor local account. </p> </li> </ul>
-            include_status_details: <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
+            catalog_id (str, optional): <p>A unique identifier, consisting of <code> <i>account_id</i> </code>.</p>
+            next_token (str, optional): <p>A continuation token, included if this is a continuation call.</p>
+            filters (list[capo_glue.types.property_predicate.PropertyPredicate], optional): <p>A list of key-value pairs, and a comparator used to filter the search results. Returns all entities matching the predicate.</p> <p>The <code>Comparator</code> member of the <code>PropertyPredicate</code> struct is used only for time fields, and can be omitted for other field types. Also, when comparing string values, such as when <code>Key=Name</code>, a fuzzy match algorithm is used. The <code>Key</code> field (for example, the value of the <code>Name</code> field) is split on certain punctuation characters, for example, -, :, #, etc. into tokens. Then each token is exact-match compared with the <code>Value</code> member of <code>PropertyPredicate</code>. For example, if <code>Key=Name</code> and <code>Value=link</code>, tables named <code>customer-link</code> and <code>xx-link-yy</code> are returned, but <code>xxlinkyy</code> is not returned.</p>
+            search_text (str, optional): <p>A string used for a text search.</p> <p>Specifying a value in quotes filters based on an exact match to the value.</p>
+            sort_criteria (list[capo_glue.types.sort_criterion.SortCriterion], optional): <p>A list of criteria for sorting the results by a field name, in an ascending or descending order.</p>
+            max_results (int, optional): <p>The maximum number of tables to return in a single response.</p>
+            resource_share_type (capo_glue.types.resource_share_type.ResourceShareType, optional): <p>Allows you to specify that you want to search the tables shared with your account. The allowable values are <code>FOREIGN</code> or <code>ALL</code>. </p> <ul> <li> <p>If set to <code>FOREIGN</code>, will search the tables shared with your account. </p> </li> <li> <p>If set to <code>ALL</code>, will search the tables shared with your account, as well as the tables in yor local account. </p> </li> </ul>
+            include_status_details (bool, optional): <p>Specifies whether to include status details related to a request to create or update an Glue Data Catalog view.</p>
 
         Raises:
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -18132,9 +18132,9 @@ class GlueClient:
         """<p>Starts a new run of the specified blueprint.</p>
 
         Args:
-            blueprint_name: <p>The name of the blueprint.</p>
-            parameters: <p>Specifies the parameters as a <code>BlueprintParameters</code> object.</p>
-            role_arn: <p>Specifies the IAM role used to create the workflow.</p>
+            blueprint_name (str): <p>The name of the blueprint.</p>
+            parameters (str, optional): <p>Specifies the parameters as a <code>BlueprintParameters</code> object.</p>
+            role_arn (str): <p>Specifies the IAM role used to create the workflow.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -18201,13 +18201,13 @@ class GlueClient:
         """<p>Starts a column statistics task run, for a specified table and columns.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table to generate statistics.</p>
-            column_name_list: <p>A list of the column names to generate statistics. If none is supplied, all column names for the table will be used by default.</p>
-            role: <p>The IAM role that the service assumes to generate statistics.</p>
-            sample_size: <p>The percentage of rows used to generate statistics. If none is supplied, the entire table will be used to generate stats.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            security_configuration: <p>Name of the security configuration that is used to encrypt CloudWatch logs for the column stats task run.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table to generate statistics.</p>
+            column_name_list (list[str], optional): <p>A list of the column names to generate statistics. If none is supplied, all column names for the table will be used by default.</p>
+            role (str): <p>The IAM role that the service assumes to generate statistics.</p>
+            sample_size (float, optional): <p>The percentage of rows used to generate statistics. If none is supplied, the entire table will be used to generate stats.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            security_configuration (str, optional): <p>Name of the security configuration that is used to encrypt CloudWatch logs for the column stats task run.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -18271,9 +18271,9 @@ class GlueClient:
         """<p>Starts a column statistics task run schedule.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to start a column statistic task run schedule.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to start a column statistic task run schedule.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -18324,7 +18324,7 @@ class GlueClient:
         """<p>Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is already running, returns a <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-exceptions.html#aws-glue-api-exceptions-CrawlerRunningException">CrawlerRunningException</a>.</p>
 
         Args:
-            name: <p>Name of the crawler to start.</p>
+            name (str): <p>Name of the crawler to start.</p>
 
         Raises:
             capo_glue.errors.crawler_running_exception.CrawlerRunningException: <p>The operation cannot be performed because the crawler is already running.</p>
@@ -18371,7 +18371,7 @@ class GlueClient:
         """<p>Changes the schedule state of the specified crawler to <code>SCHEDULED</code>, unless the crawler is already running or the schedule state is already <code>SCHEDULED</code>.</p>
 
         Args:
-            crawler_name: <p>Name of the crawler to schedule.</p>
+            crawler_name (str): <p>Name of the crawler to schedule.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -18436,15 +18436,15 @@ class GlueClient:
         """<p>Starts a recommendation run that is used to generate rules when you don't know what rules to write. Glue Data Quality analyzes the data and comes up with recommendations for a potential ruleset. You can then triage the ruleset and modify the generated ruleset to your liking.</p> <p>Recommendation runs are automatically deleted after 90 days.</p>
 
         Args:
-            data_source: <p>The data source (Glue table) associated with this run.</p>
-            role: <p>The IAM role that Glue assumes to access resources for the run.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/data-quality-authorization.html">Configure IAM permissions for Glue Data Quality</a>.</p>
-            number_of_workers: <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
-            timeout: <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            created_ruleset_name: <p>A name for the ruleset.</p>
-            data_quality_security_configuration: <p>The name of the security configuration created with the data quality encryption option.</p>
-            client_token: <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
-            additional_run_options: <p>Additional run options you can specify for a recommendation run.</p>
-            recommendation_mode: <p>The mode that Glue Data Quality uses to recommend rules.</p> <p>The default is <code>BASIC</code>.</p>
+            data_source (capo_glue.types.data_source.DataSource): <p>The data source (Glue table) associated with this run.</p>
+            role (str): <p>The IAM role that Glue assumes to access resources for the run.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/data-quality-authorization.html">Configure IAM permissions for Glue Data Quality</a>.</p>
+            number_of_workers (int, optional): <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
+            timeout (int, optional): <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            created_ruleset_name (str, optional): <p>A name for the ruleset.</p>
+            data_quality_security_configuration (str, optional): <p>The name of the security configuration created with the data quality encryption option.</p>
+            client_token (str, optional): <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
+            additional_run_options (capo_glue.types.data_quality_rule_recommendation_run_additional_run_options.DataQualityRuleRecommendationRunAdditionalRunOptions, optional): <p>Additional run options you can specify for a recommendation run.</p>
+            recommendation_mode (capo_glue.types.recommendation_mode.RecommendationMode, optional): <p>The mode that Glue Data Quality uses to recommend rules.</p> <p>The default is <code>BASIC</code>.</p>
 
         Raises:
             capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
@@ -18522,14 +18522,14 @@ class GlueClient:
         """<p>Once you have a ruleset definition (either recommended or your own), you call this operation to evaluate the ruleset against a data source (Glue table). The evaluation computes results which you can retrieve with the <code>GetDataQualityResult</code> API.</p>
 
         Args:
-            data_source: <p>The data source (Glue table) associated with this run.</p>
-            role: <p>An IAM role supplied to encrypt the results of the run.</p>
-            number_of_workers: <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
-            timeout: <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            client_token: <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
-            additional_run_options: <p>Additional run options you can specify for an evaluation run.</p>
-            ruleset_names: <p>A list of ruleset names.</p>
-            additional_data_sources: <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
+            data_source (capo_glue.types.data_source.DataSource): <p>The data source (Glue table) associated with this run.</p>
+            role (str): <p>An IAM role supplied to encrypt the results of the run.</p>
+            number_of_workers (int, optional): <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
+            timeout (int, optional): <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            client_token (str, optional): <p>Used for idempotency and is recommended to be set to a random ID (such as a UUID) to avoid creating or starting multiple instances of the same resource.</p>
+            additional_run_options (capo_glue.types.data_quality_evaluation_run_additional_run_options.DataQualityEvaluationRunAdditionalRunOptions, optional): <p>Additional run options you can specify for an evaluation run.</p>
+            ruleset_names (list[str]): <p>A list of ruleset names.</p>
+            additional_data_sources (dict[str, capo_glue.types.data_source.DataSource], optional): <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
 
         Raises:
             capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
@@ -18591,8 +18591,8 @@ class GlueClient:
         """<p>Begins an asynchronous task to export all labeled data for a particular transform. This task is the only label-related API call that is not part of the typical active learning workflow. You typically use <code>StartExportLabelsTaskRun</code> when you want to work with all of your existing labels at the same time, such as when you want to remove or change labels that were previously submitted as truth. This API operation accepts the <code>TransformId</code> whose labels you want to export and an Amazon Simple Storage Service (Amazon S3) path to export the labels to. The operation returns a <code>TaskRunId</code>. You can check on the status of your task run by calling the <code>GetMLTaskRun</code> API.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            output_s3_path: <p>The Amazon S3 path where you export the labels.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            output_s3_path (str): <p>The Amazon S3 path where you export the labels.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -18645,9 +18645,9 @@ class GlueClient:
         """<p>Enables you to provide additional labels (examples of truth) to be used to teach the machine learning transform and improve its quality. This API operation is generally used as part of the active learning workflow that starts with the <code>StartMLLabelingSetGenerationTaskRun</code> call and that ultimately results in improving the quality of your machine learning transform. </p> <p>After the <code>StartMLLabelingSetGenerationTaskRun</code> finishes, Glue machine learning will have generated a series of questions for humans to answer. (Answering these questions is often called 'labeling' in the machine learning workflows). In the case of the <code>FindMatches</code> transform, these questions are of the form, “What is the correct way to group these rows together into groups composed entirely of matching records?” After the labeling process is finished, users upload their answers/labels with a call to <code>StartImportLabelsTaskRun</code>. After <code>StartImportLabelsTaskRun</code> finishes, all future runs of the machine learning transform use the new and improved labels and perform a higher-quality transformation.</p> <p>By default, <code>StartMLLabelingSetGenerationTaskRun</code> continually learns from and combines all labels that you upload unless you set <code>Replace</code> to true. If you set <code>Replace</code> to true, <code>StartImportLabelsTaskRun</code> deletes and forgets all previously uploaded labels and learns only from the exact set that you upload. Replacing labels can be helpful if you realize that you previously uploaded incorrect labels, and you believe that they are having a negative effect on your transform quality.</p> <p>You can check on the status of your task run by calling the <code>GetMLTaskRun</code> operation. </p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            input_s3_path: <p>The Amazon Simple Storage Service (Amazon S3) path from where you import the labels.</p>
-            replace_all_labels: <p>Indicates whether to overwrite your existing labels.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            input_s3_path (str): <p>The Amazon Simple Storage Service (Amazon S3) path from where you import the labels.</p>
+            replace_all_labels (bool, optional): <p>Indicates whether to overwrite your existing labels.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -18725,19 +18725,19 @@ class GlueClient:
         """<p>Starts a job run using a job definition.</p>
 
         Args:
-            job_name: <p>The name of the job definition to use.</p>
-            job_run_queuing_enabled: <p>Specifies whether job run queuing is enabled for the job run.</p> <p>A value of true means job run queuing is enabled for the job run. If false or not populated, the job run will not be considered for queueing.</p>
-            job_run_id: <p>The ID of a previous <code>JobRun</code> to retry.</p>
-            arguments: <p>The job arguments associated with this run. For this job run, they replace the default arguments set in the job definition itself.</p> <p>You can specify arguments here that your own job-execution script consumes, as well as arguments that Glue itself consumes.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Secrets Manager or other secret management mechanism if you intend to keep them within the Job. </p> <p>For information about how to specify and consume your own Job arguments, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-calling.html">Calling Glue APIs in Python</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Spark jobs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Special Parameters Used by Glue</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Ray jobs, see <a href="https://docs.aws.amazon.com/glue/latest/dg/author-job-ray-job-parameters.html">Using job parameters in Ray jobs</a> in the developer guide.</p>
-            allocated_capacity: <p>This field is deprecated. Use <code>MaxCapacity</code> instead.</p> <p>The number of Glue data processing units (DPUs) to allocate to this JobRun. You can allocate a minimum of 2 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>.</p>
-            timeout: <p>The <code>JobRun</code> timeout in minutes. This is the maximum time that a job run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. This value overrides the timeout value set in the parent job. </p> <p>Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception.</p> <p>When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later.</p> <p>Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day.</p> <p>For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.</p>
-            max_capacity: <p>For Glue version 1.0 or earlier jobs, using the standard worker type, the number of Glue data processing units (DPUs) that can be allocated when this job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/"> Glue pricing page</a>.</p> <p>For Glue version 2.0+ jobs, you cannot specify a <code>Maximum capacity</code>. Instead, you should specify a <code>Worker type</code> and the <code>Number of workers</code>.</p> <p>Do not set <code>MaxCapacity</code> if using <code>WorkerType</code> and <code>NumberOfWorkers</code>.</p> <p>The value that can be allocated for <code>MaxCapacity</code> depends on whether you are running a Python shell job, an Apache Spark ETL job, or an Apache Spark streaming ETL job:</p> <ul> <li> <p>When you specify a Python shell job (<code>JobCommand.Name</code>="pythonshell"), you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.</p> </li> <li> <p>When you specify an Apache Spark ETL job (<code>JobCommand.Name</code>="glueetl") or Apache Spark streaming ETL job (<code>JobCommand.Name</code>="gluestreaming"), you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job type cannot have a fractional DPU allocation.</p> </li> </ul>
-            security_configuration: <p>The name of the <code>SecurityConfiguration</code> structure to be used with this job run.</p>
-            notification_property: <p>Specifies configuration properties of a job run notification.</p>
-            worker_type: <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.</p> <ul> <li> <p>For the <code>G.025X</code> worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
-            number_of_workers: <p>The number of workers of a defined <code>workerType</code> that are allocated when a job runs.</p>
-            execution_class: <p>Indicates whether the job is run with a standard or flexible execution class. The standard execution-class is ideal for time-sensitive workloads that require fast job startup and dedicated resources.</p> <p>The flexible execution class is appropriate for time-insensitive jobs whose start and completion times may vary. </p> <p>Only jobs with Glue version 3.0 and above and command type <code>glueetl</code> will be allowed to set <code>ExecutionClass</code> to <code>FLEX</code>. The flexible execution class is available for Spark jobs.</p>
-            execution_role_session_policy: <p>This inline session policy to the StartJobRun API allows you to dynamically restrict the permissions of the specified execution role for the scope of the job, without requiring the creation of additional IAM roles.</p>
+            job_name (str): <p>The name of the job definition to use.</p>
+            job_run_queuing_enabled (bool, optional): <p>Specifies whether job run queuing is enabled for the job run.</p> <p>A value of true means job run queuing is enabled for the job run. If false or not populated, the job run will not be considered for queueing.</p>
+            job_run_id (str, optional): <p>The ID of a previous <code>JobRun</code> to retry.</p>
+            arguments (dict[str, str], optional): <p>The job arguments associated with this run. For this job run, they replace the default arguments set in the job definition itself.</p> <p>You can specify arguments here that your own job-execution script consumes, as well as arguments that Glue itself consumes.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Secrets Manager or other secret management mechanism if you intend to keep them within the Job. </p> <p>For information about how to specify and consume your own Job arguments, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-calling.html">Calling Glue APIs in Python</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Spark jobs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html">Special Parameters Used by Glue</a> topic in the developer guide.</p> <p>For information about the arguments you can provide to this field when configuring Ray jobs, see <a href="https://docs.aws.amazon.com/glue/latest/dg/author-job-ray-job-parameters.html">Using job parameters in Ray jobs</a> in the developer guide.</p>
+            allocated_capacity (int, optional): <p>This field is deprecated. Use <code>MaxCapacity</code> instead.</p> <p>The number of Glue data processing units (DPUs) to allocate to this JobRun. You can allocate a minimum of 2 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>.</p>
+            timeout (int, optional): <p>The <code>JobRun</code> timeout in minutes. This is the maximum time that a job run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. This value overrides the timeout value set in the parent job. </p> <p>Jobs must have timeout values less than 7 days or 10080 minutes. Otherwise, the jobs will throw an exception.</p> <p>When the value is left blank, the timeout is defaulted to 2,880 minutes for Glue version 4.0 and earlier, or 480 minutes for Glue version 5.0 and later.</p> <p>Any existing Glue jobs that had a timeout value greater than 7 days will be defaulted to 7 days. For instance if you have specified a timeout of 20 days for a batch job, it will be stopped on the 7th day.</p> <p>For streaming jobs, if you have set up a maintenance window, it will be restarted during the maintenance window after 7 days.</p>
+            max_capacity (float, optional): <p>For Glue version 1.0 or earlier jobs, using the standard worker type, the number of Glue data processing units (DPUs) that can be allocated when this job runs. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/"> Glue pricing page</a>.</p> <p>For Glue version 2.0+ jobs, you cannot specify a <code>Maximum capacity</code>. Instead, you should specify a <code>Worker type</code> and the <code>Number of workers</code>.</p> <p>Do not set <code>MaxCapacity</code> if using <code>WorkerType</code> and <code>NumberOfWorkers</code>.</p> <p>The value that can be allocated for <code>MaxCapacity</code> depends on whether you are running a Python shell job, an Apache Spark ETL job, or an Apache Spark streaming ETL job:</p> <ul> <li> <p>When you specify a Python shell job (<code>JobCommand.Name</code>="pythonshell"), you can allocate either 0.0625 or 1 DPU. The default is 0.0625 DPU.</p> </li> <li> <p>When you specify an Apache Spark ETL job (<code>JobCommand.Name</code>="glueetl") or Apache Spark streaming ETL job (<code>JobCommand.Name</code>="gluestreaming"), you can allocate from 2 to 100 DPUs. The default is 10 DPUs. This job type cannot have a fractional DPU allocation.</p> </li> </ul>
+            security_configuration (str, optional): <p>The name of the <code>SecurityConfiguration</code> structure to be used with this job run.</p>
+            notification_property (capo_glue.types.notification_property.NotificationProperty, optional): <p>Specifies configuration properties of a job run notification.</p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated when a job runs. Accepts a value of G.025X, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X for Spark jobs. Accepts the value Z.2X for Ray jobs.</p> <ul> <li> <p>For the <code>G.025X</code> worker type, each worker maps to 0.25 DPU (2 vCPUs, 4 GB of memory) with 84GB disk, and provides 1 executor per worker. We recommend this worker type for low volume streaming jobs. This worker type is only available for Glue version 3.0 or later streaming jobs.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker maps to 1 DPU (4 vCPUs, 16 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker maps to 2 DPU (8 vCPUs, 32 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for workloads such as data transforms, joins, and queries, to offers a scalable and cost effective way to run most jobs.</p> </li> <li> <p>For the <code>G.4X</code> worker type, each worker maps to 4 DPU (16 vCPUs, 64 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.8X</code> worker type, each worker maps to 8 DPU (32 vCPUs, 128 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for jobs whose workloads contain your most demanding transforms, aggregations, joins, and queries. This worker type is available only for Glue version 3.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.12X</code> worker type, each worker maps to 12 DPU (48 vCPUs, 192 GB of memory) with 768GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>G.16X</code> worker type, each worker maps to 16 DPU (64 vCPUs, 256 GB of memory) with 1024GB disk, and provides 1 executor per worker. We recommend this worker type for jobs with very large workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.1X</code> worker type, each worker maps to 1 M-DPU (4 vCPUs, 32 GB of memory) with 94GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.2X</code> worker type, each worker maps to 2 M-DPU (8 vCPUs, 64 GB of memory) with 138GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.4X</code> worker type, each worker maps to 4 M-DPU (16 vCPUs, 128 GB of memory) with 256GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>R.8X</code> worker type, each worker maps to 8 M-DPU (32 vCPUs, 256 GB of memory) with 512GB disk, and provides 1 executor per worker. We recommend this worker type for memory-intensive workloads. This worker type is available only for Glue version 4.0 or later Spark ETL jobs in select Amazon Web Services Regions. For the supported Regions, see <a href="https://docs.aws.amazon.com/glue/latest/dg/add-job.html">Configuring job properties for Spark jobs</a> in the developer guide.</p> </li> <li> <p>For the <code>Z.2X</code> worker type, each worker maps to 2 M-DPU (8vCPUs, 64 GB of memory) with 128 GB disk, and provides up to 8 Ray workers based on the autoscaler.</p> </li> </ul>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>workerType</code> that are allocated when a job runs.</p>
+            execution_class (capo_glue.types.execution_class.ExecutionClass, optional): <p>Indicates whether the job is run with a standard or flexible execution class. The standard execution-class is ideal for time-sensitive workloads that require fast job startup and dedicated resources.</p> <p>The flexible execution class is appropriate for time-insensitive jobs whose start and completion times may vary. </p> <p>Only jobs with Glue version 3.0 and above and command type <code>glueetl</code> will be allowed to set <code>ExecutionClass</code> to <code>FLEX</code>. The flexible execution class is available for Spark jobs.</p>
+            execution_role_session_policy (str, optional): <p>This inline session policy to the StartJobRun API allows you to dynamically restrict the permissions of the specified execution role for the scope of the job, without requiring the creation of additional IAM roles.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -18815,9 +18815,9 @@ class GlueClient:
         """<p>Resumes an analysis that is waiting for upgrade consent.</p>
 
         Args:
-            job_name: <p>The name of the job associated with the analysis to resume.</p>
-            analysis_id: <p>The unique identifier of the upgrade analysis. The analysis must be in <code>WAITING_FOR_CONSENT</code> status.</p>
-            upgrade_consent: <p>The customer's decision on whether to proceed with the upgrade.</p>
+            job_name (str): <p>The name of the job associated with the analysis to resume.</p>
+            analysis_id (str, optional): <p>The unique identifier of the upgrade analysis. The analysis must be in <code>WAITING_FOR_CONSENT</code> status.</p>
+            upgrade_consent (capo_glue.types.upgrade_consent.UpgradeConsent, optional): <p>The customer's decision on whether to proceed with the upgrade.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -18877,10 +18877,10 @@ class GlueClient:
         """<p>Starts a materialized view refresh task run for a specified materialized view.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table reside. If none is supplied, the account ID is used by default.</p>
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the materialized view to run the refresh task for.</p>
-            full_refresh: <p>Specifies whether this is a full refresh of the task run.</p>
+            catalog_id (str): <p>The ID of the Data Catalog where the table reside. If none is supplied, the account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the materialized view to run the refresh task for.</p>
+            full_refresh (bool, optional): <p>Specifies whether this is a full refresh of the task run.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -18934,7 +18934,7 @@ class GlueClient:
         """<p>Starts a task to estimate the quality of the transform. </p> <p>When you provide label sets as examples of truth, Glue machine learning uses some of those examples to learn from them. The rest of the labels are used as a test to estimate quality.</p> <p>Returns a unique identifier for the run. You can call <code>GetMLTaskRun</code> to get more information about the stats of the <code>EvaluationTaskRun</code>.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -18985,8 +18985,8 @@ class GlueClient:
         """<p>Starts the active learning workflow for your machine learning transform to improve the transform's quality by generating label sets and adding labels.</p> <p>When the <code>StartMLLabelingSetGenerationTaskRun</code> finishes, Glue will have generated a "labeling set" or a set of questions for humans to answer.</p> <p>In the case of the <code>FindMatches</code> transform, these questions are of the form, “What is the correct way to group these rows together into groups composed entirely of matching records?” </p> <p>After the labeling process is finished, you can upload your labels with a call to <code>StartImportLabelsTaskRun</code>. After <code>StartImportLabelsTaskRun</code> finishes, all future runs of the machine learning transform will use the new and improved labels and perform a higher-quality transformation.</p> <p>Note: The role used to write the generated labeling set to the <code>OutputS3Path</code> is the role associated with the Machine Learning Transform, specified in the <code>CreateMLTransform</code> API.</p>
 
         Args:
-            transform_id: <p>The unique identifier of the machine learning transform.</p>
-            output_s3_path: <p>The Amazon Simple Storage Service (Amazon S3) path where you generate the labeling set.</p>
+            transform_id (str): <p>The unique identifier of the machine learning transform.</p>
+            output_s3_path (str): <p>The Amazon Simple Storage Service (Amazon S3) path where you generate the labeling set.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -19036,7 +19036,7 @@ class GlueClient:
         """<p>Starts an existing trigger. See <a href="https://docs.aws.amazon.com/glue/latest/dg/trigger-job.html">Triggering Jobs</a> for information about how different types of trigger are started.</p>
 
         Args:
-            name: <p>The name of the trigger to start.</p>
+            name (str): <p>The name of the trigger to start.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -19089,8 +19089,8 @@ class GlueClient:
         """<p>Starts a new run of the specified workflow.</p>
 
         Args:
-            name: <p>The name of the workflow to start.</p>
-            run_properties: <p>The workflow run properties for the new workflow run.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
+            name (str): <p>The name of the workflow to start.</p>
+            run_properties (dict[str, str], optional): <p>The workflow run properties for the new workflow run.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
 
         Raises:
             capo_glue.errors.concurrent_runs_exceeded_exception.ConcurrentRunsExceededException: <p>Too many jobs are being run concurrently.</p>
@@ -19146,9 +19146,9 @@ class GlueClient:
         """<p>Stops a task run for the specified table.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.column_statistics_task_not_running_exception.ColumnStatisticsTaskNotRunningException: <p>An exception thrown when you try to stop a task run when there is no task running.</p>
@@ -19203,9 +19203,9 @@ class GlueClient:
         """<p>Stops a column statistics task run schedule.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to stop a column statistic task run schedule.</p>
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to stop a column statistic task run schedule.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is supplied, the Amazon Web Services account ID is used by default.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -19255,7 +19255,7 @@ class GlueClient:
         """<p>If the specified crawler is running, stops the crawl.</p>
 
         Args:
-            name: <p>Name of the crawler to stop.</p>
+            name (str): <p>Name of the crawler to stop.</p>
 
         Raises:
             capo_glue.errors.crawler_not_running_exception.CrawlerNotRunningException: <p>The specified crawler is not running.</p>
@@ -19301,7 +19301,7 @@ class GlueClient:
         """<p>Sets the schedule state of the specified crawler to <code>NOT_SCHEDULED</code>, but does not stop the crawler if it is already running.</p>
 
         Args:
-            crawler_name: <p>Name of the crawler whose schedule state to set.</p>
+            crawler_name (str): <p>Name of the crawler whose schedule state to set.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -19350,8 +19350,8 @@ class GlueClient:
         """<p>Stops an in-progress upgrade analysis.</p>
 
         Args:
-            job_name: <p>The name of the job associated with the analysis.</p>
-            analysis_id: <p>The unique identifier of the analysis to stop.</p>
+            job_name (str): <p>The name of the job associated with the analysis.</p>
+            analysis_id (str): <p>The unique identifier of the analysis to stop.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19404,9 +19404,9 @@ class GlueClient:
         """<p>Stops a materialized view refresh task run for a specified materialized view.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table reside. If none is supplied, the account ID is used by default.</p>
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the materialized view.</p>
+            catalog_id (str): <p>The ID of the Data Catalog where the table reside. If none is supplied, the account ID is used by default.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the materialized view.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19460,8 +19460,8 @@ class GlueClient:
         """<p>Stops the session.</p>
 
         Args:
-            id: <p>The ID of the session to be stopped.</p>
-            request_origin: <p>The origin of the request.</p>
+            id (str): <p>The ID of the session to be stopped.</p>
+            request_origin (str, optional): <p>The origin of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19511,7 +19511,7 @@ class GlueClient:
         """<p>Stops a specified trigger.</p>
 
         Args:
-            name: <p>The name of the trigger to stop.</p>
+            name (str): <p>The name of the trigger to stop.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -19559,8 +19559,8 @@ class GlueClient:
         """<p>Stops the execution of the specified workflow run.</p>
 
         Args:
-            name: <p>The name of the workflow to stop.</p>
-            run_id: <p>The ID of the workflow run to stop.</p>
+            name (str): <p>The name of the workflow to stop.</p>
+            run_id (str): <p>The ID of the workflow run to stop.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -19611,8 +19611,8 @@ class GlueClient:
         """<p>Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In Glue, you can tag only certain resources. For information about what resources you can tag, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Glue resource to which to add the tags. For more information about Glue resource ARNs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-common.html#aws-glue-api-regex-aws-glue-arn-id">Glue ARN string pattern</a>.</p>
-            tags_to_add: <p>Tags to add to this resource.</p>
+            resource_arn (str): <p>The ARN of the Glue resource to which to add the tags. For more information about Glue resource ARNs, see the <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-common.html#aws-glue-api-regex-aws-glue-arn-id">Glue ARN string pattern</a>.</p>
+            tags_to_add (dict[str, str]): <p>Tags to add to this resource.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -19667,9 +19667,9 @@ class GlueClient:
         """<p>Tests a connection to a service to validate the service credentials that you provide.</p> <p>You can either provide an existing connection name or a <code>TestConnectionInput</code> for testing a non-existing connection input. Providing both at the same time will cause an error.</p> <p>If the action is successful, the service sends back an HTTP 200 response.</p>
 
         Args:
-            connection_name: <p>Optional. The name of the connection to test. If only name is provided, the operation will get the connection and use that for testing.</p>
-            catalog_id: <p>The catalog ID where the connection resides.</p>
-            test_connection_input: <p>A structure that is used to specify testing a connection to a service.</p>
+            connection_name (str, optional): <p>Optional. The name of the connection to test. If only name is provided, the operation will get the connection and use that for testing.</p>
+            catalog_id (str, optional): <p>The catalog ID where the connection resides.</p>
+            test_connection_input (capo_glue.types.test_connection_input.TestConnectionInput, optional): <p>A structure that is used to specify testing a connection to a service.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19735,8 +19735,8 @@ class GlueClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove the tags.</p>
-            tags_to_remove: <p>Tags to remove from this resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to remove the tags.</p>
+            tags_to_remove (list[str]): <p>Tags to remove from this resource.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -19790,10 +19790,10 @@ class GlueClient:
         """<p>Updates the name and description of an existing asset in Glue Data Catalog. Only the fields that you provide are updated.</p>
 
         Args:
-            identifier: <p>The unique identifier of the asset to update.</p>
-            name: <p>The new name of the asset.</p>
-            description: <p>The new description of the asset.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            identifier (str): <p>The unique identifier of the asset to update.</p>
+            name (str, optional): <p>The new name of the asset.</p>
+            description (str, optional): <p>The new description of the asset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19854,9 +19854,9 @@ class GlueClient:
         """<p>Updates a registered blueprint.</p>
 
         Args:
-            name: <p>The name of the blueprint.</p>
-            description: <p>A description of the blueprint.</p>
-            blueprint_location: <p>Specifies a path in Amazon S3 where the blueprint is published.</p>
+            name (str): <p>The name of the blueprint.</p>
+            description (str, optional): <p>A description of the blueprint.</p>
+            blueprint_location (str): <p>Specifies a path in Amazon S3 where the blueprint is published.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -19910,8 +19910,8 @@ class GlueClient:
         """<p>Updates an existing catalog's properties in the Glue Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the catalog.</p>
-            catalog_input: <p>A <code>CatalogInput</code> object specifying the new properties of an existing catalog.</p>
+            catalog_id (str): <p>The ID of the catalog.</p>
+            catalog_input (capo_glue.types.catalog_input.CatalogInput): <p>A <code>CatalogInput</code> object specifying the new properties of an existing catalog.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -19975,10 +19975,10 @@ class GlueClient:
         """<p>Modifies an existing classifier (a <code>GrokClassifier</code>, an <code>XMLClassifier</code>, a <code>JsonClassifier</code>, or a <code>CsvClassifier</code>, depending on which field is present).</p>
 
         Args:
-            grok_classifier: <p>A <code>GrokClassifier</code> object with updated fields.</p>
-            xml_classifier: <p>An <code>XMLClassifier</code> object with updated fields.</p>
-            json_classifier: <p>A <code>JsonClassifier</code> object with updated fields.</p>
-            csv_classifier: <p>A <code>CsvClassifier</code> object with updated fields.</p>
+            grok_classifier (capo_glue.types.update_grok_classifier_request.UpdateGrokClassifierRequest, optional): <p>A <code>GrokClassifier</code> object with updated fields.</p>
+            xml_classifier (capo_glue.types.update_xml_classifier_request.UpdateXMLClassifierRequest, optional): <p>An <code>XMLClassifier</code> object with updated fields.</p>
+            json_classifier (capo_glue.types.update_json_classifier_request.UpdateJsonClassifierRequest, optional): <p>A <code>JsonClassifier</code> object with updated fields.</p>
+            csv_classifier (capo_glue.types.update_csv_classifier_request.UpdateCsvClassifierRequest, optional): <p>A <code>CsvClassifier</code> object with updated fields.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20038,11 +20038,11 @@ class GlueClient:
         """<p>Creates or updates partition statistics of columns.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>UpdatePartition</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            partition_values: <p>A list of partition values identifying the partition.</p>
-            column_statistics_list: <p>A list of the column statistics.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            partition_values (list[str]): <p>A list of partition values identifying the partition.</p>
+            column_statistics_list (list[capo_glue.types.column_statistics.ColumnStatistics]): <p>A list of the column statistics.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20101,10 +20101,10 @@ class GlueClient:
         """<p>Creates or updates table statistics of columns.</p> <p>The Identity and Access Management (IAM) permission required for this operation is <code>UpdateTable</code>.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the partitions reside.</p>
-            table_name: <p>The name of the partitions' table.</p>
-            column_statistics_list: <p>A list of the column statistics.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partitions in question reside. If none is supplied, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the partitions reside.</p>
+            table_name (str): <p>The name of the partitions' table.</p>
+            column_statistics_list (list[capo_glue.types.column_statistics.ColumnStatistics]): <p>A list of the column statistics.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20172,14 +20172,14 @@ class GlueClient:
         """<p>Updates settings for a column statistics task.</p>
 
         Args:
-            database_name: <p>The name of the database where the table resides.</p>
-            table_name: <p>The name of the table for which to generate column statistics.</p>
-            role: <p>The role used for running the column statistics.</p>
-            schedule: <p>A schedule for running the column statistics, specified in CRON syntax.</p>
-            column_name_list: <p>A list of column names for which to run statistics.</p>
-            sample_size: <p>The percentage of data to sample.</p>
-            catalog_id: <p>The ID of the Data Catalog in which the database resides.</p>
-            security_configuration: <p>Name of the security configuration that is used to encrypt CloudWatch logs.</p>
+            database_name (str): <p>The name of the database where the table resides.</p>
+            table_name (str): <p>The name of the table for which to generate column statistics.</p>
+            role (str, optional): <p>The role used for running the column statistics.</p>
+            schedule (str, optional): <p>A schedule for running the column statistics, specified in CRON syntax.</p>
+            column_name_list (list[str], optional): <p>A list of column names for which to run statistics.</p>
+            sample_size (float, optional): <p>The percentage of data to sample.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the database resides.</p>
+            security_configuration (str, optional): <p>Name of the security configuration that is used to encrypt CloudWatch logs.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -20245,9 +20245,9 @@ class GlueClient:
         """<p>Updates a connection definition in the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            name: <p>The name of the connection definition to update.</p>
-            connection_input: <p>A <code>ConnectionInput</code> object that redefines the connection in question.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the connection resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>The name of the connection definition to update.</p>
+            connection_input (capo_glue.types.connection_input.ConnectionInput): <p>A <code>ConnectionInput</code> object that redefines the connection in question.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20336,21 +20336,21 @@ class GlueClient:
         """<p>Updates a crawler. If a crawler is running, you must stop it using <code>StopCrawler</code> before updating it.</p>
 
         Args:
-            name: <p>Name of the new crawler.</p>
-            role: <p>The IAM role or Amazon Resource Name (ARN) of an IAM role that is used by the new crawler to access customer resources.</p>
-            database_name: <p>The Glue database where results are stored, such as: <code>arn:aws:daylight:us-east-1::database/sometable/*</code>.</p>
-            description: <p>A description of the new crawler.</p>
-            targets: <p>A list of targets to crawl.</p>
-            schedule: <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
-            classifiers: <p>A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.</p>
-            table_prefix: <p>The table prefix used for catalog tables that are created.</p>
-            schema_change_policy: <p>The policy for the crawler's update and deletion behavior.</p>
-            recrawl_policy: <p>A policy that specifies whether to crawl the entire dataset again, or to crawl only folders that were added since the last crawler run.</p>
-            lineage_configuration: <p>Specifies data lineage configuration settings for the crawler.</p>
-            lake_formation_configuration: <p>Specifies Lake Formation configuration settings for the crawler.</p>
-            configuration: <p>Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/crawler-configuration.html">Setting crawler configuration options</a>.</p>
-            crawler_security_configuration: <p>The name of the <code>SecurityConfiguration</code> structure to be used by this crawler.</p>
-            catalog_id: <p>The ID of the Data Catalog in which to store the crawler's output. If you omit this value, the existing value on the crawler is preserved.</p>
+            name (str): <p>Name of the new crawler.</p>
+            role (str, optional): <p>The IAM role or Amazon Resource Name (ARN) of an IAM role that is used by the new crawler to access customer resources.</p>
+            database_name (str, optional): <p>The Glue database where results are stored, such as: <code>arn:aws:daylight:us-east-1::database/sometable/*</code>.</p>
+            description (str, optional): <p>A description of the new crawler.</p>
+            targets (capo_glue.types.crawler_targets.CrawlerTargets, optional): <p>A list of targets to crawl.</p>
+            schedule (str, optional): <p>A <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
+            classifiers (list[str], optional): <p>A list of custom classifiers that the user has registered. By default, all built-in classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.</p>
+            table_prefix (str, optional): <p>The table prefix used for catalog tables that are created.</p>
+            schema_change_policy (capo_glue.types.schema_change_policy.SchemaChangePolicy, optional): <p>The policy for the crawler's update and deletion behavior.</p>
+            recrawl_policy (capo_glue.types.recrawl_policy.RecrawlPolicy, optional): <p>A policy that specifies whether to crawl the entire dataset again, or to crawl only folders that were added since the last crawler run.</p>
+            lineage_configuration (capo_glue.types.lineage_configuration.LineageConfiguration, optional): <p>Specifies data lineage configuration settings for the crawler.</p>
+            lake_formation_configuration (capo_glue.types.lake_formation_configuration.LakeFormationConfiguration, optional): <p>Specifies Lake Formation configuration settings for the crawler.</p>
+            configuration (str, optional): <p>Crawler configuration information. This versioned JSON string allows users to specify aspects of a crawler's behavior. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/crawler-configuration.html">Setting crawler configuration options</a>.</p>
+            crawler_security_configuration (str, optional): <p>The name of the <code>SecurityConfiguration</code> structure to be used by this crawler.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which to store the crawler's output. If you omit this value, the existing value on the crawler is preserved.</p>
 
         Raises:
             capo_glue.errors.crawler_running_exception.CrawlerRunningException: <p>The operation cannot be performed because the crawler is already running.</p>
@@ -20430,8 +20430,8 @@ class GlueClient:
         """<p>Updates the schedule of a crawler using a <code>cron</code> expression. </p>
 
         Args:
-            crawler_name: <p>The name of the crawler whose schedule to update.</p>
-            schedule: <p>The updated <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
+            crawler_name (str): <p>The name of the crawler whose schedule to update.</p>
+            schedule (str, optional): <p>The updated <code>cron</code> expression used to specify the schedule (see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20486,9 +20486,9 @@ class GlueClient:
         """<p>Updates an existing database definition in a Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog in which the metadata database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            name: <p>The name of the database to update in the catalog. For Hive compatibility, this is folded to lowercase.</p>
-            database_input: <p>A <code>DatabaseInput</code> object specifying the new definition of the metadata database in the catalog.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog in which the metadata database resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            name (str): <p>The name of the database to update in the catalog. For Hive compatibility, this is folded to lowercase.</p>
+            database_input (capo_glue.types.database_input.DatabaseInput): <p>A <code>DatabaseInput</code> object specifying the new definition of the metadata database in the catalog.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -20571,20 +20571,20 @@ class GlueClient:
         """<p>Updates a data quality evaluation configuration. Fields that you don't specify keep their current values.</p>
 
         Args:
-            name: <p>The name of the data quality evaluation configuration to update.</p>
-            data_source: <p>The database or table that the configuration applies to. Replaces the current data source.</p>
-            ruleset_name: <p>The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the <code>CreateDataQualityRuleset</code> API. Specify either <code>RulesetName</code> or <code>ManagedRulesetName</code>, not both.</p>
-            managed_ruleset_name: <p>A built-in ruleset, <code>SIMPLE</code> or <code>ADVANCED</code>, that profiles each table.</p>
-            triggers: <p>When the configuration evaluates tables. Replaces the current triggers. Choose from the following triggers:</p> <dl> <dt>ONCE</dt> <dd> <p>Evaluates each table one time, including when tables are added to a database or catalog.</p> </dd> <dt>SCHEDULE</dt> <dd> <p>Evaluates each table on the cron or rate expression in <code>ScheduleExpression</code>, between the optional <code>StartAt</code> and <code>EndAt</code> times.</p> </dd> <dt>METADATA_CHANGE</dt> <dd> <p>Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.</p> </dd> </dl>
-            schedule_expression: <p>A cron or rate expression, in UTC, for the <code>SCHEDULE</code> trigger, for example <code>cron(0 6 * * ? *)</code>. The schedule can run at most once an hour.</p>
-            start_at: <p>The time from which the schedule runs, inclusive.</p>
-            end_at: <p>The time at which the schedule stops running, exclusive.</p>
-            pause_runs: <p>Specifies whether to pause the configuration. While paused, the configuration evaluates nothing, including tables added to the catalog or database.</p>
-            role: <p>The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN). The role needs the trust policy and permissions described for <code>CreateDataQualityEvaluationConfig</code>.</p>
-            number_of_workers: <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
-            timeout: <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            additional_run_options: <p>Additional run options you can specify for an evaluation run.</p>
-            additional_data_sources: <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
+            name (str): <p>The name of the data quality evaluation configuration to update.</p>
+            data_source (capo_glue.types.data_quality_evaluation_config_data_source.DataQualityEvaluationConfigDataSource, optional): <p>The database or table that the configuration applies to. Replaces the current data source.</p>
+            ruleset_name (str, optional): <p>The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the <code>CreateDataQualityRuleset</code> API. Specify either <code>RulesetName</code> or <code>ManagedRulesetName</code>, not both.</p>
+            managed_ruleset_name (capo_glue.types.data_quality_evaluation_config_managed_ruleset.DataQualityEvaluationConfigManagedRuleset, optional): <p>A built-in ruleset, <code>SIMPLE</code> or <code>ADVANCED</code>, that profiles each table.</p>
+            triggers (list[capo_glue.types.data_quality_evaluation_config_trigger.DataQualityEvaluationConfigTrigger], optional): <p>When the configuration evaluates tables. Replaces the current triggers. Choose from the following triggers:</p> <dl> <dt>ONCE</dt> <dd> <p>Evaluates each table one time, including when tables are added to a database or catalog.</p> </dd> <dt>SCHEDULE</dt> <dd> <p>Evaluates each table on the cron or rate expression in <code>ScheduleExpression</code>, between the optional <code>StartAt</code> and <code>EndAt</code> times.</p> </dd> <dt>METADATA_CHANGE</dt> <dd> <p>Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.</p> </dd> </dl>
+            schedule_expression (str, optional): <p>A cron or rate expression, in UTC, for the <code>SCHEDULE</code> trigger, for example <code>cron(0 6 * * ? *)</code>. The schedule can run at most once an hour.</p>
+            start_at (datetime.datetime, optional): <p>The time from which the schedule runs, inclusive.</p>
+            end_at (datetime.datetime, optional): <p>The time at which the schedule stops running, exclusive.</p>
+            pause_runs (bool, optional): <p>Specifies whether to pause the configuration. While paused, the configuration evaluates nothing, including tables added to the catalog or database.</p>
+            role (str, optional): <p>The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN). The role needs the trust policy and permissions described for <code>CreateDataQualityEvaluationConfig</code>.</p>
+            number_of_workers (int, optional): <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
+            timeout (int, optional): <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            additional_run_options (capo_glue.types.data_quality_evaluation_config_additional_run_options.DataQualityEvaluationConfigAdditionalRunOptions, optional): <p>Additional run options you can specify for an evaluation run.</p>
+            additional_data_sources (dict[str, capo_glue.types.data_source.DataSource], optional): <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -20666,9 +20666,9 @@ class GlueClient:
         """<p>Updates the specified data quality ruleset.</p>
 
         Args:
-            name: <p>The name of the data quality ruleset.</p>
-            description: <p>A description of the ruleset.</p>
-            ruleset: <p>A Data Quality Definition Language (DQDL) ruleset. For more information, see the Glue developer guide.</p>
+            name (str): <p>The name of the data quality ruleset.</p>
+            description (str, optional): <p>A description of the ruleset.</p>
+            ruleset (str, optional): <p>A Data Quality Definition Language (DQDL) ruleset. For more information, see the Glue developer guide.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -20738,14 +20738,14 @@ class GlueClient:
         """<p>Updates a specified development endpoint.</p>
 
         Args:
-            endpoint_name: <p>The name of the <code>DevEndpoint</code> to be updated.</p>
-            public_key: <p>The public key for the <code>DevEndpoint</code> to use.</p>
-            add_public_keys: <p>The list of public keys for the <code>DevEndpoint</code> to use.</p>
-            delete_public_keys: <p>The list of public keys to be deleted from the <code>DevEndpoint</code>.</p>
-            custom_libraries: <p>Custom Python or Java libraries to be loaded in the <code>DevEndpoint</code>.</p>
-            update_etl_libraries: <p> <code>True</code> if the list of custom libraries to be loaded in the development endpoint needs to be updated, or <code>False</code> if otherwise.</p>
-            delete_arguments: <p>The list of argument keys to be deleted from the map of arguments used to configure the <code>DevEndpoint</code>.</p>
-            add_arguments: <p>The map of arguments to add the map of arguments used to configure the <code>DevEndpoint</code>.</p> <p>Valid arguments are:</p> <ul> <li> <p> <code>"--enable-glue-datacatalog": ""</code> </p> </li> </ul> <p>You can specify a version of Python support for development endpoints by using the <code>Arguments</code> parameter in the <code>CreateDevEndpoint</code> or <code>UpdateDevEndpoint</code> APIs. If no arguments are provided, the version defaults to Python 2.</p>
+            endpoint_name (str): <p>The name of the <code>DevEndpoint</code> to be updated.</p>
+            public_key (str, optional): <p>The public key for the <code>DevEndpoint</code> to use.</p>
+            add_public_keys (list[str], optional): <p>The list of public keys for the <code>DevEndpoint</code> to use.</p>
+            delete_public_keys (list[str], optional): <p>The list of public keys to be deleted from the <code>DevEndpoint</code>.</p>
+            custom_libraries (capo_glue.types.dev_endpoint_custom_libraries.DevEndpointCustomLibraries, optional): <p>Custom Python or Java libraries to be loaded in the <code>DevEndpoint</code>.</p>
+            update_etl_libraries (bool, optional): <p> <code>True</code> if the list of custom libraries to be loaded in the development endpoint needs to be updated, or <code>False</code> if otherwise.</p>
+            delete_arguments (list[str], optional): <p>The list of argument keys to be deleted from the map of arguments used to configure the <code>DevEndpoint</code>.</p>
+            add_arguments (dict[str, str], optional): <p>The map of arguments to add the map of arguments used to configure the <code>DevEndpoint</code>.</p> <p>Valid arguments are:</p> <ul> <li> <p> <code>"--enable-glue-datacatalog": ""</code> </p> </li> </ul> <p>You can specify a version of Python support for development endpoints by using the <code>Arguments</code> parameter in the <code>CreateDevEndpoint</code> or <code>UpdateDevEndpoint</code> APIs. If no arguments are provided, the version defaults to Python 2.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -20813,10 +20813,10 @@ class GlueClient:
         """<p>Updates a business glossary in Glue Data Catalog.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary to update.</p>
-            name: <p>The updated name of the glossary.</p>
-            description: The new description. Omit it to keep the current description; set it to an empty string to clear it.
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            identifier (str): <p>The unique identifier of the glossary to update.</p>
+            name (str, optional): <p>The updated name of the glossary.</p>
+            description (str, optional): The new description. Omit it to keep the current description; set it to an empty string to clear it.
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -20882,11 +20882,11 @@ class GlueClient:
         """<p>Updates a glossary term in Glue Data Catalog.</p>
 
         Args:
-            identifier: <p>The unique identifier of the glossary term to update.</p>
-            name: <p>The updated name of the glossary term.</p>
-            short_description: The new short description. Omit it to keep the current one; set it to an empty string to clear it.
-            long_description: The new long description. Omit it to keep the current one; set it to an empty string to clear it.
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            identifier (str): <p>The unique identifier of the glossary term to update.</p>
+            name (str, optional): <p>The updated name of the glossary term.</p>
+            short_description (str, optional): The new short description. Omit it to keep the current one; set it to an empty string to clear it.
+            long_description (str, optional): The new long description. Omit it to keep the current one; set it to an empty string to clear it.
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -20951,8 +20951,8 @@ class GlueClient:
         """<p>Updates the existing Glue Identity Center configuration, allowing modification of scopes and permissions for the integration.</p>
 
         Args:
-            scopes: <p>A list of Identity Center scopes that define the updated permissions and access levels for the Glue configuration.</p>
-            user_background_sessions_enabled: <p>Specifies whether users can run background sessions when using Identity Center authentication with Glue services.</p>
+            scopes (list[str], optional): <p>A list of Identity Center scopes that define the updated permissions and access levels for the Glue configuration.</p>
+            user_background_sessions_enabled (bool, optional): <p>Specifies whether users can run background sessions when using Identity Center authentication with Glue services.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21012,9 +21012,9 @@ class GlueClient:
         """<p>This API can be used for updating the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. Since the same resource can be used across multiple integrations, updating resource properties will impact all the integrations using it.</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
-            source_processing_properties: <p>The resource properties associated with the integration source.</p>
-            target_processing_properties: <p>The resource properties associated with the integration target.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
+            source_processing_properties (capo_glue.types.source_processing_properties.SourceProcessingProperties, optional): <p>The resource properties associated with the integration source.</p>
+            target_processing_properties (capo_glue.types.target_processing_properties.TargetProcessingProperties, optional): <p>The resource properties associated with the integration target.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21076,10 +21076,10 @@ class GlueClient:
         """<p>This API is used to provide optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as <code>ResourceArn</code> with <code>SourceTableConfig</code>, and the Glue database ARN as <code>ResourceArn</code> with <code>TargetTableConfig</code> respectively.</p> <p>The override will be reflected across all the integrations using same <code>ResourceArn</code> and source table.</p>
 
         Args:
-            resource_arn: <p>The connection ARN of the source, or the database ARN of the target.</p>
-            table_name: <p>The name of the table to be replicated.</p>
-            source_table_config: <p>A structure for the source table configuration.</p>
-            target_table_config: <p>A structure for the target table configuration.</p>
+            resource_arn (str): <p>The connection ARN of the source, or the database ARN of the target.</p>
+            table_name (str): <p>The name of the table to be replicated.</p>
+            source_table_config (capo_glue.types.source_table_config.SourceTableConfig, optional): <p>A structure for the source table configuration.</p>
+            target_table_config (capo_glue.types.target_table_config.TargetTableConfig, optional): <p>A structure for the target table configuration.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21136,8 +21136,8 @@ class GlueClient:
         """<p>Updates an existing job definition. The previous job definition is completely overwritten by this information.</p>
 
         Args:
-            job_name: <p>The name of the job definition to update.</p>
-            job_update: <p>Specifies the values with which to update the job definition. Unspecified configuration is removed or reset to default values.</p>
+            job_name (str): <p>The name of the job definition to update.</p>
+            job_update (capo_glue.types.job_update.JobUpdate): <p>Specifies the values with which to update the job definition. Unspecified configuration is removed or reset to default values.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -21206,15 +21206,15 @@ class GlueClient:
         """<p>Synchronizes a job from the source control repository. This operation takes the job artifacts that are located in the remote repository and updates the Glue internal stores with these artifacts.</p> <p>This API supports optional parameters which take in the repository information.</p>
 
         Args:
-            job_name: <p>The name of the Glue job to be synchronized to or from the remote repository.</p>
-            provider: <p> The provider for the remote repository. Possible values: GITHUB, AWS_CODE_COMMIT, GITLAB, BITBUCKET. </p>
-            repository_name: <p>The name of the remote repository that contains the job artifacts. For BitBucket providers, <code>RepositoryName</code> should include <code>WorkspaceName</code>. Use the format <code><WorkspaceName>/<RepositoryName></code>. </p>
-            repository_owner: <p>The owner of the remote repository that contains the job artifacts.</p>
-            branch_name: <p>An optional branch in the remote repository.</p>
-            folder: <p>An optional folder in the remote repository.</p>
-            commit_id: <p>A commit ID for a commit in the remote repository.</p>
-            auth_strategy: <p>The type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token.</p>
-            auth_token: <p>The value of the authorization token.</p>
+            job_name (str, optional): <p>The name of the Glue job to be synchronized to or from the remote repository.</p>
+            provider (capo_glue.types.source_control_provider.SourceControlProvider, optional): <p> The provider for the remote repository. Possible values: GITHUB, AWS_CODE_COMMIT, GITLAB, BITBUCKET. </p>
+            repository_name (str, optional): <p>The name of the remote repository that contains the job artifacts. For BitBucket providers, <code>RepositoryName</code> should include <code>WorkspaceName</code>. Use the format <code><WorkspaceName>/<RepositoryName></code>. </p>
+            repository_owner (str, optional): <p>The owner of the remote repository that contains the job artifacts.</p>
+            branch_name (str, optional): <p>An optional branch in the remote repository.</p>
+            folder (str, optional): <p>An optional folder in the remote repository.</p>
+            commit_id (str, optional): <p>A commit ID for a commit in the remote repository.</p>
+            auth_strategy (capo_glue.types.source_control_auth_strategy.SourceControlAuthStrategy, optional): <p>The type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token.</p>
+            auth_token (str, optional): <p>The value of the authorization token.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21301,17 +21301,17 @@ class GlueClient:
         """<p>Updates an existing machine learning transform. Call this operation to tune the algorithm parameters to achieve better results.</p> <p>After calling this operation, you can call the <code>StartMLEvaluationTaskRun</code> operation to assess how well your new parameters achieved your goals (such as improving the quality of your machine learning transform, or making it more cost-effective).</p>
 
         Args:
-            transform_id: <p>A unique identifier that was generated when the transform was created.</p>
-            name: <p>The unique name that you gave the transform when you created it.</p>
-            description: <p>A description of the transform. The default is an empty string.</p>
-            parameters: <p>The configuration parameters that are specific to the transform type (algorithm) used. Conditionally dependent on the transform type.</p>
-            role: <p>The name or Amazon Resource Name (ARN) of the IAM role with the required permissions.</p>
-            glue_version: <p>This value determines which version of Glue this machine learning transform is compatible with. Glue 1.0 is recommended for most customers. If the value is not set, the Glue compatibility defaults to Glue 0.9. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/release-notes.html#release-notes-versions">Glue Versions</a> in the developer guide.</p>
-            max_capacity: <p>The number of Glue data processing units (DPUs) that are allocated to task runs for this transform. You can allocate from 2 to 100 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>. </p> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p>
-            worker_type: <p>The type of predefined worker that is allocated when this task runs. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 64GB disk, and 1 executor per worker.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker provides 8 vCPU, 32 GB of memory and a 128GB disk, and 1 executor per worker.</p> </li> </ul>
-            number_of_workers: <p>The number of workers of a defined <code>workerType</code> that are allocated when this task runs.</p>
-            timeout: <p>The timeout for a task run for this transform in minutes. This is the maximum time that a task run for this transform can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
-            max_retries: <p>The maximum number of times to retry a task for this transform after a task run fails.</p>
+            transform_id (str): <p>A unique identifier that was generated when the transform was created.</p>
+            name (str, optional): <p>The unique name that you gave the transform when you created it.</p>
+            description (str, optional): <p>A description of the transform. The default is an empty string.</p>
+            parameters (capo_glue.types.transform_parameters.TransformParameters, optional): <p>The configuration parameters that are specific to the transform type (algorithm) used. Conditionally dependent on the transform type.</p>
+            role (str, optional): <p>The name or Amazon Resource Name (ARN) of the IAM role with the required permissions.</p>
+            glue_version (str, optional): <p>This value determines which version of Glue this machine learning transform is compatible with. Glue 1.0 is recommended for most customers. If the value is not set, the Glue compatibility defaults to Glue 0.9. For more information, see <a href="https://docs.aws.amazon.com/glue/latest/dg/release-notes.html#release-notes-versions">Glue Versions</a> in the developer guide.</p>
+            max_capacity (float, optional): <p>The number of Glue data processing units (DPUs) that are allocated to task runs for this transform. You can allocate from 2 to 100 DPUs; the default is 10. A DPU is a relative measure of processing power that consists of 4 vCPUs of compute capacity and 16 GB of memory. For more information, see the <a href="https://aws.amazon.com/glue/pricing/">Glue pricing page</a>. </p> <p>When the <code>WorkerType</code> field is set to a value other than <code>Standard</code>, the <code>MaxCapacity</code> field is set automatically and becomes read-only.</p>
+            worker_type (capo_glue.types.worker_type.WorkerType, optional): <p>The type of predefined worker that is allocated when this task runs. Accepts a value of Standard, G.1X, or G.2X.</p> <ul> <li> <p>For the <code>Standard</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 50GB disk, and 2 executors per worker.</p> </li> <li> <p>For the <code>G.1X</code> worker type, each worker provides 4 vCPU, 16 GB of memory and a 64GB disk, and 1 executor per worker.</p> </li> <li> <p>For the <code>G.2X</code> worker type, each worker provides 8 vCPU, 32 GB of memory and a 128GB disk, and 1 executor per worker.</p> </li> </ul>
+            number_of_workers (int, optional): <p>The number of workers of a defined <code>workerType</code> that are allocated when this task runs.</p>
+            timeout (int, optional): <p>The timeout for a task run for this transform in minutes. This is the maximum time that a task run for this transform can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+            max_retries (int, optional): <p>The maximum number of times to retry a task for this transform after a task run fails.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21386,11 +21386,11 @@ class GlueClient:
         """<p>Updates a partition.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the partition to be updated resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the table in question resides.</p>
-            table_name: <p>The name of the table in which the partition to be updated is located.</p>
-            partition_value_list: <p>List of partition key values that define the partition to update.</p>
-            partition_input: <p>The new partition object to update the partition to.</p> <p>The <code>Values</code> property can't be changed. If you want to change the partition key values for a partition, delete and recreate the partition.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the partition to be updated resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the table in question resides.</p>
+            table_name (str): <p>The name of the table in which the partition to be updated is located.</p>
+            partition_value_list (list[str]): <p>List of partition key values that define the partition to update.</p>
+            partition_input (capo_glue.types.partition_input.PartitionInput): <p>The new partition object to update the partition to.</p> <p>The <code>Values</code> property can't be changed. If you want to change the partition key values for a partition, delete and recreate the partition.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -21445,8 +21445,8 @@ class GlueClient:
         """<p>Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry. </p>
 
         Args:
-            registry_id: <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
-            description: <p>A description of the registry. If description is not provided, this field will not be updated.</p>
+            registry_id (capo_glue.types.registry_id.RegistryId): <p>This is a wrapper structure that may contain the registry name and Amazon Resource Name (ARN).</p>
+            description (str): <p>A description of the registry. If description is not provided, this field will not be updated.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21503,10 +21503,10 @@ class GlueClient:
         """<p>Updates the description, compatibility setting, or version checkpoint for a schema set.</p> <p>For updating the compatibility setting, the call will not validate compatibility for the entire set of schema versions with the new compatibility setting. If the value for <code>Compatibility</code> is provided, the <code>VersionNumber</code> (a checkpoint) is also required. The API will validate the checkpoint version number for consistency.</p> <p>If the value for the <code>VersionNumber</code> (checkpoint) is provided, <code>Compatibility</code> is optional and this can be used to set/reset a checkpoint for the schema.</p> <p>This update will happen only if the schema is in the AVAILABLE state.</p>
 
         Args:
-            schema_id: <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
-            schema_version_number: <p>Version number required for check pointing. One of <code>VersionNumber</code> or <code>Compatibility</code> has to be provided.</p>
-            compatibility: <p>The new compatibility setting for the schema.</p>
-            description: <p>The new description for the schema.</p>
+            schema_id (capo_glue.types.schema_id.SchemaId): <p>This is a wrapper structure to contain schema identity fields. The structure contains:</p> <ul> <li> <p>SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> <li> <p>SchemaId$SchemaName: The name of the schema. One of <code>SchemaArn</code> or <code>SchemaName</code> has to be provided.</p> </li> </ul>
+            schema_version_number (capo_glue.types.schema_version_number.SchemaVersionNumber, optional): <p>Version number required for check pointing. One of <code>VersionNumber</code> or <code>Compatibility</code> has to be provided.</p>
+            compatibility (capo_glue.types.compatibility.Compatibility, optional): <p>The new compatibility setting for the schema.</p>
+            description (str, optional): <p>The new description for the schema.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21575,15 +21575,15 @@ class GlueClient:
         """<p>Synchronizes a job to the source control repository. This operation takes the job artifacts from the Glue internal stores and makes a commit to the remote repository that is configured on the job.</p> <p>This API supports optional parameters which take in the repository information.</p>
 
         Args:
-            job_name: <p>The name of the Glue job to be synchronized to or from the remote repository.</p>
-            provider: <p> The provider for the remote repository. Possible values: GITHUB, AWS_CODE_COMMIT, GITLAB, BITBUCKET. </p>
-            repository_name: <p>The name of the remote repository that contains the job artifacts. For BitBucket providers, <code>RepositoryName</code> should include <code>WorkspaceName</code>. Use the format <code><WorkspaceName>/<RepositoryName></code>. </p>
-            repository_owner: <p>The owner of the remote repository that contains the job artifacts.</p>
-            branch_name: <p>An optional branch in the remote repository.</p>
-            folder: <p>An optional folder in the remote repository.</p>
-            commit_id: <p>A commit ID for a commit in the remote repository.</p>
-            auth_strategy: <p>The type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token.</p>
-            auth_token: <p>The value of the authorization token.</p>
+            job_name (str, optional): <p>The name of the Glue job to be synchronized to or from the remote repository.</p>
+            provider (capo_glue.types.source_control_provider.SourceControlProvider, optional): <p> The provider for the remote repository. Possible values: GITHUB, AWS_CODE_COMMIT, GITLAB, BITBUCKET. </p>
+            repository_name (str, optional): <p>The name of the remote repository that contains the job artifacts. For BitBucket providers, <code>RepositoryName</code> should include <code>WorkspaceName</code>. Use the format <code><WorkspaceName>/<RepositoryName></code>. </p>
+            repository_owner (str, optional): <p>The owner of the remote repository that contains the job artifacts.</p>
+            branch_name (str, optional): <p>An optional branch in the remote repository.</p>
+            folder (str, optional): <p>An optional folder in the remote repository.</p>
+            commit_id (str, optional): <p>A commit ID for a commit in the remote repository.</p>
+            auth_strategy (capo_glue.types.source_control_auth_strategy.SourceControlAuthStrategy, optional): <p>The type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token.</p>
+            auth_token (str, optional): <p>The value of the authorization token.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21657,10 +21657,10 @@ class GlueClient:
         """<p>Updates the status of a single Glue system table for the account in the current Region. Provisioning happens asynchronously; use <code>GetSystemTable</code> to retrieve the resulting state of the table.</p>
 
         Args:
-            system_table_type: <p>The type of the system table to update. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
-            action: <p>The action to perform on the system table. Valid values are <code>ENABLE</code> and <code>DISABLE</code>.</p>
-            encryption_configuration: <p>The encryption configuration to apply to the system table. This field is valid only when <code>Action</code> is <code>ENABLE</code>. If you don't specify it, the table is encrypted using <code>SSE_S3</code>.</p>
-            additional_configuration: <p>A map of additional configuration properties to apply to the system table.</p>
+            system_table_type (str): <p>The type of the system table to update. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+            action (str): <p>The action to perform on the system table. Valid values are <code>ENABLE</code> and <code>DISABLE</code>.</p>
+            encryption_configuration (capo_glue.types.system_table_encryption_configuration.SystemTableEncryptionConfiguration, optional): <p>The encryption configuration to apply to the system table. This field is valid only when <code>Action</code> is <code>ENABLE</code>. If you don't specify it, the table is encrypted using <code>SSE_S3</code>.</p>
+            additional_configuration (dict[str, str], optional): <p>A map of additional configuration properties to apply to the system table.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21736,16 +21736,16 @@ class GlueClient:
         """<p>Updates a metadata table in the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
-            name: <p>The unique identifier for the table within the specified database that will be created in the Glue Data Catalog.</p>
-            table_input: <p>An updated <code>TableInput</code> object to define the metadata table in the catalog.</p>
-            skip_archive: <p>By default, <code>UpdateTable</code> always creates an archived version of the table before updating it. However, if <code>skipArchive</code> is set to true, <code>UpdateTable</code> does not create the archived version.</p>
-            transaction_id: <p>The transaction ID at which to update the table contents. </p>
-            version_id: <p>The version ID at which to update the table contents. </p>
-            view_update_action: <p>The operation to be performed when updating the view.</p>
-            force: <p>A flag that can be set to true to ignore matching storage descriptor and subobject matching requirements.</p>
-            update_open_table_format_input: <p>Input parameters for updating open table format tables in GlueData Catalog, serving as a wrapper for format-specific update operations such as Apache Iceberg.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the table resides. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database in which the table resides. For Hive compatibility, this name is entirely lowercase.</p>
+            name (str, optional): <p>The unique identifier for the table within the specified database that will be created in the Glue Data Catalog.</p>
+            table_input (capo_glue.types.table_input.TableInput, optional): <p>An updated <code>TableInput</code> object to define the metadata table in the catalog.</p>
+            skip_archive (bool, optional): <p>By default, <code>UpdateTable</code> always creates an archived version of the table before updating it. However, if <code>skipArchive</code> is set to true, <code>UpdateTable</code> does not create the archived version.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to update the table contents. </p>
+            version_id (str, optional): <p>The version ID at which to update the table contents. </p>
+            view_update_action (capo_glue.types.view_update_action.ViewUpdateAction, optional): <p>The operation to be performed when updating the view.</p>
+            force (bool, optional): <p>A flag that can be set to true to ignore matching storage descriptor and subobject matching requirements.</p>
+            update_open_table_format_input (capo_glue.types.update_open_table_format_input.UpdateOpenTableFormatInput, optional): <p>Input parameters for updating open table format tables in GlueData Catalog, serving as a wrapper for format-specific update operations such as Apache Iceberg.</p>
 
         Raises:
             capo_glue.errors.already_exists_exception.AlreadyExistsException: <p>A resource to be created or added already exists.</p>
@@ -21822,11 +21822,11 @@ class GlueClient:
         """<p>Updates the configuration for an existing table optimizer.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>The name of the database in the catalog in which the table resides.</p>
-            table_name: <p>The name of the table.</p>
-            type: <p>The type of table optimizer.</p>
-            table_optimizer_configuration: <p>A <code>TableOptimizerConfiguration</code> object representing the configuration of a table optimizer.</p>
+            catalog_id (str): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>The name of the database in the catalog in which the table resides.</p>
+            table_name (str): <p>The name of the table.</p>
+            type (capo_glue.types.table_optimizer_type.TableOptimizerType): <p>The type of table optimizer.</p>
+            table_optimizer_configuration (capo_glue.types.table_optimizer_configuration.TableOptimizerConfiguration): <p>A <code>TableOptimizerConfiguration</code> object representing the configuration of a table optimizer.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -21882,8 +21882,8 @@ class GlueClient:
         """<p>Updates a trigger definition.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.</p>
 
         Args:
-            name: <p>The name of the trigger to update.</p>
-            trigger_update: <p>The new values with which to update the trigger.</p>
+            name (str): <p>The name of the trigger to update.</p>
+            trigger_update (capo_glue.types.trigger_update.TriggerUpdate): <p>The new values with which to update the trigger.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -21937,9 +21937,9 @@ class GlueClient:
         """<p>Update an Glue usage profile.</p>
 
         Args:
-            name: <p>The name of the usage profile.</p>
-            description: <p>A description of the usage profile.</p>
-            configuration: <p>A <code>ProfileConfiguration</code> object specifying the job and session values for the profile.</p>
+            name (str): <p>The name of the usage profile.</p>
+            description (str, optional): <p>A description of the usage profile.</p>
+            configuration (capo_glue.types.profile_configuration.ProfileConfiguration): <p>A <code>ProfileConfiguration</code> object specifying the job and session values for the profile.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -21997,10 +21997,10 @@ class GlueClient:
         """<p>Updates an existing function definition in the Data Catalog.</p>
 
         Args:
-            catalog_id: <p>The ID of the Data Catalog where the function to be updated is located. If none is provided, the Amazon Web Services account ID is used by default.</p>
-            database_name: <p>The name of the catalog database where the function to be updated is located.</p>
-            function_name: <p>The name of the function.</p>
-            function_input: <p>A <code>FunctionInput</code> object that redefines the function in the Data Catalog.</p>
+            catalog_id (str, optional): <p>The ID of the Data Catalog where the function to be updated is located. If none is provided, the Amazon Web Services account ID is used by default.</p>
+            database_name (str): <p>The name of the catalog database where the function to be updated is located.</p>
+            function_name (str): <p>The name of the function.</p>
+            function_input (capo_glue.types.user_defined_function_input.UserDefinedFunctionInput): <p>A <code>FunctionInput</code> object that redefines the function in the Data Catalog.</p>
 
         Raises:
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
@@ -22062,10 +22062,10 @@ class GlueClient:
         """<p>Updates an existing workflow.</p>
 
         Args:
-            name: <p>Name of the workflow to be updated.</p>
-            description: <p>The description of the workflow.</p>
-            default_run_properties: <p>A collection of properties to be used as part of each execution of the workflow.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
-            max_concurrent_runs: <p>You can use this parameter to prevent unwanted multiple updates to data, to control costs, or in some cases, to prevent exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.</p>
+            name (str): <p>Name of the workflow to be updated.</p>
+            description (str, optional): <p>The description of the workflow.</p>
+            default_run_properties (dict[str, str], optional): <p>A collection of properties to be used as part of each execution of the workflow.</p> <p>Run properties may be logged. Do not pass plaintext secrets as properties. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to use them within the workflow run.</p>
+            max_concurrent_runs (int, optional): <p>You can use this parameter to prevent unwanted multiple updates to data, to control costs, or in some cases, to prevent exceeding the maximum number of concurrent runs of any of the component jobs. If you leave this parameter blank, there is no limit to the number of concurrent workflow runs.</p>
 
         Raises:
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>

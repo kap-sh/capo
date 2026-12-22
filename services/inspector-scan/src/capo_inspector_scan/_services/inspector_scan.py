@@ -177,11 +177,11 @@ class InspectorScanClient:
         """<p> Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>. </p> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor. </p> <note> <p> This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed). </p> </note> <p> For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>. </p>
 
         Args:
-            sbom: <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
-            output_format: <p>The output format for the vulnerability report.</p>
-            truncated: <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
-            scan_duplicates: <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
-            use_vendor_advisories: <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
+            sbom (object): <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
+            output_format (capo_inspector_scan.types.output_format.OutputFormat, optional): <p>The output format for the vulnerability report.</p>
+            truncated (bool, optional): <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+            scan_duplicates (bool, optional): <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+            use_vendor_advisories (bool, optional): <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
 
         Raises:
             capo_inspector_scan.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

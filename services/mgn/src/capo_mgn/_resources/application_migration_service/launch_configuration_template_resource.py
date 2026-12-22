@@ -102,22 +102,22 @@ class LaunchConfigurationTemplateResource:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            post_launch_actions: <p>Launch configuration template post launch actions.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Launch configuration template post launch actions.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -247,22 +247,22 @@ class LaunchConfigurationTemplateResource:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            post_launch_actions: <p>Post Launch Action to execute on the Test or Cutover instance.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Post Launch Action to execute on the Test or Cutover instance.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -354,7 +354,7 @@ class LaunchConfigurationTemplateResource:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>ID of resource to be deleted.</p>
+            launch_configuration_template_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -405,9 +405,9 @@ class LaunchConfigurationTemplateResource:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -477,10 +477,10 @@ class LaunchConfigurationTemplateResource:
         """<p>List template post migration custom actions.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            filters: <p>Filters to apply when listing template post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing template post migration custom actions.</p>
-            next_token: <p>Next token to use when listing template post migration custom actions.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            filters (capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters, optional): <p>Filters to apply when listing template post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing template post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing template post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -557,20 +557,20 @@ class LaunchConfigurationTemplateResource:
         """<p>Put template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            action_name: <p>Template post migration custom action name.</p>
-            document_identifier: <p>Template post migration custom action document identifier.</p>
-            order: <p>Template post migration custom action order.</p>
-            action_id: <p>Template post migration custom action ID.</p>
-            document_version: <p>Template post migration custom action document version.</p>
-            active: <p>Template post migration custom action active status.</p>
-            timeout_seconds: <p>Template post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Template post migration custom action must succeed for cutover.</p>
-            parameters: <p>Template post migration custom action parameters.</p>
-            operating_system: <p>Operating system eligible for this template post migration custom action.</p>
-            external_parameters: <p>Template post migration custom action external parameters.</p>
-            description: <p>Template post migration custom action description.</p>
-            category: <p>Template post migration custom action category.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            action_name (str): <p>Template post migration custom action name.</p>
+            document_identifier (str): <p>Template post migration custom action document identifier.</p>
+            order (int): <p>Template post migration custom action order.</p>
+            action_id (str): <p>Template post migration custom action ID.</p>
+            document_version (str, optional): <p>Template post migration custom action document version.</p>
+            active (bool, optional): <p>Template post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Template post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Template post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Template post migration custom action parameters.</p>
+            operating_system (str, optional): <p>Operating system eligible for this template post migration custom action.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Template post migration custom action external parameters.</p>
+            description (str, optional): <p>Template post migration custom action description.</p>
+            category (str, optional): <p>Template post migration custom action category.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -641,8 +641,8 @@ class LaunchConfigurationTemplateResource:
         """<p>Remove template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID of the post migration custom action to remove.</p>
-            action_id: <p>Template post migration custom action ID to remove.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Template post migration custom action ID to remove.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -725,22 +725,22 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            post_launch_actions: <p>Launch configuration template post launch actions.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Launch configuration template post launch actions.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -871,22 +871,22 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            post_launch_actions: <p>Post Launch Action to execute on the Test or Cutover instance.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Post Launch Action to execute on the Test or Cutover instance.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -979,7 +979,7 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>ID of resource to be deleted.</p>
+            launch_configuration_template_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1031,9 +1031,9 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1104,10 +1104,10 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>List template post migration custom actions.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            filters: <p>Filters to apply when listing template post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing template post migration custom actions.</p>
-            next_token: <p>Next token to use when listing template post migration custom actions.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            filters (capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters, optional): <p>Filters to apply when listing template post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing template post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing template post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1185,20 +1185,20 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Put template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            action_name: <p>Template post migration custom action name.</p>
-            document_identifier: <p>Template post migration custom action document identifier.</p>
-            order: <p>Template post migration custom action order.</p>
-            action_id: <p>Template post migration custom action ID.</p>
-            document_version: <p>Template post migration custom action document version.</p>
-            active: <p>Template post migration custom action active status.</p>
-            timeout_seconds: <p>Template post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Template post migration custom action must succeed for cutover.</p>
-            parameters: <p>Template post migration custom action parameters.</p>
-            operating_system: <p>Operating system eligible for this template post migration custom action.</p>
-            external_parameters: <p>Template post migration custom action external parameters.</p>
-            description: <p>Template post migration custom action description.</p>
-            category: <p>Template post migration custom action category.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            action_name (str): <p>Template post migration custom action name.</p>
+            document_identifier (str): <p>Template post migration custom action document identifier.</p>
+            order (int): <p>Template post migration custom action order.</p>
+            action_id (str): <p>Template post migration custom action ID.</p>
+            document_version (str, optional): <p>Template post migration custom action document version.</p>
+            active (bool, optional): <p>Template post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Template post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Template post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Template post migration custom action parameters.</p>
+            operating_system (str, optional): <p>Operating system eligible for this template post migration custom action.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Template post migration custom action external parameters.</p>
+            description (str, optional): <p>Template post migration custom action description.</p>
+            category (str, optional): <p>Template post migration custom action category.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1270,8 +1270,8 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Remove template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID of the post migration custom action to remove.</p>
-            action_id: <p>Template post migration custom action ID to remove.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Template post migration custom action ID to remove.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>

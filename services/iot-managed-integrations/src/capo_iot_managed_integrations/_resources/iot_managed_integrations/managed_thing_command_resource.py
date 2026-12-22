@@ -51,10 +51,10 @@ class ManagedThingCommandResource:
         """<p>Send the command to the device represented by the managed thing. </p>
 
         Args:
-            managed_thing_id: <p>The id of the device.</p>
-            endpoints: <p>The device endpoint.</p>
-            connector_association_id: <p>The ID tracking the current discovery process for one connector association.</p>
-            account_association_id: <p>The identifier of the account association to use when sending a command to a managed thing.</p>
+            managed_thing_id (str): <p>The id of the device.</p>
+            endpoints (list[capo_iot_managed_integrations.types.command_endpoint.CommandEndpoint]): <p>The device endpoint.</p>
+            connector_association_id (str, optional): <p>The ID tracking the current discovery process for one connector association.</p>
+            account_association_id (str, optional): <p>The identifier of the account association to use when sending a command to a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -132,10 +132,10 @@ class AsyncManagedThingCommandResource:
         """<p>Send the command to the device represented by the managed thing. </p>
 
         Args:
-            managed_thing_id: <p>The id of the device.</p>
-            endpoints: <p>The device endpoint.</p>
-            connector_association_id: <p>The ID tracking the current discovery process for one connector association.</p>
-            account_association_id: <p>The identifier of the account association to use when sending a command to a managed thing.</p>
+            managed_thing_id (str): <p>The id of the device.</p>
+            endpoints (list[capo_iot_managed_integrations.types.command_endpoint.CommandEndpoint]): <p>The device endpoint.</p>
+            connector_association_id (str, optional): <p>The ID tracking the current discovery process for one connector association.</p>
+            account_association_id (str, optional): <p>The identifier of the account association to use when sending a command to a managed thing.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

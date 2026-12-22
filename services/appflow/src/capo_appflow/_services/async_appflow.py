@@ -244,8 +244,8 @@ class AsyncAppflowClient:
         """<p>Cancels active runs for a flow.</p> <p>You can cancel all of the active runs for a flow, or you can cancel specific runs by providing their IDs.</p> <p>You can cancel a flow run only when the run is in progress. You can't cancel a run that has already completed or failed. You also can't cancel a run that's scheduled to occur but hasn't started yet. To prevent a scheduled run, you can deactivate the flow with the <code>StopFlow</code> action.</p> <p>You cannot resume a run after you cancel it.</p> <p>When you send your request, the status for each run becomes <code>CancelStarted</code>. When the cancellation completes, the status becomes <code>Canceled</code>.</p> <note> <p>When you cancel a run, you still incur charges for any data that the run already processed before the cancellation. If the run had already written some data to the flow destination, then that data remains in the destination. If you configured the flow to use a batch API (such as the Salesforce Bulk API 2.0), then the run will finish reading or writing its entire batch of data after the cancellation. For these operations, the data processing charges for Amazon AppFlow apply. For the pricing information, see <a href="http://aws.amazon.com/appflow/pricing/">Amazon AppFlow pricing</a>.</p> </note>
 
         Args:
-            flow_name: <p>The name of a flow with active runs that you want to cancel.</p>
-            execution_ids: <p>The ID of each active run to cancel. These runs must belong to the flow you specify in your request.</p> <p>If you omit this parameter, your request ends all active runs that belong to the flow.</p>
+            flow_name (str): <p>The name of a flow with active runs that you want to cancel.</p>
+            execution_ids (list[str], optional): <p>The ID of each active run to cancel. These runs must belong to the flow you specify in your request.</p> <p>If you omit this parameter, your request ends all active runs that belong to the flow.</p>
 
         Raises:
             capo_appflow.errors.access_denied_exception.AccessDeniedException: <p>AppFlow/Requester has invalid or missing permissions.</p>
@@ -305,13 +305,13 @@ class AsyncAppflowClient:
         """<p> Creates a new connector profile associated with your Amazon Web Services account. There is a soft quota of 100 connector profiles per Amazon Web Services account. If you need more connector profiles than this quota allows, you can submit a request to the Amazon AppFlow team through the Amazon AppFlow support channel. In each connector profile that you create, you can provide the credentials and properties for only one connector.</p>
 
         Args:
-            connector_profile_name: <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in your Amazon Web Services account. </p>
-            kms_arn: <p> The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key. </p>
-            connector_type: <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
-            connector_label: <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
-            connection_mode: <p> Indicates the connection mode and specifies whether it is public or private. Private flows use Amazon Web Services PrivateLink to route data over Amazon Web Services infrastructure without exposing it to the public internet. </p>
-            connector_profile_config: <p> Defines the connector-specific configuration and credentials. </p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>CreateConnectorProfile</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>CreateConnectorProfile</code>. The token is active for 8 hours.</p>
+            connector_profile_name (str): <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in your Amazon Web Services account. </p>
+            kms_arn (str, optional): <p> The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key. </p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType): <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
+            connector_label (str, optional): <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
+            connection_mode (capo_appflow.types.connection_mode.ConnectionMode): <p> Indicates the connection mode and specifies whether it is public or private. Private flows use Amazon Web Services PrivateLink to route data over Amazon Web Services infrastructure without exposing it to the public internet. </p>
+            connector_profile_config (capo_appflow.types.connector_profile_config.ConnectorProfileConfig): <p> Defines the connector-specific configuration and credentials. </p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>CreateConnectorProfile</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>CreateConnectorProfile</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -394,16 +394,16 @@ class AsyncAppflowClient:
         """<p> Enables your application to create a new flow using Amazon AppFlow. You must create a connector profile before calling this API. Please note that the Request Syntax below shows syntax for multiple destinations, however, you can only transfer data to one item in this list at a time. Amazon AppFlow does not currently support flows to multiple destinations at once. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
-            description: <p> A description of the flow you want to create. </p>
-            kms_arn: <p> The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key. </p>
-            trigger_config: <p> The trigger settings that determine how and when the flow runs. </p>
-            source_flow_config: <p> The configuration that controls how Amazon AppFlow retrieves data from the source connector. </p>
-            destination_flow_config_list: <p> The configuration that controls how Amazon AppFlow places data in the destination connector. </p>
-            tasks: <p> A list of tasks that Amazon AppFlow performs while transferring the data in the flow run. </p>
-            tags: <p> The tags used to organize, track, or control access for your flow. </p>
-            metadata_catalog_config: <p>Specifies the configuration that Amazon AppFlow uses when it catalogs the data that's transferred by the associated flow. When Amazon AppFlow catalogs the data from a flow, it stores metadata in a data catalog.</p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>CreateFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>CreateFlow</code>. The token is active for 8 hours.</p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            description (str, optional): <p> A description of the flow you want to create. </p>
+            kms_arn (str, optional): <p> The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key. </p>
+            trigger_config (capo_appflow.types.trigger_config.TriggerConfig): <p> The trigger settings that determine how and when the flow runs. </p>
+            source_flow_config (capo_appflow.types.source_flow_config.SourceFlowConfig): <p> The configuration that controls how Amazon AppFlow retrieves data from the source connector. </p>
+            destination_flow_config_list (list[capo_appflow.types.destination_flow_config.DestinationFlowConfig]): <p> The configuration that controls how Amazon AppFlow places data in the destination connector. </p>
+            tasks (list[capo_appflow.types.task.Task]): <p> A list of tasks that Amazon AppFlow performs while transferring the data in the flow run. </p>
+            tags (dict[str, str], optional): <p> The tags used to organize, track, or control access for your flow. </p>
+            metadata_catalog_config (capo_appflow.types.metadata_catalog_config.MetadataCatalogConfig, optional): <p>Specifies the configuration that Amazon AppFlow uses when it catalogs the data that's transferred by the associated flow. When Amazon AppFlow catalogs the data from a flow, it stores metadata in a data catalog.</p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>CreateFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>CreateFlow</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.access_denied_exception.AccessDeniedException: <p>AppFlow/Requester has invalid or missing permissions.</p>
@@ -472,8 +472,8 @@ class AsyncAppflowClient:
         """<p> Enables you to delete an existing connector profile. </p>
 
         Args:
-            connector_profile_name: <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in your account. </p>
-            force_delete: <p> Indicates whether Amazon AppFlow should delete the profile, even if it is currently in use in one or more flows. </p>
+            connector_profile_name (str): <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in your account. </p>
+            force_delete (bool, optional): <p> Indicates whether Amazon AppFlow should delete the profile, even if it is currently in use in one or more flows. </p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -524,8 +524,8 @@ class AsyncAppflowClient:
         """<p> Enables your application to delete an existing flow. Before deleting the flow, Amazon AppFlow validates the request by checking the flow configuration and status. You can delete flows one at a time. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
-            force_delete: <p> Indicates whether Amazon AppFlow should delete the flow, even if it is currently in use. </p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            force_delete (bool, optional): <p> Indicates whether Amazon AppFlow should delete the flow, even if it is currently in use. </p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -578,8 +578,8 @@ class AsyncAppflowClient:
         """<p>Describes the given custom connector registered in your Amazon Web Services account. This API can be used for custom connectors that are registered in your account and also for Amazon authored connectors.</p>
 
         Args:
-            connector_type: <p>The connector type, such as CUSTOMCONNECTOR, Saleforce, Marketo. Please choose CUSTOMCONNECTOR for Lambda based custom connectors.</p>
-            connector_label: <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType): <p>The connector type, such as CUSTOMCONNECTOR, Saleforce, Marketo. Please choose CUSTOMCONNECTOR for Lambda based custom connectors.</p>
+            connector_label (str, optional): <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -636,10 +636,10 @@ class AsyncAppflowClient:
         """<p> Provides details regarding the entity used with the connector, with a description of the data model for each field in that entity. </p>
 
         Args:
-            connector_entity_name: <p> The entity name for that connector. </p>
-            connector_type: <p> The type of connector application, such as Salesforce, Amplitude, and so on. </p>
-            connector_profile_name: <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
-            api_version: <p>The version of the API that's used by the connector.</p>
+            connector_entity_name (str): <p> The entity name for that connector. </p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType, optional): <p> The type of connector application, such as Salesforce, Amplitude, and so on. </p>
+            connector_profile_name (str, optional): <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
+            api_version (str, optional): <p>The version of the API that's used by the connector.</p>
 
         Raises:
             capo_appflow.errors.connector_authentication_exception.ConnectorAuthenticationException: <p> An error occurred when authenticating with the connector endpoint. </p>
@@ -705,11 +705,11 @@ class AsyncAppflowClient:
         """<p> Returns a list of <code>connector-profile</code> details matching the provided <code>connector-profile</code> names and <code>connector-types</code>. Both input lists are optional, and you can use them to filter the result. </p> <p>If no names or <code>connector-types</code> are provided, returns all connector profiles in a paginated form. If there is no match, this operation returns an empty list.</p>
 
         Args:
-            connector_profile_names: <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
-            connector_type: <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
-            connector_label: <p>The name of the connector. The name is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
-            max_results: <p> Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations). </p>
-            next_token: <p> The pagination token for the next page of data. </p>
+            connector_profile_names (list[str], optional): <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType, optional): <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
+            connector_label (str, optional): <p>The name of the connector. The name is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.</p>
+            max_results (int, optional): <p> Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations). </p>
+            next_token (str, optional): <p> The pagination token for the next page of data. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -800,9 +800,9 @@ class AsyncAppflowClient:
         """<p> Describes the connectors vended by Amazon AppFlow for specified connector types. If you don't specify a connector type, this operation describes all connectors vended by Amazon AppFlow. If there are more connectors than can be returned in one page, the response contains a <code>nextToken</code> object, which can be be passed in to the next call to the <code>DescribeConnectors</code> API operation to retrieve the next page. </p>
 
         Args:
-            connector_types: <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
-            max_results: <p>The maximum number of items that should be returned in the result set. The default is 20.</p>
-            next_token: <p> The pagination token for the next page of data. </p>
+            connector_types (list[capo_appflow.types.connector_type.ConnectorType], optional): <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
+            max_results (int, optional): <p>The maximum number of items that should be returned in the result set. The default is 20.</p>
+            next_token (str, optional): <p> The pagination token for the next page of data. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -877,7 +877,7 @@ class AsyncAppflowClient:
         """<p> Provides a description of the specified flow. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -926,9 +926,9 @@ class AsyncAppflowClient:
         """<p> Fetches the execution history of the flow. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
-            max_results: <p> Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations). </p>
-            next_token: <p> The pagination token for the next page of data. </p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            max_results (int, optional): <p> Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations). </p>
+            next_token (str, optional): <p> The pagination token for the next page of data. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1013,12 +1013,12 @@ class AsyncAppflowClient:
         """<p> Returns the list of available connector entities supported by Amazon AppFlow. For example, you can query Salesforce for <i>Account</i> and <i>Opportunity</i> entities, or query ServiceNow for the <i>Incident</i> entity. </p>
 
         Args:
-            connector_profile_name: <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account, and is used to query the downstream connector. </p>
-            connector_type: <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
-            entities_path: <p> This optional parameter is specific to connector implementation. Some connectors support multiple levels or categories of entities. You can find out the list of roots for such providers by sending a request without the <code>entitiesPath</code> parameter. If the connector supports entities at different roots, this initial request returns the list of roots. Otherwise, this request returns all entities supported by the provider. </p>
-            api_version: <p>The version of the API that's used by the connector.</p>
-            max_results: <p>The maximum number of items that the operation returns in the response.</p>
-            next_token: <p>A token that was provided by your prior <code>ListConnectorEntities</code> operation if the response was too big for the page size. You specify this token to get the next page of results in paginated response.</p>
+            connector_profile_name (str, optional): <p> The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account, and is used to query the downstream connector. </p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType, optional): <p> The type of connector, such as Salesforce, Amplitude, and so on. </p>
+            entities_path (str, optional): <p> This optional parameter is specific to connector implementation. Some connectors support multiple levels or categories of entities. You can find out the list of roots for such providers by sending a request without the <code>entitiesPath</code> parameter. If the connector supports entities at different roots, this initial request returns the list of roots. Otherwise, this request returns all entities supported by the provider. </p>
+            api_version (str, optional): <p>The version of the API that's used by the connector.</p>
+            max_results (int, optional): <p>The maximum number of items that the operation returns in the response.</p>
+            next_token (str, optional): <p>A token that was provided by your prior <code>ListConnectorEntities</code> operation if the response was too big for the page size. You specify this token to get the next page of results in paginated response.</p>
 
         Raises:
             capo_appflow.errors.connector_authentication_exception.ConnectorAuthenticationException: <p> An error occurred when authenticating with the connector endpoint. </p>
@@ -1079,8 +1079,8 @@ class AsyncAppflowClient:
         """<p>Returns the list of all registered custom connectors in your Amazon Web Services account. This API lists only custom connectors registered in this account, not the Amazon Web Services authored connectors. </p>
 
         Args:
-            max_results: <p>Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations).</p>
-            next_token: <p>The pagination token for the next page of data.</p>
+            max_results (int, optional): <p>Specifies the maximum number of items that should be returned in the result set. The default for <code>maxResults</code> is 20 (for all paginated API operations).</p>
+            next_token (str, optional): <p>The pagination token for the next page of data.</p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1150,8 +1150,8 @@ class AsyncAppflowClient:
         """<p> Lists all of the flows associated with your account. </p>
 
         Args:
-            max_results: <p> Specifies the maximum number of items that should be returned in the result set. </p>
-            next_token: <p> The pagination token for next page of data. </p>
+            max_results (int, optional): <p> Specifies the maximum number of items that should be returned in the result set. </p>
+            next_token (str, optional): <p> The pagination token for next page of data. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1222,7 +1222,7 @@ class AsyncAppflowClient:
         """<p> Retrieves the tags that are associated with a specified flow. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the specified flow. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the specified flow. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1280,11 +1280,11 @@ class AsyncAppflowClient:
         """<p>Registers a new custom connector with your Amazon Web Services account. Before you can register the connector, you must deploy the associated AWS lambda function in your account.</p>
 
         Args:
-            connector_label: <p> The name of the connector. The name is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account.</p>
-            description: <p>A description about the connector that's being registered.</p>
-            connector_provisioning_type: <p>The provisioning type of the connector. Currently the only supported value is LAMBDA. </p>
-            connector_provisioning_config: <p>The provisioning type of the connector. Currently the only supported value is LAMBDA.</p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>RegisterConnector</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>RegisterConnector</code>. The token is active for 8 hours.</p>
+            connector_label (str, optional): <p> The name of the connector. The name is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account.</p>
+            description (str, optional): <p>A description about the connector that's being registered.</p>
+            connector_provisioning_type (capo_appflow.types.connector_provisioning_type.ConnectorProvisioningType, optional): <p>The provisioning type of the connector. Currently the only supported value is LAMBDA. </p>
+            connector_provisioning_config (capo_appflow.types.connector_provisioning_config.ConnectorProvisioningConfig, optional): <p>The provisioning type of the connector. Currently the only supported value is LAMBDA.</p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>RegisterConnector</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>RegisterConnector</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.access_denied_exception.AccessDeniedException: <p>AppFlow/Requester has invalid or missing permissions.</p>
@@ -1357,11 +1357,11 @@ class AsyncAppflowClient:
         """<p>Resets metadata about your connector entities that Amazon AppFlow stored in its cache. Use this action when you want Amazon AppFlow to return the latest information about the data that you have in a source application.</p> <p>Amazon AppFlow returns metadata about your entities when you use the ListConnectorEntities or DescribeConnectorEntities actions. Following these actions, Amazon AppFlow caches the metadata to reduce the number of API requests that it must send to the source application. Amazon AppFlow automatically resets the cache once every hour, but you can use this action when you want to get the latest metadata right away.</p>
 
         Args:
-            connector_profile_name: <p>The name of the connector profile that you want to reset cached metadata for.</p> <p>You can omit this parameter if you're resetting the cache for any of the following connectors: Connect Customer, Amazon EventBridge, Amazon Lookout for Metrics, Amazon S3, or Upsolver. If you're resetting the cache for any other connector, you must include this parameter in your request.</p>
-            connector_type: <p>The type of connector to reset cached metadata for.</p> <p>You must include this parameter in your request if you're resetting the cache for any of the following connectors: Connect Customer, Amazon EventBridge, Amazon Lookout for Metrics, Amazon S3, or Upsolver. If you're resetting the cache for any other connector, you can omit this parameter from your request. </p>
-            connector_entity_name: <p>Use this parameter if you want to reset cached metadata about the details for an individual entity.</p> <p>If you don't include this parameter in your request, Amazon AppFlow only resets cached metadata about entity names, not entity details.</p>
-            entities_path: <p>Use this parameter only if you’re resetting the cached metadata about a nested entity. Only some connectors support nested entities. A nested entity is one that has another entity as a parent. To use this parameter, specify the name of the parent entity.</p> <p>To look up the parent-child relationship of entities, you can send a ListConnectorEntities request that omits the entitiesPath parameter. Amazon AppFlow will return a list of top-level entities. For each one, it indicates whether the entity has nested entities. Then, in a subsequent ListConnectorEntities request, you can specify a parent entity name for the entitiesPath parameter. Amazon AppFlow will return a list of the child entities for that parent.</p>
-            api_version: <p>The API version that you specified in the connector profile that you’re resetting cached metadata for. You must use this parameter only if the connector supports multiple API versions or if the connector type is CustomConnector.</p> <p>To look up how many versions a connector supports, use the DescribeConnectors action. In the response, find the value that Amazon AppFlow returns for the connectorVersion parameter.</p> <p>To look up the connector type, use the DescribeConnectorProfiles action. In the response, find the value that Amazon AppFlow returns for the connectorType parameter.</p> <p>To look up the API version that you specified in a connector profile, use the DescribeConnectorProfiles action.</p>
+            connector_profile_name (str, optional): <p>The name of the connector profile that you want to reset cached metadata for.</p> <p>You can omit this parameter if you're resetting the cache for any of the following connectors: Connect Customer, Amazon EventBridge, Amazon Lookout for Metrics, Amazon S3, or Upsolver. If you're resetting the cache for any other connector, you must include this parameter in your request.</p>
+            connector_type (capo_appflow.types.connector_type.ConnectorType, optional): <p>The type of connector to reset cached metadata for.</p> <p>You must include this parameter in your request if you're resetting the cache for any of the following connectors: Connect Customer, Amazon EventBridge, Amazon Lookout for Metrics, Amazon S3, or Upsolver. If you're resetting the cache for any other connector, you can omit this parameter from your request. </p>
+            connector_entity_name (str, optional): <p>Use this parameter if you want to reset cached metadata about the details for an individual entity.</p> <p>If you don't include this parameter in your request, Amazon AppFlow only resets cached metadata about entity names, not entity details.</p>
+            entities_path (str, optional): <p>Use this parameter only if you’re resetting the cached metadata about a nested entity. Only some connectors support nested entities. A nested entity is one that has another entity as a parent. To use this parameter, specify the name of the parent entity.</p> <p>To look up the parent-child relationship of entities, you can send a ListConnectorEntities request that omits the entitiesPath parameter. Amazon AppFlow will return a list of top-level entities. For each one, it indicates whether the entity has nested entities. Then, in a subsequent ListConnectorEntities request, you can specify a parent entity name for the entitiesPath parameter. Amazon AppFlow will return a list of the child entities for that parent.</p>
+            api_version (str, optional): <p>The API version that you specified in the connector profile that you’re resetting cached metadata for. You must use this parameter only if the connector supports multiple API versions or if the connector type is CustomConnector.</p> <p>To look up how many versions a connector supports, use the DescribeConnectors action. In the response, find the value that Amazon AppFlow returns for the connectorVersion parameter.</p> <p>To look up the connector type, use the DescribeConnectorProfiles action. In the response, find the value that Amazon AppFlow returns for the connectorType parameter.</p> <p>To look up the API version that you specified in a connector profile, use the DescribeConnectorProfiles action.</p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -1419,8 +1419,8 @@ class AsyncAppflowClient:
         """<p> Activates an existing flow. For on-demand flows, this operation runs the flow immediately. For schedule and event-triggered flows, this operation activates the flow. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>StartFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs for flows that run on a schedule or based on an event. However, the error doesn't occur for flows that run on demand. You set the conditions that initiate your flow for the <code>triggerConfig</code> parameter.</p> <p>If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>StartFlow</code>. The token is active for 8 hours.</p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>StartFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs for flows that run on a schedule or based on an event. However, the error doesn't occur for flows that run on demand. You set the conditions that initiate your flow for the <code>triggerConfig</code> parameter.</p> <p>If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>StartFlow</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -1472,7 +1472,7 @@ class AsyncAppflowClient:
         """<p> Deactivates the existing flow. For on-demand flows, this operation returns an <code>unsupportedOperationException</code> error message. For schedule and event-triggered flows, this operation deactivates the flow. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -1522,8 +1522,8 @@ class AsyncAppflowClient:
         """<p> Applies a tag to the specified flow. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to tag. </p>
-            tags: <p> The tags used to organize, track, or control access for your flow. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to tag. </p>
+            tags (dict[str, str]): <p> The tags used to organize, track, or control access for your flow. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1573,8 +1573,8 @@ class AsyncAppflowClient:
         """<p>Unregisters the custom connector registered in your account that matches the connector label provided in the request.</p>
 
         Args:
-            connector_label: <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account.</p>
-            force_delete: <p>Indicates whether Amazon AppFlow should unregister the connector, even if it is currently in use in one or more connector profiles. The default value is false.</p>
+            connector_label (str): <p>The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account.</p>
+            force_delete (bool, optional): <p>Indicates whether Amazon AppFlow should unregister the connector, even if it is currently in use in one or more connector profiles. The default value is false.</p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -1625,8 +1625,8 @@ class AsyncAppflowClient:
         """<p> Removes a tag from the specified flow. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to untag. </p>
-            tag_keys: <p> The tag keys associated with the tag that you want to remove from your flow. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to untag. </p>
+            tag_keys (list[str]): <p> The tag keys associated with the tag that you want to remove from your flow. </p>
 
         Raises:
             capo_appflow.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -1678,10 +1678,10 @@ class AsyncAppflowClient:
         """<p> Updates a given connector profile associated with your account. </p>
 
         Args:
-            connector_profile_name: <p> The name of the connector profile and is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
-            connection_mode: <p> Indicates the connection mode and if it is public or private. </p>
-            connector_profile_config: <p> Defines the connector-specific profile configuration and credentials. </p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateConnectorProfile</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateConnectorProfile</code>. The token is active for 8 hours.</p>
+            connector_profile_name (str): <p> The name of the connector profile and is unique for each <code>ConnectorProfile</code> in the Amazon Web Services account. </p>
+            connection_mode (capo_appflow.types.connection_mode.ConnectionMode): <p> Indicates the connection mode and if it is public or private. </p>
+            connector_profile_config (capo_appflow.types.connector_profile_config.ConnectorProfileConfig): <p> Defines the connector-specific profile configuration and credentials. </p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateConnectorProfile</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateConnectorProfile</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.conflict_exception.ConflictException: <p> There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again. </p>
@@ -1751,9 +1751,9 @@ class AsyncAppflowClient:
         """<p>Updates a custom connector that you've previously registered. This operation updates the connector with one of the following:</p> <ul> <li> <p>The latest version of the AWS Lambda function that's assigned to the connector</p> </li> <li> <p>A new AWS Lambda function that you specify</p> </li> </ul>
 
         Args:
-            connector_label: <p>The name of the connector. The name is unique for each connector registration in your AWS account.</p>
-            description: <p>A description about the update that you're applying to the connector.</p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateConnectorRegistration</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateConnectorRegistration</code>. The token is active for 8 hours.</p>
+            connector_label (str): <p>The name of the connector. The name is unique for each connector registration in your AWS account.</p>
+            description (str, optional): <p>A description about the update that you're applying to the connector.</p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateConnectorRegistration</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateConnectorRegistration</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.access_denied_exception.AccessDeniedException: <p>AppFlow/Requester has invalid or missing permissions.</p>
@@ -1825,13 +1825,13 @@ class AsyncAppflowClient:
         """<p> Updates an existing flow. </p>
 
         Args:
-            flow_name: <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
-            description: <p> A description of the flow. </p>
-            trigger_config: <p> The trigger settings that determine how and when the flow runs. </p>
-            destination_flow_config_list: <p> The configuration that controls how Amazon AppFlow transfers data to the destination connector. </p>
-            tasks: <p> A list of tasks that Amazon AppFlow performs while transferring the data in the flow run. </p>
-            metadata_catalog_config: <p>Specifies the configuration that Amazon AppFlow uses when it catalogs the data that's transferred by the associated flow. When Amazon AppFlow catalogs the data from a flow, it stores metadata in a data catalog.</p>
-            client_token: <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateFlow</code>. The token is active for 8 hours.</p>
+            flow_name (str): <p> The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. </p>
+            description (str, optional): <p> A description of the flow. </p>
+            trigger_config (capo_appflow.types.trigger_config.TriggerConfig): <p> The trigger settings that determine how and when the flow runs. </p>
+            destination_flow_config_list (list[capo_appflow.types.destination_flow_config.DestinationFlowConfig]): <p> The configuration that controls how Amazon AppFlow transfers data to the destination connector. </p>
+            tasks (list[capo_appflow.types.task.Task]): <p> A list of tasks that Amazon AppFlow performs while transferring the data in the flow run. </p>
+            metadata_catalog_config (capo_appflow.types.metadata_catalog_config.MetadataCatalogConfig, optional): <p>Specifies the configuration that Amazon AppFlow uses when it catalogs the data that's transferred by the associated flow. When Amazon AppFlow catalogs the data from a flow, it stores metadata in a data catalog.</p>
+            client_token (str, optional): <p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>UpdateFlow</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>UpdateFlow</code>. The token is active for 8 hours.</p>
 
         Raises:
             capo_appflow.errors.access_denied_exception.AccessDeniedException: <p>AppFlow/Requester has invalid or missing permissions.</p>

@@ -391,10 +391,10 @@ class MailManagerClient:
         """<p>Creates an import job for an address list.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            address_list_id: <p>The unique identifier of the address list for importing addresses to.</p>
-            name: <p>A user-friendly name for the import job.</p>
-            import_data_format: <p>The format of the input for an import job.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            address_list_id (str): <p>The unique identifier of the address list for importing addresses to.</p>
+            name (str): <p>A user-friendly name for the import job.</p>
+            import_data_format (capo_mailmanager.types.import_data_format.ImportDataFormat): <p>The format of the input for an import job.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -471,8 +471,8 @@ class MailManagerClient:
         """<p>Removes a member from an address list.</p>
 
         Args:
-            address_list_id: <p>The unique identifier of the address list to remove the address from.</p>
-            address: <p>The address to be removed from the address list.</p>
+            address_list_id (str): <p>The unique identifier of the address list to remove the address from.</p>
+            address (str): <p>The address to be removed from the address list.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -545,7 +545,7 @@ class MailManagerClient:
         """<p>Fetch attributes of an import job.</p>
 
         Args:
-            job_id: <p>The identifier of the import job that needs to be retrieved.</p>
+            job_id (str): <p>The identifier of the import job that needs to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -614,7 +614,7 @@ class MailManagerClient:
         """<p>Retrieves the details and current status of a specific email archive export job.</p>
 
         Args:
-            export_id: <p>The identifier of the export job to get details for.</p>
+            export_id (str): <p>The identifier of the export job to get details for.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -674,7 +674,7 @@ class MailManagerClient:
         """<p>Returns a pre-signed URL that provides temporary download access to the specific email message stored in the archive. </p>
 
         Args:
-            archived_message_id: <p>The unique identifier of the archived email message.</p>
+            archived_message_id (str): <p>The unique identifier of the archived email message.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -742,7 +742,7 @@ class MailManagerClient:
         """<p>Returns the textual content of a specific email message stored in the archive. Attachments are not included. </p>
 
         Args:
-            archived_message_id: <p>The unique identifier of the archived email message.</p>
+            archived_message_id (str): <p>The unique identifier of the archived email message.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -800,7 +800,7 @@ class MailManagerClient:
         """<p>Retrieves the details and current status of a specific email archive search job.</p>
 
         Args:
-            search_id: <p>The identifier of the search job to get details for.</p>
+            search_id (str): <p>The identifier of the search job to get details for.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -858,7 +858,7 @@ class MailManagerClient:
         """<p>Returns the results of a completed email archive search job.</p>
 
         Args:
-            search_id: <p>The identifier of the completed search job.</p>
+            search_id (str): <p>The identifier of the completed search job.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -928,8 +928,8 @@ class MailManagerClient:
         """<p>Fetch attributes of a member in an address list.</p>
 
         Args:
-            address_list_id: <p>The unique identifier of the address list to retrieve the address from.</p>
-            address: <p>The address to be retrieved from the address list.</p>
+            address_list_id (str): <p>The unique identifier of the address list to retrieve the address from.</p>
+            address (str): <p>The address to be retrieved from the address list.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1016,9 +1016,9 @@ class MailManagerClient:
         """<p>Lists jobs for an address list.</p>
 
         Args:
-            address_list_id: <p>The unique identifier of the address list for listing import jobs.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of import jobs that are returned per call. You can use NextToken to retrieve the next page of jobs.</p>
+            address_list_id (str): <p>The unique identifier of the address list for listing import jobs.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of import jobs that are returned per call. You can use NextToken to retrieve the next page of jobs.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1121,9 +1121,9 @@ class MailManagerClient:
         """<p>Returns a list of email archive export jobs.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive.</p>
-            next_token: <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
-            page_size: <p>The maximum number of archive export jobs that are returned per call. You can use NextToken to obtain further pages of archives. </p>
+            archive_id (str): <p>The identifier of the archive.</p>
+            next_token (str, optional): <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
+            page_size (int, optional): <p>The maximum number of archive export jobs that are returned per call. You can use NextToken to obtain further pages of archives. </p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1216,9 +1216,9 @@ class MailManagerClient:
         """<p>Returns a list of email archive search jobs.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive.</p>
-            next_token: <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
-            page_size: <p>The maximum number of archive search jobs that are returned per call. You can use NextToken to obtain further pages of archives. </p>
+            archive_id (str): <p>The identifier of the archive.</p>
+            next_token (str, optional): <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
+            page_size (int, optional): <p>The maximum number of archive search jobs that are returned per call. You can use NextToken to obtain further pages of archives. </p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1314,10 +1314,10 @@ class MailManagerClient:
         """<p>Lists members of an address list.</p>
 
         Args:
-            address_list_id: <p>The unique identifier of the address list to list the addresses from.</p>
-            filter: <p>Filter to be used to limit the results.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of address list members that are returned per call. You can use NextToken to retrieve the next page of members.</p>
+            address_list_id (str): <p>The unique identifier of the address list to list the addresses from.</p>
+            filter (capo_mailmanager.types.address_filter.AddressFilter, optional): <p>Filter to be used to limit the results.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of address list members that are returned per call. You can use NextToken to retrieve the next page of members.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1435,7 +1435,7 @@ class MailManagerClient:
         """<p> Retrieves the list of tags (keys and values) assigned to the resource. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to retrieve tags from.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to retrieve tags from.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -1493,8 +1493,8 @@ class MailManagerClient:
         """<p>Adds a member to an address list.</p>
 
         Args:
-            address_list_id: <p>The unique identifier of the address list where the address should be added.</p>
-            address: <p>The address to be added to the address list.</p>
+            address_list_id (str): <p>The unique identifier of the address list where the address should be added.</p>
+            address (str): <p>The address to be added to the address list.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1566,7 +1566,7 @@ class MailManagerClient:
         """<p>Starts an import job for an address list.</p>
 
         Args:
-            job_id: <p>The identifier of the import job that needs to be started.</p>
+            job_id (str): <p>The identifier of the import job that needs to be started.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1637,13 +1637,13 @@ class MailManagerClient:
         """<p>Initiates an export of emails from the specified archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to export emails from.</p>
-            filters: <p>Criteria to filter which emails are included in the export.</p>
-            from_timestamp: <p>The start of the timestamp range to include emails from.</p>
-            to_timestamp: <p>The end of the timestamp range to include emails from.</p>
-            max_results: <p>The maximum number of email items to include in the export.</p>
-            export_destination_configuration: <p>Details on where to deliver the exported email data.</p>
-            include_metadata: <p>Whether to include message metadata as JSON files in the export.</p>
+            archive_id (str): <p>The identifier of the archive to export emails from.</p>
+            filters (capo_mailmanager.types.archive_filters.ArchiveFilters, optional): <p>Criteria to filter which emails are included in the export.</p>
+            from_timestamp (datetime.datetime): <p>The start of the timestamp range to include emails from.</p>
+            to_timestamp (datetime.datetime): <p>The end of the timestamp range to include emails from.</p>
+            max_results (int, optional): <p>The maximum number of email items to include in the export.</p>
+            export_destination_configuration (capo_mailmanager.types.export_destination_configuration.ExportDestinationConfiguration): <p>Details on where to deliver the exported email data.</p>
+            include_metadata (bool, optional): <p>Whether to include message metadata as JSON files in the export.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1718,11 +1718,11 @@ class MailManagerClient:
         """<p>Initiates a search across emails in the specified archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to search emails in.</p>
-            filters: <p>Criteria to filter which emails are included in the search results.</p>
-            from_timestamp: <p>The start timestamp of the range to search emails from.</p>
-            to_timestamp: <p>The end timestamp of the range to search emails from.</p>
-            max_results: <p>The maximum number of search results to return.</p>
+            archive_id (str): <p>The identifier of the archive to search emails in.</p>
+            filters (capo_mailmanager.types.archive_filters.ArchiveFilters, optional): <p>Criteria to filter which emails are included in the search results.</p>
+            from_timestamp (datetime.datetime): <p>The start timestamp of the range to search emails from.</p>
+            to_timestamp (datetime.datetime): <p>The end timestamp of the range to search emails from.</p>
+            max_results (int): <p>The maximum number of search results to return.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1788,7 +1788,7 @@ class MailManagerClient:
         """<p>Stops an ongoing import job for an address list.</p>
 
         Args:
-            job_id: <p>The identifier of the import job that needs to be stopped.</p>
+            job_id (str): <p>The identifier of the import job that needs to be stopped.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1850,7 +1850,7 @@ class MailManagerClient:
         """<p>Stops an in-progress export of emails from an archive.</p>
 
         Args:
-            export_id: <p>The identifier of the export job to stop.</p>
+            export_id (str): <p>The identifier of the export job to stop.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1910,7 +1910,7 @@ class MailManagerClient:
         """<p>Stops an in-progress archive search job.</p>
 
         Args:
-            search_id: <p>The identifier of the search job to stop.</p>
+            search_id (str): <p>The identifier of the search job to stop.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -1969,8 +1969,8 @@ class MailManagerClient:
         """<p> Adds one or more tags (keys and values) to a specified resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource that you want to tag. </p>
-            tags: <p> The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource that you want to tag. </p>
+            tags (list[capo_mailmanager.types.tag.Tag]): <p> The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }. </p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2031,8 +2031,8 @@ class MailManagerClient:
         """<p> Remove one or more tags (keys and values) from a specified resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource that you want to untag. </p>
-            tag_keys: <p> The keys of the key-value pairs for the tag or tags you want to remove from the specified resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource that you want to untag. </p>
+            tag_keys (list[str]): <p> The keys of the key-value pairs for the tag or tags you want to remove from the specified resource. </p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2095,9 +2095,9 @@ class MailManagerClient:
         """<p>Creates an Add On instance for the subscription indicated in the request. The resulting Amazon Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy. </p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            addon_subscription_id: <p>The unique ID of a previously created subscription that an Add On instance is created for. You can only have one instance per subscription.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            addon_subscription_id (str): <p>The unique ID of a previously created subscription that an Add On instance is created for. You can only have one instance per subscription.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2161,7 +2161,7 @@ class MailManagerClient:
         """<p>Gets detailed information about an Add On instance.</p>
 
         Args:
-            addon_instance_id: <p>The Add On instance ID to retrieve information for.</p>
+            addon_instance_id (str): <p>The Add On instance ID to retrieve information for.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -2218,7 +2218,7 @@ class MailManagerClient:
         """<p>Deletes an Add On instance.</p>
 
         Args:
-            addon_instance_id: <p>The Add On instance ID to delete.</p>
+            addon_instance_id (str): <p>The Add On instance ID to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2278,8 +2278,8 @@ class MailManagerClient:
         """<p>Lists all Add On instances in your account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -2365,9 +2365,9 @@ class MailManagerClient:
         """<p>Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            addon_name: <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            addon_name (str): <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2431,7 +2431,7 @@ class MailManagerClient:
         """<p>Gets detailed information about an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to retrieve information for.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to retrieve information for.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -2488,7 +2488,7 @@ class MailManagerClient:
         """<p>Deletes an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to delete.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2548,8 +2548,8 @@ class MailManagerClient:
         """<p>Lists all Add On subscriptions in your account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -2637,9 +2637,9 @@ class MailManagerClient:
         """<p>Creates a new address list.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            address_list_name: <p>A user-friendly name for the address list.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            address_list_name (str): <p>A user-friendly name for the address list.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -2704,7 +2704,7 @@ class MailManagerClient:
         """<p>Fetch attributes of an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to be retrieved.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -2765,7 +2765,7 @@ class MailManagerClient:
         """<p>Deletes an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to delete.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -2827,8 +2827,8 @@ class MailManagerClient:
         """<p>Lists address lists for this account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -2920,11 +2920,11 @@ class MailManagerClient:
         """<p>Creates a new email archive resource for storing and retaining emails.</p>
 
         Args:
-            client_token: <p>A unique token Amazon SES uses to recognize retries of this request.</p>
-            archive_name: <p>A unique name for the new archive.</p>
-            retention: <p>The period for retaining emails in the archive before automatic deletion.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token Amazon SES uses to recognize retries of this request.</p>
+            archive_name (str): <p>A unique name for the new archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>The period for retaining emails in the archive before automatic deletion.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -2993,7 +2993,7 @@ class MailManagerClient:
         """<p>Retrieves the full details and current state of a specified email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to retrieve.</p>
+            archive_id (str): <p>The identifier of the archive to retrieve.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -3058,9 +3058,9 @@ class MailManagerClient:
         """<p>Updates the attributes of an existing email archive.</p>
 
         Args:
-            archive_id: <p>The identifier of the archive to update.</p>
-            archive_name: <p>A new, unique name for the archive.</p>
-            retention: <p>A new retention period for emails in the archive.</p>
+            archive_id (str): <p>The identifier of the archive to update.</p>
+            archive_name (str, optional): <p>A new, unique name for the archive.</p>
+            retention (capo_mailmanager.types.archive_retention.ArchiveRetention, optional): <p>A new retention period for emails in the archive.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -3125,7 +3125,7 @@ class MailManagerClient:
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>
 
         Args:
-            archive_id: <p>The identifier of the archive to delete.</p>
+            archive_id (str): <p>The identifier of the archive to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -3187,8 +3187,8 @@ class MailManagerClient:
         """<p>Returns a list of all email archives in your account.</p>
 
         Args:
-            next_token: <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
-            page_size: <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
+            next_token (str, optional): <p>If NextToken is returned, there are more results available. The value of NextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. </p>
+            page_size (int, optional): <p>The maximum number of archives that are returned per call. You can use NextToken to obtain further pages of archives. </p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -3286,15 +3286,15 @@ class MailManagerClient:
         """<p>Provision a new ingress endpoint resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            ingress_point_name: <p>A user friendly name for an ingress endpoint resource.</p>
-            type: <p>The type of the ingress endpoint to create.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            network_configuration: <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            ingress_point_name (str): <p>A user friendly name for an ingress endpoint resource.</p>
+            type (capo_mailmanager.types.ingress_point_type.IngressPointType): <p>The type of the ingress endpoint to create.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            network_configuration (capo_mailmanager.types.network_configuration.NetworkConfiguration, optional): <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -3390,8 +3390,8 @@ class MailManagerClient:
         """<p>Fetch ingress endpoint resource attributes.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of an ingress endpoint.</p>
-            include_trust_store_contents: <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
+            ingress_point_id (str): <p>The identifier of an ingress endpoint.</p>
+            include_trust_store_contents (capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption, optional): <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -3482,13 +3482,13 @@ class MailManagerClient:
         """<p>Update attributes of a provisioned ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier for the ingress endpoint you want to update.</p>
-            ingress_point_name: <p>A user friendly name for the ingress endpoint resource.</p>
-            status_to_update: <p>The update status of an ingress endpoint.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
+            ingress_point_id (str): <p>The identifier for the ingress endpoint you want to update.</p>
+            ingress_point_name (str, optional): <p>A user friendly name for the ingress endpoint resource.</p>
+            status_to_update (capo_mailmanager.types.ingress_point_status_to_update.IngressPointStatusToUpdate, optional): <p>The update status of an ingress endpoint.</p>
+            rule_set_id (str, optional): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str, optional): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -3582,7 +3582,7 @@ class MailManagerClient:
         """<p>Delete an ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of the ingress endpoint resource that you want to delete.</p>
+            ingress_point_id (str): <p>The identifier of the ingress endpoint resource that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -3650,8 +3650,8 @@ class MailManagerClient:
         """<p>List all ingress endpoint resources.</p>
 
         Args:
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -3751,12 +3751,12 @@ class MailManagerClient:
         """<p>Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. </p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            relay_name: <p>The unique name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            relay_name (str): <p>The unique name of the relay resource.</p>
+            server_name (str): <p>The destination relay server address.</p>
+            server_port (int): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -3822,7 +3822,7 @@ class MailManagerClient:
         """<p>Fetch the relay resource and it's attributes.</p>
 
         Args:
-            relay_id: <p>A unique relay identifier.</p>
+            relay_id (str): <p>A unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -3889,11 +3889,11 @@ class MailManagerClient:
         """<p>Updates the attributes of an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
-            relay_name: <p>The name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
+            relay_name (str, optional): <p>The name of the relay resource.</p>
+            server_name (str, optional): <p>The destination relay server address.</p>
+            server_port (int, optional): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication, optional): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -3959,7 +3959,7 @@ class MailManagerClient:
         """<p>Deletes an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4020,8 +4020,8 @@ class MailManagerClient:
         """<p>Lists all the existing relay resources.</p>
 
         Args:
-            page_size: <p>The number of relays to be returned in one request.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The number of relays to be returned in one request.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -4108,10 +4108,10 @@ class MailManagerClient:
         """<p>Provision a new rule set.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            rule_set_name: <p>A user-friendly name for the rule set.</p>
-            rules: <p>Conditional rules that are evaluated for determining actions on email.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            rule_set_name (str): <p>A user-friendly name for the rule set.</p>
+            rules (list[capo_mailmanager.types.rule.Rule]): <p>Conditional rules that are evaluated for determining actions on email.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4185,7 +4185,7 @@ class MailManagerClient:
         """<p>Fetch attributes of a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set to be retrieved.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -4254,9 +4254,9 @@ class MailManagerClient:
         """<p>Update attributes of an already provisioned rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of a rule set you want to update.</p>
-            rule_set_name: <p>A user-friendly name for the rule set resource.</p>
-            rules: <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
+            rule_set_id (str): <p>The identifier of a rule set you want to update.</p>
+            rule_set_name (str, optional): <p>A user-friendly name for the rule set resource.</p>
+            rules (list[capo_mailmanager.types.rule.Rule], optional): <p>A new set of rules to replace the current rules of the rule set—these rules will override all the rules of the rule set.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4328,7 +4328,7 @@ class MailManagerClient:
         """<p>Delete a rule set.</p>
 
         Args:
-            rule_set_id: <p>The identifier of an existing rule set resource to delete.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4389,9 +4389,9 @@ class MailManagerClient:
         """<p>List rule sets for this account.</p>
 
         Args:
-            filter: <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
+            filter (dict[capo_mailmanager.types.rule_set_filter_key.RuleSetFilterKey, str], optional): <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -4486,12 +4486,12 @@ class MailManagerClient:
         """<p>Provision a new traffic policy resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>Conditional statements for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            traffic_policy_name (str): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement]): <p>Conditional statements for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4563,7 +4563,7 @@ class MailManagerClient:
         """<p>Fetch attributes of a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy resource.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy resource.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -4637,11 +4637,11 @@ class MailManagerClient:
         """<p>Update attributes of an already provisioned traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to update.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>The list of conditions to be updated for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to update.</p>
+            traffic_policy_name (str, optional): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement], optional): <p>The list of conditions to be updated for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction, optional): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4718,7 +4718,7 @@ class MailManagerClient:
         """<p>Delete a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to delete.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -4784,8 +4784,8 @@ class MailManagerClient:
         """<p>List traffic policy resources.</p>
 
         Args:
-            page_size: <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

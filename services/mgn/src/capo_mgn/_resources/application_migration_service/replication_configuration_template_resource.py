@@ -78,24 +78,24 @@ class ReplicationConfigurationTemplateResource:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
-            associate_default_security_group: <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
-            replication_servers_security_groups_i_ds: <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
-            replication_server_instance_type: <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
-            use_dedicated_replication_server: <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
-            default_large_staging_disk_type: <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
-            ebs_encryption: <p>Request to configure EBS encryption during Replication Settings template creation.</p>
-            ebs_encryption_key_arn: <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
-            bandwidth_throttling: <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
-            data_plane_routing: <p>Request to configure data plane routing during Replication Settings template creation.</p>
-            create_public_ip: <p>Request to create Public IP during Replication Settings template creation.</p>
-            staging_area_tags: <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
-            use_fips_endpoint: <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
-            tags: <p>Request to configure tags during Replication Settings template creation.</p>
-            internet_protocol: <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
-            store_snapshot_on_local_zone: <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
-            outpost_snapshot_location: <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Request to configure storage during Replication Settings template creation.</p>
+            staging_area_subnet_id (str): <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
+            associate_default_security_group (bool): <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
+            replication_server_instance_type (str): <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
+            use_dedicated_replication_server (bool): <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
+            default_large_staging_disk_type (str): <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
+            ebs_encryption (str): <p>Request to configure EBS encryption during Replication Settings template creation.</p>
+            ebs_encryption_key_arn (str, optional): <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
+            bandwidth_throttling (int): <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
+            data_plane_routing (str): <p>Request to configure data plane routing during Replication Settings template creation.</p>
+            create_public_ip (bool): <p>Request to create Public IP during Replication Settings template creation.</p>
+            staging_area_tags (dict[str, str]): <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
+            use_fips_endpoint (bool, optional): <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
+            tags (dict[str, str], optional): <p>Request to configure tags during Replication Settings template creation.</p>
+            internet_protocol (str, optional): <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
+            outpost_snapshot_location (str, optional): <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Request to configure storage during Replication Settings template creation.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -225,25 +225,25 @@ class ReplicationConfigurationTemplateResource:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>Update replication configuration template template ID request.</p>
-            arn: <p>Update replication configuration template ARN request.</p>
-            staging_area_subnet_id: <p>Update replication configuration template Staging Area subnet ID request.</p>
-            associate_default_security_group: <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration template Replication Server Security groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration template Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration template use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration template use default large Staging Disk type request.</p>
-            ebs_encryption: <p>Update replication configuration template EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration template EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration template bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration template data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration template create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration template Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration template use Fips Endpoint request.</p>
-            internet_protocol: <p>Update replication configuration template internet protocol request.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration template store snapshot on local zone request.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration template storage configuration request.</p>
+            replication_configuration_template_id (str): <p>Update replication configuration template template ID request.</p>
+            arn (str, optional): <p>Update replication configuration template ARN request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration template Staging Area subnet ID request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration template Replication Server Security groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration template Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration template use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration template use default large Staging Disk type request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration template EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration template EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration template bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration template data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration template create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration template Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration template use Fips Endpoint request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration template internet protocol request.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration template store snapshot on local zone request.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration template storage configuration request.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -358,7 +358,7 @@ class ReplicationConfigurationTemplateResource:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
+            replication_configuration_template_id (str): <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -409,9 +409,9 @@ class ReplicationConfigurationTemplateResource:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>Request to describe Replication Configuration template by template IDs.</p>
-            max_results: <p>Request to describe Replication Configuration template by max results.</p>
-            next_token: <p>Request to describe Replication Configuration template by next token.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>Request to describe Replication Configuration template by template IDs.</p>
+            max_results (int, optional): <p>Request to describe Replication Configuration template by max results.</p>
+            next_token (str, optional): <p>Request to describe Replication Configuration template by next token.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -505,24 +505,24 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
-            associate_default_security_group: <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
-            replication_servers_security_groups_i_ds: <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
-            replication_server_instance_type: <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
-            use_dedicated_replication_server: <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
-            default_large_staging_disk_type: <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
-            ebs_encryption: <p>Request to configure EBS encryption during Replication Settings template creation.</p>
-            ebs_encryption_key_arn: <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
-            bandwidth_throttling: <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
-            data_plane_routing: <p>Request to configure data plane routing during Replication Settings template creation.</p>
-            create_public_ip: <p>Request to create Public IP during Replication Settings template creation.</p>
-            staging_area_tags: <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
-            use_fips_endpoint: <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
-            tags: <p>Request to configure tags during Replication Settings template creation.</p>
-            internet_protocol: <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
-            store_snapshot_on_local_zone: <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
-            outpost_snapshot_location: <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Request to configure storage during Replication Settings template creation.</p>
+            staging_area_subnet_id (str): <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
+            associate_default_security_group (bool): <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
+            replication_server_instance_type (str): <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
+            use_dedicated_replication_server (bool): <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
+            default_large_staging_disk_type (str): <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
+            ebs_encryption (str): <p>Request to configure EBS encryption during Replication Settings template creation.</p>
+            ebs_encryption_key_arn (str, optional): <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
+            bandwidth_throttling (int): <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
+            data_plane_routing (str): <p>Request to configure data plane routing during Replication Settings template creation.</p>
+            create_public_ip (bool): <p>Request to create Public IP during Replication Settings template creation.</p>
+            staging_area_tags (dict[str, str]): <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
+            use_fips_endpoint (bool, optional): <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
+            tags (dict[str, str], optional): <p>Request to configure tags during Replication Settings template creation.</p>
+            internet_protocol (str, optional): <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
+            outpost_snapshot_location (str, optional): <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Request to configure storage during Replication Settings template creation.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -653,25 +653,25 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>Update replication configuration template template ID request.</p>
-            arn: <p>Update replication configuration template ARN request.</p>
-            staging_area_subnet_id: <p>Update replication configuration template Staging Area subnet ID request.</p>
-            associate_default_security_group: <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration template Replication Server Security groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration template Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration template use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration template use default large Staging Disk type request.</p>
-            ebs_encryption: <p>Update replication configuration template EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration template EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration template bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration template data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration template create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration template Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration template use Fips Endpoint request.</p>
-            internet_protocol: <p>Update replication configuration template internet protocol request.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration template store snapshot on local zone request.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration template storage configuration request.</p>
+            replication_configuration_template_id (str): <p>Update replication configuration template template ID request.</p>
+            arn (str, optional): <p>Update replication configuration template ARN request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration template Staging Area subnet ID request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration template Replication Server Security groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration template Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration template use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration template use default large Staging Disk type request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration template EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration template EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration template bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration template data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration template create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration template Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration template use Fips Endpoint request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration template internet protocol request.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration template store snapshot on local zone request.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration template storage configuration request.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -787,7 +787,7 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
+            replication_configuration_template_id (str): <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -839,9 +839,9 @@ class AsyncReplicationConfigurationTemplateResource:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>Request to describe Replication Configuration template by template IDs.</p>
-            max_results: <p>Request to describe Replication Configuration template by max results.</p>
-            next_token: <p>Request to describe Replication Configuration template by next token.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>Request to describe Replication Configuration template by template IDs.</p>
+            max_results (int, optional): <p>Request to describe Replication Configuration template by max results.</p>
+            next_token (str, optional): <p>Request to describe Replication Configuration template by next token.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>

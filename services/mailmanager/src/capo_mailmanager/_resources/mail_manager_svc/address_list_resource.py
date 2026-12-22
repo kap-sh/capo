@@ -58,9 +58,9 @@ class AddressListResource:
         """<p>Creates a new address list.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            address_list_name: <p>A user-friendly name for the address list.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            address_list_name (str): <p>A user-friendly name for the address list.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -125,7 +125,7 @@ class AddressListResource:
         """<p>Fetch attributes of an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to be retrieved.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -186,7 +186,7 @@ class AddressListResource:
         """<p>Deletes an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to delete.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -248,8 +248,8 @@ class AddressListResource:
         """<p>Lists address lists for this account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -320,9 +320,9 @@ class AsyncAddressListResource:
         """<p>Creates a new address list.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            address_list_name: <p>A user-friendly name for the address list.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            address_list_name (str): <p>A user-friendly name for the address list.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -389,7 +389,7 @@ class AsyncAddressListResource:
         """<p>Fetch attributes of an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to be retrieved.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to be retrieved.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -452,7 +452,7 @@ class AsyncAddressListResource:
         """<p>Deletes an address list.</p>
 
         Args:
-            address_list_id: <p>The identifier of an existing address list resource to delete.</p>
+            address_list_id (str): <p>The identifier of an existing address list resource to delete.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>
@@ -516,8 +516,8 @@ class AsyncAddressListResource:
         """<p>Lists address lists for this account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of address list resources that are returned per call. You can use NextToken to retrieve the next page of address lists.</p>
 
         Raises:
             capo_mailmanager.errors.access_denied_exception.AccessDeniedException: <p>Occurs when a user is denied access to a specific resource or action.</p>

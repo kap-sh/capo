@@ -93,13 +93,13 @@ class BridgeResource:
         """<p> Creates a new bridge. The request must include one source.</p>
 
         Args:
-            egress_gateway_bridge: <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            name: <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
-            placement_arn: <p> The bridge placement Amazon Resource Number (ARN).</p>
-            source_failover_config: <p> The settings for source failover.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            egress_gateway_bridge (capo_mediaconnect.types.add_egress_gateway_bridge_request.AddEgressGatewayBridgeRequest, optional): <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.add_ingress_gateway_bridge_request.AddIngressGatewayBridgeRequest, optional): <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            name (str, optional): <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
+            placement_arn (str, optional): <p> The bridge placement Amazon Resource Number (ARN).</p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -162,7 +162,7 @@ class BridgeResource:
         """<p> Displays the details of a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -222,10 +222,10 @@ class BridgeResource:
         """<p> Updates the bridge.</p>
 
         Args:
-            bridge_arn: <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
-            egress_gateway_bridge: <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            source_failover_config: <p> The settings for source failover. </p>
+            bridge_arn (str): <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
+            egress_gateway_bridge (capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest, optional): <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.update_ingress_gateway_bridge_request.UpdateIngressGatewayBridgeRequest, optional): <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -282,7 +282,7 @@ class BridgeResource:
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -335,9 +335,9 @@ class BridgeResource:
         """<p> Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result.</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -393,8 +393,8 @@ class BridgeResource:
         """<p> Adds outputs to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -450,8 +450,8 @@ class BridgeResource:
         """<p> Adds sources to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -505,8 +505,8 @@ class BridgeResource:
         """<p> Removes an output from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            output_name: <p> The name of the bridge output that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            output_name (str): <p> The name of the bridge output that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -559,8 +559,8 @@ class BridgeResource:
         """<p> Removes a source from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            source_name: <p> The name of the bridge source that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            source_name (str): <p> The name of the bridge source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -616,9 +616,9 @@ class BridgeResource:
         """<p> Updates an existing bridge output.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            network_output: <p> The network of the bridge output. </p>
-            output_name: <p> Tname of the output that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            network_output (capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest, optional): <p> The network of the bridge output. </p>
+            output_name (str): <p> Tname of the output that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -679,10 +679,10 @@ class BridgeResource:
         """<p> Updates an existing bridge source.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            flow_source: <p> The name of the flow that you want to update.</p>
-            network_source: <p> The network for the bridge source. </p>
-            source_name: <p> The name of the source that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            flow_source (capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest, optional): <p> The name of the flow that you want to update.</p>
+            network_source (capo_mediaconnect.types.update_bridge_network_source_request.UpdateBridgeNetworkSourceRequest, optional): <p> The network for the bridge source. </p>
+            source_name (str): <p> The name of the source that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -743,8 +743,8 @@ class BridgeResource:
         """<p> Updates the bridge state. </p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
-            desired_state: <p> The desired state for the bridge. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
+            desired_state (capo_mediaconnect.types.desired_state.DesiredState, optional): <p> The desired state for the bridge. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -818,13 +818,13 @@ class AsyncBridgeResource:
         """<p> Creates a new bridge. The request must include one source.</p>
 
         Args:
-            egress_gateway_bridge: <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            name: <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
-            placement_arn: <p> The bridge placement Amazon Resource Number (ARN).</p>
-            source_failover_config: <p> The settings for source failover.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            egress_gateway_bridge (capo_mediaconnect.types.add_egress_gateway_bridge_request.AddEgressGatewayBridgeRequest, optional): <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.add_ingress_gateway_bridge_request.AddIngressGatewayBridgeRequest, optional): <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            name (str, optional): <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
+            placement_arn (str, optional): <p> The bridge placement Amazon Resource Number (ARN).</p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -888,7 +888,7 @@ class AsyncBridgeResource:
         """<p> Displays the details of a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -949,10 +949,10 @@ class AsyncBridgeResource:
         """<p> Updates the bridge.</p>
 
         Args:
-            bridge_arn: <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
-            egress_gateway_bridge: <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            source_failover_config: <p> The settings for source failover. </p>
+            bridge_arn (str): <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
+            egress_gateway_bridge (capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest, optional): <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.update_ingress_gateway_bridge_request.UpdateIngressGatewayBridgeRequest, optional): <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1010,7 +1010,7 @@ class AsyncBridgeResource:
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1064,9 +1064,9 @@ class AsyncBridgeResource:
         """<p> Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result.</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1123,8 +1123,8 @@ class AsyncBridgeResource:
         """<p> Adds outputs to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1181,8 +1181,8 @@ class AsyncBridgeResource:
         """<p> Adds sources to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1237,8 +1237,8 @@ class AsyncBridgeResource:
         """<p> Removes an output from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            output_name: <p> The name of the bridge output that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            output_name (str): <p> The name of the bridge output that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1292,8 +1292,8 @@ class AsyncBridgeResource:
         """<p> Removes a source from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            source_name: <p> The name of the bridge source that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            source_name (str): <p> The name of the bridge source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1350,9 +1350,9 @@ class AsyncBridgeResource:
         """<p> Updates an existing bridge output.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            network_output: <p> The network of the bridge output. </p>
-            output_name: <p> Tname of the output that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            network_output (capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest, optional): <p> The network of the bridge output. </p>
+            output_name (str): <p> Tname of the output that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1414,10 +1414,10 @@ class AsyncBridgeResource:
         """<p> Updates an existing bridge source.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            flow_source: <p> The name of the flow that you want to update.</p>
-            network_source: <p> The network for the bridge source. </p>
-            source_name: <p> The name of the source that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            flow_source (capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest, optional): <p> The name of the flow that you want to update.</p>
+            network_source (capo_mediaconnect.types.update_bridge_network_source_request.UpdateBridgeNetworkSourceRequest, optional): <p> The network for the bridge source. </p>
+            source_name (str): <p> The name of the source that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1479,8 +1479,8 @@ class AsyncBridgeResource:
         """<p> Updates the bridge state. </p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
-            desired_state: <p> The desired state for the bridge. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
+            desired_state (capo_mediaconnect.types.desired_state.DesiredState, optional): <p> The desired state for the bridge. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

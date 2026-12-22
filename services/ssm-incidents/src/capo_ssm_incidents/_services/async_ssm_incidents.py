@@ -278,8 +278,8 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieves details about all specified findings for an incident, including descriptive details about each finding. A finding represents a recent application environment change made by an CodeDeploy deployment or an CloudFormation stack creation or update that can be investigated as a potential cause of the incident.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident for which you want to view finding details.</p>
-            finding_ids: <p>A list of IDs of findings for which you want to view details.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident for which you want to view finding details.</p>
+            finding_ids (list[str]): <p>A list of IDs of findings for which you want to view details.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -334,9 +334,9 @@ class AsyncSSMIncidentsClient:
         """<p>A replication set replicates and encrypts your data to the provided Regions with the provided KMS key. </p>
 
         Args:
-            regions: <p>The Regions that Incident Manager replicates your data to. You can have up to three Regions in your replication set.</p>
-            client_token: <p>A token that ensures that the operation is called only once with the specified details.</p>
-            tags: <p>A list of tags to add to the replication set.</p>
+            regions (dict[str, capo_ssm_incidents.types.region_map_input_value.RegionMapInputValue]): <p>The Regions that Incident Manager replicates your data to. You can have up to three Regions in your replication set.</p>
+            client_token (str, optional): <p>A token that ensures that the operation is called only once with the specified details.</p>
+            tags (dict[str, str], optional): <p>A list of tags to add to the replication set.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -412,15 +412,15 @@ class AsyncSSMIncidentsClient:
         """<p>Creates a response plan that automates the initial response to incidents. A response plan engages contacts, starts chat channel collaboration, and initiates runbooks at the beginning of an incident.</p>
 
         Args:
-            client_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
-            name: <p>The short format name of the response plan. Can't include spaces.</p>
-            display_name: <p>The long format of the response plan name. This field can contain spaces.</p>
-            incident_template: <p>Details used to create an incident when using this response plan.</p>
-            chat_channel: <p>The Chatbot chat channel used for collaboration during an incident.</p>
-            engagements: <p>The Amazon Resource Name (ARN) for the contacts and escalation plans that the response plan engages during an incident.</p>
-            actions: <p>The actions that the response plan starts at the beginning of an incident.</p>
-            tags: <p>A list of tags that you are adding to the response plan.</p>
-            integrations: <p>Information about third-party services integrated into the response plan.</p>
+            client_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
+            name (str): <p>The short format name of the response plan. Can't include spaces.</p>
+            display_name (str, optional): <p>The long format of the response plan name. This field can contain spaces.</p>
+            incident_template (capo_ssm_incidents.types.incident_template.IncidentTemplate): <p>Details used to create an incident when using this response plan.</p>
+            chat_channel (capo_ssm_incidents.types.chat_channel.ChatChannel, optional): <p>The Chatbot chat channel used for collaboration during an incident.</p>
+            engagements (list[str], optional): <p>The Amazon Resource Name (ARN) for the contacts and escalation plans that the response plan engages during an incident.</p>
+            actions (list[capo_ssm_incidents.types.action.Action], optional): <p>The actions that the response plan starts at the beginning of an incident.</p>
+            tags (dict[str, str], optional): <p>A list of tags that you are adding to the response plan.</p>
+            integrations (list[capo_ssm_incidents.types.integration.Integration], optional): <p>Information about third-party services integrated into the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -496,12 +496,12 @@ class AsyncSSMIncidentsClient:
         """<p>Creates a custom timeline event on the incident details page of an incident record. Incident Manager automatically creates timeline events that mark key moments during an incident. You can create custom timeline events to mark important events that Incident Manager can detect automatically.</p>
 
         Args:
-            client_token: <p>A token that ensures that a client calls the action only once with the specified details.</p>
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident record that the action adds the incident to.</p>
-            event_time: <p>The timestamp for when the event occurred.</p>
-            event_type: <p>The type of event. You can create timeline events of type <code>Custom Event</code> and <code>Note</code>.</p> <p>To make a Note-type event appear on the <i>Incident notes</i> panel in the console, specify <code>eventType</code> as <code>Note</code>and enter the Amazon Resource Name (ARN) of the incident as the value for <code>eventReference</code>.</p>
-            event_data: <p>A short description of the event.</p>
-            event_references: <p>Adds one or more references to the <code>TimelineEvent</code>. A reference is an Amazon Web Services resource involved or associated with the incident. To specify a reference, enter its Amazon Resource Name (ARN). You can also specify a related item associated with a resource. For example, to specify an Amazon DynamoDB (DynamoDB) table as a resource, use the table's ARN. You can also specify an Amazon CloudWatch metric associated with the DynamoDB table as a related item.</p>
+            client_token (str, optional): <p>A token that ensures that a client calls the action only once with the specified details.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident record that the action adds the incident to.</p>
+            event_time (datetime.datetime): <p>The timestamp for when the event occurred.</p>
+            event_type (str): <p>The type of event. You can create timeline events of type <code>Custom Event</code> and <code>Note</code>.</p> <p>To make a Note-type event appear on the <i>Incident notes</i> panel in the console, specify <code>eventType</code> as <code>Note</code>and enter the Amazon Resource Name (ARN) of the incident as the value for <code>eventReference</code>.</p>
+            event_data (str): <p>A short description of the event.</p>
+            event_references (list[capo_ssm_incidents.types.event_reference.EventReference], optional): <p>Adds one or more references to the <code>TimelineEvent</code>. A reference is an Amazon Web Services resource involved or associated with the incident. To specify a reference, enter its Amazon Resource Name (ARN). You can also specify a related item associated with a resource. For example, to specify an Amazon DynamoDB (DynamoDB) table as a resource, use the table's ARN. You can also specify an Amazon CloudWatch metric associated with the DynamoDB table as a related item.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -560,7 +560,7 @@ class AsyncSSMIncidentsClient:
         """<p>Delete an incident record from Incident Manager. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the incident record you are deleting.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the incident record you are deleting.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -609,7 +609,7 @@ class AsyncSSMIncidentsClient:
         """<p>Deletes all Regions in your replication set. Deleting the replication set deletes all Incident Manager data.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set you're deleting.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you're deleting.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -660,8 +660,8 @@ class AsyncSSMIncidentsClient:
         """<p>Deletes the resource policy that Resource Access Manager uses to share your Incident Manager resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource you're deleting the policy from.</p>
-            policy_id: <p>The ID of the resource policy you're deleting.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource you're deleting the policy from.</p>
+            policy_id (str): <p>The ID of the resource policy you're deleting.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -714,7 +714,7 @@ class AsyncSSMIncidentsClient:
         """<p>Deletes the specified response plan. Deleting a response plan stops all linked CloudWatch alarms and EventBridge events from creating an incident with this response plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the response plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -764,8 +764,8 @@ class AsyncSSMIncidentsClient:
         """<p>Deletes a timeline event from an incident.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
-            event_id: <p>The ID of the event to update. You can use <code>ListTimelineEvents</code> to find an event's ID.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
+            event_id (str): <p>The ID of the event to update. You can use <code>ListTimelineEvents</code> to find an event's ID.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -815,7 +815,7 @@ class AsyncSSMIncidentsClient:
         """<p>Returns the details for the specified incident record.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the incident record.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the incident record.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -865,7 +865,7 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieve your Incident Manager replication set.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -918,10 +918,10 @@ class AsyncSSMIncidentsClient:
         """Wait for a replication set to become ACTIVE
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -988,10 +988,10 @@ class AsyncSSMIncidentsClient:
         """Wait for a replication set to be deleted
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1047,9 +1047,9 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieves the resource policies attached to the specified response plan.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the response plan with the attached resource policy. </p>
-            max_results: <p>The maximum number of resource policies to display for each page of results.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the response plan with the attached resource policy. </p>
+            max_results (int, optional): <p>The maximum number of resource policies to display for each page of results.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1127,7 +1127,7 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieves the details of the specified response plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the response plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1178,8 +1178,8 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieves a timeline event based on its ID and incident record.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
-            event_id: <p>The ID of the event. You can get an event's ID when you create it, or by using <code>ListTimelineEvents</code>.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
+            event_id (str): <p>The ID of the event. You can get an event's ID when you create it, or by using <code>ListTimelineEvents</code>.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1232,9 +1232,9 @@ class AsyncSSMIncidentsClient:
         """<p>Retrieves a list of the IDs of findings, plus their last modified times, that have been identified for a specified incident. A finding represents a recent application environment change made by an CloudFormation stack creation or update or an CodeDeploy deployment that can be investigated as a potential cause of the incident.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident for which you want to view associated findings.</p>
-            max_results: <p>The maximum number of findings to retrieve per call.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident for which you want to view associated findings.</p>
+            max_results (int, optional): <p>The maximum number of findings to retrieve per call.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1314,9 +1314,9 @@ class AsyncSSMIncidentsClient:
         """<p>Lists all incident records in your account. Use this command to retrieve the Amazon Resource Name (ARN) of the incident record you want to update. </p>
 
         Args:
-            filters: <p>Filters the list of incident records you want to search through. You can filter on the following keys:</p> <ul> <li> <p> <code>creationTime</code> </p> </li> <li> <p> <code>impact</code> </p> </li> <li> <p> <code>status</code> </p> </li> <li> <p> <code>createdBy</code> </p> </li> </ul> <p>Note the following when when you use Filters:</p> <ul> <li> <p>If you don't specify a Filter, the response includes all incident records.</p> </li> <li> <p>If you specify more than one filter in a single request, the response returns incident records that match all filters.</p> </li> <li> <p>If you specify a filter with more than one value, the response returns incident records that match any of the values provided.</p> </li> </ul>
-            max_results: <p>The maximum number of results per page.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            filters (list[capo_ssm_incidents.types.filter.Filter], optional): <p>Filters the list of incident records you want to search through. You can filter on the following keys:</p> <ul> <li> <p> <code>creationTime</code> </p> </li> <li> <p> <code>impact</code> </p> </li> <li> <p> <code>status</code> </p> </li> <li> <p> <code>createdBy</code> </p> </li> </ul> <p>Note the following when when you use Filters:</p> <ul> <li> <p>If you don't specify a Filter, the response includes all incident records.</p> </li> <li> <p>If you specify more than one filter in a single request, the response returns incident records that match all filters.</p> </li> <li> <p>If you specify a filter with more than one value, the response returns incident records that match any of the values provided.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1395,9 +1395,9 @@ class AsyncSSMIncidentsClient:
         """<p>List all related items for an incident record.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident record containing the listed related items.</p>
-            max_results: <p>The maximum number of related items per page.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident record containing the listed related items.</p>
+            max_results (int, optional): <p>The maximum number of related items per page.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1475,8 +1475,8 @@ class AsyncSSMIncidentsClient:
         """<p>Lists details about the replication set configured in your account. </p>
 
         Args:
-            max_results: <p>The maximum number of results per page. </p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of results per page. </p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1550,8 +1550,8 @@ class AsyncSSMIncidentsClient:
         """<p>Lists all response plans in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of response plans per page.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of response plans per page.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1624,7 +1624,7 @@ class AsyncSSMIncidentsClient:
         """<p>Lists the tags that are attached to the specified response plan or incident.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the response plan or incident.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the response plan or incident.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1683,12 +1683,12 @@ class AsyncSSMIncidentsClient:
         """<p>Lists timeline events for the specified incident record.</p>
 
         Args:
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
-            filters: <p>Filters the timeline events based on the provided conditional values. You can filter timeline events with the following keys:</p> <ul> <li> <p> <code>eventReference</code> </p> </li> <li> <p> <code>eventTime</code> </p> </li> <li> <p> <code>eventType</code> </p> </li> </ul> <p>Note the following when deciding how to use Filters:</p> <ul> <li> <p>If you don't specify a Filter, the response includes all timeline events.</p> </li> <li> <p>If you specify more than one filter in a single request, the response returns timeline events that match all filters.</p> </li> <li> <p>If you specify a filter with more than one value, the response returns timeline events that match any of the values provided.</p> </li> </ul>
-            sort_by: <p>Sort timeline events by the specified key value pair.</p>
-            sort_order: <p>Sorts the order of timeline events by the value specified in the <code>sortBy</code> field.</p>
-            max_results: <p>The maximum number of results per page.</p>
-            next_token: <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
+            filters (list[capo_ssm_incidents.types.filter.Filter], optional): <p>Filters the timeline events based on the provided conditional values. You can filter timeline events with the following keys:</p> <ul> <li> <p> <code>eventReference</code> </p> </li> <li> <p> <code>eventTime</code> </p> </li> <li> <p> <code>eventType</code> </p> </li> </ul> <p>Note the following when deciding how to use Filters:</p> <ul> <li> <p>If you don't specify a Filter, the response includes all timeline events.</p> </li> <li> <p>If you specify more than one filter in a single request, the response returns timeline events that match all filters.</p> </li> <li> <p>If you specify a filter with more than one value, the response returns timeline events that match any of the values provided.</p> </li> </ul>
+            sort_by (str, optional): <p>Sort timeline events by the specified key value pair.</p>
+            sort_order (str, optional): <p>Sorts the order of timeline events by the value specified in the <code>sortBy</code> field.</p>
+            max_results (int, optional): <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>The pagination token for the next set of items to return. (You received this token from a previous call.)</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1780,8 +1780,8 @@ class AsyncSSMIncidentsClient:
         """<p>Adds a resource policy to the specified response plan. The resource policy is used to share the response plan using Resource Access Manager (RAM). For more information about cross-account sharing, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-cross-account-cross-region.html">Cross-Region and cross-account incident management</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the response plan to add the resource policy to.</p>
-            policy: <p>Details of the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the response plan to add the resource policy to.</p>
+            policy (str): <p>Details of the resource policy.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1843,12 +1843,12 @@ class AsyncSSMIncidentsClient:
         """<p>Used to start an incident from CloudWatch alarms, EventBridge events, or manually. </p>
 
         Args:
-            client_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
-            response_plan_arn: <p>The Amazon Resource Name (ARN) of the response plan that pre-defines summary, chat channels, Amazon SNS topics, runbooks, title, and impact of the incident. </p>
-            title: <p>Provide a title for the incident. Providing a title overwrites the title provided by the response plan. </p>
-            impact: <p>Defines the impact to the customers. Providing an impact overwrites the impact provided by a response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
-            trigger_details: <p>Details of what created the incident record in Incident Manager.</p>
-            related_items: <p>Add related items to the incident for other responders to use. Related items are Amazon Web Services resources, external links, or files uploaded to an Amazon S3 bucket. </p>
+            client_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
+            response_plan_arn (str): <p>The Amazon Resource Name (ARN) of the response plan that pre-defines summary, chat channels, Amazon SNS topics, runbooks, title, and impact of the incident. </p>
+            title (str, optional): <p>Provide a title for the incident. Providing a title overwrites the title provided by the response plan. </p>
+            impact (int, optional): <p>Defines the impact to the customers. Providing an impact overwrites the impact provided by a response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
+            trigger_details (capo_ssm_incidents.types.trigger_details.TriggerDetails, optional): <p>Details of what created the incident record in Incident Manager.</p>
+            related_items (list[capo_ssm_incidents.types.related_item.RelatedItem], optional): <p>Add related items to the incident for other responders to use. Related items are Amazon Web Services resources, external links, or files uploaded to an Amazon S3 bucket. </p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1911,8 +1911,8 @@ class AsyncSSMIncidentsClient:
         """<p>Adds a tag to a response plan.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the response plan you're adding the tags to.</p>
-            tags: <p>A list of tags to add to the response plan.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the response plan you're adding the tags to.</p>
+            tags (dict[str, str]): <p>A list of tags to add to the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1966,8 +1966,8 @@ class AsyncSSMIncidentsClient:
         """<p>Removes a tag from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the response plan you're removing a tag from.</p>
-            tag_keys: <p>The name of the tag to remove from the response plan.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the response plan you're removing a tag from.</p>
+            tag_keys (list[str]): <p>The name of the tag to remove from the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2023,9 +2023,9 @@ class AsyncSSMIncidentsClient:
         """<p>Update deletion protection to either allow or deny deletion of the final Region in a replication set.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set to update.</p>
-            deletion_protected: <p>Specifies if deletion protection is turned on or off in your account. </p>
-            client_token: <p>A token that ensures that the operation is called only once with the specified details.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set to update.</p>
+            deletion_protected (bool): <p>Specifies if deletion protection is turned on or off in your account. </p>
+            client_token (str, optional): <p>A token that ensures that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2096,14 +2096,14 @@ class AsyncSSMIncidentsClient:
         """<p>Update the details of an incident record. You can use this operation to update an incident record from the defined chat channel. For more information about using actions in chat channels, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/chat.html#chat-interact">Interacting through chat</a>.</p>
 
         Args:
-            client_token: <p>A token that ensures that a client calls the operation only once with the specified details.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the incident record you are updating.</p>
-            title: <p>A brief description of the incident.</p>
-            summary: <p>A longer description of what occurred during the incident.</p>
-            impact: <p>Defines the impact of the incident to customers and applications. If you provide an impact for an incident, it overwrites the impact provided by the response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
-            status: <p>The status of the incident. Possible statuses are <code>Open</code> or <code>Resolved</code>.</p>
-            chat_channel: <p>The Chatbot chat channel where responders can collaborate.</p>
-            notification_targets: <p>The Amazon SNS targets that Incident Manager notifies when a client updates an incident.</p> <p>Using multiple SNS topics creates redundancy in the event that a Region is down during the incident.</p>
+            client_token (str, optional): <p>A token that ensures that a client calls the operation only once with the specified details.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the incident record you are updating.</p>
+            title (str, optional): <p>A brief description of the incident.</p>
+            summary (str, optional): <p>A longer description of what occurred during the incident.</p>
+            impact (int, optional): <p>Defines the impact of the incident to customers and applications. If you provide an impact for an incident, it overwrites the impact provided by the response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
+            status (str, optional): <p>The status of the incident. Possible statuses are <code>Open</code> or <code>Resolved</code>.</p>
+            chat_channel (capo_ssm_incidents.types.chat_channel.ChatChannel, optional): <p>The Chatbot chat channel where responders can collaborate.</p>
+            notification_targets (list[capo_ssm_incidents.types.notification_target_item.NotificationTargetItem], optional): <p>The Amazon SNS targets that Incident Manager notifies when a client updates an incident.</p> <p>Using multiple SNS topics creates redundancy in the event that a Region is down during the incident.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2175,9 +2175,9 @@ class AsyncSSMIncidentsClient:
         """<p>Add or remove related items from the related items tab of an incident record.</p>
 
         Args:
-            client_token: <p>A token that ensures that a client calls the operation only once with the specified details.</p>
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident record that contains the related items that you update.</p>
-            related_items_update: <p>Details about the item that you are add to, or delete from, an incident.</p>
+            client_token (str, optional): <p>A token that ensures that a client calls the operation only once with the specified details.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident record that contains the related items that you update.</p>
+            related_items_update (capo_ssm_incidents.types.related_items_update.RelatedItemsUpdate): <p>Details about the item that you are add to, or delete from, an incident.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2236,9 +2236,9 @@ class AsyncSSMIncidentsClient:
         """<p>Add or delete Regions from your replication set.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the replication set you're updating.</p>
-            actions: <p>An action to add or delete a Region.</p>
-            client_token: <p>A token that ensures that the operation is called only once with the specified details.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you're updating.</p>
+            actions (list[capo_ssm_incidents.types.update_replication_set_action.UpdateReplicationSetAction]): <p>An action to add or delete a Region.</p>
+            client_token (str, optional): <p>A token that ensures that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2329,19 +2329,19 @@ class AsyncSSMIncidentsClient:
         """<p>Updates the specified response plan.</p>
 
         Args:
-            client_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the response plan.</p>
-            display_name: <p>The long format name of the response plan. The display name can't contain spaces.</p>
-            incident_template_title: <p>The short format name of the incident. The title can't contain spaces.</p>
-            incident_template_impact: <p>Defines the impact to the customers. Providing an impact overwrites the impact provided by a response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
-            incident_template_summary: <p>A brief summary of the incident. This typically contains what has happened, what's currently happening, and next steps.</p>
-            incident_template_dedupe_string: <p>The string Incident Manager uses to prevent duplicate incidents from being created by the same incident in the same account.</p>
-            incident_template_notification_targets: <p>The Amazon SNS targets that are notified when updates are made to an incident.</p>
-            chat_channel: <p>The Chatbot chat channel used for collaboration during an incident.</p> <p>Use the empty structure to remove the chat channel from the response plan.</p>
-            engagements: <p>The Amazon Resource Name (ARN) for the contacts and escalation plans that the response plan engages during an incident.</p>
-            actions: <p>The actions that this response plan takes at the beginning of an incident.</p>
-            incident_template_tags: <p>Tags to assign to the template. When the <code>StartIncident</code> API action is called, Incident Manager assigns the tags specified in the template to the incident. To call this action, you must also have permission to call the <code>TagResource</code> API action for the incident record resource.</p>
-            integrations: <p>Information about third-party services integrated into the response plan.</p>
+            client_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the response plan.</p>
+            display_name (str, optional): <p>The long format name of the response plan. The display name can't contain spaces.</p>
+            incident_template_title (str, optional): <p>The short format name of the incident. The title can't contain spaces.</p>
+            incident_template_impact (int, optional): <p>Defines the impact to the customers. Providing an impact overwrites the impact provided by a response plan.</p> <p class="title"> <b>Supported impact codes</b> </p> <ul> <li> <p> <code>1</code> - Critical</p> </li> <li> <p> <code>2</code> - High</p> </li> <li> <p> <code>3</code> - Medium</p> </li> <li> <p> <code>4</code> - Low</p> </li> <li> <p> <code>5</code> - No Impact</p> </li> </ul>
+            incident_template_summary (str, optional): <p>A brief summary of the incident. This typically contains what has happened, what's currently happening, and next steps.</p>
+            incident_template_dedupe_string (str, optional): <p>The string Incident Manager uses to prevent duplicate incidents from being created by the same incident in the same account.</p>
+            incident_template_notification_targets (list[capo_ssm_incidents.types.notification_target_item.NotificationTargetItem], optional): <p>The Amazon SNS targets that are notified when updates are made to an incident.</p>
+            chat_channel (capo_ssm_incidents.types.chat_channel.ChatChannel, optional): <p>The Chatbot chat channel used for collaboration during an incident.</p> <p>Use the empty structure to remove the chat channel from the response plan.</p>
+            engagements (list[str], optional): <p>The Amazon Resource Name (ARN) for the contacts and escalation plans that the response plan engages during an incident.</p>
+            actions (list[capo_ssm_incidents.types.action.Action], optional): <p>The actions that this response plan takes at the beginning of an incident.</p>
+            incident_template_tags (dict[str, str], optional): <p>Tags to assign to the template. When the <code>StartIncident</code> API action is called, Incident Manager assigns the tags specified in the template to the incident. To call this action, you must also have permission to call the <code>TagResource</code> API action for the incident record resource.</p>
+            integrations (list[capo_ssm_incidents.types.integration.Integration], optional): <p>Information about third-party services integrated into the response plan.</p>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2431,13 +2431,13 @@ class AsyncSSMIncidentsClient:
         """<p>Updates a timeline event. You can update events of type <code>Custom Event</code>.</p>
 
         Args:
-            client_token: <p>A token that ensures that a client calls the operation only once with the specified details.</p>
-            incident_record_arn: <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
-            event_id: <p>The ID of the event to update. You can use <code>ListTimelineEvents</code> to find an event's ID.</p>
-            event_time: <p>The timestamp for when the event occurred.</p>
-            event_type: <p>The type of event. You can update events of type <code>Custom Event</code> and <code>Note</code>.</p>
-            event_data: <p>A short description of the event.</p>
-            event_references: <p>Updates all existing references in a <code>TimelineEvent</code>. A reference is an Amazon Web Services resource involved or associated with the incident. To specify a reference, enter its Amazon Resource Name (ARN). You can also specify a related item associated with that resource. For example, to specify an Amazon DynamoDB (DynamoDB) table as a resource, use its ARN. You can also specify an Amazon CloudWatch metric associated with the DynamoDB table as a related item.</p> <important> <p>This update action overrides all existing references. If you want to keep existing references, you must specify them in the call. If you don't, this action removes any existing references and enters only new references.</p> </important>
+            client_token (str, optional): <p>A token that ensures that a client calls the operation only once with the specified details.</p>
+            incident_record_arn (str): <p>The Amazon Resource Name (ARN) of the incident that includes the timeline event.</p>
+            event_id (str): <p>The ID of the event to update. You can use <code>ListTimelineEvents</code> to find an event's ID.</p>
+            event_time (datetime.datetime, optional): <p>The timestamp for when the event occurred.</p>
+            event_type (str, optional): <p>The type of event. You can update events of type <code>Custom Event</code> and <code>Note</code>.</p>
+            event_data (str, optional): <p>A short description of the event.</p>
+            event_references (list[capo_ssm_incidents.types.event_reference.EventReference], optional): <p>Updates all existing references in a <code>TimelineEvent</code>. A reference is an Amazon Web Services resource involved or associated with the incident. To specify a reference, enter its Amazon Resource Name (ARN). You can also specify a related item associated with that resource. For example, to specify an Amazon DynamoDB (DynamoDB) table as a resource, use its ARN. You can also specify an Amazon CloudWatch metric associated with the DynamoDB table as a related item.</p> <important> <p>This update action overrides all existing references. If you want to keep existing references, you must specify them in the call. If you don't, this action removes any existing references and enters only new references.</p> </important>
 
         Raises:
             capo_ssm_incidents.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>

@@ -63,13 +63,13 @@ class IngestionJob:
         """<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_job_name: <p>The name of the ingestion job. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_job_name (str): <p>The name of the ingestion job. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource): <p>The Amazon S3 source to ingest data from.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -129,8 +129,8 @@ class IngestionJob:
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -180,9 +180,9 @@ class IngestionJob:
         """<p>Returns a list of ingestion jobs in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion jobs for.</p>
-            next_token: <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion jobs for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -237,9 +237,9 @@ class IngestionJob:
         """<p>Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to cancel.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to cancel.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -306,13 +306,13 @@ class AsyncIngestionJob:
         """<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_job_name: <p>The name of the ingestion job. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_job_name (str): <p>The name of the ingestion job. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource): <p>The Amazon S3 source to ingest data from.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -373,8 +373,8 @@ class AsyncIngestionJob:
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -425,9 +425,9 @@ class AsyncIngestionJob:
         """<p>Returns a list of ingestion jobs in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion jobs for.</p>
-            next_token: <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion jobs for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -483,9 +483,9 @@ class AsyncIngestionJob:
         """<p>Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to cancel.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to cancel.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>

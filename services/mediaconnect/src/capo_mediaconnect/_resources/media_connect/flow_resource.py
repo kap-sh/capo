@@ -156,20 +156,20 @@ class FlowResource:
         """<p> Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50).</p>
 
         Args:
-            availability_zone: <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
-            entitlements: <p> The entitlements that you want to grant on a flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
-            name: <p> The name of the flow.</p>
-            outputs: <p> The outputs that you want to add to this flow.</p>
-            source: <p> The settings for the source that you want to use for the new flow. </p>
-            source_failover_config: <p> The settings for source failover. </p>
-            sources: <p>The sources that are assigned to the flow. </p>
-            vpc_interfaces: <p> The VPC interfaces you want on the flow.</p>
-            maintenance: <p> The maintenance settings you want to use for the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_tags: <p> The key-value pairs that can be used to tag and organize the flow. </p>
+            availability_zone (str, optional): <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The entitlements that you want to grant on a flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
+            name (str, optional): <p> The name of the flow.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> The outputs that you want to add to this flow.</p>
+            source (capo_mediaconnect.types.set_source_request.SetSourceRequest, optional): <p> The settings for the source that you want to use for the new flow. </p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover. </p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p>The sources that are assigned to the flow. </p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> The VPC interfaces you want on the flow.</p>
+            maintenance (capo_mediaconnect.types.add_maintenance.AddMaintenance, optional): <p> The maintenance settings you want to use for the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_tags (dict[str, str], optional): <p> The key-value pairs that can be used to tag and organize the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -247,7 +247,7 @@ class FlowResource:
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -311,12 +311,12 @@ class FlowResource:
         """<p> Updates an existing flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            source_failover_config: <p> The settings for source failover. </p>
-            maintenance: <p> The maintenance setting of the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
+            maintenance (capo_mediaconnect.types.update_maintenance.UpdateMaintenance, optional): <p> The maintenance setting of the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -378,7 +378,7 @@ class FlowResource:
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -429,8 +429,8 @@ class FlowResource:
         """<p> Displays a list of flows that are associated with this account. This request returns a paginated result.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -483,8 +483,8 @@ class FlowResource:
         """<p> Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -539,8 +539,8 @@ class FlowResource:
         """<p> Adds outputs to an existing flow. You can create up to 50 outputs per flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
-            outputs: <p> A list of outputs that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> A list of outputs that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.add_flow_outputs420_exception.AddFlowOutputs420Exception: <p>Exception raised by Elemental MediaConnect when adding the flow output. See the error message for the operation for more information on the cause of this exception. </p>
@@ -596,8 +596,8 @@ class FlowResource:
         """<p> Adds sources to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            sources: <p> A list of sources that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p> A list of sources that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -652,8 +652,8 @@ class FlowResource:
         """<p> Adds VPC interfaces to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            vpc_interfaces: <p> A list of VPC interfaces that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> A list of VPC interfaces that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -705,7 +705,7 @@ class FlowResource:
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -755,7 +755,7 @@ class FlowResource:
         """<p> Describes the thumbnail for the flow source. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -808,8 +808,8 @@ class FlowResource:
         """<p> Grants entitlements to an existing flow.</p>
 
         Args:
-            entitlements: <p> The list of entitlements that you want to grant.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The list of entitlements that you want to grant.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -863,8 +863,8 @@ class FlowResource:
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            media_stream_name: <p> The name of the media stream that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            media_stream_name (str): <p> The name of the media stream that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -916,8 +916,8 @@ class FlowResource:
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
-            output_arn: <p> The ARN of the output that you want to remove. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
+            output_arn (str): <p> The ARN of the output that you want to remove. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -969,8 +969,8 @@ class FlowResource:
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
-            source_arn: <p> The ARN of the source that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
+            source_arn (str): <p> The ARN of the source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1022,8 +1022,8 @@ class FlowResource:
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
-            vpc_interface_name: <p> The name of the VPC interface that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
+            vpc_interface_name (str): <p> The name of the VPC interface that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1075,8 +1075,8 @@ class FlowResource:
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
 
         Args:
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
-            flow_arn: <p> The flow that you want to revoke an entitlement from.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
+            flow_arn (str): <p> The flow that you want to revoke an entitlement from.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1127,7 +1127,7 @@ class FlowResource:
         """<p> Starts a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1177,7 +1177,7 @@ class FlowResource:
         """<p> Stops a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1238,12 +1238,12 @@ class FlowResource:
         """<p> Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed.</p>
 
         Args:
-            description: <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
-            encryption: <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
-            entitlement_status: <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            flow_arn: <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
-            subscribers: <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
+            description (str, optional): <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
+            entitlement_status (capo_mediaconnect.types.entitlement_status.EntitlementStatus, optional): <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            flow_arn (str): <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
+            subscribers (list[str], optional): <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1312,13 +1312,13 @@ class FlowResource:
         """<p> Updates an existing media stream.</p>
 
         Args:
-            attributes: <p> The attributes that you want to assign to the media stream.</p>
-            clock_rate: <p>The sample rate for the stream. This value in measured in kHz. </p>
-            description: <p>A description that can help you quickly identify what your media stream is used for. </p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
-            media_stream_name: <p> The media stream that you updated.</p>
-            media_stream_type: <p>The type of media stream. </p>
-            video_format: <p>The resolution of the video. </p>
+            attributes (capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest, optional): <p> The attributes that you want to assign to the media stream.</p>
+            clock_rate (int, optional): <p>The sample rate for the stream. This value in measured in kHz. </p>
+            description (str, optional): <p>A description that can help you quickly identify what your media stream is used for. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
+            media_stream_name (str): <p> The media stream that you updated.</p>
+            media_stream_type (capo_mediaconnect.types.media_stream_type.MediaStreamType, optional): <p>The type of media stream. </p>
+            video_format (str, optional): <p>The resolution of the video. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1423,30 +1423,30 @@ class FlowResource:
         """<p> Updates an existing flow output.</p>
 
         Args:
-            cidr_allow_list: <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
-            description: <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
-            destination: <p> The IP address where you want to send the output.</p>
-            encryption: <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
-            max_latency: <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
-            media_stream_output_configurations: <p> The media streams that are associated with the output, and the parameters for those associations.</p>
-            min_latency: <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
-            output_arn: <p> The ARN of the output that you want to update.</p>
-            port: <p> The port to use when content is distributed to this output.</p>
-            protocol: <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            remote_id: <p> The remote ID for the Zixi-pull stream.</p>
-            sender_control_port: <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
-            sender_ip_address: <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
-            smoothing_latency: <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
-            stream_id: <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
-            vpc_interface_attachment: <p> The name of the VPC interface attachment to use for this output.</p>
-            output_status: <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            ndi_program_name: <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
-            ndi_speed_hq_quality: <p>A quality setting for the NDI Speed HQ encoder. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow output.</p>
-            ndi_output_timecode_source: <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
-            ndi_audio_reference_level: <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
-            rtmp_push_settings: <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
+            cidr_allow_list (list[str], optional): <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
+            description (str, optional): <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
+            destination (str, optional): <p> The IP address where you want to send the output.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
+            max_latency (int, optional): <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
+            media_stream_output_configurations (list[capo_mediaconnect.types.media_stream_output_configuration_request.MediaStreamOutputConfigurationRequest], optional): <p> The media streams that are associated with the output, and the parameters for those associations.</p>
+            min_latency (int, optional): <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
+            output_arn (str): <p> The ARN of the output that you want to update.</p>
+            port (int, optional): <p> The port to use when content is distributed to this output.</p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            remote_id (str, optional): <p> The remote ID for the Zixi-pull stream.</p>
+            sender_control_port (int, optional): <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
+            sender_ip_address (str, optional): <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
+            smoothing_latency (int, optional): <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
+            stream_id (str, optional): <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
+            vpc_interface_attachment (capo_mediaconnect.types.vpc_interface_attachment.VpcInterfaceAttachment, optional): <p> The name of the VPC interface attachment to use for this output.</p>
+            output_status (capo_mediaconnect.types.output_status.OutputStatus, optional): <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            ndi_program_name (str, optional): <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
+            ndi_speed_hq_quality (int, optional): <p>A quality setting for the NDI Speed HQ encoder. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow output.</p>
+            ndi_output_timecode_source (capo_mediaconnect.types.ndi_output_timecode_source.NdiOutputTimecodeSource, optional): <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
+            ndi_audio_reference_level (int, optional): <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
+            rtmp_push_settings (capo_mediaconnect.types.rtmp_push_output_settings.RtmpPushOutputSettings, optional): <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1584,30 +1584,30 @@ class FlowResource:
         """<p> Updates the source of a flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            decryption: <p>The type of encryption that is used on the content ingested from the source. </p>
-            description: <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
-            entitlement_arn: <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
-            flow_arn: <p> The ARN of the flow that you want to update. </p>
-            ingest_port: <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
-            max_bitrate: <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
-            max_latency: <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
-            max_sync_buffer: <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
-            media_stream_source_configurations: <p>The media stream that is associated with the source, and the parameters for that association. </p>
-            min_latency: <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
-            protocol: <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            sender_control_port: <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
-            sender_ip_address: <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
-            source_arn: <p>The ARN of the source that you want to update. </p>
-            source_listener_address: <p>The source IP or domain name for SRT-caller protocol. </p>
-            source_listener_port: <p>Source port for SRT-caller protocol. </p>
-            stream_id: <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
-            vpc_interface_name: <p>The name of the VPC interface that you want to send your output to.</p>
-            whitelist_cidr: <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
-            gateway_bridge_source: <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
-            ndi_source_settings: <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow source.</p>
-            router_integration_transit_decryption: <p>The encryption configuration for the flow source when router integration is enabled.</p>
-            rtmp_push_settings: <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
+            decryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p>The type of encryption that is used on the content ingested from the source. </p>
+            description (str, optional): <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
+            entitlement_arn (str, optional): <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
+            flow_arn (str): <p> The ARN of the flow that you want to update. </p>
+            ingest_port (int, optional): <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
+            max_bitrate (int, optional): <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
+            max_latency (int, optional): <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
+            max_sync_buffer (int, optional): <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
+            media_stream_source_configurations (list[capo_mediaconnect.types.media_stream_source_configuration_request.MediaStreamSourceConfigurationRequest], optional): <p>The media stream that is associated with the source, and the parameters for that association. </p>
+            min_latency (int, optional): <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            sender_control_port (int, optional): <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
+            sender_ip_address (str, optional): <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
+            source_arn (str): <p>The ARN of the source that you want to update. </p>
+            source_listener_address (str, optional): <p>The source IP or domain name for SRT-caller protocol. </p>
+            source_listener_port (int, optional): <p>Source port for SRT-caller protocol. </p>
+            stream_id (str, optional): <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
+            vpc_interface_name (str, optional): <p>The name of the VPC interface that you want to send your output to.</p>
+            whitelist_cidr (str, optional): <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
+            gateway_bridge_source (capo_mediaconnect.types.update_gateway_bridge_source_request.UpdateGatewayBridgeSourceRequest, optional): <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
+            ndi_source_settings (capo_mediaconnect.types.ndi_source_settings.NdiSourceSettings, optional): <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow source.</p>
+            router_integration_transit_decryption (capo_mediaconnect.types.flow_transit_encryption.FlowTransitEncryption, optional): <p>The encryption configuration for the flow source when router integration is enabled.</p>
+            rtmp_push_settings (capo_mediaconnect.types.set_rtmp_push_source_settings.SetRtmpPushSourceSettings, optional): <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1747,20 +1747,20 @@ class AsyncFlowResource:
         """<p> Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50).</p>
 
         Args:
-            availability_zone: <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
-            entitlements: <p> The entitlements that you want to grant on a flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
-            name: <p> The name of the flow.</p>
-            outputs: <p> The outputs that you want to add to this flow.</p>
-            source: <p> The settings for the source that you want to use for the new flow. </p>
-            source_failover_config: <p> The settings for source failover. </p>
-            sources: <p>The sources that are assigned to the flow. </p>
-            vpc_interfaces: <p> The VPC interfaces you want on the flow.</p>
-            maintenance: <p> The maintenance settings you want to use for the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_tags: <p> The key-value pairs that can be used to tag and organize the flow. </p>
+            availability_zone (str, optional): <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The entitlements that you want to grant on a flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
+            name (str, optional): <p> The name of the flow.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> The outputs that you want to add to this flow.</p>
+            source (capo_mediaconnect.types.set_source_request.SetSourceRequest, optional): <p> The settings for the source that you want to use for the new flow. </p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover. </p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p>The sources that are assigned to the flow. </p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> The VPC interfaces you want on the flow.</p>
+            maintenance (capo_mediaconnect.types.add_maintenance.AddMaintenance, optional): <p> The maintenance settings you want to use for the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_tags (dict[str, str], optional): <p> The key-value pairs that can be used to tag and organize the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1839,7 +1839,7 @@ class AsyncFlowResource:
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1904,12 +1904,12 @@ class AsyncFlowResource:
         """<p> Updates an existing flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            source_failover_config: <p> The settings for source failover. </p>
-            maintenance: <p> The maintenance setting of the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
+            maintenance (capo_mediaconnect.types.update_maintenance.UpdateMaintenance, optional): <p> The maintenance setting of the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1972,7 +1972,7 @@ class AsyncFlowResource:
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2024,8 +2024,8 @@ class AsyncFlowResource:
         """<p> Displays a list of flows that are associated with this account. This request returns a paginated result.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2079,8 +2079,8 @@ class AsyncFlowResource:
         """<p> Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2136,8 +2136,8 @@ class AsyncFlowResource:
         """<p> Adds outputs to an existing flow. You can create up to 50 outputs per flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
-            outputs: <p> A list of outputs that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> A list of outputs that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.add_flow_outputs420_exception.AddFlowOutputs420Exception: <p>Exception raised by Elemental MediaConnect when adding the flow output. See the error message for the operation for more information on the cause of this exception. </p>
@@ -2194,8 +2194,8 @@ class AsyncFlowResource:
         """<p> Adds sources to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            sources: <p> A list of sources that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p> A list of sources that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2251,8 +2251,8 @@ class AsyncFlowResource:
         """<p> Adds VPC interfaces to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            vpc_interfaces: <p> A list of VPC interfaces that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> A list of VPC interfaces that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2305,7 +2305,7 @@ class AsyncFlowResource:
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2356,7 +2356,7 @@ class AsyncFlowResource:
         """<p> Describes the thumbnail for the flow source. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2410,8 +2410,8 @@ class AsyncFlowResource:
         """<p> Grants entitlements to an existing flow.</p>
 
         Args:
-            entitlements: <p> The list of entitlements that you want to grant.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The list of entitlements that you want to grant.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2466,8 +2466,8 @@ class AsyncFlowResource:
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            media_stream_name: <p> The name of the media stream that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            media_stream_name (str): <p> The name of the media stream that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2520,8 +2520,8 @@ class AsyncFlowResource:
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
-            output_arn: <p> The ARN of the output that you want to remove. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
+            output_arn (str): <p> The ARN of the output that you want to remove. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2574,8 +2574,8 @@ class AsyncFlowResource:
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
-            source_arn: <p> The ARN of the source that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
+            source_arn (str): <p> The ARN of the source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2628,8 +2628,8 @@ class AsyncFlowResource:
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
-            vpc_interface_name: <p> The name of the VPC interface that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
+            vpc_interface_name (str): <p> The name of the VPC interface that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2682,8 +2682,8 @@ class AsyncFlowResource:
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
 
         Args:
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
-            flow_arn: <p> The flow that you want to revoke an entitlement from.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
+            flow_arn (str): <p> The flow that you want to revoke an entitlement from.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2735,7 +2735,7 @@ class AsyncFlowResource:
         """<p> Starts a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2786,7 +2786,7 @@ class AsyncFlowResource:
         """<p> Stops a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2848,12 +2848,12 @@ class AsyncFlowResource:
         """<p> Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed.</p>
 
         Args:
-            description: <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
-            encryption: <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
-            entitlement_status: <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            flow_arn: <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
-            subscribers: <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
+            description (str, optional): <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
+            entitlement_status (capo_mediaconnect.types.entitlement_status.EntitlementStatus, optional): <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            flow_arn (str): <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
+            subscribers (list[str], optional): <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2923,13 +2923,13 @@ class AsyncFlowResource:
         """<p> Updates an existing media stream.</p>
 
         Args:
-            attributes: <p> The attributes that you want to assign to the media stream.</p>
-            clock_rate: <p>The sample rate for the stream. This value in measured in kHz. </p>
-            description: <p>A description that can help you quickly identify what your media stream is used for. </p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
-            media_stream_name: <p> The media stream that you updated.</p>
-            media_stream_type: <p>The type of media stream. </p>
-            video_format: <p>The resolution of the video. </p>
+            attributes (capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest, optional): <p> The attributes that you want to assign to the media stream.</p>
+            clock_rate (int, optional): <p>The sample rate for the stream. This value in measured in kHz. </p>
+            description (str, optional): <p>A description that can help you quickly identify what your media stream is used for. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
+            media_stream_name (str): <p> The media stream that you updated.</p>
+            media_stream_type (capo_mediaconnect.types.media_stream_type.MediaStreamType, optional): <p>The type of media stream. </p>
+            video_format (str, optional): <p>The resolution of the video. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3035,30 +3035,30 @@ class AsyncFlowResource:
         """<p> Updates an existing flow output.</p>
 
         Args:
-            cidr_allow_list: <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
-            description: <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
-            destination: <p> The IP address where you want to send the output.</p>
-            encryption: <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
-            max_latency: <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
-            media_stream_output_configurations: <p> The media streams that are associated with the output, and the parameters for those associations.</p>
-            min_latency: <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
-            output_arn: <p> The ARN of the output that you want to update.</p>
-            port: <p> The port to use when content is distributed to this output.</p>
-            protocol: <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            remote_id: <p> The remote ID for the Zixi-pull stream.</p>
-            sender_control_port: <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
-            sender_ip_address: <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
-            smoothing_latency: <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
-            stream_id: <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
-            vpc_interface_attachment: <p> The name of the VPC interface attachment to use for this output.</p>
-            output_status: <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            ndi_program_name: <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
-            ndi_speed_hq_quality: <p>A quality setting for the NDI Speed HQ encoder. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow output.</p>
-            ndi_output_timecode_source: <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
-            ndi_audio_reference_level: <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
-            rtmp_push_settings: <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
+            cidr_allow_list (list[str], optional): <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
+            description (str, optional): <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
+            destination (str, optional): <p> The IP address where you want to send the output.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
+            max_latency (int, optional): <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
+            media_stream_output_configurations (list[capo_mediaconnect.types.media_stream_output_configuration_request.MediaStreamOutputConfigurationRequest], optional): <p> The media streams that are associated with the output, and the parameters for those associations.</p>
+            min_latency (int, optional): <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
+            output_arn (str): <p> The ARN of the output that you want to update.</p>
+            port (int, optional): <p> The port to use when content is distributed to this output.</p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            remote_id (str, optional): <p> The remote ID for the Zixi-pull stream.</p>
+            sender_control_port (int, optional): <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
+            sender_ip_address (str, optional): <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
+            smoothing_latency (int, optional): <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
+            stream_id (str, optional): <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
+            vpc_interface_attachment (capo_mediaconnect.types.vpc_interface_attachment.VpcInterfaceAttachment, optional): <p> The name of the VPC interface attachment to use for this output.</p>
+            output_status (capo_mediaconnect.types.output_status.OutputStatus, optional): <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            ndi_program_name (str, optional): <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
+            ndi_speed_hq_quality (int, optional): <p>A quality setting for the NDI Speed HQ encoder. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow output.</p>
+            ndi_output_timecode_source (capo_mediaconnect.types.ndi_output_timecode_source.NdiOutputTimecodeSource, optional): <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
+            ndi_audio_reference_level (int, optional): <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
+            rtmp_push_settings (capo_mediaconnect.types.rtmp_push_output_settings.RtmpPushOutputSettings, optional): <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3197,30 +3197,30 @@ class AsyncFlowResource:
         """<p> Updates the source of a flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            decryption: <p>The type of encryption that is used on the content ingested from the source. </p>
-            description: <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
-            entitlement_arn: <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
-            flow_arn: <p> The ARN of the flow that you want to update. </p>
-            ingest_port: <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
-            max_bitrate: <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
-            max_latency: <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
-            max_sync_buffer: <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
-            media_stream_source_configurations: <p>The media stream that is associated with the source, and the parameters for that association. </p>
-            min_latency: <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
-            protocol: <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            sender_control_port: <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
-            sender_ip_address: <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
-            source_arn: <p>The ARN of the source that you want to update. </p>
-            source_listener_address: <p>The source IP or domain name for SRT-caller protocol. </p>
-            source_listener_port: <p>Source port for SRT-caller protocol. </p>
-            stream_id: <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
-            vpc_interface_name: <p>The name of the VPC interface that you want to send your output to.</p>
-            whitelist_cidr: <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
-            gateway_bridge_source: <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
-            ndi_source_settings: <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow source.</p>
-            router_integration_transit_decryption: <p>The encryption configuration for the flow source when router integration is enabled.</p>
-            rtmp_push_settings: <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
+            decryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p>The type of encryption that is used on the content ingested from the source. </p>
+            description (str, optional): <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
+            entitlement_arn (str, optional): <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
+            flow_arn (str): <p> The ARN of the flow that you want to update. </p>
+            ingest_port (int, optional): <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
+            max_bitrate (int, optional): <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
+            max_latency (int, optional): <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
+            max_sync_buffer (int, optional): <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
+            media_stream_source_configurations (list[capo_mediaconnect.types.media_stream_source_configuration_request.MediaStreamSourceConfigurationRequest], optional): <p>The media stream that is associated with the source, and the parameters for that association. </p>
+            min_latency (int, optional): <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            sender_control_port (int, optional): <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
+            sender_ip_address (str, optional): <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
+            source_arn (str): <p>The ARN of the source that you want to update. </p>
+            source_listener_address (str, optional): <p>The source IP or domain name for SRT-caller protocol. </p>
+            source_listener_port (int, optional): <p>Source port for SRT-caller protocol. </p>
+            stream_id (str, optional): <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
+            vpc_interface_name (str, optional): <p>The name of the VPC interface that you want to send your output to.</p>
+            whitelist_cidr (str, optional): <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
+            gateway_bridge_source (capo_mediaconnect.types.update_gateway_bridge_source_request.UpdateGatewayBridgeSourceRequest, optional): <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
+            ndi_source_settings (capo_mediaconnect.types.ndi_source_settings.NdiSourceSettings, optional): <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow source.</p>
+            router_integration_transit_decryption (capo_mediaconnect.types.flow_transit_encryption.FlowTransitEncryption, optional): <p>The encryption configuration for the flow source when router integration is enabled.</p>
+            rtmp_push_settings (capo_mediaconnect.types.set_rtmp_push_source_settings.SetRtmpPushSourceSettings, optional): <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

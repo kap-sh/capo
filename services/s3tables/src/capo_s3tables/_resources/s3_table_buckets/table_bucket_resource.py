@@ -70,10 +70,10 @@ class TableBucketResource:
         """<p>Creates a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-create.html">Creating a table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CreateTableBucket</code> permission to use this operation. </p> </li> <li> <p>If you use this operation with the optional <code>encryptionConfiguration</code> parameter you must have the <code>s3tables:PutTableBucketEncryption</code> permission.</p> </li> <li> <p>If you use this operation with the <code>storageClassConfiguration</code> request parameter, you must have the <code>s3tables:PutTableBucketStorageClass</code> permission.</p> </li> <li> <p>To create a table bucket with tags, you must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permission.</p> </li> </ul> </dd> </dl>
 
         Args:
-            name: <p>The name for the table bucket.</p>
-            encryption_configuration: <p>The encryption configuration to use for the table bucket. This configuration specifies the default encryption settings that will be applied to all tables created in this bucket unless overridden at the table level. The configuration includes the encryption algorithm and, if using SSE-KMS, the KMS key to use.</p>
-            storage_class_configuration: <p>The default storage class configuration for the table bucket. This configuration will be applied to all new tables created in this bucket unless overridden at the table level. If not specified, the service default storage class will be used.</p>
-            tags: <p>A map of user-defined tags that you would like to apply to the table bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permisson to create a table bucket with tags.</p> </note>
+            name (str): <p>The name for the table bucket.</p>
+            encryption_configuration (capo_s3tables.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration to use for the table bucket. This configuration specifies the default encryption settings that will be applied to all tables created in this bucket unless overridden at the table level. The configuration includes the encryption algorithm and, if using SSE-KMS, the KMS key to use.</p>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration, optional): <p>The default storage class configuration for the table bucket. This configuration will be applied to all new tables created in this bucket unless overridden at the table level. If not specified, the service default storage class will be used.</p>
+            tags (dict[str, str], optional): <p>A map of user-defined tags that you would like to apply to the table bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permisson to create a table bucket with tags.</p> </note>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -129,7 +129,7 @@ class TableBucketResource:
         """<p>Deletes a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.html">Deleting a table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -177,7 +177,7 @@ class TableBucketResource:
         """<p>Deletes the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -225,7 +225,7 @@ class TableBucketResource:
         """<p>Gets details on a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-details.html">Viewing details about an Amazon S3 table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -276,7 +276,7 @@ class TableBucketResource:
         """<p>Gets details about a maintenance configuration for a given table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -326,7 +326,7 @@ class TableBucketResource:
         """<p>Gets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -376,7 +376,7 @@ class TableBucketResource:
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -431,10 +431,10 @@ class TableBucketResource:
         """<p>Lists table buckets for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets.html">S3 Table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListTableBuckets</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            prefix: <p>The prefix of the table buckets.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_buckets: <p>The maximum number of table buckets to return in the list.</p>
-            type: <p>The type of table buckets to filter by in the list.</p>
+            prefix (str, optional): <p>The prefix of the table buckets.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_buckets (int, optional): <p>The maximum number of table buckets to return in the list.</p>
+            type (capo_s3tables.types.table_bucket_type.TableBucketType, optional): <p>The type of table buckets to filter by in the list.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -493,9 +493,9 @@ class TableBucketResource:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
-            type: <p>The type of the maintenance configuration.</p>
-            value: <p>Defines the values of the maintenance configuration for the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
+            type (capo_s3tables.types.table_bucket_maintenance_type.TableBucketMaintenanceType): <p>The type of the maintenance configuration.</p>
+            value (capo_s3tables.types.table_bucket_maintenance_configuration_value.TableBucketMaintenanceConfigurationValue): <p>Defines the values of the maintenance configuration for the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -545,7 +545,7 @@ class TableBucketResource:
         """<p>Sets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -594,8 +594,8 @@ class TableBucketResource:
         """<p>Sets or updates the storage class configuration for a table bucket. This configuration serves as the default storage class for all new tables created in the bucket, allowing you to optimize storage costs at the bucket level.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            storage_class_configuration: <p>The storage class configuration to apply to the table bucket. This configuration will serve as the default for new tables created in this bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration): <p>The storage class configuration to apply to the table bucket. This configuration will serve as the default for new tables created in this bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -656,10 +656,10 @@ class AsyncTableBucketResource:
         """<p>Creates a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-create.html">Creating a table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CreateTableBucket</code> permission to use this operation. </p> </li> <li> <p>If you use this operation with the optional <code>encryptionConfiguration</code> parameter you must have the <code>s3tables:PutTableBucketEncryption</code> permission.</p> </li> <li> <p>If you use this operation with the <code>storageClassConfiguration</code> request parameter, you must have the <code>s3tables:PutTableBucketStorageClass</code> permission.</p> </li> <li> <p>To create a table bucket with tags, you must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permission.</p> </li> </ul> </dd> </dl>
 
         Args:
-            name: <p>The name for the table bucket.</p>
-            encryption_configuration: <p>The encryption configuration to use for the table bucket. This configuration specifies the default encryption settings that will be applied to all tables created in this bucket unless overridden at the table level. The configuration includes the encryption algorithm and, if using SSE-KMS, the KMS key to use.</p>
-            storage_class_configuration: <p>The default storage class configuration for the table bucket. This configuration will be applied to all new tables created in this bucket unless overridden at the table level. If not specified, the service default storage class will be used.</p>
-            tags: <p>A map of user-defined tags that you would like to apply to the table bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permisson to create a table bucket with tags.</p> </note>
+            name (str): <p>The name for the table bucket.</p>
+            encryption_configuration (capo_s3tables.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration to use for the table bucket. This configuration specifies the default encryption settings that will be applied to all tables created in this bucket unless overridden at the table level. The configuration includes the encryption algorithm and, if using SSE-KMS, the KMS key to use.</p>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration, optional): <p>The default storage class configuration for the table bucket. This configuration will be applied to all new tables created in this bucket unless overridden at the table level. If not specified, the service default storage class will be used.</p>
+            tags (dict[str, str], optional): <p>A map of user-defined tags that you would like to apply to the table bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to <code>s3tables:CreateTableBucket</code> permisson to create a table bucket with tags.</p> </note>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -716,7 +716,7 @@ class AsyncTableBucketResource:
         """<p>Deletes a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.html">Deleting a table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -765,7 +765,7 @@ class AsyncTableBucketResource:
         """<p>Deletes the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -814,7 +814,7 @@ class AsyncTableBucketResource:
         """<p>Gets details on a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-details.html">Viewing details about an Amazon S3 table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -866,7 +866,7 @@ class AsyncTableBucketResource:
         """<p>Gets details about a maintenance configuration for a given table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -917,7 +917,7 @@ class AsyncTableBucketResource:
         """<p>Gets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -968,7 +968,7 @@ class AsyncTableBucketResource:
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1024,10 +1024,10 @@ class AsyncTableBucketResource:
         """<p>Lists table buckets for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets.html">S3 Table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListTableBuckets</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            prefix: <p>The prefix of the table buckets.</p>
-            continuation_token: <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
-            max_buckets: <p>The maximum number of table buckets to return in the list.</p>
-            type: <p>The type of table buckets to filter by in the list.</p>
+            prefix (str, optional): <p>The prefix of the table buckets.</p>
+            continuation_token (str, optional): <p> <code>ContinuationToken</code> indicates to Amazon S3 that the list is being continued on this bucket with a token. <code>ContinuationToken</code> is obfuscated and is not a real key. You can use this <code>ContinuationToken</code> for pagination of the list results.</p>
+            max_buckets (int, optional): <p>The maximum number of table buckets to return in the list.</p>
+            type (capo_s3tables.types.table_bucket_type.TableBucketType, optional): <p>The type of table buckets to filter by in the list.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -1087,9 +1087,9 @@ class AsyncTableBucketResource:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
-            type: <p>The type of the maintenance configuration.</p>
-            value: <p>Defines the values of the maintenance configuration for the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket associated with the maintenance configuration.</p>
+            type (capo_s3tables.types.table_bucket_maintenance_type.TableBucketMaintenanceType): <p>The type of the maintenance configuration.</p>
+            value (capo_s3tables.types.table_bucket_maintenance_configuration_value.TableBucketMaintenanceConfigurationValue): <p>Defines the values of the maintenance configuration for the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1140,7 +1140,7 @@ class AsyncTableBucketResource:
         """<p>Sets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -1190,8 +1190,8 @@ class AsyncTableBucketResource:
         """<p>Sets or updates the storage class configuration for a table bucket. This configuration serves as the default storage class for all new tables created in the bucket, allowing you to optimize storage costs at the bucket level.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            storage_class_configuration: <p>The storage class configuration to apply to the table bucket. This configuration will serve as the default for new tables created in this bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            storage_class_configuration (capo_s3tables.types.storage_class_configuration.StorageClassConfiguration): <p>The storage class configuration to apply to the table bucket. This configuration will serve as the default for new tables created in this bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>

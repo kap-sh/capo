@@ -257,8 +257,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Adds the specified tags to the specified load balancer. Each load balancer can have a maximum of 10 tags.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the load balancer, <code>AddTags</code> updates its value.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html">Tag Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_names: <p>The name of the load balancer. You can specify one load balancer only.</p>
-            tags: <p>The tags.</p>
+            load_balancer_names (list[str]): <p>The name of the load balancer. You can specify one load balancer only.</p>
+            tags (list[capo_elastic_load_balancing.types.tag.Tag]): <p>The tags.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -314,8 +314,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Associates one or more security groups with your load balancer in a virtual private cloud (VPC). The specified security groups override the previously associated security groups.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-groups.html#elb-vpc-security-groups">Security Groups for Load Balancers in a VPC</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            security_groups: <p>The IDs of the security groups to associate with the load balancer. Note that you cannot specify the name of the security group.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            security_groups (list[str]): <p>The IDs of the security groups to associate with the load balancer. Note that you cannot specify the name of the security group.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -371,8 +371,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Adds one or more subnets to the set of configured subnets for the specified load balancer.</p> <p>The load balancer evenly distributes requests across all registered subnets. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-manage-subnets.html">Add or Remove Subnets for Your Load Balancer in a VPC</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            subnets: <p>The IDs of the subnets to add. You can add only one subnet per Availability Zone.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            subnets (list[str]): <p>The IDs of the subnets to add. You can add only one subnet per Availability Zone.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -429,8 +429,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Specifies the health check settings to use when evaluating the health state of your EC2 instances.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-healthchecks.html">Configure Health Checks for Your Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            health_check: <p>The configuration information.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            health_check (capo_elastic_load_balancing.types.health_check.HealthCheck): <p>The configuration information.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -485,9 +485,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Generates a stickiness policy with sticky session lifetimes that follow that of an application-generated cookie. This policy can be associated only with HTTP/HTTPS listeners.</p> <p>This policy is similar to the policy created by <a>CreateLBCookieStickinessPolicy</a>, except that the lifetime of the special Elastic Load Balancing cookie, <code>AWSELB</code>, follows the lifetime of the application-generated cookie specified in the policy configuration. The load balancer only inserts a new stickiness cookie when the application response includes a new application cookie.</p> <p>If the application cookie is explicitly removed or expires, the session stops being sticky until a new application cookie is issued.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application">Application-Controlled Session Stickiness</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            policy_name: <p>The name of the policy being created. Policy names must consist of alphanumeric characters and dashes (-). This name must be unique within the set of policies for this load balancer.</p>
-            cookie_name: <p>The name of the application cookie used for stickiness.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            policy_name (str): <p>The name of the policy being created. Policy names must consist of alphanumeric characters and dashes (-). This name must be unique within the set of policies for this load balancer.</p>
+            cookie_name (str): <p>The name of the application cookie used for stickiness.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -548,9 +548,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Generates a stickiness policy with sticky session lifetimes controlled by the lifetime of the browser (user-agent) or a specified expiration period. This policy can be associated only with HTTP/HTTPS listeners.</p> <p>When a load balancer implements this policy, the load balancer uses a special cookie to track the instance for each request. When the load balancer receives a request, it first checks to see if this cookie is present in the request. If so, the load balancer sends the request to the application server specified in the cookie. If not, the load balancer sends the request to a server that is chosen based on the existing load-balancing algorithm.</p> <p>A cookie is inserted into the response for binding subsequent requests from the same user to that server. The validity of the cookie is based on the cookie expiration time, which is specified in the policy configuration.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration">Duration-Based Session Stickiness</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            policy_name: <p>The name of the policy being created. Policy names must consist of alphanumeric characters and dashes (-). This name must be unique within the set of policies for this load balancer.</p>
-            cookie_expiration_period: <p>The time period, in seconds, after which the cookie should be considered stale. If you do not specify this parameter, the default value is 0, which indicates that the sticky session should last for the duration of the browser session.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            policy_name (str): <p>The name of the policy being created. Policy names must consist of alphanumeric characters and dashes (-). This name must be unique within the set of policies for this load balancer.</p>
+            cookie_expiration_period (int, optional): <p>The time period, in seconds, after which the cookie should be considered stale. If you do not specify this parameter, the default value is 0, which indicates that the sticky session should last for the duration of the browser session.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -620,13 +620,13 @@ class AsyncElasticLoadBalancingClient:
         """<p>Creates a Classic Load Balancer.</p> <p>You can add listeners, security groups, subnets, and tags when you create your load balancer, or you can add them later using <a>CreateLoadBalancerListeners</a>, <a>ApplySecurityGroupsToLoadBalancer</a>, <a>AttachLoadBalancerToSubnets</a>, and <a>AddTags</a>.</p> <p>To describe your current load balancers, see <a>DescribeLoadBalancers</a>. When you are finished with a load balancer, you can delete it using <a>DeleteLoadBalancer</a>.</p> <p>You can create up to 20 load balancers per region per account. You can request an increase for the number of load balancers for your account. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html">Limits for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p> <p>This name must be unique within your set of load balancers for the region, must have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and cannot begin or end with a hyphen.</p>
-            listeners: <p>The listeners.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html">Listeners for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
-            availability_zones: <p>One or more Availability Zones from the same region as the load balancer.</p> <p>You must specify at least one Availability Zone.</p> <p>You can add more Availability Zones after you create the load balancer using <a>EnableAvailabilityZonesForLoadBalancer</a>.</p>
-            subnets: <p>The IDs of the subnets in your VPC to attach to the load balancer. Specify one subnet per Availability Zone specified in <code>AvailabilityZones</code>.</p>
-            security_groups: <p>The IDs of the security groups to assign to the load balancer.</p>
-            scheme: <p>The type of a load balancer. Valid only for load balancers in a VPC.</p> <p>By default, Elastic Load Balancing creates an Internet-facing load balancer with a DNS name that resolves to public IP addresses. For more information about Internet-facing and Internal load balancers, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#load-balancer-scheme">Load Balancer Scheme</a> in the <i>Elastic Load Balancing User Guide</i>.</p> <p>Specify <code>internal</code> to create a load balancer with a DNS name that resolves to private IP addresses.</p>
-            tags: <p>A list of tags to assign to the load balancer.</p> <p>For more information about tagging your load balancer, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html">Tag Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p> <p>This name must be unique within your set of load balancers for the region, must have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and cannot begin or end with a hyphen.</p>
+            listeners (list[capo_elastic_load_balancing.types.listener.Listener]): <p>The listeners.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html">Listeners for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
+            availability_zones (list[str], optional): <p>One or more Availability Zones from the same region as the load balancer.</p> <p>You must specify at least one Availability Zone.</p> <p>You can add more Availability Zones after you create the load balancer using <a>EnableAvailabilityZonesForLoadBalancer</a>.</p>
+            subnets (list[str], optional): <p>The IDs of the subnets in your VPC to attach to the load balancer. Specify one subnet per Availability Zone specified in <code>AvailabilityZones</code>.</p>
+            security_groups (list[str], optional): <p>The IDs of the security groups to assign to the load balancer.</p>
+            scheme (str, optional): <p>The type of a load balancer. Valid only for load balancers in a VPC.</p> <p>By default, Elastic Load Balancing creates an Internet-facing load balancer with a DNS name that resolves to public IP addresses. For more information about Internet-facing and Internal load balancers, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#load-balancer-scheme">Load Balancer Scheme</a> in the <i>Elastic Load Balancing User Guide</i>.</p> <p>Specify <code>internal</code> to create a load balancer with a DNS name that resolves to private IP addresses.</p>
+            tags (list[capo_elastic_load_balancing.types.tag.Tag], optional): <p>A list of tags to assign to the load balancer.</p> <p>For more information about tagging your load balancer, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html">Tag Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.certificate_not_found_exception.CertificateNotFoundException: <p>The specified ARN does not refer to a valid SSL certificate in AWS Identity and Access Management (IAM) or AWS Certificate Manager (ACM). Note that if you recently uploaded the certificate to IAM, this error might indicate that the certificate is not fully available yet.</p>
@@ -717,8 +717,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Creates one or more listeners for the specified load balancer. If a listener with the specified port does not already exist, it is created; otherwise, the properties of the new listener must match the properties of the existing listener.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html">Listeners for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            listeners: <p>The listeners.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            listeners (list[capo_elastic_load_balancing.types.listener.Listener]): <p>The listeners.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -784,10 +784,10 @@ class AsyncElasticLoadBalancingClient:
         """<p>Creates a policy with the specified attributes for the specified load balancer.</p> <p>Policies are settings that are saved for your load balancer and that can be applied to the listener or the application server, depending on the policy type.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            policy_name: <p>The name of the load balancer policy to be created. This name must be unique within the set of policies for this load balancer.</p>
-            policy_type_name: <p>The name of the base policy type. To get the list of policy types, use <a>DescribeLoadBalancerPolicyTypes</a>.</p>
-            policy_attributes: <p>The policy attributes.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            policy_name (str): <p>The name of the load balancer policy to be created. This name must be unique within the set of policies for this load balancer.</p>
+            policy_type_name (str): <p>The name of the base policy type. To get the list of policy types, use <a>DescribeLoadBalancerPolicyTypes</a>.</p>
+            policy_attributes (list[capo_elastic_load_balancing.types.policy_attribute.PolicyAttribute], optional): <p>The policy attributes.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -855,7 +855,7 @@ class AsyncElasticLoadBalancingClient:
         """<p>Deletes the specified load balancer.</p> <p>If you are attempting to recreate a load balancer, you must reconfigure all settings. The DNS name associated with a deleted load balancer are no longer usable. The name and associated DNS record of the deleted load balancer no longer exist and traffic sent to any of its IP addresses is no longer delivered to your instances.</p> <p>If the load balancer does not exist or has already been deleted, the call to <code>DeleteLoadBalancer</code> still succeeds.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -907,8 +907,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Deletes the specified listeners from the specified load balancer.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            load_balancer_ports: <p>The client port numbers of the listeners.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            load_balancer_ports (list[int]): <p>The client port numbers of the listeners.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -962,8 +962,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Deletes the specified policy from the specified load balancer. This policy must not be enabled for any listeners.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            policy_name: <p>The name of the policy.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            policy_name (str): <p>The name of the policy.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1018,8 +1018,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Deregisters the specified instances from the specified load balancer. After the instance is deregistered, it no longer receives traffic from the load balancer.</p> <p>You can use <a>DescribeLoadBalancers</a> to verify that the instance is deregistered from the load balancer.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html">Register or De-Register EC2 Instances</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            instances (list[capo_elastic_load_balancing.types.instance.Instance]): <p>The IDs of the instances.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1076,8 +1076,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the current Elastic Load Balancing resource limits for your AWS account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html">Limits for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            page_size: <p>The maximum number of results to return with this call.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            page_size (int, optional): <p>The maximum number of results to return with this call.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1127,8 +1127,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the state of the specified instances with respect to the specified load balancer. If no instances are specified, the call describes the state of all instances that are currently registered with the load balancer. If instances are specified, their state is returned even if they are no longer registered with the load balancer. The state of terminated instances is not returned.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1189,11 +1189,11 @@ class AsyncElasticLoadBalancingClient:
         """Wait for any_instance_in_service.
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1242,11 +1242,11 @@ class AsyncElasticLoadBalancingClient:
         """Wait for instance_deregistered.
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1297,11 +1297,11 @@ class AsyncElasticLoadBalancingClient:
         """Wait for instance_in_service.
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1346,7 +1346,7 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the attributes for the specified load balancer.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1404,8 +1404,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the specified policies.</p> <p>If you specify a load balancer name, the action returns the descriptions of all policies created for the load balancer. If you specify a policy name associated with your load balancer, the action returns the description of that policy. If you don't specify a load balancer name, the action returns descriptions of the specified sample policies, or descriptions of all sample policies. The names of the sample policies have the <code>ELBSample-</code> prefix.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            policy_names: <p>The names of the policies.</p>
+            load_balancer_name (str, optional): <p>The name of the load balancer.</p>
+            policy_names (list[str], optional): <p>The names of the policies.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1462,7 +1462,7 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the specified load balancer policy types or all load balancer policy types.</p> <p>The description of each type indicates how it can be used. For example, some policies can be used only with layer 7 listeners, some policies can be used only with layer 4 listeners, and some policies can be used only with your EC2 instances.</p> <p>You can use <a>CreateLoadBalancerPolicy</a> to create a policy configuration for any of these policy types. Then, depending on the policy type, use either <a>SetLoadBalancerPoliciesOfListener</a> or <a>SetLoadBalancerPoliciesForBackendServer</a> to set the policy.</p>
 
         Args:
-            policy_type_names: <p>The names of the policy types. If no names are specified, describes all policy types defined by Elastic Load Balancing.</p>
+            policy_type_names (list[str], optional): <p>The names of the policy types. If no names are specified, describes all policy types defined by Elastic Load Balancing.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.policy_type_not_found_exception.PolicyTypeNotFoundException: <p>One or more of the specified policy types do not exist.</p>
@@ -1520,9 +1520,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the specified the load balancers. If no load balancers are specified, the call describes all of your load balancers.</p>
 
         Args:
-            load_balancer_names: <p>The names of the load balancers.</p>
-            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
-            page_size: <p>The maximum number of results to return with this call (a number from 1 to 400). The default is 400.</p>
+            load_balancer_names (list[str], optional): <p>The names of the load balancers.</p>
+            marker (str, optional): <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            page_size (int, optional): <p>The maximum number of results to return with this call (a number from 1 to 400). The default is 400.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1607,7 +1607,7 @@ class AsyncElasticLoadBalancingClient:
         """<p>Describes the tags associated with the specified load balancers.</p>
 
         Args:
-            load_balancer_names: <p>The names of the load balancers.</p>
+            load_balancer_names (list[str]): <p>The names of the load balancers.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1660,8 +1660,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Removes the specified subnets from the set of configured subnets for the load balancer.</p> <p>After a subnet is removed, all EC2 instances registered with the load balancer in the removed subnet go into the <code>OutOfService</code> state. Then, the load balancer balances the traffic among the remaining routable subnets.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            subnets: <p>The IDs of the subnets.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            subnets (list[str]): <p>The IDs of the subnets.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1716,8 +1716,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Removes the specified Availability Zones from the set of Availability Zones for the specified load balancer in EC2-Classic or a default VPC.</p> <p>For load balancers in a non-default VPC, use <a>DetachLoadBalancerFromSubnets</a>.</p> <p>There must be at least one Availability Zone registered with a load balancer at all times. After an Availability Zone is removed, all instances registered with the load balancer that are in the removed Availability Zone go into the <code>OutOfService</code> state. Then, the load balancer attempts to equally balance the traffic among its remaining Availability Zones.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html">Add or Remove Availability Zones</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            availability_zones: <p>The Availability Zones.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            availability_zones (list[str]): <p>The Availability Zones.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1773,8 +1773,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Adds the specified Availability Zones to the set of Availability Zones for the specified load balancer in EC2-Classic or a default VPC.</p> <p>For load balancers in a non-default VPC, use <a>AttachLoadBalancerToSubnets</a>.</p> <p>The load balancer evenly distributes requests across all its registered Availability Zones that contain instances. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html">Add or Remove Availability Zones</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            availability_zones: <p>The Availability Zones. These must be in the same region as the load balancer.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            availability_zones (list[str]): <p>The Availability Zones. These must be in the same region as the load balancer.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1828,8 +1828,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Modifies the attributes of the specified load balancer.</p> <p>You can modify the load balancer attributes, such as <code>AccessLogs</code>, <code>ConnectionDraining</code>, and <code>CrossZoneLoadBalancing</code> by either enabling or disabling them. Or, you can modify the load balancer attribute <code>ConnectionSettings</code> by specifying an idle connection timeout value for your load balancer.</p> <p>For more information, see the following in the <i>Classic Load Balancers Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-crosszone-lb.html">Cross-Zone Load Balancing</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html">Connection Draining</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html">Access Logs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-idle-timeout.html">Idle Connection Timeout</a> </p> </li> </ul>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            load_balancer_attributes: <p>The attributes for the load balancer.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            load_balancer_attributes (capo_elastic_load_balancing.types.load_balancer_attributes.LoadBalancerAttributes): <p>The attributes for the load balancer.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1889,8 +1889,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Adds the specified instances to the specified load balancer.</p> <p>The instance must be a running instance in the same network as the load balancer (EC2-Classic or the same VPC). If you have EC2-Classic instances and a load balancer in a VPC with ClassicLink enabled, you can link the EC2-Classic instances to that VPC and then register the linked EC2-Classic instances with the load balancer in the VPC.</p> <p>Note that <code>RegisterInstanceWithLoadBalancer</code> completes when the request has been registered. Instance registration takes a little time to complete. To check the state of the registered instances, use <a>DescribeLoadBalancers</a> or <a>DescribeInstanceHealth</a>.</p> <p>After the instance is registered, it starts receiving traffic and requests from the load balancer. Any instance that is not in one of the Availability Zones registered for the load balancer is moved to the <code>OutOfService</code> state. If an Availability Zone is added to the load balancer later, any instances registered with the load balancer move to the <code>InService</code> state.</p> <p>To deregister instances from a load balancer, use <a>DeregisterInstancesFromLoadBalancer</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html">Register or De-Register EC2 Instances</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            instances: <p>The IDs of the instances.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            instances (list[capo_elastic_load_balancing.types.instance.Instance]): <p>The IDs of the instances.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -1945,8 +1945,8 @@ class AsyncElasticLoadBalancingClient:
         """<p>Removes one or more tags from the specified load balancer.</p>
 
         Args:
-            load_balancer_names: <p>The name of the load balancer. You can specify a maximum of one load balancer name.</p>
-            tags: <p>The list of tag keys to remove.</p>
+            load_balancer_names (list[str]): <p>The name of the load balancer. You can specify a maximum of one load balancer name.</p>
+            tags (list[capo_elastic_load_balancing.types.tag_key_only.TagKeyOnly]): <p>The list of tag keys to remove.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -2001,9 +2001,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Sets the certificate that terminates the specified listener's SSL connections. The specified certificate replaces any prior certificate that was used on the same load balancer and port.</p> <p>For more information about updating your SSL certificate, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-update-ssl-cert.html">Replace the SSL Certificate for Your Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            load_balancer_port: <p>The port that uses the specified SSL certificate.</p>
-            ssl_certificate_id: <p>The Amazon Resource Name (ARN) of the SSL certificate.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            load_balancer_port (int): <p>The port that uses the specified SSL certificate.</p>
+            ssl_certificate_id (str): <p>The Amazon Resource Name (ARN) of the SSL certificate.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -2063,9 +2063,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Replaces the set of policies associated with the specified port on which the EC2 instance is listening with a new set of policies. At this time, only the back-end server authentication policy type can be applied to the instance ports; this policy type is composed of multiple public key policies.</p> <p>Each time you use <code>SetLoadBalancerPoliciesForBackendServer</code> to enable the policies, use the <code>PolicyNames</code> parameter to list the policies that you want to enable.</p> <p>You can use <a>DescribeLoadBalancers</a> or <a>DescribeLoadBalancerPolicies</a> to verify that the policy is associated with the EC2 instance.</p> <p>For more information about enabling back-end instance authentication, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-create-https-ssl-load-balancer.html#configure_backendauth_clt">Configure Back-end Instance Authentication</a> in the <i>Classic Load Balancers Guide</i>. For more information about Proxy Protocol, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html">Configure Proxy Protocol Support</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            instance_port: <p>The port number associated with the EC2 instance.</p>
-            policy_names: <p>The names of the policies. If the list is empty, then all current polices are removed from the EC2 instance.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            instance_port (int): <p>The port number associated with the EC2 instance.</p>
+            policy_names (list[str]): <p>The names of the policies. If the list is empty, then all current polices are removed from the EC2 instance.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>
@@ -2124,9 +2124,9 @@ class AsyncElasticLoadBalancingClient:
         """<p>Replaces the current set of policies for the specified load balancer port with the specified set of policies.</p> <p>To enable back-end server authentication, use <a>SetLoadBalancerPoliciesForBackendServer</a>.</p> <p>For more information about setting policies, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-config-update.html">Update the SSL Negotiation Configuration</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration">Duration-Based Session Stickiness</a>, and <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application">Application-Controlled Session Stickiness</a> in the <i>Classic Load Balancers Guide</i>.</p>
 
         Args:
-            load_balancer_name: <p>The name of the load balancer.</p>
-            load_balancer_port: <p>The external port of the load balancer.</p>
-            policy_names: <p>The names of the policies. This list must include all policies to be enabled. If you omit a policy that is currently enabled, it is disabled. If the list is empty, all current policies are disabled.</p>
+            load_balancer_name (str): <p>The name of the load balancer.</p>
+            load_balancer_port (int): <p>The external port of the load balancer.</p>
+            policy_names (list[str]): <p>The names of the policies. This list must include all policies to be enabled. If you omit a policy that is currently enabled, it is disabled. If the list is empty, all current policies are disabled.</p>
 
         Raises:
             capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException: <p>The specified load balancer does not exist.</p>

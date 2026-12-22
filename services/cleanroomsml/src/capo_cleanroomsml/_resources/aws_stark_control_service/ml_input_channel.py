@@ -71,15 +71,15 @@ class MLInputChannel:
         """<p>Provides the information to create an ML input channel. An ML input channel is the result of a query that can be used for ML modeling.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the ML input channel.</p>
-            configured_model_algorithm_associations: <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
-            input_channel: <p>The input data that is used to create this ML input channel.</p>
-            name: <p>The name of the ML input channel.</p>
-            retention_in_days: <p>The number of days that the data in the ML input channel is retained.</p>
-            description: <p>The description of the ML input channel.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            payer_configuration: <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the ML input channel.</p>
+            configured_model_algorithm_associations (list[str]): <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
+            input_channel (capo_cleanroomsml.types.input_channel.InputChannel): <p>The input data that is used to create this ML input channel.</p>
+            name (str): <p>The name of the ML input channel.</p>
+            retention_in_days (int): <p>The number of days that the data in the ML input channel is retained.</p>
+            description (str, optional): <p>The description of the ML input channel.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            payer_configuration (capo_cleanroomsml.types.payer_configuration.PayerConfiguration, optional): <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -152,8 +152,8 @@ class MLInputChannel:
         """<p>Returns information about an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -215,8 +215,8 @@ class MLInputChannel:
         """<p>Provides the information necessary to delete an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -266,9 +266,9 @@ class MLInputChannel:
         """<p>Returns a list of ML input channels.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum number of ML input channels to return.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of ML input channels to return.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -320,8 +320,8 @@ class MLInputChannel:
         """<p>Returns information about a specific ML input channel in a collaboration.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -387,15 +387,15 @@ class AsyncMLInputChannel:
         """<p>Provides the information to create an ML input channel. An ML input channel is the result of a query that can be used for ML modeling.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the ML input channel.</p>
-            configured_model_algorithm_associations: <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
-            input_channel: <p>The input data that is used to create this ML input channel.</p>
-            name: <p>The name of the ML input channel.</p>
-            retention_in_days: <p>The number of days that the data in the ML input channel is retained.</p>
-            description: <p>The description of the ML input channel.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            payer_configuration: <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the ML input channel.</p>
+            configured_model_algorithm_associations (list[str]): <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
+            input_channel (capo_cleanroomsml.types.input_channel.InputChannel): <p>The input data that is used to create this ML input channel.</p>
+            name (str): <p>The name of the ML input channel.</p>
+            retention_in_days (int): <p>The number of days that the data in the ML input channel is retained.</p>
+            description (str, optional): <p>The description of the ML input channel.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            payer_configuration (capo_cleanroomsml.types.payer_configuration.PayerConfiguration, optional): <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -469,8 +469,8 @@ class AsyncMLInputChannel:
         """<p>Returns information about an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -533,8 +533,8 @@ class AsyncMLInputChannel:
         """<p>Provides the information necessary to delete an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -585,9 +585,9 @@ class AsyncMLInputChannel:
         """<p>Returns a list of ML input channels.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum number of ML input channels to return.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of ML input channels to return.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -640,8 +640,8 @@ class AsyncMLInputChannel:
         """<p>Returns information about a specific ML input channel in a collaboration.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

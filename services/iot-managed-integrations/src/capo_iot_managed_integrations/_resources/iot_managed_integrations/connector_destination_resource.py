@@ -75,13 +75,13 @@ class ConnectorDestinationResource:
         """<p>Create a connector destination for connecting a cloud-to-cloud (C2C) connector to the customer's Amazon Web Services account.</p>
 
         Args:
-            name: <p>The display name of the connector destination.</p>
-            description: <p>A description of the connector destination.</p>
-            cloud_connector_id: <p>The identifier of the C2C connector.</p>
-            auth_type: <p>The authentication type used for the connector destination, which determines how credentials and access are managed.</p>
-            auth_config: <p>The authentication configuration details for the connector destination, including OAuth settings and other authentication parameters.</p>
-            secrets_manager: <p>The AWS Secrets Manager configuration used to securely store and manage sensitive information for the connector destination.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            name (str, optional): <p>The display name of the connector destination.</p>
+            description (str, optional): <p>A description of the connector destination.</p>
+            cloud_connector_id (str): <p>The identifier of the C2C connector.</p>
+            auth_type (capo_iot_managed_integrations.types.auth_type.AuthType, optional): <p>The authentication type used for the connector destination, which determines how credentials and access are managed.</p>
+            auth_config (capo_iot_managed_integrations.types.auth_config.AuthConfig): <p>The authentication configuration details for the connector destination, including OAuth settings and other authentication parameters.</p>
+            secrets_manager (capo_iot_managed_integrations.types.secrets_manager.SecretsManager, optional): <p>The AWS Secrets Manager configuration used to securely store and manage sensitive information for the connector destination.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -144,7 +144,7 @@ class ConnectorDestinationResource:
         """<p>Get connector destination details linked to a cloud-to-cloud (C2C) connector.</p>
 
         Args:
-            identifier: <p>The identifier of the C2C connector destination.</p>
+            identifier (str): <p>The identifier of the C2C connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -208,12 +208,12 @@ class ConnectorDestinationResource:
         """<p>Updates the properties of an existing connector destination.</p>
 
         Args:
-            identifier: <p>The unique identifier of the connector destination to update.</p>
-            description: <p>The new description to assign to the connector destination.</p>
-            name: <p>The new display name to assign to the connector destination.</p>
-            auth_type: <p>The new authentication type to use for the connector destination.</p>
-            auth_config: <p>The updated authentication configuration details for the connector destination.</p>
-            secrets_manager: <p>The updated AWS Secrets Manager configuration for the connector destination.</p>
+            identifier (str): <p>The unique identifier of the connector destination to update.</p>
+            description (str, optional): <p>The new description to assign to the connector destination.</p>
+            name (str, optional): <p>The new display name to assign to the connector destination.</p>
+            auth_type (capo_iot_managed_integrations.types.auth_type.AuthType, optional): <p>The new authentication type to use for the connector destination.</p>
+            auth_config (capo_iot_managed_integrations.types.auth_config_update.AuthConfigUpdate, optional): <p>The updated authentication configuration details for the connector destination.</p>
+            secrets_manager (capo_iot_managed_integrations.types.secrets_manager.SecretsManager, optional): <p>The updated AWS Secrets Manager configuration for the connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -270,7 +270,7 @@ class ConnectorDestinationResource:
         """<p>Delete a connector destination linked to a cloud-to-cloud (C2C) connector.</p> <note> <p>Deletion can't be done if the account association has used this connector destination.</p> </note>
 
         Args:
-            identifier: <p>The identifier of the connector destination.</p>
+            identifier (str): <p>The identifier of the connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -325,9 +325,9 @@ class ConnectorDestinationResource:
         """<p>Lists all connector destinations, with optional filtering by cloud connector ID.</p>
 
         Args:
-            cloud_connector_id: <p>The identifier of the cloud connector to filter connector destinations by.</p>
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of connector destinations to return in a single response.</p>
+            cloud_connector_id (str, optional): <p>The identifier of the cloud connector to filter connector destinations by.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of connector destinations to return in a single response.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -400,13 +400,13 @@ class AsyncConnectorDestinationResource:
         """<p>Create a connector destination for connecting a cloud-to-cloud (C2C) connector to the customer's Amazon Web Services account.</p>
 
         Args:
-            name: <p>The display name of the connector destination.</p>
-            description: <p>A description of the connector destination.</p>
-            cloud_connector_id: <p>The identifier of the C2C connector.</p>
-            auth_type: <p>The authentication type used for the connector destination, which determines how credentials and access are managed.</p>
-            auth_config: <p>The authentication configuration details for the connector destination, including OAuth settings and other authentication parameters.</p>
-            secrets_manager: <p>The AWS Secrets Manager configuration used to securely store and manage sensitive information for the connector destination.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            name (str, optional): <p>The display name of the connector destination.</p>
+            description (str, optional): <p>A description of the connector destination.</p>
+            cloud_connector_id (str): <p>The identifier of the C2C connector.</p>
+            auth_type (capo_iot_managed_integrations.types.auth_type.AuthType, optional): <p>The authentication type used for the connector destination, which determines how credentials and access are managed.</p>
+            auth_config (capo_iot_managed_integrations.types.auth_config.AuthConfig): <p>The authentication configuration details for the connector destination, including OAuth settings and other authentication parameters.</p>
+            secrets_manager (capo_iot_managed_integrations.types.secrets_manager.SecretsManager, optional): <p>The AWS Secrets Manager configuration used to securely store and manage sensitive information for the connector destination.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -470,7 +470,7 @@ class AsyncConnectorDestinationResource:
         """<p>Get connector destination details linked to a cloud-to-cloud (C2C) connector.</p>
 
         Args:
-            identifier: <p>The identifier of the C2C connector destination.</p>
+            identifier (str): <p>The identifier of the C2C connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -535,12 +535,12 @@ class AsyncConnectorDestinationResource:
         """<p>Updates the properties of an existing connector destination.</p>
 
         Args:
-            identifier: <p>The unique identifier of the connector destination to update.</p>
-            description: <p>The new description to assign to the connector destination.</p>
-            name: <p>The new display name to assign to the connector destination.</p>
-            auth_type: <p>The new authentication type to use for the connector destination.</p>
-            auth_config: <p>The updated authentication configuration details for the connector destination.</p>
-            secrets_manager: <p>The updated AWS Secrets Manager configuration for the connector destination.</p>
+            identifier (str): <p>The unique identifier of the connector destination to update.</p>
+            description (str, optional): <p>The new description to assign to the connector destination.</p>
+            name (str, optional): <p>The new display name to assign to the connector destination.</p>
+            auth_type (capo_iot_managed_integrations.types.auth_type.AuthType, optional): <p>The new authentication type to use for the connector destination.</p>
+            auth_config (capo_iot_managed_integrations.types.auth_config_update.AuthConfigUpdate, optional): <p>The updated authentication configuration details for the connector destination.</p>
+            secrets_manager (capo_iot_managed_integrations.types.secrets_manager.SecretsManager, optional): <p>The updated AWS Secrets Manager configuration for the connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -598,7 +598,7 @@ class AsyncConnectorDestinationResource:
         """<p>Delete a connector destination linked to a cloud-to-cloud (C2C) connector.</p> <note> <p>Deletion can't be done if the account association has used this connector destination.</p> </note>
 
         Args:
-            identifier: <p>The identifier of the connector destination.</p>
+            identifier (str): <p>The identifier of the connector destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -654,9 +654,9 @@ class AsyncConnectorDestinationResource:
         """<p>Lists all connector destinations, with optional filtering by cloud connector ID.</p>
 
         Args:
-            cloud_connector_id: <p>The identifier of the cloud connector to filter connector destinations by.</p>
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of connector destinations to return in a single response.</p>
+            cloud_connector_id (str, optional): <p>The identifier of the cloud connector to filter connector destinations by.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of connector destinations to return in a single response.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

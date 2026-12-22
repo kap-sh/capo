@@ -124,8 +124,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>This is only used through the Amazon Web Services console during sign-up to associate your WhatsApp Business Account to your Amazon Web Services account.</p>
 
         Args:
-            signup_callback: <p>Contains the callback access token.</p>
-            setup_finalization: <p>A JSON object that contains the phone numbers and WhatsApp Business Account to link to your account.</p>
+            signup_callback (capo_socialmessaging.types.whats_app_signup_callback.WhatsAppSignupCallback, optional): <p>Contains the callback access token.</p>
+            setup_finalization (capo_socialmessaging.types.whats_app_setup_finalization.WhatsAppSetupFinalization, optional): <p>A JSON object that contains the phone numbers and WhatsApp Business Account to link to your account.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -200,7 +200,7 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Get the details of your linked WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The unique identifier, from Amazon Web Services, of the linked WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            id (str): <p>The unique identifier, from Amazon Web Services, of the linked WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -251,7 +251,7 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account.</p>
 
         Args:
-            id: <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            id (str): <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -304,8 +304,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>List all WhatsApp Business Accounts linked to your Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The next token for pagination.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The next token for pagination.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,7 +357,7 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Creates a Meta Conversions API dataset for a WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to create a dataset for, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to create a dataset for, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -421,13 +421,13 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp Flow. Flows enable businesses to create rich, interactive forms and experiences that users can complete without leaving WhatsApp. The Flow is created in DRAFT status. If <code>publish</code> is set to <code>true</code> and a valid <code>flowJson</code> is provided, the Flow is published immediately.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to associate with this Flow.</p>
-            flow_name: <p>The name of the Flow. Must be unique within the WhatsApp Business Account.</p>
-            categories: <p>The categories that classify the business purpose of the Flow. At least one category is required.</p>
-            flow_json: <p>The Flow JSON definition that describes the screens, components, and logic of the Flow. Maximum size is 10 MB.</p>
-            publish: <p>Set to <code>true</code> to publish the Flow immediately after creation. Requires a valid <code>flowJson</code> that passes Meta's validation.</p>
-            clone_flow_id: <p>The ID of an existing Flow within the same WhatsApp Business Account to clone.</p>
-            endpoint_uri: <p>The HTTPS endpoint that Meta calls for a data exchange Flow.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this Flow.</p>
+            flow_name (str): <p>The name of the Flow. Must be unique within the WhatsApp Business Account.</p>
+            categories (list[capo_socialmessaging.types.meta_flow_category.MetaFlowCategory]): <p>The categories that classify the business purpose of the Flow. At least one category is required.</p>
+            flow_json (bytes, optional): <p>The Flow JSON definition that describes the screens, components, and logic of the Flow. Maximum size is 10 MB.</p>
+            publish (bool, optional): <p>Set to <code>true</code> to publish the Flow immediately after creation. Requires a valid <code>flowJson</code> that passes Meta's validation.</p>
+            clone_flow_id (str, optional): <p>The ID of an existing Flow within the same WhatsApp Business Account to clone.</p>
+            endpoint_uri (str, optional): <p>The HTTPS endpoint that Meta calls for a data exchange Flow.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -490,8 +490,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp message template from a custom definition.</p> <note> <p>Amazon Web Services End User Messaging Social does not store any WhatsApp message template content.</p> </note>
 
         Args:
-            template_definition: <p>The complete template definition as a JSON blob.</p>
-            id: <p>The ID of the WhatsApp Business Account to associate with this template.</p>
+            template_definition (bytes): <p>The complete template definition as a JSON blob.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -545,8 +545,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp message template using a template from Meta's template library.</p>
 
         Args:
-            meta_library_template: <p>The template configuration from Meta's library, including customizations for buttons and body text.</p>
-            id: <p>The ID of the WhatsApp Business Account to associate with this template.</p>
+            meta_library_template (capo_socialmessaging.types.meta_library_template.MetaLibraryTemplate): <p>The template configuration from Meta's library, including customizations for buttons and body text.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -601,7 +601,7 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Uploads media for use in a WhatsApp message template.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this media upload.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this media upload.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -668,8 +668,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Deletes a WhatsApp Flow permanently. Only Flows in DRAFT status can be deleted. Published or deprecated Flows cannot be deleted.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to delete.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to delete.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -729,10 +729,10 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Deletes a WhatsApp message template.</p>
 
         Args:
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            delete_all_languages: <p>If true, deletes all language versions of the template.</p>
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            template_name: <p>The name of the template to delete.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            delete_all_languages (bool, optional): <p>If true, deletes all language versions of the template.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            template_name (str): <p>The name of the template to delete.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -790,8 +790,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to deprecate.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to deprecate.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -845,8 +845,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Retrieves the metadata and status of a WhatsApp Flow, including validation errors, preview information, and health status.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to retrieve.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to retrieve.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -901,9 +901,9 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Generates a web preview URL for testing a WhatsApp Flow before publishing. Preview URLs expire in 30 days and can be shared with stakeholders for review.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to preview.</p>
-            invalidate: <p>Set to <code>true</code> to force generation of a new preview URL. Use this if the previous URL has been compromised or you want a fresh expiration period.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to preview.</p>
+            invalidate (bool, optional): <p>Set to <code>true</code> to force generation of a new preview URL. Use this if the previous URL has been compromised or you want a fresh expiration period.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -967,10 +967,10 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Retrieves a specific WhatsApp message template.</p>
 
         Args:
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            template_name: <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            template_language_code: <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            template_name (str, optional): <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            template_language_code (str, optional): <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1033,10 +1033,10 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Lists the assets (Flow JSON definition) of a WhatsApp Flow with presigned download URLs. Download URLs are generated by Meta and expire after a short period.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow whose assets to list.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow whose assets to list.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1099,9 +1099,9 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Lists all WhatsApp Flows for a WhatsApp Business Account. Returns summary information including Flow ID, name, status, and categories.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to list Flows for.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list Flows for.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1161,9 +1161,9 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Lists WhatsApp message templates for a specific WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to list templates for.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page (1-100).</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list templates for.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page (1-100).</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1224,10 +1224,10 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Lists templates available in Meta's template library for WhatsApp messaging.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page (1-100).</p>
-            id: <p>The ID of the WhatsApp Business Account to list library templates for.</p>
-            filters: <p>Map of filters to apply (searchKey, topic, usecase, industry, language).</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page (1-100).</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list library templates for.</p>
+            filters (dict[str, str], optional): <p>Map of filters to apply (searchKey, topic, usecase, industry, language).</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1286,8 +1286,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Publishes a WhatsApp Flow, making it available for use in template messages. The Flow must be in DRAFT status with valid Flow JSON that passes Meta's validation. This is an irreversible operation.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to publish.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to publish.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1341,8 +1341,8 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Add an event destination to log event data from WhatsApp for a WhatsApp Business Account (WABA). A WABA can only have one event destination at a time. All resources associated with the WABA use the same event destination.</p>
 
         Args:
-            id: <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
-            event_destinations: <p>An array of <code>WhatsAppBusinessAccountEventDestination</code> event destinations.</p>
+            id (str): <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            event_destinations (list[capo_socialmessaging.types.whats_app_business_account_event_destination.WhatsAppBusinessAccountEventDestination]): <p>An array of <code>WhatsAppBusinessAccountEventDestination</code> event destinations.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1395,9 +1395,9 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Sends a conversion event to Meta's Conversions API for the specified WhatsApp Business Account dataset.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with the dataset, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
-            dataset_id: <p>The Meta-generated dataset ID to send the event to.</p>
-            event_data: <p>The raw Meta Conversions API event payload as a JSON blob. See <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/server-event">Meta's server event parameters</a> for the supported format.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with the dataset, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
+            dataset_id (str): <p>The Meta-generated dataset ID to send the event to.</p>
+            event_data (bytes): <p>The raw Meta Conversions API event payload as a JSON blob. See <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/server-event">Meta's server event parameters</a> for the supported format.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1474,12 +1474,12 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Updates the metadata of a WhatsApp Flow, such as its name or categories. This does not update the Flow JSON definition. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppFlowAssets.html">UpdateWhatsAppFlowAssets</a> to update the Flow JSON.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to update.</p>
-            flow_name: <p>The updated name for the Flow.</p>
-            categories: <p>The updated categories for the Flow.</p>
-            endpoint_uri: <p>The updated HTTPS endpoint for a data exchange Flow.</p>
-            meta_app_id: <p>The ID of the Meta application to attach to the Flow.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to update.</p>
+            flow_name (str, optional): <p>The updated name for the Flow.</p>
+            categories (list[capo_socialmessaging.types.meta_flow_category.MetaFlowCategory], optional): <p>The updated categories for the Flow.</p>
+            endpoint_uri (str, optional): <p>The updated HTTPS endpoint for a data exchange Flow.</p>
+            meta_app_id (str, optional): <p>The ID of the Meta application to attach to the Flow.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1542,9 +1542,9 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Updates the Flow JSON definition (assets) of a WhatsApp Flow. Updating a published Flow's assets reverts it to DRAFT status, requiring re-publishing.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow whose assets to update.</p>
-            flow_json: <p>The updated Flow JSON definition. Maximum size is 10 MB.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow whose assets to update.</p>
+            flow_json (bytes): <p>The updated Flow JSON definition. Maximum size is 10 MB.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1619,14 +1619,14 @@ class LinkedWhatsAppBusinessAccountResource:
         """<p>Updates an existing WhatsApp message template.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            template_name: <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            template_language_code: <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            parameter_format: <p>The format specification for parameters in the template, this can be either 'named' or 'positional'.</p>
-            template_category: <p>The new category for the template (for example, UTILITY or MARKETING).</p>
-            template_components: <p>The updated components of the template as a JSON blob (maximum 3000 characters).</p>
-            cta_url_link_tracking_opted_out: <p>When true, disables click tracking for call-to-action URL buttons in the template.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            template_name (str, optional): <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            template_language_code (str, optional): <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            parameter_format (str, optional): <p>The format specification for parameters in the template, this can be either 'named' or 'positional'.</p>
+            template_category (str, optional): <p>The new category for the template (for example, UTILITY or MARKETING).</p>
+            template_components (bytes, optional): <p>The updated components of the template as a JSON blob (maximum 3000 characters).</p>
+            cta_url_link_tracking_opted_out (bool, optional): <p>When true, disables click tracking for call-to-action URL buttons in the template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1702,8 +1702,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>This is only used through the Amazon Web Services console during sign-up to associate your WhatsApp Business Account to your Amazon Web Services account.</p>
 
         Args:
-            signup_callback: <p>Contains the callback access token.</p>
-            setup_finalization: <p>A JSON object that contains the phone numbers and WhatsApp Business Account to link to your account.</p>
+            signup_callback (capo_socialmessaging.types.whats_app_signup_callback.WhatsAppSignupCallback, optional): <p>Contains the callback access token.</p>
+            setup_finalization (capo_socialmessaging.types.whats_app_setup_finalization.WhatsAppSetupFinalization, optional): <p>A JSON object that contains the phone numbers and WhatsApp Business Account to link to your account.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1779,7 +1779,7 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Get the details of your linked WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The unique identifier, from Amazon Web Services, of the linked WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            id (str): <p>The unique identifier, from Amazon Web Services, of the linked WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1831,7 +1831,7 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account.</p>
 
         Args:
-            id: <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            id (str): <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1885,8 +1885,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>List all WhatsApp Business Accounts linked to your Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The next token for pagination.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The next token for pagination.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1939,7 +1939,7 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Creates a Meta Conversions API dataset for a WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to create a dataset for, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to create a dataset for, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2004,13 +2004,13 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp Flow. Flows enable businesses to create rich, interactive forms and experiences that users can complete without leaving WhatsApp. The Flow is created in DRAFT status. If <code>publish</code> is set to <code>true</code> and a valid <code>flowJson</code> is provided, the Flow is published immediately.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to associate with this Flow.</p>
-            flow_name: <p>The name of the Flow. Must be unique within the WhatsApp Business Account.</p>
-            categories: <p>The categories that classify the business purpose of the Flow. At least one category is required.</p>
-            flow_json: <p>The Flow JSON definition that describes the screens, components, and logic of the Flow. Maximum size is 10 MB.</p>
-            publish: <p>Set to <code>true</code> to publish the Flow immediately after creation. Requires a valid <code>flowJson</code> that passes Meta's validation.</p>
-            clone_flow_id: <p>The ID of an existing Flow within the same WhatsApp Business Account to clone.</p>
-            endpoint_uri: <p>The HTTPS endpoint that Meta calls for a data exchange Flow.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this Flow.</p>
+            flow_name (str): <p>The name of the Flow. Must be unique within the WhatsApp Business Account.</p>
+            categories (list[capo_socialmessaging.types.meta_flow_category.MetaFlowCategory]): <p>The categories that classify the business purpose of the Flow. At least one category is required.</p>
+            flow_json (bytes, optional): <p>The Flow JSON definition that describes the screens, components, and logic of the Flow. Maximum size is 10 MB.</p>
+            publish (bool, optional): <p>Set to <code>true</code> to publish the Flow immediately after creation. Requires a valid <code>flowJson</code> that passes Meta's validation.</p>
+            clone_flow_id (str, optional): <p>The ID of an existing Flow within the same WhatsApp Business Account to clone.</p>
+            endpoint_uri (str, optional): <p>The HTTPS endpoint that Meta calls for a data exchange Flow.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2074,8 +2074,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp message template from a custom definition.</p> <note> <p>Amazon Web Services End User Messaging Social does not store any WhatsApp message template content.</p> </note>
 
         Args:
-            template_definition: <p>The complete template definition as a JSON blob.</p>
-            id: <p>The ID of the WhatsApp Business Account to associate with this template.</p>
+            template_definition (bytes): <p>The complete template definition as a JSON blob.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2130,8 +2130,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Creates a new WhatsApp message template using a template from Meta's template library.</p>
 
         Args:
-            meta_library_template: <p>The template configuration from Meta's library, including customizations for buttons and body text.</p>
-            id: <p>The ID of the WhatsApp Business Account to associate with this template.</p>
+            meta_library_template (capo_socialmessaging.types.meta_library_template.MetaLibraryTemplate): <p>The template configuration from Meta's library, including customizations for buttons and body text.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to associate with this template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2187,7 +2187,7 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Uploads media for use in a WhatsApp message template.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this media upload.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this media upload.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2255,8 +2255,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Deletes a WhatsApp Flow permanently. Only Flows in DRAFT status can be deleted. Published or deprecated Flows cannot be deleted.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to delete.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to delete.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2317,10 +2317,10 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Deletes a WhatsApp message template.</p>
 
         Args:
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            delete_all_languages: <p>If true, deletes all language versions of the template.</p>
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            template_name: <p>The name of the template to delete.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            delete_all_languages (bool, optional): <p>If true, deletes all language versions of the template.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            template_name (str): <p>The name of the template to delete.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2379,8 +2379,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to deprecate.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to deprecate.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2435,8 +2435,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Retrieves the metadata and status of a WhatsApp Flow, including validation errors, preview information, and health status.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to retrieve.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to retrieve.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2492,9 +2492,9 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Generates a web preview URL for testing a WhatsApp Flow before publishing. Preview URLs expire in 30 days and can be shared with stakeholders for review.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to preview.</p>
-            invalidate: <p>Set to <code>true</code> to force generation of a new preview URL. Use this if the previous URL has been compromised or you want a fresh expiration period.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to preview.</p>
+            invalidate (bool, optional): <p>Set to <code>true</code> to force generation of a new preview URL. Use this if the previous URL has been compromised or you want a fresh expiration period.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2559,10 +2559,10 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Retrieves a specific WhatsApp message template.</p>
 
         Args:
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            template_name: <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            template_language_code: <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            template_name (str, optional): <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            template_language_code (str, optional): <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2626,10 +2626,10 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Lists the assets (Flow JSON definition) of a WhatsApp Flow with presigned download URLs. Download URLs are generated by Meta and expire after a short period.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow whose assets to list.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow whose assets to list.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2693,9 +2693,9 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Lists all WhatsApp Flows for a WhatsApp Business Account. Returns summary information including Flow ID, name, status, and categories.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to list Flows for.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list Flows for.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2756,9 +2756,9 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Lists WhatsApp message templates for a specific WhatsApp Business Account.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account to list templates for.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page (1-100).</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list templates for.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page (1-100).</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2820,10 +2820,10 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Lists templates available in Meta's template library for WhatsApp messaging.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page (1-100).</p>
-            id: <p>The ID of the WhatsApp Business Account to list library templates for.</p>
-            filters: <p>Map of filters to apply (searchKey, topic, usecase, industry, language).</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page (1-100).</p>
+            id (str): <p>The ID of the WhatsApp Business Account to list library templates for.</p>
+            filters (dict[str, str], optional): <p>Map of filters to apply (searchKey, topic, usecase, industry, language).</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2883,8 +2883,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Publishes a WhatsApp Flow, making it available for use in template messages. The Flow must be in DRAFT status with valid Flow JSON that passes Meta's validation. This is an irreversible operation.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to publish.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to publish.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2939,8 +2939,8 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Add an event destination to log event data from WhatsApp for a WhatsApp Business Account (WABA). A WABA can only have one event destination at a time. All resources associated with the WABA use the same event destination.</p>
 
         Args:
-            id: <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
-            event_destinations: <p>An array of <code>WhatsAppBusinessAccountEventDestination</code> event destinations.</p>
+            id (str): <p>The unique identifier of your WhatsApp Business Account. WABA identifiers are formatted as <code>waba-01234567890123456789012345678901</code>. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListLinkedWhatsAppBusinessAccounts.html">ListLinkedWhatsAppBusinessAccounts</a> to list all WABAs and their details.</p>
+            event_destinations (list[capo_socialmessaging.types.whats_app_business_account_event_destination.WhatsAppBusinessAccountEventDestination]): <p>An array of <code>WhatsAppBusinessAccountEventDestination</code> event destinations.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2994,9 +2994,9 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Sends a conversion event to Meta's Conversions API for the specified WhatsApp Business Account dataset.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with the dataset, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
-            dataset_id: <p>The Meta-generated dataset ID to send the event to.</p>
-            event_data: <p>The raw Meta Conversions API event payload as a JSON blob. See <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/server-event">Meta's server event parameters</a> for the supported format.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with the dataset, formatted as <code>waba-01234567890123456789012345678901</code>.</p>
+            dataset_id (str): <p>The Meta-generated dataset ID to send the event to.</p>
+            event_data (bytes): <p>The raw Meta Conversions API event payload as a JSON blob. See <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/server-event">Meta's server event parameters</a> for the supported format.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3074,12 +3074,12 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Updates the metadata of a WhatsApp Flow, such as its name or categories. This does not update the Flow JSON definition. Use <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppFlowAssets.html">UpdateWhatsAppFlowAssets</a> to update the Flow JSON.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow to update.</p>
-            flow_name: <p>The updated name for the Flow.</p>
-            categories: <p>The updated categories for the Flow.</p>
-            endpoint_uri: <p>The updated HTTPS endpoint for a data exchange Flow.</p>
-            meta_app_id: <p>The ID of the Meta application to attach to the Flow.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow to update.</p>
+            flow_name (str, optional): <p>The updated name for the Flow.</p>
+            categories (list[capo_socialmessaging.types.meta_flow_category.MetaFlowCategory], optional): <p>The updated categories for the Flow.</p>
+            endpoint_uri (str, optional): <p>The updated HTTPS endpoint for a data exchange Flow.</p>
+            meta_app_id (str, optional): <p>The ID of the Meta application to attach to the Flow.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3143,9 +3143,9 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Updates the Flow JSON definition (assets) of a WhatsApp Flow. Updating a published Flow's assets reverts it to DRAFT status, requiring re-publishing.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
-            flow_id: <p>The unique identifier of the Flow whose assets to update.</p>
-            flow_json: <p>The updated Flow JSON definition. Maximum size is 10 MB.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this Flow.</p>
+            flow_id (str): <p>The unique identifier of the Flow whose assets to update.</p>
+            flow_json (bytes): <p>The updated Flow JSON definition. Maximum size is 10 MB.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3221,14 +3221,14 @@ class AsyncLinkedWhatsAppBusinessAccountResource:
         """<p>Updates an existing WhatsApp message template.</p>
 
         Args:
-            id: <p>The ID of the WhatsApp Business Account associated with this template.</p>
-            meta_template_id: <p>The numeric ID of the template assigned by Meta.</p>
-            template_name: <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            template_language_code: <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
-            parameter_format: <p>The format specification for parameters in the template, this can be either 'named' or 'positional'.</p>
-            template_category: <p>The new category for the template (for example, UTILITY or MARKETING).</p>
-            template_components: <p>The updated components of the template as a JSON blob (maximum 3000 characters).</p>
-            cta_url_link_tracking_opted_out: <p>When true, disables click tracking for call-to-action URL buttons in the template.</p>
+            id (str): <p>The ID of the WhatsApp Business Account associated with this template.</p>
+            meta_template_id (str, optional): <p>The numeric ID of the template assigned by Meta.</p>
+            template_name (str, optional): <p>The name of the message template. Use together with <code>templateLanguageCode</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            template_language_code (str, optional): <p>The language code of the message template (for example, <code>en</code> or <code>en_US</code>). Use together with <code>templateName</code> as an alternative to <code>metaTemplateId</code> to identify a template.</p>
+            parameter_format (str, optional): <p>The format specification for parameters in the template, this can be either 'named' or 'positional'.</p>
+            template_category (str, optional): <p>The new category for the template (for example, UTILITY or MARKETING).</p>
+            template_components (bytes, optional): <p>The updated components of the template as a JSON blob (maximum 3000 characters).</p>
+            cta_url_link_tracking_opted_out (bool, optional): <p>When true, disables click tracking for call-to-action URL buttons in the template.</p>
 
         Raises:
             capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

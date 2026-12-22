@@ -107,10 +107,10 @@ class MemoryResource:
         """<p>Creates multiple memory records in a single batch operation for the specified memory with custom content.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be created.</p>
-            records: <p>A list of memory record creation inputs to be processed in the batch operation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>
-            record_expiry_specification: <p>The record expiry (long-term memory time-to-live) applied to every record created by this request. Set <code>recordExpiryDurationDays</code> to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The <code>REMOVE</code> action does not apply when creating records.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be created.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_create_input.MemoryRecordCreateInput]): <p>A list of memory record creation inputs to be processed in the batch operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>
+            record_expiry_specification (capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification, optional): <p>The record expiry (long-term memory time-to-live) applied to every record created by this request. Set <code>recordExpiryDurationDays</code> to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The <code>REMOVE</code> action does not apply when creating records.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -177,8 +177,8 @@ class MemoryResource:
         """<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be deleted.</p>
-            records: <p>A list of memory record deletion inputs to be processed in the batch operation.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be deleted.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_delete_input.MemoryRecordDeleteInput]): <p>A list of memory record deletion inputs to be processed in the batch operation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -233,9 +233,9 @@ class MemoryResource:
         """<p>Updates multiple memory records with custom content in a single batch operation within the specified memory.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be updated.</p>
-            records: <p>A list of memory record update inputs to be processed in the batch operation.</p>
-            record_expiry_specification: <p>The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set <code>recordExpiryDurationDays</code> to configure or overwrite the number of days after which the records expire, or set <code>action</code> to <code>REMOVE</code> to clear a previously configured expiry so that the records no longer expire.</p> <p>When you do not provide this value, the service determines each record's expiry from its current state:</p> <ul> <li> <p>If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied <code>recordExpiryDurationDays</code>.</p> </li> <li> <p>If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.</p> </li> </ul> <p>Providing an explicit <code>recordExpiryDurationDays</code> always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be updated.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_update_input.MemoryRecordUpdateInput]): <p>A list of memory record update inputs to be processed in the batch operation.</p>
+            record_expiry_specification (capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification, optional): <p>The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set <code>recordExpiryDurationDays</code> to configure or overwrite the number of days after which the records expire, or set <code>action</code> to <code>REMOVE</code> to clear a previously configured expiry so that the records no longer expire.</p> <p>When you do not provide this value, the service determines each record's expiry from its current state:</p> <ul> <li> <p>If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied <code>recordExpiryDurationDays</code>.</p> </li> <li> <p>If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.</p> </li> </ul> <p>Providing an explicit <code>recordExpiryDurationDays</code> always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -315,16 +315,16 @@ class MemoryResource:
         """<p>Creates an event in an AgentCore Memory resource. Events represent interactions or activities that occur within a session and are associated with specific actors.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:CreateEvent</code> permission.</p> <p>This operation is subject to request rate limiting.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource in which to create the event.</p>
-            actor_id: <p>The identifier of the actor associated with this event. An actor represents an entity that participates in sessions and generates events.</p>
-            session_id: <p>The identifier of the session in which this event occurs. A session represents a sequence of related events.</p>
-            event_timestamp: <p>The timestamp when the event occurred. If not specified, the current time is used.</p>
-            payload: <p>The content payload of the event. This can include conversational data, JSON data, or binary content.</p>
-            branch: <p>The branch information for this event. Branches allow for organizing events into different conversation threads or paths.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
-            metadata: <p>The key-value metadata to attach to the event.</p>
-            extraction_mode: <p>Controls long-term memory extraction for this event. When set to <code>SKIP</code>, the event is stored in short-term memory but is excluded from long-term memory extraction. If not specified, the event is processed for extraction as usual.</p>
-            extraction_config: <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource in which to create the event.</p>
+            actor_id (str): <p>The identifier of the actor associated with this event. An actor represents an entity that participates in sessions and generates events.</p>
+            session_id (str, optional): <p>The identifier of the session in which this event occurs. A session represents a sequence of related events.</p>
+            event_timestamp (datetime.datetime): <p>The timestamp when the event occurred. If not specified, the current time is used.</p>
+            payload (list[capo_bedrock_agentcore.types.payload_type.PayloadType]): <p>The content payload of the event. This can include conversational data, JSON data, or binary content.</p>
+            branch (capo_bedrock_agentcore.types.branch.Branch, optional): <p>The branch information for this event. Branches allow for organizing events into different conversation threads or paths.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
+            metadata (dict[str, capo_bedrock_agentcore.types.metadata_value.MetadataValue], optional): <p>The key-value metadata to attach to the event.</p>
+            extraction_mode (capo_bedrock_agentcore.types.extraction_mode.ExtractionMode, optional): <p>Controls long-term memory extraction for this event. When set to <code>SKIP</code>, the event is stored in short-term memory but is excluded from long-term memory extraction. If not specified, the event is processed for extraction as usual.</p>
+            extraction_config (capo_bedrock_agentcore.types.extraction_config.ExtractionConfig, optional): <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -416,10 +416,10 @@ class MemoryResource:
         """<p>Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteEvent</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to delete the event.</p>
-            session_id: <p>The identifier of the session containing the event to delete.</p>
-            event_id: <p>The identifier of the event to delete.</p>
-            actor_id: <p>The identifier of the actor associated with the event to delete.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to delete the event.</p>
+            session_id (str): <p>The identifier of the session containing the event to delete.</p>
+            event_id (str): <p>The identifier of the event to delete.</p>
+            actor_id (str): <p>The identifier of the actor associated with the event to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -475,9 +475,9 @@ class MemoryResource:
         """<p>Deletes a memory record from an AgentCore Memory resource. When you delete a memory record, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteMemoryRecord</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to delete the memory record.</p>
-            memory_record_id: <p>The identifier of the memory record to delete.</p>
-            namespace: <p>The namespace of the memory record to delete. This value is used for IAM condition key authorization.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to delete the memory record.</p>
+            memory_record_id (str): <p>The identifier of the memory record to delete.</p>
+            namespace (str, optional): <p>The namespace of the memory record to delete. This value is used for IAM condition key authorization.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -534,10 +534,10 @@ class MemoryResource:
         """<p>Retrieves information about a specific event in an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetEvent</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource containing the event.</p>
-            session_id: <p>The identifier of the session containing the event.</p>
-            actor_id: <p>The identifier of the actor associated with the event.</p>
-            event_id: <p>The identifier of the event to retrieve.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource containing the event.</p>
+            session_id (str): <p>The identifier of the session containing the event.</p>
+            actor_id (str): <p>The identifier of the actor associated with the event.</p>
+            event_id (str): <p>The identifier of the event to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -602,9 +602,9 @@ class MemoryResource:
         """<p>Retrieves a specific memory record from an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetMemoryRecord</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource containing the memory record.</p>
-            memory_record_id: <p>The identifier of the memory record to retrieve.</p>
-            namespace: <p>The namespace of the memory record to retrieve. This value is used for IAM condition key authorization.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource containing the memory record.</p>
+            memory_record_id (str): <p>The identifier of the memory record to retrieve.</p>
+            namespace (str, optional): <p>The namespace of the memory record to retrieve. This value is used for IAM condition key authorization.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -683,14 +683,14 @@ class MemoryResource:
         """<p>Submits content directly for ingestion to generate long-term memory records in a AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:IngestData</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource to ingest content into.</p>
-            source: <p>The content to ingest. Only inline content is supported.</p>
-            content_timestamp: <p>The timestamp of when the content occurred.</p>
-            actor_id: <p>The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.</p>
-            session_id: <p>The identifier of the session that the content belongs to. If not provided, a session identifier is generated and returned in the response.</p>
-            extraction_config: <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
-            metadata: <p>The key-value metadata to attach to the content.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource to ingest content into.</p>
+            source (capo_bedrock_agentcore.types.content_source.ContentSource): <p>The content to ingest. Only inline content is supported.</p>
+            content_timestamp (datetime.datetime): <p>The timestamp of when the content occurred.</p>
+            actor_id (str): <p>The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.</p>
+            session_id (str, optional): <p>The identifier of the session that the content belongs to. If not provided, a session identifier is generated and returned in the response.</p>
+            extraction_config (capo_bedrock_agentcore.types.extraction_config.ExtractionConfig, optional): <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
+            metadata (dict[str, capo_bedrock_agentcore.types.metadata_value.MetadataValue], optional): <p>The key-value metadata to attach to the content.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -767,9 +767,9 @@ class MemoryResource:
         """<p>Lists all actors in an AgentCore Memory resource. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListActors</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list actors.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list actors.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -836,13 +836,13 @@ class MemoryResource:
         """<p>Lists events in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListEvents</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list events.</p>
-            session_id: <p>The identifier of the session for which to list events.</p>
-            actor_id: <p>The identifier of the actor for which to list events.</p>
-            include_payloads: <p>Specifies whether to include event payloads in the response. Set to true to include payloads, or false to exclude them.</p>
-            filter: <p>Filter criteria to apply when listing events.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list events.</p>
+            session_id (str): <p>The identifier of the session for which to list events.</p>
+            actor_id (str): <p>The identifier of the actor for which to list events.</p>
+            include_payloads (bool, optional): <p>Specifies whether to include event payloads in the response. Set to true to include payloads, or false to exclude them.</p>
+            filter (capo_bedrock_agentcore.types.filter_input.FilterInput, optional): <p>Filter criteria to apply when listing events.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -920,10 +920,10 @@ class MemoryResource:
         """<p>Lists all long-term memory extraction jobs that are eligible to be started with optional filtering.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListMemoryExtractionJobs</code> permission.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory to list extraction jobs for.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            filter: <p>Filter criteria to apply when listing extraction jobs.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The unique identifier of the memory to list extraction jobs for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            filter (capo_bedrock_agentcore.types.extraction_job_filter_input.ExtractionJobFilterInput, optional): <p>Filter criteria to apply when listing extraction jobs.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -995,13 +995,13 @@ class MemoryResource:
         """<p>Lists memory records in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListMemoryRecords</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list memory records.</p>
-            namespace: <p>The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            namespace_path: <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            memory_strategy_id: <p>The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            metadata_filters: <p>A list of metadata filter expressions to scope the returned memory records.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list memory records.</p>
+            namespace (str, optional): <p>The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            namespace_path (str, optional): <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            memory_strategy_id (str, optional): <p>The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            metadata_filters (list[capo_bedrock_agentcore.types.memory_metadata_filter_expression.MemoryMetadataFilterExpression], optional): <p>A list of metadata filter expressions to scope the returned memory records.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1084,11 +1084,11 @@ class MemoryResource:
         """<p>Lists sessions in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>Empty sessions are automatically deleted after one day.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListSessions</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list sessions.</p>
-            actor_id: <p>The identifier of the actor for which to list sessions. </p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            filter: <p>Filter criteria to apply when listing sessions.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list sessions.</p>
+            actor_id (str): <p>The identifier of the actor for which to list sessions. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            filter (capo_bedrock_agentcore.types.session_filter.SessionFilter, optional): <p>Filter criteria to apply when listing sessions.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1157,12 +1157,12 @@ class MemoryResource:
         """<p>Searches for and retrieves memory records from an AgentCore Memory resource based on specified search criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:RetrieveMemoryRecords</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to retrieve memory records.</p>
-            namespace: <p>The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            namespace_path: <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            search_criteria: <p>The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to retrieve memory records.</p>
+            namespace (str, optional): <p>The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            namespace_path (str, optional): <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            search_criteria (capo_bedrock_agentcore.types.search_criteria.SearchCriteria): <p>The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1247,9 +1247,9 @@ class MemoryResource:
         """<p> Starts a memory extraction job that processes events that failed extraction previously in an AgentCore Memory resource and produces structured memory records. When earlier extraction attempts have left events unprocessed, this job will pick up and extract those as well. </p> <p>To use this operation, you must have the <code>bedrock-agentcore:StartMemoryExtractionJob</code> permission.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory for which to start extraction jobs.</p>
-            extraction_job: <p>Extraction job to start in this operation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the request.</p>
+            memory_id (str): <p>The unique identifier of the memory for which to start extraction jobs.</p>
+            extraction_job (capo_bedrock_agentcore.types.extraction_job.ExtractionJob): <p>Extraction job to start in this operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotent processing of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1313,10 +1313,10 @@ class AsyncMemoryResource:
         """<p>Creates multiple memory records in a single batch operation for the specified memory with custom content.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be created.</p>
-            records: <p>A list of memory record creation inputs to be processed in the batch operation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>
-            record_expiry_specification: <p>The record expiry (long-term memory time-to-live) applied to every record created by this request. Set <code>recordExpiryDurationDays</code> to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The <code>REMOVE</code> action does not apply when creating records.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be created.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_create_input.MemoryRecordCreateInput]): <p>A list of memory record creation inputs to be processed in the batch operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>
+            record_expiry_specification (capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification, optional): <p>The record expiry (long-term memory time-to-live) applied to every record created by this request. Set <code>recordExpiryDurationDays</code> to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The <code>REMOVE</code> action does not apply when creating records.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1384,8 +1384,8 @@ class AsyncMemoryResource:
         """<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be deleted.</p>
-            records: <p>A list of memory record deletion inputs to be processed in the batch operation.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be deleted.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_delete_input.MemoryRecordDeleteInput]): <p>A list of memory record deletion inputs to be processed in the batch operation.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1441,9 +1441,9 @@ class AsyncMemoryResource:
         """<p>Updates multiple memory records with custom content in a single batch operation within the specified memory.</p>
 
         Args:
-            memory_id: <p>The unique ID of the memory resource where records will be updated.</p>
-            records: <p>A list of memory record update inputs to be processed in the batch operation.</p>
-            record_expiry_specification: <p>The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set <code>recordExpiryDurationDays</code> to configure or overwrite the number of days after which the records expire, or set <code>action</code> to <code>REMOVE</code> to clear a previously configured expiry so that the records no longer expire.</p> <p>When you do not provide this value, the service determines each record's expiry from its current state:</p> <ul> <li> <p>If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied <code>recordExpiryDurationDays</code>.</p> </li> <li> <p>If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.</p> </li> </ul> <p>Providing an explicit <code>recordExpiryDurationDays</code> always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.</p>
+            memory_id (str): <p>The unique ID of the memory resource where records will be updated.</p>
+            records (list[capo_bedrock_agentcore.types.memory_record_update_input.MemoryRecordUpdateInput]): <p>A list of memory record update inputs to be processed in the batch operation.</p>
+            record_expiry_specification (capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification, optional): <p>The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set <code>recordExpiryDurationDays</code> to configure or overwrite the number of days after which the records expire, or set <code>action</code> to <code>REMOVE</code> to clear a previously configured expiry so that the records no longer expire.</p> <p>When you do not provide this value, the service determines each record's expiry from its current state:</p> <ul> <li> <p>If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied <code>recordExpiryDurationDays</code>.</p> </li> <li> <p>If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.</p> </li> </ul> <p>Providing an explicit <code>recordExpiryDurationDays</code> always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1524,16 +1524,16 @@ class AsyncMemoryResource:
         """<p>Creates an event in an AgentCore Memory resource. Events represent interactions or activities that occur within a session and are associated with specific actors.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:CreateEvent</code> permission.</p> <p>This operation is subject to request rate limiting.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource in which to create the event.</p>
-            actor_id: <p>The identifier of the actor associated with this event. An actor represents an entity that participates in sessions and generates events.</p>
-            session_id: <p>The identifier of the session in which this event occurs. A session represents a sequence of related events.</p>
-            event_timestamp: <p>The timestamp when the event occurred. If not specified, the current time is used.</p>
-            payload: <p>The content payload of the event. This can include conversational data, JSON data, or binary content.</p>
-            branch: <p>The branch information for this event. Branches allow for organizing events into different conversation threads or paths.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
-            metadata: <p>The key-value metadata to attach to the event.</p>
-            extraction_mode: <p>Controls long-term memory extraction for this event. When set to <code>SKIP</code>, the event is stored in short-term memory but is excluded from long-term memory extraction. If not specified, the event is processed for extraction as usual.</p>
-            extraction_config: <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource in which to create the event.</p>
+            actor_id (str): <p>The identifier of the actor associated with this event. An actor represents an entity that participates in sessions and generates events.</p>
+            session_id (str, optional): <p>The identifier of the session in which this event occurs. A session represents a sequence of related events.</p>
+            event_timestamp (datetime.datetime): <p>The timestamp when the event occurred. If not specified, the current time is used.</p>
+            payload (list[capo_bedrock_agentcore.types.payload_type.PayloadType]): <p>The content payload of the event. This can include conversational data, JSON data, or binary content.</p>
+            branch (capo_bedrock_agentcore.types.branch.Branch, optional): <p>The branch information for this event. Branches allow for organizing events into different conversation threads or paths.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
+            metadata (dict[str, capo_bedrock_agentcore.types.metadata_value.MetadataValue], optional): <p>The key-value metadata to attach to the event.</p>
+            extraction_mode (capo_bedrock_agentcore.types.extraction_mode.ExtractionMode, optional): <p>Controls long-term memory extraction for this event. When set to <code>SKIP</code>, the event is stored in short-term memory but is excluded from long-term memory extraction. If not specified, the event is processed for extraction as usual.</p>
+            extraction_config (capo_bedrock_agentcore.types.extraction_config.ExtractionConfig, optional): <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1626,10 +1626,10 @@ class AsyncMemoryResource:
         """<p>Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteEvent</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to delete the event.</p>
-            session_id: <p>The identifier of the session containing the event to delete.</p>
-            event_id: <p>The identifier of the event to delete.</p>
-            actor_id: <p>The identifier of the actor associated with the event to delete.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to delete the event.</p>
+            session_id (str): <p>The identifier of the session containing the event to delete.</p>
+            event_id (str): <p>The identifier of the event to delete.</p>
+            actor_id (str): <p>The identifier of the actor associated with the event to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1686,9 +1686,9 @@ class AsyncMemoryResource:
         """<p>Deletes a memory record from an AgentCore Memory resource. When you delete a memory record, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteMemoryRecord</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to delete the memory record.</p>
-            memory_record_id: <p>The identifier of the memory record to delete.</p>
-            namespace: <p>The namespace of the memory record to delete. This value is used for IAM condition key authorization.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to delete the memory record.</p>
+            memory_record_id (str): <p>The identifier of the memory record to delete.</p>
+            namespace (str, optional): <p>The namespace of the memory record to delete. This value is used for IAM condition key authorization.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1746,10 +1746,10 @@ class AsyncMemoryResource:
         """<p>Retrieves information about a specific event in an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetEvent</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource containing the event.</p>
-            session_id: <p>The identifier of the session containing the event.</p>
-            actor_id: <p>The identifier of the actor associated with the event.</p>
-            event_id: <p>The identifier of the event to retrieve.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource containing the event.</p>
+            session_id (str): <p>The identifier of the session containing the event.</p>
+            actor_id (str): <p>The identifier of the actor associated with the event.</p>
+            event_id (str): <p>The identifier of the event to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1815,9 +1815,9 @@ class AsyncMemoryResource:
         """<p>Retrieves a specific memory record from an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetMemoryRecord</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource containing the memory record.</p>
-            memory_record_id: <p>The identifier of the memory record to retrieve.</p>
-            namespace: <p>The namespace of the memory record to retrieve. This value is used for IAM condition key authorization.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource containing the memory record.</p>
+            memory_record_id (str): <p>The identifier of the memory record to retrieve.</p>
+            namespace (str, optional): <p>The namespace of the memory record to retrieve. This value is used for IAM condition key authorization.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1897,14 +1897,14 @@ class AsyncMemoryResource:
         """<p>Submits content directly for ingestion to generate long-term memory records in a AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:IngestData</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource to ingest content into.</p>
-            source: <p>The content to ingest. Only inline content is supported.</p>
-            content_timestamp: <p>The timestamp of when the content occurred.</p>
-            actor_id: <p>The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.</p>
-            session_id: <p>The identifier of the session that the content belongs to. If not provided, a session identifier is generated and returned in the response.</p>
-            extraction_config: <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
-            metadata: <p>The key-value metadata to attach to the content.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource to ingest content into.</p>
+            source (capo_bedrock_agentcore.types.content_source.ContentSource): <p>The content to ingest. Only inline content is supported.</p>
+            content_timestamp (datetime.datetime): <p>The timestamp of when the content occurred.</p>
+            actor_id (str): <p>The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.</p>
+            session_id (str, optional): <p>The identifier of the session that the content belongs to. If not provided, a session identifier is generated and returned in the response.</p>
+            extraction_config (capo_bedrock_agentcore.types.extraction_config.ExtractionConfig, optional): <p>The extraction configuration for long-term memory records. Use this parameter to specify namespace variable keys and their values for namespace substitution during extraction.</p>
+            metadata (dict[str, capo_bedrock_agentcore.types.metadata_value.MetadataValue], optional): <p>The key-value metadata to attach to the content.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, AgentCore ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -1982,9 +1982,9 @@ class AsyncMemoryResource:
         """<p>Lists all actors in an AgentCore Memory resource. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListActors</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list actors.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list actors.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2052,13 +2052,13 @@ class AsyncMemoryResource:
         """<p>Lists events in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListEvents</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list events.</p>
-            session_id: <p>The identifier of the session for which to list events.</p>
-            actor_id: <p>The identifier of the actor for which to list events.</p>
-            include_payloads: <p>Specifies whether to include event payloads in the response. Set to true to include payloads, or false to exclude them.</p>
-            filter: <p>Filter criteria to apply when listing events.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list events.</p>
+            session_id (str): <p>The identifier of the session for which to list events.</p>
+            actor_id (str): <p>The identifier of the actor for which to list events.</p>
+            include_payloads (bool, optional): <p>Specifies whether to include event payloads in the response. Set to true to include payloads, or false to exclude them.</p>
+            filter (capo_bedrock_agentcore.types.filter_input.FilterInput, optional): <p>Filter criteria to apply when listing events.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2137,10 +2137,10 @@ class AsyncMemoryResource:
         """<p>Lists all long-term memory extraction jobs that are eligible to be started with optional filtering.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListMemoryExtractionJobs</code> permission.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory to list extraction jobs for.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            filter: <p>Filter criteria to apply when listing extraction jobs.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            memory_id (str): <p>The unique identifier of the memory to list extraction jobs for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            filter (capo_bedrock_agentcore.types.extraction_job_filter_input.ExtractionJobFilterInput, optional): <p>Filter criteria to apply when listing extraction jobs.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2213,13 +2213,13 @@ class AsyncMemoryResource:
         """<p>Lists memory records in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListMemoryRecords</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list memory records.</p>
-            namespace: <p>The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            namespace_path: <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            memory_strategy_id: <p>The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            metadata_filters: <p>A list of metadata filter expressions to scope the returned memory records.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list memory records.</p>
+            namespace (str, optional): <p>The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            namespace_path (str, optional): <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            memory_strategy_id (str, optional): <p>The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            metadata_filters (list[capo_bedrock_agentcore.types.memory_metadata_filter_expression.MemoryMetadataFilterExpression], optional): <p>A list of metadata filter expressions to scope the returned memory records.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2303,11 +2303,11 @@ class AsyncMemoryResource:
         """<p>Lists sessions in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>Empty sessions are automatically deleted after one day.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:ListSessions</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource for which to list sessions.</p>
-            actor_id: <p>The identifier of the actor for which to list sessions. </p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            filter: <p>Filter criteria to apply when listing sessions.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource for which to list sessions.</p>
+            actor_id (str): <p>The identifier of the actor for which to list sessions. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            filter (capo_bedrock_agentcore.types.session_filter.SessionFilter, optional): <p>Filter criteria to apply when listing sessions.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2377,12 +2377,12 @@ class AsyncMemoryResource:
         """<p>Searches for and retrieves memory records from an AgentCore Memory resource based on specified search criteria. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:RetrieveMemoryRecords</code> permission.</p>
 
         Args:
-            memory_id: <p>The identifier of the AgentCore Memory resource from which to retrieve memory records.</p>
-            namespace: <p>The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            namespace_path: <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
-            search_criteria: <p>The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            memory_id (str): <p>The identifier of the AgentCore Memory resource from which to retrieve memory records.</p>
+            namespace (str, optional): <p>The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            namespace_path (str, optional): <p>Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either <code>namespace</code> or <code>namespacePath</code> is required.</p>
+            search_criteria (capo_bedrock_agentcore.types.search_criteria.SearchCriteria): <p>The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -2468,9 +2468,9 @@ class AsyncMemoryResource:
         """<p> Starts a memory extraction job that processes events that failed extraction previously in an AgentCore Memory resource and produces structured memory records. When earlier extraction attempts have left events unprocessed, this job will pick up and extract those as well. </p> <p>To use this operation, you must have the <code>bedrock-agentcore:StartMemoryExtractionJob</code> permission.</p>
 
         Args:
-            memory_id: <p>The unique identifier of the memory for which to start extraction jobs.</p>
-            extraction_job: <p>Extraction job to start in this operation.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotent processing of the request.</p>
+            memory_id (str): <p>The unique identifier of the memory for which to start extraction jobs.</p>
+            extraction_job (capo_bedrock_agentcore.types.extraction_job.ExtractionJob): <p>Extraction job to start in this operation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotent processing of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

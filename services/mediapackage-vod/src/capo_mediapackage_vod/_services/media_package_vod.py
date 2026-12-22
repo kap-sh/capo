@@ -211,7 +211,7 @@ class MediaPackageVodClient:
         """Changes the packaging group's properities to configure log subscription
 
         Args:
-            id: The ID of a MediaPackage VOD PackagingGroup resource.
+            id (str): The ID of a MediaPackage VOD PackagingGroup resource.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -272,11 +272,11 @@ class MediaPackageVodClient:
         """Creates a new MediaPackage VOD Asset resource.
 
         Args:
-            id: The unique identifier for the Asset.
-            packaging_group_id: The ID of the PackagingGroup for the Asset.
-            resource_id: The resource ID to include in SPEKE key requests.
-            source_arn: ARN of the source object in S3.
-            source_role_arn: The IAM role ARN used to access the source S3 bucket.
+            id (str, optional): The unique identifier for the Asset.
+            packaging_group_id (str, optional): The ID of the PackagingGroup for the Asset.
+            resource_id (str, optional): The resource ID to include in SPEKE key requests.
+            source_arn (str, optional): ARN of the source object in S3.
+            source_role_arn (str, optional): The IAM role ARN used to access the source S3 bucket.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -352,8 +352,8 @@ class MediaPackageVodClient:
         """Creates a new MediaPackage VOD PackagingConfiguration resource.
 
         Args:
-            id: The ID of the PackagingConfiguration.
-            packaging_group_id: The ID of a PackagingGroup.
+            id (str, optional): The ID of the PackagingConfiguration.
+            packaging_group_id (str, optional): The ID of a PackagingGroup.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -422,7 +422,7 @@ class MediaPackageVodClient:
         """Creates a new MediaPackage VOD PackagingGroup resource.
 
         Args:
-            id: The ID of the PackagingGroup.
+            id (str, optional): The ID of the PackagingGroup.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -478,7 +478,7 @@ class MediaPackageVodClient:
         """Deletes an existing MediaPackage VOD Asset resource.
 
         Args:
-            id: The ID of the MediaPackage VOD Asset resource to delete.
+            id (str): The ID of the MediaPackage VOD Asset resource to delete.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -528,7 +528,7 @@ class MediaPackageVodClient:
         """Deletes a MediaPackage VOD PackagingConfiguration resource.
 
         Args:
-            id: The ID of the MediaPackage VOD PackagingConfiguration resource to delete.
+            id (str): The ID of the MediaPackage VOD PackagingConfiguration resource to delete.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -578,7 +578,7 @@ class MediaPackageVodClient:
         """Deletes a MediaPackage VOD PackagingGroup resource.
 
         Args:
-            id: The ID of the MediaPackage VOD PackagingGroup resource to delete.
+            id (str): The ID of the MediaPackage VOD PackagingGroup resource to delete.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -628,7 +628,7 @@ class MediaPackageVodClient:
         """Returns a description of a MediaPackage VOD Asset resource.
 
         Args:
-            id: The ID of an MediaPackage VOD Asset resource.
+            id (str): The ID of an MediaPackage VOD Asset resource.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -678,7 +678,7 @@ class MediaPackageVodClient:
         """Returns a description of a MediaPackage VOD PackagingConfiguration resource.
 
         Args:
-            id: The ID of a MediaPackage VOD PackagingConfiguration resource.
+            id (str): The ID of a MediaPackage VOD PackagingConfiguration resource.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -728,7 +728,7 @@ class MediaPackageVodClient:
         """Returns a description of a MediaPackage VOD PackagingGroup resource.
 
         Args:
-            id: The ID of a MediaPackage VOD PackagingGroup resource.
+            id (str): The ID of a MediaPackage VOD PackagingGroup resource.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -784,9 +784,9 @@ class MediaPackageVodClient:
         """Returns a collection of MediaPackage VOD Asset resources.
 
         Args:
-            max_results: Upper bound on number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
-            packaging_group_id: Returns Assets associated with the specified PackagingGroup.
+            max_results (int, optional): Upper bound on number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
+            packaging_group_id (str, optional): Returns Assets associated with the specified PackagingGroup.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -874,9 +874,9 @@ class MediaPackageVodClient:
         """Returns a collection of MediaPackage VOD PackagingConfiguration resources.
 
         Args:
-            max_results: Upper bound on number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
-            packaging_group_id: Returns MediaPackage VOD PackagingConfigurations associated with the specified PackagingGroup.
+            max_results (int, optional): Upper bound on number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
+            packaging_group_id (str, optional): Returns MediaPackage VOD PackagingConfigurations associated with the specified PackagingGroup.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -961,8 +961,8 @@ class MediaPackageVodClient:
         """Returns a collection of MediaPackage VOD PackagingGroup resources.
 
         Args:
-            max_results: Upper bound on number of records to return.
-            next_token: A token used to resume pagination from the end of a previous request.
+            max_results (int, optional): Upper bound on number of records to return.
+            next_token (str, optional): A token used to resume pagination from the end of a previous request.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.
@@ -1038,7 +1038,7 @@ class MediaPackageVodClient:
         """Returns a list of the tags assigned to the specified resource.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
 
         Raises:
             capo_mediapackage_vod.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1085,8 +1085,8 @@ class MediaPackageVodClient:
         """Adds tags to the specified resource. You can specify one or more tags to add.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
-            tags: A collection of tags associated with a resource
+            resource_arn (str): The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
+            tags (dict[str, str], optional): A collection of tags associated with a resource
 
         Raises:
             capo_mediapackage_vod.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1133,8 +1133,8 @@ class MediaPackageVodClient:
         """Removes tags from the specified resource. You can specify one or more tags to remove.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
-            tag_keys: A comma-separated list of the tag keys to remove from the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) for the resource. You can get this from the response to any request to the resource.
+            tag_keys (list[str], optional): A comma-separated list of the tag keys to remove from the resource.
 
         Raises:
             capo_mediapackage_vod.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1181,7 +1181,7 @@ class MediaPackageVodClient:
         """Updates a specific packaging group. You can't change the id attribute or any other system-generated attributes.
 
         Args:
-            id: The ID of a MediaPackage VOD PackagingGroup resource.
+            id (str): The ID of a MediaPackage VOD PackagingGroup resource.
 
         Raises:
             capo_mediapackage_vod.errors.forbidden_exception.ForbiddenException: The client is not authorized to access the requested resource.

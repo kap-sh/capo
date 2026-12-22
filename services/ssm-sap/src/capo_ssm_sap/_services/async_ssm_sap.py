@@ -253,9 +253,9 @@ class AsyncSsmSapClient:
         """<p>Removes permissions associated with the target database.</p>
 
         Args:
-            action_type: <p>Delete or restore the permissions on the target database.</p>
-            source_resource_arn: <p>The Amazon Resource Name (ARN) of the source resource.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            action_type (capo_ssm_sap.types.permission_action_type.PermissionActionType, optional): <p>Delete or restore the permissions on the target database.</p>
+            source_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the source resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -307,7 +307,7 @@ class AsyncSsmSapClient:
         """<p>Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
+            application_id (str): <p>The ID of the application.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -361,9 +361,9 @@ class AsyncSsmSapClient:
         """<p>Gets an application registered with AWS Systems Manager for SAP. It also returns the components of the application.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            application_arn: <p>The Amazon Resource Name (ARN) of the application. </p>
-            app_registry_arn: <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
+            application_id (str, optional): <p>The ID of the application.</p>
+            application_arn (str, optional): <p>The Amazon Resource Name (ARN) of the application. </p>
+            app_registry_arn (str, optional): <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -415,8 +415,8 @@ class AsyncSsmSapClient:
         """<p>Gets the component of an application registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            component_id: <p>The ID of the component.</p>
+            application_id (str): <p>The ID of the application.</p>
+            component_id (str): <p>The ID of the component.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -465,7 +465,7 @@ class AsyncSsmSapClient:
         """<p>Gets the details of a configuration check operation by specifying the operation ID.</p>
 
         Args:
-            operation_id: <p>The ID of the configuration check operation.</p>
+            operation_id (str): <p>The ID of the configuration check operation.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -517,10 +517,10 @@ class AsyncSsmSapClient:
         """<p>Gets the SAP HANA database of an application registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            component_id: <p>The ID of the component.</p>
-            database_id: <p>The ID of the database.</p>
-            database_arn: <p>The Amazon Resource Name (ARN) of the database.</p>
+            application_id (str, optional): <p>The ID of the application.</p>
+            component_id (str, optional): <p>The ID of the component.</p>
+            database_id (str, optional): <p>The ID of the database.</p>
+            database_arn (str, optional): <p>The Amazon Resource Name (ARN) of the database.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -581,7 +581,7 @@ class AsyncSsmSapClient:
         """<p>Gets the details of an operation by specifying the operation ID.</p>
 
         Args:
-            operation_id: <p>The ID of the operation.</p>
+            operation_id (str): <p>The ID of the operation.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -633,8 +633,8 @@ class AsyncSsmSapClient:
         """<p>Gets permissions associated with the target database.</p>
 
         Args:
-            action_type: <p/>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            action_type (capo_ssm_sap.types.permission_action_type.PermissionActionType, optional): <p/>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -686,9 +686,9 @@ class AsyncSsmSapClient:
         """<p>Lists all the applications registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            filters: <p>The filter of name, value, and operator.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            filters (list[capo_ssm_sap.types.filter.Filter], optional): <p>The filter of name, value, and operator.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -768,9 +768,9 @@ class AsyncSsmSapClient:
         """<p>Lists all the components registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p> <p>If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
+            application_id (str, optional): <p>The ID of the application.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p> <p>If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -850,8 +850,8 @@ class AsyncSsmSapClient:
         """<p>Lists all configuration check types supported by AWS Systems Manager for SAP.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -928,11 +928,11 @@ class AsyncSsmSapClient:
         """<p>Lists the configuration check operations performed by AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            list_mode: <p>The mode for listing configuration check operations. Defaults to "LATEST_PER_CHECK".</p> <ul> <li> <p>LATEST_PER_CHECK - Will list the latest configuration check operation per check type.</p> </li> <li> <p>ALL_OPERATIONS - Will list all configuration check operations performed on the application.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
-            filters: <p>The filters of an operation.</p>
+            application_id (str): <p>The ID of the application.</p>
+            list_mode (capo_ssm_sap.types.configuration_check_operation_listing_mode.ConfigurationCheckOperationListingMode, optional): <p>The mode for listing configuration check operations. Defaults to "LATEST_PER_CHECK".</p> <ul> <li> <p>LATEST_PER_CHECK - Will list the latest configuration check operation per check type.</p> </li> <li> <p>ALL_OPERATIONS - Will list all configuration check operations performed on the application.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            filters (list[capo_ssm_sap.types.filter.Filter], optional): <p>The filters of an operation.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1023,10 +1023,10 @@ class AsyncSsmSapClient:
         """<p>Lists the SAP HANA databases of an application registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            component_id: <p>The ID of the component.</p>
-            next_token: <p>The token for the next page of results. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value. If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
+            application_id (str, optional): <p>The ID of the application.</p>
+            component_id (str, optional): <p>The ID of the component.</p>
+            next_token (str, optional): <p>The token for the next page of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value. If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1111,10 +1111,10 @@ class AsyncSsmSapClient:
         """<p>Returns a list of operations events.</p> <p>Available parameters include <code>OperationID</code>, as well as optional parameters <code>MaxResults</code>, <code>NextToken</code>, and <code>Filters</code>.</p>
 
         Args:
-            operation_id: <p>The ID of the operation.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p> <p>If you do not specify a value for <code>MaxResults</code>, the request returns 50 items per page by default.</p>
-            next_token: <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
-            filters: <p>Optionally specify filters to narrow the returned operation event items.</p> <p>Valid filter names include <code>status</code>, <code>resourceID</code>, and <code>resourceType</code>. The valid operator for all three filters is <code>Equals</code>.</p>
+            operation_id (str): <p>The ID of the operation.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p> <p>If you do not specify a value for <code>MaxResults</code>, the request returns 50 items per page by default.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+            filters (list[capo_ssm_sap.types.filter.Filter], optional): <p>Optionally specify filters to narrow the returned operation event items.</p> <p>Valid filter names include <code>status</code>, <code>resourceID</code>, and <code>resourceType</code>. The valid operator for all three filters is <code>Equals</code>.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1196,10 +1196,10 @@ class AsyncSsmSapClient:
         """<p>Lists the operations performed by AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value. If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
-            next_token: <p>The token for the next page of results. </p>
-            filters: <p>The filters of an operation.</p>
+            application_id (str): <p>The ID of the application.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value. If you do not specify a value for MaxResults, the request returns 50 items per page by default.</p>
+            next_token (str, optional): <p>The token for the next page of results. </p>
+            filters (list[capo_ssm_sap.types.filter.Filter], optional): <p>The filters of an operation.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1280,9 +1280,9 @@ class AsyncSsmSapClient:
         """<p>Lists the sub-check results of a specified configuration check operation.</p>
 
         Args:
-            operation_id: <p>The ID of the configuration check operation.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            operation_id (str): <p>The ID of the configuration check operation.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1359,9 +1359,9 @@ class AsyncSsmSapClient:
         """<p>Lists the rules of a specified sub-check belonging to a configuration check operation.</p>
 
         Args:
-            sub_check_result_id: <p>The ID of the sub check result.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            sub_check_result_id (str): <p>The ID of the sub check result.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1438,7 +1438,7 @@ class AsyncSsmSapClient:
         """<p>Lists all tags on an SAP HANA application and/or database registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1490,9 +1490,9 @@ class AsyncSsmSapClient:
         """<p>Adds permissions to the target database.</p>
 
         Args:
-            action_type: <p/>
-            source_resource_arn: <p/>
-            resource_arn: <p/>
+            action_type (capo_ssm_sap.types.permission_action_type.PermissionActionType): <p/>
+            source_resource_arn (str): <p/>
+            resource_arn (str): <p/>
 
         Raises:
             capo_ssm_sap.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1556,15 +1556,15 @@ class AsyncSsmSapClient:
         """<p>Register an SAP application with AWS Systems Manager for SAP. You must meet the following requirements before registering. </p> <p>The SAP application you want to register with AWS Systems Manager for SAP is running on Amazon EC2.</p> <p>AWS Systems Manager Agent must be setup on an Amazon EC2 instance along with the required IAM permissions.</p> <p>Amazon EC2 instance(s) must have access to the secrets created in AWS Secrets Manager to manage SAP applications and components.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            application_type: <p>The type of the application.</p>
-            instances: <p>The Amazon EC2 instances on which your SAP application is running.</p>
-            sap_instance_number: <p>The SAP instance number of the application.</p>
-            sid: <p>The System ID of the application.</p>
-            tags: <p>The tags to be attached to the SAP application.</p>
-            credentials: <p>The credentials of the SAP application.</p>
-            database_arn: <p>The Amazon Resource Name of the SAP HANA database.</p>
-            components_info: <p>This is an optional parameter for component details to which the SAP ABAP application is attached, such as Web Dispatcher.</p> <p>This is an array of ApplicationComponent objects. You may input 0 to 5 items.</p>
+            application_id (str): <p>The ID of the application.</p>
+            application_type (capo_ssm_sap.types.application_type.ApplicationType): <p>The type of the application.</p>
+            instances (list[str]): <p>The Amazon EC2 instances on which your SAP application is running.</p>
+            sap_instance_number (str, optional): <p>The SAP instance number of the application.</p>
+            sid (str, optional): <p>The System ID of the application.</p>
+            tags (dict[str, str], optional): <p>The tags to be attached to the SAP application.</p>
+            credentials (list[capo_ssm_sap.types.application_credential.ApplicationCredential], optional): <p>The credentials of the SAP application.</p>
+            database_arn (str, optional): <p>The Amazon Resource Name of the SAP HANA database.</p>
+            components_info (list[capo_ssm_sap.types.component_info.ComponentInfo], optional): <p>This is an optional parameter for component details to which the SAP ABAP application is attached, such as Web Dispatcher.</p> <p>This is an array of ApplicationComponent objects. You may input 0 to 5 items.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1637,7 +1637,7 @@ class AsyncSsmSapClient:
         """<p>Request is an operation which starts an application.</p> <p>Parameter <code>ApplicationId</code> is required.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
+            application_id (str): <p>The ID of the application.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1686,7 +1686,7 @@ class AsyncSsmSapClient:
         """<p>Refreshes a registered application.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
+            application_id (str): <p>The ID of the application.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1739,8 +1739,8 @@ class AsyncSsmSapClient:
         """<p>Initiates configuration check operations against a specified application.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            configuration_check_ids: <p>The list of configuration checks to perform.</p>
+            application_id (str): <p>The ID of the application.</p>
+            configuration_check_ids (list[capo_ssm_sap.types.configuration_check_type.ConfigurationCheckType], optional): <p>The list of configuration checks to perform.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1795,9 +1795,9 @@ class AsyncSsmSapClient:
         """<p>Request is an operation to stop an application.</p> <p>Parameter <code>ApplicationId</code> is required. Parameters <code>StopConnectedEntity</code> and <code>IncludeEc2InstanceShutdown</code> are optional.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            stop_connected_entity: <p>Specify the <code>ConnectedEntityType</code>. Accepted type is <code>DBMS</code>.</p> <p>If this parameter is included, the connected DBMS (Database Management System) will be stopped.</p>
-            include_ec2_instance_shutdown: <p>Boolean. If included and if set to <code>True</code>, the StopApplication operation will shut down the associated Amazon EC2 instance in addition to the application.</p>
+            application_id (str): <p>The ID of the application.</p>
+            stop_connected_entity (capo_ssm_sap.types.connected_entity_type.ConnectedEntityType, optional): <p>Specify the <code>ConnectedEntityType</code>. Accepted type is <code>DBMS</code>.</p> <p>If this parameter is included, the connected DBMS (Database Management System) will be stopped.</p>
+            include_ec2_instance_shutdown (bool, optional): <p>Boolean. If included and if set to <code>True</code>, the StopApplication operation will shut down the associated Amazon EC2 instance in addition to the application.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1851,8 +1851,8 @@ class AsyncSsmSapClient:
         """<p>Creates tag for a resource by specifying the ARN.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags on a resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags on a resource.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1902,8 +1902,8 @@ class AsyncSsmSapClient:
         """<p>Delete the tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>Adds/updates or removes credentials for applications registered with AWS Systems Manager for SAP.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>Adds/updates or removes credentials for applications registered with AWS Systems Manager for SAP.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>
@@ -1960,11 +1960,11 @@ class AsyncSsmSapClient:
         """<p>Updates the settings of an application registered with AWS Systems Manager for SAP.</p>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            credentials_to_add_or_update: <p>The credentials to be added or updated.</p>
-            credentials_to_remove: <p>The credentials to be removed.</p>
-            backint: <p>Installation of AWS Backint Agent for SAP HANA.</p>
-            database_arn: <p>The Amazon Resource Name of the SAP HANA database that replaces the current SAP HANA connection with the SAP_ABAP application.</p>
+            application_id (str): <p>The ID of the application.</p>
+            credentials_to_add_or_update (list[capo_ssm_sap.types.application_credential.ApplicationCredential], optional): <p>The credentials to be added or updated.</p>
+            credentials_to_remove (list[capo_ssm_sap.types.application_credential.ApplicationCredential], optional): <p>The credentials to be removed.</p>
+            backint (capo_ssm_sap.types.backint_config.BackintConfig, optional): <p>Installation of AWS Backint Agent for SAP HANA.</p>
+            database_arn (str, optional): <p>The Amazon Resource Name of the SAP HANA database that replaces the current SAP HANA connection with the SAP_ABAP application.</p>
 
         Raises:
             capo_ssm_sap.errors.conflict_exception.ConflictException: <p>A conflict has occurred.</p>

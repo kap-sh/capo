@@ -128,28 +128,28 @@ class DbClusterResource:
         """<p>Creates a new Timestream for InfluxDB cluster.</p>
 
         Args:
-            name: <p>The name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB cluster names must be unique per customer and per region.</p>
-            username: <p>The username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. For example, my-user1. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
-            password: <p>The password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
-            organization: <p>The name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users.</p>
-            bucket: <p>The name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization.</p>
-            port: <p>The port number on which InfluxDB accepts connections.</p> <p>Valid Values: 1024-65535</p> <p>Default: 8086 for InfluxDB v2, 8181 for InfluxDB v3</p> <p>Constraints: The value can't be 2375-2376, 7788-7799, 8090, or 51678-51680</p>
-            db_parameter_group_identifier: <p>The ID of the DB parameter group to assign to your DB cluster. DB parameter groups specify how the database is configured. For example, DB parameter groups can specify the limit for query concurrency.</p>
-            db_instance_type: <p>The Timestream for InfluxDB DB instance type to run InfluxDB on.</p> <p>Optional when you define the cluster topology with deploymentConfiguration, because the instance type is then specified per node group.</p>
-            db_storage_type: <p>The Timestream for InfluxDB DB storage type to read and write InfluxDB data.</p> <p>You can choose between three different types of provisioned Influx IOPS Included storage according to your workload requirements:</p> <ul> <li> <p>Influx I/O Included 3000 IOPS</p> </li> <li> <p>Influx I/O Included 12000 IOPS</p> </li> <li> <p>Influx I/O Included 16000 IOPS</p> </li> </ul>
-            allocated_storage: <p>The amount of storage to allocate for your DB storage type in GiB (gibibytes).</p>
-            network_type: <p>Specifies whether the network type of the Timestream for InfluxDB cluster is IPv4, which can communicate over IPv4 protocol only, or DUAL, which can communicate over both IPv4 and IPv6 protocols.</p>
-            publicly_accessible: <p>Configures the Timestream for InfluxDB cluster with a public IP to facilitate access from outside the VPC.</p>
-            vpc_subnet_ids: <p>A list of VPC subnet IDs to associate with the DB cluster. Provide at least two VPC subnet IDs in different Availability Zones when deploying with a Multi-AZ standby.</p>
-            vpc_security_group_ids: <p>A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster.</p>
-            deployment_type: <p>Specifies the type of cluster to create.</p>
-            deployment_configuration: <p>The compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to allocate compute per function: ingest, query, compaction, and processing. A deployment configuration becomes the source of truth for the cluster's topology. Timestream for InfluxDB then ignores any node-count parameters in the associated DB parameter group.</p>
-            failover_mode: <p>Specifies the behavior of failure recovery when the primary node of the cluster fails.</p>
-            log_delivery_configuration: <p>Configuration for sending InfluxDB engine logs to a specified S3 bucket.</p>
-            maintenance_schedule: <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
-            db_backup_configurations: <p>A list of backup configurations to enable automated backups for the DB cluster.</p>
-            kms_key_id: <p>The Amazon Web Services KMS key identifier to use for encryption of the DB cluster. Can be a key ID, key ARN, alias name, or alias ARN.</p>
-            tags: <p>A list of key-value pairs to associate with the DB instance.</p>
+            name (str): <p>The name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB cluster names must be unique per customer and per region.</p>
+            username (str, optional): <p>The username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. For example, my-user1. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
+            password (str, optional): <p>The password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
+            organization (str, optional): <p>The name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users.</p>
+            bucket (str, optional): <p>The name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization.</p>
+            port (int, optional): <p>The port number on which InfluxDB accepts connections.</p> <p>Valid Values: 1024-65535</p> <p>Default: 8086 for InfluxDB v2, 8181 for InfluxDB v3</p> <p>Constraints: The value can't be 2375-2376, 7788-7799, 8090, or 51678-51680</p>
+            db_parameter_group_identifier (str, optional): <p>The ID of the DB parameter group to assign to your DB cluster. DB parameter groups specify how the database is configured. For example, DB parameter groups can specify the limit for query concurrency.</p>
+            db_instance_type (capo_timestream_influxdb.types.db_instance_type.DbInstanceType, optional): <p>The Timestream for InfluxDB DB instance type to run InfluxDB on.</p> <p>Optional when you define the cluster topology with deploymentConfiguration, because the instance type is then specified per node group.</p>
+            db_storage_type (capo_timestream_influxdb.types.db_storage_type.DbStorageType, optional): <p>The Timestream for InfluxDB DB storage type to read and write InfluxDB data.</p> <p>You can choose between three different types of provisioned Influx IOPS Included storage according to your workload requirements:</p> <ul> <li> <p>Influx I/O Included 3000 IOPS</p> </li> <li> <p>Influx I/O Included 12000 IOPS</p> </li> <li> <p>Influx I/O Included 16000 IOPS</p> </li> </ul>
+            allocated_storage (int, optional): <p>The amount of storage to allocate for your DB storage type in GiB (gibibytes).</p>
+            network_type (capo_timestream_influxdb.types.network_type.NetworkType, optional): <p>Specifies whether the network type of the Timestream for InfluxDB cluster is IPv4, which can communicate over IPv4 protocol only, or DUAL, which can communicate over both IPv4 and IPv6 protocols.</p>
+            publicly_accessible (bool, optional): <p>Configures the Timestream for InfluxDB cluster with a public IP to facilitate access from outside the VPC.</p>
+            vpc_subnet_ids (list[str]): <p>A list of VPC subnet IDs to associate with the DB cluster. Provide at least two VPC subnet IDs in different Availability Zones when deploying with a Multi-AZ standby.</p>
+            vpc_security_group_ids (list[str]): <p>A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster.</p>
+            deployment_type (capo_timestream_influxdb.types.cluster_deployment_type.ClusterDeploymentType, optional): <p>Specifies the type of cluster to create.</p>
+            deployment_configuration (capo_timestream_influxdb.types.deployment_configuration.DeploymentConfiguration, optional): <p>The compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to allocate compute per function: ingest, query, compaction, and processing. A deployment configuration becomes the source of truth for the cluster's topology. Timestream for InfluxDB then ignores any node-count parameters in the associated DB parameter group.</p>
+            failover_mode (capo_timestream_influxdb.types.failover_mode.FailoverMode, optional): <p>Specifies the behavior of failure recovery when the primary node of the cluster fails.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>Configuration for sending InfluxDB engine logs to a specified S3 bucket.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to enable automated backups for the DB cluster.</p>
+            kms_key_id (str, optional): <p>The Amazon Web Services KMS key identifier to use for encryption of the DB cluster. Can be a key ID, key ARN, alias name, or alias ARN.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the DB instance.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -252,7 +252,7 @@ class DbClusterResource:
         """<p>Retrieves information about a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to retrieve.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to retrieve.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -325,15 +325,15 @@ class DbClusterResource:
         """<p>Updates a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to update.</p>
-            log_delivery_configuration: <p>The log delivery configuration to apply to the DB cluster.</p>
-            db_parameter_group_identifier: <p>Update the DB cluster to use the specified DB parameter group.</p>
-            port: <p>Update the DB cluster to use the specified port.</p>
-            db_instance_type: <p>Update the DB cluster to use the specified DB instance Type.</p> <p>You can't specify both dbInstanceType and deploymentConfiguration in the same request. When you use deploymentConfiguration, the instance type is specified per node group.</p>
-            deployment_configuration: <p>The updated compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to change the cluster's topology or scale its compute in a single call. You can't specify both deploymentConfiguration and dbInstanceType in the same request. When you provide a deployment configuration, Timestream for InfluxDB ignores any node-count parameters in the associated DB parameter group.</p>
-            failover_mode: <p>Update the DB cluster's failover behavior.</p>
-            maintenance_schedule: <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
-            db_backup_configurations: <p>A list of backup configurations to update for the DB cluster.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to update.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>The log delivery configuration to apply to the DB cluster.</p>
+            db_parameter_group_identifier (str, optional): <p>Update the DB cluster to use the specified DB parameter group.</p>
+            port (int, optional): <p>Update the DB cluster to use the specified port.</p>
+            db_instance_type (capo_timestream_influxdb.types.db_instance_type.DbInstanceType, optional): <p>Update the DB cluster to use the specified DB instance Type.</p> <p>You can't specify both dbInstanceType and deploymentConfiguration in the same request. When you use deploymentConfiguration, the instance type is specified per node group.</p>
+            deployment_configuration (capo_timestream_influxdb.types.deployment_configuration.DeploymentConfiguration, optional): <p>The updated compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to change the cluster's topology or scale its compute in a single call. You can't specify both deploymentConfiguration and dbInstanceType in the same request. When you provide a deployment configuration, Timestream for InfluxDB ignores any node-count parameters in the associated DB parameter group.</p>
+            failover_mode (capo_timestream_influxdb.types.failover_mode.FailoverMode, optional): <p>Update the DB cluster's failover behavior.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to update for the DB cluster.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -402,8 +402,8 @@ class DbClusterResource:
         """<p>Deletes a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster.</p>
-            retain_automated_backups: <p>Specifies whether to retain automated backups after the DB cluster is deleted. If set to true, automated backups are not deleted and can be restored later.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster.</p>
+            retain_automated_backups (bool, optional): <p>Specifies whether to retain automated backups after the DB cluster is deleted. If set to true, automated backups are not deleted and can be restored later.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -460,8 +460,8 @@ class DbClusterResource:
         """<p>Returns a list of Timestream for InfluxDB DB clusters.</p>
 
         Args:
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -518,9 +518,9 @@ class DbClusterResource:
         """<p>Returns a list of Timestream for InfluxDB clusters.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster.</p>
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -578,8 +578,8 @@ class DbClusterResource:
         """<p>Reboots a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to reboot.</p>
-            instance_ids: <p>A list of service-generated unique DB Instance Ids belonging to the DB Cluster to reboot.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to reboot.</p>
+            instance_ids (list[str], optional): <p>A list of service-generated unique DB Instance Ids belonging to the DB Cluster to reboot.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -687,28 +687,28 @@ class AsyncDbClusterResource:
         """<p>Creates a new Timestream for InfluxDB cluster.</p>
 
         Args:
-            name: <p>The name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB cluster names must be unique per customer and per region.</p>
-            username: <p>The username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. For example, my-user1. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
-            password: <p>The password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
-            organization: <p>The name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users.</p>
-            bucket: <p>The name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization.</p>
-            port: <p>The port number on which InfluxDB accepts connections.</p> <p>Valid Values: 1024-65535</p> <p>Default: 8086 for InfluxDB v2, 8181 for InfluxDB v3</p> <p>Constraints: The value can't be 2375-2376, 7788-7799, 8090, or 51678-51680</p>
-            db_parameter_group_identifier: <p>The ID of the DB parameter group to assign to your DB cluster. DB parameter groups specify how the database is configured. For example, DB parameter groups can specify the limit for query concurrency.</p>
-            db_instance_type: <p>The Timestream for InfluxDB DB instance type to run InfluxDB on.</p> <p>Optional when you define the cluster topology with deploymentConfiguration, because the instance type is then specified per node group.</p>
-            db_storage_type: <p>The Timestream for InfluxDB DB storage type to read and write InfluxDB data.</p> <p>You can choose between three different types of provisioned Influx IOPS Included storage according to your workload requirements:</p> <ul> <li> <p>Influx I/O Included 3000 IOPS</p> </li> <li> <p>Influx I/O Included 12000 IOPS</p> </li> <li> <p>Influx I/O Included 16000 IOPS</p> </li> </ul>
-            allocated_storage: <p>The amount of storage to allocate for your DB storage type in GiB (gibibytes).</p>
-            network_type: <p>Specifies whether the network type of the Timestream for InfluxDB cluster is IPv4, which can communicate over IPv4 protocol only, or DUAL, which can communicate over both IPv4 and IPv6 protocols.</p>
-            publicly_accessible: <p>Configures the Timestream for InfluxDB cluster with a public IP to facilitate access from outside the VPC.</p>
-            vpc_subnet_ids: <p>A list of VPC subnet IDs to associate with the DB cluster. Provide at least two VPC subnet IDs in different Availability Zones when deploying with a Multi-AZ standby.</p>
-            vpc_security_group_ids: <p>A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster.</p>
-            deployment_type: <p>Specifies the type of cluster to create.</p>
-            deployment_configuration: <p>The compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to allocate compute per function: ingest, query, compaction, and processing. A deployment configuration becomes the source of truth for the cluster's topology. Timestream for InfluxDB then ignores any node-count parameters in the associated DB parameter group.</p>
-            failover_mode: <p>Specifies the behavior of failure recovery when the primary node of the cluster fails.</p>
-            log_delivery_configuration: <p>Configuration for sending InfluxDB engine logs to a specified S3 bucket.</p>
-            maintenance_schedule: <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
-            db_backup_configurations: <p>A list of backup configurations to enable automated backups for the DB cluster.</p>
-            kms_key_id: <p>The Amazon Web Services KMS key identifier to use for encryption of the DB cluster. Can be a key ID, key ARN, alias name, or alias ARN.</p>
-            tags: <p>A list of key-value pairs to associate with the DB instance.</p>
+            name (str): <p>The name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB cluster names must be unique per customer and per region.</p>
+            username (str, optional): <p>The username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. For example, my-user1. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
+            password (str, optional): <p>The password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. These attributes will be stored in a secret created in Secrets Manager in your account.</p>
+            organization (str, optional): <p>The name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users.</p>
+            bucket (str, optional): <p>The name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization.</p>
+            port (int, optional): <p>The port number on which InfluxDB accepts connections.</p> <p>Valid Values: 1024-65535</p> <p>Default: 8086 for InfluxDB v2, 8181 for InfluxDB v3</p> <p>Constraints: The value can't be 2375-2376, 7788-7799, 8090, or 51678-51680</p>
+            db_parameter_group_identifier (str, optional): <p>The ID of the DB parameter group to assign to your DB cluster. DB parameter groups specify how the database is configured. For example, DB parameter groups can specify the limit for query concurrency.</p>
+            db_instance_type (capo_timestream_influxdb.types.db_instance_type.DbInstanceType, optional): <p>The Timestream for InfluxDB DB instance type to run InfluxDB on.</p> <p>Optional when you define the cluster topology with deploymentConfiguration, because the instance type is then specified per node group.</p>
+            db_storage_type (capo_timestream_influxdb.types.db_storage_type.DbStorageType, optional): <p>The Timestream for InfluxDB DB storage type to read and write InfluxDB data.</p> <p>You can choose between three different types of provisioned Influx IOPS Included storage according to your workload requirements:</p> <ul> <li> <p>Influx I/O Included 3000 IOPS</p> </li> <li> <p>Influx I/O Included 12000 IOPS</p> </li> <li> <p>Influx I/O Included 16000 IOPS</p> </li> </ul>
+            allocated_storage (int, optional): <p>The amount of storage to allocate for your DB storage type in GiB (gibibytes).</p>
+            network_type (capo_timestream_influxdb.types.network_type.NetworkType, optional): <p>Specifies whether the network type of the Timestream for InfluxDB cluster is IPv4, which can communicate over IPv4 protocol only, or DUAL, which can communicate over both IPv4 and IPv6 protocols.</p>
+            publicly_accessible (bool, optional): <p>Configures the Timestream for InfluxDB cluster with a public IP to facilitate access from outside the VPC.</p>
+            vpc_subnet_ids (list[str]): <p>A list of VPC subnet IDs to associate with the DB cluster. Provide at least two VPC subnet IDs in different Availability Zones when deploying with a Multi-AZ standby.</p>
+            vpc_security_group_ids (list[str]): <p>A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster.</p>
+            deployment_type (capo_timestream_influxdb.types.cluster_deployment_type.ClusterDeploymentType, optional): <p>Specifies the type of cluster to create.</p>
+            deployment_configuration (capo_timestream_influxdb.types.deployment_configuration.DeploymentConfiguration, optional): <p>The compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to allocate compute per function: ingest, query, compaction, and processing. A deployment configuration becomes the source of truth for the cluster's topology. Timestream for InfluxDB then ignores any node-count parameters in the associated DB parameter group.</p>
+            failover_mode (capo_timestream_influxdb.types.failover_mode.FailoverMode, optional): <p>Specifies the behavior of failure recovery when the primary node of the cluster fails.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>Configuration for sending InfluxDB engine logs to a specified S3 bucket.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to enable automated backups for the DB cluster.</p>
+            kms_key_id (str, optional): <p>The Amazon Web Services KMS key identifier to use for encryption of the DB cluster. Can be a key ID, key ARN, alias name, or alias ARN.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the DB instance.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -812,7 +812,7 @@ class AsyncDbClusterResource:
         """<p>Retrieves information about a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to retrieve.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to retrieve.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -886,15 +886,15 @@ class AsyncDbClusterResource:
         """<p>Updates a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to update.</p>
-            log_delivery_configuration: <p>The log delivery configuration to apply to the DB cluster.</p>
-            db_parameter_group_identifier: <p>Update the DB cluster to use the specified DB parameter group.</p>
-            port: <p>Update the DB cluster to use the specified port.</p>
-            db_instance_type: <p>Update the DB cluster to use the specified DB instance Type.</p> <p>You can't specify both dbInstanceType and deploymentConfiguration in the same request. When you use deploymentConfiguration, the instance type is specified per node group.</p>
-            deployment_configuration: <p>The updated compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to change the cluster's topology or scale its compute in a single call. You can't specify both deploymentConfiguration and dbInstanceType in the same request. When you provide a deployment configuration, Timestream for InfluxDB ignores any node-count parameters in the associated DB parameter group.</p>
-            failover_mode: <p>Update the DB cluster's failover behavior.</p>
-            maintenance_schedule: <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
-            db_backup_configurations: <p>A list of backup configurations to update for the DB cluster.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to update.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>The log delivery configuration to apply to the DB cluster.</p>
+            db_parameter_group_identifier (str, optional): <p>Update the DB cluster to use the specified DB parameter group.</p>
+            port (int, optional): <p>Update the DB cluster to use the specified port.</p>
+            db_instance_type (capo_timestream_influxdb.types.db_instance_type.DbInstanceType, optional): <p>Update the DB cluster to use the specified DB instance Type.</p> <p>You can't specify both dbInstanceType and deploymentConfiguration in the same request. When you use deploymentConfiguration, the instance type is specified per node group.</p>
+            deployment_configuration (capo_timestream_influxdb.types.deployment_configuration.DeploymentConfiguration, optional): <p>The updated compute topology for the cluster, defined as a set of node groups. Use deploymentConfiguration to change the cluster's topology or scale its compute in a single call. You can't specify both deploymentConfiguration and dbInstanceType in the same request. When you provide a deployment configuration, Timestream for InfluxDB ignores any node-count parameters in the associated DB parameter group.</p>
+            failover_mode (capo_timestream_influxdb.types.failover_mode.FailoverMode, optional): <p>Update the DB cluster's failover behavior.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>Specifies the maintenance schedule for the DB cluster, including the preferred maintenance window and timezone.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to update for the DB cluster.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -964,8 +964,8 @@ class AsyncDbClusterResource:
         """<p>Deletes a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster.</p>
-            retain_automated_backups: <p>Specifies whether to retain automated backups after the DB cluster is deleted. If set to true, automated backups are not deleted and can be restored later.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster.</p>
+            retain_automated_backups (bool, optional): <p>Specifies whether to retain automated backups after the DB cluster is deleted. If set to true, automated backups are not deleted and can be restored later.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1023,8 +1023,8 @@ class AsyncDbClusterResource:
         """<p>Returns a list of Timestream for InfluxDB DB clusters.</p>
 
         Args:
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1082,9 +1082,9 @@ class AsyncDbClusterResource:
         """<p>Returns a list of Timestream for InfluxDB clusters.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster.</p>
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1143,8 +1143,8 @@ class AsyncDbClusterResource:
         """<p>Reboots a Timestream for InfluxDB cluster.</p>
 
         Args:
-            db_cluster_id: <p>Service-generated unique identifier of the DB cluster to reboot.</p>
-            instance_ids: <p>A list of service-generated unique DB Instance Ids belonging to the DB Cluster to reboot.</p>
+            db_cluster_id (str): <p>Service-generated unique identifier of the DB cluster to reboot.</p>
+            instance_ids (list[str], optional): <p>A list of service-generated unique DB Instance Ids belonging to the DB Cluster to reboot.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -367,17 +367,17 @@ class AsyncPersonalizeClient:
         """<p>Generates batch recommendations based on a list of items or users stored in Amazon S3 and exports the recommendations to an Amazon S3 bucket.</p> <p>To generate batch recommendations, specify the ARN of a solution version and an Amazon S3 URI for the input and output data. For user personalization, popular items, and personalized ranking solutions, the batch inference job generates a list of recommended items for each user ID in the input file. For related items solutions, the job generates a list of recommended items for each item ID in the input file.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/getting-batch-recommendations.html">Creating a batch inference job </a>.</p> <p> If you use the Similar-Items recipe, Amazon Personalize can add descriptive themes to batch recommendations. To generate themes, set the job's mode to <code>THEME_GENERATION</code> and specify the name of the field that contains item names in the input data.</p> <p> For more information about generating themes, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/themed-batch-recommendations.html">Batch recommendations with themes from Content Generator </a>. </p> <p>You can't get batch recommendations with the Trending-Now or Next-Best-Action recipes.</p>
 
         Args:
-            job_name: <p>The name of the batch inference job to create.</p>
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version that will be used to generate the batch inference recommendations.</p>
-            filter_arn: <p>The ARN of the filter to apply to the batch inference job. For more information on using filters, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-batch.html">Filtering batch recommendations</a>.</p>
-            num_results: <p>The number of recommendations to retrieve.</p>
-            job_input: <p>The Amazon S3 path that leads to the input file to base your recommendations on. The input material must be in JSON format.</p>
-            job_output: <p>The path to the Amazon S3 bucket where the job's output will be stored.</p>
-            role_arn: <p>The ARN of the Amazon Identity and Access Management role that has permissions to read and write to your input and output Amazon S3 buckets respectively.</p>
-            batch_inference_job_config: <p>The configuration details of a batch inference job.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the batch inference job.</p>
-            batch_inference_job_mode: <p>The mode of the batch inference job. To generate descriptive themes for groups of similar items, set the job mode to <code>THEME_GENERATION</code>. If you don't want to generate themes, use the default <code>BATCH_INFERENCE</code>.</p> <p> When you get batch recommendations with themes, you will incur additional costs. For more information, see <a href="https://aws.amazon.com/personalize/pricing/">Amazon Personalize pricing</a>. </p>
-            theme_generation_config: <p>For theme generation jobs, specify the name of the column in your Items dataset that contains each item's name.</p>
+            job_name (str): <p>The name of the batch inference job to create.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the solution version that will be used to generate the batch inference recommendations.</p>
+            filter_arn (str, optional): <p>The ARN of the filter to apply to the batch inference job. For more information on using filters, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-batch.html">Filtering batch recommendations</a>.</p>
+            num_results (int, optional): <p>The number of recommendations to retrieve.</p>
+            job_input (capo_personalize.types.batch_inference_job_input.BatchInferenceJobInput): <p>The Amazon S3 path that leads to the input file to base your recommendations on. The input material must be in JSON format.</p>
+            job_output (capo_personalize.types.batch_inference_job_output.BatchInferenceJobOutput): <p>The path to the Amazon S3 bucket where the job's output will be stored.</p>
+            role_arn (str): <p>The ARN of the Amazon Identity and Access Management role that has permissions to read and write to your input and output Amazon S3 buckets respectively.</p>
+            batch_inference_job_config (capo_personalize.types.batch_inference_job_config.BatchInferenceJobConfig, optional): <p>The configuration details of a batch inference job.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the batch inference job.</p>
+            batch_inference_job_mode (capo_personalize.types.batch_inference_job_mode.BatchInferenceJobMode, optional): <p>The mode of the batch inference job. To generate descriptive themes for groups of similar items, set the job mode to <code>THEME_GENERATION</code>. If you don't want to generate themes, use the default <code>BATCH_INFERENCE</code>.</p> <p> When you get batch recommendations with themes, you will incur additional costs. For more information, see <a href="https://aws.amazon.com/personalize/pricing/">Amazon Personalize pricing</a>. </p>
+            theme_generation_config (capo_personalize.types.theme_generation_config.ThemeGenerationConfig, optional): <p>For theme generation jobs, specify the name of the column in your Items dataset that contains each item's name.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -463,14 +463,14 @@ class AsyncPersonalizeClient:
         """<p>Creates a batch segment job. The operation can handle up to 50 million records and the input file must be in JSON format. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/recommendations-batch.html">Getting batch recommendations and user segments</a>.</p>
 
         Args:
-            job_name: <p>The name of the batch segment job to create.</p>
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version you want the batch segment job to use to generate batch segments.</p>
-            filter_arn: <p>The ARN of the filter to apply to the batch segment job. For more information on using filters, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-batch.html">Filtering batch recommendations</a>.</p>
-            num_results: <p>The number of predicted users generated by the batch segment job for each line of input data. The maximum number of users per segment is 5 million.</p>
-            job_input: <p>The Amazon S3 path for the input data used to generate the batch segment job.</p>
-            job_output: <p>The Amazon S3 path for the bucket where the job's output will be stored.</p>
-            role_arn: <p>The ARN of the Amazon Identity and Access Management role that has permissions to read and write to your input and output Amazon S3 buckets respectively.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the batch segment job.</p>
+            job_name (str): <p>The name of the batch segment job to create.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the solution version you want the batch segment job to use to generate batch segments.</p>
+            filter_arn (str, optional): <p>The ARN of the filter to apply to the batch segment job. For more information on using filters, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-batch.html">Filtering batch recommendations</a>.</p>
+            num_results (int, optional): <p>The number of predicted users generated by the batch segment job for each line of input data. The maximum number of users per segment is 5 million.</p>
+            job_input (capo_personalize.types.batch_segment_job_input.BatchSegmentJobInput): <p>The Amazon S3 path for the input data used to generate the batch segment job.</p>
+            job_output (capo_personalize.types.batch_segment_job_output.BatchSegmentJobOutput): <p>The Amazon S3 path for the bucket where the job's output will be stored.</p>
+            role_arn (str): <p>The ARN of the Amazon Identity and Access Management role that has permissions to read and write to your input and output Amazon S3 buckets respectively.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the batch segment job.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -549,11 +549,11 @@ class AsyncPersonalizeClient:
         """<important> <p> You incur campaign costs while it is active. To avoid unnecessary costs, make sure to delete the campaign when you are finished. For information about campaign costs, see <a href="https://aws.amazon.com/personalize/pricing/">Amazon Personalize pricing</a>.</p> </important> <p>Creates a campaign that deploys a solution version. When a client calls the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> and <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetPersonalizedRanking.html">GetPersonalizedRanking</a> APIs, a campaign is specified in the request.</p> <p> <b>Minimum Provisioned TPS and Auto-Scaling</b> </p> <important> <p> A high <code>minProvisionedTPS</code> will increase your cost. We recommend starting with 1 for <code>minProvisionedTPS</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minProvisionedTPS</code> as necessary.</p> </important> <p> When you create an Amazon Personalize campaign, you can specify the minimum provisioned transactions per second (<code>minProvisionedTPS</code>) for the campaign. This is the baseline transaction throughput for the campaign provisioned by Amazon Personalize. It sets the minimum billing charge for the campaign while it is active. A transaction is a single <code>GetRecommendations</code> or <code>GetPersonalizedRanking</code> request. The default <code>minProvisionedTPS</code> is 1.</p> <p> If your TPS increases beyond the <code>minProvisionedTPS</code>, Amazon Personalize auto-scales the provisioned capacity up and down, but never below <code>minProvisionedTPS</code>. There's a short time delay while the capacity is increased that might cause loss of transactions. When your traffic reduces, capacity returns to the <code>minProvisionedTPS</code>. </p> <p>You are charged for the the minimum provisioned TPS or, if your requests exceed the <code>minProvisionedTPS</code>, the actual TPS. The actual TPS is the total number of recommendation requests you make. We recommend starting with a low <code>minProvisionedTPS</code>, track your usage using Amazon CloudWatch metrics, and then increase the <code>minProvisionedTPS</code> as necessary.</p> <p>For more information about campaign costs, see <a href="https://aws.amazon.com/personalize/pricing/">Amazon Personalize pricing</a>.</p> <p> <b>Status</b> </p> <p>A campaign can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>To get the campaign status, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeCampaign.html">DescribeCampaign</a>.</p> <note> <p>Wait until the <code>status</code> of the campaign is <code>ACTIVE</code> before asking the campaign for recommendations.</p> </note> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListCampaigns.html">ListCampaigns</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeCampaign.html">DescribeCampaign</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UpdateCampaign.html">UpdateCampaign</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteCampaign.html">DeleteCampaign</a> </p> </li> </ul>
 
         Args:
-            name: <p>A name for the new campaign. The campaign name must be unique within your account.</p>
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the trained model to deploy with the campaign. To specify the latest solution version of your solution, specify the ARN of your <i>solution</i> in <code>SolutionArn/$LATEST</code> format. You must use this format if you set <code>syncWithLatestSolutionVersion</code> to <code>True</code> in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CampaignConfig.html">CampaignConfig</a>. </p> <p> To deploy a model that isn't the latest solution version of your solution, specify the ARN of the solution version. </p> <p> For more information about automatic campaign updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html#create-campaign-automatic-latest-sv-update">Enabling automatic campaign updates</a>. </p>
-            min_provisioned_tps: <p>Specifies the requested minimum provisioned transactions (recommendations) per second that Amazon Personalize will support. A high <code>minProvisionedTPS</code> will increase your bill. We recommend starting with 1 for <code>minProvisionedTPS</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minProvisionedTPS</code> as necessary.</p>
-            campaign_config: <p>The configuration details of a campaign.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the campaign.</p>
+            name (str): <p>A name for the new campaign. The campaign name must be unique within your account.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the trained model to deploy with the campaign. To specify the latest solution version of your solution, specify the ARN of your <i>solution</i> in <code>SolutionArn/$LATEST</code> format. You must use this format if you set <code>syncWithLatestSolutionVersion</code> to <code>True</code> in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CampaignConfig.html">CampaignConfig</a>. </p> <p> To deploy a model that isn't the latest solution version of your solution, specify the ARN of the solution version. </p> <p> For more information about automatic campaign updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html#create-campaign-automatic-latest-sv-update">Enabling automatic campaign updates</a>. </p>
+            min_provisioned_tps (int, optional): <p>Specifies the requested minimum provisioned transactions (recommendations) per second that Amazon Personalize will support. A high <code>minProvisionedTPS</code> will increase your bill. We recommend starting with 1 for <code>minProvisionedTPS</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minProvisionedTPS</code> as necessary.</p>
+            campaign_config (capo_personalize.types.campaign_config.CampaignConfig, optional): <p>The configuration details of a campaign.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the campaign.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -625,11 +625,11 @@ class AsyncPersonalizeClient:
         """<p>Creates a batch job that deletes all references to specific users from an Amazon Personalize dataset group in batches. You specify the users to delete in a CSV file of userIds in an Amazon S3 bucket. After a job completes, Amazon Personalize no longer trains on the users’ data and no longer considers the users when generating user segments. For more information about creating a data deletion job, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/delete-records.html">Deleting users</a>.</p> <ul> <li> <p>Your input file must be a CSV file with a single USER_ID column that lists the users IDs. For more information about preparing the CSV file, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/prepare-deletion-input-file.html">Preparing your data deletion file and uploading it to Amazon S3</a>.</p> </li> <li> <p>To give Amazon Personalize permission to access your input CSV file of userIds, you must specify an IAM service role that has permission to read from the data source. This role needs <code>GetObject</code> and <code>ListBucket</code> permissions for the bucket and its content. These permissions are the same as importing data. For information on granting access to your Amazon S3 bucket, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/granting-personalize-s3-access.html">Giving Amazon Personalize Access to Amazon S3 Resources</a>. </p> </li> </ul> <p> After you create a job, it can take up to a day to delete all references to the users from datasets and models. Until the job completes, Amazon Personalize continues to use the data when training. And if you use a User Segmentation recipe, the users might appear in user segments. </p> <p> <b>Status</b> </p> <p>A data deletion job can have one of the following statuses:</p> <ul> <li> <p>PENDING > IN_PROGRESS > COMPLETED -or- FAILED</p> </li> </ul> <p>To get the status of the data deletion job, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDataDeletionJob.html">DescribeDataDeletionJob</a> API operation and specify the Amazon Resource Name (ARN) of the job. If the status is FAILED, the response includes a <code>failureReason</code> key, which describes why the job failed.</p> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListDataDeletionJobs.html">ListDataDeletionJobs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDataDeletionJob.html">DescribeDataDeletionJob</a> </p> </li> </ul>
 
         Args:
-            job_name: <p>The name for the data deletion job.</p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group that has the datasets you want to delete records from.</p>
-            data_source: <p>The Amazon S3 bucket that contains the list of userIds of the users to delete.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that has permissions to read from the Amazon S3 data source.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the data deletion job.</p>
+            job_name (str): <p>The name for the data deletion job.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the dataset group that has the datasets you want to delete records from.</p>
+            data_source (capo_personalize.types.data_source.DataSource): <p>The Amazon S3 bucket that contains the list of userIds of the users to delete.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that has permissions to read from the Amazon S3 data source.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the data deletion job.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -699,11 +699,11 @@ class AsyncPersonalizeClient:
         """<p>Creates an empty dataset and adds it to the specified dataset group. Use <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a> to import your training data to a dataset.</p> <p>There are 5 types of datasets:</p> <ul> <li> <p>Item interactions</p> </li> <li> <p>Items</p> </li> <li> <p>Users</p> </li> <li> <p>Action interactions</p> </li> <li> <p>Actions</p> </li> </ul> <p>Each dataset type has an associated schema with required field types. Only the <code>Item interactions</code> dataset is required in order to train a model (also referred to as creating a solution).</p> <p>A dataset can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>To get the status of the dataset, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDataset.html">DescribeDataset</a>.</p> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListDatasets.html">ListDatasets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDataset.html">DescribeDataset</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteDataset.html">DeleteDataset</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name for the dataset.</p>
-            schema_arn: <p>The ARN of the schema to associate with the dataset. The schema defines the dataset fields.</p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group to add the dataset to.</p>
-            dataset_type: <p>The type of dataset.</p> <p>One of the following (case insensitive) values:</p> <ul> <li> <p>Interactions</p> </li> <li> <p>Items</p> </li> <li> <p>Users</p> </li> <li> <p>Actions</p> </li> <li> <p>Action_Interactions</p> </li> </ul>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset.</p>
+            name (str): <p>The name for the dataset.</p>
+            schema_arn (str): <p>The ARN of the schema to associate with the dataset. The schema defines the dataset fields.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the dataset group to add the dataset to.</p>
+            dataset_type (str): <p>The type of dataset.</p> <p>One of the following (case insensitive) values:</p> <ul> <li> <p>Interactions</p> </li> <li> <p>Items</p> </li> <li> <p>Users</p> </li> <li> <p>Actions</p> </li> <li> <p>Action_Interactions</p> </li> </ul>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -776,12 +776,12 @@ class AsyncPersonalizeClient:
         """<p> Creates a job that exports data from your dataset to an Amazon S3 bucket. To allow Amazon Personalize to export the training data, you must specify an service-linked IAM role that gives Amazon Personalize <code>PutObject</code> permissions for your Amazon S3 bucket. For information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/export-data.html">Exporting a dataset</a> in the Amazon Personalize developer guide. </p> <p> <b>Status</b> </p> <p>A dataset export job can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> </ul> <p> To get the status of the export job, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDatasetExportJob.html">DescribeDatasetExportJob</a>, and specify the Amazon Resource Name (ARN) of the dataset export job. The dataset export is complete when the status shows as ACTIVE. If the status shows as CREATE FAILED, the response includes a <code>failureReason</code> key, which describes why the job failed. </p>
 
         Args:
-            job_name: <p>The name for the dataset export job.</p>
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset that contains the data to export.</p>
-            ingestion_mode: <p>The data to export, based on how you imported the data. You can choose to export only <code>BULK</code> data that you imported using a dataset import job, only <code>PUT</code> data that you imported incrementally (using the console, PutEvents, PutUsers and PutItems operations), or <code>ALL</code> for both types. The default value is <code>PUT</code>. </p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM service role that has permissions to add data to your output Amazon S3 bucket.</p>
-            job_output: <p>The path to the Amazon S3 bucket where the job's output is stored.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset export job.</p>
+            job_name (str): <p>The name for the dataset export job.</p>
+            dataset_arn (str): <p>The Amazon Resource Name (ARN) of the dataset that contains the data to export.</p>
+            ingestion_mode (capo_personalize.types.ingestion_mode.IngestionMode, optional): <p>The data to export, based on how you imported the data. You can choose to export only <code>BULK</code> data that you imported using a dataset import job, only <code>PUT</code> data that you imported incrementally (using the console, PutEvents, PutUsers and PutItems operations), or <code>ALL</code> for both types. The default value is <code>PUT</code>. </p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM service role that has permissions to add data to your output Amazon S3 bucket.</p>
+            job_output (capo_personalize.types.dataset_export_job_output.DatasetExportJobOutput): <p>The path to the Amazon S3 bucket where the job's output is stored.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset export job.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -853,11 +853,11 @@ class AsyncPersonalizeClient:
         """<p>Creates an empty dataset group. A dataset group is a container for Amazon Personalize resources. A dataset group can contain at most three datasets, one for each type of dataset:</p> <ul> <li> <p>Item interactions</p> </li> <li> <p>Items</p> </li> <li> <p>Users</p> </li> <li> <p>Actions</p> </li> <li> <p>Action interactions</p> </li> </ul> <p> A dataset group can be a Domain dataset group, where you specify a domain and use pre-configured resources like recommenders, or a Custom dataset group, where you use custom resources, such as a solution with a solution version, that you deploy with a campaign. If you start with a Domain dataset group, you can still add custom resources such as solutions and solution versions trained with recipes for custom use cases and deployed with campaigns. </p> <p>A dataset group can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING</p> </li> </ul> <p>To get the status of the dataset group, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDatasetGroup.html">DescribeDatasetGroup</a>. If the status shows as CREATE FAILED, the response includes a <code>failureReason</code> key, which describes why the creation failed.</p> <note> <p>You must wait until the <code>status</code> of the dataset group is <code>ACTIVE</code> before adding a dataset to the group.</p> </note> <p>You can specify an Key Management Service (KMS) key to encrypt the datasets in the group. If you specify a KMS key, you must also include an Identity and Access Management (IAM) role that has permission to access the key.</p> <p class="title"> <b>APIs that require a dataset group ARN in the request</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> </p> </li> </ul> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListDatasetGroups.html">ListDatasetGroups</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDatasetGroup.html">DescribeDatasetGroup</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteDatasetGroup.html">DeleteDatasetGroup</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name for the new dataset group.</p>
-            role_arn: <p>The ARN of the Identity and Access Management (IAM) role that has permissions to access the Key Management Service (KMS) key. Supplying an IAM role is only valid when also specifying a KMS key.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of a Key Management Service (KMS) key used to encrypt the datasets.</p>
-            domain: <p>The domain of the dataset group. Specify a domain to create a Domain dataset group. The domain you specify determines the default schemas for datasets and the use cases available for recommenders. If you don't specify a domain, you create a Custom dataset group with solution versions that you deploy with a campaign. </p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset group.</p>
+            name (str): <p>The name for the new dataset group.</p>
+            role_arn (str, optional): <p>The ARN of the Identity and Access Management (IAM) role that has permissions to access the Key Management Service (KMS) key. Supplying an IAM role is only valid when also specifying a KMS key.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of a Key Management Service (KMS) key used to encrypt the datasets.</p>
+            domain (capo_personalize.types.domain.Domain, optional): <p>The domain of the dataset group. Specify a domain to create a Domain dataset group. The domain you specify determines the default schemas for datasets and the use cases available for recommenders. If you don't specify a domain, you create a Custom dataset group with solution versions that you deploy with a campaign. </p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset group.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -932,13 +932,13 @@ class AsyncPersonalizeClient:
         """<p>Creates a job that imports training data from your data source (an Amazon S3 bucket) to an Amazon Personalize dataset. To allow Amazon Personalize to import the training data, you must specify an IAM service role that has permission to read from the data source, as Amazon Personalize makes a copy of your data and processes it internally. For information on granting access to your Amazon S3 bucket, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/granting-personalize-s3-access.html">Giving Amazon Personalize Access to Amazon S3 Resources</a>. </p> <p>If you already created a recommender or deployed a custom solution version with a campaign, how new bulk records influence recommendations depends on the domain use case or recipe that you use. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/how-new-data-influences-recommendations.html">How new data influences real-time recommendations</a>.</p> <important> <p>By default, a dataset import job replaces any existing data in the dataset that you imported in bulk. To add new records without replacing existing data, specify INCREMENTAL for the import mode in the CreateDatasetImportJob operation.</p> </important> <p> <b>Status</b> </p> <p>A dataset import job can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> </ul> <p>To get the status of the import job, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDatasetImportJob.html">DescribeDatasetImportJob</a>, providing the Amazon Resource Name (ARN) of the dataset import job. The dataset import is complete when the status shows as ACTIVE. If the status shows as CREATE FAILED, the response includes a <code>failureReason</code> key, which describes why the job failed.</p> <note> <p>Importing takes time. You must wait until the status shows as ACTIVE before training a model using the dataset.</p> </note> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListDatasetImportJobs.html">ListDatasetImportJobs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeDatasetImportJob.html">DescribeDatasetImportJob</a> </p> </li> </ul>
 
         Args:
-            job_name: <p>The name for the dataset import job.</p>
-            dataset_arn: <p>The ARN of the dataset that receives the imported data.</p>
-            data_source: <p>The Amazon S3 bucket that contains the training data to import.</p>
-            role_arn: <p>The ARN of the IAM role that has permissions to read from the Amazon S3 data source.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset import job.</p>
-            import_mode: <p>Specify how to add the new records to an existing dataset. The default import mode is <code>FULL</code>. If you haven't imported bulk records into the dataset previously, you can only specify <code>FULL</code>.</p> <ul> <li> <p>Specify <code>FULL</code> to overwrite all existing bulk data in your dataset. Data you imported individually is not replaced.</p> </li> <li> <p>Specify <code>INCREMENTAL</code> to append the new records to the existing data in your dataset. Amazon Personalize replaces any record with the same ID with the new one.</p> </li> </ul>
-            publish_attribution_metrics_to_s3: <p>If you created a metric attribution, specify whether to publish metrics for this import job to Amazon S3</p>
+            job_name (str): <p>The name for the dataset import job.</p>
+            dataset_arn (str): <p>The ARN of the dataset that receives the imported data.</p>
+            data_source (capo_personalize.types.data_source.DataSource): <p>The Amazon S3 bucket that contains the training data to import.</p>
+            role_arn (str, optional): <p>The ARN of the IAM role that has permissions to read from the Amazon S3 data source.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the dataset import job.</p>
+            import_mode (capo_personalize.types.import_mode.ImportMode, optional): <p>Specify how to add the new records to an existing dataset. The default import mode is <code>FULL</code>. If you haven't imported bulk records into the dataset previously, you can only specify <code>FULL</code>.</p> <ul> <li> <p>Specify <code>FULL</code> to overwrite all existing bulk data in your dataset. Data you imported individually is not replaced.</p> </li> <li> <p>Specify <code>INCREMENTAL</code> to append the new records to the existing data in your dataset. Amazon Personalize replaces any record with the same ID with the new one.</p> </li> </ul>
+            publish_attribution_metrics_to_s3 (bool, optional): <p>If you created a metric attribution, specify whether to publish metrics for this import job to Amazon S3</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1013,9 +1013,9 @@ class AsyncPersonalizeClient:
         """<p>Creates an event tracker that you use when adding event data to a specified dataset group using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UBS_PutEvents.html">PutEvents</a> API.</p> <note> <p>Only one event tracker can be associated with a dataset group. You will get an error if you call <code>CreateEventTracker</code> using the same dataset group as an existing event tracker.</p> </note> <p>When you create an event tracker, the response includes a tracking ID, which you pass as a parameter when you use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UBS_PutEvents.html">PutEvents</a> operation. Amazon Personalize then appends the event data to the Item interactions dataset of the dataset group you specify in your event tracker. </p> <p>The event tracker can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>To get the status of the event tracker, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeEventTracker.html">DescribeEventTracker</a>.</p> <note> <p>The event tracker must be in the ACTIVE state before using the tracking ID.</p> </note> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListEventTrackers.html">ListEventTrackers</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeEventTracker.html">DescribeEventTracker</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteEventTracker.html">DeleteEventTracker</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name for the event tracker.</p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group that receives the event data.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the event tracker.</p>
+            name (str): <p>The name for the event tracker.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the dataset group that receives the event data.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the event tracker.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1082,10 +1082,10 @@ class AsyncPersonalizeClient:
         """<p>Creates a recommendation filter. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter.html">Filtering recommendations and user segments</a>.</p>
 
         Args:
-            name: <p>The name of the filter to create.</p>
-            dataset_group_arn: <p>The ARN of the dataset group that the filter will belong to.</p>
-            filter_expression: <p>The filter expression defines which items are included or excluded from recommendations. Filter expression must follow specific format rules. For information about filter expression structure and syntax, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-expressions.html">Filter expressions</a>.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the filter.</p>
+            name (str): <p>The name of the filter to create.</p>
+            dataset_group_arn (str): <p>The ARN of the dataset group that the filter will belong to.</p>
+            filter_expression (str): <p>The filter expression defines which items are included or excluded from recommendations. Filter expression must follow specific format rules. For information about filter expression structure and syntax, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/filter-expressions.html">Filter expressions</a>.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the filter.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1150,10 +1150,10 @@ class AsyncPersonalizeClient:
         """<p>Creates a metric attribution. A metric attribution creates reports on the data that you import into Amazon Personalize. Depending on how you imported the data, you can view reports in Amazon CloudWatch or Amazon S3. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/measuring-recommendation-impact.html">Measuring impact of recommendations</a>.</p>
 
         Args:
-            name: <p>A name for the metric attribution.</p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the destination dataset group for the metric attribution.</p>
-            metrics: <p>A list of metric attributes for the metric attribution. Each metric attribute specifies an event type to track and a function. Available functions are <code>SUM()</code> or <code>SAMPLECOUNT()</code>. For SUM() functions, provide the dataset type (either Interactions or Items) and column to sum as a parameter. For example SUM(Items.PRICE).</p>
-            metrics_output_config: <p>The output configuration details for the metric attribution.</p>
+            name (str): <p>A name for the metric attribution.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the destination dataset group for the metric attribution.</p>
+            metrics (list[capo_personalize.types.metric_attribute.MetricAttribute]): <p>A list of metric attributes for the metric attribution. Each metric attribute specifies an event type to track and a function. Available functions are <code>SUM()</code> or <code>SAMPLECOUNT()</code>. For SUM() functions, provide the dataset type (either Interactions or Items) and column to sum as a parameter. For example SUM(Items.PRICE).</p>
+            metrics_output_config (capo_personalize.types.metric_attribution_output.MetricAttributionOutput): <p>The output configuration details for the metric attribution.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1212,11 +1212,11 @@ class AsyncPersonalizeClient:
         """<p>Creates a recommender with the recipe (a Domain dataset group use case) you specify. You create recommenders for a Domain dataset group and specify the recommender's Amazon Resource Name (ARN) when you make a <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> request. </p> <p> <b>Minimum recommendation requests per second</b> </p> <important> <p>A high <code>minRecommendationRequestsPerSecond</code> will increase your bill. We recommend starting with 1 for <code>minRecommendationRequestsPerSecond</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minRecommendationRequestsPerSecond</code> as necessary.</p> </important> <p>When you create a recommender, you can configure the recommender's minimum recommendation requests per second. The minimum recommendation requests per second (<code>minRecommendationRequestsPerSecond</code>) specifies the baseline recommendation request throughput provisioned by Amazon Personalize. The default minRecommendationRequestsPerSecond is <code>1</code>. A recommendation request is a single <code>GetRecommendations</code> operation. Request throughput is measured in requests per second and Amazon Personalize uses your requests per second to derive your requests per hour and the price of your recommender usage. </p> <p> If your requests per second increases beyond <code>minRecommendationRequestsPerSecond</code>, Amazon Personalize auto-scales the provisioned capacity up and down, but never below <code>minRecommendationRequestsPerSecond</code>. There's a short time delay while the capacity is increased that might cause loss of requests.</p> <p> Your bill is the greater of either the minimum requests per hour (based on minRecommendationRequestsPerSecond) or the actual number of requests. The actual request throughput used is calculated as the average requests/second within a one-hour window. We recommend starting with the default <code>minRecommendationRequestsPerSecond</code>, track your usage using Amazon CloudWatch metrics, and then increase the <code>minRecommendationRequestsPerSecond</code> as necessary. </p> <p> <b>Status</b> </p> <p>A recommender can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>STOP PENDING > STOP IN_PROGRESS > INACTIVE > START PENDING > START IN_PROGRESS > ACTIVE</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>To get the recommender status, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeRecommender.html">DescribeRecommender</a>.</p> <note> <p>Wait until the <code>status</code> of the recommender is <code>ACTIVE</code> before asking the recommender for recommendations.</p> </note> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListRecommenders.html">ListRecommenders</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeRecommender.html">DescribeRecommender</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UpdateRecommender.html">UpdateRecommender</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteRecommender.html">DeleteRecommender</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name of the recommender.</p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the destination domain dataset group for the recommender.</p>
-            recipe_arn: <p>The Amazon Resource Name (ARN) of the recipe that the recommender will use. For a recommender, a recipe is a Domain dataset group use case. Only Domain dataset group use cases can be used to create a recommender. For information about use cases see <a href="https://docs.aws.amazon.com/personalize/latest/dg/domain-use-cases.html">Choosing recommender use cases</a>. </p>
-            recommender_config: <p>The configuration details of the recommender.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the recommender.</p>
+            name (str): <p>The name of the recommender.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the destination domain dataset group for the recommender.</p>
+            recipe_arn (str): <p>The Amazon Resource Name (ARN) of the recipe that the recommender will use. For a recommender, a recipe is a Domain dataset group use case. Only Domain dataset group use cases can be used to create a recommender. For information about use cases see <a href="https://docs.aws.amazon.com/personalize/latest/dg/domain-use-cases.html">Choosing recommender use cases</a>. </p>
+            recommender_config (capo_personalize.types.recommender_config.RecommenderConfig, optional): <p>The configuration details of the recommender.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the recommender.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1285,9 +1285,9 @@ class AsyncPersonalizeClient:
         """<p>Creates an Amazon Personalize schema from the specified schema string. The schema you create must be in Avro JSON format.</p> <p>Amazon Personalize recognizes three schema variants. Each schema is associated with a dataset type and has a set of required field and keywords. If you are creating a schema for a dataset in a Domain dataset group, you provide the domain of the Domain dataset group. You specify a schema when you call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSchemas.html">ListSchemas</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSchema.html">DescribeSchema</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteSchema.html">DeleteSchema</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name for the schema.</p>
-            schema: <p>A schema in Avro JSON format.</p>
-            domain: <p>The domain for the schema. If you are creating a schema for a dataset in a Domain dataset group, specify the domain you chose when you created the Domain dataset group.</p>
+            name (str): <p>The name for the schema.</p>
+            schema (str): <p>A schema in Avro JSON format.</p>
+            domain (capo_personalize.types.domain.Domain, optional): <p>The domain for the schema. If you are creating a schema for a dataset in a Domain dataset group, specify the domain you chose when you created the Domain dataset group.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1355,16 +1355,16 @@ class AsyncPersonalizeClient:
         """<important> <p>By default, all new solutions use automatic training. With automatic training, you incur training costs while your solution is active. To avoid unnecessary costs, when you are finished you can <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UpdateSolution.html">update the solution</a> to turn off automatic training. For information about training costs, see <a href="https://aws.amazon.com/personalize/pricing/">Amazon Personalize pricing</a>.</p> </important> <p>Creates the configuration for training a model (creating a solution version). This configuration includes the recipe to use for model training and optional training configuration, such as columns to use in training and feature transformation parameters. For more information about configuring a solution, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/customizing-solution-config.html">Creating and configuring a solution</a>. </p> <p> By default, new solutions use automatic training to create solution versions every 7 days. You can change the training frequency. Automatic solution version creation starts within one hour after the solution is ACTIVE. If you manually create a solution version within the hour, the solution skips the first automatic training. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/solution-config-auto-training.html">Configuring automatic training</a>.</p> <p> To turn off automatic training, set <code>performAutoTraining</code> to false. If you turn off automatic training, you must manually create a solution version by calling the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolutionVersion.html">CreateSolutionVersion</a> operation.</p> <p>After training starts, you can get the solution version's Amazon Resource Name (ARN) with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> API operation. To get its status, use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. </p> <p>After training completes you can evaluate model accuracy by calling <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_GetSolutionMetrics.html">GetSolutionMetrics</a>. When you are satisfied with the solution version, you deploy it using <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>. The campaign provides recommendations to a client through the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> API.</p> <note> <p>Amazon Personalize doesn't support configuring the <code>hpoObjective</code> for solution hyperparameter optimization at this time.</p> </note> <p> <b>Status</b> </p> <p>A solution can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>To get the status of the solution, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolution.html">DescribeSolution</a>. If you use manual training, the status must be ACTIVE before you call <code>CreateSolutionVersion</code>.</p> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_UpdateSolution.html">UpdateSolution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutions.html">ListSolutions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolutionVersion.html">CreateSolutionVersion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolution.html">DescribeSolution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteSolution.html">DeleteSolution</a> </p> </li> </ul> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name for the solution.</p>
-            perform_hpo: <p>Whether to perform hyperparameter optimization (HPO) on the specified or selected recipe. The default is <code>false</code>.</p> <p>When performing AutoML, this parameter is always <code>true</code> and you should not set it to <code>false</code>.</p>
-            perform_auto_ml: <important> <p>We don't recommend enabling automated machine learning. Instead, match your use case to the available Amazon Personalize recipes. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/working-with-predefined-recipes.html">Choosing a recipe</a>.</p> </important> <p>Whether to perform automated machine learning (AutoML). The default is <code>false</code>. For this case, you must specify <code>recipeArn</code>.</p> <p>When set to <code>true</code>, Amazon Personalize analyzes your training data and selects the optimal USER_PERSONALIZATION recipe and hyperparameters. In this case, you must omit <code>recipeArn</code>. Amazon Personalize determines the optimal recipe by running tests with different values for the hyperparameters. AutoML lengthens the training process as compared to selecting a specific recipe.</p>
-            perform_auto_training: <p>Whether the solution uses automatic training to create new solution versions (trained models). The default is <code>True</code> and the solution automatically creates new solution versions every 7 days. You can change the training frequency by specifying a <code>schedulingExpression</code> in the <code>AutoTrainingConfig</code> as part of solution configuration. For more information about automatic training, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/solution-config-auto-training.html">Configuring automatic training</a>.</p> <p> Automatic solution version creation starts within one hour after the solution is ACTIVE. If you manually create a solution version within the hour, the solution skips the first automatic training. </p> <p> After training starts, you can get the solution version's Amazon Resource Name (ARN) with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> API operation. To get its status, use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. </p>
-            perform_incremental_update: <p>Whether to perform incremental training updates on your model. When enabled, this allows the model to learn from new data more frequently without requiring full retraining, which enables near real-time personalization. This parameter is supported only for solutions that use the semantic-similarity recipe.</p>
-            recipe_arn: <p>The Amazon Resource Name (ARN) of the recipe to use for model training. This is required when <code>performAutoML</code> is false. For information about different Amazon Personalize recipes and their ARNs, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/working-with-predefined-recipes.html">Choosing a recipe</a>. </p>
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group that provides the training data.</p>
-            event_type: <p>When your have multiple event types (using an <code>EVENT_TYPE</code> schema field), this parameter specifies which event type (for example, 'click' or 'like') is used for training the model.</p> <p>If you do not provide an <code>eventType</code>, Amazon Personalize will use all interactions for training with equal weight regardless of type.</p>
-            solution_config: <p>The configuration properties for the solution. When <code>performAutoML</code> is set to true, Amazon Personalize only evaluates the <code>autoMLConfig</code> section of the solution configuration.</p> <note> <p>Amazon Personalize doesn't support configuring the <code>hpoObjective</code> at this time.</p> </note>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the solution.</p>
+            name (str): <p>The name for the solution.</p>
+            perform_hpo (bool, optional): <p>Whether to perform hyperparameter optimization (HPO) on the specified or selected recipe. The default is <code>false</code>.</p> <p>When performing AutoML, this parameter is always <code>true</code> and you should not set it to <code>false</code>.</p>
+            perform_auto_ml (bool, optional): <important> <p>We don't recommend enabling automated machine learning. Instead, match your use case to the available Amazon Personalize recipes. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/working-with-predefined-recipes.html">Choosing a recipe</a>.</p> </important> <p>Whether to perform automated machine learning (AutoML). The default is <code>false</code>. For this case, you must specify <code>recipeArn</code>.</p> <p>When set to <code>true</code>, Amazon Personalize analyzes your training data and selects the optimal USER_PERSONALIZATION recipe and hyperparameters. In this case, you must omit <code>recipeArn</code>. Amazon Personalize determines the optimal recipe by running tests with different values for the hyperparameters. AutoML lengthens the training process as compared to selecting a specific recipe.</p>
+            perform_auto_training (bool, optional): <p>Whether the solution uses automatic training to create new solution versions (trained models). The default is <code>True</code> and the solution automatically creates new solution versions every 7 days. You can change the training frequency by specifying a <code>schedulingExpression</code> in the <code>AutoTrainingConfig</code> as part of solution configuration. For more information about automatic training, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/solution-config-auto-training.html">Configuring automatic training</a>.</p> <p> Automatic solution version creation starts within one hour after the solution is ACTIVE. If you manually create a solution version within the hour, the solution skips the first automatic training. </p> <p> After training starts, you can get the solution version's Amazon Resource Name (ARN) with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> API operation. To get its status, use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. </p>
+            perform_incremental_update (bool, optional): <p>Whether to perform incremental training updates on your model. When enabled, this allows the model to learn from new data more frequently without requiring full retraining, which enables near real-time personalization. This parameter is supported only for solutions that use the semantic-similarity recipe.</p>
+            recipe_arn (str, optional): <p>The Amazon Resource Name (ARN) of the recipe to use for model training. This is required when <code>performAutoML</code> is false. For information about different Amazon Personalize recipes and their ARNs, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/working-with-predefined-recipes.html">Choosing a recipe</a>. </p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the dataset group that provides the training data.</p>
+            event_type (str, optional): <p>When your have multiple event types (using an <code>EVENT_TYPE</code> schema field), this parameter specifies which event type (for example, 'click' or 'like') is used for training the model.</p> <p>If you do not provide an <code>eventType</code>, Amazon Personalize will use all interactions for training with equal weight regardless of type.</p>
+            solution_config (capo_personalize.types.solution_config.SolutionConfig, optional): <p>The configuration properties for the solution. When <code>performAutoML</code> is set to true, Amazon Personalize only evaluates the <code>autoMLConfig</code> section of the solution configuration.</p> <note> <p>Amazon Personalize doesn't support configuring the <code>hpoObjective</code> at this time.</p> </note>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the solution.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1447,10 +1447,10 @@ class AsyncPersonalizeClient:
         """<p>Trains or retrains an active solution in a Custom dataset group. A solution is created using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> operation and must be in the ACTIVE state before calling <code>CreateSolutionVersion</code>. A new version of the solution is created every time you call this operation.</p> <p> <b>Status</b> </p> <p>A solution version can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING</p> </li> <li> <p>CREATE IN_PROGRESS</p> </li> <li> <p>ACTIVE</p> </li> <li> <p>CREATE FAILED</p> </li> <li> <p>CREATE STOPPING</p> </li> <li> <p>CREATE STOPPED</p> </li> </ul> <p>To get the status of the version, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. Wait until the status shows as ACTIVE before calling <code>CreateCampaign</code>.</p> <p>If the status shows as CREATE FAILED, the response includes a <code>failureReason</code> key, which describes why the job failed.</p> <p class="title"> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutions.html">ListSolutions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolution.html">DescribeSolution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteSolution.html">DeleteSolution</a> </p> </li> </ul>
 
         Args:
-            name: <p>The name of the solution version.</p>
-            solution_arn: <p>The Amazon Resource Name (ARN) of the solution containing the training configuration information.</p>
-            training_mode: <p>The scope of training to be performed when creating the solution version. The default is <code>FULL</code>. This creates a completely new model based on the entirety of the training data from the datasets in your dataset group. </p> <p>If you use <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-new-item-USER_PERSONALIZATION.html">User-Personalization</a>, you can specify a training mode of <code>UPDATE</code>. This updates the model to consider new items for recommendations. It is not a full retraining. You should still complete a full retraining weekly. If you specify <code>UPDATE</code>, Amazon Personalize will stop automatic updates for the solution version. To resume updates, create a new solution with training mode set to <code>FULL</code> and deploy it in a campaign. For more information about automatic updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/use-case-recipe-features.html#maintaining-with-automatic-updates">Automatic updates</a>. </p> <p>The <code>UPDATE</code> option can only be used when you already have an active solution version created from the input solution using the <code>FULL</code> option and the input solution was trained with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-new-item-USER_PERSONALIZATION.html">User-Personalization</a> recipe or the legacy <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-hrnn-coldstart.html">HRNN-Coldstart</a> recipe.</p>
-            tags: <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the solution version.</p>
+            name (str, optional): <p>The name of the solution version.</p>
+            solution_arn (str): <p>The Amazon Resource Name (ARN) of the solution containing the training configuration information.</p>
+            training_mode (capo_personalize.types.training_mode.TrainingMode, optional): <p>The scope of training to be performed when creating the solution version. The default is <code>FULL</code>. This creates a completely new model based on the entirety of the training data from the datasets in your dataset group. </p> <p>If you use <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-new-item-USER_PERSONALIZATION.html">User-Personalization</a>, you can specify a training mode of <code>UPDATE</code>. This updates the model to consider new items for recommendations. It is not a full retraining. You should still complete a full retraining weekly. If you specify <code>UPDATE</code>, Amazon Personalize will stop automatic updates for the solution version. To resume updates, create a new solution with training mode set to <code>FULL</code> and deploy it in a campaign. For more information about automatic updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/use-case-recipe-features.html#maintaining-with-automatic-updates">Automatic updates</a>. </p> <p>The <code>UPDATE</code> option can only be used when you already have an active solution version created from the input solution using the <code>FULL</code> option and the input solution was trained with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-new-item-USER_PERSONALIZATION.html">User-Personalization</a> recipe or the legacy <a href="https://docs.aws.amazon.com/personalize/latest/dg/native-recipe-hrnn-coldstart.html">HRNN-Coldstart</a> recipe.</p>
+            tags (list[capo_personalize.types.tag.Tag], optional): <p>A list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> to apply to the solution version.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1519,7 +1519,7 @@ class AsyncPersonalizeClient:
         """<p>Removes a campaign by deleting the solution deployment. The solution that the campaign is based on is not deleted and can be redeployed when needed. A deleted campaign can no longer be specified in a <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> request. For information on creating campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.</p>
 
         Args:
-            campaign_arn: <p>The Amazon Resource Name (ARN) of the campaign to delete.</p>
+            campaign_arn (str): <p>The Amazon Resource Name (ARN) of the campaign to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1565,7 +1565,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes a dataset. You can't delete a dataset if an associated <code>DatasetImportJob</code> or <code>SolutionVersion</code> is in the CREATE PENDING or IN PROGRESS state. For more information about deleting datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/delete-dataset.html">Deleting a dataset</a>. </p>
 
         Args:
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset to delete.</p>
+            dataset_arn (str): <p>The Amazon Resource Name (ARN) of the dataset to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1611,7 +1611,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes a dataset group. Before you delete a dataset group, you must delete the following:</p> <ul> <li> <p>All associated event trackers.</p> </li> <li> <p>All associated solutions.</p> </li> <li> <p>All datasets in the dataset group.</p> </li> </ul>
 
         Args:
-            dataset_group_arn: <p>The ARN of the dataset group to delete.</p>
+            dataset_group_arn (str): <p>The ARN of the dataset group to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1657,7 +1657,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes the event tracker. Does not delete the dataset from the dataset group. For more information on event trackers, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a>.</p>
 
         Args:
-            event_tracker_arn: <p>The Amazon Resource Name (ARN) of the event tracker to delete.</p>
+            event_tracker_arn (str): <p>The Amazon Resource Name (ARN) of the event tracker to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1703,7 +1703,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes a filter.</p>
 
         Args:
-            filter_arn: <p>The ARN of the filter to delete.</p>
+            filter_arn (str): <p>The ARN of the filter to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1749,7 +1749,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes a metric attribution.</p>
 
         Args:
-            metric_attribution_arn: <p>The metric attribution's Amazon Resource Name (ARN).</p>
+            metric_attribution_arn (str): <p>The metric attribution's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1795,7 +1795,7 @@ class AsyncPersonalizeClient:
         """<p>Deactivates and removes a recommender. A deleted recommender can no longer be specified in a <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> request.</p>
 
         Args:
-            recommender_arn: <p>The Amazon Resource Name (ARN) of the recommender to delete.</p>
+            recommender_arn (str): <p>The Amazon Resource Name (ARN) of the recommender to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1841,7 +1841,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes a schema. Before deleting a schema, you must delete all datasets referencing the schema. For more information on schemas, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html">CreateSchema</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) of the schema to delete.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the schema to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1887,7 +1887,7 @@ class AsyncPersonalizeClient:
         """<p>Deletes all versions of a solution and the <code>Solution</code> object itself. Before deleting a solution, you must delete all campaigns based on the solution. To determine what campaigns are using the solution, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListCampaigns.html">ListCampaigns</a> and supply the Amazon Resource Name (ARN) of the solution. You can't delete a solution if an associated <code>SolutionVersion</code> is in the CREATE PENDING or IN PROGRESS state. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a>.</p>
 
         Args:
-            solution_arn: <p>The ARN of the solution to delete.</p>
+            solution_arn (str): <p>The ARN of the solution to delete.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1933,7 +1933,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given algorithm.</p>
 
         Args:
-            algorithm_arn: <p>The Amazon Resource Name (ARN) of the algorithm to describe.</p>
+            algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the algorithm to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -1980,7 +1980,7 @@ class AsyncPersonalizeClient:
         """<p>Gets the properties of a batch inference job including name, Amazon Resource Name (ARN), status, input and output configurations, and the ARN of the solution version used to generate the recommendations.</p>
 
         Args:
-            batch_inference_job_arn: <p>The ARN of the batch inference job to describe.</p>
+            batch_inference_job_arn (str): <p>The ARN of the batch inference job to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2027,7 +2027,7 @@ class AsyncPersonalizeClient:
         """<p>Gets the properties of a batch segment job including name, Amazon Resource Name (ARN), status, input and output configurations, and the ARN of the solution version used to generate segments.</p>
 
         Args:
-            batch_segment_job_arn: <p>The ARN of the batch segment job to describe.</p>
+            batch_segment_job_arn (str): <p>The ARN of the batch segment job to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2074,7 +2074,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given campaign, including its status.</p> <p>A campaign can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>When the <code>status</code> is <code>CREATE FAILED</code>, the response includes the <code>failureReason</code> key, which describes why.</p> <p>For more information on campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.</p>
 
         Args:
-            campaign_arn: <p>The Amazon Resource Name (ARN) of the campaign.</p>
+            campaign_arn (str): <p>The Amazon Resource Name (ARN) of the campaign.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2121,7 +2121,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the data deletion job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataDeletionJob.html">CreateDataDeletionJob</a>, including the job status.</p>
 
         Args:
-            data_deletion_job_arn: <p>The Amazon Resource Name (ARN) of the data deletion job.</p>
+            data_deletion_job_arn (str): <p>The Amazon Resource Name (ARN) of the data deletion job.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2168,7 +2168,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given dataset. For more information on datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p>
 
         Args:
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset to describe.</p>
+            dataset_arn (str): <p>The Amazon Resource Name (ARN) of the dataset to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2215,7 +2215,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the dataset export job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetExportJob.html">CreateDatasetExportJob</a>, including the export job status.</p>
 
         Args:
-            dataset_export_job_arn: <p>The Amazon Resource Name (ARN) of the dataset export job to describe.</p>
+            dataset_export_job_arn (str): <p>The Amazon Resource Name (ARN) of the dataset export job to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2262,7 +2262,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given dataset group. For more information on dataset groups, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group to describe.</p>
+            dataset_group_arn (str): <p>The Amazon Resource Name (ARN) of the dataset group to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2309,7 +2309,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the dataset import job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a>, including the import job status.</p>
 
         Args:
-            dataset_import_job_arn: <p>The Amazon Resource Name (ARN) of the dataset import job to describe.</p>
+            dataset_import_job_arn (str): <p>The Amazon Resource Name (ARN) of the dataset import job to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2356,7 +2356,7 @@ class AsyncPersonalizeClient:
         """<p>Describes an event tracker. The response includes the <code>trackingId</code> and <code>status</code> of the event tracker. For more information on event trackers, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a>.</p>
 
         Args:
-            event_tracker_arn: <p>The Amazon Resource Name (ARN) of the event tracker to describe.</p>
+            event_tracker_arn (str): <p>The Amazon Resource Name (ARN) of the event tracker to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2403,7 +2403,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given feature transformation.</p>
 
         Args:
-            feature_transformation_arn: <p>The Amazon Resource Name (ARN) of the feature transformation to describe.</p>
+            feature_transformation_arn (str): <p>The Amazon Resource Name (ARN) of the feature transformation to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2450,7 +2450,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a filter's properties.</p>
 
         Args:
-            filter_arn: <p>The ARN of the filter to describe.</p>
+            filter_arn (str): <p>The ARN of the filter to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2507,7 +2507,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a metric attribution.</p>
 
         Args:
-            metric_attribution_arn: <p>The metric attribution's Amazon Resource Name (ARN).</p>
+            metric_attribution_arn (str): <p>The metric attribution's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2554,7 +2554,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a recipe.</p> <p>A recipe contains three items:</p> <ul> <li> <p>An algorithm that trains a model.</p> </li> <li> <p>Hyperparameters that govern the training.</p> </li> <li> <p>Feature transformation information for modifying the input data before training.</p> </li> </ul> <p>Amazon Personalize provides a set of predefined recipes. You specify a recipe when you create a solution with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> API. <code>CreateSolution</code> trains a model by using the algorithm in the specified recipe and a training dataset. The solution, when deployed as a campaign, can provide recommendations using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> API.</p>
 
         Args:
-            recipe_arn: <p>The Amazon Resource Name (ARN) of the recipe to describe.</p>
+            recipe_arn (str): <p>The Amazon Resource Name (ARN) of the recipe to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2601,7 +2601,7 @@ class AsyncPersonalizeClient:
         """<p>Describes the given recommender, including its status.</p> <p>A recommender can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>STOP PENDING > STOP IN_PROGRESS > INACTIVE > START PENDING > START IN_PROGRESS > ACTIVE</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>When the <code>status</code> is <code>CREATE FAILED</code>, the response includes the <code>failureReason</code> key, which describes why.</p> <p>The <code>modelMetrics</code> key is null when the recommender is being created or deleted.</p> <p>For more information on recommenders, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateRecommender.html">CreateRecommender</a>.</p>
 
         Args:
-            recommender_arn: <p>The Amazon Resource Name (ARN) of the recommender to describe.</p>
+            recommender_arn (str): <p>The Amazon Resource Name (ARN) of the recommender to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2648,7 +2648,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a schema. For more information on schemas, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html">CreateSchema</a>.</p>
 
         Args:
-            schema_arn: <p>The Amazon Resource Name (ARN) of the schema to retrieve.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the schema to retrieve.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2695,7 +2695,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a solution. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a>.</p>
 
         Args:
-            solution_arn: <p>The Amazon Resource Name (ARN) of the solution to describe.</p>
+            solution_arn (str): <p>The Amazon Resource Name (ARN) of the solution to describe.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2742,7 +2742,7 @@ class AsyncPersonalizeClient:
         """<p>Describes a specific version of a solution. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> </p>
 
         Args:
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the solution version.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2789,7 +2789,7 @@ class AsyncPersonalizeClient:
         """<p>Gets the metrics for the specified solution version.</p>
 
         Args:
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version for which to get metrics.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the solution version for which to get metrics.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2839,9 +2839,9 @@ class AsyncPersonalizeClient:
         """<p>Gets a list of the batch inference jobs that have been performed off of a solution version.</p>
 
         Args:
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version from which the batch inference jobs were created.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of batch inference job results to return in each page. The default value is 100.</p>
+            solution_version_arn (str, optional): <p>The Amazon Resource Name (ARN) of the solution version from which the batch inference jobs were created.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of batch inference job results to return in each page. The default value is 100.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2918,9 +2918,9 @@ class AsyncPersonalizeClient:
         """<p>Gets a list of the batch segment jobs that have been performed off of a solution version that you specify.</p>
 
         Args:
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version that the batch segment jobs used to generate batch segments.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of batch segment job results to return in each page. The default value is 100.</p>
+            solution_version_arn (str, optional): <p>The Amazon Resource Name (ARN) of the solution version that the batch segment jobs used to generate batch segments.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of batch segment job results to return in each page. The default value is 100.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -2997,9 +2997,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of campaigns that use the given solution. When a solution is not specified, all the campaigns associated with the account are listed. The response provides the properties for each campaign, including the Amazon Resource Name (ARN). For more information on campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.</p>
 
         Args:
-            solution_arn: <p>The Amazon Resource Name (ARN) of the solution to list the campaigns for. When a solution is not specified, all the campaigns associated with the account are listed.</p>
-            next_token: <p>A token returned from the previous call to <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListCampaigns.html">ListCampaigns</a> for getting the next set of campaigns (if they exist).</p>
-            max_results: <p>The maximum number of campaigns to return.</p>
+            solution_arn (str, optional): <p>The Amazon Resource Name (ARN) of the solution to list the campaigns for. When a solution is not specified, all the campaigns associated with the account are listed.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListCampaigns.html">ListCampaigns</a> for getting the next set of campaigns (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of campaigns to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3076,9 +3076,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of data deletion jobs for a dataset group ordered by creation time, with the most recent first. When a dataset group is not specified, all the data deletion jobs associated with the account are listed. The response provides the properties for each job, including the Amazon Resource Name (ARN). For more information on data deletion jobs, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/delete-records.html">Deleting users</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group to list data deletion jobs for.</p>
-            next_token: <p>A token returned from the previous call to <code>ListDataDeletionJobs</code> for getting the next set of jobs (if they exist).</p>
-            max_results: <p>The maximum number of data deletion jobs to return.</p>
+            dataset_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the dataset group to list data deletion jobs for.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListDataDeletionJobs</code> for getting the next set of jobs (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of data deletion jobs to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3131,9 +3131,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of dataset export jobs that use the given dataset. When a dataset is not specified, all the dataset export jobs associated with the account are listed. The response provides the properties for each dataset export job, including the Amazon Resource Name (ARN). For more information on dataset export jobs, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetExportJob.html">CreateDatasetExportJob</a>. For more information on datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p>
 
         Args:
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset to list the dataset export jobs for.</p>
-            next_token: <p>A token returned from the previous call to <code>ListDatasetExportJobs</code> for getting the next set of dataset export jobs (if they exist).</p>
-            max_results: <p>The maximum number of dataset export jobs to return.</p>
+            dataset_arn (str, optional): <p>The Amazon Resource Name (ARN) of the dataset to list the dataset export jobs for.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListDatasetExportJobs</code> for getting the next set of dataset export jobs (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of dataset export jobs to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3211,8 +3211,8 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of dataset groups. The response provides the properties for each dataset group, including the Amazon Resource Name (ARN). For more information on dataset groups, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a>.</p>
 
         Args:
-            next_token: <p>A token returned from the previous call to <code>ListDatasetGroups</code> for getting the next set of dataset groups (if they exist).</p>
-            max_results: <p>The maximum number of dataset groups to return.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListDatasetGroups</code> for getting the next set of dataset groups (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of dataset groups to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The token is not valid.</p>
@@ -3284,9 +3284,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of dataset import jobs that use the given dataset. When a dataset is not specified, all the dataset import jobs associated with the account are listed. The response provides the properties for each dataset import job, including the Amazon Resource Name (ARN). For more information on dataset import jobs, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a>. For more information on datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p>
 
         Args:
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset to list the dataset import jobs for.</p>
-            next_token: <p>A token returned from the previous call to <code>ListDatasetImportJobs</code> for getting the next set of dataset import jobs (if they exist).</p>
-            max_results: <p>The maximum number of dataset import jobs to return.</p>
+            dataset_arn (str, optional): <p>The Amazon Resource Name (ARN) of the dataset to list the dataset import jobs for.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListDatasetImportJobs</code> for getting the next set of dataset import jobs (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of dataset import jobs to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3363,9 +3363,9 @@ class AsyncPersonalizeClient:
         """<p>Returns the list of datasets contained in the given dataset group. The response provides the properties for each dataset, including the Amazon Resource Name (ARN). For more information on datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group that contains the datasets to list.</p>
-            next_token: <p>A token returned from the previous call to <code>ListDatasets</code> for getting the next set of dataset import jobs (if they exist).</p>
-            max_results: <p>The maximum number of datasets to return.</p>
+            dataset_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the dataset group that contains the datasets to list.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListDatasets</code> for getting the next set of dataset import jobs (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of datasets to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3444,9 +3444,9 @@ class AsyncPersonalizeClient:
         """<p>Returns the list of event trackers associated with the account. The response provides the properties for each event tracker, including the Amazon Resource Name (ARN) and tracking ID. For more information on event trackers, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The ARN of a dataset group used to filter the response.</p>
-            next_token: <p>A token returned from the previous call to <code>ListEventTrackers</code> for getting the next set of event trackers (if they exist).</p>
-            max_results: <p>The maximum number of event trackers to return.</p>
+            dataset_group_arn (str, optional): <p>The ARN of a dataset group used to filter the response.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListEventTrackers</code> for getting the next set of event trackers (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of event trackers to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3523,9 +3523,9 @@ class AsyncPersonalizeClient:
         """<p>Lists all filters that belong to a given dataset group.</p>
 
         Args:
-            dataset_group_arn: <p>The ARN of the dataset group that contains the filters.</p>
-            next_token: <p>A token returned from the previous call to <code>ListFilters</code> for getting the next set of filters (if they exist).</p>
-            max_results: <p>The maximum number of filters to return.</p>
+            dataset_group_arn (str, optional): <p>The ARN of the dataset group that contains the filters.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListFilters</code> for getting the next set of filters (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of filters to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3602,9 +3602,9 @@ class AsyncPersonalizeClient:
         """<p>Lists the metrics for the metric attribution.</p>
 
         Args:
-            metric_attribution_arn: <p>The Amazon Resource Name (ARN) of the metric attribution to retrieve attributes for.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of metrics to return in one page of results.</p>
+            metric_attribution_arn (str, optional): <p>The Amazon Resource Name (ARN) of the metric attribution to retrieve attributes for.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of metrics to return in one page of results.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3681,9 +3681,9 @@ class AsyncPersonalizeClient:
         """<p>Lists metric attributions.</p>
 
         Args:
-            dataset_group_arn: <p>The metric attributions' dataset group Amazon Resource Name (ARN).</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of metric attributions to return in one page of results.</p>
+            dataset_group_arn (str, optional): <p>The metric attributions' dataset group Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of metric attributions to return in one page of results.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3763,10 +3763,10 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of available recipes. The response provides the properties for each recipe, including the recipe's Amazon Resource Name (ARN).</p>
 
         Args:
-            recipe_provider: <p>The default is <code>SERVICE</code>.</p>
-            next_token: <p>A token returned from the previous call to <code>ListRecipes</code> for getting the next set of recipes (if they exist).</p>
-            max_results: <p>The maximum number of recipes to return.</p>
-            domain: <p> Filters returned recipes by domain for a Domain dataset group. Only recipes (Domain dataset group use cases) for this domain are included in the response. If you don't specify a domain, all recipes are returned. </p>
+            recipe_provider (capo_personalize.types.recipe_provider.RecipeProvider, optional): <p>The default is <code>SERVICE</code>.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListRecipes</code> for getting the next set of recipes (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of recipes to return.</p>
+            domain (capo_personalize.types.domain.Domain, optional): <p> Filters returned recipes by domain for a Domain dataset group. Only recipes (Domain dataset group use cases) for this domain are included in the response. If you don't specify a domain, all recipes are returned. </p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3849,9 +3849,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of recommenders in a given Domain dataset group. When a Domain dataset group is not specified, all the recommenders associated with the account are listed. The response provides the properties for each recommender, including the Amazon Resource Name (ARN). For more information on recommenders, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateRecommender.html">CreateRecommender</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the Domain dataset group to list the recommenders for. When a Domain dataset group is not specified, all the recommenders associated with the account are listed.</p>
-            next_token: <p>A token returned from the previous call to <code>ListRecommenders</code> for getting the next set of recommenders (if they exist).</p>
-            max_results: <p>The maximum number of recommenders to return.</p>
+            dataset_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Domain dataset group to list the recommenders for. When a Domain dataset group is not specified, all the recommenders associated with the account are listed.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListRecommenders</code> for getting the next set of recommenders (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of recommenders to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -3927,8 +3927,8 @@ class AsyncPersonalizeClient:
         """<p>Returns the list of schemas associated with the account. The response provides the properties for each schema, including the Amazon Resource Name (ARN). For more information on schemas, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html">CreateSchema</a>.</p>
 
         Args:
-            next_token: <p>A token returned from the previous call to <code>ListSchemas</code> for getting the next set of schemas (if they exist).</p>
-            max_results: <p>The maximum number of schemas to return.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListSchemas</code> for getting the next set of schemas (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of schemas to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The token is not valid.</p>
@@ -4000,9 +4000,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of solutions in a given dataset group. When a dataset group is not specified, all the solutions associated with the account are listed. The response provides the properties for each solution, including the Amazon Resource Name (ARN). For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a>.</p>
 
         Args:
-            dataset_group_arn: <p>The Amazon Resource Name (ARN) of the dataset group.</p>
-            next_token: <p>A token returned from the previous call to <code>ListSolutions</code> for getting the next set of solutions (if they exist).</p>
-            max_results: <p>The maximum number of solutions to return.</p>
+            dataset_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the dataset group.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListSolutions</code> for getting the next set of solutions (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of solutions to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4079,9 +4079,9 @@ class AsyncPersonalizeClient:
         """<p>Returns a list of solution versions for the given solution. When a solution is not specified, all the solution versions associated with the account are listed. The response provides the properties for each solution version, including the Amazon Resource Name (ARN).</p>
 
         Args:
-            solution_arn: <p>The Amazon Resource Name (ARN) of the solution.</p>
-            next_token: <p>A token returned from the previous call to <code>ListSolutionVersions</code> for getting the next set of solution versions (if they exist).</p>
-            max_results: <p>The maximum number of solution versions to return.</p>
+            solution_arn (str, optional): <p>The Amazon Resource Name (ARN) of the solution.</p>
+            next_token (str, optional): <p>A token returned from the previous call to <code>ListSolutionVersions</code> for getting the next set of solution versions (if they exist).</p>
+            max_results (int, optional): <p>The maximum number of solution versions to return.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4157,7 +4157,7 @@ class AsyncPersonalizeClient:
         """<p>Get a list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> attached to a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's Amazon Resource Name (ARN).</p>
+            resource_arn (str): <p>The resource's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4217,7 +4217,7 @@ class AsyncPersonalizeClient:
         """<p>Starts a recommender that is INACTIVE. Starting a recommender does not create any new models, but resumes billing and automatic retraining for the recommender.</p>
 
         Args:
-            recommender_arn: <p>The Amazon Resource Name (ARN) of the recommender to start.</p>
+            recommender_arn (str): <p>The Amazon Resource Name (ARN) of the recommender to start.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4265,7 +4265,7 @@ class AsyncPersonalizeClient:
         """<p>Stops a recommender that is ACTIVE. Stopping a recommender halts billing and automatic retraining for the recommender.</p>
 
         Args:
-            recommender_arn: <p>The Amazon Resource Name (ARN) of the recommender to stop.</p>
+            recommender_arn (str): <p>The Amazon Resource Name (ARN) of the recommender to stop.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4313,7 +4313,7 @@ class AsyncPersonalizeClient:
         """<p>Stops creating a solution version that is in a state of CREATE_PENDING or CREATE IN_PROGRESS. </p> <p>Depending on the current state of the solution version, the solution version state changes as follows:</p> <ul> <li> <p>CREATE_PENDING > CREATE_STOPPED</p> <p>or</p> </li> <li> <p>CREATE_IN_PROGRESS > CREATE_STOPPING > CREATE_STOPPED</p> </li> </ul> <p>You are billed for all of the training completed up until you stop the solution version creation. You cannot resume creating a solution version once it has been stopped.</p>
 
         Args:
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of the solution version you want to stop creating.</p>
+            solution_version_arn (str): <p>The Amazon Resource Name (ARN) of the solution version you want to stop creating.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4360,8 +4360,8 @@ class AsyncPersonalizeClient:
         """<p>Add a list of tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's Amazon Resource Name (ARN).</p>
-            tags: <p>Tags to apply to the resource. For more information see <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">Tagging Amazon Personalize resources</a>.</p>
+            resource_arn (str): <p>The resource's Amazon Resource Name (ARN).</p>
+            tags (list[capo_personalize.types.tag.Tag]): <p>Tags to apply to the resource. For more information see <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">Tagging Amazon Personalize resources</a>.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4421,8 +4421,8 @@ class AsyncPersonalizeClient:
         """<p>Removes the specified tags that are attached to a resource. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/tags-remove.html">Removing tags from Amazon Personalize resources</a>.</p>
 
         Args:
-            resource_arn: <p>The resource's Amazon Resource Name (ARN).</p>
-            tag_keys: <p>The keys of the tags to be removed.</p>
+            resource_arn (str): <p>The resource's Amazon Resource Name (ARN).</p>
+            tag_keys (list[str]): <p>The keys of the tags to be removed.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4489,10 +4489,10 @@ class AsyncPersonalizeClient:
         """<p> Updates a campaign to deploy a retrained solution version with an existing campaign, change your campaign's <code>minProvisionedTPS</code>, or modify your campaign's configuration. For example, you can set <code>enableMetadataWithRecommendations</code> to true for an existing campaign.</p> <p> To update a campaign to start automatically using the latest solution version, specify the following:</p> <ul> <li> <p>For the <code>SolutionVersionArn</code> parameter, specify the Amazon Resource Name (ARN) of your solution in <code>SolutionArn/$LATEST</code> format. </p> </li> <li> <p> In the <code>campaignConfig</code>, set <code>syncWithLatestSolutionVersion</code> to <code>true</code>. </p> </li> </ul> <p>To update a campaign, the campaign status must be ACTIVE or CREATE FAILED. Check the campaign status using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeCampaign.html">DescribeCampaign</a> operation.</p> <note> <p>You can still get recommendations from a campaign while an update is in progress. The campaign will use the previous solution version and campaign configuration to generate recommendations until the latest campaign update status is <code>Active</code>. </p> </note> <p>For more information about updating a campaign, including code samples, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/update-campaigns.html">Updating a campaign</a>. For more information about campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html">Creating a campaign</a>.</p>
 
         Args:
-            campaign_arn: <p>The Amazon Resource Name (ARN) of the campaign.</p>
-            solution_version_arn: <p>The Amazon Resource Name (ARN) of a new model to deploy. To specify the latest solution version of your solution, specify the ARN of your <i>solution</i> in <code>SolutionArn/$LATEST</code> format. You must use this format if you set <code>syncWithLatestSolutionVersion</code> to <code>True</code> in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CampaignConfig.html">CampaignConfig</a>. </p> <p> To deploy a model that isn't the latest solution version of your solution, specify the ARN of the solution version. </p> <p> For more information about automatic campaign updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html#create-campaign-automatic-latest-sv-update">Enabling automatic campaign updates</a>. </p>
-            min_provisioned_tps: <p>Specifies the requested minimum provisioned transactions (recommendations) per second that Amazon Personalize will support. A high <code>minProvisionedTPS</code> will increase your bill. We recommend starting with 1 for <code>minProvisionedTPS</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minProvisionedTPS</code> as necessary.</p>
-            campaign_config: <p>The configuration details of a campaign.</p>
+            campaign_arn (str): <p>The Amazon Resource Name (ARN) of the campaign.</p>
+            solution_version_arn (str, optional): <p>The Amazon Resource Name (ARN) of a new model to deploy. To specify the latest solution version of your solution, specify the ARN of your <i>solution</i> in <code>SolutionArn/$LATEST</code> format. You must use this format if you set <code>syncWithLatestSolutionVersion</code> to <code>True</code> in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CampaignConfig.html">CampaignConfig</a>. </p> <p> To deploy a model that isn't the latest solution version of your solution, specify the ARN of the solution version. </p> <p> For more information about automatic campaign updates, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html#create-campaign-automatic-latest-sv-update">Enabling automatic campaign updates</a>. </p>
+            min_provisioned_tps (int, optional): <p>Specifies the requested minimum provisioned transactions (recommendations) per second that Amazon Personalize will support. A high <code>minProvisionedTPS</code> will increase your bill. We recommend starting with 1 for <code>minProvisionedTPS</code> (the default). Track your usage using Amazon CloudWatch metrics, and increase the <code>minProvisionedTPS</code> as necessary.</p>
+            campaign_config (capo_personalize.types.campaign_config.CampaignConfig, optional): <p>The configuration details of a campaign.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4547,8 +4547,8 @@ class AsyncPersonalizeClient:
         """<p>Update a dataset to replace its schema with a new or existing one. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/updating-dataset-schema.html">Replacing a dataset's schema</a>. </p>
 
         Args:
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset that you want to update.</p>
-            schema_arn: <p>The Amazon Resource Name (ARN) of the new schema you want use.</p>
+            dataset_arn (str): <p>The Amazon Resource Name (ARN) of the dataset that you want to update.</p>
+            schema_arn (str): <p>The Amazon Resource Name (ARN) of the new schema you want use.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4606,10 +4606,10 @@ class AsyncPersonalizeClient:
         """<p>Updates a metric attribution.</p>
 
         Args:
-            add_metrics: <p>Add new metric attributes to the metric attribution.</p>
-            remove_metrics: <p>Remove metric attributes from the metric attribution.</p>
-            metrics_output_config: <p>An output config for the metric attribution.</p>
-            metric_attribution_arn: <p>The Amazon Resource Name (ARN) for the metric attribution to update.</p>
+            add_metrics (list[capo_personalize.types.metric_attribute.MetricAttribute], optional): <p>Add new metric attributes to the metric attribution.</p>
+            remove_metrics (list[str], optional): <p>Remove metric attributes from the metric attribution.</p>
+            metrics_output_config (capo_personalize.types.metric_attribution_output.MetricAttributionOutput, optional): <p>An output config for the metric attribution.</p>
+            metric_attribution_arn (str, optional): <p>The Amazon Resource Name (ARN) for the metric attribution to update.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4665,8 +4665,8 @@ class AsyncPersonalizeClient:
         """<p>Updates the recommender to modify the recommender configuration. If you update the recommender to modify the columns used in training, Amazon Personalize automatically starts a full retraining of the models backing your recommender. While the update completes, you can still get recommendations from the recommender. The recommender uses the previous configuration until the update completes. To track the status of this update, use the <code>latestRecommenderUpdate</code> returned in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeRecommender.html">DescribeRecommender</a> operation. </p>
 
         Args:
-            recommender_arn: <p>The Amazon Resource Name (ARN) of the recommender to modify.</p>
-            recommender_config: <p>The configuration details of the recommender.</p>
+            recommender_arn (str): <p>The Amazon Resource Name (ARN) of the recommender to modify.</p>
+            recommender_config (capo_personalize.types.recommender_config.RecommenderConfig): <p>The configuration details of the recommender.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>
@@ -4724,10 +4724,10 @@ class AsyncPersonalizeClient:
         """<p>Updates an Amazon Personalize solution to use a different automatic training configuration. When you update a solution, you can change whether the solution uses automatic training, and you can change the training frequency. For more information about updating a solution, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/updating-solution.html">Updating a solution</a>.</p> <p>A solution update can be in one of the following states:</p> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> <p>To get the status of a solution update, call the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolution.html">DescribeSolution</a> API operation and find the status in the <code>latestSolutionUpdate</code>. </p>
 
         Args:
-            solution_arn: <p>The Amazon Resource Name (ARN) of the solution to update.</p>
-            perform_auto_training: <p>Whether the solution uses automatic training to create new solution versions (trained models). You can change the training frequency by specifying a <code>schedulingExpression</code> in the <code>AutoTrainingConfig</code> as part of solution configuration. </p> <p> If you turn on automatic training, the first automatic training starts within one hour after the solution update completes. If you manually create a solution version within the hour, the solution skips the first automatic training. For more information about automatic training, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/solution-config-auto-training.html">Configuring automatic training</a>. </p> <p> After training starts, you can get the solution version's Amazon Resource Name (ARN) with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> API operation. To get its status, use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. </p>
-            perform_incremental_update: <p>Whether to perform incremental training updates on your model. When enabled, this allows the model to learn from new data more frequently without requiring full retraining, which enables near real-time personalization. This parameter is supported only for solutions that use the semantic-similarity recipe.</p>
-            solution_update_config: <p>The new configuration details of the solution.</p>
+            solution_arn (str): <p>The Amazon Resource Name (ARN) of the solution to update.</p>
+            perform_auto_training (bool, optional): <p>Whether the solution uses automatic training to create new solution versions (trained models). You can change the training frequency by specifying a <code>schedulingExpression</code> in the <code>AutoTrainingConfig</code> as part of solution configuration. </p> <p> If you turn on automatic training, the first automatic training starts within one hour after the solution update completes. If you manually create a solution version within the hour, the solution skips the first automatic training. For more information about automatic training, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/solution-config-auto-training.html">Configuring automatic training</a>. </p> <p> After training starts, you can get the solution version's Amazon Resource Name (ARN) with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListSolutionVersions.html">ListSolutionVersions</a> API operation. To get its status, use the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolutionVersion.html">DescribeSolutionVersion</a>. </p>
+            perform_incremental_update (bool, optional): <p>Whether to perform incremental training updates on your model. When enabled, this allows the model to learn from new data more frequently without requiring full retraining, which enables near real-time personalization. This parameter is supported only for solutions that use the semantic-similarity recipe.</p>
+            solution_update_config (capo_personalize.types.solution_update_config.SolutionUpdateConfig, optional): <p>The new configuration details of the solution.</p>
 
         Raises:
             capo_personalize.errors.invalid_input_exception.InvalidInputException: <p>Provide a valid value for the field or parameter.</p>

@@ -68,13 +68,13 @@ class Listener:
         """<p>Creates a listener for a service. Before you start using your Amazon VPC Lattice service, you must add one or more listeners. A listener is a process that checks for connection requests to your services. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html">Listeners</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            name: <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            protocol: <p>The listener protocol.</p>
-            port: <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
-            default_action: <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            name (str): <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            protocol (str): <p>The listener protocol.</p>
+            port (int, optional): <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -136,8 +136,8 @@ class Listener:
         """<p>Retrieves information about the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -189,9 +189,9 @@ class Listener:
         """<p>Updates the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            default_action: <p>The action for the default rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -245,8 +245,8 @@ class Listener:
         """<p>Deletes the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -299,9 +299,9 @@ class Listener:
         """<p>Lists the listeners for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -367,13 +367,13 @@ class AsyncListener:
         """<p>Creates a listener for a service. Before you start using your Amazon VPC Lattice service, you must add one or more listeners. A listener is a process that checks for connection requests to your services. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html">Listeners</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            name: <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
-            protocol: <p>The listener protocol.</p>
-            port: <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
-            default_action: <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            tags: <p>The tags for the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            name (str): <p>The name of the listener. A listener name must be unique within a service. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.</p>
+            protocol (str): <p>The listener protocol.</p>
+            port (int, optional): <p>The listener port. You can specify a value from 1 to 65535. For HTTP, the default is 80. For HTTPS, the default is 443.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule. Each listener has a default rule. The default rule is used if no other rules match.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            tags (dict[str, str], optional): <p>The tags for the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -436,8 +436,8 @@ class AsyncListener:
         """<p>Retrieves information about the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -490,9 +490,9 @@ class AsyncListener:
         """<p>Updates the specified listener for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
-            default_action: <p>The action for the default rule.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
+            default_action (capo_vpc_lattice.types.rule_action.RuleAction): <p>The action for the default rule.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -547,8 +547,8 @@ class AsyncListener:
         """<p>Deletes the specified listener.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            listener_identifier: <p>The ID or ARN of the listener.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            listener_identifier (str): <p>The ID or ARN of the listener.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -602,9 +602,9 @@ class AsyncListener:
         """<p>Lists the listeners for the specified service.</p>
 
         Args:
-            service_identifier: <p>The ID or ARN of the service.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_identifier (str): <p>The ID or ARN of the service.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

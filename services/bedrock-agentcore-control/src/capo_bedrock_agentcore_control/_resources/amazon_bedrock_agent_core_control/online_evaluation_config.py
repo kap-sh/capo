@@ -86,17 +86,17 @@ class OnlineEvaluationConfig:
         """<p> Creates an online evaluation configuration for continuous monitoring of agent performance. Online evaluation automatically samples live traffic from CloudWatch logs at specified rates and applies evaluators to assess agent quality in production. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_name: <p> The name of the online evaluation configuration. Must be unique within your account. </p>
-            description: <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
-            rule: <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
-            data_source_config: <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
-            evaluators: <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
-            insights: <p>The list of insight types to run against agent sessions.</p>
-            clustering_config: <p>Configuration for periodic batch evaluation clustering of insight results.</p>
-            evaluation_execution_role_arn: <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-            enable_on_create: <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_name (str): <p> The name of the online evaluation configuration. Must be unique within your account. </p>
+            description (str, optional): <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule): <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig): <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>Configuration for periodic batch evaluation clustering of insight results.</p>
+            evaluation_execution_role_arn (str): <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+            enable_on_create (bool): <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -177,7 +177,7 @@ class OnlineEvaluationConfig:
         """<p> Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, and execution status. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to retrieve. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to retrieve. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -264,16 +264,16 @@ class OnlineEvaluationConfig:
         """<p> Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to update. </p>
-            description: <p> The updated description of the online evaluation configuration. </p>
-            rule: <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
-            data_source_config: <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-            evaluators: <p> The updated list of evaluators to apply during online evaluation. </p>
-            insights: <p>The updated list of insight types to run against agent sessions.</p>
-            clustering_config: <p>The updated clustering configuration for periodic batch evaluation.</p>
-            evaluation_execution_role_arn: <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-            execution_status: <p> The updated execution status to enable or disable the online evaluation. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to update. </p>
+            description (str, optional): <p> The updated description of the online evaluation configuration. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule, optional): <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig, optional): <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The updated list of evaluators to apply during online evaluation. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The updated list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>The updated clustering configuration for periodic batch evaluation.</p>
+            evaluation_execution_role_arn (str, optional): <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+            execution_status (capo_bedrock_agentcore_control.types.online_evaluation_execution_status.OnlineEvaluationExecutionStatus, optional): <p> The updated execution status to enable or disable the online evaluation. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -357,7 +357,7 @@ class OnlineEvaluationConfig:
         """<p> Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to delete. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -408,8 +408,8 @@ class OnlineEvaluationConfig:
         """<p> Lists all online evaluation configurations in the account, providing summary information about each configuration's status and settings. </p>
 
         Args:
-            next_token: <p> The pagination token from a previous request to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of online evaluation configurations to return in a single response. </p>
+            next_token (str, optional): <p> The pagination token from a previous request to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of online evaluation configurations to return in a single response. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -499,17 +499,17 @@ class AsyncOnlineEvaluationConfig:
         """<p> Creates an online evaluation configuration for continuous monitoring of agent performance. Online evaluation automatically samples live traffic from CloudWatch logs at specified rates and applies evaluators to assess agent quality in production. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_name: <p> The name of the online evaluation configuration. Must be unique within your account. </p>
-            description: <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
-            rule: <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
-            data_source_config: <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
-            evaluators: <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
-            insights: <p>The list of insight types to run against agent sessions.</p>
-            clustering_config: <p>Configuration for periodic batch evaluation clustering of insight results.</p>
-            evaluation_execution_role_arn: <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-            enable_on_create: <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
-            tags: <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_name (str): <p> The name of the online evaluation configuration. Must be unique within your account. </p>
+            description (str, optional): <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule): <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig): <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>Configuration for periodic batch evaluation clustering of insight results.</p>
+            evaluation_execution_role_arn (str): <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+            enable_on_create (bool): <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -591,7 +591,7 @@ class AsyncOnlineEvaluationConfig:
         """<p> Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, and execution status. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to retrieve. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to retrieve. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -679,16 +679,16 @@ class AsyncOnlineEvaluationConfig:
         """<p> Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to update. </p>
-            description: <p> The updated description of the online evaluation configuration. </p>
-            rule: <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
-            data_source_config: <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-            evaluators: <p> The updated list of evaluators to apply during online evaluation. </p>
-            insights: <p>The updated list of insight types to run against agent sessions.</p>
-            clustering_config: <p>The updated clustering configuration for periodic batch evaluation.</p>
-            evaluation_execution_role_arn: <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-            execution_status: <p> The updated execution status to enable or disable the online evaluation. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to update. </p>
+            description (str, optional): <p> The updated description of the online evaluation configuration. </p>
+            rule (capo_bedrock_agentcore_control.types.rule.Rule, optional): <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
+            data_source_config (capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig, optional): <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+            evaluators (list[capo_bedrock_agentcore_control.types.evaluator_reference.EvaluatorReference], optional): <p> The updated list of evaluators to apply during online evaluation. </p>
+            insights (list[capo_bedrock_agentcore_control.types.insight.Insight], optional): <p>The updated list of insight types to run against agent sessions.</p>
+            clustering_config (capo_bedrock_agentcore_control.types.clustering_config.ClusteringConfig, optional): <p>The updated clustering configuration for periodic batch evaluation.</p>
+            evaluation_execution_role_arn (str, optional): <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+            execution_status (capo_bedrock_agentcore_control.types.online_evaluation_execution_status.OnlineEvaluationExecutionStatus, optional): <p> The updated execution status to enable or disable the online evaluation. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -773,7 +773,7 @@ class AsyncOnlineEvaluationConfig:
         """<p> Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it. </p>
 
         Args:
-            online_evaluation_config_id: <p> The unique identifier of the online evaluation configuration to delete. </p>
+            online_evaluation_config_id (str): <p> The unique identifier of the online evaluation configuration to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -825,8 +825,8 @@ class AsyncOnlineEvaluationConfig:
         """<p> Lists all online evaluation configurations in the account, providing summary information about each configuration's status and settings. </p>
 
         Args:
-            next_token: <p> The pagination token from a previous request to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of online evaluation configurations to return in a single response. </p>
+            next_token (str, optional): <p> The pagination token from a previous request to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of online evaluation configurations to return in a single response. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

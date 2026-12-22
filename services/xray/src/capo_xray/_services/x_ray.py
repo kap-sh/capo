@@ -291,8 +291,8 @@ class XRayClient:
         """<note> <p>You cannot find traces through this API if Transaction Search is enabled since trace is not indexed in X-Ray.</p> </note> <p>Retrieves a list of traces specified by ID. Each trace is a collection of segment documents that originates from a single request. Use <code>GetTraceSummaries</code> to get a list of trace IDs.</p>
 
         Args:
-            trace_ids: <p>Specify the trace IDs of requests for which to retrieve segments.</p>
-            next_token: <p>Pagination token.</p>
+            trace_ids (list[str]): <p>Specify the trace IDs of requests for which to retrieve segments.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -362,7 +362,7 @@ class XRayClient:
         """<p> Cancels an ongoing trace retrieval job initiated by <code>StartTraceRetrieval</code> using the provided <code>RetrievalToken</code>. A successful cancellation will return an HTTP 200 response. </p>
 
         Args:
-            retrieval_token: <p> Retrieval token. </p>
+            retrieval_token (str): <p> Retrieval token. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -416,10 +416,10 @@ class XRayClient:
         """<p>Creates a group resource with a name and a filter expression. </p>
 
         Args:
-            group_name: <p>The case-sensitive name of the new group. Default is a reserved name and names must be unique.</p>
-            filter_expression: <p>The filter expression defining criteria by which to group traces.</p>
-            insights_configuration: <p>The structure containing configurations related to insights.</p> <ul> <li> <p>The InsightsEnabled boolean can be set to true to enable insights for the new group or false to disable insights for the new group.</p> </li> <li> <p>The NotificationsEnabled boolean can be set to true to enable insights notifications for the new group. Notifications may only be enabled on a group with InsightsEnabled set to true.</p> </li> </ul>
-            tags: <p>A map that contains one or more tag keys and tag values to attach to an X-Ray group. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use.</p> </li> </ul>
+            group_name (str): <p>The case-sensitive name of the new group. Default is a reserved name and names must be unique.</p>
+            filter_expression (str, optional): <p>The filter expression defining criteria by which to group traces.</p>
+            insights_configuration (capo_xray.types.insights_configuration.InsightsConfiguration, optional): <p>The structure containing configurations related to insights.</p> <ul> <li> <p>The InsightsEnabled boolean can be set to true to enable insights for the new group or false to disable insights for the new group.</p> </li> <li> <p>The NotificationsEnabled boolean can be set to true to enable insights notifications for the new group. Notifications may only be enabled on a group with InsightsEnabled set to true.</p> </li> </ul>
+            tags (list[capo_xray.types.tag.Tag], optional): <p>A map that contains one or more tag keys and tag values to attach to an X-Ray group. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use.</p> </li> </ul>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -470,8 +470,8 @@ class XRayClient:
         """<p>Creates a rule to control sampling behavior for instrumented applications. Services retrieve rules with <a href="https://docs.aws.amazon.com/xray/latest/api/API_GetSamplingRules.html">GetSamplingRules</a>, and evaluate each rule in ascending order of <i>priority</i> for each request. If a rule matches, the service records a trace, borrowing it from the reservoir size. After 10 seconds, the service reports back to X-Ray with <a href="https://docs.aws.amazon.com/xray/latest/api/API_GetSamplingTargets.html">GetSamplingTargets</a> to get updated versions of each in-use rule. The updated rule contains a trace quota that the service can use instead of borrowing from the reservoir.</p>
 
         Args:
-            sampling_rule: <p>The rule definition.</p>
-            tags: <p>A map that contains one or more tag keys and tag values to attach to an X-Ray sampling rule. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use.</p> </li> </ul>
+            sampling_rule (capo_xray.types.sampling_rule.SamplingRule): <p>The rule definition.</p>
+            tags (list[capo_xray.types.tag.Tag], optional): <p>A map that contains one or more tag keys and tag values to attach to an X-Ray sampling rule. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use.</p> </li> </ul>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -521,8 +521,8 @@ class XRayClient:
         """<p>Deletes a group resource.</p>
 
         Args:
-            group_name: <p>The case-sensitive name of the group.</p>
-            group_arn: <p>The ARN of the group that was generated on creation.</p>
+            group_name (str, optional): <p>The case-sensitive name of the group.</p>
+            group_arn (str, optional): <p>The ARN of the group that was generated on creation.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -571,8 +571,8 @@ class XRayClient:
         """<p>Deletes a resource policy from the target Amazon Web Services account.</p>
 
         Args:
-            policy_name: <p>The name of the resource policy to delete.</p>
-            policy_revision_id: <p>Specifies a specific policy revision to delete. Provide a <code>PolicyRevisionId</code> to ensure an atomic delete operation. If the provided revision id does not match the latest policy revision id, an <code>InvalidPolicyRevisionIdException</code> exception is returned. </p>
+            policy_name (str): <p>The name of the resource policy to delete.</p>
+            policy_revision_id (str, optional): <p>Specifies a specific policy revision to delete. Provide a <code>PolicyRevisionId</code> to ensure an atomic delete operation. If the provided revision id does not match the latest policy revision id, an <code>InvalidPolicyRevisionIdException</code> exception is returned. </p>
 
         Raises:
             capo_xray.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException: <p>A policy revision id was provided which does not match the latest policy revision. This exception is also if a policy revision id of 0 is provided via <code>PutResourcePolicy</code> and a policy with the same name already exists.</p>
@@ -622,8 +622,8 @@ class XRayClient:
         """<p>Deletes a sampling rule.</p>
 
         Args:
-            rule_name: <p>The name of the sampling rule. Specify a rule by either name or ARN, but not both.</p>
-            rule_arn: <p>The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.</p>
+            rule_name (str, optional): <p>The name of the sampling rule. Specify a rule by either name or ARN, but not both.</p>
+            rule_arn (str, optional): <p>The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -710,8 +710,8 @@ class XRayClient:
         """<p>Retrieves group resource details.</p>
 
         Args:
-            group_name: <p>The case-sensitive name of the group.</p>
-            group_arn: <p>The ARN of the group that was generated on creation.</p>
+            group_name (str, optional): <p>The case-sensitive name of the group.</p>
+            group_arn (str, optional): <p>The ARN of the group that was generated on creation.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -757,7 +757,7 @@ class XRayClient:
         """<p>Retrieves all active group details.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -823,7 +823,7 @@ class XRayClient:
         """<p> Retrieves all indexing rules.</p> <p>Indexing rules are used to determine the server-side sampling rate for spans ingested through the CloudWatchLogs destination and indexed by X-Ray. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>.</p>
 
         Args:
-            next_token: <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
+            next_token (str, optional): <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -869,7 +869,7 @@ class XRayClient:
         """<p>Retrieves the summary information of an insight. This includes impact to clients and root cause services, the top anomalous services, the category, the state of the insight, and the start and end time of the insight.</p>
 
         Args:
-            insight_id: <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
+            insight_id (str): <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -917,9 +917,9 @@ class XRayClient:
         """<p>X-Ray reevaluates insights periodically until they're resolved, and records each intermediate state as an event. You can review an insight's events in the Impact Timeline on the Inspect page in the X-Ray console.</p>
 
         Args:
-            insight_id: <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
-            max_results: <p>Used to retrieve at most the specified value of events.</p>
-            next_token: <p>Specify the pagination token returned by a previous request to retrieve the next page of events. </p>
+            insight_id (str): <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
+            max_results (int, optional): <p>Used to retrieve at most the specified value of events.</p>
+            next_token (str, optional): <p>Specify the pagination token returned by a previous request to retrieve the next page of events. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -996,10 +996,10 @@ class XRayClient:
         """<p>Retrieves a service graph structure filtered by the specified insight. The service graph is limited to only structural information. For a complete service graph, use this API with the GetServiceGraph API.</p>
 
         Args:
-            insight_id: <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
-            start_time: <p>The estimated start time of the insight, in Unix time seconds. The StartTime is inclusive of the value provided and can't be more than 30 days old.</p>
-            end_time: <p>The estimated end time of the insight, in Unix time seconds. The EndTime is exclusive of the value provided. The time range between the start time and end time can't be more than six hours. </p>
-            next_token: <p>Specify the pagination token returned by a previous request to retrieve the next page of results. </p>
+            insight_id (str): <p>The insight's unique identifier. Use the GetInsightSummaries action to retrieve an InsightId.</p>
+            start_time (datetime.datetime): <p>The estimated start time of the insight, in Unix time seconds. The StartTime is inclusive of the value provided and can't be more than 30 days old.</p>
+            end_time (datetime.datetime): <p>The estimated end time of the insight, in Unix time seconds. The EndTime is exclusive of the value provided. The time range between the start time and end time can't be more than six hours. </p>
+            next_token (str, optional): <p>Specify the pagination token returned by a previous request to retrieve the next page of results. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1057,13 +1057,13 @@ class XRayClient:
         """<p>Retrieves the summaries of all insights in the specified group matching the provided filter values.</p>
 
         Args:
-            states: <p>The list of insight states. </p>
-            group_arn: <p>The Amazon Resource Name (ARN) of the group. Required if the GroupName isn't provided.</p>
-            group_name: <p>The name of the group. Required if the GroupARN isn't provided.</p>
-            start_time: <p>The beginning of the time frame in which the insights started. The start time can't be more than 30 days old.</p>
-            end_time: <p>The end of the time frame in which the insights ended. The end time can't be more than 30 days old.</p>
-            max_results: <p>The maximum number of results to display.</p>
-            next_token: <p>Pagination token.</p>
+            states (list[capo_xray.types.insight_state.InsightState], optional): <p>The list of insight states. </p>
+            group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the group. Required if the GroupName isn't provided.</p>
+            group_name (str, optional): <p>The name of the group. Required if the GroupARN isn't provided.</p>
+            start_time (datetime.datetime): <p>The beginning of the time frame in which the insights started. The start time can't be more than 30 days old.</p>
+            end_time (datetime.datetime): <p>The end of the time frame in which the insights ended. The end time can't be more than 30 days old.</p>
+            max_results (int, optional): <p>The maximum number of results to display.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1153,8 +1153,8 @@ class XRayClient:
         """<p> Retrieves a service graph for traces based on the specified <code>RetrievalToken</code> from the CloudWatch log group generated by Transaction Search. This API does not initiate a retrieval job. You must first execute <code>StartTraceRetrieval</code> to obtain the required <code>RetrievalToken</code>. </p> <p>The trace graph describes services that process incoming requests and any downstream services they call, which may include Amazon Web Services resources, external APIs, or databases.</p> <p>The response is empty until the <code>RetrievalStatus</code> is <i>COMPLETE</i>. Retry the request after the status changes from <i>RUNNING</i> or <i>SCHEDULED</i> to <i>COMPLETE</i> to access the full service graph.</p> <p> When CloudWatch log is the destination, this API can support cross-account observability and service graph retrieval across linked accounts.</p> <p>For retrieving graphs from X-Ray directly as opposed to the Transaction-Search Log group, see <a href="https://docs.aws.amazon.com/xray/latest/api/API_GetTraceGraph.html">GetTraceGraph</a>.</p>
 
         Args:
-            retrieval_token: <p> Retrieval token. </p>
-            next_token: <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
+            retrieval_token (str): <p> Retrieval token. </p>
+            next_token (str, optional): <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1203,7 +1203,7 @@ class XRayClient:
         """<p>Retrieves all sampling rules.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1269,7 +1269,7 @@ class XRayClient:
         """<p>Retrieves information about recent sampling results for all sampling rules.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1340,8 +1340,8 @@ class XRayClient:
         """<p>Requests a sampling quota for rules that the service is using to sample requests. </p>
 
         Args:
-            sampling_statistics_documents: <p>Information about rules that the service is using to sample requests.</p>
-            sampling_boost_statistics_documents: <p>Information about rules that the service is using to boost sampling rate.</p>
+            sampling_statistics_documents (list[capo_xray.types.sampling_statistics_document.SamplingStatisticsDocument]): <p>Information about rules that the service is using to sample requests.</p>
+            sampling_boost_statistics_documents (list[capo_xray.types.sampling_boost_statistics_document.SamplingBoostStatisticsDocument], optional): <p>Information about rules that the service is using to boost sampling rate.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1395,11 +1395,11 @@ class XRayClient:
         """<p>Retrieves a document that describes services that process incoming requests, and downstream services that they call as a result. Root services process incoming requests and make calls to downstream services. Root services are applications that use the <a href="https://docs.aws.amazon.com/xray/index.html">Amazon Web Services X-Ray SDK</a>. Downstream services can be other applications, Amazon Web Services resources, HTTP web APIs, or SQL databases.</p>
 
         Args:
-            start_time: <p>The start of the time frame for which to generate a graph.</p>
-            end_time: <p>The end of the timeframe for which to generate a graph.</p>
-            group_name: <p>The name of a group based on which you want to generate a graph.</p>
-            group_arn: <p>The Amazon Resource Name (ARN) of a group based on which you want to generate a graph.</p>
-            next_token: <p>Pagination token.</p>
+            start_time (datetime.datetime): <p>The start of the time frame for which to generate a graph.</p>
+            end_time (datetime.datetime): <p>The end of the timeframe for which to generate a graph.</p>
+            group_name (str, optional): <p>The name of a group based on which you want to generate a graph.</p>
+            group_arn (str, optional): <p>The Amazon Resource Name (ARN) of a group based on which you want to generate a graph.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1491,14 +1491,14 @@ class XRayClient:
         """<p>Get an aggregation of service statistics defined by a specific time range.</p>
 
         Args:
-            start_time: <p>The start of the time frame for which to aggregate statistics.</p>
-            end_time: <p>The end of the time frame for which to aggregate statistics.</p>
-            group_name: <p>The case-sensitive name of the group for which to pull statistics from.</p>
-            group_arn: <p>The Amazon Resource Name (ARN) of the group for which to pull statistics from.</p>
-            entity_selector_expression: <p>A filter expression defining entities that will be aggregated for statistics. Supports ID, service, and edge functions. If no selector expression is specified, edge statistics are returned. </p>
-            period: <p>Aggregation period in seconds.</p>
-            forecast_statistics: <p>The forecasted high and low fault count values. Forecast enabled requests require the EntitySelectorExpression ID be provided.</p>
-            next_token: <p>Pagination token.</p>
+            start_time (datetime.datetime): <p>The start of the time frame for which to aggregate statistics.</p>
+            end_time (datetime.datetime): <p>The end of the time frame for which to aggregate statistics.</p>
+            group_name (str, optional): <p>The case-sensitive name of the group for which to pull statistics from.</p>
+            group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the group for which to pull statistics from.</p>
+            entity_selector_expression (str, optional): <p>A filter expression defining entities that will be aggregated for statistics. Supports ID, service, and edge functions. If no selector expression is specified, edge statistics are returned. </p>
+            period (int, optional): <p>Aggregation period in seconds.</p>
+            forecast_statistics (bool, optional): <p>The forecasted high and low fault count values. Forecast enabled requests require the EntitySelectorExpression ID be provided.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1596,8 +1596,8 @@ class XRayClient:
         """<p>Retrieves a service graph for one or more specific trace IDs.</p>
 
         Args:
-            trace_ids: <p>Trace IDs of requests for which to generate a service graph.</p>
-            next_token: <p>Pagination token.</p>
+            trace_ids (list[str]): <p>Trace IDs of requests for which to generate a service graph.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1717,13 +1717,13 @@ class XRayClient:
         """<p>Retrieves IDs and annotations for traces available for a specified time frame using an optional filter. To get the full traces, pass the trace IDs to <code>BatchGetTraces</code>.</p> <p>A filter expression can target traced requests that hit specific service nodes or edges, have errors, or come from a known user. For example, the following filter expression targets traces that pass through <code>api.example.com</code>:</p> <p> <code>service("api.example.com")</code> </p> <p>This filter expression finds traces that have an annotation named <code>account</code> with the value <code>12345</code>:</p> <p> <code>annotation.account = "12345"</code> </p> <p>For a full list of indexed fields and keywords that you can use in filter expressions, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-console.html#xray-console-filters">Use filter expressions</a> in the <i>Amazon Web Services X-Ray Developer Guide</i>.</p>
 
         Args:
-            start_time: <p>The start of the time frame for which to retrieve traces.</p>
-            end_time: <p>The end of the time frame for which to retrieve traces.</p>
-            time_range_type: <p>Query trace summaries by TraceId (trace start time), Event (trace update time), or Service (trace segment end time).</p>
-            sampling: <p>Set to <code>true</code> to get summaries for only a subset of available traces.</p>
-            sampling_strategy: <p>A parameter to indicate whether to enable sampling on trace summaries. Input parameters are Name and Value.</p>
-            filter_expression: <p>Specify a filter expression to retrieve trace summaries for services or requests that meet certain requirements.</p>
-            next_token: <p>Specify the pagination token returned by a previous request to retrieve the next page of results.</p>
+            start_time (datetime.datetime): <p>The start of the time frame for which to retrieve traces.</p>
+            end_time (datetime.datetime): <p>The end of the time frame for which to retrieve traces.</p>
+            time_range_type (capo_xray.types.time_range_type.TimeRangeType, optional): <p>Query trace summaries by TraceId (trace start time), Event (trace update time), or Service (trace segment end time).</p>
+            sampling (bool, optional): <p>Set to <code>true</code> to get summaries for only a subset of available traces.</p>
+            sampling_strategy (capo_xray.types.sampling_strategy.SamplingStrategy, optional): <p>A parameter to indicate whether to enable sampling on trace summaries. Input parameters are Name and Value.</p>
+            filter_expression (str, optional): <p>Specify a filter expression to retrieve trace summaries for services or requests that meet certain requirements.</p>
+            next_token (str, optional): <p>Specify the pagination token returned by a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1820,7 +1820,7 @@ class XRayClient:
         """<p>Returns the list of resource policies in the target Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>Not currently supported.</p>
+            next_token (str, optional): <p>Not currently supported.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1892,9 +1892,9 @@ class XRayClient:
         """<p> Retrieves a list of traces for a given <code>RetrievalToken</code> from the CloudWatch log group generated by Transaction Search. For information on what each trace returns, see <a href="https://docs.aws.amazon.com/xray/latest/api/API_BatchGetTraces.html">BatchGetTraces</a>. </p> <p>This API does not initiate a retrieval process. To start a trace retrieval, use <code>StartTraceRetrieval</code>, which generates the required <code>RetrievalToken</code>.</p> <p> When the <code>RetrievalStatus</code> is not <i>COMPLETE</i>, the API will return an empty response. Retry the request once the retrieval has completed to access the full list of traces.</p> <p>For cross-account observability, this API can retrieve traces from linked accounts when CloudWatch log is set as the destination across relevant accounts. For more details, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html">CloudWatch cross-account observability</a>.</p> <p>For retrieving data from X-Ray directly as opposed to the Transaction Search generated log group, see <a href="https://docs.aws.amazon.com/xray/latest/api/API_BatchGetTraces.html">BatchGetTraces</a>.</p>
 
         Args:
-            retrieval_token: <p> Retrieval token. </p>
-            trace_format: <p> Format of the requested traces. </p>
-            next_token: <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
+            retrieval_token (str): <p> Retrieval token. </p>
+            trace_format (capo_xray.types.trace_format_type.TraceFormatType, optional): <p> Format of the requested traces. </p>
+            next_token (str, optional): <p> Specify the pagination token returned by a previous request to retrieve the next page of indexes. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -1946,8 +1946,8 @@ class XRayClient:
         """<p>Returns a list of tags that are applied to the specified Amazon Web Services X-Ray group or sampling rule.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
-            next_token: <p>A pagination token. If multiple pages of results are returned, use the <code>NextToken</code> value returned with the current page of results as the value of this parameter to get the next page of results.</p>
+            resource_arn (str): <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
+            next_token (str, optional): <p>A pagination token. If multiple pages of results are returned, use the <code>NextToken</code> value returned with the current page of results as the value of this parameter to get the next page of results.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2019,8 +2019,8 @@ class XRayClient:
         """<p>Updates the encryption configuration for X-Ray data.</p>
 
         Args:
-            key_id: <p>An Amazon Web Services KMS key in one of the following formats:</p> <ul> <li> <p> <b>Alias</b> - The name of the key. For example, <code>alias/MyKey</code>.</p> </li> <li> <p> <b>Key ID</b> - The KMS key ID of the key. For example, <code>ae4aa6d49-a4d8-9df9-a475-4ff6d7898456</code>. Amazon Web Services X-Ray does not support asymmetric KMS keys.</p> </li> <li> <p> <b>ARN</b> - The full Amazon Resource Name of the key ID or alias. For example, <code>arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456</code>. Use this format to specify a key in a different account.</p> </li> </ul> <p>Omit this key if you set <code>Type</code> to <code>NONE</code>.</p>
-            type: <p>The type of encryption. Set to <code>KMS</code> to use your own key for encryption. Set to <code>NONE</code> for default encryption.</p>
+            key_id (str, optional): <p>An Amazon Web Services KMS key in one of the following formats:</p> <ul> <li> <p> <b>Alias</b> - The name of the key. For example, <code>alias/MyKey</code>.</p> </li> <li> <p> <b>Key ID</b> - The KMS key ID of the key. For example, <code>ae4aa6d49-a4d8-9df9-a475-4ff6d7898456</code>. Amazon Web Services X-Ray does not support asymmetric KMS keys.</p> </li> <li> <p> <b>ARN</b> - The full Amazon Resource Name of the key ID or alias. For example, <code>arn:aws:kms:us-east-2:123456789012:key/ae4aa6d49-a4d8-9df9-a475-4ff6d7898456</code>. Use this format to specify a key in a different account.</p> </li> </ul> <p>Omit this key if you set <code>Type</code> to <code>NONE</code>.</p>
+            type (capo_xray.types.encryption_type.EncryptionType): <p>The type of encryption. Set to <code>KMS</code> to use your own key for encryption. Set to <code>NONE</code> for default encryption.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2073,10 +2073,10 @@ class XRayClient:
         """<p> Sets the resource policy to grant one or more Amazon Web Services services and accounts permissions to access X-Ray. Each resource policy will be associated with a specific Amazon Web Services account. Each Amazon Web Services account can have a maximum of 5 resource policies, and each policy name must be unique within that account. The maximum size of each resource policy is 5KB. </p>
 
         Args:
-            policy_name: <p>The name of the resource policy. Must be unique within a specific Amazon Web Services account.</p>
-            policy_document: <p>The resource policy document, which can be up to 5kb in size.</p>
-            policy_revision_id: <p>Specifies a specific policy revision, to ensure an atomic create operation. By default the resource policy is created if it does not exist, or updated with an incremented revision id. The revision id is unique to each policy in the account.</p> <p>If the policy revision id does not match the latest revision id, the operation will fail with an <code>InvalidPolicyRevisionIdException</code> exception. You can also provide a <code>PolicyRevisionId</code> of 0. In this case, the operation will fail with an <code>InvalidPolicyRevisionIdException</code> exception if a resource policy with the same name already exists. </p>
-            bypass_policy_lockout_check: <p>A flag to indicate whether to bypass the resource policy lockout safety check.</p> <important> <p>Setting this value to true increases the risk that the policy becomes unmanageable. Do not set this value to true indiscriminately.</p> </important> <p>Use this parameter only when you include a policy in the request and you intend to prevent the principal that is making the request from making a subsequent <code>PutResourcePolicy</code> request.</p> <p>The default value is false.</p>
+            policy_name (str): <p>The name of the resource policy. Must be unique within a specific Amazon Web Services account.</p>
+            policy_document (str): <p>The resource policy document, which can be up to 5kb in size.</p>
+            policy_revision_id (str, optional): <p>Specifies a specific policy revision, to ensure an atomic create operation. By default the resource policy is created if it does not exist, or updated with an incremented revision id. The revision id is unique to each policy in the account.</p> <p>If the policy revision id does not match the latest revision id, the operation will fail with an <code>InvalidPolicyRevisionIdException</code> exception. You can also provide a <code>PolicyRevisionId</code> of 0. In this case, the operation will fail with an <code>InvalidPolicyRevisionIdException</code> exception if a resource policy with the same name already exists. </p>
+            bypass_policy_lockout_check (bool, optional): <p>A flag to indicate whether to bypass the resource policy lockout safety check.</p> <important> <p>Setting this value to true increases the risk that the policy becomes unmanageable. Do not set this value to true indiscriminately.</p> </important> <p>Use this parameter only when you include a policy in the request and you intend to prevent the principal that is making the request from making a subsequent <code>PutResourcePolicy</code> request.</p> <p>The default value is false.</p>
 
         Raises:
             capo_xray.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException: <p>A policy revision id was provided which does not match the latest policy revision. This exception is also if a policy revision id of 0 is provided via <code>PutResourcePolicy</code> and a policy with the same name already exists.</p>
@@ -2136,10 +2136,10 @@ class XRayClient:
         """<p>Used by the Amazon Web Services X-Ray daemon to upload telemetry.</p>
 
         Args:
-            telemetry_records: <p></p>
-            ec2_instance_id: <p></p>
-            hostname: <p></p>
-            resource_arn: <p></p>
+            telemetry_records (list[capo_xray.types.telemetry_record.TelemetryRecord]): <p></p>
+            ec2_instance_id (str, optional): <p></p>
+            hostname (str, optional): <p></p>
+            resource_arn (str, optional): <p></p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2191,7 +2191,7 @@ class XRayClient:
         """<p>Uploads segment documents to Amazon Web Services X-Ray. A segment document can be a completed segment, an in-progress segment, or an array of subsegments.</p> <p>Segments must include the following fields. For the full segment document schema, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-api.html#xray-api-segmentdocuments.html">Amazon Web Services X-Ray Segment Documents</a> in the <i>Amazon Web Services X-Ray Developer Guide</i>.</p> <p class="title"> <b>Required segment document fields</b> </p> <ul> <li> <p> <code>name</code> - The name of the service that handled the request.</p> </li> <li> <p> <code>id</code> - A 64-bit identifier for the segment, unique among segments in the same trace, in 16 hexadecimal digits.</p> </li> <li> <p> <code>trace_id</code> - A unique identifier that connects all segments and subsegments originating from a single client request.</p> </li> <li> <p> <code>start_time</code> - Time the segment or subsegment was created, in floating point seconds in epoch time, accurate to milliseconds. For example, <code>1480615200.010</code> or <code>1.480615200010E9</code>.</p> </li> <li> <p> <code>end_time</code> - Time the segment or subsegment was closed. For example, <code>1480615200.090</code> or <code>1.480615200090E9</code>. Specify either an <code>end_time</code> or <code>in_progress</code>.</p> </li> <li> <p> <code>in_progress</code> - Set to <code>true</code> instead of specifying an <code>end_time</code> to record that a segment has been started, but is not complete. Send an in-progress segment when your application receives a request that will take a long time to serve, to trace that the request was received. When the response is sent, send the complete segment to overwrite the in-progress segment.</p> </li> </ul> <p>A <code>trace_id</code> consists of three numbers separated by hyphens. For example, 1-58406520-a006649127e371903a2de979. For trace IDs created by an X-Ray SDK, or by Amazon Web Services services integrated with X-Ray, a trace ID includes:</p> <p class="title"> <b>Trace ID Format</b> </p> <ul> <li> <p>The version number, for instance, <code>1</code>.</p> </li> <li> <p>The time of the original request, in Unix epoch time, in 8 hexadecimal digits. For example, 10:00AM December 2nd, 2016 PST in epoch time is <code>1480615200</code> seconds, or <code>58406520</code> in hexadecimal.</p> </li> <li> <p>A 96-bit identifier for the trace, globally unique, in 24 hexadecimal digits.</p> </li> </ul> <note> <p>Trace IDs created via OpenTelemetry have a different format based on the <a href="https://www.w3.org/TR/trace-context/">W3C Trace Context specification</a>. A W3C trace ID must be formatted in the X-Ray trace ID format when sending to X-Ray. For example, a W3C trace ID <code>4efaaf4d1e8720b39541901950019ee5</code> should be formatted as <code>1-4efaaf4d-1e8720b39541901950019ee5</code> when sending to X-Ray. While X-Ray trace IDs include the original request timestamp in Unix epoch time, this is not required or validated. </p> </note>
 
         Args:
-            trace_segment_documents: <p>A string containing a JSON document defining one or more segments or subsegments.</p>
+            trace_segment_documents (list[str]): <p>A string containing a JSON document defining one or more segments or subsegments.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2239,9 +2239,9 @@ class XRayClient:
         """<p> Initiates a trace retrieval process using the specified time range and for the given trace IDs in the Transaction Search generated CloudWatch log group. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>. </p> <p>API returns a <code>RetrievalToken</code>, which can be used with <code>ListRetrievedTraces</code> or <code>GetRetrievedTracesGraph</code> to fetch results. Retrievals will time out after 60 minutes. To execute long time ranges, consider segmenting into multiple retrievals.</p> <p>If you are using <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html">CloudWatch cross-account observability</a>, you can use this operation in a monitoring account to retrieve data from a linked source account, as long as both accounts have transaction search enabled.</p> <p>For retrieving data from X-Ray directly as opposed to the Transaction-Search Log group, see <a href="https://docs.aws.amazon.com/xray/latest/api/API_BatchGetTraces.html">BatchGetTraces</a>.</p>
 
         Args:
-            trace_ids: <p> Specify the trace IDs of the traces to be retrieved. </p>
-            start_time: <p> The start of the time range to retrieve traces. The range is inclusive, so the specified start time is included in the query. Specified as epoch time, the number of seconds since January 1, 1970, 00:00:00 UTC. </p>
-            end_time: <p> The end of the time range to retrieve traces. The range is inclusive, so the specified end time is included in the query. Specified as epoch time, the number of seconds since January 1, 1970, 00:00:00 UTC.</p>
+            trace_ids (list[str]): <p> Specify the trace IDs of the traces to be retrieved. </p>
+            start_time (datetime.datetime): <p> The start of the time range to retrieve traces. The range is inclusive, so the specified start time is included in the query. Specified as epoch time, the number of seconds since January 1, 1970, 00:00:00 UTC. </p>
+            end_time (datetime.datetime): <p> The end of the time range to retrieve traces. The range is inclusive, so the specified end time is included in the query. Specified as epoch time, the number of seconds since January 1, 1970, 00:00:00 UTC.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2291,8 +2291,8 @@ class XRayClient:
         """<p>Applies tags to an existing Amazon Web Services X-Ray group or sampling rule.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
-            tags: <p>A map that contains one or more tag keys and tag values to attach to an X-Ray group or sampling rule. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use. You cannot edit or delete system tags.</p> </li> </ul>
+            resource_arn (str): <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
+            tags (list[capo_xray.types.tag.Tag]): <p>A map that contains one or more tag keys and tag values to attach to an X-Ray group or sampling rule. For more information about ways to use tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>The following restrictions apply to tags:</p> <ul> <li> <p>Maximum number of user-applied tags per resource: 50</p> </li> <li> <p>Maximum tag key length: 128 Unicode characters</p> </li> <li> <p>Maximum tag value length: 256 Unicode characters</p> </li> <li> <p>Valid values for key and value: a-z, A-Z, 0-9, space, and the following characters: _ . : / = + - and @</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for keys; it's reserved for Amazon Web Services use. You cannot edit or delete system tags.</p> </li> </ul>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2342,8 +2342,8 @@ class XRayClient:
         """<p>Removes tags from an Amazon Web Services X-Ray group or sampling rule. You cannot edit or delete system tags (those with an <code>aws:</code> prefix).</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
-            tag_keys: <p>Keys for one or more tags that you want to remove from an X-Ray group or sampling rule.</p>
+            resource_arn (str): <p>The Amazon Resource Number (ARN) of an X-Ray group or sampling rule.</p>
+            tag_keys (list[str]): <p>Keys for one or more tags that you want to remove from an X-Ray group or sampling rule.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2398,10 +2398,10 @@ class XRayClient:
         """<p>Updates a group resource.</p>
 
         Args:
-            group_name: <p>The case-sensitive name of the group.</p>
-            group_arn: <p>The ARN that was generated upon creation.</p>
-            filter_expression: <p>The updated filter expression defining criteria by which to group traces.</p>
-            insights_configuration: <p>The structure containing configurations related to insights.</p> <ul> <li> <p>The InsightsEnabled boolean can be set to true to enable insights for the group or false to disable insights for the group.</p> </li> <li> <p>The NotificationsEnabled boolean can be set to true to enable insights notifications for the group. Notifications can only be enabled on a group with InsightsEnabled set to true.</p> </li> </ul>
+            group_name (str, optional): <p>The case-sensitive name of the group.</p>
+            group_arn (str, optional): <p>The ARN that was generated upon creation.</p>
+            filter_expression (str, optional): <p>The updated filter expression defining criteria by which to group traces.</p>
+            insights_configuration (capo_xray.types.insights_configuration.InsightsConfiguration, optional): <p>The structure containing configurations related to insights.</p> <ul> <li> <p>The InsightsEnabled boolean can be set to true to enable insights for the group or false to disable insights for the group.</p> </li> <li> <p>The NotificationsEnabled boolean can be set to true to enable insights notifications for the group. Notifications can only be enabled on a group with InsightsEnabled set to true.</p> </li> </ul>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2452,8 +2452,8 @@ class XRayClient:
         """<p> Modifies an indexing rule’s configuration. </p> <p>Indexing rules are used for determining the sampling rate for spans indexed from CloudWatch Logs. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>.</p>
 
         Args:
-            name: <p> Name of the indexing rule to be updated. </p>
-            rule: <p> Rule configuration to be updated. </p>
+            name (str): <p> Name of the indexing rule to be updated. </p>
+            rule (capo_xray.types.indexing_rule_value_update.IndexingRuleValueUpdate): <p> Rule configuration to be updated. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2501,7 +2501,7 @@ class XRayClient:
         """<p>Modifies a sampling rule's configuration.</p>
 
         Args:
-            sampling_rule_update: <p>The rule and fields to change.</p>
+            sampling_rule_update (capo_xray.types.sampling_rule_update.SamplingRuleUpdate): <p>The rule and fields to change.</p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>
@@ -2552,8 +2552,8 @@ class XRayClient:
         """<p> Modifies the destination of data sent to <code>PutTraceSegments</code>. The Transaction Search feature requires the CloudWatchLogs destination. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>. </p>
 
         Args:
-            destination: <p> The configured destination of trace segments. </p>
-            cloud_watch_logs_configuration: <p> Specifies settings for the CloudWatch Logs log groups that X-Ray creates for Transaction Search. Specify this only when <code>Destination</code> is <code>CloudWatchLogs</code>. </p>
+            destination (capo_xray.types.trace_segment_destination.TraceSegmentDestination, optional): <p> The configured destination of trace segments. </p>
+            cloud_watch_logs_configuration (capo_xray.types.cloud_watch_logs_configuration.CloudWatchLogsConfiguration, optional): <p> Specifies settings for the CloudWatch Logs log groups that X-Ray creates for Transaction Search. Specify this only when <code>Destination</code> is <code>CloudWatchLogs</code>. </p>
 
         Raises:
             capo_xray.errors.invalid_request_exception.InvalidRequestException: <p>The request is missing required parameters or has invalid parameters.</p>

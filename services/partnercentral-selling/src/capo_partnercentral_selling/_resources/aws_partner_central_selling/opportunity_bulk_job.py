@@ -66,11 +66,11 @@ class OpportunityBulkJob:
         """<p>Lists the opportunity bulk jobs in the specified catalog, newest first. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
-            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
-            job_id: <p>Filters the results to the bulk job with this identifier.</p>
-            status: <p>Filters the results to bulk jobs with this status.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token (str, optional): <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id (str, optional): <p>Filters the results to the bulk job with this identifier.</p>
+            status (capo_partnercentral_selling.types.bulk_job_status.BulkJobStatus, optional): <p>Filters the results to bulk jobs with this status.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -132,10 +132,10 @@ class OpportunityBulkJob:
         """<p>Gets the status of the failed-records report for a finished opportunity bulk job and, when the report is ready, a temporary URL to download it.</p> <p>A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. The URL expires after 15 minutes, and the report expires after about 7 days.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            job_id: <p>Specifies the identifier of the bulk job.</p>
-            report_format: <p>Specifies the format of the report. The only supported value is <code>CSV</code>.</p>
-            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed. <code>ALL_RECORDS</code> isn't supported yet, and a request for it fails with a <code>ValidationException</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            job_id (str): <p>Specifies the identifier of the bulk job.</p>
+            report_format (capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat): <p>Specifies the format of the report. The only supported value is <code>CSV</code>.</p>
+            report_type (capo_partnercentral_selling.types.bulk_report_type.BulkReportType, optional): <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed. <code>ALL_RECORDS</code> isn't supported yet, and a request for it fails with a <code>ValidationException</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -209,11 +209,11 @@ class OpportunityBulkJob:
         """<p>Lists the outcome of each record in an opportunity bulk job. You can filter the results by record status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
-            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
-            job_id: <p>Specifies the identifier of the bulk job.</p>
-            status: <p>Filters the results to records with this status.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token (str, optional): <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id (str): <p>Specifies the identifier of the bulk job.</p>
+            status (capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus, optional): <p>Filters the results to records with this status.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -274,10 +274,10 @@ class OpportunityBulkJob:
         """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the <code>JobId</code> of the original job. If you reuse the token with different parameters, the request fails with a <code>ConflictException</code>.</p>
-            file_uri: <p>Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:</p> <ul> <li> <p>An <code>s3://</code> URI of a file that you uploaded to Partner Central for your account. You can add only the <code>versionId</code> query parameter.</p> </li> <li> <p>An <code>https://</code> presigned Amazon S3 URL</p> </li> </ul> <p>The file must be a plain-text CSV file no larger than 100 MB.</p>
-            file_format: <p>Specifies the format of the input file. The only supported value is <code>CSV</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the <code>JobId</code> of the original job. If you reuse the token with different parameters, the request fails with a <code>ConflictException</code>.</p>
+            file_uri (str): <p>Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:</p> <ul> <li> <p>An <code>s3://</code> URI of a file that you uploaded to Partner Central for your account. You can add only the <code>versionId</code> query parameter.</p> </li> <li> <p>An <code>https://</code> presigned Amazon S3 URL</p> </li> </ul> <p>The file must be a plain-text CSV file no larger than 100 MB.</p>
+            file_format (capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat): <p>Specifies the format of the input file. The only supported value is <code>CSV</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -357,11 +357,11 @@ class AsyncOpportunityBulkJob:
         """<p>Lists the opportunity bulk jobs in the specified catalog, newest first. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
-            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
-            job_id: <p>Filters the results to the bulk job with this identifier.</p>
-            status: <p>Filters the results to bulk jobs with this status.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token (str, optional): <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id (str, optional): <p>Filters the results to the bulk job with this identifier.</p>
+            status (capo_partnercentral_selling.types.bulk_job_status.BulkJobStatus, optional): <p>Filters the results to bulk jobs with this status.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -424,10 +424,10 @@ class AsyncOpportunityBulkJob:
         """<p>Gets the status of the failed-records report for a finished opportunity bulk job and, when the report is ready, a temporary URL to download it.</p> <p>A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. The URL expires after 15 minutes, and the report expires after about 7 days.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            job_id: <p>Specifies the identifier of the bulk job.</p>
-            report_format: <p>Specifies the format of the report. The only supported value is <code>CSV</code>.</p>
-            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed. <code>ALL_RECORDS</code> isn't supported yet, and a request for it fails with a <code>ValidationException</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            job_id (str): <p>Specifies the identifier of the bulk job.</p>
+            report_format (capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat): <p>Specifies the format of the report. The only supported value is <code>CSV</code>.</p>
+            report_type (capo_partnercentral_selling.types.bulk_report_type.BulkReportType, optional): <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed. <code>ALL_RECORDS</code> isn't supported yet, and a request for it fails with a <code>ValidationException</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -502,11 +502,11 @@ class AsyncOpportunityBulkJob:
         """<p>Lists the outcome of each record in an opportunity bulk job. You can filter the results by record status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
-            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
-            job_id: <p>Specifies the identifier of the bulk job.</p>
-            status: <p>Filters the results to records with this status.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token (str, optional): <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id (str): <p>Specifies the identifier of the bulk job.</p>
+            status (capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus, optional): <p>Filters the results to records with this status.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -568,10 +568,10 @@ class AsyncOpportunityBulkJob:
         """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the <code>JobId</code> of the original job. If you reuse the token with different parameters, the request fails with a <code>ConflictException</code>.</p>
-            file_uri: <p>Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:</p> <ul> <li> <p>An <code>s3://</code> URI of a file that you uploaded to Partner Central for your account. You can add only the <code>versionId</code> query parameter.</p> </li> <li> <p>An <code>https://</code> presigned Amazon S3 URL</p> </li> </ul> <p>The file must be a plain-text CSV file no larger than 100 MB.</p>
-            file_format: <p>Specifies the format of the input file. The only supported value is <code>CSV</code>.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the <code>JobId</code> of the original job. If you reuse the token with different parameters, the request fails with a <code>ConflictException</code>.</p>
+            file_uri (str): <p>Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:</p> <ul> <li> <p>An <code>s3://</code> URI of a file that you uploaded to Partner Central for your account. You can add only the <code>versionId</code> query parameter.</p> </li> <li> <p>An <code>https://</code> presigned Amazon S3 URL</p> </li> </ul> <p>The file must be a plain-text CSV file no larger than 100 MB.</p>
+            file_format (capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat): <p>Specifies the format of the input file. The only supported value is <code>CSV</code>.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

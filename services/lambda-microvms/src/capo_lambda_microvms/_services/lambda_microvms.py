@@ -276,21 +276,21 @@ class LambdaMicrovmsClient:
         """<p>Creates a MicroVM image from the specified code artifact and base image. The build is asynchronous — the image transitions from CREATING to CREATED on success, or CREATE_FAILED on failure. Use GetMicrovmImage to poll for completion.</p>
 
         Args:
-            base_image_arn: <p>The ARN of the Lambda-managed base MicroVM image to build upon. Use ListManagedMicrovmImages to discover available base images.</p>
-            base_image_version: <p>The specific version of the base MicroVM image to use.</p>
-            build_role_arn: <p>The ARN of the IAM role assumed during the image build process. This role must have permissions to access the code artifact and any required resources.</p>
-            description: <p>A description of the MicroVM image.</p>
-            code_artifact: <p>The code artifact containing the application code and metadata for the MicroVM image.</p>
-            logging: <p>The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
-            egress_network_connectors: <p>The list of egress network connectors available to the MicroVM at image build time.</p>
-            cpu_configurations: <p>The list of supported CPU configurations for the MicroVM.</p>
-            resources: <p>The resource requirements for the MicroVM.</p>
-            additional_os_capabilities: <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
-            environment_variables: <p>Environment variables set in the MicroVM runtime environment.</p>
-            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
-            name: <p>The name of the MicroVM image. Must be unique within the AWS account.</p>
-            tags: <p>A set of key-value pairs that you can attach to the resource. Use tags to categorize resources for cost allocation, access control (ABAC), and organization.</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the operation returns the successful response without performing any further actions.</p>
+            base_image_arn (str): <p>The ARN of the Lambda-managed base MicroVM image to build upon. Use ListManagedMicrovmImages to discover available base images.</p>
+            base_image_version (str, optional): <p>The specific version of the base MicroVM image to use.</p>
+            build_role_arn (str): <p>The ARN of the IAM role assumed during the image build process. This role must have permissions to access the code artifact and any required resources.</p>
+            description (str, optional): <p>A description of the MicroVM image.</p>
+            code_artifact (capo_lambda_microvms.types.code_artifact.CodeArtifact): <p>The code artifact containing the application code and metadata for the MicroVM image.</p>
+            logging (capo_lambda_microvms.types.logging.Logging, optional): <p>The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            egress_network_connectors (list[str], optional): <p>The list of egress network connectors available to the MicroVM at image build time.</p>
+            cpu_configurations (list[capo_lambda_microvms.types.cpu_configuration.CpuConfiguration], optional): <p>The list of supported CPU configurations for the MicroVM.</p>
+            resources (list[capo_lambda_microvms.types.resources.Resources], optional): <p>The resource requirements for the MicroVM.</p>
+            additional_os_capabilities (list[capo_lambda_microvms.types.capability.Capability], optional): <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables set in the MicroVM runtime environment.</p>
+            kms_key_identifier (str, optional): <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+            name (str): <p>The name of the MicroVM image. Must be unique within the AWS account.</p>
+            tags (dict[str, str], optional): <p>A set of key-value pairs that you can attach to the resource. Use tags to categorize resources for cost allocation, access control (ABAC), and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the operation returns the successful response without performing any further actions.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -393,8 +393,8 @@ class LambdaMicrovmsClient:
         """<p>Lists AWS managed MicroVM images available for use as base images. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -466,7 +466,7 @@ class LambdaMicrovmsClient:
         """<p>Lists the tags associated with a Lambda MicroVM resource.</p>
 
         Args:
-            resource: <p>The ARN of the resource to list tags for.</p>
+            resource (str): <p>The ARN of the resource to list tags for.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -519,8 +519,8 @@ class LambdaMicrovmsClient:
         """<p>Adds tags to a Lambda MicroVM resource.</p>
 
         Args:
-            resource: <p>The ARN of the resource to tag.</p>
-            tags: <p>The key-value pairs of tags to add to the resource.</p>
+            resource (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>The key-value pairs of tags to add to the resource.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -573,8 +573,8 @@ class LambdaMicrovmsClient:
         """<p>Removes tags from a Lambda MicroVM resource.</p>
 
         Args:
-            resource: <p>The ARN of the resource to remove tags from.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource (str): <p>The ARN of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -648,17 +648,17 @@ class LambdaMicrovmsClient:
         """<p>Runs a new MicroVM from the specified image. The MicroVM starts in PENDING state and transitions to RUNNING once provisioning completes. To connect, generate an authentication token using CreateMicrovmAuthToken.</p>
 
         Args:
-            ingress_network_connectors: <p>The list of ingress network connectors to configure for the MicroVM.</p>
-            egress_network_connectors: <p>The list of egress network connectors available to the MicroVM at runtime.</p>
-            image_identifier: <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
-            image_version: <p>The version of the MicroVM image to run.</p>
-            execution_role_arn: <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
-            idle_policy: <p>Configuration to control auto-suspend and auto-resume behavior.</p>
-            logging: <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
-            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
-            run_hook_payload: <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
-            maximum_duration_in_seconds: <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
+            ingress_network_connectors (list[str], optional): <p>The list of ingress network connectors to configure for the MicroVM.</p>
+            egress_network_connectors (list[str], optional): <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+            image_identifier (str): <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
+            image_version (str, optional): <p>The version of the MicroVM image to run.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
+            idle_policy (capo_lambda_microvms.types.idle_policy.IdlePolicy, optional): <p>Configuration to control auto-suspend and auto-resume behavior.</p>
+            logging (capo_lambda_microvms.types.logging.Logging, optional): <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            kms_key_identifier (str, optional): <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+            run_hook_payload (str, optional): <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
+            maximum_duration_in_seconds (int, optional): <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -740,7 +740,7 @@ class LambdaMicrovmsClient:
         """<p>Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to retrieve.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -791,7 +791,7 @@ class LambdaMicrovmsClient:
         """<p>Terminates a MicroVM. This operation is idempotent; terminating a MicroVM that has already been terminated succeeds without error.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to terminate.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to terminate.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -846,10 +846,10 @@ class LambdaMicrovmsClient:
         """<p>Lists MicroVMs in the account with optional filtering by image and version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>Optional filter to list only MicroVMs running the specified image.</p>
-            image_version: <p>Optional filter to list only MicroVMs running the specified image version.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str, optional): <p>Optional filter to list only MicroVMs running the specified image.</p>
+            image_version (str, optional): <p>Optional filter to list only MicroVMs running the specified image version.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -934,9 +934,9 @@ class LambdaMicrovmsClient:
         """<p>Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create an authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
-            allowed_ports: <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create an authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
+            allowed_ports (list[capo_lambda_microvms.types.port_specification.PortSpecification]): <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -999,8 +999,8 @@ class LambdaMicrovmsClient:
         """<p>Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create a shell authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the shell authentication token expires.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create a shell authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the shell authentication token expires.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1063,7 +1063,7 @@ class LambdaMicrovmsClient:
         """<p>Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to resume.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to resume.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1113,7 +1113,7 @@ class LambdaMicrovmsClient:
         """<p>Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to suspend.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to suspend.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1163,7 +1163,7 @@ class LambdaMicrovmsClient:
         """<p>Retrieves the details of a MicroVM image, including its state, versions, and configuration.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to retrieve.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1212,7 +1212,7 @@ class LambdaMicrovmsClient:
         """<p>Deletes a MicroVM image. This operation is idempotent; deleting an image that has already been deleted succeeds without error.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to delete.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image to delete.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1266,9 +1266,9 @@ class LambdaMicrovmsClient:
         """<p>Lists MicroVM images in the account with optional name filtering. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            name_filter: <p>Filters images whose name contains the specified string.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            name_filter (str, optional): <p>Filters images whose name contains the specified string.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1349,8 +1349,8 @@ class LambdaMicrovmsClient:
         """<p>Deletes a specific version of a MicroVM image. This operation is idempotent; deleting a version that has already been deleted succeeds without error.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
-            image_version: <p>The version of the MicroVM image to delete.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
+            image_version (str): <p>The version of the MicroVM image to delete.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1403,9 +1403,9 @@ class LambdaMicrovmsClient:
         """<p>Retrieves the details of a specific MicroVM image build, including its state, target architecture, and snapshot information.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
-            image_version: <p>The version of the MicroVM image.</p>
-            build_id: <p>The unique identifier of the build to retrieve.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
+            image_version (str): <p>The version of the MicroVM image.</p>
+            build_id (str): <p>The unique identifier of the build to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1457,8 +1457,8 @@ class LambdaMicrovmsClient:
         """<p>Retrieves the details of a specific version of a MicroVM image, including its configuration, state, and build information.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
-            image_version: <p>The version of the MicroVM image to retrieve.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
+            image_version (str): <p>The version of the MicroVM image to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1520,9 +1520,9 @@ class LambdaMicrovmsClient:
         """<p>Lists versions of a managed MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>The unique identifier (ARN or ID) of the managed MicroVM image to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the managed MicroVM image to list versions for.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1609,13 +1609,13 @@ class LambdaMicrovmsClient:
         """<p>Lists builds for a MicroVM image version with optional filtering by architecture and chipset. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
-            image_version: <p>The version of the MicroVM image to list builds for.</p>
-            architecture: <p>Filters builds by target CPU architecture.</p>
-            chipset: <p>Filters builds by target chipset.</p>
-            chipset_generation: <p>Filters builds by target chipset generation.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
+            image_version (str): <p>The version of the MicroVM image to list builds for.</p>
+            architecture (capo_lambda_microvms.types.architecture.Architecture, optional): <p>Filters builds by target CPU architecture.</p>
+            chipset (capo_lambda_microvms.types.chipset.Chipset, optional): <p>Filters builds by target chipset.</p>
+            chipset_generation (str, optional): <p>Filters builds by target chipset generation.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1713,9 +1713,9 @@ class LambdaMicrovmsClient:
         """<p>Lists versions of a MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image to list versions for.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1830,20 +1830,20 @@ class LambdaMicrovmsClient:
         """<p>Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.</p>
 
         Args:
-            base_image_arn: <p>The ARN of the base MicroVM image.</p>
-            base_image_version: <p>The specific version of the base MicroVM image to use.</p>
-            build_role_arn: <p>The ARN of the IAM build role.</p>
-            description: <p>The description of the MicroVM image.</p>
-            code_artifact: <p>The code artifact containing the application code and metadata for the MicroVM image.</p>
-            logging: <p>The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
-            egress_network_connectors: <p>The list of egress network connectors available to the MicroVM at image build time.</p>
-            cpu_configurations: <p>The list of supported CPU configurations for the MicroVM.</p>
-            resources: <p>The resource requirements for the MicroVM.</p>
-            additional_os_capabilities: <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
-            environment_variables: <p>Environment variables set in the MicroVM runtime environment.</p>
-            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to update.</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
+            base_image_arn (str): <p>The ARN of the base MicroVM image.</p>
+            base_image_version (str, optional): <p>The specific version of the base MicroVM image to use.</p>
+            build_role_arn (str): <p>The ARN of the IAM build role.</p>
+            description (str, optional): <p>The description of the MicroVM image.</p>
+            code_artifact (capo_lambda_microvms.types.code_artifact.CodeArtifact): <p>The code artifact containing the application code and metadata for the MicroVM image.</p>
+            logging (capo_lambda_microvms.types.logging.Logging, optional): <p>The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            egress_network_connectors (list[str], optional): <p>The list of egress network connectors available to the MicroVM at image build time.</p>
+            cpu_configurations (list[capo_lambda_microvms.types.cpu_configuration.CpuConfiguration], optional): <p>The list of supported CPU configurations for the MicroVM.</p>
+            resources (list[capo_lambda_microvms.types.resources.Resources], optional): <p>The resource requirements for the MicroVM.</p>
+            additional_os_capabilities (list[capo_lambda_microvms.types.capability.Capability], optional): <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables set in the MicroVM runtime environment.</p>
+            kms_key_identifier (str, optional): <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1945,9 +1945,9 @@ class LambdaMicrovmsClient:
         """<p>Updates the status of a specific MicroVM image version.</p>
 
         Args:
-            image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
-            image_version: <p>The version of the MicroVM image to update.</p>
-            status: <p>The new status to set for the MicroVM image version.</p>
+            image_identifier (str): <p>The unique identifier (ARN or ID) of the MicroVM image.</p>
+            image_version (str): <p>The version of the MicroVM image to update.</p>
+            status (capo_lambda_microvms.types.microvm_image_version_status.MicrovmImageVersionStatus): <p>The new status to set for the MicroVM image version.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -237,9 +237,9 @@ class AmplifyBackendClient:
         """<p>This operation clones an existing backend.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            target_environment_name: <p>The name of the destination backend environment to be created.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            target_environment_name (str, optional): <p>The name of the destination backend environment to be created.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -298,11 +298,11 @@ class AmplifyBackendClient:
         """<p>This operation creates a backend for an Amplify app. Backends are automatically created at the time of app creation.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            app_name: <p>The name of the app.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for creating a backend.</p>
-            resource_name: <p>The name of the resource.</p>
+            app_id (str, optional): <p>The app ID.</p>
+            app_name (str, optional): <p>The name of the app.</p>
+            backend_environment_name (str, optional): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.resource_config.ResourceConfig, optional): <p>The resource configuration for creating a backend.</p>
+            resource_name (str, optional): <p>The name of the resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -367,10 +367,10 @@ class AmplifyBackendClient:
         """<p>Creates a new backend API resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for this request.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str, optional): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig, optional): <p>The resource configuration for this request.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -431,10 +431,10 @@ class AmplifyBackendClient:
         """<p>Creates a new backend authentication resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for this request object.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str, optional): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.create_backend_auth_resource_config.CreateBackendAuthResourceConfig, optional): <p>The resource configuration for this request object.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -503,8 +503,8 @@ class AmplifyBackendClient:
         """<p>Creates a config object for a backend.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_manager_app_id: <p>The app ID for the backend manager.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_manager_app_id (str, optional): <p>The app ID for the backend manager.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -561,10 +561,10 @@ class AmplifyBackendClient:
         """<p>Creates a backend storage resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for creating backend storage.</p>
-            resource_name: <p>The name of the storage resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str, optional): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.create_backend_storage_resource_config.CreateBackendStorageResourceConfig, optional): <p>The resource configuration for creating backend storage.</p>
+            resource_name (str, optional): <p>The name of the storage resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -618,7 +618,7 @@ class AmplifyBackendClient:
         """<p>Generates a one-time challenge code to authenticate a user into your Amplify Admin UI.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
+            app_id (str): <p>The app ID.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -667,8 +667,8 @@ class AmplifyBackendClient:
         """<p>Removes an existing environment from your Amplify project.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -724,10 +724,10 @@ class AmplifyBackendClient:
         """<p>Deletes an existing backend API resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>Defines the resource configuration for the data model in your Amplify project.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig, optional): <p>Defines the resource configuration for the data model in your Amplify project.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -782,9 +782,9 @@ class AmplifyBackendClient:
         """<p>Deletes an existing backend authentication resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -840,10 +840,10 @@ class AmplifyBackendClient:
         """<p>Removes the specified backend storage resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of the storage resource.</p>
-            service_name: <p>The name of the storage service.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of the storage resource.</p>
+            service_name (capo_amplifybackend.types.service_name.ServiceName, optional): <p>The name of the storage service.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -897,8 +897,8 @@ class AmplifyBackendClient:
         """<p>Deletes the challenge token based on the given appId and sessionId.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            session_id: <p>The session ID.</p>
+            app_id (str): <p>The app ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -949,9 +949,9 @@ class AmplifyBackendClient:
         """<p>Generates a model schema for an existing backend API resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1005,8 +1005,8 @@ class AmplifyBackendClient:
         """<p>Provides project-level details for your Amplify UI project.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str, optional): <p>The name of the backend environment.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1061,10 +1061,10 @@ class AmplifyBackendClient:
         """<p>Gets the details for a backend API.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>Defines the resource configuration for the data model in your Amplify project.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig, optional): <p>Defines the resource configuration for the data model in your Amplify project.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1119,9 +1119,9 @@ class AmplifyBackendClient:
         """<p>Gets a model introspection schema for an existing backend API resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1174,9 +1174,9 @@ class AmplifyBackendClient:
         """<p>Gets a backend auth details.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1239,9 +1239,9 @@ class AmplifyBackendClient:
         """<p>Returns information about a specific job.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            job_id: <p>The ID for the job.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            job_id (str): <p>The ID for the job.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1293,9 +1293,9 @@ class AmplifyBackendClient:
         """<p>Gets details for a backend storage resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_name: <p>The name of the storage resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_name (str, optional): <p>The name of the storage resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1347,8 +1347,8 @@ class AmplifyBackendClient:
         """<p>Gets the challenge token based on the given appId and sessionId.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            session_id: <p>The session ID.</p>
+            app_id (str): <p>The app ID.</p>
+            session_id (str): <p>The session ID.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1406,12 +1406,12 @@ class AmplifyBackendClient:
         """<p>Imports an existing backend authentication resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            identity_pool_id: <p>The ID of the Amazon Cognito identity pool.</p>
-            native_client_id: <p>The ID of the Amazon Cognito native client.</p>
-            user_pool_id: <p>The ID of the Amazon Cognito user pool.</p>
-            web_client_id: <p>The ID of the Amazon Cognito web client.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            identity_pool_id (str, optional): <p>The ID of the Amazon Cognito identity pool.</p>
+            native_client_id (str, optional): <p>The ID of the Amazon Cognito native client.</p>
+            user_pool_id (str, optional): <p>The ID of the Amazon Cognito user pool.</p>
+            web_client_id (str, optional): <p>The ID of the Amazon Cognito web client.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1473,10 +1473,10 @@ class AmplifyBackendClient:
         """<p>Imports an existing backend storage resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            bucket_name: <p>The name of the S3 bucket.</p>
-            service_name: <p>The name of the storage service.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            bucket_name (str, optional): <p>The name of the S3 bucket.</p>
+            service_name (capo_amplifybackend.types.service_name.ServiceName, optional): <p>The name of the storage service.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1537,13 +1537,13 @@ class AmplifyBackendClient:
         """<p>Lists the jobs for the backend of an Amplify app.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            job_id: <p>The ID for the job.</p>
-            max_results: <p>The maximum number of results that you want in the response.</p>
-            next_token: <p>The token for the next set of results.</p>
-            operation: <p>Filters the list of response objects to include only those with the specified operation name.</p>
-            status: <p>Filters the list of response objects to include only those with the specified status.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            job_id (str, optional): <p>The ID for the job.</p>
+            max_results (int, optional): <p>The maximum number of results that you want in the response.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
+            operation (str, optional): <p>Filters the list of response objects to include only those with the specified operation name.</p>
+            status (str, optional): <p>Filters the list of response objects to include only those with the specified status.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1602,7 +1602,7 @@ class AmplifyBackendClient:
         """<p>The list of S3 buckets in your account.</p>
 
         Args:
-            next_token: <p>Reserved for future use.</p>
+            next_token (str, optional): <p>Reserved for future use.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1653,8 +1653,8 @@ class AmplifyBackendClient:
         """<p>Removes all backend environments from your Amplify project.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            clean_amplify_app: <p>Cleans up the Amplify Console app if this value is set to true.</p>
+            app_id (str): <p>The app ID.</p>
+            clean_amplify_app (bool, optional): <p>Cleans up the Amplify Console app if this value is set to true.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1704,7 +1704,7 @@ class AmplifyBackendClient:
         """<p>Removes the AWS resources required to access the Amplify Admin UI.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
+            app_id (str): <p>The app ID.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1759,10 +1759,10 @@ class AmplifyBackendClient:
         """<p>Updates an existing backend API resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>Defines the resource configuration for the data model in your Amplify project.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig, optional): <p>Defines the resource configuration for the data model in your Amplify project.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1820,10 +1820,10 @@ class AmplifyBackendClient:
         """<p>Updates an existing backend authentication resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for this request object.</p>
-            resource_name: <p>The name of this resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.update_backend_auth_resource_config.UpdateBackendAuthResourceConfig, optional): <p>The resource configuration for this request object.</p>
+            resource_name (str, optional): <p>The name of this resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1891,8 +1891,8 @@ class AmplifyBackendClient:
         """<p>Updates the AWS resources required to access the Amplify Admin UI.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            login_auth_config: <p>Describes the Amazon Cognito configuration for Admin UI access.</p>
+            app_id (str): <p>The app ID.</p>
+            login_auth_config (capo_amplifybackend.types.login_auth_config_req_obj.LoginAuthConfigReqObj, optional): <p>Describes the Amazon Cognito configuration for Admin UI access.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -1948,11 +1948,11 @@ class AmplifyBackendClient:
         """<p>Updates a specific job.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            job_id: <p>The ID for the job.</p>
-            operation: <p>Filters the list of response objects to include only those with the specified operation name.</p>
-            status: <p>Filters the list of response objects to include only those with the specified status.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            job_id (str): <p>The ID for the job.</p>
+            operation (str, optional): <p>Filters the list of response objects to include only those with the specified operation name.</p>
+            status (str, optional): <p>Filters the list of response objects to include only those with the specified status.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>
@@ -2011,10 +2011,10 @@ class AmplifyBackendClient:
         """<p>Updates an existing backend storage resource.</p>
 
         Args:
-            app_id: <p>The app ID.</p>
-            backend_environment_name: <p>The name of the backend environment.</p>
-            resource_config: <p>The resource configuration for updating backend storage.</p>
-            resource_name: <p>The name of the storage resource.</p>
+            app_id (str): <p>The app ID.</p>
+            backend_environment_name (str): <p>The name of the backend environment.</p>
+            resource_config (capo_amplifybackend.types.update_backend_storage_resource_config.UpdateBackendStorageResourceConfig, optional): <p>The resource configuration for updating backend storage.</p>
+            resource_name (str, optional): <p>The name of the storage resource.</p>
 
         Raises:
             capo_amplifybackend.errors.bad_request_exception.BadRequestException: <p>An error returned if a request is not formed properly.</p>

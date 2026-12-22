@@ -91,18 +91,18 @@ class RelationshipResource:
         """<p>Creates a new partner relationship between accounts.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            association_type: <p>The type of association for the relationship (e.g., reseller, distributor).</p>
-            program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
-            associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
-            display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
-            sector: <p>The business sector for the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
-            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
-            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            association_type (capo_partnercentral_channel.types.association_type.AssociationType): <p>The type of association for the relationship (e.g., reseller, distributor).</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account for this relationship.</p>
+            associated_account_id (str, optional): <p>The AWS account ID to associate in this relationship.</p>
+            display_name (str): <p>A human-readable name for the relationship.</p>
+            resale_account_model (capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel, optional): <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
+            sector (capo_partnercentral_channel.types.sector.Sector): <p>The business sector for the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope (capo_partnercentral_channel.types.account_scope.AccountScope, optional): <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date (datetime.datetime, optional): <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -182,9 +182,9 @@ class RelationshipResource:
         """<p>Retrieves details of a specific partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -254,12 +254,12 @@ class RelationshipResource:
         """<p>Updates the properties of a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to update.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            revision: <p>The current revision number of the relationship.</p>
-            display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to update.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            revision (str, optional): <p>The current revision number of the relationship.</p>
+            display_name (str, optional): <p>The new display name for the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -327,10 +327,10 @@ class RelationshipResource:
         """<p>Deletes a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to delete.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to delete.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -409,14 +409,14 @@ class RelationshipResource:
         """<p>Lists partner relationships based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter relationships.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            associated_account_ids: <p>Filter by associated AWS account IDs.</p>
-            association_types: <p>Filter by association types.</p>
-            display_names: <p>Filter by display names.</p>
-            program_management_account_identifiers: <p>Filter by program management account identifiers.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter relationships.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            associated_account_ids (list[str], optional): <p>Filter by associated AWS account IDs.</p>
+            association_types (list[capo_partnercentral_channel.types.association_type.AssociationType], optional): <p>Filter by association types.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            program_management_account_identifiers (list[str], optional): <p>Filter by program management account identifiers.</p>
+            sort (capo_partnercentral_channel.types.list_relationships_sort_base.ListRelationshipsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -514,18 +514,18 @@ class AsyncRelationshipResource:
         """<p>Creates a new partner relationship between accounts.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            association_type: <p>The type of association for the relationship (e.g., reseller, distributor).</p>
-            program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
-            associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
-            display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
-            sector: <p>The business sector for the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
-            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
-            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            association_type (capo_partnercentral_channel.types.association_type.AssociationType): <p>The type of association for the relationship (e.g., reseller, distributor).</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account for this relationship.</p>
+            associated_account_id (str, optional): <p>The AWS account ID to associate in this relationship.</p>
+            display_name (str): <p>A human-readable name for the relationship.</p>
+            resale_account_model (capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel, optional): <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
+            sector (capo_partnercentral_channel.types.sector.Sector): <p>The business sector for the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope (capo_partnercentral_channel.types.account_scope.AccountScope, optional): <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date (datetime.datetime, optional): <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -606,9 +606,9 @@ class AsyncRelationshipResource:
         """<p>Retrieves details of a specific partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -679,12 +679,12 @@ class AsyncRelationshipResource:
         """<p>Updates the properties of a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to update.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            revision: <p>The current revision number of the relationship.</p>
-            display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to update.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            revision (str, optional): <p>The current revision number of the relationship.</p>
+            display_name (str, optional): <p>The new display name for the relationship.</p>
+            requested_support_plan (capo_partnercentral_channel.types.support_plan.SupportPlan, optional): <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -753,10 +753,10 @@ class AsyncRelationshipResource:
         """<p>Deletes a partner relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the relationship.</p>
-            identifier: <p>The unique identifier of the relationship to delete.</p>
-            program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the relationship.</p>
+            identifier (str): <p>The unique identifier of the relationship to delete.</p>
+            program_management_account_identifier (str): <p>The identifier of the program management account associated with the relationship.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -836,14 +836,14 @@ class AsyncRelationshipResource:
         """<p>Lists partner relationships based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter relationships.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            associated_account_ids: <p>Filter by associated AWS account IDs.</p>
-            association_types: <p>Filter by association types.</p>
-            display_names: <p>Filter by display names.</p>
-            program_management_account_identifiers: <p>Filter by program management account identifiers.</p>
-            sort: <p>Sorting options for the results.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter relationships.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            associated_account_ids (list[str], optional): <p>Filter by associated AWS account IDs.</p>
+            association_types (list[capo_partnercentral_channel.types.association_type.AssociationType], optional): <p>Filter by association types.</p>
+            display_names (list[str], optional): <p>Filter by display names.</p>
+            program_management_account_identifiers (list[str], optional): <p>Filter by program management account identifiers.</p>
+            sort (capo_partnercentral_channel.types.list_relationships_sort_base.ListRelationshipsSortBase, optional): <p>Sorting options for the results.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

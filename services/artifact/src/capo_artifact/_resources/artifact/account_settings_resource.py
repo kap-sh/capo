@@ -91,7 +91,7 @@ class AccountSettingsResource:
         """<p>Put the account settings for Artifact.</p>
 
         Args:
-            notification_subscription_status: <p>Desired notification subscription status.</p>
+            notification_subscription_status (capo_artifact.types.notification_subscription_status.NotificationSubscriptionStatus, optional): <p>Desired notification subscription status.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -207,7 +207,7 @@ class AsyncAccountSettingsResource:
         """<p>Put the account settings for Artifact.</p>
 
         Args:
-            notification_subscription_status: <p>Desired notification subscription status.</p>
+            notification_subscription_status (capo_artifact.types.notification_subscription_status.NotificationSubscriptionStatus, optional): <p>Desired notification subscription status.</p>
 
         Raises:
             capo_artifact.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

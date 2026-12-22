@@ -93,16 +93,16 @@ class OtaTaskResource:
         """<p>Create an over-the-air (OTA) task to target a device.</p>
 
         Args:
-            description: <p>The description of the over-the-air (OTA) task.</p>
-            s3_url: <p>The URL to the Amazon S3 bucket where the over-the-air (OTA) task is stored.</p>
-            protocol: <p>The connection protocol the over-the-air (OTA) task uses to update the device.</p>
-            target: <p>The device targeted for the over-the-air (OTA) task.</p>
-            task_configuration_id: <p>The identifier for the over-the-air (OTA) task configuration.</p>
-            ota_mechanism: <p>The deployment mechanism for the over-the-air (OTA) task.</p>
-            ota_type: <p>The frequency type for the over-the-air (OTA) task.</p>
-            ota_target_query_string: <p>The query string to add things to the thing group.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the over-the-air (OTA) task.</p>
+            description (str, optional): <p>The description of the over-the-air (OTA) task.</p>
+            s3_url (str): <p>The URL to the Amazon S3 bucket where the over-the-air (OTA) task is stored.</p>
+            protocol (capo_iot_managed_integrations.types.ota_protocol.OtaProtocol, optional): <p>The connection protocol the over-the-air (OTA) task uses to update the device.</p>
+            target (list[str], optional): <p>The device targeted for the over-the-air (OTA) task.</p>
+            task_configuration_id (str, optional): <p>The identifier for the over-the-air (OTA) task configuration.</p>
+            ota_mechanism (capo_iot_managed_integrations.types.ota_mechanism.OtaMechanism, optional): <p>The deployment mechanism for the over-the-air (OTA) task.</p>
+            ota_type (capo_iot_managed_integrations.types.ota_type.OtaType): <p>The frequency type for the over-the-air (OTA) task.</p>
+            ota_target_query_string (str, optional): <p>The query string to add things to the thing group.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the over-the-air (OTA) task.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -185,7 +185,7 @@ class OtaTaskResource:
         """<p>Get details of the over-the-air (OTA) task by its task id.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -250,9 +250,9 @@ class OtaTaskResource:
         """<p>Update an over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
-            description: <p>The description of the over-the-air (OTA) task.</p>
-            task_configuration_id: <p>The identifier for the over-the-air (OTA) task configuration.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
+            description (str, optional): <p>The description of the over-the-air (OTA) task.</p>
+            task_configuration_id (str, optional): <p>The identifier for the over-the-air (OTA) task configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -303,7 +303,7 @@ class OtaTaskResource:
         """<p>Delete the over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The identifier of the over-the-air (OTA) task.</p>
+            identifier (str): <p>The identifier of the over-the-air (OTA) task.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -356,8 +356,8 @@ class OtaTaskResource:
         """<p>List all of the over-the-air (OTA) tasks.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -414,9 +414,9 @@ class OtaTaskResource:
         """<p>List all of the over-the-air (OTA) task executions.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -501,16 +501,16 @@ class AsyncOtaTaskResource:
         """<p>Create an over-the-air (OTA) task to target a device.</p>
 
         Args:
-            description: <p>The description of the over-the-air (OTA) task.</p>
-            s3_url: <p>The URL to the Amazon S3 bucket where the over-the-air (OTA) task is stored.</p>
-            protocol: <p>The connection protocol the over-the-air (OTA) task uses to update the device.</p>
-            target: <p>The device targeted for the over-the-air (OTA) task.</p>
-            task_configuration_id: <p>The identifier for the over-the-air (OTA) task configuration.</p>
-            ota_mechanism: <p>The deployment mechanism for the over-the-air (OTA) task.</p>
-            ota_type: <p>The frequency type for the over-the-air (OTA) task.</p>
-            ota_target_query_string: <p>The query string to add things to the thing group.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the over-the-air (OTA) task.</p>
+            description (str, optional): <p>The description of the over-the-air (OTA) task.</p>
+            s3_url (str): <p>The URL to the Amazon S3 bucket where the over-the-air (OTA) task is stored.</p>
+            protocol (capo_iot_managed_integrations.types.ota_protocol.OtaProtocol, optional): <p>The connection protocol the over-the-air (OTA) task uses to update the device.</p>
+            target (list[str], optional): <p>The device targeted for the over-the-air (OTA) task.</p>
+            task_configuration_id (str, optional): <p>The identifier for the over-the-air (OTA) task configuration.</p>
+            ota_mechanism (capo_iot_managed_integrations.types.ota_mechanism.OtaMechanism, optional): <p>The deployment mechanism for the over-the-air (OTA) task.</p>
+            ota_type (capo_iot_managed_integrations.types.ota_type.OtaType): <p>The frequency type for the over-the-air (OTA) task.</p>
+            ota_target_query_string (str, optional): <p>The query string to add things to the thing group.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the over-the-air (OTA) task.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -594,7 +594,7 @@ class AsyncOtaTaskResource:
         """<p>Get details of the over-the-air (OTA) task by its task id.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -660,9 +660,9 @@ class AsyncOtaTaskResource:
         """<p>Update an over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
-            description: <p>The description of the over-the-air (OTA) task.</p>
-            task_configuration_id: <p>The identifier for the over-the-air (OTA) task configuration.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
+            description (str, optional): <p>The description of the over-the-air (OTA) task.</p>
+            task_configuration_id (str, optional): <p>The identifier for the over-the-air (OTA) task configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -714,7 +714,7 @@ class AsyncOtaTaskResource:
         """<p>Delete the over-the-air (OTA) task.</p>
 
         Args:
-            identifier: <p>The identifier of the over-the-air (OTA) task.</p>
+            identifier (str): <p>The identifier of the over-the-air (OTA) task.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -768,8 +768,8 @@ class AsyncOtaTaskResource:
         """<p>List all of the over-the-air (OTA) tasks.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -827,9 +827,9 @@ class AsyncOtaTaskResource:
         """<p>List all of the over-the-air (OTA) task executions.</p>
 
         Args:
-            identifier: <p>The over-the-air (OTA) task id.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            identifier (str): <p>The over-the-air (OTA) task id.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

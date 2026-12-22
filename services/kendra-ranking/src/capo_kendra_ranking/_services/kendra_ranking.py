@@ -201,11 +201,11 @@ class KendraRankingClient:
         """<p>Creates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API. You set the number of capacity units that you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search service's results.</p> <p>For an example of using the <code>CreateRescoreExecutionPlan</code> API, including using the Python and Java SDKs, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/search-service-rerank.html">Semantically ranking a search service's results</a>.</p>
 
         Args:
-            name: <p>A name for the rescore execution plan.</p>
-            description: <p>A description for the rescore execution plan.</p>
-            capacity_units: <p>You can set additional capacity units to meet the needs of your rescore execution plan. You are given a single capacity unit by default. If you want to use the default capacity, you don't set additional capacity units. For more information on the default capacity and additional capacity units, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/adjusting-capacity.html">Adjusting capacity</a>.</p>
-            tags: <p>A list of key-value pairs that identify or categorize your rescore execution plan. You can also use tags to help control access to the rescore execution plan. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token that you provide to identify the request to create a rescore execution plan. Multiple calls to the <code>CreateRescoreExecutionPlanRequest</code> API with the same client token will create only one rescore execution plan.</p>
+            name (str): <p>A name for the rescore execution plan.</p>
+            description (str, optional): <p>A description for the rescore execution plan.</p>
+            capacity_units (capo_kendra_ranking.types.capacity_units_configuration.CapacityUnitsConfiguration, optional): <p>You can set additional capacity units to meet the needs of your rescore execution plan. You are given a single capacity unit by default. If you want to use the default capacity, you don't set additional capacity units. For more information on the default capacity and additional capacity units, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/adjusting-capacity.html">Adjusting capacity</a>.</p>
+            tags (list[capo_kendra_ranking.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize your rescore execution plan. You can also use tags to help control access to the rescore execution plan. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create a rescore execution plan. Multiple calls to the <code>CreateRescoreExecutionPlanRequest</code> API with the same client token will create only one rescore execution plan.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -275,7 +275,7 @@ class KendraRankingClient:
         """<p>Deletes a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
 
         Args:
-            id: <p>The identifier of the rescore execution plan that you want to delete.</p>
+            id (str): <p>The identifier of the rescore execution plan that you want to delete.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -334,7 +334,7 @@ class KendraRankingClient:
         """<p>Gets information about a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
 
         Args:
-            id: <p>The identifier of the rescore execution plan that you want to get information on.</p>
+            id (str): <p>The identifier of the rescore execution plan that you want to get information on.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -397,8 +397,8 @@ class KendraRankingClient:
         """<p>Lists your rescore execution plans. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
 
         Args:
-            next_token: <p>If the response is truncated, Amazon Kendra Intelligent Ranking returns a pagination token in the response. You can use this pagination token to retrieve the next set of rescore execution plans.</p>
-            max_results: <p>The maximum number of rescore execution plans to return.</p>
+            next_token (str, optional): <p>If the response is truncated, Amazon Kendra Intelligent Ranking returns a pagination token in the response. You can use this pagination token to retrieve the next set of rescore execution plans.</p>
+            max_results (int, optional): <p>The maximum number of rescore execution plans to return.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -481,7 +481,7 @@ class KendraRankingClient:
         """<p>Gets a list of tags associated with a specified resource. A rescore execution plan is an example of a resource that can have tags associated with it.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the rescore execution plan to get a list of tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the rescore execution plan to get a list of tags for.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -543,9 +543,9 @@ class KendraRankingClient:
         """<p>Rescores or re-ranks search results from a search service such as OpenSearch (self managed). You use the semantic search capabilities of Amazon Kendra Intelligent Ranking to improve the search service's results.</p>
 
         Args:
-            rescore_execution_plan_id: <p>The identifier of the rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
-            search_query: <p>The input query from the search service.</p>
-            documents: <p>The list of documents for Amazon Kendra Intelligent Ranking to rescore or rank on.</p>
+            rescore_execution_plan_id (str): <p>The identifier of the rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
+            search_query (str): <p>The input query from the search service.</p>
+            documents (list[capo_kendra_ranking.types.document.Document]): <p>The list of documents for Amazon Kendra Intelligent Ranking to rescore or rank on.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -609,8 +609,8 @@ class KendraRankingClient:
         """<p>Adds a specified tag to a specified rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API. If the tag already exists, the existing value is replaced with the new value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the rescore execution plan to tag.</p>
-            tags: <p>A list of tag keys to add to a rescore execution plan. If a tag already exists, the existing value is replaced with the new value.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the rescore execution plan to tag.</p>
+            tags (list[capo_kendra_ranking.types.tag.Tag]): <p>A list of tag keys to add to a rescore execution plan. If a tag already exists, the existing value is replaced with the new value.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -672,8 +672,8 @@ class KendraRankingClient:
         """<p>Removes a tag from a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> operation.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the rescore execution plan to remove the tag.</p>
-            tag_keys: <p>A list of tag keys to remove from the rescore execution plan. If a tag key does not exist on the resource, it is ignored.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the rescore execution plan to remove the tag.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the rescore execution plan. If a tag key does not exist on the resource, it is ignored.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>
@@ -743,10 +743,10 @@ class KendraRankingClient:
         """<p>Updates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API. You can update the number of capacity units you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search service's results.</p>
 
         Args:
-            id: <p>The identifier of the rescore execution plan that you want to update.</p>
-            name: <p>A new name for the rescore execution plan.</p>
-            description: <p>A new description for the rescore execution plan.</p>
-            capacity_units: <p>You can set additional capacity units to meet the needs of your rescore execution plan. You are given a single capacity unit by default. If you want to use the default capacity, you don't set additional capacity units. For more information on the default capacity and additional capacity units, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/adjusting-capacity.html">Adjusting capacity</a>.</p>
+            id (str): <p>The identifier of the rescore execution plan that you want to update.</p>
+            name (str, optional): <p>A new name for the rescore execution plan.</p>
+            description (str, optional): <p>A new description for the rescore execution plan.</p>
+            capacity_units (capo_kendra_ranking.types.capacity_units_configuration.CapacityUnitsConfiguration, optional): <p>You can set additional capacity units to meet the needs of your rescore execution plan. You are given a single capacity unit by default. If you want to use the default capacity, you don't set additional capacity units. For more information on the default capacity and additional capacity units, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/adjusting-capacity.html">Adjusting capacity</a>.</p>
 
         Raises:
             capo_kendra_ranking.errors.access_denied_exception.AccessDeniedException: <p>You don’t have sufficient access to perform this action. Please ensure you have the required permission policies and user accounts and try again.</p>

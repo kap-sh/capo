@@ -96,13 +96,13 @@ class Experiment:
         """Creates an experiment. An experiment defines the target its runs are tested against and the configuration for its type; each run specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration can be changed later, but the target and type cannot. Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment to remove it.
 
         Args:
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
-            name: The name of the experiment.
-            description: An optional description of the experiment. Up to 1,024 characters, with no control characters.
-            target: The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
-            experiment_type: The type of the experiment. Cannot be changed after the experiment is created.
-            experiment_config: The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
-            tags: The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
+            name (str, optional): The name of the experiment.
+            description (str, optional): An optional description of the experiment. Up to 1,024 characters, with no control characters.
+            target (capo_cloudwatchomni.types.experiment_target.ExperimentTarget): The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType): The type of the experiment. Cannot be changed after the experiment is created.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig): The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
+            tags (dict[str, str], optional): The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -192,7 +192,7 @@ class Experiment:
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
 
         Args:
-            experiment_id: The ID of the experiment.
+            experiment_id (str): The ID of the experiment.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -269,11 +269,11 @@ class Experiment:
         """Updates an experiment. Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the name, description, or baseline run are always allowed.
 
         Args:
-            experiment_id: The ID of the experiment to update.
-            name: A new name for the experiment. Omit to leave unchanged.
-            description: A new description of the experiment. Omit to leave unchanged; an empty string clears it.
-            experiment_config: A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
-            baseline_run_id: The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
+            experiment_id (str): The ID of the experiment to update.
+            name (str, optional): A new name for the experiment. Omit to leave unchanged.
+            description (str, optional): A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig, optional): A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
+            baseline_run_id (str, optional): The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -360,7 +360,7 @@ class Experiment:
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment to delete.
+            experiment_id (str): The ID of the experiment to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -422,12 +422,12 @@ class Experiment:
         """Lists the experiments in the caller's account. Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
 
         Args:
-            max_results: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
-            experiment_type: Filter by experiment type.
-            target_service_name: Filter by target service name.
-            created_after: Returns only experiments created after this time.
-            created_before: Returns only experiments created before this time.
+            max_results (int, optional): The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType, optional): Filter by experiment type.
+            target_service_name (str, optional): Filter by target service name.
+            created_after (datetime.datetime, optional): Returns only experiments created after this time.
+            created_before (datetime.datetime, optional): Returns only experiments created before this time.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -502,8 +502,8 @@ class Experiment:
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to complete.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to complete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -571,8 +571,8 @@ class Experiment:
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to. The experiment must exist.
-            run_id: The ID of the run to delete.
+            experiment_id (str): The ID of the experiment the run belongs to. The experiment must exist.
+            run_id (str): The ID of the run to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -630,8 +630,8 @@ class Experiment:
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to retrieve.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -701,9 +701,9 @@ class Experiment:
         """Lists the runs of an experiment. Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's full details.
 
         Args:
-            experiment_id: The ID of the experiment to list runs for.
-            max_results: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
+            experiment_id (str): The ID of the experiment to list runs for.
+            max_results (int, optional): The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -782,11 +782,11 @@ class Experiment:
         """Reports a batch of scored cases for a run. Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25 cases. The first call with a new runId creates the run and must include the run block. Repeat the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted run. The batch is atomic: an invalid item fails the whole request with a ValidationException that names the item and field (for example, results[3].caseId), and nothing is written. A request is at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with a ValidationException, and a larger request is rejected before it reaches the API.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
-            run: The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
-            results: The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
+            run (capo_cloudwatchomni.types.reported_run_info.ReportedRunInfo, optional): The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
+            results (list[capo_cloudwatchomni.types.experiment_case_result.ExperimentCaseResult]): The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -880,15 +880,15 @@ class Experiment:
         """Starts a hosted run of an experiment. The service runs the dataset's cases against the given version of the experiment's target with an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun to check the run's progress. When the run has a rule, it gets a verdict when it ends. A target control starts a second, live control run alongside this one.
 
         Args:
-            experiment_id: The ID of the experiment to start the run in.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
-            rule: An optional rule. When present, the run gets a verdict when it ends.
-            evaluators: The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
-            target: The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
-            dataset: The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
-            control: An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
-            metadata: Additional details about what the run tested, beyond the target and dataset versions.
-            description: An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
+            experiment_id (str): The ID of the experiment to start the run in.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
+            rule (capo_cloudwatchomni.types.experiment_rule.ExperimentRule, optional): An optional rule. When present, the run gets a verdict when it ends.
+            evaluators (list[capo_cloudwatchomni.types.experiment_evaluator.ExperimentEvaluator]): The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
+            target (capo_cloudwatchomni.types.target_config.TargetConfig): The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+            dataset (capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset): The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
+            control (capo_cloudwatchomni.types.control_source.ControlSource, optional): An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
+            metadata (dict[str, str], optional): Additional details about what the run tested, beyond the target and dataset versions.
+            description (str, optional): An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -988,9 +988,9 @@ class Experiment:
         """Stops a run. Applies to runs reported from the caller's code and to hosted runs. The run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing the run; retry CompleteExperimentRun instead.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to stop.
-            detail: An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to stop.
+            detail (str, optional): An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1091,13 +1091,13 @@ class AsyncExperiment:
         """Creates an experiment. An experiment defines the target its runs are tested against and the configuration for its type; each run specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration can be changed later, but the target and type cannot. Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment to remove it.
 
         Args:
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
-            name: The name of the experiment.
-            description: An optional description of the experiment. Up to 1,024 characters, with no control characters.
-            target: The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
-            experiment_type: The type of the experiment. Cannot be changed after the experiment is created.
-            experiment_config: The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
-            tags: The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
+            name (str, optional): The name of the experiment.
+            description (str, optional): An optional description of the experiment. Up to 1,024 characters, with no control characters.
+            target (capo_cloudwatchomni.types.experiment_target.ExperimentTarget): The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType): The type of the experiment. Cannot be changed after the experiment is created.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig): The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
+            tags (dict[str, str], optional): The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1188,7 +1188,7 @@ class AsyncExperiment:
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
 
         Args:
-            experiment_id: The ID of the experiment.
+            experiment_id (str): The ID of the experiment.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1266,11 +1266,11 @@ class AsyncExperiment:
         """Updates an experiment. Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the name, description, or baseline run are always allowed.
 
         Args:
-            experiment_id: The ID of the experiment to update.
-            name: A new name for the experiment. Omit to leave unchanged.
-            description: A new description of the experiment. Omit to leave unchanged; an empty string clears it.
-            experiment_config: A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
-            baseline_run_id: The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
+            experiment_id (str): The ID of the experiment to update.
+            name (str, optional): A new name for the experiment. Omit to leave unchanged.
+            description (str, optional): A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig, optional): A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
+            baseline_run_id (str, optional): The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1358,7 +1358,7 @@ class AsyncExperiment:
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment to delete.
+            experiment_id (str): The ID of the experiment to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1421,12 +1421,12 @@ class AsyncExperiment:
         """Lists the experiments in the caller's account. Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
 
         Args:
-            max_results: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
-            experiment_type: Filter by experiment type.
-            target_service_name: Filter by target service name.
-            created_after: Returns only experiments created after this time.
-            created_before: Returns only experiments created before this time.
+            max_results (int, optional): The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType, optional): Filter by experiment type.
+            target_service_name (str, optional): Filter by target service name.
+            created_after (datetime.datetime, optional): Returns only experiments created after this time.
+            created_before (datetime.datetime, optional): Returns only experiments created before this time.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1502,8 +1502,8 @@ class AsyncExperiment:
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to complete.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to complete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1572,8 +1572,8 @@ class AsyncExperiment:
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to. The experiment must exist.
-            run_id: The ID of the run to delete.
+            experiment_id (str): The ID of the experiment the run belongs to. The experiment must exist.
+            run_id (str): The ID of the run to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1632,8 +1632,8 @@ class AsyncExperiment:
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to retrieve.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1704,9 +1704,9 @@ class AsyncExperiment:
         """Lists the runs of an experiment. Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's full details.
 
         Args:
-            experiment_id: The ID of the experiment to list runs for.
-            max_results: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
+            experiment_id (str): The ID of the experiment to list runs for.
+            max_results (int, optional): The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1786,11 +1786,11 @@ class AsyncExperiment:
         """Reports a batch of scored cases for a run. Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25 cases. The first call with a new runId creates the run and must include the run block. Repeat the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted run. The batch is atomic: an invalid item fails the whole request with a ValidationException that names the item and field (for example, results[3].caseId), and nothing is written. A request is at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with a ValidationException, and a larger request is rejected before it reaches the API.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
-            run: The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
-            results: The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
+            run (capo_cloudwatchomni.types.reported_run_info.ReportedRunInfo, optional): The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
+            results (list[capo_cloudwatchomni.types.experiment_case_result.ExperimentCaseResult]): The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1885,15 +1885,15 @@ class AsyncExperiment:
         """Starts a hosted run of an experiment. The service runs the dataset's cases against the given version of the experiment's target with an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun to check the run's progress. When the run has a rule, it gets a verdict when it ends. A target control starts a second, live control run alongside this one.
 
         Args:
-            experiment_id: The ID of the experiment to start the run in.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
-            rule: An optional rule. When present, the run gets a verdict when it ends.
-            evaluators: The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
-            target: The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
-            dataset: The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
-            control: An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
-            metadata: Additional details about what the run tested, beyond the target and dataset versions.
-            description: An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
+            experiment_id (str): The ID of the experiment to start the run in.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
+            rule (capo_cloudwatchomni.types.experiment_rule.ExperimentRule, optional): An optional rule. When present, the run gets a verdict when it ends.
+            evaluators (list[capo_cloudwatchomni.types.experiment_evaluator.ExperimentEvaluator]): The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
+            target (capo_cloudwatchomni.types.target_config.TargetConfig): The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+            dataset (capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset): The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
+            control (capo_cloudwatchomni.types.control_source.ControlSource, optional): An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
+            metadata (dict[str, str], optional): Additional details about what the run tested, beyond the target and dataset versions.
+            description (str, optional): An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1994,9 +1994,9 @@ class AsyncExperiment:
         """Stops a run. Applies to runs reported from the caller's code and to hosted runs. The run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing the run; retry CompleteExperimentRun instead.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to stop.
-            detail: An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to stop.
+            detail (str, optional): An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.

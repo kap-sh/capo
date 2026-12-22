@@ -71,13 +71,13 @@ class PaymentInstrumentResource:
         """<p>Create a new payment instrument for a connector.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector to use for this instrument.</p>
-            payment_instrument_type: <p>The type of payment instrument being created.</p>
-            payment_instrument_details: <p>The details of the payment instrument.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str): <p>The ID of the payment connector to use for this instrument.</p>
+            payment_instrument_type (capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType): <p>The type of payment instrument being created.</p>
+            payment_instrument_details (capo_bedrock_agentcore.types.payment_instrument_details.PaymentInstrumentDetails): <p>The details of the payment instrument.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -170,11 +170,11 @@ class PaymentInstrumentResource:
         """<p>Get a payment instrument by ID.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to retrieve.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str, optional): <p>The ID of the payment connector.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -243,10 +243,10 @@ class PaymentInstrumentResource:
         """<p>Deletes a payment instrument. This is a soft delete operation that preserves the record for audit and compliance purposes.</p>
 
         Args:
-            user_id: <p>The user ID making the delete request. Must match the instrument's userId.</p>
-            payment_manager_arn: <p>The payment manager ARN. Must match the instrument's paymentManagerArn.</p>
-            payment_connector_id: <p>The payment connector ID. Must match the instrument's paymentConnectorId.</p>
-            payment_instrument_id: <p>The payment instrument ID to delete.</p>
+            user_id (str, optional): <p>The user ID making the delete request. Must match the instrument's userId.</p>
+            payment_manager_arn (str): <p>The payment manager ARN. Must match the instrument's paymentManagerArn.</p>
+            payment_connector_id (str): <p>The payment connector ID. Must match the instrument's paymentConnectorId.</p>
+            payment_instrument_id (str): <p>The payment instrument ID to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -310,12 +310,12 @@ class PaymentInstrumentResource:
         """<p>List payment instruments for a manager.</p>
 
         Args:
-            user_id: <p>The user ID associated with the payment instruments.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns the payment instruments.</p>
-            payment_connector_id: <p>The ID of the payment connector to filter by.</p>
-            next_token: <p>Token for pagination to retrieve the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single response.</p>
+            user_id (str, optional): <p>The user ID associated with the payment instruments.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns the payment instruments.</p>
+            payment_connector_id (str, optional): <p>The ID of the payment connector to filter by.</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -381,13 +381,13 @@ class PaymentInstrumentResource:
         """<p>Get the balance of a payment instrument.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector associated with this instrument.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to query balance for.</p>
-            chain: <p>The specific blockchain chain to query balance on. Required because balances are chain-specific.</p>
-            token: <p>The token to query balance for. Only tokens supported for X402 payments are returned.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str): <p>The ID of the payment connector associated with this instrument.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to query balance for.</p>
+            chain (capo_bedrock_agentcore.types.blockchain_chain_id.BlockchainChainId): <p>The specific blockchain chain to query balance on. Required because balances are chain-specific.</p>
+            token (capo_bedrock_agentcore.types.instrument_balance_token.InstrumentBalanceToken): <p>The token to query balance for. Only tokens supported for X402 payments are returned.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -459,13 +459,13 @@ class AsyncPaymentInstrumentResource:
         """<p>Create a new payment instrument for a connector.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector to use for this instrument.</p>
-            payment_instrument_type: <p>The type of payment instrument being created.</p>
-            payment_instrument_details: <p>The details of the payment instrument.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str): <p>The ID of the payment connector to use for this instrument.</p>
+            payment_instrument_type (capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType): <p>The type of payment instrument being created.</p>
+            payment_instrument_details (capo_bedrock_agentcore.types.payment_instrument_details.PaymentInstrumentDetails): <p>The details of the payment instrument.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -559,11 +559,11 @@ class AsyncPaymentInstrumentResource:
         """<p>Get a payment instrument by ID.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to retrieve.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str, optional): <p>The ID of the payment connector.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -633,10 +633,10 @@ class AsyncPaymentInstrumentResource:
         """<p>Deletes a payment instrument. This is a soft delete operation that preserves the record for audit and compliance purposes.</p>
 
         Args:
-            user_id: <p>The user ID making the delete request. Must match the instrument's userId.</p>
-            payment_manager_arn: <p>The payment manager ARN. Must match the instrument's paymentManagerArn.</p>
-            payment_connector_id: <p>The payment connector ID. Must match the instrument's paymentConnectorId.</p>
-            payment_instrument_id: <p>The payment instrument ID to delete.</p>
+            user_id (str, optional): <p>The user ID making the delete request. Must match the instrument's userId.</p>
+            payment_manager_arn (str): <p>The payment manager ARN. Must match the instrument's paymentManagerArn.</p>
+            payment_connector_id (str): <p>The payment connector ID. Must match the instrument's paymentConnectorId.</p>
+            payment_instrument_id (str): <p>The payment instrument ID to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -701,12 +701,12 @@ class AsyncPaymentInstrumentResource:
         """<p>List payment instruments for a manager.</p>
 
         Args:
-            user_id: <p>The user ID associated with the payment instruments.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns the payment instruments.</p>
-            payment_connector_id: <p>The ID of the payment connector to filter by.</p>
-            next_token: <p>Token for pagination to retrieve the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single response.</p>
+            user_id (str, optional): <p>The user ID associated with the payment instruments.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns the payment instruments.</p>
+            payment_connector_id (str, optional): <p>The ID of the payment connector to filter by.</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -773,13 +773,13 @@ class AsyncPaymentInstrumentResource:
         """<p>Get the balance of a payment instrument.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment instrument.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this payment instrument.</p>
-            payment_connector_id: <p>The ID of the payment connector associated with this instrument.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to query balance for.</p>
-            chain: <p>The specific blockchain chain to query balance on. Required because balances are chain-specific.</p>
-            token: <p>The token to query balance for. Only tokens supported for X402 payments are returned.</p>
+            user_id (str, optional): <p>The user ID associated with this payment instrument.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this payment instrument.</p>
+            payment_connector_id (str): <p>The ID of the payment connector associated with this instrument.</p>
+            payment_instrument_id (str): <p>The ID of the payment instrument to query balance for.</p>
+            chain (capo_bedrock_agentcore.types.blockchain_chain_id.BlockchainChainId): <p>The specific blockchain chain to query balance on. Required because balances are chain-specific.</p>
+            token (capo_bedrock_agentcore.types.instrument_balance_token.InstrumentBalanceToken): <p>The token to query balance for. Only tokens supported for X402 payments are returned.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

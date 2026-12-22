@@ -66,12 +66,12 @@ class TrafficPolicyResource:
         """<p>Provision a new traffic policy resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>Conditional statements for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            traffic_policy_name (str): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement]): <p>Conditional statements for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -143,7 +143,7 @@ class TrafficPolicyResource:
         """<p>Fetch attributes of a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy resource.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy resource.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -217,11 +217,11 @@ class TrafficPolicyResource:
         """<p>Update attributes of an already provisioned traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to update.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>The list of conditions to be updated for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to update.</p>
+            traffic_policy_name (str, optional): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement], optional): <p>The list of conditions to be updated for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction, optional): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -298,7 +298,7 @@ class TrafficPolicyResource:
         """<p>Delete a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to delete.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -364,8 +364,8 @@ class TrafficPolicyResource:
         """<p>List traffic policy resources.</p>
 
         Args:
-            page_size: <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -448,12 +448,12 @@ class AsyncTrafficPolicyResource:
         """<p>Provision a new traffic policy resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>Conditional statements for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            traffic_policy_name (str): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement]): <p>Conditional statements for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -527,7 +527,7 @@ class AsyncTrafficPolicyResource:
         """<p>Fetch attributes of a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy resource.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy resource.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -603,11 +603,11 @@ class AsyncTrafficPolicyResource:
         """<p>Update attributes of an already provisioned traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to update.</p>
-            traffic_policy_name: <p>A user-friendly name for the traffic policy resource.</p>
-            policy_statements: <p>The list of conditions to be updated for filtering email traffic.</p>
-            default_action: <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
-            max_message_size_bytes: <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to update.</p>
+            traffic_policy_name (str, optional): <p>A user-friendly name for the traffic policy resource.</p>
+            policy_statements (list[capo_mailmanager.types.policy_statement.PolicyStatement], optional): <p>The list of conditions to be updated for filtering email traffic.</p>
+            default_action (capo_mailmanager.types.accept_action.AcceptAction, optional): <p>Default action instructs the traﬃc policy to either Allow or Deny (block) messages that fall outside of (or not addressed by) the conditions of your policy statements</p>
+            max_message_size_bytes (int, optional): <p>The maximum message size in bytes of email which is allowed in by this traffic policy—anything larger will be blocked.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -686,7 +686,7 @@ class AsyncTrafficPolicyResource:
         """<p>Delete a traffic policy resource.</p>
 
         Args:
-            traffic_policy_id: <p>The identifier of the traffic policy that you want to delete.</p>
+            traffic_policy_id (str): <p>The identifier of the traffic policy that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -754,8 +754,8 @@ class AsyncTrafficPolicyResource:
         """<p>List traffic policy resources.</p>
 
         Args:
-            page_size: <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of traffic policy resources that are returned per call. You can use NextToken to obtain further traffic policies.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

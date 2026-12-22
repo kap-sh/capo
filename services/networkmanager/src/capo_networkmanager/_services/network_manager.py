@@ -550,7 +550,7 @@ class NetworkManagerClient:
         """<p>Accepts a core network attachment request. </p> <p>Once the attachment request is accepted by a core network owner, the attachment is created and connected to a core network.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment. </p>
+            attachment_id (str): <p>The ID of the attachment. </p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -603,10 +603,10 @@ class NetworkManagerClient:
         """<p>Associates a core network Connect peer with a device and optionally, with a link. </p> <p>If you specify a link, it must be associated with the specified device. You can only associate core network Connect peers that have been created on a core network Connect attachment on a core network. </p>
 
         Args:
-            global_network_id: <p>The ID of your global network.</p>
-            connect_peer_id: <p>The ID of the Connect peer.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
+            global_network_id (str): <p>The ID of your global network.</p>
+            connect_peer_id (str): <p>The ID of the Connect peer.</p>
+            device_id (str): <p>The ID of the device.</p>
+            link_id (str, optional): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -664,8 +664,8 @@ class NetworkManagerClient:
         """<p>Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the <code>AVAILABLE</code> state.</p> <p>The association is in the <code>ASSOCIATING</code> state when it's created, and changes to <code>ASSOCIATED</code> when it's complete.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            transit_gateway_arn: <p>The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            transit_gateway_arn (str, optional): <p>The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -720,10 +720,10 @@ class NetworkManagerClient:
         """<p>Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device. </p> <p>You can only associate customer gateways that are connected to a VPN attachment on a transit gateway or core network registered in your global network. When you register a transit gateway or core network, customer gateways that are connected to the transit gateway are automatically included in the global network. To list customer gateways that are connected to a transit gateway, use the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVpnConnections.html">DescribeVpnConnections</a> EC2 API and filter by <code>transit-gateway-id</code>.</p> <p>You cannot associate a customer gateway with more than one device and link. </p>
 
         Args:
-            customer_gateway_arn: <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
+            customer_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the device.</p>
+            link_id (str, optional): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -780,9 +780,9 @@ class NetworkManagerClient:
         """<p>Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the device.</p>
+            link_id (str): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -836,8 +836,8 @@ class NetworkManagerClient:
         """<p>Associates an AWS account with a network scope as a principal. The network scope must be in the <code>AVAILABLE</code> state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no longer returns it. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope to associate the principal with.</p>
-            principal: <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
+            network_scope_id (str): <p>The ID of the network scope to associate the principal with.</p>
+            principal (str): <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -897,10 +897,10 @@ class NetworkManagerClient:
         """<p>Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device. </p> <p>You can only associate transit gateway Connect peers that have been created on a transit gateway that's registered in your global network.</p> <p>You cannot associate a transit gateway Connect peer with more than one device and link. </p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_connect_peer_arn: <p>The Amazon Resource Name (ARN) of the Connect peer.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_connect_peer_arn (str): <p>The Amazon Resource Name (ARN) of the Connect peer.</p>
+            device_id (str): <p>The ID of the device.</p>
+            link_id (str, optional): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -971,15 +971,15 @@ class NetworkManagerClient:
         """<p>Creates a core network Connect attachment from a specified core network attachment. </p> <p>A core network Connect attachment is a GRE-based tunnel attachment that you can use to establish a connection between a core network and an appliance. A core network Connect attachment uses an existing VPC attachment as the underlying transport mechanism.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network where you want to create the attachment. </p>
-            edge_location: <p>The Region where the edge is located.</p>
-            transport_attachment_id: <p>The ID of the attachment between the two connections.</p>
-            routing_policy_label: <p>The routing policy label to apply to the Connect attachment for traffic routing decisions.</p>
-            nat_gateway_support: <p>Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
-            nat_gateway_rules: <p>The NAT rules for the Connect attachment, up to 50 rules.</p>
-            options: <p>Options for creating an attachment.</p>
-            tags: <p>The list of key-value tags associated with the request.</p>
-            client_token: <p>The client token associated with the request.</p>
+            core_network_id (str): <p>The ID of a core network where you want to create the attachment. </p>
+            edge_location (str): <p>The Region where the edge is located.</p>
+            transport_attachment_id (str): <p>The ID of the attachment between the two connections.</p>
+            routing_policy_label (str, optional): <p>The routing policy label to apply to the Connect attachment for traffic routing decisions.</p>
+            nat_gateway_support (capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue, optional): <p>Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+            nat_gateway_rules (list[capo_networkmanager.types.nat_rule_request.NatRuleRequest], optional): <p>The NAT rules for the Connect attachment, up to 50 rules.</p>
+            options (capo_networkmanager.types.connect_attachment_options.ConnectAttachmentOptions): <p>Options for creating an attachment.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The list of key-value tags associated with the request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1053,13 +1053,13 @@ class NetworkManagerClient:
         """<p>Creates a connection between two devices. The devices can be a physical or virtual appliance that connects to a third-party appliance in a VPC, or a physical appliance that connects to another physical appliance in an on-premises network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the first device in the connection.</p>
-            connected_device_id: <p>The ID of the second device in the connection.</p>
-            link_id: <p>The ID of the link for the first device.</p>
-            connected_link_id: <p>The ID of the link for the second device.</p>
-            description: <p>A description of the connection.</p> <p>Length Constraints: Maximum length of 256 characters.</p>
-            tags: <p>The tags to apply to the resource during creation.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the first device in the connection.</p>
+            connected_device_id (str): <p>The ID of the second device in the connection.</p>
+            link_id (str, optional): <p>The ID of the link for the first device.</p>
+            connected_link_id (str, optional): <p>The ID of the link for the second device.</p>
+            description (str, optional): <p>A description of the connection.</p> <p>Length Constraints: Maximum length of 256 characters.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1134,14 +1134,14 @@ class NetworkManagerClient:
         """<p>Creates a core network Connect peer for a specified core network connect attachment between a core network and an appliance. The peer address and transit gateway address must be the same IP address family (IPv4 or IPv6).</p>
 
         Args:
-            connect_attachment_id: <p>The ID of the connection attachment.</p>
-            core_network_address: <p>A Connect peer core network address. This only applies only when the protocol is <code>GRE</code>.</p>
-            peer_address: <p>The Connect peer address.</p>
-            bgp_options: <p>The Connect peer BGP options. This only applies only when the protocol is <code>GRE</code>.</p>
-            inside_cidr_blocks: <p>The inside IP addresses used for BGP peering.</p>
-            tags: <p>The tags associated with the peer request.</p>
-            client_token: <p>The client token associated with the request.</p>
-            subnet_arn: <p>The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.</p>
+            connect_attachment_id (str): <p>The ID of the connection attachment.</p>
+            core_network_address (str, optional): <p>A Connect peer core network address. This only applies only when the protocol is <code>GRE</code>.</p>
+            peer_address (str): <p>The Connect peer address.</p>
+            bgp_options (capo_networkmanager.types.bgp_options.BgpOptions, optional): <p>The Connect peer BGP options. This only applies only when the protocol is <code>GRE</code>.</p>
+            inside_cidr_blocks (list[str], optional): <p>The inside IP addresses used for BGP peering.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags associated with the peer request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
+            subnet_arn (str, optional): <p>The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1212,10 +1212,10 @@ class NetworkManagerClient:
         """<p>Creates a context store in a global network. A context store maintains context entries, such as security groups, subnets, and attachments, for the resources connected to the transit gateways that you associate with it.</p> <p>The context store is in the <code>PENDING</code> state when it's created, and changes to <code>AVAILABLE</code> when it's ready to use.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network to create the context store in.</p>
-            description: <p>A description of the context store.</p> <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
-            tags: <p>The tags to apply to the context store during creation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            global_network_id (str): <p>The ID of the global network to create the context store in.</p>
+            description (str, optional): <p>A description of the context store.</p> <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the context store during creation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1283,11 +1283,11 @@ class NetworkManagerClient:
         """<p>Creates a core network as part of your global network, and optionally, with a core network policy.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network that a core network will be a part of. </p>
-            description: <p>The description of a core network.</p>
-            tags: <p>Key-value tags associated with a core network request.</p>
-            policy_document: <p>The policy document for creating a core network.</p>
-            client_token: <p>The client token associated with a core network request.</p>
+            global_network_id (str): <p>The ID of the global network that a core network will be a part of. </p>
+            description (str, optional): <p>The description of a core network.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>Key-value tags associated with a core network request.</p>
+            policy_document (str, optional): <p>The policy document for creating a core network.</p>
+            client_token (str, optional): <p>The client token associated with a core network request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1352,10 +1352,10 @@ class NetworkManagerClient:
         """<p>Creates an association between a core network and a prefix list for routing control.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network to associate with the prefix list.</p>
-            prefix_list_arn: <p>The ARN of the prefix list to associate with the core network.</p>
-            prefix_list_alias: <p>An optional alias for the prefix list association.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            core_network_id (str): <p>The ID of the core network to associate with the prefix list.</p>
+            prefix_list_arn (str): <p>The ARN of the prefix list to associate with the core network.</p>
+            prefix_list_alias (str): <p>An optional alias for the prefix list association.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1432,16 +1432,16 @@ class NetworkManagerClient:
         """<p>Creates a new device in a global network. If you specify both a site ID and a location, the location of the site is used for visualization in the Network Manager console.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            aws_location: <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
-            description: <p>A description of the device.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            type: <p>The type of the device.</p>
-            vendor: <p>The vendor of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            model: <p>The model of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            serial_number: <p>The serial number of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            location: <p>The location of the device.</p>
-            site_id: <p>The ID of the site.</p>
-            tags: <p>The tags to apply to the resource during creation.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            aws_location (capo_networkmanager.types.aws_location.AWSLocation, optional): <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
+            description (str, optional): <p>A description of the device.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            type (str, optional): <p>The type of the device.</p>
+            vendor (str, optional): <p>The vendor of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            model (str, optional): <p>The model of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            location (capo_networkmanager.types.location.Location, optional): <p>The location of the device.</p>
+            site_id (str, optional): <p>The ID of the site.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1549,15 +1549,15 @@ class NetworkManagerClient:
         """<p>Creates an Amazon Web Services Direct Connect gateway attachment </p>
 
         Args:
-            core_network_id: <p>The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.</p>
-            direct_connect_gateway_arn: <p>The ARN of the Direct Connect gateway attachment.</p>
-            routing_policy_label: <p>The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.</p>
-            edge_locations: <p>One or more core network edge locations that the Direct Connect gateway attachment is associated with. </p>
-            nat_gateway_support: <p>Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
-            nat_system_route_support: <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code>.</p>
-            nat_gateway_rules: <p>The NAT rules for the Direct Connect gateway attachment, up to 50 rules.</p>
-            tags: <p>The key value tags to apply to the Direct Connect gateway attachment during creation.</p>
-            client_token: <p>client token</p>
+            core_network_id (str): <p>The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.</p>
+            direct_connect_gateway_arn (str): <p>The ARN of the Direct Connect gateway attachment.</p>
+            routing_policy_label (str, optional): <p>The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.</p>
+            edge_locations (list[str]): <p>One or more core network edge locations that the Direct Connect gateway attachment is associated with. </p>
+            nat_gateway_support (capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue, optional): <p>Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+            nat_system_route_support (bool, optional): <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code>.</p>
+            nat_gateway_rules (list[capo_networkmanager.types.nat_rule_request.NatRuleRequest], optional): <p>The NAT rules for the Direct Connect gateway attachment, up to 50 rules.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The key value tags to apply to the Direct Connect gateway attachment during creation.</p>
+            client_token (str, optional): <p>client token</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1625,8 +1625,8 @@ class NetworkManagerClient:
         """<p>Creates a new, empty global network.</p>
 
         Args:
-            description: <p>A description of the global network.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            tags: <p>The tags to apply to the resource during creation.</p>
+            description (str, optional): <p>A description of the global network.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1690,13 +1690,13 @@ class NetworkManagerClient:
         r"""<p>Creates a new link for a specified site.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            description: <p>A description of the link.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            type: <p>The type of the link.</p> <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
-            bandwidth: <p> The upload speed and download speed in Mbps. </p>
-            provider: <p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
-            site_id: <p>The ID of the site.</p>
-            tags: <p>The tags to apply to the resource during creation.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            description (str, optional): <p>A description of the link.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            type (str, optional): <p>The type of the link.</p> <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
+            bandwidth (capo_networkmanager.types.bandwidth.Bandwidth): <p> The upload speed and download speed in Mbps. </p>
+            provider (str, optional): <p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
+            site_id (str): <p>The ID of the site.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1763,11 +1763,11 @@ class NetworkManagerClient:
         """<p>Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes.</p> <p>The network scope starts in the <code>PENDING</code> state and moves to <code>AVAILABLE</code> when it's ready, or to <code>FAILED</code> if a prerequisite is missing. To associate accounts with it, call <code>AssociateNetworkScopePrincipal</code>.</p>
 
         Args:
-            name: <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
-            access_mode: <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
-            network_scope_regions: <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
-            tags: <p>The tags to apply to the resource during creation.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
+            name (str): <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
+            access_mode (capo_networkmanager.types.network_scope_access_mode.NetworkScopeAccessMode): <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+            network_scope_regions (list[str]): <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1834,10 +1834,10 @@ class NetworkManagerClient:
         """<p>Creates a new site in a global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            description: <p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            location: <p>The site location. This information is used for visualization in the Network Manager console. If you specify the address, the latitude and longitude are automatically calculated.</p> <ul> <li> <p> <code>Address</code>: The physical address of the site.</p> </li> <li> <p> <code>Latitude</code>: The latitude of the site. </p> </li> <li> <p> <code>Longitude</code>: The longitude of the site.</p> </li> </ul>
-            tags: <p>The tags to apply to the resource during creation.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            description (str, optional): <p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            location (capo_networkmanager.types.location.Location, optional): <p>The site location. This information is used for visualization in the Network Manager console. If you specify the address, the latitude and longitude are automatically calculated.</p> <ul> <li> <p> <code>Address</code>: The physical address of the site.</p> </li> <li> <p> <code>Latitude</code>: The latitude of the site. </p> </li> <li> <p> <code>Longitude</code>: The longitude of the site.</p> </li> </ul>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the resource during creation.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1932,14 +1932,14 @@ class NetworkManagerClient:
         """<p>Creates an Amazon Web Services site-to-site VPN attachment on an edge location of a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network where you're creating a site-to-site VPN attachment.</p>
-            vpn_connection_arn: <p>The ARN identifying the VPN attachment.</p>
-            routing_policy_label: <p>The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.</p>
-            nat_gateway_support: <p>Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
-            nat_system_route_support: <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code> for VPN connections that use BGP and <code>false</code> for VPN connections that use static routing. If the VPN connection uses static routing, you must specify <code>false</code> or omit this parameter.</p>
-            nat_gateway_rules: <p>The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.</p>
-            tags: <p>The tags associated with the request.</p>
-            client_token: <p>The client token associated with the request.</p>
+            core_network_id (str): <p>The ID of a core network where you're creating a site-to-site VPN attachment.</p>
+            vpn_connection_arn (str): <p>The ARN identifying the VPN attachment.</p>
+            routing_policy_label (str, optional): <p>The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.</p>
+            nat_gateway_support (capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue, optional): <p>Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+            nat_system_route_support (bool, optional): <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code> for VPN connections that use BGP and <code>false</code> for VPN connections that use static routing. If the VPN connection uses static routing, you must specify <code>false</code> or omit this parameter.</p>
+            nat_gateway_rules (list[capo_networkmanager.types.nat_rule_request.NatRuleRequest], optional): <p>The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags associated with the request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2017,13 +2017,13 @@ class NetworkManagerClient:
         """<p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress.</p> <p>You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use <a>ListSSERegions</a>.</p>
 
         Args:
-            description: <p>A description of the SSE connect.</p>
-            sse_regions: <p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>
-            sse_vendor: <p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>
-            sse_license_model: <p>How you subscribe to the SSE provider. Valid values:</p> <ul> <li> <p> <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p> </li> <li> <p> <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p> </li> </ul>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
-            tags: <p>The tags to apply to the SSE connect.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+            description (str, optional): <p>A description of the SSE connect.</p>
+            sse_regions (list[str]): <p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>
+            sse_vendor (str): <p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>
+            sse_license_model (capo_networkmanager.types.sse_license_model.SseLicenseModel, optional): <p>How you subscribe to the SSE provider. Valid values:</p> <ul> <li> <p> <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p> </li> <li> <p> <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p> </li> </ul>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the SSE connect.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2097,10 +2097,10 @@ class NetworkManagerClient:
         """<p>Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>The attachment propagates default routes (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a <code>send-to</code> segment action in your core network policy.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network to attach to the SSE connect.</p>
-            sse_connect_arn: <p>The ARN of the SSE connect.</p>
-            tags: <p>The tags to apply to the attachment.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+            core_network_id (str): <p>The ID of the core network to attach to the SSE connect.</p>
+            sse_connect_arn (str): <p>The ARN of the SSE connect.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the attachment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2168,11 +2168,11 @@ class NetworkManagerClient:
         """<p>Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>If another account owns the transit gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code> state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.</p>
 
         Args:
-            sse_connect_id: <p>The ID of the SSE connect.</p>
-            transit_gateway_arn: <p>The ARN of the transit gateway to attach.</p>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
-            tags: <p>The tags to apply to the attachment.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+            sse_connect_id (str): <p>The ID of the SSE connect.</p>
+            transit_gateway_arn (str): <p>The ARN of the transit gateway to attach.</p>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The tags to apply to the attachment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2244,10 +2244,10 @@ class NetworkManagerClient:
         """<p>Creates a transit gateway peering connection.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            transit_gateway_arn: <p>The ARN of the transit gateway for the peering request.</p>
-            tags: <p>The list of key-value tags associated with the request.</p>
-            client_token: <p>The client token associated with the request.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            transit_gateway_arn (str): <p>The ARN of the transit gateway for the peering request.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The list of key-value tags associated with the request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2311,11 +2311,11 @@ class NetworkManagerClient:
         """<p>Creates a transit gateway route table attachment.</p>
 
         Args:
-            peering_id: <p>The ID of the peer for the </p>
-            transit_gateway_route_table_arn: <p>The ARN of the transit gateway route table for the attachment request. For example, <code>"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"</code>.</p>
-            routing_policy_label: <p>The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions.</p>
-            tags: <p>The list of key-value tags associated with the request.</p>
-            client_token: <p>The client token associated with the request.</p>
+            peering_id (str): <p>The ID of the peer for the </p>
+            transit_gateway_route_table_arn (str): <p>The ARN of the transit gateway route table for the attachment request. For example, <code>"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"</code>.</p>
+            routing_policy_label (str, optional): <p>The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The list of key-value tags associated with the request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2390,15 +2390,15 @@ class NetworkManagerClient:
         """<p>Creates a VPC attachment on an edge location of a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network for the VPC attachment.</p>
-            vpc_arn: <p>The ARN of the VPC.</p>
-            subnet_arns: <p>The subnet ARN of the VPC attachment.</p>
-            options: <p>Options for the VPC attachment.</p>
-            routing_policy_label: <p>The routing policy label to apply to the VPC attachment for traffic routing decisions.</p>
-            nat_gateway_support: <p>Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
-            nat_gateway_rules: <p>The NAT rules for the VPC attachment, up to 50 rules.</p>
-            tags: <p>The key-value tags associated with the request.</p>
-            client_token: <p>The client token associated with the request.</p>
+            core_network_id (str): <p>The ID of a core network for the VPC attachment.</p>
+            vpc_arn (str): <p>The ARN of the VPC.</p>
+            subnet_arns (list[str]): <p>The subnet ARN of the VPC attachment.</p>
+            options (capo_networkmanager.types.vpc_options.VpcOptions, optional): <p>Options for the VPC attachment.</p>
+            routing_policy_label (str, optional): <p>The routing policy label to apply to the VPC attachment for traffic routing decisions.</p>
+            nat_gateway_support (capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue, optional): <p>Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+            nat_gateway_rules (list[capo_networkmanager.types.nat_rule_request.NatRuleRequest], optional): <p>The NAT rules for the VPC attachment, up to 50 rules.</p>
+            tags (list[capo_networkmanager.types.tag.Tag], optional): <p>The key-value tags associated with the request.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2465,7 +2465,7 @@ class NetworkManagerClient:
         """<p>Deletes an attachment. Supports all attachment types.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment to delete.</p>
+            attachment_id (str): <p>The ID of the attachment to delete.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2518,8 +2518,8 @@ class NetworkManagerClient:
         """<p>Deletes the specified connection in your global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            connection_id: <p>The ID of the connection.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            connection_id (str): <p>The ID of the connection.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2570,7 +2570,7 @@ class NetworkManagerClient:
         """<p>Deletes a Connect peer.</p>
 
         Args:
-            connect_peer_id: <p>The ID of the deleted Connect peer.</p>
+            connect_peer_id (str): <p>The ID of the deleted Connect peer.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2620,7 +2620,7 @@ class NetworkManagerClient:
         """<p>Deletes a context store. The context store must be in the <code>AVAILABLE</code> state. You must disassociate all transit gateways from the context store before you can delete it.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store to delete.</p>
+            context_store_id (str): <p>The ID of the context store to delete.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2670,7 +2670,7 @@ class NetworkManagerClient:
         """<p>Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network.</p>
 
         Args:
-            core_network_id: <p>The network ID of the deleted core network.</p>
+            core_network_id (str): <p>The network ID of the deleted core network.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2721,8 +2721,8 @@ class NetworkManagerClient:
         """<p>Deletes a policy version from a core network. You can't delete the current LIVE policy.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network for the deleted policy.</p>
-            policy_version_id: <p>The version ID of the deleted policy.</p>
+            core_network_id (str): <p>The ID of a core network for the deleted policy.</p>
+            policy_version_id (int): <p>The version ID of the deleted policy.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2774,8 +2774,8 @@ class NetworkManagerClient:
         """<p>Deletes an association between a core network and a prefix list.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network from which to delete the prefix list association.</p>
-            prefix_list_arn: <p>The ARN of the prefix list to disassociate from the core network.</p>
+            core_network_id (str): <p>The ID of the core network from which to delete the prefix list association.</p>
+            prefix_list_arn (str): <p>The ARN of the prefix list to disassociate from the core network.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2828,8 +2828,8 @@ class NetworkManagerClient:
         """<p>Deletes an existing device. You must first disassociate the device from any links and customer gateways.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the device.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2890,7 +2890,7 @@ class NetworkManagerClient:
         """<p>Deletes an existing global network. You must first delete all global network objects (devices, links, and sites), deregister all transit gateways, and delete any core networks.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2941,8 +2941,8 @@ class NetworkManagerClient:
         """<p>Deletes an existing link. You must first disassociate the link from any devices and customer gateways.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            link_id: <p>The ID of the link.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            link_id (str): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2993,7 +2993,7 @@ class NetworkManagerClient:
         """<p>Deletes a network scope. You can delete a network scope that is in the <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The response returns the network scope in the <code>DELETING</code> state. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already <code>DELETING</code>, or it became <code>DELETED</code> less than 2 hours ago, the operation returns it unchanged. After that, the operation returns <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope to delete.</p>
+            network_scope_id (str): <p>The ID of the network scope to delete.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3048,7 +3048,7 @@ class NetworkManagerClient:
         """<p>Deletes an existing peering connection.</p>
 
         Args:
-            peering_id: <p>The ID of the peering connection to delete.</p>
+            peering_id (str): <p>The ID of the peering connection to delete.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3098,7 +3098,7 @@ class NetworkManagerClient:
         """<p>Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the policy to delete.</p>
+            resource_arn (str): <p>The ARN of the policy to delete.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3148,8 +3148,8 @@ class NetworkManagerClient:
         """<p>Deletes an existing site. The site cannot be associated with any device or link.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            site_id: <p>The ID of the site.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            site_id (str): <p>The ID of the site.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3213,8 +3213,8 @@ class NetworkManagerClient:
         """<p>Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.</p>
 
         Args:
-            sse_connect_id: <p>The ID of the SSE connect to delete.</p>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            sse_connect_id (str): <p>The ID of the SSE connect to delete.</p>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3274,8 +3274,8 @@ class NetworkManagerClient:
         """<p>Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.</p>
 
         Args:
-            sse_connect_transit_gateway_attachment_id: <p>The ID of the SSE connect transit gateway attachment to delete.</p>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            sse_connect_transit_gateway_attachment_id (str): <p>The ID of the SSE connect transit gateway attachment to delete.</p>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3336,8 +3336,8 @@ class NetworkManagerClient:
         """<p>Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_arn: <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3394,9 +3394,9 @@ class NetworkManagerClient:
         """<p>Describes one or more global networks. By default, all global networks are described. To describe the objects in your global network, you must use the appropriate <code>Get*</code> action. For example, to list the transit gateways in your global network, use <a>GetTransitGatewayRegistrations</a>.</p>
 
         Args:
-            global_network_ids: <p>The IDs of one or more global networks. The maximum is 10.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_ids (list[str], optional): <p>The IDs of one or more global networks. The maximum is 10.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3478,8 +3478,8 @@ class NetworkManagerClient:
         """<p>Disassociates a core network Connect peer from a device and a link. </p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            connect_peer_id: <p>The ID of the Connect peer to disassociate from a device.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            connect_peer_id (str): <p>The ID of the Connect peer to disassociate from a device.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3531,8 +3531,8 @@ class NetworkManagerClient:
         """<p>Disassociates a transit gateway from a context store. The association must be in the <code>ASSOCIATED</code> or <code>FAILED</code> state. The association stays in the <code>DISASSOCIATING</code> state until the disassociation completes.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            transit_gateway_arn: <p>The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            transit_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3584,8 +3584,8 @@ class NetworkManagerClient:
         """<p>Disassociates a customer gateway from a device and a link.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            customer_gateway_arn: <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            customer_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3640,9 +3640,9 @@ class NetworkManagerClient:
         """<p>Disassociates an existing device from a link. You must first disassociate any customer gateways that are associated with the link.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the device.</p>
+            link_id (str): <p>The ID of the link.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3695,8 +3695,8 @@ class NetworkManagerClient:
         """<p>Disassociates a principal from a network scope. The network scope must be in the <code>AVAILABLE</code> state. This operation is idempotent: if the principal is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return <code>ResourceNotFoundException</code>. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope to disassociate the principal from.</p>
-            principal: <p>The principal to disassociate.</p>
+            network_scope_id (str): <p>The ID of the network scope to disassociate the principal from.</p>
+            principal (str): <p>The principal to disassociate.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3753,8 +3753,8 @@ class NetworkManagerClient:
         """<p>Disassociates a transit gateway Connect peer from a device and link.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_connect_peer_arn: <p>The Amazon Resource Name (ARN) of the transit gateway Connect peer.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_connect_peer_arn (str): <p>The Amazon Resource Name (ARN) of the transit gateway Connect peer.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3806,8 +3806,8 @@ class NetworkManagerClient:
         """<p>Executes a change set on your core network. Deploys changes globally based on the policy submitted..</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_version_id: <p>The ID of the policy version.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_version_id (int): <p>The ID of the policy version.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3858,7 +3858,7 @@ class NetworkManagerClient:
         """<p>Returns information about a core network Connect attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3915,11 +3915,11 @@ class NetworkManagerClient:
         """<p>Gets information about one or more of your connections in a global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            connection_ids: <p>One or more connection IDs.</p>
-            device_id: <p>The ID of the device.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            connection_ids (list[str], optional): <p>One or more connection IDs.</p>
+            device_id (str, optional): <p>The ID of the device.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4008,7 +4008,7 @@ class NetworkManagerClient:
         """<p>Returns information about a core network Connect peer.</p>
 
         Args:
-            connect_peer_id: <p>The ID of the Connect peer.</p>
+            connect_peer_id (str): <p>The ID of the Connect peer.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4064,10 +4064,10 @@ class NetworkManagerClient:
         """<p>Returns information about a core network Connect peer associations.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            connect_peer_ids: <p>The IDs of the Connect peers.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            connect_peer_ids (list[str], optional): <p>The IDs of the Connect peers.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4153,7 +4153,7 @@ class NetworkManagerClient:
         """<p>Returns information about a context store.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4203,8 +4203,8 @@ class NetworkManagerClient:
         """<p>Returns information about the association between a context store and a transit gateway.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            transit_gateway_arn: <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            transit_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4254,7 +4254,7 @@ class NetworkManagerClient:
         """<p>Returns the current version of the context entries of a context store. The context store must be in the <code>AVAILABLE</code> state.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4303,7 +4303,7 @@ class NetworkManagerClient:
         """<p>Returns information about the LIVE policy for a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4357,10 +4357,10 @@ class NetworkManagerClient:
         """<p>Returns information about a core network change event.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_version_id: <p>The ID of the policy version.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_version_id (int): <p>The ID of the policy version.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4447,10 +4447,10 @@ class NetworkManagerClient:
         """<p>Returns a change set between the LIVE core network policy and a submitted policy.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_version_id: <p>The ID of the policy version.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_version_id (int): <p>The ID of the policy version.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4536,9 +4536,9 @@ class NetworkManagerClient:
         """<p>Returns details about a core network policy. You can get details about your current live policy or any previous policy version.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_version_id: <p>The ID of a core network policy version.</p>
-            alias: <p>The alias of a core network policy </p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_version_id (int, optional): <p>The ID of a core network policy version.</p>
+            alias (capo_networkmanager.types.core_network_policy_alias.CoreNetworkPolicyAlias, optional): <p>The alias of a core network policy </p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4598,10 +4598,10 @@ class NetworkManagerClient:
         """<p>Gets the association information for customer gateways that are associated with devices and links in your global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            customer_gateway_arns: <p>One or more customer gateway Amazon Resource Names (ARNs). The maximum is 10.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            customer_gateway_arns (list[str], optional): <p>One or more customer gateway Amazon Resource Names (ARNs). The maximum is 10.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4695,11 +4695,11 @@ class NetworkManagerClient:
         """<p>Gets information about one or more of your devices in a global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_ids: <p>One or more device IDs. The maximum is 10.</p>
-            site_id: <p>The ID of the site.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_ids (list[str], optional): <p>One or more device IDs. The maximum is 10.</p>
+            site_id (str, optional): <p>The ID of the site.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4798,7 +4798,7 @@ class NetworkManagerClient:
         """<p>Returns information about a specific Amazon Web Services Direct Connect gateway attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the Direct Connect gateway attachment that you want to see details about.</p>
+            attachment_id (str): <p>The ID of the Direct Connect gateway attachment that you want to see details about.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4853,11 +4853,11 @@ class NetworkManagerClient:
         """<p>Gets the link associations for a device or a link. Either the device ID or the link ID must be specified.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
-            link_id: <p>The ID of the link.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str, optional): <p>The ID of the device.</p>
+            link_id (str, optional): <p>The ID of the link.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4956,13 +4956,13 @@ class NetworkManagerClient:
         """<p>Gets information about one or more links in a specified global network.</p> <p>If you specify the site ID, you cannot specify the type or provider in the same request. You can specify the type and provider in the same request.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            link_ids: <p>One or more link IDs. The maximum is 10.</p>
-            site_id: <p>The ID of the site.</p>
-            type: <p>The link type.</p>
-            provider: <p>The link provider.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            link_ids (list[str], optional): <p>One or more link IDs. The maximum is 10.</p>
+            site_id (str, optional): <p>The ID of the site.</p>
+            type (str, optional): <p>The link type.</p>
+            provider (str, optional): <p>The link provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5068,10 +5068,10 @@ class NetworkManagerClient:
         """<p>Gets the count of network resources, by resource type, for the specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            resource_type: <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            resource_type (str, optional): <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5177,15 +5177,15 @@ class NetworkManagerClient:
         """<p>Gets the network resource relationships for the specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            core_network_id: <p>The ID of a core network.</p>
-            registered_gateway_arn: <p>The ARN of the registered gateway.</p>
-            aws_region: <p>The Amazon Web Services Region.</p>
-            account_id: <p>The Amazon Web Services account ID.</p>
-            resource_type: <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
-            resource_arn: <p>The ARN of the gateway.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            registered_gateway_arn (str, optional): <p>The ARN of the registered gateway.</p>
+            aws_region (str, optional): <p>The Amazon Web Services Region.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID.</p>
+            resource_type (str, optional): <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
+            resource_arn (str, optional): <p>The ARN of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5322,15 +5322,15 @@ class NetworkManagerClient:
         """<p>Describes the network resources for the specified global network.</p> <p>The results include information from the corresponding Describe call for the resource, minus any sensitive information such as pre-shared keys.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            core_network_id: <p>The ID of a core network.</p>
-            registered_gateway_arn: <p>The ARN of the gateway.</p>
-            aws_region: <p>The Amazon Web Services Region.</p>
-            account_id: <p>The Amazon Web Services account ID.</p>
-            resource_type: <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
-            resource_arn: <p>The ARN of the resource.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            registered_gateway_arn (str, optional): <p>The ARN of the gateway.</p>
+            aws_region (str, optional): <p>The Amazon Web Services Region.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID.</p>
+            resource_type (str, optional): <p>The resource type.</p> <p>The following are the supported resource types for Direct Connect:</p> <ul> <li> <p> <code>dxcon</code> </p> </li> <li> <p> <code>dx-gateway</code> </p> </li> <li> <p> <code>dx-vif</code> </p> </li> </ul> <p>The following are the supported resource types for Network Manager:</p> <ul> <li> <p> <code>attachment</code> </p> </li> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>connection</code> </p> </li> <li> <p> <code>core-network</code> </p> </li> <li> <p> <code>device</code> </p> </li> <li> <p> <code>link</code> </p> </li> <li> <p> <code>peering</code> </p> </li> <li> <p> <code>site</code> </p> </li> </ul> <p>The following are the supported resource types for Amazon VPC:</p> <ul> <li> <p> <code>customer-gateway</code> </p> </li> <li> <p> <code>transit-gateway</code> </p> </li> <li> <p> <code>transit-gateway-attachment</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-route-table</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
+            resource_arn (str, optional): <p>The ARN of the resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5476,18 +5476,18 @@ class NetworkManagerClient:
         """<p>Gets the network routes of the specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            route_table_identifier: <p>The ID of the route table.</p>
-            exact_cidr_matches: <p>An exact CIDR block.</p>
-            longest_prefix_matches: <p>The most specific route that matches the traffic (longest prefix match).</p>
-            subnet_of_matches: <p>The routes with a subnet that match the specified CIDR filter.</p>
-            supernet_of_matches: <p>The routes with a CIDR that encompasses the CIDR filter. Example: If you specify 10.0.1.0/30, then the result returns 10.0.1.0/29.</p>
-            prefix_list_ids: <p>The IDs of the prefix lists.</p>
-            states: <p>The route states.</p>
-            types: <p>The route types.</p>
-            destination_filters: <p>Filter by route table destination. Possible Values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            route_table_identifier (capo_networkmanager.types.route_table_identifier.RouteTableIdentifier): <p>The ID of the route table.</p>
+            exact_cidr_matches (list[str], optional): <p>An exact CIDR block.</p>
+            longest_prefix_matches (list[str], optional): <p>The most specific route that matches the traffic (longest prefix match).</p>
+            subnet_of_matches (list[str], optional): <p>The routes with a subnet that match the specified CIDR filter.</p>
+            supernet_of_matches (list[str], optional): <p>The routes with a CIDR that encompasses the CIDR filter. Example: If you specify 10.0.1.0/30, then the result returns 10.0.1.0/29.</p>
+            prefix_list_ids (list[str], optional): <p>The IDs of the prefix lists.</p>
+            states (list[capo_networkmanager.types.route_state.RouteState], optional): <p>The route states.</p>
+            types (list[capo_networkmanager.types.route_type.RouteType], optional): <p>The route types.</p>
+            destination_filters (dict[str, list[str]], optional): <p>Filter by route table destination. Possible Values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5617,7 +5617,7 @@ class NetworkManagerClient:
         """<p>Returns information about a network scope.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope to describe.</p>
+            network_scope_id (str): <p>The ID of the network scope to describe.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5693,15 +5693,15 @@ class NetworkManagerClient:
         """<p>Gets the network telemetry of the specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            core_network_id: <p>The ID of a core network.</p>
-            registered_gateway_arn: <p>The ARN of the gateway.</p>
-            aws_region: <p>The Amazon Web Services Region.</p>
-            account_id: <p>The Amazon Web Services account ID.</p>
-            resource_type: <p>The resource type. The following are the supported resource types:</p> <ul> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
-            resource_arn: <p>The ARN of the resource.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            registered_gateway_arn (str, optional): <p>The ARN of the gateway.</p>
+            aws_region (str, optional): <p>The Amazon Web Services Region.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID.</p>
+            resource_type (str, optional): <p>The resource type. The following are the supported resource types:</p> <ul> <li> <p> <code>connect-peer</code> </p> </li> <li> <p> <code>transit-gateway-connect-peer</code> </p> </li> <li> <p> <code>vpn-connection</code> </p> </li> </ul>
+            resource_arn (str, optional): <p>The ARN of the resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5816,7 +5816,7 @@ class NetworkManagerClient:
         """<p>Returns information about a resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5867,8 +5867,8 @@ class NetworkManagerClient:
         """<p>Gets information about the specified route analysis.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            route_analysis_id: <p>The ID of the route analysis.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            route_analysis_id (str): <p>The ID of the route analysis.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5923,10 +5923,10 @@ class NetworkManagerClient:
         """<p>Gets information about one or more of your sites in a global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            site_ids: <p>One or more site IDs. The maximum is 10.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            site_ids (list[str], optional): <p>One or more site IDs. The maximum is 10.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6016,7 +6016,7 @@ class NetworkManagerClient:
         """<p>Returns information about a site-to-site VPN attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6065,7 +6065,7 @@ class NetworkManagerClient:
         """<p>Returns information about an SSE connect, including its state, link status, Regions, and peer health.</p>
 
         Args:
-            sse_connect_id: <p>The ID of the SSE connect.</p>
+            sse_connect_id (str): <p>The ID of the SSE connect.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6120,7 +6120,7 @@ class NetworkManagerClient:
         """<p>Returns information about an attachment between an SSE connect and a Cloud WAN core network.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6186,12 +6186,12 @@ class NetworkManagerClient:
         """<p>Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            sse_connect_id: <p>The ID of the SSE connect.</p>
-            region_name: <p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
-            destination_filters: <p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p> <ul> <li> <p> <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p> </li> <li> <p> <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p> </li> <li> <p> <code>sse-region</code> – The Region of the SSE provider destination.</p> </li> <li> <p> <code>sse-vendor</code> – The SSE provider of the destination.</p> </li> <li> <p> <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p> </li> </ul>
-            exact_cidr_matches: <p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>
+            sse_connect_id (str): <p>The ID of the SSE connect.</p>
+            region_name (str): <p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            destination_filters (dict[str, list[str]], optional): <p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p> <ul> <li> <p> <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p> </li> <li> <p> <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p> </li> <li> <p> <code>sse-region</code> – The Region of the SSE provider destination.</p> </li> <li> <p> <code>sse-vendor</code> – The SSE provider of the destination.</p> </li> <li> <p> <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p> </li> </ul>
+            exact_cidr_matches (list[str], optional): <p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6291,7 +6291,7 @@ class NetworkManagerClient:
         """<p>Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.</p>
 
         Args:
-            sse_connect_transit_gateway_attachment_id: <p>The ID of the SSE connect transit gateway attachment.</p>
+            sse_connect_transit_gateway_attachment_id (str): <p>The ID of the SSE connect transit gateway attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6353,10 +6353,10 @@ class NetworkManagerClient:
         """<p>Gets information about one or more of your transit gateway Connect peer associations in a global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_connect_peer_arns: <p>One or more transit gateway Connect peer Amazon Resource Names (ARNs).</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_connect_peer_arns (list[str], optional): <p>One or more transit gateway Connect peer Amazon Resource Names (ARNs).</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6447,7 +6447,7 @@ class NetworkManagerClient:
         """<p>Returns information about a transit gateway peer.</p>
 
         Args:
-            peering_id: <p>The ID of the peering request.</p>
+            peering_id (str): <p>The ID of the peering request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6503,10 +6503,10 @@ class NetworkManagerClient:
         """<p>Gets information about the transit gateway registrations in a specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_arns: <p>The Amazon Resource Names (ARNs) of one or more transit gateways. The maximum is 10.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of one or more transit gateways. The maximum is 10.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6591,7 +6591,7 @@ class NetworkManagerClient:
         """<p>Returns information about a transit gateway route table attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the transit gateway route table attachment.</p>
+            attachment_id (str): <p>The ID of the transit gateway route table attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6642,7 +6642,7 @@ class NetworkManagerClient:
         """<p>Returns information about a VPC attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6701,11 +6701,11 @@ class NetworkManagerClient:
         """<p>Returns the NAT configurations of core network attachments. You must specify either a core network ID or an attachment ID. Only the core network owner can list NAT configurations.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.</p>
-            attachment_id: <p>The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.</p>
-            filters: <p>The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:</p> <ul> <li> <p> <code>nat-gateway-support</code>: The state of NAT gateway support on the attachment, for example <code>ENABLED</code>.</p> </li> <li> <p> <code>nat-system-route-support</code>: Whether system routes are installed for the attachment, <code>true</code> or <code>false</code>.</p> </li> <li> <p> <code>rule-number</code>: The rule number of a NAT rule.</p> </li> <li> <p> <code>match-source-cidr</code>: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p> </li> <li> <p> <code>nat-cidr</code>: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p> </li> <li> <p> <code>nat-rule-state</code>: The state of a NAT rule, for example <code>ACTIVATED</code>.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str, optional): <p>The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.</p>
+            attachment_id (str, optional): <p>The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.</p>
+            filters (dict[str, list[str]], optional): <p>The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:</p> <ul> <li> <p> <code>nat-gateway-support</code>: The state of NAT gateway support on the attachment, for example <code>ENABLED</code>.</p> </li> <li> <p> <code>nat-system-route-support</code>: Whether system routes are installed for the attachment, <code>true</code> or <code>false</code>.</p> </li> <li> <p> <code>rule-number</code>: The rule number of a NAT rule.</p> </li> <li> <p> <code>match-source-cidr</code>: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p> </li> <li> <p> <code>nat-cidr</code>: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p> </li> <li> <p> <code>nat-rule-state</code>: The state of a NAT rule, for example <code>ACTIVATED</code>.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6803,10 +6803,10 @@ class NetworkManagerClient:
         """<p>Lists the routing policy associations for attachments in a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network to list attachment routing policy associations for.</p>
-            attachment_id: <p>The ID of a specific attachment to filter the routing policy associations.</p>
-            max_results: <p>The maximum number of results to return in a single page.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of the core network to list attachment routing policy associations for.</p>
+            attachment_id (str, optional): <p>The ID of a specific attachment to filter the routing policy associations.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6909,12 +6909,12 @@ class NetworkManagerClient:
         """<p>Returns a list of core network attachments.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            attachment_type: <p>The type of attachment.</p>
-            edge_location: <p>The Region where the edge is located.</p>
-            state: <p>The state of the attachment.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            attachment_type (capo_networkmanager.types.attachment_type.AttachmentType, optional): <p>The type of attachment.</p>
+            edge_location (str, optional): <p>The Region where the edge is located.</p>
+            state (capo_networkmanager.types.attachment_state.AttachmentState, optional): <p>The state of the attachment.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7023,10 +7023,10 @@ class NetworkManagerClient:
         """<p>Returns a list of core network Connect peers.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            connect_attachment_id: <p>The ID of the attachment.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            connect_attachment_id (str, optional): <p>The ID of the attachment.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7117,10 +7117,10 @@ class NetworkManagerClient:
         """<p>Returns the context entries that were added to or removed from a context store after the specified version. The context store must be in the <code>AVAILABLE</code> state.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            from_version_id: <p>The version to return changes from. Specify a version returned by <code>ListContexts</code>, <code>GetContextVersion</code>, or the <code>ToVersionId</code> of a previous <code>ListContextChanges</code> request. If the version is no longer available, the request fails, and you must call <code>ListContexts</code> to get the current context entries.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            from_version_id (str): <p>The version to return changes from. Specify a version returned by <code>ListContexts</code>, <code>GetContextVersion</code>, or the <code>ToVersionId</code> of a previous <code>ListContextChanges</code> request. If the version is no longer available, the request fails, and you must call <code>ListContexts</code> to get the current context entries.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7206,9 +7206,9 @@ class NetworkManagerClient:
         """<p>Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned <code>VersionId</code> in a <code>ListContextChanges</code> request. The context store must be in the <code>AVAILABLE</code> state.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7291,9 +7291,9 @@ class NetworkManagerClient:
         """<p>Returns the transit gateway associations of a context store.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7378,9 +7378,9 @@ class NetworkManagerClient:
         """<p>Returns the context stores in your account. You can optionally return only the context stores in a specific global network.</p>
 
         Args:
-            global_network_id: <p>The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            global_network_id (str, optional): <p>The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7503,23 +7503,23 @@ class NetworkManagerClient:
         """<p>Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network.</p> <p>Before you call this operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of the policy version, and wait for the dry run to reach the <code>AVAILABLE</code> state.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network.</p>
-            edge_location: <p>The edge location to return routes for.</p>
-            segment_name: <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
-            network_function_group_name: <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
-            policy_version_id: <p>The ID of the policy version that the dry run was started for.</p>
-            exact_cidr_matches: <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
-            longest_prefix_matches: <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
-            subnet_of_matches: <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
-            supernet_of_matches: <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
-            prefix_list_ids: <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
-            states: <p>The states of the routes to return. You can specify up to 10 values.</p>
-            types: <p>The types of the routes to return. You can specify up to 10 values.</p>
-            destination_filters: <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
-            dry_run_change_states: <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
-            is_overlapping_route: <p>Specifies whether to return only overlapping routes.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of the core network.</p>
+            edge_location (str): <p>The edge location to return routes for.</p>
+            segment_name (str, optional): <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+            network_function_group_name (str, optional): <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+            policy_version_id (int): <p>The ID of the policy version that the dry run was started for.</p>
+            exact_cidr_matches (list[str], optional): <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
+            longest_prefix_matches (list[str], optional): <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
+            subnet_of_matches (list[str], optional): <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
+            supernet_of_matches (list[str], optional): <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
+            prefix_list_ids (list[str], optional): <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
+            states (list[capo_networkmanager.types.route_state.RouteState], optional): <p>The states of the routes to return. You can specify up to 10 values.</p>
+            types (list[capo_networkmanager.types.route_type.RouteType], optional): <p>The types of the routes to return. You can specify up to 10 values.</p>
+            destination_filters (dict[str, list[str]], optional): <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
+            dry_run_change_states (list[capo_networkmanager.types.dry_run_change_state.DryRunChangeState], optional): <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
+            is_overlapping_route (bool, optional): <p>Specifies whether to return only overlapping routes.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7685,9 +7685,9 @@ class NetworkManagerClient:
         """<p>Returns a list of core network policy versions.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7773,10 +7773,10 @@ class NetworkManagerClient:
         """<p>Lists the prefix list associations for a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network to list prefix list associations for.</p>
-            prefix_list_arn: <p>The ARN of a specific prefix list to filter the associations.</p>
-            max_results: <p>The maximum number of results to return in a single page.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of the core network to list prefix list associations for.</p>
+            prefix_list_arn (str, optional): <p>The ARN of a specific prefix list to filter the associations.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7894,20 +7894,20 @@ class NetworkManagerClient:
         """<p>Lists routing information for a core network, including routes and their attributes.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network to retrieve routing information for.</p>
-            segment_name: <p>The name of the segment to filter routing information by.</p>
-            edge_location: <p>The edge location to filter routing information by.</p>
-            next_hop_filters: <p>Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:</p> <ul> <li> <p> <code>core-network-attachment-id</code>: The ID of the core network attachment for the next hop, for example <code>attachment-0123456789abcdef0</code>.</p> </li> <li> <p> <code>segment-name</code>: The name of the segment for the next hop.</p> </li> <li> <p> <code>edge-location</code>: The edge location for the next hop, for example <code>us-east-1</code>.</p> </li> <li> <p> <code>resource-id</code>: The ID of the resource for the next hop.</p> </li> <li> <p> <code>resource-type</code>: The type of resource for the next hop. The possible values are <code>vpc</code>, <code>vpn</code>, <code>connect-peer</code>, <code>direct-connect-gateway</code>, <code>transit-gateway-route-table</code>, <code>attachment</code>, and <code>blackhole</code>.</p> </li> <li> <p> <code>ip-address</code>: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.</p> </li> </ul> <p>You can specify up to 10 filter values in total across <code>NextHopFilters</code> and the other match parameters in the request. Each filter value can be up to 256 characters.</p>
-            exact_prefix_matches: <p>Exact prefix values to match when filtering routing information.</p>
-            longest_prefix_matches: <p>Filters routing information based on the longest prefix that matches each provided IP address.</p>
-            subnet_of_matches: <p>Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.</p>
-            supernet_of_matches: <p>Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.</p>
-            local_preference_matches: <p>Local preference values to match when filtering routing information.</p>
-            exact_as_path_matches: <p>Exact AS path values to match when filtering routing information.</p>
-            med_matches: <p>Multi-Exit Discriminator (MED) values to match when filtering routing information.</p>
-            community_matches: <p>BGP community values to match when filtering routing information.</p>
-            max_results: <p>The maximum number of routing information entries to return in a single page.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str): <p>The ID of the core network to retrieve routing information for.</p>
+            segment_name (str): <p>The name of the segment to filter routing information by.</p>
+            edge_location (str): <p>The edge location to filter routing information by.</p>
+            next_hop_filters (dict[str, list[str]], optional): <p>Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:</p> <ul> <li> <p> <code>core-network-attachment-id</code>: The ID of the core network attachment for the next hop, for example <code>attachment-0123456789abcdef0</code>.</p> </li> <li> <p> <code>segment-name</code>: The name of the segment for the next hop.</p> </li> <li> <p> <code>edge-location</code>: The edge location for the next hop, for example <code>us-east-1</code>.</p> </li> <li> <p> <code>resource-id</code>: The ID of the resource for the next hop.</p> </li> <li> <p> <code>resource-type</code>: The type of resource for the next hop. The possible values are <code>vpc</code>, <code>vpn</code>, <code>connect-peer</code>, <code>direct-connect-gateway</code>, <code>transit-gateway-route-table</code>, <code>attachment</code>, and <code>blackhole</code>.</p> </li> <li> <p> <code>ip-address</code>: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.</p> </li> </ul> <p>You can specify up to 10 filter values in total across <code>NextHopFilters</code> and the other match parameters in the request. Each filter value can be up to 256 characters.</p>
+            exact_prefix_matches (list[str], optional): <p>Exact prefix values to match when filtering routing information.</p>
+            longest_prefix_matches (list[str], optional): <p>Filters routing information based on the longest prefix that matches each provided IP address.</p>
+            subnet_of_matches (list[str], optional): <p>Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.</p>
+            supernet_of_matches (list[str], optional): <p>Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.</p>
+            local_preference_matches (list[str], optional): <p>Local preference values to match when filtering routing information.</p>
+            exact_as_path_matches (list[str], optional): <p>Exact AS path values to match when filtering routing information.</p>
+            med_matches (list[str], optional): <p>Multi-Exit Discriminator (MED) values to match when filtering routing information.</p>
+            community_matches (list[str], optional): <p>BGP community values to match when filtering routing information.</p>
+            max_results (int, optional): <p>The maximum number of routing information entries to return in a single page.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8051,8 +8051,8 @@ class NetworkManagerClient:
         """<p>Returns a list of owned and shared core networks.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8133,10 +8133,10 @@ class NetworkManagerClient:
         """<p>Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope.</p>
-            principals: <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
-            max_results: <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_scope_id (str): <p>The ID of the network scope.</p>
+            principals (list[str], optional): <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8229,8 +8229,8 @@ class NetworkManagerClient:
         """<p>Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8314,8 +8314,8 @@ class NetworkManagerClient:
         """<p>Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -8374,12 +8374,12 @@ class NetworkManagerClient:
         """<p>Lists the peerings for a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            peering_type: <p>Returns a list of a peering requests.</p>
-            edge_location: <p>Returns a list edge locations for the </p>
-            state: <p>Returns a list of the peering request states.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            core_network_id (str, optional): <p>The ID of a core network.</p>
+            peering_type (capo_networkmanager.types.peering_type.PeeringType, optional): <p>Returns a list of a peering requests.</p>
+            edge_location (str, optional): <p>Returns a list edge locations for the </p>
+            state (capo_networkmanager.types.peering_state.PeeringState, optional): <p>Returns a list of the peering request states.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8478,8 +8478,8 @@ class NetworkManagerClient:
         """<p>Lists the SSE connects in your account. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8565,9 +8565,9 @@ class NetworkManagerClient:
         """<p>Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            sse_connect_id: <p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            sse_connect_id (str, optional): <p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8661,9 +8661,9 @@ class NetworkManagerClient:
         """<p>Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            sse_vendor: <p>The SSE provider.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            sse_vendor (str): <p>The SSE provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8747,7 +8747,7 @@ class NetworkManagerClient:
         """<p>Lists the tags for a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8801,10 +8801,10 @@ class NetworkManagerClient:
         """<p>Applies a routing policy label to an attachment for traffic routing decisions.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network containing the attachment.</p>
-            attachment_id: <p>The ID of the attachment to apply the routing policy label to.</p>
-            routing_policy_label: <p>The routing policy label to apply to the attachment.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            core_network_id (str): <p>The ID of the core network containing the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment to apply the routing policy label to.</p>
+            routing_policy_label (str): <p>The routing policy label to apply to the attachment.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8868,11 +8868,11 @@ class NetworkManagerClient:
         """<p>Creates a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and the submitted policy.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_document: <p>The policy document.</p>
-            description: <p>a core network policy description.</p>
-            latest_version_id: <p>The ID of a core network policy. </p>
-            client_token: <p>The client token associated with the request.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_document (str): <p>The policy document.</p>
+            description (str, optional): <p>a core network policy description.</p>
+            latest_version_id (int, optional): <p>The ID of a core network policy. </p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8932,8 +8932,8 @@ class NetworkManagerClient:
         """<p>Creates or updates a resource policy.</p>
 
         Args:
-            policy_document: <p>The JSON resource policy document.</p>
-            resource_arn: <p>The ARN of the resource policy. </p>
+            policy_document (str): <p>The JSON resource policy document.</p>
+            resource_arn (str): <p>The ARN of the resource policy. </p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8985,8 +8985,8 @@ class NetworkManagerClient:
         """<p>Registers a transit gateway in your global network. Not all Regions support transit gateways for global networks. For a list of the supported Regions, see <a href="https://docs.aws.amazon.com/network-manager/latest/tgwnm/what-are-global-networks.html#nm-available-regions">Region Availability</a> in the <i>Amazon Web Services Transit Gateways for Global Networks User Guide</i>. The transit gateway can be in any of the supported Amazon Web Services Regions, but it must be owned by the same Amazon Web Services account that owns the global network. You cannot register a transit gateway in more than one global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            transit_gateway_arn: <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            transit_gateway_arn (str): <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9039,7 +9039,7 @@ class NetworkManagerClient:
         """<p>Rejects a core network attachment request.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9090,8 +9090,8 @@ class NetworkManagerClient:
         """<p>Removes a routing policy label from an attachment.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network containing the attachment.</p>
-            attachment_id: <p>The ID of the attachment to remove the routing policy label from.</p>
+            core_network_id (str): <p>The ID of the core network containing the attachment.</p>
+            attachment_id (str): <p>The ID of the attachment to remove the routing policy label from.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9144,8 +9144,8 @@ class NetworkManagerClient:
         """<p>Restores a previous policy version as a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and restored policy.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            policy_version_id: <p>The ID of the policy version to restore.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            policy_version_id (int): <p>The ID of the policy version to restore.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9200,9 +9200,9 @@ class NetworkManagerClient:
         """<p>Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use <code>ListCoreNetworkDryRunRoutes</code> to compare these routes to the current routes of your core network.</p> <p>The dry run is in the <code>PENDING</code> state when it starts, and changes to <code>AVAILABLE</code> when its results are ready. To check the state of a dry run, call <code>GetCoreNetworkPolicy</code> and check the <code>DryRunState</code> of the policy version.</p>
 
         Args:
-            core_network_id: <p>The ID of the core network.</p>
-            policy_version_id: <p>The ID of the policy version for which to start the dry run.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the <code>PENDING</code> state for the policy version, the service returns the current <code>DryRunState</code> of that dry run and doesn't start another dry run.</p>
+            core_network_id (str): <p>The ID of the core network.</p>
+            policy_version_id (int): <p>The ID of the policy version for which to start the dry run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the <code>PENDING</code> state for the policy version, the service returns the current <code>DryRunState</code> of that dry run and doesn't start another dry run.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9261,7 +9261,7 @@ class NetworkManagerClient:
         """<p>Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization. </p>
 
         Args:
-            action: <p>The action to take for the update request. This can be either <code>ENABLE</code> or <code>DISABLE</code>.</p>
+            action (str): <p>The action to take for the update request. This can be either <code>ENABLE</code> or <code>DISABLE</code>.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9317,11 +9317,11 @@ class NetworkManagerClient:
         """<p>Starts analyzing the routing path between the specified source and destination. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/tgw/route-analyzer.html">Route Analyzer</a>.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            source: <p>The source from which traffic originates.</p>
-            destination: <p>The destination.</p>
-            include_return_path: <p>Indicates whether to analyze the return path. The default is <code>false</code>.</p>
-            use_middleboxes: <p>Indicates whether to include the location of middlebox appliances in the route analysis. The default is <code>false</code>.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            source (capo_networkmanager.types.route_analysis_endpoint_options_specification.RouteAnalysisEndpointOptionsSpecification): <p>The source from which traffic originates.</p>
+            destination (capo_networkmanager.types.route_analysis_endpoint_options_specification.RouteAnalysisEndpointOptionsSpecification): <p>The destination.</p>
+            include_return_path (bool, optional): <p>Indicates whether to analyze the return path. The default is <code>false</code>.</p>
+            use_middleboxes (bool, optional): <p>Indicates whether to include the location of middlebox appliances in the route analysis. The default is <code>false</code>.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9378,8 +9378,8 @@ class NetworkManagerClient:
         """<p>Tags a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags to apply to the specified resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (list[capo_networkmanager.types.tag.Tag]): <p>The tags to apply to the specified resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9432,8 +9432,8 @@ class NetworkManagerClient:
         """<p>Removes tags from a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys to remove from the specified resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the specified resource.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9496,11 +9496,11 @@ class NetworkManagerClient:
         """<p>Updates the NAT configuration of a core network attachment. You can enable or disable NAT gateway support, specify whether the core network installs system routes for the NAT CIDR blocks, and replace the NAT rules of the attachment. Specify at least one of <code>NatGatewaySupport</code>, <code>NatSystemRouteSupport</code>, or <code>NatGatewayRules</code>.</p> <p>Only the core network owner can update the NAT configuration of an attachment. The attachment must be in the <code>AVAILABLE</code>, <code>PENDING_ATTACHMENT_ACCEPTANCE</code>, or <code>PENDING_TAG_ACCEPTANCE</code> state. Changes are applied asynchronously, and the attachment is in the <code>UPDATING</code> state while they are applied. If the attachment is pending acceptance, the NAT configuration is stored and is applied after the attachment is accepted.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment to update the NAT configuration for.</p>
-            nat_gateway_support: <p>Specifies whether to enable or disable NAT gateway support on the attachment. When you disable NAT gateway support, the attachment keeps its NAT rules but doesn't apply them. To enable NAT gateway support, the attachment must have at least one NAT rule, either specified in this request or already configured on the attachment. If you omit this parameter, NAT gateway support is unchanged.</p>
-            nat_system_route_support: <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. If you omit this parameter, the current value is unchanged.</p>
-            nat_gateway_rules: <p>The complete set of NAT rules for the attachment, up to 50 rules. The rules that you specify replace the existing rules of the attachment, matched by rule number. Existing rules that aren't included in the request are deleted. To delete all NAT rules, specify an empty list. You can delete all NAT rules only when NAT gateway support is disabled, or when you disable it in the same request. If you omit this parameter, the existing rules are unchanged.</p>
-            client_token: <p>The client token associated with the request.</p>
+            attachment_id (str): <p>The ID of the attachment to update the NAT configuration for.</p>
+            nat_gateway_support (capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue, optional): <p>Specifies whether to enable or disable NAT gateway support on the attachment. When you disable NAT gateway support, the attachment keeps its NAT rules but doesn't apply them. To enable NAT gateway support, the attachment must have at least one NAT rule, either specified in this request or already configured on the attachment. If you omit this parameter, NAT gateway support is unchanged.</p>
+            nat_system_route_support (bool, optional): <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. If you omit this parameter, the current value is unchanged.</p>
+            nat_gateway_rules (list[capo_networkmanager.types.nat_rule_request.NatRuleRequest], optional): <p>The complete set of NAT rules for the attachment, up to 50 rules. The rules that you specify replace the existing rules of the attachment, matched by rule number. Existing rules that aren't included in the request are deleted. To delete all NAT rules, specify an empty list. You can delete all NAT rules only when NAT gateway support is disabled, or when you disable it in the same request. If you omit this parameter, the existing rules are unchanged.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9568,11 +9568,11 @@ class NetworkManagerClient:
         """<p>Updates the information for an existing connection. To remove information for any of the parameters, specify an empty string.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            connection_id: <p>The ID of the connection.</p>
-            link_id: <p>The ID of the link for the first device in the connection.</p>
-            connected_link_id: <p>The ID of the link for the second device in the connection.</p>
-            description: <p>A description of the connection.</p> <p>Length Constraints: Maximum length of 256 characters.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            link_id (str, optional): <p>The ID of the link for the first device in the connection.</p>
+            connected_link_id (str, optional): <p>The ID of the link for the second device in the connection.</p>
+            description (str, optional): <p>A description of the connection.</p> <p>Length Constraints: Maximum length of 256 characters.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9632,8 +9632,8 @@ class NetworkManagerClient:
         """<p>Updates the description of a context store. The context store must be in the <code>AVAILABLE</code> state.</p>
 
         Args:
-            context_store_id: <p>The ID of the context store.</p>
-            description: <p>The new description of the context store.</p> <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
+            context_store_id (str): <p>The ID of the context store.</p>
+            description (str, optional): <p>The new description of the context store.</p> <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9688,8 +9688,8 @@ class NetworkManagerClient:
         """<p>Updates the description of a core network.</p>
 
         Args:
-            core_network_id: <p>The ID of a core network.</p>
-            description: <p>The description of the update.</p>
+            core_network_id (str): <p>The ID of a core network.</p>
+            description (str, optional): <p>The description of the update.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9762,15 +9762,15 @@ class NetworkManagerClient:
         """<p>Updates the details for an existing device. To remove information for any of the parameters, specify an empty string.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            device_id: <p>The ID of the device.</p>
-            aws_location: <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
-            description: <p>A description of the device.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            type: <p>The type of the device.</p>
-            vendor: <p>The vendor of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            model: <p>The model of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            serial_number: <p>The serial number of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            site_id: <p>The ID of the site.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            device_id (str): <p>The ID of the device.</p>
+            aws_location (capo_networkmanager.types.aws_location.AWSLocation, optional): <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
+            description (str, optional): <p>A description of the device.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            type (str, optional): <p>The type of the device.</p>
+            vendor (str, optional): <p>The vendor of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            model (str, optional): <p>The model of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            serial_number (str, optional): <p>The serial number of the device.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            site_id (str, optional): <p>The ID of the site.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9861,8 +9861,8 @@ class NetworkManagerClient:
         """<p>Updates the edge locations associated with an Amazon Web Services Direct Connect gateway attachment. </p>
 
         Args:
-            attachment_id: <p>The ID of the Direct Connect gateway attachment for the updated edge locations. </p>
-            edge_locations: <p>One or more edge locations to update for the Direct Connect gateway attachment. The updated array of edge locations overwrites the previous array of locations. <code>EdgeLocations</code> is only used for Direct Connect gateway attachments.</p>
+            attachment_id (str): <p>The ID of the Direct Connect gateway attachment for the updated edge locations. </p>
+            edge_locations (list[str], optional): <p>One or more edge locations to update for the Direct Connect gateway attachment. The updated array of edge locations overwrites the previous array of locations. <code>EdgeLocations</code> is only used for Direct Connect gateway attachments.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9917,8 +9917,8 @@ class NetworkManagerClient:
         """<p>Updates an existing global network. To remove information for any of the parameters, specify an empty string.</p>
 
         Args:
-            global_network_id: <p>The ID of your global network.</p>
-            description: <p>A description of the global network.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            global_network_id (str): <p>The ID of your global network.</p>
+            description (str, optional): <p>A description of the global network.</p> <p>Constraints: Maximum length of 256 characters.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9981,12 +9981,12 @@ class NetworkManagerClient:
         """<p>Updates the details for an existing link. To remove information for any of the parameters, specify an empty string.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            link_id: <p>The ID of the link.</p>
-            description: <p>A description of the link.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            type: <p>The type of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>
-            bandwidth: <p>The upload and download speed in Mbps. </p>
-            provider: <p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            link_id (str): <p>The ID of the link.</p>
+            description (str, optional): <p>A description of the link.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            type (str, optional): <p>The type of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>
+            bandwidth (capo_networkmanager.types.bandwidth.Bandwidth, optional): <p>The upload and download speed in Mbps. </p>
+            provider (str, optional): <p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -10048,9 +10048,9 @@ class NetworkManagerClient:
         """<p>Updates the resource metadata for the specified global network.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            resource_arn: <p>The ARN of the resource.</p>
-            metadata: <p>The resource metadata.</p>
+            global_network_id (str): <p>The ID of the global network.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            metadata (dict[str, str]): <p>The resource metadata.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -10106,9 +10106,9 @@ class NetworkManagerClient:
         """<p>Updates the name or the Regions of a network scope. You must specify at least one of <code>Name</code> or <code>NetworkScopeRegions</code>. The network scope must be in the <code>AVAILABLE</code> state. You can't change the access mode of a network scope.</p> <p>A change to the Regions takes effect asynchronously, and the network scope is in the <code>UPDATING</code> state until the change is complete. A change to the name only takes effect immediately.</p>
 
         Args:
-            network_scope_id: <p>The ID of the network scope to update.</p>
-            name: <p>The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.</p>
-            network_scope_regions: <p>The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.</p>
+            network_scope_id (str): <p>The ID of the network scope to update.</p>
+            name (str, optional): <p>The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.</p>
+            network_scope_regions (list[str], optional): <p>The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -10172,10 +10172,10 @@ class NetworkManagerClient:
         """<p>Updates the information for an existing site. To remove information for any of the parameters, specify an empty string.</p>
 
         Args:
-            global_network_id: <p>The ID of the global network.</p>
-            site_id: <p>The ID of your site.</p>
-            description: <p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>
-            location: <p>The site location:</p> <ul> <li> <p> <code>Address</code>: The physical address of the site.</p> </li> <li> <p> <code>Latitude</code>: The latitude of the site. </p> </li> <li> <p> <code>Longitude</code>: The longitude of the site.</p> </li> </ul>
+            global_network_id (str): <p>The ID of the global network.</p>
+            site_id (str): <p>The ID of your site.</p>
+            description (str, optional): <p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>
+            location (capo_networkmanager.types.location.Location, optional): <p>The site location:</p> <ul> <li> <p> <code>Address</code>: The physical address of the site.</p> </li> <li> <p> <code>Latitude</code>: The latitude of the site. </p> </li> <li> <p> <code>Longitude</code>: The longitude of the site.</p> </li> </ul>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -10260,10 +10260,10 @@ class NetworkManagerClient:
         """<p>Updates the description or the Regions of an SSE connect. Specify at least one of <code>Description</code> or <code>SseRegions</code>. You can't change the SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.</p>
 
         Args:
-            sse_connect_id: <p>The ID of the SSE connect to update.</p>
-            sse_regions: <p>The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.</p>
-            description: <p>The new description of the SSE connect. If you omit this parameter, the description is unchanged.</p>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            sse_connect_id (str): <p>The ID of the SSE connect to update.</p>
+            sse_regions (list[str], optional): <p>The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.</p>
+            description (str, optional): <p>The new description of the SSE connect. If you omit this parameter, the description is unchanged.</p>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -10333,10 +10333,10 @@ class NetworkManagerClient:
         """<p>Updates a VPC attachment.</p>
 
         Args:
-            attachment_id: <p>The ID of the attachment.</p>
-            add_subnet_arns: <p>Adds a subnet ARN to the VPC attachment.</p>
-            remove_subnet_arns: <p>Removes a subnet ARN from the attachment.</p>
-            options: <p>Additional options for updating the VPC attachment. </p>
+            attachment_id (str): <p>The ID of the attachment.</p>
+            add_subnet_arns (list[str], optional): <p>Adds a subnet ARN to the VPC attachment.</p>
+            remove_subnet_arns (list[str], optional): <p>Removes a subnet ARN from the attachment.</p>
+            options (capo_networkmanager.types.vpc_options.VpcOptions, optional): <p>Additional options for updating the VPC attachment. </p>
 
         Raises:
             capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

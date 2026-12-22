@@ -52,11 +52,11 @@ class RepositoryResource:
         """<p>Create and register a link to a repository. Proton uses the link to repeatedly access the repository, to either push to it (self-managed provisioning) or pull from it (template sync). You can share a linked repository across multiple resources (like environments using self-managed provisioning, or synced templates). When you create a repository link, Proton creates a <a href="https://docs.aws.amazon.com/proton/latest/userguide/using-service-linked-roles.html">service-linked role</a> for you.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self">Self-managed provisioning</a>, <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a>, and <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            connection_arn: <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
-            encryption_key: <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
+            encryption_key (str, optional): <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -113,8 +113,8 @@ class RepositoryResource:
         """<p>Get detail data for a linked repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -165,8 +165,8 @@ class RepositoryResource:
         """<p>De-register and unlink your repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -220,8 +220,8 @@ class RepositoryResource:
         """<p>List linked repositories with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
-            max_results: <p>The maximum number of repositories to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
+            max_results (int, optional): <p>The maximum number of repositories to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -281,11 +281,11 @@ class AsyncRepositoryResource:
         """<p>Create and register a link to a repository. Proton uses the link to repeatedly access the repository, to either push to it (self-managed provisioning) or pull from it (template sync). You can share a linked repository across multiple resources (like environments using self-managed provisioning, or synced templates). When you create a repository link, Proton creates a <a href="https://docs.aws.amazon.com/proton/latest/userguide/using-service-linked-roles.html">service-linked role</a> for you.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self">Self-managed provisioning</a>, <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a>, and <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            connection_arn: <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
-            encryption_key: <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to your repository provider account. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html">Setting up for Proton</a> in the <i>Proton User Guide</i>.</p>
+            encryption_key (str, optional): <p>The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton repository. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -343,8 +343,8 @@ class AsyncRepositoryResource:
         """<p>Get detail data for a linked repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name, for example <code>myrepos/myrepo</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -396,8 +396,8 @@ class AsyncRepositoryResource:
         """<p>De-register and unlink your repository.</p>
 
         Args:
-            provider: <p>The repository provider.</p>
-            name: <p>The repository name.</p>
+            provider (str): <p>The repository provider.</p>
+            name (str): <p>The repository name.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -452,8 +452,8 @@ class AsyncRepositoryResource:
         """<p>List linked repositories with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
-            max_results: <p>The maximum number of repositories to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next repository in the array of repositories, after the list of repositories previously requested.</p>
+            max_results (int, optional): <p>The maximum number of repositories to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

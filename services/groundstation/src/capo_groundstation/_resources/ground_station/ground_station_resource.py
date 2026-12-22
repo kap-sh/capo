@@ -59,9 +59,9 @@ class GroundStationResource:
         """<p>Returns a list of ground stations. </p>
 
         Args:
-            satellite_id: <p>Satellite ID to retrieve on-boarded ground stations.</p>
-            max_results: <p>Maximum number of ground stations returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
+            satellite_id (str, optional): <p>Satellite ID to retrieve on-boarded ground stations.</p>
+            max_results (int, optional): <p>Maximum number of ground stations returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -118,9 +118,9 @@ class GroundStationResource:
         """<p>Returns a list of antennas at a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            max_results: <p>Maximum number of antennas returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            max_results (int, optional): <p>Maximum number of antennas returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -181,12 +181,12 @@ class GroundStationResource:
         """<p>Returns a list of reservations for a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            start_time: <p>Start time of the reservation window in UTC.</p>
-            end_time: <p>End time of the reservation window in UTC.</p>
-            reservation_types: <p>Types of reservations to filter by.</p>
-            max_results: <p>Maximum number of ground station reservations returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            start_time (datetime.datetime): <p>Start time of the reservation window in UTC.</p>
+            end_time (datetime.datetime): <p>End time of the reservation window in UTC.</p>
+            reservation_types (list[capo_groundstation.types.reservation_type.ReservationType], optional): <p>Types of reservations to filter by.</p>
+            max_results (int, optional): <p>Maximum number of ground station reservations returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -251,9 +251,9 @@ class AsyncGroundStationResource:
         """<p>Returns a list of ground stations. </p>
 
         Args:
-            satellite_id: <p>Satellite ID to retrieve on-boarded ground stations.</p>
-            max_results: <p>Maximum number of ground stations returned.</p>
-            next_token: <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
+            satellite_id (str, optional): <p>Satellite ID to retrieve on-boarded ground stations.</p>
+            max_results (int, optional): <p>Maximum number of ground stations returned.</p>
+            next_token (str, optional): <p>Next token that can be supplied in the next call to get the next page of ground stations.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -311,9 +311,9 @@ class AsyncGroundStationResource:
         """<p>Returns a list of antennas at a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            max_results: <p>Maximum number of antennas returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            max_results (int, optional): <p>Maximum number of antennas returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListAntennas</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -375,12 +375,12 @@ class AsyncGroundStationResource:
         """<p>Returns a list of reservations for a specified ground station.</p>
 
         Args:
-            ground_station_id: <p>ID of a ground station.</p>
-            start_time: <p>Start time of the reservation window in UTC.</p>
-            end_time: <p>End time of the reservation window in UTC.</p>
-            reservation_types: <p>Types of reservations to filter by.</p>
-            max_results: <p>Maximum number of ground station reservations returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
+            ground_station_id (str): <p>ID of a ground station.</p>
+            start_time (datetime.datetime): <p>Start time of the reservation window in UTC.</p>
+            end_time (datetime.datetime): <p>End time of the reservation window in UTC.</p>
+            reservation_types (list[capo_groundstation.types.reservation_type.ReservationType], optional): <p>Types of reservations to filter by.</p>
+            max_results (int, optional): <p>Maximum number of ground station reservations returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListGroundStationReservations</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

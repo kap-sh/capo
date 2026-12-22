@@ -45,7 +45,7 @@ class BaselineResource:
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_identifier: <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
+            baseline_identifier (str): <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -97,8 +97,8 @@ class BaselineResource:
         """<p>Returns a summary list of all available baselines. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -153,7 +153,7 @@ class AsyncBaselineResource:
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_identifier: <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
+            baseline_identifier (str): <p>The ARN of the <code>Baseline</code> resource to be retrieved.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -206,8 +206,8 @@ class AsyncBaselineResource:
         """<p>Returns a summary list of all available baselines. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

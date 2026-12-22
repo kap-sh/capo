@@ -207,7 +207,7 @@ class PipesClient:
         """<p>Displays the tags associated with a pipe.</p>
 
         Args:
-            resource_arn: <p>The ARN of the pipe for which you want to view tags.</p>
+            resource_arn (str): <p>The ARN of the pipe for which you want to view tags.</p>
 
         Raises:
             capo_pipes.errors.internal_exception.InternalException: <p>This exception occurs due to unexpected causes.</p>
@@ -265,8 +265,8 @@ class PipesClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a pipe that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the pipe. If you specify a tag key that is already associated with the pipe, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a pipe.</p>
 
         Args:
-            resource_arn: <p>The ARN of the pipe.</p>
-            tags: <p>The list of key-value pairs associated with the pipe.</p>
+            resource_arn (str): <p>The ARN of the pipe.</p>
+            tags (dict[str, str]): <p>The list of key-value pairs associated with the pipe.</p>
 
         Raises:
             capo_pipes.errors.internal_exception.InternalException: <p>This exception occurs due to unexpected causes.</p>
@@ -323,8 +323,8 @@ class PipesClient:
         """<p>Removes one or more tags from the specified pipes.</p>
 
         Args:
-            resource_arn: <p>The ARN of the pipe.</p>
-            tag_keys: <p>The list of tag keys to remove from the pipe.</p>
+            resource_arn (str): <p>The ARN of the pipe.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the pipe.</p>
 
         Raises:
             capo_pipes.errors.internal_exception.InternalException: <p>This exception occurs due to unexpected causes.</p>
@@ -398,19 +398,19 @@ class PipesClient:
         """<p>Create a pipe. Amazon EventBridge Pipes connect event sources to targets and reduces the need for specialized knowledge and integration code.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
-            description: <p>A description of the pipe.</p>
-            desired_state: <p>The state the pipe should be in.</p>
-            source: <p>The ARN of the source resource.</p>
-            source_parameters: <p>The parameters required to set up a source for your pipe.</p>
-            enrichment: <p>The ARN of the enrichment resource.</p>
-            enrichment_parameters: <p>The parameters required to set up enrichment on your pipe.</p>
-            target: <p>The ARN of the target resource.</p>
-            target_parameters: <p>The parameters required to set up a target for your pipe.</p> <p>For more information about pipe target parameters, including how to use dynamic path parameters, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html">Target parameters</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            role_arn: <p>The ARN of the role that allows the pipe to send data to the target.</p>
-            tags: <p>The list of key-value pairs to associate with the pipe.</p>
-            log_configuration: <p>The logging configuration settings for the pipe.</p>
-            kms_key_identifier: <p>The identifier of the KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt pipe data. The identifier can be the key Amazon Resource Name (ARN), KeyId, key alias, or key alias ARN.</p> <p>If you do not specify a customer managed key identifier, EventBridge uses an Amazon Web Services owned key to encrypt pipe data.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html">Managing keys</a> in the <i>Key Management Service Developer Guide</i>. </p>
+            name (str): <p>The name of the pipe.</p>
+            description (str, optional): <p>A description of the pipe.</p>
+            desired_state (str, optional): <p>The state the pipe should be in.</p>
+            source (str): <p>The ARN of the source resource.</p>
+            source_parameters (capo_pipes.types.pipe_source_parameters.PipeSourceParameters, optional): <p>The parameters required to set up a source for your pipe.</p>
+            enrichment (str, optional): <p>The ARN of the enrichment resource.</p>
+            enrichment_parameters (capo_pipes.types.pipe_enrichment_parameters.PipeEnrichmentParameters, optional): <p>The parameters required to set up enrichment on your pipe.</p>
+            target (str): <p>The ARN of the target resource.</p>
+            target_parameters (capo_pipes.types.pipe_target_parameters.PipeTargetParameters, optional): <p>The parameters required to set up a target for your pipe.</p> <p>For more information about pipe target parameters, including how to use dynamic path parameters, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html">Target parameters</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            role_arn (str): <p>The ARN of the role that allows the pipe to send data to the target.</p>
+            tags (dict[str, str], optional): <p>The list of key-value pairs to associate with the pipe.</p>
+            log_configuration (capo_pipes.types.pipe_log_configuration_parameters.PipeLogConfigurationParameters, optional): <p>The logging configuration settings for the pipe.</p>
+            kms_key_identifier (str, optional): <p>The identifier of the KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt pipe data. The identifier can be the key Amazon Resource Name (ARN), KeyId, key alias, or key alias ARN.</p> <p>If you do not specify a customer managed key identifier, EventBridge uses an Amazon Web Services owned key to encrypt pipe data.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html">Managing keys</a> in the <i>Key Management Service Developer Guide</i>. </p>
 
         Raises:
             capo_pipes.errors.conflict_exception.ConflictException: <p>An action you attempted resulted in an exception.</p>
@@ -488,7 +488,7 @@ class PipesClient:
         """<p>Get the information about an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
+            name (str): <p>The name of the pipe.</p>
 
         Raises:
             capo_pipes.errors.internal_exception.InternalException: <p>This exception occurs due to unexpected causes.</p>
@@ -568,17 +568,17 @@ class PipesClient:
         """<p>Update an existing pipe. When you call <code>UpdatePipe</code>, EventBridge only the updates fields you have specified in the request; the rest remain unchanged. The exception to this is if you modify any Amazon Web Services-service specific fields in the <code>SourceParameters</code>, <code>EnrichmentParameters</code>, or <code>TargetParameters</code> objects. For example, <code>DynamoDBStreamParameters</code> or <code>EventBridgeEventBusParameters</code>. EventBridge updates the fields in these objects atomically as one and overrides existing values. This is by design, and means that if you don't specify an optional field in one of these <code>Parameters</code> objects, EventBridge sets that field to its system-default value during the update.</p> <p>For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html"> Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
-            description: <p>A description of the pipe.</p>
-            desired_state: <p>The state the pipe should be in.</p>
-            source_parameters: <p>The parameters required to set up a source for your pipe.</p>
-            enrichment: <p>The ARN of the enrichment resource.</p>
-            enrichment_parameters: <p>The parameters required to set up enrichment on your pipe.</p>
-            target: <p>The ARN of the target resource.</p>
-            target_parameters: <p>The parameters required to set up a target for your pipe.</p> <p>For more information about pipe target parameters, including how to use dynamic path parameters, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html">Target parameters</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            role_arn: <p>The ARN of the role that allows the pipe to send data to the target.</p>
-            log_configuration: <p>The logging configuration settings for the pipe.</p>
-            kms_key_identifier: <p>The identifier of the KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt pipe data. The identifier can be the key Amazon Resource Name (ARN), KeyId, key alias, or key alias ARN.</p> <p>To update a pipe that is using the default Amazon Web Services owned key to use a customer managed key instead, or update a pipe that is using a customer managed key to use a different customer managed key, specify a customer managed key identifier.</p> <p>To update a pipe that is using a customer managed key to use the default Amazon Web Services owned key, specify an empty string.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html">Managing keys</a> in the <i>Key Management Service Developer Guide</i>. </p>
+            name (str): <p>The name of the pipe.</p>
+            description (str, optional): <p>A description of the pipe.</p>
+            desired_state (str, optional): <p>The state the pipe should be in.</p>
+            source_parameters (capo_pipes.types.update_pipe_source_parameters.UpdatePipeSourceParameters, optional): <p>The parameters required to set up a source for your pipe.</p>
+            enrichment (str, optional): <p>The ARN of the enrichment resource.</p>
+            enrichment_parameters (capo_pipes.types.pipe_enrichment_parameters.PipeEnrichmentParameters, optional): <p>The parameters required to set up enrichment on your pipe.</p>
+            target (str, optional): <p>The ARN of the target resource.</p>
+            target_parameters (capo_pipes.types.pipe_target_parameters.PipeTargetParameters, optional): <p>The parameters required to set up a target for your pipe.</p> <p>For more information about pipe target parameters, including how to use dynamic path parameters, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html">Target parameters</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            role_arn (str): <p>The ARN of the role that allows the pipe to send data to the target.</p>
+            log_configuration (capo_pipes.types.pipe_log_configuration_parameters.PipeLogConfigurationParameters, optional): <p>The logging configuration settings for the pipe.</p>
+            kms_key_identifier (str, optional): <p>The identifier of the KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt pipe data. The identifier can be the key Amazon Resource Name (ARN), KeyId, key alias, or key alias ARN.</p> <p>To update a pipe that is using the default Amazon Web Services owned key to use a customer managed key instead, or update a pipe that is using a customer managed key to use a different customer managed key, specify a customer managed key identifier.</p> <p>To update a pipe that is using a customer managed key to use the default Amazon Web Services owned key, specify an empty string.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html">Managing keys</a> in the <i>Key Management Service Developer Guide</i>. </p>
 
         Raises:
             capo_pipes.errors.conflict_exception.ConflictException: <p>An action you attempted resulted in an exception.</p>
@@ -653,7 +653,7 @@ class PipesClient:
         """<p>Delete an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
+            name (str): <p>The name of the pipe.</p>
 
         Raises:
             capo_pipes.errors.conflict_exception.ConflictException: <p>An action you attempted resulted in an exception.</p>
@@ -708,13 +708,13 @@ class PipesClient:
         """<p>Get the pipes associated with this account. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
 
         Args:
-            name_prefix: <p>A value that will return a subset of the pipes associated with this account. For example, <code>"NamePrefix": "ABC"</code> will return all endpoints with "ABC" in the name.</p>
-            desired_state: <p>The state the pipe should be in.</p>
-            current_state: <p>The state the pipe is in.</p>
-            source_prefix: <p>The prefix matching the pipe source.</p>
-            target_prefix: <p>The prefix matching the pipe target.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
-            limit: <p>The maximum number of pipes to include in the response.</p>
+            name_prefix (str, optional): <p>A value that will return a subset of the pipes associated with this account. For example, <code>"NamePrefix": "ABC"</code> will return all endpoints with "ABC" in the name.</p>
+            desired_state (str, optional): <p>The state the pipe should be in.</p>
+            current_state (str, optional): <p>The state the pipe is in.</p>
+            source_prefix (str, optional): <p>The prefix matching the pipe source.</p>
+            target_prefix (str, optional): <p>The prefix matching the pipe target.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
+            limit (int, optional): <p>The maximum number of pipes to include in the response.</p>
 
         Raises:
             capo_pipes.errors.internal_exception.InternalException: <p>This exception occurs due to unexpected causes.</p>
@@ -822,7 +822,7 @@ class PipesClient:
         """<p>Start an existing pipe.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
+            name (str): <p>The name of the pipe.</p>
 
         Raises:
             capo_pipes.errors.conflict_exception.ConflictException: <p>An action you attempted resulted in an exception.</p>
@@ -867,7 +867,7 @@ class PipesClient:
         """<p>Stop an existing pipe.</p>
 
         Args:
-            name: <p>The name of the pipe.</p>
+            name (str): <p>The name of the pipe.</p>
 
         Raises:
             capo_pipes.errors.conflict_exception.ConflictException: <p>An action you attempted resulted in an exception.</p>

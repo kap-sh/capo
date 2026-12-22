@@ -76,15 +76,15 @@ class IngressPointResource:
         """<p>Provision a new ingress endpoint resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            ingress_point_name: <p>A user friendly name for an ingress endpoint resource.</p>
-            type: <p>The type of the ingress endpoint to create.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            network_configuration: <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            ingress_point_name (str): <p>A user friendly name for an ingress endpoint resource.</p>
+            type (capo_mailmanager.types.ingress_point_type.IngressPointType): <p>The type of the ingress endpoint to create.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            network_configuration (capo_mailmanager.types.network_configuration.NetworkConfiguration, optional): <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -180,8 +180,8 @@ class IngressPointResource:
         """<p>Fetch ingress endpoint resource attributes.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of an ingress endpoint.</p>
-            include_trust_store_contents: <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
+            ingress_point_id (str): <p>The identifier of an ingress endpoint.</p>
+            include_trust_store_contents (capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption, optional): <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -272,13 +272,13 @@ class IngressPointResource:
         """<p>Update attributes of a provisioned ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier for the ingress endpoint you want to update.</p>
-            ingress_point_name: <p>A user friendly name for the ingress endpoint resource.</p>
-            status_to_update: <p>The update status of an ingress endpoint.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
+            ingress_point_id (str): <p>The identifier for the ingress endpoint you want to update.</p>
+            ingress_point_name (str, optional): <p>A user friendly name for the ingress endpoint resource.</p>
+            status_to_update (capo_mailmanager.types.ingress_point_status_to_update.IngressPointStatusToUpdate, optional): <p>The update status of an ingress endpoint.</p>
+            rule_set_id (str, optional): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str, optional): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -372,7 +372,7 @@ class IngressPointResource:
         """<p>Delete an ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of the ingress endpoint resource that you want to delete.</p>
+            ingress_point_id (str): <p>The identifier of the ingress endpoint resource that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -440,8 +440,8 @@ class IngressPointResource:
         """<p>List all ingress endpoint resources.</p>
 
         Args:
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -529,15 +529,15 @@ class AsyncIngressPointResource:
         """<p>Provision a new ingress endpoint resource.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            ingress_point_name: <p>A user friendly name for an ingress endpoint resource.</p>
-            type: <p>The type of the ingress endpoint to create.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            network_configuration: <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            ingress_point_name (str): <p>A user friendly name for an ingress endpoint resource.</p>
+            type (capo_mailmanager.types.ingress_point_type.IngressPointType): <p>The type of the ingress endpoint to create.</p>
+            rule_set_id (str): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            network_configuration (capo_mailmanager.types.network_configuration.NetworkConfiguration, optional): <p>Specifies the network configuration for the ingress point. This allows you to create an IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the default network type is IPv4-only. </p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only valid in US and Canada regions.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -635,8 +635,8 @@ class AsyncIngressPointResource:
         """<p>Fetch ingress endpoint resource attributes.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of an ingress endpoint.</p>
-            include_trust_store_contents: <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
+            ingress_point_id (str): <p>The identifier of an ingress endpoint.</p>
+            include_trust_store_contents (capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption, optional): <p>Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -729,13 +729,13 @@ class AsyncIngressPointResource:
         """<p>Update attributes of a provisioned ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier for the ingress endpoint you want to update.</p>
-            ingress_point_name: <p>A user friendly name for the ingress endpoint resource.</p>
-            status_to_update: <p>The update status of an ingress endpoint.</p>
-            rule_set_id: <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
-            traffic_policy_id: <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
-            ingress_point_configuration: <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
-            tls_policy: <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
+            ingress_point_id (str): <p>The identifier for the ingress endpoint you want to update.</p>
+            ingress_point_name (str, optional): <p>A user friendly name for the ingress endpoint resource.</p>
+            status_to_update (capo_mailmanager.types.ingress_point_status_to_update.IngressPointStatusToUpdate, optional): <p>The update status of an ingress endpoint.</p>
+            rule_set_id (str, optional): <p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>
+            traffic_policy_id (str, optional): <p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>
+            ingress_point_configuration (capo_mailmanager.types.ingress_point_configuration.IngressPointConfiguration, optional): <p>If you choose an Authenticated ingress endpoint, you must configure either an SMTP password or a secret ARN.</p>
+            tls_policy (capo_mailmanager.types.tls_policy.TlsPolicy, optional): <p>The Transport Layer Security (TLS) policy for the ingress point. Valid values are REQUIRED, OPTIONAL. Only ingress endpoints using REQUIRED or OPTIONAL as TlsPolicy can be updated.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -831,7 +831,7 @@ class AsyncIngressPointResource:
         """<p>Delete an ingress endpoint resource.</p>
 
         Args:
-            ingress_point_id: <p>The identifier of the ingress endpoint resource that you want to delete.</p>
+            ingress_point_id (str): <p>The identifier of the ingress endpoint resource that you want to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -901,8 +901,8 @@ class AsyncIngressPointResource:
         """<p>List all ingress endpoint resources.</p>
 
         Args:
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

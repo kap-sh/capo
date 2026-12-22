@@ -71,13 +71,13 @@ class ServiceNetworkVpcAssociation:
         """<p>Associates a VPC with a service network. When you associate a VPC with the service network, it enables all the resources within that VPC to be clients and communicate with other services in the service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-vpc-associations">Manage VPC associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if there is a disassociation in progress. If the association fails, retry by deleting the association and recreating it.</p> <p>As a result of this operation, the association gets created in the service network account and the VPC owner account.</p> <p>If you add a security group to the service network and VPC association, the association must continue to always have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and recreate it without security groups.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            vpc_identifier: <p>The ID of the VPC.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            security_group_ids: <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
-            tags: <p>The tags for the association.</p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            vpc_identifier (str): <p>The ID of the VPC.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -140,7 +140,7 @@ class ServiceNetworkVpcAssociation:
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -194,10 +194,10 @@ class ServiceNetworkVpcAssociation:
         """<p>Updates the service network and VPC association. If you add a security group to the service network and VPC association, the association must continue to have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and then recreate it without security groups.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -253,7 +253,7 @@ class ServiceNetworkVpcAssociation:
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -308,10 +308,10 @@ class ServiceNetworkVpcAssociation:
         """<p>Lists the associations between a service network and a VPC. You can filter the list either by VPC or service network. You must provide either the ID of the service network identifier or the ID of the VPC.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -380,13 +380,13 @@ class AsyncServiceNetworkVpcAssociation:
         """<p>Associates a VPC with a service network. When you associate a VPC with the service network, it enables all the resources within that VPC to be clients and communicate with other services in the service network. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-network-associations.html#service-network-vpc-associations">Manage VPC associations</a> in the <i>Amazon VPC Lattice User Guide</i>.</p> <p>You can't use this operation if there is a disassociation in progress. If the association fails, retry by deleting the association and recreating it.</p> <p>As a result of this operation, the association gets created in the service network account and the VPC owner account.</p> <p>If you add a security group to the service network and VPC association, the association must continue to always have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and recreate it without security groups.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            service_network_identifier: <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
-            vpc_identifier: <p>The ID of the VPC.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            security_group_ids: <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
-            tags: <p>The tags for the association.</p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            service_network_identifier (str): <p>The ID or ARN of the service network. You must use an ARN if the resources are in different accounts.</p>
+            vpc_identifier (str): <p>The ID of the VPC.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups. Security groups aren't added by default. You can add a security group to apply network level controls to control which resources in a VPC are allowed to access the service network and its services. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">Control traffic to resources using security groups</a> in the <i>Amazon VPC User Guide</i>.</p>
+            tags (dict[str, str], optional): <p>The tags for the association.</p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -450,7 +450,7 @@ class AsyncServiceNetworkVpcAssociation:
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -505,10 +505,10 @@ class AsyncServiceNetworkVpcAssociation:
         """<p>Updates the service network and VPC association. If you add a security group to the service network and VPC association, the association must continue to have at least one security group. You can add or edit security groups at any time. However, to remove all security groups, you must first delete the association and then recreate it without security groups.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the VPC association. </p>
-            dns_options: <p> DNS options for the service network VPC association. </p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the VPC association. </p>
+            dns_options (capo_vpc_lattice.types.dns_options.DnsOptions, optional): <p> DNS options for the service network VPC association. </p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -565,7 +565,7 @@ class AsyncServiceNetworkVpcAssociation:
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>
 
         Args:
-            service_network_vpc_association_identifier: <p>The ID or ARN of the association.</p>
+            service_network_vpc_association_identifier (str): <p>The ID or ARN of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -621,10 +621,10 @@ class AsyncServiceNetworkVpcAssociation:
         """<p>Lists the associations between a service network and a VPC. You can filter the list either by VPC or service network. You must provide either the ID of the service network identifier or the ID of the VPC.</p>
 
         Args:
-            service_network_identifier: <p>The ID or ARN of the service network.</p>
-            vpc_identifier: <p>The ID or ARN of the VPC.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A pagination token for the next page of results.</p>
+            service_network_identifier (str, optional): <p>The ID or ARN of the service network.</p>
+            vpc_identifier (str, optional): <p>The ID or ARN of the VPC.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A pagination token for the next page of results.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

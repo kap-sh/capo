@@ -52,12 +52,12 @@ class TemplateSyncConfigResource:
         """<p>Set up a template to create new template versions automatically by tracking a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>When a commit is pushed to your linked repository, Proton checks for changes to your repository template bundles. If it detects a template bundle change, a new major or minor version of its template is created, if the version doesn’t already exist. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            template_name: <p>The name of your registered template.</p>
-            template_type: <p>The type of the registered template.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The name of your registered template.</p>
+            template_type (str): <p>The type of the registered template.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -116,8 +116,8 @@ class TemplateSyncConfigResource:
         """<p>Get detail data for a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -172,12 +172,12 @@ class TemplateSyncConfigResource:
         """<p>Update template sync configuration parameters, except for the <code>templateName</code> and <code>templateType</code>. Repository details (branch, name, and provider) should be of a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p>
 
         Args:
-            template_name: <p>The synced template name.</p>
-            template_type: <p>The synced template type.</p>
-            repository_provider: <p>The repository provider.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The synced template name.</p>
+            template_type (str): <p>The synced template type.</p>
+            repository_provider (str): <p>The repository provider.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -234,8 +234,8 @@ class TemplateSyncConfigResource:
         """<p>Delete a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -296,12 +296,12 @@ class AsyncTemplateSyncConfigResource:
         """<p>Set up a template to create new template versions automatically by tracking a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p> <p>When a commit is pushed to your linked repository, Proton checks for changes to your repository template bundles. If it detects a template bundle change, a new major or minor version of its template is created, if the version doesn’t already exist. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html">Template sync configurations</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            template_name: <p>The name of your registered template.</p>
-            template_type: <p>The type of the registered template.</p>
-            repository_provider: <p>The provider type for your repository.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The name of your registered template.</p>
+            template_type (str): <p>The type of the registered template.</p>
+            repository_provider (str): <p>The provider type for your repository.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A repository subdirectory path to your template bundle directory. When included, Proton limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -361,8 +361,8 @@ class AsyncTemplateSyncConfigResource:
         """<p>Get detail data for a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -418,12 +418,12 @@ class AsyncTemplateSyncConfigResource:
         """<p>Update template sync configuration parameters, except for the <code>templateName</code> and <code>templateType</code>. Repository details (branch, name, and provider) should be of a linked repository. A linked repository is a repository that has been registered with Proton. For more information, see <a>CreateRepository</a>.</p>
 
         Args:
-            template_name: <p>The synced template name.</p>
-            template_type: <p>The synced template type.</p>
-            repository_provider: <p>The repository provider.</p>
-            repository_name: <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
-            branch: <p>The repository branch for your template.</p>
-            subdirectory: <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
+            template_name (str): <p>The synced template name.</p>
+            template_type (str): <p>The synced template type.</p>
+            repository_provider (str): <p>The repository provider.</p>
+            repository_name (str): <p>The repository name (for example, <code>myrepos/myrepo</code>).</p>
+            branch (str): <p>The repository branch for your template.</p>
+            subdirectory (str, optional): <p>A subdirectory path to your template bundle version. When included, limits the template bundle search to this repository directory.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -481,8 +481,8 @@ class AsyncTemplateSyncConfigResource:
         """<p>Delete a template sync configuration.</p>
 
         Args:
-            template_name: <p>The template name.</p>
-            template_type: <p>The template type.</p>
+            template_name (str): <p>The template name.</p>
+            template_type (str): <p>The template type.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

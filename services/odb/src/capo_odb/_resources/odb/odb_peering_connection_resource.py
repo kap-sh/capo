@@ -62,13 +62,13 @@ class OdbPeeringConnectionResource:
         """<p>Creates a peering connection between an ODB network and a VPC.</p> <p>A peering connection enables private connectivity between the networks for application-tier communication.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network that initiates the peering connection.</p>
-            peer_network_id: <p>The unique identifier of the peer network. This can be either a VPC ID or another ODB network ID.</p>
-            display_name: <p>The display name for the ODB peering connection.</p>
-            peer_network_cidrs_to_be_added: <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection.</p>
-            peer_network_route_table_ids: <p>The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.</p>
-            client_token: <p>The client token for the ODB peering connection request.</p> <p>Constraints:</p> <ul> <li> <p>Must be unique for each request.</p> </li> </ul>
-            tags: <p>The tags to assign to the ODB peering connection.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network that initiates the peering connection.</p>
+            peer_network_id (str): <p>The unique identifier of the peer network. This can be either a VPC ID or another ODB network ID.</p>
+            display_name (str, optional): <p>The display name for the ODB peering connection.</p>
+            peer_network_cidrs_to_be_added (list[str], optional): <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection.</p>
+            peer_network_route_table_ids (list[str], optional): <p>The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.</p>
+            client_token (str, optional): <p>The client token for the ODB peering connection request.</p> <p>Constraints:</p> <ul> <li> <p>Must be unique for each request.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags to assign to the ODB peering connection.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -132,7 +132,7 @@ class OdbPeeringConnectionResource:
         """<p>Retrieves information about an ODB peering connection.</p>
 
         Args:
-            odb_peering_connection_id: <p>The unique identifier of the ODB peering connection to retrieve information about.</p>
+            odb_peering_connection_id (str): <p>The unique identifier of the ODB peering connection to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -190,10 +190,10 @@ class OdbPeeringConnectionResource:
         """<p>Modifies the settings of an Oracle Database@Amazon Web Services peering connection. You can update the display name and add or remove CIDR blocks from the peering connection.</p>
 
         Args:
-            odb_peering_connection_id: <p>The identifier of the Oracle Database@Amazon Web Services peering connection to update.</p>
-            display_name: <p>A new display name for the peering connection.</p>
-            peer_network_cidrs_to_be_added: <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection. The CIDR blocks must not overlap with existing CIDR blocks in the Oracle Database@Amazon Web Services network.</p>
-            peer_network_cidrs_to_be_removed: <p>A list of CIDR blocks to remove from the peering connection. The CIDR blocks must currently exist in the peering connection.</p>
+            odb_peering_connection_id (str): <p>The identifier of the Oracle Database@Amazon Web Services peering connection to update.</p>
+            display_name (str, optional): <p>A new display name for the peering connection.</p>
+            peer_network_cidrs_to_be_added (list[str], optional): <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection. The CIDR blocks must not overlap with existing CIDR blocks in the Oracle Database@Amazon Web Services network.</p>
+            peer_network_cidrs_to_be_removed (list[str], optional): <p>A list of CIDR blocks to remove from the peering connection. The CIDR blocks must currently exist in the peering connection.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -251,7 +251,7 @@ class OdbPeeringConnectionResource:
         """<p>Deletes an ODB peering connection.</p> <p>When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.</p>
 
         Args:
-            odb_peering_connection_id: <p>The unique identifier of the ODB peering connection to delete.</p>
+            odb_peering_connection_id (str): <p>The unique identifier of the ODB peering connection to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -304,9 +304,9 @@ class OdbPeeringConnectionResource:
         """<p>Lists all ODB peering connections or those associated with a specific ODB network.</p>
 
         Args:
-            max_results: <p>The maximum number of ODB peering connections to return in the response.</p> <p>Default: <code>20</code> </p> <p>Constraints:</p> <ul> <li> <p>Must be between 1 and 100.</p> </li> </ul>
-            next_token: <p>The pagination token for the next page of ODB peering connections.</p>
-            odb_network_id: <p>The identifier of the ODB network to list peering connections for.</p> <p>If not specified, lists all ODB peering connections in the account.</p>
+            max_results (int, optional): <p>The maximum number of ODB peering connections to return in the response.</p> <p>Default: <code>20</code> </p> <p>Constraints:</p> <ul> <li> <p>Must be between 1 and 100.</p> </li> </ul>
+            next_token (str, optional): <p>The pagination token for the next page of ODB peering connections.</p>
+            odb_network_id (str, optional): <p>The identifier of the ODB network to list peering connections for.</p> <p>If not specified, lists all ODB peering connections in the account.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -378,13 +378,13 @@ class AsyncOdbPeeringConnectionResource:
         """<p>Creates a peering connection between an ODB network and a VPC.</p> <p>A peering connection enables private connectivity between the networks for application-tier communication.</p>
 
         Args:
-            odb_network_id: <p>The unique identifier of the ODB network that initiates the peering connection.</p>
-            peer_network_id: <p>The unique identifier of the peer network. This can be either a VPC ID or another ODB network ID.</p>
-            display_name: <p>The display name for the ODB peering connection.</p>
-            peer_network_cidrs_to_be_added: <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection.</p>
-            peer_network_route_table_ids: <p>The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.</p>
-            client_token: <p>The client token for the ODB peering connection request.</p> <p>Constraints:</p> <ul> <li> <p>Must be unique for each request.</p> </li> </ul>
-            tags: <p>The tags to assign to the ODB peering connection.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network that initiates the peering connection.</p>
+            peer_network_id (str): <p>The unique identifier of the peer network. This can be either a VPC ID or another ODB network ID.</p>
+            display_name (str, optional): <p>The display name for the ODB peering connection.</p>
+            peer_network_cidrs_to_be_added (list[str], optional): <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection.</p>
+            peer_network_route_table_ids (list[str], optional): <p>The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.</p>
+            client_token (str, optional): <p>The client token for the ODB peering connection request.</p> <p>Constraints:</p> <ul> <li> <p>Must be unique for each request.</p> </li> </ul>
+            tags (dict[str, str], optional): <p>The tags to assign to the ODB peering connection.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -449,7 +449,7 @@ class AsyncOdbPeeringConnectionResource:
         """<p>Retrieves information about an ODB peering connection.</p>
 
         Args:
-            odb_peering_connection_id: <p>The unique identifier of the ODB peering connection to retrieve information about.</p>
+            odb_peering_connection_id (str): <p>The unique identifier of the ODB peering connection to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -508,10 +508,10 @@ class AsyncOdbPeeringConnectionResource:
         """<p>Modifies the settings of an Oracle Database@Amazon Web Services peering connection. You can update the display name and add or remove CIDR blocks from the peering connection.</p>
 
         Args:
-            odb_peering_connection_id: <p>The identifier of the Oracle Database@Amazon Web Services peering connection to update.</p>
-            display_name: <p>A new display name for the peering connection.</p>
-            peer_network_cidrs_to_be_added: <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection. The CIDR blocks must not overlap with existing CIDR blocks in the Oracle Database@Amazon Web Services network.</p>
-            peer_network_cidrs_to_be_removed: <p>A list of CIDR blocks to remove from the peering connection. The CIDR blocks must currently exist in the peering connection.</p>
+            odb_peering_connection_id (str): <p>The identifier of the Oracle Database@Amazon Web Services peering connection to update.</p>
+            display_name (str, optional): <p>A new display name for the peering connection.</p>
+            peer_network_cidrs_to_be_added (list[str], optional): <p>A list of CIDR blocks to add to the peering connection. These CIDR blocks define the IP address ranges that can communicate through the peering connection. The CIDR blocks must not overlap with existing CIDR blocks in the Oracle Database@Amazon Web Services network.</p>
+            peer_network_cidrs_to_be_removed (list[str], optional): <p>A list of CIDR blocks to remove from the peering connection. The CIDR blocks must currently exist in the peering connection.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -570,7 +570,7 @@ class AsyncOdbPeeringConnectionResource:
         """<p>Deletes an ODB peering connection.</p> <p>When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.</p>
 
         Args:
-            odb_peering_connection_id: <p>The unique identifier of the ODB peering connection to delete.</p>
+            odb_peering_connection_id (str): <p>The unique identifier of the ODB peering connection to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -624,9 +624,9 @@ class AsyncOdbPeeringConnectionResource:
         """<p>Lists all ODB peering connections or those associated with a specific ODB network.</p>
 
         Args:
-            max_results: <p>The maximum number of ODB peering connections to return in the response.</p> <p>Default: <code>20</code> </p> <p>Constraints:</p> <ul> <li> <p>Must be between 1 and 100.</p> </li> </ul>
-            next_token: <p>The pagination token for the next page of ODB peering connections.</p>
-            odb_network_id: <p>The identifier of the ODB network to list peering connections for.</p> <p>If not specified, lists all ODB peering connections in the account.</p>
+            max_results (int, optional): <p>The maximum number of ODB peering connections to return in the response.</p> <p>Default: <code>20</code> </p> <p>Constraints:</p> <ul> <li> <p>Must be between 1 and 100.</p> </li> </ul>
+            next_token (str, optional): <p>The pagination token for the next page of ODB peering connections.</p>
+            odb_network_id (str, optional): <p>The identifier of the ODB network to list peering connections for.</p> <p>If not specified, lists all ODB peering connections in the account.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

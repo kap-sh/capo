@@ -58,13 +58,13 @@ class RunGroupResource:
         """<p>Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.</p>
 
         Args:
-            name: <p>A name for the group.</p>
-            max_cpus: <p>The maximum number of CPUs that can run concurrently across all active runs in the run group.</p>
-            max_runs: <p>The maximum number of runs that can be running at the same time.</p>
-            max_duration: <p>The maximum time for each run (in minutes). If a run exceeds the maximum run time, the run fails automatically.</p>
-            tags: <p>Tags for the group.</p>
-            request_id: <p>To ensure that requests don't run multiple times, specify a unique ID for each request.</p>
-            max_gpus: <p>The maximum number of GPUs that can run concurrently across all active runs in the run group.</p>
+            name (str, optional): <p>A name for the group.</p>
+            max_cpus (int, optional): <p>The maximum number of CPUs that can run concurrently across all active runs in the run group.</p>
+            max_runs (int, optional): <p>The maximum number of runs that can be running at the same time.</p>
+            max_duration (int, optional): <p>The maximum time for each run (in minutes). If a run exceeds the maximum run time, the run fails automatically.</p>
+            tags (dict[str, str], optional): <p>Tags for the group.</p>
+            request_id (str, optional): <p>To ensure that requests don't run multiple times, specify a unique ID for each request.</p>
+            max_gpus (int, optional): <p>The maximum number of GPUs that can run concurrently across all active runs in the run group.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -128,7 +128,7 @@ class RunGroupResource:
         """<p>Gets information about a run group and returns its metadata.</p>
 
         Args:
-            id: <p>The group's ID.</p>
+            id (str): <p>The group's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -183,12 +183,12 @@ class RunGroupResource:
         """<p>Updates the settings of a run group and returns a response with no body if the operation is successful.</p> <p>You can update the following settings with <code>UpdateRunGroup</code>:</p> <ul> <li> <p>Maximum number of CPUs</p> </li> <li> <p>Run time (measured in minutes)</p> </li> <li> <p>Number of GPUs</p> </li> <li> <p>Number of concurrent runs</p> </li> <li> <p>Group name</p> </li> </ul> <p>To confirm that the settings have been successfully updated, use the <code>ListRunGroups</code> or <code>GetRunGroup</code> API operations to verify that the desired changes have been made.</p>
 
         Args:
-            id: <p>The group's ID.</p>
-            name: <p>A name for the group.</p>
-            max_cpus: <p>The maximum number of CPUs to use.</p>
-            max_runs: <p>The maximum number of concurrent runs for the group.</p>
-            max_duration: <p>A maximum run time for the group in minutes.</p>
-            max_gpus: <p>The maximum GPUs that can be used by a run group.</p>
+            id (str): <p>The group's ID.</p>
+            name (str, optional): <p>A name for the group.</p>
+            max_cpus (int, optional): <p>The maximum number of CPUs to use.</p>
+            max_runs (int, optional): <p>The maximum number of concurrent runs for the group.</p>
+            max_duration (int, optional): <p>A maximum run time for the group in minutes.</p>
+            max_gpus (int, optional): <p>The maximum GPUs that can be used by a run group.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -248,7 +248,7 @@ class RunGroupResource:
         """<p>Deletes a run group and returns a response with no body if the operation is successful.</p> <p>To verify that the run group is deleted:</p> <ul> <li> <p>Use <code>ListRunGroups</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRunGroup</code> to verify the workflow cannot be found.</p> </li> </ul>
 
         Args:
-            id: <p>The run group's ID.</p>
+            id (str): <p>The run group's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -302,9 +302,9 @@ class RunGroupResource:
         """<p>Retrieves a list of all run groups and returns the metadata for each run group.</p>
 
         Args:
-            name: <p>The run groups' name.</p>
-            starting_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of run groups to return in one page of results.</p>
+            name (str, optional): <p>The run groups' name.</p>
+            starting_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of run groups to return in one page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -373,13 +373,13 @@ class AsyncRunGroupResource:
         """<p>Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.</p>
 
         Args:
-            name: <p>A name for the group.</p>
-            max_cpus: <p>The maximum number of CPUs that can run concurrently across all active runs in the run group.</p>
-            max_runs: <p>The maximum number of runs that can be running at the same time.</p>
-            max_duration: <p>The maximum time for each run (in minutes). If a run exceeds the maximum run time, the run fails automatically.</p>
-            tags: <p>Tags for the group.</p>
-            request_id: <p>To ensure that requests don't run multiple times, specify a unique ID for each request.</p>
-            max_gpus: <p>The maximum number of GPUs that can run concurrently across all active runs in the run group.</p>
+            name (str, optional): <p>A name for the group.</p>
+            max_cpus (int, optional): <p>The maximum number of CPUs that can run concurrently across all active runs in the run group.</p>
+            max_runs (int, optional): <p>The maximum number of runs that can be running at the same time.</p>
+            max_duration (int, optional): <p>The maximum time for each run (in minutes). If a run exceeds the maximum run time, the run fails automatically.</p>
+            tags (dict[str, str], optional): <p>Tags for the group.</p>
+            request_id (str, optional): <p>To ensure that requests don't run multiple times, specify a unique ID for each request.</p>
+            max_gpus (int, optional): <p>The maximum number of GPUs that can run concurrently across all active runs in the run group.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -444,7 +444,7 @@ class AsyncRunGroupResource:
         """<p>Gets information about a run group and returns its metadata.</p>
 
         Args:
-            id: <p>The group's ID.</p>
+            id (str): <p>The group's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -500,12 +500,12 @@ class AsyncRunGroupResource:
         """<p>Updates the settings of a run group and returns a response with no body if the operation is successful.</p> <p>You can update the following settings with <code>UpdateRunGroup</code>:</p> <ul> <li> <p>Maximum number of CPUs</p> </li> <li> <p>Run time (measured in minutes)</p> </li> <li> <p>Number of GPUs</p> </li> <li> <p>Number of concurrent runs</p> </li> <li> <p>Group name</p> </li> </ul> <p>To confirm that the settings have been successfully updated, use the <code>ListRunGroups</code> or <code>GetRunGroup</code> API operations to verify that the desired changes have been made.</p>
 
         Args:
-            id: <p>The group's ID.</p>
-            name: <p>A name for the group.</p>
-            max_cpus: <p>The maximum number of CPUs to use.</p>
-            max_runs: <p>The maximum number of concurrent runs for the group.</p>
-            max_duration: <p>A maximum run time for the group in minutes.</p>
-            max_gpus: <p>The maximum GPUs that can be used by a run group.</p>
+            id (str): <p>The group's ID.</p>
+            name (str, optional): <p>A name for the group.</p>
+            max_cpus (int, optional): <p>The maximum number of CPUs to use.</p>
+            max_runs (int, optional): <p>The maximum number of concurrent runs for the group.</p>
+            max_duration (int, optional): <p>A maximum run time for the group in minutes.</p>
+            max_gpus (int, optional): <p>The maximum GPUs that can be used by a run group.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -566,7 +566,7 @@ class AsyncRunGroupResource:
         """<p>Deletes a run group and returns a response with no body if the operation is successful.</p> <p>To verify that the run group is deleted:</p> <ul> <li> <p>Use <code>ListRunGroups</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRunGroup</code> to verify the workflow cannot be found.</p> </li> </ul>
 
         Args:
-            id: <p>The run group's ID.</p>
+            id (str): <p>The run group's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -621,9 +621,9 @@ class AsyncRunGroupResource:
         """<p>Retrieves a list of all run groups and returns the metadata for each run group.</p>
 
         Args:
-            name: <p>The run groups' name.</p>
-            starting_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of run groups to return in one page of results.</p>
+            name (str, optional): <p>The run groups' name.</p>
+            starting_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of run groups to return in one page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

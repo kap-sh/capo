@@ -158,9 +158,9 @@ class AsyncAppConfigCloudExtensionClient:
         """Returns the latest deployed configuration for an application, environment, and configuration profile, served from the Extension's local cache. The Extension keeps the cache current by polling AWS AppConfig in the background, so repeated calls don't call AWS AppConfig.
 
         Args:
-            application: The name or ID of the AWS AppConfig application.
-            environment: The name or ID of the AWS AppConfig environment the configuration is deployed to.
-            configuration: The name or ID of the AWS AppConfig configuration profile.
+            application (str): The name or ID of the AWS AppConfig application.
+            environment (str): The name or ID of the AWS AppConfig environment the configuration is deployed to.
+            configuration (str): The name or ID of the AWS AppConfig configuration profile.
 
         Raises:
             capo_appconfigcloudextension.errors.access_denied_exception.AccessDeniedException: Access was denied. The reason says whether AWS Cloud Extensions couldn't authenticate the caller, or a service the Extension calls denied it.
@@ -222,11 +222,11 @@ class AsyncAppConfigCloudExtensionClient:
         """Returns one flag of a feature flag configuration profile from the Extension's local cache. For a profile with variants, the flag's rules are evaluated locally against the request context.
 
         Args:
-            application: The name or ID of the AWS AppConfig application.
-            environment: The name or ID of the AWS AppConfig environment the configuration is deployed to.
-            configuration: The name or ID of the feature flag configuration profile.
-            flag: The key of the flag to return.
-            context: The request context that the flag's variant rules are evaluated against.
+            application (str): The name or ID of the AWS AppConfig application.
+            environment (str): The name or ID of the AWS AppConfig environment the configuration is deployed to.
+            configuration (str): The name or ID of the feature flag configuration profile.
+            flag (str): The key of the flag to return.
+            context (dict[str, str], optional): The request context that the flag's variant rules are evaluated against.
 
         Raises:
             capo_appconfigcloudextension.errors.access_denied_exception.AccessDeniedException: Access was denied. The reason says whether AWS Cloud Extensions couldn't authenticate the caller, or a service the Extension calls denied it.

@@ -248,8 +248,8 @@ class AsyncQAppsClient:
         """<p>Associates a rating or review for a library item with the user submitting the request. This increments the rating count for the specified library item.</p>
 
         Args:
-            instance_id: <p>The unique identifier for the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the library item to associate the review with.</p>
+            instance_id (str): <p>The unique identifier for the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the library item to associate the review with.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -307,8 +307,8 @@ class AsyncQAppsClient:
         """<p>This operation creates a link between the user's identity calling the operation and a specific Q App. This is useful to mark the Q App as a <i>favorite</i> for the user if the user doesn't own the Amazon Q App so they can still run it and see it in their inventory of Q Apps.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The ID of the Amazon Q App to associate with the user.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The ID of the Amazon Q App to associate with the user.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -365,8 +365,8 @@ class AsyncQAppsClient:
         """<p>Creates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            categories: <p>The list of category objects to be created</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            categories (list[capo_qapps.types.batch_create_category_input_category.BatchCreateCategoryInputCategory]): <p>The list of category objects to be created</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -423,8 +423,8 @@ class AsyncQAppsClient:
         """<p>Deletes Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            categories: <p>The list of IDs of the categories to be deleted.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            categories (list[str]): <p>The list of IDs of the categories to be deleted.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -481,8 +481,8 @@ class AsyncQAppsClient:
         """<p>Updates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            categories: <p>The list of categories to be updated with their new values.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            categories (list[capo_qapps.types.category_input.CategoryInput]): <p>The list of categories to be updated with their new values.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -541,10 +541,10 @@ class AsyncQAppsClient:
         """<p>Creates a new library item for an Amazon Q App, allowing it to be discovered and used by other allowed users. </p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Amazon Q App to publish to the library.</p>
-            app_version: <p>The version of the Amazon Q App to publish to the library.</p>
-            categories: <p>The categories to associate with the library item for easier discovery.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Amazon Q App to publish to the library.</p>
+            app_version (int): <p>The version of the Amazon Q App to publish to the library.</p>
+            categories (list[str]): <p>The categories to associate with the library item for easier discovery.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -610,13 +610,13 @@ class AsyncQAppsClient:
         """<p>Creates a presigned URL for an S3 POST operation to upload a file. You can use this URL to set a default file for a <code>FileUploadCard</code> in a Q App definition or to provide a file for a single Q App run. The <code>scope</code> parameter determines how the file will be used, either at the app definition level or the app session level.</p> <note> <p>The IAM permissions are derived from the <code>qapps:ImportDocument</code> action. For more information on the IAM policy for Amazon Q Apps, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-q-apps-iam-permissions.html">IAM permissions for using Amazon Q Apps</a>.</p> </note>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            card_id: <p>The unique identifier of the card the file is associated with.</p>
-            app_id: <p>The unique identifier of the Q App the file is associated with.</p>
-            file_contents_sha256: <p>The Base64-encoded SHA-256 digest of the contents of the file to be uploaded.</p>
-            file_name: <p>The name of the file to be uploaded.</p>
-            scope: <p>Whether the file is associated with a Q App definition or a specific Q App session.</p>
-            session_id: <p>The unique identifier of the Q App session the file is associated with, if applicable.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            card_id (str): <p>The unique identifier of the card the file is associated with.</p>
+            app_id (str): <p>The unique identifier of the Q App the file is associated with.</p>
+            file_contents_sha256 (str): <p>The Base64-encoded SHA-256 digest of the contents of the file to be uploaded.</p>
+            file_name (str): <p>The name of the file to be uploaded.</p>
+            scope (capo_qapps.types.document_scope.DocumentScope): <p>Whether the file is associated with a Q App definition or a specific Q App session.</p>
+            session_id (str, optional): <p>The unique identifier of the Q App session the file is associated with, if applicable.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -685,11 +685,11 @@ class AsyncQAppsClient:
         """<p>Creates a new Amazon Q App based on the provided definition. The Q App definition specifies the cards and flow of the Q App. This operation also calculates the dependencies between the cards by inspecting the references in the prompts. </p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            title: <p>The title of the new Q App.</p>
-            description: <p>The description of the new Q App.</p>
-            app_definition: <p>The definition of the new Q App, specifying the cards and flow.</p>
-            tags: <p>Optional tags to associate with the new Q App.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            title (str): <p>The title of the new Q App.</p>
+            description (str, optional): <p>The description of the new Q App.</p>
+            app_definition (capo_qapps.types.app_definition_input.AppDefinitionInput): <p>The definition of the new Q App, specifying the cards and flow.</p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the new Q App.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -754,8 +754,8 @@ class AsyncQAppsClient:
         """<p>Deletes a library item for an Amazon Q App, removing it from the library so it can no longer be discovered or used by other users.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the library item to delete.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the library item to delete.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -812,8 +812,8 @@ class AsyncQAppsClient:
         """<p>Deletes an Amazon Q App owned by the user. If the Q App was previously published to the library, it is also removed from the library.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Q App to delete.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Q App to delete.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -869,8 +869,8 @@ class AsyncQAppsClient:
         """<p> Describes read permissions for a Amazon Q App in Amazon Q Business application environment instance.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Amazon Q App for which to retrieve permissions.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Amazon Q App for which to retrieve permissions.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -928,8 +928,8 @@ class AsyncQAppsClient:
         """<p>Removes a rating or review previously submitted by the user for a library item.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the library item to remove the review from.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the library item to remove the review from.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -987,8 +987,8 @@ class AsyncQAppsClient:
         """<p>Disassociates a Q App from a user removing the user's access to run the Q App.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Q App to disassociate from the user.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Q App to disassociate from the user.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1046,8 +1046,8 @@ class AsyncQAppsClient:
         """<p>Exports the collected data of a Q App data collection session.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App data collection session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App data collection session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1103,9 +1103,9 @@ class AsyncQAppsClient:
         """<p>Retrieves details about a library item for an Amazon Q App, including its metadata, categories, ratings, and usage statistics.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the library item to retrieve.</p>
-            app_id: <p>The unique identifier of the Amazon Q App associated with the library item.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the library item to retrieve.</p>
+            app_id (str, optional): <p>The unique identifier of the Amazon Q App associated with the library item.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1166,9 +1166,9 @@ class AsyncQAppsClient:
         """<p>Retrieves the full details of an Q App, including its definition specifying the cards and flow.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Q App to retrieve.</p>
-            app_version: <p>The version of the Q App.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Q App to retrieve.</p>
+            app_version (int, optional): <p>The version of the Q App.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1226,8 +1226,8 @@ class AsyncQAppsClient:
         """<p>Retrieves the current state and results for an active session of an Amazon Q App.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App session to retrieve.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App session to retrieve.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1286,8 +1286,8 @@ class AsyncQAppsClient:
         """<p>Retrieves the current configuration of a Q App session.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1351,13 +1351,13 @@ class AsyncQAppsClient:
         """<p>Uploads a file that can then be used either as a default in a <code>FileUploadCard</code> from Q App definition or as a file that is used inside a single Q App run. The purpose of the document is determined by a scope parameter that indicates whether it is at the app definition level or at the app session level.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            card_id: <p>The unique identifier of the card the file is associated with.</p>
-            app_id: <p>The unique identifier of the Q App the file is associated with.</p>
-            file_contents_base64: <p>The base64-encoded contents of the file to upload.</p>
-            file_name: <p>The name of the file being uploaded.</p>
-            scope: <p>Whether the file is associated with a Q App definition or a specific Q App session.</p>
-            session_id: <p>The unique identifier of the Q App session the file is associated with, if applicable.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            card_id (str): <p>The unique identifier of the card the file is associated with.</p>
+            app_id (str): <p>The unique identifier of the Q App the file is associated with.</p>
+            file_contents_base64 (str): <p>The base64-encoded contents of the file to upload.</p>
+            file_name (str): <p>The name of the file being uploaded.</p>
+            scope (capo_qapps.types.document_scope.DocumentScope): <p>Whether the file is associated with a Q App definition or a specific Q App session.</p>
+            session_id (str, optional): <p>The unique identifier of the Q App session the file is associated with, if applicable.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1425,7 +1425,7 @@ class AsyncQAppsClient:
         """<p>Lists the categories of a Amazon Q Business application environment instance. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1486,10 +1486,10 @@ class AsyncQAppsClient:
         """<p>Lists the library items for Amazon Q Apps that are published and available for users in your Amazon Web Services account.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            limit: <p>The maximum number of library items to return in the response.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            category_id: <p>Optional category to filter the library items by.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            limit (int, optional): <p>The maximum number of library items to return in the response.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            category_id (str, optional): <p>Optional category to filter the library items by.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1583,9 +1583,9 @@ class AsyncQAppsClient:
         """<p>Lists the Amazon Q Apps owned by or associated with the user either because they created it or because they used it from the library in the past. The user identity is extracted from the credentials used to invoke this operation..</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            limit: <p>The maximum number of Q Apps to return in the response.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            limit (int, optional): <p>The maximum number of Q Apps to return in the response.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1674,8 +1674,8 @@ class AsyncQAppsClient:
         """<p>Lists the collected data of a Q App data collection session.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App data collection session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App data collection session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1728,7 +1728,7 @@ class AsyncQAppsClient:
         """<p>Lists the tags associated with an Amazon Q Apps resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource whose tags should be listed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource whose tags should be listed.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1786,8 +1786,8 @@ class AsyncQAppsClient:
         """<p>Generates an Amazon Q App definition based on either a conversation or a problem statement provided as input.The resulting app definition can be used to call <code>CreateQApp</code>. This API doesn't create Amazon Q Apps directly.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            options: <p>The input to generate the Q App definition from, either a conversation or problem statement.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            options (capo_qapps.types.predict_q_app_input_options.PredictQAppInputOptions, optional): <p>The input to generate the Q App definition from, either a conversation or problem statement.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1846,12 +1846,12 @@ class AsyncQAppsClient:
         """<p>Starts a new session for an Amazon Q App, allowing inputs to be provided and the app to be run.</p> <note> <p>Each Q App session will be condensed into a single conversation in the web experience.</p> </note>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Q App to start a session for.</p>
-            app_version: <p>The version of the Q App to use for the session.</p>
-            initial_values: <p>Optional initial input values to provide for the Q App session.</p>
-            session_id: <p>The unique identifier of the a Q App session.</p>
-            tags: <p>Optional tags to associate with the new Q App session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Q App to start a session for.</p>
+            app_version (int): <p>The version of the Q App to use for the session.</p>
+            initial_values (list[capo_qapps.types.card_value.CardValue], optional): <p>Optional initial input values to provide for the Q App session.</p>
+            session_id (str, optional): <p>The unique identifier of the a Q App session.</p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the new Q App session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1917,8 +1917,8 @@ class AsyncQAppsClient:
         """<p>Stops an active session for an Amazon Q App.This deletes all data related to the session and makes it invalid for future uses. The results of the session will be persisted as part of the conversation.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App session to stop.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App session to stop.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -1970,8 +1970,8 @@ class AsyncQAppsClient:
         """<p>Associates tags with an Amazon Q Apps resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>The tags to associate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to associate with the resource.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2029,8 +2029,8 @@ class AsyncQAppsClient:
         """<p>Disassociates tags from an Amazon Q Apps resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to disassociate the tag from.</p>
-            tag_keys: <p>The keys of the tags to disassociate from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to disassociate the tag from.</p>
+            tag_keys (list[str]): <p>The keys of the tags to disassociate from the resource.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2091,10 +2091,10 @@ class AsyncQAppsClient:
         """<p>Updates the library item for an Amazon Q App.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the library item to update.</p>
-            status: <p>The new status to set for the library item, such as "Published" or "Hidden".</p>
-            categories: <p>The new categories to associate with the library item.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the library item to update.</p>
+            status (capo_qapps.types.library_item_status.LibraryItemStatus, optional): <p>The new status to set for the library item, such as "Published" or "Hidden".</p>
+            categories (list[str], optional): <p>The new categories to associate with the library item.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2158,9 +2158,9 @@ class AsyncQAppsClient:
         """<p>Updates the verification status of a library item for an Amazon Q App.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            library_item_id: <p>The unique identifier of the updated library item.</p>
-            is_verified: <p>The verification status of the library item</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            library_item_id (str): <p>The unique identifier of the updated library item.</p>
+            is_verified (bool, optional): <p>The verification status of the library item</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2224,11 +2224,11 @@ class AsyncQAppsClient:
         """<p>Updates an existing Amazon Q App, allowing modifications to its title, description, and definition.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Q App to update.</p>
-            title: <p>The new title for the Q App.</p>
-            description: <p>The new description for the Q App.</p>
-            app_definition: <p>The new definition specifying the cards and flow for the Q App.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Q App to update.</p>
+            title (str, optional): <p>The new title for the Q App.</p>
+            description (str, optional): <p>The new description for the Q App.</p>
+            app_definition (capo_qapps.types.app_definition_input.AppDefinitionInput, optional): <p>The new definition specifying the cards and flow for the Q App.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2302,10 +2302,10 @@ class AsyncQAppsClient:
         """<p>Updates read permissions for a Amazon Q App in Amazon Q Business application environment instance.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            app_id: <p>The unique identifier of the Amazon Q App for which permissions are being updated.</p>
-            grant_permissions: <p>The list of permissions to grant for the Amazon Q App.</p>
-            revoke_permissions: <p>The list of permissions to revoke for the Amazon Q App.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            app_id (str): <p>The unique identifier of the Amazon Q App for which permissions are being updated.</p>
+            grant_permissions (list[capo_qapps.types.permission_input.PermissionInput], optional): <p>The list of permissions to grant for the Amazon Q App.</p>
+            revoke_permissions (list[capo_qapps.types.permission_input.PermissionInput], optional): <p>The list of permissions to revoke for the Amazon Q App.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2371,9 +2371,9 @@ class AsyncQAppsClient:
         """<p>Updates the session for a given Q App <code>sessionId</code>. This is only valid when at least one card of the session is in the <code>WAITING</code> state. Data for each <code>WAITING</code> card can be provided as input. If inputs are not provided, the call will be accepted but session will not move forward. Inputs for cards that are not in the <code>WAITING</code> status will be ignored.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App session to provide input for.</p>
-            values: <p>The input values to provide for the current state of the Q App session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App session to provide input for.</p>
+            values (list[capo_qapps.types.card_value.CardValue], optional): <p>The input values to provide for the current state of the Q App session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>
@@ -2431,10 +2431,10 @@ class AsyncQAppsClient:
         """<p>Updates the configuration metadata of a session for a given Q App <code>sessionId</code>.</p>
 
         Args:
-            instance_id: <p>The unique identifier of the Amazon Q Business application environment instance.</p>
-            session_id: <p>The unique identifier of the Q App session to update configuration for.</p>
-            session_name: <p>The new name for the Q App session.</p>
-            sharing_configuration: <p>The new sharing configuration for the Q App data collection session.</p>
+            instance_id (str): <p>The unique identifier of the Amazon Q Business application environment instance.</p>
+            session_id (str): <p>The unique identifier of the Q App session to update configuration for.</p>
+            session_name (str, optional): <p>The new name for the Q App session.</p>
+            sharing_configuration (capo_qapps.types.session_sharing_configuration.SessionSharingConfiguration): <p>The new sharing configuration for the Q App data collection session.</p>
 
         Raises:
             capo_qapps.errors.access_denied_exception.AccessDeniedException: <p>The client is not authorized to perform the requested operation.</p>

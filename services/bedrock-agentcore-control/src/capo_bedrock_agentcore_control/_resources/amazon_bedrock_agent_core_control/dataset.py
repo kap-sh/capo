@@ -91,13 +91,13 @@ class Dataset:
         """<p> Creates a new dataset resource asynchronously. Returns immediately with status CREATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or CREATE_FAILED. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            dataset_name: <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
-            description: <p> A description of the dataset. </p>
-            source: <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
-            schema_type: <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
-            kms_key_arn: <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
-            tags: <p> A map of tag keys and values to assign to the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_name (str): <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
+            description (str, optional): <p> A description of the dataset. </p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType, optional): <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            schema_type (capo_bedrock_agentcore_control.types.dataset_schema_type.DatasetSchemaType, optional): <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
+            kms_key_arn (str, optional): <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
+            tags (dict[str, str], optional): <p> A map of tag keys and values to assign to the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -173,8 +173,8 @@ class Dataset:
         """<p> Retrieves dataset metadata. Use the <code>datasetVersion</code> query parameter to retrieve a specific version's metadata. If absent, defaults to DRAFT. For paginated example content, use <code>ListDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to retrieve. </p>
-            dataset_version: <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to retrieve. </p>
+            dataset_version (str, optional): <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -240,9 +240,9 @@ class Dataset:
         """<p> Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use <code>AddDatasetExamples</code>, <code>UpdateDatasetExamples</code>, or <code>DeleteDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to update. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p> The updated description for the dataset. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to update. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p> The updated description for the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -300,8 +300,8 @@ class Dataset:
         """<p> Deletes a dataset version or an entire dataset asynchronously. If <code>datasetVersion</code> is absent, deletes all versions and the dataset record itself. If provided, deletes only that specific version. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to delete. </p>
-            dataset_version: <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to delete. </p>
+            dataset_version (str, optional): <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -357,9 +357,9 @@ class Dataset:
         """<p> Lists all datasets in the caller's account, paginated. </p>
 
         Args:
-            filter: <p> A filter to apply to the datasets. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of datasets to return per page. </p>
+            filter (capo_bedrock_agentcore_control.types.list_datasets_filter.ListDatasetsFilter, optional): <p> A filter to apply to the datasets. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of datasets to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -415,9 +415,9 @@ class Dataset:
         """<p> Adds examples to the dataset's DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to add examples to. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            source: <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to add examples to. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType): <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -485,8 +485,8 @@ class Dataset:
         """<p> Publishes the current DRAFT as a new numbered version. The DRAFT is preserved and remains editable after publishing. Returns immediately with status UPDATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or UPDATE_FAILED. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to publish a version for. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_id (str): <p> The unique identifier of the dataset to publish a version for. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -544,9 +544,9 @@ class Dataset:
         """<p> Deletes specific examples by ID from DRAFT. All example IDs are validated before any deletes occur. If any ID does not exist in DRAFT, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            example_ids: <p> The IDs of the examples to delete. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            example_ids (list[str]): <p> The IDs of the examples to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -608,11 +608,11 @@ class Dataset:
         """<p> Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. A request with a pagination token can omit <code>datasetVersion</code>. If it sets a version that differs from the token's version, the request fails with a <code>ValidationException</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            dataset_version: <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
-            filter: <p> A filter to apply to the examples. </p>
-            max_results: <p> Maximum number of examples to return per page. </p>
-            next_token: <p> The token for the next page of results. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            dataset_version (str, optional): <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_examples_filter.ListDatasetExamplesFilter, optional): <p> A filter to apply to the examples. </p>
+            max_results (int, optional): <p> Maximum number of examples to return per page. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -685,10 +685,10 @@ class Dataset:
         """<p> Lists all published versions of a dataset, sorted by version number descending (newest first). Does not include the DRAFT working copy. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            filter: <p> A filter to apply to the dataset versions. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of versions to return per page. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_versions_filter.ListDatasetVersionsFilter, optional): <p> A filter to apply to the dataset versions. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of versions to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -747,9 +747,9 @@ class Dataset:
         """<p> Updates multiple existing examples in-place on DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            examples: <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            examples (list[object]): <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -833,13 +833,13 @@ class AsyncDataset:
         """<p> Creates a new dataset resource asynchronously. Returns immediately with status CREATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or CREATE_FAILED. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            dataset_name: <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
-            description: <p> A description of the dataset. </p>
-            source: <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
-            schema_type: <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
-            kms_key_arn: <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
-            tags: <p> A map of tag keys and values to assign to the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_name (str): <p> Human-readable name for the dataset. Must be unique within the account. Immutable after creation. </p>
+            description (str, optional): <p> A description of the dataset. </p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType, optional): <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            schema_type (capo_bedrock_agentcore_control.types.dataset_schema_type.DatasetSchemaType, optional): <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
+            kms_key_arn (str, optional): <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
+            tags (dict[str, str], optional): <p> A map of tag keys and values to assign to the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -916,8 +916,8 @@ class AsyncDataset:
         """<p> Retrieves dataset metadata. Use the <code>datasetVersion</code> query parameter to retrieve a specific version's metadata. If absent, defaults to DRAFT. For paginated example content, use <code>ListDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to retrieve. </p>
-            dataset_version: <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to retrieve. </p>
+            dataset_version (str, optional): <p> Version to retrieve: "DRAFT" or a version number. Defaults to DRAFT if absent. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -984,9 +984,9 @@ class AsyncDataset:
         """<p> Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use <code>AddDatasetExamples</code>, <code>UpdateDatasetExamples</code>, or <code>DeleteDatasetExamples</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to update. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p> The updated description for the dataset. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to update. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p> The updated description for the dataset. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1045,8 +1045,8 @@ class AsyncDataset:
         """<p> Deletes a dataset version or an entire dataset asynchronously. If <code>datasetVersion</code> is absent, deletes all versions and the dataset record itself. If provided, deletes only that specific version. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to delete. </p>
-            dataset_version: <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to delete. </p>
+            dataset_version (str, optional): <p> Optional version to delete. If absent, deletes the entire dataset. If provided, deletes only that specific version. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1103,9 +1103,9 @@ class AsyncDataset:
         """<p> Lists all datasets in the caller's account, paginated. </p>
 
         Args:
-            filter: <p> A filter to apply to the datasets. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of datasets to return per page. </p>
+            filter (capo_bedrock_agentcore_control.types.list_datasets_filter.ListDatasetsFilter, optional): <p> A filter to apply to the datasets. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of datasets to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1162,9 +1162,9 @@ class AsyncDataset:
         """<p> Adds examples to the dataset's DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to add examples to. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            source: <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
+            dataset_id (str): <p> The unique identifier of the dataset to add examples to. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source (capo_bedrock_agentcore_control.types.data_source_type.DataSourceType): <p> Source of examples to add. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1233,8 +1233,8 @@ class AsyncDataset:
         """<p> Publishes the current DRAFT as a new numbered version. The DRAFT is preserved and remains editable after publishing. Returns immediately with status UPDATING. Poll <code>GetDataset</code> until status transitions to ACTIVE or UPDATE_FAILED. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset to publish a version for. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            dataset_id (str): <p> The unique identifier of the dataset to publish a version for. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1293,9 +1293,9 @@ class AsyncDataset:
         """<p> Deletes specific examples by ID from DRAFT. All example IDs are validated before any deletes occur. If any ID does not exist in DRAFT, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            example_ids: <p> The IDs of the examples to delete. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            example_ids (list[str]): <p> The IDs of the examples to delete. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1358,11 +1358,11 @@ class AsyncDataset:
         """<p> Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. A request with a pagination token can omit <code>datasetVersion</code>. If it sets a version that differs from the token's version, the request fails with a <code>ValidationException</code>. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            dataset_version: <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
-            filter: <p> A filter to apply to the examples. </p>
-            max_results: <p> Maximum number of examples to return per page. </p>
-            next_token: <p> The token for the next page of results. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            dataset_version (str, optional): <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_examples_filter.ListDatasetExamplesFilter, optional): <p> A filter to apply to the examples. </p>
+            max_results (int, optional): <p> Maximum number of examples to return per page. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1436,10 +1436,10 @@ class AsyncDataset:
         """<p> Lists all published versions of a dataset, sorted by version number descending (newest first). Does not include the DRAFT working copy. </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            filter: <p> A filter to apply to the dataset versions. </p>
-            next_token: <p> The token for the next page of results. </p>
-            max_results: <p> The maximum number of versions to return per page. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            filter (capo_bedrock_agentcore_control.types.list_dataset_versions_filter.ListDatasetVersionsFilter, optional): <p> A filter to apply to the dataset versions. </p>
+            next_token (str, optional): <p> The token for the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of versions to return per page. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1499,9 +1499,9 @@ class AsyncDataset:
         """<p> Updates multiple existing examples in-place on DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). </p>
 
         Args:
-            dataset_id: <p> The unique identifier of the dataset. </p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            examples: <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
+            dataset_id (str): <p> The unique identifier of the dataset. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            examples (list[object]): <p> Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call. </p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

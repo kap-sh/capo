@@ -92,10 +92,10 @@ class BrandProfileResource:
         """<p>Creates a brand profile. A brand profile is a lightweight container that holds your brand identity information as flexible attributes. After you create a brand profile, use the CreateBrandProfileAttributes operation to add company information, addresses, compliance documents, and logos.</p>
 
         Args:
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -169,7 +169,7 @@ class BrandProfileResource:
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -227,9 +227,9 @@ class BrandProfileResource:
         """<p>Updates the name or the deletion protection setting of a brand profile. To change the information that is stored in the profile, use the brand profile attribute operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_name (str, optional): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -288,7 +288,7 @@ class BrandProfileResource:
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -348,8 +348,8 @@ class BrandProfileResource:
         """<p>Retrieves a paginated list of the brand profiles in your account. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -408,9 +408,9 @@ class BrandProfileResource:
         """<p>Creates up to 10 attributes for a brand profile in a single request. For attributes of type IMAGE or DOCUMENT, the response includes a presigned Amazon S3 URL that you use to upload the media. This operation is atomic: either all of the attributes are created, or none of them are.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attributes: <p>The brand profile attributes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attributes (list[capo_endusermessaging.types.brand_profile_attribute_input.BrandProfileAttributeInput]): <p>The brand profile attributes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -498,10 +498,10 @@ class BrandProfileResource:
         """<p>Creates one or more registrations in the DRAFT state and prefills their fields from the attributes of a brand profile. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_types: <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_types (list[str]): <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -575,8 +575,8 @@ class BrandProfileResource:
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -656,8 +656,8 @@ class BrandProfileResource:
         """<p>Retrieves a single brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -739,9 +739,9 @@ class BrandProfileResource:
         """<p>Retrieves a paginated list of the attributes for a brand profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -815,9 +815,9 @@ class BrandProfileResource:
         """<p>Retrieves a paginated list of the registrations that were created from a brand profile through the synchronization operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -886,12 +886,12 @@ class BrandProfileResource:
         """<p>Updates the value, description, or category of an existing brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
-            attribute_value: <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
-            attachment_body: <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
-            description: <p>A description of the attribute.</p>
-            category: <p>The category of the attribute.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            attribute_value (str, optional): <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
+            attachment_body (bytes, optional): <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
+            description (str, optional): <p>A description of the attribute.</p>
+            category (str, optional): <p>The category of the attribute.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -986,11 +986,11 @@ class BrandProfileResource:
         """<p>Imports or refreshes the attributes of an existing brand profile from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1073,11 +1073,11 @@ class BrandProfileResource:
         """<p>Repushes the attributes of a brand profile into existing DRAFT registrations. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_ids: <p>The identifiers of the registrations.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_ids (list[str]): <p>The identifiers of the registrations.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1158,11 +1158,11 @@ class BrandProfileResource:
         """<p>Creates a brand profile and populates its attributes from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1248,10 +1248,10 @@ class AsyncBrandProfileResource:
         """<p>Creates a brand profile. A brand profile is a lightweight container that holds your brand identity information as flexible attributes. After you create a brand profile, use the CreateBrandProfileAttributes operation to add company information, addresses, compliance documents, and logos.</p>
 
         Args:
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1326,7 +1326,7 @@ class AsyncBrandProfileResource:
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1385,9 +1385,9 @@ class AsyncBrandProfileResource:
         """<p>Updates the name or the deletion protection setting of a brand profile. To change the information that is stored in the profile, use the brand profile attribute operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            deletion_protection_enabled: <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_name (str, optional): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            deletion_protection_enabled (bool, optional): <p>Specifies whether deletion protection is enabled. When enabled, the resource cannot be deleted until deletion protection is turned off.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1447,7 +1447,7 @@ class AsyncBrandProfileResource:
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1508,8 +1508,8 @@ class AsyncBrandProfileResource:
         """<p>Retrieves a paginated list of the brand profiles in your account. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1569,9 +1569,9 @@ class AsyncBrandProfileResource:
         """<p>Creates up to 10 attributes for a brand profile in a single request. For attributes of type IMAGE or DOCUMENT, the response includes a presigned Amazon S3 URL that you use to upload the media. This operation is atomic: either all of the attributes are created, or none of them are.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attributes: <p>The brand profile attributes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attributes (list[capo_endusermessaging.types.brand_profile_attribute_input.BrandProfileAttributeInput]): <p>The brand profile attributes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1660,10 +1660,10 @@ class AsyncBrandProfileResource:
         """<p>Creates one or more registrations in the DRAFT state and prefills their fields from the attributes of a brand profile. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_types: <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_types (list[str]): <p>The registration types to create, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1738,8 +1738,8 @@ class AsyncBrandProfileResource:
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1820,8 +1820,8 @@ class AsyncBrandProfileResource:
         """<p>Retrieves a single brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1904,9 +1904,9 @@ class AsyncBrandProfileResource:
         """<p>Retrieves a paginated list of the attributes for a brand profile.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1981,9 +1981,9 @@ class AsyncBrandProfileResource:
         """<p>Retrieves a paginated list of the registrations that were created from a brand profile through the synchronization operations.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned when more results are available, and is null when there are no more results to return.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2053,12 +2053,12 @@ class AsyncBrandProfileResource:
         """<p>Updates the value, description, or category of an existing brand profile attribute.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            attribute_name: <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
-            attribute_value: <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
-            attachment_body: <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
-            description: <p>A description of the attribute.</p>
-            category: <p>The category of the attribute.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            attribute_name (str): <p>The name of the brand profile attribute. The name is unique within a brand profile.</p>
+            attribute_value (str, optional): <p>The text value of the attribute. This value applies to attributes of type TEXT.</p>
+            attachment_body (bytes, optional): <p>The binary content for an attribute of type IMAGE or DOCUMENT. The content is base64-encoded when it is sent over the wire.</p>
+            description (str, optional): <p>A description of the attribute.</p>
+            category (str, optional): <p>The category of the attribute.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2154,11 +2154,11 @@ class AsyncBrandProfileResource:
         """<p>Imports or refreshes the attributes of an existing brand profile from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to import attributes from.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2242,11 +2242,11 @@ class AsyncBrandProfileResource:
         """<p>Repushes the attributes of a brand profile into existing DRAFT registrations. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
-            registration_ids: <p>The identifiers of the registrations.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            on_attribute_conflict: <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            registration_ids (list[str]): <p>The identifiers of the registrations.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            on_attribute_conflict (capo_endusermessaging.types.on_attribute_conflict.OnAttributeConflict, optional): <p>Specifies how the service resolves an attribute that already exists. REPLACE overwrites the existing value with the incoming value. PRESERVE keeps the existing value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2328,11 +2328,11 @@ class AsyncBrandProfileResource:
         """<p>Creates a brand profile and populates its attributes from an existing registration. This operation runs asynchronously. Use the GetJob operation to track its progress.</p>
 
         Args:
-            registration_id: <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
-            brand_profile_name: <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
-            smart_match: <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
+            registration_id (str): <p>The identifier or Amazon Resource Name (ARN) of the registration to populate the brand profile from.</p>
+            brand_profile_name (str): <p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>
+            smart_match (bool, optional): <p>Specifies whether to use semantic field mapping between brand profile attributes and registration fields. The default is true. When false, the service maps fields using a fixed set of standard field types.</p>
+            tags (list[capo_endusermessaging.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you do not specify a client token, the AWS SDK automatically generates one.</p>
 
         Raises:
             capo_endusermessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

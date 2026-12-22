@@ -64,13 +64,13 @@ class RemoteSourceActionResource:
         """<p>Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment.</p>
 
         Args:
-            name: <p>The name of the source action.</p>
-            description: <p>A description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            tags: <p>Tags to assign to the source action.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>The name of the source action.</p>
+            description (str, optional): <p>A description of the source action.</p>
+            ssm_parameter_name (str): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the source action.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -168,13 +168,13 @@ class RemoteSourceActionResource:
         """<p>Updates a source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to update.</p>
-            name: <p>The updated name of the source action.</p>
-            description: <p>The updated description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to update.</p>
+            name (str, optional): <p>The updated name of the source action.</p>
+            description (str, optional): <p>The updated description of the source action.</p>
+            ssm_parameter_name (str, optional): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -245,8 +245,8 @@ class RemoteSourceActionResource:
         """<p>Deletes a source action. This operation also deletes the invocation results of the source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to delete.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to delete.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -301,10 +301,10 @@ class RemoteSourceActionResource:
         """<p>Lists the source actions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source actions.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_actions_request_filters.ListRemoteSourceActionsRequestFilters, optional): <p>Filters to apply when listing source actions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -383,13 +383,13 @@ class AsyncRemoteSourceActionResource:
         """<p>Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment.</p>
 
         Args:
-            name: <p>The name of the source action.</p>
-            description: <p>A description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            tags: <p>Tags to assign to the source action.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>The name of the source action.</p>
+            description (str, optional): <p>A description of the source action.</p>
+            ssm_parameter_name (str): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the source action.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -488,13 +488,13 @@ class AsyncRemoteSourceActionResource:
         """<p>Updates a source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to update.</p>
-            name: <p>The updated name of the source action.</p>
-            description: <p>The updated description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to update.</p>
+            name (str, optional): <p>The updated name of the source action.</p>
+            description (str, optional): <p>The updated description of the source action.</p>
+            ssm_parameter_name (str, optional): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -566,8 +566,8 @@ class AsyncRemoteSourceActionResource:
         """<p>Deletes a source action. This operation also deletes the invocation results of the source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to delete.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to delete.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -623,10 +623,10 @@ class AsyncRemoteSourceActionResource:
         """<p>Lists the source actions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source actions.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_actions_request_filters.ListRemoteSourceActionsRequestFilters, optional): <p>Filters to apply when listing source actions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>

@@ -43,7 +43,7 @@ class ResourcePolicyResource:
         """<p>Deletes a previously created Bedrock resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -92,7 +92,7 @@ class ResourcePolicyResource:
         """<p>Gets the resource policy document for a Bedrock resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -142,8 +142,8 @@ class ResourcePolicyResource:
         """<p>Adds a resource policy for a Bedrock resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
-            resource_policy: <p>The JSON string representing the Bedrock resource policy.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_policy (str): <p>The JSON string representing the Bedrock resource policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -198,7 +198,7 @@ class AsyncResourcePolicyResource:
         """<p>Deletes a previously created Bedrock resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -248,7 +248,7 @@ class AsyncResourcePolicyResource:
         """<p>Gets the resource policy document for a Bedrock resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -299,8 +299,8 @@ class AsyncResourcePolicyResource:
         """<p>Adds a resource policy for a Bedrock resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
-            resource_policy: <p>The JSON string representing the Bedrock resource policy.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_policy (str): <p>The JSON string representing the Bedrock resource policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

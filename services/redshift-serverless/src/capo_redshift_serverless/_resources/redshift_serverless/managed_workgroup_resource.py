@@ -47,9 +47,9 @@ class ManagedWorkgroupResource:
         """<p>Returns information about a list of specified managed workgroups in your account.</p>
 
         Args:
-            source_arn: <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
-            next_token: <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            source_arn (str, optional): <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
+            next_token (str, optional): <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -110,9 +110,9 @@ class AsyncManagedWorkgroupResource:
         """<p>Returns information about a list of specified managed workgroups in your account.</p>
 
         Args:
-            source_arn: <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
-            next_token: <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            source_arn (str, optional): <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
+            next_token (str, optional): <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

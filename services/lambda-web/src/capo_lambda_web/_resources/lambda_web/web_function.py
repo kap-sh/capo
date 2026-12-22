@@ -60,10 +60,10 @@ class WebFunction:
         """<p>Creates a web function with an initial revision and endpoint. To create a web function, you provide the function name, revision configuration (code and service settings), and endpoint configuration.</p> <p>To use this operation, you must have the <code>CreateWebFunction</code> permission on the web function. You don't need separate permissions for the initial revision or endpoint.</p>
 
         Args:
-            function_name: <p>The name of the web function. The name can contain letters, numbers, hyphens (-), and underscores (_), and can't begin or end with a hyphen or an underscore. The name is limited to 64 characters in length.</p>
-            revision_config: <p>The configuration for the initial revision of the web function, including code and service settings.</p>
-            endpoint_config: <p>The configuration for the initial endpoint of the web function.</p>
-            tags: <p>A map of tag keys and values to apply to the web function.</p>
+            function_name (str): <p>The name of the web function. The name can contain letters, numbers, hyphens (-), and underscores (_), and can't begin or end with a hyphen or an underscore. The name is limited to 64 characters in length.</p>
+            revision_config (capo_lambda_web.types.revision_config.RevisionConfig, optional): <p>The configuration for the initial revision of the web function, including code and service settings.</p>
+            endpoint_config (capo_lambda_web.types.endpoint_config.EndpointConfig, optional): <p>The configuration for the initial endpoint of the web function.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to apply to the web function.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -130,7 +130,7 @@ class WebFunction:
         """<p>Retrieves details about a web function, including its current state and configuration.</p>
 
         Args:
-            function_name: <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -179,7 +179,7 @@ class WebFunction:
         """<p>Deletes a web function and all of its associated revisions and endpoints.</p> <p>To use this operation, you must have the <code>DeleteWebFunction</code> permission on the web function. You don't need the <code>DeleteWebFunctionRevision</code> or <code>DeleteWebFunctionEndpoint</code> permission.</p>
 
         Args:
-            function_name: <p>The web function to delete.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            function_name (str): <p>The web function to delete.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -229,9 +229,9 @@ class WebFunction:
         """<p>Lists web functions in your account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            filters: <p>A list of filters to apply to the results. The only supported filter name is <code>state</code>. If you don't specify a filter, the operation returns all web functions.</p>
-            max_results: <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50.</p>
-            next_token: <p>The pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            filters (list[capo_lambda_web.types.filter.Filter], optional): <p>A list of filters to apply to the results. The only supported filter name is <code>state</code>. If you don't specify a filter, the operation returns all web functions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50.</p>
+            next_token (str, optional): <p>The pagination token that's returned by a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -295,10 +295,10 @@ class AsyncWebFunction:
         """<p>Creates a web function with an initial revision and endpoint. To create a web function, you provide the function name, revision configuration (code and service settings), and endpoint configuration.</p> <p>To use this operation, you must have the <code>CreateWebFunction</code> permission on the web function. You don't need separate permissions for the initial revision or endpoint.</p>
 
         Args:
-            function_name: <p>The name of the web function. The name can contain letters, numbers, hyphens (-), and underscores (_), and can't begin or end with a hyphen or an underscore. The name is limited to 64 characters in length.</p>
-            revision_config: <p>The configuration for the initial revision of the web function, including code and service settings.</p>
-            endpoint_config: <p>The configuration for the initial endpoint of the web function.</p>
-            tags: <p>A map of tag keys and values to apply to the web function.</p>
+            function_name (str): <p>The name of the web function. The name can contain letters, numbers, hyphens (-), and underscores (_), and can't begin or end with a hyphen or an underscore. The name is limited to 64 characters in length.</p>
+            revision_config (capo_lambda_web.types.revision_config.RevisionConfig, optional): <p>The configuration for the initial revision of the web function, including code and service settings.</p>
+            endpoint_config (capo_lambda_web.types.endpoint_config.EndpointConfig, optional): <p>The configuration for the initial endpoint of the web function.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to apply to the web function.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -366,7 +366,7 @@ class AsyncWebFunction:
         """<p>Retrieves details about a web function, including its current state and configuration.</p>
 
         Args:
-            function_name: <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -416,7 +416,7 @@ class AsyncWebFunction:
         """<p>Deletes a web function and all of its associated revisions and endpoints.</p> <p>To use this operation, you must have the <code>DeleteWebFunction</code> permission on the web function. You don't need the <code>DeleteWebFunctionRevision</code> or <code>DeleteWebFunctionEndpoint</code> permission.</p>
 
         Args:
-            function_name: <p>The web function to delete.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            function_name (str): <p>The web function to delete.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>
@@ -467,9 +467,9 @@ class AsyncWebFunction:
         """<p>Lists web functions in your account. Use pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            filters: <p>A list of filters to apply to the results. The only supported filter name is <code>state</code>. If you don't specify a filter, the operation returns all web functions.</p>
-            max_results: <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50.</p>
-            next_token: <p>The pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            filters (list[capo_lambda_web.types.filter.Filter], optional): <p>A list of filters to apply to the results. The only supported filter name is <code>state</code>. If you don't specify a filter, the operation returns all web functions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 50. Default is 50.</p>
+            next_token (str, optional): <p>The pagination token that's returned by a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_lambda_web.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check the IAM policies for your identity and any resource-based policy on the web function.</p>

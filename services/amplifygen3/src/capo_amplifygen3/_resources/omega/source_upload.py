@@ -50,7 +50,7 @@ class SourceUpload:
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
 
         Args:
-            zip_upload: <p>The .zip file to upload as the source.</p>
+            zip_upload (capo_amplifygen3.types.zip_upload_request.ZipUploadRequest): <p>The .zip file to upload as the source.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -110,7 +110,7 @@ class SourceUpload:
         """<p>Retrieves a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -169,7 +169,7 @@ class SourceUpload:
         """<p>Deletes a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -219,8 +219,8 @@ class SourceUpload:
         """<p>Returns a list of the source uploads in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -275,7 +275,7 @@ class AsyncSourceUpload:
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
 
         Args:
-            zip_upload: <p>The .zip file to upload as the source.</p>
+            zip_upload (capo_amplifygen3.types.zip_upload_request.ZipUploadRequest): <p>The .zip file to upload as the source.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -336,7 +336,7 @@ class AsyncSourceUpload:
         """<p>Retrieves a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -396,7 +396,7 @@ class AsyncSourceUpload:
         """<p>Deletes a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -447,8 +447,8 @@ class AsyncSourceUpload:
         """<p>Returns a list of the source uploads in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

@@ -44,10 +44,10 @@ class ServiceInstanceOutputResource:
         """<p>Get a list service of instance Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_instance_name: <p>The name of the service instance whose outputs you want.</p>
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            service_instance_name (str): <p>The name of the service instance whose outputs you want.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -125,10 +125,10 @@ class AsyncServiceInstanceOutputResource:
         """<p>Get a list service of instance Infrastructure as Code (IaC) outputs.</p>
 
         Args:
-            service_instance_name: <p>The name of the service instance whose outputs you want.</p>
-            service_name: <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
-            next_token: <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
-            deployment_id: <p>The ID of the deployment whose outputs you want.</p>
+            service_instance_name (str): <p>The name of the service instance whose outputs you want.</p>
+            service_name (str): <p>The name of the service that <code>serviceInstanceName</code> is associated to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next output in the array of outputs, after the list of outputs that was previously requested.</p>
+            deployment_id (str, optional): <p>The ID of the deployment whose outputs you want.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

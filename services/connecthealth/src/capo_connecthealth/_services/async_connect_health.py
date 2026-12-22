@@ -241,8 +241,8 @@ class AsyncConnectHealthClient:
         """<p>Activates a Subscription to enable billing for a user.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            subscription_id: <p>The unique identifier of the Subscription.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            subscription_id (str): <p>The unique identifier of the Subscription.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -295,10 +295,10 @@ class AsyncConnectHealthClient:
         """<p>Creates a Dataset in a Domain and starts building it. A new dataset has the status CREATING. When it's ready to use, its status changes to ACTIVE, or to CREATE_FAILED if it fails to build. To check the status, call GetDataset.</p> <p>This operation is idempotent: if you retry a request with the same clientToken, it returns the dataset that the first request created.</p> <p>For a medical coding dataset, Amazon Connect Health uses the coded examples that are in the s3InputPath when you create the dataset, and writes evaluation scores to the s3OutputPath. Later changes to the s3InputPath don't change the dataset. To use this operation, you must have s3:GetObject and s3:ListBucket permissions for the input location and s3:PutObject permission for the output location, and kms:Decrypt and kms:GenerateDataKey permissions if you encrypt the locations with an AWS KMS key.</p> <p>Datasets are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            name: <p>A name for the dataset.</p>
-            config: <p>The configuration of the dataset. The member that you set determines the dataset type. You can't change the configuration after you create the dataset.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation returns the dataset that the first request created. If you reuse a clientToken with different parameters, the request fails with ConflictException. Use a new clientToken for a request with different parameters.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            name (str): <p>A name for the dataset.</p>
+            config (capo_connecthealth.types.dataset_config.DatasetConfig): <p>The configuration of the dataset. The member that you set determines the dataset type. You can't change the configuration after you create the dataset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation returns the dataset that the first request created. If you reuse a clientToken with different parameters, the request fails with ConflictException. Use a new clientToken for a request with different parameters.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -360,10 +360,10 @@ class AsyncConnectHealthClient:
         """<p>Creates a new Domain for managing HealthAgent resources.</p>
 
         Args:
-            name: <p>The name for the new Domain.</p>
-            kms_key_arn: <p>The ARN of the KMS key to use for encrypting data in this Domain.</p>
-            web_app_setup_configuration: <p>Configuration for the Domain web application. Optional, but if provided all fields are required.</p>
-            tags: <p>Tags to associate with the Domain.</p>
+            name (str): <p>The name for the new Domain.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key to use for encrypting data in this Domain.</p>
+            web_app_setup_configuration (capo_connecthealth.types.create_web_app_configuration.CreateWebAppConfiguration, optional): <p>Configuration for the Domain web application. Optional, but if provided all fields are required.</p>
+            tags (dict[str, str], optional): <p>Tags to associate with the Domain.</p>
 
         Raises:
             capo_connecthealth.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request exceeds a service quota.</p>
@@ -415,7 +415,7 @@ class AsyncConnectHealthClient:
         """<p>Creates a new Subscription within a Domain for billing and user management.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -466,8 +466,8 @@ class AsyncConnectHealthClient:
         """<p>Deactivates a Subscription to stop billing for a user.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            subscription_id: <p>The unique identifier of the Subscription.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            subscription_id (str): <p>The unique identifier of the Subscription.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -518,8 +518,8 @@ class AsyncConnectHealthClient:
         """<p>Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again.</p> <p>Medical coding jobs that already use the dataset finish. Amazon Connect Health rejects new requests that specify the dataset.</p> <p>Datasets are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            dataset_id: <p>The unique identifier of the dataset to delete.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            dataset_id (str): <p>The unique identifier of the dataset to delete.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -571,7 +571,7 @@ class AsyncConnectHealthClient:
         """<p>Deletes a Domain and all associated resources.</p>
 
         Args:
-            domain_id: <p>The id of the Domain to delete</p>
+            domain_id (str): <p>The id of the Domain to delete</p>
 
         Raises:
             capo_connecthealth.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error is thrown when the requested resource is not found.</p>
@@ -618,8 +618,8 @@ class AsyncConnectHealthClient:
         """<p>Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException.</p> <p>Datasets are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            dataset_id: <p>The unique identifier of the dataset.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            dataset_id (str): <p>The unique identifier of the dataset.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -670,7 +670,7 @@ class AsyncConnectHealthClient:
         """<p>Retrieves information about a Domain.</p>
 
         Args:
-            domain_id: <p>The id of the Domain to get</p>
+            domain_id (str): <p>The id of the Domain to get</p>
 
         Raises:
             capo_connecthealth.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error is thrown when the requested resource is not found.</p>
@@ -717,8 +717,8 @@ class AsyncConnectHealthClient:
         """<p>Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results.</p> <p>Medical coding jobs are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            job_id: <p>The unique identifier of the medical coding job.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            job_id (str): <p>The unique identifier of the medical coding job.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -781,9 +781,9 @@ class AsyncConnectHealthClient:
         """<p>Retrieves details about an existing Medical Scribe listening session</p>
 
         Args:
-            session_id: <p>The Session identifier</p>
-            domain_id: <p>The Domain identifier</p>
-            subscription_id: <p>The Subscription identifier</p>
+            session_id (str): <p>The Session identifier</p>
+            domain_id (str): <p>The Domain identifier</p>
+            subscription_id (str): <p>The Subscription identifier</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -836,8 +836,8 @@ class AsyncConnectHealthClient:
         """<p>Get details of a started patient insights job.</p>
 
         Args:
-            domain_id: <p/>
-            job_id: <p/>
+            domain_id (str): <p/>
+            job_id (str): <p/>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -899,8 +899,8 @@ class AsyncConnectHealthClient:
         """<p>Retrieves information about a Subscription.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            subscription_id: <p>The unique identifier of the Subscription.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            subscription_id (str): <p>The unique identifier of the Subscription.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -953,10 +953,10 @@ class AsyncConnectHealthClient:
         """<p>Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>Datasets are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            type: <p>Returns only datasets of this type.</p>
-            next_token: <p>The token for the next page of results, from a previous ListDatasets response. If you don't specify a value, the operation returns the first page of results.</p>
-            max_results: <p>The maximum number of datasets to return in one page. The default is 100.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            type (capo_connecthealth.types.dataset_type.DatasetType, optional): <p>Returns only datasets of this type.</p>
+            next_token (str, optional): <p>The token for the next page of results, from a previous ListDatasets response. If you don't specify a value, the operation returns the first page of results.</p>
+            max_results (int, optional): <p>The maximum number of datasets to return in one page. The default is 100.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1040,9 +1040,9 @@ class AsyncConnectHealthClient:
         """<p>Lists Domains for a given account.</p>
 
         Args:
-            status: <p>Filter by Domain status.</p>
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>Token for pagination.</p>
+            status (capo_connecthealth.types.domain_status.DomainStatus, optional): <p>Filter by Domain status.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
 
         Raises:
             capo_connecthealth.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1117,9 +1117,9 @@ class AsyncConnectHealthClient:
         """<p>Lists all Subscriptions within a Domain.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>Token for pagination.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Token for pagination.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1196,7 +1196,7 @@ class AsyncConnectHealthClient:
         """<p>Lists the tags associated with the specified resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to list tags for</p>
+            resource_arn (str): <p>The ARN of the resource to list tags for</p>
 
         Raises:
             capo_connecthealth.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1253,13 +1253,13 @@ class AsyncConnectHealthClient:
         """<p>Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text. Call GetMedicalCodingJob to check the status of the job. When the job succeeds, Amazon Connect Health writes the results to the output Amazon S3 location.</p> <p>To tailor the codes to your organization, specify an ACTIVE medical coding dataset in the Domain. If you don't specify a dataset, the job uses the general medical coding knowledge base.</p> <p>Medical coding jobs are in preview release and are subject to change.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            text: <p>The clinical text to generate medical codes for, such as a clinical note.</p>
-            patient_context: <p>Patient context for the job. Providing this information can improve the accuracy of the medical codes.</p>
-            encounter_context: <p>Encounter context for the job. Providing this information can improve the accuracy of the medical codes.</p>
-            output_data_config: <p>The output configuration for the job.</p>
-            dataset_id: <p>The unique identifier of an ACTIVE medical coding dataset in the Domain to code against. If you don't specify a dataset, the job uses the general medical coding knowledge base.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            text (str): <p>The clinical text to generate medical codes for, such as a clinical note.</p>
+            patient_context (capo_connecthealth.types.medical_codes_patient_context.MedicalCodesPatientContext, optional): <p>Patient context for the job. Providing this information can improve the accuracy of the medical codes.</p>
+            encounter_context (capo_connecthealth.types.medical_codes_encounter_context.MedicalCodesEncounterContext, optional): <p>Encounter context for the job. Providing this information can improve the accuracy of the medical codes.</p>
+            output_data_config (capo_connecthealth.types.medical_coding_output_data_config.MedicalCodingOutputDataConfig): <p>The output configuration for the job.</p>
+            dataset_id (str, optional): <p>The unique identifier of an ACTIVE medical coding dataset in the Domain to code against. If you don't specify a dataset, the job uses the general medical coding knowledge base.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1340,13 +1340,13 @@ class AsyncConnectHealthClient:
         """<p>Starts a new Medical Scribe listening session for real-time audio transcription</p>
 
         Args:
-            session_id: <p>The Session identifier</p>
-            domain_id: <p>The Domain identifier</p>
-            subscription_id: <p>The Subscription identifier</p>
-            language_code: <p>The Language Code for the audio in the session</p>
-            media_sample_rate_hertz: <p>The sample rate of the input audio</p>
-            media_encoding: <p>The encoding for the input audio</p>
-            input_stream: <p/>
+            session_id (str): <p>The Session identifier</p>
+            domain_id (str): <p>The Domain identifier</p>
+            subscription_id (str): <p>The Subscription identifier</p>
+            language_code (capo_connecthealth.types.medical_scribe_language_code.MedicalScribeLanguageCode): <p>The Language Code for the audio in the session</p>
+            media_sample_rate_hertz (int): <p>The sample rate of the input audio</p>
+            media_encoding (capo_connecthealth.types.medical_scribe_media_encoding.MedicalScribeMediaEncoding): <p>The encoding for the input audio</p>
+            input_stream (AsyncIterator[capo_connecthealth.types.medical_scribe_input_stream._MedicalScribeInputStream] | capo_connecthealth.types.medical_scribe_input_stream._MedicalScribeInputStream, optional): <p/>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1439,14 +1439,14 @@ class AsyncConnectHealthClient:
         """<p>Starts a new patient insights job.</p>
 
         Args:
-            domain_id: <p/>
-            patient_context: <p/>
-            insights_context: <p/>
-            encounter_context: <p/>
-            user_context: <p/>
-            input_data_config: <p/>
-            output_data_config: <p/>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            domain_id (str): <p/>
+            patient_context (capo_connecthealth.types.patient_insights_patient_context.PatientInsightsPatientContext): <p/>
+            insights_context (capo_connecthealth.types.insights_context.InsightsContext): <p/>
+            encounter_context (capo_connecthealth.types.patient_insights_encounter_context.PatientInsightsEncounterContext): <p/>
+            user_context (capo_connecthealth.types.user_context.UserContext): <p/>
+            input_data_config (capo_connecthealth.types.input_data_config.InputDataConfig): <p/>
+            output_data_config (capo_connecthealth.types.output_data_config.OutputDataConfig): <p/>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1531,14 +1531,14 @@ class AsyncConnectHealthClient:
         """<p>Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the parent Domain.</p>
-            artifact_source_id: <p>The identifier of the artifact source. For a clinical document, this is the session ID. For a set of medical codes, this is the medical coding job ID.</p>
-            subscription_id: <p>The unique identifier of the Subscription.</p>
-            artifact_type: <p>The type of artifact that you submit feedback for. The following values are valid:</p> <ul> <li> <p>CLINICAL_DOC is the clinical document generated for an ambient documentation session.</p> </li> <li> <p>MEDICAL_CODES is the set of medical codes generated by a medical coding job.</p> </li> </ul>
-            signed_artifact_s3_uri: <p>The Amazon Simple Storage Service (Amazon S3) URI of the final artifact that the clinician signed.</p>
-            generated_artifact_s3_uri: <p>The Amazon S3 URI of the clinical document or set of medical codes that Amazon Connect Health generated.</p>
-            comments: <p>Optional comments about the feedback.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            domain_id (str): <p>The unique identifier of the parent Domain.</p>
+            artifact_source_id (str): <p>The identifier of the artifact source. For a clinical document, this is the session ID. For a set of medical codes, this is the medical coding job ID.</p>
+            subscription_id (str, optional): <p>The unique identifier of the Subscription.</p>
+            artifact_type (capo_connecthealth.types.feedback_artifact_type.FeedbackArtifactType): <p>The type of artifact that you submit feedback for. The following values are valid:</p> <ul> <li> <p>CLINICAL_DOC is the clinical document generated for an ambient documentation session.</p> </li> <li> <p>MEDICAL_CODES is the set of medical codes generated by a medical coding job.</p> </li> </ul>
+            signed_artifact_s3_uri (str): <p>The Amazon Simple Storage Service (Amazon S3) URI of the final artifact that the clinician signed.</p>
+            generated_artifact_s3_uri (str, optional): <p>The Amazon S3 URI of the clinical document or set of medical codes that Amazon Connect Health generated.</p>
+            comments (str, optional): <p>Optional comments about the feedback.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
 
         Raises:
             capo_connecthealth.errors.access_denied_exception.AccessDeniedException: <p>This error is thrown when the client does not supply proper credentials to the API.</p>
@@ -1611,8 +1611,8 @@ class AsyncConnectHealthClient:
         """<p>Associates the specified tags with the specified resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to tag</p>
-            tags: <p>The tags to add to the resource</p>
+            resource_arn (str): <p>The ARN of the resource to tag</p>
+            tags (dict[str, str]): <p>The tags to add to the resource</p>
 
         Raises:
             capo_connecthealth.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1657,8 +1657,8 @@ class AsyncConnectHealthClient:
         """<p>Removes the specified tags from the specified resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to untag</p>
-            tag_keys: <p>The tag keys to remove from the resource</p>
+            resource_arn (str): <p>The ARN of the resource to untag</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource</p>
 
         Raises:
             capo_connecthealth.errors.UnknownServiceError: The service returned an error code this client does not model.

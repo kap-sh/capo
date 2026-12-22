@@ -274,9 +274,9 @@ class AsyncApplicationInsightsClient:
         """<p>Adds a workload to a component. Each component can have at most five workloads.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            workload_configuration: <p>The configuration settings of the workload. The value is the escaped JSON of the configuration.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            workload_configuration (capo_application_insights.types.workload_configuration.WorkloadConfiguration): <p>The configuration settings of the workload. The value is the escaped JSON of the configuration.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -366,16 +366,16 @@ class AsyncApplicationInsightsClient:
         """<p>Adds an application that is created from a resource group.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            ops_center_enabled: <p> When set to <code>true</code>, creates opsItems for any problems detected on an application. </p>
-            cwe_monitor_enabled: <p> Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as <code>instance terminated</code>, <code>failed deployment</code>, and others. </p>
-            ops_item_sns_topic_arn: <p> The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem. </p>
-            sns_notification_arn: <p> The SNS notification topic ARN. </p>
-            tags: <p>List of tags to add to the application. tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
-            auto_config_enabled: <p> Indicates whether Application Insights automatically configures unmonitored resources in the resource group. </p>
-            auto_create: <p> Configures all of the resources in the resource group by applying the recommended configurations. </p>
-            grouping_type: <p>Application Insights can create applications based on a resource group or on an account. To create an account-based application using all of the resources in the account, set this parameter to <code>ACCOUNT_BASED</code>. </p>
-            attach_missing_permission: <p>If set to true, the managed policies for SSM and CW will be attached to the instance roles if they are missing.</p>
+            resource_group_name (str, optional): <p>The name of the resource group.</p>
+            ops_center_enabled (bool, optional): <p> When set to <code>true</code>, creates opsItems for any problems detected on an application. </p>
+            cwe_monitor_enabled (bool, optional): <p> Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as <code>instance terminated</code>, <code>failed deployment</code>, and others. </p>
+            ops_item_sns_topic_arn (str, optional): <p> The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem. </p>
+            sns_notification_arn (str, optional): <p> The SNS notification topic ARN. </p>
+            tags (list[capo_application_insights.types.tag.Tag], optional): <p>List of tags to add to the application. tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            auto_config_enabled (bool, optional): <p> Indicates whether Application Insights automatically configures unmonitored resources in the resource group. </p>
+            auto_create (bool, optional): <p> Configures all of the resources in the resource group by applying the recommended configurations. </p>
+            grouping_type (capo_application_insights.types.grouping_type.GroupingType, optional): <p>Application Insights can create applications based on a resource group or on an account. To create an account-based application using all of the resources in the account, set this parameter to <code>ACCOUNT_BASED</code>. </p>
+            attach_missing_permission (bool, optional): <p>If set to true, the managed policies for SSM and CW will be attached to the instance roles if they are missing.</p>
 
         Raises:
             capo_application_insights.errors.access_denied_exception.AccessDeniedException: <p> User does not have permissions to perform this action. </p>
@@ -458,9 +458,9 @@ class AsyncApplicationInsightsClient:
         """<p>Creates a custom component by grouping similar standalone instances to monitor.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            resource_list: <p>The list of resource ARNs that belong to the component.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            resource_list (list[str]): <p>The list of resource ARNs that belong to the component.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -527,11 +527,11 @@ class AsyncApplicationInsightsClient:
         """<p>Adds an log pattern to a <code>LogPatternSet</code>.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            pattern_set_name: <p>The name of the log pattern set.</p>
-            pattern_name: <p>The name of the log pattern.</p>
-            pattern: <p>The log pattern. The pattern must be DFA compatible. Patterns that utilize forward lookahead or backreference constructions are not supported.</p>
-            rank: <p>Rank of the log pattern. Must be a value between <code>1</code> and <code>1,000,000</code>. The patterns are sorted by rank, so we recommend that you set your highest priority patterns with the lowest rank. A pattern of rank <code>1</code> will be the first to get matched to a log line. A pattern of rank <code>1,000,000</code> will be last to get matched. When you configure custom log patterns from the console, a <code>Low</code> severity pattern translates to a <code>750,000</code> rank. A <code>Medium</code> severity pattern translates to a <code>500,000</code> rank. And a <code>High</code> severity pattern translates to a <code>250,000</code> rank. Rank values less than <code>1</code> or greater than <code>1,000,000</code> are reserved for Amazon Web Services provided patterns. </p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            pattern_set_name (str): <p>The name of the log pattern set.</p>
+            pattern_name (str): <p>The name of the log pattern.</p>
+            pattern (str): <p>The log pattern. The pattern must be DFA compatible. Patterns that utilize forward lookahead or backreference constructions are not supported.</p>
+            rank (int): <p>Rank of the log pattern. Must be a value between <code>1</code> and <code>1,000,000</code>. The patterns are sorted by rank, so we recommend that you set your highest priority patterns with the lowest rank. A pattern of rank <code>1</code> will be the first to get matched to a log line. A pattern of rank <code>1,000,000</code> will be last to get matched. When you configure custom log patterns from the console, a <code>Low</code> severity pattern translates to a <code>750,000</code> rank. A <code>Medium</code> severity pattern translates to a <code>500,000</code> rank. And a <code>High</code> severity pattern translates to a <code>250,000</code> rank. Rank values less than <code>1</code> or greater than <code>1,000,000</code> are reserved for Amazon Web Services provided patterns. </p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -596,7 +596,7 @@ class AsyncApplicationInsightsClient:
         """<p>Removes the specified application from monitoring. Does not delete the application.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
 
         Raises:
             capo_application_insights.errors.bad_request_exception.BadRequestException: <p>The request is not understood by the server.</p>
@@ -658,8 +658,8 @@ class AsyncApplicationInsightsClient:
         """<p>Ungroups a custom component. When you ungroup custom components, all applicable monitors that are set up for the component are removed and the instances revert to their standalone status.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -722,9 +722,9 @@ class AsyncApplicationInsightsClient:
         """<p>Removes the specified log pattern from a <code>LogPatternSet</code>.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            pattern_set_name: <p>The name of the log pattern set.</p>
-            pattern_name: <p>The name of the log pattern.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            pattern_set_name (str): <p>The name of the log pattern set.</p>
+            pattern_name (str): <p>The name of the log pattern.</p>
 
         Raises:
             capo_application_insights.errors.bad_request_exception.BadRequestException: <p>The request is not understood by the server.</p>
@@ -790,8 +790,8 @@ class AsyncApplicationInsightsClient:
         """<p>Describes the application.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -857,9 +857,9 @@ class AsyncApplicationInsightsClient:
         """<p>Describes a component and lists the resources that are grouped together in a component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -926,9 +926,9 @@ class AsyncApplicationInsightsClient:
         """<p>Describes the monitoring configuration of the component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -999,11 +999,11 @@ class AsyncApplicationInsightsClient:
         """<p>Describes the recommended monitoring configuration of the component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            tier: <p>The tier of the application component.</p>
-            workload_name: <p>The name of the workload. The name of the workload is required when the tier of the application component is <code>SAP_ASE_SINGLE_NODE</code> or <code>SAP_ASE_HIGH_AVAILABILITY</code>.</p>
-            recommendation_type: <p>The recommended configuration type.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            tier (capo_application_insights.types.tier.Tier): <p>The tier of the application component.</p>
+            workload_name (str, optional): <p>The name of the workload. The name of the workload is required when the tier of the application component is <code>SAP_ASE_SINGLE_NODE</code> or <code>SAP_ASE_HIGH_AVAILABILITY</code>.</p>
+            recommendation_type (capo_application_insights.types.recommendation_type.RecommendationType, optional): <p>The recommended configuration type.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1075,10 +1075,10 @@ class AsyncApplicationInsightsClient:
         """<p>Describe a specific log pattern from a <code>LogPatternSet</code>.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            pattern_set_name: <p>The name of the log pattern set.</p>
-            pattern_name: <p>The name of the log pattern.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            pattern_set_name (str): <p>The name of the log pattern set.</p>
+            pattern_name (str): <p>The name of the log pattern.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1145,8 +1145,8 @@ class AsyncApplicationInsightsClient:
         """<p>Describes an anomaly or error with the application.</p>
 
         Args:
-            observation_id: <p>The ID of the observation.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            observation_id (str): <p>The ID of the observation.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1211,8 +1211,8 @@ class AsyncApplicationInsightsClient:
         """<p>Describes an application problem.</p>
 
         Args:
-            problem_id: <p>The ID of the problem.</p>
-            account_id: <p>The Amazon Web Services account ID for the owner of the resource group affected by the problem.</p>
+            problem_id (str): <p>The ID of the problem.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the owner of the resource group affected by the problem.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1277,8 +1277,8 @@ class AsyncApplicationInsightsClient:
         """<p>Describes the anomalies or errors associated with the problem.</p>
 
         Args:
-            problem_id: <p>The ID of the problem.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            problem_id (str): <p>The ID of the problem.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1345,10 +1345,10 @@ class AsyncApplicationInsightsClient:
         """<p>Describes a workload and its configuration.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            workload_id: <p>The ID of the workload.</p>
-            account_id: <p>The Amazon Web Services account ID for the workload owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            workload_id (str): <p>The ID of the workload.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the workload owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1420,9 +1420,9 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the IDs of the applications that you are monitoring. </p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1522,10 +1522,10 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the auto-grouped, standalone, and custom components of the application.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1639,13 +1639,13 @@ class AsyncApplicationInsightsClient:
         """<p> Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by Application Insights. Examples of events represented are: </p> <ul> <li> <p>INFO: creating a new alarm or updating an alarm threshold.</p> </li> <li> <p>WARN: alarm not created due to insufficient data points used to predict thresholds.</p> </li> <li> <p>ERROR: alarm not created due to permission errors or exceeding quotas. </p> </li> </ul>
 
         Args:
-            resource_group_name: <p>Resource group to which the application belongs. </p>
-            start_time: <p>The start time of the event. </p>
-            end_time: <p>The end time of the event.</p>
-            event_status: <p>The status of the configuration update event. Possible values include INFO, WARN, and ERROR.</p>
-            max_results: <p> The maximum number of results returned by <code>ListConfigurationHistory</code> in paginated output. When this parameter is used, <code>ListConfigurationHistory</code> returns only <code>MaxResults</code> in a single page along with a <code>NextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>ListConfigurationHistory</code> request with the returned <code>NextToken</code> value. If this parameter is not used, then <code>ListConfigurationHistory</code> returns all results. </p>
-            next_token: <p>The <code>NextToken</code> value returned from a previous paginated <code>ListConfigurationHistory</code> request where <code>MaxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>NextToken</code> value. This value is <code>null</code> when there are no more results to return.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str, optional): <p>Resource group to which the application belongs. </p>
+            start_time (datetime.datetime, optional): <p>The start time of the event. </p>
+            end_time (datetime.datetime, optional): <p>The end time of the event.</p>
+            event_status (capo_application_insights.types.configuration_event_status.ConfigurationEventStatus, optional): <p>The status of the configuration update event. Possible values include INFO, WARN, and ERROR.</p>
+            max_results (int, optional): <p> The maximum number of results returned by <code>ListConfigurationHistory</code> in paginated output. When this parameter is used, <code>ListConfigurationHistory</code> returns only <code>MaxResults</code> in a single page along with a <code>NextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>ListConfigurationHistory</code> request with the returned <code>NextToken</code> value. If this parameter is not used, then <code>ListConfigurationHistory</code> returns all results. </p>
+            next_token (str, optional): <p>The <code>NextToken</code> value returned from a previous paginated <code>ListConfigurationHistory</code> request where <code>MaxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>NextToken</code> value. This value is <code>null</code> when there are no more results to return.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1771,11 +1771,11 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the log patterns in the specific log <code>LogPatternSet</code>.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            pattern_set_name: <p>The name of the log pattern set.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            pattern_set_name (str, optional): <p>The name of the log pattern set.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -1886,10 +1886,10 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the log pattern sets in the specific application.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2006,14 +2006,14 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the problems with your application.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID for the resource group owner.</p>
-            resource_group_name: <p>The name of the resource group.</p>
-            start_time: <p>The time when the problem was detected, in epoch seconds. If you don't specify a time frame for the request, problems within the past seven days are returned.</p>
-            end_time: <p>The time when the problem ended, in epoch seconds. If not specified, problems within the past seven days are returned.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            component_name: <p> The name of the component. </p>
-            visibility: <p>Specifies whether or not you can view the problem. If not specified, visible and ignored problems are returned.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID for the resource group owner.</p>
+            resource_group_name (str, optional): <p>The name of the resource group.</p>
+            start_time (datetime.datetime, optional): <p>The time when the problem was detected, in epoch seconds. If you don't specify a time frame for the request, problems within the past seven days are returned.</p>
+            end_time (datetime.datetime, optional): <p>The time when the problem ended, in epoch seconds. If not specified, problems within the past seven days are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            component_name (str, optional): <p> The name of the component. </p>
+            visibility (capo_application_insights.types.visibility.Visibility, optional): <p>Specifies whether or not you can view the problem. If not specified, visible and ignored problems are returned.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2133,7 +2133,7 @@ class AsyncApplicationInsightsClient:
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified application. A <i>tag</i> is a label that you optionally define and associate with an application. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the application that you want to retrieve tag information for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the application that you want to retrieve tag information for.</p>
 
         Raises:
             capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource does not exist in the customer account.</p>
@@ -2204,11 +2204,11 @@ class AsyncApplicationInsightsClient:
         """<p>Lists the workloads that are configured on a given component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            account_id: <p>The Amazon Web Services account ID of the owner of the workload.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            account_id (str, optional): <p>The Amazon Web Services account ID of the owner of the workload.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2309,9 +2309,9 @@ class AsyncApplicationInsightsClient:
         """<p>Remove workload from a component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            workload_id: <p>The ID of the workload.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            workload_id (str): <p>The ID of the workload.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2374,8 +2374,8 @@ class AsyncApplicationInsightsClient:
         """<p>Add one or more tags (keys and values) to a specified application. A <i>tag</i> is a label that you optionally define and associate with an application. Tags can help you categorize and manage application in different ways, such as by purpose, owner, environment, or other criteria. </p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the application that you want to add one or more tags to.</p>
-            tags: <p>A list of tags that to add to the application. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the application that you want to add one or more tags to.</p>
+            tags (list[capo_application_insights.types.tag.Tag]): <p>A list of tags that to add to the application. A tag consists of a required tag key (<code>Key</code>) and an associated tag value (<code>Value</code>). The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource does not exist in the customer account.</p>
@@ -2439,8 +2439,8 @@ class AsyncApplicationInsightsClient:
         """<p>Remove one or more tags (keys and values) from a specified application.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the application that you want to remove one or more tags from.</p>
-            tag_keys: <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the application, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the application that you want to remove one or more tags from.</p>
+            tag_keys (list[str]): <p>The tags (tag keys) that you want to remove from the resource. When you specify a tag key, the action removes both that key and its associated tag value.</p> <p>To remove more than one tag from the application, append the <code>TagKeys</code> parameter and argument for each additional tag to remove, separated by an ampersand. </p>
 
         Raises:
             capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource does not exist in the customer account.</p>
@@ -2521,14 +2521,14 @@ class AsyncApplicationInsightsClient:
         """<p>Updates the application.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            ops_center_enabled: <p> When set to <code>true</code>, creates opsItems for any problems detected on an application. </p>
-            cwe_monitor_enabled: <p> Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as <code>instance terminated</code>, <code>failed deployment</code>, and others. </p>
-            ops_item_sns_topic_arn: <p> The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.</p>
-            sns_notification_arn: <p> The SNS topic ARN. Allows you to receive SNS notifications for updates and issues with an application. </p>
-            remove_sns_topic: <p> Disassociates the SNS topic from the opsItem created for detected problems.</p>
-            auto_config_enabled: <p> Turns auto-configuration on or off. </p>
-            attach_missing_permission: <p>If set to true, the managed policies for SSM and CW will be attached to the instance roles if they are missing.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            ops_center_enabled (bool, optional): <p> When set to <code>true</code>, creates opsItems for any problems detected on an application. </p>
+            cwe_monitor_enabled (bool, optional): <p> Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as <code>instance terminated</code>, <code>failed deployment</code>, and others. </p>
+            ops_item_sns_topic_arn (str, optional): <p> The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.</p>
+            sns_notification_arn (str, optional): <p> The SNS topic ARN. Allows you to receive SNS notifications for updates and issues with an application. </p>
+            remove_sns_topic (bool, optional): <p> Disassociates the SNS topic from the opsItem created for detected problems.</p>
+            auto_config_enabled (bool, optional): <p> Turns auto-configuration on or off. </p>
+            attach_missing_permission (bool, optional): <p>If set to true, the managed policies for SSM and CW will be attached to the instance roles if they are missing.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2609,10 +2609,10 @@ class AsyncApplicationInsightsClient:
         """<p>Updates the custom component name and/or the list of resources that make up the component.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            new_component_name: <p>The new name of the component.</p>
-            resource_list: <p>The list of resource ARNs that belong to the component.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            new_component_name (str, optional): <p>The new name of the component.</p>
+            resource_list (list[str], optional): <p>The list of resource ARNs that belong to the component.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2687,12 +2687,12 @@ class AsyncApplicationInsightsClient:
         """<p>Updates the monitoring configurations for the component. The configuration input parameter is an escaped JSON of the configuration and should match the schema of what is returned by <code>DescribeComponentConfigurationRecommendation</code>. </p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p>The name of the component.</p>
-            monitor: <p>Indicates whether the application component is monitored.</p>
-            tier: <p>The tier of the application component.</p>
-            component_configuration: <p>The configuration settings of the component. The value is the escaped JSON of the configuration. For more information about the JSON format, see <a href="https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/working-with-json.html">Working with JSON</a>. You can send a request to <code>DescribeComponentConfigurationRecommendation</code> to see the recommended configuration for a component. For the complete format of the component configuration file, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/component-config.html">Component Configuration</a>.</p>
-            auto_config_enabled: <p> Automatically configures the component by applying the recommended configurations. </p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p>The name of the component.</p>
+            monitor (bool, optional): <p>Indicates whether the application component is monitored.</p>
+            tier (capo_application_insights.types.tier.Tier, optional): <p>The tier of the application component.</p>
+            component_configuration (str, optional): <p>The configuration settings of the component. The value is the escaped JSON of the configuration. For more information about the JSON format, see <a href="https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/working-with-json.html">Working with JSON</a>. You can send a request to <code>DescribeComponentConfigurationRecommendation</code> to see the recommended configuration for a component. For the complete format of the component configuration file, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/component-config.html">Component Configuration</a>.</p>
+            auto_config_enabled (bool, optional): <p> Automatically configures the component by applying the recommended configurations. </p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2770,11 +2770,11 @@ class AsyncApplicationInsightsClient:
         """<p>Adds a log pattern to a <code>LogPatternSet</code>.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            pattern_set_name: <p>The name of the log pattern set.</p>
-            pattern_name: <p>The name of the log pattern.</p>
-            pattern: <p>The log pattern. The pattern must be DFA compatible. Patterns that utilize forward lookahead or backreference constructions are not supported.</p>
-            rank: <p>Rank of the log pattern. Must be a value between <code>1</code> and <code>1,000,000</code>. The patterns are sorted by rank, so we recommend that you set your highest priority patterns with the lowest rank. A pattern of rank <code>1</code> will be the first to get matched to a log line. A pattern of rank <code>1,000,000</code> will be last to get matched. When you configure custom log patterns from the console, a <code>Low</code> severity pattern translates to a <code>750,000</code> rank. A <code>Medium</code> severity pattern translates to a <code>500,000</code> rank. And a <code>High</code> severity pattern translates to a <code>250,000</code> rank. Rank values less than <code>1</code> or greater than <code>1,000,000</code> are reserved for Amazon Web Services provided patterns. </p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            pattern_set_name (str): <p>The name of the log pattern set.</p>
+            pattern_name (str): <p>The name of the log pattern.</p>
+            pattern (str, optional): <p>The log pattern. The pattern must be DFA compatible. Patterns that utilize forward lookahead or backreference constructions are not supported.</p>
+            rank (int, optional): <p>Rank of the log pattern. Must be a value between <code>1</code> and <code>1,000,000</code>. The patterns are sorted by rank, so we recommend that you set your highest priority patterns with the lowest rank. A pattern of rank <code>1</code> will be the first to get matched to a log line. A pattern of rank <code>1,000,000</code> will be last to get matched. When you configure custom log patterns from the console, a <code>Low</code> severity pattern translates to a <code>750,000</code> rank. A <code>Medium</code> severity pattern translates to a <code>500,000</code> rank. And a <code>High</code> severity pattern translates to a <code>250,000</code> rank. Rank values less than <code>1</code> or greater than <code>1,000,000</code> are reserved for Amazon Web Services provided patterns. </p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2849,9 +2849,9 @@ class AsyncApplicationInsightsClient:
         """<p>Updates the visibility of the problem or specifies the problem as <code>RESOLVED</code>.</p>
 
         Args:
-            problem_id: <p>The ID of the problem.</p>
-            update_status: <p>The status of the problem. Arguments can be passed for only problems that show a status of <code>RECOVERING</code>.</p>
-            visibility: <p>The visibility of a problem. When you pass a value of <code>IGNORED</code>, the problem is removed from the default view, and all notifications for the problem are suspended. When <code>VISIBLE</code> is passed, the <code>IGNORED</code> action is reversed.</p>
+            problem_id (str): <p>The ID of the problem.</p>
+            update_status (capo_application_insights.types.update_status.UpdateStatus, optional): <p>The status of the problem. Arguments can be passed for only problems that show a status of <code>RECOVERING</code>.</p>
+            visibility (capo_application_insights.types.visibility.Visibility, optional): <p>The visibility of a problem. When you pass a value of <code>IGNORED</code>, the problem is removed from the default view, and all notifications for the problem are suspended. When <code>VISIBLE</code> is passed, the <code>IGNORED</code> action is reversed.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>
@@ -2920,10 +2920,10 @@ class AsyncApplicationInsightsClient:
         """<p>Adds a workload to a component. Each component can have at most five workloads.</p>
 
         Args:
-            resource_group_name: <p>The name of the resource group.</p>
-            component_name: <p> The name of the component. </p>
-            workload_id: <p>The ID of the workload.</p>
-            workload_configuration: <p>The configuration settings of the workload. The value is the escaped JSON of the configuration.</p>
+            resource_group_name (str): <p>The name of the resource group.</p>
+            component_name (str): <p> The name of the component. </p>
+            workload_id (str, optional): <p>The ID of the workload.</p>
+            workload_configuration (capo_application_insights.types.workload_configuration.WorkloadConfiguration): <p>The configuration settings of the workload. The value is the escaped JSON of the configuration.</p>
 
         Raises:
             capo_application_insights.errors.internal_server_exception.InternalServerException: <p>The server encountered an internal error and is unable to complete the request.</p>

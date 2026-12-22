@@ -51,10 +51,10 @@ class ConnectorResource:
         """<p>Create Connector.</p>
 
         Args:
-            name: <p>Create Connector request name.</p>
-            ssm_instance_id: <p>Create Connector request SSM instance ID.</p>
-            tags: <p>Create Connector request tags.</p>
-            ssm_command_config: <p>Create Connector request SSM command config.</p>
+            name (str): <p>Create Connector request name.</p>
+            ssm_instance_id (str): <p>Create Connector request SSM instance ID.</p>
+            tags (dict[str, str], optional): <p>Create Connector request tags.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Create Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -126,9 +126,9 @@ class ConnectorResource:
         """<p>Update Connector.</p>
 
         Args:
-            connector_id: <p>Update Connector request connector ID.</p>
-            name: <p>Update Connector request name.</p>
-            ssm_command_config: <p>Update Connector request SSM command config.</p>
+            connector_id (str): <p>Update Connector request connector ID.</p>
+            name (str, optional): <p>Update Connector request name.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Update Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -185,7 +185,7 @@ class ConnectorResource:
         """<p>Delete Connector.</p>
 
         Args:
-            connector_id: <p>Delete Connector request connector ID.</p>
+            connector_id (str): <p>Delete Connector request connector ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -234,9 +234,9 @@ class ConnectorResource:
         """<p>List Connectors.</p>
 
         Args:
-            filters: <p>List Connectors Request filters.</p>
-            max_results: <p>List Connectors Request max results.</p>
-            next_token: <p>List Connectors Request next token.</p>
+            filters (capo_mgn.types.list_connectors_request_filters.ListConnectorsRequestFilters, optional): <p>List Connectors Request filters.</p>
+            max_results (int, optional): <p>List Connectors Request max results.</p>
+            next_token (str, optional): <p>List Connectors Request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -304,10 +304,10 @@ class AsyncConnectorResource:
         """<p>Create Connector.</p>
 
         Args:
-            name: <p>Create Connector request name.</p>
-            ssm_instance_id: <p>Create Connector request SSM instance ID.</p>
-            tags: <p>Create Connector request tags.</p>
-            ssm_command_config: <p>Create Connector request SSM command config.</p>
+            name (str): <p>Create Connector request name.</p>
+            ssm_instance_id (str): <p>Create Connector request SSM instance ID.</p>
+            tags (dict[str, str], optional): <p>Create Connector request tags.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Create Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -380,9 +380,9 @@ class AsyncConnectorResource:
         """<p>Update Connector.</p>
 
         Args:
-            connector_id: <p>Update Connector request connector ID.</p>
-            name: <p>Update Connector request name.</p>
-            ssm_command_config: <p>Update Connector request SSM command config.</p>
+            connector_id (str): <p>Update Connector request connector ID.</p>
+            name (str, optional): <p>Update Connector request name.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Update Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -440,7 +440,7 @@ class AsyncConnectorResource:
         """<p>Delete Connector.</p>
 
         Args:
-            connector_id: <p>Delete Connector request connector ID.</p>
+            connector_id (str): <p>Delete Connector request connector ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -490,9 +490,9 @@ class AsyncConnectorResource:
         """<p>List Connectors.</p>
 
         Args:
-            filters: <p>List Connectors Request filters.</p>
-            max_results: <p>List Connectors Request max results.</p>
-            next_token: <p>List Connectors Request next token.</p>
+            filters (capo_mgn.types.list_connectors_request_filters.ListConnectorsRequestFilters, optional): <p>List Connectors Request filters.</p>
+            max_results (int, optional): <p>List Connectors Request max results.</p>
+            next_token (str, optional): <p>List Connectors Request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>

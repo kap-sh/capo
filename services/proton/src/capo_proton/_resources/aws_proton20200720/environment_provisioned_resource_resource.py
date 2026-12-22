@@ -41,8 +41,8 @@ class EnvironmentProvisionedResourceResource:
         """<p>List the provisioned resources for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -101,8 +101,8 @@ class AsyncEnvironmentProvisionedResourceResource:
         """<p>List the provisioned resources for your environment.</p>
 
         Args:
-            environment_name: <p>The environment name.</p>
-            next_token: <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
+            environment_name (str): <p>The environment name.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next environment provisioned resource in the array of environment provisioned resources, after the list of environment provisioned resources that was previously requested.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

@@ -59,12 +59,12 @@ class ServiceTemplateResource:
         """<p>Create a service template. The administrator creates a service template to define standardized infrastructure and an optional CI/CD service pipeline. Developers, in turn, select the service template from Proton. If the selected service template includes a service pipeline definition, they provide a link to their source code repository. Proton then deploys and manages the infrastructure defined by the selected service template. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Proton templates</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the service template.</p>
-            display_name: <p>The name of the service template as displayed in the developer interface.</p>
-            description: <p>A description of the service template.</p>
-            encryption_key: <p>A customer provided encryption key that's used to encrypt data.</p>
-            pipeline_provisioning: <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the service template.</p>
+            display_name (str, optional): <p>The name of the service template as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that's used to encrypt data.</p>
+            pipeline_provisioning (str, optional): <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -147,7 +147,7 @@ class ServiceTemplateResource:
         """<p>Get detailed data for a service template.</p>
 
         Args:
-            name: <p>The name of the service template that you want to get detailed data for.</p>
+            name (str): <p>The name of the service template that you want to get detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -208,9 +208,9 @@ class ServiceTemplateResource:
         """<p>Update a service template.</p>
 
         Args:
-            name: <p>The name of the service template to update.</p>
-            display_name: <p>The name of the service template to update that's displayed in the developer interface.</p>
-            description: <p>A description of the service template update.</p>
+            name (str): <p>The name of the service template to update.</p>
+            display_name (str, optional): <p>The name of the service template to update that's displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -287,7 +287,7 @@ class ServiceTemplateResource:
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>
 
         Args:
-            name: <p>The name of the service template to delete.</p>
+            name (str): <p>The name of the service template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -350,8 +350,8 @@ class ServiceTemplateResource:
         """<p>List service templates with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
-            max_results: <p>The maximum number of service templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -423,12 +423,12 @@ class AsyncServiceTemplateResource:
         """<p>Create a service template. The administrator creates a service template to define standardized infrastructure and an optional CI/CD service pipeline. Developers, in turn, select the service template from Proton. If the selected service template includes a service pipeline definition, they provide a link to their source code repository. Proton then deploys and manages the infrastructure defined by the selected service template. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html">Proton templates</a> in the <i>Proton User Guide</i>.</p>
 
         Args:
-            name: <p>The name of the service template.</p>
-            display_name: <p>The name of the service template as displayed in the developer interface.</p>
-            description: <p>A description of the service template.</p>
-            encryption_key: <p>A customer provided encryption key that's used to encrypt data.</p>
-            pipeline_provisioning: <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            name (str): <p>The name of the service template.</p>
+            display_name (str, optional): <p>The name of the service template as displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template.</p>
+            encryption_key (str, optional): <p>A customer provided encryption key that's used to encrypt data.</p>
+            pipeline_provisioning (str, optional): <p>By default, Proton provides a service pipeline for your service. When this parameter is included, it indicates that an Proton service pipeline <i>isn't</i> provided for your service. After it's included, it <i>can't</i> be changed. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles">Template bundles</a> in the <i>Proton User Guide</i>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service template. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -512,7 +512,7 @@ class AsyncServiceTemplateResource:
         """<p>Get detailed data for a service template.</p>
 
         Args:
-            name: <p>The name of the service template that you want to get detailed data for.</p>
+            name (str): <p>The name of the service template that you want to get detailed data for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -574,9 +574,9 @@ class AsyncServiceTemplateResource:
         """<p>Update a service template.</p>
 
         Args:
-            name: <p>The name of the service template to update.</p>
-            display_name: <p>The name of the service template to update that's displayed in the developer interface.</p>
-            description: <p>A description of the service template update.</p>
+            name (str): <p>The name of the service template to update.</p>
+            display_name (str, optional): <p>The name of the service template to update that's displayed in the developer interface.</p>
+            description (str, optional): <p>A description of the service template update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -654,7 +654,7 @@ class AsyncServiceTemplateResource:
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>
 
         Args:
-            name: <p>The name of the service template to delete.</p>
+            name (str): <p>The name of the service template to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -718,8 +718,8 @@ class AsyncServiceTemplateResource:
         """<p>List service templates with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
-            max_results: <p>The maximum number of service templates to list.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service template in the array of service templates, after the list of service templates previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service templates to list.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

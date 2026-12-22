@@ -231,9 +231,9 @@ class SigninClient:
         """Revokes up to five sign-in sessions. A revoked session can no longer be refreshed. Revoking a session that is already revoked succeeds. Each session must belong to the identity specified by principalArn, or to the caller if principalArn is omitted. Failures for individual sessions are returned in the errors list and do not fail the whole request.
 
         Args:
-            principal_arn: The identity that owns the sessions. Omit to use the caller. Specify arn:aws:iam::{account-id}:* to revoke any session in the account.
-            session_arns: The ARNs of the sessions to revoke
-            reason: The reason for revoking the sessions
+            principal_arn (str, optional): The identity that owns the sessions. Omit to use the caller. Specify arn:aws:iam::{account-id}:* to revoke any session in the account.
+            session_arns (list[str]): The ARNs of the sessions to revoke
+            reason (str, optional): The reason for revoking the sessions
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -304,9 +304,9 @@ class SigninClient:
         """Creates a bearer token that represents your IAM credentials and can be used to access a supported AWS service. By default, the token is valid for 12 hours.
 
         Args:
-            grant_type: The grant type. Must be "client_credentials".
-            resource: The AWS service the bearer token is for. Example: "ecr.amazonaws.com".
-            duration_seconds: The requested token lifetime in seconds, from 300 (5 minutes) up to the maximum allowed for the service, currently 43200 (12 hours). If omitted, the token is valid for 12 hours.
+            grant_type (str): The grant type. Must be "client_credentials".
+            resource (str): The AWS service the bearer token is for. Example: "ecr.amazonaws.com".
+            duration_seconds (int, optional): The requested token lifetime in seconds, from 300 (5 minutes) up to the maximum allowed for the service, currently 43200 (12 hours). If omitted, the token is valid for 12 hours.
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -367,7 +367,7 @@ class SigninClient:
         """Exchanges an authorization code or refresh token for an OAuth 2.0 access token and refresh token.
 
         Args:
-            token_input: Flattened token operation inputs. The "grant_type" in the request body determines the specific operation.
+            token_input (capo_signin.types.create_o_auth2_token_request_body.CreateOAuth2TokenRequestBody): Flattened token operation inputs. The "grant_type" in the request body determines the specific operation.
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -439,8 +439,8 @@ class SigninClient:
         """Exchanges client credentials for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from applications.
 
         Args:
-            grant_type: The OAuth 2.0 grant type. Must be "client_credentials".
-            resource: The OAuth resource for which the access token is requested. Example: "aws-mcp.amazonaws.com".
+            grant_type (str): The OAuth 2.0 grant type. Must be "client_credentials".
+            resource (str): The OAuth resource for which the access token is requested. Example: "aws-mcp.amazonaws.com".
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -509,13 +509,13 @@ class SigninClient:
         """Exchanges a supported token for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from applications.
 
         Args:
-            grant_type: The OAuth 2.0 grant type. Currently supports "urn:ietf:params:oauth:grant-type:token-exchange" and "urn:ietf:params:oauth:grant-type:jwt-bearer".
-            subject_token: The subject token that represents the identity of the party on whose behalf the request is made. Required when "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
-            subject_token_type: The token type of the subject token. Currently only supports "urn:ietf:params:oauth:token-type:jwt". Required when "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
-            assertion: The JWT authorization grant, as defined in RFC 7523. Required when "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer".
-            client_id: The OAuth 2.0 client identifier. If provided with "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match the assertion's "client_id" claim.
-            resource: The OAuth resource for which the access token is requested: - "grant_type=urn:ietf:params:oauth:grant-type:token-exchange": Required. Must be a service principal. Example: "glue.amazonaws.com". - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required when the assertion has no "resource" claim, otherwise must match it. Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
-            scope: The IAM managed policy Amazon Resource Names (ARNs) to apply as session policies that further scope down the permissions of the issued access token, provided as a space-delimited list. Example: "arn:aws:iam::444455556666:policy/MyPolicy". If provided with "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match the assertion's "scope" claim.
+            grant_type (str): The OAuth 2.0 grant type. Currently supports "urn:ietf:params:oauth:grant-type:token-exchange" and "urn:ietf:params:oauth:grant-type:jwt-bearer".
+            subject_token (str, optional): The subject token that represents the identity of the party on whose behalf the request is made. Required when "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
+            subject_token_type (str, optional): The token type of the subject token. Currently only supports "urn:ietf:params:oauth:token-type:jwt". Required when "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
+            assertion (str, optional): The JWT authorization grant, as defined in RFC 7523. Required when "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer".
+            client_id (str, optional): The OAuth 2.0 client identifier. If provided with "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match the assertion's "client_id" claim.
+            resource (str, optional): The OAuth resource for which the access token is requested: - "grant_type=urn:ietf:params:oauth:grant-type:token-exchange": Required. Must be a service principal. Example: "glue.amazonaws.com". - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required when the assertion has no "resource" claim, otherwise must match it. Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
+            scope (str, optional): The IAM managed policy Amazon Resource Names (ARNs) to apply as session policies that further scope down the permissions of the issued access token, provided as a space-delimited list. Example: "arn:aws:iam::444455556666:policy/MyPolicy". If provided with "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match the assertion's "scope" claim.
 
         Raises:
             capo_signin.errors.internal_server_exception.InternalServerException: The request failed because of an internal server error.
@@ -600,7 +600,7 @@ class SigninClient:
         """Delete console authorization configuration with automatic scope detection
 
         Args:
-            target_id: Target account identifier
+            target_id (str, optional): Target account identifier
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -651,8 +651,8 @@ class SigninClient:
         """Remove a permission statement from the account's SignIn resource-based policy
 
         Args:
-            statement_id: Unique identifier of the permission statement to delete
-            client_token: Idempotency token for the request
+            statement_id (str): Unique identifier of the permission statement to delete
+            client_token (str, optional): Idempotency token for the request
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -704,7 +704,7 @@ class SigninClient:
         """Get console authorization configuration with automatic scope detection
 
         Args:
-            target_id: Target account identifier
+            target_id (str, optional): Target account identifier
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -796,8 +796,8 @@ class SigninClient:
         """Returns the details of a single sign-in session. The session must belong to the identity specified by principalArn, or to the caller if principalArn is omitted. A session that belongs to a different identity or account is reported as not found.
 
         Args:
-            session_arn: The ARN of the session to retrieve
-            principal_arn: The identity that owns the session. Omit to use the caller. Specify arn:aws:iam::{account-id}:* to retrieve any session in the account.
+            session_arn (str): The ARN of the session to retrieve
+            principal_arn (str, optional): The identity that owns the session. Omit to use the caller. Specify arn:aws:iam::{account-id}:* to retrieve any session in the account.
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -859,8 +859,8 @@ class SigninClient:
         """Inspects the metadata and active state of an OAuth 2.0 access token or refresh token. Implements RFC 7662 OAuth 2.0 Token Introspection over a SigV4-authenticated endpoint. Returns the claims associated with a token issued by AWS Sign-In.
 
         Args:
-            token: The access token or refresh token issued by AWS Sign-In.
-            token_type_hint: An optional hint about the type of the token submitted for introspection, as defined in RFC 7662 §2.1. The server checks both token types regardless of the hint. Allowed values: "access_token", "refresh_token".
+            token (str): The access token or refresh token issued by AWS Sign-In.
+            token_type_hint (str, optional): An optional hint about the type of the token submitted for introspection, as defined in RFC 7662 §2.1. The server checks both token types regardless of the hint. Allowed values: "access_token", "refresh_token".
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -925,8 +925,8 @@ class SigninClient:
         """Retrieve all permission statements in the account's SignIn resource-based policy
 
         Args:
-            max_results: Maximum number of results to return
-            next_token: Token for pagination
+            max_results (int, optional): Maximum number of results to return
+            next_token (str, optional): Token for pagination
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -1011,13 +1011,13 @@ class SigninClient:
         """Lists sign-in sessions for an IAM identity in your account. If you omit principalArn, the operation lists the caller's own sessions. Specify a user or role ARN to list that identity's sessions, or specify arn:aws:iam::{account-id}:* to list all sessions in the account. Filters are combined with a logical AND.
 
         Args:
-            principal_arn: The identity whose sessions to list. Omit to list the caller's own sessions. Specify arn:aws:iam::{account-id}:* to list all sessions in the account.
-            max_results: Maximum number of results to return
-            next_token: Token for pagination
-            status: Returns only sessions with this status
-            client_id: Returns only sessions created by this OAuth client
-            issued_after: Returns only sessions created at or after this time, in Unix epoch seconds
-            issued_before: Returns only sessions created before this time, in Unix epoch seconds
+            principal_arn (str, optional): The identity whose sessions to list. Omit to list the caller's own sessions. Specify arn:aws:iam::{account-id}:* to list all sessions in the account.
+            max_results (int, optional): Maximum number of results to return
+            next_token (str, optional): Token for pagination
+            status (capo_signin.types.session_status.SessionStatus, optional): Returns only sessions with this status
+            client_id (str, optional): Returns only sessions created by this OAuth client
+            issued_after (int, optional): Returns only sessions created at or after this time, in Unix epoch seconds
+            issued_before (int, optional): Returns only sessions created before this time, in Unix epoch seconds
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -1123,7 +1123,7 @@ class SigninClient:
         """Enable console authorization configuration with automatic scope detection
 
         Args:
-            target_id: Target account identifier
+            target_id (str, optional): Target account identifier
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -1186,14 +1186,14 @@ class SigninClient:
         """Create a permission statement in the account's SignIn resource-based policy
 
         Args:
-            source_vpc: VPC identifier to restrict console access
-            signin_source_vpce: SignIn VPC endpoint identifier
-            console_source_vpce: Console VPC endpoint identifier
-            vpc_source_ip: Source IP address within VPC
-            source_ip: Source IP address
-            requested_region: AWS region where the VPC and VPC endpoint reside Required when sourceVpc or signinSourceVpce/consoleSourceVpce is provided
-            excluded_principal: Principal to exclude from the permission statement
-            client_token: Idempotency token for the request
+            source_vpc (str, optional): VPC identifier to restrict console access
+            signin_source_vpce (str, optional): SignIn VPC endpoint identifier
+            console_source_vpce (str, optional): Console VPC endpoint identifier
+            vpc_source_ip (str, optional): Source IP address within VPC
+            source_ip (str, optional): Source IP address
+            requested_region (str, optional): AWS region where the VPC and VPC endpoint reside Required when sourceVpc or signinSourceVpce/consoleSourceVpce is provided
+            excluded_principal (str, optional): Principal to exclude from the permission statement
+            client_token (str, optional): Idempotency token for the request
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.
@@ -1258,7 +1258,7 @@ class SigninClient:
         """Revokes an OAuth 2.0 refresh token and its associated token chain.
 
         Args:
-            token: The refresh token to revoke. Must be a refresh token issued by AWS Sign-In. Access tokens are not accepted for revocation.
+            token (str): The refresh token to revoke. Must be a refresh token issued by AWS Sign-In. Access tokens are not accepted for revocation.
 
         Raises:
             capo_signin.errors.access_denied_exception.AccessDeniedException: You do not have sufficient access to perform this action.

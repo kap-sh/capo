@@ -375,8 +375,8 @@ class OpenSearchServerlessClient:
         """<p>Returns attributes for one or more collections, including the collection endpoint, the OpenSearch Dashboards endpoint, and FIPS-compliant endpoints. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            ids: <p>A list of collection IDs. You can't provide names and IDs in the same request. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
-            names: <p>A list of collection names. You can't provide names and IDs in the same request.</p>
+            ids (list[str], optional): <p>A list of collection IDs. You can't provide names and IDs in the same request. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
+            names (list[str], optional): <p>A list of collection names. You can't provide names and IDs in the same request.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -429,8 +429,8 @@ class OpenSearchServerlessClient:
         """<p>Returns attributes for one or more collection groups, including capacity limits and the number of collections in each group. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            ids: <p>A list of collection group IDs. You can't provide names and IDs in the same request.</p>
-            names: <p>A list of collection group names. You can't provide names and IDs in the same request.</p>
+            ids (list[str], optional): <p>A list of collection group IDs. You can't provide names and IDs in the same request.</p>
+            names (list[str], optional): <p>A list of collection group names. You can't provide names and IDs in the same request.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -478,7 +478,7 @@ class OpenSearchServerlessClient:
         """<p>Returns a list of successful and failed retrievals for the OpenSearch Serverless indexes. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
 
         Args:
-            resource_identifiers: <p>The unique identifiers of policy types and resource names.</p>
+            resource_identifiers (list[capo_opensearchserverless.types.lifecycle_policy_resource_identifier.LifecyclePolicyResourceIdentifier]): <p>The unique identifiers of policy types and resource names.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -524,7 +524,7 @@ class OpenSearchServerlessClient:
         """<p>Returns one or more configured OpenSearch Serverless lifecycle policies. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
 
         Args:
-            identifiers: <p>The unique identifiers of policy types and policy names.</p>
+            identifiers (list[capo_opensearchserverless.types.lifecycle_policy_identifier.LifecyclePolicyIdentifier]): <p>The unique identifiers of policy types and policy names.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -570,7 +570,7 @@ class OpenSearchServerlessClient:
         """<p>Returns attributes for one or more VPC endpoints associated with the current account. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
 
         Args:
-            ids: <p>A list of VPC endpoint identifiers.</p>
+            ids (list[str]): <p>A list of VPC endpoint identifiers.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -624,11 +624,11 @@ class OpenSearchServerlessClient:
         """<p>Creates a lifecyle policy to be applied to OpenSearch Serverless indexes. Lifecycle policies define the number of days or hours to retain the data on an OpenSearch Serverless index. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-create">Creating data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            name: <p>The name of the lifecycle policy.</p>
-            description: <p>A description of the lifecycle policy.</p>
-            policy: <p>The JSON policy document to use as the content for the lifecycle policy.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            name (str): <p>The name of the lifecycle policy.</p>
+            description (str, optional): <p>A description of the lifecycle policy.</p>
+            policy (str): <p>The JSON policy document to use as the content for the lifecycle policy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -691,11 +691,11 @@ class OpenSearchServerlessClient:
         """<p>Creates a security policy to be used by one or more OpenSearch Serverless collections. Security policies provide access to a collection and its OpenSearch Dashboards endpoint from public networks or specific VPC endpoints. They also allow you to secure a collection with a KMS encryption key. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security policy.</p>
-            name: <p>The name of the policy.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the new policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of security policy.</p>
+            name (str): <p>The name of the policy.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str): <p>The JSON policy document to use as the content for the new policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -825,7 +825,7 @@ class OpenSearchServerlessClient:
         """<p>Returns the tags for an OpenSearch Serverless resource. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-collection.html">Tagging Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -873,8 +873,8 @@ class OpenSearchServerlessClient:
         """<p>Associates tags with an OpenSearch Serverless resource. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-collection.html">Tagging Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
-            tags: <p>A list of tags (key-value pairs) to add to the resource. All tag keys in the request must be unique.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag]): <p>A list of tags (key-value pairs) to add to the resource. All tag keys in the request must be unique.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -927,8 +927,8 @@ class OpenSearchServerlessClient:
         """<p>Removes a tag or set of tags from an OpenSearch Serverless resource. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-collection.html">Tagging Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
-            tag_keys: <p>The tag or set of tags to remove from the resource. All tag keys in the request must be unique.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from. The resource must be active (not in the <code>DELETING</code> state), and must be owned by the account ID included in the request.</p>
+            tag_keys (list[str]): <p>The tag or set of tags to remove from the resource. All tag keys in the request must be unique.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1038,12 +1038,12 @@ class OpenSearchServerlessClient:
         """<p>Updates an OpenSearch Serverless-managed interface endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the interface endpoint to update.</p>
-            add_subnet_ids: <p>The ID of one or more subnets to add to the endpoint.</p>
-            remove_subnet_ids: <p>The unique identifiers of the subnets to remove from the endpoint.</p>
-            add_security_group_ids: <p>The unique identifiers of the security groups to add to the endpoint. Security groups define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
-            remove_security_group_ids: <p>The unique identifiers of the security groups to remove from the endpoint.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the interface endpoint to update.</p>
+            add_subnet_ids (list[str], optional): <p>The ID of one or more subnets to add to the endpoint.</p>
+            remove_subnet_ids (list[str], optional): <p>The unique identifiers of the subnets to remove from the endpoint.</p>
+            add_security_group_ids (list[str], optional): <p>The unique identifiers of the security groups to add to the endpoint. Security groups define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+            remove_security_group_ids (list[str], optional): <p>The unique identifiers of the security groups to remove from the endpoint.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1109,11 +1109,11 @@ class OpenSearchServerlessClient:
         """<p>Creates a data access policy for OpenSearch Serverless. Access policies limit access to collections and the resources within them, and allow a user to access that data irrespective of the access mechanism or network source. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str): <p>The JSON policy document to use as the content for the policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1169,8 +1169,8 @@ class OpenSearchServerlessClient:
         """<p>Returns an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>Tye type of policy. Currently, the only supported value is <code>data</code>.</p>
-            name: <p>The name of the access policy.</p>
+            type (str): <p>Tye type of policy. Currently, the only supported value is <code>data</code>.</p>
+            name (str): <p>The name of the access policy.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -1229,12 +1229,12 @@ class OpenSearchServerlessClient:
         """<p>Updates an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1295,9 +1295,9 @@ class OpenSearchServerlessClient:
         """<p>Deletes an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1354,10 +1354,10 @@ class OpenSearchServerlessClient:
         """<p>Returns information about a list of OpenSearch Serverless access policies.</p>
 
         Args:
-            type: <p>The type of access policy.</p>
-            resource: <p>Resource filters (can be collections or indexes) that policies can apply to.</p>
-            next_token: <p>If your initial <code>ListAccessPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListAccessPolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            type (str): <p>The type of access policy.</p>
+            resource (list[str], optional): <p>Resource filters (can be collections or indexes) that policies can apply to.</p>
+            next_token (str, optional): <p>If your initial <code>ListAccessPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListAccessPolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -1458,16 +1458,16 @@ class OpenSearchServerlessClient:
         """<p>Creates a new OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            name: <p>Name of the collection.</p>
-            type: <p>The type of collection.</p>
-            description: <p>Description of the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
-            standby_replicas: <p>Indicates whether standby replicas should be used for a collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            collection_group_name: <p>The name of the collection group to associate with the collection.</p>
-            encryption_config: <p>Encryption settings for the collection.</p>
-            deletion_protection: <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>Name of the collection.</p>
+            type (str, optional): <p>The type of collection.</p>
+            description (str, optional): <p>Description of the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
+            standby_replicas (str, optional): <p>Indicates whether standby replicas should be used for a collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            collection_group_name (str, optional): <p>The name of the collection group to associate with the collection.</p>
+            encryption_config (capo_opensearchserverless.types.encryption_config.EncryptionConfig, optional): <p>Encryption settings for the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1548,11 +1548,11 @@ class OpenSearchServerlessClient:
         """<p>Updates an OpenSearch Serverless collection.</p>
 
         Args:
-            id: <p>The unique identifier of the collection.</p>
-            description: <p>A description of the collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            deletion_protection: <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection.</p>
+            description (str, optional): <p>A description of the collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1613,8 +1613,8 @@ class OpenSearchServerlessClient:
         """<p>Deletes an OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1669,9 +1669,9 @@ class OpenSearchServerlessClient:
         """<p>Lists all OpenSearch Serverless collections. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p> <note> <p>Make sure to include an empty request body {} if you don't include any collection filters in the request.</p> </note>
 
         Args:
-            collection_filters: <p> A list of filter names and values that you can use for requests.</p>
-            next_token: <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
+            collection_filters (capo_opensearchserverless.types.collection_filters.CollectionFilters, optional): <p> A list of filter names and values that you can use for requests.</p>
+            next_token (str, optional): <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -1757,13 +1757,13 @@ class OpenSearchServerlessClient:
         """<p>Creates a collection group within OpenSearch Serverless. Collection groups let you manage OpenSearch Compute Units (OCUs) at a group level, with multiple collections sharing the group's capacity limits.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-collection-groups.html">Managing collection groups</a>.</p>
 
         Args:
-            name: <p>The name of the collection group.</p>
-            standby_replicas: <p>Indicates whether standby replicas should be used for a collection group.</p>
-            description: <p>A description of the collection group.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection group.</p>
-            capacity_limits: <p>The capacity limits for the collection group, in OpenSearch Compute Units (OCUs). These limits control the maximum and minimum capacity for collections within the group.</p>
-            generation: <p>The generation of Amazon OpenSearch Serverless for the collection group. Valid values are <code>CLASSIC</code> and <code>NEXTGEN</code>.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>The name of the collection group.</p>
+            standby_replicas (str): <p>Indicates whether standby replicas should be used for a collection group.</p>
+            description (str, optional): <p>A description of the collection group.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection group.</p>
+            capacity_limits (capo_opensearchserverless.types.collection_group_capacity_limits.CollectionGroupCapacityLimits, optional): <p>The capacity limits for the collection group, in OpenSearch Compute Units (OCUs). These limits control the maximum and minimum capacity for collections within the group.</p>
+            generation (str, optional): <p>The generation of Amazon OpenSearch Serverless for the collection group. Valid values are <code>CLASSIC</code> and <code>NEXTGEN</code>.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1830,10 +1830,10 @@ class OpenSearchServerlessClient:
         """<p>Updates the description and capacity limits of a collection group.</p>
 
         Args:
-            id: <p>The unique identifier of the collection group to update.</p>
-            description: <p>A new description for the collection group.</p>
-            capacity_limits: <p>The updated capacity limits for the collection group, in OpenSearch Compute Units (OCUs). Updates to capacity limits are not incremental. Any field not specified resets to its default value.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection group to update.</p>
+            description (str, optional): <p>A new description for the collection group.</p>
+            capacity_limits (capo_opensearchserverless.types.collection_group_capacity_limits.CollectionGroupCapacityLimits, optional): <p>The updated capacity limits for the collection group, in OpenSearch Compute Units (OCUs). Updates to capacity limits are not incremental. Any field not specified resets to its default value.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1891,8 +1891,8 @@ class OpenSearchServerlessClient:
         """<p>Deletes a collection group. You can only delete empty collection groups that contain no collections. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection group to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection group to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -1944,8 +1944,8 @@ class OpenSearchServerlessClient:
         """<p>Returns a list of collection groups. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListCollectionGroups</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollectionGroups</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token (str, optional): <p>If your initial <code>ListCollectionGroups</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollectionGroups</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2017,9 +2017,9 @@ class OpenSearchServerlessClient:
         """<p>Creates an index within an OpenSearch Serverless collection. Unlike other OpenSearch indexes, indexes created by this API are automatically configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a> in the <i>OpenSearch User Guide</i>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection in which to create the index.</p>
-            index_name: <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
-            index_schema: <p>The JSON schema definition for the index, including field mappings and settings.</p>
+            id (str): <p>The unique identifier of the collection in which to create the index.</p>
+            index_name (str): <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
+            index_schema (object, optional): <p>The JSON schema definition for the index, including field mappings and settings.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2071,8 +2071,8 @@ class OpenSearchServerlessClient:
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index.</p>
-            index_name: <p>The name of the index to retrieve information about.</p>
+            id (str): <p>The unique identifier of the collection containing the index.</p>
+            index_name (str): <p>The name of the index to retrieve information about.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2124,9 +2124,9 @@ class OpenSearchServerlessClient:
         """<p>Updates an existing index in an OpenSearch Serverless collection. This operation allows you to modify the index schema, including adding new fields or changing field mappings. You can also enable automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to update.</p>
-            index_name: <p>The name of the index to update.</p>
-            index_schema: <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
+            id (str): <p>The unique identifier of the collection containing the index to update.</p>
+            index_name (str): <p>The name of the index to update.</p>
+            index_schema (object, optional): <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2177,8 +2177,8 @@ class OpenSearchServerlessClient:
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to delete.</p>
-            index_name: <p>The name of the index to delete.</p>
+            id (str): <p>The unique identifier of the collection containing the index to delete.</p>
+            index_name (str): <p>The name of the index to delete.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2236,13 +2236,13 @@ class OpenSearchServerlessClient:
         """<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_job_name: <p>The name of the ingestion job. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_job_name (str): <p>The name of the ingestion job. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource): <p>The Amazon S3 source to ingest data from.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion job.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2302,8 +2302,8 @@ class OpenSearchServerlessClient:
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2353,9 +2353,9 @@ class OpenSearchServerlessClient:
         """<p>Returns a list of ingestion jobs in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion jobs for.</p>
-            next_token: <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion jobs for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2434,9 +2434,9 @@ class OpenSearchServerlessClient:
         """<p>Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion job belongs to.</p>
-            ingestion_job_id: <p>The unique identifier of the ingestion job to cancel.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion job belongs to.</p>
+            ingestion_job_id (str): <p>The unique identifier of the ingestion job to cancel.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2499,14 +2499,14 @@ class OpenSearchServerlessClient:
         """<p>Creates an ingestion stream that continuously ingests data from an Amazon S3 bucket into an index in an OpenSearch Serverless collection. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to ingest data into.</p>
-            ingestion_stream_name: <p>The name of the ingestion stream. The name must be unique within the collection.</p>
-            index_name: <p>The name of the index to ingest documents into.</p>
-            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
-            source: <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection to ingest data into.</p>
+            ingestion_stream_name (str): <p>The name of the ingestion stream. The name must be unique within the collection.</p>
+            index_name (str): <p>The name of the index to ingest documents into.</p>
+            failure_index_name (str, optional): <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source (capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource): <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives S3 event notifications.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Serverless assumes to read data from the source. The role must be in the same account as the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the ingestion stream.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2567,8 +2567,8 @@ class OpenSearchServerlessClient:
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to retrieve.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to retrieve.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2620,9 +2620,9 @@ class OpenSearchServerlessClient:
         """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
-            ingestion_stream_id: <p>The unique identifier of the ingestion stream to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            collection_id (str): <p>The unique identifier of the collection that the ingestion stream belongs to.</p>
+            ingestion_stream_id (str): <p>The unique identifier of the ingestion stream to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2676,9 +2676,9 @@ class OpenSearchServerlessClient:
         """<p>Returns a list of ingestion streams in a collection.</p>
 
         Args:
-            collection_id: <p>The unique identifier of the collection to list ingestion streams for.</p>
-            next_token: <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
+            collection_id (str): <p>The unique identifier of the collection to list ingestion streams for.</p>
+            next_token (str, optional): <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Valid values are 1–100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p> <p>A response can contain fewer results than <code>maxResults</code>, or no results, and still include a <code>nextToken</code>. To retrieve all results, continue to make the call with the returned <code>nextToken</code> until no <code>nextToken</code> is returned.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2764,12 +2764,12 @@ class OpenSearchServerlessClient:
         """<p>Updates an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-update">Updating data lifecycle policies</a>.</p>
 
         Args:
-            type: <p> The type of lifecycle policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the lifecycle policy.</p>
-            policy: <p>The JSON policy document to use as the content for the lifecycle policy.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p> The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the lifecycle policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the lifecycle policy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2831,9 +2831,9 @@ class OpenSearchServerlessClient:
         """<p>Deletes an OpenSearch Serverless lifecycle policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-delete">Deleting data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -2890,10 +2890,10 @@ class OpenSearchServerlessClient:
         """<p>Returns a list of OpenSearch Serverless lifecycle policies. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
 
         Args:
-            type: <p>The type of lifecycle policy.</p>
-            resources: <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
-            next_token: <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
+            type (str): <p>The type of lifecycle policy.</p>
+            resources (list[str], optional): <p>Resource filters that policies can apply to. Currently, the only supported resource type is <code>index</code>.</p>
+            next_token (str, optional): <p>If your initial <code>ListLifecyclePolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListLifecyclePolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use use <code>nextToken</code> to get the next page of results. The default is 10.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -2987,13 +2987,13 @@ class OpenSearchServerlessClient:
         """<p>Specifies a security configuration for OpenSearch Serverless. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security configuration.</p>
-            name: <p>The name of the security configuration.</p>
-            description: <p>A description of the security configuration.</p>
-            saml_options: <p>Describes SAML options in the form of a key-value map. This field is required if you specify <code>SAML</code> for the <code>type</code> parameter.</p>
-            iam_identity_center_options: <p>Describes IAM Identity Center options in the form of a key-value map. This field is required if you specify <code>iamidentitycenter</code> for the <code>type</code> parameter.</p>
-            iam_federation_options: <p>Describes IAM federation options in the form of a key-value map. This field is required if you specify <code>iamFederation</code> for the <code>type</code> parameter.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of security configuration.</p>
+            name (str): <p>The name of the security configuration.</p>
+            description (str, optional): <p>A description of the security configuration.</p>
+            saml_options (capo_opensearchserverless.types.saml_config_options.SamlConfigOptions, optional): <p>Describes SAML options in the form of a key-value map. This field is required if you specify <code>SAML</code> for the <code>type</code> parameter.</p>
+            iam_identity_center_options (capo_opensearchserverless.types.create_iam_identity_center_config_options.CreateIamIdentityCenterConfigOptions, optional): <p>Describes IAM Identity Center options in the form of a key-value map. This field is required if you specify <code>iamidentitycenter</code> for the <code>type</code> parameter.</p>
+            iam_federation_options (capo_opensearchserverless.types.iam_federation_config_options.IamFederationConfigOptions, optional): <p>Describes IAM federation options in the form of a key-value map. This field is required if you specify <code>iamFederation</code> for the <code>type</code> parameter.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3053,7 +3053,7 @@ class OpenSearchServerlessClient:
         """<p>Returns information about an OpenSearch Serverless security configuration. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the security configuration.</p>
+            id (str): <p>The unique identifier of the security configuration.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -3116,13 +3116,13 @@ class OpenSearchServerlessClient:
         """<p>Updates a security configuration for OpenSearch Serverless. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            id: <p>The security configuration identifier. For SAML the ID will be <code>saml/&lt;accountId&gt;/&lt;idpProviderName&gt;</code>. For example, <code>saml/123456789123/OKTADev</code>.</p>
-            config_version: <p>The version of the security configuration to be updated. You can find the most recent version of a security configuration using the <code>GetSecurityPolicy</code> command.</p>
-            description: <p>A description of the security configuration.</p>
-            saml_options: <p>SAML options in in the form of a key-value map.</p>
-            iam_identity_center_options_updates: <p>Describes IAM Identity Center options in the form of a key-value map.</p>
-            iam_federation_options: <p>Describes IAM federation options in the form of a key-value map for updating an existing security configuration. Use this field to modify IAM federation settings for the security configuration.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The security configuration identifier. For SAML the ID will be <code>saml/&lt;accountId&gt;/&lt;idpProviderName&gt;</code>. For example, <code>saml/123456789123/OKTADev</code>.</p>
+            config_version (str): <p>The version of the security configuration to be updated. You can find the most recent version of a security configuration using the <code>GetSecurityPolicy</code> command.</p>
+            description (str, optional): <p>A description of the security configuration.</p>
+            saml_options (capo_opensearchserverless.types.saml_config_options.SamlConfigOptions, optional): <p>SAML options in in the form of a key-value map.</p>
+            iam_identity_center_options_updates (capo_opensearchserverless.types.update_iam_identity_center_config_options.UpdateIamIdentityCenterConfigOptions, optional): <p>Describes IAM Identity Center options in the form of a key-value map.</p>
+            iam_federation_options (capo_opensearchserverless.types.iam_federation_config_options.IamFederationConfigOptions, optional): <p>Describes IAM federation options in the form of a key-value map for updating an existing security configuration. Use this field to modify IAM federation settings for the security configuration.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3187,8 +3187,8 @@ class OpenSearchServerlessClient:
         """<p>Deletes a security configuration for OpenSearch Serverless. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            id: <p>The security configuration identifier. For SAML the ID will be <code>saml/&lt;accountId&gt;/&lt;idpProviderName&gt;</code>. For example, <code>saml/123456789123/OKTADev</code>.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The security configuration identifier. For SAML the ID will be <code>saml/&lt;accountId&gt;/&lt;idpProviderName&gt;</code>. For example, <code>saml/123456789123/OKTADev</code>.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3241,9 +3241,9 @@ class OpenSearchServerlessClient:
         """<p>Returns information about configured OpenSearch Serverless security configurations. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security configuration.</p>
-            next_token: <p>If your initial <code>ListSecurityConfigs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityConfigs</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            type (str): <p>The type of security configuration.</p>
+            next_token (str, optional): <p>If your initial <code>ListSecurityConfigs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityConfigs</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -3316,8 +3316,8 @@ class OpenSearchServerlessClient:
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of security policy.</p>
-            name: <p>The name of the security policy.</p>
+            type (str): <p>The type of security policy.</p>
+            name (str): <p>The name of the security policy.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -3376,12 +3376,12 @@ class OpenSearchServerlessClient:
         """<p>Updates an OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
 
         Args:
-            type: <p>The type of access policy.</p>
-            name: <p>The name of the policy.</p>
-            policy_version: <p>The version of the policy being updated.</p>
-            description: <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
-            policy: <p>The JSON policy document to use as the content for the new policy.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of access policy.</p>
+            name (str): <p>The name of the policy.</p>
+            policy_version (str): <p>The version of the policy being updated.</p>
+            description (str, optional): <p>A description of the policy. Typically used to store information about the permissions defined in the policy.</p>
+            policy (str, optional): <p>The JSON policy document to use as the content for the new policy.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3443,9 +3443,9 @@ class OpenSearchServerlessClient:
         """<p>Deletes an OpenSearch Serverless security policy.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            name: <p>The name of the policy to delete.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            type (str): <p>The type of policy.</p>
+            name (str): <p>The name of the policy to delete.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3502,10 +3502,10 @@ class OpenSearchServerlessClient:
         """<p>Returns information about configured OpenSearch Serverless security policies.</p>
 
         Args:
-            type: <p>The type of policy.</p>
-            resource: <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
-            next_token: <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            type (str): <p>The type of policy.</p>
+            resource (list[str], optional): <p>Resource filters (can be collection or indexes) that policies can apply to. </p>
+            next_token (str, optional): <p>If your initial <code>ListSecurityPolicies</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListSecurityPolicies</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -3591,11 +3591,11 @@ class OpenSearchServerlessClient:
         """<p>Creates an OpenSearch Serverless-managed interface VPC endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
 
         Args:
-            name: <p>The name of the interface endpoint.</p>
-            vpc_id: <p>The ID of the VPC from which you'll access OpenSearch Serverless.</p>
-            subnet_ids: <p>The ID of one or more subnets from which you'll access OpenSearch Serverless.</p>
-            security_group_ids: <p>The unique identifiers of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>The name of the interface endpoint.</p>
+            vpc_id (str): <p>The ID of the VPC from which you'll access OpenSearch Serverless.</p>
+            subnet_ids (list[str]): <p>The ID of one or more subnets from which you'll access OpenSearch Serverless.</p>
+            security_group_ids (list[str], optional): <p>The unique identifiers of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3653,8 +3653,8 @@ class OpenSearchServerlessClient:
         """<p>Deletes an OpenSearch Serverless-managed interface endpoint. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
 
         Args:
-            id: <p>The VPC endpoint identifier.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The VPC endpoint identifier.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -3709,9 +3709,9 @@ class OpenSearchServerlessClient:
         """<p>Returns the OpenSearch Serverless-managed interface VPC endpoints associated with the current account. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
 
         Args:
-            vpc_endpoint_filters: <p>Filter the results according to the current status of the VPC endpoint. Possible statuses are <code>CREATING</code>, <code>DELETING</code>, <code>UPDATING</code>, <code>ACTIVE</code>, and <code>FAILED</code>.</p>
-            next_token: <p>If your initial <code>ListVpcEndpoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpoints</code> operations, which returns results in the next page. </p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
+            vpc_endpoint_filters (capo_opensearchserverless.types.vpc_endpoint_filters.VpcEndpointFilters, optional): <p>Filter the results according to the current status of the VPC endpoint. Possible statuses are <code>CREATING</code>, <code>DELETING</code>, <code>UPDATING</code>, <code>ACTIVE</code>, and <code>FAILED</code>.</p>
+            next_token (str, optional): <p>If your initial <code>ListVpcEndpoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListVpcEndpoints</code> operations, which returns results in the next page. </p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 20.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

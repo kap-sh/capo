@@ -317,9 +317,9 @@ class AsyncChimeClient:
         """<p>Associates a phone number with the specified Amazon Chime user.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
-            e164_phone_number: <p>The phone number, in E.164 format.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
+            e164_phone_number (str): <p>The phone number, in E.164 format.</p>
 
         Raises:
             capo_chime.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation.</p>
@@ -387,8 +387,8 @@ class AsyncChimeClient:
         """<p>Associates the specified sign-in delegate groups with the specified Amazon Chime account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            signin_delegate_groups: <p>The sign-in delegate groups.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            signin_delegate_groups (list[capo_chime.types.signin_delegate_group.SigninDelegateGroup]): <p>The sign-in delegate groups.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -444,9 +444,9 @@ class AsyncChimeClient:
         """<p>Adds up to 50 members to a chat room in an Amazon Chime Enterprise account. Members can be users or bots. The member role designates whether the member is a chat room administrator or a general chat room member.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            membership_item_list: <p>The list of membership items.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            membership_item_list (list[capo_chime.types.membership_item.MembershipItem]): <p>The list of membership items.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -500,7 +500,7 @@ class AsyncChimeClient:
         """<p> Moves phone numbers into the <b>Deletion queue</b>. Phone numbers must be disassociated from any users or Amazon Chime Voice Connectors before they can be deleted. </p> <p> Phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently. </p>
 
         Args:
-            phone_number_ids: <p>List of phone number IDs.</p>
+            phone_number_ids (list[str]): <p>List of phone number IDs.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -553,8 +553,8 @@ class AsyncChimeClient:
         """<p>Suspends up to 50 users from a <code>Team</code> or <code>EnterpriseLWA</code> Amazon Chime account. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html">Managing Your Amazon Chime Accounts</a> in the <i>Amazon Chime Administration Guide</i>.</p> <p>Users suspended from a <code>Team</code> account are disassociated from the account,but they can continue to use Amazon Chime as free users. To remove the suspension from suspended <code>Team</code> account users, invite them to the <code>Team</code> account again. You can use the <a>InviteUsers</a> action to do so.</p> <p>Users suspended from an <code>EnterpriseLWA</code> account are immediately signed out of Amazon Chime and can no longer sign in. To remove the suspension from suspended <code>EnterpriseLWA</code> account users, use the <a>BatchUnsuspendUser</a> action.</p> <p> To sign out users without suspending them, use the <a>LogoutUser</a> action.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id_list: <p>The request containing the user IDs to suspend.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id_list (list[str]): <p>The request containing the user IDs to suspend.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -608,8 +608,8 @@ class AsyncChimeClient:
         """<p>Removes the suspension from up to 50 previously suspended users for the specified Amazon Chime <code>EnterpriseLWA</code> account. Only users on <code>EnterpriseLWA</code> accounts can be unsuspended using this action. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html"> Managing Your Amazon Chime Accounts </a> in the account types, in the <i>Amazon Chime Administration Guide</i>. </p> <p>Previously suspended users who are unsuspended using this action are returned to <code>Registered</code> status. Users who are not previously suspended are ignored.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id_list: <p>The request containing the user IDs to unsuspend.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id_list (list[str]): <p>The request containing the user IDs to unsuspend.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -662,7 +662,7 @@ class AsyncChimeClient:
         """<p>Updates phone number product types or calling names. You can update one attribute at a time for each <code>UpdatePhoneNumberRequestItem</code>. For example, you can update the product type or the calling name.</p> <p>For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.</p> <p>Updates to outbound calling names can take up to 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.</p>
 
         Args:
-            update_phone_number_request_items: <p>The request containing the phone number IDs and product types or calling names to update.</p>
+            update_phone_number_request_items (list[capo_chime.types.update_phone_number_request_item.UpdatePhoneNumberRequestItem]): <p>The request containing the phone number IDs and product types or calling names to update.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -725,8 +725,8 @@ class AsyncChimeClient:
         """<p>Updates user details within the <a>UpdateUserRequestItem</a> object for up to 20 users for the specified Amazon Chime account. Currently, only <code>LicenseType</code> updates are supported for this action.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            update_user_request_items: <p>The request containing the user IDs and details to update.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            update_user_request_items (list[capo_chime.types.update_user_request_item.UpdateUserRequestItem]): <p>The request containing the user IDs and details to update.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -787,7 +787,7 @@ class AsyncChimeClient:
         """<p>Creates an Amazon Chime account under the administrator's AWS account. Only <code>Team</code> account types are currently supported for this action. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html">Managing Your Amazon Chime Accounts</a> in the <i>Amazon Chime Administration Guide</i>.</p>
 
         Args:
-            name: <p>The name of the Amazon Chime account.</p>
+            name (str): <p>The name of the Amazon Chime account.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -841,9 +841,9 @@ class AsyncChimeClient:
         """<p>Creates a bot for an Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            display_name: <p>The bot display name.</p>
-            domain: <p>The domain of the Amazon Chime Enterprise account.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            display_name (str): <p>The bot display name.</p>
+            domain (str, optional): <p>The domain of the Amazon Chime Enterprise account.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -921,10 +921,10 @@ class AsyncChimeClient:
         """<p>Uses the join token and call metadata in a meeting request (From number, To number, and so forth) to initiate an outbound call to a public switched telephone network (PSTN) and join them into a Chime meeting. Also ensures that the From number belongs to the customer.</p> <p>To play welcome audio or implement an interactive voice response (IVR), use the <code>CreateSipMediaApplicationCall</code> action with the corresponding SIP media application ID.</p> <important> <p> <b>This API is not available in a dedicated namespace.</b> </p> </important>
 
         Args:
-            meeting_id: <p>The Amazon Chime SDK meeting ID.</p>
-            from_phone_number: <p>Phone number used as the caller ID when the remote party receives a call.</p>
-            to_phone_number: <p>Phone number called when inviting someone to a meeting.</p>
-            join_token: <p>Token used by the Amazon Chime SDK attendee. Call the <a href="https://docs.aws.amazon.com/chime/latest/APIReference/API_CreateAttendee.html">CreateAttendee</a> action to get a join token.</p>
+            meeting_id (str): <p>The Amazon Chime SDK meeting ID.</p>
+            from_phone_number (str): <p>Phone number used as the caller ID when the remote party receives a call.</p>
+            to_phone_number (str): <p>Phone number called when inviting someone to a meeting.</p>
+            join_token (str): <p>Token used by the Amazon Chime SDK attendee. Call the <a href="https://docs.aws.amazon.com/chime/latest/APIReference/API_CreateAttendee.html">CreateAttendee</a> action to get a join token.</p>
 
         Raises:
             capo_chime.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation.</p>
@@ -991,8 +991,8 @@ class AsyncChimeClient:
         """<p>Creates an order for phone numbers to be provisioned. For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.</p>
 
         Args:
-            product_type: <p>The phone number product type.</p>
-            e164_phone_numbers: <p>List of phone numbers, in E.164 format.</p>
+            product_type (capo_chime.types.phone_number_product_type.PhoneNumberProductType): <p>The phone number product type.</p>
+            e164_phone_numbers (list[str]): <p>List of phone numbers, in E.164 format.</p>
 
         Raises:
             capo_chime.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation.</p>
@@ -1073,9 +1073,9 @@ class AsyncChimeClient:
         """<p>Creates a chat room for the specified Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            name: <p>The room name.</p>
-            client_request_token: <p>The idempotency token for the request.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            name (str): <p>The room name.</p>
+            client_request_token (str, optional): <p>The idempotency token for the request.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1156,10 +1156,10 @@ class AsyncChimeClient:
         """<p>Adds a member to a chat room in an Amazon Chime Enterprise account. A member can be either a user or a bot. The member role designates whether the member is a chat room administrator or a general chat room member.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            member_id: <p>The Amazon Chime member ID (user ID or bot ID).</p>
-            role: <p>The role of the member.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            member_id (str): <p>The Amazon Chime member ID (user ID or bot ID).</p>
+            role (capo_chime.types.room_membership_role.RoomMembershipRole, optional): <p>The role of the member.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1230,10 +1230,10 @@ class AsyncChimeClient:
         """<p>Creates a user under the specified Amazon Chime account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            username: <p>The user name.</p>
-            email: <p>The user's email address.</p>
-            user_type: <p>The user type.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            username (str, optional): <p>The user name.</p>
+            email (str, optional): <p>The user's email address.</p>
+            user_type (capo_chime.types.user_type.UserType, optional): <p>The user type.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1309,7 +1309,7 @@ class AsyncChimeClient:
         """<p>Deletes the specified Amazon Chime account. You must suspend all users before deleting <code>Team</code> account. You can use the <a>BatchSuspendUser</a> action to dodo.</p> <p>For <code>EnterpriseLWA</code> and <code>EnterpriseAD</code> accounts, you must release the claimed domains for your Amazon Chime account before deletion. As soon as you release the domain, all users under that account are suspended.</p> <p>Deleted accounts appear in your <code>Disabled</code> accounts list for 90 days. To restore deleted account from your <code>Disabled</code> accounts list, you must contact AWS Support.</p> <p>After 90 days, deleted accounts are permanently removed from your <code>Disabled</code> accounts list.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1363,8 +1363,8 @@ class AsyncChimeClient:
         """<p>Deletes the events configuration that allows a bot to receive outgoing events.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1414,7 +1414,7 @@ class AsyncChimeClient:
         """<p>Moves the specified phone number into the <b>Deletion queue</b>. A phone number must be disassociated from any users or Amazon Chime Voice Connectors before it can be deleted.</p> <p>Deleted phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1465,8 +1465,8 @@ class AsyncChimeClient:
         """<p>Deletes a chat room in an Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The chat room ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The chat room ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1519,9 +1519,9 @@ class AsyncChimeClient:
         """<p>Removes a member from a chat room in an Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            member_id: <p>The member ID (user ID or bot ID).</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            member_id (str): <p>The member ID (user ID or bot ID).</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1574,8 +1574,8 @@ class AsyncChimeClient:
         """<p>Disassociates the primary provisioned phone number from the specified Amazon Chime user.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1629,8 +1629,8 @@ class AsyncChimeClient:
         """<p>Disassociates the specified sign-in delegate groups from the specified Amazon Chime account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            group_names: <p>The sign-in delegate group names.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            group_names (list[str]): <p>The sign-in delegate group names.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1684,7 +1684,7 @@ class AsyncChimeClient:
         """<p>Retrieves details for the specified Amazon Chime account, such as account type and supported licenses.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1736,7 +1736,7 @@ class AsyncChimeClient:
         """<p>Retrieves account settings for the specified Amazon Chime account ID, such as remote control and dialout settings. For more information about these settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/policies.html">Use the Policies Page</a> in the <i>Amazon Chime Administration Guide</i>. </p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1789,8 +1789,8 @@ class AsyncChimeClient:
         """<p>Retrieves details for the specified bot, such as bot email address, bot type, status, and display name.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1849,8 +1849,8 @@ class AsyncChimeClient:
         """<p>Gets details for an events configuration that allows a bot to receive outgoing events, such as an HTTPS endpoint or Lambda function ARN.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1955,7 +1955,7 @@ class AsyncChimeClient:
         """<p>Retrieves details for the specified phone number ID, such as associations, capabilities, and product type.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2015,7 +2015,7 @@ class AsyncChimeClient:
         """<p>Retrieves details for the specified phone number order, such as the order creation timestamp, phone numbers in E.164 format, product type, and order status.</p>
 
         Args:
-            phone_number_order_id: <p>The ID for the phone number order.</p>
+            phone_number_order_id (str): <p>The ID for the phone number order.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2131,7 +2131,7 @@ class AsyncChimeClient:
         """<p> Gets the retention settings for the specified Amazon Chime Enterprise account. For more information about retention settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/chat-retention.html">Managing Chat Retention Policies</a> in the <i>Amazon Chime Administration Guide</i>. </p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2184,8 +2184,8 @@ class AsyncChimeClient:
         """<p>Retrieves room details, such as the room name, for a room in an Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2246,8 +2246,8 @@ class AsyncChimeClient:
         """<p>Retrieves details for the specified user ID, such as primary email address, license type,and personal meeting PIN.</p> <p> To retrieve user details with an email address instead of a user ID, use the <a>ListUsers</a> action, and then filter by email address. </p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2308,8 +2308,8 @@ class AsyncChimeClient:
         """<p>Retrieves settings for the specified user ID, such as any associated phone number settings.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2364,9 +2364,9 @@ class AsyncChimeClient:
         """<p>Sends email to a maximum of 50 users, inviting them to the specified Amazon Chime <code>Team</code> account. Only <code>Team</code> account types are currently supported for this action.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_email_list: <p>The user email addresses to which to send the email invitation.</p>
-            user_type: <p>The user type.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_email_list (list[str]): <p>The user email addresses to which to send the email invitation.</p>
+            user_type (capo_chime.types.user_type.UserType, optional): <p>The user type.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2443,10 +2443,10 @@ class AsyncChimeClient:
         """<p>Lists the Amazon Chime accounts under the administrator's AWS account. You can filter accounts by account name prefix. To find out which Amazon Chime account a user belongs to, you can filter by the user's email address, which returns one account result.</p>
 
         Args:
-            name: <p>Amazon Chime account name prefix with which to filter results.</p>
-            user_email: <p>User email address with which to filter results.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Defaults to 100.</p>
+            name (str, optional): <p>Amazon Chime account name prefix with which to filter results.</p>
+            user_email (str, optional): <p>User email address with which to filter results.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Defaults to 100.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2540,9 +2540,9 @@ class AsyncChimeClient:
         """<p>Lists the bots associated with the administrator's Amazon Chime Enterprise account ID.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            max_results: <p>The maximum number of results to return in a single call. The default is 10.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default is 10.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2628,8 +2628,8 @@ class AsyncChimeClient:
         """<p>Lists the phone number orders for the administrator's Amazon Chime account.</p>
 
         Args:
-            next_token: <p>The token to use to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2723,12 +2723,12 @@ class AsyncChimeClient:
         """<p>Lists the phone numbers for the specified Amazon Chime account, Amazon Chime user, Amazon Chime Voice Connector, or Amazon Chime Voice Connector group.</p>
 
         Args:
-            status: <p>The phone number status.</p>
-            product_type: <p>The phone number product type.</p>
-            filter_name: <p>The filter to use to limit the number of results.</p>
-            filter_value: <p>The value to use for the filter.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
+            status (capo_chime.types.phone_number_status.PhoneNumberStatus, optional): <p>The phone number status.</p>
+            product_type (capo_chime.types.phone_number_product_type.PhoneNumberProductType, optional): <p>The phone number product type.</p>
+            filter_name (capo_chime.types.phone_number_association_name.PhoneNumberAssociationName, optional): <p>The filter to use to limit the number of results.</p>
+            filter_value (str, optional): <p>The value to use for the filter.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2835,10 +2835,10 @@ class AsyncChimeClient:
         """<p>Lists the membership details for the specified room in an Amazon Chime Enterprise account, such as the members' IDs, email addresses, and names.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2932,10 +2932,10 @@ class AsyncChimeClient:
         """<p>Lists the room details for the specified Amazon Chime Enterprise account. Optionally, filter the results by a member ID (user ID or bot ID) to see a list of rooms that the member belongs to.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            member_id: <p>The member ID (user ID or bot ID).</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            member_id (str, optional): <p>The member ID (user ID or bot ID).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3025,7 +3025,7 @@ class AsyncChimeClient:
         """<p>Lists supported phone number countries.</p>
 
         Args:
-            product_type: <p>The phone number product type.</p>
+            product_type (capo_chime.types.phone_number_product_type.PhoneNumberProductType): <p>The phone number product type.</p>
 
         Raises:
             capo_chime.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation.</p>
@@ -3083,11 +3083,11 @@ class AsyncChimeClient:
         """<p>Lists the users that belong to the specified Amazon Chime account. You can specify an email address to list only the user that the email address belongs to.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_email: <p>Optional. The user email address used to filter results. Maximum 1.</p>
-            user_type: <p>The user type.</p>
-            max_results: <p>The maximum number of results to return in a single call. Defaults to 100.</p>
-            next_token: <p>The token to use to retrieve the next page of results.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_email (str, optional): <p>Optional. The user email address used to filter results. Maximum 1.</p>
+            user_type (capo_chime.types.user_type.UserType, optional): <p>The user type.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Defaults to 100.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3193,8 +3193,8 @@ class AsyncChimeClient:
         """<p>Logs out the specified user from all of the devices they are currently logged into.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3254,10 +3254,10 @@ class AsyncChimeClient:
         """<p>Creates an events configuration that allows a bot to receive outgoing events sent by Amazon Chime. Choose either an HTTPS endpoint or a Lambda function ARN. For more information, see <a>Bot</a>.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
-            outbound_events_https_endpoint: <p>HTTPS endpoint that allows the bot to receive outgoing events.</p>
-            lambda_function_arn: <p>Lambda function ARN that allows the bot to receive outgoing events.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
+            outbound_events_https_endpoint (str, optional): <p>HTTPS endpoint that allows the bot to receive outgoing events.</p>
+            lambda_function_arn (str, optional): <p>Lambda function ARN that allows the bot to receive outgoing events.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3340,8 +3340,8 @@ class AsyncChimeClient:
         """<p> Puts retention settings for the specified Amazon Chime Enterprise account. We recommend using AWS CloudTrail to monitor usage of this API for your account. For more information, see <a href="https://docs.aws.amazon.com/chime/latest/ag/cloudtrail.html">Logging Amazon Chime API Calls with AWS CloudTrail</a> in the <i>Amazon Chime Administration Guide</i>.</p> <p> To turn off existing retention settings, remove the number of days from the corresponding <b>RetentionDays</b> field in the <b>RetentionSettings</b> object. For more information about retention settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/chat-retention.html">Managing Chat Retention Policies</a> in the <i>Amazon Chime Administration Guide</i>.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            retention_settings: <p>The retention settings.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            retention_settings (capo_chime.types.retention_settings.RetentionSettings): <p>The retention settings.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3397,9 +3397,9 @@ class AsyncChimeClient:
         """<p>Redacts the specified message from the specified Amazon Chime conversation.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            conversation_id: <p>The conversation ID.</p>
-            message_id: <p>The message ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            conversation_id (str): <p>The conversation ID.</p>
+            message_id (str): <p>The message ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3455,9 +3455,9 @@ class AsyncChimeClient:
         """<p>Redacts the specified message from the specified Amazon Chime channel.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            message_id: <p>The message ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            message_id (str): <p>The message ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3512,8 +3512,8 @@ class AsyncChimeClient:
         """<p>Regenerates the security token for a bot.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3577,8 +3577,8 @@ class AsyncChimeClient:
         """<p>Resets the personal meeting PIN for the specified user on an Amazon Chime account. Returns the <a>User</a> object with the updated personal meeting PIN.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3639,7 +3639,7 @@ class AsyncChimeClient:
         """<p>Moves a phone number from the <b>Deletion queue</b> back into the phone number <b>Inventory</b>.</p>
 
         Args:
-            phone_number_id: <p>The phone number.</p>
+            phone_number_id (str): <p>The phone number.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3717,14 +3717,14 @@ class AsyncChimeClient:
         """<p>Searches for phone numbers that can be ordered. For US numbers, provide at least one of the following search filters: <code>AreaCode</code>, <code>City</code>, <code>State</code>, or <code>TollFreePrefix</code>. If you provide <code>City</code>, you must also provide <code>State</code>. Numbers outside the US only support the <code>PhoneNumberType</code> filter, which you must use.</p>
 
         Args:
-            area_code: <p>The area code used to filter results. Only applies to the US.</p>
-            city: <p>The city used to filter results. Only applies to the US.</p>
-            country: <p>The country used to filter results. Defaults to the US Format: ISO 3166-1 alpha-2.</p>
-            state: <p>The state used to filter results. Required only if you provide <code>City</code>. Only applies to the US.</p>
-            toll_free_prefix: <p>The toll-free prefix that you use to filter results. Only applies to the US.</p>
-            phone_number_type: <p>The phone number type used to filter results. Required for non-US numbers.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token used to retrieve the next page of results.</p>
+            area_code (str, optional): <p>The area code used to filter results. Only applies to the US.</p>
+            city (str, optional): <p>The city used to filter results. Only applies to the US.</p>
+            country (str, optional): <p>The country used to filter results. Defaults to the US Format: ISO 3166-1 alpha-2.</p>
+            state (str, optional): <p>The state used to filter results. Required only if you provide <code>City</code>. Only applies to the US.</p>
+            toll_free_prefix (str, optional): <p>The toll-free prefix that you use to filter results. Only applies to the US.</p>
+            phone_number_type (capo_chime.types.phone_number_type.PhoneNumberType, optional): <p>The phone number type used to filter results. Required for non-US numbers.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
 
         Raises:
             capo_chime.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation.</p>
@@ -3844,9 +3844,9 @@ class AsyncChimeClient:
         """<p>Updates account details for the specified Amazon Chime account. Currently, only account name and default license updates are supported for this action.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            name: <p>The new name for the specified Amazon Chime account.</p>
-            default_license: <p>The default license applied when you add users to an Amazon Chime account.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            name (str, optional): <p>The new name for the specified Amazon Chime account.</p>
+            default_license (capo_chime.types.license.License, optional): <p>The default license applied when you add users to an Amazon Chime account.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3903,8 +3903,8 @@ class AsyncChimeClient:
         """<p>Updates the settings for the specified Amazon Chime account. You can update settings for remote control of shared screens, or for the dial-out option. For more information about these settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/policies.html">Use the Policies Page</a> in the <i>Amazon Chime Administration Guide</i>.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            account_settings: <p>The Amazon Chime account settings to update.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            account_settings (capo_chime.types.account_settings.AccountSettings): <p>The Amazon Chime account settings to update.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3960,9 +3960,9 @@ class AsyncChimeClient:
         """<p>Updates the status of the specified bot, such as starting or stopping the bot from running in your Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            bot_id: <p>The bot ID.</p>
-            disabled: <p>When true, stops the specified bot from running in your account.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            bot_id (str): <p>The bot ID.</p>
+            disabled (bool, optional): <p>When true, stops the specified bot from running in your account.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4030,8 +4030,8 @@ class AsyncChimeClient:
         """<p>Updates global settings for the administrator's AWS account, such as Amazon Chime Business Calling and Amazon Chime Voice Connector settings.</p>
 
         Args:
-            business_calling: <p>The Amazon Chime Business Calling settings.</p>
-            voice_connector: <p>The Amazon Chime Voice Connector settings.</p>
+            business_calling (capo_chime.types.business_calling_settings.BusinessCallingSettings, optional): <p>The Amazon Chime Business Calling settings.</p>
+            voice_connector (capo_chime.types.voice_connector_settings.VoiceConnectorSettings, optional): <p>The Amazon Chime Voice Connector settings.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4086,9 +4086,9 @@ class AsyncChimeClient:
         """<p>Updates phone number details, such as product type or calling name, for the specified phone number ID. You can update one phone number detail at a time. For example, you can update either the product type or the calling name in one action.</p> <p>For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.</p> <p>Updates to outbound calling names can take 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
-            product_type: <p>The product type.</p>
-            calling_name: <p>The outbound calling name associated with the phone number.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
+            product_type (capo_chime.types.phone_number_product_type.PhoneNumberProductType, optional): <p>The product type.</p>
+            calling_name (str, optional): <p>The outbound calling name associated with the phone number.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4166,7 +4166,7 @@ class AsyncChimeClient:
         """<p>Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.</p>
 
         Args:
-            calling_name: <p>The default outbound calling name for the account.</p>
+            calling_name (str): <p>The default outbound calling name for the account.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4229,9 +4229,9 @@ class AsyncChimeClient:
         """<p>Updates room details, such as the room name, for a room in an Amazon Chime Enterprise account.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            name: <p>The room name.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            name (str, optional): <p>The room name.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4310,10 +4310,10 @@ class AsyncChimeClient:
         """<p>Updates room membership details, such as the member role, for a room in an Amazon Chime Enterprise account. The member role designates whether the member is a chat room administrator or a general chat room member. The member role can be updated only for user IDs.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            room_id: <p>The room ID.</p>
-            member_id: <p>The member ID.</p>
-            role: <p>The role of the member.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            room_id (str): <p>The room ID.</p>
+            member_id (str): <p>The member ID.</p>
+            role (capo_chime.types.room_membership_role.RoomMembershipRole, optional): <p>The role of the member.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4385,11 +4385,11 @@ class AsyncChimeClient:
         """<p>Updates user details for a specified user ID. Currently, only <code>LicenseType</code> updates are supported for this action.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
-            license_type: <p>The user license type to update. This must be a supported license type for the Amazon Chime account that the user belongs to.</p>
-            user_type: <p>The user type.</p>
-            alexa_for_business_metadata: <p>The Alexa for Business metadata.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
+            license_type (capo_chime.types.license.License, optional): <p>The user license type to update. This must be a supported license type for the Amazon Chime account that the user belongs to.</p>
+            user_type (capo_chime.types.user_type.UserType, optional): <p>The user type.</p>
+            alexa_for_business_metadata (capo_chime.types.alexa_for_business_metadata.AlexaForBusinessMetadata, optional): <p>The Alexa for Business metadata.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4467,9 +4467,9 @@ class AsyncChimeClient:
         """<p>Updates the settings for the specified user, such as phone number settings.</p>
 
         Args:
-            account_id: <p>The Amazon Chime account ID.</p>
-            user_id: <p>The user ID.</p>
-            user_settings: <p>The user settings to update.</p>
+            account_id (str): <p>The Amazon Chime account ID.</p>
+            user_id (str): <p>The user ID.</p>
+            user_settings (capo_chime.types.user_settings.UserSettings): <p>The user settings to update.</p>
 
         Raises:
             capo_chime.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>

@@ -66,11 +66,11 @@ class AccessToken:
         """<p>Creates an access token for a DNS view. Access tokens provide token-based authentication for DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) connections to the Route 53 Global Resolver.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this token.</p>
-            expires_at: <p>The date and time when the token expires. Tokens can have a minimum expiration of 30 days and maximum of 365 days from creation.</p>
-            name: <p>A descriptive name for the access token.</p>
-            tags: <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
+            dns_view_id (str): <p>The ID of the DNS view to associate with this token.</p>
+            expires_at (datetime.datetime, optional): <p>The date and time when the token expires. Tokens can have a minimum expiration of 30 days and maximum of 365 days from creation.</p>
+            name (str, optional): <p>A descriptive name for the access token.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -142,7 +142,7 @@ class AccessToken:
         """<p>Retrieves information about an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>ID of the token.</p>
+            access_token_id (str): <p>ID of the token.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -202,8 +202,8 @@ class AccessToken:
         """<p>Updates the configuration of an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>The ID of the token.</p>
-            name: <p>The new name of the token.</p>
+            access_token_id (str): <p>The ID of the token.</p>
+            name (str): <p>The new name of the token.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -255,7 +255,7 @@ class AccessToken:
         """<p>Deletes an access token. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>The unique identifier of the access token to delete.</p>
+            access_token_id (str): <p>The unique identifier of the access token to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -308,10 +308,10 @@ class AccessToken:
         """<p>Lists all access tokens for a DNS view with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            dns_view_id: <p>The ID of the DNS view to list the tokens for.</p>
-            filters: <p>Filtering parameters.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            dns_view_id (str): <p>The ID of the DNS view to list the tokens for.</p>
+            filters (dict[str, list[str]], optional): <p>Filtering parameters.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -381,11 +381,11 @@ class AsyncAccessToken:
         """<p>Creates an access token for a DNS view. Access tokens provide token-based authentication for DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) connections to the Route 53 Global Resolver.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
-            dns_view_id: <p>The ID of the DNS view to associate with this token.</p>
-            expires_at: <p>The date and time when the token expires. Tokens can have a minimum expiration of 30 days and maximum of 365 days from creation.</p>
-            name: <p>A descriptive name for the access token.</p>
-            tags: <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
+            dns_view_id (str): <p>The ID of the DNS view to associate with this token.</p>
+            expires_at (datetime.datetime, optional): <p>The date and time when the token expires. Tokens can have a minimum expiration of 30 days and maximum of 365 days from creation.</p>
+            name (str, optional): <p>A descriptive name for the access token.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -458,7 +458,7 @@ class AsyncAccessToken:
         """<p>Retrieves information about an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>ID of the token.</p>
+            access_token_id (str): <p>ID of the token.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -519,8 +519,8 @@ class AsyncAccessToken:
         """<p>Updates the configuration of an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>The ID of the token.</p>
-            name: <p>The new name of the token.</p>
+            access_token_id (str): <p>The ID of the token.</p>
+            name (str): <p>The new name of the token.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -573,7 +573,7 @@ class AsyncAccessToken:
         """<p>Deletes an access token. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            access_token_id: <p>The unique identifier of the access token to delete.</p>
+            access_token_id (str): <p>The unique identifier of the access token to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -627,10 +627,10 @@ class AsyncAccessToken:
         """<p>Lists all access tokens for a DNS view with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            dns_view_id: <p>The ID of the DNS view to list the tokens for.</p>
-            filters: <p>Filtering parameters.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            dns_view_id (str): <p>The ID of the DNS view to list the tokens for.</p>
+            filters (dict[str, list[str]], optional): <p>Filtering parameters.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

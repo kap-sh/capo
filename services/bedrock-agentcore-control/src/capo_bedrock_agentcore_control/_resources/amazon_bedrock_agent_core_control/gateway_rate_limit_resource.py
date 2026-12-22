@@ -65,9 +65,9 @@ class GatewayRateLimitResource:
         """<p>Atomically creates or updates multiple rate limits for a gateway. The operation updates existing limits with matching keys and creates new limits for new keys. If the operation fails, the service applies no changes. Retry the request after resolving the issue.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limits: <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limits (list[capo_bedrock_agentcore_control.types.batch_put_limit_entry.BatchPutLimitEntry]): <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -133,12 +133,12 @@ class GatewayRateLimitResource:
         """<p>Creates a rate limit for a gateway. Rate limits define throttling rules for each dimension that control request rates, token consumption rates, and concurrent connections through the gateway.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway to create the rate limit for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limit_id: <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
-            description: <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
-            dimension_keys: <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
-            entries: <p>The rule entries that map dimension values to rate configurations.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway to create the rate limit for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limit_id (str, optional): <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
+            description (str, optional): <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
+            dimension_keys (list[str]): <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The rule entries that map dimension values to rate configurations.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -199,8 +199,8 @@ class GatewayRateLimitResource:
         """<p>Deletes a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -252,8 +252,8 @@ class GatewayRateLimitResource:
         """<p>Retrieves information about a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to retrieve.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -309,9 +309,9 @@ class GatewayRateLimitResource:
         """<p>Lists all rate limits for a gateway. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -369,10 +369,10 @@ class GatewayRateLimitResource:
         """<p>Updates the entries of a gateway rate limit. The dimension keys are immutable after creation.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to update.</p>
-            description: <p>The updated human-readable description for this rate limit.</p>
-            entries: <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to update.</p>
+            description (str, optional): <p>The updated human-readable description for this rate limit.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -435,9 +435,9 @@ class AsyncGatewayRateLimitResource:
         """<p>Atomically creates or updates multiple rate limits for a gateway. The operation updates existing limits with matching keys and creates new limits for new keys. If the operation fails, the service applies no changes. Retry the request after resolving the issue.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limits: <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limits (list[capo_bedrock_agentcore_control.types.batch_put_limit_entry.BatchPutLimitEntry]): <p>The complete set of rate limits for this gateway. This operation replaces all existing rate limits in a single request. If the operation fails, no rate limits are changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -504,12 +504,12 @@ class AsyncGatewayRateLimitResource:
         """<p>Creates a rate limit for a gateway. Rate limits define throttling rules for each dimension that control request rates, token consumption rates, and concurrent connections through the gateway.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway to create the rate limit for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            rate_limit_id: <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
-            description: <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
-            dimension_keys: <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
-            entries: <p>The rule entries that map dimension values to rate configurations.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway to create the rate limit for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            rate_limit_id (str, optional): <p>An optional customer-defined identifier for the rate limit. If not provided, the system generates one.</p>
+            description (str, optional): <p>An optional human-readable description for this rate limit. If not provided, the rate limit is created without a description.</p>
+            dimension_keys (list[str]): <p>The ordered list of dimension key names that define the scope of this rate limit. Must be unique per gateway—no two rate limits can share the same dimension keys.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The rule entries that map dimension values to rate configurations.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -571,8 +571,8 @@ class AsyncGatewayRateLimitResource:
         """<p>Deletes a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -625,8 +625,8 @@ class AsyncGatewayRateLimitResource:
         """<p>Retrieves information about a gateway rate limit.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to retrieve.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -683,9 +683,9 @@ class AsyncGatewayRateLimitResource:
         """<p>Lists all rate limits for a gateway. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The token to use to retrieve the next page of results. Use the value returned in a previous <code>ListGatewayRateLimits</code> response.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -744,10 +744,10 @@ class AsyncGatewayRateLimitResource:
         """<p>Updates the entries of a gateway rate limit. The dimension keys are immutable after creation.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway.</p>
-            rate_limit_id: <p>The unique identifier of the rate limit to update.</p>
-            description: <p>The updated human-readable description for this rate limit.</p>
-            entries: <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway.</p>
+            rate_limit_id (str): <p>The unique identifier of the rate limit to update.</p>
+            description (str, optional): <p>The updated human-readable description for this rate limit.</p>
+            entries (list[capo_bedrock_agentcore_control.types.limit_entry.LimitEntry]): <p>The updated rule entries. The dimension keys are immutable after creation and cannot be changed.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

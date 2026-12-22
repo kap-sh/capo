@@ -212,10 +212,10 @@ class AsyncBCMDashboardsClient:
         """<p>Creates a new dashboard that can contain multiple widgets displaying cost and usage data. You can add custom widgets or use predefined widgets, arranging them in your preferred layout.</p>
 
         Args:
-            name: <p>The name of the dashboard. The name must be unique within your account.</p>
-            description: <p>A description of the dashboard's purpose or contents.</p>
-            widgets: <p>An array of widget configurations that define the visualizations to be displayed in the dashboard. Each dashboard can contain up to 20 widgets.</p>
-            resource_tags: <p>The tags to apply to the dashboard resource for organization and management.</p>
+            name (str): <p>The name of the dashboard. The name must be unique within your account.</p>
+            description (str, optional): <p>A description of the dashboard's purpose or contents.</p>
+            widgets (list[capo_bcm_dashboards.types.widget.Widget]): <p>An array of widget configurations that define the visualizations to be displayed in the dashboard. Each dashboard can contain up to 20 widgets.</p>
+            resource_tags (list[capo_bcm_dashboards.types.resource_tag.ResourceTag], optional): <p>The tags to apply to the dashboard resource for organization and management.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -281,9 +281,9 @@ class AsyncBCMDashboardsClient:
         """<p>Creates a new scheduled report for a dashboard. A scheduled report automatically generates and delivers dashboard snapshots on a recurring schedule. Reports are delivered within 15 minutes of the scheduled delivery time.</p>
 
         Args:
-            scheduled_report: <p>The configuration for the scheduled report, including the dashboard to report on, the schedule, and the execution role that the service will use to generate the dashboard snapshot.</p>
-            resource_tags: <p>The tags to apply to the scheduled report resource for organization and management.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            scheduled_report (capo_bcm_dashboards.types.scheduled_report_input.ScheduledReportInput): <p>The configuration for the scheduled report, including the dashboard to report on, the schedule, and the execution role that the service will use to generate the dashboard snapshot.</p>
+            resource_tags (list[capo_bcm_dashboards.types.resource_tag.ResourceTag], optional): <p>The tags to apply to the scheduled report resource for organization and management.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -339,7 +339,7 @@ class AsyncBCMDashboardsClient:
         """<p>Deletes a specified dashboard. This action cannot be undone.</p>
 
         Args:
-            arn: <p>The ARN of the dashboard to be deleted.</p>
+            arn (str): <p>The ARN of the dashboard to be deleted.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -393,7 +393,7 @@ class AsyncBCMDashboardsClient:
         """<p>Deletes a specified scheduled report. This is an irreversible operation.</p>
 
         Args:
-            arn: <p>The ARN of the scheduled report to delete.</p>
+            arn (str): <p>The ARN of the scheduled report to delete.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -447,9 +447,9 @@ class AsyncBCMDashboardsClient:
         """<p>Triggers an immediate execution of a scheduled report, outside of its regular schedule. The scheduled report must be in <code>ENABLED</code> state. Calling this operation on a <code>DISABLED</code> scheduled report returns a <code>ValidationException</code>.</p> <note> <p>If a <code>clientToken</code> is provided, the service uses it for idempotency. Requests with the same client token will not trigger a new execution within the same minute.</p> </note>
 
         Args:
-            arn: <p>The ARN of the scheduled report to execute.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            dry_run: <p>When set to <code>true</code>, validates the scheduled report configuration without triggering an actual execution.</p>
+            arn (str): <p>The ARN of the scheduled report to execute.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            dry_run (bool, optional): <p>When set to <code>true</code>, validates the scheduled report configuration without triggering an actual execution.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -505,7 +505,7 @@ class AsyncBCMDashboardsClient:
         """<p>Retrieves the configuration and metadata of a specified dashboard, including its widgets and layout settings.</p>
 
         Args:
-            arn: <p>The ARN of the dashboard to retrieve. This is required to uniquely identify the dashboard.</p>
+            arn (str): <p>The ARN of the dashboard to retrieve. This is required to uniquely identify the dashboard.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -560,7 +560,7 @@ class AsyncBCMDashboardsClient:
         """<p>Retrieves the resource-based policy attached to a dashboard, showing sharing configurations and permissions.</p>
 
         Args:
-            resource_arn: <p>The ARN of the dashboard whose resource-based policy you want to retrieve.</p>
+            resource_arn (str): <p>The ARN of the dashboard whose resource-based policy you want to retrieve.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -615,7 +615,7 @@ class AsyncBCMDashboardsClient:
         """<p>Retrieves the configuration and metadata of a specified scheduled report.</p>
 
         Args:
-            arn: <p>The ARN of the scheduled report to retrieve.</p>
+            arn (str): <p>The ARN of the scheduled report to retrieve.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -670,8 +670,8 @@ class AsyncBCMDashboardsClient:
         """<p>Returns a list of all dashboards in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 20.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 20.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -758,8 +758,8 @@ class AsyncBCMDashboardsClient:
         """<p>Returns a list of scheduled reports in your account.</p>
 
         Args:
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1 to 100. The default value is 50.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1 to 100. The default value is 50.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -836,7 +836,7 @@ class AsyncBCMDashboardsClient:
         """<p>Returns a list of all tags associated with a specified dashboard resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
 
         Raises:
             capo_bcm_dashboards.errors.internal_server_exception.InternalServerException: <p>An internal error occurred while processing the request. Retry your request. If the problem persists, contact Amazon Web Services Support.</p>
@@ -891,8 +891,8 @@ class AsyncBCMDashboardsClient:
         """<p>Adds or updates tags for a specified dashboard resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
-            resource_tags: <p>The tags to add to the dashboard resource.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
+            resource_tags (list[capo_bcm_dashboards.types.resource_tag.ResourceTag]): <p>The tags to add to the dashboard resource.</p>
 
         Raises:
             capo_bcm_dashboards.errors.internal_server_exception.InternalServerException: <p>An internal error occurred while processing the request. Retry your request. If the problem persists, contact Amazon Web Services Support.</p>
@@ -948,8 +948,8 @@ class AsyncBCMDashboardsClient:
         """<p>Removes specified tags from a dashboard resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
-            resource_tag_keys: <p>The keys of the tags to remove from the dashboard resource.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
+            resource_tag_keys (list[str]): <p>The keys of the tags to remove from the dashboard resource.</p>
 
         Raises:
             capo_bcm_dashboards.errors.internal_server_exception.InternalServerException: <p>An internal error occurred while processing the request. Retry your request. If the problem persists, contact Amazon Web Services Support.</p>
@@ -1009,10 +1009,10 @@ class AsyncBCMDashboardsClient:
         """<p>Updates an existing dashboard's properties, including its name, description, and widget configurations.</p>
 
         Args:
-            arn: <p>The ARN of the dashboard to update.</p>
-            name: <p>The new name for the dashboard.</p>
-            description: <p>The new description for the dashboard.</p>
-            widgets: <p>The updated array of widget configurations for the dashboard. Replaces all existing widgets.</p>
+            arn (str): <p>The ARN of the dashboard to update.</p>
+            name (str): <p>The new name for the dashboard.</p>
+            description (str, optional): <p>The new description for the dashboard.</p>
+            widgets (list[capo_bcm_dashboards.types.widget.Widget], optional): <p>The updated array of widget configurations for the dashboard. Replaces all existing widgets.</p>
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>
@@ -1095,16 +1095,16 @@ class AsyncBCMDashboardsClient:
         """<p>Updates an existing scheduled report's properties, including its name, description, schedule configuration, and widget settings. Only the parameters included in the request are updated; all other properties remain unchanged.</p>
 
         Args:
-            arn: <p>The ARN of the scheduled report to update.</p>
-            name: <p>The new name for the scheduled report.</p>
-            description: <p>The new description for the scheduled report.</p>
-            dashboard_arn: <p>The ARN of the dashboard to associate with the scheduled report.</p>
-            scheduled_report_execution_role_arn: <p>The ARN of the IAM role that the scheduled report uses to execute. Amazon Web Services Billing and Cost Management Dashboards will assume this IAM role while executing the scheduled report.</p>
-            schedule_config: <p>The updated schedule configuration for the report.</p>
-            widget_ids: <p>The list of widget identifiers to include in the scheduled report. If not specified, all widgets in the dashboard are included.</p>
-            widget_date_range_override: <p>The date range override to apply to widgets in the scheduled report.</p>
-            clear_widget_ids: Set to true to clear existing widgetIds.
-            clear_widget_date_range_override: Set to true to clear existing widgetDateRangeOverride.
+            arn (str): <p>The ARN of the scheduled report to update.</p>
+            name (str, optional): <p>The new name for the scheduled report.</p>
+            description (str, optional): <p>The new description for the scheduled report.</p>
+            dashboard_arn (str, optional): <p>The ARN of the dashboard to associate with the scheduled report.</p>
+            scheduled_report_execution_role_arn (str, optional): <p>The ARN of the IAM role that the scheduled report uses to execute. Amazon Web Services Billing and Cost Management Dashboards will assume this IAM role while executing the scheduled report.</p>
+            schedule_config (capo_bcm_dashboards.types.schedule_config.ScheduleConfig, optional): <p>The updated schedule configuration for the report.</p>
+            widget_ids (list[str], optional): <p>The list of widget identifiers to include in the scheduled report. If not specified, all widgets in the dashboard are included.</p>
+            widget_date_range_override (capo_bcm_dashboards.types.date_time_range.DateTimeRange, optional): <p>The date range override to apply to widgets in the scheduled report.</p>
+            clear_widget_ids (bool, optional): Set to true to clear existing widgetIds.
+            clear_widget_date_range_override (bool, optional): Set to true to clear existing widgetDateRangeOverride.
 
         Raises:
             capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.</p>

@@ -94,31 +94,31 @@ class CloudVmClusterResource:
         """<p>Creates a VM cluster on the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure for this VM cluster.</p>
-            exascale_db_storage_vault_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exascale storage vault to use for the VM cluster. Specify this value to create a VM cluster that uses Exascale storage on dedicated Exadata infrastructure.</p>
-            vm_file_system_storage_type: <p>The type of storage to use for the VM file systems. Specify <code>EXASCALE</code> to store the VM file systems in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
-            vm_backup_storage_type: <p>The type of storage to use for VM backups. Specify <code>EXASCALE</code> to store VM backups in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
-            file_system_configuration_details: <p>The list of file system configurations for the VM cluster. Each entry specifies the mount point of a file system and its size, in gigabytes (GB).</p>
-            cpu_core_count: <p>The number of CPU cores to enable on the VM cluster.</p>
-            display_name: <p>A user-friendly name for the VM cluster.</p>
-            gi_version: <p>A valid software version of Oracle Grid Infrastructure (GI). To get the list of valid values, use the <code>ListGiVersions</code> operation and specify the shape of the Exadata infrastructure.</p> <p>Example: <code>19.0.0.0</code> </p>
-            hostname: <p>The host name for the VM cluster.</p> <p>Constraints:</p> <ul> <li> <p>Can't be "localhost" or "hostname".</p> </li> <li> <p>Can't contain "-version".</p> </li> <li> <p>The maximum length of the combined hostname and domain is 63 characters.</p> </li> <li> <p>The hostname must be unique within the subnet.</p> </li> </ul>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
-            odb_network_id: <p>The unique identifier of the ODB network for the VM cluster.</p>
-            cluster_name: <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the VM cluster.</p>
-            data_storage_size_in_t_bs: <p>The size of the data disk group, in terabytes (TBs), to allocate for the VM cluster.</p>
-            db_node_storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
-            db_servers: <p>The list of database servers for the VM cluster.</p>
-            tags: <p>The list of resource tags to apply to the VM cluster.</p>
-            is_local_backup_enabled: <p>Specifies whether to enable database backups to local Exadata storage for the VM cluster.</p>
-            is_sparse_diskgroup_enabled: <p>Specifies whether to create a sparse disk group for the VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the VM cluster.</p> <p>Default: <code>LICENSE_INCLUDED</code> </p>
-            memory_size_in_g_bs: <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the VM cluster.</p>
-            time_zone: <p>The time zone for the VM cluster. For a list of valid values for time zone, you can check the options in the console.</p> <p>Default: UTC</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            scan_listener_port_tcp: <p>The port number for TCP connections to the single client access name (SCAN) listener. </p> <p>Valid values: <code>1024–8999</code> with the following exceptions: <code>2484</code>, <code>6100</code>, <code>6200</code>, <code>7060</code>, <code>7070</code>, <code>7085</code>, and <code>7879</code> </p> <p>Default: <code>1521</code> </p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure for this VM cluster.</p>
+            exascale_db_storage_vault_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of the Exascale storage vault to use for the VM cluster. Specify this value to create a VM cluster that uses Exascale storage on dedicated Exadata infrastructure.</p>
+            vm_file_system_storage_type (capo_odb.types.vm_storage_type.VmStorageType, optional): <p>The type of storage to use for the VM file systems. Specify <code>EXASCALE</code> to store the VM file systems in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
+            vm_backup_storage_type (capo_odb.types.vm_storage_type.VmStorageType, optional): <p>The type of storage to use for VM backups. Specify <code>EXASCALE</code> to store VM backups in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
+            file_system_configuration_details (list[capo_odb.types.file_system_configuration_details.FileSystemConfigurationDetails], optional): <p>The list of file system configurations for the VM cluster. Each entry specifies the mount point of a file system and its size, in gigabytes (GB).</p>
+            cpu_core_count (int): <p>The number of CPU cores to enable on the VM cluster.</p>
+            display_name (str): <p>A user-friendly name for the VM cluster.</p>
+            gi_version (str): <p>A valid software version of Oracle Grid Infrastructure (GI). To get the list of valid values, use the <code>ListGiVersions</code> operation and specify the shape of the Exadata infrastructure.</p> <p>Example: <code>19.0.0.0</code> </p>
+            hostname (str): <p>The host name for the VM cluster.</p> <p>Constraints:</p> <ul> <li> <p>Can't be "localhost" or "hostname".</p> </li> <li> <p>Can't contain "-version".</p> </li> <li> <p>The maximum length of the combined hostname and domain is 63 characters.</p> </li> <li> <p>The hostname must be unique within the subnet.</p> </li> </ul>
+            ssh_public_keys (list[str]): <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network for the VM cluster.</p>
+            cluster_name (str, optional): <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the VM cluster.</p>
+            data_storage_size_in_t_bs (float, optional): <p>The size of the data disk group, in terabytes (TBs), to allocate for the VM cluster.</p>
+            db_node_storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
+            db_servers (list[str], optional): <p>The list of database servers for the VM cluster.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the VM cluster.</p>
+            is_local_backup_enabled (bool, optional): <p>Specifies whether to enable database backups to local Exadata storage for the VM cluster.</p>
+            is_sparse_diskgroup_enabled (bool, optional): <p>Specifies whether to create a sparse disk group for the VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the VM cluster.</p> <p>Default: <code>LICENSE_INCLUDED</code> </p>
+            memory_size_in_g_bs (int, optional): <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the VM cluster.</p>
+            time_zone (str, optional): <p>The time zone for the VM cluster. For a list of valid values for time zone, you can check the options in the console.</p> <p>Default: UTC</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            scan_listener_port_tcp (int, optional): <p>The port number for TCP connections to the single client access name (SCAN) listener. </p> <p>Valid values: <code>1024–8999</code> with the following exceptions: <code>2484</code>, <code>6100</code>, <code>6200</code>, <code>7060</code>, <code>7070</code>, <code>7085</code>, and <code>7879</code> </p> <p>Default: <code>1521</code> </p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -214,7 +214,7 @@ class CloudVmClusterResource:
         """<p>Returns information about the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -284,16 +284,16 @@ class CloudVmClusterResource:
         """<p>Updates the properties of the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to update.</p>
-            cpu_core_count: <p>The number of CPU cores to enable on the VM cluster. If you don't specify a value, the existing number of CPU cores is retained.</p>
-            data_collection_options: <p>The set of preferences for the diagnostic collection options for the VM cluster.</p>
-            data_storage_size_in_t_bs: <p>The size of the data disk group, in terabytes (TB), to allocate for the VM cluster.</p>
-            db_node_storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
-            display_name: <p>A new user-friendly name for the VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the VM cluster.</p>
-            memory_size_in_g_bs: <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
-            storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate to the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to update.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to enable on the VM cluster. If you don't specify a value, the existing number of CPU cores is retained.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the diagnostic collection options for the VM cluster.</p>
+            data_storage_size_in_t_bs (float, optional): <p>The size of the data disk group, in terabytes (TB), to allocate for the VM cluster.</p>
+            db_node_storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the VM cluster.</p>
+            ssh_public_keys (list[str], optional): <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the VM cluster.</p>
+            memory_size_in_g_bs (int, optional): <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
+            storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate to the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -361,7 +361,7 @@ class CloudVmClusterResource:
         """<p>Deletes the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to delete.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -414,9 +414,9 @@ class CloudVmClusterResource:
         """<p>Returns information about the VM clusters owned by your Amazon Web Services account or only the ones on the specified Exadata infrastructure.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier of the Oracle Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -478,8 +478,8 @@ class CloudVmClusterResource:
         """<p>Adds virtual machines to the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to add virtual machines to.</p>
-            db_servers: <p>The list of database server IDs for the virtual machines to add to the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to add virtual machines to.</p>
+            db_servers (list[str]): <p>The list of database server IDs for the virtual machines to add to the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -532,8 +532,8 @@ class CloudVmClusterResource:
         """<p>Removes virtual machines from the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to remove virtual machines from.</p>
-            db_servers: <p>The list of database server IDs for the virtual machines to remove from the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to remove virtual machines from.</p>
+            db_servers (list[str]): <p>The list of database server IDs for the virtual machines to remove from the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -626,31 +626,31 @@ class AsyncCloudVmClusterResource:
         """<p>Creates a VM cluster on the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure for this VM cluster.</p>
-            exascale_db_storage_vault_id: <p>The unique identifier or Amazon Resource Name (ARN) of the Exascale storage vault to use for the VM cluster. Specify this value to create a VM cluster that uses Exascale storage on dedicated Exadata infrastructure.</p>
-            vm_file_system_storage_type: <p>The type of storage to use for the VM file systems. Specify <code>EXASCALE</code> to store the VM file systems in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
-            vm_backup_storage_type: <p>The type of storage to use for VM backups. Specify <code>EXASCALE</code> to store VM backups in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
-            file_system_configuration_details: <p>The list of file system configurations for the VM cluster. Each entry specifies the mount point of a file system and its size, in gigabytes (GB).</p>
-            cpu_core_count: <p>The number of CPU cores to enable on the VM cluster.</p>
-            display_name: <p>A user-friendly name for the VM cluster.</p>
-            gi_version: <p>A valid software version of Oracle Grid Infrastructure (GI). To get the list of valid values, use the <code>ListGiVersions</code> operation and specify the shape of the Exadata infrastructure.</p> <p>Example: <code>19.0.0.0</code> </p>
-            hostname: <p>The host name for the VM cluster.</p> <p>Constraints:</p> <ul> <li> <p>Can't be "localhost" or "hostname".</p> </li> <li> <p>Can't contain "-version".</p> </li> <li> <p>The maximum length of the combined hostname and domain is 63 characters.</p> </li> <li> <p>The hostname must be unique within the subnet.</p> </li> </ul>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
-            odb_network_id: <p>The unique identifier of the ODB network for the VM cluster.</p>
-            cluster_name: <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the VM cluster.</p>
-            data_storage_size_in_t_bs: <p>The size of the data disk group, in terabytes (TBs), to allocate for the VM cluster.</p>
-            db_node_storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
-            db_servers: <p>The list of database servers for the VM cluster.</p>
-            tags: <p>The list of resource tags to apply to the VM cluster.</p>
-            is_local_backup_enabled: <p>Specifies whether to enable database backups to local Exadata storage for the VM cluster.</p>
-            is_sparse_diskgroup_enabled: <p>Specifies whether to create a sparse disk group for the VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the VM cluster.</p> <p>Default: <code>LICENSE_INCLUDED</code> </p>
-            memory_size_in_g_bs: <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the VM cluster.</p>
-            time_zone: <p>The time zone for the VM cluster. For a list of valid values for time zone, you can check the options in the console.</p> <p>Default: UTC</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
-            scan_listener_port_tcp: <p>The port number for TCP connections to the single client access name (SCAN) listener. </p> <p>Valid values: <code>1024–8999</code> with the following exceptions: <code>2484</code>, <code>6100</code>, <code>6200</code>, <code>7060</code>, <code>7070</code>, <code>7085</code>, and <code>7879</code> </p> <p>Default: <code>1521</code> </p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure for this VM cluster.</p>
+            exascale_db_storage_vault_id (str, optional): <p>The unique identifier or Amazon Resource Name (ARN) of the Exascale storage vault to use for the VM cluster. Specify this value to create a VM cluster that uses Exascale storage on dedicated Exadata infrastructure.</p>
+            vm_file_system_storage_type (capo_odb.types.vm_storage_type.VmStorageType, optional): <p>The type of storage to use for the VM file systems. Specify <code>EXASCALE</code> to store the VM file systems in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
+            vm_backup_storage_type (capo_odb.types.vm_storage_type.VmStorageType, optional): <p>The type of storage to use for VM backups. Specify <code>EXASCALE</code> to store VM backups in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>
+            file_system_configuration_details (list[capo_odb.types.file_system_configuration_details.FileSystemConfigurationDetails], optional): <p>The list of file system configurations for the VM cluster. Each entry specifies the mount point of a file system and its size, in gigabytes (GB).</p>
+            cpu_core_count (int): <p>The number of CPU cores to enable on the VM cluster.</p>
+            display_name (str): <p>A user-friendly name for the VM cluster.</p>
+            gi_version (str): <p>A valid software version of Oracle Grid Infrastructure (GI). To get the list of valid values, use the <code>ListGiVersions</code> operation and specify the shape of the Exadata infrastructure.</p> <p>Example: <code>19.0.0.0</code> </p>
+            hostname (str): <p>The host name for the VM cluster.</p> <p>Constraints:</p> <ul> <li> <p>Can't be "localhost" or "hostname".</p> </li> <li> <p>Can't contain "-version".</p> </li> <li> <p>The maximum length of the combined hostname and domain is 63 characters.</p> </li> <li> <p>The hostname must be unique within the subnet.</p> </li> </ul>
+            ssh_public_keys (list[str]): <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network for the VM cluster.</p>
+            cluster_name (str, optional): <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the VM cluster.</p>
+            data_storage_size_in_t_bs (float, optional): <p>The size of the data disk group, in terabytes (TBs), to allocate for the VM cluster.</p>
+            db_node_storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
+            db_servers (list[str], optional): <p>The list of database servers for the VM cluster.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the VM cluster.</p>
+            is_local_backup_enabled (bool, optional): <p>Specifies whether to enable database backups to local Exadata storage for the VM cluster.</p>
+            is_sparse_diskgroup_enabled (bool, optional): <p>Specifies whether to create a sparse disk group for the VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the VM cluster.</p> <p>Default: <code>LICENSE_INCLUDED</code> </p>
+            memory_size_in_g_bs (int, optional): <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the VM cluster.</p>
+            time_zone (str, optional): <p>The time zone for the VM cluster. For a list of valid values for time zone, you can check the options in the console.</p> <p>Default: UTC</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDK automatically generates a client token and uses it for the request to ensure idempotency. The client token is valid for up to 24 hours after it's first used.</p>
+            scan_listener_port_tcp (int, optional): <p>The port number for TCP connections to the single client access name (SCAN) listener. </p> <p>Valid values: <code>1024–8999</code> with the following exceptions: <code>2484</code>, <code>6100</code>, <code>6200</code>, <code>7060</code>, <code>7070</code>, <code>7085</code>, and <code>7879</code> </p> <p>Default: <code>1521</code> </p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -747,7 +747,7 @@ class AsyncCloudVmClusterResource:
         """<p>Returns information about the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -818,16 +818,16 @@ class AsyncCloudVmClusterResource:
         """<p>Updates the properties of the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to update.</p>
-            cpu_core_count: <p>The number of CPU cores to enable on the VM cluster. If you don't specify a value, the existing number of CPU cores is retained.</p>
-            data_collection_options: <p>The set of preferences for the diagnostic collection options for the VM cluster.</p>
-            data_storage_size_in_t_bs: <p>The size of the data disk group, in terabytes (TB), to allocate for the VM cluster.</p>
-            db_node_storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
-            display_name: <p>A new user-friendly name for the VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the VM cluster.</p>
-            memory_size_in_g_bs: <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
-            storage_size_in_g_bs: <p>The amount of local node storage, in gigabytes (GB), to allocate to the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to update.</p>
+            cpu_core_count (int, optional): <p>The number of CPU cores to enable on the VM cluster. If you don't specify a value, the existing number of CPU cores is retained.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the diagnostic collection options for the VM cluster.</p>
+            data_storage_size_in_t_bs (float, optional): <p>The size of the data disk group, in terabytes (TB), to allocate for the VM cluster.</p>
+            db_node_storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the VM cluster.</p>
+            ssh_public_keys (list[str], optional): <p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the VM cluster.</p>
+            memory_size_in_g_bs (int, optional): <p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>
+            storage_size_in_g_bs (int, optional): <p>The amount of local node storage, in gigabytes (GB), to allocate to the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -896,7 +896,7 @@ class AsyncCloudVmClusterResource:
         """<p>Deletes the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to delete.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -950,9 +950,9 @@ class AsyncCloudVmClusterResource:
         """<p>Returns information about the VM clusters owned by your Amazon Web Services account or only the ones on the specified Exadata infrastructure.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Oracle Exadata infrastructure.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p> <p>Default: <code>10</code> </p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier of the Oracle Exadata infrastructure.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1015,8 +1015,8 @@ class AsyncCloudVmClusterResource:
         """<p>Adds virtual machines to the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to add virtual machines to.</p>
-            db_servers: <p>The list of database server IDs for the virtual machines to add to the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to add virtual machines to.</p>
+            db_servers (list[str]): <p>The list of database server IDs for the virtual machines to add to the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -1070,8 +1070,8 @@ class AsyncCloudVmClusterResource:
         """<p>Removes virtual machines from the specified VM cluster.</p>
 
         Args:
-            cloud_vm_cluster_id: <p>The unique identifier of the VM cluster to remove virtual machines from.</p>
-            db_servers: <p>The list of database server IDs for the virtual machines to remove from the VM cluster.</p>
+            cloud_vm_cluster_id (str): <p>The unique identifier of the VM cluster to remove virtual machines from.</p>
+            db_servers (list[str]): <p>The list of database server IDs for the virtual machines to remove from the VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

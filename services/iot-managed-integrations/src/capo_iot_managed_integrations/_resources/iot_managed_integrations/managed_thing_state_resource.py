@@ -41,7 +41,7 @@ class ManagedThingStateResource:
         """<p> Returns the managed thing state for the given device Id.</p>
 
         Args:
-            managed_thing_id: <p>The id of the device.</p>
+            managed_thing_id (str): <p>The id of the device.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -107,7 +107,7 @@ class AsyncManagedThingStateResource:
         """<p> Returns the managed thing state for the given device Id.</p>
 
         Args:
-            managed_thing_id: <p>The id of the device.</p>
+            managed_thing_id (str): <p>The id of the device.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

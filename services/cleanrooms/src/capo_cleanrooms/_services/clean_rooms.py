@@ -543,7 +543,7 @@ class CleanRoomsClient:
         """<p>Lists all of the tags that have been added to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource you want to list tags on.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) associated with the resource you want to list tags on.</p>
 
         Raises:
             capo_cleanrooms.errors.resource_not_found_exception.ResourceNotFoundException: <p>Request references a resource which does not exist.</p>
@@ -590,8 +590,8 @@ class CleanRoomsClient:
         """<p>Tags a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
-            tags: <p>A map of objects specifying each key name and value.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
+            tags (dict[str, str]): <p>A map of objects specifying each key name and value.</p>
 
         Raises:
             capo_cleanrooms.errors.resource_not_found_exception.ResourceNotFoundException: <p>Request references a resource which does not exist.</p>
@@ -639,8 +639,8 @@ class CleanRoomsClient:
         """<p>Removes a tag or list of tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
-            tag_keys: <p>A list of key names of tags to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
+            tag_keys (list[str]): <p>A list of key names of tags to be removed.</p>
 
         Raises:
             capo_cleanrooms.errors.resource_not_found_exception.ResourceNotFoundException: <p>Request references a resource which does not exist.</p>
@@ -704,15 +704,15 @@ class CleanRoomsClient:
         """<p>Creates a new analysis template.</p>
 
         Args:
-            description: <p>The description of the analysis template.</p>
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            name: <p>The name of the analysis template.</p>
-            format: <p>The format of the analysis template.</p>
-            source: <p>The information in the analysis template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            analysis_parameters: <p>The parameters of the analysis template.</p>
-            error_message_configuration: <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
-            synthetic_data_parameters: <p>The parameters for generating synthetic data when running the analysis template.</p>
+            description (str, optional): <p>The description of the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            name (str): <p>The name of the analysis template.</p>
+            format (capo_cleanrooms.types.analysis_format.AnalysisFormat): <p>The format of the analysis template.</p>
+            source (capo_cleanrooms.types.analysis_source.AnalysisSource): <p>The information in the analysis template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            analysis_parameters (list[capo_cleanrooms.types.analysis_parameter.AnalysisParameter], optional): <p>The parameters of the analysis template.</p>
+            error_message_configuration (capo_cleanrooms.types.error_message_configuration.ErrorMessageConfiguration, optional): <p>The configuration that specifies the level of detail in error messages returned by analyses using this template. When set to <code>DETAILED</code>, error messages include more information to help troubleshoot issues with PySpark jobs. Detailed error messages may expose underlying data, including sensitive information. Recommended for faster troubleshooting in development and testing environments.</p>
+            synthetic_data_parameters (capo_cleanrooms.types.synthetic_data_parameters.SyntheticDataParameters, optional): <p>The parameters for generating synthetic data when running the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -806,8 +806,8 @@ class CleanRoomsClient:
         """<p>Retrieves an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -871,9 +871,9 @@ class CleanRoomsClient:
         """<p>Updates the analysis template metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
-            description: <p>A new description for the analysis template.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
+            description (str, optional): <p>A new description for the analysis template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -938,8 +938,8 @@ class CleanRoomsClient:
         """<p>Deletes an analysis template.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            analysis_template_identifier: <p>The identifier for the analysis template resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            analysis_template_identifier (str): <p>The identifier for the analysis template resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -993,9 +993,9 @@ class CleanRoomsClient:
         """<p>Lists analysis templates that the caller owns.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1104,21 +1104,21 @@ class CleanRoomsClient:
         """<p>Creates a new collaboration.</p>
 
         Args:
-            members: <p>A list of initial members, not including the creator. This list is immutable.</p>
-            name: <p>The display name for a collaboration.</p>
-            description: <p>A description of the collaboration provided by the collaboration owner.</p>
-            creator_member_abilities: <p>The abilities granted to the collaboration creator.</p>
-            creator_ml_member_abilities: <p>The ML abilities granted to the collaboration creator.</p>
-            creator_display_name: <p>The display name of the collaboration creator.</p>
-            data_encryption_metadata: <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            creator_payment_configuration: <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
-            analytics_engine: <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
-            auto_approved_change_request_types: <p>The types of change requests that are automatically approved for this collaboration.</p>
-            allowed_result_regions: <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
-            is_metrics_enabled: <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
+            members (list[capo_cleanrooms.types.member_specification.MemberSpecification]): <p>A list of initial members, not including the creator. This list is immutable.</p>
+            name (str): <p>The display name for a collaboration.</p>
+            description (str, optional): <p>A description of the collaboration provided by the collaboration owner.</p>
+            creator_member_abilities (list[capo_cleanrooms.types.member_ability.MemberAbility]): <p>The abilities granted to the collaboration creator.</p>
+            creator_ml_member_abilities (capo_cleanrooms.types.ml_member_abilities.MLMemberAbilities, optional): <p>The ML abilities granted to the collaboration creator.</p>
+            creator_display_name (str): <p>The display name of the collaboration creator.</p>
+            data_encryption_metadata (capo_cleanrooms.types.data_encryption_metadata.DataEncryptionMetadata, optional): <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
+            query_log_status (capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.collaboration_job_log_status.CollaborationJobLogStatus, optional): <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            creator_payment_configuration (capo_cleanrooms.types.payment_configuration.PaymentConfiguration, optional): <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            auto_approved_change_request_types (list[capo_cleanrooms.types.auto_approved_change_type.AutoApprovedChangeType], optional): <p>The types of change requests that are automatically approved for this collaboration.</p>
+            allowed_result_regions (list[capo_cleanrooms.types.supported_s3_region.SupportedS3Region], optional): <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1193,7 +1193,7 @@ class CleanRoomsClient:
         """<p>Returns metadata about a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1250,10 +1250,10 @@ class CleanRoomsClient:
         """<p>Updates collaboration metadata and can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
-            name: <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
-            description: <p>A description of the collaboration.</p>
-            analytics_engine: <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
+            name (str, optional): <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
+            description (str, optional): <p>A description of the collaboration.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1307,7 +1307,7 @@ class CleanRoomsClient:
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1361,9 +1361,9 @@ class CleanRoomsClient:
         """<p>Lists collaborations the caller owns, is active in, or has been invited to.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            member_status: <p>The caller's status in a collaboration.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            member_status (str, optional): <p>The caller's status in a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1444,8 +1444,8 @@ class CleanRoomsClient:
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arns: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arns (list[str]): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1508,8 +1508,8 @@ class CleanRoomsClient:
         """<p>Retrieves multiple schemas by their identifiers.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
-            names: <p>The names for the schema objects to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
+            names (list[str]): <p>The names for the schema objects to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1560,8 +1560,8 @@ class CleanRoomsClient:
         """<p>Retrieves multiple analysis rule schemas.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
-            schema_analysis_rule_requests: <p>The information that's necessary to retrieve a schema analysis rule.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
+            schema_analysis_rule_requests (list[capo_cleanrooms.types.schema_analysis_rule_request.SchemaAnalysisRuleRequest]): <p>The information that's necessary to retrieve a schema analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1612,8 +1612,8 @@ class CleanRoomsClient:
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            changes: <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            changes (list[capo_cleanrooms.types.change_input.ChangeInput]): <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1666,8 +1666,8 @@ class CleanRoomsClient:
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier for the associated collaboration.</p>
-            account_id: <p>The account ID of the member to remove.</p>
+            collaboration_identifier (str): <p>The unique identifier for the associated collaboration.</p>
+            account_id (str): <p>The account ID of the member to remove.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1719,8 +1719,8 @@ class CleanRoomsClient:
         """<p>Retrieves an analysis template within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arn: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arn (str): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1783,8 +1783,8 @@ class CleanRoomsClient:
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            change_request_identifier: <p>A unique identifier for the change request to retrieve.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            change_request_identifier (str): <p>A unique identifier for the change request to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1835,8 +1835,8 @@ class CleanRoomsClient:
         """<p>Retrieves a configured audience model association within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1888,8 +1888,8 @@ class CleanRoomsClient:
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1940,8 +1940,8 @@ class CleanRoomsClient:
         """<p>Returns details about a specified privacy budget template.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for one of your privacy budget templates.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for one of your privacy budget templates.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1992,8 +1992,8 @@ class CleanRoomsClient:
         """<p>Retrieves the schema for a relation within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the relation to retrieve the schema for.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the relation to retrieve the schema for.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2045,9 +2045,9 @@ class CleanRoomsClient:
         """<p>Retrieves a schema analysis rule.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the schema to retrieve the analysis rule for.</p>
-            type: <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the schema to retrieve the analysis rule for.</p>
+            type (capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType): <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2102,9 +2102,9 @@ class CleanRoomsClient:
         """<p>Lists analysis templates within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2192,10 +2192,10 @@ class CleanRoomsClient:
         """<p>Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            status: <p>A filter to only return change requests with the specified status.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            status (capo_cleanrooms.types.change_request_status.ChangeRequestStatus, optional): <p>A filter to only return change requests with the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2286,9 +2286,9 @@ class CleanRoomsClient:
         """<p>Lists configured audience model associations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2375,9 +2375,9 @@ class CleanRoomsClient:
         """<p>Returns a list of the ID namespace associations in a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2467,11 +2467,11 @@ class CleanRoomsClient:
         """<p>Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2565,9 +2565,9 @@ class CleanRoomsClient:
         """<p>Returns an array that summarizes each privacy budget template in a specified collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2653,9 +2653,9 @@ class CleanRoomsClient:
         """<p>Lists all members within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration in which the members are listed.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration in which the members are listed.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2739,10 +2739,10 @@ class CleanRoomsClient:
         """<p>Lists the schemas for relations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            schema_type: <p>If present, filter schemas by schema type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            schema_type (capo_cleanrooms.types.schema_type.SchemaType, optional): <p>If present, filter schemas by schema type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2827,9 +2827,9 @@ class CleanRoomsClient:
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
-            change_request_identifier: <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
-            action: <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
+            change_request_identifier (str): <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
+            action (capo_cleanrooms.types.change_request_action.ChangeRequestAction): <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2888,12 +2888,12 @@ class CleanRoomsClient:
         """<p>Provides the details necessary to create a configured audience model association.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            configured_audience_model_arn: <p>A unique identifier for the configured audience model that you want to associate.</p>
-            configured_audience_model_association_name: <p>The name of the configured audience model association.</p>
-            manage_resource_policies: <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            description: <p>A description of the configured audience model association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured audience model is associated to the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            configured_audience_model_arn (str): <p>A unique identifier for the configured audience model that you want to associate.</p>
+            configured_audience_model_association_name (str): <p>The name of the configured audience model association.</p>
+            manage_resource_policies (bool): <p>When <code>TRUE</code>, indicates that the resource policy for the configured audience model resource being associated is configured for Clean Rooms to manage permissions related to the given collaboration. When <code>FALSE</code>, indicates that the configured audience model resource owner will manage permissions related to the given collaboration.</p> <p>Setting this to <code>TRUE</code> requires you to have permissions to create, update, and delete the resource policy for the <code>cleanrooms-ml</code> resource when you call the <a>DeleteConfiguredAudienceModelAssociation</a> resource. In addition, if you are the collaboration creator and specify <code>TRUE</code>, you must have the same permissions when you call the <a>DeleteMember</a> and <a>DeleteCollaboration</a> APIs.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            description (str, optional): <p>A description of the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2953,8 +2953,8 @@ class CleanRoomsClient:
         """<p>Returns information about a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
-            membership_identifier: <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that contains the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3011,10 +3011,10 @@ class CleanRoomsClient:
         """<p>Provides the details necessary to update a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to update.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
-            description: <p>A new description for the configured audience model association.</p>
-            name: <p>A new name for the configured audience model association.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to update.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the configured audience model association that you want to update.</p>
+            description (str, optional): <p>A new description for the configured audience model association.</p>
+            name (str, optional): <p>A new name for the configured audience model association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3070,8 +3070,8 @@ class CleanRoomsClient:
         """<p>Provides the information necessary to delete a configured audience model association.</p>
 
         Args:
-            configured_audience_model_association_identifier: <p>A unique identifier of the configured audience model association that you want to delete.</p>
-            membership_identifier: <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier of the configured audience model association that you want to delete.</p>
+            membership_identifier (str): <p>A unique identifier of the membership that contains the audience model association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3126,9 +3126,9 @@ class CleanRoomsClient:
         """<p>Lists information about requested configured audience model associations.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for a membership that contains the configured audience model associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3217,12 +3217,12 @@ class CleanRoomsClient:
         """<p>Creates a configured table association. A configured table association links a configured table with a collaboration.</p>
 
         Args:
-            name: <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
-            description: <p>A description for the configured table association.</p>
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
-            configured_table_identifier: <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
+            description (str, optional): <p>A description for the configured table association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
+            configured_table_identifier (str): <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
+            role_arn (str): <p>The service will assume this role to access catalog metadata and query the table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3281,8 +3281,8 @@ class CleanRoomsClient:
         """<p>Retrieves a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3337,10 +3337,10 @@ class CleanRoomsClient:
         """<p>Updates a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
-            membership_identifier: <p>The unique ID for the membership that the configured table association belongs to.</p>
-            description: <p>A new description for the configured table association.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
+            configured_table_association_identifier (str): <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
+            membership_identifier (str): <p>The unique ID for the membership that the configured table association belongs to.</p>
+            description (str, optional): <p>A new description for the configured table association.</p>
+            role_arn (str, optional): <p>The service will assume this role to access catalog metadata and query the table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3396,8 +3396,8 @@ class CleanRoomsClient:
         """<p>Deletes a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3452,9 +3452,9 @@ class CleanRoomsClient:
         """<p>Lists configured table associations for a membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3538,10 +3538,10 @@ class CleanRoomsClient:
         """<p> Creates a new analysis rule for an associated configured table.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
-            analysis_rule_type: <p> The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3597,9 +3597,9 @@ class CleanRoomsClient:
         """<p>Deletes an analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
-            analysis_rule_type: <p>The type of the analysis rule that you want to delete.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p>The type of the analysis rule that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3654,9 +3654,9 @@ class CleanRoomsClient:
         """<p> Retrieves the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
-            analysis_rule_type: <p> The type of analysis rule that you want to retrieve.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3711,10 +3711,10 @@ class CleanRoomsClient:
         """<p> Updates the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identifier for the configured table association to update.</p>
-            analysis_rule_type: <p> The analysis rule type that you want to update.</p>
-            analysis_rule_policy: <p> The updated analysis rule policy for the conﬁgured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identifier for the configured table association to update.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The analysis rule type that you want to update.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p> The updated analysis rule policy for the conﬁgured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3778,13 +3778,13 @@ class CleanRoomsClient:
         """<p>Creates a new configured table resource.</p>
 
         Args:
-            name: <p>The name of the configured table.</p>
-            description: <p>A description for the configured table.</p>
-            table_reference: <p>A reference to the table being configured.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table.</p>
+            description (str, optional): <p>A description for the configured table.</p>
+            table_reference (capo_cleanrooms.types.table_reference.TableReference): <p>A reference to the table being configured.</p>
+            allowed_columns (list[str]): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod): <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3844,7 +3844,7 @@ class CleanRoomsClient:
         """<p>Retrieves a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to retrieve.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3909,12 +3909,12 @@ class CleanRoomsClient:
         """<p>Updates a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
-            name: <p>A new name for the configured table.</p>
-            description: <p>A new description for the configured table.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The selected analysis methods for the table configuration update.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
+            name (str, optional): <p>A new name for the configured table.</p>
+            description (str, optional): <p>A new description for the configured table.</p>
+            allowed_columns (list[str], optional): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod, optional): <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The selected analysis methods for the table configuration update.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3977,7 +3977,7 @@ class CleanRoomsClient:
         """<p>Deletes a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to delete.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4032,8 +4032,8 @@ class CleanRoomsClient:
         """<p>Lists configured tables.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4109,9 +4109,9 @@ class CleanRoomsClient:
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
-            analysis_rule_type: <p>The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4165,8 +4165,8 @@ class CleanRoomsClient:
         """<p>Deletes a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4218,8 +4218,8 @@ class CleanRoomsClient:
         """<p>Retrieves a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4271,9 +4271,9 @@ class CleanRoomsClient:
         """<p>Updates a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
-            analysis_rule_policy: <p>The new analysis rule policy for the configured table analysis rule.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The new analysis rule policy for the configured table analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4333,12 +4333,12 @@ class CleanRoomsClient:
         """<p>Creates an ID mapping table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table.</p>
-            name: <p>A name for the ID mapping table.</p>
-            description: <p>A description of the ID mapping table.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID mapping table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table.</p>
+            name (str): <p>A name for the ID mapping table.</p>
+            description (str, optional): <p>A description of the ID mapping table.</p>
+            input_reference_config (capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig): <p>The input reference configuration needed to create the ID mapping table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key. This value is used to encrypt the mapping table data that is stored by Clean Rooms.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4398,8 +4398,8 @@ class CleanRoomsClient:
         """<p>Retrieves an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table identifier that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4454,10 +4454,10 @@ class CleanRoomsClient:
         """<p>Provides the details that are necessary to update an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
-            description: <p>A new description for the ID mapping table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to update.</p>
+            description (str, optional): <p>A new description for the ID mapping table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon Web Services KMS key.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4512,8 +4512,8 @@ class CleanRoomsClient:
         """<p>Deletes an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4569,9 +4569,9 @@ class CleanRoomsClient:
         """<p>Returns a list of ID mapping tables.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping tables that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4654,9 +4654,9 @@ class CleanRoomsClient:
         """<p>Defines the information that's necessary to populate an ID mapping table.</p>
 
         Args:
-            id_mapping_table_identifier: <p>The unique identifier of the ID mapping table that you want to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
-            job_type: <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
+            id_mapping_table_identifier (str): <p>The unique identifier of the ID mapping table that you want to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID mapping table that you want to populate.</p>
+            job_type (capo_cleanrooms.types.job_type.JobType, optional): <p>The job type of the rule-based ID mapping job. Valid values include:</p> <p> <code>INCREMENTAL</code>: Processes only new or changed data since the last job run. This is the default job type if the ID mapping workflow was created in Entity Resolution with <code>incrementalRunConfig</code> specified.</p> <p> <code>BATCH</code>: Processes all data from the input source, regardless of previous job runs. This is the default job type if the ID mapping workflow was created in Entity Resolution but <code>incrementalRunConfig</code> wasn't specified.</p> <p> <code>DELETE_ONLY</code>: Processes only deletion requests from <code>BatchDeleteUniqueId</code>, which is set in Entity Resolution.</p> <p>For more information about <code>incrementalRunConfig</code> and <code>BatchDeleteUniqueId</code>, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/apireference/Welcome.html">Entity Resolution API Reference</a>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4719,12 +4719,12 @@ class CleanRoomsClient:
         """<p>Creates an ID namespace association.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association.</p>
-            input_reference_config: <p>The input reference configuration needed to create the ID namespace association.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            name: <p>The name for the ID namespace association.</p>
-            description: <p>The description of the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association.</p>
+            input_reference_config (capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig): <p>The input reference configuration needed to create the ID namespace association.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name for the ID namespace association.</p>
+            description (str, optional): <p>The description of the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4784,8 +4784,8 @@ class CleanRoomsClient:
         """<p>Retrieves an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4845,11 +4845,11 @@ class CleanRoomsClient:
         """<p>Provides the details that are necessary to update an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
-            name: <p>A new name for the ID namespace association.</p>
-            description: <p>A new description for the ID namespace association.</p>
-            id_mapping_config: <p>The configuration settings for the ID mapping table.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to update.</p>
+            name (str, optional): <p>A new name for the ID namespace association.</p>
+            description (str, optional): <p>A new description for the ID namespace association.</p>
+            id_mapping_config (capo_cleanrooms.types.id_mapping_config.IdMappingConfig, optional): <p>The configuration settings for the ID mapping table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4906,8 +4906,8 @@ class CleanRoomsClient:
         """<p>Deletes an ID namespace association.</p>
 
         Args:
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to delete.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -4961,9 +4961,9 @@ class CleanRoomsClient:
         """<p>Returns a list of ID namespace associations.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the ID namespace association that you want to view.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5050,13 +5050,13 @@ class CleanRoomsClient:
         """<p>Creates an intermediate table in a membership. The intermediate table is owned by the member with the CAN_QUERY ability. To populate the table with results, use <code>PopulateIntermediateTable</code>.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership where the intermediate table is created.</p>
-            name: <p>The display name for the intermediate table.</p>
-            description: <p>A description of the intermediate table.</p>
-            population_analysis_configuration: <p>The configuration that defines the analysis used to populate the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
-            retention_in_days: <p>The number of days to retain populated data versions.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>The unique identifier of the membership where the intermediate table is created.</p>
+            name (str): <p>The display name for the intermediate table.</p>
+            description (str, optional): <p>A description of the intermediate table.</p>
+            population_analysis_configuration (capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration): <p>The configuration that defines the analysis used to populate the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key used to encrypt the intermediate table data.</p>
+            retention_in_days (int, optional): <p>The number of days to retain populated data versions.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5147,8 +5147,8 @@ class CleanRoomsClient:
         """<p>Retrieves an intermediate table. Returns the full details of the intermediate table, including schema, table dependencies, inherited constraints, child resources, and status. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to retrieve.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to retrieve.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5216,11 +5216,11 @@ class CleanRoomsClient:
         """<p>Updates an intermediate table. You can update the description, KMS key ARN, and column types of existing columns. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to update.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            description: <p>A new description for the intermediate table.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
-            columns: <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to update.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            description (str, optional): <p>A new description for the intermediate table.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed KMS key to use for encrypting future population data.</p>
+            columns (list[capo_cleanrooms.types.intermediate_table_column.IntermediateTableColumn], optional): <p>The list of columns with updated type definitions. Only the type of existing columns can be updated.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5289,8 +5289,8 @@ class CleanRoomsClient:
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to delete.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5345,9 +5345,9 @@ class CleanRoomsClient:
         """<p>Lists intermediate tables owned by the caller in a membership. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership for which to list intermediate tables.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership for which to list intermediate tables.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5429,10 +5429,10 @@ class CleanRoomsClient:
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The analysis rule policy to apply to the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to create the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to create. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The analysis rule policy to apply to the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5488,9 +5488,9 @@ class CleanRoomsClient:
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table from which to delete the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to delete. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5544,9 +5544,9 @@ class CleanRoomsClient:
         """<p>Retrieves the analysis rule for an intermediate table.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to retrieve the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to retrieve. Currently, only <code>CUSTOM</code> is supported.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5602,10 +5602,10 @@ class CleanRoomsClient:
         """<p>Lists the version history of an intermediate table. Each call to <code>PopulateIntermediateTable</code> creates a new version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to list versions.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to list versions.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5695,11 +5695,11 @@ class CleanRoomsClient:
         """<p>Runs the stored query of an intermediate table and makes the results available for querying. Each call creates a new version. Use <code>GetProtectedQuery</code> with the returned analysis ID to track progress. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table to populate.</p>
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            parameters: <p>The runtime parameter values that override the defaults in the stored query.</p>
-            compute_configuration: <p>The compute configuration for the population query execution.</p>
-            analysis_payer_account_id: <p>The account ID of the member that pays for the analysis compute costs.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table to populate.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            parameters (dict[str, str], optional): <p>The runtime parameter values that override the defaults in the stored query.</p>
+            compute_configuration (capo_cleanrooms.types.intermediate_table_compute_configuration.IntermediateTableComputeConfiguration, optional): <p>The compute configuration for the population query execution.</p>
+            analysis_payer_account_id (str, optional): <p>The account ID of the member that pays for the analysis compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5770,10 +5770,10 @@ class CleanRoomsClient:
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table.</p>
-            intermediate_table_identifier: <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
-            analysis_rule_type: <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
-            analysis_rule_policy: <p>The updated analysis rule policy for the intermediate table.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table.</p>
+            intermediate_table_identifier (str): <p>The unique identifier of the intermediate table for which to update the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType): <p>The type of analysis rule to update. Currently, only <code>CUSTOM</code> is supported.</p>
+            analysis_rule_policy (capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy): <p>The updated analysis rule policy for the intermediate table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5841,14 +5841,14 @@ class CleanRoomsClient:
         """<p>Creates a membership for a specific collaboration identifier and joins the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique ID for the associated collaboration.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
-            payment_configuration: <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
-            is_metrics_enabled: <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
+            collaboration_identifier (str): <p>The unique ID for the associated collaboration.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p>The default job result configuration that determines how job results are protected and managed within this membership. This configuration applies to all jobs.</p>
+            payment_configuration (capo_cleanrooms.types.membership_payment_configuration.MembershipPaymentConfiguration, optional): <p>The payment responsibilities accepted by the collaboration member.</p> <p>Not required if the collaboration member has the member ability to run queries. </p> <p>Required if the collaboration member doesn't have the member ability to run queries but is configured as a payer by the collaboration creator. </p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether Amazon CloudWatch metrics have been enabled or disabled for the membership.</p> <p>Amazon CloudWatch metrics are only available when the collaboration has metrics enabled. This option can be set by collaboration members who have the ability to run queries (analysis runners) or by members who are configured as payers.</p> <p>When <code>true</code>, metrics about query execution are collected in Amazon CloudWatch. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5914,7 +5914,7 @@ class CleanRoomsClient:
         """<p>Retrieves a specified membership for an identifier.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -5978,12 +5978,12 @@ class CleanRoomsClient:
         """<p>Updates a membership.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            default_result_configuration: <p>The default protected query result configuration as specified by the member who can receive results.</p>
-            default_job_result_configuration: <p> The default job result configuration.</p>
-            membership_payment_configuration: <p>The payment configuration to update for the membership.</p>
+            membership_identifier (str): <p>The unique identifier of the membership.</p>
+            query_log_status (capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus, optional): <p>An indicator as to whether query logging has been enabled or disabled for the membership.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus, optional): <p>An indicator as to whether job logging has been enabled or disabled for the collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            default_result_configuration (capo_cleanrooms.types.membership_protected_query_result_configuration.MembershipProtectedQueryResultConfiguration, optional): <p>The default protected query result configuration as specified by the member who can receive results.</p>
+            default_job_result_configuration (capo_cleanrooms.types.membership_protected_job_result_configuration.MembershipProtectedJobResultConfiguration, optional): <p> The default job result configuration.</p>
+            membership_payment_configuration (capo_cleanrooms.types.update_membership_payment_configuration.UpdateMembershipPaymentConfiguration, optional): <p>The payment configuration to update for the membership.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6047,7 +6047,7 @@ class CleanRoomsClient:
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership resource.</p>
+            membership_identifier (str): <p>The identifier for a membership resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6103,9 +6103,9 @@ class CleanRoomsClient:
         """<p>Lists all memberships resources within the caller's account.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            status: <p>A filter which will return only memberships in the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            status (str, optional): <p>A filter which will return only memberships in the specified status.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6187,9 +6187,9 @@ class CleanRoomsClient:
         """<p>Marks an intermediate table as invalid when it references the caller's base table. The data provider (base table owner) calls this operation, not the intermediate table owner. By default, the operation also marks all descendant intermediate tables as invalid.</p>
 
         Args:
-            membership_identifier: <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
-            intermediate_table_name: <p>The name of the intermediate table to disallow.</p>
-            include_descendants: <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
+            membership_identifier (str): <p>The unique identifier of the membership that contains the intermediate table to disallow.</p>
+            intermediate_table_name (str): <p>The name of the intermediate table to disallow.</p>
+            include_descendants (bool, optional): <p>Specifies whether to cascade the disallow action to descendant intermediate tables. Default is <code>true</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6243,8 +6243,8 @@ class CleanRoomsClient:
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
-            analysis_log_export_identifier: <p>The unique identifier of the analysis log export to retrieve.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the analysis log export belongs to. Currently accepts the membership ID.</p>
+            analysis_log_export_identifier (str): <p>The unique identifier of the analysis log export to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6295,8 +6295,8 @@ class CleanRoomsClient:
         """<p>Returns job processing metadata.</p>
 
         Args:
-            membership_identifier: <p> The identifier for a membership in a protected job instance.</p>
-            protected_job_identifier: <p> The identifier for the protected job instance.</p>
+            membership_identifier (str): <p> The identifier for a membership in a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier for the protected job instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6357,8 +6357,8 @@ class CleanRoomsClient:
         """<p>Returns query processing metadata.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a membership in a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
+            membership_identifier (str): <p>The identifier for a membership in a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6426,11 +6426,11 @@ class CleanRoomsClient:
         """<p>Lists analysis log exports, sorted by the most recent export. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
-            analysis_identifier: <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
-            status: <p>A filter on the status of the analysis log export.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list analysis log exports for. Currently accepts the membership ID.</p>
+            analysis_identifier (str, optional): <p>A filter on the unique identifier of the protected query that the analysis logs were exported for.</p>
+            status (capo_cleanrooms.types.analysis_log_export_status.AnalysisLogExportStatus, optional): <p>A filter on the status of the analysis log export.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a <code>nextToken</code> even if the <code>maxResults</code> value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6527,11 +6527,11 @@ class CleanRoomsClient:
         """<p>Returns detailed information about the privacy budgets in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_type: <p>The privacy budget type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>The privacy budget type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the access budget resource to filter privacy budgets by.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6626,10 +6626,10 @@ class CleanRoomsClient:
         """<p>Lists protected jobs, sorted by most recent job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected job.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (capo_cleanrooms.types.protected_job_status.ProtectedJobStatus, optional): <p>A filter on the status of the protected job.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6723,10 +6723,10 @@ class CleanRoomsClient:
         """<p>Lists protected queries, sorted by the most recent query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for the membership in the collaboration.</p>
-            status: <p>A filter on the status of the protected query.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
+            membership_identifier (str): <p>The identifier for the membership in the collaboration.</p>
+            status (str, optional): <p>A filter on the status of the protected query.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6816,8 +6816,8 @@ class CleanRoomsClient:
         """<p>An estimate of the number of aggregation functions that the member who can query can run given epsilon and noise parameters.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
-            parameters: <p>Specifies the desired epsilon and noise parameters to preview.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. Accepts a membership ID.</p>
+            parameters (capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput): <p>Specifies the desired epsilon and noise parameters to preview.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6870,10 +6870,10 @@ class CleanRoomsClient:
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
-            analysis_id: <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
-            analysis_type: <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
-            result_configuration: <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to export the analysis logs for. Currently accepts a membership ID.</p>
+            analysis_id (str): <p>The unique identifier of the protected query that you want to export the analysis logs for.</p>
+            analysis_type (capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType): <p>The type of analysis that the logs are exported for. Currently, only <code>PROTECTED_QUERY</code> is supported.</p>
+            result_configuration (capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration): <p>The details needed to write the exported analysis logs.</p> <p>You don't need to create an IAM role for log export. Clean Rooms writes the exported logs using your own identity, so Clean Rooms writes the exported logs only where your existing permissions allow.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -6937,12 +6937,12 @@ class CleanRoomsClient:
         """<p>Creates a protected job that is started by Clean Rooms.</p>
 
         Args:
-            type: <p> The type of protected job to start.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
-            job_parameters: <p> The job parameters.</p>
-            result_configuration: <p>The details needed to write the job results.</p>
-            compute_configuration: <p>The compute configuration for the protected job.</p>
-            job_compute_payer_account_id: <p>The account ID of the member that pays for the job compute costs.</p>
+            type (capo_cleanrooms.types.protected_job_type.ProtectedJobType): <p> The type of protected job to start.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this job against. Currently accepts a membership ID.</p>
+            job_parameters (capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters): <p> The job parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput, optional): <p>The details needed to write the job results.</p>
+            compute_configuration (capo_cleanrooms.types.protected_job_compute_configuration.ProtectedJobComputeConfiguration, optional): <p>The compute configuration for the protected job.</p>
+            job_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the job compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7034,12 +7034,12 @@ class CleanRoomsClient:
         """<p>Creates a protected query that is started by Clean Rooms.</p>
 
         Args:
-            type: <p>The type of the protected query to be started.</p>
-            membership_identifier: <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
-            sql_parameters: <p>The protected SQL query parameters.</p>
-            result_configuration: <p>The details needed to write the query results.</p>
-            compute_configuration: <p> The compute configuration for the protected query.</p>
-            query_compute_payer_account_id: <p>The account ID of the member that pays for the query compute costs.</p>
+            type (str): <p>The type of the protected query to be started.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to run this query against. Currently accepts a membership ID.</p>
+            sql_parameters (capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters): <p>The protected SQL query parameters.</p>
+            result_configuration (capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration, optional): <p>The details needed to write the query results.</p>
+            compute_configuration (capo_cleanrooms.types.compute_configuration.ComputeConfiguration, optional): <p> The compute configuration for the protected query.</p>
+            query_compute_payer_account_id (str, optional): <p>The account ID of the member that pays for the query compute costs.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7122,9 +7122,9 @@ class CleanRoomsClient:
         """<p>Updates the processing of a currently running job.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected job instance.</p>
-            protected_job_identifier: <p> The identifier of the protected job to update.</p>
-            target_status: <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected job instance.</p>
+            protected_job_identifier (str): <p> The identifier of the protected job to update.</p>
+            target_status (capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus): <p>The target status of a protected job. Used to update the execution status of a currently running job.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7190,9 +7190,9 @@ class CleanRoomsClient:
         """<p>Updates the processing of a currently running query.</p>
 
         Args:
-            membership_identifier: <p>The identifier for a member of a protected query instance.</p>
-            protected_query_identifier: <p>The identifier for a protected query instance.</p>
-            target_status: <p>The target status of a query. Used to update the execution status of a currently running query.</p>
+            membership_identifier (str): <p>The identifier for a member of a protected query instance.</p>
+            protected_query_identifier (str): <p>The identifier for a protected query instance.</p>
+            target_status (str): <p>The target status of a query. Used to update the execution status of a currently running query.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7260,11 +7260,11 @@ class CleanRoomsClient:
         """<p>Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the <a>UpdatePrivacyBudgetTemplate</a> operation.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            auto_refresh: <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies your parameters for the privacy budget template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            auto_refresh (capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh, optional): <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput): <p>Specifies your parameters for the privacy budget template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7322,8 +7322,8 @@ class CleanRoomsClient:
         """<p>Returns details for a specified privacy budget template.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7378,10 +7378,10 @@ class CleanRoomsClient:
         """<p>Updates the privacy budget template for the specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template that you want to update.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template that you want to update.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters, optional): <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7436,8 +7436,8 @@ class CleanRoomsClient:
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template. </p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -7491,9 +7491,9 @@ class CleanRoomsClient:
         """<p>Returns detailed information about the privacy budget templates in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

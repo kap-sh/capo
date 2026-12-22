@@ -42,7 +42,7 @@ class WebAppCustomizationResource:
         """<p>Describes the web app customization object that's identified by <code>WebAppId</code>.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -110,10 +110,10 @@ class WebAppCustomizationResource:
         """<p>Assigns new customization properties to a web app. You can modify the icon file, logo file, and title.</p>
 
         Args:
-            web_app_id: <p>Provide the identifier of the web app that you are updating.</p>
-            title: <p>Provide an updated title.</p>
-            logo_file: <p>Specify logo file data string (in base64 encoding).</p>
-            favicon_file: <p>Specify an icon file data string (in base64 encoding).</p>
+            web_app_id (str): <p>Provide the identifier of the web app that you are updating.</p>
+            title (str, optional): <p>Provide an updated title.</p>
+            logo_file (bytes, optional): <p>Specify logo file data string (in base64 encoding).</p>
+            favicon_file (bytes, optional): <p>Specify an icon file data string (in base64 encoding).</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -179,7 +179,7 @@ class WebAppCustomizationResource:
         """<p>Deletes the <code>WebAppCustomization</code> object that corresponds to the web app ID specified.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app that contains the customizations that you are deleting.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app that contains the customizations that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -232,7 +232,7 @@ class AsyncWebAppCustomizationResource:
         """<p>Describes the web app customization object that's identified by <code>WebAppId</code>.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -301,10 +301,10 @@ class AsyncWebAppCustomizationResource:
         """<p>Assigns new customization properties to a web app. You can modify the icon file, logo file, and title.</p>
 
         Args:
-            web_app_id: <p>Provide the identifier of the web app that you are updating.</p>
-            title: <p>Provide an updated title.</p>
-            logo_file: <p>Specify logo file data string (in base64 encoding).</p>
-            favicon_file: <p>Specify an icon file data string (in base64 encoding).</p>
+            web_app_id (str): <p>Provide the identifier of the web app that you are updating.</p>
+            title (str, optional): <p>Provide an updated title.</p>
+            logo_file (bytes, optional): <p>Specify logo file data string (in base64 encoding).</p>
+            favicon_file (bytes, optional): <p>Specify an icon file data string (in base64 encoding).</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -371,7 +371,7 @@ class AsyncWebAppCustomizationResource:
         """<p>Deletes the <code>WebAppCustomization</code> object that corresponds to the web app ID specified.</p>
 
         Args:
-            web_app_id: <p>Provide the unique identifier for the web app that contains the customizations that you are deleting.</p>
+            web_app_id (str): <p>Provide the unique identifier for the web app that contains the customizations that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

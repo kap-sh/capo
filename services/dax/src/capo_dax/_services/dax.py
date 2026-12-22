@@ -242,21 +242,21 @@ class DAXClient:
         """<p>Creates a DAX cluster. All nodes in the cluster run the same DAX caching software.</p>
 
         Args:
-            cluster_name: <p>The cluster identifier. This parameter is stored as a lowercase string.</p> <p> <b>Constraints:</b> </p> <ul> <li> <p>A name must contain from 1 to 20 alphanumeric characters or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>A name cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul>
-            node_type: <p>The compute and memory capacity of the nodes in the cluster.</p>
-            description: <p>A description of the cluster.</p>
-            replication_factor: <p>The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas. For additional fault tolerance, you can create a multiple node cluster with one or more read replicas. To do this, set <code>ReplicationFactor</code> to a number between 3 (one primary and two read replicas) and 10 (one primary and nine read replicas). <code>If the AvailabilityZones</code> parameter is provided, its length must equal the <code>ReplicationFactor</code>.</p> <note> <p>Amazon Web Services recommends that you have at least two read replicas per cluster.</p> </note>
-            availability_zones: <p>The Availability Zones (AZs) in which the cluster nodes will reside after the cluster has been created or updated. If provided, the length of this list must equal the <code>ReplicationFactor</code> parameter. If you omit this parameter, DAX will spread the nodes across Availability Zones for the highest availability.</p>
-            subnet_group_name: <p>The name of the subnet group to be used for the replication group.</p> <important> <p>DAX clusters can only run in an Amazon VPC environment. All of the subnets that you specify in a subnet group must exist in the same VPC.</p> </important>
-            security_group_ids: <p>A list of security group IDs to be assigned to each node in the DAX cluster. (Each of the security group ID is system-generated.)</p> <p>If this parameter is not specified, DAX assigns the default VPC security group to each node.</p>
-            preferred_maintenance_window: <p>Specifies the weekly time range during which maintenance on the DAX cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period. Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:05:00-sun:09:00</code> </p> <note> <p>If you don't specify a preferred maintenance window when you create or modify a cache cluster, DAX assigns a 60-minute maintenance window on a randomly selected day of the week.</p> </note>
-            notification_topic_arn: <p>The Amazon Resource Name (ARN) of the Amazon SNS topic to which notifications will be sent.</p> <note> <p>The Amazon SNS topic owner must be same as the DAX cluster owner.</p> </note>
-            iam_role_arn: <p>A valid Amazon Resource Name (ARN) that identifies an IAM role. At runtime, DAX will assume this role and use the role's permissions to access DynamoDB on your behalf.</p>
-            parameter_group_name: <p>The parameter group to be associated with the DAX cluster.</p>
-            tags: <p>A set of tags to associate with the DAX cluster. </p>
-            sse_specification: <p>Represents the settings used to enable server-side encryption on the cluster.</p>
-            cluster_endpoint_encryption_type: <p>The type of encryption the cluster's endpoint should support. Values are:</p> <ul> <li> <p> <code>NONE</code> for no encryption</p> </li> <li> <p> <code>TLS</code> for Transport Layer Security</p> </li> </ul>
-            network_type: <p>Specifies the IP protocol(s) the cluster uses for network communications. Values are:</p> <ul> <li> <p> <code>ipv4</code> - The cluster is accessible only through IPv4 addresses</p> </li> <li> <p> <code>ipv6</code> - The cluster is accessible only through IPv6 addresses</p> </li> <li> <p> <code>dual_stack</code> - The cluster is accessible through both IPv4 and IPv6 addresses.</p> </li> </ul> <note> <p>If no explicit <code>NetworkType</code> is provided, the network type is derived based on the subnet group's configuration.</p> </note>
+            cluster_name (str): <p>The cluster identifier. This parameter is stored as a lowercase string.</p> <p> <b>Constraints:</b> </p> <ul> <li> <p>A name must contain from 1 to 20 alphanumeric characters or hyphens.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>A name cannot end with a hyphen or contain two consecutive hyphens.</p> </li> </ul>
+            node_type (str): <p>The compute and memory capacity of the nodes in the cluster.</p>
+            description (str, optional): <p>A description of the cluster.</p>
+            replication_factor (int): <p>The number of nodes in the DAX cluster. A replication factor of 1 will create a single-node cluster, without any read replicas. For additional fault tolerance, you can create a multiple node cluster with one or more read replicas. To do this, set <code>ReplicationFactor</code> to a number between 3 (one primary and two read replicas) and 10 (one primary and nine read replicas). <code>If the AvailabilityZones</code> parameter is provided, its length must equal the <code>ReplicationFactor</code>.</p> <note> <p>Amazon Web Services recommends that you have at least two read replicas per cluster.</p> </note>
+            availability_zones (list[str], optional): <p>The Availability Zones (AZs) in which the cluster nodes will reside after the cluster has been created or updated. If provided, the length of this list must equal the <code>ReplicationFactor</code> parameter. If you omit this parameter, DAX will spread the nodes across Availability Zones for the highest availability.</p>
+            subnet_group_name (str, optional): <p>The name of the subnet group to be used for the replication group.</p> <important> <p>DAX clusters can only run in an Amazon VPC environment. All of the subnets that you specify in a subnet group must exist in the same VPC.</p> </important>
+            security_group_ids (list[str], optional): <p>A list of security group IDs to be assigned to each node in the DAX cluster. (Each of the security group ID is system-generated.)</p> <p>If this parameter is not specified, DAX assigns the default VPC security group to each node.</p>
+            preferred_maintenance_window (str, optional): <p>Specifies the weekly time range during which maintenance on the DAX cluster is performed. It is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The minimum maintenance window is a 60 minute period. Valid values for <code>ddd</code> are:</p> <ul> <li> <p> <code>sun</code> </p> </li> <li> <p> <code>mon</code> </p> </li> <li> <p> <code>tue</code> </p> </li> <li> <p> <code>wed</code> </p> </li> <li> <p> <code>thu</code> </p> </li> <li> <p> <code>fri</code> </p> </li> <li> <p> <code>sat</code> </p> </li> </ul> <p>Example: <code>sun:05:00-sun:09:00</code> </p> <note> <p>If you don't specify a preferred maintenance window when you create or modify a cache cluster, DAX assigns a 60-minute maintenance window on a randomly selected day of the week.</p> </note>
+            notification_topic_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon SNS topic to which notifications will be sent.</p> <note> <p>The Amazon SNS topic owner must be same as the DAX cluster owner.</p> </note>
+            iam_role_arn (str): <p>A valid Amazon Resource Name (ARN) that identifies an IAM role. At runtime, DAX will assume this role and use the role's permissions to access DynamoDB on your behalf.</p>
+            parameter_group_name (str, optional): <p>The parameter group to be associated with the DAX cluster.</p>
+            tags (list[capo_dax.types.tag.Tag], optional): <p>A set of tags to associate with the DAX cluster. </p>
+            sse_specification (capo_dax.types.sse_specification.SSESpecification, optional): <p>Represents the settings used to enable server-side encryption on the cluster.</p>
+            cluster_endpoint_encryption_type (capo_dax.types.cluster_endpoint_encryption_type.ClusterEndpointEncryptionType, optional): <p>The type of encryption the cluster's endpoint should support. Values are:</p> <ul> <li> <p> <code>NONE</code> for no encryption</p> </li> <li> <p> <code>TLS</code> for Transport Layer Security</p> </li> </ul>
+            network_type (capo_dax.types.network_type.NetworkType, optional): <p>Specifies the IP protocol(s) the cluster uses for network communications. Values are:</p> <ul> <li> <p> <code>ipv4</code> - The cluster is accessible only through IPv4 addresses</p> </li> <li> <p> <code>ipv6</code> - The cluster is accessible only through IPv6 addresses</p> </li> <li> <p> <code>dual_stack</code> - The cluster is accessible through both IPv4 and IPv6 addresses.</p> </li> </ul> <note> <p>If no explicit <code>NetworkType</code> is provided, the network type is derived based on the subnet group's configuration.</p> </note>
 
         Raises:
             capo_dax.errors.cluster_already_exists_fault.ClusterAlreadyExistsFault: <p>You already have a DAX cluster with the given identifier.</p>
@@ -343,8 +343,8 @@ class DAXClient:
         """<p>Creates a new parameter group. A parameter group is a collection of parameters that you apply to all of the nodes in a DAX cluster.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group to apply to all of the clusters in this replication group.</p>
-            description: <p>A description of the parameter group.</p>
+            parameter_group_name (str): <p>The name of the parameter group to apply to all of the clusters in this replication group.</p>
+            description (str, optional): <p>A description of the parameter group.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -398,9 +398,9 @@ class DAXClient:
         """<p>Creates a new subnet group.</p>
 
         Args:
-            subnet_group_name: <p>A name for the subnet group. This value is stored as a lowercase string. </p>
-            description: <p>A description for the subnet group</p>
-            subnet_ids: <p>A list of VPC subnet IDs for the subnet group.</p>
+            subnet_group_name (str): <p>A name for the subnet group. This value is stored as a lowercase string. </p>
+            description (str, optional): <p>A description for the subnet group</p>
+            subnet_ids (list[str]): <p>A list of VPC subnet IDs for the subnet group.</p>
 
         Raises:
             capo_dax.errors.invalid_subnet.InvalidSubnet: <p>An invalid subnet identifier was specified.</p>
@@ -460,10 +460,10 @@ class DAXClient:
         """<p>Removes one or more nodes from a DAX cluster.</p> <note> <p>You cannot use <code>DecreaseReplicationFactor</code> to remove the last node in a DAX cluster. If you need to do this, use <code>DeleteCluster</code> instead.</p> </note>
 
         Args:
-            cluster_name: <p>The name of the DAX cluster from which you want to remove nodes.</p>
-            new_replication_factor: <p>The new number of nodes for the DAX cluster.</p>
-            availability_zones: <p>The Availability Zone(s) from which to remove nodes.</p>
-            node_ids_to_remove: <p>The unique identifiers of the nodes to be removed from the cluster.</p>
+            cluster_name (str): <p>The name of the DAX cluster from which you want to remove nodes.</p>
+            new_replication_factor (int): <p>The new number of nodes for the DAX cluster.</p>
+            availability_zones (list[str], optional): <p>The Availability Zone(s) from which to remove nodes.</p>
+            node_ids_to_remove (list[str], optional): <p>The unique identifiers of the nodes to be removed from the cluster.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -518,7 +518,7 @@ class DAXClient:
         """<p>Deletes a previously provisioned DAX cluster. <i>DeleteCluster</i> deletes all associated nodes, node endpoints and the DAX cluster itself. When you receive a successful response from this action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster to be deleted.</p>
+            cluster_name (str): <p>The name of the cluster to be deleted.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -567,7 +567,7 @@ class DAXClient:
         """<p>Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any DAX clusters.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group to delete.</p>
+            parameter_group_name (str): <p>The name of the parameter group to delete.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -616,7 +616,7 @@ class DAXClient:
         """<p>Deletes a subnet group.</p> <note> <p>You cannot delete a subnet group if it is associated with any DAX clusters.</p> </note>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group to delete.</p>
+            subnet_group_name (str): <p>The name of the subnet group to delete.</p>
 
         Raises:
             capo_dax.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault: <p>The specified service linked role (SLR) was not found.</p>
@@ -667,9 +667,9 @@ class DAXClient:
         """<p>Returns information about all provisioned DAX clusters if no cluster identifier is specified, or about a specific DAX cluster if a cluster identifier is supplied.</p> <p>If the cluster is in the CREATING state, only cluster level information will be displayed until all of the nodes are successfully provisioned.</p> <p>If the cluster is in the DELETING state, only cluster level information will be displayed.</p> <p>If nodes are currently being added to the DAX cluster, node endpoint information and creation time for the additional nodes will not be displayed until they are completely provisioned. When the DAX cluster state is <i>available</i>, the cluster is ready for use.</p> <p>If nodes are currently being removed from the DAX cluster, no endpoint information for the removed nodes is displayed.</p>
 
         Args:
-            cluster_names: <p>The names of the DAX clusters being described.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            cluster_names (list[str], optional): <p>The names of the DAX clusters being described.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -722,8 +722,8 @@ class DAXClient:
         """<p>Returns the default system parameter information for the DAX caching software.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -778,13 +778,13 @@ class DAXClient:
         """<p>Returns events related to DAX clusters and parameter groups. You can obtain events specific to a particular DAX cluster or parameter group by providing the name as a parameter.</p> <p>By default, only the events occurring within the last 24 hours are returned; however, you can retrieve up to 14 days' worth of events if necessary.</p>
 
         Args:
-            source_name: <p>The identifier of the event source for which events will be returned. If not specified, then all sources are included in the response.</p>
-            source_type: <p>The event source to retrieve events for. If no value is specified, all events are returned.</p>
-            start_time: <p>The beginning of the time interval to retrieve events for, specified in ISO 8601 format.</p>
-            end_time: <p>The end of the time interval for which to retrieve events, specified in ISO 8601 format.</p>
-            duration: <p>The number of minutes' worth of events to retrieve.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            source_name (str, optional): <p>The identifier of the event source for which events will be returned. If not specified, then all sources are included in the response.</p>
+            source_type (capo_dax.types.source_type.SourceType, optional): <p>The event source to retrieve events for. If no value is specified, all events are returned.</p>
+            start_time (datetime.datetime, optional): <p>The beginning of the time interval to retrieve events for, specified in ISO 8601 format.</p>
+            end_time (datetime.datetime, optional): <p>The end of the time interval for which to retrieve events, specified in ISO 8601 format.</p>
+            duration (int, optional): <p>The number of minutes' worth of events to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -847,9 +847,9 @@ class DAXClient:
         """<p>Returns a list of parameter group descriptions. If a parameter group name is specified, the list will contain only the descriptions for that group.</p>
 
         Args:
-            parameter_group_names: <p>The names of the parameter groups.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            parameter_group_names (list[str], optional): <p>The names of the parameter groups.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -904,10 +904,10 @@ class DAXClient:
         """<p>Returns the detailed parameter list for a particular parameter group.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group.</p>
-            source: <p>How the parameter is defined. For example, <code>system</code> denotes a system-defined parameter.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            parameter_group_name (str): <p>The name of the parameter group.</p>
+            source (str, optional): <p>How the parameter is defined. For example, <code>system</code> denotes a system-defined parameter.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -965,9 +965,9 @@ class DAXClient:
         """<p>Returns a list of subnet group descriptions. If a subnet group name is specified, the list will contain only the description of that group.</p>
 
         Args:
-            subnet_group_names: <p>The name of the subnet group.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
+            subnet_group_names (list[str], optional): <p>The name of the subnet group.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that the remaining results can be retrieved.</p> <p>The value for <code>MaxResults</code> must be between 20 and 100.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by <code>MaxResults</code>.</p>
 
         Raises:
             capo_dax.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault: <p>The specified service linked role (SLR) was not found.</p>
@@ -1021,9 +1021,9 @@ class DAXClient:
         """<p>Adds one or more nodes to a DAX cluster.</p>
 
         Args:
-            cluster_name: <p>The name of the DAX cluster that will receive additional nodes.</p>
-            new_replication_factor: <p>The new number of nodes for the DAX cluster.</p>
-            availability_zones: <p>The Availability Zones (AZs) in which the cluster nodes will be created. All nodes belonging to the cluster are placed in these Availability Zones. Use this parameter if you want to distribute the nodes across multiple AZs.</p>
+            cluster_name (str): <p>The name of the DAX cluster that will receive additional nodes.</p>
+            new_replication_factor (int): <p>The new number of nodes for the DAX cluster.</p>
+            availability_zones (list[str], optional): <p>The Availability Zones (AZs) in which the cluster nodes will be created. All nodes belonging to the cluster are placed in these Availability Zones. Use this parameter if you want to distribute the nodes across multiple AZs.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1080,8 +1080,8 @@ class DAXClient:
         """<p>List all of the tags for a DAX cluster. You can call <code>ListTags</code> up to 10 times per second, per account.</p>
 
         Args:
-            resource_name: <p>The name of the DAX resource to which the tags belong.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token.</p>
+            resource_name (str): <p>The name of the DAX resource to which the tags belong.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1132,8 +1132,8 @@ class DAXClient:
         """<p>Reboots a single node of a DAX cluster. The reboot action takes place as soon as possible. During the reboot, the node status is set to REBOOTING.</p> <note> <p> <code>RebootNode</code> restarts the DAX engine process and does not remove the contents of the cache.</p> </note>
 
         Args:
-            cluster_name: <p>The name of the DAX cluster containing the node to be rebooted.</p>
-            node_id: <p>The system-assigned ID of the node to be rebooted.</p>
+            cluster_name (str): <p>The name of the DAX cluster containing the node to be rebooted.</p>
+            node_id (str): <p>The system-assigned ID of the node to be rebooted.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1185,8 +1185,8 @@ class DAXClient:
         """<p>Associates a set of tags with a DAX resource. You can call <code>TagResource</code> up to 5 times per second, per account. </p>
 
         Args:
-            resource_name: <p>The name of the DAX resource to which tags should be added.</p>
-            tags: <p>The tags to be assigned to the DAX resource. </p>
+            resource_name (str): <p>The name of the DAX resource to which tags should be added.</p>
+            tags (list[capo_dax.types.tag.Tag]): <p>The tags to be assigned to the DAX resource. </p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1239,8 +1239,8 @@ class DAXClient:
         """<p>Removes the association of tags from a DAX resource. You can call <code>UntagResource</code> up to 5 times per second, per account. </p>
 
         Args:
-            resource_name: <p>The name of the DAX resource from which the tags should be removed.</p>
-            tag_keys: <p>A list of tag keys. If the DAX cluster has any tags with these keys, then the tags are removed from the cluster.</p>
+            resource_name (str): <p>The name of the DAX resource from which the tags should be removed.</p>
+            tag_keys (list[str]): <p>A list of tag keys. If the DAX cluster has any tags with these keys, then the tags are removed from the cluster.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1300,13 +1300,13 @@ class DAXClient:
         """<p>Modifies the settings for a DAX cluster. You can use this action to change one or more cluster configuration parameters by specifying the parameters and the new values.</p>
 
         Args:
-            cluster_name: <p>The name of the DAX cluster to be modified.</p>
-            description: <p>A description of the changes being made to the cluster.</p>
-            preferred_maintenance_window: <p>A range of time when maintenance of DAX cluster software will be performed. For example: <code>sun:01:00-sun:09:00</code>. Cluster maintenance normally takes less than 30 minutes, and is performed automatically within the maintenance window.</p>
-            notification_topic_arn: <p>The Amazon Resource Name (ARN) that identifies the topic.</p>
-            notification_topic_status: <p>The current state of the topic. A value of “active” means that notifications will be sent to the topic. A value of “inactive” means that notifications will not be sent to the topic.</p>
-            parameter_group_name: <p>The name of a parameter group for this cluster.</p>
-            security_group_ids: <p>A list of user-specified security group IDs to be assigned to each node in the DAX cluster. If this parameter is not specified, DAX assigns the default VPC security group to each node.</p>
+            cluster_name (str): <p>The name of the DAX cluster to be modified.</p>
+            description (str, optional): <p>A description of the changes being made to the cluster.</p>
+            preferred_maintenance_window (str, optional): <p>A range of time when maintenance of DAX cluster software will be performed. For example: <code>sun:01:00-sun:09:00</code>. Cluster maintenance normally takes less than 30 minutes, and is performed automatically within the maintenance window.</p>
+            notification_topic_arn (str, optional): <p>The Amazon Resource Name (ARN) that identifies the topic.</p>
+            notification_topic_status (str, optional): <p>The current state of the topic. A value of “active” means that notifications will be sent to the topic. A value of “inactive” means that notifications will not be sent to the topic.</p>
+            parameter_group_name (str, optional): <p>The name of a parameter group for this cluster.</p>
+            security_group_ids (list[str], optional): <p>A list of user-specified security group IDs to be assigned to each node in the DAX cluster. If this parameter is not specified, DAX assigns the default VPC security group to each node.</p>
 
         Raises:
             capo_dax.errors.cluster_not_found_fault.ClusterNotFoundFault: <p>The requested cluster ID does not refer to an existing DAX cluster.</p>
@@ -1370,8 +1370,8 @@ class DAXClient:
         """<p>Modifies the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.</p>
 
         Args:
-            parameter_group_name: <p>The name of the parameter group.</p>
-            parameter_name_values: <p>An array of name-value pairs for the parameters in the group. Each element in the array represents a single parameter.</p> <note> <p> <code>record-ttl-millis</code> and <code>query-ttl-millis</code> are the only supported parameter names. For more details, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html#DAX.cluster-management.custom-settings.ttl">Configuring TTL Settings</a>.</p> </note>
+            parameter_group_name (str): <p>The name of the parameter group.</p>
+            parameter_name_values (list[capo_dax.types.parameter_name_value.ParameterNameValue]): <p>An array of name-value pairs for the parameters in the group. Each element in the array represents a single parameter.</p> <note> <p> <code>record-ttl-millis</code> and <code>query-ttl-millis</code> are the only supported parameter names. For more details, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html#DAX.cluster-management.custom-settings.ttl">Configuring TTL Settings</a>.</p> </note>
 
         Raises:
             capo_dax.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException: <p>Two or more incompatible parameters were specified.</p>
@@ -1425,9 +1425,9 @@ class DAXClient:
         """<p>Modifies an existing subnet group.</p>
 
         Args:
-            subnet_group_name: <p>The name of the subnet group.</p>
-            description: <p>A description of the subnet group.</p>
-            subnet_ids: <p>A list of subnet IDs in the subnet group.</p>
+            subnet_group_name (str): <p>The name of the subnet group.</p>
+            description (str, optional): <p>A description of the subnet group.</p>
+            subnet_ids (list[str], optional): <p>A list of subnet IDs in the subnet group.</p>
 
         Raises:
             capo_dax.errors.invalid_subnet.InvalidSubnet: <p>An invalid subnet identifier was specified.</p>

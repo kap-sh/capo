@@ -57,9 +57,9 @@ class Layout:
         """<p>Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:</p> <ul> <li> <p>Fields to display to the users</p> </li> <li> <p>Field ordering</p> </li> </ul> <note> <p>Title and Status fields cannot be part of layouts since they are not configurable.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            name: <p>The name of the layout. It must be unique for the Cases domain.</p>
-            content: <p>Information about which fields will be present in the layout, and information about the order of the fields.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            name (str): <p>The name of the layout. It must be unique for the Cases domain.</p>
+            content (capo_connectcases.types.layout_content.LayoutContent): <p>Information about which fields will be present in the layout, and information about the order of the fields.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -116,9 +116,9 @@ class Layout:
         """<p>Returns the details for the requested layout.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -178,11 +178,11 @@ class Layout:
         """<p>Updates the attributes of an existing layout.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p> <p>A <code>ValidationException</code> is returned when you add non-existent <code>fieldIds</code> to a layout.</p> <note> <p>Title and Status fields cannot be part of layouts because they are not configurable.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            name: <p>The name of the layout. It must be unique per domain.</p>
-            content: <p>Information about which fields will be present in the layout, the order of the fields.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            name (str, optional): <p>The name of the layout. It must be unique per domain.</p>
+            content (capo_connectcases.types.layout_content.LayoutContent, optional): <p>Information about which fields will be present in the layout, the order of the fields.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -244,9 +244,9 @@ class Layout:
         """<p>Deletes a layout from a Cases template. You can delete up to 100 layouts per domain.</p> <p>After a layout is deleted:</p> <ul> <li> <p>You can still retrieve the layout by calling <code>GetLayout</code>.</p> </li> <li> <p>You cannot update a deleted layout by calling <code>UpdateLayout</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted layouts are not included in the <code>ListLayouts</code> response.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -301,9 +301,9 @@ class Layout:
         """<p>Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -363,9 +363,9 @@ class AsyncLayout:
         """<p>Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:</p> <ul> <li> <p>Fields to display to the users</p> </li> <li> <p>Field ordering</p> </li> </ul> <note> <p>Title and Status fields cannot be part of layouts since they are not configurable.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            name: <p>The name of the layout. It must be unique for the Cases domain.</p>
-            content: <p>Information about which fields will be present in the layout, and information about the order of the fields.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            name (str): <p>The name of the layout. It must be unique for the Cases domain.</p>
+            content (capo_connectcases.types.layout_content.LayoutContent): <p>Information about which fields will be present in the layout, and information about the order of the fields.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -423,9 +423,9 @@ class AsyncLayout:
         """<p>Returns the details for the requested layout.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -486,11 +486,11 @@ class AsyncLayout:
         """<p>Updates the attributes of an existing layout.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p> <p>A <code>ValidationException</code> is returned when you add non-existent <code>fieldIds</code> to a layout.</p> <note> <p>Title and Status fields cannot be part of layouts because they are not configurable.</p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            name: <p>The name of the layout. It must be unique per domain.</p>
-            content: <p>Information about which fields will be present in the layout, the order of the fields.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            name (str, optional): <p>The name of the layout. It must be unique per domain.</p>
+            content (capo_connectcases.types.layout_content.LayoutContent, optional): <p>Information about which fields will be present in the layout, the order of the fields.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -553,9 +553,9 @@ class AsyncLayout:
         """<p>Deletes a layout from a Cases template. You can delete up to 100 layouts per domain.</p> <p>After a layout is deleted:</p> <ul> <li> <p>You can still retrieve the layout by calling <code>GetLayout</code>.</p> </li> <li> <p>You cannot update a deleted layout by calling <code>UpdateLayout</code>; it throws a <code>ValidationException</code>.</p> </li> <li> <p>Deleted layouts are not included in the <code>ListLayouts</code> response.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            layout_id: <p>The unique identifier of the layout.</p>
-            identifier_type: <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            layout_id (str): <p>The unique identifier of the layout.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>layoutId</code>. To identify the layout by its name, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -611,9 +611,9 @@ class AsyncLayout:
         """<p>Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

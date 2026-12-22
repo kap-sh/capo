@@ -69,11 +69,11 @@ class FirewallDomainList:
         """<p>Creates a firewall domain list. Domain lists are reusable sets of domain specifications that you use in DNS firewall rules to allow, block, or alert on DNS queries to specific domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver that the domain list will be associated with.</p>
-            description: <p>An optional description for the firewall domain list.</p>
-            name: <p>A descriptive name for the firewall domain list.</p>
-            tags: <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver that the domain list will be associated with.</p>
+            description (str, optional): <p>An optional description for the firewall domain list.</p>
+            name (str): <p>A descriptive name for the firewall domain list.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -132,7 +132,7 @@ class FirewallDomainList:
         """<p>Retrieves information about a firewall domain list.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            firewall_domain_list_id: <p>ID of the domain list.</p>
+            firewall_domain_list_id (str): <p>ID of the domain list.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -181,7 +181,7 @@ class FirewallDomainList:
         """<p>Deletes a firewall domain list. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            firewall_domain_list_id: <p>The unique identifier of the firewall domain list to delete.</p>
+            firewall_domain_list_id (str): <p>The unique identifier of the firewall domain list to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -235,9 +235,9 @@ class FirewallDomainList:
         """<p>Lists all firewall domain lists for a Route 53 Global Resolver with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            global_resolver_id: <p>The ID of the Global Resolver that contains the DNS view the domain lists are associated to.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            global_resolver_id (str, optional): <p>The ID of the Global Resolver that contains the DNS view the domain lists are associated to.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -292,9 +292,9 @@ class FirewallDomainList:
         """<p>Imports a list of domains from an Amazon S3 file into a firewall domain list. The file should contain one domain per line.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            domain_file_url: <p>The fully qualified URL of the file in Amazon S3 that contains the list of domains to import. The file should contain one domain per line.</p>
-            firewall_domain_list_id: <p>ID of the DNS Firewall domain list that you want to import the domain list to.</p>
-            operation: <p>This value is <code>REPLACE</code>, and it updates the domain list to match the list of domains in the imported file.</p>
+            domain_file_url (str): <p>The fully qualified URL of the file in Amazon S3 that contains the list of domains to import. The file should contain one domain per line.</p>
+            firewall_domain_list_id (str): <p>ID of the DNS Firewall domain list that you want to import the domain list to.</p>
+            operation (str): <p>This value is <code>REPLACE</code>, and it updates the domain list to match the list of domains in the imported file.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -349,9 +349,9 @@ class FirewallDomainList:
         """<p>Lists all the domains in DNS Firewall domain list you have created.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            firewall_domain_list_id: <p>ID of the DNS Firewall domain list.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            firewall_domain_list_id (str): <p>ID of the DNS Firewall domain list.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -406,9 +406,9 @@ class FirewallDomainList:
         """<p>Updates a DNS Firewall domain list from an array of specified domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            domains: <p>A list of the domains. You can add up to 1000 domains per request.</p>
-            firewall_domain_list_id: <p>The ID of the DNS Firewall domain list to which you want to add the domains.</p>
-            operation: <p>The operation for updating the domain list. The allowed values are ADD, REMOVE, and REPLACE.</p>
+            domains (list[str]): <p>A list of the domains. You can add up to 1000 domains per request.</p>
+            firewall_domain_list_id (str): <p>The ID of the DNS Firewall domain list to which you want to add the domains.</p>
+            operation (str): <p>The operation for updating the domain list. The allowed values are ADD, REMOVE, and REPLACE.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -474,11 +474,11 @@ class AsyncFirewallDomainList:
         """<p>Creates a firewall domain list. Domain lists are reusable sets of domain specifications that you use in DNS firewall rules to allow, block, or alert on DNS queries to specific domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
-            global_resolver_id: <p>The ID of the Route 53 Global Resolver that the domain list will be associated with.</p>
-            description: <p>An optional description for the firewall domain list.</p>
-            name: <p>A descriptive name for the firewall domain list.</p>
-            tags: <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency. This means that making the same request multiple times with the same <code>clientToken</code> has the same result every time.</p>
+            global_resolver_id (str): <p>The ID of the Route 53 Global Resolver that the domain list will be associated with.</p>
+            description (str, optional): <p>An optional description for the firewall domain list.</p>
+            name (str): <p>A descriptive name for the firewall domain list.</p>
+            tags (dict[str, str], optional): <p>An array of user-defined keys and optional values. These tags can be used for categorization and organization.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -538,7 +538,7 @@ class AsyncFirewallDomainList:
         """<p>Retrieves information about a firewall domain list.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            firewall_domain_list_id: <p>ID of the domain list.</p>
+            firewall_domain_list_id (str): <p>ID of the domain list.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -588,7 +588,7 @@ class AsyncFirewallDomainList:
         """<p>Deletes a firewall domain list. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            firewall_domain_list_id: <p>The unique identifier of the firewall domain list to delete.</p>
+            firewall_domain_list_id (str): <p>The unique identifier of the firewall domain list to delete.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -643,9 +643,9 @@ class AsyncFirewallDomainList:
         """<p>Lists all firewall domain lists for a Route 53 Global Resolver with pagination support.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            global_resolver_id: <p>The ID of the Global Resolver that contains the DNS view the domain lists are associated to.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            global_resolver_id (str, optional): <p>The ID of the Global Resolver that contains the DNS view the domain lists are associated to.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -701,9 +701,9 @@ class AsyncFirewallDomainList:
         """<p>Imports a list of domains from an Amazon S3 file into a firewall domain list. The file should contain one domain per line.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            domain_file_url: <p>The fully qualified URL of the file in Amazon S3 that contains the list of domains to import. The file should contain one domain per line.</p>
-            firewall_domain_list_id: <p>ID of the DNS Firewall domain list that you want to import the domain list to.</p>
-            operation: <p>This value is <code>REPLACE</code>, and it updates the domain list to match the list of domains in the imported file.</p>
+            domain_file_url (str): <p>The fully qualified URL of the file in Amazon S3 that contains the list of domains to import. The file should contain one domain per line.</p>
+            firewall_domain_list_id (str): <p>ID of the DNS Firewall domain list that you want to import the domain list to.</p>
+            operation (str): <p>This value is <code>REPLACE</code>, and it updates the domain list to match the list of domains in the imported file.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -759,9 +759,9 @@ class AsyncFirewallDomainList:
         """<p>Lists all the domains in DNS Firewall domain list you have created.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            max_results: <p>The maximum number of results to retrieve in a single call.</p>
-            next_token: <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
-            firewall_domain_list_id: <p>ID of the DNS Firewall domain list.</p>
+            max_results (int, optional): <p>The maximum number of results to retrieve in a single call.</p>
+            next_token (str, optional): <p>A pagination token used for large sets of results that can't be returned in a single response.</p>
+            firewall_domain_list_id (str): <p>ID of the DNS Firewall domain list.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>
@@ -817,9 +817,9 @@ class AsyncFirewallDomainList:
         """<p>Updates a DNS Firewall domain list from an array of specified domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            domains: <p>A list of the domains. You can add up to 1000 domains per request.</p>
-            firewall_domain_list_id: <p>The ID of the DNS Firewall domain list to which you want to add the domains.</p>
-            operation: <p>The operation for updating the domain list. The allowed values are ADD, REMOVE, and REPLACE.</p>
+            domains (list[str]): <p>A list of the domains. You can add up to 1000 domains per request.</p>
+            firewall_domain_list_id (str): <p>The ID of the DNS Firewall domain list to which you want to add the domains.</p>
+            operation (str): <p>The operation for updating the domain list. The allowed values are ADD, REMOVE, and REPLACE.</p>
 
         Raises:
             capo_route53globalresolver.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this operation. Check your IAM permissions and try again.</p>

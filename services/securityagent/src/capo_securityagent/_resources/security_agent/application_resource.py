@@ -64,10 +64,10 @@ class ApplicationResource:
         """<p>Creates a new application. An application is the top-level organizational unit that supports IAM Identity Center integration.</p>
 
         Args:
-            idc_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
-            default_kms_key_id: <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
-            tags: <p>The tags to associate with the application.</p>
+            idc_instance_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
+            default_kms_key_id (str, optional): <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -117,7 +117,7 @@ class ApplicationResource:
         """<p>Retrieves information about an application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to retrieve.</p>
+            application_id (str): <p>The unique identifier of the application to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -167,9 +167,9 @@ class ApplicationResource:
         """<p>Updates the configuration of an existing application, including the IAM role and default KMS key.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to update.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
-            default_kms_key_id: <p>The updated identifier of the default AWS KMS key for the application.</p>
+            application_id (str): <p>The unique identifier of the application to update.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
+            default_kms_key_id (str, optional): <p>The updated identifier of the default AWS KMS key for the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -217,7 +217,7 @@ class ApplicationResource:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to delete.</p>
+            application_id (str): <p>The unique identifier of the application to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -260,8 +260,8 @@ class ApplicationResource:
         """<p>Returns a paginated list of application summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -321,10 +321,10 @@ class AsyncApplicationResource:
         """<p>Creates a new application. An application is the top-level organizational unit that supports IAM Identity Center integration.</p>
 
         Args:
-            idc_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
-            default_kms_key_id: <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
-            tags: <p>The tags to associate with the application.</p>
+            idc_instance_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the application.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role to associate with the application.</p>
+            default_kms_key_id (str, optional): <p>The identifier of the default AWS KMS key to use for encrypting data in the application.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -375,7 +375,7 @@ class AsyncApplicationResource:
         """<p>Retrieves information about an application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to retrieve.</p>
+            application_id (str): <p>The unique identifier of the application to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -426,9 +426,9 @@ class AsyncApplicationResource:
         """<p>Updates the configuration of an existing application, including the IAM role and default KMS key.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to update.</p>
-            role_arn: <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
-            default_kms_key_id: <p>The updated identifier of the default AWS KMS key for the application.</p>
+            application_id (str): <p>The unique identifier of the application to update.</p>
+            role_arn (str, optional): <p>The updated Amazon Resource Name (ARN) of the IAM role for the application.</p>
+            default_kms_key_id (str, optional): <p>The updated identifier of the default AWS KMS key for the application.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -477,7 +477,7 @@ class AsyncApplicationResource:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application to delete.</p>
+            application_id (str): <p>The unique identifier of the application to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -521,8 +521,8 @@ class AsyncApplicationResource:
         """<p>Returns a paginated list of application summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.

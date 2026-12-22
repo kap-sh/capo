@@ -259,10 +259,10 @@ class BudgetsClient:
         """<p>Creates a budget and, if included, notifications and subscribers. </p> <important> <p>Only one of <code>BudgetLimit</code> or <code>PlannedBudgetLimits</code> can be present in the syntax at one time. Use the syntax that matches your use case. The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_CreateBudget.html#API_CreateBudget_Examples">Examples</a> section.</p> <p>Similarly, only one set of filter and metric selections can be present in the syntax at one time. Either <code>FilterExpression</code> and <code>Metrics</code> or <code>CostFilters</code> and <code>CostTypes</code>, not both or a different combination. We recommend using <code>FilterExpression</code> and <code>Metrics</code> as they provide more flexible and powerful filtering capabilities. The Request Syntax section shows the <code>FilterExpression</code>/<code>Metrics</code> syntax.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget.</p>
-            budget: <p>The budget object that you want to create.</p>
-            notifications_with_subscribers: <p>A notification that you want to associate with a budget. A budget can have up to five notifications, and each notification can have one SNS subscriber and up to 10 email subscribers. If you include notifications and subscribers in your <code>CreateBudget</code> call, Amazon Web Services creates the notifications and subscribers for you.</p>
-            resource_tags: <p>An optional list of tags to associate with the specified budget. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget.</p>
+            budget (capo_budgets.types.budget.Budget): <p>The budget object that you want to create.</p>
+            notifications_with_subscribers (list[capo_budgets.types.notification_with_subscribers.NotificationWithSubscribers], optional): <p>A notification that you want to associate with a budget. A budget can have up to five notifications, and each notification can have one SNS subscriber and up to 10 email subscribers. If you include notifications and subscribers in your <code>CreateBudget</code> call, Amazon Web Services creates the notifications and subscribers for you.</p>
+            resource_tags (list[capo_budgets.types.resource_tag.ResourceTag], optional): <p>An optional list of tags to associate with the specified budget. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -339,10 +339,10 @@ class BudgetsClient:
         """<p> Creates a budget action. </p>
 
         Args:
-            action_type: <p> The type of action. This defines the type of tasks that can be carried out by this action. This field also determines the format for definition. </p>
-            execution_role_arn: <p> The role passed for action execution and reversion. Roles and actions must be in the same account. </p>
-            approval_model: <p> This specifies if the action needs manual or automatic approval. </p>
-            resource_tags: <p>An optional list of tags to associate with the specified budget action. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
+            action_type (capo_budgets.types.action_type.ActionType): <p> The type of action. This defines the type of tasks that can be carried out by this action. This field also determines the format for definition. </p>
+            execution_role_arn (str): <p> The role passed for action execution and reversion. Roles and actions must be in the same account. </p>
+            approval_model (capo_budgets.types.approval_model.ApprovalModel): <p> This specifies if the action needs manual or automatic approval. </p>
+            resource_tags (list[capo_budgets.types.resource_tag.ResourceTag], optional): <p>An optional list of tags to associate with the specified budget action. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -417,10 +417,10 @@ class BudgetsClient:
         """<p>Creates a notification. You must create the budget before you create the associated notification.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget that you want to create a notification for.</p>
-            budget_name: <p>The name of the budget that you want Amazon Web Services to notify you about. Budget names must be unique within an account.</p>
-            notification: <p>The notification that you want to create.</p>
-            subscribers: <p>A list of subscribers that you want to associate with the notification. Each notification can have one SNS subscriber and up to 10 email subscribers.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget that you want to create a notification for.</p>
+            budget_name (str): <p>The name of the budget that you want Amazon Web Services to notify you about. Budget names must be unique within an account.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification that you want to create.</p>
+            subscribers (list[capo_budgets.types.subscriber.Subscriber]): <p>A list of subscribers that you want to associate with the notification. Each notification can have one SNS subscriber and up to 10 email subscribers.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -487,10 +487,10 @@ class BudgetsClient:
         """<p>Creates a subscriber. You must create the associated budget and notification before you create the subscriber.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget that you want to create a subscriber for.</p>
-            budget_name: <p>The name of the budget that you want to subscribe to. Budget names must be unique within an account.</p>
-            notification: <p>The notification that you want to create a subscriber for.</p>
-            subscriber: <p>The subscriber that you want to associate with a budget notification.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget that you want to create a subscriber for.</p>
+            budget_name (str): <p>The name of the budget that you want to subscribe to. Budget names must be unique within an account.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification that you want to create a subscriber for.</p>
+            subscriber (capo_budgets.types.subscriber.Subscriber): <p>The subscriber that you want to associate with a budget notification.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -553,8 +553,8 @@ class BudgetsClient:
         """<p>Deletes a budget. You can delete your budget at any time.</p> <important> <p>Deleting a budget also deletes the notifications and subscribers that are associated with that budget.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget that you want to delete.</p>
-            budget_name: <p>The name of the budget that you want to delete.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget that you want to delete.</p>
+            budget_name (str): <p>The name of the budget that you want to delete.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -606,7 +606,7 @@ class BudgetsClient:
         """<p> Deletes a budget action. </p>
 
         Args:
-            action_id: <p> A system-generated universally unique identifier (UUID) for the action. </p>
+            action_id (str): <p> A system-generated universally unique identifier (UUID) for the action. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -670,9 +670,9 @@ class BudgetsClient:
         """<p>Deletes a notification.</p> <important> <p>Deleting a notification also deletes the subscribers that are associated with the notification.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose notification you want to delete.</p>
-            budget_name: <p>The name of the budget whose notification you want to delete.</p>
-            notification: <p>The notification that you want to delete.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose notification you want to delete.</p>
+            budget_name (str): <p>The name of the budget whose notification you want to delete.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification that you want to delete.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -726,10 +726,10 @@ class BudgetsClient:
         """<p>Deletes a subscriber.</p> <important> <p>Deleting the last subscriber to a notification also deletes the notification.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose subscriber you want to delete.</p>
-            budget_name: <p>The name of the budget whose subscriber you want to delete.</p>
-            notification: <p>The notification whose subscriber you want to delete.</p>
-            subscriber: <p>The subscriber that you want to delete.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose subscriber you want to delete.</p>
+            budget_name (str): <p>The name of the budget whose subscriber you want to delete.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification whose subscriber you want to delete.</p>
+            subscriber (capo_budgets.types.subscriber.Subscriber): <p>The subscriber that you want to delete.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -793,9 +793,9 @@ class BudgetsClient:
         """<p>Describes a budget.</p> <important> <p>The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudget.html#API_DescribeBudget_Examples">Examples</a> section.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget that you want a description of.</p>
-            budget_name: <p>The name of the budget that you want a description of.</p>
-            show_filter_expression: <p>Specifies whether the response includes the filter expression associated with the budget. By showing the filter expression, you can see detailed filtering logic applied to the budget, such as Amazon Web Services services or tags that are being tracked.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget that you want a description of.</p>
+            budget_name (str): <p>The name of the budget that you want a description of.</p>
+            show_filter_expression (bool, optional): <p>Specifies whether the response includes the filter expression associated with the budget. By showing the filter expression, you can see detailed filtering logic applied to the budget, such as Amazon Web Services services or tags that are being tracked.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -857,7 +857,7 @@ class BudgetsClient:
         """<p> Describes a budget action detail. </p>
 
         Args:
-            action_id: <p> A system-generated universally unique identifier (UUID) for the action. </p>
+            action_id (str): <p> A system-generated universally unique identifier (UUID) for the action. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -923,7 +923,7 @@ class BudgetsClient:
         """<p> Describes a budget action history detail. </p>
 
         Args:
-            action_id: <p> A system-generated universally unique identifier (UUID) for the action. </p>
+            action_id (str): <p> A system-generated universally unique identifier (UUID) for the action. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1026,7 +1026,7 @@ class BudgetsClient:
         """<p> Describes all of the budget actions for an account. </p>
 
         Args:
-            metrics: <p> The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics. </p>
+            metrics (list[capo_budgets.types.metric.Metric], optional): <p> The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1217,8 +1217,8 @@ class BudgetsClient:
         """<p> Lists the budget names and notifications that are associated with an account. </p>
 
         Args:
-            max_results: <p> An integer that represents how many budgets a paginated response contains. The default is 50. </p>
-            metrics: <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+            max_results (int, optional): <p> An integer that represents how many budgets a paginated response contains. The default is 50. </p>
+            metrics (list[capo_budgets.types.metric.Metric], optional): <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1307,7 +1307,7 @@ class BudgetsClient:
         """<p>Describes the history for <code>DAILY</code>, <code>MONTHLY</code>, and <code>QUARTERLY</code> budgets. Budget history isn't available for <code>ANNUAL</code> budgets.</p>
 
         Args:
-            time_period: <p>Retrieves how often the budget went into an <code>ALARM</code> state for the specified time period.</p>
+            time_period (capo_budgets.types.time_period.TimePeriod, optional): <p>Retrieves how often the budget went into an <code>ALARM</code> state for the specified time period.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1412,11 +1412,11 @@ class BudgetsClient:
         """<p>Lists the budgets that are associated with an account.</p> <important> <p>The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples">Examples</a> section.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budgets that you want to describe.</p>
-            max_results: <p>An integer that represents how many budgets a paginated response contains. The default is 100.</p>
-            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
-            show_filter_expression: <p>Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.</p>
-            metrics: <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budgets that you want to describe.</p>
+            max_results (int, optional): <p>An integer that represents how many budgets a paginated response contains. The default is 100.</p>
+            next_token (str, optional): <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+            show_filter_expression (bool, optional): <p>Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.</p>
+            metrics (list[capo_budgets.types.metric.Metric], optional): <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1528,12 +1528,12 @@ class BudgetsClient:
         """<p>Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>By default, the response has one row for each budget limit. If the budget has <code>BudgetLimitDimensions</code>, set <code>GroupBy</code> to the budget's <code>SpendAttributions</code> key to get one row for each principal instead. Use <code>FilterExpression</code> to return only some principals. Rows are sorted by spend, from highest to lowest.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget.</p>
-            budget_name: <p>The name of the budget whose spend you want to describe.</p>
-            group_by: <p>How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one <code>DIMENSION</code> entry whose key is the budget's <code>SpendAttributions</code> value. If you don't specify <code>GroupBy</code>, the response uses the budget's <code>BudgetLimitDimensions</code>.</p>
-            filter_expression: <p>The principals to return spend for. Specify one <code>Dimensions</code> clause whose key is the budget's <code>SpendAttributions</code> value, with the <code>EQUALS</code> match option and 1 to 20 principal IDs. If you don't specify <code>FilterExpression</code>, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.</p>
-            max_results: <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
-            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget.</p>
+            budget_name (str): <p>The name of the budget whose spend you want to describe.</p>
+            group_by (list[capo_budgets.types.group_definition.GroupDefinition], optional): <p>How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one <code>DIMENSION</code> entry whose key is the budget's <code>SpendAttributions</code> value. If you don't specify <code>GroupBy</code>, the response uses the budget's <code>BudgetLimitDimensions</code>.</p>
+            filter_expression (capo_budgets.types.expression.Expression, optional): <p>The principals to return spend for. Specify one <code>Dimensions</code> clause whose key is the budget's <code>SpendAttributions</code> value, with the <code>EQUALS</code> match option and 1 to 20 principal IDs. If you don't specify <code>FilterExpression</code>, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.</p>
+            max_results (int, optional): <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
+            next_token (str, optional): <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1659,10 +1659,10 @@ class BudgetsClient:
         """<p>Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budgets.</p>
-            principal: <p>The principal whose spend you want to describe.</p>
-            max_results: <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
-            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budgets.</p>
+            principal (capo_budgets.types.spend_principal.SpendPrincipal): <p>The principal whose spend you want to describe.</p>
+            max_results (int, optional): <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
+            next_token (str, optional): <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1773,10 +1773,10 @@ class BudgetsClient:
         """<p>Lists the notifications that are associated with a budget.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose notifications you want descriptions of.</p>
-            budget_name: <p>The name of the budget whose notifications you want descriptions of.</p>
-            max_results: <p>An optional integer that represents how many entries a paginated response contains.</p>
-            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose notifications you want descriptions of.</p>
+            budget_name (str): <p>The name of the budget whose notifications you want descriptions of.</p>
+            max_results (int, optional): <p>An optional integer that represents how many entries a paginated response contains.</p>
+            next_token (str, optional): <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1862,11 +1862,11 @@ class BudgetsClient:
         """<p>Lists the subscribers that are associated with a notification.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose subscribers you want descriptions of.</p>
-            budget_name: <p>The name of the budget whose subscribers you want descriptions of.</p>
-            notification: <p>The notification whose subscribers you want to list.</p>
-            max_results: <p>An optional integer that represents how many entries a paginated response contains.</p>
-            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose subscribers you want descriptions of.</p>
+            budget_name (str): <p>The name of the budget whose subscribers you want descriptions of.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification whose subscribers you want to list.</p>
+            max_results (int, optional): <p>An optional integer that represents how many entries a paginated response contains.</p>
+            next_token (str, optional): <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1968,8 +1968,8 @@ class BudgetsClient:
         """<p> Executes a budget action. </p>
 
         Args:
-            action_id: <p> A system-generated universally unique identifier (UUID) for the action. </p>
-            execution_type: <p> The type of execution. </p>
+            action_id (str): <p> A system-generated universally unique identifier (UUID) for the action. </p>
+            execution_type (capo_budgets.types.execution_type.ExecutionType): <p> The type of execution. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2024,7 +2024,7 @@ class BudgetsClient:
         """<p>Lists tags associated with a budget or budget action resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2074,8 +2074,8 @@ class BudgetsClient:
         """<p>Creates tags for a budget or budget action resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
-            resource_tags: <p>The tags associated with the resource.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
+            resource_tags (list[capo_budgets.types.resource_tag.ResourceTag]): <p>The tags associated with the resource.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2127,8 +2127,8 @@ class BudgetsClient:
         """<p>Deletes tags associated with a budget or budget action resource.</p>
 
         Args:
-            resource_arn: <p>The unique identifier for the resource.</p>
-            resource_tag_keys: <p>The key that's associated with the tag.</p>
+            resource_arn (str): <p>The unique identifier for the resource.</p>
+            resource_tag_keys (list[str]): <p>The key that's associated with the tag.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2179,8 +2179,8 @@ class BudgetsClient:
         """<p>Updates a budget. You can change every part of a budget except for the <code>budgetName</code> and the <code>calculatedSpend</code>. When you modify a budget, the <code>calculatedSpend</code> drops to zero until Amazon Web Services has new usage data to use for forecasting.</p> <important> <p>Only one of <code>BudgetLimit</code> or <code>PlannedBudgetLimits</code> can be present in the syntax at one time. Use the syntax that matches your case. The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_UpdateBudget.html#API_UpdateBudget_Examples">Examples</a> section.</p> <p>Similarly, only one set of filter and metric selections can be present in the syntax at one time. Either <code>FilterExpression</code> and <code>Metrics</code> or <code>CostFilters</code> and <code>CostTypes</code>, not both or a different combination. We recommend using <code>FilterExpression</code> and <code>Metrics</code> as they provide more flexible and powerful filtering capabilities. The Request Syntax section shows the <code>FilterExpression</code>/<code>Metrics</code> syntax.</p> </important>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget that you want to update.</p>
-            new_budget: <p>The budget that you want to update your budget to.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget that you want to update.</p>
+            new_budget (capo_budgets.types.budget.Budget): <p>The budget that you want to update your budget to.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2254,9 +2254,9 @@ class BudgetsClient:
         """<p> Updates a budget action. </p>
 
         Args:
-            action_id: <p> A system-generated universally unique identifier (UUID) for the action. </p>
-            execution_role_arn: <p> The role passed for action execution and reversion. Roles and actions must be in the same account. </p>
-            approval_model: <p> This specifies if the action needs manual or automatic approval. </p>
+            action_id (str): <p> A system-generated universally unique identifier (UUID) for the action. </p>
+            execution_role_arn (str, optional): <p> The role passed for action execution and reversion. Roles and actions must be in the same account. </p>
+            approval_model (capo_budgets.types.approval_model.ApprovalModel, optional): <p> This specifies if the action needs manual or automatic approval. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2346,10 +2346,10 @@ class BudgetsClient:
         """<p>Updates a notification.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose notification you want to update.</p>
-            budget_name: <p>The name of the budget whose notification you want to update.</p>
-            old_notification: <p>The previous notification that is associated with a budget.</p>
-            new_notification: <p>The updated notification to be associated with a budget.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose notification you want to update.</p>
+            budget_name (str): <p>The name of the budget whose notification you want to update.</p>
+            old_notification (capo_budgets.types.notification.Notification): <p>The previous notification that is associated with a budget.</p>
+            new_notification (capo_budgets.types.notification.Notification): <p>The updated notification to be associated with a budget.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -2406,11 +2406,11 @@ class BudgetsClient:
         """<p>Updates a subscriber.</p>
 
         Args:
-            account_id: <p>The <code>accountId</code> that is associated with the budget whose subscriber you want to update.</p>
-            budget_name: <p>The name of the budget whose subscriber you want to update.</p>
-            notification: <p>The notification whose subscriber you want to update.</p>
-            old_subscriber: <p>The previous subscriber that is associated with a budget notification.</p>
-            new_subscriber: <p>The updated subscriber that is associated with a budget notification.</p>
+            account_id (str): <p>The <code>accountId</code> that is associated with the budget whose subscriber you want to update.</p>
+            budget_name (str): <p>The name of the budget whose subscriber you want to update.</p>
+            notification (capo_budgets.types.notification.Notification): <p>The notification whose subscriber you want to update.</p>
+            old_subscriber (capo_budgets.types.subscriber.Subscriber): <p>The previous subscriber that is associated with a budget notification.</p>
+            new_subscriber (capo_budgets.types.subscriber.Subscriber): <p>The updated subscriber that is associated with a budget notification.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>

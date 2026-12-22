@@ -342,8 +342,8 @@ class AppMonetizationClient:
         """Archives a metric, removing its definition from the app's draft configuration. The removal takes effect on the next call to PublishDraft. Already-recorded usage events and usage history are retained; archiving only stops the metric from aggregating further usage. Any plan quota or usage pack keyed to the metric is removed with it. If the metric was published, its metric ID and display name are permanently retired and cannot be reused.
 
         Args:
-            app_id: The ID of the app.
-            metric_id: The ID of the metric to archive.
+            app_id (str): The ID of the app.
+            metric_id (str): The ID of the metric to archive.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -398,8 +398,8 @@ class AppMonetizationClient:
         """Archives a plan, removing it from the app's draft configuration so that it can no longer be subscribed to. The removal takes effect on the next call to PublishDraft. Existing subscriptions to the plan are unaffected, and the plan's display name is freed for reuse. The plan's included quotas are removed with it.
 
         Args:
-            app_id: The ID of the app.
-            plan_id: The identifier of the plan. We generate this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
+            app_id (str): The ID of the app.
+            plan_id (str): The identifier of the plan. We generate this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -456,10 +456,10 @@ class AppMonetizationClient:
         """Cancels a user's subscription at the end of the current billing period.
 
         Args:
-            app_id: The ID of the app.
-            user_id: An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
-            effective_at: The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check. If GetSubscription returns a pending change, pass `pendingChange.effectiveAt`; otherwise pass `subscription.effectiveAt`. This value does not choose when the cancellation takes effect: a new cancellation takes effect at the end of the current billing period, returned as `cancellationEffectiveAt`. If the subscription's effective time has changed since you read it (for example, because another plan change was made), the value no longer matches and the request fails with ConflictException; call GetSubscription again and retry with the new value. If the subscription is already cancelled or a cancellation is already scheduled, the request returns its current state and does not compare this value.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            user_id (str): An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
+            effective_at (datetime.datetime): The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check. If GetSubscription returns a pending change, pass `pendingChange.effectiveAt`; otherwise pass `subscription.effectiveAt`. This value does not choose when the cancellation takes effect: a new cancellation takes effect at the end of the current billing period, returned as `cancellationEffectiveAt`. If the subscription's effective time has changed since you read it (for example, because another plan change was made), the value no longer matches and the request fails with ConflictException; call GetSubscription again and retry with the new value. If the subscription is already cancelled or a cancellation is already scheduled, the request returns its current state and does not compare this value.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -522,11 +522,11 @@ class AppMonetizationClient:
         """Creates an app. AWS App Monetization assigns a unique app identifier. This operation is idempotent: a repeated request with the same clientToken returns the app created by the original request.
 
         Args:
-            name: A human-readable display name for the app.
-            description: A longer description of what the app does.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
-            tags: Optional tags to add to the app when it is created. To add tags when you create the app, you must also have permission for appmonetization:TagResource.
-            cost_tracking: Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. To pass a role, you must have permission for iam:PassRole on it.
+            name (str): A human-readable display name for the app.
+            description (str, optional): A longer description of what the app does.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+            tags (dict[str, str], optional): Optional tags to add to the app when it is created. To add tags when you create the app, you must also have permission for appmonetization:TagResource.
+            cost_tracking (capo_appmonetization.types.cost_tracking_configuration.CostTrackingConfiguration, optional): Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. To pass a role, you must have permission for iam:PassRole on it.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -616,21 +616,21 @@ class AppMonetizationClient:
         """Creates a hosted URL that an app owner uses to register payment and tax details.
 
         Args:
-            app_id: The ID of the app being registered for payment.
-            legal_name: Your registered legal name.
-            developer_address: Your business address.
-            tax_registration_number: Your tax registration number (for example, VAT, GST, or EIN).
-            business_type: Whether the seller is an individual or a registered business.
-            email: Your primary contact email for this registration, distinct from supportEmail (the address shown to customers). If you omit it, AWS App Monetization uses supportEmail.
-            support_email: Your support email address, displayed in the invoice footer.
-            display_name: Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
-            support_phone: Customer-facing support phone number shown to buyers on invoices.
-            invoice_logo: Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.
-            tax_registrations: The jurisdictions where the seller is registered to collect tax.
-            return_url: The URL the seller's browser is redirected to after completing hosted registration.
-            refresh_url: The URL the seller's browser is redirected to if the hosted registration session expires.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app being registered for payment.
+            legal_name (str, optional): Your registered legal name.
+            developer_address (capo_appmonetization.types.developer_address.DeveloperAddress, optional): Your business address.
+            tax_registration_number (str, optional): Your tax registration number (for example, VAT, GST, or EIN).
+            business_type (capo_appmonetization.types.business_type.BusinessType, optional): Whether the seller is an individual or a registered business.
+            email (str, optional): Your primary contact email for this registration, distinct from supportEmail (the address shown to customers). If you omit it, AWS App Monetization uses supportEmail.
+            support_email (str, optional): Your support email address, displayed in the invoice footer.
+            display_name (str, optional): Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
+            support_phone (str, optional): Customer-facing support phone number shown to buyers on invoices.
+            invoice_logo (bytes, optional): Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.
+            tax_registrations (list[capo_appmonetization.types.tax_registration.TaxRegistration], optional): The jurisdictions where the seller is registered to collect tax.
+            return_url (str): The URL the seller's browser is redirected to after completing hosted registration.
+            refresh_url (str): The URL the seller's browser is redirected to if the hosted registration session expires.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -728,13 +728,13 @@ class AppMonetizationClient:
         """Opens the AWS App Monetization hosted customer billing portal for a user. This operation returns the billing portal URL that your application redirects the user's browser to. No state is persisted.
 
         Args:
-            app_id: The ID of the app the portal is for.
-            user_id: The ID of the end user the portal is for. Do not include personally identifiable or otherwise sensitive data in this value.
-            return_url: A URL in your app. A plan checkout started from the portal doesn't redirect here: after payment, the buyer returns to the portal's My subscription page. Bound into the session and reused for every checkout the buyer launches from the portal.
-            refresh_url: A URL in your app. A plan checkout started from the portal doesn't redirect here: if the buyer cancels, they return to the portal's plans page. Bound into the session alongside returnUrl.
-            session_duration_seconds: The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long billingPortalUrl works; see expiresAt.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app the portal is for.
+            user_id (str): The ID of the end user the portal is for. Do not include personally identifiable or otherwise sensitive data in this value.
+            return_url (str): A URL in your app. A plan checkout started from the portal doesn't redirect here: after payment, the buyer returns to the portal's My subscription page. Bound into the session and reused for every checkout the buyer launches from the portal.
+            refresh_url (str): A URL in your app. A plan checkout started from the portal doesn't redirect here: if the buyer cancels, they return to the portal's plans page. Bound into the session alongside returnUrl.
+            session_duration_seconds (int, optional): The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long billingPortalUrl works; see expiresAt.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -813,14 +813,14 @@ class AppMonetizationClient:
         """Creates a usage metric definition for an app. A metric beyond the Metrics per app quota is refused with ServiceQuotaExceededException.
 
         Args:
-            app_id: The ID of the app the metric belongs to.
-            name: A human-readable display name for the metric (for example, `Riddles Solved`).
-            description: A description of what the metric measures.
-            event_type: The event type this metric aggregates. Must match the eventType sent on PutEvent.
-            unit_name: The unit of measure for the metric (for example, "requests" or "tokens").
-            definition: The aggregation definition: filters, aggregation function, grouping, and period.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            tags: Optional tags to add to the metric when it is created. Tagging on create also requires permission for appmonetization:TagResource.
+            app_id (str): The ID of the app the metric belongs to.
+            name (str): A human-readable display name for the metric (for example, `Riddles Solved`).
+            description (str): A description of what the metric measures.
+            event_type (str): The event type this metric aggregates. Must match the eventType sent on PutEvent.
+            unit_name (str): The unit of measure for the metric (for example, "requests" or "tokens").
+            definition (capo_appmonetization.types.metric_definition.MetricDefinition): The aggregation definition: filters, aggregation function, grouping, and period.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            tags (dict[str, str], optional): Optional tags to add to the metric when it is created. Tagging on create also requires permission for appmonetization:TagResource.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -891,12 +891,12 @@ class AppMonetizationClient:
         """Creates a checkout session for a one-time purchase of usage packs or add-ons against the user's current subscription, or against the app when the user has no subscription. A one-time purchase always requires payment, so the response returns a checkout URL and a checkout session identifier. To subscribe a user to a plan or change the user's plan, use CreateSubscriptionCheckoutSession.
 
         Args:
-            app_id: The ID of the app the purchase is for.
-            user_id: The ID of the end user making the purchase. Do not include personally identifiable or otherwise sensitive data in this value.
-            items: The purchasables to buy. Each line is a usage pack or add-on and the number of units to buy.
-            return_url: The URL the buyer's browser is sent to after they complete payment at checkout (the checkout page's success-redirect target). A one-time purchase always requires payment, so there is no cancel-redirect field on this operation.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app the purchase is for.
+            user_id (str): The ID of the end user making the purchase. Do not include personally identifiable or otherwise sensitive data in this value.
+            items (list[capo_appmonetization.types.checkout_item.CheckoutItem]): The purchasables to buy. Each line is a usage pack or add-on and the number of units to buy.
+            return_url (str): The URL the buyer's browser is sent to after they complete payment at checkout (the checkout page's success-redirect target). A one-time purchase always requires payment, so there is no cancel-redirect field on this operation.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -959,10 +959,10 @@ class AppMonetizationClient:
         """Creates a one-time price for an app. The one-time price exists on the draft (DRAFT) offering until published.
 
         Args:
-            app_id: The ID of the app the one-time price belongs to.
-            definition: The definition of the one-time price to create, including its display name, price, metric, and credited capacity.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            tags: Optional tags to add to the one-time price when it is created. Tagging on create also requires permission for appmonetization:TagResource.
+            app_id (str): The ID of the app the one-time price belongs to.
+            definition (capo_appmonetization.types.one_time_price_definition.OneTimePriceDefinition): The definition of the one-time price to create, including its display name, price, metric, and credited capacity.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            tags (dict[str, str], optional): Optional tags to add to the one-time price when it is created. Tagging on create also requires permission for appmonetization:TagResource.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1027,10 +1027,10 @@ class AppMonetizationClient:
         """Creates a pricing plan for an app. The plan's identifier is not supplied in the request; AWS App Monetization mints a server-generated planId and returns it on the created plan. The new plan exists on the draft (DRAFT) offering until it is published with PublishDraft.
 
         Args:
-            app_id: The ID of the app the plan belongs to.
-            definition: The pricing and packaging definition for the plan. The plan's identifier is not supplied here: CreatePlan mints a server-generated planId and returns it on the created plan.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            tags: Optional tags to add to the plan when it is created. Tagging on create also requires permission for appmonetization:TagResource.
+            app_id (str): The ID of the app the plan belongs to.
+            definition (capo_appmonetization.types.plan_definition.PlanDefinition): The pricing and packaging definition for the plan. The plan's identifier is not supplied here: CreatePlan mints a server-generated planId and returns it on the created plan.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            tags (dict[str, str], optional): Optional tags to add to the plan when it is created. Tagging on create also requires permission for appmonetization:TagResource.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1101,14 +1101,14 @@ class AppMonetizationClient:
         """Subscribes a user to a plan or changes the user's current plan. The response returns exactly one outcome: payment is required (a checkout URL is returned), payment is not required (an effective date is returned), or, when no plan identifier is provided, plan selection is required (the hosted pricing page URL is returned). To make a one-time purchase of usage packs or add-ons, use CreateOneTimeCheckoutSession.
 
         Args:
-            app_id: The ID of the app the subscription is for.
-            user_id: The ID of the end user being subscribed. Do not include personally identifiable or otherwise sensitive data in this value.
-            plan_id: The plan to subscribe to or change to. Absent to open the hosted pricing page for the buyer to choose; the response then carries planSelectionRequired.pricingUrl.
-            return_url: The URL the buyer's browser is sent to after they complete payment at checkout. If the buyer is sent to a hosted checkout page, this is that page's success-redirect target. If you omit `planId`, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.
-            refresh_url: The URL the buyer's browser is sent to if they cancel or abandon the hosted checkout page without completing payment (the checkout page's cancel-redirect target). Point it at a page where the buyer can retry. If you omit `planId`, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.
-            session_duration_seconds: The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long pricingUrl works; see expiresAt.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app the subscription is for.
+            user_id (str): The ID of the end user being subscribed. Do not include personally identifiable or otherwise sensitive data in this value.
+            plan_id (str, optional): The plan to subscribe to or change to. Absent to open the hosted pricing page for the buyer to choose; the response then carries planSelectionRequired.pricingUrl.
+            return_url (str): The URL the buyer's browser is sent to after they complete payment at checkout. If the buyer is sent to a hosted checkout page, this is that page's success-redirect target. If you omit `planId`, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.
+            refresh_url (str): The URL the buyer's browser is sent to if they cancel or abandon the hosted checkout page without completing payment (the checkout page's cancel-redirect target). Point it at a page where the buyer can retry. If you omit `planId`, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.
+            session_duration_seconds (int, optional): The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long pricingUrl works; see expiresAt.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1186,9 +1186,9 @@ class AppMonetizationClient:
         """Deletes an app. If the app's published offering still has plans or metrics, the request fails with a `ConflictException`. Deleting an app that no longer exists returns a `ResourceNotFoundException`.
 
         Args:
-            app_id: The ID of the app to delete. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
-            identifier: The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
-            scope: The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
+            app_id (str): The ID of the app to delete. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
+            identifier (str, optional): The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
+            scope (capo_appmonetization.types.request_scope.RequestScope, optional): The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1246,9 +1246,9 @@ class AppMonetizationClient:
         """Deletes a one-time price from an app. This operation is idempotent.
 
         Args:
-            app_id: The ID of the app the one-time price belongs to.
-            one_time_price_id: The ID of the one-time price to delete.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            app_id (str): The ID of the app the one-time price belongs to.
+            one_time_price_id (str): The ID of the one-time price to delete.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1305,8 +1305,8 @@ class AppMonetizationClient:
         """Removes a third-party cost. This operation is idempotent: removing a cost that is already absent still succeeds. A missing or unauthorized parent app returns a ResourceNotFoundException.
 
         Args:
-            app_id: The ID of the app.
-            cost_id: The ID of the cost to remove.
+            app_id (str): The ID of the app.
+            cost_id (str): The ID of the cost to remove.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1360,9 +1360,9 @@ class AppMonetizationClient:
         """Returns the details of an app.
 
         Args:
-            app_id: The ID of the app to read. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
-            identifier: The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
-            scope: The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
+            app_id (str): The ID of the app to read. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
+            identifier (str, optional): The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
+            scope (capo_appmonetization.types.request_scope.RequestScope, optional): The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1425,13 +1425,13 @@ class AppMonetizationClient:
         """Returns infrastructure cost for an app, grouped by service (the default), user, or time. To use this operation, you must also have permission for ce:GetCostAndUsage on your primary billing view.
 
         Args:
-            app_id: The ID of the app.
-            started_at: Start of the reporting window.
-            ended_at: End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.
-            cost_type: Specifies which cost data to return.
-            group_by: The breakdown dimension. Defaults to SERVICE when omitted.
-            filter_by: Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            started_at (datetime.datetime): Start of the reporting window.
+            ended_at (datetime.datetime): End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.
+            cost_type (capo_appmonetization.types.cost_type.CostType): Specifies which cost data to return.
+            group_by (capo_appmonetization.types.infra_cost_summary_dimension.InfraCostSummaryDimension, optional): The breakdown dimension. Defaults to SERVICE when omitted.
+            filter_by (dict[capo_appmonetization.types.infra_cost_summary_dimension.InfraCostSummaryDimension, list[str]], optional): Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1489,8 +1489,8 @@ class AppMonetizationClient:
         """Returns the current payment registration status and seller profile for an app.
 
         Args:
-            app_id: The ID of the app.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1560,11 +1560,11 @@ class AppMonetizationClient:
         """Returns billed revenue for an app for a billing period, grouped by plan.
 
         Args:
-            app_id: The ID of the app.
-            period: The billing period, in "YYYY-MM" form. Defaults to the current month when omitted.
-            group_by: The breakdown dimension. Defaults to PLAN when omitted.
-            filter_by: Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            period (str, optional): The billing period, in "YYYY-MM" form. Defaults to the current month when omitted.
+            group_by (capo_appmonetization.types.revenue_summary_dimension.RevenueSummaryDimension, optional): The breakdown dimension. Defaults to PLAN when omitted.
+            filter_by (dict[capo_appmonetization.types.revenue_summary_dimension.RevenueSummaryDimension, list[str]], optional): Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1627,10 +1627,10 @@ class AppMonetizationClient:
         """Returns subscription counts for an app, grouped by status (the default) or by plan. The summary contains no subscriber personally identifiable information.
 
         Args:
-            app_id: The ID of the app.
-            group_by: The breakdown dimension. Defaults to STATUS when omitted.
-            filter_by: Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            group_by (capo_appmonetization.types.subscription_summary_dimension.SubscriptionSummaryDimension, optional): The breakdown dimension. Defaults to STATUS when omitted.
+            filter_by (dict[capo_appmonetization.types.subscription_summary_dimension.SubscriptionSummaryDimension, list[str]], optional): Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1693,12 +1693,12 @@ class AppMonetizationClient:
         """Returns usage for an app, grouped by metric (the default), user, or time.
 
         Args:
-            app_id: The ID of the app.
-            started_at: Start of the reporting window.
-            ended_at: End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.
-            group_by: The breakdown dimension. Defaults to METRIC when omitted.
-            filter_by: Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            started_at (datetime.datetime): Start of the reporting window.
+            ended_at (datetime.datetime): End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.
+            group_by (capo_appmonetization.types.usage_summary_dimension.UsageSummaryDimension, optional): The breakdown dimension. Defaults to METRIC when omitted.
+            filter_by (dict[capo_appmonetization.types.usage_summary_dimension.UsageSummaryDimension, list[str]], optional): Filter constraints keyed by dimension. A filter dimension may differ from groupBy.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1761,12 +1761,12 @@ class AppMonetizationClient:
         """Returns an entitlement decision for a user action, indicating whether the action is allowed and why. It takes the pending event's quantity and properties so the check sizes the decision per metric the way PutEvent counts the event: it applies each metric's filter to the properties, counts 1 for a COUNT metric, and reads the summed or maxed field value for a SUM or MAX metric. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (a SUM or COUNT metric adds the increment to current usage, a MAX metric takes the larger of the two). Send the same eventType, quantity and properties you will send on the event: the check applies the rules PutEvent applies to that event. A SUM or MAX metric that reads a property rejects the check with a ValidationException when the property is missing or not a plain decimal, including when properties are omitted or sent as {}; a metric filter matches only properties that are present, so a filtered metric is skipped for an event with no properties, as PutEvent skips it. It is idempotent, and it may create the user's default-plan subscription on first use.
 
         Args:
-            app_id: The ID of the app.
-            user_id: An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
-            event_type: The type of action the user is attempting, used to determine the applicable plan capability and quota. Use the same event type you will send on the event.
-            scope: The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
-            quantity: The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses). Send the real amount if known, otherwise your best upper estimate (for example a request's max tokens). Used when a metric counts events or sums or maxes the event quantity itself. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (SUM and COUNT add the increment; MAX takes the larger of current usage and the increment).
-            properties: The same event properties you will send on the event. Each metric's filter is applied to them, and a summed or maxed field value is read from them. Omit them or send {} when the event has none; a metric that sums or maxes a property then rejects the check, as PutEvent rejects the event. Do not include personally identifiable or otherwise sensitive data in these values.
+            app_id (str): The ID of the app.
+            user_id (str): An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
+            event_type (str): The type of action the user is attempting, used to determine the applicable plan capability and quota. Use the same event type you will send on the event.
+            scope (capo_appmonetization.types.request_scope.RequestScope): The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
+            quantity (str): The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses). Send the real amount if known, otherwise your best upper estimate (for example a request's max tokens). Used when a metric counts events or sums or maxes the event quantity itself. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (SUM and COUNT add the increment; MAX takes the larger of current usage and the increment).
+            properties (dict[str, str], optional): The same event properties you will send on the event. Each metric's filter is applied to them, and a summed or maxed field value is read from them. Omit them or send {} when the event has none; a metric that sums or maxes a property then rejects the check, as PutEvent rejects the event. Do not include personally identifiable or otherwise sensitive data in these values.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1824,10 +1824,10 @@ class AppMonetizationClient:
         """Returns the details of a metric.
 
         Args:
-            app_id: The ID of the app.
-            metric_id: The ID of the metric to retrieve.
-            stage: The offering stage to read the metric from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
-            scope: Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft.
+            app_id (str): The ID of the app.
+            metric_id (str): The ID of the metric to retrieve.
+            stage (capo_appmonetization.types.plan_stage.PlanStage, optional): The offering stage to read the metric from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1888,13 +1888,13 @@ class AppMonetizationClient:
         """Returns a user's raw per-metric usage over a caller-supplied window. Usage is aggregated by event time with each metric's aggregation function: summed or counted, or the largest value for a MAX metric, in the environment the scope selects (the live app or its sandbox). It returns usage only: it does not resolve the user's plan, apply quota, or attribute usage to a plan. Combine it with GetSubscriptionHistory to compute charges for each plan the user was on, or compare it against a plan's allowance to make an entitlement decision. Usage is read at hour resolution: startedAt is floored to its hour and endedAt is rounded up to the next hour boundary, so the window read can be wider than the requested one. Paginated over the app's metric set: one page of per-metric usage per call, continued with nextToken. The window is fixed across a pagination sequence.
 
         Args:
-            app_id: The ID of the app.
-            user_id: The end user whose usage is read. Do not include personally identifiable or otherwise sensitive data in this value.
-            started_at: Inclusive start of the reporting window (half-open [startedAt, endedAt)).
-            ended_at: Exclusive end of the reporting window. Must be after startedAt; the window may span at most 744 hours (31 days, the longest monthly billing period). Must not be in the future beyond a small clock-skew allowance.
-            scope: Required. The environment: live or sandbox. sandbox reads the app's isolated test environment. Usage is kept separately per environment.
-            max_results: Maximum number of per-metric usage entries to return in this page (1-25, default 25).
-            next_token: Opaque continuation token from a prior response. The window (startedAt/endedAt) must be unchanged across a pagination sequence.
+            app_id (str): The ID of the app.
+            user_id (str): The end user whose usage is read. Do not include personally identifiable or otherwise sensitive data in this value.
+            started_at (datetime.datetime): Inclusive start of the reporting window (half-open [startedAt, endedAt)).
+            ended_at (datetime.datetime): Exclusive end of the reporting window. Must be after startedAt; the window may span at most 744 hours (31 days, the longest monthly billing period). Must not be in the future beyond a small clock-skew allowance.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. sandbox reads the app's isolated test environment. Usage is kept separately per environment.
+            max_results (int, optional): Maximum number of per-metric usage entries to return in this page (1-25, default 25).
+            next_token (str, optional): Opaque continuation token from a prior response. The window (startedAt/endedAt) must be unchanged across a pagination sequence.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -1989,9 +1989,9 @@ class AppMonetizationClient:
         """Returns the details of a one-time price.
 
         Args:
-            app_id: The ID of the app the one-time price belongs to.
-            one_time_price_id: The ID of the one-time price to return.
-            scope: Required. The environment: live or sandbox. live reads the published offering; sandbox reads the app's draft (what the sandbox runs).
+            app_id (str): The ID of the app the one-time price belongs to.
+            one_time_price_id (str): The ID of the one-time price to return.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering; sandbox reads the app's draft (what the sandbox runs).
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2045,10 +2045,10 @@ class AppMonetizationClient:
         """Returns the details of a plan.
 
         Args:
-            app_id: The ID of the app.
-            plan_id: The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
-            stage: The offering stage to read the plan from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
-            scope: Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
+            app_id (str): The ID of the app.
+            plan_id (str): The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
+            stage (capo_appmonetization.types.plan_stage.PlanStage, optional): The offering stage to read the plan from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2129,19 +2129,19 @@ class AppMonetizationClient:
         """Returns a recommended pricing model and plan set for an app, calculated from the billable actions, costs, customer types, alternatives and preferences in the request. Built to be called by an agent working with the developer: most inputs are estimates the agent gathers from the app's code and from the developer (who the users are, what an action saves them, what it costs to serve), and each optional member's documentation says what its absence means, so send only the inputs you have a basis for. Stateless: nothing is stored, no app is required, and repeating a request returns the same recommendation unless the service has been updated in between. Every response carries the rendered texts summary and details. Smallest call (MEDIUM confidence): {"segment":"CONSUMER","appType":"DAILY_WORKFLOW","actions":[{"unitCost":0.02,"typicalMonthlyUsage":30,"valuePerUse":0.40}]}.
 
         Args:
-            app_name: Display name of the app, used in the rendered text. Absent: `your app`.
-            segment: Who buys the app.
-            app_type: Kind of app. It sets the service's usage and value benchmarks for this kind of app.
-            value_kind: What kind of value the app gives its users. Absent: PRODUCTIVITY. An experiential app has no time or money value, so with EXPERIENTIAL each of `actions[].minutesSaved`, `actions[].moneySaved`, `actions[].valuePerUse`, `hourlyRate` and `valueShare` that is sent is rejected. With EXPERIENTIAL, no `planOptions.publishedPrice` and no comparables used, a CONSUMER app is valued at the typical monthly price of public apps of its `appType` (there is none for API_WRAPPER), shown as an estimate. That estimate is not used when it is too close to a typical user's usage cost, so the estimate alone never makes the verdict NOT_MONETIZABLE. The estimate exists only for CONSUMER: a PROSUMER or ENTERPRISE experiential app with no `planOptions.publishedPrice` and no usable comparables is priced from cost (verdict COST_ONLY, or COST_NOT_CHECKED when costs are not checked: no `unitCost`, or `costs.source` NONE; confidence LOW).
-            actions: The things that your app charges for, each with its cost to serve, typical usage, and value to a customer. Names must be unique. Give a value basis (`minutesSaved`, `moneySaved` or `valuePerUse`, one per action) on every action or on none: when no action has a value basis and there is no experiential estimate (see `valueKind`), the price is based on cost (and comparables, if opted in, or `planOptions.publishedPrice`) and the confidence is LOW. Give `unitCost` on every action or on none.
-            hourly_rate: What one hour of a customer's time is worth, in USD: the hourly rate of the person whose time the app saves. Required when any action has `minutesSaved`. There is no default. It is used only with `actions[].minutesSaved`: sent when no action has `minutesSaved`, or with `valueKind` EXPERIENTIAL, it is rejected.
-            value_share: The most a typical customer would pay for the app, as a share of the time value it saves them (`minutesSaved` / 60 times `hourlyRate`). Above 1 when the minutes understate the value. The value of one use of an action with `minutesSaved` is `minutesSaved` / 60 times `hourlyRate` times the share; the share does not apply to `moneySaved` or `valuePerUse`. When an action's value is above 0, each outside option's `monthlyCost` is also weighed at this share (see `OutsideOption`). Absent: the service's benchmark share. For PROSUMER this value scales the service's benchmark share instead of replacing it. With usable comparables the recommended price uses the service's benchmark share for comparables instead, but this value still sets the price from the app's value alone, which the confidence and the texts compare with. Rejected unless an action's `minutesSaved`, `moneySaved` or `valuePerUse` is above 0 and, besides, an action has `minutesSaved` (0 counts) or an outside option's `monthlyCost` is above 0: otherwise it changes nothing (with no value above 0 there is no value estimate, and an outside option counts in full). Rejected with `valueKind` EXPERIENTIAL.
-            features: How this app scores on the characteristics customers decide on, and how much each one matters. Required when a comparable or an outside option in `alternatives` is scored by `features`, and used only then: sent when no comparable and no outside option is scored by `features`, it is rejected. A comparable with `alternatives.comparablesOptIn` OPTED_OUT is validated but not used, so `features` scored only against such comparables is validated with them and changes nothing. Absent: every comparable and outside option is scored by its `quality`.
-            costs: Cost inputs beyond each action's `unitCost`: where the costs came from, any costs that could not be priced, fixed monthly cost and target margins. Absent: `costs.source` is inferred from `actions[].unitCost`, and the costs count as complete but unconfirmed (see `costs.unknown`).
-            alternatives: What customers could use instead of the app: comparable apps and what they do without any product. Absent: no comparables (`comparablesOptIn` OPTED_OUT) and no outside options.
-            market: Who the customers are, how many there are and, for a deployed app, how many pay today; and any checkout drop-off rates to use instead of the benchmarks. Absent: each member's default (see `MarketInputs`).
-            plan_options: The pricing model and optional plans to consider, prices to evaluate, and the developer's own price (`publishedPrice`). Absent: each member's default (see `PlanOptions`); the service chooses the pricing model and plans.
-            context: Where the inputs came from, and notes on them. Changes no price, plan, verdict or confidence label: only how `summary` and `details` label and word the inputs. Absent: the rendered text uses default labels.
+            app_name (str, optional): Display name of the app, used in the rendered text. Absent: `your app`.
+            segment (capo_appmonetization.types.customer_segment.CustomerSegment): Who buys the app.
+            app_type (capo_appmonetization.types.plan_recommendation_app_type.PlanRecommendationAppType): Kind of app. It sets the service's usage and value benchmarks for this kind of app.
+            value_kind (capo_appmonetization.types.value_kind.ValueKind, optional): What kind of value the app gives its users. Absent: PRODUCTIVITY. An experiential app has no time or money value, so with EXPERIENTIAL each of `actions[].minutesSaved`, `actions[].moneySaved`, `actions[].valuePerUse`, `hourlyRate` and `valueShare` that is sent is rejected. With EXPERIENTIAL, no `planOptions.publishedPrice` and no comparables used, a CONSUMER app is valued at the typical monthly price of public apps of its `appType` (there is none for API_WRAPPER), shown as an estimate. That estimate is not used when it is too close to a typical user's usage cost, so the estimate alone never makes the verdict NOT_MONETIZABLE. The estimate exists only for CONSUMER: a PROSUMER or ENTERPRISE experiential app with no `planOptions.publishedPrice` and no usable comparables is priced from cost (verdict COST_ONLY, or COST_NOT_CHECKED when costs are not checked: no `unitCost`, or `costs.source` NONE; confidence LOW).
+            actions (list[capo_appmonetization.types.billable_action.BillableAction]): The things that your app charges for, each with its cost to serve, typical usage, and value to a customer. Names must be unique. Give a value basis (`minutesSaved`, `moneySaved` or `valuePerUse`, one per action) on every action or on none: when no action has a value basis and there is no experiential estimate (see `valueKind`), the price is based on cost (and comparables, if opted in, or `planOptions.publishedPrice`) and the confidence is LOW. Give `unitCost` on every action or on none.
+            hourly_rate (float, optional): What one hour of a customer's time is worth, in USD: the hourly rate of the person whose time the app saves. Required when any action has `minutesSaved`. There is no default. It is used only with `actions[].minutesSaved`: sent when no action has `minutesSaved`, or with `valueKind` EXPERIENTIAL, it is rejected.
+            value_share (float, optional): The most a typical customer would pay for the app, as a share of the time value it saves them (`minutesSaved` / 60 times `hourlyRate`). Above 1 when the minutes understate the value. The value of one use of an action with `minutesSaved` is `minutesSaved` / 60 times `hourlyRate` times the share; the share does not apply to `moneySaved` or `valuePerUse`. When an action's value is above 0, each outside option's `monthlyCost` is also weighed at this share (see `OutsideOption`). Absent: the service's benchmark share. For PROSUMER this value scales the service's benchmark share instead of replacing it. With usable comparables the recommended price uses the service's benchmark share for comparables instead, but this value still sets the price from the app's value alone, which the confidence and the texts compare with. Rejected unless an action's `minutesSaved`, `moneySaved` or `valuePerUse` is above 0 and, besides, an action has `minutesSaved` (0 counts) or an outside option's `monthlyCost` is above 0: otherwise it changes nothing (with no value above 0 there is no value estimate, and an outside option counts in full). Rejected with `valueKind` EXPERIENTIAL.
+            features (capo_appmonetization.types.feature_scores.FeatureScores, optional): How this app scores on the characteristics customers decide on, and how much each one matters. Required when a comparable or an outside option in `alternatives` is scored by `features`, and used only then: sent when no comparable and no outside option is scored by `features`, it is rejected. A comparable with `alternatives.comparablesOptIn` OPTED_OUT is validated but not used, so `features` scored only against such comparables is validated with them and changes nothing. Absent: every comparable and outside option is scored by its `quality`.
+            costs (capo_appmonetization.types.cost_inputs.CostInputs, optional): Cost inputs beyond each action's `unitCost`: where the costs came from, any costs that could not be priced, fixed monthly cost and target margins. Absent: `costs.source` is inferred from `actions[].unitCost`, and the costs count as complete but unconfirmed (see `costs.unknown`).
+            alternatives (capo_appmonetization.types.alternative_inputs.AlternativeInputs, optional): What customers could use instead of the app: comparable apps and what they do without any product. Absent: no comparables (`comparablesOptIn` OPTED_OUT) and no outside options.
+            market (capo_appmonetization.types.market_inputs.MarketInputs, optional): Who the customers are, how many there are and, for a deployed app, how many pay today; and any checkout drop-off rates to use instead of the benchmarks. Absent: each member's default (see `MarketInputs`).
+            plan_options (capo_appmonetization.types.plan_options.PlanOptions, optional): The pricing model and optional plans to consider, prices to evaluate, and the developer's own price (`publishedPrice`). Absent: each member's default (see `PlanOptions`); the service chooses the pricing model and plans.
+            context (capo_appmonetization.types.request_context.RequestContext, optional): Where the inputs came from, and notes on them. Changes no price, plan, verdict or confidence label: only how `summary` and `details` label and word the inputs. Absent: the rendered text uses default labels.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2236,9 +2236,9 @@ class AppMonetizationClient:
         """Returns a user's current subscription and any pending change.
 
         Args:
-            app_id: The ID of the app.
-            user_id: An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            user_id (str): An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2301,13 +2301,13 @@ class AppMonetizationClient:
         """Returns the historical subscription records for a user. We recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            app_id: The ID of the app.
-            user_id: An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
-            effective_after: Returns records whose effectiveDate is at or after this instant (inclusive).
-            effective_before: Returns records whose effectiveDate is before this instant (exclusive).
-            max_results: The maximum number of items to return in a single page.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            user_id (str): An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
+            effective_after (datetime.datetime, optional): Returns records whose effectiveDate is at or after this instant (inclusive).
+            effective_before (datetime.datetime, optional): Returns records whose effectiveDate is before this instant (exclusive).
+            max_results (int, optional): The maximum number of items to return in a single page.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2404,8 +2404,8 @@ class AppMonetizationClient:
         """Returns a single third-party cost by its identifier. An unknown cost identifier returns a ResourceNotFoundException.
 
         Args:
-            app_id: The ID of the app.
-            cost_id: The ID of the cost to return.
+            app_id (str): The ID of the app.
+            cost_id (str): The ID of the cost to return.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2458,8 +2458,8 @@ class AppMonetizationClient:
         """Returns the apps owned by the caller. We recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            max_results: The maximum number of items to return in a single page. Valid range: 1 to 100.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            max_results (int, optional): The maximum number of items to return in a single page. Valid range: 1 to 100.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2539,11 +2539,11 @@ class AppMonetizationClient:
         """Returns the metrics for an app. Returns a paginated list; we recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            app_id: The ID of the app.
-            stage: The offering stage to list metrics from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published lists as empty.
-            max_results: The maximum number of items to return in a single page. Valid range is 1 to 100.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
-            scope: Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
+            app_id (str): The ID of the app.
+            stage (capo_appmonetization.types.plan_stage.PlanStage, optional): The offering stage to list metrics from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published lists as empty.
+            max_results (int, optional): The maximum number of items to return in a single page. Valid range is 1 to 100.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2633,11 +2633,11 @@ class AppMonetizationClient:
         """Lists the one-time prices for an app. Returns a paginated list; use the nextToken value to retrieve additional pages.
 
         Args:
-            app_id: The ID of the app whose one-time prices are listed.
-            stage: The offering stage to list one-time prices from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
-            max_results: The maximum number of one-time prices to return in a single call. To retrieve the remaining results, make another call with the nextToken value that is returned in the response.
-            next_token: The pagination token that is returned by a previous call. Use it to retrieve the next page of results. Omit this parameter on the first call.
-            scope: Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
+            app_id (str): The ID of the app whose one-time prices are listed.
+            stage (capo_appmonetization.types.plan_stage.PlanStage, optional): The offering stage to list one-time prices from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.
+            max_results (int, optional): The maximum number of one-time prices to return in a single call. To retrieve the remaining results, make another call with the nextToken value that is returned in the response.
+            next_token (str, optional): The pagination token that is returned by a previous call. Use it to retrieve the next page of results. Omit this parameter on the first call.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2727,11 +2727,11 @@ class AppMonetizationClient:
         """Returns the plans for an app. We recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            app_id: The ID of the app.
-            stage: Which offering stage to list plans from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published yet lists as empty.
-            max_results: The maximum number of items to return in a single page. Valid range is 1 to 100.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
-            scope: Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
+            app_id (str): The ID of the app.
+            stage (capo_appmonetization.types.plan_stage.PlanStage, optional): Which offering stage to list plans from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published yet lists as empty.
+            max_results (int, optional): The maximum number of items to return in a single page. Valid range is 1 to 100.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2822,10 +2822,10 @@ class AppMonetizationClient:
         """Returns the subscriptions for an app. We recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            app_id: The ID of the app.
-            max_results: The maximum number of items to return in a single page.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            max_results (int, optional): The maximum number of items to return in a single page.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2908,7 +2908,7 @@ class AppMonetizationClient:
         """Lists the tags on an app, pricing plan, billing metric or one-time price.
 
         Args:
-            resource_arn: ARN of the app, pricing plan, billing metric or one-time price whose tags to list.
+            resource_arn (str): ARN of the app, pricing plan, billing metric or one-time price whose tags to list.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -2961,9 +2961,9 @@ class AppMonetizationClient:
         """Returns the third-party costs for an app. To calculate a total, sum the amount of the returned items; the costs are not prorated. Returns a paginated list; we recommend using pagination to ensure that the operation returns quickly and successfully.
 
         Args:
-            app_id: The ID of the app.
-            max_results: The maximum number of items to return in a single page. Valid range: 1-100.
-            next_token: An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+            app_id (str): The ID of the app.
+            max_results (int, optional): The maximum number of items to return in a single page. Valid range: 1-100.
+            next_token (str, optional): An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3044,7 +3044,7 @@ class AppMonetizationClient:
         """Publishes the app's current draft configuration to live in a single atomic operation. The published configuration includes all plans, metrics, capabilities, usage packs, add-ons, and free trials. A draft with more plans than the Published plans per app quota allows is refused with ServiceQuotaExceededException.
 
         Args:
-            app_id: The ID of the app.
+            app_id (str): The ID of the app.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3109,16 +3109,16 @@ class AppMonetizationClient:
         """Records an AWS service usage event for cost attribution. The event is accepted and processed asynchronously.
 
         Args:
-            app_id: The ID of the app.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
-            user_id: An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
-            service: The AWS service name that emitted the usage event.
-            operation: The AWS operation (API action) that produced the usage event.
-            quantity: A non-negative decimal quantity represented as a string (for example, "1500" or "12.5").
-            timestamp: The time the event occurred, as an ISO-8601 date-time in UTC (for example, "2026-07-26T15:04:05Z").
-            aws_region: The AWS Region in which the event occurred.
-            properties: The key/value properties carried on a usage event. Property values can be referenced by metric filters and grouping.
-            scope: The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
+            app_id (str): The ID of the app.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+            user_id (str): An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.
+            service (str): The AWS service name that emitted the usage event.
+            operation (str): The AWS operation (API action) that produced the usage event.
+            quantity (str, optional): A non-negative decimal quantity represented as a string (for example, "1500" or "12.5").
+            timestamp (datetime.datetime): The time the event occurred, as an ISO-8601 date-time in UTC (for example, "2026-07-26T15:04:05Z").
+            aws_region (str, optional): The AWS Region in which the event occurred.
+            properties (dict[str, str], optional): The key/value properties carried on a usage event. Property values can be referenced by metric filters and grouping.
+            scope (capo_appmonetization.types.request_scope.RequestScope): The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3185,10 +3185,10 @@ class AppMonetizationClient:
         """Adds charges that you compute to the end user's next subscription invoice. The charges go to the billing period of the user's current subscription that contains the current time. You don't specify a period. Each charge has a `chargeId` that you choose. If you submit a `chargeId` again in the same billing period, the existing charge is replaced instead of added again. A `chargeId` belongs to the first billing period that accepts it, so use a value that is unique for this user across all billing periods, such as a UUID or your own invoice line ID. The request succeeds or fails as a whole: either every charge is accepted or none is. A successful response means that every charge was accepted. If you submit a `chargeId` after its billing period has ended, the request fails with a `ConflictException`. The charge is already recorded. Don't submit it again under a new `chargeId`, because that bills it twice. A billing period holds at most 100 `chargeId` values for each user. If a request would exceed 100, it fails with a `ServiceQuotaExceededException`. Submitting a `chargeId` that is already in the period doesn't count toward the limit.
 
         Args:
-            app_id: The ID of the app.
-            user_id: The end user these charges bill.
-            charges: The custom charges to add to this user's next invoice. Stored at the submitted grain; the service never splits a charge. Accepted all-or-nothing.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app.
+            user_id (str): The end user these charges bill.
+            charges (list[capo_appmonetization.types.custom_charge.CustomCharge]): The custom charges to add to this user's next invoice. Stored at the submitted grain; the service never splits a charge. Accepted all-or-nothing.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3253,14 +3253,14 @@ class AppMonetizationClient:
         """Records a usage event for a user of an app. Usage events are the raw input that metrics aggregate.
 
         Args:
-            app_id: The ID of the app the event belongs to.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
-            user_id: The ID of the end user the event is attributed to. Do not include personally identifiable or otherwise sensitive data in this value.
-            event_type: The event type. Correlates with the event type of the metrics that aggregate it.
-            quantity: The amount of usage the event represents, as a non-negative decimal string (for example, "1" or "12.5").
-            timestamp: The time the event occurred.
-            properties: The key/value properties carried on the event, usable in metric filters and grouping. When a metric sums or takes the max of a property, that property's value must be a plain non-negative decimal (up to 15 digits before the point and 6 after; no sign, exponent, spaces, or commas, for example "1200" or "12.5"), and events that break this are rejected.
-            scope: The environment of the app that this operation applies to: the live app or the app's isolated sandbox test environment.
+            app_id (str): The ID of the app the event belongs to.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            user_id (str): The ID of the end user the event is attributed to. Do not include personally identifiable or otherwise sensitive data in this value.
+            event_type (str): The event type. Correlates with the event type of the metrics that aggregate it.
+            quantity (str): The amount of usage the event represents, as a non-negative decimal string (for example, "1" or "12.5").
+            timestamp (datetime.datetime): The time the event occurred.
+            properties (dict[str, str], optional): The key/value properties carried on the event, usable in metric filters and grouping. When a metric sums or takes the max of a property, that property's value must be a plain non-negative decimal (up to 15 digits before the point and 6 after; no sign, exponent, spaces, or commas, for example "1200" or "12.5"), and events that break this are rejected.
+            scope (capo_appmonetization.types.request_scope.RequestScope): The environment of the app that this operation applies to: the live app or the app's isolated sandbox test environment.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3340,16 +3340,16 @@ class AppMonetizationClient:
         """Adds or updates a seller-declared third-party (non-AWS) monthly cost for an app. Omit the cost identifier to create a new cost, or supply an existing cost identifier to update it in place. The amount is a flat monthly value, and currency defaults to USD when omitted.
 
         Args:
-            app_id: The ID of the app the cost belongs to.
-            cost_id: The ID of the cost. Omit it to create a new cost, or supply an existing cost ID to update that cost in place.
-            label: A human-readable label for the cost (for example, "Anthropic API").
-            amount: A flat monthly amount as a decimal string (for example, "12.50").
-            frequency: How often the cost recurs. MONTHLY is the only value today.
-            currency: The currency of the amount. Defaults to USD when omitted (USD is the only supported currency).
-            description: A free-form description of the cost.
-            effective_from: First month (YYYY-MM) the cost applies in. Absent means the cost has no start month.
-            effective_to: Last month (YYYY-MM) the cost applies in. Absent means the cost has no end month. When both are present, effectiveFrom must not be after effectiveTo.
-            client_token: AWS App Monetization does not use this value for this operation. To retry without creating a duplicate cost, pass the `costId` returned by the first call.
+            app_id (str): The ID of the app the cost belongs to.
+            cost_id (str, optional): The ID of the cost. Omit it to create a new cost, or supply an existing cost ID to update that cost in place.
+            label (str): A human-readable label for the cost (for example, "Anthropic API").
+            amount (str): A flat monthly amount as a decimal string (for example, "12.50").
+            frequency (capo_appmonetization.types.third_party_cost_frequency.ThirdPartyCostFrequency, optional): How often the cost recurs. MONTHLY is the only value today.
+            currency (capo_appmonetization.types.currency.Currency, optional): The currency of the amount. Defaults to USD when omitted (USD is the only supported currency).
+            description (str, optional): A free-form description of the cost.
+            effective_from (str, optional): First month (YYYY-MM) the cost applies in. Absent means the cost has no start month.
+            effective_to (str, optional): Last month (YYYY-MM) the cost applies in. Absent means the cost has no end month. When both are present, effectiveFrom must not be after effectiveTo.
+            client_token (str, optional): AWS App Monetization does not use this value for this operation. To retry without creating a duplicate cost, pass the `costId` returned by the first call.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3417,8 +3417,8 @@ class AppMonetizationClient:
         """Adds or overwrites tags on an app, pricing plan, billing metric or one-time price.
 
         Args:
-            resource_arn: ARN of the app, pricing plan, billing metric or one-time price to tag.
-            tags: Tags to add. A tag whose key already exists on the resource has its value overwritten.
+            resource_arn (str): ARN of the app, pricing plan, billing metric or one-time price to tag.
+            tags (dict[str, str]): Tags to add. A tag whose key already exists on the resource has its value overwritten.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3470,8 +3470,8 @@ class AppMonetizationClient:
         """Removes tags from an app, pricing plan, billing metric or one-time price.
 
         Args:
-            resource_arn: ARN of the app, pricing plan, billing metric or one-time price to remove tags from.
-            tag_keys: Keys of the tags to remove. A key that is not on the resource is ignored.
+            resource_arn (str): ARN of the app, pricing plan, billing metric or one-time price to remove tags from.
+            tag_keys (list[str]): Keys of the tags to remove. A key that is not on the resource is ignored.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3533,12 +3533,12 @@ class AppMonetizationClient:
         """Updates an existing app. This operation is idempotent.
 
         Args:
-            app_id: The ID of the app to update. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
-            name: A human-readable display name for the app.
-            description: The new description. An empty string clears it; omitting the member keeps the current one.
-            identifier: The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
-            scope: The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
-            cost_tracking: Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. Passing a role also requires permission for iam:PassRole on it. You can send it with or without a new name or description.
+            app_id (str): The ID of the app to update. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.
+            name (str, optional): A human-readable display name for the app.
+            description (str, optional): The new description. An empty string clears it; omitting the member keeps the current one.
+            identifier (str, optional): The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.
+            scope (capo_appmonetization.types.request_scope.RequestScope, optional): The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.
+            cost_tracking (capo_appmonetization.types.cost_tracking_configuration.CostTrackingConfiguration, optional): Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. Passing a role also requires permission for iam:PassRole on it. You can send it with or without a new name or description.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3623,18 +3623,18 @@ class AppMonetizationClient:
         """Updates the payment and tax details on an app's payment registration.
 
         Args:
-            app_id: The ID of the app whose payment registration is updated.
-            payment_registration_id: Binds the app to this payment registration, owned by the caller, or rebinds it from another one. Cannot be combined with legal-detail or contact members. Naming the registration the app already holds succeeds without a write.
-            legal_name: Your registered legal name.
-            developer_address: Your business address.
-            tax_registration_number: Your tax registration number (for example, VAT, GST, or EIN).
-            email: Your primary contact email for this registration, distinct from supportEmail (the address shown to customers).
-            support_email: Your support email address, displayed in the invoice footer.
-            display_name: Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
-            support_phone: Customer-facing support phone number shown to buyers on invoices.
-            invoice_logo: Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.
-            tax_registrations: The jurisdictions where the seller is registered to collect tax.
-            scope: Required. The environment: live or sandbox.
+            app_id (str): The ID of the app whose payment registration is updated.
+            payment_registration_id (str, optional): Binds the app to this payment registration, owned by the caller, or rebinds it from another one. Cannot be combined with legal-detail or contact members. Naming the registration the app already holds succeeds without a write.
+            legal_name (str, optional): Your registered legal name.
+            developer_address (capo_appmonetization.types.developer_address.DeveloperAddress, optional): Your business address.
+            tax_registration_number (str, optional): Your tax registration number (for example, VAT, GST, or EIN).
+            email (str, optional): Your primary contact email for this registration, distinct from supportEmail (the address shown to customers).
+            support_email (str, optional): Your support email address, displayed in the invoice footer.
+            display_name (str, optional): Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
+            support_phone (str, optional): Customer-facing support phone number shown to buyers on invoices.
+            invoice_logo (bytes, optional): Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.
+            tax_registrations (list[capo_appmonetization.types.tax_registration.TaxRegistration], optional): The jurisdictions where the seller is registered to collect tax.
+            scope (capo_appmonetization.types.request_scope.RequestScope): Required. The environment: live or sandbox.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3742,13 +3742,13 @@ class AppMonetizationClient:
         """Updates an existing metric. Only a draft metric, one that has never been published, can be modified. After a metric is published, every field is frozen and any update is rejected with a ConflictException. To change a published metric, archive it and create a new metric.
 
         Args:
-            app_id: The ID of the app.
-            metric_id: The ID of the metric to update.
-            name: A human-readable display name for the metric.
-            description: A description of what the metric measures.
-            event_type: The event type this metric aggregates.
-            unit_name: The unit of measure for the metric (for example, "requests"), in lowercase snake_case.
-            definition: The aggregation definition: filters, aggregation function, grouping, and period.
+            app_id (str): The ID of the app.
+            metric_id (str): The ID of the metric to update.
+            name (str, optional): A human-readable display name for the metric.
+            description (str, optional): A description of what the metric measures.
+            event_type (str, optional): The event type this metric aggregates.
+            unit_name (str, optional): The unit of measure for the metric (for example, "requests"), in lowercase snake_case.
+            definition (capo_appmonetization.types.metric_definition.MetricDefinition, optional): The aggregation definition: filters, aggregation function, grouping, and period.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3817,10 +3817,10 @@ class AppMonetizationClient:
         """Updates the definition of a one-time price. This operation is idempotent.
 
         Args:
-            app_id: The ID of the app the one-time price belongs to.
-            one_time_price_id: The ID of the one-time price to update.
-            definition: The new definition to apply to the one-time price, including its display name, price, metric, and credited capacity.
-            client_token: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+            app_id (str): The ID of the app the one-time price belongs to.
+            one_time_price_id (str): The ID of the one-time price to update.
+            definition (capo_appmonetization.types.one_time_price_definition.OneTimePriceDefinition): The new definition to apply to the one-time price, including its display name, price, metric, and credited capacity.
+            client_token (str, optional): A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.
@@ -3881,9 +3881,9 @@ class AppMonetizationClient:
         """Updates an existing plan. Only a draft plan, one that has never been published, can be modified. After a plan is published, all of its fields are frozen and any update is rejected with a ConflictException. To change the terms of a published plan, archive it and create a new plan.
 
         Args:
-            app_id: The ID of the app.
-            plan_id: The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
-            definition: The plan's updated pricing and packaging definition.
+            app_id (str): The ID of the app.
+            plan_id (str): The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.
+            definition (capo_appmonetization.types.plan_definition.PlanDefinition): The plan's updated pricing and packaging definition.
 
         Raises:
             capo_appmonetization.errors.access_denied_exception.AccessDeniedException: The caller does not have sufficient permission to perform this action.

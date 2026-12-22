@@ -231,8 +231,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.</p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
-            attribute_group: <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
+            attribute_group (str): <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -288,10 +288,10 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Associates a resource with an application. The resource can be specified by its ARN or name. The application can be specified by ARN, ID, or name. </p> <p> <b>Minimum permissions</b> </p> <p> You must have the following permissions to associate a resource using the <code>OPTIONS</code> parameter set to <code>APPLY_APPLICATION_TAG</code>. </p> <ul> <li> <p> <code>tag:GetResources</code> </p> </li> <li> <p> <code>tag:TagResources</code> </p> </li> </ul> <p> You must also have these additional permissions if you don't use the <code>AWSServiceCatalogAppRegistryFullAccess</code> policy. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/arguide/full.html">AWSServiceCatalogAppRegistryFullAccess</a> in the AppRegistry Administrator Guide. </p> <ul> <li> <p> <code>resource-groups:AssociateResource</code> </p> </li> <li> <p> <code>cloudformation:UpdateStack</code> </p> </li> <li> <p> <code>cloudformation:DescribeStacks</code> </p> </li> </ul> <note> <p> In addition, you must have the tagging permission defined by the Amazon Web Services service that creates the resource. For more information, see <a href="https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html">TagResources</a> in the <i>Resource Groups Tagging API Reference</i>. </p> </note>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
-            resource_type: <p>The type of resource of which the application will be associated.</p>
-            resource: <p>The name or ID of the resource of which the application will be associated.</p>
-            options: <p> Determines whether an application tag is applied or skipped. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
+            resource_type (capo_service_catalog_appregistry.types.resource_type.ResourceType): <p>The type of resource of which the application will be associated.</p>
+            resource (str): <p>The name or ID of the resource of which the application will be associated.</p>
+            options (list[capo_service_catalog_appregistry.types.association_option.AssociationOption], optional): <p> Determines whether an application tag is applied or skipped. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -353,10 +353,10 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Creates a new application that is the top-level node in a hierarchy of related cloud resource abstractions.</p>
 
         Args:
-            name: <p>The name of the application. The name must be unique in the region in which you are creating the application.</p>
-            description: <p>The description of the application.</p>
-            tags: <p>Key-value pairs you can use to associate with the application.</p>
-            client_token: <p>A unique identifier that you provide to ensure idempotency. If you retry a request that completed successfully using the same client token and the same parameters, the retry succeeds without performing any further actions. If you retry a successful request using the same client token, but one or more of the parameters are different, the retry fails.</p>
+            name (str): <p>The name of the application. The name must be unique in the region in which you are creating the application.</p>
+            description (str, optional): <p>The description of the application.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs you can use to associate with the application.</p>
+            client_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If you retry a request that completed successfully using the same client token and the same parameters, the retry succeeds without performing any further actions. If you retry a successful request using the same client token, but one or more of the parameters are different, the retry fails.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -421,11 +421,11 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Creates a new attribute group as a container for user-defined attributes. This feature enables users to have full control over their cloud application's metadata in a rich machine-readable format to facilitate integration with automated workflows and third-party tools.</p>
 
         Args:
-            name: <p>The name of the attribute group.</p>
-            description: <p>The description of the attribute group that the user provides.</p>
-            attributes: <p>A JSON string in the form of nested key-value pairs that represent the attributes in the group and describes an application and its components.</p>
-            tags: <p>Key-value pairs you can use to associate with the attribute group.</p>
-            client_token: <p>A unique identifier that you provide to ensure idempotency. If you retry a request that completed successfully using the same client token and the same parameters, the retry succeeds without performing any further actions. If you retry a successful request using the same client token, but one or more of the parameters are different, the retry fails.</p>
+            name (str): <p>The name of the attribute group.</p>
+            description (str, optional): <p>The description of the attribute group that the user provides.</p>
+            attributes (str): <p>A JSON string in the form of nested key-value pairs that represent the attributes in the group and describes an application and its components.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs you can use to associate with the attribute group.</p>
+            client_token (str, optional): <p>A unique identifier that you provide to ensure idempotency. If you retry a request that completed successfully using the same client token and the same parameters, the retry succeeds without performing any further actions. If you retry a successful request using the same client token, but one or more of the parameters are different, the retry fails.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -482,7 +482,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Deletes an application that is specified either by its application ID, name, or ARN. All associated attribute groups and resources must be disassociated from it before deleting an application.</p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -530,7 +530,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Deletes an attribute group, specified either by its attribute group ID, name, or ARN.</p>
 
         Args:
-            attribute_group: <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
+            attribute_group (str): <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -579,8 +579,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Disassociates an attribute group from an application to remove the extra attributes contained in the attribute group from the application's metadata. This operation reverts <code>AssociateAttributeGroup</code>.</p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
-            attribute_group: <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
+            attribute_group (str): <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -631,9 +631,9 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Disassociates a resource from application. Both the resource and the application can be specified either by ID or name. </p> <p> <b>Minimum permissions</b> </p> <p> You must have the following permissions to remove a resource that's been associated with an application using the <code>APPLY_APPLICATION_TAG</code> option for <a href="https://docs.aws.amazon.com/servicecatalog/latest/dg/API_app-registry_AssociateResource.html">AssociateResource</a>. </p> <ul> <li> <p> <code>tag:GetResources</code> </p> </li> <li> <p> <code>tag:UntagResources</code> </p> </li> </ul> <p> You must also have the following permissions if you don't use the <code>AWSServiceCatalogAppRegistryFullAccess</code> policy. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/arguide/full.html">AWSServiceCatalogAppRegistryFullAccess</a> in the AppRegistry Administrator Guide. </p> <ul> <li> <p> <code>resource-groups:DisassociateResource</code> </p> </li> <li> <p> <code>cloudformation:UpdateStack</code> </p> </li> <li> <p> <code>cloudformation:DescribeStacks</code> </p> </li> </ul> <note> <p> In addition, you must have the tagging permission defined by the Amazon Web Services service that creates the resource. For more information, see <a href="https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_UntTagResources.html">UntagResources</a> in the <i>Resource Groups Tagging API Reference</i>. </p> </note>
 
         Args:
-            application: <p>The name or ID of the application.</p>
-            resource_type: <p>The type of the resource that is being disassociated.</p>
-            resource: <p>The name or ID of the resource.</p>
+            application (str): <p>The name or ID of the application.</p>
+            resource_type (capo_service_catalog_appregistry.types.resource_type.ResourceType): <p>The type of the resource that is being disassociated.</p>
+            resource (str): <p>The name or ID of the resource.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -684,7 +684,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Retrieves metadata information about one of your applications. The application can be specified by its ARN, ID, or name (which is unique within one account in one region at a given point in time). Specify by ARN or ID in automated workflows if you want to make sure that the exact same application is returned or a <code>ResourceNotFoundException</code> is thrown, avoiding the ABA addressing problem. </p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -744,12 +744,12 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Gets the resource associated with the application.</p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
-            resource_type: <p>The type of resource associated with the application.</p>
-            resource: <p>The name or ID of the resource associated with the application.</p>
-            next_token: <p> A unique pagination token for each page of results. Make the call again with the returned token to retrieve the next page of results. </p>
-            resource_tag_status: <p> States whether an application tag is applied, not applied, in the process of being applied, or skipped. </p>
-            max_results: <p> The maximum number of results to return. If the parameter is omitted, it defaults to 25. The value is optional. </p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
+            resource_type (capo_service_catalog_appregistry.types.resource_type.ResourceType): <p>The type of resource associated with the application.</p>
+            resource (str): <p>The name or ID of the resource associated with the application.</p>
+            next_token (str, optional): <p> A unique pagination token for each page of results. Make the call again with the returned token to retrieve the next page of results. </p>
+            resource_tag_status (list[capo_service_catalog_appregistry.types.resource_item_status.ResourceItemStatus], optional): <p> States whether an application tag is applied, not applied, in the process of being applied, or skipped. </p>
+            max_results (int, optional): <p> The maximum number of results to return. If the parameter is omitted, it defaults to 25. The value is optional. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -805,7 +805,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Retrieves an attribute group by its ARN, ID, or name. The attribute group can be specified by its ARN, ID, or name. </p>
 
         Args:
-            attribute_group: <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
+            attribute_group (str): <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -898,8 +898,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Retrieves a list of all of your applications. Results are paginated.</p>
 
         Args:
-            next_token: <p>The token to use to get the next page of results after a previous API call. </p>
-            max_results: <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
+            next_token (str, optional): <p>The token to use to get the next page of results after a previous API call. </p>
+            max_results (int, optional): <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -980,9 +980,9 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Lists all attribute groups that are associated with specified application. Results are paginated.</p>
 
         Args:
-            application: <p>The name or ID of the application.</p>
-            next_token: <p>The token to use to get the next page of results after a previous API call. </p>
-            max_results: <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
+            application (str): <p>The name or ID of the application.</p>
+            next_token (str, optional): <p>The token to use to get the next page of results after a previous API call. </p>
+            max_results (int, optional): <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1068,9 +1068,9 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Lists all of the resources that are associated with the specified application. Results are paginated. </p> <note> <p> If you share an application, and a consumer account associates a tag query to the application, all of the users who can access the application can also view the tag values in all accounts that are associated with it using this API. </p> </note>
 
         Args:
-            application: <p> The name, ID, or ARN of the application. </p>
-            next_token: <p>The token to use to get the next page of results after a previous API call. </p>
-            max_results: <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
+            application (str): <p> The name, ID, or ARN of the application. </p>
+            next_token (str, optional): <p>The token to use to get the next page of results after a previous API call. </p>
+            max_results (int, optional): <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1155,8 +1155,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Lists all attribute groups which you have access to. Results are paginated.</p>
 
         Args:
-            next_token: <p>The token to use to get the next page of results after a previous API call. </p>
-            max_results: <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
+            next_token (str, optional): <p>The token to use to get the next page of results after a previous API call. </p>
+            max_results (int, optional): <p>The upper bound of the number of results to return (cannot exceed 25). If this parameter is omitted, it defaults to 25. This value is optional.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1237,9 +1237,9 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Lists the details of all attribute groups associated with a specific application. The results display in pages.</p>
 
         Args:
-            application: <p>The name or ID of the application.</p>
-            next_token: <p>This token retrieves the next page of results after a previous API call.</p>
-            max_results: <p>The upper bound of the number of results to return. The value cannot exceed 25. If you omit this parameter, it defaults to 25. This value is optional.</p>
+            application (str): <p>The name or ID of the application.</p>
+            next_token (str, optional): <p>This token retrieves the next page of results after a previous API call.</p>
+            max_results (int, optional): <p>The upper bound of the number of results to return. The value cannot exceed 25. If you omit this parameter, it defaults to 25. This value is optional.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1319,7 +1319,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Lists all of the tags on the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon resource name (ARN) that specifies the resource.</p>
+            resource_arn (str): <p>The Amazon resource name (ARN) that specifies the resource.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1367,7 +1367,7 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p> Associates a <code>TagKey</code> configuration to an account. </p>
 
         Args:
-            configuration: <p> Associates a <code>TagKey</code> configuration to an account. </p>
+            configuration (capo_service_catalog_appregistry.types.app_registry_configuration.AppRegistryConfiguration): <p> Associates a <code>TagKey</code> configuration to an account. </p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -1414,8 +1414,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Syncs the resource with current AppRegistry records.</p> <p>Specifically, the resource’s AppRegistry system tags sync with its associated application. We remove the resource's AppRegistry system tags if it does not associate with the application. The caller must have permissions to read and update the resource.</p>
 
         Args:
-            resource_type: <p>The type of resource of which the application will be associated.</p>
-            resource: <p>An entity you can work with and specify with a name or ID. Examples include an Amazon EC2 instance, an Amazon Web Services CloudFormation stack, or an Amazon S3 bucket.</p>
+            resource_type (capo_service_catalog_appregistry.types.resource_type.ResourceType): <p>The type of resource of which the application will be associated.</p>
+            resource (str): <p>An entity you can work with and specify with a name or ID. Examples include an Amazon EC2 instance, an Amazon Web Services CloudFormation stack, or an Amazon S3 bucket.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -1467,8 +1467,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value.</p> <p>This operation returns an empty response if the call was successful.</p>
 
         Args:
-            resource_arn: <p>The Amazon resource name (ARN) that specifies the resource.</p>
-            tags: <p>The new or modified tags for the resource.</p>
+            resource_arn (str): <p>The Amazon resource name (ARN) that specifies the resource.</p>
+            tags (dict[str, str]): <p>The new or modified tags for the resource.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1518,8 +1518,8 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Removes tags from a resource.</p> <p>This operation returns an empty response if the call was successful.</p>
 
         Args:
-            resource_arn: <p>The Amazon resource name (ARN) that specifies the resource.</p>
-            tag_keys: <p>A list of the tag keys to remove from the specified resource.</p>
+            resource_arn (str): <p>The Amazon resource name (ARN) that specifies the resource.</p>
+            tag_keys (list[str]): <p>A list of the tag keys to remove from the specified resource.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.internal_server_exception.InternalServerException: <p>The service is experiencing internal problems.</p>
@@ -1572,9 +1572,9 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Updates an existing application with new attributes.</p>
 
         Args:
-            application: <p> The name, ID, or ARN of the application that will be updated. </p>
-            name: <p>Deprecated: The new name of the application. The name must be unique in the region in which you are updating the application. Please do not use this field as we have stopped supporting name updates.</p>
-            description: <p>The new description of the application.</p>
+            application (str): <p> The name, ID, or ARN of the application that will be updated. </p>
+            name (str, optional): <p>Deprecated: The new name of the application. The name must be unique in the region in which you are updating the application. Please do not use this field as we have stopped supporting name updates.</p>
+            description (str, optional): <p>The new description of the application.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>
@@ -1635,10 +1635,10 @@ class AsyncServiceCatalogAppRegistryClient:
         """<p>Updates an existing attribute group with new details. </p>
 
         Args:
-            attribute_group: <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
-            name: <p>Deprecated: The new name of the attribute group. The name must be unique in the region in which you are updating the attribute group. Please do not use this field as we have stopped supporting name updates.</p>
-            description: <p>The description of the attribute group that the user provides.</p>
-            attributes: <p>A JSON string in the form of nested key-value pairs that represent the attributes in the group and describes an application and its components.</p>
+            attribute_group (str): <p> The name, ID, or ARN of the attribute group that holds the attributes to describe the application. </p>
+            name (str, optional): <p>Deprecated: The new name of the attribute group. The name must be unique in the region in which you are updating the attribute group. Please do not use this field as we have stopped supporting name updates.</p>
+            description (str, optional): <p>The description of the attribute group that the user provides.</p>
+            attributes (str, optional): <p>A JSON string in the form of nested key-value pairs that represent the attributes in the group and describes an application and its components.</p>
 
         Raises:
             capo_service_catalog_appregistry.errors.conflict_exception.ConflictException: <p>There was a conflict when processing the request (for example, a resource with the given name already exists within the account).</p>

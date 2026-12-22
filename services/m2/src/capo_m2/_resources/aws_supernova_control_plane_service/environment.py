@@ -84,21 +84,21 @@ class Environment:
         """<p>Creates a runtime environment for a given runtime engine.</p>
 
         Args:
-            name: <p>The name of the runtime environment. Must be unique within the account.</p>
-            instance_type: <p>The type of instance for the runtime environment.</p>
-            description: <p>The description of the runtime environment.</p>
-            engine_type: <p>The engine type for the runtime environment.</p>
-            engine_version: <p>The version of the engine type for the runtime environment.</p>
-            subnet_ids: <p>The list of subnets associated with the VPC for this runtime environment.</p>
-            security_group_ids: <p>The list of security groups for the VPC associated with this runtime environment.</p>
-            storage_configurations: <p>Optional. The storage configurations for this runtime environment.</p>
-            publicly_accessible: <p>Specifies whether the runtime environment is publicly accessible.</p>
-            high_availability_config: <p>The details of a high availability configuration for this runtime environment.</p>
-            tags: <p>The tags for the runtime environment.</p>
-            preferred_maintenance_window: <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
-            network_type: <p>The network type required for the runtime environment.</p>
-            client_token: <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request to create an environment. The service generates the clientToken when the API call is triggered. The token expires after one hour, so if you retry the API within this timeframe with the same clientToken, you will get the same response. The service also handles deleting the clientToken after it expires. </p>
-            kms_key_id: <p>The identifier of a customer managed key.</p>
+            name (str): <p>The name of the runtime environment. Must be unique within the account.</p>
+            instance_type (str): <p>The type of instance for the runtime environment.</p>
+            description (str, optional): <p>The description of the runtime environment.</p>
+            engine_type (str): <p>The engine type for the runtime environment.</p>
+            engine_version (str, optional): <p>The version of the engine type for the runtime environment.</p>
+            subnet_ids (list[str], optional): <p>The list of subnets associated with the VPC for this runtime environment.</p>
+            security_group_ids (list[str], optional): <p>The list of security groups for the VPC associated with this runtime environment.</p>
+            storage_configurations (list[capo_m2.types.storage_configuration.StorageConfiguration], optional): <p>Optional. The storage configurations for this runtime environment.</p>
+            publicly_accessible (bool, optional): <p>Specifies whether the runtime environment is publicly accessible.</p>
+            high_availability_config (capo_m2.types.high_availability_config.HighAvailabilityConfig, optional): <p>The details of a high availability configuration for this runtime environment.</p>
+            tags (dict[str, str], optional): <p>The tags for the runtime environment.</p>
+            preferred_maintenance_window (str, optional): <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
+            network_type (str, optional): <p>The network type required for the runtime environment.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request to create an environment. The service generates the clientToken when the API call is triggered. The token expires after one hour, so if you retry the API within this timeframe with the same clientToken, you will get the same response. The service also handles deleting the clientToken after it expires. </p>
+            kms_key_id (str, optional): <p>The identifier of a customer managed key.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -175,7 +175,7 @@ class Environment:
         """<p>Describes a specific runtime environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -232,13 +232,13 @@ class Environment:
         """<p>Updates the configuration details for a specific runtime environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment that you want to update.</p>
-            desired_capacity: <p>The desired capacity for the runtime environment to update. The minimum possible value is 0 and the maximum is 100.</p>
-            instance_type: <p>The instance type for the runtime environment to update.</p>
-            engine_version: <p>The version of the runtime engine for the runtime environment.</p>
-            preferred_maintenance_window: <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
-            apply_during_maintenance_window: <p>Indicates whether to update the runtime environment during the maintenance window. The default is false. Currently, Amazon Web Services Mainframe Modernization accepts the <code>engineVersion</code> parameter only if <code>applyDuringMaintenanceWindow</code> is true. If any parameter other than <code>engineVersion</code> is provided in <code>UpdateEnvironmentRequest</code>, it will fail if <code>applyDuringMaintenanceWindow</code> is set to true.</p>
-            force_update: <p>Forces the updates on the environment. This option is needed if the applications in the environment are not stopped or if there are ongoing application-related activities in the environment.</p> <p>If you use this option, be aware that it could lead to data corruption in the applications, and that you might need to perform repair and recovery procedures for the applications.</p> <p>This option is not needed if the attribute being updated is <code>preferredMaintenanceWindow</code>.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment that you want to update.</p>
+            desired_capacity (int, optional): <p>The desired capacity for the runtime environment to update. The minimum possible value is 0 and the maximum is 100.</p>
+            instance_type (str, optional): <p>The instance type for the runtime environment to update.</p>
+            engine_version (str, optional): <p>The version of the runtime engine for the runtime environment.</p>
+            preferred_maintenance_window (str, optional): <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
+            apply_during_maintenance_window (bool, optional): <p>Indicates whether to update the runtime environment during the maintenance window. The default is false. Currently, Amazon Web Services Mainframe Modernization accepts the <code>engineVersion</code> parameter only if <code>applyDuringMaintenanceWindow</code> is true. If any parameter other than <code>engineVersion</code> is provided in <code>UpdateEnvironmentRequest</code>, it will fail if <code>applyDuringMaintenanceWindow</code> is set to true.</p>
+            force_update (bool, optional): <p>Forces the updates on the environment. This option is needed if the applications in the environment are not stopped or if there are ongoing application-related activities in the environment.</p> <p>If you use this option, be aware that it could lead to data corruption in the applications, and that you might need to perform repair and recovery procedures for the applications.</p> <p>This option is not needed if the attribute being updated is <code>preferredMaintenanceWindow</code>.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -301,7 +301,7 @@ class Environment:
         """<p>Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment you want to delete.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment you want to delete.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -353,10 +353,10 @@ class Environment:
         """<p>Lists the runtime environments.</p>
 
         Args:
-            next_token: <p>A pagination token to control the number of runtime environments displayed in the list.</p>
-            max_results: <p>The maximum number of runtime environments to return.</p>
-            names: <p>The names of the runtime environments. Must be unique within the account.</p>
-            engine_type: <p>The engine type for the runtime environment.</p>
+            next_token (str, optional): <p>A pagination token to control the number of runtime environments displayed in the list.</p>
+            max_results (int, optional): <p>The maximum number of runtime environments to return.</p>
+            names (list[str], optional): <p>The names of the runtime environments. Must be unique within the account.</p>
+            engine_type (str, optional): <p>The engine type for the runtime environment.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -437,21 +437,21 @@ class AsyncEnvironment:
         """<p>Creates a runtime environment for a given runtime engine.</p>
 
         Args:
-            name: <p>The name of the runtime environment. Must be unique within the account.</p>
-            instance_type: <p>The type of instance for the runtime environment.</p>
-            description: <p>The description of the runtime environment.</p>
-            engine_type: <p>The engine type for the runtime environment.</p>
-            engine_version: <p>The version of the engine type for the runtime environment.</p>
-            subnet_ids: <p>The list of subnets associated with the VPC for this runtime environment.</p>
-            security_group_ids: <p>The list of security groups for the VPC associated with this runtime environment.</p>
-            storage_configurations: <p>Optional. The storage configurations for this runtime environment.</p>
-            publicly_accessible: <p>Specifies whether the runtime environment is publicly accessible.</p>
-            high_availability_config: <p>The details of a high availability configuration for this runtime environment.</p>
-            tags: <p>The tags for the runtime environment.</p>
-            preferred_maintenance_window: <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
-            network_type: <p>The network type required for the runtime environment.</p>
-            client_token: <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request to create an environment. The service generates the clientToken when the API call is triggered. The token expires after one hour, so if you retry the API within this timeframe with the same clientToken, you will get the same response. The service also handles deleting the clientToken after it expires. </p>
-            kms_key_id: <p>The identifier of a customer managed key.</p>
+            name (str): <p>The name of the runtime environment. Must be unique within the account.</p>
+            instance_type (str): <p>The type of instance for the runtime environment.</p>
+            description (str, optional): <p>The description of the runtime environment.</p>
+            engine_type (str): <p>The engine type for the runtime environment.</p>
+            engine_version (str, optional): <p>The version of the engine type for the runtime environment.</p>
+            subnet_ids (list[str], optional): <p>The list of subnets associated with the VPC for this runtime environment.</p>
+            security_group_ids (list[str], optional): <p>The list of security groups for the VPC associated with this runtime environment.</p>
+            storage_configurations (list[capo_m2.types.storage_configuration.StorageConfiguration], optional): <p>Optional. The storage configurations for this runtime environment.</p>
+            publicly_accessible (bool, optional): <p>Specifies whether the runtime environment is publicly accessible.</p>
+            high_availability_config (capo_m2.types.high_availability_config.HighAvailabilityConfig, optional): <p>The details of a high availability configuration for this runtime environment.</p>
+            tags (dict[str, str], optional): <p>The tags for the runtime environment.</p>
+            preferred_maintenance_window (str, optional): <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
+            network_type (str, optional): <p>The network type required for the runtime environment.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request to create an environment. The service generates the clientToken when the API call is triggered. The token expires after one hour, so if you retry the API within this timeframe with the same clientToken, you will get the same response. The service also handles deleting the clientToken after it expires. </p>
+            kms_key_id (str, optional): <p>The identifier of a customer managed key.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -529,7 +529,7 @@ class AsyncEnvironment:
         """<p>Describes a specific runtime environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -587,13 +587,13 @@ class AsyncEnvironment:
         """<p>Updates the configuration details for a specific runtime environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment that you want to update.</p>
-            desired_capacity: <p>The desired capacity for the runtime environment to update. The minimum possible value is 0 and the maximum is 100.</p>
-            instance_type: <p>The instance type for the runtime environment to update.</p>
-            engine_version: <p>The version of the runtime engine for the runtime environment.</p>
-            preferred_maintenance_window: <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
-            apply_during_maintenance_window: <p>Indicates whether to update the runtime environment during the maintenance window. The default is false. Currently, Amazon Web Services Mainframe Modernization accepts the <code>engineVersion</code> parameter only if <code>applyDuringMaintenanceWindow</code> is true. If any parameter other than <code>engineVersion</code> is provided in <code>UpdateEnvironmentRequest</code>, it will fail if <code>applyDuringMaintenanceWindow</code> is set to true.</p>
-            force_update: <p>Forces the updates on the environment. This option is needed if the applications in the environment are not stopped or if there are ongoing application-related activities in the environment.</p> <p>If you use this option, be aware that it could lead to data corruption in the applications, and that you might need to perform repair and recovery procedures for the applications.</p> <p>This option is not needed if the attribute being updated is <code>preferredMaintenanceWindow</code>.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment that you want to update.</p>
+            desired_capacity (int, optional): <p>The desired capacity for the runtime environment to update. The minimum possible value is 0 and the maximum is 100.</p>
+            instance_type (str, optional): <p>The instance type for the runtime environment to update.</p>
+            engine_version (str, optional): <p>The version of the runtime engine for the runtime environment.</p>
+            preferred_maintenance_window (str, optional): <p>Configures the maintenance window that you want for the runtime environment. The maintenance window must have the format <code>ddd:hh24:mi-ddd:hh24:mi</code> and must be less than 24 hours. The following two examples are valid maintenance windows: <code>sun:23:45-mon:00:15</code> or <code>sat:01:00-sat:03:00</code>. </p> <p>If you do not provide a value, a random system-generated value will be assigned.</p>
+            apply_during_maintenance_window (bool, optional): <p>Indicates whether to update the runtime environment during the maintenance window. The default is false. Currently, Amazon Web Services Mainframe Modernization accepts the <code>engineVersion</code> parameter only if <code>applyDuringMaintenanceWindow</code> is true. If any parameter other than <code>engineVersion</code> is provided in <code>UpdateEnvironmentRequest</code>, it will fail if <code>applyDuringMaintenanceWindow</code> is set to true.</p>
+            force_update (bool, optional): <p>Forces the updates on the environment. This option is needed if the applications in the environment are not stopped or if there are ongoing application-related activities in the environment.</p> <p>If you use this option, be aware that it could lead to data corruption in the applications, and that you might need to perform repair and recovery procedures for the applications.</p> <p>This option is not needed if the attribute being updated is <code>preferredMaintenanceWindow</code>.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -657,7 +657,7 @@ class AsyncEnvironment:
         """<p>Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.</p>
 
         Args:
-            environment_id: <p>The unique identifier of the runtime environment you want to delete.</p>
+            environment_id (str): <p>The unique identifier of the runtime environment you want to delete.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>
@@ -710,10 +710,10 @@ class AsyncEnvironment:
         """<p>Lists the runtime environments.</p>
 
         Args:
-            next_token: <p>A pagination token to control the number of runtime environments displayed in the list.</p>
-            max_results: <p>The maximum number of runtime environments to return.</p>
-            names: <p>The names of the runtime environments. Must be unique within the account.</p>
-            engine_type: <p>The engine type for the runtime environment.</p>
+            next_token (str, optional): <p>A pagination token to control the number of runtime environments displayed in the list.</p>
+            max_results (int, optional): <p>The maximum number of runtime environments to return.</p>
+            names (list[str], optional): <p>The names of the runtime environments. Must be unique within the account.</p>
+            engine_type (str, optional): <p>The engine type for the runtime environment.</p>
 
         Raises:
             capo_m2.errors.access_denied_exception.AccessDeniedException: <p>The account or role doesn't have the right permissions to make the request.</p>

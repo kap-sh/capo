@@ -75,12 +75,12 @@ class ConfiguredTableAssociationResource:
         """<p>Creates a configured table association. A configured table association links a configured table with a collaboration.</p>
 
         Args:
-            name: <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
-            description: <p>A description for the configured table association.</p>
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
-            configured_table_identifier: <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
+            description (str, optional): <p>A description for the configured table association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
+            configured_table_identifier (str): <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
+            role_arn (str): <p>The service will assume this role to access catalog metadata and query the table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -139,8 +139,8 @@ class ConfiguredTableAssociationResource:
         """<p>Retrieves a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -195,10 +195,10 @@ class ConfiguredTableAssociationResource:
         """<p>Updates a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
-            membership_identifier: <p>The unique ID for the membership that the configured table association belongs to.</p>
-            description: <p>A new description for the configured table association.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
+            configured_table_association_identifier (str): <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
+            membership_identifier (str): <p>The unique ID for the membership that the configured table association belongs to.</p>
+            description (str, optional): <p>A new description for the configured table association.</p>
+            role_arn (str, optional): <p>The service will assume this role to access catalog metadata and query the table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -254,8 +254,8 @@ class ConfiguredTableAssociationResource:
         """<p>Deletes a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -310,9 +310,9 @@ class ConfiguredTableAssociationResource:
         """<p>Lists configured table associations for a membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -368,10 +368,10 @@ class ConfiguredTableAssociationResource:
         """<p> Creates a new analysis rule for an associated configured table.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
-            analysis_rule_type: <p> The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -427,9 +427,9 @@ class ConfiguredTableAssociationResource:
         """<p>Deletes an analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
-            analysis_rule_type: <p>The type of the analysis rule that you want to delete.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p>The type of the analysis rule that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -484,9 +484,9 @@ class ConfiguredTableAssociationResource:
         """<p> Retrieves the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
-            analysis_rule_type: <p> The type of analysis rule that you want to retrieve.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -541,10 +541,10 @@ class ConfiguredTableAssociationResource:
         """<p> Updates the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identifier for the configured table association to update.</p>
-            analysis_rule_type: <p> The analysis rule type that you want to update.</p>
-            analysis_rule_policy: <p> The updated analysis rule policy for the conﬁgured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identifier for the configured table association to update.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The analysis rule type that you want to update.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p> The updated analysis rule policy for the conﬁgured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -610,12 +610,12 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Creates a configured table association. A configured table association links a configured table with a collaboration.</p>
 
         Args:
-            name: <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
-            description: <p>A description for the configured table association.</p>
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
-            configured_table_identifier: <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table association. This name is used to query the underlying configured table.</p>
+            description (str, optional): <p>A description for the configured table association.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The configured table is associated to the collaboration that this membership belongs to. Currently accepts a membership ID.</p>
+            configured_table_identifier (str): <p>A unique identifier for the configured table to be associated to. Currently accepts a configured table ID.</p>
+            role_arn (str): <p>The service will assume this role to access catalog metadata and query the table.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -675,8 +675,8 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Retrieves a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to retrieve. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -732,10 +732,10 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Updates a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
-            membership_identifier: <p>The unique ID for the membership that the configured table association belongs to.</p>
-            description: <p>A new description for the configured table association.</p>
-            role_arn: <p>The service will assume this role to access catalog metadata and query the table.</p>
+            configured_table_association_identifier (str): <p>The unique identifier for the configured table association to update. Currently accepts the configured table association ID.</p>
+            membership_identifier (str): <p>The unique ID for the membership that the configured table association belongs to.</p>
+            description (str, optional): <p>A new description for the configured table association.</p>
+            role_arn (str, optional): <p>The service will assume this role to access catalog metadata and query the table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -792,8 +792,8 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Deletes a configured table association.</p>
 
         Args:
-            configured_table_association_identifier: <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
-            membership_identifier: <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The unique ID for the configured table association to be deleted. Currently accepts the configured table ID.</p>
+            membership_identifier (str): <p>A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -849,9 +849,9 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Lists configured table associations for a membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for the membership to list configured table associations for. Currently accepts the membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -908,10 +908,10 @@ class AsyncConfiguredTableAssociationResource:
         """<p> Creates a new analysis rule for an associated configured table.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
-            analysis_rule_type: <p> The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The unique ID for the configured table association. Currently accepts the configured table association ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -968,9 +968,9 @@ class AsyncConfiguredTableAssociationResource:
         """<p>Deletes an analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
-            analysis_rule_type: <p>The type of the analysis rule that you want to delete.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p>The identiﬁer for the conﬁgured table association that's related to the analysis rule that you want to delete.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p>The type of the analysis rule that you want to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1026,9 +1026,9 @@ class AsyncConfiguredTableAssociationResource:
         """<p> Retrieves the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
-            analysis_rule_type: <p> The type of analysis rule that you want to retrieve.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identiﬁer for the conﬁgured table association that's related to the analysis rule.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The type of analysis rule that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1084,10 +1084,10 @@ class AsyncConfiguredTableAssociationResource:
         """<p> Updates the analysis rule for a configured table association.</p>
 
         Args:
-            membership_identifier: <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
-            configured_table_association_identifier: <p> The identifier for the configured table association to update.</p>
-            analysis_rule_type: <p> The analysis rule type that you want to update.</p>
-            analysis_rule_policy: <p> The updated analysis rule policy for the conﬁgured table association.</p>
+            membership_identifier (str): <p> A unique identifier for the membership that the configured table association belongs to. Currently accepts the membership ID.</p>
+            configured_table_association_identifier (str): <p> The identifier for the configured table association to update.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType): <p> The analysis rule type that you want to update.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy): <p> The updated analysis rule policy for the conﬁgured table association.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

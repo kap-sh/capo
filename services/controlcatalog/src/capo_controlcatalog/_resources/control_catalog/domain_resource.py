@@ -48,8 +48,8 @@ class DomainResource:
         """<p>Returns a paginated list of domains from the Control Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of results on a page or for an API request call.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results on a page or for an API request call.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
 
         Raises:
             capo_controlcatalog.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -109,8 +109,8 @@ class AsyncDomainResource:
         """<p>Returns a paginated list of domains from the Control Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of results on a page or for an API request call.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results on a page or for an API request call.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
 
         Raises:
             capo_controlcatalog.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

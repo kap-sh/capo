@@ -176,8 +176,8 @@ class DataAutomationProjectResource:
         """Gets an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
-            project_stage: Optional field to delete a specific DataAutomationProject stage
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
+            project_stage (capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage, optional): Optional field to delete a specific DataAutomationProject stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -257,7 +257,7 @@ class DataAutomationProjectResource:
         """Updates an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -333,7 +333,7 @@ class DataAutomationProjectResource:
         """Deletes an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -581,8 +581,8 @@ class AsyncDataAutomationProjectResource:
         """Gets an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
-            project_stage: Optional field to delete a specific DataAutomationProject stage
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
+            project_stage (capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage, optional): Optional field to delete a specific DataAutomationProject stage
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -663,7 +663,7 @@ class AsyncDataAutomationProjectResource:
         """Updates an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions
@@ -740,7 +740,7 @@ class AsyncDataAutomationProjectResource:
         """Deletes an existing Amazon Bedrock Data Automation Project
 
         Args:
-            project_arn: ARN generated at the server side when a DataAutomationProject is created
+            project_arn (str): ARN generated at the server side when a DataAutomationProject is created
 
         Raises:
             capo_bedrock_data_automation.errors.access_denied_exception.AccessDeniedException: This exception is thrown when a request is denied per access permissions

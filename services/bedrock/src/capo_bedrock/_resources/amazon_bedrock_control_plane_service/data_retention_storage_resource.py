@@ -57,7 +57,7 @@ class DataRetentionStorageResource:
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -105,7 +105,7 @@ class DataRetentionStorageResource:
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -154,8 +154,8 @@ class DataRetentionStorageResource:
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -205,7 +205,7 @@ class DataRetentionStorageResource:
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -254,7 +254,7 @@ class DataRetentionStorageResource:
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -304,8 +304,8 @@ class DataRetentionStorageResource:
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -359,9 +359,9 @@ class DataRetentionStorageResource:
         """<p>Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -417,9 +417,9 @@ class DataRetentionStorageResource:
         """<p>Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -476,10 +476,10 @@ class DataRetentionStorageResource:
         """<p>Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns <code>ResourceNotFoundException</code>; an archived project returns <code>ValidationException</code>.</p> <p>Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns <code>ConflictException</code>. Enrollment is not required to save the configuration.</p> <p>The request replaces the complete stored configuration. The last successful write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -538,7 +538,7 @@ class AsyncDataRetentionStorageResource:
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -587,7 +587,7 @@ class AsyncDataRetentionStorageResource:
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -637,8 +637,8 @@ class AsyncDataRetentionStorageResource:
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -689,7 +689,7 @@ class AsyncDataRetentionStorageResource:
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -739,7 +739,7 @@ class AsyncDataRetentionStorageResource:
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -790,8 +790,8 @@ class AsyncDataRetentionStorageResource:
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -846,9 +846,9 @@ class AsyncDataRetentionStorageResource:
         """<p>Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -905,9 +905,9 @@ class AsyncDataRetentionStorageResource:
         """<p>Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -965,10 +965,10 @@ class AsyncDataRetentionStorageResource:
         """<p>Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns <code>ResourceNotFoundException</code>; an archived project returns <code>ValidationException</code>.</p> <p>Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns <code>ConflictException</code>. Enrollment is not required to save the configuration.</p> <p>The request replaces the complete stored configuration. The last successful write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

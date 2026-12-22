@@ -64,16 +64,16 @@ class LaunchConfigurationTemplateResource:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -179,16 +179,16 @@ class LaunchConfigurationTemplateResource:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -270,7 +270,7 @@ class LaunchConfigurationTemplateResource:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>The ID of the Launch Configuration Template to be deleted.</p>
+            launch_configuration_template_id (str): <p>The ID of the Launch Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -323,9 +323,9 @@ class LaunchConfigurationTemplateResource:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>The token of the next Launch Configuration Template to retrieve.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>The token of the next Launch Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -410,16 +410,16 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -526,16 +526,16 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -618,7 +618,7 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>The ID of the Launch Configuration Template to be deleted.</p>
+            launch_configuration_template_id (str): <p>The ID of the Launch Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -672,9 +672,9 @@ class AsyncLaunchConfigurationTemplateResource:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>The token of the next Launch Configuration Template to retrieve.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>The token of the next Launch Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>

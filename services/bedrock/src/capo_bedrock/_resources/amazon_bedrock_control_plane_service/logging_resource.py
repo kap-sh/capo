@@ -121,7 +121,7 @@ class LoggingResource:
         """<p>Set the configuration values for model invocation logging.</p>
 
         Args:
-            logging_config: <p>The logging configuration values to set.</p>
+            logging_config (capo_bedrock.types.logging_config.LoggingConfig): <p>The logging configuration values to set.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -255,7 +255,7 @@ class AsyncLoggingResource:
         """<p>Set the configuration values for model invocation logging.</p>
 
         Args:
-            logging_config: <p>The logging configuration values to set.</p>
+            logging_config (capo_bedrock.types.logging_config.LoggingConfig): <p>The logging configuration values to set.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

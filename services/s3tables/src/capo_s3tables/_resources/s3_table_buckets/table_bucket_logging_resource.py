@@ -40,7 +40,7 @@ class TableBucketLoggingResource:
         """<p>Gets the server access logging configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -101,8 +101,8 @@ class TableBucketLoggingResource:
         """<p>Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>tableBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            table_bucket_logging_status: <p>The logging status to apply to the table bucket. To disable logging, specify an empty <code>tableBucketLoggingStatus</code>.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_logging_status (capo_s3tables.types.table_bucket_logging_status.TableBucketLoggingStatus): <p>The logging status to apply to the table bucket. To disable logging, specify an empty <code>tableBucketLoggingStatus</code>.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -166,7 +166,7 @@ class AsyncTableBucketLoggingResource:
         """<p>Gets the server access logging configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>
@@ -228,8 +228,8 @@ class AsyncTableBucketLoggingResource:
         """<p>Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>tableBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket.</p>
-            table_bucket_logging_status: <p>The logging status to apply to the table bucket. To disable logging, specify an empty <code>tableBucketLoggingStatus</code>.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket.</p>
+            table_bucket_logging_status (capo_s3tables.types.table_bucket_logging_status.TableBucketLoggingStatus): <p>The logging status to apply to the table bucket. To disable logging, specify an empty <code>tableBucketLoggingStatus</code>.</p>
 
         Raises:
             capo_s3tables.errors.bad_request_exception.BadRequestException: <p>The request is invalid or malformed.</p>

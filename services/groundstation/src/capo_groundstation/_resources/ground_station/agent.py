@@ -52,9 +52,9 @@ class Agent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p> Registers a new agent with AWS Ground Station. </p>
 
         Args:
-            discovery_data: <p>Data for associating an agent with the capabilities it is managing.</p>
-            agent_details: <p>Detailed information about the agent being registered.</p>
-            tags: <p>Tags assigned to an <code>Agent</code>.</p>
+            discovery_data (capo_groundstation.types.discovery_data.DiscoveryData): <p>Data for associating an agent with the capabilities it is managing.</p>
+            agent_details (capo_groundstation.types.agent_details.AgentDetails): <p>Detailed information about the agent being registered.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an <code>Agent</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -104,7 +104,7 @@ class Agent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to get configuration information for.</p>
+            agent_id (str): <p>UUID of agent to get configuration information for.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -154,10 +154,10 @@ class Agent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to update.</p>
-            task_id: <p>GUID of agent task.</p>
-            aggregate_status: <p>Aggregate status for agent.</p>
-            component_statuses: <p>List of component statuses for agent.</p>
+            agent_id (str): <p>UUID of agent to update.</p>
+            task_id (str): <p>GUID of agent task.</p>
+            aggregate_status (capo_groundstation.types.aggregate_status.AggregateStatus): <p>Aggregate status for agent.</p>
+            component_statuses (list[capo_groundstation.types.component_status_data.ComponentStatusData]): <p>List of component statuses for agent.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -214,9 +214,9 @@ class AsyncAgent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p> Registers a new agent with AWS Ground Station. </p>
 
         Args:
-            discovery_data: <p>Data for associating an agent with the capabilities it is managing.</p>
-            agent_details: <p>Detailed information about the agent being registered.</p>
-            tags: <p>Tags assigned to an <code>Agent</code>.</p>
+            discovery_data (capo_groundstation.types.discovery_data.DiscoveryData): <p>Data for associating an agent with the capabilities it is managing.</p>
+            agent_details (capo_groundstation.types.agent_details.AgentDetails): <p>Detailed information about the agent being registered.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to an <code>Agent</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -267,7 +267,7 @@ class AsyncAgent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to get configuration information for.</p>
+            agent_id (str): <p>UUID of agent to get configuration information for.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -318,10 +318,10 @@ class AsyncAgent:
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>
 
         Args:
-            agent_id: <p>UUID of agent to update.</p>
-            task_id: <p>GUID of agent task.</p>
-            aggregate_status: <p>Aggregate status for agent.</p>
-            component_statuses: <p>List of component statuses for agent.</p>
+            agent_id (str): <p>UUID of agent to update.</p>
+            task_id (str): <p>GUID of agent task.</p>
+            aggregate_status (capo_groundstation.types.aggregate_status.AggregateStatus): <p>Aggregate status for agent.</p>
+            component_statuses (list[capo_groundstation.types.component_status_data.ComponentStatusData]): <p>List of component statuses for agent.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

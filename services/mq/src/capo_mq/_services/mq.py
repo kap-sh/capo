@@ -274,28 +274,28 @@ class mqClient:
         """<p>Creates a broker. Note: This API is asynchronous.</p> <p>To create a broker, you must either use the AmazonMQFullAccess IAM policy or include the following EC2 permissions in your IAM policy.</p> <ul><li><p>ec2:CreateNetworkInterface</p> <p>This permission is required to allow Amazon MQ to create an elastic network interface (ENI) on behalf of your account.</p></li> <li><p>ec2:CreateNetworkInterfacePermission</p> <p>This permission is required to attach the ENI to the broker instance.</p></li> <li><p>ec2:DeleteNetworkInterface</p></li> <li><p>ec2:DeleteNetworkInterfacePermission</p></li> <li><p>ec2:DetachNetworkInterface</p></li> <li><p>ec2:DescribeInternetGateways</p></li> <li><p>ec2:DescribeNetworkInterfaces</p></li> <li><p>ec2:DescribeNetworkInterfacePermissions</p></li> <li><p>ec2:DescribeRouteTables</p></li> <li><p>ec2:DescribeSecurityGroups</p></li> <li><p>ec2:DescribeSubnets</p></li> <li><p>ec2:DescribeVpcs</p></li></ul> <p>For more information, see <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/amazon-mq-setting-up.html#create-iam-user">Create an IAM User and Get Your Amazon Web Services Credentials</a> and <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/connecting-to-amazon-mq.html#never-modify-delete-elastic-network-interface">Never Modify or Delete the Amazon MQ Elastic Network Interface</a> in the <i>Amazon MQ Developer Guide</i>.</p>
 
         Args:
-            authentication_strategy: <p>Optional. The authentication strategy used to secure the broker. The default is SIMPLE.</p>
-            auto_minor_version_upgrade: <p>Enables automatic upgrades to new patch versions for brokers as new versions are released and supported by Amazon MQ. Automatic upgrades occur during the scheduled maintenance window or after a manual broker reboot. Set to true by default, if no value is specified.</p> <note><p>Must be set to true for ActiveMQ brokers version 5.18 and above and for RabbitMQ brokers version 3.13 and above.</p></note>
-            broker_name: <p>Required. The broker's name. This value must be unique in your Amazon Web Services account, 1-50 characters long, must contain only letters, numbers, dashes, and underscores, and must not contain white spaces, brackets, wildcard characters, or special characters.</p> <important><p>Do not add personally identifiable information (PII) or other confidential or sensitive information in broker names. Broker names are accessible to other Amazon Web Services services, including CloudWatch Logs. Broker names are not intended to be used for private or sensitive data.</p></important>
-            configuration: <p>A list of information about the configuration.</p>
-            creator_request_id: <p>The unique ID that the requester receives for the created broker. Amazon MQ passes your ID with the API action.</p> <note><p>We recommend using a Universally Unique Identifier (UUID) for the creatorRequestId. You may omit the creatorRequestId if your application doesn't require idempotency.</p></note>
-            deployment_mode: <p>Required. The broker's deployment mode.</p>
-            encryption_options: <p>Encryption options for the broker.</p>
-            engine_type: <p>Required. The type of broker engine. Currently, Amazon MQ supports ACTIVEMQ and RABBITMQ.</p>
-            engine_version: <p>The broker engine version. Defaults to the latest available version for the specified broker engine type. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p>
-            host_instance_type: <p>Required. The broker's instance type.</p>
-            ldap_server_metadata: <p>Optional. The metadata of the LDAP server used to authenticate and authorize connections to the broker. Does not apply to RabbitMQ brokers.</p>
-            logs: <p>Enables Amazon CloudWatch logging for brokers.</p>
-            maintenance_window_start_time: <p>The parameters that determine the WeeklyStartTime.</p>
-            publicly_accessible: <p>Enables connections from applications outside of the VPC that hosts the broker's subnets. Set to false by default, if no value is provided.</p>
-            security_groups: <p>The list of rules (1 minimum, 125 maximum) that authorize connections to brokers.</p>
-            storage_size: <p>The broker's storage size in GB.</p>
-            storage_type: <p>The broker's storage type.</p>
-            subnet_ids: <p>The list of groups that define which subnets and IP ranges the broker can use from different Availability Zones. If you specify more than one subnet, the subnets must be in different Availability Zones. Amazon MQ will not be able to create VPC endpoints for your broker with multiple subnets in the same Availability Zone. A SINGLE_INSTANCE deployment requires one subnet (for example, the default subnet). An ACTIVE_STANDBY_MULTI_AZ Amazon MQ for ActiveMQ deployment requires two subnets. A CLUSTER_MULTI_AZ Amazon MQ for RabbitMQ deployment has no subnet requirements when deployed with public accessibility. Deployment without public accessibility requires at least one subnet.</p> <important><p>If you specify subnets in a <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html">shared VPC</a> for a RabbitMQ broker, the associated VPC to which the specified subnets belong must be owned by your Amazon Web Services account. Amazon MQ will not be able to create VPC endpoints in VPCs that are not owned by your Amazon Web Services account.</p></important>
-            tags: <p>Create tags when creating the broker.</p>
-            users: <p>The list of broker users (persons or applications) who can access queues and topics. For Amazon MQ for RabbitMQ brokers, an administrative user is required if using simple authentication and authorization. For brokers using OAuth2, this user is optional. When provided, one and only one administrative user is accepted and created when a broker is first provisioned. All subsequent broker users are created by making RabbitMQ API calls directly to brokers or via the RabbitMQ web console.</p>
-            data_replication_mode: <p>Defines whether this broker is a part of a data replication pair.</p>
-            data_replication_primary_broker_arn: <p>The Amazon Resource Name (ARN) of the primary broker that is used to replicate data from in a data replication pair, and is applied to the replica broker. Must be set when dataReplicationMode is set to CRDR.</p>
+            authentication_strategy (capo_mq.types.authentication_strategy.AuthenticationStrategy, optional): <p>Optional. The authentication strategy used to secure the broker. The default is SIMPLE.</p>
+            auto_minor_version_upgrade (bool, optional): <p>Enables automatic upgrades to new patch versions for brokers as new versions are released and supported by Amazon MQ. Automatic upgrades occur during the scheduled maintenance window or after a manual broker reboot. Set to true by default, if no value is specified.</p> <note><p>Must be set to true for ActiveMQ brokers version 5.18 and above and for RabbitMQ brokers version 3.13 and above.</p></note>
+            broker_name (str, optional): <p>Required. The broker's name. This value must be unique in your Amazon Web Services account, 1-50 characters long, must contain only letters, numbers, dashes, and underscores, and must not contain white spaces, brackets, wildcard characters, or special characters.</p> <important><p>Do not add personally identifiable information (PII) or other confidential or sensitive information in broker names. Broker names are accessible to other Amazon Web Services services, including CloudWatch Logs. Broker names are not intended to be used for private or sensitive data.</p></important>
+            configuration (capo_mq.types.configuration_id.ConfigurationId, optional): <p>A list of information about the configuration.</p>
+            creator_request_id (str, optional): <p>The unique ID that the requester receives for the created broker. Amazon MQ passes your ID with the API action.</p> <note><p>We recommend using a Universally Unique Identifier (UUID) for the creatorRequestId. You may omit the creatorRequestId if your application doesn't require idempotency.</p></note>
+            deployment_mode (capo_mq.types.deployment_mode.DeploymentMode, optional): <p>Required. The broker's deployment mode.</p>
+            encryption_options (capo_mq.types.encryption_options.EncryptionOptions, optional): <p>Encryption options for the broker.</p>
+            engine_type (capo_mq.types.engine_type.EngineType, optional): <p>Required. The type of broker engine. Currently, Amazon MQ supports ACTIVEMQ and RABBITMQ.</p>
+            engine_version (str, optional): <p>The broker engine version. Defaults to the latest available version for the specified broker engine type. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p>
+            host_instance_type (str, optional): <p>Required. The broker's instance type.</p>
+            ldap_server_metadata (capo_mq.types.ldap_server_metadata_input.LdapServerMetadataInput, optional): <p>Optional. The metadata of the LDAP server used to authenticate and authorize connections to the broker. Does not apply to RabbitMQ brokers.</p>
+            logs (capo_mq.types.logs.Logs, optional): <p>Enables Amazon CloudWatch logging for brokers.</p>
+            maintenance_window_start_time (capo_mq.types.weekly_start_time.WeeklyStartTime, optional): <p>The parameters that determine the WeeklyStartTime.</p>
+            publicly_accessible (bool, optional): <p>Enables connections from applications outside of the VPC that hosts the broker's subnets. Set to false by default, if no value is provided.</p>
+            security_groups (list[str], optional): <p>The list of rules (1 minimum, 125 maximum) that authorize connections to brokers.</p>
+            storage_size (int, optional): <p>The broker's storage size in GB.</p>
+            storage_type (capo_mq.types.broker_storage_type.BrokerStorageType, optional): <p>The broker's storage type.</p>
+            subnet_ids (list[str], optional): <p>The list of groups that define which subnets and IP ranges the broker can use from different Availability Zones. If you specify more than one subnet, the subnets must be in different Availability Zones. Amazon MQ will not be able to create VPC endpoints for your broker with multiple subnets in the same Availability Zone. A SINGLE_INSTANCE deployment requires one subnet (for example, the default subnet). An ACTIVE_STANDBY_MULTI_AZ Amazon MQ for ActiveMQ deployment requires two subnets. A CLUSTER_MULTI_AZ Amazon MQ for RabbitMQ deployment has no subnet requirements when deployed with public accessibility. Deployment without public accessibility requires at least one subnet.</p> <important><p>If you specify subnets in a <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html">shared VPC</a> for a RabbitMQ broker, the associated VPC to which the specified subnets belong must be owned by your Amazon Web Services account. Amazon MQ will not be able to create VPC endpoints in VPCs that are not owned by your Amazon Web Services account.</p></important>
+            tags (dict[str, str], optional): <p>Create tags when creating the broker.</p>
+            users (list[capo_mq.types.user.User], optional): <p>The list of broker users (persons or applications) who can access queues and topics. For Amazon MQ for RabbitMQ brokers, an administrative user is required if using simple authentication and authorization. For brokers using OAuth2, this user is optional. When provided, one and only one administrative user is accepted and created when a broker is first provisioned. All subsequent broker users are created by making RabbitMQ API calls directly to brokers or via the RabbitMQ web console.</p>
+            data_replication_mode (capo_mq.types.data_replication_mode.DataReplicationMode, optional): <p>Defines whether this broker is a part of a data replication pair.</p>
+            data_replication_primary_broker_arn (str, optional): <p>The Amazon Resource Name (ARN) of the primary broker that is used to replicate data from in a data replication pair, and is applied to the replica broker. Must be set when dataReplicationMode is set to CRDR.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -393,11 +393,11 @@ class mqClient:
         """<p>Creates a new configuration for the specified configuration name. Amazon MQ uses the default configuration (the engine type and version).</p>
 
         Args:
-            authentication_strategy: <p>Optional. The authentication strategy associated with the configuration. The default is SIMPLE.</p>
-            engine_type: <p>Required. The type of broker engine. Currently, Amazon MQ supports ACTIVEMQ and RABBITMQ.</p>
-            engine_version: <p>The broker engine version. Defaults to the latest available version for the specified broker engine type. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p>
-            name: <p>Required. The name of the configuration. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 1-150 characters long.</p>
-            tags: <p>Create tags when creating the configuration.</p>
+            authentication_strategy (capo_mq.types.authentication_strategy.AuthenticationStrategy, optional): <p>Optional. The authentication strategy associated with the configuration. The default is SIMPLE.</p>
+            engine_type (capo_mq.types.engine_type.EngineType, optional): <p>Required. The type of broker engine. Currently, Amazon MQ supports ACTIVEMQ and RABBITMQ.</p>
+            engine_version (str, optional): <p>The broker engine version. Defaults to the latest available version for the specified broker engine type. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p>
+            name (str, optional): <p>Required. The name of the configuration. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 1-150 characters long.</p>
+            tags (dict[str, str], optional): <p>Create tags when creating the configuration.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -454,8 +454,8 @@ class mqClient:
         """<p>Add a tag to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource tag.</p>
-            tags: <p>The key-value pair for the resource tag.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource tag.</p>
+            tags (dict[str, str], optional): <p>The key-value pair for the resource tag.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -506,12 +506,12 @@ class mqClient:
         """<p>Creates an ActiveMQ user.</p> <important><p>Do not add personally identifiable information (PII) or other confidential or sensitive information in broker usernames. Broker usernames are accessible to other Amazon Web Services services, including CloudWatch Logs. Broker usernames are not intended to be used for private or sensitive data.</p></important>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            console_access: <p>Enables access to the ActiveMQ Web Console for the ActiveMQ user.</p>
-            groups: <p>The list of groups (20 maximum) to which the ActiveMQ user belongs. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
-            password: <p>Required. The password of the user. This value must be at least 12 characters long, must contain at least 4 unique characters, and must not contain commas, colons, or equal signs (,:=).</p>
-            username: <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
-            replication_user: <p>Defines if this user is intended for CRDR replication purposes.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            console_access (bool, optional): <p>Enables access to the ActiveMQ Web Console for the ActiveMQ user.</p>
+            groups (list[str], optional): <p>The list of groups (20 maximum) to which the ActiveMQ user belongs. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            password (str, optional): <p>Required. The password of the user. This value must be at least 12 characters long, must contain at least 4 unique characters, and must not contain commas, colons, or equal signs (,:=).</p>
+            username (str): <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            replication_user (bool, optional): <p>Defines if this user is intended for CRDR replication purposes.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -565,7 +565,7 @@ class mqClient:
         """<p>Deletes a broker. Note: This API is asynchronous.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -611,7 +611,7 @@ class mqClient:
         """<p>Deletes the specified configuration.</p>
 
         Args:
-            configuration_id: <p>The unique ID that Amazon MQ generates for the configuration.</p>
+            configuration_id (str): <p>The unique ID that Amazon MQ generates for the configuration.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -661,8 +661,8 @@ class mqClient:
         """<p>Removes a tag from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource tag.</p>
-            tag_keys: <p>An array of tag keys to delete</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource tag.</p>
+            tag_keys (list[str], optional): <p>An array of tag keys to delete</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -709,8 +709,8 @@ class mqClient:
         """<p>Deletes an ActiveMQ user.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            username: <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            username (str): <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -755,7 +755,7 @@ class mqClient:
         """<p>Returns information about the specified broker.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -805,9 +805,9 @@ class mqClient:
         """<p>Describe available engine types and versions.</p>
 
         Args:
-            engine_type: <p>Filter response by engine type.</p>
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            engine_type (str, optional): <p>Filter response by engine type.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -862,11 +862,11 @@ class mqClient:
         """<p>Describe available broker instance options.</p>
 
         Args:
-            engine_type: <p>Filter response by engine type.</p>
-            host_instance_type: <p>Filter response by host instance type.</p>
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
-            storage_type: <p>Filter response by storage type.</p>
+            engine_type (str, optional): <p>Filter response by engine type.</p>
+            host_instance_type (str, optional): <p>Filter response by host instance type.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            storage_type (str, optional): <p>Filter response by storage type.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -921,7 +921,7 @@ class mqClient:
         """<p>Returns information about the specified configuration.</p>
 
         Args:
-            configuration_id: <p>The unique ID that Amazon MQ generates for the configuration.</p>
+            configuration_id (str): <p>The unique ID that Amazon MQ generates for the configuration.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -970,8 +970,8 @@ class mqClient:
         """<p>Returns the specified configuration revision for the specified configuration.</p>
 
         Args:
-            configuration_id: <p>The unique ID that Amazon MQ generates for the configuration.</p>
-            configuration_revision: <p>The revision of the configuration.</p>
+            configuration_id (str): <p>The unique ID that Amazon MQ generates for the configuration.</p>
+            configuration_revision (str): <p>The revision of the configuration.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1022,9 +1022,9 @@ class mqClient:
         """<p>Returns the resources shared to a broker.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            max_results: <p>The maximum number of resources that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            max_results (int, optional): <p>The maximum number of resources that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1101,8 +1101,8 @@ class mqClient:
         """<p>Returns information about an ActiveMQ user.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            username: <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            username (str): <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1150,8 +1150,8 @@ class mqClient:
         """<p>Returns a list of all brokers.</p>
 
         Args:
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1222,9 +1222,9 @@ class mqClient:
         """<p>Returns a list of all revisions for the specified configuration.</p>
 
         Args:
-            configuration_id: <p>The unique ID that Amazon MQ generates for the configuration.</p>
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            configuration_id (str): <p>The unique ID that Amazon MQ generates for the configuration.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1277,8 +1277,8 @@ class mqClient:
         """<p>Returns a list of all configurations.</p>
 
         Args:
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1327,7 +1327,7 @@ class mqClient:
         """<p>Lists tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource tag.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource tag.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1373,9 +1373,9 @@ class mqClient:
         """<p>Returns a list of all ActiveMQ users.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            max_results: <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
-            next_token: <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            max_results (int, optional): <p>The maximum number of brokers that Amazon MQ can return per page (20 by default). This value must be an integer from 5 to 100.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results Amazon MQ should return. To request the first page, leave nextToken empty.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1424,8 +1424,8 @@ class mqClient:
         """<p>Promotes a data replication replica broker to the primary broker role.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            mode: <p>The Promote mode requested. Note: Valid values for the parameter are SWITCHOVER, FAILOVER.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            mode (capo_mq.types.promote_mode.PromoteMode, optional): <p>The Promote mode requested. Note: Valid values for the parameter are SWITCHOVER, FAILOVER.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1469,7 +1469,7 @@ class mqClient:
         """<p>Reboots a broker. Note: This API is asynchronous.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1543,19 +1543,19 @@ class mqClient:
         """<p>Adds a pending configuration change to a broker.</p>
 
         Args:
-            authentication_strategy: <p>Optional. The authentication strategy used to secure the broker. The default is SIMPLE.</p>
-            auto_minor_version_upgrade: <p>Enables automatic upgrades to new patch versions for brokers as new versions are released and supported by Amazon MQ. Automatic upgrades occur during the scheduled maintenance window or after a manual broker reboot.</p> <note><p>Must be set to true for ActiveMQ brokers version 5.18 and above and for RabbitMQ brokers version 3.13 and above.</p></note>
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            configuration: <p>A list of information about the configuration.</p>
-            engine_version: <p>The broker engine version. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p> <note><p>When upgrading to ActiveMQ version 5.18 and above or RabbitMQ version 3.13 and above, you must have autoMinorVersionUpgrade set to true for the broker.</p></note>
-            host_instance_type: <p>The broker's host instance type to upgrade to. For a list of supported instance types, see <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/broker.html#broker-instance-types">Broker instance types</a>.</p>
-            ldap_server_metadata: <p>Optional. The metadata of the LDAP server used to authenticate and authorize connections to the broker. Does not apply to RabbitMQ brokers.</p>
-            logs: <p>Enables Amazon CloudWatch logging for brokers.</p>
-            maintenance_window_start_time: <p>The parameters that determine the WeeklyStartTime.</p>
-            resource_share_arns: <p>The list of resource shares to update on the broker</p>
-            security_groups: <p>The list of security groups (1 minimum, 5 maximum) that authorizes connections to brokers.</p>
-            storage_size: <p>The broker's storage size in GB.</p>
-            data_replication_mode: <p>Defines whether this broker is a part of a data replication pair.</p>
+            authentication_strategy (capo_mq.types.authentication_strategy.AuthenticationStrategy, optional): <p>Optional. The authentication strategy used to secure the broker. The default is SIMPLE.</p>
+            auto_minor_version_upgrade (bool, optional): <p>Enables automatic upgrades to new patch versions for brokers as new versions are released and supported by Amazon MQ. Automatic upgrades occur during the scheduled maintenance window or after a manual broker reboot.</p> <note><p>Must be set to true for ActiveMQ brokers version 5.18 and above and for RabbitMQ brokers version 3.13 and above.</p></note>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            configuration (capo_mq.types.configuration_id.ConfigurationId, optional): <p>A list of information about the configuration.</p>
+            engine_version (str, optional): <p>The broker engine version. For more information, see the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/activemq-version-management.html">ActiveMQ version management</a> and the <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/rabbitmq-version-management.html">RabbitMQ version management</a> sections in the Amazon MQ Developer Guide.</p> <note><p>When upgrading to ActiveMQ version 5.18 and above or RabbitMQ version 3.13 and above, you must have autoMinorVersionUpgrade set to true for the broker.</p></note>
+            host_instance_type (str, optional): <p>The broker's host instance type to upgrade to. For a list of supported instance types, see <a href="https://docs.aws.amazon.com//amazon-mq/latest/developer-guide/broker.html#broker-instance-types">Broker instance types</a>.</p>
+            ldap_server_metadata (capo_mq.types.ldap_server_metadata_input.LdapServerMetadataInput, optional): <p>Optional. The metadata of the LDAP server used to authenticate and authorize connections to the broker. Does not apply to RabbitMQ brokers.</p>
+            logs (capo_mq.types.logs.Logs, optional): <p>Enables Amazon CloudWatch logging for brokers.</p>
+            maintenance_window_start_time (capo_mq.types.weekly_start_time.WeeklyStartTime, optional): <p>The parameters that determine the WeeklyStartTime.</p>
+            resource_share_arns (list[str], optional): <p>The list of resource shares to update on the broker</p>
+            security_groups (list[str], optional): <p>The list of security groups (1 minimum, 5 maximum) that authorizes connections to brokers.</p>
+            storage_size (int, optional): <p>The broker's storage size in GB.</p>
+            data_replication_mode (capo_mq.types.data_replication_mode.DataReplicationMode, optional): <p>Defines whether this broker is a part of a data replication pair.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1628,9 +1628,9 @@ class mqClient:
         """<p>Updates the specified configuration.</p>
 
         Args:
-            configuration_id: <p>The unique ID that Amazon MQ generates for the configuration.</p>
-            data: <p>Amazon MQ for Active MQ: The base64-encoded XML configuration. Amazon MQ for RabbitMQ: the base64-encoded Cuttlefish configuration.</p>
-            description: <p>The description of the configuration.</p>
+            configuration_id (str): <p>The unique ID that Amazon MQ generates for the configuration.</p>
+            data (str, optional): <p>Amazon MQ for Active MQ: The base64-encoded XML configuration. Amazon MQ for RabbitMQ: the base64-encoded Cuttlefish configuration.</p>
+            description (str, optional): <p>The description of the configuration.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -1688,12 +1688,12 @@ class mqClient:
         """<p>Updates the information for an ActiveMQ user.</p>
 
         Args:
-            broker_id: <p>The unique ID that Amazon MQ generates for the broker.</p>
-            console_access: <p>Enables access to the the ActiveMQ Web Console for the ActiveMQ user.</p>
-            groups: <p>The list of groups (20 maximum) to which the ActiveMQ user belongs. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
-            password: <p>The password of the user. This value must be at least 12 characters long, must contain at least 4 unique characters, and must not contain commas, colons, or equal signs (,:=).</p>
-            username: <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
-            replication_user: <p>Defines whether the user is intended for data replication.</p>
+            broker_id (str): <p>The unique ID that Amazon MQ generates for the broker.</p>
+            console_access (bool, optional): <p>Enables access to the the ActiveMQ Web Console for the ActiveMQ user.</p>
+            groups (list[str], optional): <p>The list of groups (20 maximum) to which the ActiveMQ user belongs. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            password (str, optional): <p>The password of the user. This value must be at least 12 characters long, must contain at least 4 unique characters, and must not contain commas, colons, or equal signs (,:=).</p>
+            username (str): <p>The username of the ActiveMQ user. This value can contain only alphanumeric characters, dashes, periods, underscores, and tildes (- . _ ~). This value must be 2-100 characters long.</p>
+            replication_user (bool, optional): <p>Defines whether the user is intended for data replication.</p>
 
         Raises:
             capo_mq.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>

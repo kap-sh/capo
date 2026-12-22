@@ -76,10 +76,10 @@ class SnapshotResource:
         """<p>Creates a snapshot of all databases in a namespace. For more information about snapshots, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html"> Working with snapshots and recovery points</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace to create a snapshot for.</p>
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>How long to retain the created snapshot.</p>
-            tags: <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
+            namespace_name (str): <p>The namespace to create a snapshot for.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>How long to retain the created snapshot.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -139,10 +139,10 @@ class SnapshotResource:
         """<p>Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to copy snapshots from.</p>
-            destination_region: <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
-            snapshot_retention_period: <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
-            destination_kms_key_id: <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
+            namespace_name (str): <p>The name of the namespace to copy snapshots from.</p>
+            destination_region (str): <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
+            snapshot_retention_period (int, optional): <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
+            destination_kms_key_id (str, optional): <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -199,7 +199,7 @@ class SnapshotResource:
         """<p>Deletes a snapshot from Amazon Redshift Serverless.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to be deleted.</p>
+            snapshot_name (str): <p>The name of the snapshot to be deleted.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -247,7 +247,7 @@ class SnapshotResource:
         """<p>Deletes a snapshot copy configuration</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to delete.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -298,9 +298,9 @@ class SnapshotResource:
         """<p>Returns information about a specific snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to return.</p>
-            owner_account: <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to return.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -351,7 +351,7 @@ class SnapshotResource:
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
 
         Args:
-            table_restore_request_id: <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
+            table_restore_request_id (str): <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
 
         Raises:
             capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
@@ -403,9 +403,9 @@ class SnapshotResource:
         """<p>Returns a list of snapshot copy configurations.</p>
 
         Args:
-            namespace_name: <p>The namespace from which to list all snapshot copy configurations.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshot copy configurations.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -464,13 +464,13 @@ class SnapshotResource:
         """<p>Returns a list of snapshots.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all snapshots.</p>
-            namespace_arn: <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
-            owner_account: <p>The owner Amazon Web Services account of the snapshot.</p>
-            start_time: <p>The time when the creation of the snapshot was initiated.</p>
-            end_time: <p>The timestamp showing when the snapshot creation finished.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshots.</p>
+            namespace_arn (str, optional): <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of the snapshot.</p>
+            start_time (datetime.datetime, optional): <p>The time when the creation of the snapshot was initiated.</p>
+            end_time (datetime.datetime, optional): <p>The timestamp showing when the snapshot creation finished.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -534,10 +534,10 @@ class SnapshotResource:
         """<p>Returns information about an array of <code>TableRestoreStatus</code> objects.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
-            workgroup_name: <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
+            next_token (str, optional): <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
+            workgroup_name (str, optional): <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
 
         Raises:
             capo_redshift_serverless.errors.invalid_pagination_exception.InvalidPaginationException: <p>The provided pagination token is invalid.</p>
@@ -599,14 +599,14 @@ class SnapshotResource:
         """<p>Restores a namespace from a snapshot.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to restore the snapshot to.</p>
-            workgroup_name: <p>The name of the workgroup used to restore the snapshot.</p>
-            snapshot_name: <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
-            owner_account: <p>The Amazon Web Services account that owns the snapshot.</p>
-            manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
-            admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
-            maintain_integration: <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+            namespace_name (str): <p>The name of the namespace to restore the snapshot to.</p>
+            workgroup_name (str): <p>The name of the workgroup used to restore the snapshot.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
+            owner_account (str, optional): <p>The Amazon Web Services account that owns the snapshot.</p>
+            manage_admin_password (bool, optional): <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
+            admin_password_secret_kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+            maintain_integration (bool, optional): <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -689,16 +689,16 @@ class SnapshotResource:
         """<p>Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved">interleaved sort keys</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace of the snapshot to restore from.</p>
-            workgroup_name: <p>The workgroup to restore the table to.</p>
-            snapshot_name: <p>The name of the snapshot to restore the table from.</p>
-            source_database_name: <p>The name of the source database that contains the table being restored.</p>
-            source_schema_name: <p>The name of the source schema that contains the table being restored.</p>
-            source_table_name: <p>The name of the source table being restored.</p>
-            target_database_name: <p>The name of the database to restore the table to.</p>
-            target_schema_name: <p>The name of the schema to restore the table to.</p>
-            new_table_name: <p>The name of the table to create from the restore operation.</p>
-            activate_case_sensitive_identifier: <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+            namespace_name (str): <p>The namespace of the snapshot to restore from.</p>
+            workgroup_name (str): <p>The workgroup to restore the table to.</p>
+            snapshot_name (str): <p>The name of the snapshot to restore the table from.</p>
+            source_database_name (str): <p>The name of the source database that contains the table being restored.</p>
+            source_schema_name (str, optional): <p>The name of the source schema that contains the table being restored.</p>
+            source_table_name (str): <p>The name of the source table being restored.</p>
+            target_database_name (str, optional): <p>The name of the database to restore the table to.</p>
+            target_schema_name (str, optional): <p>The name of the schema to restore the table to.</p>
+            new_table_name (str): <p>The name of the table to create from the restore operation.</p>
+            activate_case_sensitive_identifier (bool, optional): <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -764,8 +764,8 @@ class SnapshotResource:
         """<p>Updates a snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>The new retention period of the snapshot.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>The new retention period of the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -816,8 +816,8 @@ class SnapshotResource:
         """<p>Updates a snapshot copy configuration.</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to update.</p>
-            snapshot_retention_period: <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to update.</p>
+            snapshot_retention_period (int, optional): <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -878,10 +878,10 @@ class AsyncSnapshotResource:
         """<p>Creates a snapshot of all databases in a namespace. For more information about snapshots, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html"> Working with snapshots and recovery points</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace to create a snapshot for.</p>
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>How long to retain the created snapshot.</p>
-            tags: <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
+            namespace_name (str): <p>The namespace to create a snapshot for.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>How long to retain the created snapshot.</p>
+            tags (list[capo_redshift_serverless.types.tag.Tag], optional): <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -942,10 +942,10 @@ class AsyncSnapshotResource:
         """<p>Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to copy snapshots from.</p>
-            destination_region: <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
-            snapshot_retention_period: <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
-            destination_kms_key_id: <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
+            namespace_name (str): <p>The name of the namespace to copy snapshots from.</p>
+            destination_region (str): <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
+            snapshot_retention_period (int, optional): <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
+            destination_kms_key_id (str, optional): <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1003,7 +1003,7 @@ class AsyncSnapshotResource:
         """<p>Deletes a snapshot from Amazon Redshift Serverless.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to be deleted.</p>
+            snapshot_name (str): <p>The name of the snapshot to be deleted.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1052,7 +1052,7 @@ class AsyncSnapshotResource:
         """<p>Deletes a snapshot copy configuration</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to delete.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1104,9 +1104,9 @@ class AsyncSnapshotResource:
         """<p>Returns information about a specific snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot to return.</p>
-            owner_account: <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to return.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1158,7 +1158,7 @@ class AsyncSnapshotResource:
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
 
         Args:
-            table_restore_request_id: <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
+            table_restore_request_id (str): <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
 
         Raises:
             capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
@@ -1211,9 +1211,9 @@ class AsyncSnapshotResource:
         """<p>Returns a list of snapshot copy configurations.</p>
 
         Args:
-            namespace_name: <p>The namespace from which to list all snapshot copy configurations.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshot copy configurations.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1273,13 +1273,13 @@ class AsyncSnapshotResource:
         """<p>Returns a list of snapshots.</p>
 
         Args:
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all snapshots.</p>
-            namespace_arn: <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
-            owner_account: <p>The owner Amazon Web Services account of the snapshot.</p>
-            start_time: <p>The time when the creation of the snapshot was initiated.</p>
-            end_time: <p>The timestamp showing when the snapshot creation finished.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all snapshots.</p>
+            namespace_arn (str, optional): <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
+            owner_account (str, optional): <p>The owner Amazon Web Services account of the snapshot.</p>
+            start_time (datetime.datetime, optional): <p>The time when the creation of the snapshot was initiated.</p>
+            end_time (datetime.datetime, optional): <p>The timestamp showing when the snapshot creation finished.</p>
 
         Raises:
             capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1344,10 +1344,10 @@ class AsyncSnapshotResource:
         """<p>Returns information about an array of <code>TableRestoreStatus</code> objects.</p>
 
         Args:
-            next_token: <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
-            namespace_name: <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
-            workgroup_name: <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
+            next_token (str, optional): <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+            namespace_name (str, optional): <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
+            workgroup_name (str, optional): <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
 
         Raises:
             capo_redshift_serverless.errors.invalid_pagination_exception.InvalidPaginationException: <p>The provided pagination token is invalid.</p>
@@ -1410,14 +1410,14 @@ class AsyncSnapshotResource:
         """<p>Restores a namespace from a snapshot.</p>
 
         Args:
-            namespace_name: <p>The name of the namespace to restore the snapshot to.</p>
-            workgroup_name: <p>The name of the workgroup used to restore the snapshot.</p>
-            snapshot_name: <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
-            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
-            owner_account: <p>The Amazon Web Services account that owns the snapshot.</p>
-            manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
-            admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
-            maintain_integration: <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+            namespace_name (str): <p>The name of the namespace to restore the snapshot to.</p>
+            workgroup_name (str): <p>The name of the workgroup used to restore the snapshot.</p>
+            snapshot_name (str, optional): <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
+            snapshot_arn (str, optional): <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
+            owner_account (str, optional): <p>The Amazon Web Services account that owns the snapshot.</p>
+            manage_admin_password (bool, optional): <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
+            admin_password_secret_kms_key_id (str, optional): <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+            maintain_integration (bool, optional): <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1501,16 +1501,16 @@ class AsyncSnapshotResource:
         """<p>Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved">interleaved sort keys</a>.</p>
 
         Args:
-            namespace_name: <p>The namespace of the snapshot to restore from.</p>
-            workgroup_name: <p>The workgroup to restore the table to.</p>
-            snapshot_name: <p>The name of the snapshot to restore the table from.</p>
-            source_database_name: <p>The name of the source database that contains the table being restored.</p>
-            source_schema_name: <p>The name of the source schema that contains the table being restored.</p>
-            source_table_name: <p>The name of the source table being restored.</p>
-            target_database_name: <p>The name of the database to restore the table to.</p>
-            target_schema_name: <p>The name of the schema to restore the table to.</p>
-            new_table_name: <p>The name of the table to create from the restore operation.</p>
-            activate_case_sensitive_identifier: <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+            namespace_name (str): <p>The namespace of the snapshot to restore from.</p>
+            workgroup_name (str): <p>The workgroup to restore the table to.</p>
+            snapshot_name (str): <p>The name of the snapshot to restore the table from.</p>
+            source_database_name (str): <p>The name of the source database that contains the table being restored.</p>
+            source_schema_name (str, optional): <p>The name of the source schema that contains the table being restored.</p>
+            source_table_name (str): <p>The name of the source table being restored.</p>
+            target_database_name (str, optional): <p>The name of the database to restore the table to.</p>
+            target_schema_name (str, optional): <p>The name of the schema to restore the table to.</p>
+            new_table_name (str): <p>The name of the table to create from the restore operation.</p>
+            activate_case_sensitive_identifier (bool, optional): <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1577,8 +1577,8 @@ class AsyncSnapshotResource:
         """<p>Updates a snapshot.</p>
 
         Args:
-            snapshot_name: <p>The name of the snapshot.</p>
-            retention_period: <p>The new retention period of the snapshot.</p>
+            snapshot_name (str): <p>The name of the snapshot.</p>
+            retention_period (int, optional): <p>The new retention period of the snapshot.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1630,8 +1630,8 @@ class AsyncSnapshotResource:
         """<p>Updates a snapshot copy configuration.</p>
 
         Args:
-            snapshot_copy_configuration_id: <p>The ID of the snapshot copy configuration to update.</p>
-            snapshot_retention_period: <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
+            snapshot_copy_configuration_id (str): <p>The ID of the snapshot copy configuration to update.</p>
+            snapshot_retention_period (int, optional): <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
 
         Raises:
             capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

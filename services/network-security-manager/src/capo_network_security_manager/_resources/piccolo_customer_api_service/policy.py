@@ -83,15 +83,15 @@ class Policy:
         """<p>Creates a policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced. Use <code>isPublished</code> to create the policy in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            policy_name: <p>The name of the policy.</p>
-            policy_description: <p>A description of the policy.</p>
-            priority: <p>The priority of the resource. A lower number indicates a higher priority.</p>
-            associated_template_and_rule_list: <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
-            firewall_type: <p>The firewall type associated with the resource.</p>
-            policy_configuration: <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            policy_name (str): <p>The name of the policy.</p>
+            policy_description (str, optional): <p>A description of the policy.</p>
+            priority (int): <p>The priority of the resource. A lower number indicates a higher priority.</p>
+            associated_template_and_rule_list (list[capo_network_security_manager.types.template_or_rule_reference.TemplateOrRuleReference], optional): <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
+            firewall_type (capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType): <p>The firewall type associated with the resource.</p>
+            policy_configuration (capo_network_security_manager.types.policy_configuration.PolicyConfiguration): <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -165,7 +165,7 @@ class Policy:
         """<p>Retrieves the details of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -237,14 +237,14 @@ class Policy:
         """<p>Updates the specified policy. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the policy as a draft.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            policy_description: <p>A description of the policy.</p>
-            priority: <p>The priority of the resource. A lower number indicates a higher priority.</p>
-            associated_template_and_rule_list: <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
-            policy_configuration: <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            policy_description (str, optional): <p>A description of the policy.</p>
+            priority (int, optional): <p>The priority of the resource. A lower number indicates a higher priority.</p>
+            associated_template_and_rule_list (list[capo_network_security_manager.types.template_or_rule_reference.TemplateOrRuleReference], optional): <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
+            policy_configuration (capo_network_security_manager.types.policy_configuration.PolicyConfiguration, optional): <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -316,7 +316,7 @@ class Policy:
         """<p>Deletes the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -377,9 +377,9 @@ class Policy:
         """<p>Lists the policies in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -441,9 +441,9 @@ class Policy:
         """<p>Creates a snapshot of the current published version of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -512,9 +512,9 @@ class Policy:
         """<p>Lists the snapshots of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -594,15 +594,15 @@ class AsyncPolicy:
         """<p>Creates a policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced. Use <code>isPublished</code> to create the policy in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            policy_name: <p>The name of the policy.</p>
-            policy_description: <p>A description of the policy.</p>
-            priority: <p>The priority of the resource. A lower number indicates a higher priority.</p>
-            associated_template_and_rule_list: <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
-            firewall_type: <p>The firewall type associated with the resource.</p>
-            policy_configuration: <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            policy_name (str): <p>The name of the policy.</p>
+            policy_description (str, optional): <p>A description of the policy.</p>
+            priority (int): <p>The priority of the resource. A lower number indicates a higher priority.</p>
+            associated_template_and_rule_list (list[capo_network_security_manager.types.template_or_rule_reference.TemplateOrRuleReference], optional): <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
+            firewall_type (capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType): <p>The firewall type associated with the resource.</p>
+            policy_configuration (capo_network_security_manager.types.policy_configuration.PolicyConfiguration): <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -677,7 +677,7 @@ class AsyncPolicy:
         """<p>Retrieves the details of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -750,14 +750,14 @@ class AsyncPolicy:
         """<p>Updates the specified policy. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the policy as a draft.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            policy_description: <p>A description of the policy.</p>
-            priority: <p>The priority of the resource. A lower number indicates a higher priority.</p>
-            associated_template_and_rule_list: <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
-            policy_configuration: <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            policy_description (str, optional): <p>A description of the policy.</p>
+            priority (int, optional): <p>The priority of the resource. A lower number indicates a higher priority.</p>
+            associated_template_and_rule_list (list[capo_network_security_manager.types.template_or_rule_reference.TemplateOrRuleReference], optional): <p>The templates and rules to associate with the policy. For AWS WAF policies, specify 1 to 100 templates or rules, of which at most 2 can be templates. For AWS Shield Advanced policies, this list must be empty.</p>
+            policy_configuration (capo_network_security_manager.types.policy_configuration.PolicyConfiguration, optional): <p>The configuration settings that control the policy's behavior, including remediation and firewall-type-specific settings.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -830,7 +830,7 @@ class AsyncPolicy:
         """<p>Deletes the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -892,9 +892,9 @@ class AsyncPolicy:
         """<p>Lists the policies in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -957,9 +957,9 @@ class AsyncPolicy:
         """<p>Creates a snapshot of the current published version of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1029,9 +1029,9 @@ class AsyncPolicy:
         """<p>Lists the snapshots of the specified policy.</p>
 
         Args:
-            policy_identifier: <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            policy_identifier (str): <p>The identifier of the policy. This is the policy's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

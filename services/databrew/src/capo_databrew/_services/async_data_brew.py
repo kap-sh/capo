@@ -303,8 +303,8 @@ class AsyncDataBrewClient:
         """<p>Deletes one or more versions of a recipe at a time.</p> <p>The entire request will be rejected if:</p> <ul> <li> <p>The recipe does not exist.</p> </li> <li> <p>There is an invalid version identifier in the list of versions.</p> </li> <li> <p>The version list is empty.</p> </li> <li> <p>The version list size exceeds 50.</p> </li> <li> <p>The version list contains duplicate entries.</p> </li> </ul> <p>The request will complete successfully, but with partial failures, if:</p> <ul> <li> <p>A version does not exist.</p> </li> <li> <p>A version is being used by a job.</p> </li> <li> <p>You specify <code>LATEST_WORKING</code>, but it's being used by a project.</p> </li> <li> <p>The version fails to be deleted.</p> </li> </ul> <p>The <code>LATEST_WORKING</code> version will only be deleted if the recipe has no other versions. If you try to delete <code>LATEST_WORKING</code> while other versions exist (or if they can't be deleted), then <code>LATEST_WORKING</code> will be listed as partial failure in the response.</p>
 
         Args:
-            name: <p>The name of the recipe whose versions are to be deleted.</p>
-            recipe_versions: <p>An array of version identifiers, for the recipe versions to be deleted. You can specify numeric versions (<code>X.Y</code>) or <code>LATEST_WORKING</code>. <code>LATEST_PUBLISHED</code> is not supported.</p>
+            name (str): <p>The name of the recipe whose versions are to be deleted.</p>
+            recipe_versions (list[str]): <p>An array of version identifiers, for the recipe versions to be deleted. You can specify numeric versions (<code>X.Y</code>) or <code>LATEST_WORKING</code>. <code>LATEST_PUBLISHED</code> is not supported.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -360,10 +360,10 @@ class AsyncDataBrewClient:
         """<p>Creates a new DataBrew dataset.</p>
 
         Args:
-            name: <p>The name of the dataset to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            format: <p>The file format of a dataset that is created from an Amazon S3 file or folder.</p>
-            path_options: <p>A set of options that defines how DataBrew interprets an Amazon S3 path of the dataset.</p>
-            tags: <p>Metadata tags to apply to this dataset.</p>
+            name (str): <p>The name of the dataset to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            format (capo_databrew.types.input_format.InputFormat, optional): <p>The file format of a dataset that is created from an Amazon S3 file or folder.</p>
+            path_options (capo_databrew.types.path_options.PathOptions, optional): <p>A set of options that defines how DataBrew interprets an Amazon S3 path of the dataset.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this dataset.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -444,19 +444,19 @@ class AsyncDataBrewClient:
         """<p>Creates a new job to analyze a dataset and create its data profile.</p>
 
         Args:
-            dataset_name: <p>The name of the dataset that this job is to act upon.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
-            encryption_mode: <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - <code>SSE-KMS</code> - Server-side encryption with KMS-managed keys.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
-            name: <p>The name of the job to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            log_subscription: <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
-            max_capacity: <p>The maximum number of nodes that DataBrew can use when the job processes data.</p>
-            max_retries: <p>The maximum number of times to retry the job after a job run fails.</p>
-            configuration: <p>Configuration for profile jobs. Used to select columns, do evaluations, and override default parameters of evaluations. When configuration is null, the profile job will run with default settings.</p>
-            validation_configurations: <p>List of validation configurations that are applied to the profile job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
-            tags: <p>Metadata tags to apply to this job.</p>
-            timeout: <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
-            job_sample: <p>Sample configuration for profile jobs only. Determines the number of rows on which the profile job will be executed. If a JobSample value is not provided, the default value will be used. The default value is CUSTOM_ROWS for the mode parameter and 20000 for the size parameter.</p>
+            dataset_name (str): <p>The name of the dataset that this job is to act upon.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
+            encryption_mode (capo_databrew.types.encryption_mode.EncryptionMode, optional): <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - <code>SSE-KMS</code> - Server-side encryption with KMS-managed keys.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
+            name (str): <p>The name of the job to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            log_subscription (capo_databrew.types.log_subscription.LogSubscription, optional): <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
+            max_capacity (int, optional): <p>The maximum number of nodes that DataBrew can use when the job processes data.</p>
+            max_retries (int, optional): <p>The maximum number of times to retry the job after a job run fails.</p>
+            configuration (capo_databrew.types.profile_configuration.ProfileConfiguration, optional): <p>Configuration for profile jobs. Used to select columns, do evaluations, and override default parameters of evaluations. When configuration is null, the profile job will run with default settings.</p>
+            validation_configurations (list[capo_databrew.types.validation_configuration.ValidationConfiguration], optional): <p>List of validation configurations that are applied to the profile job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this job.</p>
+            timeout (int, optional): <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
+            job_sample (capo_databrew.types.job_sample.JobSample, optional): <p>Sample configuration for profile jobs only. Determines the number of rows on which the profile job will be executed. If a JobSample value is not provided, the default value will be used. The default value is CUSTOM_ROWS for the mode parameter and 20000 for the size parameter.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -534,11 +534,11 @@ class AsyncDataBrewClient:
         """<p>Creates a new DataBrew project.</p>
 
         Args:
-            dataset_name: <p>The name of an existing dataset to associate this project with.</p>
-            name: <p>A unique name for the new project. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            recipe_name: <p>The name of an existing recipe to associate with the project.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed for this request.</p>
-            tags: <p>Metadata tags to apply to this project.</p>
+            dataset_name (str): <p>The name of an existing dataset to associate this project with.</p>
+            name (str): <p>A unique name for the new project. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            recipe_name (str): <p>The name of an existing recipe to associate with the project.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed for this request.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this project.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -599,10 +599,10 @@ class AsyncDataBrewClient:
         """<p>Creates a new DataBrew recipe.</p>
 
         Args:
-            description: <p>A description for the recipe.</p>
-            name: <p>A unique name for the recipe. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            steps: <p>An array containing the steps to be performed by the recipe. Each recipe step consists of one recipe action and (optionally) an array of condition expressions.</p>
-            tags: <p>Metadata tags to apply to this recipe.</p>
+            description (str, optional): <p>A description for the recipe.</p>
+            name (str): <p>A unique name for the recipe. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            steps (list[capo_databrew.types.recipe_step.RecipeStep]): <p>An array containing the steps to be performed by the recipe. Each recipe step consists of one recipe action and (optionally) an array of condition expressions.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this recipe.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -681,20 +681,20 @@ class AsyncDataBrewClient:
         """<p>Creates a new job to transform input data, using steps defined in an existing Glue DataBrew recipe</p>
 
         Args:
-            dataset_name: <p>The name of the dataset that this job processes.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
-            encryption_mode: <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
-            name: <p>A unique name for the job. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            log_subscription: <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
-            max_capacity: <p>The maximum number of nodes that DataBrew can consume when the job processes data.</p>
-            max_retries: <p>The maximum number of times to retry the job after a job run fails.</p>
-            outputs: <p>One or more artifacts that represent the output from running the job.</p>
-            data_catalog_outputs: <p>One or more artifacts that represent the Glue Data Catalog output from running the job.</p>
-            database_outputs: <p>Represents a list of JDBC database output objects which defines the output destination for a DataBrew recipe job to write to. </p>
-            project_name: <p>Either the name of an existing project, or a combination of a recipe and a dataset to associate with the recipe.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
-            tags: <p>Metadata tags to apply to this job.</p>
-            timeout: <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
+            dataset_name (str, optional): <p>The name of the dataset that this job processes.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
+            encryption_mode (capo_databrew.types.encryption_mode.EncryptionMode, optional): <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
+            name (str): <p>A unique name for the job. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            log_subscription (capo_databrew.types.log_subscription.LogSubscription, optional): <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
+            max_capacity (int, optional): <p>The maximum number of nodes that DataBrew can consume when the job processes data.</p>
+            max_retries (int, optional): <p>The maximum number of times to retry the job after a job run fails.</p>
+            outputs (list[capo_databrew.types.output.Output], optional): <p>One or more artifacts that represent the output from running the job.</p>
+            data_catalog_outputs (list[capo_databrew.types.data_catalog_output.DataCatalogOutput], optional): <p>One or more artifacts that represent the Glue Data Catalog output from running the job.</p>
+            database_outputs (list[capo_databrew.types.database_output.DatabaseOutput], optional): <p>Represents a list of JDBC database output objects which defines the output destination for a DataBrew recipe job to write to. </p>
+            project_name (str, optional): <p>Either the name of an existing project, or a combination of a recipe and a dataset to associate with the recipe.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this job.</p>
+            timeout (int, optional): <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -777,11 +777,11 @@ class AsyncDataBrewClient:
         """<p>Creates a new ruleset that can be used in a profile job to validate the data quality of a dataset.</p>
 
         Args:
-            name: <p>The name of the ruleset to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
-            description: <p>The description of the ruleset.</p>
-            target_arn: <p>The Amazon Resource Name (ARN) of a resource (dataset) that the ruleset is associated with.</p>
-            rules: <p>A list of rules that are defined with the ruleset. A rule includes one or more checks to be validated on a DataBrew dataset.</p>
-            tags: <p>Metadata tags to apply to the ruleset.</p>
+            name (str): <p>The name of the ruleset to be created. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            description (str, optional): <p>The description of the ruleset.</p>
+            target_arn (str): <p>The Amazon Resource Name (ARN) of a resource (dataset) that the ruleset is associated with.</p>
+            rules (list[capo_databrew.types.rule.Rule]): <p>A list of rules that are defined with the ruleset. A rule includes one or more checks to be validated on a DataBrew dataset.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to the ruleset.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -838,10 +838,10 @@ class AsyncDataBrewClient:
         """<p>Creates a new schedule for one or more DataBrew jobs. Jobs can be run at a specific date and time, or at regular intervals.</p>
 
         Args:
-            job_names: <p>The name or names of one or more jobs to be run.</p>
-            cron_expression: <p>The date or dates and time or times when the jobs are to be run. For more information, see <a href="https://docs.aws.amazon.com/databrew/latest/dg/jobs.cron.html">Cron expressions</a> in the <i> Glue DataBrew Developer Guide</i>.</p>
-            tags: <p>Metadata tags to apply to this schedule.</p>
-            name: <p>A unique name for the schedule. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
+            job_names (list[str], optional): <p>The name or names of one or more jobs to be run.</p>
+            cron_expression (str): <p>The date or dates and time or times when the jobs are to be run. For more information, see <a href="https://docs.aws.amazon.com/databrew/latest/dg/jobs.cron.html">Cron expressions</a> in the <i> Glue DataBrew Developer Guide</i>.</p>
+            tags (dict[str, str], optional): <p>Metadata tags to apply to this schedule.</p>
+            name (str): <p>A unique name for the schedule. Valid characters are alphanumeric (A-Z, a-z, 0-9), hyphen (-), period (.), and space.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -894,7 +894,7 @@ class AsyncDataBrewClient:
         """<p>Deletes a dataset from DataBrew.</p>
 
         Args:
-            name: <p>The name of the dataset to be deleted.</p>
+            name (str): <p>The name of the dataset to be deleted.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -942,7 +942,7 @@ class AsyncDataBrewClient:
         """<p>Deletes the specified DataBrew job.</p>
 
         Args:
-            name: <p>The name of the job to be deleted.</p>
+            name (str): <p>The name of the job to be deleted.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -988,7 +988,7 @@ class AsyncDataBrewClient:
         """<p>Deletes an existing DataBrew project.</p>
 
         Args:
-            name: <p>The name of the project to be deleted.</p>
+            name (str): <p>The name of the project to be deleted.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -1039,8 +1039,8 @@ class AsyncDataBrewClient:
         """<p>Deletes a single version of a DataBrew recipe.</p>
 
         Args:
-            name: <p>The name of the recipe.</p>
-            recipe_version: <p>The version of the recipe to be deleted. You can specify a numeric versions (<code>X.Y</code>) or <code>LATEST_WORKING</code>. <code>LATEST_PUBLISHED</code> is not supported.</p>
+            name (str): <p>The name of the recipe.</p>
+            recipe_version (str): <p>The version of the recipe to be deleted. You can specify a numeric versions (<code>X.Y</code>) or <code>LATEST_WORKING</code>. <code>LATEST_PUBLISHED</code> is not supported.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -1089,7 +1089,7 @@ class AsyncDataBrewClient:
         """<p>Deletes a ruleset.</p>
 
         Args:
-            name: <p>The name of the ruleset to be deleted.</p>
+            name (str): <p>The name of the ruleset to be deleted.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -1137,7 +1137,7 @@ class AsyncDataBrewClient:
         """<p>Deletes the specified DataBrew schedule.</p>
 
         Args:
-            name: <p>The name of the schedule to be deleted.</p>
+            name (str): <p>The name of the schedule to be deleted.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1184,7 +1184,7 @@ class AsyncDataBrewClient:
         """<p>Returns the definition of a specific DataBrew dataset.</p>
 
         Args:
-            name: <p>The name of the dataset to be described.</p>
+            name (str): <p>The name of the dataset to be described.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1231,7 +1231,7 @@ class AsyncDataBrewClient:
         """<p>Returns the definition of a specific DataBrew job.</p>
 
         Args:
-            name: <p>The name of the job to be described.</p>
+            name (str): <p>The name of the job to be described.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1279,8 +1279,8 @@ class AsyncDataBrewClient:
         """<p>Represents one run of a DataBrew job.</p>
 
         Args:
-            name: <p>The name of the job being processed during this run.</p>
-            run_id: <p>The unique identifier of the job run.</p>
+            name (str): <p>The name of the job being processed during this run.</p>
+            run_id (str): <p>The unique identifier of the job run.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1328,7 +1328,7 @@ class AsyncDataBrewClient:
         """<p>Returns the definition of a specific DataBrew project.</p>
 
         Args:
-            name: <p>The name of the project to be described.</p>
+            name (str): <p>The name of the project to be described.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1378,8 +1378,8 @@ class AsyncDataBrewClient:
         """<p>Returns the definition of a specific DataBrew recipe corresponding to a particular version.</p>
 
         Args:
-            name: <p>The name of the recipe to be described.</p>
-            recipe_version: <p>The recipe version identifier. If this parameter isn't specified, then the latest published version is returned.</p>
+            name (str): <p>The name of the recipe to be described.</p>
+            recipe_version (str, optional): <p>The recipe version identifier. If this parameter isn't specified, then the latest published version is returned.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1428,7 +1428,7 @@ class AsyncDataBrewClient:
         """<p>Retrieves detailed information about the ruleset.</p>
 
         Args:
-            name: <p>The name of the ruleset to be described.</p>
+            name (str): <p>The name of the ruleset to be described.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1475,7 +1475,7 @@ class AsyncDataBrewClient:
         """<p>Returns the definition of a specific DataBrew schedule.</p>
 
         Args:
-            name: <p>The name of the schedule to be described.</p>
+            name (str): <p>The name of the schedule to be described.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1525,8 +1525,8 @@ class AsyncDataBrewClient:
         """<p>Lists all of the DataBrew datasets.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -1602,9 +1602,9 @@ class AsyncDataBrewClient:
         """<p>Lists all of the previous runs of a particular DataBrew job.</p>
 
         Args:
-            name: <p>The name of the job.</p>
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
+            name (str): <p>The name of the job.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -1686,10 +1686,10 @@ class AsyncDataBrewClient:
         """<p>Lists all of the DataBrew jobs that are defined.</p>
 
         Args:
-            dataset_name: <p>The name of a dataset. Using this parameter indicates to return only those jobs that act on the specified dataset.</p>
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>A token generated by DataBrew that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the NextToken value from the response object of the previous page call. </p>
-            project_name: <p>The name of a project. Using this parameter indicates to return only those jobs that are associated with the specified project.</p>
+            dataset_name (str, optional): <p>The name of a dataset. Using this parameter indicates to return only those jobs that act on the specified dataset.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>A token generated by DataBrew that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the NextToken value from the response object of the previous page call. </p>
+            project_name (str, optional): <p>The name of a project. Using this parameter indicates to return only those jobs that are associated with the specified project.</p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -1772,8 +1772,8 @@ class AsyncDataBrewClient:
         """<p>Lists all of the DataBrew projects that are defined.</p>
 
         Args:
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -1851,9 +1851,9 @@ class AsyncDataBrewClient:
         """<p>Lists all of the DataBrew recipes that are defined.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
-            recipe_version: <p>Return only those recipes with a version identifier of <code>LATEST_WORKING</code> or <code>LATEST_PUBLISHED</code>. If <code>RecipeVersion</code> is omitted, <code>ListRecipes</code> returns all of the <code>LATEST_PUBLISHED</code> recipe versions.</p> <p>Valid values: <code>LATEST_WORKING</code> | <code>LATEST_PUBLISHED</code> </p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
+            recipe_version (str, optional): <p>Return only those recipes with a version identifier of <code>LATEST_WORKING</code> or <code>LATEST_PUBLISHED</code>. If <code>RecipeVersion</code> is omitted, <code>ListRecipes</code> returns all of the <code>LATEST_PUBLISHED</code> recipe versions.</p> <p>Valid values: <code>LATEST_WORKING</code> | <code>LATEST_PUBLISHED</code> </p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -1935,9 +1935,9 @@ class AsyncDataBrewClient:
         """<p>Lists the versions of a particular DataBrew recipe, except for <code>LATEST_WORKING</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
-            name: <p>The name of the recipe for which to return version information.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
+            name (str): <p>The name of the recipe for which to return version information.</p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -2017,9 +2017,9 @@ class AsyncDataBrewClient:
         """<p>List all rulesets available in the current account or rulesets associated with a specific resource (dataset).</p>
 
         Args:
-            target_arn: <p>The Amazon Resource Name (ARN) of a resource (dataset). Using this parameter indicates to return only those rulesets that are associated with the specified resource.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p>A token generated by DataBrew that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the NextToken value from the response object of the previous page call.</p>
+            target_arn (str, optional): <p>The Amazon Resource Name (ARN) of a resource (dataset). Using this parameter indicates to return only those rulesets that are associated with the specified resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A token generated by DataBrew that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the NextToken value from the response object of the previous page call.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -2100,9 +2100,9 @@ class AsyncDataBrewClient:
         """<p>Lists the DataBrew schedules that are defined.</p>
 
         Args:
-            job_name: <p>The name of the job that these schedules apply to.</p>
-            max_results: <p>The maximum number of results to return in this request. </p>
-            next_token: <p>The token returned by a previous call to retrieve the next set of results.</p>
+            job_name (str, optional): <p>The name of the job that these schedules apply to.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request. </p>
+            next_token (str, optional): <p>The token returned by a previous call to retrieve the next set of results.</p>
 
         Raises:
             capo_databrew.errors.validation_exception.ValidationException: <p>The input parameters for this request failed validation.</p>
@@ -2178,7 +2178,7 @@ class AsyncDataBrewClient:
         """<p>Lists all the tags for a DataBrew resource. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) string that uniquely identifies the DataBrew resource. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) string that uniquely identifies the DataBrew resource. </p>
 
         Raises:
             capo_databrew.errors.internal_server_exception.InternalServerException: <p>An internal service failure occurred.</p>
@@ -2229,8 +2229,8 @@ class AsyncDataBrewClient:
         """<p>Publishes a new version of a DataBrew recipe.</p>
 
         Args:
-            description: <p>A description of the recipe to be published, for this version of the recipe.</p>
-            name: <p>The name of the recipe to be published.</p>
+            description (str, optional): <p>A description of the recipe to be published, for this version of the recipe.</p>
+            name (str): <p>The name of the recipe to be published.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -2287,10 +2287,10 @@ class AsyncDataBrewClient:
         """<p>Performs a recipe step within an interactive DataBrew session that's currently open.</p>
 
         Args:
-            preview: <p>If true, the result of the recipe step will be returned, but not applied.</p>
-            name: <p>The name of the project to apply the action to.</p>
-            step_index: <p>The index from which to preview a step. This index is used to preview the result of steps that have already been applied, so that the resulting view frame is from earlier in the view frame stack.</p>
-            client_session_id: <p>A unique identifier for an interactive session that's currently open and ready for work. The action will be performed on this session.</p>
+            preview (bool, optional): <p>If true, the result of the recipe step will be returned, but not applied.</p>
+            name (str): <p>The name of the project to apply the action to.</p>
+            step_index (int, optional): <p>The index from which to preview a step. This index is used to preview the result of steps that have already been applied, so that the resulting view frame is from earlier in the view frame stack.</p>
+            client_session_id (str, optional): <p>A unique identifier for an interactive session that's currently open and ready for work. The action will be performed on this session.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -2358,7 +2358,7 @@ class AsyncDataBrewClient:
         """<p>Runs a DataBrew job.</p>
 
         Args:
-            name: <p>The name of the job to be run.</p>
+            name (str): <p>The name of the job to be run.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -2412,8 +2412,8 @@ class AsyncDataBrewClient:
         """<p>Creates an interactive session, enabling you to manipulate data in a DataBrew project.</p>
 
         Args:
-            name: <p>The name of the project to act upon.</p>
-            assume_control: <p>A value that, if true, enables you to take control of a session, even if a different client is currently accessing the project.</p>
+            name (str): <p>The name of the project to act upon.</p>
+            assume_control (bool, optional): <p>A value that, if true, enables you to take control of a session, even if a different client is currently accessing the project.</p>
 
         Raises:
             capo_databrew.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -2475,8 +2475,8 @@ class AsyncDataBrewClient:
         """<p>Stops a particular run of a job.</p>
 
         Args:
-            name: <p>The name of the job to be stopped.</p>
-            run_id: <p>The ID of the job run to be stopped.</p>
+            name (str): <p>The name of the job to be stopped.</p>
+            run_id (str): <p>The ID of the job run to be stopped.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -2525,8 +2525,8 @@ class AsyncDataBrewClient:
         """<p>Adds metadata tags to a DataBrew resource, such as a dataset, project, recipe, job, or schedule.</p>
 
         Args:
-            resource_arn: <p>The DataBrew resource to which tags should be added. The value for this parameter is an Amazon Resource Name (ARN). For DataBrew, you can tag a dataset, a job, a project, or a recipe.</p>
-            tags: <p>One or more tags to be assigned to the resource.</p>
+            resource_arn (str): <p>The DataBrew resource to which tags should be added. The value for this parameter is an Amazon Resource Name (ARN). For DataBrew, you can tag a dataset, a job, a project, or a recipe.</p>
+            tags (dict[str, str]): <p>One or more tags to be assigned to the resource.</p>
 
         Raises:
             capo_databrew.errors.internal_server_exception.InternalServerException: <p>An internal service failure occurred.</p>
@@ -2576,8 +2576,8 @@ class AsyncDataBrewClient:
         """<p>Removes metadata tags from a DataBrew resource.</p>
 
         Args:
-            resource_arn: <p>A DataBrew resource from which you want to remove a tag or tags. The value for this parameter is an Amazon Resource Name (ARN). </p>
-            tag_keys: <p>The tag keys (names) of one or more tags to be removed.</p>
+            resource_arn (str): <p>A DataBrew resource from which you want to remove a tag or tags. The value for this parameter is an Amazon Resource Name (ARN). </p>
+            tag_keys (list[str]): <p>The tag keys (names) of one or more tags to be removed.</p>
 
         Raises:
             capo_databrew.errors.internal_server_exception.InternalServerException: <p>An internal service failure occurred.</p>
@@ -2632,9 +2632,9 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of an existing DataBrew dataset.</p>
 
         Args:
-            name: <p>The name of the dataset to be updated.</p>
-            format: <p>The file format of a dataset that is created from an Amazon S3 file or folder.</p>
-            path_options: <p>A set of options that defines how DataBrew interprets an Amazon S3 path of the dataset.</p>
+            name (str): <p>The name of the dataset to be updated.</p>
+            format (capo_databrew.types.input_format.InputFormat, optional): <p>The file format of a dataset that is created from an Amazon S3 file or folder.</p>
+            path_options (capo_databrew.types.path_options.PathOptions, optional): <p>A set of options that defines how DataBrew interprets an Amazon S3 path of the dataset.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -2710,17 +2710,17 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of an existing profile job.</p>
 
         Args:
-            configuration: <p>Configuration for profile jobs. Used to select columns, do evaluations, and override default parameters of evaluations. When configuration is null, the profile job will run with default settings.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
-            encryption_mode: <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
-            name: <p>The name of the job to be updated.</p>
-            log_subscription: <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
-            max_capacity: <p>The maximum number of compute nodes that DataBrew can use when the job processes data.</p>
-            max_retries: <p>The maximum number of times to retry the job after a job run fails.</p>
-            validation_configurations: <p>List of validation configurations that are applied to the profile job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
-            timeout: <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
-            job_sample: <p>Sample configuration for Profile Jobs only. Determines the number of rows on which the Profile job will be executed. If a JobSample value is not provided for profile jobs, the default value will be used. The default value is CUSTOM_ROWS for the mode parameter and 20000 for the size parameter.</p>
+            configuration (capo_databrew.types.profile_configuration.ProfileConfiguration, optional): <p>Configuration for profile jobs. Used to select columns, do evaluations, and override default parameters of evaluations. When configuration is null, the profile job will run with default settings.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
+            encryption_mode (capo_databrew.types.encryption_mode.EncryptionMode, optional): <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
+            name (str): <p>The name of the job to be updated.</p>
+            log_subscription (capo_databrew.types.log_subscription.LogSubscription, optional): <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
+            max_capacity (int, optional): <p>The maximum number of compute nodes that DataBrew can use when the job processes data.</p>
+            max_retries (int, optional): <p>The maximum number of times to retry the job after a job run fails.</p>
+            validation_configurations (list[capo_databrew.types.validation_configuration.ValidationConfiguration], optional): <p>List of validation configurations that are applied to the profile job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
+            timeout (int, optional): <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
+            job_sample (capo_databrew.types.job_sample.JobSample, optional): <p>Sample configuration for Profile Jobs only. Determines the number of rows on which the Profile job will be executed. If a JobSample value is not provided for profile jobs, the default value will be used. The default value is CUSTOM_ROWS for the mode parameter and 20000 for the size parameter.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -2790,8 +2790,8 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of an existing DataBrew project.</p>
 
         Args:
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role to be assumed for this request.</p>
-            name: <p>The name of the project to be updated.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role to be assumed for this request.</p>
+            name (str): <p>The name of the project to be updated.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -2845,9 +2845,9 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of the <code>LATEST_WORKING</code> version of a DataBrew recipe.</p>
 
         Args:
-            description: <p>A description of the recipe.</p>
-            name: <p>The name of the recipe to be updated.</p>
-            steps: <p>One or more steps to be performed by the recipe. Each step consists of an action, and the conditions under which the action should succeed.</p>
+            description (str, optional): <p>A description of the recipe.</p>
+            name (str): <p>The name of the recipe to be updated.</p>
+            steps (list[capo_databrew.types.recipe_step.RecipeStep], optional): <p>One or more steps to be performed by the recipe. Each step consists of an action, and the conditions under which the action should succeed.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -2918,17 +2918,17 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of an existing DataBrew recipe job.</p>
 
         Args:
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
-            encryption_mode: <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
-            name: <p>The name of the job to update.</p>
-            log_subscription: <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
-            max_capacity: <p>The maximum number of nodes that DataBrew can consume when the job processes data.</p>
-            max_retries: <p>The maximum number of times to retry the job after a job run fails.</p>
-            outputs: <p>One or more artifacts that represent the output from running the job. </p>
-            data_catalog_outputs: <p>One or more artifacts that represent the Glue Data Catalog output from running the job.</p>
-            database_outputs: <p>Represents a list of JDBC database output objects which defines the output destination for a DataBrew recipe job to write into.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
-            timeout: <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of an encryption key that is used to protect the job.</p>
+            encryption_mode (capo_databrew.types.encryption_mode.EncryptionMode, optional): <p>The encryption mode for the job, which can be one of the following:</p> <ul> <li> <p> <code>SSE-KMS</code> - Server-side encryption with keys managed by KMS.</p> </li> <li> <p> <code>SSE-S3</code> - Server-side encryption with keys managed by Amazon S3.</p> </li> </ul>
+            name (str): <p>The name of the job to update.</p>
+            log_subscription (capo_databrew.types.log_subscription.LogSubscription, optional): <p>Enables or disables Amazon CloudWatch logging for the job. If logging is enabled, CloudWatch writes one log stream for each job run.</p>
+            max_capacity (int, optional): <p>The maximum number of nodes that DataBrew can consume when the job processes data.</p>
+            max_retries (int, optional): <p>The maximum number of times to retry the job after a job run fails.</p>
+            outputs (list[capo_databrew.types.output.Output], optional): <p>One or more artifacts that represent the output from running the job. </p>
+            data_catalog_outputs (list[capo_databrew.types.data_catalog_output.DataCatalogOutput], optional): <p>One or more artifacts that represent the Glue Data Catalog output from running the job.</p>
+            database_outputs (list[capo_databrew.types.database_output.DatabaseOutput], optional): <p>Represents a list of JDBC database output objects which defines the output destination for a DataBrew recipe job to write into.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role to be assumed when DataBrew runs the job.</p>
+            timeout (int, optional): <p>The job's timeout in minutes. A job that attempts to run longer than this timeout period ends with a status of <code>TIMEOUT</code>.</p>
 
         Raises:
             capo_databrew.errors.access_denied_exception.AccessDeniedException: <p>Access to the specified resource was denied.</p>
@@ -2999,9 +2999,9 @@ class AsyncDataBrewClient:
         """<p>Updates specified ruleset.</p>
 
         Args:
-            name: <p>The name of the ruleset to be updated.</p>
-            description: <p>The description of the ruleset.</p>
-            rules: <p>A list of rules that are defined with the ruleset. A rule includes one or more checks to be validated on a DataBrew dataset.</p>
+            name (str): <p>The name of the ruleset to be updated.</p>
+            description (str, optional): <p>The description of the ruleset.</p>
+            rules (list[capo_databrew.types.rule.Rule]): <p>A list of rules that are defined with the ruleset. A rule includes one or more checks to be validated on a DataBrew dataset.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -3053,9 +3053,9 @@ class AsyncDataBrewClient:
         """<p>Modifies the definition of an existing DataBrew schedule.</p>
 
         Args:
-            job_names: <p>The name or names of one or more jobs to be run for this schedule.</p>
-            cron_expression: <p>The date or dates and time or times when the jobs are to be run. For more information, see <a href="https://docs.aws.amazon.com/databrew/latest/dg/jobs.cron.html">Cron expressions</a> in the <i> Glue DataBrew Developer Guide</i>.</p>
-            name: <p>The name of the schedule to update.</p>
+            job_names (list[str], optional): <p>The name or names of one or more jobs to be run for this schedule.</p>
+            cron_expression (str): <p>The date or dates and time or times when the jobs are to be run. For more information, see <a href="https://docs.aws.amazon.com/databrew/latest/dg/jobs.cron.html">Cron expressions</a> in the <i> Glue DataBrew Developer Guide</i>.</p>
+            name (str): <p>The name of the schedule to update.</p>
 
         Raises:
             capo_databrew.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>

@@ -240,7 +240,7 @@ class HealthClient:
         """<p>Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data.</p>
 
         Args:
-            tag_keys: <p>The list of resource tag keys to configure for Health event tracking.</p>
+            tag_keys (list[capo_health.types.configure_tags_tag_key.ConfigureTagsTagKey]): <p>The list of resource tag keys to configure for Health event tracking.</p>
 
         Raises:
             capo_health.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -295,7 +295,7 @@ class HealthClient:
         """<p>Configures which tag keys are tracked by Health for all accounts in your organization. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data across the organization.</p>
 
         Args:
-            tag_keys: <p>The list of tag keys to configure for Health event tracking across the organization.</p>
+            tag_keys (list[capo_health.types.tag_key_for_organization.TagKeyForOrganization]): <p>The list of tag keys to configure for Health event tracking across the organization.</p>
 
         Raises:
             capo_health.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -355,10 +355,10 @@ class HealthClient:
         """<p>Returns a list of accounts in the organization from Organizations that are affected by the provided event. For more information about the different types of Health events, see <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html">Event</a>. </p> <p>Before you can call this operation, you must first enable Health to work with Organizations. To do this, call the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html">EnableHealthServiceAccessForOrganization</a> operation from your organization's management account.</p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </note>
 
         Args:
-            event_arn: <p>The unique identifier for the event. The event ARN has the <code>arn:aws:health:<i>event-region</i>::event/<i>SERVICE</i>/<i>EVENT_TYPE_CODE</i>/<i>EVENT_TYPE_PLUS_ID</i> </code> format.</p> <p>For example, an event ARN might look like the following:</p> <p> <code>arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-DEF456</code> </p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
-            filter: <p>Values to narrow the results returned.</p>
+            event_arn (str): <p>The unique identifier for the event. The event ARN has the <code>arn:aws:health:<i>event-region</i>::event/<i>SERVICE</i>/<i>EVENT_TYPE_CODE</i>/<i>EVENT_TYPE_PLUS_ID</i> </code> format.</p> <p>For example, an event ARN might look like the following:</p> <p> <code>arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-DEF456</code> </p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
+            filter (capo_health.types.affected_account_filter.AffectedAccountFilter, optional): <p>Values to narrow the results returned.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -454,10 +454,10 @@ class HealthClient:
         """<p>Returns a list of entities that have been affected by the specified events, based on the specified filter criteria. Entities can refer to individual customer resources, groups of customer resources, or any other construct, depending on the Amazon Web Services service. Events that have impact beyond that of the affected entities, or where the extent of impact is unknown, include at least one entity indicating this.</p> <p>At least one event ARN is required.</p> <note> <ul> <li> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </li> <li> <p>This operation supports resource-level permissions. You can use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </li> </ul> </note>
 
         Args:
-            filter: <p>Values to narrow the results returned. At least one event ARN is required.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
+            filter (capo_health.types.entity_filter.EntityFilter): <p>Values to narrow the results returned. At least one event ARN is required.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -558,11 +558,11 @@ class HealthClient:
         """<p>Returns a list of entities that have been affected by one or more events for one or more accounts in your organization in Organizations, based on the filter criteria. Entities can refer to individual customer resources, groups of customer resources, or any other construct, depending on the Amazon Web Services service.</p> <p>At least one event Amazon Resource Name (ARN) and account ID are required.</p> <p>Before you can call this operation, you must first enable Health to work with Organizations. To do this, call the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html">EnableHealthServiceAccessForOrganization</a> operation from your organization's management account.</p> <note> <ul> <li> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </li> <li> <p>This operation doesn't support resource-level permissions. You can't use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </li> </ul> </note>
 
         Args:
-            organization_entity_filters: <p>A JSON set of elements including the <code>awsAccountId</code> and the <code>eventArn</code>.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
-            organization_entity_account_filters: <p>A JSON set of elements including the <code>awsAccountId</code>, <code>eventArn</code> and a set of <code>statusCodes</code>.</p>
+            organization_entity_filters (list[capo_health.types.event_account_filter.EventAccountFilter], optional): <p>A JSON set of elements including the <code>awsAccountId</code> and the <code>eventArn</code>.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
+            organization_entity_account_filters (list[capo_health.types.entity_account_filter.EntityAccountFilter], optional): <p>A JSON set of elements including the <code>awsAccountId</code>, <code>eventArn</code> and a set of <code>statusCodes</code>.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -667,8 +667,8 @@ class HealthClient:
         """<p>Returns the number of entities that are affected by each of the specified events.</p>
 
         Args:
-            event_arns: <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
-            filter: <p>Values to narrow the results returned.</p>
+            event_arns (list[str], optional): <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
+            filter (capo_health.types.entity_aggregate_filter.EntityAggregateFilter, optional): <p>Values to narrow the results returned.</p>
 
         Raises:
             capo_health.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -731,9 +731,9 @@ class HealthClient:
         """<p>Returns a list of entity aggregates for your Organizations that are affected by each of the specified events.</p>
 
         Args:
-            event_arns: <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
-            aws_account_ids: <p>A list of 12-digit Amazon Web Services account numbers that contains the affected entities.</p>
-            filter: <p>Values to narrow the results returned.</p>
+            event_arns (list[str]): <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
+            aws_account_ids (list[str], optional): <p>A list of 12-digit Amazon Web Services account numbers that contains the affected entities.</p>
+            filter (capo_health.types.organization_entity_aggregate_filter.OrganizationEntityAggregateFilter, optional): <p>Values to narrow the results returned.</p>
 
         Raises:
             capo_health.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -796,10 +796,10 @@ class HealthClient:
         """<p>Returns the number of events of each event type (issue, scheduled change, and account notification). If no filter is specified, the counts of all events in each category are returned.</p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </note>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            aggregate_field: <p>The only currently supported value is <code>eventTypeCategory</code>.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            filter (capo_health.types.event_filter.EventFilter, optional): <p>Values to narrow the results returned.</p>
+            aggregate_field (capo_health.types.event_aggregate_field.eventAggregateField): <p>The only currently supported value is <code>eventTypeCategory</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -890,8 +890,8 @@ class HealthClient:
         """<p>Returns detailed information about one or more specified events. Information includes standard event data (Amazon Web Services Region, service, and so on, as returned by <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEvents.html">DescribeEvents</a>), a detailed event description, and possible additional metadata that depends upon the nature of the event. Affected entities are not included. To retrieve the entities, use the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntities.html">DescribeAffectedEntities</a> operation.</p> <p>If a specified event can't be retrieved, an error message is returned for that event.</p> <note> <p>This operation supports resource-level permissions. You can use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </note>
 
         Args:
-            event_arns: <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            event_arns (list[str]): <p>A list of event ARNs (unique identifiers). For example: <code>"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"</code> </p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
 
         Raises:
             capo_health.errors.unsupported_locale.UnsupportedLocale: <p>The specified locale is not supported.</p>
@@ -950,8 +950,8 @@ class HealthClient:
         """<p>Returns detailed information about one or more specified events for one or more Amazon Web Services accounts in your organization. This information includes standard event data (such as the Amazon Web Services Region and service), an event description, and (depending on the event) possible metadata. This operation doesn't return affected entities, such as the resources related to the event. To return affected entities, use the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntitiesForOrganization.html">DescribeAffectedEntitiesForOrganization</a> operation.</p> <note> <p>Before you can call this operation, you must first enable Health to work with Organizations. To do this, call the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html">EnableHealthServiceAccessForOrganization</a> operation from your organization's management account.</p> </note> <p>When you call the <code>DescribeEventDetailsForOrganization</code> operation, specify the <code>organizationEventDetailFilters</code> object in the request. Depending on the Health event type, note the following differences:</p> <ul> <li> <p>To return event details for a public event, you must specify a null value for the <code>awsAccountId</code> parameter. If you specify an account ID for a public event, Health returns an error message because public events aren't specific to an account.</p> </li> <li> <p>To return event details for an event that is specific to an account in your organization, you must specify the <code>awsAccountId</code> parameter in the request. If you don't specify an account ID, Health returns an error message because the event is specific to an account in your organization. </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html">Event</a>.</p> <note> <p>This operation doesn't support resource-level permissions. You can't use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </note>
 
         Args:
-            organization_event_detail_filters: <p>A set of JSON elements that includes the <code>awsAccountId</code> and the <code>eventArn</code>.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            organization_event_detail_filters (list[capo_health.types.event_account_filter.EventAccountFilter]): <p>A set of JSON elements that includes the <code>awsAccountId</code> and the <code>eventArn</code>.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
 
         Raises:
             capo_health.errors.unsupported_locale.UnsupportedLocale: <p>The specified locale is not supported.</p>
@@ -1014,10 +1014,10 @@ class HealthClient:
         """<p> Returns information about events that meet the specified filter criteria. Events are returned in a summary form and do not include the detailed description, any additional metadata that depends on the event type, or any affected resources. To retrieve that information, use the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetails.html">DescribeEventDetails</a> and <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntities.html">DescribeAffectedEntities</a> operations.</p> <p>If no filter criteria are specified, all events are returned. Results are sorted by <code>lastModifiedTime</code>, starting with the most recent event.</p> <note> <ul> <li> <p>When you call the <code>DescribeEvents</code> operation and specify an entity for the <code>entityValues</code> parameter, Health might return public events that aren't specific to that resource. For example, if you call <code>DescribeEvents</code> and specify an ID for an Amazon Elastic Compute Cloud (Amazon EC2) instance, Health might return events that aren't specific to that resource or service. To get events that are specific to a service, use the <code>services</code> parameter in the <code>filter</code> object. For more information, see <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html">Event</a>.</p> </li> <li> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </li> </ul> </note>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            filter (capo_health.types.event_filter.EventFilter, optional): <p>Values to narrow the results returned.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -1115,10 +1115,10 @@ class HealthClient:
         """<p>Returns information about events across your organization in Organizations. You can use the<code>filters</code> parameter to specify the events that you want to return. Events are returned in a summary form and don't include the affected accounts, detailed description, any additional metadata that depends on the event type, or any affected resources. To retrieve that information, use the following operations:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedAccountsForOrganization.html">DescribeAffectedAccountsForOrganization</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetailsForOrganization.html">DescribeEventDetailsForOrganization</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntitiesForOrganization.html">DescribeAffectedEntitiesForOrganization</a> </p> </li> </ul> <p>If you don't specify a <code>filter</code>, the <code>DescribeEventsForOrganizations</code> returns all events across your organization. Results are sorted by <code>lastModifiedTime</code>, starting with the most recent event. </p> <p>For more information about the different types of Health events, see <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html">Event</a>.</p> <p>Before you can call this operation, you must first enable Health to work with Organizations. To do this, call the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html">EnableHealthServiceAccessForOrganization</a> operation from your organization's management account.</p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </note>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            filter (capo_health.types.organization_event_filter.OrganizationEventFilter, optional): <p>Values to narrow the results returned.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 1 and 100, inclusive.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -1214,10 +1214,10 @@ class HealthClient:
         """<p>Returns the event types that meet the specified filter criteria. You can use this API operation to find information about the Health event, such as the category, Amazon Web Services service, and event code. The metadata for each event appears in the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_EventType.html">EventType</a> object. </p> <p>If you don't specify a filter criteria, the API operation returns all event types, in no particular order. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </note>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            locale: <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p> <note> <p>If you don't specify the <code>maxResults</code> parameter, this operation returns a maximum of 30 items by default.</p> </note>
+            filter (capo_health.types.event_type_filter.EventTypeFilter, optional): <p>Values to narrow the results returned.</p>
+            locale (str, optional): <p>The locale (language) to return information in. English (en) is the default and the only supported value at this time.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p> <note> <p>If you don't specify the <code>maxResults</code> parameter, this operation returns a maximum of 30 items by default.</p> </note>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -1359,9 +1359,9 @@ class HealthClient:
         """<p>Returns lifecycle information for Amazon Web Services services, including end-of-life dates, version recommendations, and lifecycle events.</p>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
+            filter (capo_health.types.service_lifecycle_filter.ServiceLifecycleFilter, optional): <p>Values to narrow the results returned.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -1550,8 +1550,8 @@ class HealthClient:
         """<p>Returns the resource tags associated with Health events for your account. Use this operation to retrieve the actual tag key-value pairs attached to affected entities.</p>
 
         Args:
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
@@ -1639,9 +1639,9 @@ class HealthClient:
         """<p>Returns the tags associated with Health events across all accounts in your organization.</p>
 
         Args:
-            filter: <p>Values to narrow the results returned.</p>
-            next_token: <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
-            max_results: <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
+            filter (capo_health.types.describe_tags_for_organization_filter.DescribeTagsForOrganizationFilter, optional): <p>Values to narrow the results returned.</p>
+            next_token (str, optional): <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next batch of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value.</p>
+            max_results (int, optional): <p>The maximum number of items to return in one batch, between 10 and 100, inclusive.</p>
 
         Raises:
             capo_health.errors.invalid_pagination_token.InvalidPaginationToken: <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>

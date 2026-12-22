@@ -83,14 +83,14 @@ class Deployment:
         """<p>Creates a deployment. A deployment applies one or more policies to the accounts and resources selected by a scope. Use <code>isPublished</code> to create the deployment in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state. The response includes coverage information and any warnings about the deployment.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            deployment_name: <p>The name of the deployment.</p>
-            deployment_description: <p>A description of the deployment.</p>
-            deployment_configuration: <p>The configuration settings for the deployment.</p>
-            associated_policy_list: <p>The policies associated with the deployment.</p>
-            associated_scope_list: <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            deployment_name (str): <p>The name of the deployment.</p>
+            deployment_description (str, optional): <p>A description of the deployment.</p>
+            deployment_configuration (capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration): <p>The configuration settings for the deployment.</p>
+            associated_policy_list (list[capo_network_security_manager.types.policy_reference.PolicyReference]): <p>The policies associated with the deployment.</p>
+            associated_scope_list (list[capo_network_security_manager.types.scope_reference.ScopeReference]): <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -162,7 +162,7 @@ class Deployment:
         """<p>Retrieves the details of the specified deployment, including coverage information and any warnings.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -234,14 +234,14 @@ class Deployment:
         """<p>Updates the specified deployment. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the deployment as a draft.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            deployment_description: <p>A description of the deployment.</p>
-            deployment_configuration: <p>The configuration settings for the deployment.</p>
-            associated_policy_list: <p>The policies associated with the deployment.</p>
-            associated_scope_list: <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            deployment_description (str, optional): <p>A description of the deployment.</p>
+            deployment_configuration (capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration, optional): <p>The configuration settings for the deployment.</p>
+            associated_policy_list (list[capo_network_security_manager.types.policy_reference.PolicyReference], optional): <p>The policies associated with the deployment.</p>
+            associated_scope_list (list[capo_network_security_manager.types.scope_reference.ScopeReference], optional): <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -311,7 +311,7 @@ class Deployment:
         """<p>Deletes the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -372,9 +372,9 @@ class Deployment:
         """<p>Lists the deployments in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -436,9 +436,9 @@ class Deployment:
         """<p>Creates a snapshot of the current published version of the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -507,9 +507,9 @@ class Deployment:
         """<p>Lists the snapshots of the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -577,10 +577,10 @@ class Deployment:
         """<p>Lists the synchronization statuses of the resources covered by the specified deployment. You can filter the results by synchronization status and page through them.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment to list synchronization statuses for. This is the deployment's Amazon Resource Name (ARN).</p>
-            synchronization_status: <p>Filters the results by synchronization status, such as <code>IN_SYNC</code> or <code>OUT_OF_SYNC</code>.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            deployment_identifier (str): <p>The identifier of the deployment to list synchronization statuses for. This is the deployment's Amazon Resource Name (ARN).</p>
+            synchronization_status (capo_network_security_manager.types.synchronization_status.SynchronizationStatus, optional): <p>Filters the results by synchronization status, such as <code>IN_SYNC</code> or <code>OUT_OF_SYNC</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -659,14 +659,14 @@ class AsyncDeployment:
         """<p>Creates a deployment. A deployment applies one or more policies to the accounts and resources selected by a scope. Use <code>isPublished</code> to create the deployment in published (<code>ACTIVE</code>) or draft (<code>DRAFT</code>) state. The response includes coverage information and any warnings about the deployment.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            deployment_name: <p>The name of the deployment.</p>
-            deployment_description: <p>A description of the deployment.</p>
-            deployment_configuration: <p>The configuration settings for the deployment.</p>
-            associated_policy_list: <p>The policies associated with the deployment.</p>
-            associated_scope_list: <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
-            tags: <p>The tags to add to the resource when it is created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            deployment_name (str): <p>The name of the deployment.</p>
+            deployment_description (str, optional): <p>A description of the deployment.</p>
+            deployment_configuration (capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration): <p>The configuration settings for the deployment.</p>
+            associated_policy_list (list[capo_network_security_manager.types.policy_reference.PolicyReference]): <p>The policies associated with the deployment.</p>
+            associated_scope_list (list[capo_network_security_manager.types.scope_reference.ScopeReference]): <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
+            is_published (bool, optional): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the resource when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -739,7 +739,7 @@ class AsyncDeployment:
         """<p>Retrieves the details of the specified deployment, including coverage information and any warnings.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -812,14 +812,14 @@ class AsyncDeployment:
         """<p>Updates the specified deployment. To prevent conflicting concurrent updates, provide the current <code>updateToken</code>. Use <code>isPublished</code> to publish the update or keep the deployment as a draft.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            update_token: <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
-            deployment_description: <p>A description of the deployment.</p>
-            deployment_configuration: <p>The configuration settings for the deployment.</p>
-            associated_policy_list: <p>The policies associated with the deployment.</p>
-            associated_scope_list: <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
-            is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            update_token (str): <p>A token used for optimistic concurrency control. Each read and write returns an <code>updateToken</code>. Provide the most recent value on your next update to detect and prevent conflicting concurrent modifications.</p>
+            deployment_description (str, optional): <p>A description of the deployment.</p>
+            deployment_configuration (capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration, optional): <p>The configuration settings for the deployment.</p>
+            associated_policy_list (list[capo_network_security_manager.types.policy_reference.PolicyReference], optional): <p>The policies associated with the deployment.</p>
+            associated_scope_list (list[capo_network_security_manager.types.scope_reference.ScopeReference], optional): <p>The scope associated with the deployment. A deployment has exactly one scope.</p>
+            is_published (bool): <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -890,7 +890,7 @@ class AsyncDeployment:
         """<p>Deletes the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -952,9 +952,9 @@ class AsyncDeployment:
         """<p>Lists the deployments in the account. You can filter the results by status and page through them using <code>maxResults</code> and <code>nextToken</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
-            status: <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            status (capo_network_security_manager.types.entity_status_filter.EntityStatusFilter, optional): <p>Filters the results by status: <code>ACTIVE</code>, <code>DRAFT</code>, or <code>DISABLED</code>.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1017,9 +1017,9 @@ class AsyncDeployment:
         """<p>Creates a snapshot of the current published version of the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
-            tags: <p>The tags to add to the snapshot when it is created.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token and the same parameters, the service returns the result of the original successful request.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the snapshot when it is created.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1089,9 +1089,9 @@ class AsyncDeployment:
         """<p>Lists the snapshots of the specified deployment.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            deployment_identifier (str): <p>The identifier of the deployment. This is the deployment's Amazon Resource Name (ARN).</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1160,10 +1160,10 @@ class AsyncDeployment:
         """<p>Lists the synchronization statuses of the resources covered by the specified deployment. You can filter the results by synchronization status and page through them.</p>
 
         Args:
-            deployment_identifier: <p>The identifier of the deployment to list synchronization statuses for. This is the deployment's Amazon Resource Name (ARN).</p>
-            synchronization_status: <p>Filters the results by synchronization status, such as <code>IN_SYNC</code> or <code>OUT_OF_SYNC</code>.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
-            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+            deployment_identifier (str): <p>The identifier of the deployment to list synchronization statuses for. This is the deployment's Amazon Resource Name (ARN).</p>
+            synchronization_status (capo_network_security_manager.types.synchronization_status.SynchronizationStatus, optional): <p>Filters the results by synchronization status, such as <code>IN_SYNC</code> or <code>OUT_OF_SYNC</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token (str, optional): <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

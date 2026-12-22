@@ -56,9 +56,9 @@ class AddonSubscriptionResource:
         """<p>Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            addon_name: <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            addon_name (str): <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -122,7 +122,7 @@ class AddonSubscriptionResource:
         """<p>Gets detailed information about an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to retrieve information for.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to retrieve information for.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -179,7 +179,7 @@ class AddonSubscriptionResource:
         """<p>Deletes an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to delete.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -239,8 +239,8 @@ class AddonSubscriptionResource:
         """<p>Lists all Add On subscriptions in your account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -307,9 +307,9 @@ class AsyncAddonSubscriptionResource:
         """<p>Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies.</p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            addon_name: <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            addon_name (str): <p>The name of the Add On to subscribe to. You can only have one subscription for each Add On name.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -375,7 +375,7 @@ class AsyncAddonSubscriptionResource:
         """<p>Gets detailed information about an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to retrieve information for.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to retrieve information for.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -434,7 +434,7 @@ class AsyncAddonSubscriptionResource:
         """<p>Deletes an Add On subscription.</p>
 
         Args:
-            addon_subscription_id: <p>The Add On subscription ID to delete.</p>
+            addon_subscription_id (str): <p>The Add On subscription ID to delete.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -496,8 +496,8 @@ class AsyncAddonSubscriptionResource:
         """<p>Lists all Add On subscriptions in your account.</p>
 
         Args:
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
-            page_size: <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The maximum number of ingress endpoint resources that are returned per call. You can use NextToken to obtain further ingress endpoints. </p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

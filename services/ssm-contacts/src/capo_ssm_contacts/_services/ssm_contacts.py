@@ -297,12 +297,12 @@ class SSMContactsClient:
         """<p>Used to acknowledge an engagement to a contact channel during an incident.</p>
 
         Args:
-            page_id: <p>The Amazon Resource Name (ARN) of the engagement to a contact channel.</p>
-            contact_channel_id: <p>The ARN of the contact channel.</p>
-            accept_type: <p>The type indicates if the page was <code>DELIVERED</code> or <code>READ</code>.</p>
-            note: <p>Information provided by the user when the user acknowledges the page.</p>
-            accept_code: <p>A 6-digit code used to acknowledge the page.</p>
-            accept_code_validation: <p>An optional field that Incident Manager uses to <code>ENFORCE</code> <code>AcceptCode</code> validation when acknowledging an page. Acknowledgement can occur by replying to a page, or when entering the AcceptCode in the console. Enforcing AcceptCode validation causes Incident Manager to verify that the code entered by the user matches the code sent by Incident Manager with the page.</p> <p>Incident Manager can also <code>IGNORE</code> <code>AcceptCode</code> validation. Ignoring <code>AcceptCode</code> validation causes Incident Manager to accept any value entered for the <code>AcceptCode</code>.</p>
+            page_id (str): <p>The Amazon Resource Name (ARN) of the engagement to a contact channel.</p>
+            contact_channel_id (str, optional): <p>The ARN of the contact channel.</p>
+            accept_type (capo_ssm_contacts.types.accept_type.AcceptType): <p>The type indicates if the page was <code>DELIVERED</code> or <code>READ</code>.</p>
+            note (str, optional): <p>Information provided by the user when the user acknowledges the page.</p>
+            accept_code (str): <p>A 6-digit code used to acknowledge the page.</p>
+            accept_code_validation (capo_ssm_contacts.types.accept_code_validation.AcceptCodeValidation, optional): <p>An optional field that Incident Manager uses to <code>ENFORCE</code> <code>AcceptCode</code> validation when acknowledging an page. Acknowledgement can occur by replying to a page, or when entering the AcceptCode in the console. Enforcing AcceptCode validation causes Incident Manager to verify that the code entered by the user matches the code sent by Incident Manager with the page.</p> <p>Incident Manager can also <code>IGNORE</code> <code>AcceptCode</code> validation. Ignoring <code>AcceptCode</code> validation causes Incident Manager to accept any value entered for the <code>AcceptCode</code>.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -360,8 +360,8 @@ class SSMContactsClient:
         """<p>Activates a contact's contact channel. Incident Manager can't engage a contact until the contact channel has been activated.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel.</p>
-            activation_code: <p>The code sent to the contact channel when it was created in the contact.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel.</p>
+            activation_code (str): <p>The code sent to the contact channel when it was created in the contact.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -420,12 +420,12 @@ class SSMContactsClient:
         """<p>Contacts are either the contacts that Incident Manager engages during an incident or the escalation plans that Incident Manager uses to engage contacts in phases during an incident.</p>
 
         Args:
-            alias: <p>The short name to quickly identify a contact or escalation plan. The contact alias must be unique and identifiable.</p>
-            display_name: <p>The full name of the contact or escalation plan.</p>
-            type: <p>The type of contact to create.</p> <ul> <li> <p> <code>PERSONAL</code>: A single, individual contact.</p> </li> <li> <p> <code>ESCALATION</code>: An escalation plan.</p> </li> <li> <p> <code>ONCALL_SCHEDULE</code>: An on-call schedule.</p> </li> </ul>
-            plan: <p>A list of stages. A contact has an engagement plan with stages that contact specified contact channels. An escalation plan uses stages that contact specified contacts.</p>
-            tags: <p>Adds a tag to the target. You can only tag resources created in the first Region of your replication set.</p>
-            idempotency_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
+            alias (str): <p>The short name to quickly identify a contact or escalation plan. The contact alias must be unique and identifiable.</p>
+            display_name (str, optional): <p>The full name of the contact or escalation plan.</p>
+            type (capo_ssm_contacts.types.contact_type.ContactType): <p>The type of contact to create.</p> <ul> <li> <p> <code>PERSONAL</code>: A single, individual contact.</p> </li> <li> <p> <code>ESCALATION</code>: An escalation plan.</p> </li> <li> <p> <code>ONCALL_SCHEDULE</code>: An on-call schedule.</p> </li> </ul>
+            plan (capo_ssm_contacts.types.plan.Plan): <p>A list of stages. A contact has an engagement plan with stages that contact specified contact channels. An escalation plan uses stages that contact specified contacts.</p>
+            tags (list[capo_ssm_contacts.types.tag.Tag], optional): <p>Adds a tag to the target. You can only tag resources created in the first Region of your replication set.</p>
+            idempotency_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -494,12 +494,12 @@ class SSMContactsClient:
         """<p>A contact channel is the method that Incident Manager uses to engage your contact.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact you are adding the contact channel to.</p>
-            name: <p>The name of the contact channel.</p>
-            type: <p>Incident Manager supports three types of contact channels:</p> <ul> <li> <p> <code>SMS</code> </p> </li> <li> <p> <code>VOICE</code> </p> </li> <li> <p> <code>EMAIL</code> </p> </li> </ul>
-            delivery_address: <p>The details that Incident Manager uses when trying to engage the contact channel. The format is dependent on the type of the contact channel. The following are the expected formats:</p> <ul> <li> <p>SMS - '+' followed by the country code and phone number</p> </li> <li> <p>VOICE - '+' followed by the country code and phone number</p> </li> <li> <p>EMAIL - any standard email format</p> </li> </ul>
-            defer_activation: <p>If you want to activate the channel at a later time, you can choose to defer activation. Incident Manager can't engage your contact channel until it has been activated.</p>
-            idempotency_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact you are adding the contact channel to.</p>
+            name (str): <p>The name of the contact channel.</p>
+            type (capo_ssm_contacts.types.channel_type.ChannelType): <p>Incident Manager supports three types of contact channels:</p> <ul> <li> <p> <code>SMS</code> </p> </li> <li> <p> <code>VOICE</code> </p> </li> <li> <p> <code>EMAIL</code> </p> </li> </ul>
+            delivery_address (capo_ssm_contacts.types.contact_channel_address.ContactChannelAddress): <p>The details that Incident Manager uses when trying to engage the contact channel. The format is dependent on the type of the contact channel. The following are the expected formats:</p> <ul> <li> <p>SMS - '+' followed by the country code and phone number</p> </li> <li> <p>VOICE - '+' followed by the country code and phone number</p> </li> <li> <p>EMAIL - any standard email format</p> </li> </ul>
+            defer_activation (bool, optional): <p>If you want to activate the channel at a later time, you can choose to defer activation. Incident Manager can't engage your contact channel until it has been activated.</p>
+            idempotency_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -565,13 +565,13 @@ class SSMContactsClient:
         """<p>Creates a rotation in an on-call schedule.</p>
 
         Args:
-            name: <p>The name of the rotation.</p>
-            contact_ids: <p>The Amazon Resource Names (ARNs) of the contacts to add to the rotation.</p> <note> <p>Only the <code>PERSONAL</code> contact type is supported. The contact types <code>ESCALATION</code> and <code>ONCALL_SCHEDULE</code> are not supported for this operation. </p> </note> <p>The order that you list the contacts in is their shift order in the rotation schedule. To change the order of the contact's shifts, use the <a>UpdateRotation</a> operation.</p>
-            start_time: <p>The date and time that the rotation goes into effect.</p>
-            time_zone_id: <p>The time zone to base the rotation’s activity on in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see the <a href="https://www.iana.org/time-zones">Time Zone Database</a> on the IANA website.</p> <note> <p>Designators for time zones that don’t support Daylight Savings Time rules, such as Pacific Standard Time (PST), are not supported.</p> </note>
-            recurrence: <p>Information about the rule that specifies when a shift's team members rotate.</p>
-            tags: <p>Optional metadata to assign to the rotation. Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment. For more information, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/tagging.html">Tagging Incident Manager resources</a> in the <i>Incident Manager User Guide</i>.</p>
-            idempotency_token: <p>A token that ensures that the operation is called only once with the specified details.</p>
+            name (str): <p>The name of the rotation.</p>
+            contact_ids (list[str]): <p>The Amazon Resource Names (ARNs) of the contacts to add to the rotation.</p> <note> <p>Only the <code>PERSONAL</code> contact type is supported. The contact types <code>ESCALATION</code> and <code>ONCALL_SCHEDULE</code> are not supported for this operation. </p> </note> <p>The order that you list the contacts in is their shift order in the rotation schedule. To change the order of the contact's shifts, use the <a>UpdateRotation</a> operation.</p>
+            start_time (datetime.datetime, optional): <p>The date and time that the rotation goes into effect.</p>
+            time_zone_id (str): <p>The time zone to base the rotation’s activity on in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see the <a href="https://www.iana.org/time-zones">Time Zone Database</a> on the IANA website.</p> <note> <p>Designators for time zones that don’t support Daylight Savings Time rules, such as Pacific Standard Time (PST), are not supported.</p> </note>
+            recurrence (capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings): <p>Information about the rule that specifies when a shift's team members rotate.</p>
+            tags (list[capo_ssm_contacts.types.tag.Tag], optional): <p>Optional metadata to assign to the rotation. Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment. For more information, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/tagging.html">Tagging Incident Manager resources</a> in the <i>Incident Manager User Guide</i>.</p>
+            idempotency_token (str, optional): <p>A token that ensures that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -636,11 +636,11 @@ class SSMContactsClient:
         """<p>Creates an override for a rotation in an on-call schedule.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the rotation to create an override for.</p>
-            new_contact_ids: <p>The Amazon Resource Names (ARNs) of the contacts to replace those in the current on-call rotation with.</p> <p>If you want to include any current team members in the override shift, you must include their ARNs in the new contact ID list.</p>
-            start_time: <p>The date and time when the override goes into effect.</p>
-            end_time: <p>The date and time when the override ends.</p>
-            idempotency_token: <p>A token that ensures that the operation is called only once with the specified details.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the rotation to create an override for.</p>
+            new_contact_ids (list[str]): <p>The Amazon Resource Names (ARNs) of the contacts to replace those in the current on-call rotation with.</p> <p>If you want to include any current team members in the override shift, you must include their ARNs in the new contact ID list.</p>
+            start_time (datetime.datetime): <p>The date and time when the override goes into effect.</p>
+            end_time (datetime.datetime): <p>The date and time when the override ends.</p>
+            idempotency_token (str, optional): <p>A token that ensures that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -695,7 +695,7 @@ class SSMContactsClient:
         """<p>To no longer receive Incident Manager engagements to a contact channel, you can deactivate the channel.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel you're deactivating.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel you're deactivating.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -744,7 +744,7 @@ class SSMContactsClient:
         """<p>To remove a contact from Incident Manager, you can delete the contact. However, deleting a contact does not remove it from escalation plans and related response plans. Deleting an escalation plan also does not remove it from all related response plans. To modify an escalation plan, we recommend using the <a>UpdateContact</a> action to specify a different existing contact.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact that you're deleting.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact that you're deleting.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -794,7 +794,7 @@ class SSMContactsClient:
         """<p>To stop receiving engagements on a contact channel, you can delete the channel from a contact. Deleting the contact channel does not remove it from the contact's engagement plan, but the stage that includes the channel will be ignored. If you delete the only contact channel for a contact, you'll no longer be able to engage that contact during an incident.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -843,7 +843,7 @@ class SSMContactsClient:
         """<p>Deletes a rotation from the system. If a rotation belongs to more than one on-call schedule, this operation deletes it from all of them.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the on-call rotation to delete.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the on-call rotation to delete.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -894,8 +894,8 @@ class SSMContactsClient:
         """<p>Deletes an existing override for an on-call rotation.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the rotation that was overridden.</p>
-            rotation_override_id: <p>The Amazon Resource Name (ARN) of the on-call rotation override to delete.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the rotation that was overridden.</p>
+            rotation_override_id (str): <p>The Amazon Resource Name (ARN) of the on-call rotation override to delete.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -945,7 +945,7 @@ class SSMContactsClient:
         """<p>Incident Manager uses engagements to engage contacts and escalation plans during an incident. Use this command to describe the engagement that occurred during an incident.</p>
 
         Args:
-            engagement_id: <p>The Amazon Resource Name (ARN) of the engagement you want the details of.</p>
+            engagement_id (str): <p>The Amazon Resource Name (ARN) of the engagement you want the details of.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -995,7 +995,7 @@ class SSMContactsClient:
         """<p>Lists details of the engagement to a contact channel.</p>
 
         Args:
-            page_id: <p>The ID of the engagement to a contact channel.</p>
+            page_id (str): <p>The ID of the engagement to a contact channel.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1045,7 +1045,7 @@ class SSMContactsClient:
         """<p>Retrieves information about the specified contact or escalation plan.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1095,7 +1095,7 @@ class SSMContactsClient:
         """<p>List details about a specific contact channel.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel you want information about.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel you want information about.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1145,7 +1145,7 @@ class SSMContactsClient:
         """<p>Retrieves the resource policies attached to the specified contact or escalation plan.</p>
 
         Args:
-            contact_arn: <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
+            contact_arn (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1194,7 +1194,7 @@ class SSMContactsClient:
         """<p>Retrieves information about an on-call rotation.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the on-call rotation to retrieve information about.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the on-call rotation to retrieve information about.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1246,8 +1246,8 @@ class SSMContactsClient:
         """<p>Retrieves information about an override to an on-call rotation.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the overridden rotation to retrieve information about.</p>
-            rotation_override_id: <p>The Amazon Resource Name (ARN) of the on-call rotation override to retrieve information about.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the overridden rotation to retrieve information about.</p>
+            rotation_override_id (str): <p>The Amazon Resource Name (ARN) of the on-call rotation override to retrieve information about.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1303,9 +1303,9 @@ class SSMContactsClient:
         """<p>Lists all contact channels for the specified contact.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact.</p>
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of contact channels per page.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of contact channels per page.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1392,10 +1392,10 @@ class SSMContactsClient:
         """<p>Lists all contacts and escalation plans in Incident Manager.</p>
 
         Args:
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of contacts and escalation plans per page of results.</p>
-            alias_prefix: <p>Used to list only contacts who's aliases start with the specified prefix.</p>
-            type: <p>The type of contact.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of contacts and escalation plans per page of results.</p>
+            alias_prefix (str, optional): <p>Used to list only contacts who's aliases start with the specified prefix.</p>
+            type (capo_ssm_contacts.types.contact_type.ContactType, optional): <p>The type of contact.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1486,10 +1486,10 @@ class SSMContactsClient:
         """<p>Lists all engagements that have happened in an incident.</p>
 
         Args:
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of engagements per page of results.</p>
-            incident_id: <p>The Amazon Resource Name (ARN) of the incident you're listing engagements for.</p>
-            time_range_value: <p>The time range to lists engagements for an incident.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of engagements per page of results.</p>
+            incident_id (str, optional): <p>The Amazon Resource Name (ARN) of the incident you're listing engagements for.</p>
+            time_range_value (capo_ssm_contacts.types.time_range.TimeRange, optional): <p>The time range to lists engagements for an incident.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1577,9 +1577,9 @@ class SSMContactsClient:
         """<p>Lists all of the engagements to contact channels that have been acknowledged.</p>
 
         Args:
-            page_id: <p>The Amazon Resource Name (ARN) of the engagement to a specific contact channel.</p>
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of acknowledgements per page of results.</p>
+            page_id (str): <p>The Amazon Resource Name (ARN) of the engagement to a specific contact channel.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of acknowledgements per page of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1663,8 +1663,8 @@ class SSMContactsClient:
         """<p>Returns the resolution path of an engagement. For example, the escalation plan engaged in an incident might target an on-call schedule that includes several contacts in a rotation, but just one contact on-call when the incident starts. The resolution path indicates the hierarchy of <i>escalation plan > on-call schedule > contact</i>.</p>
 
         Args:
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
-            page_id: <p>The Amazon Resource Name (ARN) of the contact engaged for the incident.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
+            page_id (str): <p>The Amazon Resource Name (ARN) of the contact engaged for the incident.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1745,9 +1745,9 @@ class SSMContactsClient:
         """<p>Lists the engagements to a contact's contact channels.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact you are retrieving engagements for.</p>
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of engagements to contact channels to list per page of results. </p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact you are retrieving engagements for.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of engagements to contact channels to list per page of results. </p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1830,9 +1830,9 @@ class SSMContactsClient:
         """<p>Lists the engagements to contact channels that occurred by engaging a contact.</p>
 
         Args:
-            engagement_id: <p>The Amazon Resource Name (ARN) of the engagement.</p>
-            next_token: <p>The pagination token to continue to the next page of results.</p>
-            max_results: <p>The maximum number of engagements to contact channels to list per page of results.</p>
+            engagement_id (str): <p>The Amazon Resource Name (ARN) of the engagement.</p>
+            next_token (str, optional): <p>The pagination token to continue to the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of engagements to contact channels to list per page of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -1925,15 +1925,15 @@ class SSMContactsClient:
         """<p>Returns a list of shifts based on rotation configuration parameters.</p> <note> <p>The Incident Manager primarily uses this operation to populate the <b>Preview</b> calendar. It is not typically run by end users.</p> </note>
 
         Args:
-            rotation_start_time: <p>The date and time a rotation would begin. The first shift is calculated from this date and time.</p>
-            start_time: <p>Used to filter the range of calculated shifts before sending the response back to the user. </p>
-            end_time: <p>The date and time a rotation shift would end.</p>
-            members: <p>The contacts that would be assigned to a rotation.</p>
-            time_zone_id: <p>The time zone the rotation’s activity would be based on, in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". </p>
-            recurrence: <p>Information about how long a rotation would last before restarting at the beginning of the shift order.</p>
-            overrides: <p>Information about changes that would be made in a rotation override.</p>
-            next_token: <p>A token to start the list. This token is used to get the next set of results.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that can be specified in a subsequent call to get the next set of results.</p>
+            rotation_start_time (datetime.datetime, optional): <p>The date and time a rotation would begin. The first shift is calculated from this date and time.</p>
+            start_time (datetime.datetime, optional): <p>Used to filter the range of calculated shifts before sending the response back to the user. </p>
+            end_time (datetime.datetime): <p>The date and time a rotation shift would end.</p>
+            members (list[str]): <p>The contacts that would be assigned to a rotation.</p>
+            time_zone_id (str): <p>The time zone the rotation’s activity would be based on, in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". </p>
+            recurrence (capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings): <p>Information about how long a rotation would last before restarting at the beginning of the shift order.</p>
+            overrides (list[capo_ssm_contacts.types.preview_override.PreviewOverride], optional): <p>Information about changes that would be made in a rotation override.</p>
+            next_token (str, optional): <p>A token to start the list. This token is used to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that can be specified in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2042,11 +2042,11 @@ class SSMContactsClient:
         """<p>Retrieves a list of overrides currently specified for an on-call rotation.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the rotation to retrieve information about.</p>
-            start_time: <p>The date and time for the beginning of a time range for listing overrides.</p>
-            end_time: <p>The date and time for the end of a time range for listing overrides.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the rotation to retrieve information about.</p>
+            start_time (datetime.datetime): <p>The date and time for the beginning of a time range for listing overrides.</p>
+            end_time (datetime.datetime): <p>The date and time for the end of a time range for listing overrides.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2137,9 +2137,9 @@ class SSMContactsClient:
         """<p>Retrieves a list of on-call rotations.</p>
 
         Args:
-            rotation_name_prefix: <p>A filter to include rotations in list results based on their common prefix. For example, entering prod returns a list of all rotation names that begin with <code>prod</code>, such as <code>production</code> and <code>prod-1</code>.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            rotation_name_prefix (str, optional): <p>A filter to include rotations in list results based on their common prefix. For example, entering prod returns a list of all rotation names that begin with <code>prod</code>, such as <code>production</code> and <code>prod-1</code>.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2226,11 +2226,11 @@ class SSMContactsClient:
         """<p>Returns a list of shifts generated by an existing rotation in the system.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the rotation to retrieve shift information about. </p>
-            start_time: <p>The date and time for the beginning of the time range to list shifts for.</p>
-            end_time: <p>The date and time for the end of the time range to list shifts for.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the rotation to retrieve shift information about. </p>
+            start_time (datetime.datetime, optional): <p>The date and time for the beginning of the time range to list shifts for.</p>
+            end_time (datetime.datetime): <p>The date and time for the end of the time range to list shifts for.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2317,7 +2317,7 @@ class SSMContactsClient:
         """<p>Lists the tags of a contact, escalation plan, rotation, or on-call schedule.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the contact, escalation plan, rotation, or on-call schedule.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the contact, escalation plan, rotation, or on-call schedule.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2367,8 +2367,8 @@ class SSMContactsClient:
         """<p>Adds a resource policy to the specified contact or escalation plan. The resource policy is used to share the contact or escalation plan using Resource Access Manager (RAM). For more information about cross-account sharing, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/xa.html">Setting up cross-account functionality</a>.</p>
 
         Args:
-            contact_arn: <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
-            policy: <p>Details of the resource policy.</p>
+            contact_arn (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
+            policy (str): <p>Details of the resource policy.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2419,7 +2419,7 @@ class SSMContactsClient:
         """<p>Sends an activation code to a contact channel. The contact can use this code to activate the contact channel in the console or with the <code>ActivateChannel</code> operation. Incident Manager can't engage a contact channel until it has been activated.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2483,14 +2483,14 @@ class SSMContactsClient:
         """<p>Starts an engagement to a contact or escalation plan. The engagement engages each contact specified in the incident.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact being engaged.</p>
-            sender: <p>The user that started the engagement.</p>
-            subject: <p>The secure subject of the message that was sent to the contact. Use this field for engagements to <code>VOICE</code> or <code>EMAIL</code>.</p>
-            content: <p>The secure content of the message that was sent to the contact. Use this field for engagements to <code>VOICE</code> or <code>EMAIL</code>.</p>
-            public_subject: <p>The insecure subject of the message that was sent to the contact. Use this field for engagements to <code>SMS</code>.</p>
-            public_content: <p>The insecure content of the message that was sent to the contact. Use this field for engagements to <code>SMS</code>.</p>
-            incident_id: <p>The ARN of the incident that the engagement is part of.</p>
-            idempotency_token: <p>A token ensuring that the operation is called only once with the specified details.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact being engaged.</p>
+            sender (str): <p>The user that started the engagement.</p>
+            subject (str): <p>The secure subject of the message that was sent to the contact. Use this field for engagements to <code>VOICE</code> or <code>EMAIL</code>.</p>
+            content (str): <p>The secure content of the message that was sent to the contact. Use this field for engagements to <code>VOICE</code> or <code>EMAIL</code>.</p>
+            public_subject (str, optional): <p>The insecure subject of the message that was sent to the contact. Use this field for engagements to <code>SMS</code>.</p>
+            public_content (str, optional): <p>The insecure content of the message that was sent to the contact. Use this field for engagements to <code>SMS</code>.</p>
+            incident_id (str, optional): <p>The ARN of the incident that the engagement is part of.</p>
+            idempotency_token (str, optional): <p>A token ensuring that the operation is called only once with the specified details.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2553,8 +2553,8 @@ class SSMContactsClient:
         """<p>Stops an engagement before it finishes the final stage of the escalation plan or engagement plan. Further contacts aren't engaged.</p>
 
         Args:
-            engagement_id: <p>The Amazon Resource Name (ARN) of the engagement.</p>
-            reason: <p>The reason that you're stopping the engagement.</p>
+            engagement_id (str): <p>The Amazon Resource Name (ARN) of the engagement.</p>
+            reason (str, optional): <p>The reason that you're stopping the engagement.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2606,8 +2606,8 @@ class SSMContactsClient:
         """<p>Tags a contact or escalation plan. You can tag only contacts and escalation plans in the first region of your replication set.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
-            tags: <p>A list of tags that you are adding to the contact or escalation plan.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
+            tags (list[capo_ssm_contacts.types.tag.Tag]): <p>A list of tags that you are adding to the contact or escalation plan.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2659,8 +2659,8 @@ class SSMContactsClient:
         """<p>Removes tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
-            tag_keys: <p>The key of the tag that you want to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan.</p>
+            tag_keys (list[str]): <p>The key of the tag that you want to remove.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2714,9 +2714,9 @@ class SSMContactsClient:
         """<p>Updates the contact or escalation plan specified.</p>
 
         Args:
-            contact_id: <p>The Amazon Resource Name (ARN) of the contact or escalation plan you're updating.</p>
-            display_name: <p>The full name of the contact or escalation plan.</p>
-            plan: <p>A list of stages. A contact has an engagement plan with stages for specified contact channels. An escalation plan uses these stages to contact specified contacts.</p>
+            contact_id (str): <p>The Amazon Resource Name (ARN) of the contact or escalation plan you're updating.</p>
+            display_name (str, optional): <p>The full name of the contact or escalation plan.</p>
+            plan (capo_ssm_contacts.types.plan.Plan, optional): <p>A list of stages. A contact has an engagement plan with stages for specified contact channels. An escalation plan uses these stages to contact specified contacts.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2775,9 +2775,9 @@ class SSMContactsClient:
         """<p>Updates a contact's contact channel.</p>
 
         Args:
-            contact_channel_id: <p>The Amazon Resource Name (ARN) of the contact channel you want to update.</p>
-            name: <p>The name of the contact channel.</p>
-            delivery_address: <p>The details that Incident Manager uses when trying to engage the contact channel.</p>
+            contact_channel_id (str): <p>The Amazon Resource Name (ARN) of the contact channel you want to update.</p>
+            name (str, optional): <p>The name of the contact channel.</p>
+            delivery_address (capo_ssm_contacts.types.contact_channel_address.ContactChannelAddress, optional): <p>The details that Incident Manager uses when trying to engage the contact channel.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>
@@ -2840,11 +2840,11 @@ class SSMContactsClient:
         """<p>Updates the information specified for an on-call rotation.</p>
 
         Args:
-            rotation_id: <p>The Amazon Resource Name (ARN) of the rotation to update.</p>
-            contact_ids: <p>The Amazon Resource Names (ARNs) of the contacts to include in the updated rotation. </p> <note> <p>Only the <code>PERSONAL</code> contact type is supported. The contact types <code>ESCALATION</code> and <code>ONCALL_SCHEDULE</code> are not supported for this operation. </p> </note> <p>The order in which you list the contacts is their shift order in the rotation schedule.</p>
-            start_time: <p>The date and time the rotation goes into effect.</p>
-            time_zone_id: <p>The time zone to base the updated rotation’s activity on, in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see the <a href="https://www.iana.org/time-zones">Time Zone Database</a> on the IANA website.</p> <note> <p>Designators for time zones that don’t support Daylight Savings Time Rules, such as Pacific Standard Time (PST), aren't supported.</p> </note>
-            recurrence: <p>Information about how long the updated rotation lasts before restarting at the beginning of the shift order.</p>
+            rotation_id (str): <p>The Amazon Resource Name (ARN) of the rotation to update.</p>
+            contact_ids (list[str], optional): <p>The Amazon Resource Names (ARNs) of the contacts to include in the updated rotation. </p> <note> <p>Only the <code>PERSONAL</code> contact type is supported. The contact types <code>ESCALATION</code> and <code>ONCALL_SCHEDULE</code> are not supported for this operation. </p> </note> <p>The order in which you list the contacts is their shift order in the rotation schedule.</p>
+            start_time (datetime.datetime, optional): <p>The date and time the rotation goes into effect.</p>
+            time_zone_id (str, optional): <p>The time zone to base the updated rotation’s activity on, in Internet Assigned Numbers Authority (IANA) format. For example: "America/Los_Angeles", "UTC", or "Asia/Seoul". For more information, see the <a href="https://www.iana.org/time-zones">Time Zone Database</a> on the IANA website.</p> <note> <p>Designators for time zones that don’t support Daylight Savings Time Rules, such as Pacific Standard Time (PST), aren't supported.</p> </note>
+            recurrence (capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings): <p>Information about how long the updated rotation lasts before restarting at the beginning of the shift order.</p>
 
         Raises:
             capo_ssm_contacts.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this operation.</p>

@@ -44,9 +44,9 @@ class Listing:
         """<p>Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain.</p>
-            identifier: <p>The ID of the listing.</p>
-            listing_revision: <p>The revision of the listing.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain.</p>
+            identifier (str): <p>The ID of the listing.</p>
+            listing_revision (str, optional): <p>The revision of the listing.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -108,8 +108,8 @@ class Listing:
         """<p>Deletes a listing (a record of an asset at a given time).</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain.</p>
-            identifier: <p>The ID of the listing to be deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain.</p>
+            identifier (str): <p>The ID of the listing to be deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -168,9 +168,9 @@ class AsyncListing:
         """<p>Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain.</p>
-            identifier: <p>The ID of the listing.</p>
-            listing_revision: <p>The revision of the listing.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain.</p>
+            identifier (str): <p>The ID of the listing.</p>
+            listing_revision (str, optional): <p>The revision of the listing.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -233,8 +233,8 @@ class AsyncListing:
         """<p>Deletes a listing (a record of an asset at a given time).</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain.</p>
-            identifier: <p>The ID of the listing to be deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain.</p>
+            identifier (str): <p>The ID of the listing to be deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -92,21 +92,21 @@ class TrainingResource:
         """<p>Creates a fine-tuning job to customize a base model.</p> <p>You specify the base foundation model and the location of the training data. After the model-customization job completes successfully, your custom model resource will be ready to use. Amazon Bedrock returns validation loss metrics and output generations after the job completes. </p> <p>For information on the format of training and validation data, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html">Prepare the datasets</a>.</p> <p> Model-customization jobs are asynchronous and the completion time depends on the base model and the training/validation data size. To monitor a job, use the <code>GetModelCustomizationJob</code> operation to retrieve the job status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_name: <p>A name for the fine-tuning job.</p>
-            custom_model_name: <p>A name for the resulting custom model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            base_model_identifier: <p>Name of the base model.</p>
-            customization_type: <p>The customization type.</p>
-            custom_model_kms_key_id: <p>The custom model is encrypted at rest using this key.</p>
-            job_tags: <p>Tags to attach to the job.</p>
-            custom_model_tags: <p>Tags to attach to the resulting custom model.</p>
-            training_data_config: <p>Information about the training dataset.</p>
-            validation_data_config: <p>Information about the validation dataset. </p>
-            output_data_config: <p>S3 location for the output data.</p>
-            hyper_parameters: <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
-            vpc_config: <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
-            customization_config: <p>The customization configuration for the model customization job.</p>
+            job_name (str): <p>A name for the fine-tuning job.</p>
+            custom_model_name (str): <p>A name for the resulting custom model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            base_model_identifier (str): <p>Name of the base model.</p>
+            customization_type (capo_bedrock.types.customization_type.CustomizationType, optional): <p>The customization type.</p>
+            custom_model_kms_key_id (str, optional): <p>The custom model is encrypted at rest using this key.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the job.</p>
+            custom_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the resulting custom model.</p>
+            training_data_config (capo_bedrock.types.training_data_config.TrainingDataConfig): <p>Information about the training dataset.</p>
+            validation_data_config (capo_bedrock.types.validation_data_config.ValidationDataConfig, optional): <p>Information about the validation dataset. </p>
+            output_data_config (capo_bedrock.types.output_data_config.OutputDataConfig): <p>S3 location for the output data.</p>
+            hyper_parameters (dict[str, str], optional): <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
+            customization_config (capo_bedrock.types.customization_config.CustomizationConfig, optional): <p>The customization configuration for the model customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -192,7 +192,7 @@ class TrainingResource:
         """<p>Retrieves the properties associated with a model-customization job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Identifier for the customization job.</p>
+            job_identifier (str): <p>Identifier for the customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -262,14 +262,14 @@ class TrainingResource:
         """<p>Returns a list of model customization jobs that you have submitted. You can filter the jobs to return based on one or more criteria.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return customization jobs created after the specified time. </p>
-            creation_time_before: <p>Return customization jobs created before the specified time. </p>
-            status_equals: <p>Return customization jobs with the specified status. </p>
-            name_contains: <p>Return customization jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of jobs.</p>
-            sort_order: <p>The sort order of the results.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return customization jobs created after the specified time. </p>
+            creation_time_before (datetime.datetime, optional): <p>Return customization jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.fine_tuning_job_status.FineTuningJobStatus, optional): <p>Return customization jobs with the specified status. </p>
+            name_contains (str, optional): <p>Return customization jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order of the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -331,7 +331,7 @@ class TrainingResource:
         """<p>Stops an active model customization job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Job identifier of the job to stop.</p>
+            job_identifier (str): <p>Job identifier of the job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -412,21 +412,21 @@ class AsyncTrainingResource:
         """<p>Creates a fine-tuning job to customize a base model.</p> <p>You specify the base foundation model and the location of the training data. After the model-customization job completes successfully, your custom model resource will be ready to use. Amazon Bedrock returns validation loss metrics and output generations after the job completes. </p> <p>For information on the format of training and validation data, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html">Prepare the datasets</a>.</p> <p> Model-customization jobs are asynchronous and the completion time depends on the base model and the training/validation data size. To monitor a job, use the <code>GetModelCustomizationJob</code> operation to retrieve the job status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_name: <p>A name for the fine-tuning job.</p>
-            custom_model_name: <p>A name for the resulting custom model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            base_model_identifier: <p>Name of the base model.</p>
-            customization_type: <p>The customization type.</p>
-            custom_model_kms_key_id: <p>The custom model is encrypted at rest using this key.</p>
-            job_tags: <p>Tags to attach to the job.</p>
-            custom_model_tags: <p>Tags to attach to the resulting custom model.</p>
-            training_data_config: <p>Information about the training dataset.</p>
-            validation_data_config: <p>Information about the validation dataset. </p>
-            output_data_config: <p>S3 location for the output data.</p>
-            hyper_parameters: <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
-            vpc_config: <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
-            customization_config: <p>The customization configuration for the model customization job.</p>
+            job_name (str): <p>A name for the fine-tuning job.</p>
+            custom_model_name (str): <p>A name for the resulting custom model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            base_model_identifier (str): <p>Name of the base model.</p>
+            customization_type (capo_bedrock.types.customization_type.CustomizationType, optional): <p>The customization type.</p>
+            custom_model_kms_key_id (str, optional): <p>The custom model is encrypted at rest using this key.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the job.</p>
+            custom_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the resulting custom model.</p>
+            training_data_config (capo_bedrock.types.training_data_config.TrainingDataConfig): <p>Information about the training dataset.</p>
+            validation_data_config (capo_bedrock.types.validation_data_config.ValidationDataConfig, optional): <p>Information about the validation dataset. </p>
+            output_data_config (capo_bedrock.types.output_data_config.OutputDataConfig): <p>S3 location for the output data.</p>
+            hyper_parameters (dict[str, str], optional): <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
+            customization_config (capo_bedrock.types.customization_config.CustomizationConfig, optional): <p>The customization configuration for the model customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -513,7 +513,7 @@ class AsyncTrainingResource:
         """<p>Retrieves the properties associated with a model-customization job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Identifier for the customization job.</p>
+            job_identifier (str): <p>Identifier for the customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -584,14 +584,14 @@ class AsyncTrainingResource:
         """<p>Returns a list of model customization jobs that you have submitted. You can filter the jobs to return based on one or more criteria.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return customization jobs created after the specified time. </p>
-            creation_time_before: <p>Return customization jobs created before the specified time. </p>
-            status_equals: <p>Return customization jobs with the specified status. </p>
-            name_contains: <p>Return customization jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of jobs.</p>
-            sort_order: <p>The sort order of the results.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return customization jobs created after the specified time. </p>
+            creation_time_before (datetime.datetime, optional): <p>Return customization jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.fine_tuning_job_status.FineTuningJobStatus, optional): <p>Return customization jobs with the specified status. </p>
+            name_contains (str, optional): <p>Return customization jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order of the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -654,7 +654,7 @@ class AsyncTrainingResource:
         """<p>Stops an active model customization job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Job identifier of the job to stop.</p>
+            job_identifier (str): <p>Job identifier of the job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

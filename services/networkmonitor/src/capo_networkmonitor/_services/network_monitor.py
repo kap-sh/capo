@@ -211,7 +211,7 @@ class NetworkMonitorClient:
         """<p>Lists the tags assigned to this resource.</p>
 
         Args:
-            resource_arn: <p>The </p>
+            resource_arn (str): <p>The </p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -262,8 +262,8 @@ class NetworkMonitorClient:
         """<p>Adds key-value pairs to a monitor or probe.</p>
 
         Args:
-            resource_arn: <p>The ARN of the monitor or probe to tag.</p>
-            tags: <p>The list of key-value pairs assigned to the monitor or probe.</p>
+            resource_arn (str): <p>The ARN of the monitor or probe to tag.</p>
+            tags (dict[str, str]): <p>The list of key-value pairs assigned to the monitor or probe.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -315,8 +315,8 @@ class NetworkMonitorClient:
         """<p>Removes a key-value pair from a monitor or probe.</p>
 
         Args:
-            resource_arn: <p>The ARN of the monitor or probe that the tag should be removed from. </p>
-            tag_keys: <p>The key-value pa</p>
+            resource_arn (str): <p>The ARN of the monitor or probe that the tag should be removed from. </p>
+            tag_keys (list[str]): <p>The key-value pa</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -375,11 +375,11 @@ class NetworkMonitorClient:
         """<p>Creates a monitor between a source subnet and destination IP address. Within a monitor you'll create one or more probes that monitor network traffic between your source Amazon Web Services VPC subnets and your destination IP addresses. Each probe then aggregates and sends metrics to Amazon CloudWatch.</p> <p>You can also create a monitor with probes using this command. For each probe, you define the following:</p> <ul> <li> <p> <code>source</code>—The subnet IDs where the probes will be created.</p> </li> <li> <p> <code>destination</code>— The target destination IP address for the probe.</p> </li> <li> <p> <code>destinationPort</code>—Required only if the protocol is <code>TCP</code>.</p> </li> <li> <p> <code>protocol</code>—The communication protocol between the source and destination. This will be either <code>TCP</code> or <code>ICMP</code>.</p> </li> <li> <p> <code>packetSize</code>—The size of the packets. This must be a number between <code>56</code> and <code>8500</code>.</p> </li> <li> <p>(Optional) <code>tags</code> —Key-value pairs created and assigned to the probe.</p> </li> </ul>
 
         Args:
-            monitor_name: <p>The name identifying the monitor. It can contain only letters, underscores (_), or dashes (-), and can be up to 200 characters.</p>
-            probes: <p>Displays a list of all of the probes created for a monitor.</p>
-            aggregation_period: <p>The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either <code>30</code> or <code>60</code>. <code>60</code> is the default if no period is chosen.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
-            tags: <p>The list of key-value pairs created and assigned to the monitor.</p>
+            monitor_name (str): <p>The name identifying the monitor. It can contain only letters, underscores (_), or dashes (-), and can be up to 200 characters.</p>
+            probes (list[capo_networkmonitor.types.create_monitor_probe_input.CreateMonitorProbeInput], optional): <p>Displays a list of all of the probes created for a monitor.</p>
+            aggregation_period (int, optional): <p>The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either <code>30</code> or <code>60</code>. <code>60</code> is the default if no period is chosen.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+            tags (dict[str, str], optional): <p>The list of key-value pairs created and assigned to the monitor.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -438,7 +438,7 @@ class NetworkMonitorClient:
         """<p>Returns details about a specific monitor. </p> <p>This action requires the <code>monitorName</code> parameter. Run <code>ListMonitors</code> to get a list of monitor names. </p>
 
         Args:
-            monitor_name: <p>The name of the monitor that details are returned for.</p>
+            monitor_name (str): <p>The name of the monitor that details are returned for.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -488,8 +488,8 @@ class NetworkMonitorClient:
         """<p>Updates the <code>aggregationPeriod</code> for a monitor. Monitors support an <code>aggregationPeriod</code> of either <code>30</code> or <code>60</code> seconds. This action requires the <code>monitorName</code> and <code>probeId</code> parameter. Run <code>ListMonitors</code> to get a list of monitor names. </p>
 
         Args:
-            monitor_name: <p>The name of the monitor to update. </p>
-            aggregation_period: <p>The aggregation time, in seconds, to change to. This must be either <code>30</code> or <code>60</code>. </p>
+            monitor_name (str): <p>The name of the monitor to update. </p>
+            aggregation_period (int): <p>The aggregation time, in seconds, to change to. This must be either <code>30</code> or <code>60</code>. </p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -540,7 +540,7 @@ class NetworkMonitorClient:
         """<p>Deletes a specified monitor.</p> <p>This action requires the <code>monitorName</code> parameter. Run <code>ListMonitors</code> to get a list of monitor names. </p>
 
         Args:
-            monitor_name: <p>The name of the monitor to delete. </p>
+            monitor_name (str): <p>The name of the monitor to delete. </p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -595,9 +595,9 @@ class NetworkMonitorClient:
         """<p>Returns a list of all of your monitors.</p>
 
         Args:
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            state: <p>The list of all monitors and their states.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            state (str, optional): <p>The list of all monitors and their states.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -680,10 +680,10 @@ class NetworkMonitorClient:
         """<p>Create a probe within a monitor. Once you create a probe, and it begins monitoring your network traffic, you'll incur billing charges for that probe. This action requires the <code>monitorName</code> parameter. Run <code>ListMonitors</code> to get a list of monitor names. Note the name of the <code>monitorName</code> you want to create the probe for.</p>
 
         Args:
-            monitor_name: <p>The name of the monitor to associated with the probe. </p>
-            probe: <p>Describes the details of an individual probe for a monitor.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
-            tags: <p>The list of key-value pairs created and assigned to the probe.</p>
+            monitor_name (str): <p>The name of the monitor to associated with the probe. </p>
+            probe (capo_networkmonitor.types.probe_input.ProbeInput): <p>Describes the details of an individual probe for a monitor.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+            tags (dict[str, str], optional): <p>The list of key-value pairs created and assigned to the probe.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -740,8 +740,8 @@ class NetworkMonitorClient:
         """<p>Returns the details about a probe. This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. </p>
 
         Args:
-            monitor_name: <p>The name of the monitor associated with the probe. Run <code>ListMonitors</code> to get a list of monitor names.</p>
-            probe_id: <p>The ID of the probe to get information about. Run <code>GetMonitor</code> action to get a list of probes and probe IDs for the monitor.</p>
+            monitor_name (str): <p>The name of the monitor associated with the probe. Run <code>ListMonitors</code> to get a list of monitor names.</p>
+            probe_id (str): <p>The ID of the probe to get information about. Run <code>GetMonitor</code> action to get a list of probes and probe IDs for the monitor.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -801,13 +801,13 @@ class NetworkMonitorClient:
         """<p>Updates a monitor probe. This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. </p> <p>You can update the following para create a monitor with probes using this command. For each probe, you define the following:</p> <ul> <li> <p> <code>state</code>—The state of the probe.</p> </li> <li> <p> <code>destination</code>— The target destination IP address for the probe.</p> </li> <li> <p> <code>destinationPort</code>—Required only if the protocol is <code>TCP</code>.</p> </li> <li> <p> <code>protocol</code>—The communication protocol between the source and destination. This will be either <code>TCP</code> or <code>ICMP</code>.</p> </li> <li> <p> <code>packetSize</code>—The size of the packets. This must be a number between <code>56</code> and <code>8500</code>.</p> </li> <li> <p>(Optional) <code>tags</code> —Key-value pairs created and assigned to the probe.</p> </li> </ul>
 
         Args:
-            monitor_name: <p>The name of the monitor that the probe was updated for.</p>
-            probe_id: <p>The ID of the probe to update.</p>
-            state: <p>The state of the probe update.</p>
-            destination: <p>The updated IP address for the probe destination. This must be either an IPv4 or IPv6 address.</p>
-            destination_port: <p>The updated port for the probe destination. This is required only if the <code>protocol</code> is <code>TCP</code> and must be a number between <code>1</code> and <code>65536</code>.</p>
-            protocol: <p>The updated network protocol for the destination. This can be either <code>TCP</code> or <code>ICMP</code>. If the protocol is <code>TCP</code>, then <code>port</code> is also required.</p>
-            packet_size: <p>he updated packets size for network traffic between the source and destination. This must be a number between <code>56</code> and <code>8500</code>.</p>
+            monitor_name (str): <p>The name of the monitor that the probe was updated for.</p>
+            probe_id (str): <p>The ID of the probe to update.</p>
+            state (capo_networkmonitor.types.probe_state.ProbeState, optional): <p>The state of the probe update.</p>
+            destination (str, optional): <p>The updated IP address for the probe destination. This must be either an IPv4 or IPv6 address.</p>
+            destination_port (int, optional): <p>The updated port for the probe destination. This is required only if the <code>protocol</code> is <code>TCP</code> and must be a number between <code>1</code> and <code>65536</code>.</p>
+            protocol (capo_networkmonitor.types.protocol.Protocol, optional): <p>The updated network protocol for the destination. This can be either <code>TCP</code> or <code>ICMP</code>. If the protocol is <code>TCP</code>, then <code>port</code> is also required.</p>
+            packet_size (int, optional): <p>he updated packets size for network traffic between the source and destination. This must be a number between <code>56</code> and <code>8500</code>.</p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -869,8 +869,8 @@ class NetworkMonitorClient:
         """<p>Deletes the specified probe. Once a probe is deleted you'll no longer incur any billing fees for that probe.</p> <p>This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. You can only delete a single probe at a time using this action. </p>
 
         Args:
-            monitor_name: <p>The name of the monitor to delete. </p>
-            probe_id: <p>The ID of the probe to delete. </p>
+            monitor_name (str): <p>The name of the monitor to delete. </p>
+            probe_id (str): <p>The ID of the probe to delete. </p>
 
         Raises:
             capo_networkmonitor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

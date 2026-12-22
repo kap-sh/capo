@@ -227,7 +227,7 @@ class AsyncMarketplaceCatalogClient:
         """<p>Returns metadata and content for multiple entities. This is the Batch version of the <code>DescribeEntity</code> API and uses the same IAM permission action as <code>DescribeEntity</code> API.</p>
 
         Args:
-            entity_request_list: <p>List of entity IDs and the catalogs the entities are present in.</p>
+            entity_request_list (list[capo_marketplace_catalog.types.entity_request.EntityRequest]): <p>List of entity IDs and the catalogs the entities are present in.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -277,8 +277,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Used to cancel an open change request. Must be sent before the status of the request changes to <code>APPLYING</code>, the final stage of completing your change request. You can describe a change during the 60-day request history retention period for API calls.</p>
 
         Args:
-            catalog: <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code>.</p>
-            change_set_id: <p>Required. The unique identifier of the <code>StartChangeSet</code> request that you want to cancel.</p>
+            catalog (str): <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code>.</p>
+            change_set_id (str): <p>Required. The unique identifier of the <code>StartChangeSet</code> request that you want to cancel.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -330,7 +330,7 @@ class AsyncMarketplaceCatalogClient:
         """<p>Deletes a resource-based policy on an entity that is identified by its resource ARN.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the entity resource that is associated with the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the entity resource that is associated with the resource policy.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -387,10 +387,10 @@ class AsyncMarketplaceCatalogClient:
         """<p>Returns the metadata and detailed results of a single assessment, including the framework that was evaluated, the overall assessment result, and a paginated list of individual control evaluation results.</p> <p>To list available assessments before describing one, use the <code>ListAssessments</code> action.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            assessment_identifier: <p>The unique identifier of the assessment to describe. You can provide either the assessment ID (for example, <code>assessment-12345</code>) or the full assessment ARN (for example, <code>arn:aws:aws-marketplace:us-east-1::AWSMarketplace/Assessment/assessment-12345</code>).</p>
-            max_results: <p>Specifies the upper limit of <code>ControlAssessment</code> elements returned on a single page. If a value isn't provided, the default value is 50. Valid values range from 1 to 100.</p>
-            next_token: <p>The value of the next token, if it exists. <code>null</code> if there are no more results.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            assessment_identifier (str): <p>The unique identifier of the assessment to describe. You can provide either the assessment ID (for example, <code>assessment-12345</code>) or the full assessment ARN (for example, <code>arn:aws:aws-marketplace:us-east-1::AWSMarketplace/Assessment/assessment-12345</code>).</p>
+            max_results (int, optional): <p>Specifies the upper limit of <code>ControlAssessment</code> elements returned on a single page. If a value isn't provided, the default value is 50. Valid values range from 1 to 100.</p>
+            next_token (str, optional): <p>The value of the next token, if it exists. <code>null</code> if there are no more results.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -476,8 +476,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Provides information about a given change set.</p>
 
         Args:
-            catalog: <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            change_set_id: <p>Required. The unique identifier for the <code>StartChangeSet</code> request that you want to describe the details for.</p>
+            catalog (str): <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            change_set_id (str): <p>Required. The unique identifier for the <code>StartChangeSet</code> request that you want to describe the details for.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -531,8 +531,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Returns the metadata and content of the entity.</p>
 
         Args:
-            catalog: <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            entity_id: <p>Required. The unique ID of the entity to describe.</p>
+            catalog (str): <p>Required. The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            entity_id (str): <p>Required. The unique ID of the entity to describe.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -584,7 +584,7 @@ class AsyncMarketplaceCatalogClient:
         """<p>Gets a resource-based policy of an entity that is identified by its resource ARN.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the entity resource that is associated with the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the entity resource that is associated with the resource policy.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -649,12 +649,12 @@ class AsyncMarketplaceCatalogClient:
         """<p>Returns a paginated list of assessments associated with an entity or change set in AWS Marketplace. An <i>assessment</i> is the result of evaluating a product or change set against a framework, such as AMI Security or Container Security.</p> <p>Use the <code>AssessmentTargetFilter</code> to scope results to a specific entity or change set, and use <code>FrameworkFilters</code> to scope results to a single framework. To retrieve detailed control-level results for an individual assessment, use the <code>DescribeAssessment</code> action.</p> <p>Results are sorted by assessment creation time in descending order.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            framework_id: <p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>. Required when you use <code>EntityIds</code> in <code>AssessmentTargetFilter</code>.</p>
-            assessment_target_filter: <p>Filters the list of assessments to those performed against a specific entity or change set.</p>
-            framework_filters: <p>Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.</p>
-            max_results: <p>Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.</p>
-            next_token: <p>The value of the next token, if it exists. <code>null</code> if there are no more results.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            framework_id (str, optional): <p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>. Required when you use <code>EntityIds</code> in <code>AssessmentTargetFilter</code>.</p>
+            assessment_target_filter (capo_marketplace_catalog.types.assessment_target_filter.AssessmentTargetFilter, optional): <p>Filters the list of assessments to those performed against a specific entity or change set.</p>
+            framework_filters (capo_marketplace_catalog.types.framework_filters.FrameworkFilters, optional): <p>Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.</p>
+            max_results (int, optional): <p>Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.</p>
+            next_token (str, optional): <p>The value of the next token, if it exists. <code>null</code> if there are no more results.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -763,11 +763,11 @@ class AsyncMarketplaceCatalogClient:
         """<p>Returns the list of change sets owned by the account being used to make the call. You can filter this list by providing any combination of <code>entityId</code>, <code>ChangeSetName</code>, and status. If you provide more than one filter, the API operation applies a logical AND between the filters.</p> <p>You can describe a change during the 60-day request history retention period for API calls.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            filter_list: <p>An array of filter objects.</p>
-            sort: <p>An object that contains two attributes, <code>SortBy</code> and <code>SortOrder</code>.</p>
-            max_results: <p>The maximum number of results returned by a single call. This value must be provided in the next call to retrieve the next set of results. By default, this value is 20.</p>
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            filter_list (list[capo_marketplace_catalog.types.filter.Filter], optional): <p>An array of filter objects.</p>
+            sort (capo_marketplace_catalog.types.sort.Sort, optional): <p>An object that contains two attributes, <code>SortBy</code> and <code>SortOrder</code>.</p>
+            max_results (int, optional): <p>The maximum number of results returned by a single call. This value must be provided in the next call to retrieve the next set of results. By default, this value is 20.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -878,15 +878,15 @@ class AsyncMarketplaceCatalogClient:
         """<p>Provides the list of entities of a given type.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            entity_type: <p>The type of entities to retrieve. Valid values are: <code>AmiProduct</code>, <code>ContainerProduct</code>, <code>DataProduct</code>, <code>SaaSProduct</code>, <code>ProcurementPolicy</code>, <code>Experience</code>, <code>Audience</code>, <code>BrandingSettings</code>, <code>Offer</code>, <code>OfferSet</code>, <code>Seller</code>, <code>ResaleAuthorization</code>, <code>Solution</code>, <code>SubsidiaryAuthorization</code>.</p>
-            filter_list: <p>An array of filter objects. Each filter object contains two attributes, <code>filterName</code> and <code>filterValues</code>.</p>
-            sort: <p>An object that contains two attributes, <code>SortBy</code> and <code>SortOrder</code>.</p>
-            next_token: <p>The value of the next token, if it exists. Null if there are no more results.</p>
-            max_results: <p>Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20.</p>
-            ownership_type: <p>Filters the returned set of entities based on their owner. The default is <code>SELF</code>. To list entities shared with you through AWS Resource Access Manager (AWS RAM), set to <code>SHARED</code>. Entities shared through the AWS Marketplace Catalog API <code>PutResourcePolicy</code> operation can't be discovered through the <code>SHARED</code> parameter.</p>
-            entity_type_filters: <p>A Union object containing filter shapes for all <code>EntityType</code>s. Each <code>EntityTypeFilter</code> shape will have filters applicable for that <code>EntityType</code> that can be used to search or filter entities.</p>
-            entity_type_sort: <p>A Union object containing <code>Sort</code> shapes for all <code>EntityType</code>s. Each <code>EntityTypeSort</code> shape will have <code>SortBy</code> and <code>SortOrder</code> applicable for fields on that <code>EntityType</code>. This can be used to sort the results of the filter query.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            entity_type (str): <p>The type of entities to retrieve. Valid values are: <code>AmiProduct</code>, <code>ContainerProduct</code>, <code>DataProduct</code>, <code>SaaSProduct</code>, <code>ProcurementPolicy</code>, <code>Experience</code>, <code>Audience</code>, <code>BrandingSettings</code>, <code>Offer</code>, <code>OfferSet</code>, <code>Seller</code>, <code>ResaleAuthorization</code>, <code>Solution</code>, <code>SubsidiaryAuthorization</code>.</p>
+            filter_list (list[capo_marketplace_catalog.types.filter.Filter], optional): <p>An array of filter objects. Each filter object contains two attributes, <code>filterName</code> and <code>filterValues</code>.</p>
+            sort (capo_marketplace_catalog.types.sort.Sort, optional): <p>An object that contains two attributes, <code>SortBy</code> and <code>SortOrder</code>.</p>
+            next_token (str, optional): <p>The value of the next token, if it exists. Null if there are no more results.</p>
+            max_results (int, optional): <p>Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20.</p>
+            ownership_type (capo_marketplace_catalog.types.ownership_type.OwnershipType, optional): <p>Filters the returned set of entities based on their owner. The default is <code>SELF</code>. To list entities shared with you through AWS Resource Access Manager (AWS RAM), set to <code>SHARED</code>. Entities shared through the AWS Marketplace Catalog API <code>PutResourcePolicy</code> operation can't be discovered through the <code>SHARED</code> parameter.</p>
+            entity_type_filters (capo_marketplace_catalog.types.entity_type_filters.EntityTypeFilters, optional): <p>A Union object containing filter shapes for all <code>EntityType</code>s. Each <code>EntityTypeFilter</code> shape will have filters applicable for that <code>EntityType</code> that can be used to search or filter entities.</p>
+            entity_type_sort (capo_marketplace_catalog.types.entity_type_sort.EntityTypeSort, optional): <p>A Union object containing <code>Sort</code> shapes for all <code>EntityType</code>s. Each <code>EntityTypeSort</code> shape will have <code>SortBy</code> and <code>SortOrder</code> applicable for fields on that <code>EntityType</code>. This can be used to sort the results of the filter query.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -999,7 +999,7 @@ class AsyncMarketplaceCatalogClient:
         """<p>Lists all tags that have been added to a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>
 
         Args:
-            resource_arn: <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to list tags on.</p>
+            resource_arn (str): <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to list tags on.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -1050,8 +1050,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Attaches a resource-based policy to an entity. Examples of an entity include: <code>AmiProduct</code> and <code>ContainerProduct</code>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the entity resource you want to associate with a resource policy.</p>
-            policy: <p>The policy document to set; formatted in JSON.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the entity resource you want to associate with a resource policy.</p>
+            policy (str): <p>The policy document to set; formatted in JSON.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -1111,12 +1111,12 @@ class AsyncMarketplaceCatalogClient:
         """<p>Starts an assessment of a product entity against a framework. An <i>assessment</i> is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs.</p> <p>The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each control, use the <code>DescribeAssessment</code> action. To find assessments that you started earlier, use the <code>ListAssessments</code> action.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            client_token: <p>A unique token to identify the request to ensure idempotency.</p>
-            framework_id: <p>The unique identifier of the framework that defines the controls to run.</p>
-            entity_id: <p>The unique ID of the product entity to assess.</p>
-            controls: <p>The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls.</p>
-            tags: <p>A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            client_token (str, optional): <p>A unique token to identify the request to ensure idempotency.</p>
+            framework_id (str): <p>The unique identifier of the framework that defines the controls to run.</p>
+            entity_id (str): <p>The unique ID of the product entity to assess.</p>
+            controls (list[capo_marketplace_catalog.types.control_input.ControlInput], optional): <p>The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls.</p>
+            tags (dict[str, str], optional): <p>A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -1188,12 +1188,12 @@ class AsyncMarketplaceCatalogClient:
         """<p>Allows you to request changes for your entities. Within a single <code>ChangeSet</code>, you can't start the same change type against the same entity multiple times. Additionally, when a <code>ChangeSet</code> is running, all the entities targeted by the different changes are locked until the change set has completed (either succeeded, cancelled, or failed). If you try to start a change set containing a change against an entity that is already locked, you will receive a <code>ResourceInUseException</code> error.</p> <p>For example, you can't start the <code>ChangeSet</code> described in the <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_StartChangeSet.html#API_StartChangeSet_Examples">example</a> later in this topic because it contains two changes to run the same change type (<code>AddRevisions</code>) against the same entity (<code>entity-id@1</code>).</p> <p>For more information about working with change sets, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets"> Working with change sets</a>. For information about change types for single-AMI products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#working-with-single-AMI-products">Working with single-AMI products</a>. Also, for more information about change types available for container-based products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/container-products.html#working-with-container-products">Working with container products</a>.</p> <p>To download "DetailsDocument" shapes, see <a href="https://github.com/awslabs/aws-marketplace-catalog-api-shapes-for-python">Python</a> and <a href="https://github.com/awslabs/aws-marketplace-catalog-api-shapes-for-java/tree/main">Java</a> shapes on GitHub.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            change_set: <p>Array of <code>change</code> object.</p>
-            change_set_name: <p>Optional case sensitive string of up to 100 ASCII characters. The change set name can be used to filter the list of change sets. </p>
-            client_request_token: <p>A unique token to identify the request to ensure idempotency.</p>
-            change_set_tags: <p>A list of objects specifying each key name and value for the <code>ChangeSetTags</code> property.</p>
-            intent: <p>The intent related to the request. The default is <code>APPLY</code>. To test your request before applying changes to your entities, use <code>VALIDATE</code>. This feature is currently available for adding versions to single-AMI products. For more information, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#ami-add-version">Add a new version</a>.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            change_set (list[capo_marketplace_catalog.types.change.Change]): <p>Array of <code>change</code> object.</p>
+            change_set_name (str, optional): <p>Optional case sensitive string of up to 100 ASCII characters. The change set name can be used to filter the list of change sets. </p>
+            client_request_token (str, optional): <p>A unique token to identify the request to ensure idempotency.</p>
+            change_set_tags (list[capo_marketplace_catalog.types.tag.Tag], optional): <p>A list of objects specifying each key name and value for the <code>ChangeSetTags</code> property.</p>
+            intent (capo_marketplace_catalog.types.intent.Intent, optional): <p>The intent related to the request. The default is <code>APPLY</code>. To test your request before applying changes to your entities, use <code>VALIDATE</code>. This feature is currently available for adding versions to single-AMI products. For more information, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#ami-add-version">Add a new version</a>.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -1256,8 +1256,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Tags a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>
 
         Args:
-            resource_arn: <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
-            tags: <p>Required. A list of objects specifying each key name and value. Number of objects allowed: 1-50.</p>
+            resource_arn (str): <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
+            tags (list[capo_marketplace_catalog.types.tag.Tag]): <p>Required. A list of objects specifying each key name and value. Number of objects allowed: 1-50.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
@@ -1309,8 +1309,8 @@ class AsyncMarketplaceCatalogClient:
         """<p>Removes a tag or list of tags from a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>
 
         Args:
-            resource_arn: <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
-            tag_keys: <p>Required. A list of key names of tags to be removed. Number of strings allowed: 0-256.</p>
+            resource_arn (str): <p>Required. The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
+            tag_keys (list[str]): <p>Required. A list of key names of tags to be removed. Number of strings allowed: 0-256.</p>
 
         Raises:
             capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>

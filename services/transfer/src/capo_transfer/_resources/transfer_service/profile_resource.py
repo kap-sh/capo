@@ -55,10 +55,10 @@ class ProfileResource:
         """<p>Creates the local or partner profile to use for AS2 transfers.</p>
 
         Args:
-            as2_id: <p>The <code>As2Id</code> is the <i>AS2-name</i>, as defined in the <a href="https://datatracker.ietf.org/doc/html/rfc4130">RFC 4130</a>. For inbound transfers, this is the <code>AS2-From</code> header for the AS2 messages sent from the partner. For outbound connectors, this is the <code>AS2-To</code> header for the AS2 messages sent to the partner using the <code>StartFileTransfer</code> API operation. This ID cannot include spaces.</p>
-            profile_type: <p>Determines the type of profile to create:</p> <ul> <li> <p>Specify <code>LOCAL</code> to create a local profile. A local profile represents the AS2-enabled Transfer Family server organization or party.</p> </li> <li> <p>Specify <code>PARTNER</code> to create a partner profile. A partner profile represents a remote organization, external to Transfer Family.</p> </li> </ul>
-            certificate_ids: <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
-            tags: <p>Key-value pairs that can be used to group and search for AS2 profiles.</p>
+            as2_id (str): <p>The <code>As2Id</code> is the <i>AS2-name</i>, as defined in the <a href="https://datatracker.ietf.org/doc/html/rfc4130">RFC 4130</a>. For inbound transfers, this is the <code>AS2-From</code> header for the AS2 messages sent from the partner. For outbound connectors, this is the <code>AS2-To</code> header for the AS2 messages sent to the partner using the <code>StartFileTransfer</code> API operation. This ID cannot include spaces.</p>
+            profile_type (capo_transfer.types.profile_type.ProfileType): <p>Determines the type of profile to create:</p> <ul> <li> <p>Specify <code>LOCAL</code> to create a local profile. A local profile represents the AS2-enabled Transfer Family server organization or party.</p> </li> <li> <p>Specify <code>PARTNER</code> to create a partner profile. A partner profile represents a remote organization, external to Transfer Family.</p> </li> </ul>
+            certificate_ids (list[str], optional): <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
+            tags (list[capo_transfer.types.tag.Tag], optional): <p>Key-value pairs that can be used to group and search for AS2 profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -112,7 +112,7 @@ class ProfileResource:
         """<p>Returns the details of the profile that's specified by the <code>ProfileId</code>.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile that you want described.</p>
+            profile_id (str): <p>The identifier of the profile that you want described.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -163,8 +163,8 @@ class ProfileResource:
         """<p>Updates some of the parameters for an existing profile. Provide the <code>ProfileId</code> for the profile that you want to update, along with the new values for the parameters to update.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile object that you are updating.</p>
-            certificate_ids: <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
+            profile_id (str): <p>The identifier of the profile object that you are updating.</p>
+            certificate_ids (list[str], optional): <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -215,7 +215,7 @@ class ProfileResource:
         """<p>Deletes the profile that's specified in the <code>ProfileId</code> parameter.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile that you are deleting.</p>
+            profile_id (str): <p>The identifier of the profile that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -263,9 +263,9 @@ class ProfileResource:
         """<p>Returns a list of the profiles for your system. If you want to limit the results to a certain number, supply a value for the <code>MaxResults</code> parameter. If you ran the command previously and received a value for <code>NextToken</code>, you can supply that value to continue listing profiles from where you left off.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>When there are additional results that were not returned, a <code>NextToken</code> parameter is returned. You can use that value for a subsequent call to <code>ListProfiles</code> to continue listing results.</p>
-            profile_type: <p>Indicates whether to list only <code>LOCAL</code> type profiles or only <code>PARTNER</code> type profiles. If not supplied in the request, the command lists all types of profiles.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>When there are additional results that were not returned, a <code>NextToken</code> parameter is returned. You can use that value for a subsequent call to <code>ListProfiles</code> to continue listing results.</p>
+            profile_type (capo_transfer.types.profile_type.ProfileType, optional): <p>Indicates whether to list only <code>LOCAL</code> type profiles or only <code>PARTNER</code> type profiles. If not supplied in the request, the command lists all types of profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -328,10 +328,10 @@ class AsyncProfileResource:
         """<p>Creates the local or partner profile to use for AS2 transfers.</p>
 
         Args:
-            as2_id: <p>The <code>As2Id</code> is the <i>AS2-name</i>, as defined in the <a href="https://datatracker.ietf.org/doc/html/rfc4130">RFC 4130</a>. For inbound transfers, this is the <code>AS2-From</code> header for the AS2 messages sent from the partner. For outbound connectors, this is the <code>AS2-To</code> header for the AS2 messages sent to the partner using the <code>StartFileTransfer</code> API operation. This ID cannot include spaces.</p>
-            profile_type: <p>Determines the type of profile to create:</p> <ul> <li> <p>Specify <code>LOCAL</code> to create a local profile. A local profile represents the AS2-enabled Transfer Family server organization or party.</p> </li> <li> <p>Specify <code>PARTNER</code> to create a partner profile. A partner profile represents a remote organization, external to Transfer Family.</p> </li> </ul>
-            certificate_ids: <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
-            tags: <p>Key-value pairs that can be used to group and search for AS2 profiles.</p>
+            as2_id (str): <p>The <code>As2Id</code> is the <i>AS2-name</i>, as defined in the <a href="https://datatracker.ietf.org/doc/html/rfc4130">RFC 4130</a>. For inbound transfers, this is the <code>AS2-From</code> header for the AS2 messages sent from the partner. For outbound connectors, this is the <code>AS2-To</code> header for the AS2 messages sent to the partner using the <code>StartFileTransfer</code> API operation. This ID cannot include spaces.</p>
+            profile_type (capo_transfer.types.profile_type.ProfileType): <p>Determines the type of profile to create:</p> <ul> <li> <p>Specify <code>LOCAL</code> to create a local profile. A local profile represents the AS2-enabled Transfer Family server organization or party.</p> </li> <li> <p>Specify <code>PARTNER</code> to create a partner profile. A partner profile represents a remote organization, external to Transfer Family.</p> </li> </ul>
+            certificate_ids (list[str], optional): <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
+            tags (list[capo_transfer.types.tag.Tag], optional): <p>Key-value pairs that can be used to group and search for AS2 profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -386,7 +386,7 @@ class AsyncProfileResource:
         """<p>Returns the details of the profile that's specified by the <code>ProfileId</code>.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile that you want described.</p>
+            profile_id (str): <p>The identifier of the profile that you want described.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -438,8 +438,8 @@ class AsyncProfileResource:
         """<p>Updates some of the parameters for an existing profile. Provide the <code>ProfileId</code> for the profile that you want to update, along with the new values for the parameters to update.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile object that you are updating.</p>
-            certificate_ids: <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
+            profile_id (str): <p>The identifier of the profile object that you are updating.</p>
+            certificate_ids (list[str], optional): <p>An array of identifiers for the imported certificates. You use this identifier for working with profiles and partner profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -491,7 +491,7 @@ class AsyncProfileResource:
         """<p>Deletes the profile that's specified in the <code>ProfileId</code> parameter.</p>
 
         Args:
-            profile_id: <p>The identifier of the profile that you are deleting.</p>
+            profile_id (str): <p>The identifier of the profile that you are deleting.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>
@@ -540,9 +540,9 @@ class AsyncProfileResource:
         """<p>Returns a list of the profiles for your system. If you want to limit the results to a certain number, supply a value for the <code>MaxResults</code> parameter. If you ran the command previously and received a value for <code>NextToken</code>, you can supply that value to continue listing profiles from where you left off.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>When there are additional results that were not returned, a <code>NextToken</code> parameter is returned. You can use that value for a subsequent call to <code>ListProfiles</code> to continue listing results.</p>
-            profile_type: <p>Indicates whether to list only <code>LOCAL</code> type profiles or only <code>PARTNER</code> type profiles. If not supplied in the request, the command lists all types of profiles.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>When there are additional results that were not returned, a <code>NextToken</code> parameter is returned. You can use that value for a subsequent call to <code>ListProfiles</code> to continue listing results.</p>
+            profile_type (capo_transfer.types.profile_type.ProfileType, optional): <p>Indicates whether to list only <code>LOCAL</code> type profiles or only <code>PARTNER</code> type profiles. If not supplied in the request, the command lists all types of profiles.</p>
 
         Raises:
             capo_transfer.errors.internal_service_error.InternalServiceError: <p>This exception is thrown when an error occurs in the Transfer Family service.</p>

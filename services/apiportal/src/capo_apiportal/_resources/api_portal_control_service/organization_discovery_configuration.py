@@ -60,10 +60,10 @@ class OrganizationDiscoveryConfiguration:
         """Creates or updates the organization-wide discovery configuration. This is a singleton per organization. Only the organization management account and registered delegated administrators may call this operation.
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            exclusion_filters: Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
-            discovery_filters: The accounts or organizational units to include in or exclude from discovery.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            exclusion_filters (capo_apiportal.types.discovery_exclusion_filters.DiscoveryExclusionFilters, optional): Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
+            discovery_filters (capo_apiportal.types.organization_discovery_filters.OrganizationDiscoveryFilters, optional): The accounts or organizational units to include in or exclude from discovery.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -215,10 +215,10 @@ class AsyncOrganizationDiscoveryConfiguration:
         """Creates or updates the organization-wide discovery configuration. This is a singleton per organization. Only the organization management account and registered delegated administrators may call this operation.
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            exclusion_filters: Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
-            discovery_filters: The accounts or organizational units to include in or exclude from discovery.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            exclusion_filters (capo_apiportal.types.discovery_exclusion_filters.DiscoveryExclusionFilters, optional): Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
+            discovery_filters (capo_apiportal.types.organization_discovery_filters.OrganizationDiscoveryFilters, optional): The accounts or organizational units to include in or exclude from discovery.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

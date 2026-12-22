@@ -86,16 +86,16 @@ class WorkflowStep:
         """<p>Create a step in the migration workflow.</p>
 
         Args:
-            name: <p>The name of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            description: <p>The description of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on source or target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The key value pairs added for the expected output.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
+            name (str): <p>The name of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_action_type (str): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on source or target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The key value pairs added for the expected output.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -162,9 +162,9 @@ class WorkflowStep:
         """<p>Get a step in the migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -241,18 +241,18 @@ class WorkflowStep:
         """<p>Update a step in a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the step.</p>
-            description: <p>The description of the step.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on the source and target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The outputs of a step.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
-            status: <p>The status of the step.</p>
+            id (str): <p>The ID of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            step_action_type (str, optional): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on the source and target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The outputs of a step.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
+            status (str, optional): <p>The status of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -324,9 +324,9 @@ class WorkflowStep:
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
 
         Args:
-            id: <p>The ID of the step you want to delete.</p>
-            step_group_id: <p>The ID of the step group that contains the step you want to delete.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step you want to delete.</p>
+            step_group_id (str): <p>The ID of the step group that contains the step you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -384,10 +384,10 @@ class WorkflowStep:
         """<p>List the steps in a workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -442,9 +442,9 @@ class WorkflowStep:
         """<p>Retry a failed step in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -520,16 +520,16 @@ class AsyncWorkflowStep:
         """<p>Create a step in the migration workflow.</p>
 
         Args:
-            name: <p>The name of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            description: <p>The description of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on source or target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The key value pairs added for the expected output.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
+            name (str): <p>The name of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_action_type (str): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on source or target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The key value pairs added for the expected output.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -597,9 +597,9 @@ class AsyncWorkflowStep:
         """<p>Get a step in the migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -677,18 +677,18 @@ class AsyncWorkflowStep:
         """<p>Update a step in a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the step.</p>
-            description: <p>The description of the step.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on the source and target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The outputs of a step.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
-            status: <p>The status of the step.</p>
+            id (str): <p>The ID of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            step_action_type (str, optional): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on the source and target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The outputs of a step.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
+            status (str, optional): <p>The status of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -761,9 +761,9 @@ class AsyncWorkflowStep:
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
 
         Args:
-            id: <p>The ID of the step you want to delete.</p>
-            step_group_id: <p>The ID of the step group that contains the step you want to delete.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step you want to delete.</p>
+            step_group_id (str): <p>The ID of the step group that contains the step you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -822,10 +822,10 @@ class AsyncWorkflowStep:
         """<p>List the steps in a workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -881,9 +881,9 @@ class AsyncWorkflowStep:
         """<p>Retry a failed step in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -288,12 +288,12 @@ class EntityResolutionClient:
         """<p>Adds a policy statement object. To retrieve a list of existing policy statements, use the <code>GetPolicy</code> API.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource that will be accessed by the principal.</p>
-            statement_id: <p>A statement identifier that differentiates the statement from others in the same policy.</p>
-            effect: <p>Determines whether the permissions specified in the policy are to be allowed (<code>Allow</code>) or denied (<code>Deny</code>).</p> <important> <p> If you set the value of the <code>effect</code> parameter to <code>Deny</code> for the <code>AddPolicyStatement</code> operation, you must also set the value of the <code>effect</code> parameter in the <code>policy</code> to <code>Deny</code> for the <code>PutPolicy</code> operation.</p> </important>
-            action: <p>The action that the principal can use on the resource. </p> <p>For example, <code>entityresolution:GetIdMappingJob</code>, <code>entityresolution:GetMatchingJob</code>.</p>
-            principal: <p>The Amazon Web Services service or Amazon Web Services account that can access the resource defined as ARN.</p>
-            condition: <p>A set of condition keys that you can use in key policies.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource that will be accessed by the principal.</p>
+            statement_id (str): <p>A statement identifier that differentiates the statement from others in the same policy.</p>
+            effect (capo_entityresolution.types.statement_effect.StatementEffect): <p>Determines whether the permissions specified in the policy are to be allowed (<code>Allow</code>) or denied (<code>Deny</code>).</p> <important> <p> If you set the value of the <code>effect</code> parameter to <code>Deny</code> for the <code>AddPolicyStatement</code> operation, you must also set the value of the <code>effect</code> parameter in the <code>policy</code> to <code>Deny</code> for the <code>PutPolicy</code> operation.</p> </important>
+            action (list[str]): <p>The action that the principal can use on the resource. </p> <p>For example, <code>entityresolution:GetIdMappingJob</code>, <code>entityresolution:GetMatchingJob</code>.</p>
+            principal (list[str]): <p>The Amazon Web Services service or Amazon Web Services account that can access the resource defined as ARN.</p>
+            condition (str, optional): <p>A set of condition keys that you can use in key policies.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -351,9 +351,9 @@ class EntityResolutionClient:
         """<p>Deletes multiple unique IDs in a matching workflow.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
-            input_source: <p>The input source for the batch delete unique ID operation.</p>
-            unique_ids: <p>The unique IDs to delete.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
+            input_source (str, optional): <p>The input source for the batch delete unique ID operation.</p>
+            unique_ids (list[str]): <p>The unique IDs to delete.</p>
 
         Raises:
             capo_entityresolution.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Entity Resolution service. </p>
@@ -418,14 +418,14 @@ class EntityResolutionClient:
         """<p>Creates an <code>IdMappingWorkflow</code> object which stores the configuration of the data processing job to be run. Each <code>IdMappingWorkflow</code> must have a unique workflow name. To modify an existing workflow, use the UpdateIdMappingWorkflow API.</p> <important> <p>Incremental processing is not supported for ID mapping workflows. </p> </important>
 
         Args:
-            workflow_name: <p>The name of the workflow. There can't be multiple <code>IdMappingWorkflows</code> with the same name.</p>
-            description: <p>A description of the workflow.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            output_source_config: <p>A list of <code>IdMappingWorkflowOutputSource</code> objects, each of which contains fields <code>outputS3Path</code> and <code>KMSArn</code>.</p>
-            id_mapping_techniques: <p>An object which defines the ID mapping technique and any additional configurations.</p>
-            incremental_run_config: <p> The incremental run configuration for the ID mapping workflow.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            workflow_name (str): <p>The name of the workflow. There can't be multiple <code>IdMappingWorkflows</code> with the same name.</p>
+            description (str, optional): <p>A description of the workflow.</p>
+            input_source_config (list[capo_entityresolution.types.id_mapping_workflow_input_source.IdMappingWorkflowInputSource]): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            output_source_config (list[capo_entityresolution.types.id_mapping_workflow_output_source.IdMappingWorkflowOutputSource], optional): <p>A list of <code>IdMappingWorkflowOutputSource</code> objects, each of which contains fields <code>outputS3Path</code> and <code>KMSArn</code>.</p>
+            id_mapping_techniques (capo_entityresolution.types.id_mapping_techniques.IdMappingTechniques): <p>An object which defines the ID mapping technique and any additional configurations.</p>
+            incremental_run_config (capo_entityresolution.types.id_mapping_incremental_run_config.IdMappingIncrementalRunConfig, optional): <p> The incremental run configuration for the ID mapping workflow.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -501,13 +501,13 @@ class EntityResolutionClient:
         """<p>Creates an ID namespace object which will help customers provide metadata explaining their dataset and how to use it. Each ID namespace must have a unique name. To modify an existing ID namespace, use the UpdateIdNamespace API.</p>
 
         Args:
-            id_namespace_name: <p>The name of the ID namespace.</p>
-            description: <p>The description of the ID namespace.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            id_mapping_workflow_properties: <p>Determines the properties of <code>IdMappingWorflow</code> where this <code>IdNamespace</code> can be used as a <code>Source</code> or a <code>Target</code>.</p>
-            type: <p>The type of ID namespace. There are two types: <code>SOURCE</code> and <code>TARGET</code>. </p> <p>The <code>SOURCE</code> contains configurations for <code>sourceId</code> data that will be processed in an ID mapping workflow. </p> <p>The <code>TARGET</code> contains a configuration of <code>targetId</code> to which all <code>sourceIds</code> will resolve to.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access the resources defined in this <code>IdNamespace</code> on your behalf as part of the workflow run.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            id_namespace_name (str): <p>The name of the ID namespace.</p>
+            description (str, optional): <p>The description of the ID namespace.</p>
+            input_source_config (list[capo_entityresolution.types.id_namespace_input_source.IdNamespaceInputSource], optional): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            id_mapping_workflow_properties (list[capo_entityresolution.types.id_namespace_id_mapping_workflow_properties.IdNamespaceIdMappingWorkflowProperties], optional): <p>Determines the properties of <code>IdMappingWorflow</code> where this <code>IdNamespace</code> can be used as a <code>Source</code> or a <code>Target</code>.</p>
+            type (capo_entityresolution.types.id_namespace_type.IdNamespaceType): <p>The type of ID namespace. There are two types: <code>SOURCE</code> and <code>TARGET</code>. </p> <p>The <code>SOURCE</code> contains configurations for <code>sourceId</code> data that will be processed in an ID mapping workflow. </p> <p>The <code>TARGET</code> contains a configuration of <code>targetId</code> to which all <code>sourceIds</code> will resolve to.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access the resources defined in this <code>IdNamespace</code> on your behalf as part of the workflow run.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -579,14 +579,14 @@ class EntityResolutionClient:
         """<p>Creates a matching workflow that defines the configuration for a data processing job. The workflow name must be unique. To modify an existing workflow, use <code>UpdateMatchingWorkflow</code>. </p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
 
         Args:
-            workflow_name: <p>The name of the workflow. There can't be multiple <code>MatchingWorkflows</code> with the same name.</p>
-            description: <p>A description of the workflow.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            output_source_config: <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code>, <code>applyNormalization</code>, <code>KMSArn</code>, and <code>output</code>.</p>
-            resolution_techniques: <p>An object which defines the <code>resolutionType</code> and the <code>ruleBasedProperties</code>.</p>
-            incremental_run_config: <p>Optional. An object that defines the incremental run type. This object contains only the <code>incrementalRunType</code> field, which appears as "Automatic" in the console. </p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            workflow_name (str): <p>The name of the workflow. There can't be multiple <code>MatchingWorkflows</code> with the same name.</p>
+            description (str, optional): <p>A description of the workflow.</p>
+            input_source_config (list[capo_entityresolution.types.input_source.InputSource]): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            output_source_config (list[capo_entityresolution.types.output_source.OutputSource]): <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code>, <code>applyNormalization</code>, <code>KMSArn</code>, and <code>output</code>.</p>
+            resolution_techniques (capo_entityresolution.types.resolution_techniques.ResolutionTechniques): <p>An object which defines the <code>resolutionType</code> and the <code>ruleBasedProperties</code>.</p>
+            incremental_run_config (capo_entityresolution.types.incremental_run_config.IncrementalRunConfig, optional): <p>Optional. An object that defines the incremental run type. This object contains only the <code>incrementalRunType</code> field, which appears as "Automatic" in the console. </p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -651,10 +651,10 @@ class EntityResolutionClient:
         """<p>Creates a schema mapping, which defines the schema of the input customer records table. The <code>SchemaMapping</code> also provides Entity Resolution with some metadata about the table, such as the attribute types of the columns and which columns to match on.</p>
 
         Args:
-            schema_name: <p>The name of the schema. There can't be multiple <code>SchemaMappings</code> with the same name.</p>
-            description: <p>A description of the schema.</p>
-            mapped_input_fields: <p>A list of <code>MappedInputFields</code>. Each <code>MappedInputField</code> corresponds to a column the source data table, and contains column name plus additional information that Entity Resolution uses for matching.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            schema_name (str): <p>The name of the schema. There can't be multiple <code>SchemaMappings</code> with the same name.</p>
+            description (str, optional): <p>A description of the schema.</p>
+            mapped_input_fields (list[capo_entityresolution.types.schema_input_attribute.SchemaInputAttribute]): <p>A list of <code>MappedInputFields</code>. Each <code>MappedInputField</code> corresponds to a column the source data table, and contains column name plus additional information that Entity Resolution uses for matching.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -709,7 +709,7 @@ class EntityResolutionClient:
         """<p>Deletes the <code>IdMappingWorkflow</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a workflow with the given name does not exist.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow to be deleted.</p>
+            workflow_name (str): <p>The name of the workflow to be deleted.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -761,7 +761,7 @@ class EntityResolutionClient:
         """<p>Deletes the <code>IdNamespace</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if an ID namespace with the given name does not exist.</p>
 
         Args:
-            id_namespace_name: <p>The name of the ID namespace.</p>
+            id_namespace_name (str): <p>The name of the ID namespace.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -810,7 +810,7 @@ class EntityResolutionClient:
         """<p>Deletes the <code>MatchingWorkflow</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a workflow with the given name does not exist.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow to be retrieved.</p>
+            workflow_name (str): <p>The name of the workflow to be retrieved.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -861,8 +861,8 @@ class EntityResolutionClient:
         """<p>Deletes the policy statement.</p>
 
         Args:
-            arn: <p>The ARN of the resource for which the policy need to be deleted.</p>
-            statement_id: <p>A statement identifier that differentiates the statement from others in the same policy.</p>
+            arn (str): <p>The ARN of the resource for which the policy need to be deleted.</p>
+            statement_id (str): <p>A statement identifier that differentiates the statement from others in the same policy.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -913,7 +913,7 @@ class EntityResolutionClient:
         """<p>Deletes the <code>SchemaMapping</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a schema with the given name does not exist. This operation will fail if there is a <code>MatchingWorkflow</code> object that references the <code>SchemaMapping</code> in the workflow's <code>InputSourceConfig</code>.</p>
 
         Args:
-            schema_name: <p>The name of the schema to delete.</p>
+            schema_name (str): <p>The name of the schema to delete.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -967,9 +967,9 @@ class EntityResolutionClient:
         """<p>Generates or retrieves Match IDs for records using a rule-based matching workflow. When you call this operation, it processes your records against the workflow's matching rules to identify potential matches. For existing records, it retrieves their Match IDs and associated rules. For records without matches, it generates new Match IDs. The operation saves results to Amazon S3. </p> <p>The processing type (<code>processingType</code>) you choose affects both the accuracy and response time of the operation. Additional charges apply for each API call, whether made through the Entity Resolution console or directly via the API. The rule-based matching workflow must exist and be active before calling this operation.</p>
 
         Args:
-            workflow_name: <p> The name of the rule-based matching workflow.</p>
-            records: <p> The records to match.</p>
-            processing_type: <p>The processing mode that determines how Match IDs are generated and results are saved. Each mode provides different levels of accuracy, response time, and completeness of results.</p> <p>If not specified, defaults to <code>CONSISTENT</code>.</p> <p> <code>CONSISTENT</code>: Performs immediate lookup and matching against all existing records, with results saved synchronously. Provides highest accuracy but slower response time.</p> <p> <code>EVENTUAL</code> (shown as <i>Background</i> in the console): Performs initial match ID lookup or generation immediately, with record updates processed asynchronously in the background. Offers faster initial response time, with complete matching results available later in S3. </p> <p> <code>EVENTUAL_NO_LOOKUP</code> (shown as <i>Quick ID generation</i> in the console): Generates new match IDs without checking existing matches, with updates processed asynchronously. Provides fastest response time but should only be used for records known to be unique. </p> <note> <p>Advanced matching workflows don't support the <code>processingType</code> field.</p> </note>
+            workflow_name (str): <p> The name of the rule-based matching workflow.</p>
+            records (list[capo_entityresolution.types.record.Record]): <p> The records to match.</p>
+            processing_type (capo_entityresolution.types.processing_type.ProcessingType, optional): <p>The processing mode that determines how Match IDs are generated and results are saved. Each mode provides different levels of accuracy, response time, and completeness of results.</p> <p>If not specified, defaults to <code>CONSISTENT</code>.</p> <p> <code>CONSISTENT</code>: Performs immediate lookup and matching against all existing records, with results saved synchronously. Provides highest accuracy but slower response time.</p> <p> <code>EVENTUAL</code> (shown as <i>Background</i> in the console): Performs initial match ID lookup or generation immediately, with record updates processed asynchronously in the background. Offers faster initial response time, with complete matching results available later in S3. </p> <p> <code>EVENTUAL_NO_LOOKUP</code> (shown as <i>Quick ID generation</i> in the console): Generates new match IDs without checking existing matches, with updates processed asynchronously. Provides fastest response time but should only be used for records known to be unique. </p> <note> <p>Advanced matching workflows don't support the <code>processingType</code> field.</p> </note>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1032,8 +1032,8 @@ class EntityResolutionClient:
         """<p>Returns the status, metrics, and errors (if there are any) that are associated with a job.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
-            job_id: <p>The ID of the job.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
+            job_id (str): <p>The ID of the job.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1083,7 +1083,7 @@ class EntityResolutionClient:
         """<p>Returns the <code>IdMappingWorkflow</code> with a given name, if it exists.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1132,7 +1132,7 @@ class EntityResolutionClient:
         """<p>Returns the <code>IdNamespace</code> with a given name, if it exists.</p>
 
         Args:
-            id_namespace_name: <p>The name of the ID namespace.</p>
+            id_namespace_name (str): <p>The name of the ID namespace.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1183,9 +1183,9 @@ class EntityResolutionClient:
         """<p>Returns the corresponding Match ID of a customer record if the record has been processed in a rule-based matching workflow.</p> <p>You can call this API as a dry run of an incremental load on the rule-based matching workflow.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
-            record: <p>The record to fetch the Match ID for.</p>
-            apply_normalization: <p>Normalizes the attributes defined in the schema in the input data. For example, if an attribute has an <code>AttributeType</code> of <code>PHONE_NUMBER</code>, and the data in the input table is in a format of 1234567890, Entity Resolution will normalize this field in the output to (123)-456-7890.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
+            record (dict[str, str]): <p>The record to fetch the Match ID for.</p>
+            apply_normalization (bool, optional): <p>Normalizes the attributes defined in the schema in the input data. For example, if an attribute has an <code>AttributeType</code> of <code>PHONE_NUMBER</code>, and the data in the input table is in a format of 1234567890, Entity Resolution will normalize this field in the output to (123)-456-7890.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1247,8 +1247,8 @@ class EntityResolutionClient:
         """<p>Returns the status, metrics, and errors (if there are any) that are associated with a job.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
-            job_id: <p>The ID of the job.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
+            job_id (str): <p>The ID of the job.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1298,7 +1298,7 @@ class EntityResolutionClient:
         """<p>Returns the <code>MatchingWorkflow</code> with a given name, if it exists.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1347,7 +1347,7 @@ class EntityResolutionClient:
         """<p>Returns the resource-based policy.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource for which the policy need to be returned.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource for which the policy need to be returned.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1397,8 +1397,8 @@ class EntityResolutionClient:
         """<p>Returns the <code>ProviderService</code> of a given name.</p>
 
         Args:
-            provider_name: <p>The name of the provider. This name is typically the company name.</p>
-            provider_service_name: <p>The ARN (Amazon Resource Name) of the product that the provider service provides.</p>
+            provider_name (str): <p>The name of the provider. This name is typically the company name.</p>
+            provider_service_name (str): <p>The ARN (Amazon Resource Name) of the product that the provider service provides.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1448,7 +1448,7 @@ class EntityResolutionClient:
         """<p>Returns the SchemaMapping of a given name.</p>
 
         Args:
-            schema_name: <p>The name of the schema to be retrieved.</p>
+            schema_name (str): <p>The name of the schema to be retrieved.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1499,9 +1499,9 @@ class EntityResolutionClient:
         """<p>Lists all ID mapping jobs for a given workflow.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow to be retrieved.</p>
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            workflow_name (str): <p>The name of the workflow to be retrieved.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1579,8 +1579,8 @@ class EntityResolutionClient:
         """<p>Returns a list of all the <code>IdMappingWorkflows</code> that have been created for an Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1653,8 +1653,8 @@ class EntityResolutionClient:
         """<p>Returns a list of all ID namespaces.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of <code>IdNamespace</code> objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of <code>IdNamespace</code> objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1730,9 +1730,9 @@ class EntityResolutionClient:
         """<p>Lists all jobs for a given workflow.</p>
 
         Args:
-            workflow_name: <p>The name of the workflow to be retrieved.</p>
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            workflow_name (str): <p>The name of the workflow to be retrieved.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1810,8 +1810,8 @@ class EntityResolutionClient:
         """<p>Returns a list of all the <code>MatchingWorkflows</code> that have been created for an Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1887,9 +1887,9 @@ class EntityResolutionClient:
         """<p>Returns a list of all the <code>ProviderServices</code> that are available in this Amazon Web Services Region.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            provider_name: <p>The name of the provider. This name is typically the company name.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            provider_name (str, optional): <p>The name of the provider. This name is typically the company name.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1968,8 +1968,8 @@ class EntityResolutionClient:
         """<p>Returns a list of all the <code>SchemaMappings</code> that have been created for an Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2041,7 +2041,7 @@ class EntityResolutionClient:
         """<p>Displays the tags associated with an Entity Resolution resource. In Entity Resolution, <code>SchemaMapping</code>, and <code>MatchingWorkflow</code> can be tagged.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which you want to view tags.</p>
+            resource_arn (str): <p>The ARN of the resource for which you want to view tags.</p>
 
         Raises:
             capo_entityresolution.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Entity Resolution service. </p>
@@ -2090,9 +2090,9 @@ class EntityResolutionClient:
         """<p>Updates the resource-based policy.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource for which the policy needs to be updated.</p>
-            token: <p>A unique identifier for the current revision of the policy.</p>
-            policy: <p>The resource-based policy.</p> <important> <p>If you set the value of the <code>effect</code> parameter in the <code>policy</code> to <code>Deny</code> for the <code>PutPolicy</code> operation, you must also set the value of the <code>effect</code> parameter to <code>Deny</code> for the <code>AddPolicyStatement</code> operation.</p> </important>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource for which the policy needs to be updated.</p>
+            token (str, optional): <p>A unique identifier for the current revision of the policy.</p>
+            policy (str): <p>The resource-based policy.</p> <important> <p>If you set the value of the <code>effect</code> parameter in the <code>policy</code> to <code>Deny</code> for the <code>PutPolicy</code> operation, you must also set the value of the <code>effect</code> parameter to <code>Deny</code> for the <code>AddPolicyStatement</code> operation.</p> </important>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2149,9 +2149,9 @@ class EntityResolutionClient:
         """<p>Starts the <code>IdMappingJob</code> of a workflow. The workflow must have previously been created using the <code>CreateIdMappingWorkflow</code> endpoint.</p>
 
         Args:
-            workflow_name: <p>The name of the ID mapping job to be retrieved.</p>
-            output_source_config: <p>A list of <code>OutputSource</code> objects.</p>
-            job_type: <p> The job type for the ID mapping job.</p> <p>If the <code>jobType</code> value is set to <code>INCREMENTAL</code>, only new or changed data is processed since the last job run. This is the default value if the <code>CreateIdMappingWorkflow</code> API is configured with an <code>incrementalRunConfig</code>.</p> <p>If the <code>jobType</code> value is set to <code>BATCH</code>, all data is processed from the input source, regardless of previous job runs. This is the default value if the <code>CreateIdMappingWorkflow</code> API isn't configured with an <code>incrementalRunConfig</code>.</p> <p>If the <code>jobType</code> value is set to <code>DELETE_ONLY</code>, only deletion requests from <code>BatchDeleteUniqueIds</code> are processed.</p>
+            workflow_name (str): <p>The name of the ID mapping job to be retrieved.</p>
+            output_source_config (list[capo_entityresolution.types.id_mapping_job_output_source.IdMappingJobOutputSource], optional): <p>A list of <code>OutputSource</code> objects.</p>
+            job_type (capo_entityresolution.types.job_type.JobType, optional): <p> The job type for the ID mapping job.</p> <p>If the <code>jobType</code> value is set to <code>INCREMENTAL</code>, only new or changed data is processed since the last job run. This is the default value if the <code>CreateIdMappingWorkflow</code> API is configured with an <code>incrementalRunConfig</code>.</p> <p>If the <code>jobType</code> value is set to <code>BATCH</code>, all data is processed from the input source, regardless of previous job runs. This is the default value if the <code>CreateIdMappingWorkflow</code> API isn't configured with an <code>incrementalRunConfig</code>.</p> <p>If the <code>jobType</code> value is set to <code>DELETE_ONLY</code>, only deletion requests from <code>BatchDeleteUniqueIds</code> are processed.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2206,7 +2206,7 @@ class EntityResolutionClient:
         """<p>Starts the <code>MatchingJob</code> of a workflow. The workflow must have previously been created using the <code>CreateMatchingWorkflow</code> endpoint.</p>
 
         Args:
-            workflow_name: <p>The name of the matching job to be retrieved.</p>
+            workflow_name (str): <p>The name of the matching job to be retrieved.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2258,8 +2258,8 @@ class EntityResolutionClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified Entity Resolution resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Entity Resolution, <code>SchemaMapping</code> and <code>MatchingWorkflow</code> can be tagged. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which you want to view tags.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            resource_arn (str): <p>The ARN of the resource for which you want to view tags.</p>
+            tags (dict[str, str]): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_entityresolution.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Entity Resolution service. </p>
@@ -2308,8 +2308,8 @@ class EntityResolutionClient:
         """<p>Removes one or more tags from the specified Entity Resolution resource. In Entity Resolution, <code>SchemaMapping</code>, and <code>MatchingWorkflow</code> can be tagged.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which you want to untag.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource for which you want to untag.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_entityresolution.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Entity Resolution service. </p>
@@ -2370,13 +2370,13 @@ class EntityResolutionClient:
         """<p>Updates an existing <code>IdMappingWorkflow</code>. This method is identical to CreateIdMappingWorkflow, except it uses an HTTP <code>PUT</code> request instead of a <code>POST</code> request, and the <code>IdMappingWorkflow</code> must already exist for the method to succeed.</p> <important> <p>Incremental processing is not supported for ID mapping workflows. </p> </important>
 
         Args:
-            workflow_name: <p>The name of the workflow.</p>
-            description: <p>A description of the workflow.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            output_source_config: <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code> and <code>KMSArn</code>.</p>
-            id_mapping_techniques: <p>An object which defines the ID mapping technique and any additional configurations.</p>
-            incremental_run_config: <p> The incremental run configuration for the update ID mapping workflow.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access Amazon Web Services resources on your behalf.</p>
+            workflow_name (str): <p>The name of the workflow.</p>
+            description (str, optional): <p>A description of the workflow.</p>
+            input_source_config (list[capo_entityresolution.types.id_mapping_workflow_input_source.IdMappingWorkflowInputSource]): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            output_source_config (list[capo_entityresolution.types.id_mapping_workflow_output_source.IdMappingWorkflowOutputSource], optional): <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code> and <code>KMSArn</code>.</p>
+            id_mapping_techniques (capo_entityresolution.types.id_mapping_techniques.IdMappingTechniques): <p>An object which defines the ID mapping technique and any additional configurations.</p>
+            incremental_run_config (capo_entityresolution.types.id_mapping_incremental_run_config.IdMappingIncrementalRunConfig, optional): <p> The incremental run configuration for the update ID mapping workflow.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access Amazon Web Services resources on your behalf.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2447,11 +2447,11 @@ class EntityResolutionClient:
         """<p>Updates an existing ID namespace.</p>
 
         Args:
-            id_namespace_name: <p>The name of the ID namespace.</p>
-            description: <p>The description of the ID namespace.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            id_mapping_workflow_properties: <p>Determines the properties of <code>IdMappingWorkflow</code> where this <code>IdNamespace</code> can be used as a <code>Source</code> or a <code>Target</code>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access the resources defined in this <code>IdNamespace</code> on your behalf as part of a workflow run.</p>
+            id_namespace_name (str): <p>The name of the ID namespace.</p>
+            description (str, optional): <p>The description of the ID namespace.</p>
+            input_source_config (list[capo_entityresolution.types.id_namespace_input_source.IdNamespaceInputSource], optional): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            id_mapping_workflow_properties (list[capo_entityresolution.types.id_namespace_id_mapping_workflow_properties.IdNamespaceIdMappingWorkflowProperties], optional): <p>Determines the properties of <code>IdMappingWorkflow</code> where this <code>IdNamespace</code> can be used as a <code>Source</code> or a <code>Target</code>.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to access the resources defined in this <code>IdNamespace</code> on your behalf as part of a workflow run.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2518,13 +2518,13 @@ class EntityResolutionClient:
         """<p>Updates an existing matching workflow. The workflow must already exist for this operation to succeed.</p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
 
         Args:
-            workflow_name: <p>The name of the workflow to be retrieved.</p>
-            description: <p>A description of the workflow.</p>
-            input_source_config: <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
-            output_source_config: <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code>, <code>applyNormalization</code>, <code>KMSArn</code>, and <code>output</code>.</p>
-            resolution_techniques: <p>An object which defines the <code>resolutionType</code> and the <code>ruleBasedProperties</code>.</p>
-            incremental_run_config: <p>Optional. An object that defines the incremental run type. This object contains only the <code>incrementalRunType</code> field, which appears as "Automatic" in the console. </p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
+            workflow_name (str): <p>The name of the workflow to be retrieved.</p>
+            description (str, optional): <p>A description of the workflow.</p>
+            input_source_config (list[capo_entityresolution.types.input_source.InputSource]): <p>A list of <code>InputSource</code> objects, which have the fields <code>InputSourceARN</code> and <code>SchemaName</code>.</p>
+            output_source_config (list[capo_entityresolution.types.output_source.OutputSource]): <p>A list of <code>OutputSource</code> objects, each of which contains fields <code>outputS3Path</code>, <code>applyNormalization</code>, <code>KMSArn</code>, and <code>output</code>.</p>
+            resolution_techniques (capo_entityresolution.types.resolution_techniques.ResolutionTechniques): <p>An object which defines the <code>resolutionType</code> and the <code>ruleBasedProperties</code>.</p>
+            incremental_run_config (capo_entityresolution.types.incremental_run_config.IncrementalRunConfig, optional): <p>Optional. An object that defines the incremental run type. This object contains only the <code>incrementalRunType</code> field, which appears as "Automatic" in the console. </p> <important> <p>For workflows where <code>resolutionType</code> is <code>PROVIDER</code>, incremental processing is not supported. </p> </important>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role. Entity Resolution assumes this role to create resources on your behalf as part of workflow execution.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -2585,9 +2585,9 @@ class EntityResolutionClient:
         """<p>Updates a schema mapping.</p> <note> <p>A schema is immutable if it is being used by a workflow. Therefore, you can't update a schema mapping if it's associated with a workflow. </p> </note>
 
         Args:
-            schema_name: <p>The name of the schema. There can't be multiple <code>SchemaMappings</code> with the same name.</p>
-            description: <p>A description of the schema.</p>
-            mapped_input_fields: <p>A list of <code>MappedInputFields</code>. Each <code>MappedInputField</code> corresponds to a column the source data table, and contains column name plus additional information that Entity Resolution uses for matching.</p>
+            schema_name (str): <p>The name of the schema. There can't be multiple <code>SchemaMappings</code> with the same name.</p>
+            description (str, optional): <p>A description of the schema.</p>
+            mapped_input_fields (list[capo_entityresolution.types.schema_input_attribute.SchemaInputAttribute]): <p>A list of <code>MappedInputFields</code>. Each <code>MappedInputField</code> corresponds to a column the source data table, and contains column name plus additional information that Entity Resolution uses for matching.</p>
 
         Raises:
             capo_entityresolution.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

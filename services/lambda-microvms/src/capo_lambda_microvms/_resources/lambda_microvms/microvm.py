@@ -90,17 +90,17 @@ class Microvm:
         """<p>Runs a new MicroVM from the specified image. The MicroVM starts in PENDING state and transitions to RUNNING once provisioning completes. To connect, generate an authentication token using CreateMicrovmAuthToken.</p>
 
         Args:
-            ingress_network_connectors: <p>The list of ingress network connectors to configure for the MicroVM.</p>
-            egress_network_connectors: <p>The list of egress network connectors available to the MicroVM at runtime.</p>
-            image_identifier: <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
-            image_version: <p>The version of the MicroVM image to run.</p>
-            execution_role_arn: <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
-            idle_policy: <p>Configuration to control auto-suspend and auto-resume behavior.</p>
-            logging: <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
-            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
-            run_hook_payload: <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
-            maximum_duration_in_seconds: <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
+            ingress_network_connectors (list[str], optional): <p>The list of ingress network connectors to configure for the MicroVM.</p>
+            egress_network_connectors (list[str], optional): <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+            image_identifier (str): <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
+            image_version (str, optional): <p>The version of the MicroVM image to run.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
+            idle_policy (capo_lambda_microvms.types.idle_policy.IdlePolicy, optional): <p>Configuration to control auto-suspend and auto-resume behavior.</p>
+            logging (capo_lambda_microvms.types.logging.Logging, optional): <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            kms_key_identifier (str, optional): <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+            run_hook_payload (str, optional): <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
+            maximum_duration_in_seconds (int, optional): <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -182,7 +182,7 @@ class Microvm:
         """<p>Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to retrieve.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -233,7 +233,7 @@ class Microvm:
         """<p>Terminates a MicroVM. This operation is idempotent; terminating a MicroVM that has already been terminated succeeds without error.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to terminate.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to terminate.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -288,10 +288,10 @@ class Microvm:
         """<p>Lists MicroVMs in the account with optional filtering by image and version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>Optional filter to list only MicroVMs running the specified image.</p>
-            image_version: <p>Optional filter to list only MicroVMs running the specified image version.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str, optional): <p>Optional filter to list only MicroVMs running the specified image.</p>
+            image_version (str, optional): <p>Optional filter to list only MicroVMs running the specified image version.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -348,9 +348,9 @@ class Microvm:
         """<p>Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create an authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
-            allowed_ports: <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create an authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
+            allowed_ports (list[capo_lambda_microvms.types.port_specification.PortSpecification]): <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -413,8 +413,8 @@ class Microvm:
         """<p>Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create a shell authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the shell authentication token expires.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create a shell authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the shell authentication token expires.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -477,7 +477,7 @@ class Microvm:
         """<p>Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to resume.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to resume.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -527,7 +527,7 @@ class Microvm:
         """<p>Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to suspend.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to suspend.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -604,17 +604,17 @@ class AsyncMicrovm:
         """<p>Runs a new MicroVM from the specified image. The MicroVM starts in PENDING state and transitions to RUNNING once provisioning completes. To connect, generate an authentication token using CreateMicrovmAuthToken.</p>
 
         Args:
-            ingress_network_connectors: <p>The list of ingress network connectors to configure for the MicroVM.</p>
-            egress_network_connectors: <p>The list of egress network connectors available to the MicroVM at runtime.</p>
-            image_identifier: <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
-            image_version: <p>The version of the MicroVM image to run.</p>
-            execution_role_arn: <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
-            idle_policy: <p>Configuration to control auto-suspend and auto-resume behavior.</p>
-            logging: <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
-            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
-            run_hook_payload: <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
-            maximum_duration_in_seconds: <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
+            ingress_network_connectors (list[str], optional): <p>The list of ingress network connectors to configure for the MicroVM.</p>
+            egress_network_connectors (list[str], optional): <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+            image_identifier (str): <p>The identifier (ARN or ID) of the MicroVM image to run.</p>
+            image_version (str, optional): <p>The version of the MicroVM image to run.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
+            idle_policy (capo_lambda_microvms.types.idle_policy.IdlePolicy, optional): <p>Configuration to control auto-suspend and auto-resume behavior.</p>
+            logging (capo_lambda_microvms.types.logging.Logging, optional): <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            kms_key_identifier (str, optional): <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+            run_hook_payload (str, optional): <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
+            maximum_duration_in_seconds (int, optional): <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -697,7 +697,7 @@ class AsyncMicrovm:
         """<p>Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to retrieve.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to retrieve.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -749,7 +749,7 @@ class AsyncMicrovm:
         """<p>Terminates a MicroVM. This operation is idempotent; terminating a MicroVM that has already been terminated succeeds without error.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to terminate.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to terminate.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -805,10 +805,10 @@ class AsyncMicrovm:
         """<p>Lists MicroVMs in the account with optional filtering by image and version. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
-            image_identifier: <p>Optional filter to list only MicroVMs running the specified image.</p>
-            image_version: <p>Optional filter to list only MicroVMs running the specified image version.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The pagination token from a previous call. Use this token to retrieve the next page of results.</p>
+            image_identifier (str, optional): <p>Optional filter to list only MicroVMs running the specified image.</p>
+            image_version (str, optional): <p>Optional filter to list only MicroVMs running the specified image version.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -866,9 +866,9 @@ class AsyncMicrovm:
         """<p>Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create an authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
-            allowed_ports: <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create an authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the authentication token expires. Maximum: 60 minutes.</p>
+            allowed_ports (list[capo_lambda_microvms.types.port_specification.PortSpecification]): <p>The list of port specifications that the authentication token grants access to on the MicroVM.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -932,8 +932,8 @@ class AsyncMicrovm:
         """<p>Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to create a shell authentication token for.</p>
-            expiration_in_minutes: <p>The duration in minutes before the shell authentication token expires.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to create a shell authentication token for.</p>
+            expiration_in_minutes (int): <p>The duration in minutes before the shell authentication token expires.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -997,7 +997,7 @@ class AsyncMicrovm:
         """<p>Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to resume.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to resume.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1048,7 +1048,7 @@ class AsyncMicrovm:
         """<p>Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.</p>
 
         Args:
-            microvm_identifier: <p>The ID of the MicroVM to suspend.</p>
+            microvm_identifier (str): <p>The ID of the MicroVM to suspend.</p>
 
         Raises:
             capo_lambda_microvms.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

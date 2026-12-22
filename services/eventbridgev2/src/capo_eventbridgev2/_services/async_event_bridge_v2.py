@@ -294,12 +294,12 @@ class AsyncEventBridgeV2Client:
         """<p>Creates an event bus. Provisioning is asynchronous: the bus is returned in the CREATING state and transitions to ACTIVE when ready (see the EventBusActive waiter). Retries carrying the same ClientToken are idempotent.</p>
 
         Args:
-            name: <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
-            encryption_configuration: <p>Encryption configuration for an event bus.</p>
-            storage_configuration: <p>Event storage configuration for an event bus.</p>
-            tags: <p>Tags attached to a resource, as key-value pairs.</p>
-            client_token: <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+            name (str): <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            encryption_configuration (capo_eventbridgev2.types.encryption_configuration.EncryptionConfiguration, optional): <p>Encryption configuration for an event bus.</p>
+            storage_configuration (capo_eventbridgev2.types.storage_configuration.StorageConfiguration, optional): <p>Event storage configuration for an event bus.</p>
+            tags (dict[str, str], optional): <p>Tags attached to a resource, as key-value pairs.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -373,12 +373,12 @@ class AsyncEventBridgeV2Client:
         """<p>Creates an EventSource, which forwards events from an origin (an AWS service, a partner, or a third-party webhook provider) to an event bus. The event bus must be in the ACTIVE state. This operation is idempotent: retries that use the same ClientToken return the same result.</p>
 
         Args:
-            name: <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            configuration: <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
-            tags: <p>Tags attached to a resource, as key-value pairs.</p>
-            client_token: <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+            name (str): <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            configuration (capo_eventbridgev2.types.event_source_configuration.EventSourceConfiguration): <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            tags (dict[str, str], optional): <p>Tags attached to a resource, as key-value pairs.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -506,22 +506,22 @@ class AsyncEventBridgeV2Client:
         """<p>Creates a subscriber on an event bus, which delivers matching events to the configured target. The bus must be ACTIVE. Retries carrying the same ClientToken are idempotent. A subscriber that targets an Amazon MSK cluster provisions its connectivity asynchronously after this call returns and begins delivering when its ConnectivityState reaches ACTIVE (see the MskSubscriberActive waiter).</p>
 
         Args:
-            name: <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            invoke_configuration: <p>Configuration for how the subscriber invokes its target.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
-            filter_configuration: <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
-            type: <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
-            starting_position: <p>Starting position for a subscriber.</p>
-            point_in_time_configuration: <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
-            batch_configuration: <p>Batching configuration for a subscriber.</p>
-            transformer: <p>Transformer configuration for a subscriber.</p>
-            retry_policy: <p>Retry policy for a subscriber.</p>
-            on_failure_configuration: <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
-            log_configuration: <p>Log configuration for a subscriber.</p>
-            state: <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
-            tags: <p>Tags attached to a resource, as key-value pairs.</p>
-            client_token: <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+            name (str): <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            invoke_configuration (capo_eventbridgev2.types.invoke_configuration.InvokeConfiguration): <p>Configuration for how the subscriber invokes its target.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            filter_configuration (capo_eventbridgev2.types.filter_configuration.FilterConfiguration, optional): <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+            type (capo_eventbridgev2.types.ordering_type.OrderingType, optional): <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+            starting_position (capo_eventbridgev2.types.starting_position.StartingPosition, optional): <p>Starting position for a subscriber.</p>
+            point_in_time_configuration (capo_eventbridgev2.types.point_in_time_configuration.PointInTimeConfiguration, optional): <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+            batch_configuration (capo_eventbridgev2.types.batch_configuration.BatchConfiguration, optional): <p>Batching configuration for a subscriber.</p>
+            transformer (capo_eventbridgev2.types.transformer.Transformer, optional): <p>Transformer configuration for a subscriber.</p>
+            retry_policy (capo_eventbridgev2.types.retry_policy.RetryPolicy, optional): <p>Retry policy for a subscriber.</p>
+            on_failure_configuration (capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration, optional): <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+            log_configuration (capo_eventbridgev2.types.log_configuration.LogConfiguration, optional): <p>Log configuration for a subscriber.</p>
+            state (capo_eventbridgev2.types.subscriber_state.SubscriberState, optional): <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+            tags (dict[str, str], optional): <p>Tags attached to a resource, as key-value pairs.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -615,7 +615,7 @@ class AsyncEventBridgeV2Client:
         """<p>Deletes an event bus. Deletion is asynchronous: the bus moves to DELETING and disappears when complete (see the EventBusDeleted waiter). A bus with subscribers or event sources cannot be deleted.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -668,7 +668,7 @@ class AsyncEventBridgeV2Client:
         """<p>Deletes an EventSource. Forwarding from its origin stops.</p>
 
         Args:
-            event_source_arn: <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+            event_source_arn (str): <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -724,9 +724,9 @@ class AsyncEventBridgeV2Client:
         """<p>Deletes the named resource policy attached to an event bus.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            policy_name: <p>Which named policy to delete. Defaults to "default" when omitted (a delete AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can delete "AWS_RAM", and only the bus owner can delete "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
-            expected_revision_id: <p>The delete succeeds only if the named policy's current revision ID matches this value; if it differs or the policy does not exist, the operation fails with ConflictException. The "NO_POLICY" sentinel is not valid here. When omitted, deleting an absent policy is an idempotent success. Supplying this value makes the delete non-idempotent: once it succeeds the expected revision no longer exists, so retrying an unanswered request fails with ConflictException even though the policy was deleted. To establish the outcome, read the policy back: ResourceNotFoundException means the delete took effect.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            policy_name (str, optional): <p>Which named policy to delete. Defaults to "default" when omitted (a delete AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can delete "AWS_RAM", and only the bus owner can delete "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+            expected_revision_id (str, optional): <p>The delete succeeds only if the named policy's current revision ID matches this value; if it differs or the policy does not exist, the operation fails with ConflictException. The "NO_POLICY" sentinel is not valid here. When omitted, deleting an absent policy is an idempotent success. Supplying this value makes the delete non-idempotent: once it succeeds the expected revision no longer exists, so retrying an unanswered request fails with ConflictException even though the policy was deleted. To establish the outcome, read the policy back: ResourceNotFoundException means the delete took effect.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -782,7 +782,7 @@ class AsyncEventBridgeV2Client:
         """<p>Deletes a subscriber. Events are no longer delivered to its target.</p>
 
         Args:
-            subscriber_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -835,7 +835,7 @@ class AsyncEventBridgeV2Client:
         """<p>Returns the full configuration and lifecycle state of an event bus.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -890,10 +890,10 @@ class AsyncEventBridgeV2Client:
         """Waits until the event bus reports ACTIVE. Use after CreateEventBus (bus starts in CREATING) or UpdateEventBus (bus moves to UPDATING) before invoking operations that require an ACTIVE bus. Fails fast on the terminal failure states CREATE_FAILED, UPDATE_FAILED, and DELETE_FAILED, surfacing StateReason. CREATING, UPDATING, and DELETING are intentionally unmodeled intermediate states that fall through to the implicit retry.
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -956,10 +956,10 @@ class AsyncEventBridgeV2Client:
         """Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus. Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1003,7 +1003,7 @@ class AsyncEventBridgeV2Client:
         """<p>Returns the full configuration and lifecycle state of an EventSource.</p>
 
         Args:
-            event_source_arn: <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+            event_source_arn (str): <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1063,7 +1063,7 @@ class AsyncEventBridgeV2Client:
         """<p>Returns the full configuration and state of a subscriber.</p>
 
         Args:
-            subscriber_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1128,10 +1128,10 @@ class AsyncEventBridgeV2Client:
         """Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
 
         Args:
-            subscriber_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1186,8 +1186,8 @@ class AsyncEventBridgeV2Client:
         """<p>Returns the named resource policy attached to an event bus. Fails with ResourceNotFoundException when the event bus or the named policy does not exist.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            policy_name: <p>Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). Unlike writing, neither name is reserved on a read: the bus owner can read both. There is no fallback between the two, so a bus shared only through Resource Access Manager fails with ResourceNotFoundException until "AWS_RAM" is named explicitly. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            policy_name (str, optional): <p>Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). Unlike writing, neither name is reserved on a read: the bus owner can read both. There is no fallback between the two, so a bus shared only through Resource Access Manager fails with ResourceNotFoundException until "AWS_RAM" is named explicitly. A well-formed name that is neither of the two fails with InvalidInputException.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1246,10 +1246,10 @@ class AsyncEventBridgeV2Client:
         """<p>Lists the event buses visible to the caller: buses the account owns and buses shared with it through AWS RAM. Shared entries carry identity fields only (Name, EventBusArn, EventBusAccountId); owned entries carry every summary field. Set EventBusAccountId to scope the list to one owner account.</p>
 
         Args:
-            name_prefix: <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
-            event_bus_account_id: <p>AWS Account Id.</p>
-            next_token: <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
-            max_results: <p>Maximum number of results to return in one page of a List operation.</p>
+            name_prefix (str, optional): <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+            event_bus_account_id (str, optional): <p>AWS Account Id.</p>
+            next_token (str, optional): <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in one page of a List operation.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1343,10 +1343,10 @@ class AsyncEventBridgeV2Client:
         """<p>Lists EventSources as summaries. By default the list spans the EventSources the caller account owns; set EventBusArn to scope it to one bus. Use DescribeEventSource to retrieve full configuration.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            name_prefix: <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
-            next_token: <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
-            max_results: <p>Maximum number of results to return in one page of a List operation.</p>
+            event_bus_arn (str, optional): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            name_prefix (str, optional): <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+            next_token (str, optional): <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in one page of a List operation.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1434,9 +1434,9 @@ class AsyncEventBridgeV2Client:
         """<p>Lists the resource policies attached to an event bus as summaries (policy name and revision ID). Use GetResourcePolicy to retrieve a policy document.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            next_token: <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
-            max_results: <p>Maximum number of results to return in one page of a List operation.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            next_token (str, optional): <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in one page of a List operation.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1521,10 +1521,10 @@ class AsyncEventBridgeV2Client:
         """<p>Lists subscribers as summaries. By default the list spans the subscribers the caller account owns across all buses; set EventBusArn to scope it to one bus. Use DescribeSubscriber to retrieve full configuration.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            name_prefix: <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
-            next_token: <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
-            max_results: <p>Maximum number of results to return in one page of a List operation.</p>
+            event_bus_arn (str, optional): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            name_prefix (str, optional): <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+            next_token (str, optional): <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in one page of a List operation.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1610,7 +1610,7 @@ class AsyncEventBridgeV2Client:
         """<p>Lists the tags on an event bus, subscriber, or event source.</p>
 
         Args:
-            resource_arn: <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+            resource_arn (str): <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1664,9 +1664,9 @@ class AsyncEventBridgeV2Client:
         """<p>Publishes events to an event bus.</p> <p>The total size of all event entries in a request must not exceed 1 MB (1,048,576 bytes). The limit applies to the request as a whole, not to individual entries. If you exceed the limit, the request fails with <code>InvalidInputException</code> and the service publishes none of the entries in the request.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            entries: <p>List of event entries to publish. Must contain at least one entry.</p>
-            deduplication_configuration: <p>Request-level deduplication settings, applied to every entry in the batch.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            entries (list[capo_eventbridgev2.types.put_events_request_entry.PutEventsRequestEntry]): <p>List of event entries to publish. Must contain at least one entry.</p>
+            deduplication_configuration (capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration, optional): <p>Request-level deduplication settings, applied to every entry in the batch.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1734,10 +1734,10 @@ class AsyncEventBridgeV2Client:
         """<p>Publishes pre-shaped events to an event bus.</p> <p>The total size of all event entries in a request must not exceed 1 MB (1,048,576 bytes), including the <code>Data</code> payload and the keys and values of <code>Metadata</code> for each entry. The limit applies to the request as a whole, not to individual entries.</p> <p>If you exceed the limit, the request fails with <code>InvalidInputException</code>, and the service doesn't publish any of the entries in the request.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            entries: <p>List of event entries to publish. Must contain at least one entry.</p>
-            schema_registry_configuration: <p>Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references.</p>
-            deduplication_configuration: <p>Request-level deduplication settings, applied to every entry in the batch.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            entries (list[capo_eventbridgev2.types.put_raw_events_request_entry.PutRawEventsRequestEntry]): <p>List of event entries to publish. Must contain at least one entry.</p>
+            schema_registry_configuration (capo_eventbridgev2.types.schema_registry_configuration.SchemaRegistryConfiguration, optional): <p>Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references.</p>
+            deduplication_configuration (capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration, optional): <p>Request-level deduplication settings, applied to every entry in the batch.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1809,10 +1809,10 @@ class AsyncEventBridgeV2Client:
         """<p>Attaches a named resource policy to an event bus — the only resource type that supports policies; other resource ARNs are rejected. Each bus holds two named policies: "default" (customer-managed, full IAM policy language including Deny) and "AWS_RAM" (written exclusively by AWS Resource Access Manager to reflect resource shares). Both policies are evaluated on cross-account authorization; an explicit Deny in either overrides an Allow in the other. Operations that omit PolicyName target "default". A "default" policy that would grant public access is rejected with PublicPolicyException and is not attached; this check is always on and cannot be disabled.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            policy_document: <p>A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.</p>
-            policy_name: <p>Which named policy to write. Defaults to "default", the customer-managed policy, when omitted (a write AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can write "AWS_RAM", and only the bus owner can write "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
-            expected_revision_id: <p>The write succeeds only if the named policy's current revision ID matches this value; a policy that does not exist yet matches only the sentinel "NO_POLICY" (create-only). On mismatch the operation fails with ConflictException. When omitted, the write is unconditional. Every attempt stores a newly generated revision ID, so retrying an unanswered request can conflict with the caller's own earlier attempt; read the policy back and compare it with the one you intended before treating a conflict as another writer's change.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            policy_document (str): <p>A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.</p>
+            policy_name (str, optional): <p>Which named policy to write. Defaults to "default", the customer-managed policy, when omitted (a write AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can write "AWS_RAM", and only the bus owner can write "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+            expected_revision_id (str, optional): <p>The write succeeds only if the named policy's current revision ID matches this value; a policy that does not exist yet matches only the sentinel "NO_POLICY" (create-only). On mismatch the operation fails with ConflictException. When omitted, the write is unconditional. Every attempt stores a newly generated revision ID, so retrying an unanswered request can conflict with the caller's own earlier attempt; read the policy back and compare it with the one you intended before treating a conflict as another writer's change.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1871,7 +1871,7 @@ class AsyncEventBridgeV2Client:
         """<p>Revokes a subscriber or an EventSource. The bus owner calls this to withdraw a misbehaving resource attached to their bus. Revocation is terminal: there is no operation that clears it. A revoked resource refuses mutating operations with InvalidStateException; delete stays available for cleanup.</p>
 
         Args:
-            arn: <p>ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.</p>
+            arn (str): <p>ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -1929,9 +1929,9 @@ class AsyncEventBridgeV2Client:
         """<p>Sets a new credential on a webhook EventSource. If you supply Credential, EventBridge uses that value. Otherwise, EventBridge generates one. For HTTP Basic authentication, only the password changes. The username does not change. EventBridge never returns the credential. To read a generated value, call secretsmanager:GetSecretValue on the secret that SecretArn identifies.</p> <p>You can rotate the credential of an EventSource in the ACTIVE, UPDATING, or UPDATE_FAILED state. For a revoked EventSource or an EventSource in any other state, EventBridge returns InvalidStateException. EventBridge also returns InvalidStateException if the secret of the EventSource is scheduled for deletion or has been deleted.</p> <p>If you rotate the credential of one EventSource too many times in 24 hours, EventBridge returns LimitExceededException. Retry later. The limit becomes available again automatically.</p> <p>If AWS Secrets Manager throttles the call, EventBridge returns ThrottlingException. Retry later.</p> <p>To use this operation, you must have the following permissions in your IAM policy:</p> <ul> <li> <p>secretsmanager:PutSecretValue on the secret of the EventSource</p> </li> <li> <p>secretsmanager:GetSecretValue on the secret of the EventSource, for HTTP Basic authentication only</p> </li> <li> <p>kms:GenerateDataKey and kms:Decrypt on the AWS KMS key that encrypts the secret</p> </li> </ul> <p>The resource policy of the secret must not deny the secretsmanager actions.</p> <p>EventBridge accepts the new credential when this call returns. In rare cases, the new credential takes up to 2 minutes to reach every EventBridge endpoint.</p> <p>EventBridge also accepts the previous credential for 15 minutes after the rotation. The window ends at the CreatedDate of the AWSCURRENT secret version plus 15 minutes. Only the credential that the most recent rotation replaced stays valid. If you rotate again within 15 minutes, the older credential stops working immediately.</p> <p>A retry with the same ClientToken within 8 hours returns the same result and does not rotate again. A retry of a rotation that supplied a value can arrive after a later rotation completed. In that case, the retried value becomes the current credential, and the credential it replaces does not stay valid.</p>
 
         Args:
-            event_source_arn: <p>The ARN of the webhook EventSource.</p>
-            credential: <p>The new credential. Set the member that matches the authentication type of the EventSource. If you set a member that does not match the authentication type, EventBridge returns InvalidInputException. If you omit Credential, EventBridge generates a value.</p>
-            client_token: <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+            event_source_arn (str): <p>The ARN of the webhook EventSource.</p>
+            credential (capo_eventbridgev2.types.webhook_credential.WebhookCredential, optional): <p>The new credential. Set the member that matches the authentication type of the EventSource. If you set a member that does not match the authentication type, EventBridge returns InvalidInputException. If you omit Credential, EventBridge generates a value.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -2001,8 +2001,8 @@ class AsyncEventBridgeV2Client:
         """<p>Adds or replaces tags on an event bus, subscriber, or event source.</p>
 
         Args:
-            resource_arn: <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
-            tags: <p>Tags attached to a resource, as key-value pairs.</p>
+            resource_arn (str): <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+            tags (dict[str, str]): <p>Tags attached to a resource, as key-value pairs.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -2057,8 +2057,8 @@ class AsyncEventBridgeV2Client:
         """<p>Removes tags from an event bus, subscriber, or event source.</p>
 
         Args:
-            resource_arn: <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
-            tag_keys: <p>List of tag keys.</p>
+            resource_arn (str): <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+            tag_keys (list[str]): <p>List of tag keys.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -2120,10 +2120,10 @@ class AsyncEventBridgeV2Client:
         """<p>Updates an event bus. The update is asynchronous: the bus moves to UPDATING and returns to ACTIVE when the change is applied. Fields omitted from the request are left unchanged.</p>
 
         Args:
-            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
-            encryption_configuration: <p>Encryption configuration for an event bus.</p>
-            storage_configuration: <p>Event storage configuration for an event bus.</p>
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            encryption_configuration (capo_eventbridgev2.types.encryption_configuration.EncryptionConfiguration, optional): <p>Encryption configuration for an event bus.</p>
+            storage_configuration (capo_eventbridgev2.types.storage_configuration.StorageConfiguration, optional): <p>Event storage configuration for an event bus.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -2187,9 +2187,9 @@ class AsyncEventBridgeV2Client:
         """<p>Updates an EventSource. Fields omitted from the request are left unchanged.</p>
 
         Args:
-            event_source_arn: <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
-            configuration: <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            event_source_arn (str): <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+            configuration (capo_eventbridgev2.types.event_source_configuration.EventSourceConfiguration, optional): <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
@@ -2288,17 +2288,17 @@ class AsyncEventBridgeV2Client:
         """<p>Updates a subscriber. Fields omitted from the request are left unchanged. Changing an Amazon MSK subscriber's connectivity can re-provision it; when it does, the subscriber resumes delivering once its ConnectivityState returns to ACTIVE (see the MskSubscriberActive waiter).</p>
 
         Args:
-            subscriber_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
-            description: <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
-            state: <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
-            resume_position: <p>Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.</p>
-            invoke_configuration: <p>Update-able configuration for how the subscriber invokes its target.</p>
-            filter_configuration: <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
-            batch_configuration: <p>Batching configuration for a subscriber.</p>
-            transformer: <p>Transformer configuration for a subscriber.</p>
-            retry_policy: <p>Retry policy for a subscriber.</p>
-            on_failure_configuration: <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
-            log_configuration: <p>Log configuration for a subscriber.</p>
+            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+            description (str, optional): <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+            state (capo_eventbridgev2.types.subscriber_state.SubscriberState, optional): <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+            resume_position (capo_eventbridgev2.types.resume_position.ResumePosition, optional): <p>Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.</p>
+            invoke_configuration (capo_eventbridgev2.types.update_invoke_configuration.UpdateInvokeConfiguration, optional): <p>Update-able configuration for how the subscriber invokes its target.</p>
+            filter_configuration (capo_eventbridgev2.types.filter_configuration.FilterConfiguration, optional): <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+            batch_configuration (capo_eventbridgev2.types.batch_configuration.BatchConfiguration, optional): <p>Batching configuration for a subscriber.</p>
+            transformer (capo_eventbridgev2.types.transformer.Transformer, optional): <p>Transformer configuration for a subscriber.</p>
+            retry_policy (capo_eventbridgev2.types.retry_policy.RetryPolicy, optional): <p>Retry policy for a subscriber.</p>
+            on_failure_configuration (capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration, optional): <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+            log_configuration (capo_eventbridgev2.types.log_configuration.LogConfiguration, optional): <p>Log configuration for a subscriber.</p>
 
         Raises:
             capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException: <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>

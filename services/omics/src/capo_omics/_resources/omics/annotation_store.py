@@ -63,14 +63,14 @@ class AnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Creates an annotation store.</p>
 
         Args:
-            reference: <p>The genome reference for the store's annotations.</p>
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            tags: <p>Tags for the store.</p>
-            version_name: <p> The name given to an annotation store version to distinguish it from other versions. </p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            store_format: <p>The annotation file format of the store.</p>
-            store_options: <p>File parsing options for the annotation store.</p>
+            reference (capo_omics.types.reference_item.ReferenceItem, optional): <p>The genome reference for the store's annotations.</p>
+            name (str, optional): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store.</p>
+            version_name (str, optional): <p> The name given to an annotation store version to distinguish it from other versions. </p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            store_format (str): <p>The annotation file format of the store.</p>
+            store_options (capo_omics.types.store_options.StoreOptions, optional): <p>File parsing options for the annotation store.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -132,7 +132,7 @@ class AnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation store.</p>
 
         Args:
-            name: <p>The store's name.</p>
+            name (str): <p>The store's name.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -182,8 +182,8 @@ class AnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Updates an annotation store.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -235,8 +235,8 @@ class AnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Deletes an annotation store.</p>
 
         Args:
-            name: <p>The store's name.</p>
-            force: <p>Whether to force deletion.</p>
+            name (str): <p>The store's name.</p>
+            force (bool, optional): <p>Whether to force deletion.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -295,10 +295,10 @@ class AnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Retrieves a list of annotation stores.</p>
 
         Args:
-            ids: <p>IDs of stores to list.</p>
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            ids (list[str], optional): <p>IDs of stores to list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.list_annotation_stores_filter.ListAnnotationStoresFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -365,14 +365,14 @@ class AsyncAnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Creates an annotation store.</p>
 
         Args:
-            reference: <p>The genome reference for the store's annotations.</p>
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            tags: <p>Tags for the store.</p>
-            version_name: <p> The name given to an annotation store version to distinguish it from other versions. </p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            store_format: <p>The annotation file format of the store.</p>
-            store_options: <p>File parsing options for the annotation store.</p>
+            reference (capo_omics.types.reference_item.ReferenceItem, optional): <p>The genome reference for the store's annotations.</p>
+            name (str, optional): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store.</p>
+            version_name (str, optional): <p> The name given to an annotation store version to distinguish it from other versions. </p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            store_format (str): <p>The annotation file format of the store.</p>
+            store_options (capo_omics.types.store_options.StoreOptions, optional): <p>File parsing options for the annotation store.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -435,7 +435,7 @@ class AsyncAnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation store.</p>
 
         Args:
-            name: <p>The store's name.</p>
+            name (str): <p>The store's name.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -486,8 +486,8 @@ class AsyncAnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Updates an annotation store.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -540,8 +540,8 @@ class AsyncAnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Deletes an annotation store.</p>
 
         Args:
-            name: <p>The store's name.</p>
-            force: <p>Whether to force deletion.</p>
+            name (str): <p>The store's name.</p>
+            force (bool, optional): <p>Whether to force deletion.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -601,10 +601,10 @@ class AsyncAnnotationStore:
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Retrieves a list of annotation stores.</p>
 
         Args:
-            ids: <p>IDs of stores to list.</p>
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            ids (list[str], optional): <p>IDs of stores to list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.list_annotation_stores_filter.ListAnnotationStoresFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -56,9 +56,9 @@ class Config:
         """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
 
         Args:
-            name: <p>Name of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
-            tags: <p>Tags assigned to a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -110,8 +110,8 @@ class Config:
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -162,10 +162,10 @@ class Config:
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            name: <p>Name of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -216,8 +216,8 @@ class Config:
         """<p>Deletes a <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -270,8 +270,8 @@ class Config:
         """<p>Returns a list of <code>Config</code> objects.</p>
 
         Args:
-            max_results: <p>Maximum number of <code>Configs</code> returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of <code>Configs</code> returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -327,9 +327,9 @@ class AsyncConfig:
         """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
 
         Args:
-            name: <p>Name of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
-            tags: <p>Tags assigned to a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
+            tags (dict[str, str], optional): <p>Tags assigned to a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -382,8 +382,8 @@ class AsyncConfig:
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -435,10 +435,10 @@ class AsyncConfig:
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            name: <p>Name of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
-            config_data: <p>Parameters of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            name (str): <p>Name of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
+            config_data (capo_groundstation.types.config_type_data.ConfigTypeData): <p>Parameters of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -490,8 +490,8 @@ class AsyncConfig:
         """<p>Deletes a <code>Config</code>.</p>
 
         Args:
-            config_id: <p>UUID of a <code>Config</code>.</p>
-            config_type: <p>Type of a <code>Config</code>.</p>
+            config_id (str): <p>UUID of a <code>Config</code>.</p>
+            config_type (capo_groundstation.types.config_capability_type.ConfigCapabilityType): <p>Type of a <code>Config</code>.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>
@@ -545,8 +545,8 @@ class AsyncConfig:
         """<p>Returns a list of <code>Config</code> objects.</p>
 
         Args:
-            max_results: <p>Maximum number of <code>Configs</code> returned.</p>
-            next_token: <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of <code>Configs</code> returned.</p>
+            next_token (str, optional): <p>Next token returned in the request of a previous <code>ListConfigs</code> call. Used to get the next page of results.</p>
 
         Raises:
             capo_groundstation.errors.dependency_exception.DependencyException: <p>Dependency encountered an error.</p>

@@ -39,7 +39,7 @@ class VcenterClientResource:
         """<p>Deletes a given vCenter client by ID.</p>
 
         Args:
-            vcenter_client_id: <p>ID of resource to be deleted.</p>
+            vcenter_client_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -85,8 +85,8 @@ class VcenterClientResource:
         """<p>Returns a list of the installed vCenter clients.</p>
 
         Args:
-            max_results: <p>Maximum results to be returned in DescribeVcenterClients.</p>
-            next_token: <p>Next pagination token to be provided for DescribeVcenterClients.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeVcenterClients.</p>
+            next_token (str, optional): <p>Next pagination token to be provided for DescribeVcenterClients.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -150,7 +150,7 @@ class AsyncVcenterClientResource:
         """<p>Deletes a given vCenter client by ID.</p>
 
         Args:
-            vcenter_client_id: <p>ID of resource to be deleted.</p>
+            vcenter_client_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -197,8 +197,8 @@ class AsyncVcenterClientResource:
         """<p>Returns a list of the installed vCenter clients.</p>
 
         Args:
-            max_results: <p>Maximum results to be returned in DescribeVcenterClients.</p>
-            next_token: <p>Next pagination token to be provided for DescribeVcenterClients.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeVcenterClients.</p>
+            next_token (str, optional): <p>Next pagination token to be provided for DescribeVcenterClients.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>

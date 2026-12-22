@@ -87,15 +87,15 @@ class GatewayTargetResource:
         """<p>Creates a target for a gateway. A target defines an endpoint that the gateway can connect to.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a target for.</p>
-            name: <p>The name of the gateway target. The name must be unique within the gateway.</p>
-            description: <p>The description of the gateway target.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            target_configuration: <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
-            credential_provider_configurations: <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
-            metadata_configuration: <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a target for.</p>
+            name (str, optional): <p>The name of the gateway target. The name must be unique within the gateway.</p>
+            description (str, optional): <p>The description of the gateway target.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            target_configuration (capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration): <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -188,8 +188,8 @@ class GatewayTargetResource:
         """<p>Deletes a gateway target.</p> <p>You cannot delete a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before deleting the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -241,8 +241,8 @@ class GatewayTargetResource:
         """<p>Retrieves information about a specific gateway target.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway that contains the target.</p>
-            target_id: <p>The unique identifier of the target to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway that contains the target.</p>
+            target_id (str): <p>The unique identifier of the target to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -308,9 +308,9 @@ class GatewayTargetResource:
         """<p>Lists all targets for a specific gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list targets for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list targets for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -374,8 +374,8 @@ class GatewayTargetResource:
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
 
         Args:
-            gateway_identifier: <p>The gateway Identifier.</p>
-            target_id_list: <p>The target ID list.</p>
+            gateway_identifier (str): <p>The gateway Identifier.</p>
+            target_id_list (list[str]): <p>The target ID list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -457,14 +457,14 @@ class GatewayTargetResource:
         """<p>Updates an existing gateway target.</p> <p>You cannot update a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before updating the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to update.</p>
-            name: <p>The updated name for the gateway target.</p>
-            description: <p>The updated description for the gateway target.</p>
-            credential_provider_configurations: <p>The updated credential provider configurations for the gateway target.</p>
-            metadata_configuration: <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to update.</p>
+            name (str, optional): <p>The updated name for the gateway target.</p>
+            description (str, optional): <p>The updated description for the gateway target.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The updated credential provider configurations for the gateway target.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -581,15 +581,15 @@ class AsyncGatewayTargetResource:
         """<p>Creates a target for a gateway. A target defines an endpoint that the gateway can connect to.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a target for.</p>
-            name: <p>The name of the gateway target. The name must be unique within the gateway.</p>
-            description: <p>The description of the gateway target.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            target_configuration: <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
-            credential_provider_configurations: <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
-            metadata_configuration: <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a target for.</p>
+            name (str, optional): <p>The name of the gateway target. The name must be unique within the gateway.</p>
+            description (str, optional): <p>The description of the gateway target.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            target_configuration (capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration): <p>The configuration settings for the target, including endpoint information and schema definitions.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Optional configuration for HTTP header and query parameter propagation to and from the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -683,8 +683,8 @@ class AsyncGatewayTargetResource:
         """<p>Deletes a gateway target.</p> <p>You cannot delete a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before deleting the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to delete.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -737,8 +737,8 @@ class AsyncGatewayTargetResource:
         """<p>Retrieves information about a specific gateway target.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway that contains the target.</p>
-            target_id: <p>The unique identifier of the target to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway that contains the target.</p>
+            target_id (str): <p>The unique identifier of the target to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -805,9 +805,9 @@ class AsyncGatewayTargetResource:
         """<p>Lists all targets for a specific gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list targets for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list targets for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -872,8 +872,8 @@ class AsyncGatewayTargetResource:
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
 
         Args:
-            gateway_identifier: <p>The gateway Identifier.</p>
-            target_id_list: <p>The target ID list.</p>
+            gateway_identifier (str): <p>The gateway Identifier.</p>
+            target_id_list (list[str]): <p>The target ID list.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -956,14 +956,14 @@ class AsyncGatewayTargetResource:
         """<p>Updates an existing gateway target.</p> <p>You cannot update a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before updating the target.</p>
 
         Args:
-            gateway_identifier: <p>The unique identifier of the gateway associated with the target.</p>
-            target_id: <p>The unique identifier of the gateway target to update.</p>
-            name: <p>The updated name for the gateway target.</p>
-            description: <p>The updated description for the gateway target.</p>
-            credential_provider_configurations: <p>The updated credential provider configurations for the gateway target.</p>
-            metadata_configuration: <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
-            private_endpoint: <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
-            certificate_configurations: <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
+            gateway_identifier (str): <p>The unique identifier of the gateway associated with the target.</p>
+            target_id (str): <p>The unique identifier of the gateway target to update.</p>
+            name (str, optional): <p>The updated name for the gateway target.</p>
+            description (str, optional): <p>The updated description for the gateway target.</p>
+            credential_provider_configurations (list[capo_bedrock_agentcore_control.types.credential_provider_configuration.CredentialProviderConfiguration], optional): <p>The updated credential provider configurations for the gateway target.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.metadata_configuration.MetadataConfiguration, optional): <p>Configuration for HTTP header and query parameter propagation to the gateway target.</p>
+            private_endpoint (capo_bedrock_agentcore_control.types.private_endpoint.PrivateEndpoint, optional): <p>The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC.</p>
+            certificate_configurations (list[capo_bedrock_agentcore_control.types.certificate_configuration.CertificateConfiguration], optional): <p>The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

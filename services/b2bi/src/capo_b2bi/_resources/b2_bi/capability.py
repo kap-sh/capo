@@ -56,12 +56,12 @@ class Capability:
         """<p>Instantiates a capability based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            name: <p>Specifies the name of the capability, used to identify it.</p>
-            type: <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the capability, used to identify it.</p>
+            type (capo_b2bi.types.capability_type.CapabilityType): <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -126,7 +126,7 @@ class Capability:
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -187,10 +187,10 @@ class Capability:
         """<p>Updates some of the parameters for a capability, based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
-            name: <p>Specifies a new name for the capability, to replace the existing name.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
+            name (str, optional): <p>Specifies a new name for the capability, to replace the existing name.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration, optional): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -252,7 +252,7 @@ class Capability:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -306,8 +306,8 @@ class Capability:
         """<p>Lists the capabilities associated with your Amazon Web Services account for your current or specified region. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -374,12 +374,12 @@ class AsyncCapability:
         """<p>Instantiates a capability based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            name: <p>Specifies the name of the capability, used to identify it.</p>
-            type: <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the capability, used to identify it.</p>
+            type (capo_b2bi.types.capability_type.CapabilityType): <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -445,7 +445,7 @@ class AsyncCapability:
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -507,10 +507,10 @@ class AsyncCapability:
         """<p>Updates some of the parameters for a capability, based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
-            name: <p>Specifies a new name for the capability, to replace the existing name.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
+            name (str, optional): <p>Specifies a new name for the capability, to replace the existing name.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration, optional): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -573,7 +573,7 @@ class AsyncCapability:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -628,8 +628,8 @@ class AsyncCapability:
         """<p>Lists the capabilities associated with your Amazon Web Services account for your current or specified region. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

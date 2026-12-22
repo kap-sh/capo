@@ -517,8 +517,8 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of all entitlements that have been granted to this account. This request returns 20 results per page.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListEntitlements</code> request with set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 20 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListEntitlements</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListEntitlements</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListEntitlements</code> request with set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 20 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListEntitlements</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListEntitlements</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -591,7 +591,7 @@ class AsyncMediaConnectClient:
         """<p>Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the global resource whose tags you want to list.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the global resource whose tags you want to list.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -639,7 +639,7 @@ class AsyncMediaConnectClient:
         """<p> List all tags on a MediaConnect resource in the current region.</p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource for which to list the tags.</p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource for which to list the tags.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -688,8 +688,8 @@ class AsyncMediaConnectClient:
         """<p>Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the global resource to tag.</p>
-            tags: <p>A map of tag keys and values to add to the global resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the global resource to tag.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to add to the global resource.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -738,8 +738,8 @@ class AsyncMediaConnectClient:
         """<p> Associates the specified tags to a resource with the specified <code>resourceArn</code> in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well.</p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource to which to add tags.</p>
-            tags: <p> A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource to which to add tags.</p>
+            tags (dict[str, str], optional): <p> A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -790,8 +790,8 @@ class AsyncMediaConnectClient:
         """<p>Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the global resource to remove tags from.</p>
-            tag_keys: <p>The keys of the tags to remove from the global resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the global resource to remove tags from.</p>
+            tag_keys (list[str], optional): <p>The keys of the tags to remove from the global resource.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -842,8 +842,8 @@ class AsyncMediaConnectClient:
         """<p> Deletes specified tags from a resource in the current region.</p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource that you want to untag. </p>
-            tag_keys: <p>The keys of the tags to be removed. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource that you want to untag. </p>
+            tag_keys (list[str], optional): <p>The keys of the tags to be removed. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -907,13 +907,13 @@ class AsyncMediaConnectClient:
         """<p> Creates a new bridge. The request must include one source.</p>
 
         Args:
-            egress_gateway_bridge: <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            name: <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
-            placement_arn: <p> The bridge placement Amazon Resource Number (ARN).</p>
-            source_failover_config: <p> The settings for source failover.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            egress_gateway_bridge (capo_mediaconnect.types.add_egress_gateway_bridge_request.AddEgressGatewayBridgeRequest, optional): <p>An egress bridge is a cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.add_ingress_gateway_bridge_request.AddIngressGatewayBridgeRequest, optional): <p>An ingress bridge is a ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            name (str, optional): <p> The name of the bridge. This name can not be modified after the bridge is created.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
+            placement_arn (str, optional): <p> The bridge placement Amazon Resource Number (ARN).</p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -977,7 +977,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1038,10 +1038,10 @@ class AsyncMediaConnectClient:
         """<p> Updates the bridge.</p>
 
         Args:
-            bridge_arn: <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
-            egress_gateway_bridge: <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
-            ingress_gateway_bridge: <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
-            source_failover_config: <p> The settings for source failover. </p>
+            bridge_arn (str): <p> TheAmazon Resource Name (ARN) of the bridge that you want to update. </p>
+            egress_gateway_bridge (capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest, optional): <p> A cloud-to-ground bridge. The content comes from an existing MediaConnect flow and is delivered to your premises. </p>
+            ingress_gateway_bridge (capo_mediaconnect.types.update_ingress_gateway_bridge_request.UpdateIngressGatewayBridgeRequest, optional): <p> A ground-to-cloud bridge. The content originates at your premises and is delivered to the cloud. </p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1099,7 +1099,7 @@ class AsyncMediaConnectClient:
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1153,9 +1153,9 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result.</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the bridges associated with the selected ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListBridges</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListBridges</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1236,8 +1236,8 @@ class AsyncMediaConnectClient:
         """<p> Adds outputs to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            outputs: <p> The outputs that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            outputs (list[capo_mediaconnect.types.add_bridge_output_request.AddBridgeOutputRequest], optional): <p> The outputs that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1294,8 +1294,8 @@ class AsyncMediaConnectClient:
         """<p> Adds sources to an existing bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            sources: <p> The sources that you want to add to this bridge.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            sources (list[capo_mediaconnect.types.add_bridge_source_request.AddBridgeSourceRequest], optional): <p> The sources that you want to add to this bridge.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1350,8 +1350,8 @@ class AsyncMediaConnectClient:
         """<p> Removes an output from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            output_name: <p> The name of the bridge output that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            output_name (str): <p> The name of the bridge output that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1405,8 +1405,8 @@ class AsyncMediaConnectClient:
         """<p> Removes a source from a bridge.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            source_name: <p> The name of the bridge source that you want to remove.</p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            source_name (str): <p> The name of the bridge source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1463,9 +1463,9 @@ class AsyncMediaConnectClient:
         """<p> Updates an existing bridge output.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            network_output: <p> The network of the bridge output. </p>
-            output_name: <p> Tname of the output that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            network_output (capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest, optional): <p> The network of the bridge output. </p>
+            output_name (str): <p> Tname of the output that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1527,10 +1527,10 @@ class AsyncMediaConnectClient:
         """<p> Updates an existing bridge source.</p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
-            flow_source: <p> The name of the flow that you want to update.</p>
-            network_source: <p> The network for the bridge source. </p>
-            source_name: <p> The name of the source that you want to update. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update.</p>
+            flow_source (capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest, optional): <p> The name of the flow that you want to update.</p>
+            network_source (capo_mediaconnect.types.update_bridge_network_source_request.UpdateBridgeNetworkSourceRequest, optional): <p> The network for the bridge source. </p>
+            source_name (str): <p> The name of the source that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1592,8 +1592,8 @@ class AsyncMediaConnectClient:
         """<p> Updates the bridge state. </p>
 
         Args:
-            bridge_arn: <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
-            desired_state: <p> The desired state for the bridge. </p>
+            bridge_arn (str): <p> The Amazon Resource Name (ARN) of the bridge that you want to update the state of. </p>
+            desired_state (capo_mediaconnect.types.desired_state.DesiredState, optional): <p> The desired state for the bridge. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1653,11 +1653,11 @@ class AsyncMediaConnectClient:
         """<p>Registers a new destination endpoint in MediaConnect.</p>
 
         Args:
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The configuration settings for the destination endpoint.</p>
-            region_name: <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
-            tags: <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration): <p>The configuration settings for the destination endpoint.</p>
+            region_name (str, optional): <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1718,7 +1718,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1773,10 +1773,10 @@ class AsyncMediaConnectClient:
         """Wait until the Destination Endpoint is CONNECTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1841,10 +1841,10 @@ class AsyncMediaConnectClient:
         """Wait until the Destination Endpoint is DISCONNECTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1909,10 +1909,10 @@ class AsyncMediaConnectClient:
         """Wait until the Destination Endpoint is deregistered
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1973,10 +1973,10 @@ class AsyncMediaConnectClient:
         """Wait until the Destination Endpoint is registered
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2051,9 +2051,9 @@ class AsyncMediaConnectClient:
         """<p>Updates the configuration of a destination endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
-            description: <p>A description to help you identify the destination endpoint.</p>
-            configuration: <p>The updated configuration settings for the destination endpoint.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
+            description (str, optional): <p>A description to help you identify the destination endpoint.</p>
+            configuration (capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration, optional): <p>The updated configuration settings for the destination endpoint.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2109,7 +2109,7 @@ class AsyncMediaConnectClient:
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2165,9 +2165,9 @@ class AsyncMediaConnectClient:
         """<p>Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
-            filters: <p>The filters to apply to the list of destination endpoints.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+            filters (list[capo_mediaconnect.types.destination_endpoint_filter.DestinationEndpointFilter], optional): <p>The filters to apply to the list of destination endpoints.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2248,8 +2248,8 @@ class AsyncMediaConnectClient:
         """<p>Connects a source endpoint to a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to connect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to connect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2303,8 +2303,8 @@ class AsyncMediaConnectClient:
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
 
         Args:
-            destination_endpoint_arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
-            source_endpoint_arn: <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
+            destination_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
+            source_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2357,7 +2357,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of one or more destination endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2443,20 +2443,20 @@ class AsyncMediaConnectClient:
         """<p> Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50).</p>
 
         Args:
-            availability_zone: <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
-            entitlements: <p> The entitlements that you want to grant on a flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
-            name: <p> The name of the flow.</p>
-            outputs: <p> The outputs that you want to add to this flow.</p>
-            source: <p> The settings for the source that you want to use for the new flow. </p>
-            source_failover_config: <p> The settings for source failover. </p>
-            sources: <p>The sources that are assigned to the flow. </p>
-            vpc_interfaces: <p> The VPC interfaces you want on the flow.</p>
-            maintenance: <p> The maintenance settings you want to use for the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_tags: <p> The key-value pairs that can be used to tag and organize the flow. </p>
+            availability_zone (str, optional): <p> The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current Amazon Web Services Region.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The entitlements that you want to grant on a flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow. You can associate these media streams with sources and outputs on the flow.</p>
+            name (str, optional): <p> The name of the flow.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> The outputs that you want to add to this flow.</p>
+            source (capo_mediaconnect.types.set_source_request.SetSourceRequest, optional): <p> The settings for the source that you want to use for the new flow. </p>
+            source_failover_config (capo_mediaconnect.types.failover_config.FailoverConfig, optional): <p> The settings for source failover. </p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p>The sources that are assigned to the flow. </p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> The VPC interfaces you want on the flow.</p>
+            maintenance (capo_mediaconnect.types.add_maintenance.AddMaintenance, optional): <p> The maintenance settings you want to use for the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. Set this optional parameter to <code>LARGE</code> if you want to enable NDI sources or outputs on the flow. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_tags (dict[str, str], optional): <p> The key-value pairs that can be used to tag and organize the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2535,7 +2535,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2589,10 +2589,10 @@ class AsyncMediaConnectClient:
         """Wait until a flow is active
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2664,10 +2664,10 @@ class AsyncMediaConnectClient:
         """Wait until a flow is in standby mode
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2728,10 +2728,10 @@ class AsyncMediaConnectClient:
         """Wait until a flow is deleted
 
         Args:
-            flow_arn: <p> The ARN of the flow that you want to describe.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2801,12 +2801,12 @@ class AsyncMediaConnectClient:
         """<p> Updates an existing flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            source_failover_config: <p> The settings for source failover. </p>
-            maintenance: <p> The maintenance setting of the flow. </p>
-            source_monitoring_config: <p> The settings for source monitoring. </p>
-            ndi_config: <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
-            flow_size: <p> Determines the processing capacity and feature set of the flow. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            source_failover_config (capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig, optional): <p> The settings for source failover. </p>
+            maintenance (capo_mediaconnect.types.update_maintenance.UpdateMaintenance, optional): <p> The maintenance setting of the flow. </p>
+            source_monitoring_config (capo_mediaconnect.types.monitoring_config.MonitoringConfig, optional): <p> The settings for source monitoring. </p>
+            ndi_config (capo_mediaconnect.types.ndi_config.NdiConfig, optional): <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+            flow_size (capo_mediaconnect.types.flow_size.FlowSize, optional): <p> Determines the processing capacity and feature set of the flow. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2869,7 +2869,7 @@ class AsyncMediaConnectClient:
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2921,8 +2921,8 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of flows that are associated with this account. This request returns a paginated result.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -2998,8 +2998,8 @@ class AsyncMediaConnectClient:
         """<p> Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
-            media_streams: <p> The media streams that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
+            media_streams (list[capo_mediaconnect.types.add_media_stream_request.AddMediaStreamRequest], optional): <p> The media streams that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3055,8 +3055,8 @@ class AsyncMediaConnectClient:
         """<p> Adds outputs to an existing flow. You can create up to 50 outputs per flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
-            outputs: <p> A list of outputs that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to add outputs to.</p>
+            outputs (list[capo_mediaconnect.types.add_output_request.AddOutputRequest], optional): <p> A list of outputs that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.add_flow_outputs420_exception.AddFlowOutputs420Exception: <p>Exception raised by Elemental MediaConnect when adding the flow output. See the error message for the operation for more information on the cause of this exception. </p>
@@ -3113,8 +3113,8 @@ class AsyncMediaConnectClient:
         """<p> Adds sources to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            sources: <p> A list of sources that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            sources (list[capo_mediaconnect.types.set_source_request.SetSourceRequest], optional): <p> A list of sources that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3170,8 +3170,8 @@ class AsyncMediaConnectClient:
         """<p> Adds VPC interfaces to a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            vpc_interfaces: <p> A list of VPC interfaces that you want to add to the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            vpc_interfaces (list[capo_mediaconnect.types.vpc_interface_request.VpcInterfaceRequest], optional): <p> A list of VPC interfaces that you want to add to the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3224,7 +3224,7 @@ class AsyncMediaConnectClient:
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3275,7 +3275,7 @@ class AsyncMediaConnectClient:
         """<p> Describes the thumbnail for the flow source. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3329,8 +3329,8 @@ class AsyncMediaConnectClient:
         """<p> Grants entitlements to an existing flow.</p>
 
         Args:
-            entitlements: <p> The list of entitlements that you want to grant.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
+            entitlements (list[capo_mediaconnect.types.grant_entitlement_request.GrantEntitlementRequest], optional): <p> The list of entitlements that you want to grant.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3385,8 +3385,8 @@ class AsyncMediaConnectClient:
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
-            media_stream_name: <p> The name of the media stream that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+            media_stream_name (str): <p> The name of the media stream that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3439,8 +3439,8 @@ class AsyncMediaConnectClient:
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
-            output_arn: <p> The ARN of the output that you want to remove. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
+            output_arn (str): <p> The ARN of the output that you want to remove. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3493,8 +3493,8 @@ class AsyncMediaConnectClient:
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
-            source_arn: <p> The ARN of the source that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
+            source_arn (str): <p> The ARN of the source that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3547,8 +3547,8 @@ class AsyncMediaConnectClient:
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
-            vpc_interface_name: <p> The name of the VPC interface that you want to remove.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
+            vpc_interface_name (str): <p> The name of the VPC interface that you want to remove.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3601,8 +3601,8 @@ class AsyncMediaConnectClient:
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
 
         Args:
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
-            flow_arn: <p> The flow that you want to revoke an entitlement from.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
+            flow_arn (str): <p> The flow that you want to revoke an entitlement from.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3654,7 +3654,7 @@ class AsyncMediaConnectClient:
         """<p> Starts a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3705,7 +3705,7 @@ class AsyncMediaConnectClient:
         """<p> Stops a flow.</p>
 
         Args:
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3767,12 +3767,12 @@ class AsyncMediaConnectClient:
         """<p> Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed.</p>
 
         Args:
-            description: <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
-            encryption: <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
-            entitlement_arn: <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
-            entitlement_status: <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            flow_arn: <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
-            subscribers: <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
+            description (str, optional): <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
+            entitlement_arn (str): <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
+            entitlement_status (capo_mediaconnect.types.entitlement_status.EntitlementStatus, optional): <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            flow_arn (str): <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
+            subscribers (list[str], optional): <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3842,13 +3842,13 @@ class AsyncMediaConnectClient:
         """<p> Updates an existing media stream.</p>
 
         Args:
-            attributes: <p> The attributes that you want to assign to the media stream.</p>
-            clock_rate: <p>The sample rate for the stream. This value in measured in kHz. </p>
-            description: <p>A description that can help you quickly identify what your media stream is used for. </p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
-            media_stream_name: <p> The media stream that you updated.</p>
-            media_stream_type: <p>The type of media stream. </p>
-            video_format: <p>The resolution of the video. </p>
+            attributes (capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest, optional): <p> The attributes that you want to assign to the media stream.</p>
+            clock_rate (int, optional): <p>The sample rate for the stream. This value in measured in kHz. </p>
+            description (str, optional): <p>A description that can help you quickly identify what your media stream is used for. </p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
+            media_stream_name (str): <p> The media stream that you updated.</p>
+            media_stream_type (capo_mediaconnect.types.media_stream_type.MediaStreamType, optional): <p>The type of media stream. </p>
+            video_format (str, optional): <p>The resolution of the video. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -3954,30 +3954,30 @@ class AsyncMediaConnectClient:
         """<p> Updates an existing flow output.</p>
 
         Args:
-            cidr_allow_list: <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
-            description: <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
-            destination: <p> The IP address where you want to send the output.</p>
-            encryption: <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
-            flow_arn: <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
-            max_latency: <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
-            media_stream_output_configurations: <p> The media streams that are associated with the output, and the parameters for those associations.</p>
-            min_latency: <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
-            output_arn: <p> The ARN of the output that you want to update.</p>
-            port: <p> The port to use when content is distributed to this output.</p>
-            protocol: <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            remote_id: <p> The remote ID for the Zixi-pull stream.</p>
-            sender_control_port: <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
-            sender_ip_address: <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
-            smoothing_latency: <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
-            stream_id: <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
-            vpc_interface_attachment: <p> The name of the VPC interface attachment to use for this output.</p>
-            output_status: <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
-            ndi_program_name: <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
-            ndi_speed_hq_quality: <p>A quality setting for the NDI Speed HQ encoder. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow output.</p>
-            ndi_output_timecode_source: <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
-            ndi_audio_reference_level: <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
-            rtmp_push_settings: <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
+            cidr_allow_list (list[str], optional): <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
+            description (str, optional): <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
+            destination (str, optional): <p> The IP address where you want to send the output.</p>
+            encryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
+            flow_arn (str): <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
+            max_latency (int, optional): <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
+            media_stream_output_configurations (list[capo_mediaconnect.types.media_stream_output_configuration_request.MediaStreamOutputConfigurationRequest], optional): <p> The media streams that are associated with the output, and the parameters for those associations.</p>
+            min_latency (int, optional): <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
+            output_arn (str): <p> The ARN of the output that you want to update.</p>
+            port (int, optional): <p> The port to use when content is distributed to this output.</p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            remote_id (str, optional): <p> The remote ID for the Zixi-pull stream.</p>
+            sender_control_port (int, optional): <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
+            sender_ip_address (str, optional): <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
+            smoothing_latency (int, optional): <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
+            stream_id (str, optional): <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
+            vpc_interface_attachment (capo_mediaconnect.types.vpc_interface_attachment.VpcInterfaceAttachment, optional): <p> The name of the VPC interface attachment to use for this output.</p>
+            output_status (capo_mediaconnect.types.output_status.OutputStatus, optional): <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+            ndi_program_name (str, optional): <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
+            ndi_speed_hq_quality (int, optional): <p>A quality setting for the NDI Speed HQ encoder. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow output.</p>
+            ndi_output_timecode_source (capo_mediaconnect.types.ndi_output_timecode_source.NdiOutputTimecodeSource, optional): <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
+            ndi_audio_reference_level (int, optional): <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
+            rtmp_push_settings (capo_mediaconnect.types.rtmp_push_output_settings.RtmpPushOutputSettings, optional): <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4116,30 +4116,30 @@ class AsyncMediaConnectClient:
         """<p> Updates the source of a flow.</p> <note> <p> Because <code>UpdateFlowSources</code> and <code>UpdateFlow</code> are separate operations, you can't change both the source type AND the flow size in a single request. </p> <ul> <li> <p>If you have a <code>MEDIUM</code> flow and you want to change the flow source to NDI®:</p> <ul> <li> <p>First, use the <code>UpdateFlow</code> operation to upgrade the flow size to <code>LARGE</code>. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlowSource</code> operation to configure the NDI source. </p> </li> </ul> </li> <li> <p>If you're switching from an NDI source to a transport stream (TS) source and want to downgrade the flow size: </p> <ul> <li> <p>First, use the <code>UpdateFlowSource</code> operation to change the flow source type. </p> </li> <li> <p>After that, you can then use the <code>UpdateFlow</code> operation to downgrade the flow size to <code>MEDIUM</code>.</p> </li> </ul> </li> </ul> </note>
 
         Args:
-            decryption: <p>The type of encryption that is used on the content ingested from the source. </p>
-            description: <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
-            entitlement_arn: <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
-            flow_arn: <p> The ARN of the flow that you want to update. </p>
-            ingest_port: <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
-            max_bitrate: <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
-            max_latency: <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
-            max_sync_buffer: <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
-            media_stream_source_configurations: <p>The media stream that is associated with the source, and the parameters for that association. </p>
-            min_latency: <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
-            protocol: <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
-            sender_control_port: <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
-            sender_ip_address: <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
-            source_arn: <p>The ARN of the source that you want to update. </p>
-            source_listener_address: <p>The source IP or domain name for SRT-caller protocol. </p>
-            source_listener_port: <p>Source port for SRT-caller protocol. </p>
-            stream_id: <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
-            vpc_interface_name: <p>The name of the VPC interface that you want to send your output to.</p>
-            whitelist_cidr: <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
-            gateway_bridge_source: <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
-            ndi_source_settings: <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
-            router_integration_state: <p>Indicates whether to enable or disable router integration for this flow source.</p>
-            router_integration_transit_decryption: <p>The encryption configuration for the flow source when router integration is enabled.</p>
-            rtmp_push_settings: <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
+            decryption (capo_mediaconnect.types.update_encryption.UpdateEncryption, optional): <p>The type of encryption that is used on the content ingested from the source. </p>
+            description (str, optional): <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
+            entitlement_arn (str, optional): <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
+            flow_arn (str): <p> The ARN of the flow that you want to update. </p>
+            ingest_port (int, optional): <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
+            max_bitrate (int, optional): <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
+            max_latency (int, optional): <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
+            max_sync_buffer (int, optional): <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
+            media_stream_source_configurations (list[capo_mediaconnect.types.media_stream_source_configuration_request.MediaStreamSourceConfigurationRequest], optional): <p>The media stream that is associated with the source, and the parameters for that association. </p>
+            min_latency (int, optional): <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
+            protocol (capo_mediaconnect.types.protocol.Protocol, optional): <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+            sender_control_port (int, optional): <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
+            sender_ip_address (str, optional): <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
+            source_arn (str): <p>The ARN of the source that you want to update. </p>
+            source_listener_address (str, optional): <p>The source IP or domain name for SRT-caller protocol. </p>
+            source_listener_port (int, optional): <p>Source port for SRT-caller protocol. </p>
+            stream_id (str, optional): <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
+            vpc_interface_name (str, optional): <p>The name of the VPC interface that you want to send your output to.</p>
+            whitelist_cidr (str, optional): <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
+            gateway_bridge_source (capo_mediaconnect.types.update_gateway_bridge_source_request.UpdateGatewayBridgeSourceRequest, optional): <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
+            ndi_source_settings (capo_mediaconnect.types.ndi_source_settings.NdiSourceSettings, optional): <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
+            router_integration_state (capo_mediaconnect.types.state.State, optional): <p>Indicates whether to enable or disable router integration for this flow source.</p>
+            router_integration_transit_decryption (capo_mediaconnect.types.flow_transit_encryption.FlowTransitEncryption, optional): <p>The encryption configuration for the flow source when router integration is enabled.</p>
+            rtmp_push_settings (capo_mediaconnect.types.set_rtmp_push_source_settings.SetRtmpPushSourceSettings, optional): <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4239,7 +4239,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of an instance. </p>
 
         Args:
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4294,8 +4294,8 @@ class AsyncMediaConnectClient:
         """<p>Updates an existing gateway instance. </p>
 
         Args:
-            bridge_placement: <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
-            gateway_instance_arn: <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
+            bridge_placement (capo_mediaconnect.types.bridge_placement.BridgePlacement, optional): <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
+            gateway_instance_arn (str): <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4350,8 +4350,8 @@ class AsyncMediaConnectClient:
         """<p> Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option.</p>
 
         Args:
-            force: <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
-            gateway_instance_arn: <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
+            force (bool, optional): <p> Force the deregistration of an instance. Force will deregister an instance, even if there are bridges running on it.</p>
+            gateway_instance_arn (str): <p> The Amazon Resource Name (ARN) of the gateway that contains the instance that you want to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4407,9 +4407,9 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN).</p>
 
         Args:
-            filter_arn: <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
+            filter_arn (str, optional): <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4493,9 +4493,9 @@ class AsyncMediaConnectClient:
         """<p> Creates a new gateway. The request must include at least one network (up to four).</p>
 
         Args:
-            egress_cidr_blocks: <p> The range of IP addresses that are allowed to contribute content or initiate output requests for flows communicating with this gateway. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
-            name: <p> The name of the gateway. This name can not be modified after the gateway is created.</p>
-            networks: <p> The list of networks that you want to add to the gateway.</p>
+            egress_cidr_blocks (list[str], optional): <p> The range of IP addresses that are allowed to contribute content or initiate output requests for flows communicating with this gateway. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
+            name (str, optional): <p> The name of the gateway. This name can not be modified after the gateway is created.</p>
+            networks (list[capo_mediaconnect.types.gateway_network.GatewayNetwork], optional): <p> The list of networks that you want to add to the gateway.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4551,7 +4551,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks.</p>
 
         Args:
-            gateway_arn: <p> The ARN of the gateway that you want to describe.</p>
+            gateway_arn (str): <p> The ARN of the gateway that you want to describe.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4603,7 +4603,7 @@ class AsyncMediaConnectClient:
         """<p> Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges.</p>
 
         Args:
-            gateway_arn: <p> The Amazon Resource Name (ARN) of the gateway that you want to delete.</p>
+            gateway_arn (str): <p> The Amazon Resource Name (ARN) of the gateway that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4656,8 +4656,8 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of gateways that are associated with this account. This request returns a paginated result.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListGateways</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListGateways</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4731,7 +4731,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN).</p>
 
         Args:
-            offering_arn: <p> The ARN of the offering.</p>
+            offering_arn (str): <p> The ARN of the offering.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4782,8 +4782,8 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of all offerings that are available to this account in the current Amazon Web Services Region. If you have an active reservation (which means you've purchased an offering that has already started and hasn't expired yet), your account isn't eligible for other offerings.</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value.</p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4858,9 +4858,9 @@ class AsyncMediaConnectClient:
         """<p> Submits a request to purchase an offering. If you already have an active reservation, you can't purchase another offering.</p>
 
         Args:
-            offering_arn: <p> The Amazon Resource Name (ARN) of the offering.</p>
-            reservation_name: <p> The name that you want to use for the reservation.</p>
-            start: <p> The date and time that you want the reservation to begin, in Coordinated Universal Time (UTC). </p> <p>You can specify any date and time between 12:00am on the first day of the current month to the current time on today's date, inclusive. Specify the start in a 24-hour notation. Use the following format: <code>YYYY-MM-DDTHH:mm:SSZ</code>, where <code>T</code> and <code>Z</code> are literal characters. For example, to specify 11:30pm on March 5, 2020, enter <code>2020-03-05T23:30:00Z</code>.</p>
+            offering_arn (str): <p> The Amazon Resource Name (ARN) of the offering.</p>
+            reservation_name (str, optional): <p> The name that you want to use for the reservation.</p>
+            start (str, optional): <p> The date and time that you want the reservation to begin, in Coordinated Universal Time (UTC). </p> <p>You can specify any date and time between 12:00am on the first day of the current month to the current time on today's date, inclusive. Specify the start in a 24-hour notation. Use the following format: <code>YYYY-MM-DDTHH:mm:SSZ</code>, where <code>T</code> and <code>Z</code> are literal characters. For example, to specify 11:30pm on March 5, 2020, enter <code>2020-03-05T23:30:00Z</code>.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4915,7 +4915,7 @@ class AsyncMediaConnectClient:
         """<p> Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth).</p>
 
         Args:
-            reservation_arn: <p>The Amazon Resource Name (ARN) of the offering. </p>
+            reservation_arn (str): <p>The Amazon Resource Name (ARN) of the offering. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -4966,8 +4966,8 @@ class AsyncMediaConnectClient:
         """<p> Displays a list of all reservations that have been purchased by this account in the current Amazon Web Services Region. This list includes all reservations in all states (such as active and expired).</p>
 
         Args:
-            max_results: <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
-            next_token: <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value. </p>
+            max_results (int, optional): <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+            next_token (str, optional): <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value. </p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5061,18 +5061,18 @@ class AsyncMediaConnectClient:
         """<p>Creates a new router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router input.</p>
-            configuration: <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
-            tier: <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            transit_encryption: <p>The transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router input.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            name (str): <p>The name of the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration): <p>The configuration settings for the router input, which can include the protocol, network interface, and other details.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - connects only to outputs in same Region. GLOBAL - connects to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier): <p>The tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router input. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router input. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router input, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router input.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5145,7 +5145,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5200,10 +5200,10 @@ class AsyncMediaConnectClient:
         """Wait until the Input is ACTIVE
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5282,10 +5282,10 @@ class AsyncMediaConnectClient:
         """Wait until the Input is STANDBY
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5352,10 +5352,10 @@ class AsyncMediaConnectClient:
         """Wait until the Input is deleted
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5437,15 +5437,15 @@ class AsyncMediaConnectClient:
         """<p>Updates the configuration of an existing router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
-            name: <p>The updated name for the router input.</p>
-            configuration: <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router input.</p>
-            routing_scope: <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
-            tier: <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            transit_encryption: <p>The updated transit encryption settings for the router input.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
-            content_quality_analysis_configuration: <p>The content quality analysis configuration for the router input.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
+            name (str, optional): <p>The updated name for the router input.</p>
+            configuration (capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration, optional): <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router input.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
+            tier (capo_mediaconnect.types.router_input_tier.RouterInputTier, optional): <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            transit_encryption (capo_mediaconnect.types.router_input_transit_encryption.RouterInputTransitEncryption, optional): <p>The updated transit encryption settings for the router input.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
+            content_quality_analysis_configuration (capo_mediaconnect.types.router_content_quality_analysis_configuration.RouterContentQualityAnalysisConfiguration, optional): <p>The content quality analysis configuration for the router input.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5517,7 +5517,7 @@ class AsyncMediaConnectClient:
         """<p>Deletes a router input from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5573,9 +5573,9 @@ class AsyncMediaConnectClient:
         """<p>Retrieves a list of router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router inputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router inputs.</p>
+            max_results (int, optional): <p>The maximum number of router inputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_input_filter.RouterInputFilter], optional): <p>The filters to apply when retrieving the list of router inputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5655,7 +5655,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5706,7 +5706,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5757,7 +5757,7 @@ class AsyncMediaConnectClient:
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5809,7 +5809,7 @@ class AsyncMediaConnectClient:
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5861,7 +5861,7 @@ class AsyncMediaConnectClient:
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5913,7 +5913,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router inputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -5969,11 +5969,11 @@ class AsyncMediaConnectClient:
         """<p>Creates a new router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router network interface.</p>
-            configuration: <p>The configuration settings for the router network interface.</p>
-            region_name: <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
-            tags: <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
+            name (str): <p>The name of the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration): <p>The configuration settings for the router network interface.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag and organize this router network interface.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6033,7 +6033,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6089,9 +6089,9 @@ class AsyncMediaConnectClient:
         """<p>Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
-            name: <p>The updated name for the router network interface.</p>
-            configuration: <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
+            name (str, optional): <p>The updated name for the router network interface.</p>
+            configuration (capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration, optional): <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6146,7 +6146,7 @@ class AsyncMediaConnectClient:
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router network interface that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6202,9 +6202,9 @@ class AsyncMediaConnectClient:
         """<p>Retrieves a list of router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router network interfaces to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router network interfaces.</p>
+            max_results (int, optional): <p>The maximum number of router network interfaces to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_network_interface_filter.RouterNetworkInterfaceFilter], optional): <p>The filters to apply when retrieving the list of router network interfaces.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6284,7 +6284,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router network interfaces you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6353,18 +6353,18 @@ class AsyncMediaConnectClient:
         """<p>Creates a new router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router output.</p>
-            configuration: <p>The configuration settings for the router output.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag this router output.</p>
-            fabric_configuration: <p>The fabric configuration settings for the router output.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            processors: <p>The processor settings for the router output.</p>
+            name (str): <p>The name of the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration): <p>The configuration settings for the router output.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier): <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag this router output.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The fabric configuration settings for the router output.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The processor settings for the router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6435,7 +6435,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6490,10 +6490,10 @@ class AsyncMediaConnectClient:
         """Wait until the Output is ACTIVE
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6572,10 +6572,10 @@ class AsyncMediaConnectClient:
         """Wait until the Output is deleted
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6638,10 +6638,10 @@ class AsyncMediaConnectClient:
         """Wait until the Output is ROUTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6699,10 +6699,10 @@ class AsyncMediaConnectClient:
         """Wait until the Output is STANDBY
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6769,10 +6769,10 @@ class AsyncMediaConnectClient:
         """Wait until the Output is UNROUTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -6847,15 +6847,15 @@ class AsyncMediaConnectClient:
         """<p>Updates the configuration of an existing router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
-            name: <p>The updated name for the router output.</p>
-            configuration: <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
-            fabric_configuration: <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
-            processors: <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
+            name (str, optional): <p>The updated name for the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration, optional): <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier, optional): <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6923,7 +6923,7 @@ class AsyncMediaConnectClient:
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -6981,9 +6981,9 @@ class AsyncMediaConnectClient:
         """<p>Retrieves a list of router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router outputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router outputs.</p>
+            max_results (int, optional): <p>The maximum number of router outputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_output_filter.RouterOutputFilter], optional): <p>The filters to apply when retrieving the list of router outputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7065,7 +7065,7 @@ class AsyncMediaConnectClient:
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7119,7 +7119,7 @@ class AsyncMediaConnectClient:
         """<p>Starts a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7171,7 +7171,7 @@ class AsyncMediaConnectClient:
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7226,8 +7226,8 @@ class AsyncMediaConnectClient:
         """<p>Associates a router input with a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            router_output_arn: <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
-            router_input_arn: <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
+            router_output_arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
+            router_input_arn (str, optional): <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7281,7 +7281,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7337,11 +7337,11 @@ class AsyncMediaConnectClient:
         """<p>Registers a new source endpoint in MediaConnect.</p>
 
         Args:
-            region_name: <p>The name of the Amazon Web Services Region in which to register the source endpoint. Defaults to the current region if not specified.</p>
-            description: <p>A description to help you identify the source endpoint.</p>
-            configuration: <p>The configuration settings for the source endpoint.</p>
-            tags: <p>The tags to apply to the source endpoint. Each tag is a key-value pair.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            region_name (str, optional): <p>The name of the Amazon Web Services Region in which to register the source endpoint. Defaults to the current region if not specified.</p>
+            description (str, optional): <p>A description to help you identify the source endpoint.</p>
+            configuration (capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration): <p>The configuration settings for the source endpoint.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the source endpoint. Each tag is a key-value pair.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7404,7 +7404,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about a source endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7460,10 +7460,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint is CONNECTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7519,10 +7519,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint is DISCONNECTED
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7578,10 +7578,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint has begun connecting
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7643,10 +7643,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint is registered
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7720,10 +7720,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint has begun disconnecting
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7783,10 +7783,10 @@ class AsyncMediaConnectClient:
         """Wait until the Source Endpoint is deregistered
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -7846,9 +7846,9 @@ class AsyncMediaConnectClient:
         """<p>Updates the configuration of a source endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to update.</p>
-            description: <p>A description to help you identify the source endpoint.</p>
-            configuration: <p>The updated configuration settings for the source endpoint.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to update.</p>
+            description (str, optional): <p>A description to help you identify the source endpoint.</p>
+            configuration (capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration, optional): <p>The updated configuration settings for the source endpoint.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7904,7 +7904,7 @@ class AsyncMediaConnectClient:
         """<p>Deregisters a source endpoint from MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to deregister.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to deregister.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -7960,9 +7960,9 @@ class AsyncMediaConnectClient:
         """<p>Retrieves a list of the source endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
-            next_token: <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
-            filters: <p>The filters to apply to the list of source endpoints.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+            next_token (str, optional): <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+            filters (list[capo_mediaconnect.types.source_endpoint_filter.SourceEndpointFilter], optional): <p>The filters to apply to the list of source endpoints.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -8042,7 +8042,7 @@ class AsyncMediaConnectClient:
         """<p>Retrieves information about multiple source endpoints in a single request.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of one or more source endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of one or more source endpoints to retrieve. You can specify from 1 to 20 ARNs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

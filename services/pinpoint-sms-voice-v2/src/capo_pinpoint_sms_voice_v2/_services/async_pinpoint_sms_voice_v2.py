@@ -550,10 +550,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Associates the specified origination identity with a pool.</p> <p>If the origination identity is a phone number or an Amazon Web Services RCS Agent and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.</p> <p>If the origination identity configuration doesn't match the pool's configuration, an error is returned.</p>
 
         Args:
-            pool_id: <p>The pool to update with the new Identity. This value can be either the PoolId or PoolArn, and you can find these values using <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribePools.html">DescribePools</a>.</p> <important> <p>If you are using a shared End User Messaging SMS; resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            origination_identity: <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn, and <a>DescribeRcsAgents</a> to get the Amazon Web Services RCS Agent ARN.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            iso_country_code: <p>The new two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the origination identity. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            pool_id (str): <p>The pool to update with the new Identity. This value can be either the PoolId or PoolArn, and you can find these values using <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribePools.html">DescribePools</a>.</p> <important> <p>If you are using a shared End User Messaging SMS; resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            origination_identity (str): <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn, and <a>DescribeRcsAgents</a> to get the Amazon Web Services RCS Agent ARN.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            iso_country_code (str, optional): <p>The new two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the origination identity. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -612,8 +612,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Associate a protect configuration with a configuration set. This replaces the configuration sets current protect configuration. A configuration set can only be associated with one protect configuration at a time. A protect configuration can be associated with multiple configuration sets.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            configuration_set_name: <p>The name of the ConfigurationSet.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            configuration_set_name (str): <p>The name of the ConfigurationSet.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -666,8 +666,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Returns information about a destination phone number, including whether the number type and whether it is valid, the carrier, and more.</p>
 
         Args:
-            phone_number: <p>The phone number that you want to retrieve information about. You can provide the phone number in various formats including special characters such as parentheses, brackets, spaces, hyphens, periods, and commas. The service automatically converts the input to E164 format for processing.</p>
-            enable_cleansing: <p>Specifies whether the service cleanses the phone number that you provide. When set to <code>true</code>, the service normalizes the phone number according to the destination country's national numbering plan and dialing rules. The service returns the cleansed number in E.164 format in the <code>E164PhoneNumber</code> field and returns the number that you provided in the <code>OriginalPhoneNumber</code> field.</p>
+            phone_number (str): <p>The phone number that you want to retrieve information about. You can provide the phone number in various formats including special characters such as parentheses, brackets, spaces, hyphens, periods, and commas. The service automatically converts the input to E164 format for processing.</p>
+            enable_cleansing (bool, optional): <p>Specifies whether the service cleanses the phone number that you provide. When set to <code>true</code>, the service normalizes the phone number according to the destination country's national numbering plan and dialing rules. The service returns the cleansed number in E.164 format in the <code>E164PhoneNumber</code> field and returns the number that you provided in the <code>OriginalPhoneNumber</code> field.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -729,9 +729,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new configuration set. After you create the configuration set, you can add one or more event destinations to it.</p> <p>A configuration set is a set of rules that you apply to the SMS and voice messages that you send.</p> <p>When you send a message, you can optionally specify a single configuration set.</p>
 
         Args:
-            configuration_set_name: <p>The name to use for the new configuration set.</p>
-            tags: <p>An array of key and value pair tags that's associated with the new configuration set. </p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            configuration_set_name (str): <p>The name to use for the new configuration set.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of key and value pair tags that's associated with the new configuration set. </p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -801,13 +801,13 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new event destination in a configuration set.</p> <p>An event destination is a location where you send message events. The event options are Amazon CloudWatch, Amazon Data Firehose, or Amazon SNS. For example, when a message is delivered successfully, you can send information about that event to an event destination, or send notifications to endpoints that are subscribed to an Amazon SNS topic. </p> <p>You can only create one event destination at a time. You must provide a value for a single event destination using either <code>CloudWatchLogsDestination</code>, <code>KinesisFirehoseDestination</code> or <code>SnsDestination</code>. If an event destination isn't provided then an exception is returned.</p> <p>Each configuration set can contain between 0 and 5 event destinations. Each event destination can contain a reference to a single destination, such as a CloudWatch or Firehose destination.</p>
 
         Args:
-            configuration_set_name: <p>Either the name of the configuration set or the configuration set ARN to apply event logging to. The ConfigurateSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
-            event_destination_name: <p>The name that identifies the event destination.</p>
-            matching_event_types: <p>An array of event types that determine which events to log. If "ALL" is used, then End User Messaging SMS logs every event type.</p> <note> <p>The <code>TEXT_SENT</code> event type is not supported.</p> </note>
-            cloud_watch_logs_destination: <p>An object that contains information about an event destination for logging to Amazon CloudWatch Logs.</p>
-            kinesis_firehose_destination: <p>An object that contains information about an event destination for logging to Amazon Data Firehose.</p>
-            sns_destination: <p>An object that contains information about an event destination for logging to Amazon SNS.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            configuration_set_name (str): <p>Either the name of the configuration set or the configuration set ARN to apply event logging to. The ConfigurateSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
+            event_destination_name (str): <p>The name that identifies the event destination.</p>
+            matching_event_types (list[str]): <p>An array of event types that determine which events to log. If "ALL" is used, then End User Messaging SMS logs every event type.</p> <note> <p>The <code>TEXT_SENT</code> event type is not supported.</p> </note>
+            cloud_watch_logs_destination (capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination.CloudWatchLogsDestination, optional): <p>An object that contains information about an event destination for logging to Amazon CloudWatch Logs.</p>
+            kinesis_firehose_destination (capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination.KinesisFirehoseDestination, optional): <p>An object that contains information about an event destination for logging to Amazon Data Firehose.</p>
+            sns_destination (capo_pinpoint_sms_voice_v2.types.sns_destination.SnsDestination, optional): <p>An object that contains information about an event destination for logging to Amazon SNS.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -886,15 +886,15 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new notify configuration for managed messaging. A notify configuration defines the settings for sending templated messages, including the display name, use case, enabled channels, and enabled countries.</p>
 
         Args:
-            display_name: <p>The display name to associate with the notify configuration.</p>
-            use_case: <p>The use case for the notify configuration.</p>
-            default_template_id: <p>The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier.</p>
-            pool_id: <p>The identifier of the pool to associate with the notify configuration.</p>
-            enabled_countries: <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, that are enabled for the notify configuration.</p>
-            enabled_channels: <p>An array of channels to enable for the notify configuration. Supported values include <code>SMS</code> and <code>VOICE</code>.</p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the notify configuration can't be deleted. You can change this value using the <a>UpdateNotifyConfiguration</a> action.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
-            tags: <p>An array of tags (key and value pairs) associated with the notify configuration.</p>
+            display_name (str): <p>The display name to associate with the notify configuration.</p>
+            use_case (str): <p>The use case for the notify configuration.</p>
+            default_template_id (str, optional): <p>The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier.</p>
+            pool_id (str, optional): <p>The identifier of the pool to associate with the notify configuration.</p>
+            enabled_countries (list[str], optional): <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, that are enabled for the notify configuration.</p>
+            enabled_channels (list[str]): <p>An array of channels to enable for the notify configuration. Supported values include <code>SMS</code> and <code>VOICE</code>.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the notify configuration can't be deleted. You can change this value using the <a>UpdateNotifyConfiguration</a> action.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) associated with the notify configuration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -971,9 +971,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new opt-out list.</p> <p>If the opt-out list name already exists, an error is returned.</p> <p>An opt-out list is a list of phone numbers that are opted out, meaning you can't send SMS or voice messages to them. If end user replies with the keyword "STOP," an entry for the phone number is added to the opt-out list. In addition to STOP, your recipients can use any supported opt-out keyword, such as CANCEL or OPTOUT. For a list of supported opt-out keywords, see <a href="https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-manage.html#channels-sms-manage-optout"> SMS opt out </a> in the End User Messaging SMS User Guide.</p>
 
         Args:
-            opt_out_list_name: <p>The name of the new OptOutList.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the new OptOutList.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            opt_out_list_name (str): <p>The name of the new OptOutList.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the new OptOutList.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1038,12 +1038,12 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p> <p>The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false.</p> <p>A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If the origination identity you specify already belongs to another pool, this operation returns an error. A sender ID can belong to multiple pools.</p>
 
         Args:
-            origination_identity: <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribePhoneNumbers.html">DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, and use <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribeSenderIds.html">DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <p>After the pool is created you can add more origination identities to the pool by using <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_AssociateOriginationIdentity.html">AssociateOriginationIdentity</a>.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            iso_country_code: <p>The new two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the new pool. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
-            message_type: <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive. After the pool is created the MessageType can't be changed.</p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the pool can't be deleted. You can change this value using the <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_UpdatePool.html">UpdatePool</a> action.</p>
-            tags: <p>An array of tags (key and value pairs) associated with the pool.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            origination_identity (str): <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribePhoneNumbers.html">DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, and use <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_DescribeSenderIds.html">DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <p>After the pool is created you can add more origination identities to the pool by using <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_AssociateOriginationIdentity.html">AssociateOriginationIdentity</a>.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            iso_country_code (str, optional): <p>The new two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the new pool. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
+            message_type (str): <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive. After the pool is created the MessageType can't be changed.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the pool can't be deleted. You can change this value using the <a href="https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_UpdatePool.html">UpdatePool</a> action.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) associated with the pool.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1109,9 +1109,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Create a new protect configuration. By default all country rule sets for each capability are set to <code>ALLOW</code>. Update the country rule sets using <code>UpdateProtectConfigurationCountryRuleSet</code>. A protect configurations name is stored as a Tag with the key set to <code>Name</code> and value as the name of the protect configuration.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
-            deletion_protection_enabled: <p>When set to true deletion protection is enabled. By default this is set to false. </p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            deletion_protection_enabled (bool, optional): <p>When set to true deletion protection is enabled. By default this is set to false. </p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1176,10 +1176,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new RCS agent for sending rich messages through the RCS channel. The RCS agent serves as an origination identity for sending RCS messages to your recipients.</p>
 
         Args:
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the RCS agent can't be deleted. You can change this value using the <a>UpdateRcsAgent</a> action.</p>
-            opt_out_list_name: <p>The OptOutList to associate with the RCS agent. Valid values are either OptOutListName or OptOutListArn.</p>
-            tags: <p>An array of tags (key and value pairs) associated with the RCS agent.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the RCS agent can't be deleted. You can change this value using the <a>UpdateRcsAgent</a> action.</p>
+            opt_out_list_name (str, optional): <p>The OptOutList to associate with the RCS agent. Valid values are either OptOutListName or OptOutListArn.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) associated with the RCS agent.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1242,9 +1242,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new registration based on the <b>RegistrationType</b> field. </p>
 
         Args:
-            registration_type: <p>The type of registration form to create. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the registration.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            registration_type (str): <p>The type of registration form to create. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the registration.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1301,8 +1301,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Associate the registration with an origination identity such as a phone number or sender ID.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            resource_id: <p>The unique identifier for the origination identity. For example this could be a <b>PhoneNumberId</b> or <b>SenderId</b>.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            resource_id (str): <p>The unique identifier for the origination identity. For example this could be a <b>PhoneNumberId</b> or <b>SenderId</b>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1364,10 +1364,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Create a new registration attachment to use for uploading a file or a URL to a file. The maximum file size is 5MB and valid file extensions are PDF, JPEG and PNG. For example, many sender ID registrations require a signed “letter of authorization” (LOA) to be submitted.</p> <p>Use either <code>AttachmentUrl</code> or <code>AttachmentBody</code> to upload your attachment. If both are specified then an exception is returned.</p>
 
         Args:
-            attachment_body: <p>The registration file to upload. The maximum file size is 5MB and valid file extensions are PDF, JPEG and PNG.</p>
-            attachment_url: <p>Registration files have to be stored in an Amazon S3 bucket. The URI to use when sending is in the format <code>s3://BucketName/FileName</code>.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the registration attachment.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            attachment_body (bytes, optional): <p>The registration file to upload. The maximum file size is 5MB and valid file extensions are PDF, JPEG and PNG.</p>
+            attachment_url (str, optional): <p>Registration files have to be stored in an Amazon S3 bucket. The URI to use when sending is in the format <code>s3://BucketName/FileName</code>.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the registration attachment.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1425,7 +1425,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Create a new version of the registration and increase the <b>VersionNumber</b>. The previous version of the registration becomes read-only.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1484,10 +1484,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>You can only send messages to verified destination numbers when your account is in the sandbox. You can add up to 10 verified destination numbers.</p>
 
         Args:
-            destination_phone_number: <p>The verified destination phone number, in E.164 format.</p>
-            rcs_agent_id: <p>The unique identifier of the RCS agent to associate with the verified destination number. You can use either the RcsAgentId or RcsAgentArn.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the destination number.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            destination_phone_number (str): <p>The verified destination phone number, in E.164 format.</p>
+            rcs_agent_id (str, optional): <p>The unique identifier of the RCS agent to associate with the verified destination number. You can use either the RcsAgentId or RcsAgentArn.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the destination number.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1589,7 +1589,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing configuration set.</p> <p>A configuration set is a set of rules that you apply to voice and SMS messages that you send. In a configuration set, you can specify a destination for specific types of events related to voice and SMS messages. </p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set or the configuration set ARN that you want to delete. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
+            configuration_set_name (str): <p>The name of the configuration set or the configuration set ARN that you want to delete. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1639,7 +1639,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing default message type on a configuration set.</p> <p> A message type is a type of messages that you plan to send. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose <b>Transactional</b>. If you plan to send messages that contain marketing material or other promotional content, choose <b>Promotional</b>. This setting applies to your entire Amazon Web Services account. </p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set or the configuration set Amazon Resource Name (ARN) to delete the default message type from. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
+            configuration_set_name (str): <p>The name of the configuration set or the configuration set Amazon Resource Name (ARN) to delete the default message type from. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1689,7 +1689,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing default sender ID on a configuration set.</p> <p>A default sender ID is the identity that appears on recipients' devices when they receive SMS messages. Support for sender ID capabilities varies by country or region.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set or the configuration set Amazon Resource Name (ARN) to delete the default sender ID from. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
+            configuration_set_name (str): <p>The name of the configuration set or the configuration set Amazon Resource Name (ARN) to delete the default sender ID from. The ConfigurationSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1740,8 +1740,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing event destination.</p> <p>An event destination is a location where you send response information about the messages that you send. For example, when a message is delivered successfully, you can send information about that event to an Amazon CloudWatch destination, or send notifications to endpoints that are subscribed to an Amazon SNS topic.</p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set or the configuration set's Amazon Resource Name (ARN) to remove the event destination from. The ConfigurateSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
-            event_destination_name: <p>The name of the event destination to delete.</p>
+            configuration_set_name (str): <p>The name of the configuration set or the configuration set's Amazon Resource Name (ARN) to remove the event destination from. The ConfigurateSetName and ConfigurationSetArn can be found using the <a>DescribeConfigurationSets</a> action.</p>
+            event_destination_name (str): <p>The name of the event destination to delete.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1793,8 +1793,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing keyword from an origination phone number or pool.</p> <p>A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message.</p> <p>Keywords "HELP" and "STOP" can't be deleted or modified.</p>
 
         Args:
-            origination_identity: <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, PoolId or PoolArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn and <a>DescribePools</a> to find the values of PoolId and PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            keyword: <p>The keyword to delete.</p>
+            origination_identity (str): <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, PoolId or PoolArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn and <a>DescribePools</a> to find the values of PoolId and PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            keyword (str): <p>The keyword to delete.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1887,7 +1887,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing notify configuration.</p> <p>If deletion protection is enabled, an error is returned.</p>
 
         Args:
-            notify_configuration_id: <p>The identifier of the notify configuration to delete. The NotifyConfigurationId can be found using the <a>DescribeNotifyConfigurations</a> operation.</p>
+            notify_configuration_id (str): <p>The identifier of the notify configuration to delete. The NotifyConfigurationId can be found using the <a>DescribeNotifyConfigurations</a> operation.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -1992,8 +1992,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing opted out destination phone number from the specified opt-out list.</p> <p>Each destination phone number can only be deleted once every 30 days.</p> <p>If the specified destination phone number doesn't exist or if the opt-out list doesn't exist, an error is returned.</p>
 
         Args:
-            opt_out_list_name: <p>The OptOutListName or OptOutListArn to remove the phone number from.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            opted_out_number: <p>The phone number, in E.164 format, to remove from the OptOutList.</p>
+            opt_out_list_name (str): <p>The OptOutListName or OptOutListArn to remove the phone number from.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            opted_out_number (str): <p>The phone number, in E.164 format, to remove from the OptOutList.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2045,7 +2045,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing opt-out list. All opted out phone numbers in the opt-out list are deleted.</p> <p>If the specified opt-out list name doesn't exist or is in-use by an origination phone number or pool, an error is returned.</p>
 
         Args:
-            opt_out_list_name: <p>The OptOutListName or OptOutListArn of the OptOutList to delete. You can use <a>DescribeOptOutLists</a> to find the values for OptOutListName and OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            opt_out_list_name (str): <p>The OptOutListName or OptOutListArn of the OptOutList to delete. You can use <a>DescribeOptOutLists</a> to find the values for OptOutListName and OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2096,7 +2096,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing pool. Deleting a pool disassociates all origination identities from that pool.</p> <p>If the pool status isn't active or if deletion protection is enabled, an error is returned.</p> <p>A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p>
 
         Args:
-            pool_id: <p>The PoolId or PoolArn of the pool to delete. You can use <a>DescribePools</a> to find the values for PoolId and PoolArn .</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            pool_id (str): <p>The PoolId or PoolArn of the pool to delete. You can use <a>DescribePools</a> to find the values for PoolId and PoolArn .</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2147,7 +2147,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Permanently delete the protect configuration. The protect configuration must have deletion protection disabled and must not be associated as the account default protect configuration or associated with a configuration set.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2199,8 +2199,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Permanently delete the protect configuration rule set number override.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2254,7 +2254,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes an existing RCS agent. If deletion protection is enabled, an error is returned.</p>
 
         Args:
-            rcs_agent_id: <p>The unique identifier of the RCS agent to delete. You can use either the RcsAgentId or RcsAgentArn.</p>
+            rcs_agent_id (str): <p>The unique identifier of the RCS agent to delete. You can use either the RcsAgentId or RcsAgentArn.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2346,7 +2346,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Permanently delete an existing registration from your account.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2397,7 +2397,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Permanently delete the specified registration attachment.</p>
 
         Args:
-            registration_attachment_id: <p>The unique identifier for the registration attachment.</p>
+            registration_attachment_id (str): <p>The unique identifier for the registration attachment.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2449,8 +2449,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Delete the value in a registration form field.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            field_path: <p>The path to the registration form field. You can use <a>DescribeRegistrationFieldDefinitions</a> for a list of <b>FieldPaths</b>.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            field_path (str): <p>The path to the registration form field. You can use <a>DescribeRegistrationFieldDefinitions</a> for a list of <b>FieldPaths</b>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2502,7 +2502,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Deletes the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource you're deleting the resource-based policy from.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource you're deleting the resource-based policy from.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2593,7 +2593,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Delete a verified destination phone number.</p>
 
         Args:
-            verified_destination_number_id: <p>The unique identifier for the verified destination phone number.</p>
+            verified_destination_number_id (str): <p>The unique identifier for the verified destination phone number.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2690,8 +2690,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes attributes of your Amazon Web Services account. The supported account attributes include account tier, which indicates whether your account is in the sandbox or production environment. When you're ready to move your account out of the sandbox, create an Amazon Web Services Support case for a service limit increase request.</p> <p>New accounts are placed into an SMS or voice sandbox. The sandbox protects both Amazon Web Services end recipients and SMS or voice recipients from fraud and abuse. </p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2773,8 +2773,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the current End User Messaging SMS SMS Voice V2 resource quotas for your account. The description for a quota includes the quota name, current usage toward that quota, and the quota's maximum value.</p> <p>When you establish an Amazon Web Services account, the account has initial quotas on the maximum number of configuration sets, opt-out lists, phone numbers, and pools that you can create in a given Region. For more information see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html">Quotas </a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2862,10 +2862,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified configuration sets or all in your account.</p> <p>If you specify configuration set names, the output includes information for only the specified configuration sets. If you specify filters, the output includes information for only those configuration sets that meet the filter criteria. If you don't specify configuration set names or filters, the output includes information for all configuration sets.</p> <p>If you specify a configuration set name that isn't valid, an error is returned.</p>
 
         Args:
-            configuration_set_names: <p>An array of strings. Each element can be either a ConfigurationSetName or ConfigurationSetArn.</p>
-            filters: <p>An array of filters to apply to the results that are returned.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            configuration_set_names (list[str], optional): <p>An array of strings. Each element can be either a ConfigurationSetName or ConfigurationSetArn.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.configuration_set_filter.ConfigurationSetFilter], optional): <p>An array of filters to apply to the results that are returned.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -2967,11 +2967,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified keywords or all keywords on your origination phone number or pool.</p> <p>A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message.</p> <p>If you specify a keyword that isn't valid, an error is returned.</p>
 
         Args:
-            origination_identity: <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            keywords: <p>An array of keywords to search for.</p>
-            filters: <p>An array of keyword filters to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            origination_identity (str): <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            keywords (list[str], optional): <p>An array of keywords to search for.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.keyword_filter.KeywordFilter], optional): <p>An array of keyword filters to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3076,10 +3076,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified notify configurations or all notify configurations in your account.</p> <p>If you specify notify configuration IDs, the output includes information for only the specified notify configurations. If you specify filters, the output includes information for only those notify configurations that meet the filter criteria. If you don't specify notify configuration IDs or filters, the output includes information for all notify configurations.</p> <p>If you specify a notify configuration ID that isn't valid, an error is returned.</p>
 
         Args:
-            notify_configuration_ids: <p>An array of notify configuration IDs to describe.</p>
-            filters: <p>An array of NotifyConfigurationFilter objects to filter the results on.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            notify_configuration_ids (list[str], optional): <p>An array of notify configuration IDs to describe.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.notify_configuration_filter.NotifyConfigurationFilter], optional): <p>An array of NotifyConfigurationFilter objects to filter the results on.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3186,10 +3186,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified notify templates or all notify templates in your account.</p> <p>If you specify template IDs, the output includes information for only the specified notify templates. If you specify filters, the output includes information for only those notify templates that meet the filter criteria. If you don't specify template IDs or filters, the output includes information for all notify templates.</p> <p>If you specify a template ID that isn't valid, an error is returned.</p>
 
         Args:
-            template_ids: <p>An array of template IDs to describe.</p>
-            filters: <p>An array of NotifyTemplateFilter objects to filter the results on.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            template_ids (list[str], optional): <p>An array of template IDs to describe.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.notify_template_filter.NotifyTemplateFilter], optional): <p>An array of NotifyTemplateFilter objects to filter the results on.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3297,11 +3297,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified opted out destination numbers or all opted out destination numbers in an opt-out list.</p> <p>If you specify opted out numbers, the output includes information for only the specified opted out numbers. If you specify filters, the output includes information for only those opted out numbers that meet the filter criteria. If you don't specify opted out numbers or filters, the output includes information for all opted out destination numbers in your opt-out list.</p> <p>If you specify an opted out number that isn't valid, an exception is returned.</p>
 
         Args:
-            opt_out_list_name: <p>The OptOutListName or OptOutListArn of the OptOutList. You can use <a>DescribeOptOutLists</a> to find the values for OptOutListName and OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            opted_out_numbers: <p>An array of phone numbers to search for in the OptOutList.</p> <p>If you specify an opted out number that isn't valid, an exception is returned.</p>
-            filters: <p>An array of OptedOutFilter objects to filter the results on.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            opt_out_list_name (str): <p>The OptOutListName or OptOutListArn of the OptOutList. You can use <a>DescribeOptOutLists</a> to find the values for OptOutListName and OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            opted_out_numbers (list[str], optional): <p>An array of phone numbers to search for in the OptOutList.</p> <p>If you specify an opted out number that isn't valid, an exception is returned.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.opted_out_filter.OptedOutFilter], optional): <p>An array of OptedOutFilter objects to filter the results on.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3404,10 +3404,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified opt-out list or all opt-out lists in your account.</p> <p>If you specify opt-out list names, the output includes information for only the specified opt-out lists. Opt-out lists include only those that meet the filter criteria. If you don't specify opt-out list names or filters, the output includes information for all opt-out lists.</p> <p>If you specify an opt-out list name that isn't valid, an error is returned.</p>
 
         Args:
-            opt_out_list_names: <p>The OptOutLists to show the details of. This is an array of strings that can be either the OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
-            owner: <p>Use <code>SELF</code> to filter the list of Opt-Out List to ones your account owns or use <code>SHARED</code> to filter on Opt-Out List shared with your account. The <code>Owner</code> and <code>OptOutListNames</code> parameters can't be used at the same time.</p>
+            opt_out_list_names (list[str], optional): <p>The OptOutLists to show the details of. This is an array of strings that can be either the OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
+            owner (str, optional): <p>Use <code>SELF</code> to filter the list of Opt-Out List to ones your account owns or use <code>SHARED</code> to filter on Opt-Out List shared with your account. The <code>Owner</code> and <code>OptOutListNames</code> parameters can't be used at the same time.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3507,11 +3507,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified origination phone number, or all the phone numbers in your account.</p> <p>If you specify phone number IDs, the output includes information for only the specified phone numbers. If you specify filters, the output includes information for only those phone numbers that meet the filter criteria. If you don't specify phone number IDs or filters, the output includes information for all phone numbers.</p> <p>If you specify a phone number ID that isn't valid, an error is returned.</p>
 
         Args:
-            phone_number_ids: <p>The unique identifier of phone numbers to find information about. This is an array of strings that can be either the PhoneNumberId or PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            filters: <p>An array of PhoneNumberFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
-            owner: <p>Use <code>SELF</code> to filter the list of phone numbers to ones your account owns or use <code>SHARED</code> to filter on phone numbers shared with your account. The <code>Owner</code> and <code>PhoneNumberIds</code> parameters can't be used at the same time.</p>
+            phone_number_ids (list[str], optional): <p>The unique identifier of phone numbers to find information about. This is an array of strings that can be either the PhoneNumberId or PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            filters (list[capo_pinpoint_sms_voice_v2.types.phone_number_filter.PhoneNumberFilter], optional): <p>An array of PhoneNumberFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
+            owner (str, optional): <p>Use <code>SELF</code> to filter the list of phone numbers to ones your account owns or use <code>SHARED</code> to filter on phone numbers shared with your account. The <code>Owner</code> and <code>PhoneNumberIds</code> parameters can't be used at the same time.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3617,11 +3617,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified pools or all pools associated with your Amazon Web Services account.</p> <p>If you specify pool IDs, the output includes information for only the specified pools. If you specify filters, the output includes information for only those pools that meet the filter criteria. If you don't specify pool IDs or filters, the output includes information for all pools.</p> <p>If you specify a pool ID that isn't valid, an error is returned.</p> <p>A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p>
 
         Args:
-            pool_ids: <p>The unique identifier of pools to find. This is an array of strings that can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            filters: <p>An array of PoolFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
-            owner: <p>Use <code>SELF</code> to filter the list of Pools to ones your account owns or use <code>SHARED</code> to filter on Pools shared with your account. The <code>Owner</code> and <code>PoolIds</code> parameters can't be used at the same time.</p>
+            pool_ids (list[str], optional): <p>The unique identifier of pools to find. This is an array of strings that can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            filters (list[capo_pinpoint_sms_voice_v2.types.pool_filter.PoolFilter], optional): <p>An array of PoolFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
+            owner (str, optional): <p>Use <code>SELF</code> to filter the list of Pools to ones your account owns or use <code>SHARED</code> to filter on Pools shared with your account. The <code>Owner</code> and <code>PoolIds</code> parameters can't be used at the same time.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3726,10 +3726,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the protect configurations that match any of filters. If a filter isn’t provided then all protect configurations are returned.</p>
 
         Args:
-            protect_configuration_ids: <p>An array of protect configuration identifiers to search for.</p>
-            filters: <p>An array of ProtectConfigurationFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            protect_configuration_ids (list[str], optional): <p>An array of protect configuration identifiers to search for.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.protect_configuration_filter.ProtectConfigurationFilter], optional): <p>An array of ProtectConfigurationFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3831,11 +3831,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the per-country launch status of an RCS agent, including carrier-level details for each country.</p>
 
         Args:
-            rcs_agent_id: <p>The unique identifier of the RCS agent. You can use either the RcsAgentId or RcsAgentArn.</p>
-            iso_country_codes: <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, to filter the results.</p>
-            filters: <p>An array of CountryLaunchStatusFilter objects to filter the results.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            rcs_agent_id (str): <p>The unique identifier of the RCS agent. You can use either the RcsAgentId or RcsAgentArn.</p>
+            iso_country_codes (list[str], optional): <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, to filter the results.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.country_launch_status_filter.CountryLaunchStatusFilter], optional): <p>An array of CountryLaunchStatusFilter objects to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -3941,11 +3941,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified RCS agents or all RCS agents associated with your Amazon Web Services account.</p> <p>If you specify RCS agent IDs, the output includes information for only the specified RCS agents. If you specify filters, the output includes information for only those RCS agents that meet the filter criteria. If you don't specify RCS agent IDs or filters, the output includes information for all RCS agents.</p>
 
         Args:
-            rcs_agent_ids: <p>An array of unique identifiers for the RCS agents. This is an array of strings that can be either the RcsAgentId or RcsAgentArn.</p>
-            owner: <p>Use <code>SELF</code> to filter the list of RCS agents to ones your account owns or use <code>SHARED</code> to filter on RCS agents shared with your account. The <code>Owner</code> and <code>RcsAgentIds</code> parameters can't be used at the same time.</p>
-            filters: <p>An array of RcsAgentFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            rcs_agent_ids (list[str], optional): <p>An array of unique identifiers for the RCS agents. This is an array of strings that can be either the RcsAgentId or RcsAgentArn.</p>
+            owner (str, optional): <p>Use <code>SELF</code> to filter the list of RCS agents to ones your account owns or use <code>SHARED</code> to filter on RCS agents shared with your account. The <code>Owner</code> and <code>RcsAgentIds</code> parameters can't be used at the same time.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.rcs_agent_filter.RcsAgentFilter], optional): <p>An array of RcsAgentFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4050,10 +4050,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration attachments or all registration attachments associated with your Amazon Web Services account.</p>
 
         Args:
-            registration_attachment_ids: <p>The unique identifier of registration attachments to find. This is an array of <b>RegistrationAttachmentId</b>.</p>
-            filters: <p>An array of RegistrationAttachmentFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_attachment_ids (list[str], optional): <p>The unique identifier of registration attachments to find. This is an array of <b>RegistrationAttachmentId</b>.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.registration_attachment_filter.RegistrationAttachmentFilter], optional): <p>An array of RegistrationAttachmentFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4155,11 +4155,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration type field definitions. You can use DescribeRegistrationFieldDefinitions to view the requirements for creating, filling out, and submitting each registration type.</p>
 
         Args:
-            registration_type: <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
-            section_path: <p>The path to the section of the registration.</p>
-            field_paths: <p>An array of paths to the registration form field.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_type (str): <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
+            section_path (str, optional): <p>The path to the section of the registration.</p>
+            field_paths (list[str], optional): <p>An array of paths to the registration form field.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4267,12 +4267,12 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration field values.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            version_number: <p>The version number of the registration.</p>
-            section_path: <p>The path to the section of the registration.</p>
-            field_paths: <p>An array of paths to the registration form field.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            version_number (int, optional): <p>The version number of the registration.</p>
+            section_path (str, optional): <p>The path to the section of the registration.</p>
+            field_paths (list[str], optional): <p>An array of paths to the registration form field.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4383,10 +4383,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registrations.</p>
 
         Args:
-            registration_ids: <p>An array of unique identifiers for each registration.</p>
-            filters: <p>An array of RegistrationFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_ids (list[str], optional): <p>An array of unique identifiers for each registration.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.registration_filter.RegistrationFilter], optional): <p>An array of RegistrationFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4485,10 +4485,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration section definitions. You can use DescribeRegistrationSectionDefinitions to view the requirements for creating, filling out, and submitting each registration type.</p>
 
         Args:
-            registration_type: <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
-            section_paths: <p>An array of paths for the registration form section.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_type (str): <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
+            section_paths (list[str], optional): <p>An array of paths for the registration form section.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4586,10 +4586,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration type definitions. You can use DescribeRegistrationTypeDefinitions to view the requirements for creating, filling out, and submitting each registration type.</p>
 
         Args:
-            registration_types: <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
-            filters: <p>An array of RegistrationFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_types (list[str], optional): <p>The type of registration form. The list of <b>RegistrationTypes</b> can be found using the <a>DescribeRegistrationTypeDefinitions</a> action.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.registration_type_filter.RegistrationTypeFilter], optional): <p>An array of RegistrationFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4690,11 +4690,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified registration version.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            version_numbers: <p>An array of registration version numbers.</p>
-            filters: <p>An array of RegistrationVersionFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            version_numbers (list[int], optional): <p>An array of registration version numbers.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.registration_version_filter.RegistrationVersionFilter], optional): <p>An array of RegistrationVersionFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4800,11 +4800,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the specified SenderIds or all SenderIds associated with your Amazon Web Services account.</p> <p>If you specify SenderIds, the output includes information for only the specified SenderIds. If you specify filters, the output includes information for only those SenderIds that meet the filter criteria. If you don't specify SenderIds or filters, the output includes information for all SenderIds.</p> <p>f you specify a sender ID that isn't valid, an error is returned.</p>
 
         Args:
-            sender_ids: <p>An array of SenderIdAndCountry objects to search for.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            filters: <p>An array of SenderIdFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
-            owner: <p>Use <code>SELF</code> to filter the list of Sender Ids to ones your account owns or use <code>SHARED</code> to filter on Sender Ids shared with your account. The <code>Owner</code> and <code>SenderIds</code> parameters can't be used at the same time. </p>
+            sender_ids (list[capo_pinpoint_sms_voice_v2.types.sender_id_and_country.SenderIdAndCountry], optional): <p>An array of SenderIdAndCountry objects to search for.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            filters (list[capo_pinpoint_sms_voice_v2.types.sender_id_filter.SenderIdFilter], optional): <p>An array of SenderIdFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
+            owner (str, optional): <p>Use <code>SELF</code> to filter the list of Sender Ids to ones your account owns or use <code>SHARED</code> to filter on Sender Ids shared with your account. The <code>Owner</code> and <code>SenderIds</code> parameters can't be used at the same time. </p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4903,8 +4903,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Describes the current monthly spend limits for sending voice and text messages.</p> <p>When you establish an Amazon Web Services account, the account has initial monthly spend limit in a given Region. For more information on increasing your monthly spend limit, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/awssupport-spend-threshold.html"> Requesting increases to your monthly SMS, MMS, or Voice spending quota </a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -4995,11 +4995,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the specified verified destination numbers.</p>
 
         Args:
-            verified_destination_number_ids: <p>An array of VerifiedDestinationNumberid to retrieve.</p>
-            destination_phone_numbers: <p>An array of verified destination phone number, in E.164 format.</p>
-            filters: <p>An array of VerifiedDestinationNumberFilter objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            verified_destination_number_ids (list[str], optional): <p>An array of VerifiedDestinationNumberid to retrieve.</p>
+            destination_phone_numbers (list[str], optional): <p>An array of verified destination phone number, in E.164 format.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter.VerifiedDestinationNumberFilter], optional): <p>An array of VerifiedDestinationNumberFilter objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5102,10 +5102,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Removes the specified origination identity from an existing pool.</p> <p>If the origination identity isn't associated with the specified pool, an error is returned.</p>
 
         Args:
-            pool_id: <p>The unique identifier for the pool to disassociate with the origination identity. This value can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            origination_identity: <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> find the values for PhoneNumberId and PhoneNumberArn, or use <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
-            client_token: <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            pool_id (str): <p>The unique identifier for the pool to disassociate with the origination identity. This value can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            origination_identity (str): <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> find the values for PhoneNumberId and PhoneNumberArn, or use <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            iso_country_code (str, optional): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5163,8 +5163,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Disassociate a protect configuration from a configuration set.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            configuration_set_name: <p>The name of the ConfigurationSet.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            configuration_set_name (str): <p>The name of the ConfigurationSet.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5216,7 +5216,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Discard the current version of the registration.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5268,8 +5268,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieve the CountryRuleSet for the specified NumberCapability from a protect configuration.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            number_capability: <p>The capability type to return the CountryRuleSet for. Valid values are <code>SMS</code>, <code>VOICE</code>, or <code>MMS</code>.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            number_capability (str): <p>The capability type to return the CountryRuleSet for. Valid values are <code>SMS</code>, <code>VOICE</code>, or <code>MMS</code>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5320,7 +5320,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves the JSON text of the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource attached to the resource-based policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource attached to the resource-based policy.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5384,13 +5384,13 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieves a list of phone numbers that are available to request, based on the country, capabilities, and number type that you specify. You can optionally provide a number preference to return only numbers that match a specific digit pattern.</p> <p>If no numbers match your search, this operation returns an empty list rather than an error. This operation currently supports only <code>TEN_DLC</code> number types in the <code>US</code>.</p>
 
         Args:
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region in which to search for available phone numbers. This operation currently supports only <code>US</code>.</p>
-            number_capabilities: <p>The capabilities to filter by, such as SMS. Only phone numbers that support all of the specified capabilities are returned.</p>
-            number_type: <p>The type of phone number to search for.</p>
-            registration_id: <p>The registration associated with the request. A registration is required for regulated number types. You can specify either:</p> <ul> <li> <p>The unique identifier of the registration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the registration.</p> </li> </ul>
-            number_preference: <p>An optional selection preference used to return only phone numbers that match a specific digit pattern, such as numbers that start with, end with, or contain a particular sequence. You can specify at most one preference. Number preferences apply only to <code>TEN_DLC</code> numbers in the <code>US</code>.</p>
-            next_token: <p>The token returned from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return per page. If you don't specify a value, the default is 10.</p>
+            iso_country_code (str): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region in which to search for available phone numbers. This operation currently supports only <code>US</code>.</p>
+            number_capabilities (list[str]): <p>The capabilities to filter by, such as SMS. Only phone numbers that support all of the specified capabilities are returned.</p>
+            number_type (str): <p>The type of phone number to search for.</p>
+            registration_id (str, optional): <p>The registration associated with the request. A registration is required for regulated number types. You can specify either:</p> <ul> <li> <p>The unique identifier of the registration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the registration.</p> </li> </ul>
+            number_preference (list[capo_pinpoint_sms_voice_v2.types.number_preference_item.NumberPreferenceItem], optional): <p>An optional selection preference used to return only phone numbers that match a specific digit pattern, such as numbers that start with, end with, or contain a particular sequence. You can specify at most one preference. Number preferences apply only to <code>TEN_DLC</code> numbers in the <code>US</code>.</p>
+            next_token (str, optional): <p>The token returned from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you don't specify a value, the default is 10.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5511,11 +5511,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Lists countries that support notify messaging. You can optionally filter by channel, use case, or tier.</p>
 
         Args:
-            channels: <p>An array of channels to filter the results by.</p>
-            use_cases: <p>An array of use cases to filter the results by.</p>
-            tier: <p>The tier to filter the results by.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            channels (list[str], optional): <p>An array of channels to filter the results by.</p>
+            use_cases (list[str], optional): <p>An array of use cases to filter the results by.</p>
+            tier (str, optional): <p>The tier to filter the results by.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5625,10 +5625,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Lists all associated origination identities in your pool.</p> <p>If you specify filters, the output includes information for only those origination identities that meet the filter criteria.</p>
 
         Args:
-            pool_id: <p>The unique identifier for the pool. This value can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            filters: <p>An array of PoolOriginationIdentitiesFilter objects to filter the results..</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            pool_id (str): <p>The unique identifier for the pool. This value can be either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            filters (list[capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter.PoolOriginationIdentitiesFilter], optional): <p>An array of PoolOriginationIdentitiesFilter objects to filter the results..</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5725,10 +5725,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieve all of the protect configuration rule set number overrides that match the filters.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            filters: <p>An array of ProtectConfigurationRuleSetNumberOverrideFilterItem objects to filter the results.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override_filter_item.ProtectConfigurationRuleSetNumberOverrideFilterItem], optional): <p>An array of ProtectConfigurationRuleSetNumberOverrideFilterItem objects to filter the results.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5826,10 +5826,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Retrieve all of the origination identities that are associated with a registration.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            filters: <p>An array of RegistrationAssociationFilter to apply to the results that are returned.</p>
-            next_token: <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
-            max_results: <p>The maximum number of results to return per each request.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            filters (list[capo_pinpoint_sms_voice_v2.types.registration_association_filter.RegistrationAssociationFilter], optional): <p>An array of RegistrationAssociationFilter to apply to the results that are returned.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results. You don't need to supply a value for this field in the initial request.</p>
+            max_results (int, optional): <p>The maximum number of results to return per each request.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5917,7 +5917,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>List all tags associated with a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to query for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to query for.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -5972,10 +5972,10 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates or updates a keyword configuration on an origination phone number or pool.</p> <p> A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message.</p> <p>If you specify a keyword that isn't valid, an error is returned.</p>
 
         Args:
-            origination_identity: <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> get the values for PhoneNumberId and PhoneNumberArn while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            keyword: <p>The new keyword to add.</p>
-            keyword_message: <p>The message associated with the keyword.</p>
-            keyword_action: <p>The action to perform for the new keyword when it is received.</p> <ul> <li> <p>AUTOMATIC_RESPONSE: A message is sent to the recipient.</p> </li> <li> <p>OPT_OUT: Keeps the recipient from receiving future messages.</p> </li> <li> <p>OPT_IN: The recipient wants to receive future messages.</p> </li> </ul>
+            origination_identity (str): <p>The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn. You can use <a>DescribePhoneNumbers</a> get the values for PhoneNumberId and PhoneNumberArn while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            keyword (str): <p>The new keyword to add.</p>
+            keyword_message (str): <p>The message associated with the keyword.</p>
+            keyword_action (str, optional): <p>The action to perform for the new keyword when it is received.</p> <ul> <li> <p>AUTOMATIC_RESPONSE: A message is sent to the recipient.</p> </li> <li> <p>OPT_OUT: Keeps the recipient from receiving future messages.</p> </li> <li> <p>OPT_IN: The recipient wants to receive future messages.</p> </li> </ul>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6032,8 +6032,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Set the MessageFeedbackStatus as <code>RECEIVED</code> or <code>FAILED</code> for the passed in MessageId. </p> <p>If you use message feedback then you must update message feedback record. When you receive a signal that a user has received the message you must use <code>PutMessageFeedback</code> to set the message feedback record as <code>RECEIVED</code>; Otherwise, an hour after the message feedback record is set to <code>FAILED</code>.</p>
 
         Args:
-            message_id: <p>The unique identifier for the message.</p>
-            message_feedback_status: <p>Set the message feedback to be either <code>RECEIVED</code> or <code>FAILED</code>.</p>
+            message_id (str): <p>The unique identifier for the message.</p>
+            message_feedback_status (str): <p>Set the message feedback to be either <code>RECEIVED</code> or <code>FAILED</code>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6085,8 +6085,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates an opted out destination phone number in the opt-out list.</p> <p>If the destination phone number isn't valid or if the specified opt-out list doesn't exist, an error is returned.</p>
 
         Args:
-            opt_out_list_name: <p>The OptOutListName or OptOutListArn to add the phone number to.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            opted_out_number: <p>The phone number to add to the OptOutList in E.164 format.</p>
+            opt_out_list_name (str): <p>The OptOutListName or OptOutListArn to add the phone number to.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            opted_out_number (str): <p>The phone number to add to the OptOutList in E.164 format.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6143,11 +6143,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Create or update a phone number rule override and associate it with a protect configuration.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            action: <p>The action for the rule to either block or allow messages to the destination phone number.</p>
-            expiration_timestamp: <p>The time the rule will expire at. If <code>ExpirationTimestamp</code> is not set then the rule does not expire.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            action (str): <p>The action for the rule to either block or allow messages to the destination phone number.</p>
+            expiration_timestamp (datetime.datetime, optional): <p>The time the rule will expire at. If <code>ExpirationTimestamp</code> is not set then the rule does not expire.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6217,11 +6217,11 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates or updates a field value for a registration.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            field_path: <p>The path to the registration form field. You can use <a>DescribeRegistrationFieldDefinitions</a> for a list of <b>FieldPaths</b>.</p>
-            select_choices: <p>An array of values for the form field.</p>
-            text_value: <p>The text data for a free form field.</p>
-            registration_attachment_id: <p>The unique identifier for the registration attachment.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            field_path (str): <p>The path to the registration form field. You can use <a>DescribeRegistrationFieldDefinitions</a> for a list of <b>FieldPaths</b>.</p>
+            select_choices (list[str], optional): <p>An array of values for the form field.</p>
+            text_value (str, optional): <p>The text data for a free form field.</p>
+            registration_attachment_id (str, optional): <p>The unique identifier for the registration attachment.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6280,8 +6280,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Attaches a resource-based policy to a End User Messaging SMS resource(phone number, sender Id, phone poll, or opt-out list) that is used for sharing the resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number. For more information about resource-based policies, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/shared-resources.html">Working with shared resources</a> in the <i>End User Messaging SMS User Guide</i>. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource to attach the resource-based policy to.</p>
-            policy: <p>The JSON formatted resource-based policy to attach.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the End User Messaging SMS resource to attach the resource-based policy to.</p>
+            policy (str): <p>The JSON formatted resource-based policy to attach.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6332,7 +6332,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Releases an existing origination phone number in your account. Once released, a phone number is no longer available for sending messages.</p> <p>If the origination phone number has deletion protection enabled or is associated with a pool, an error is returned.</p>
 
         Args:
-            phone_number_id: <p>The PhoneNumberId or PhoneNumberArn of the phone number to release. You can use <a>DescribePhoneNumbers</a> to get the values for PhoneNumberId and PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            phone_number_id (str): <p>The PhoneNumberId or PhoneNumberArn of the phone number to release. You can use <a>DescribePhoneNumbers</a> to get the values for PhoneNumberId and PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6384,8 +6384,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Releases an existing sender ID in your account.</p>
 
         Args:
-            sender_id: <p>The sender ID to release.</p>
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
+            sender_id (str): <p>The sender ID to release.</p>
+            iso_country_code (str): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6458,18 +6458,18 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Request an origination phone number for use in your account. For more information on phone number request see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-request.html">Request a phone number</a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region. </p>
-            message_type: <p>The type of message. Valid values are <code>TRANSACTIONAL</code> for messages that are critical or time-sensitive and <code>PROMOTIONAL</code> for messages that aren't critical or time-sensitive.</p>
-            number_capabilities: <p>Indicates if the phone number will be used for text messages, voice messages, or both. </p>
-            number_type: <p>The type of phone number to request.</p> <p>When you request a <code>SIMULATOR</code> phone number, you must set <b>MessageType</b> as <code>TRANSACTIONAL</code>. </p>
-            opt_out_list_name: <p>The name of the OptOutList to associate with the phone number. You can use the OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            pool_id: <p>The pool to associated with the phone number. You can use the PoolId or PoolArn. </p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            registration_id: <p>Use this field to attach your phone number for an external registration process.</p>
-            number_preference: <p>An optional selection preference used to request a specific phone number, such as a number that starts with, ends with, or contains a particular digit pattern. You can specify at most one preference. Number preferences apply only to <code>TEN_DLC</code> requests in the <code>US</code>.</p>
-            international_sending_enabled: <p>By default this is set to false. When set to true the international sending of phone number is Enabled. </p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the phone number can't be deleted.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the requested phone number. </p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            iso_country_code (str): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region. </p>
+            message_type (str): <p>The type of message. Valid values are <code>TRANSACTIONAL</code> for messages that are critical or time-sensitive and <code>PROMOTIONAL</code> for messages that aren't critical or time-sensitive.</p>
+            number_capabilities (list[str]): <p>Indicates if the phone number will be used for text messages, voice messages, or both. </p>
+            number_type (str): <p>The type of phone number to request.</p> <p>When you request a <code>SIMULATOR</code> phone number, you must set <b>MessageType</b> as <code>TRANSACTIONAL</code>. </p>
+            opt_out_list_name (str, optional): <p>The name of the OptOutList to associate with the phone number. You can use the OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            pool_id (str, optional): <p>The pool to associated with the phone number. You can use the PoolId or PoolArn. </p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            registration_id (str, optional): <p>Use this field to attach your phone number for an external registration process.</p>
+            number_preference (list[capo_pinpoint_sms_voice_v2.types.number_preference_item.NumberPreferenceItem], optional): <p>An optional selection preference used to request a specific phone number, such as a number that starts with, ends with, or contains a particular digit pattern. You can specify at most one preference. Number preferences apply only to <code>TEN_DLC</code> requests in the <code>US</code>.</p>
+            international_sending_enabled (bool, optional): <p>By default this is set to false. When set to true the international sending of phone number is Enabled. </p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the phone number can't be deleted.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the requested phone number. </p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6550,12 +6550,12 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Request a new sender ID that doesn't require registration. </p>
 
         Args:
-            sender_id: <p>The sender ID string to request. The sender ID can be 1-11 alphanumeric characters including letters (A-Z, a-z), numbers (0-9), or hyphens (-). The sender ID must contain at least one letter and cannot start or end with a hyphen.</p>
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
-            message_types: <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the sender ID can't be deleted.</p>
-            tags: <p>An array of tags (key and value pairs) to associate with the sender ID.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
+            sender_id (str): <p>The sender ID string to request. The sender ID can be 1-11 alphanumeric characters including letters (A-Z, a-z), numbers (0-9), or hyphens (-). The sender ID must contain at least one letter and cannot start or end with a hyphen.</p>
+            iso_country_code (str): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
+            message_types (list[str], optional): <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the sender ID can't be deleted.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag], optional): <p>An array of tags (key and value pairs) to associate with the sender ID.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6632,13 +6632,13 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Before you can send test messages to a verified destination phone number you need to opt-in the verified destination phone number. Creates a new text message with a verification code and send it to a verified destination phone number. Once you have the verification code use <a>VerifyDestinationNumber</a> to opt-in the verified destination phone number to receive messages.</p>
 
         Args:
-            verified_destination_number_id: <p>The unique identifier for the verified destination phone number.</p>
-            verification_channel: <p>Choose to send the verification code as an SMS or voice message.</p>
-            language_code: <p>Choose the language to use for the message.</p>
-            origination_identity: <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            destination_country_parameters: <p>This field is used for any country-specific registration requirements. Currently, this setting is only used when you send messages to recipients in India using a sender ID. For more information see <a href="https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-senderid-india.html">Special requirements for sending SMS messages to recipients in India</a>. </p>
+            verified_destination_number_id (str): <p>The unique identifier for the verified destination phone number.</p>
+            verification_channel (str): <p>Choose to send the verification code as an SMS or voice message.</p>
+            language_code (str, optional): <p>Choose the language to use for the message.</p>
+            origination_identity (str, optional): <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            destination_country_parameters (dict[str, str], optional): <p>This field is used for any country-specific registration requirements. Currently, this setting is only used when you send messages to recipients in India using a sender ID. For more information see <a href="https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-senderid-india.html">Special requirements for sending SMS messages to recipients in India</a>. </p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6725,17 +6725,17 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new multimedia message (MMS) and sends it to a recipient's phone number. </p>
 
         Args:
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            origination_identity: <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            message_body: <p>The text body of the message.</p>
-            media_urls: <p>An array of URLs to each media file to send. </p> <p>The media files have to be stored in an S3 bucket. Supported media file formats are listed in <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/mms-limitations-character.html">MMS file types, size and character limits</a>. For more information on creating an S3 bucket and managing objects, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html">Creating a bucket</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html">Uploading objects</a> in the <i>Amazon S3 User Guide</i>, and <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/send-mms-message.html#send-mms-message-bucket">Setting up an Amazon S3 bucket for MMS files</a> in the <i>Amazon Web Services End User Messaging SMS User Guide</i>.</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            max_price: <p>The maximum amount that you want to spend, in US dollars, per each MMS message.</p>
-            time_to_live: <p>How long the media message is valid for. By default this is 72 hours.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
-            protect_configuration_id: <p>The unique identifier of the protect configuration to use.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            origination_identity (str): <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            message_body (str, optional): <p>The text body of the message.</p>
+            media_urls (list[str], optional): <p>An array of URLs to each media file to send. </p> <p>The media files have to be stored in an S3 bucket. Supported media file formats are listed in <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/mms-limitations-character.html">MMS file types, size and character limits</a>. For more information on creating an S3 bucket and managing objects, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html">Creating a bucket</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html">Uploading objects</a> in the <i>Amazon S3 User Guide</i>, and <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/send-mms-message.html#send-mms-message-bucket">Setting up an Amazon S3 bucket for MMS files</a> in the <i>Amazon Web Services End User Messaging SMS User Guide</i>.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            max_price (str, optional): <p>The maximum amount that you want to spend, in US dollars, per each MMS message.</p>
+            time_to_live (int, optional): <p>How long the media message is valid for. By default this is 72 hours.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
+            protect_configuration_id (str, optional): <p>The unique identifier of the protect configuration to use.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6822,15 +6822,15 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sends a templated text message through a notify configuration to a recipient's phone number.</p>
 
         Args:
-            notify_configuration_id: <p>The unique identifier of the notify configuration to use for sending the message. This can be either the NotifyConfigurationId or NotifyConfigurationArn.</p>
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            template_id: <p>The unique identifier of the template to use for the message.</p>
-            template_variables: <p>A map of template variable names and their values. All variable values are passed as strings regardless of the declared variable type. For example, pass <code>INTEGER</code> values as <code>"42"</code> and <code>BOOLEAN</code> values as <code>"true"</code> or <code>"false"</code>.</p>
-            time_to_live: <p>How long the text message is valid for, in seconds. By default this is 72 hours.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            notify_configuration_id (str): <p>The unique identifier of the notify configuration to use for sending the message. This can be either the NotifyConfigurationId or NotifyConfigurationArn.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            template_id (str, optional): <p>The unique identifier of the template to use for the message.</p>
+            template_variables (dict[str, str]): <p>A map of template variable names and their values. All variable values are passed as strings regardless of the declared variable type. For example, pass <code>INTEGER</code> values as <code>"42"</code> and <code>BOOLEAN</code> values as <code>"true"</code> or <code>"false"</code>.</p>
+            time_to_live (int, optional): <p>How long the text message is valid for, in seconds. By default this is 72 hours.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -6919,16 +6919,16 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sends a templated voice message through a notify configuration to a recipient's phone number.</p>
 
         Args:
-            notify_configuration_id: <p>The unique identifier of the notify configuration to use for sending the message. This can be either the NotifyConfigurationId or NotifyConfigurationArn.</p>
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            template_id: <p>The unique identifier of the template to use for the message.</p>
-            template_variables: <p>A map of template variable names and their values. All variable values are passed as strings regardless of the declared variable type. For example, pass <code>INTEGER</code> values as <code>"42"</code> and <code>BOOLEAN</code> values as <code>"true"</code> or <code>"false"</code>.</p>
-            voice_id: <p>The voice ID to use for the voice message.</p>
-            time_to_live: <p>How long the voice message is valid for, in seconds. By default this is 72 hours.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            notify_configuration_id (str): <p>The unique identifier of the notify configuration to use for sending the message. This can be either the NotifyConfigurationId or NotifyConfigurationArn.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            template_id (str, optional): <p>The unique identifier of the template to use for the message.</p>
+            template_variables (dict[str, str]): <p>A map of template variable names and their values. All variable values are passed as strings regardless of the declared variable type. For example, pass <code>INTEGER</code> values as <code>"42"</code> and <code>BOOLEAN</code> values as <code>"true"</code> or <code>"false"</code>.</p>
+            voice_id (str, optional): <p>The voice ID to use for the voice message.</p>
+            time_to_live (int, optional): <p>How long the voice message is valid for, in seconds. By default this is 72 hours.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7031,18 +7031,18 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new RCS message and sends it to a recipient's phone number. RCS messages support rich content including text, files, rich cards, and carousels with interactive suggested actions.</p>
 
         Args:
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            origination_identity: <p>The origination identity of the message. This can be either the RcsAgentId, RcsAgentArn, PoolId, or PoolArn.</p>
-            rcs_message_content: <p>The content of the RCS message. Contains the message content (text, file, rich card, or carousel) and optional message-level suggested actions.</p>
-            time_to_live: <p>The duration in seconds that the RCS message is valid for delivery. If the message cannot be delivered within this duration, it is considered expired. Valid values are 1 to 172800 (48 hours). If a FallbackConfiguration is provided, the fallback is triggered when the duration expires without delivery confirmation.</p>
-            message_traffic_type: <p>The traffic type of the RCS message. Valid values are AUTHENTICATION, TRANSACTION, PROMOTION, SERVICE_REQUEST, and ACKNOWLEDGEMENT. This field is reserved for future use.</p>
-            fallback_configuration: <p>Configuration for SMS or MMS fallback when RCS delivery fails. If provided, the service sends a fallback message via the specified channel when the RCS message fails or the TimeToLive expires.</p>
-            protect_configuration_id: <p>The unique identifier of the protect configuration to use.</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            max_price: <p>The maximum amount that you want to spend, in US dollars, per each RCS message.</p>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            origination_identity (str): <p>The origination identity of the message. This can be either the RcsAgentId, RcsAgentArn, PoolId, or PoolArn.</p>
+            rcs_message_content (capo_pinpoint_sms_voice_v2.types.rcs_message_content.RcsMessageContent, optional): <p>The content of the RCS message. Contains the message content (text, file, rich card, or carousel) and optional message-level suggested actions.</p>
+            time_to_live (int, optional): <p>The duration in seconds that the RCS message is valid for delivery. If the message cannot be delivered within this duration, it is considered expired. Valid values are 1 to 172800 (48 hours). If a FallbackConfiguration is provided, the fallback is triggered when the duration expires without delivery confirmation.</p>
+            message_traffic_type (str, optional): <p>The traffic type of the RCS message. Valid values are AUTHENTICATION, TRANSACTION, PROMOTION, SERVICE_REQUEST, and ACKNOWLEDGEMENT. This field is reserved for future use.</p>
+            fallback_configuration (capo_pinpoint_sms_voice_v2.types.rcs_fallback_configuration.RcsFallbackConfiguration, optional): <p>Configuration for SMS or MMS fallback when RCS delivery fails. If provided, the service sends a fallback message via the specified channel when the RCS message fails or the TimeToLive expires.</p>
+            protect_configuration_id (str, optional): <p>The unique identifier of the protect configuration to use.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            max_price (str, optional): <p>The maximum amount that you want to spend, in US dollars, per each RCS message.</p>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7145,19 +7145,19 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Creates a new text message and sends it to a recipient's phone number. SendTextMessage only sends an SMS message to one recipient each time it is invoked.</p> <p>SMS throughput limits are measured in Message Parts per Second (MPS). Your MPS limit depends on the destination country of your messages, as well as the type of phone number (origination number) that you use to send the message. For more information about MPS, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-mps.html">Message Parts per Second (MPS) limits</a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            origination_identity: <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, RcsAgentId, RcsAgentArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            message_body: <p>The body of the text message.</p>
-            message_type: <p>The type of message. Valid values are for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
-            keyword: <p>When you register a short code in the US, you must specify a program name. If you don’t have a US short code, omit this attribute.</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            max_price: <p>The maximum amount that you want to spend, in US dollars, per each text message. If the calculated amount to send the text message is greater than <code>MaxPrice</code>, the message is not sent and an error is returned.</p>
-            time_to_live: <p>How long the text message is valid for, in seconds. By default this is 72 hours. If the messages isn't handed off before the TTL expires we stop attempting to hand off the message and return <code>TTL_EXPIRED</code> event.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            destination_country_parameters: <p>This field is used for any country-specific registration requirements. Currently, this setting is only used when you send messages to recipients in India using a sender ID. For more information see <a href="https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-senderid-india.html">Special requirements for sending SMS messages to recipients in India</a>. </p> <ul> <li> <p> <code>IN_ENTITY_ID</code> The entity ID or Principal Entity (PE) ID that you received after completing the sender ID registration process.</p> </li> <li> <p> <code>IN_TEMPLATE_ID</code> The template ID that you received after completing the sender ID registration process.</p> <important> <p>Make sure that the Template ID that you specify matches your message template exactly. If your message doesn't match the template that you provided during the registration process, the mobile carriers might reject your message.</p> </important> </li> </ul>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient. You are not charged for using <code>DryRun</code>.</p> <p>The Message Parts per Second (MPS) limit when using <code>DryRun</code> is five. If your origination identity has a lower MPS limit then the lower MPS limit is used. For more information about MPS limits, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-mps.html">Message Parts per Second (MPS) limits</a> in the <i>End User Messaging SMS User Guide</i>..</p>
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            origination_identity (str, optional): <p>The origination identity of the message. This can be either the PhoneNumber, PhoneNumberId, PhoneNumberArn, RcsAgentId, RcsAgentArn, SenderId, SenderIdArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            message_body (str, optional): <p>The body of the text message.</p>
+            message_type (str, optional): <p>The type of message. Valid values are for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
+            keyword (str, optional): <p>When you register a short code in the US, you must specify a program name. If you don’t have a US short code, omit this attribute.</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            max_price (str, optional): <p>The maximum amount that you want to spend, in US dollars, per each text message. If the calculated amount to send the text message is greater than <code>MaxPrice</code>, the message is not sent and an error is returned.</p>
+            time_to_live (int, optional): <p>How long the text message is valid for, in seconds. By default this is 72 hours. If the messages isn't handed off before the TTL expires we stop attempting to hand off the message and return <code>TTL_EXPIRED</code> event.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            destination_country_parameters (dict[str, str], optional): <p>This field is used for any country-specific registration requirements. Currently, this setting is only used when you send messages to recipients in India using a sender ID. For more information see <a href="https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-senderid-india.html">Special requirements for sending SMS messages to recipients in India</a>. </p> <ul> <li> <p> <code>IN_ENTITY_ID</code> The entity ID or Principal Entity (PE) ID that you received after completing the sender ID registration process.</p> </li> <li> <p> <code>IN_TEMPLATE_ID</code> The template ID that you received after completing the sender ID registration process.</p> <important> <p>Make sure that the Template ID that you specify matches your message template exactly. If your message doesn't match the template that you provided during the registration process, the mobile carriers might reject your message.</p> </important> </li> </ul>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient. You are not charged for using <code>DryRun</code>.</p> <p>The Message Parts per Second (MPS) limit when using <code>DryRun</code> is five. If your origination identity has a lower MPS limit then the lower MPS limit is used. For more information about MPS limits, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-mps.html">Message Parts per Second (MPS) limits</a> in the <i>End User Messaging SMS User Guide</i>..</p>
+            protect_configuration_id (str, optional): <p>The unique identifier for the protect configuration.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7258,18 +7258,18 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Allows you to send a request that sends a voice message. This operation uses <a href="http://aws.amazon.com/polly/">Amazon Polly</a> to convert a text script into a voice message.</p>
 
         Args:
-            destination_phone_number: <p>The destination phone number in E.164 format.</p>
-            origination_identity: <p>The origination identity to use for the voice call. This can be the PhoneNumber, PhoneNumberId, PhoneNumberArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            message_body: <p>The text to convert to a voice message.</p>
-            message_body_text_type: <p>Specifies if the MessageBody field contains text or <a href="https://docs.aws.amazon.com/polly/latest/dg/what-is.html">speech synthesis markup language (SSML)</a>.</p> <ul> <li> <p>TEXT: This is the default value. When used the maximum character limit is 3000.</p> </li> <li> <p>SSML: When used the maximum character limit is 6000 including SSML tagging.</p> </li> </ul>
-            voice_id: <p>The voice for the <a href="https://docs.aws.amazon.com/polly/latest/dg/what-is.html">Amazon Polly</a> service to use. By default this is set to "MATTHEW".</p>
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            max_price_per_minute: <p>The maximum amount to spend per voice message, in US dollars.</p>
-            time_to_live: <p>How long the voice message is valid for. By default this is 72 hours.</p>
-            context: <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
-            dry_run: <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
+            destination_phone_number (str): <p>The destination phone number in E.164 format.</p>
+            origination_identity (str): <p>The origination identity to use for the voice call. This can be the PhoneNumber, PhoneNumberId, PhoneNumberArn, PoolId, or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            message_body (str, optional): <p>The text to convert to a voice message.</p>
+            message_body_text_type (str, optional): <p>Specifies if the MessageBody field contains text or <a href="https://docs.aws.amazon.com/polly/latest/dg/what-is.html">speech synthesis markup language (SSML)</a>.</p> <ul> <li> <p>TEXT: This is the default value. When used the maximum character limit is 3000.</p> </li> <li> <p>SSML: When used the maximum character limit is 6000 including SSML tagging.</p> </li> </ul>
+            voice_id (str, optional): <p>The voice for the <a href="https://docs.aws.amazon.com/polly/latest/dg/what-is.html">Amazon Polly</a> service to use. By default this is set to "MATTHEW".</p>
+            configuration_set_name (str, optional): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            max_price_per_minute (str, optional): <p>The maximum amount to spend per voice message, in US dollars.</p>
+            time_to_live (int, optional): <p>How long the voice message is valid for. By default this is 72 hours.</p>
+            context (dict[str, str], optional): <p>You can specify custom data in this field. If you do, that data is logged to the event destination.</p>
+            dry_run (bool, optional): <p>When set to true, the message is checked and validated, but isn't sent to the end recipient.</p>
+            protect_configuration_id (str, optional): <p>The unique identifier for the protect configuration.</p>
+            message_feedback_enabled (bool, optional): <p>Set to true to enable message feedback for the message. When a user receives the message you need to update the message status using <a>PutMessageFeedback</a>.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7342,7 +7342,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Set a protect configuration as your account default. You can only have one account default protect configuration at a time. The current account default protect configuration is replaced with the provided protect configuration.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7393,8 +7393,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets a configuration set's default for message feedback. </p>
 
         Args:
-            configuration_set_name: <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
-            message_feedback_enabled: <p>Set to true to enable message feedback.</p>
+            configuration_set_name (str): <p>The name of the configuration set to use. This can be either the ConfigurationSetName or ConfigurationSetArn.</p>
+            message_feedback_enabled (bool): <p>Set to true to enable message feedback.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7446,8 +7446,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets the default message type on a configuration set.</p> <p>Choose the category of SMS messages that you plan to send from this account. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose <b>Transactional</b>. If you plan to send messages that contain marketing material or other promotional content, choose <b>Promotional</b>. This setting applies to your entire Amazon Web Services account.</p>
 
         Args:
-            configuration_set_name: <p>The configuration set to update with a new default message type. This field can be the ConsigurationSetName or ConfigurationSetArn.</p>
-            message_type: <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
+            configuration_set_name (str): <p>The configuration set to update with a new default message type. This field can be the ConsigurationSetName or ConfigurationSetArn.</p>
+            message_type (str): <p>The type of message. Valid values are TRANSACTIONAL for messages that are critical or time-sensitive and PROMOTIONAL for messages that aren't critical or time-sensitive.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7499,8 +7499,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets default sender ID on a configuration set.</p> <p>When sending a text message to a destination country that supports sender IDs, the default sender ID on the configuration set specified will be used if no dedicated origination phone numbers or registered sender IDs are available in your account.</p>
 
         Args:
-            configuration_set_name: <p>The configuration set to updated with a new default SenderId. This field can be the ConsigurationSetName or ConfigurationSetArn.</p>
-            sender_id: <p>The current sender ID for the configuration set. When sending a text message to a destination country which supports SenderIds, the default sender ID on the configuration set specified on <a>SendTextMessage</a> will be used if no dedicated origination phone numbers or registered SenderIds are available in your account, instead of a generic sender ID, such as 'NOTICE'.</p>
+            configuration_set_name (str): <p>The configuration set to updated with a new default SenderId. This field can be the ConsigurationSetName or ConfigurationSetArn.</p>
+            sender_id (str): <p>The current sender ID for the configuration set. When sending a text message to a destination country which supports SenderIds, the default sender ID on the configuration set specified on <a>SendTextMessage</a> will be used if no dedicated origination phone numbers or registered SenderIds are available in your account, instead of a generic sender ID, such as 'NOTICE'.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7551,7 +7551,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets an account level monthly spend limit override for sending MMS messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
 
         Args:
-            monthly_limit: <p>The new monthly limit to enforce on text messages.</p>
+            monthly_limit (int): <p>The new monthly limit to enforce on text messages.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7600,7 +7600,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets an account level monthly spend limit override for sending notify messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
 
         Args:
-            monthly_limit: <p>The new monthly limit to enforce on notify messages.</p>
+            monthly_limit (int): <p>The new monthly limit to enforce on notify messages.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7655,7 +7655,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets an account level monthly spend limit override for sending RCS messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services.</p>
 
         Args:
-            monthly_limit: <p>The new monthly limit to enforce on RCS message spending.</p>
+            monthly_limit (int): <p>The new monthly limit to enforce on RCS message spending.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7704,7 +7704,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets an account level monthly spend limit override for sending text messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
 
         Args:
-            monthly_limit: <p>The new monthly limit to enforce on text messages.</p>
+            monthly_limit (int): <p>The new monthly limit to enforce on text messages.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7753,7 +7753,7 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Sets an account level monthly spend limit override for sending voice messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
 
         Args:
-            monthly_limit: <p>The new monthly limit to enforce on voice messages.</p>
+            monthly_limit (int): <p>The new monthly limit to enforce on voice messages.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7803,8 +7803,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Submit the specified registration for review and approval.</p>
 
         Args:
-            registration_id: <p>The unique identifier for the registration.</p>
-            aws_review: <p>Set to true to request AWS review of the registration. When enabled, AWS will perform additional validation and review of the registration submission before processing.</p>
+            registration_id (str): <p>The unique identifier for the registration.</p>
+            aws_review (bool, optional): <p>Set to true to request AWS review of the registration. When enabled, AWS will perform additional validation and review of the registration submission before processing.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7858,8 +7858,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html">Tags </a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>An array of key and value pair tags that are associated with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (list[capo_pinpoint_sms_voice_v2.types.tag.Tag]): <p>An array of key and value pair tags that are associated with the resource.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7912,8 +7912,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Removes the association of the specified tags from a resource. For more information on tags see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html">Tags </a> in the <i>End User Messaging SMS User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>An array of tag key values to unassociate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>An array of tag key values to unassociate with the resource.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -7978,13 +7978,13 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates an existing event destination in a configuration set. You can update the IAM role ARN for CloudWatch Logs and Firehose. You can also enable or disable the event destination.</p> <p>You may want to update an event destination to change its matching event types or updating the destination resource ARN. You can't change an event destination's type between CloudWatch Logs, Firehose, and Amazon SNS.</p>
 
         Args:
-            configuration_set_name: <p>The configuration set to update with the new event destination. Valid values for this can be the ConfigurationSetName or ConfigurationSetArn.</p>
-            event_destination_name: <p>The name to use for the event destination.</p>
-            enabled: <p>When set to true logging is enabled.</p>
-            matching_event_types: <p>An array of event types that determine which events to log.</p> <note> <p>The <code>TEXT_SENT</code> event type is not supported.</p> </note>
-            cloud_watch_logs_destination: <p>An object that contains information about an event destination that sends data to CloudWatch Logs.</p>
-            kinesis_firehose_destination: <p>An object that contains information about an event destination for logging to Firehose.</p>
-            sns_destination: <p>An object that contains information about an event destination that sends data to Amazon SNS.</p>
+            configuration_set_name (str): <p>The configuration set to update with the new event destination. Valid values for this can be the ConfigurationSetName or ConfigurationSetArn.</p>
+            event_destination_name (str): <p>The name to use for the event destination.</p>
+            enabled (bool, optional): <p>When set to true logging is enabled.</p>
+            matching_event_types (list[str], optional): <p>An array of event types that determine which events to log.</p> <note> <p>The <code>TEXT_SENT</code> event type is not supported.</p> </note>
+            cloud_watch_logs_destination (capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination.CloudWatchLogsDestination, optional): <p>An object that contains information about an event destination that sends data to CloudWatch Logs.</p>
+            kinesis_firehose_destination (capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination.KinesisFirehoseDestination, optional): <p>An object that contains information about an event destination for logging to Firehose.</p>
+            sns_destination (capo_pinpoint_sms_voice_v2.types.sns_destination.SnsDestination, optional): <p>An object that contains information about an event destination that sends data to Amazon SNS.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8059,12 +8059,12 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates an existing notify configuration. You can update the default template, pool association, enabled channels, enabled countries, and deletion protection settings.</p>
 
         Args:
-            notify_configuration_id: <p>The identifier of the notify configuration to update. The NotifyConfigurationId can be found using the <a>DescribeNotifyConfigurations</a> operation.</p>
-            default_template_id: <p>The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier. Pass the special value <code>UNSET_DEFAULT_TEMPLATE</code> to clear the current default template from the notify configuration.</p>
-            pool_id: <p>The pool identifier or Amazon Resource Name (ARN) to associate with the notify configuration. Pass the special value <code>UNSET_DEFAULT_POOL_FOR_NOTIFY</code> to clear the current default pool from the notify configuration.</p>
-            enabled_countries: <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, that are enabled for the notify configuration.</p>
-            enabled_channels: <p>An array of channels to enable for the notify configuration. Supported values include <code>SMS</code> and <code>VOICE</code>.</p>
-            deletion_protection_enabled: <p>When set to true the notify configuration can't be deleted.</p>
+            notify_configuration_id (str): <p>The identifier of the notify configuration to update. The NotifyConfigurationId can be found using the <a>DescribeNotifyConfigurations</a> operation.</p>
+            default_template_id (str, optional): <p>The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier. Pass the special value <code>UNSET_DEFAULT_TEMPLATE</code> to clear the current default template from the notify configuration.</p>
+            pool_id (str, optional): <p>The pool identifier or Amazon Resource Name (ARN) to associate with the notify configuration. Pass the special value <code>UNSET_DEFAULT_POOL_FOR_NOTIFY</code> to clear the current default pool from the notify configuration.</p>
+            enabled_countries (list[str], optional): <p>An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, that are enabled for the notify configuration.</p>
+            enabled_channels (list[str], optional): <p>An array of channels to enable for the notify configuration. Supported values include <code>SMS</code> and <code>VOICE</code>.</p>
+            deletion_protection_enabled (bool, optional): <p>When set to true the notify configuration can't be deleted.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8144,14 +8144,14 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates the configuration of an existing origination phone number. You can update the opt-out list, enable or disable two-way messaging, change the TwoWayChannelArn, enable or disable self-managed opt-outs, and enable or disable deletion protection.</p> <p>If the origination phone number is associated with a pool, an error is returned.</p>
 
         Args:
-            phone_number_id: <p>The unique identifier of the phone number. Valid values for this field can be either the PhoneNumberId or PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            two_way_enabled: <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
-            two_way_channel_arn: <p>The Amazon Resource Name (ARN) of the two way channel.</p>
-            two_way_channel_role: <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
-            self_managed_opt_outs_enabled: <p>By default this is set to false. When set to false and an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, End User Messaging SMS automatically replies with a customizable message and adds the end recipient to the OptOutList. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
-            opt_out_list_name: <p>The OptOutList to add the phone number to. You can use either the opt out list name or the opt out list ARN.</p>
-            international_sending_enabled: <p>By default this is set to false. When set to true the international sending of phone number is Enabled. </p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the phone number can't be deleted. </p>
+            phone_number_id (str): <p>The unique identifier of the phone number. Valid values for this field can be either the PhoneNumberId or PhoneNumberArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            two_way_enabled (bool, optional): <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
+            two_way_channel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the two way channel.</p>
+            two_way_channel_role (str, optional): <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
+            self_managed_opt_outs_enabled (bool, optional): <p>By default this is set to false. When set to false and an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, End User Messaging SMS automatically replies with a customizable message and adds the end recipient to the OptOutList. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
+            opt_out_list_name (str, optional): <p>The OptOutList to add the phone number to. You can use either the opt out list name or the opt out list ARN.</p>
+            international_sending_enabled (bool, optional): <p>By default this is set to false. When set to true the international sending of phone number is Enabled. </p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the phone number can't be deleted. </p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8229,14 +8229,14 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates the configuration of an existing pool. You can update the opt-out list, enable or disable two-way messaging, change the <code>TwoWayChannelArn</code>, enable or disable self-managed opt-outs, enable or disable deletion protection, and enable or disable shared routes.</p>
 
         Args:
-            pool_id: <p>The unique identifier of the pool to update. Valid values are either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            two_way_enabled: <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
-            two_way_channel_arn: <p>The Amazon Resource Name (ARN) of the two way channel.</p>
-            two_way_channel_role: <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
-            self_managed_opt_outs_enabled: <p>By default this is set to false. When set to false and an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, End User Messaging SMS automatically replies with a customizable message and adds the end recipient to the OptOutList. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
-            opt_out_list_name: <p>The OptOutList to associate with the pool. Valid values are either OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
-            shared_routes_enabled: <p>Indicates whether shared routes are enabled for the pool.</p>
-            deletion_protection_enabled: <p>When set to true the pool can't be deleted.</p>
+            pool_id (str): <p>The unique identifier of the pool to update. Valid values are either the PoolId or PoolArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            two_way_enabled (bool, optional): <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
+            two_way_channel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the two way channel.</p>
+            two_way_channel_role (str, optional): <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
+            self_managed_opt_outs_enabled (bool, optional): <p>By default this is set to false. When set to false and an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, End User Messaging SMS automatically replies with a customizable message and adds the end recipient to the OptOutList. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
+            opt_out_list_name (str, optional): <p>The OptOutList to associate with the pool. Valid values are either OptOutListName or OptOutListArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+            shared_routes_enabled (bool, optional): <p>Indicates whether shared routes are enabled for the pool.</p>
+            deletion_protection_enabled (bool, optional): <p>When set to true the pool can't be deleted.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8302,8 +8302,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Update the setting for an existing protect configuration.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            deletion_protection_enabled: <p>When set to true deletion protection is enabled. By default this is set to false. </p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            deletion_protection_enabled (bool, optional): <p>When set to true deletion protection is enabled. By default this is set to false. </p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8357,9 +8357,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Update a country rule set to <code>ALLOW</code>, <code>BLOCK</code>, <code>MONITOR</code>, or <code>FILTER</code> messages to be sent to the specified destination counties. You can update one or multiple countries at a time. The updates are only applied to the specified NumberCapability type.</p>
 
         Args:
-            protect_configuration_id: <p>The unique identifier for the protect configuration.</p>
-            number_capability: <p>The number capability to apply the CountryRuleSetUpdates updates to.</p>
-            country_rule_set_updates: <p>A map of ProtectConfigurationCountryRuleSetInformation objects that contain the details for the requested NumberCapability. The Key is the two-letter ISO country code. For a list of supported ISO country codes, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html">Supported countries and regions (SMS channel)</a> in the End User Messaging SMS User Guide.</p> <p>For example, to set the United States as allowed and Canada as blocked, the <code>CountryRuleSetUpdates</code> would be formatted as: <code>"CountryRuleSetUpdates": { "US" : { "ProtectStatus": "ALLOW" } "CA" : { "ProtectStatus": "BLOCK" } }</code> </p>
+            protect_configuration_id (str): <p>The unique identifier for the protect configuration.</p>
+            number_capability (str): <p>The number capability to apply the CountryRuleSetUpdates updates to.</p>
+            country_rule_set_updates (dict[str, capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set_information.ProtectConfigurationCountryRuleSetInformation]): <p>A map of ProtectConfigurationCountryRuleSetInformation objects that contain the details for the requested NumberCapability. The Key is the two-letter ISO country code. For a list of supported ISO country codes, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html">Supported countries and regions (SMS channel)</a> in the End User Messaging SMS User Guide.</p> <p>For example, to set the United States as allowed and Canada as blocked, the <code>CountryRuleSetUpdates</code> would be formatted as: <code>"CountryRuleSetUpdates": { "US" : { "ProtectStatus": "ALLOW" } "CA" : { "ProtectStatus": "BLOCK" } }</code> </p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8438,17 +8438,17 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates the configuration of an existing RCS agent. You can update the opt-out list, deletion protection, two-way messaging settings, and self-managed opt-outs configuration.</p>
 
         Args:
-            rcs_agent_id: <p>The unique identifier of the RCS agent to update. You can use either the RcsAgentId or RcsAgentArn.</p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the RCS agent can't be deleted.</p>
-            opt_out_list_name: <p>The OptOutList to associate with the RCS agent. Valid values are either OptOutListName or OptOutListArn.</p>
-            self_managed_opt_outs_enabled: <p>By default this is set to false. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
-            two_way_channel_arn: <p>The Amazon Resource Name (ARN) of the two way channel.</p>
-            two_way_channel_role: <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
-            two_way_enabled: <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
-            two_way_media_s3_bucket_name: <p>The name of the S3 bucket where inbound RCS media files are stored. Two-way messaging must be enabled on the agent. To remove the media configuration, pass the sentinel value <code>UNSET_RCS_MEDIA_CONFIGURATION</code> for both this field and TwoWayMediaS3Role.</p>
-            two_way_media_s3_key_prefix: <p>The key prefix used for inbound RCS media objects in the S3 bucket.</p>
-            two_way_media_s3_role: <p>The ARN of the IAM role used to write inbound RCS media files to the S3 bucket. The role must have <code>s3:PutObject</code> permission on the bucket and a trust policy allowing <code>sms-voice.amazonaws.com</code> to assume it. To remove the media configuration, pass the sentinel value <code>UNSET_RCS_MEDIA_CONFIGURATION</code> for both this field and TwoWayMediaS3BucketName.</p>
-            two_way_rcs_events_enabled: <p>The list of RCS event types to enable for two-way messaging. Pass an empty list to disable all event types. The special value <code>ALL</code> enables all current and future event types and must be the sole element if used.</p>
+            rcs_agent_id (str): <p>The unique identifier of the RCS agent to update. You can use either the RcsAgentId or RcsAgentArn.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the RCS agent can't be deleted.</p>
+            opt_out_list_name (str, optional): <p>The OptOutList to associate with the RCS agent. Valid values are either OptOutListName or OptOutListArn.</p>
+            self_managed_opt_outs_enabled (bool, optional): <p>By default this is set to false. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.</p>
+            two_way_channel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the two way channel.</p>
+            two_way_channel_role (str, optional): <p>An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.</p>
+            two_way_enabled (bool, optional): <p>By default this is set to false. When set to true you can receive incoming text messages from your end recipients.</p>
+            two_way_media_s3_bucket_name (str, optional): <p>The name of the S3 bucket where inbound RCS media files are stored. Two-way messaging must be enabled on the agent. To remove the media configuration, pass the sentinel value <code>UNSET_RCS_MEDIA_CONFIGURATION</code> for both this field and TwoWayMediaS3Role.</p>
+            two_way_media_s3_key_prefix (str, optional): <p>The key prefix used for inbound RCS media objects in the S3 bucket.</p>
+            two_way_media_s3_role (str, optional): <p>The ARN of the IAM role used to write inbound RCS media files to the S3 bucket. The role must have <code>s3:PutObject</code> permission on the bucket and a trust policy allowing <code>sms-voice.amazonaws.com</code> to assume it. To remove the media configuration, pass the sentinel value <code>UNSET_RCS_MEDIA_CONFIGURATION</code> for both this field and TwoWayMediaS3BucketName.</p>
+            two_way_rcs_events_enabled (list[str], optional): <p>The list of RCS event types to enable for two-way messaging. Pass an empty list to disable all event types. The special value <code>ALL</code> enables all current and future event types and must be the sole element if used.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8523,9 +8523,9 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Updates the configuration of an existing sender ID.</p>
 
         Args:
-            sender_id: <p>The sender ID to update.</p>
-            iso_country_code: <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
-            deletion_protection_enabled: <p>By default this is set to false. When set to true the sender ID can't be deleted.</p>
+            sender_id (str): <p>The sender ID to update.</p>
+            iso_country_code (str): <p>The two-character code, in ISO 3166-1 alpha-2 format, for the country or region.</p>
+            deletion_protection_enabled (bool, optional): <p>By default this is set to false. When set to true the sender ID can't be deleted.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>
@@ -8579,8 +8579,8 @@ class AsyncPinpointSMSVoiceV2Client:
         """<p>Use the verification code that was received by the verified destination phone number to opt-in the verified destination phone number to receive more messages.</p>
 
         Args:
-            verified_destination_number_id: <p>The unique identifier for the verififed destination phone number.</p>
-            verification_code: <p>The verification code that was received by the verified destination phone number.</p>
+            verified_destination_number_id (str): <p>The unique identifier for the verififed destination phone number.</p>
+            verification_code (str): <p>The verification code that was received by the verified destination phone number.</p>
 
         Raises:
             capo_pinpoint_sms_voice_v2.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient permissions to access the resource.</p>

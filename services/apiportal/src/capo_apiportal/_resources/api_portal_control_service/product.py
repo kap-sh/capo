@@ -71,9 +71,9 @@ class Product:
         """Creates a product. A product groups Managed APIs with their API pages and product pages so a portal can publish them together.
 
         Args:
-            display_name: The name of the product, from 1 to 255 characters.
-            description: A description of the product, up to 1024 characters.
-            api_selection_configuration: How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
+            display_name (str): The name of the product, from 1 to 255 characters.
+            description (str, optional): A description of the product, up to 1024 characters.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -129,8 +129,8 @@ class Product:
         """Returns a product. To read a product shared with you by another account, supply `resourceOwnerAccountId`.
 
         Args:
-            product_id: The identifier of the product.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -190,11 +190,11 @@ class Product:
         """Updates a product. Only the fields supplied in the request are changed.
 
         Args:
-            product_id: The identifier of the product.
-            display_name: The new name of the product. Omit it to keep the current name.
-            description: The new description of the product. Omit it to keep the current description.
-            display_order: The new page order. Omit it to keep the current order.
-            api_selection_configuration: The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
+            product_id (str): The identifier of the product.
+            display_name (str, optional): The new name of the product. Omit it to keep the current name.
+            description (str, optional): The new description of the product. Omit it to keep the current description.
+            display_order (capo_apiportal.types.display_order.DisplayOrder, optional): The new page order. Omit it to keep the current order.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -250,7 +250,7 @@ class Product:
         """Deletes a product.
 
         Args:
-            product_id: The identifier of the product.
+            product_id (str): The identifier of the product.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -303,10 +303,10 @@ class Product:
         """Lists products you own, products shared with you, or both.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            resource_owner: Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
-            managed_api_id: Optional filter: when supplied, only Products this Managed API is associated with are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            resource_owner (capo_apiportal.types.resource_owner.ResourceOwner, optional): Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
+            managed_api_id (str, optional): Optional filter: when supplied, only Products this Managed API is associated with are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -360,7 +360,7 @@ class Product:
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to associate the Managed APIs with.
+            product_id (str): The identifier of the product to associate the Managed APIs with.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -410,7 +410,7 @@ class Product:
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to disassociate the Managed APIs from.
+            product_id (str): The identifier of the product to disassociate the Managed APIs from.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -471,9 +471,9 @@ class AsyncProduct:
         """Creates a product. A product groups Managed APIs with their API pages and product pages so a portal can publish them together.
 
         Args:
-            display_name: The name of the product, from 1 to 255 characters.
-            description: A description of the product, up to 1024 characters.
-            api_selection_configuration: How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
+            display_name (str): The name of the product, from 1 to 255 characters.
+            description (str, optional): A description of the product, up to 1024 characters.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -530,8 +530,8 @@ class AsyncProduct:
         """Returns a product. To read a product shared with you by another account, supply `resourceOwnerAccountId`.
 
         Args:
-            product_id: The identifier of the product.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -592,11 +592,11 @@ class AsyncProduct:
         """Updates a product. Only the fields supplied in the request are changed.
 
         Args:
-            product_id: The identifier of the product.
-            display_name: The new name of the product. Omit it to keep the current name.
-            description: The new description of the product. Omit it to keep the current description.
-            display_order: The new page order. Omit it to keep the current order.
-            api_selection_configuration: The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
+            product_id (str): The identifier of the product.
+            display_name (str, optional): The new name of the product. Omit it to keep the current name.
+            description (str, optional): The new description of the product. Omit it to keep the current description.
+            display_order (capo_apiportal.types.display_order.DisplayOrder, optional): The new page order. Omit it to keep the current order.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -653,7 +653,7 @@ class AsyncProduct:
         """Deletes a product.
 
         Args:
-            product_id: The identifier of the product.
+            product_id (str): The identifier of the product.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -707,10 +707,10 @@ class AsyncProduct:
         """Lists products you own, products shared with you, or both.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            resource_owner: Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
-            managed_api_id: Optional filter: when supplied, only Products this Managed API is associated with are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            resource_owner (capo_apiportal.types.resource_owner.ResourceOwner, optional): Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
+            managed_api_id (str, optional): Optional filter: when supplied, only Products this Managed API is associated with are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -765,7 +765,7 @@ class AsyncProduct:
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to associate the Managed APIs with.
+            product_id (str): The identifier of the product to associate the Managed APIs with.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -816,7 +816,7 @@ class AsyncProduct:
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to disassociate the Managed APIs from.
+            product_id (str): The identifier of the product to disassociate the Managed APIs from.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

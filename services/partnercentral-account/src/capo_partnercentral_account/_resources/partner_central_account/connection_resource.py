@@ -53,8 +53,8 @@ class ConnectionResource:
         """<p>Retrieves detailed information about a specific connection between partners.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection exists.</p>
-            identifier: <p>The unique identifier of the connection to retrieve.</p>
+            catalog (str): <p>The catalog identifier where the connection exists.</p>
+            identifier (str): <p>The unique identifier of the connection to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -126,11 +126,11 @@ class ConnectionResource:
         """<p>Lists active connections for the partner account, with optional filtering by connection type and participant.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
-            connection_type: <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
-            max_results: <p>The maximum number of connections to return in a single response.</p>
-            other_participant_identifiers: <p>Filter results by specific participant identifiers.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
+            connection_type (str, optional): <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+            max_results (int, optional): <p>The maximum number of connections to return in a single response.</p>
+            other_participant_identifiers (list[str], optional): <p>Filter results by specific participant identifiers.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -192,11 +192,11 @@ class ConnectionResource:
         """<p>Cancels an existing connection between partners, terminating the partnership relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection exists.</p>
-            identifier: <p>The unique identifier of the connection to cancel.</p>
-            connection_type: <p>The type of connection to cancel (e.g., reseller, distributor, technology partner).</p>
-            reason: <p>The reason for canceling the connection, providing context for the termination.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection exists.</p>
+            identifier (str): <p>The unique identifier of the connection to cancel.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType): <p>The type of connection to cancel (e.g., reseller, distributor, technology partner).</p>
+            reason (str): <p>The reason for canceling the connection, providing context for the termination.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -268,8 +268,8 @@ class AsyncConnectionResource:
         """<p>Retrieves detailed information about a specific connection between partners.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection exists.</p>
-            identifier: <p>The unique identifier of the connection to retrieve.</p>
+            catalog (str): <p>The catalog identifier where the connection exists.</p>
+            identifier (str): <p>The unique identifier of the connection to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -342,11 +342,11 @@ class AsyncConnectionResource:
         """<p>Lists active connections for the partner account, with optional filtering by connection type and participant.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
-            connection_type: <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
-            max_results: <p>The maximum number of connections to return in a single response.</p>
-            other_participant_identifiers: <p>Filter results by specific participant identifiers.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
+            connection_type (str, optional): <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+            max_results (int, optional): <p>The maximum number of connections to return in a single response.</p>
+            other_participant_identifiers (list[str], optional): <p>Filter results by specific participant identifiers.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -409,11 +409,11 @@ class AsyncConnectionResource:
         """<p>Cancels an existing connection between partners, terminating the partnership relationship.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the connection exists.</p>
-            identifier: <p>The unique identifier of the connection to cancel.</p>
-            connection_type: <p>The type of connection to cancel (e.g., reseller, distributor, technology partner).</p>
-            reason: <p>The reason for canceling the connection, providing context for the termination.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier where the connection exists.</p>
+            identifier (str): <p>The unique identifier of the connection to cancel.</p>
+            connection_type (capo_partnercentral_account.types.connection_type.ConnectionType): <p>The type of connection to cancel (e.g., reseller, distributor, technology partner).</p>
+            reason (str): <p>The reason for canceling the connection, providing context for the termination.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>

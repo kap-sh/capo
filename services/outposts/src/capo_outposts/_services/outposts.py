@@ -340,8 +340,8 @@ class OutpostsClient:
         """<p>Cancels the capacity task.</p>
 
         Args:
-            capacity_task_id: <p>ID of the capacity task that you want to cancel.</p>
-            outpost_identifier: <p>ID or ARN of the Outpost associated with the capacity task that you want to cancel.</p>
+            capacity_task_id (str): <p>ID of the capacity task that you want to cancel.</p>
+            outpost_identifier (str): <p>ID or ARN of the Outpost associated with the capacity task that you want to cancel.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -391,7 +391,7 @@ class OutpostsClient:
         """<p>Cancels the specified order for an Outpost.</p>
 
         Args:
-            order_id: <p> The ID of the order. </p>
+            order_id (str): <p> The ID of the order. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -451,12 +451,12 @@ class OutpostsClient:
         """<p>Creates an order for an Outpost.</p>
 
         Args:
-            outpost_identifier: <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
-            quote_identifier: <p>The ID of the quote to use for the order.</p>
-            quote_option_identifier: <p>The ID of the quote option to use for the order.</p>
-            line_items: <p>The line items that make up the order.</p>
-            payment_option: <p>The payment option.</p>
-            payment_term: <p>The payment terms.</p>
+            outpost_identifier (str): <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
+            quote_identifier (str, optional): <p>The ID of the quote to use for the order.</p>
+            quote_option_identifier (str, optional): <p>The ID of the quote option to use for the order.</p>
+            line_items (list[capo_outposts.types.line_item_request.LineItemRequest], optional): <p>The line items that make up the order.</p>
+            payment_option (capo_outposts.types.payment_option.PaymentOption): <p>The payment option.</p>
+            payment_term (capo_outposts.types.payment_term.PaymentTerm, optional): <p>The payment terms.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -529,9 +529,9 @@ class OutpostsClient:
         """<p>Creates an Outpost.</p> <p>You can specify either an Availability one or an AZ ID.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
-            tags: <p>The tags to apply to the Outpost.</p>
-            supported_hardware_type: <p> The type of hardware for this Outpost. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Outpost.</p>
+            supported_hardware_type (capo_outposts.types.supported_hardware_type.SupportedHardwareType, optional): <p> The type of hardware for this Outpost. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -593,8 +593,8 @@ class OutpostsClient:
         """<p>Creates the private connectivity configuration for the specified Outpost. Private connectivity establishes a service link VPN connection between the Outpost and its home Amazon Web Services Region using a VPC and subnet that you specify, which allows the service link traffic to flow through your VPC and minimizes public internet exposure.</p>
 
         Args:
-            outpost_id: <p>The ID or ARN of the Outpost.</p>
-            vpc_information_list: <p>Information about the VPC used for private connectivity, including the VPC, its subnets, and an associated VPC endpoint. You can specify at most one entry.</p>
+            outpost_id (str): <p>The ID or ARN of the Outpost.</p>
+            vpc_information_list (list[capo_outposts.types.vpc_information.VpcInformation]): <p>Information about the VPC used for private connectivity, including the VPC, its subnets, and an associated VPC endpoint. You can specify at most one entry.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -660,13 +660,13 @@ class OutpostsClient:
         """<p>Creates a quote for an Outpost. A quote provides pricing and configuration options based on the requested capacity. You can optionally associate the quote with an existing Outpost or create a standalone quote by specifying only the country code and requested capacities.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost to associate with the quote. If not specified, the quote is created without an Outpost association.</p>
-            country_code: <p>The country code for the Outpost site location.</p>
-            requested_capacities: <p>The capacity requirements for the quote. Each entry specifies a capacity type (such as Amazon EC2), the unit, and the quantity. For Amazon EC2, the quantity is the number of additional instances to add to the Outpost. For Amazon EBS and Amazon S3, the quantity is the total desired end-state capacity of the Outpost.</p>
-            requested_constraints: <p>The physical constraints for the quote, such as maximum number of racks, maximum power draw per rack, or maximum weight per rack.</p>
-            requested_payment_options: <p>The payment options to include in the quote pricing. If not specified, all available payment options are returned.</p>
-            requested_payment_terms: <p>The payment terms to include in the quote pricing. If not specified, all available payment terms are returned.</p>
-            description: <p>A description for the quote.</p>
+            outpost_identifier (str, optional): <p>The ID or ARN of the Outpost to associate with the quote. If not specified, the quote is created without an Outpost association.</p>
+            country_code (str): <p>The country code for the Outpost site location.</p>
+            requested_capacities (list[capo_outposts.types.quote_capacity.QuoteCapacity]): <p>The capacity requirements for the quote. Each entry specifies a capacity type (such as Amazon EC2), the unit, and the quantity. For Amazon EC2, the quantity is the number of additional instances to add to the Outpost. For Amazon EBS and Amazon S3, the quantity is the total desired end-state capacity of the Outpost.</p>
+            requested_constraints (list[capo_outposts.types.quote_constraint.QuoteConstraint], optional): <p>The physical constraints for the quote, such as maximum number of racks, maximum power draw per rack, or maximum weight per rack.</p>
+            requested_payment_options (list[capo_outposts.types.payment_option.PaymentOption], optional): <p>The payment options to include in the quote pricing. If not specified, all available payment options are returned.</p>
+            requested_payment_terms (list[capo_outposts.types.payment_term.PaymentTerm], optional): <p>The payment terms to include in the quote pricing. If not specified, all available payment terms are returned.</p>
+            description (str, optional): <p>A description for the quote.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -747,10 +747,10 @@ class OutpostsClient:
         """<p>Creates a renewal contract for the specified Outpost.</p>
 
         Args:
-            payment_option: <p>The payment option.</p>
-            payment_term: <p>The payment term.</p>
-            outpost_identifier: <p>The ID or ARN of the Outpost.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            payment_option (capo_outposts.types.payment_option.PaymentOption): <p>The payment option.</p>
+            payment_term (capo_outposts.types.payment_term.PaymentTerm): <p>The payment term.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -813,11 +813,11 @@ class OutpostsClient:
         """<p> Creates a site for an Outpost. </p>
 
         Args:
-            notes: <p>Additional information that you provide about site access requirements, electrician scheduling, personal protective equipment, or regulation of equipment materials that could affect your installation process. </p>
-            tags: <p> The tags to apply to a site. </p>
-            operating_address: <p> The location to install and power on the hardware. This address might be different from the shipping address. </p>
-            shipping_address: <p> The location to ship the hardware. This address might be different from the operating address. </p>
-            rack_physical_properties: <p> Information about the physical and logistical details for the rack at this site. For more information about hardware requirements for racks, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/outposts-requirements.html#checklist">Network readiness checklist</a> in the Amazon Web Services Outposts User Guide. </p>
+            notes (str, optional): <p>Additional information that you provide about site access requirements, electrician scheduling, personal protective equipment, or regulation of equipment materials that could affect your installation process. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to a site. </p>
+            operating_address (capo_outposts.types.address.Address, optional): <p> The location to install and power on the hardware. This address might be different from the shipping address. </p>
+            shipping_address (capo_outposts.types.address.Address, optional): <p> The location to ship the hardware. This address might be different from the operating address. </p>
+            rack_physical_properties (capo_outposts.types.rack_physical_properties.RackPhysicalProperties, optional): <p> Information about the physical and logistical details for the rack at this site. For more information about hardware requirements for racks, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/outposts-requirements.html#checklist">Network readiness checklist</a> in the Amazon Web Services Outposts User Guide. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -883,7 +883,7 @@ class OutpostsClient:
         """<p>Deletes the specified Outpost.</p>
 
         Args:
-            outpost_id: <p> The ID or ARN of the Outpost. </p>
+            outpost_id (str): <p> The ID or ARN of the Outpost. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -932,7 +932,7 @@ class OutpostsClient:
         """<p>Deletes the specified quote.</p>
 
         Args:
-            quote_identifier: <p>The ID of the quote.</p>
+            quote_identifier (str): <p>The ID of the quote.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -980,7 +980,7 @@ class OutpostsClient:
         """<p>Deletes the specified site.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1030,8 +1030,8 @@ class OutpostsClient:
         """<p>Gets details of the specified capacity task.</p>
 
         Args:
-            capacity_task_id: <p>ID of the capacity task.</p>
-            outpost_identifier: <p>ID or ARN of the Outpost associated with the specified capacity task.</p>
+            capacity_task_id (str): <p>ID of the capacity task.</p>
+            outpost_identifier (str): <p>ID or ARN of the Outpost associated with the specified capacity task.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1080,7 +1080,7 @@ class OutpostsClient:
         """<p>Gets information about the specified catalog item.</p>
 
         Args:
-            catalog_item_id: <p>The ID of the catalog item.</p>
+            catalog_item_id (str): <p>The ID of the catalog item.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1128,7 +1128,7 @@ class OutpostsClient:
         """<note> <p> Amazon Web Services uses this action to install Outpost servers.</p> </note> <p> Gets information about the specified connection. </p> <p> Use CloudTrail to monitor this action or Amazon Web Services managed policy for Amazon Web Services Outposts to secure it. For more information, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/security-iam-awsmanpol.html"> Amazon Web Services managed policies for Amazon Web Services Outposts</a> and <a href="https://docs.aws.amazon.com/outposts/latest/userguide/logging-using-cloudtrail.html"> Logging Amazon Web Services Outposts API calls with Amazon Web Services CloudTrail</a> in the <i>Amazon Web Services Outposts User Guide</i>. </p>
 
         Args:
-            connection_id: <p> The ID of the connection. </p>
+            connection_id (str): <p> The ID of the connection. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1176,7 +1176,7 @@ class OutpostsClient:
         """<p>Gets information about the specified order.</p>
 
         Args:
-            order_id: <p>The ID of the order.</p>
+            order_id (str): <p>The ID of the order.</p>
 
         Raises:
             capo_outposts.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -1221,7 +1221,7 @@ class OutpostsClient:
         """<p>Gets information about the specified Outpost.</p>
 
         Args:
-            outpost_id: <p>The ID or ARN of the Outpost.</p>
+            outpost_id (str): <p>The ID or ARN of the Outpost.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1273,7 +1273,7 @@ class OutpostsClient:
         """<p>Gets current and historical billing information about the specified Outpost.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1354,7 +1354,7 @@ class OutpostsClient:
         """<p>Gets the instance types for the specified Outpost.</p>
 
         Args:
-            outpost_id: <p> The ID or ARN of the Outpost. </p>
+            outpost_id (str): <p> The ID or ARN of the Outpost. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1438,9 +1438,9 @@ class OutpostsClient:
         """<p>Gets the instance types that an Outpost can support in <code>InstanceTypeCapacity</code>. This will generally include instance types that are not currently configured and therefore cannot be launched with the current Outpost capacity configuration.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost.</p>
-            order_id: <p>The ID for the Amazon Web Services Outposts order.</p>
-            asset_id: <p>The ID of the Outpost asset. An Outpost asset can be a single server within an Outposts rack or an Outposts server configuration.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost.</p>
+            order_id (str, optional): <p>The ID for the Amazon Web Services Outposts order.</p>
+            asset_id (str, optional): <p>The ID of the Outpost asset. An Outpost asset can be a single server within an Outposts rack or an Outposts server configuration.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1526,7 +1526,7 @@ class OutpostsClient:
         """<p>Gets the private connectivity configuration for the specified Outpost.</p>
 
         Args:
-            outpost_id: <p>The ID or ARN of the Outpost.</p>
+            outpost_id (str): <p>The ID or ARN of the Outpost.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1574,7 +1574,7 @@ class OutpostsClient:
         """<p>Gets information about the specified quote.</p>
 
         Args:
-            quote_identifier: <p>The ID of the quote.</p>
+            quote_identifier (str): <p>The ID of the quote.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1627,7 +1627,7 @@ class OutpostsClient:
         """<p>Gets all available renewal pricing options for the specified Outpost.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1675,7 +1675,7 @@ class OutpostsClient:
         """<p>Gets information about the specified Outpost site.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1720,8 +1720,8 @@ class OutpostsClient:
         """<p> Gets the site address of the specified site. </p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
-            address_type: <p>The type of the address you request. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            address_type (capo_outposts.types.address_type.AddressType): <p>The type of the address you request. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1794,11 +1794,11 @@ class OutpostsClient:
         """<p>A list of Amazon EC2 instances, belonging to all accounts, running on the specified Outpost. Does not include Amazon EBS or Amazon S3 instances.</p>
 
         Args:
-            outpost_identifier: <p>The ID of the Outpost.</p>
-            asset_id_filter: <p>Filters the results by asset ID.</p>
-            instance_type_filter: <p>Filters the results by instance ID.</p>
-            account_id_filter: <p>Filters the results by account ID.</p>
-            aws_service_filter: <p>Filters the results by Amazon Web Services service.</p>
+            outpost_identifier (str): <p>The ID of the Outpost.</p>
+            asset_id_filter (list[str], optional): <p>Filters the results by asset ID.</p>
+            instance_type_filter (list[str], optional): <p>Filters the results by instance ID.</p>
+            account_id_filter (list[str], optional): <p>Filters the results by account ID.</p>
+            aws_service_filter (list[capo_outposts.types.aws_service_name.AWSServiceName], optional): <p>Filters the results by Amazon Web Services service.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -1909,10 +1909,10 @@ class OutpostsClient:
         """<p>Lists the hardware assets for the specified Outpost.</p> <p>Use filters to return specific results. If you specify multiple filters, the results include only the resources that match all of the specified filters. For a filter where you can specify multiple values, the results include items that match any of the values that you specify for the filter.</p>
 
         Args:
-            outpost_identifier: <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
-            host_id_filter: <p>Filters the results by the host ID of a Dedicated Host.</p>
-            status_filter: <p>Filters the results by state.</p>
-            asset_type_filter: <p>Filters the results by asset type.</p> <ul> <li> <p>COMPUTE - Server asset used for customer compute </p> </li> <li> <p>STORAGE - Server asset used by storage services </p> </li> <li> <p>POWERSHELF - Powershelf assets </p> </li> <li> <p>SWITCH - Switch assets </p> </li> <li> <p>NETWORKING - Asset managed by Amazon Web Services for networking purposes </p> </li> </ul>
+            outpost_identifier (str): <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
+            host_id_filter (list[str], optional): <p>Filters the results by the host ID of a Dedicated Host.</p>
+            status_filter (list[capo_outposts.types.asset_state.AssetState], optional): <p>Filters the results by state.</p>
+            asset_type_filter (list[capo_outposts.types.asset_type.AssetType], optional): <p>Filters the results by asset type.</p> <ul> <li> <p>COMPUTE - Server asset used for customer compute </p> </li> <li> <p>STORAGE - Server asset used by storage services </p> </li> <li> <p>POWERSHELF - Powershelf assets </p> </li> <li> <p>SWITCH - Switch assets </p> </li> <li> <p>NETWORKING - Asset managed by Amazon Web Services for networking purposes </p> </li> </ul>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2009,8 +2009,8 @@ class OutpostsClient:
         """<p>A list of Amazon EC2 instances running on the Outpost and belonging to the account that initiated the capacity task. Use this list to specify the instances you cannot stop to free up capacity to run the capacity task.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost associated with the specified capacity task.</p>
-            capacity_task_id: <p>The ID of the capacity task.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost associated with the specified capacity task.</p>
+            capacity_task_id (str): <p>The ID of the capacity task.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2100,8 +2100,8 @@ class OutpostsClient:
         """<p>Lists the capacity tasks for your Amazon Web Services account.</p> <p>Use filters to return specific results. If you specify multiple filters, the results include only the resources that match all of the specified filters. For a filter where you can specify multiple values, the results include items that match any of the values that you specify for the filter.</p>
 
         Args:
-            outpost_identifier_filter: <p>Filters the results by an Outpost ID or an Outpost ARN.</p>
-            capacity_task_status_filter: <p>A list of statuses. For example, <code>REQUESTED</code> or <code>WAITING_FOR_EVACUATION</code>.</p>
+            outpost_identifier_filter (str, optional): <p>Filters the results by an Outpost ID or an Outpost ARN.</p>
+            capacity_task_status_filter (list[capo_outposts.types.capacity_task_status.CapacityTaskStatus], optional): <p>A list of statuses. For example, <code>REQUESTED</code> or <code>WAITING_FOR_EVACUATION</code>.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2199,9 +2199,9 @@ class OutpostsClient:
         """<p>Lists the items in the catalog.</p> <p>Use filters to return specific results. If you specify multiple filters, the results include only the resources that match all of the specified filters. For a filter where you can specify multiple values, the results include items that match any of the values that you specify for the filter.</p>
 
         Args:
-            item_class_filter: <p>Filters the results by item class.</p>
-            supported_storage_filter: <p>Filters the results by storage option.</p>
-            ec2_family_filter: <p>Filters the results by EC2 family (for example, M5).</p>
+            item_class_filter (list[capo_outposts.types.catalog_item_class.CatalogItemClass], optional): <p>Filters the results by item class.</p>
+            supported_storage_filter (list[capo_outposts.types.supported_storage_enum.SupportedStorageEnum], optional): <p>Filters the results by storage option.</p>
+            ec2_family_filter (list[str], optional): <p>Filters the results by EC2 family (for example, M5).</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2299,9 +2299,9 @@ class OutpostsClient:
         """<p>Lists the instance types that can be ordered for an Outpost. You can filter the results by Outpost generation.</p>
 
         Args:
-            outpost_generation_filter: <p>Filters the results by Outpost generation. Specify <code>GENERATION_1</code> for first-generation rack deployments or <code>GENERATION_2</code> for second-generation rack deployments.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>The pagination token.</p>
+            outpost_generation_filter (capo_outposts.types.outpost_generation.OutpostGeneration, optional): <p>Filters the results by Outpost generation. Specify <code>GENERATION_1</code> for first-generation rack deployments or <code>GENERATION_2</code> for second-generation rack deployments.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>The pagination token.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2387,7 +2387,7 @@ class OutpostsClient:
         """<p>Lists the Outpost orders for your Amazon Web Services account.</p>
 
         Args:
-            outpost_identifier_filter: <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
+            outpost_identifier_filter (str, optional): <p> The ID or the Amazon Resource Name (ARN) of the Outpost. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2479,9 +2479,9 @@ class OutpostsClient:
         """<p>Lists the Outposts for your Amazon Web Services account.</p> <p>Use filters to return specific results. If you specify multiple filters, the results include only the resources that match all of the specified filters. For a filter where you can specify multiple values, the results include items that match any of the values that you specify for the filter.</p>
 
         Args:
-            life_cycle_status_filter: <p>Filters the results by the lifecycle status.</p>
-            availability_zone_filter: <p>Filters the results by Availability Zone (for example, <code>us-east-1a</code>).</p>
-            availability_zone_id_filter: <p>Filters the results by AZ ID (for example, <code>use1-az1</code>).</p>
+            life_cycle_status_filter (list[str], optional): <p>Filters the results by the lifecycle status.</p>
+            availability_zone_filter (list[str], optional): <p>Filters the results by Availability Zone (for example, <code>us-east-1a</code>).</p>
+            availability_zone_id_filter (list[str], optional): <p>Filters the results by AZ ID (for example, <code>use1-az1</code>).</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2575,8 +2575,8 @@ class OutpostsClient:
         """<p>Lists the quotes for your Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum page size.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2668,9 +2668,9 @@ class OutpostsClient:
         """<p>Lists the Outpost sites for your Amazon Web Services account. Use filters to return specific results.</p> <p>Use filters to return specific results. If you specify multiple filters, the results include only the resources that match all of the specified filters. For a filter where you can specify multiple values, the results include items that match any of the values that you specify for the filter.</p>
 
         Args:
-            operating_address_country_code_filter: <p>Filters the results by country code.</p>
-            operating_address_state_or_region_filter: <p>Filters the results by state or region.</p>
-            operating_address_city_filter: <p>Filters the results by city.</p>
+            operating_address_country_code_filter (list[str], optional): <p>Filters the results by country code.</p>
+            operating_address_state_or_region_filter (list[str], optional): <p>Filters the results by state or region.</p>
+            operating_address_city_filter (list[str], optional): <p>Filters the results by city.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2763,7 +2763,7 @@ class OutpostsClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_outposts.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -2820,13 +2820,13 @@ class OutpostsClient:
         """<p>Starts the specified capacity task. You can have one active capacity task for each order and each Outpost.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outposts associated with the specified capacity task.</p>
-            order_id: <p>The ID of the Amazon Web Services Outposts order associated with the specified capacity task.</p>
-            asset_id: <p>The ID of the Outpost asset. An Outpost asset can be a single server within an Outposts rack or an Outposts server configuration.</p>
-            instance_pools: <p>The instance pools specified in the capacity task.</p>
-            instances_to_exclude: <p>List of user-specified running instances that must not be stopped in order to free up the capacity needed to run the capacity task.</p>
-            dry_run: <p>You can request a dry run to determine if the instance type and instance size changes is above or below available instance capacity. Requesting a dry run does not make any changes to your plan.</p>
-            task_action_on_blocking_instances: <p>Specify one of the following options in case an instance is blocking the capacity task from running.</p> <ul> <li> <p> <code>WAIT_FOR_EVACUATION</code> - Checks every 10 minutes over 48 hours to determine if instances have stopped and capacity is available to complete the task.</p> </li> <li> <p> <code>FAIL_TASK</code> - The capacity task fails.</p> </li> </ul>
+            outpost_identifier (str): <p>The ID or ARN of the Outposts associated with the specified capacity task.</p>
+            order_id (str, optional): <p>The ID of the Amazon Web Services Outposts order associated with the specified capacity task.</p>
+            asset_id (str, optional): <p>The ID of the Outpost asset. An Outpost asset can be a single server within an Outposts rack or an Outposts server configuration.</p>
+            instance_pools (list[capo_outposts.types.instance_type_capacity.InstanceTypeCapacity]): <p>The instance pools specified in the capacity task.</p>
+            instances_to_exclude (capo_outposts.types.instances_to_exclude.InstancesToExclude, optional): <p>List of user-specified running instances that must not be stopped in order to free up the capacity needed to run the capacity task.</p>
+            dry_run (bool, optional): <p>You can request a dry run to determine if the instance type and instance size changes is above or below available instance capacity. Requesting a dry run does not make any changes to your plan.</p>
+            task_action_on_blocking_instances (capo_outposts.types.task_action_on_blocking_instances.TaskActionOnBlockingInstances, optional): <p>Specify one of the following options in case an instance is blocking the capacity task from running.</p> <ul> <li> <p> <code>WAIT_FOR_EVACUATION</code> - Checks every 10 minutes over 48 hours to determine if instances have stopped and capacity is available to complete the task.</p> </li> <li> <p> <code>FAIL_TASK</code> - The capacity task fails.</p> </li> </ul>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2893,10 +2893,10 @@ class OutpostsClient:
         """<note> <p> Amazon Web Services uses this action to install Outpost servers.</p> </note> <p> Starts the connection required for Outpost server installation. </p> <p> Use CloudTrail to monitor this action or Amazon Web Services managed policy for Amazon Web Services Outposts to secure it. For more information, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/security-iam-awsmanpol.html"> Amazon Web Services managed policies for Amazon Web Services Outposts</a> and <a href="https://docs.aws.amazon.com/outposts/latest/userguide/logging-using-cloudtrail.html"> Logging Amazon Web Services Outposts API calls with Amazon Web Services CloudTrail</a> in the <i>Amazon Web Services Outposts User Guide</i>. </p>
 
         Args:
-            device_serial_number: <p> The serial number of the dongle. </p>
-            asset_id: <p> The ID of the Outpost server.</p>
-            client_public_key: <p> The public key of the client. </p>
-            network_interface_device_index: <p> The device index of the network interface on the Outpost server. </p>
+            device_serial_number (str, optional): <p> The serial number of the dongle. </p>
+            asset_id (str): <p> The ID of the Outpost server.</p>
+            client_public_key (str): <p> The public key of the client. </p>
+            network_interface_device_index (int): <p> The device index of the network interface on the Outpost server. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -2951,8 +2951,8 @@ class OutpostsClient:
         """<p>Starts the decommission process to return the Outposts racks or servers.</p>
 
         Args:
-            outpost_identifier: <p>The ID or ARN of the Outpost that you want to decommission.</p>
-            validate_only: <p>Validates the request without starting the decommission process.</p>
+            outpost_identifier (str): <p>The ID or ARN of the Outpost that you want to decommission.</p>
+            validate_only (bool, optional): <p>Validates the request without starting the decommission process.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -3004,8 +3004,8 @@ class OutpostsClient:
         """<p>Adds tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags to add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags to add to the resource.</p>
 
         Raises:
             capo_outposts.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -3054,8 +3054,8 @@ class OutpostsClient:
         """<p>Removes tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_outposts.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred.</p>
@@ -3110,8 +3110,8 @@ class OutpostsClient:
         """<p> Updates an Outpost. </p>
 
         Args:
-            outpost_id: <p> The ID or ARN of the Outpost. </p>
-            supported_hardware_type: <p> The type of hardware for this Outpost. </p>
+            outpost_id (str): <p> The ID or ARN of the Outpost. </p>
+            supported_hardware_type (capo_outposts.types.supported_hardware_type.SupportedHardwareType, optional): <p> The type of hardware for this Outpost. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -3185,14 +3185,14 @@ class OutpostsClient:
         """<p>Updates the specified quote. You can modify the requested capacities, constraints, payment options, payment terms, or Outpost association.</p>
 
         Args:
-            quote_identifier: <p>The ID of the quote.</p>
-            outpost_identifier: <p>The ID or ARN of the Outpost to associate with the quote. Specify an empty string to remove the Outpost association.</p>
-            country_code: <p>The country code for the Outpost site location.</p>
-            requested_capacities: <p>The updated capacity requirements for the quote.</p>
-            requested_constraints: <p>The updated physical constraints for the quote.</p>
-            requested_payment_options: <p>The updated payment options to include in the quote pricing.</p>
-            requested_payment_terms: <p>The updated payment terms to include in the quote pricing.</p>
-            description: <p>A description for the quote.</p>
+            quote_identifier (str): <p>The ID of the quote.</p>
+            outpost_identifier (str, optional): <p>The ID or ARN of the Outpost to associate with the quote. Specify an empty string to remove the Outpost association.</p>
+            country_code (str, optional): <p>The country code for the Outpost site location.</p>
+            requested_capacities (list[capo_outposts.types.quote_capacity.QuoteCapacity], optional): <p>The updated capacity requirements for the quote.</p>
+            requested_constraints (list[capo_outposts.types.quote_constraint.QuoteConstraint], optional): <p>The updated physical constraints for the quote.</p>
+            requested_payment_options (list[capo_outposts.types.payment_option.PaymentOption], optional): <p>The updated payment options to include in the quote pricing.</p>
+            requested_payment_terms (list[capo_outposts.types.payment_term.PaymentTerm], optional): <p>The updated payment terms to include in the quote pricing.</p>
+            description (str, optional): <p>A description for the quote.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -3276,8 +3276,8 @@ class OutpostsClient:
         """<p>Updates the specified site.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
-            notes: <p>Notes about a site.</p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            notes (str, optional): <p>Notes about a site.</p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -3334,9 +3334,9 @@ class OutpostsClient:
         """<p>Updates the address of the specified site.</p> <p>You can't update a site address if there is an order in progress. You must wait for the order to complete or cancel the order.</p> <p>You can update the operating address before you place an order at the site, or after all Outposts that belong to the site have been deactivated.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
-            address_type: <p> The type of the address. </p>
-            address: <p> The address for the site. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            address_type (capo_outposts.types.address_type.AddressType): <p> The type of the address. </p>
+            address (capo_outposts.types.address.Address): <p> The address for the site. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>
@@ -3431,16 +3431,16 @@ class OutpostsClient:
         """<p>Update the physical and logistical details for a rack at a site. For more information about hardware requirements for racks, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/outposts-requirements.html#checklist">Network readiness checklist</a> in the Amazon Web Services Outposts User Guide. </p> <p>To update a rack at a site with an order of <code>IN_PROGRESS</code>, you must wait for the order to complete or cancel the order.</p>
 
         Args:
-            site_id: <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
-            power_draw_kva: <p>The power draw, in kVA, available at the hardware placement position for the rack.</p>
-            power_phase: <p>The power option that you can provide for hardware. </p> <ul> <li> <p>Single-phase AC feed: 200 V to 277 V, 50 Hz or 60 Hz</p> </li> <li> <p>Three-phase AC feed: 346 V to 480 V, 50 Hz or 60 Hz</p> </li> </ul>
-            power_connector: <p>The power connector that Amazon Web Services should plan to provide for connections to the hardware. Note the correlation between <code>PowerPhase</code> and <code>PowerConnector</code>. </p> <ul> <li> <p>Single-phase AC feed</p> <ul> <li> <p> <b>L6-30P</b> – (common in US); 30A; single phase</p> </li> <li> <p> <b>IEC309 (blue)</b> – P+N+E, 6hr; 32 A; single phase</p> </li> </ul> </li> <li> <p>Three-phase AC feed</p> <ul> <li> <p> <b>AH530P7W (red)</b> – 3P+N+E, 7hr; 30A; three phase</p> </li> <li> <p> <b>AH532P6W (red)</b> – 3P+N+E, 6hr; 32A; three phase</p> </li> <li> <p> <b>CS8365C</b> – (common in US); 3P+E, 50A; three phase</p> </li> </ul> </li> </ul>
-            power_feed_drop: <p>Indicates whether the power feed comes above or below the rack. </p>
-            uplink_gbps: <p>The uplink speed the rack should support for the connection to the Region. </p>
-            uplink_count: <p>Racks come with two Outpost network devices. Depending on the supported uplink speed at the site, the Outpost network devices provide a variable number of uplinks. Specify the number of uplinks for each Outpost network device that you intend to use to connect the rack to your network. Note the correlation between <code>UplinkGbps</code> and <code>UplinkCount</code>. </p> <ul> <li> <p>1Gbps - Uplinks available: 1, 2, 4, 6, 8</p> </li> <li> <p>10Gbps - Uplinks available: 1, 2, 4, 8, 12, 16</p> </li> <li> <p>40 and 100 Gbps- Uplinks available: 1, 2, 4</p> </li> </ul>
-            fiber_optic_cable_type: <p>The type of fiber that you will use to attach the Outpost to your network. </p>
-            optical_standard: <p>The type of optical standard that you will use to attach the Outpost to your network. This field is dependent on uplink speed, fiber type, and distance to the upstream device. For more information about networking requirements for racks, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/outposts-requirements.html#facility-networking">Network</a> in the Amazon Web Services Outposts User Guide. </p> <ul> <li> <p> <code>OPTIC_10GBASE_SR</code>: 10GBASE-SR</p> </li> <li> <p> <code>OPTIC_10GBASE_IR</code>: 10GBASE-IR</p> </li> <li> <p> <code>OPTIC_10GBASE_LR</code>: 10GBASE-LR</p> </li> <li> <p> <code>OPTIC_40GBASE_SR</code>: 40GBASE-SR</p> </li> <li> <p> <code>OPTIC_40GBASE_ESR</code>: 40GBASE-ESR</p> </li> <li> <p> <code>OPTIC_40GBASE_IR4_LR4L</code>: 40GBASE-IR (LR4L)</p> </li> <li> <p> <code>OPTIC_40GBASE_LR4</code>: 40GBASE-LR4</p> </li> <li> <p> <code>OPTIC_100GBASE_SR4</code>: 100GBASE-SR4</p> </li> <li> <p> <code>OPTIC_100GBASE_CWDM4</code>: 100GBASE-CWDM4</p> </li> <li> <p> <code>OPTIC_100GBASE_LR4</code>: 100GBASE-LR4</p> </li> <li> <p> <code>OPTIC_100G_PSM4_MSA</code>: 100G PSM4 MSA</p> </li> <li> <p> <code>OPTIC_1000BASE_LX</code>: 1000Base-LX</p> </li> <li> <p> <code>OPTIC_1000BASE_SX</code> : 1000Base-SX</p> </li> </ul>
-            maximum_supported_weight_lbs: <p>The maximum rack weight that this site can support. <code>NO_LIMIT</code> is over 2000lbs. </p>
+            site_id (str): <p> The ID or the Amazon Resource Name (ARN) of the site. </p>
+            power_draw_kva (capo_outposts.types.power_draw_kva.PowerDrawKva, optional): <p>The power draw, in kVA, available at the hardware placement position for the rack.</p>
+            power_phase (capo_outposts.types.power_phase.PowerPhase, optional): <p>The power option that you can provide for hardware. </p> <ul> <li> <p>Single-phase AC feed: 200 V to 277 V, 50 Hz or 60 Hz</p> </li> <li> <p>Three-phase AC feed: 346 V to 480 V, 50 Hz or 60 Hz</p> </li> </ul>
+            power_connector (capo_outposts.types.power_connector.PowerConnector, optional): <p>The power connector that Amazon Web Services should plan to provide for connections to the hardware. Note the correlation between <code>PowerPhase</code> and <code>PowerConnector</code>. </p> <ul> <li> <p>Single-phase AC feed</p> <ul> <li> <p> <b>L6-30P</b> – (common in US); 30A; single phase</p> </li> <li> <p> <b>IEC309 (blue)</b> – P+N+E, 6hr; 32 A; single phase</p> </li> </ul> </li> <li> <p>Three-phase AC feed</p> <ul> <li> <p> <b>AH530P7W (red)</b> – 3P+N+E, 7hr; 30A; three phase</p> </li> <li> <p> <b>AH532P6W (red)</b> – 3P+N+E, 6hr; 32A; three phase</p> </li> <li> <p> <b>CS8365C</b> – (common in US); 3P+E, 50A; three phase</p> </li> </ul> </li> </ul>
+            power_feed_drop (capo_outposts.types.power_feed_drop.PowerFeedDrop, optional): <p>Indicates whether the power feed comes above or below the rack. </p>
+            uplink_gbps (capo_outposts.types.uplink_gbps.UplinkGbps, optional): <p>The uplink speed the rack should support for the connection to the Region. </p>
+            uplink_count (capo_outposts.types.uplink_count.UplinkCount, optional): <p>Racks come with two Outpost network devices. Depending on the supported uplink speed at the site, the Outpost network devices provide a variable number of uplinks. Specify the number of uplinks for each Outpost network device that you intend to use to connect the rack to your network. Note the correlation between <code>UplinkGbps</code> and <code>UplinkCount</code>. </p> <ul> <li> <p>1Gbps - Uplinks available: 1, 2, 4, 6, 8</p> </li> <li> <p>10Gbps - Uplinks available: 1, 2, 4, 8, 12, 16</p> </li> <li> <p>40 and 100 Gbps- Uplinks available: 1, 2, 4</p> </li> </ul>
+            fiber_optic_cable_type (capo_outposts.types.fiber_optic_cable_type.FiberOpticCableType, optional): <p>The type of fiber that you will use to attach the Outpost to your network. </p>
+            optical_standard (capo_outposts.types.optical_standard.OpticalStandard, optional): <p>The type of optical standard that you will use to attach the Outpost to your network. This field is dependent on uplink speed, fiber type, and distance to the upstream device. For more information about networking requirements for racks, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/outposts-requirements.html#facility-networking">Network</a> in the Amazon Web Services Outposts User Guide. </p> <ul> <li> <p> <code>OPTIC_10GBASE_SR</code>: 10GBASE-SR</p> </li> <li> <p> <code>OPTIC_10GBASE_IR</code>: 10GBASE-IR</p> </li> <li> <p> <code>OPTIC_10GBASE_LR</code>: 10GBASE-LR</p> </li> <li> <p> <code>OPTIC_40GBASE_SR</code>: 40GBASE-SR</p> </li> <li> <p> <code>OPTIC_40GBASE_ESR</code>: 40GBASE-ESR</p> </li> <li> <p> <code>OPTIC_40GBASE_IR4_LR4L</code>: 40GBASE-IR (LR4L)</p> </li> <li> <p> <code>OPTIC_40GBASE_LR4</code>: 40GBASE-LR4</p> </li> <li> <p> <code>OPTIC_100GBASE_SR4</code>: 100GBASE-SR4</p> </li> <li> <p> <code>OPTIC_100GBASE_CWDM4</code>: 100GBASE-CWDM4</p> </li> <li> <p> <code>OPTIC_100GBASE_LR4</code>: 100GBASE-LR4</p> </li> <li> <p> <code>OPTIC_100G_PSM4_MSA</code>: 100G PSM4 MSA</p> </li> <li> <p> <code>OPTIC_1000BASE_LX</code>: 1000Base-LX</p> </li> <li> <p> <code>OPTIC_1000BASE_SX</code> : 1000Base-SX</p> </li> </ul>
+            maximum_supported_weight_lbs (capo_outposts.types.maximum_supported_weight_lbs.MaximumSupportedWeightLbs, optional): <p>The maximum rack weight that this site can support. <code>NO_LIMIT</code> is over 2000lbs. </p>
 
         Raises:
             capo_outposts.errors.access_denied_exception.AccessDeniedException: <p>You do not have permission to perform this operation.</p>

@@ -59,12 +59,12 @@ class FlowResource:
         """<p>Invokes an alias of a flow to run the inputs that you specify and return the output of each node as a stream. If there's an error, the error is returned. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html">Test a flow in Amazon Bedrock</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p> <note> <p>The CLI doesn't support streaming operations in Amazon Bedrock, including <code>InvokeFlow</code>.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias.</p>
-            inputs: <p>A list of objects, each containing information about an input into the flow.</p>
-            enable_trace: <p>Specifies whether to return the trace for the flow or not. Traces track inputs and outputs for nodes in the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-trace.html">Track each step in your prompt flow by viewing its trace in Amazon Bedrock</a>.</p>
-            model_performance_configuration: <p>Model performance settings for the request.</p>
-            execution_id: <p>The unique identifier for the current flow execution. If you don't provide a value, Amazon Bedrock creates the identifier for you. </p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias.</p>
+            inputs (list[capo_bedrock_agent_runtime.types.flow_input.FlowInput]): <p>A list of objects, each containing information about an input into the flow.</p>
+            enable_trace (bool, optional): <p>Specifies whether to return the trace for the flow or not. Traces track inputs and outputs for nodes in the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-trace.html">Track each step in your prompt flow by viewing its trace in Amazon Bedrock</a>.</p>
+            model_performance_configuration (capo_bedrock_agent_runtime.types.model_performance_configuration.ModelPerformanceConfiguration, optional): <p>Model performance settings for the request.</p>
+            execution_id (str, optional): <p>The unique identifier for the current flow execution. If you don't provide a value, Amazon Bedrock creates the identifier for you. </p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -168,12 +168,12 @@ class AsyncFlowResource:
         """<p>Invokes an alias of a flow to run the inputs that you specify and return the output of each node as a stream. If there's an error, the error is returned. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html">Test a flow in Amazon Bedrock</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p> <note> <p>The CLI doesn't support streaming operations in Amazon Bedrock, including <code>InvokeFlow</code>.</p> </note>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            flow_alias_identifier: <p>The unique identifier of the flow alias.</p>
-            inputs: <p>A list of objects, each containing information about an input into the flow.</p>
-            enable_trace: <p>Specifies whether to return the trace for the flow or not. Traces track inputs and outputs for nodes in the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-trace.html">Track each step in your prompt flow by viewing its trace in Amazon Bedrock</a>.</p>
-            model_performance_configuration: <p>Model performance settings for the request.</p>
-            execution_id: <p>The unique identifier for the current flow execution. If you don't provide a value, Amazon Bedrock creates the identifier for you. </p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            flow_alias_identifier (str): <p>The unique identifier of the flow alias.</p>
+            inputs (list[capo_bedrock_agent_runtime.types.flow_input.FlowInput]): <p>A list of objects, each containing information about an input into the flow.</p>
+            enable_trace (bool, optional): <p>Specifies whether to return the trace for the flow or not. Traces track inputs and outputs for nodes in the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-trace.html">Track each step in your prompt flow by viewing its trace in Amazon Bedrock</a>.</p>
+            model_performance_configuration (capo_bedrock_agent_runtime.types.model_performance_configuration.ModelPerformanceConfiguration, optional): <p>Model performance settings for the request.</p>
+            execution_id (str, optional): <p>The unique identifier for the current flow execution. If you don't provide a value, Amazon Bedrock creates the identifier for you. </p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

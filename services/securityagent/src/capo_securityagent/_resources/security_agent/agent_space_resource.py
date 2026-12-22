@@ -71,13 +71,13 @@ class AgentSpaceResource:
         """<p>Creates a new agent space. An agent space is a dedicated workspace for securing a specific application.</p>
 
         Args:
-            name: <p>The name of the agent space.</p>
-            description: <p>A description of the agent space.</p>
-            aws_resources: <p>The AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The code review settings for the agent space.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
-            tags: <p>The tags to associate with the agent space.</p>
+            name (str): <p>The name of the agent space.</p>
+            description (str, optional): <p>A description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The code review settings for the agent space.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -144,12 +144,12 @@ class AgentSpaceResource:
         """<p>Updates the configuration of an existing agent space, including its name, description, AWS resources, target domains, and code review settings.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to update.</p>
-            name: <p>The updated name of the agent space.</p>
-            description: <p>The updated description of the agent space.</p>
-            aws_resources: <p>The updated AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The updated list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The updated code review settings for the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to update.</p>
+            name (str, optional): <p>The updated name of the agent space.</p>
+            description (str, optional): <p>The updated description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The updated AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The updated list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The updated code review settings for the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -203,7 +203,7 @@ class AgentSpaceResource:
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -248,8 +248,8 @@ class AgentSpaceResource:
         """<p>Returns a paginated list of agent space summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -295,7 +295,7 @@ class AgentSpaceResource:
         """<p>Retrieves information about one or more agent spaces.</p>
 
         Args:
-            agent_space_ids: <p>The list of agent space identifiers to retrieve.</p>
+            agent_space_ids (list[str]): <p>The list of agent space identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -356,13 +356,13 @@ class AsyncAgentSpaceResource:
         """<p>Creates a new agent space. An agent space is a dedicated workspace for securing a specific application.</p>
 
         Args:
-            name: <p>The name of the agent space.</p>
-            description: <p>A description of the agent space.</p>
-            aws_resources: <p>The AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The code review settings for the agent space.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
-            tags: <p>The tags to associate with the agent space.</p>
+            name (str): <p>The name of the agent space.</p>
+            description (str, optional): <p>A description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The code review settings for the agent space.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data in the agent space.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -430,12 +430,12 @@ class AsyncAgentSpaceResource:
         """<p>Updates the configuration of an existing agent space, including its name, description, AWS resources, target domains, and code review settings.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to update.</p>
-            name: <p>The updated name of the agent space.</p>
-            description: <p>The updated description of the agent space.</p>
-            aws_resources: <p>The updated AWS resources to associate with the agent space.</p>
-            target_domain_ids: <p>The updated list of target domain identifiers to associate with the agent space.</p>
-            code_review_settings: <p>The updated code review settings for the agent space.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to update.</p>
+            name (str, optional): <p>The updated name of the agent space.</p>
+            description (str, optional): <p>The updated description of the agent space.</p>
+            aws_resources (capo_securityagent.types.aws_resources.AWSResources, optional): <p>The updated AWS resources to associate with the agent space.</p>
+            target_domain_ids (list[str], optional): <p>The updated list of target domain identifiers to associate with the agent space.</p>
+            code_review_settings (capo_securityagent.types.code_review_settings.CodeReviewSettings, optional): <p>The updated code review settings for the agent space.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -490,7 +490,7 @@ class AsyncAgentSpaceResource:
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
 
         Args:
-            agent_space_id: <p>The unique identifier of the agent space to delete.</p>
+            agent_space_id (str): <p>The unique identifier of the agent space to delete.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -536,8 +536,8 @@ class AsyncAgentSpaceResource:
         """<p>Returns a paginated list of agent space summaries in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -584,7 +584,7 @@ class AsyncAgentSpaceResource:
         """<p>Retrieves information about one or more agent spaces.</p>
 
         Args:
-            agent_space_ids: <p>The list of agent space identifiers to retrieve.</p>
+            agent_space_ids (list[str]): <p>The list of agent space identifiers to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.UnknownServiceError: The service returned an error code this client does not model.

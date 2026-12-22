@@ -59,12 +59,12 @@ class RemoteSourceActionJobResource:
         """<p>Starts a job that runs a source action on source servers through a connector.</p>
 
         Args:
-            remote_source_action_arns: <p>The ARNs of the source actions to run.</p>
-            connector_arn: <p>The ARN of the connector that runs the source actions.</p>
-            source_server_arns: <p>The ARNs of the source servers to run the source actions on.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>Tags to assign to the job.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_arns (list[str]): <p>The ARNs of the source actions to run.</p>
+            connector_arn (str): <p>The ARN of the connector that runs the source actions.</p>
+            source_server_arns (list[str]): <p>The ARNs of the source servers to run the source actions on.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the job.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -154,10 +154,10 @@ class RemoteSourceActionJobResource:
         """<p>Lists the source action jobs in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source action jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_action_jobs_request_filters.ListRemoteSourceActionJobsRequestFilters, optional): <p>Filters to apply when listing source action jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -229,11 +229,11 @@ class RemoteSourceActionJobResource:
         """<p>Lists the invocations of a source action job, one for each source server and source action, with optional filtering.</p>
 
         Args:
-            remote_source_action_job_id: <p>The unique identifier of the job to list invocations for.</p>
-            filters: <p>Filters to apply when listing invocations, such as source server or status.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_job_id (str): <p>The unique identifier of the job to list invocations for.</p>
+            filters (capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters, optional): <p>Filters to apply when listing invocations, such as source server or status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -300,12 +300,12 @@ class AsyncRemoteSourceActionJobResource:
         """<p>Starts a job that runs a source action on source servers through a connector.</p>
 
         Args:
-            remote_source_action_arns: <p>The ARNs of the source actions to run.</p>
-            connector_arn: <p>The ARN of the connector that runs the source actions.</p>
-            source_server_arns: <p>The ARNs of the source servers to run the source actions on.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>Tags to assign to the job.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_arns (list[str]): <p>The ARNs of the source actions to run.</p>
+            connector_arn (str): <p>The ARN of the connector that runs the source actions.</p>
+            source_server_arns (list[str]): <p>The ARNs of the source servers to run the source actions on.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the job.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -396,10 +396,10 @@ class AsyncRemoteSourceActionJobResource:
         """<p>Lists the source action jobs in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source action jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_action_jobs_request_filters.ListRemoteSourceActionJobsRequestFilters, optional): <p>Filters to apply when listing source action jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -472,11 +472,11 @@ class AsyncRemoteSourceActionJobResource:
         """<p>Lists the invocations of a source action job, one for each source server and source action, with optional filtering.</p>
 
         Args:
-            remote_source_action_job_id: <p>The unique identifier of the job to list invocations for.</p>
-            filters: <p>Filters to apply when listing invocations, such as source server or status.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_job_id (str): <p>The unique identifier of the job to list invocations for.</p>
+            filters (capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters, optional): <p>Filters to apply when listing invocations, such as source server or status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>

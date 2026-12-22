@@ -1139,9 +1139,9 @@ class AsyncQuickSightClient:
         """<p>Creates new reviewed answers for a Q Topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to create a reviewed answer in.</p>
-            topic_id: <p>The ID for the topic reviewed answer that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            answers: <p>The definition of the Answers to be created.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to create a reviewed answer in.</p>
+            topic_id (str): <p>The ID for the topic reviewed answer that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            answers (list[capo_quicksight.types.create_topic_reviewed_answer.CreateTopicReviewedAnswer]): <p>The definition of the Answers to be created.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1206,8 +1206,8 @@ class AsyncQuickSightClient:
         """<p>Deletes one or more knowledge bases.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_ids: <p>A list of knowledge base identifiers to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_ids (list[str]): <p>A list of knowledge base identifiers to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1262,9 +1262,9 @@ class AsyncQuickSightClient:
         """<p>Removes a governance policy from multiple Amazon Quick Sight principals in a single request. A principal that doesn't have the policy is reported as a success.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
-            policy_arn: <p>The ARN of the policy to remove. For each principal, the operation removes the assignment only if the principal currently has this policy.</p>
-            principal_arns: <p>A list of 1–50 principal ARNs to remove the policy from. Each ARN must be unique within the request.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
+            policy_arn (str): <p>The ARN of the policy to remove. For each principal, the operation removes the assignment only if the principal currently has this policy.</p>
+            principal_arns (list[str]): <p>A list of 1–50 principal ARNs to remove the policy from. Each ARN must be unique within the request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1318,9 +1318,9 @@ class AsyncQuickSightClient:
         """<p>Deletes reviewed answers for Q Topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to delete a reviewed answers in.</p>
-            topic_id: <p>The ID for the topic reviewed answer that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            answer_ids: <p>The Answer IDs of the Answers to be deleted.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to delete a reviewed answers in.</p>
+            topic_id (str): <p>The ID for the topic reviewed answer that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            answer_ids (list[str], optional): <p>The Answer IDs of the Answers to be deleted.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1380,9 +1380,9 @@ class AsyncQuickSightClient:
         """<p>Describes the effective resource limits for one or more Amazon Quick Sight users, including the limits that apply to each user based on their profile assignments.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the users.</p>
-            users: <p>A list of users to describe limits for. Each entry contains a user name and namespace.</p>
-            resource_types: <p>An optional filter that limits the results to specific resource types. If you don't specify a value, the operation returns limits for all resource types.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the users.</p>
+            users (list[capo_quicksight.types.user_limits_entry.UserLimitsEntry], optional): <p>A list of users to describe limits for. Each entry contains a user name and namespace.</p>
+            resource_types (list[capo_quicksight.types.resource_type.ResourceType], optional): <p>An optional filter that limits the results to specific resource types. If you don't specify a value, the operation returns limits for all resource types.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1437,9 +1437,9 @@ class AsyncQuickSightClient:
         """<p>Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. If a principal already has a policy of the same type, this operation replaces it.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
-            policy_arn: <p>The ARN of the policy to assign.</p>
-            assignments: <p>A list of 1–50 principals to assign the policy to. Each principal ARN must be unique within the request.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
+            policy_arn (str): <p>The ARN of the policy to assign.</p>
+            assignments (list[capo_quicksight.types.put_assignment_entry.PutAssignmentEntry]): <p>A list of 1–50 principals to assign the policy to. Each principal ARN must be unique within the request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1493,9 +1493,9 @@ class AsyncQuickSightClient:
         """<p>Cancels an ongoing ingestion of data into SPICE.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset used in the ingestion.</p>
-            ingestion_id: <p>An ID for the ingestion.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset used in the ingestion.</p>
+            ingestion_id (str): <p>An ID for the ingestion.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1558,15 +1558,15 @@ class AsyncQuickSightClient:
         """<p>Creates an access control application in an Amazon Quick Sight account. You use an access control application to define how an external client signs in to Quick Sight with OAuth 2.0.</p> <p>To connect a client to Quick Sight through an inbound connector, associate the access control application with the connector by using the <code>UpdateInboundConnectorApplicationAssociations</code> operation.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID for the access control application. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>Quick Sight reserves IDs that start with <code>quick-aca-</code> for the access control application of the Quick Sight desktop application. To create one, the ID must be <code>quick-aca-</code> followed by your Amazon Web Services account ID and the namespace, separated by a hyphen. For example, <code>quick-aca-111122223333-default</code>. In addition, <code>QuickAuthenticationType</code> must be <code>QUICK_MANAGED_PUBLIC_AUTH_CODE</code> with <code>http://localhost:18080</code> as the only redirect URI, and <code>IdpAuthorizingType</code> must be <code>IDC_AUTH_CODE</code> or <code>QUICK_MANAGED_AUTH_CODE</code>.</p>
-            name: <p>The name of the access control application.</p>
-            description: <p>The description of the access control application.</p>
-            namespace: <p>The Quick Sight namespace for the access control application.</p>
-            authentication_type: <p>The authentication protocol that the access control application uses.</p>
-            idp_authorizing_configuration: <p>The identity provider configuration of the access control application.</p>
-            quick_authentication_configuration: <p>The Quick Sight authentication configuration of the access control application. You provide redirect URIs, and Quick Sight generates the client ID.</p>
-            tags: <p>The tags to assign to the access control application.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID for the access control application. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>Quick Sight reserves IDs that start with <code>quick-aca-</code> for the access control application of the Quick Sight desktop application. To create one, the ID must be <code>quick-aca-</code> followed by your Amazon Web Services account ID and the namespace, separated by a hyphen. For example, <code>quick-aca-111122223333-default</code>. In addition, <code>QuickAuthenticationType</code> must be <code>QUICK_MANAGED_PUBLIC_AUTH_CODE</code> with <code>http://localhost:18080</code> as the only redirect URI, and <code>IdpAuthorizingType</code> must be <code>IDC_AUTH_CODE</code> or <code>QUICK_MANAGED_AUTH_CODE</code>.</p>
+            name (str): <p>The name of the access control application.</p>
+            description (str, optional): <p>The description of the access control application.</p>
+            namespace (str): <p>The Quick Sight namespace for the access control application.</p>
+            authentication_type (capo_quicksight.types.access_control_application_authentication_type.AccessControlApplicationAuthenticationType): <p>The authentication protocol that the access control application uses.</p>
+            idp_authorizing_configuration (capo_quicksight.types.idp_authorizing_config_input.IdpAuthorizingConfigInput): <p>The identity provider configuration of the access control application.</p>
+            quick_authentication_configuration (capo_quicksight.types.quick_authentication_config_input.QuickAuthenticationConfigInput): <p>The Quick Sight authentication configuration of the access control application. You provide redirect URIs, and Quick Sight generates the client ID.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags to assign to the access control application.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1633,10 +1633,10 @@ class AsyncQuickSightClient:
         """<p>Creates a client secret for an access control application. An access control application can have up to two client secrets, so that you can rotate a secret without downtime.</p> <p>Provide the Amazon Web Services Secrets Manager (Secrets Manager) secret ARN for each Region where the client secret, issued by your identity provider (IdP), is stored.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application.</p>
-            description: <p>A description of the client secret, for example <code>rotation-june-2026</code>. If you don't provide a description, the client secret has no description.</p>
-            client_secret_configuration: <p>The source of the client secret, which is your IdP, and the Amazon Web Services Secrets Manager ARNs of the secret.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID of the access control application.</p>
+            description (str, optional): <p>A description of the client secret, for example <code>rotation-june-2026</code>. If you don't provide a description, the client secret has no description.</p>
+            client_secret_configuration (capo_quicksight.types.client_secret_configuration.ClientSecretConfiguration): <p>The source of the client secret, which is your IdP, and the Amazon Web Services Secrets Manager ARNs of the secret.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1695,10 +1695,10 @@ class AsyncQuickSightClient:
         """<p>Creates Amazon Quick Sight customizations. Currently, you can add a custom default theme by using the <code>CreateAccountCustomization</code> or <code>UpdateAccountCustomization</code> API operation. To further customize Amazon Quick Sight by removing Amazon Quick Sight sample assets and videos for all new users, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/customizing-quicksight.html">Customizing Quick Sight</a> in the <i>Amazon Quick Sight User Guide.</i> </p> <p>You can create customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace always override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the <code>DescribeAccountCustomization</code> API operation.</p> <p>Before you use the <code>CreateAccountCustomization</code> API operation to add a theme as the namespace default, make sure that you first share the theme with the namespace. If you don't share it with the namespace, the theme isn't visible to your users even if you make it the default theme. To check if the theme is shared, view the current permissions by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeThemePermissions.html">DescribeThemePermissions</a> </code> API operation. To share the theme, grant permissions by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateThemePermissions.html">UpdateThemePermissions</a> </code> API operation. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to customize Quick Sight for.</p>
-            namespace: <p>The Quick Sight namespace that you want to add customizations to.</p>
-            account_customization: <p>The Quick Sight customizations you're adding. You can add these to an Amazon Web Services account and a QuickSight namespace. </p> <p>For example, you can add a default theme by setting <code>AccountCustomization</code> to the midnight theme: <code>"AccountCustomization": { "DefaultTheme": "arn:aws:quicksight::aws:theme/MIDNIGHT" }</code>. Or, you can add a custom theme by specifying <code>"AccountCustomization": { "DefaultTheme": "arn:aws:quicksight:us-west-2:111122223333:theme/bdb844d0-0fe9-4d9d-b520-0fe602d93639" }</code>. </p>
-            tags: <p>A list of the tags that you want to attach to this resource.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to customize Quick Sight for.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that you want to add customizations to.</p>
+            account_customization (capo_quicksight.types.account_customization.AccountCustomization): <p>The Quick Sight customizations you're adding. You can add these to an Amazon Web Services account and a QuickSight namespace. </p> <p>For example, you can add a default theme by setting <code>AccountCustomization</code> to the midnight theme: <code>"AccountCustomization": { "DefaultTheme": "arn:aws:quicksight::aws:theme/MIDNIGHT" }</code>. Or, you can add a custom theme by specifying <code>"AccountCustomization": { "DefaultTheme": "arn:aws:quicksight:us-west-2:111122223333:theme/bdb844d0-0fe9-4d9d-b520-0fe602d93639" }</code>. </p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A list of the tags that you want to attach to this resource.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1782,25 +1782,25 @@ class AsyncQuickSightClient:
         """<p>Creates an Amazon Quick Sight account, or subscribes to Amazon Quick Sight Q.</p> <p>The Amazon Web Services Region for the account is derived from what is configured in the CLI or SDK.</p> <p>Before you use this operation, make sure that you can connect to an existing Amazon Web Services account. If you don't have an Amazon Web Services account, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/setting-up-aws-sign-up.html">Sign up for Amazon Web Services</a> in the <i>Amazon Quick Sight User Guide</i>. The person who signs up for Amazon Quick Sight needs to have the correct Identity and Access Management (IAM) permissions. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html">IAM Policy Examples for Amazon Quick Sight</a> in the <i>Amazon Quick Sight User Guide</i>.</p> <p>If your IAM policy includes both the <code>Subscribe</code> and <code>CreateAccountSubscription</code> actions, make sure that both actions are set to <code>Allow</code>. If either action is set to <code>Deny</code>, the <code>Deny</code> action prevails and your API call fails.</p> <p>You can't pass an existing IAM role to access other Amazon Web Services services using this API operation. To pass your existing IAM role to Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/security_iam_service-with-iam.html#security-create-iam-role">Passing IAM roles to Amazon Quick Sight</a> in the <i>Amazon Quick Sight User Guide</i>.</p> <p>You can't set default resource access on the new account from the Amazon Quick Sight API. Instead, add default resource access from the Amazon Quick Sight console. For more information about setting default resource access to Amazon Web Services services, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/scoping-policies-defaults.html">Setting default resource access to Amazon Web Services services</a> in the <i>Amazon Quick Sight User Guide</i>.</p>
 
         Args:
-            edition: <p>The edition of Amazon Quick Sight that you want your account to have. Currently, you can choose from <code>ENTERPRISE</code> or <code>ENTERPRISE_AND_Q</code>.</p> <p>If you choose <code>ENTERPRISE_AND_Q</code>, the following parameters are required:</p> <ul> <li> <p> <code>FirstName</code> </p> </li> <li> <p> <code>LastName</code> </p> </li> <li> <p> <code>EmailAddress</code> </p> </li> <li> <p> <code>ContactNumber</code> </p> </li> </ul>
-            authentication_method: <p>The method that you want to use to authenticate your Quick Sight account.</p> <p>If you choose <code>ACTIVE_DIRECTORY</code>, provide an <code>ActiveDirectoryName</code> and an <code>AdminGroup</code> associated with your Active Directory.</p> <p>If you choose <code>IAM_IDENTITY_CENTER</code>, provide an <code>AdminGroup</code> associated with your IAM Identity Center account.</p>
-            aws_account_id: <p>The Amazon Web Services account ID of the account that you're using to create your Quick Sight account.</p>
-            account_name: <p>The name of your Amazon Quick Sight account. This name is unique over all of Amazon Web Services, and it appears only when users sign in. You can't change <code>AccountName</code> value after the Amazon Quick Sight account is created.</p>
-            notification_email: <p>The email address that you want Quick Sight to send notifications to regarding your Quick Sight account or Quick Sight subscription.</p>
-            active_directory_name: <p>The name of your Active Directory. This field is required if <code>ACTIVE_DIRECTORY</code> is the selected authentication method of the new Quick Sight account.</p>
-            realm: <p>The realm of the Active Directory that is associated with your Quick Sight account. This field is required if <code>ACTIVE_DIRECTORY</code> is the selected authentication method of the new Quick Sight account.</p>
-            directory_id: <p>The ID of the Active Directory that is associated with your Quick Sight account.</p>
-            admin_group: <p>The admin group associated with your Active Directory or IAM Identity Center account. Either this field or the <code>AdminProGroup</code> field is required if <code>ACTIVE_DIRECTORY</code> or <code>IAM_IDENTITY_CENTER</code> is the selected authentication method of the new Quick Sight account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            author_group: <p>The author group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            reader_group: <p>The reader group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            admin_pro_group: <p>The admin pro group associated with your Active Directory or IAM Identity Center account. Either this field or the <code>AdminGroup</code> field is required if <code>ACTIVE_DIRECTORY</code> or <code>IAM_IDENTITY_CENTER</code> is the selected authentication method of the new Quick Sight account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            author_pro_group: <p>The author pro group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            reader_pro_group: <p>The reader pro group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
-            first_name: <p>The first name of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
-            last_name: <p>The last name of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
-            email_address: <p>The email address of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
-            contact_number: <p>A 10-digit phone number for the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
-            iam_identity_center_instance_arn: <p>The Amazon Resource Name (ARN) for the IAM Identity Center instance.</p>
+            edition (capo_quicksight.types.edition.Edition, optional): <p>The edition of Amazon Quick Sight that you want your account to have. Currently, you can choose from <code>ENTERPRISE</code> or <code>ENTERPRISE_AND_Q</code>.</p> <p>If you choose <code>ENTERPRISE_AND_Q</code>, the following parameters are required:</p> <ul> <li> <p> <code>FirstName</code> </p> </li> <li> <p> <code>LastName</code> </p> </li> <li> <p> <code>EmailAddress</code> </p> </li> <li> <p> <code>ContactNumber</code> </p> </li> </ul>
+            authentication_method (capo_quicksight.types.authentication_method_option.AuthenticationMethodOption): <p>The method that you want to use to authenticate your Quick Sight account.</p> <p>If you choose <code>ACTIVE_DIRECTORY</code>, provide an <code>ActiveDirectoryName</code> and an <code>AdminGroup</code> associated with your Active Directory.</p> <p>If you choose <code>IAM_IDENTITY_CENTER</code>, provide an <code>AdminGroup</code> associated with your IAM Identity Center account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account that you're using to create your Quick Sight account.</p>
+            account_name (str): <p>The name of your Amazon Quick Sight account. This name is unique over all of Amazon Web Services, and it appears only when users sign in. You can't change <code>AccountName</code> value after the Amazon Quick Sight account is created.</p>
+            notification_email (str): <p>The email address that you want Quick Sight to send notifications to regarding your Quick Sight account or Quick Sight subscription.</p>
+            active_directory_name (str, optional): <p>The name of your Active Directory. This field is required if <code>ACTIVE_DIRECTORY</code> is the selected authentication method of the new Quick Sight account.</p>
+            realm (str, optional): <p>The realm of the Active Directory that is associated with your Quick Sight account. This field is required if <code>ACTIVE_DIRECTORY</code> is the selected authentication method of the new Quick Sight account.</p>
+            directory_id (str, optional): <p>The ID of the Active Directory that is associated with your Quick Sight account.</p>
+            admin_group (list[str], optional): <p>The admin group associated with your Active Directory or IAM Identity Center account. Either this field or the <code>AdminProGroup</code> field is required if <code>ACTIVE_DIRECTORY</code> or <code>IAM_IDENTITY_CENTER</code> is the selected authentication method of the new Quick Sight account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            author_group (list[str], optional): <p>The author group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            reader_group (list[str], optional): <p>The reader group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            admin_pro_group (list[str], optional): <p>The admin pro group associated with your Active Directory or IAM Identity Center account. Either this field or the <code>AdminGroup</code> field is required if <code>ACTIVE_DIRECTORY</code> or <code>IAM_IDENTITY_CENTER</code> is the selected authentication method of the new Quick Sight account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            author_pro_group (list[str], optional): <p>The author pro group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            reader_pro_group (list[str], optional): <p>The reader pro group associated with your Active Directory or IAM Identity Center account.</p> <p>For more information about using IAM Identity Center in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html">Using IAM Identity Center with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide. For more information about using Active Directory in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/aws-directory-service.html">Using Active Directory with Amazon Quick Sight Enterprise Edition</a> in the Amazon Quick Sight User Guide.</p>
+            first_name (str, optional): <p>The first name of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
+            last_name (str, optional): <p>The last name of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
+            email_address (str, optional): <p>The email address of the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
+            contact_number (str, optional): <p>A 10-digit phone number for the author of the Amazon Quick Sight account to use for future communications. This field is required if <code>ENTERPPRISE_AND_Q</code> is the selected edition of the new Amazon Quick Sight account.</p>
+            iam_identity_center_instance_arn (str, optional): <p>The Amazon Resource Name (ARN) for the IAM Identity Center instance.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -1901,15 +1901,15 @@ class AsyncQuickSightClient:
         """<p>Creates an action connector that enables Amazon Quick Sight to connect to external services and perform actions. Action connectors support various authentication methods and can be configured with specific actions from supported connector types like Amazon S3, Salesforce, JIRA.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID associated with the action connector.</p>
-            action_connector_id: <p>A unique identifier for the action connector. This ID must be unique within the Amazon Web Services account. The <code>ActionConnectorId</code> must not start with the prefix <code>quicksuite-</code> </p>
-            name: <p>A descriptive name for the action connector.</p>
-            type: <p>The type of action connector.</p>
-            authentication_config: <p>The authentication configuration for connecting to the external service. This includes the authentication type, base URL, and authentication metadata such as client credentials or API keys.</p>
-            description: <p>An optional description of the action connector.</p>
-            permissions: <p>The permissions configuration that defines which users, groups, or namespaces can access this action connector and what operations they can perform.</p>
-            vpc_connection_arn: <p>The ARN of the VPC connection to use for secure connectivity to the external service.</p>
-            tags: <p>A list of tags to apply to the action connector for resource management and organization.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID associated with the action connector.</p>
+            action_connector_id (str): <p>A unique identifier for the action connector. This ID must be unique within the Amazon Web Services account. The <code>ActionConnectorId</code> must not start with the prefix <code>quicksuite-</code> </p>
+            name (str): <p>A descriptive name for the action connector.</p>
+            type (capo_quicksight.types.action_connector_type.ActionConnectorType): <p>The type of action connector.</p>
+            authentication_config (capo_quicksight.types.auth_config.AuthConfig): <p>The authentication configuration for connecting to the external service. This includes the authentication type, base URL, and authentication metadata such as client credentials or API keys.</p>
+            description (str, optional): <p>An optional description of the action connector.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions configuration that defines which users, groups, or namespaces can access this action connector and what operations they can perform.</p>
+            vpc_connection_arn (str, optional): <p>The ARN of the VPC connection to use for secure connectivity to the external service.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A list of tags to apply to the action connector for resource management and organization.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2008,17 +2008,17 @@ class AsyncQuickSightClient:
         """<p>Creates an agent in Amazon QuickSight.</p>
 
         Args:
-            spaces: <p>The Amazon Resource Names (ARNs) of the spaces to attach to the agent.</p>
-            action_connectors: <p>The Amazon Resource Names (ARNs) of the action connectors to attach to the agent.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
-            agent_id: <p>A unique identifier for the agent.</p>
-            name: <p>The name of the agent.</p>
-            description: <p>A description of the agent.</p>
-            icon_id: <p>The icon identifier for the agent.</p>
-            starter_prompts: <p>A list of starter prompts that are displayed to users when they begin interacting with the agent.</p>
-            welcome_message: <p>The welcome message that is displayed when a user starts a conversation with the agent.</p>
-            agent_lifecycle: <p>The lifecycle state of the agent. Valid values are <code>PREVIEW</code> and <code>PUBLISHED</code>.</p>
-            custom_prompt_input: <p>The custom prompt configuration for the agent.</p>
+            spaces (list[str], optional): <p>The Amazon Resource Names (ARNs) of the spaces to attach to the agent.</p>
+            action_connectors (list[str], optional): <p>The Amazon Resource Names (ARNs) of the action connectors to attach to the agent.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            agent_id (str): <p>A unique identifier for the agent.</p>
+            name (str): <p>The name of the agent.</p>
+            description (str, optional): <p>A description of the agent.</p>
+            icon_id (str, optional): <p>The icon identifier for the agent.</p>
+            starter_prompts (list[str], optional): <p>A list of starter prompts that are displayed to users when they begin interacting with the agent.</p>
+            welcome_message (str, optional): <p>The welcome message that is displayed when a user starts a conversation with the agent.</p>
+            agent_lifecycle (capo_quicksight.types.agent_lifecycle.AgentLifecycle, optional): <p>The lifecycle state of the agent. Valid values are <code>PREVIEW</code> and <code>PUBLISHED</code>.</p>
+            custom_prompt_input (capo_quicksight.types.custom_prompt_input.CustomPromptInput, optional): <p>The custom prompt configuration for the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2117,17 +2117,17 @@ class AsyncQuickSightClient:
         """<p>Creates an analysis in Amazon Quick Sight. Analyses can be created either from a template or from an <code>AnalysisDefinition</code>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you are creating an analysis.</p>
-            analysis_id: <p>The ID for the analysis that you're creating. This ID displays in the URL of the analysis.</p>
-            name: <p>A descriptive name for the analysis that you're creating. This name displays for the analysis in the Amazon Quick Sight console. </p>
-            parameters: <p>The parameter names and override values that you want to use. An analysis can have any parameter type, and some parameters might accept multiple values. </p>
-            permissions: <p>A structure that describes the principals and the resource-level permissions on an analysis. You can use the <code>Permissions</code> structure to grant permissions by providing a list of Identity and Access Management (IAM) action information for each principal listed by Amazon Resource Name (ARN). </p> <p>To specify no permissions, omit <code>Permissions</code>.</p>
-            source_entity: <p>A source entity to use for the analysis that you're creating. This metadata structure contains details that describe a source template and one or more datasets or topics.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            theme_arn: <p>The ARN for the theme to apply to the analysis that you're creating. To see the theme in the Amazon Quick Sight console, make sure that you have access to it.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the analysis.</p>
-            definition: <p>The definition of an analysis.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            validation_strategy: <p>The option to relax the validation needed to create an analysis with definition objects. This skips the validation step for specific errors.</p>
-            folder_arns: <p>When you create the analysis, Amazon Quick Sight adds the analysis to these folders.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you are creating an analysis.</p>
+            analysis_id (str): <p>The ID for the analysis that you're creating. This ID displays in the URL of the analysis.</p>
+            name (str): <p>A descriptive name for the analysis that you're creating. This name displays for the analysis in the Amazon Quick Sight console. </p>
+            parameters (capo_quicksight.types.parameters.Parameters, optional): <p>The parameter names and override values that you want to use. An analysis can have any parameter type, and some parameters might accept multiple values. </p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A structure that describes the principals and the resource-level permissions on an analysis. You can use the <code>Permissions</code> structure to grant permissions by providing a list of Identity and Access Management (IAM) action information for each principal listed by Amazon Resource Name (ARN). </p> <p>To specify no permissions, omit <code>Permissions</code>.</p>
+            source_entity (capo_quicksight.types.analysis_source_entity.AnalysisSourceEntity, optional): <p>A source entity to use for the analysis that you're creating. This metadata structure contains details that describe a source template and one or more datasets or topics.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            theme_arn (str, optional): <p>The ARN for the theme to apply to the analysis that you're creating. To see the theme in the Amazon Quick Sight console, make sure that you have access to it.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the analysis.</p>
+            definition (capo_quicksight.types.analysis_definition.AnalysisDefinition, optional): <p>The definition of an analysis.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>The option to relax the validation needed to create an analysis with definition objects. This skips the validation step for specific errors.</p>
+            folder_arns (list[str], optional): <p>When you create the analysis, Amazon Quick Sight adds the analysis to these folders.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -2216,13 +2216,13 @@ class AsyncQuickSightClient:
         """<p>Creates an approval policy in Quick Sight.</p>
 
         Args:
-            policy_id: <p>The unique identifier to assign to the approval policy. You cannot change this value after you create the policy.</p>
-            name: <p>The name of the approval policy.</p>
-            description: <p>A description of the approval policy.</p>
-            actions: <p>The list of governed actions that trigger the approval workflow.</p>
-            asset_types: <p>The list of asset types that the approval policy applies to.</p>
-            applicable_to: <p>The scoping configuration that determines who the approval policy applies to.</p>
-            approval_groups: <p>The list of group ARNs whose members can approve requests.</p>
+            policy_id (str): <p>The unique identifier to assign to the approval policy. You cannot change this value after you create the policy.</p>
+            name (str): <p>The name of the approval policy.</p>
+            description (str, optional): <p>A description of the approval policy.</p>
+            actions (list[capo_quicksight.types.governed_action.GovernedAction]): <p>The list of governed actions that trigger the approval workflow.</p>
+            asset_types (list[capo_quicksight.types.asset_type.AssetType]): <p>The list of asset types that the approval policy applies to.</p>
+            applicable_to (capo_quicksight.types.applicable_to.ApplicableTo): <p>The scoping configuration that determines who the approval policy applies to.</p>
+            approval_groups (list[str]): <p>The list of group ARNs whose members can approve requests.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2286,10 +2286,10 @@ class AsyncQuickSightClient:
         """<p>Creates an Quick Sight brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
-            brand_definition: <p>The definition of the brand.</p>
-            tags: <p>A map of the key-value pairs that are assigned to the brand.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
+            brand_definition (capo_quicksight.types.brand_definition.BrandDefinition, optional): <p>The definition of the brand.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A map of the key-value pairs that are assigned to the brand.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2351,11 +2351,11 @@ class AsyncQuickSightClient:
         """<p>Creates a custom permissions profile.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to create the custom permissions profile in.</p>
-            custom_permissions_name: <p>The name of the custom permissions profile that you want to create.</p>
-            capabilities: <p>A set of actions to include in the custom permissions profile.</p>
-            governance: <p>The governance configuration for the custom permissions profile. When governance controls are defined for a category, any capabilities in that category not explicitly set to <code>ALLOW</code> in <code>Capabilities</code> are denied. Even newly added capabilities in the category are implicitly disabled when Amazon Quick releases them.</p>
-            tags: <p>The tags to associate with the custom permissions profile.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to create the custom permissions profile in.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions profile that you want to create.</p>
+            capabilities (capo_quicksight.types.capabilities.Capabilities, optional): <p>A set of actions to include in the custom permissions profile.</p>
+            governance (capo_quicksight.types.governance.Governance, optional): <p>The governance configuration for the custom permissions profile. When governance controls are defined for a category, any capabilities in that category not explicitly set to <code>ALLOW</code> in <code>Capabilities</code> are denied. Even newly added capabilities in the category are implicitly disabled when Amazon Quick releases them.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags to associate with the custom permissions profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2449,21 +2449,21 @@ class AsyncQuickSightClient:
         """<p>Creates a dashboard from either a template or directly with a <code>DashboardDefinition</code>. To first create a template, see the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a> </code> API operation.</p> <p>A dashboard is an entity in Amazon Quick Sight that identifies Amazon Quick Sight reports, created from analyses. You can share Amazon Quick Sight dashboards. With the right permissions, you can create scheduled email reports from them. If you have the correct permissions, you can create a dashboard from a template that exists in a different Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you want to create the dashboard.</p>
-            dashboard_id: <p>The ID for the dashboard, also added to the IAM policy.</p>
-            name: <p>The display name of the dashboard.</p>
-            parameters: <p>The parameters for the creation of the dashboard, which you want to use to override the default settings. A dashboard can have any type of parameters, and some parameters might accept multiple values. </p>
-            permissions: <p>A structure that contains the permissions of the dashboard. You can use this structure for granting permissions by providing a list of IAM action information for each principal ARN. </p> <p>To specify no permissions, omit the permissions list.</p>
-            source_entity: <p>The entity that you are using as a source when you create the dashboard. In <code>SourceEntity</code>, you specify the type of object you're using as source. You can only create a dashboard from a template, so you use a <code>SourceTemplate</code> entity. If you need to create a dashboard from an analysis, first convert the analysis to a template by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a> </code> API operation. For <code>SourceTemplate</code>, specify the Amazon Resource Name (ARN) of the source template. The <code>SourceTemplate</code>ARN can contain any Amazon Web Services account and any Amazon Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the dashboard.</p>
-            version_description: <p>A description for the first version of the dashboard being created.</p>
-            dashboard_publish_options: <p>Options for publishing the dashboard when you create it:</p> <ul> <li> <p> <code>AvailabilityStatus</code> for <code>AdHocFilteringOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. When this is set to <code>DISABLED</code>, Amazon Quick Sight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExportToCSVOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The visual option to export data to .CSV format isn't enabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>VisibilityState</code> for <code>SheetControlsOption</code> - This visibility state can be either <code>COLLAPSED</code> or <code>EXPANDED</code>. This option is <code>COLLAPSED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>QuickSuiteActionsOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. Features related to Actions in Amazon Quick Suite on dashboards are disabled when this is set to <code>DISABLED</code>. This option is <code>DISABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExecutiveSummaryOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to build an executive summary is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>DataStoriesSharingOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to share a data story is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> </ul>
-            theme_arn: <p>The Amazon Resource Name (ARN) of the theme that is being used for this dashboard. If you add a value for this field, it overrides the value that is used in the source entity. The theme ARN must exist in the same Amazon Web Services account where you create the dashboard.</p>
-            definition: <p>The definition of a dashboard.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            validation_strategy: <p>The option to relax the validation needed to create a dashboard with definition objects. This option skips the validation step for specific errors.</p>
-            folder_arns: <p>When you create the dashboard, Amazon Quick Sight adds the dashboard to these folders.</p>
-            link_sharing_configuration: <p>A structure that contains the permissions of a shareable link to the dashboard.</p>
-            link_entities: <p>A list of analysis Amazon Resource Names (ARNs) to be linked to the dashboard.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you want to create the dashboard.</p>
+            dashboard_id (str): <p>The ID for the dashboard, also added to the IAM policy.</p>
+            name (str): <p>The display name of the dashboard.</p>
+            parameters (capo_quicksight.types.parameters.Parameters, optional): <p>The parameters for the creation of the dashboard, which you want to use to override the default settings. A dashboard can have any type of parameters, and some parameters might accept multiple values. </p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A structure that contains the permissions of the dashboard. You can use this structure for granting permissions by providing a list of IAM action information for each principal ARN. </p> <p>To specify no permissions, omit the permissions list.</p>
+            source_entity (capo_quicksight.types.dashboard_source_entity.DashboardSourceEntity, optional): <p>The entity that you are using as a source when you create the dashboard. In <code>SourceEntity</code>, you specify the type of object you're using as source. You can only create a dashboard from a template, so you use a <code>SourceTemplate</code> entity. If you need to create a dashboard from an analysis, first convert the analysis to a template by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a> </code> API operation. For <code>SourceTemplate</code>, specify the Amazon Resource Name (ARN) of the source template. The <code>SourceTemplate</code>ARN can contain any Amazon Web Services account and any Amazon Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the dashboard.</p>
+            version_description (str, optional): <p>A description for the first version of the dashboard being created.</p>
+            dashboard_publish_options (capo_quicksight.types.dashboard_publish_options.DashboardPublishOptions, optional): <p>Options for publishing the dashboard when you create it:</p> <ul> <li> <p> <code>AvailabilityStatus</code> for <code>AdHocFilteringOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. When this is set to <code>DISABLED</code>, Amazon Quick Sight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExportToCSVOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The visual option to export data to .CSV format isn't enabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>VisibilityState</code> for <code>SheetControlsOption</code> - This visibility state can be either <code>COLLAPSED</code> or <code>EXPANDED</code>. This option is <code>COLLAPSED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>QuickSuiteActionsOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. Features related to Actions in Amazon Quick Suite on dashboards are disabled when this is set to <code>DISABLED</code>. This option is <code>DISABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExecutiveSummaryOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to build an executive summary is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>DataStoriesSharingOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to share a data story is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> </ul>
+            theme_arn (str, optional): <p>The Amazon Resource Name (ARN) of the theme that is being used for this dashboard. If you add a value for this field, it overrides the value that is used in the source entity. The theme ARN must exist in the same Amazon Web Services account where you create the dashboard.</p>
+            definition (capo_quicksight.types.dashboard_version_definition.DashboardVersionDefinition, optional): <p>The definition of a dashboard.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>The option to relax the validation needed to create a dashboard with definition objects. This option skips the validation step for specific errors.</p>
+            folder_arns (list[str], optional): <p>When you create the dashboard, Amazon Quick Sight adds the dashboard to these folders.</p>
+            link_sharing_configuration (capo_quicksight.types.link_sharing_configuration.LinkSharingConfiguration, optional): <p>A structure that contains the permissions of a shareable link to the dashboard.</p>
+            link_entities (list[str], optional): <p>A list of analysis Amazon Resource Names (ARNs) to be linked to the dashboard.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -2600,26 +2600,26 @@ class AsyncQuickSightClient:
         """<p>Creates a dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>An ID for the dataset that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            name: <p>The display name for the dataset.</p>
-            physical_table_map: <p>Declares the physical tables that are available in the underlying data sources.</p>
-            logical_table_map: <p>Configures the combination and transformation of the data from the physical tables. This parameter is used with the legacy data preparation experience.</p>
-            import_mode: <p>Indicates whether you want to import the data into SPICE.</p>
-            column_groups: <p>Groupings of columns that work together in certain Amazon Quick Sight features. Currently, only geospatial hierarchy is supported.</p>
-            field_folders: <p>The folder that contains fields and nested subfolders for your dataset.</p>
-            permissions: <p>A list of resource permissions on the dataset.</p>
-            row_level_permission_data_set: <p>The row-level security configuration for the data that you want to create. This parameter is used with the legacy data preparation experience.</p>
-            row_level_permission_tag_configuration: <p>The configuration of tags on a dataset to set row-level security. Row-level security tags are currently supported for anonymous embedding only. This parameter is used with the legacy data preparation experience.</p>
-            column_level_permission_rules: <p>A set of one or more definitions of a <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ColumnLevelPermissionRule.html">ColumnLevelPermissionRule</a> </code>.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the dataset.</p>
-            dataset_parameters: <p>The parameter declarations of the dataset.</p>
-            folder_arns: <p>When you create the dataset, Amazon Quick Sight adds the dataset to these folders.</p>
-            performance_configuration: <p>The configuration for the performance optimization of the dataset that contains a <code>UniqueKey</code> configuration.</p>
-            use_as: <p>The usage of the dataset. <code>RLS_RULES</code> must be specified for RLS permission datasets.</p>
-            data_prep_configuration: <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
-            semantic_model_configuration: <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
-            unmaterialized_calculated_columns: <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>An ID for the dataset that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            name (str): <p>The display name for the dataset.</p>
+            physical_table_map (dict[str, capo_quicksight.types.physical_table.PhysicalTable]): <p>Declares the physical tables that are available in the underlying data sources.</p>
+            logical_table_map (dict[str, capo_quicksight.types.logical_table.LogicalTable], optional): <p>Configures the combination and transformation of the data from the physical tables. This parameter is used with the legacy data preparation experience.</p>
+            import_mode (capo_quicksight.types.data_set_import_mode.DataSetImportMode): <p>Indicates whether you want to import the data into SPICE.</p>
+            column_groups (list[capo_quicksight.types.column_group.ColumnGroup], optional): <p>Groupings of columns that work together in certain Amazon Quick Sight features. Currently, only geospatial hierarchy is supported.</p>
+            field_folders (dict[str, capo_quicksight.types.field_folder.FieldFolder], optional): <p>The folder that contains fields and nested subfolders for your dataset.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions on the dataset.</p>
+            row_level_permission_data_set (capo_quicksight.types.row_level_permission_data_set.RowLevelPermissionDataSet, optional): <p>The row-level security configuration for the data that you want to create. This parameter is used with the legacy data preparation experience.</p>
+            row_level_permission_tag_configuration (capo_quicksight.types.row_level_permission_tag_configuration.RowLevelPermissionTagConfiguration, optional): <p>The configuration of tags on a dataset to set row-level security. Row-level security tags are currently supported for anonymous embedding only. This parameter is used with the legacy data preparation experience.</p>
+            column_level_permission_rules (list[capo_quicksight.types.column_level_permission_rule.ColumnLevelPermissionRule], optional): <p>A set of one or more definitions of a <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ColumnLevelPermissionRule.html">ColumnLevelPermissionRule</a> </code>.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the dataset.</p>
+            dataset_parameters (list[capo_quicksight.types.dataset_parameter.DatasetParameter], optional): <p>The parameter declarations of the dataset.</p>
+            folder_arns (list[str], optional): <p>When you create the dataset, Amazon Quick Sight adds the dataset to these folders.</p>
+            performance_configuration (capo_quicksight.types.performance_configuration.PerformanceConfiguration, optional): <p>The configuration for the performance optimization of the dataset that contains a <code>UniqueKey</code> configuration.</p>
+            use_as (capo_quicksight.types.data_set_use_as.DataSetUseAs, optional): <p>The usage of the dataset. <code>RLS_RULES</code> must be specified for RLS permission datasets.</p>
+            data_prep_configuration (capo_quicksight.types.data_prep_configuration.DataPrepConfiguration, optional): <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
+            semantic_model_configuration (capo_quicksight.types.semantic_model_configuration.SemanticModelConfiguration, optional): <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
+            unmaterialized_calculated_columns (list[capo_quicksight.types.unmaterialized_calculated_column.UnmaterializedCalculatedColumn], optional): <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2746,17 +2746,17 @@ class AsyncQuickSightClient:
         """<p>Creates a data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>An ID for the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
-            name: <p>A display name for the data source.</p>
-            type: <p>The type of the data source. To return a list of all data sources, use <code>ListDataSources</code>.</p> <p>Use <code>AMAZON_ELASTICSEARCH</code> for Amazon OpenSearch Service.</p>
-            data_source_parameters: <p>The parameters that Amazon Quick Sight uses to connect to your underlying source.</p>
-            credentials: <p>The credentials Amazon Quick Sight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.</p>
-            permissions: <p>A list of resource permissions on the data source.</p>
-            vpc_connection_properties: <p>Use this parameter only when you want Amazon Quick Sight to use a VPC connection when connecting to your underlying source.</p>
-            ssl_properties: <p>Secure Socket Layer (SSL) properties that apply when Amazon Quick Sight connects to your underlying source.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the data source.</p>
-            folder_arns: <p>When you create the data source, Amazon Quick Sight adds the data source to these folders.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>An ID for the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
+            name (str): <p>A display name for the data source.</p>
+            type (capo_quicksight.types.data_source_type.DataSourceType): <p>The type of the data source. To return a list of all data sources, use <code>ListDataSources</code>.</p> <p>Use <code>AMAZON_ELASTICSEARCH</code> for Amazon OpenSearch Service.</p>
+            data_source_parameters (capo_quicksight.types.data_source_parameters.DataSourceParameters, optional): <p>The parameters that Amazon Quick Sight uses to connect to your underlying source.</p>
+            credentials (capo_quicksight.types.data_source_credentials.DataSourceCredentials, optional): <p>The credentials Amazon Quick Sight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions on the data source.</p>
+            vpc_connection_properties (capo_quicksight.types.vpc_connection_properties.VpcConnectionProperties, optional): <p>Use this parameter only when you want Amazon Quick Sight to use a VPC connection when connecting to your underlying source.</p>
+            ssl_properties (capo_quicksight.types.ssl_properties.SslProperties, optional): <p>Secure Socket Layer (SSL) properties that apply when Amazon Quick Sight connects to your underlying source.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the data source.</p>
+            folder_arns (list[str], optional): <p>When you create the data source, Amazon Quick Sight adds the data source to these folders.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2844,14 +2844,14 @@ class AsyncQuickSightClient:
         """<p>Creates a data loss prevention (DLP) setting configuration for an Amazon Web Services account. A DLP setting defines the DLP provider, the enforcement behavior, and the Quick capabilities that the setting applies to.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account in which to create the DLP setting.</p>
-            dlp_setting_id: <p>A unique identifier for the DLP setting.</p>
-            name: <p>A human-readable display name for the DLP setting.</p>
-            provider_type: <p>The type of external DLP provider to use for sensitivity label classification. Currently, the only supported value is <code>MICROSOFT_PURVIEW</code>.</p>
-            provider_config: <p>The provider-specific configuration for the DLP integration. This is a union type structure. For this structure to be valid, only one of the attributes can be defined.</p>
-            provider_outage_action: <p>The behavior to apply when the DLP provider is unreachable. Valid values are <code>ALLOW</code>, <code>WARN</code>, and <code>BLOCK</code>.</p>
-            enabled: <p>Specifies whether DLP enforcement is active for this setting. Set to <code>true</code> to enable enforcement, or <code>false</code> to disable it at time of setting creation.</p>
-            tags: <p>A list of resource tags to apply to the DLP setting. You can use tags to manage access to your Amazon Web Services resources.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account in which to create the DLP setting.</p>
+            dlp_setting_id (str): <p>A unique identifier for the DLP setting.</p>
+            name (str): <p>A human-readable display name for the DLP setting.</p>
+            provider_type (capo_quicksight.types.dlp_provider_type.DlpProviderType): <p>The type of external DLP provider to use for sensitivity label classification. Currently, the only supported value is <code>MICROSOFT_PURVIEW</code>.</p>
+            provider_config (capo_quicksight.types.provider_config.ProviderConfig): <p>The provider-specific configuration for the DLP integration. This is a union type structure. For this structure to be valid, only one of the attributes can be defined.</p>
+            provider_outage_action (capo_quicksight.types.dlp_action.DlpAction): <p>The behavior to apply when the DLP provider is unreachable. Valid values are <code>ALLOW</code>, <code>WARN</code>, and <code>BLOCK</code>.</p>
+            enabled (bool): <p>Specifies whether DLP enforcement is active for this setting. Set to <code>true</code> to enable enforcement, or <code>false</code> to disable it at time of setting creation.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A list of resource tags to apply to the DLP setting. You can use tags to manage access to your Amazon Web Services resources.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2922,12 +2922,12 @@ class AsyncQuickSightClient:
         """<p>Creates a new flow in the specified Amazon Web Services account. Creates both a DRAFT and PUBLISHED (auto-published) version.</p> <p>This operation is idempotent. Supply a <code>ClientToken</code> to safely retry without creating duplicate resources.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you want to create the flow.</p>
-            name: <p>The display name for the flow.</p>
-            description: <p>The description for the flow.</p>
-            flow_definition: <p>The definition of the flow, specifying the steps and configurations. This is the flow definition in Quick Flow's internal format. The format is subject to change.</p> <note> <p>Always derive or depend on the flow definition from the <code>DescribeFlow</code> operation to ensure you are working with the latest format.</p> </note>
-            permissions: <p>Initial permissions for the flow. If omitted, the flow is created without any permissions.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you want to create the flow.</p>
+            name (str): <p>The display name for the flow.</p>
+            description (str, optional): <p>The description for the flow.</p>
+            flow_definition (object): <p>The definition of the flow, specifying the steps and configurations. This is the flow definition in Quick Flow's internal format. The format is subject to change.</p> <note> <p>Always derive or depend on the flow definition from the <code>DescribeFlow</code> operation to ensure you are working with the latest format.</p> </note>
+            permissions (list[capo_quicksight.types.permission.Permission], optional): <p>Initial permissions for the flow. If omitted, the flow is created without any permissions.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3007,14 +3007,14 @@ class AsyncQuickSightClient:
         """<p>Creates an empty shared folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account where you want to create the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
-            name: <p>The name of the folder.</p>
-            folder_type: <p>The type of folder. By default, <code>folderType</code> is <code>SHARED</code>.</p>
-            parent_folder_arn: <p>The Amazon Resource Name (ARN) for the parent folder.</p> <p> <code>ParentFolderArn</code> can be null. An empty <code>parentFolderArn</code> creates a root-level folder.</p>
-            permissions: <p>A structure that describes the principals and the resource-level permissions of a folder.</p> <p>To specify no permissions, omit <code>Permissions</code>.</p>
-            tags: <p>Tags for the folder.</p>
-            sharing_model: <p>An optional parameter that determines the sharing scope of the folder. The default value for this parameter is <code>ACCOUNT</code>.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account where you want to create the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            name (str, optional): <p>The name of the folder.</p>
+            folder_type (capo_quicksight.types.folder_type.FolderType, optional): <p>The type of folder. By default, <code>folderType</code> is <code>SHARED</code>.</p>
+            parent_folder_arn (str, optional): <p>The Amazon Resource Name (ARN) for the parent folder.</p> <p> <code>ParentFolderArn</code> can be null. An empty <code>parentFolderArn</code> creates a root-level folder.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A structure that describes the principals and the resource-level permissions of a folder.</p> <p>To specify no permissions, omit <code>Permissions</code>.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Tags for the folder.</p>
+            sharing_model (capo_quicksight.types.sharing_model.SharingModel, optional): <p>An optional parameter that determines the sharing scope of the folder. The default value for this parameter is <code>ACCOUNT</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3084,10 +3084,10 @@ class AsyncQuickSightClient:
         """<p>Adds an asset, such as a dashboard, analysis, or dataset into a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
-            member_id: <p>The ID of the asset that you want to add to the folder.</p>
-            member_type: <p>The member type of the asset that you want to add to a folder.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            member_id (str): <p>The ID of the asset that you want to add to the folder.</p>
+            member_type (capo_quicksight.types.member_type.MemberType): <p>The member type of the asset that you want to add to a folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3148,10 +3148,10 @@ class AsyncQuickSightClient:
         """<p>Use the <code>CreateGroup</code> operation to create a group in Quick Sight. You can create up to 10,000 groups in a namespace. If you want to create more than 10,000 groups in a namespace, contact Amazon Web Services Support.</p> <p>The permissions resource is <code>arn:aws:quicksight:<your-region>:<i><relevant-aws-account-id></i>:group/default/<i><group-name></i> </code>.</p> <p>The response is a group object.</p>
 
         Args:
-            group_name: <p>A name for the group that you want to create.</p>
-            description: <p>A description for the group that you want to create.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that you want the group to be a part of.</p>
+            group_name (str): <p>A name for the group that you want to create.</p>
+            description (str, optional): <p>A description for the group that you want to create.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that you want the group to be a part of.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3212,10 +3212,10 @@ class AsyncQuickSightClient:
         """<p>Adds an Amazon Quick Sight user to an Amazon Quick Sight group. </p>
 
         Args:
-            member_name: <p>The name of the user that you want to add to the group membership.</p>
-            group_name: <p>The name of the group that you want to add the user to.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that you want the user to be a part of.</p>
+            member_name (str): <p>The name of the user that you want to add to the group membership.</p>
+            group_name (str): <p>The name of the group that you want to add the user to.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that you want the user to be a part of.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3275,12 +3275,12 @@ class AsyncQuickSightClient:
         """<p>Creates an assignment with one specified IAM policy, identified by its Amazon Resource Name (ARN). This policy assignment is attached to the specified groups or users of Amazon Quick Sight. Assignment names are unique per Amazon Web Services account. To avoid overwriting rules in other namespaces, use assignment names that are unique.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you want to assign an IAM policy to Amazon Quick Sight users or groups.</p>
-            assignment_name: <p>The name of the assignment, also called a rule. The name must be unique within the Amazon Web Services account.</p>
-            assignment_status: <p>The status of the assignment. Possible values are as follows:</p> <ul> <li> <p> <code>ENABLED</code> - Anything specified in this assignment is used when creating the data source.</p> </li> <li> <p> <code>DISABLED</code> - This assignment isn't used when creating the data source.</p> </li> <li> <p> <code>DRAFT</code> - This assignment is an unfinished draft and isn't used when creating the data source.</p> </li> </ul>
-            policy_arn: <p>The ARN for the IAM policy to apply to the Amazon Quick Sight users and groups specified in this assignment.</p>
-            identities: <p>The Amazon Quick Sight users, groups, or both that you want to assign the policy to.</p>
-            namespace: <p>The namespace that contains the assignment.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you want to assign an IAM policy to Amazon Quick Sight users or groups.</p>
+            assignment_name (str): <p>The name of the assignment, also called a rule. The name must be unique within the Amazon Web Services account.</p>
+            assignment_status (capo_quicksight.types.assignment_status.AssignmentStatus): <p>The status of the assignment. Possible values are as follows:</p> <ul> <li> <p> <code>ENABLED</code> - Anything specified in this assignment is used when creating the data source.</p> </li> <li> <p> <code>DISABLED</code> - This assignment isn't used when creating the data source.</p> </li> <li> <p> <code>DRAFT</code> - This assignment is an unfinished draft and isn't used when creating the data source.</p> </li> </ul>
+            policy_arn (str, optional): <p>The ARN for the IAM policy to apply to the Amazon Quick Sight users and groups specified in this assignment.</p>
+            identities (dict[str, list[str]], optional): <p>The Amazon Quick Sight users, groups, or both that you want to assign the policy to.</p>
+            namespace (str): <p>The namespace that contains the assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3346,12 +3346,12 @@ class AsyncQuickSightClient:
         """<p>Creates an inbound connector in a Quick Sight account. An inbound connector is the endpoint that an external client, such as the Quick Sight desktop application, uses to reach Quick Sight in your account.</p> <p>Your users authenticate through the access control applications that are associated with the connector. To manage these associations, use <code>UpdateInboundConnectorApplicationAssociations</code>.</p> <p>An account can have one <code>QUICK_DESKTOP</code> inbound connector in each Region.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID for the inbound connector. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>For a <code>QUICK_DESKTOP</code> inbound connector, the ID must be <code>ibc-desktop-</code> followed by your Amazon Web Services account ID and the Region that you call, separated by a hyphen. For example, <code>ibc-desktop-111122223333-us-east-1</code>. Quick Sight reserves IDs that start with <code>ibc-desktop-</code> for <code>QUICK_DESKTOP</code> inbound connectors.</p>
-            name: <p>The name of the inbound connector.</p>
-            description: <p>The description of the inbound connector.</p>
-            inbound_connector_configuration: <p>The configuration of the inbound connector.</p>
-            tags: <p>The tags to assign to the inbound connector.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID for the inbound connector. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>For a <code>QUICK_DESKTOP</code> inbound connector, the ID must be <code>ibc-desktop-</code> followed by your Amazon Web Services account ID and the Region that you call, separated by a hyphen. For example, <code>ibc-desktop-111122223333-us-east-1</code>. Quick Sight reserves IDs that start with <code>ibc-desktop-</code> for <code>QUICK_DESKTOP</code> inbound connectors.</p>
+            name (str): <p>The name of the inbound connector.</p>
+            description (str, optional): <p>The description of the inbound connector.</p>
+            inbound_connector_configuration (capo_quicksight.types.inbound_connector_config.InboundConnectorConfig): <p>The configuration of the inbound connector.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags to assign to the inbound connector.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3415,10 +3415,10 @@ class AsyncQuickSightClient:
         """<p>Creates and starts a new SPICE ingestion for a dataset. You can manually refresh datasets in an Enterprise edition account 32 times in a 24-hour period. You can manually refresh datasets in a Standard edition account 8 times in a 24-hour period. Each 24-hour period is measured starting 24 hours before the current date and time.</p> <p>Any ingestions operating on tagged datasets inherit the same tags automatically for use in access control. For an example, see <a href="http://aws.amazon.com/premiumsupport/knowledge-center/iam-ec2-resource-tags/">How do I create an IAM policy to control access to Amazon EC2 resources using tags?</a> in the Amazon Web Services Knowledge Center. Tags are visible on the tagged dataset, but not on the ingestion resource.</p>
 
         Args:
-            data_set_id: <p>The ID of the dataset used in the ingestion.</p>
-            ingestion_id: <p>An ID for the ingestion.</p>
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            ingestion_type: <p>The type of ingestion that you want to create.</p>
+            data_set_id (str): <p>The ID of the dataset used in the ingestion.</p>
+            ingestion_id (str): <p>An ID for the ingestion.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            ingestion_type (capo_quicksight.types.ingestion_type.IngestionType, optional): <p>The type of ingestion that you want to create.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3492,15 +3492,15 @@ class AsyncQuickSightClient:
         """<p>Creates a knowledge base from a specified data source. Supported data source connector types include:</p> <ul> <li> <p> <code>S3_KNOWLEDGE_BASE</code> – Uses an Amazon S3 bucket as the data source.</p> </li> <li> <p> <code>WEB_CRAWLER</code> – Uses web pages indexed by the built-in web crawler as the data source.</p> </li> <li> <p> <code>GOOGLE_DRIVE</code> – Uses Google Drive as the data source. Supports service account authentication only.</p> </li> <li> <p> <code>SHAREPOINT</code> – Uses SharePoint as the data source. Supports two-legged OAuth only.</p> </li> <li> <p> <code>ONE_DRIVE</code> – Uses OneDrive as the data source. Supports two-legged OAuth only.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            name: <p>The name of the knowledge base.</p>
-            data_source_arn: <p>The Amazon Resource Name (ARN) of the data source for the knowledge base.</p>
-            description: <p>A description for the knowledge base. If you don't specify a description, the knowledge base is created without one.</p>
-            permissions: <p>A list of resource permissions on the knowledge base. Each entry grants a specified Amazon QuickSight principal either owner or viewer access. If you don't specify permissions, only the primary owner (if provided) receives owner access.</p>
-            access_control_configuration: <p>The access control configuration for the knowledge base. If you don't specify this parameter, document-level ACLs are disabled.</p>
-            primary_owner_arn: <p>The Amazon Resource Name (ARN) of the Amazon QuickSight user or group to set as the primary owner of the knowledge base. The specified principal is always granted owner access, regardless of what is specified in the <code>Permissions</code> field.</p> <p>This must be an Amazon QuickSight principal ARN, not an IAM user or role ARN. The API caller is never assigned as the owner automatically. If you don't specify a primary owner and don't grant owner access in <code>Permissions</code>, the knowledge base is created without an owner, even when you call the operation as an Amazon QuickSight user.</p> <p>When you call <code>CreateKnowledgeBase</code> as an IAM user or an assumed IAM role, specify <code>PrimaryOwnerArn</code> (as an Amazon QuickSight principal ARN) or an owner entry in <code>Permissions</code> so that the knowledge base has an owner. Although optional, specifying a primary owner is recommended.</p>
-            tags: <p>The tags to assign to the knowledge base. If you don't specify tags, the knowledge base is created without tags.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            name (str): <p>The name of the knowledge base.</p>
+            data_source_arn (str): <p>The Amazon Resource Name (ARN) of the data source for the knowledge base.</p>
+            description (str, optional): <p>A description for the knowledge base. If you don't specify a description, the knowledge base is created without one.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions on the knowledge base. Each entry grants a specified Amazon QuickSight principal either owner or viewer access. If you don't specify permissions, only the primary owner (if provided) receives owner access.</p>
+            access_control_configuration (capo_quicksight.types.access_control_configuration.AccessControlConfiguration, optional): <p>The access control configuration for the knowledge base. If you don't specify this parameter, document-level ACLs are disabled.</p>
+            primary_owner_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Amazon QuickSight user or group to set as the primary owner of the knowledge base. The specified principal is always granted owner access, regardless of what is specified in the <code>Permissions</code> field.</p> <p>This must be an Amazon QuickSight principal ARN, not an IAM user or role ARN. The API caller is never assigned as the owner automatically. If you don't specify a primary owner and don't grant owner access in <code>Permissions</code>, the knowledge base is created without an owner, even when you call the operation as an Amazon QuickSight user.</p> <p>When you call <code>CreateKnowledgeBase</code> as an IAM user or an assumed IAM role, specify <code>PrimaryOwnerArn</code> (as an Amazon QuickSight principal ARN) or an owner entry in <code>Permissions</code> so that the knowledge base has an owner. Although optional, specifying a primary owner is recommended.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags to assign to the knowledge base. If you don't specify tags, the knowledge base is created without tags.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3585,12 +3585,12 @@ class AsyncQuickSightClient:
         """<p>Creates a schedule that periodically refreshes an Amazon Quick Sight knowledge base at the frequency that you specify.</p> <p>A knowledge base can have only one refresh schedule. If the knowledge base already has a refresh schedule, the request fails with a <code>LimitExceededException</code>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            schedule_id: <p>A unique identifier for the knowledge base refresh schedule.</p>
-            schedule_frequency: <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.</p>
-            start_time: <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify a value, the schedule becomes active immediately, and the first refresh runs at the next scheduled time.</p>
-            state: <p>The state that you want the refresh schedule to have when you create it. If you don't specify a state, the schedule is created in the <code>ENABLED</code> state. A schedule that isn't <code>ENABLED</code> doesn't run refreshes.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            schedule_id (str): <p>A unique identifier for the knowledge base refresh schedule.</p>
+            schedule_frequency (capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency): <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.</p>
+            start_time (datetime.datetime, optional): <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify a value, the schedule becomes active immediately, and the first refresh runs at the next scheduled time.</p>
+            state (capo_quicksight.types.schedule_state.ScheduleState, optional): <p>The state that you want the refresh schedule to have when you create it. If you don't specify a state, the schedule is created in the <code>ENABLED</code> state. A schedule that isn't <code>ENABLED</code> doesn't run refreshes.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3657,11 +3657,11 @@ class AsyncQuickSightClient:
         """<p>Creates a limits profile that defines resource usage limits for Amazon Quick Sight users.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
-            profile_name: <p>A display name for the limits profile.</p>
-            description: <p>A description for the limits profile.</p>
-            resource_limits: <p>A map of resource types to their limit values for this profile.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
+            profile_name (str): <p>A display name for the limits profile.</p>
+            description (str, optional): <p>A description for the limits profile.</p>
+            resource_limits (dict[capo_quicksight.types.resource_type.ResourceType, capo_quicksight.types.profile_limit_value.ProfileLimitValue]): <p>A map of resource types to their limit values for this profile.</p>
+            client_token (str): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3720,10 +3720,10 @@ class AsyncQuickSightClient:
         """<p>(Enterprise edition only) Creates a new namespace for you to use with Amazon Quick Sight.</p> <p>A namespace allows you to isolate the Quick Sight users and groups that are registered for that namespace. Users that access the namespace can share assets only with other users or groups in the same namespace. They can't see users and groups in other namespaces. You can create a namespace after your Amazon Web Services account is subscribed to Quick Sight. The namespace must be unique within the Amazon Web Services account. By default, there is a limit of 100 namespaces per Amazon Web Services account. To increase your limit, create a ticket with Amazon Web Services Support. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create the Quick Sight namespace in.</p>
-            namespace: <p>The name that you want to use to describe the new namespace.</p>
-            identity_store: <p>Specifies the type of your user identity directory. Currently, this supports users with an identity type of <code>QUICKSIGHT</code>.</p>
-            tags: <p>The tags that you want to associate with the namespace that you're creating.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create the Quick Sight namespace in.</p>
+            namespace (str): <p>The name that you want to use to describe the new namespace.</p>
+            identity_store (capo_quicksight.types.identity_store.IdentityStore): <p>Specifies the type of your user identity directory. Currently, this supports users with an identity type of <code>QUICKSIGHT</code>.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags that you want to associate with the namespace that you're creating.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3801,17 +3801,17 @@ class AsyncQuickSightClient:
         """<p>Creates an OAuthClientApplication.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            o_auth_client_application_id: <p>An ID for the OAuthClientApplication that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            name: <p>The display name for the OAuthClientApplication.</p>
-            o_auth_client_authentication_type: <p>The authentication type to use for the OAuthClientApplication. This determines the OAuth 2.0 grant flow that is used when the data source connects to the identity provider. Valid values are <code>TOKEN</code>.</p>
-            client_id: <p>The client ID of the OAuth application that is registered with the identity provider.</p>
-            client_secret: <p>The client secret of the OAuth application that is registered with the identity provider.</p>
-            o_auth_token_endpoint_url: <p>The token endpoint URL of the identity provider that is used to obtain access tokens.</p>
-            o_auth_authorization_endpoint_url: <p>The authorization endpoint URL of the identity provider that is used to obtain authorization codes.</p>
-            o_auth_scopes: <p>The OAuth scopes that are requested when the OAuthClientApplication obtains an access token from the identity provider.</p>
-            data_source_type: <p>The type of data source that the OAuthClientApplication is used with. Valid values are <code>SNOWFLAKE</code>.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the OAuthClientApplication.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            o_auth_client_application_id (str): <p>An ID for the OAuthClientApplication that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            name (str): <p>The display name for the OAuthClientApplication.</p>
+            o_auth_client_authentication_type (capo_quicksight.types.o_auth_client_authentication_type.OAuthClientAuthenticationType): <p>The authentication type to use for the OAuthClientApplication. This determines the OAuth 2.0 grant flow that is used when the data source connects to the identity provider. Valid values are <code>TOKEN</code>.</p>
+            client_id (str): <p>The client ID of the OAuth application that is registered with the identity provider.</p>
+            client_secret (str): <p>The client secret of the OAuth application that is registered with the identity provider.</p>
+            o_auth_token_endpoint_url (str): <p>The token endpoint URL of the identity provider that is used to obtain access tokens.</p>
+            o_auth_authorization_endpoint_url (str, optional): <p>The authorization endpoint URL of the identity provider that is used to obtain authorization codes.</p>
+            o_auth_scopes (str, optional): <p>The OAuth scopes that are requested when the OAuthClientApplication obtains an access token from the identity provider.</p>
+            data_source_type (capo_quicksight.types.data_source_type.DataSourceType, optional): <p>The type of data source that the OAuthClientApplication is used with. Valid values are <code>SNOWFLAKE</code>.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the OAuthClientApplication.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3898,9 +3898,9 @@ class AsyncQuickSightClient:
         """<p>Creates a refresh schedule for a dataset. You can create up to 5 different schedules for a single dataset.</p>
 
         Args:
-            data_set_id: <p>The ID of the dataset.</p>
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            schedule: <p>The refresh schedule.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            schedule (capo_quicksight.types.refresh_schedule.RefreshSchedule): <p>The refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -3958,10 +3958,10 @@ class AsyncQuickSightClient:
         """<p>Use <code>CreateRoleMembership</code> to add an existing Quick Sight group to an existing role.</p>
 
         Args:
-            member_name: <p>The name of the group that you want to add to the role.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that the role belongs to.</p>
-            role: <p>The role that you want to add a group to.</p>
+            member_name (str): <p>The name of the group that you want to add to the role.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that the role belongs to.</p>
+            role (capo_quicksight.types.role.Role): <p>The role that you want to add a group to.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4021,10 +4021,10 @@ class AsyncQuickSightClient:
         """<p>Creates a new Amazon QuickSight space. A space is a collection of resources that can be used to organize and manage QuickSight assets.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            name: <p>A display name for the space.</p>
-            description: <p>A description of the space.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            name (str): <p>A display name for the space.</p>
+            description (str, optional): <p>A description of the space.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4106,15 +4106,15 @@ class AsyncQuickSightClient:
         """<p>Creates a template either from a <code>TemplateDefinition</code> or from an existing Quick Sight analysis or template. You can use the resulting template to create additional dashboards, templates, or analyses.</p> <p>A <i>template</i> is an entity in Quick Sight that encapsulates the metadata required to create an analysis and that you can use to create s dashboard. A template adds a layer of abstraction by using placeholders to replace the dataset associated with the analysis. You can use templates to create dashboards by replacing dataset placeholders with datasets that follow the same schema that was used to create the source analysis and template.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. You use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            template_id: <p>An ID for the template that you want to create. This template is unique per Amazon Web Services Region; in each Amazon Web Services account.</p>
-            name: <p>A display name for the template.</p>
-            permissions: <p>A list of resource permissions to be set on the template. </p>
-            source_entity: <p>The entity that you are using as a source when you create the template. In <code>SourceEntity</code>, you specify the type of object you're using as source: <code>SourceTemplate</code> for a template or <code>SourceAnalysis</code> for an analysis. Both of these require an Amazon Resource Name (ARN). For <code>SourceTemplate</code>, specify the ARN of the source template. For <code>SourceAnalysis</code>, specify the ARN of the source analysis. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> or <code>SourceAnalysis</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
-            version_description: <p>A description of the current template version being created. This API operation creates the first version of the template. Every time <code>UpdateTemplate</code> is called, a new version is created. Each version of the template maintains a description of the version in the <code>VersionDescription</code> field.</p>
-            definition: <p>The definition of a template.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
-            validation_strategy: <p>TThe option to relax the validation needed to create a template with definition objects. This skips the validation step for specific errors.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. You use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            template_id (str): <p>An ID for the template that you want to create. This template is unique per Amazon Web Services Region; in each Amazon Web Services account.</p>
+            name (str, optional): <p>A display name for the template.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions to be set on the template. </p>
+            source_entity (capo_quicksight.types.template_source_entity.TemplateSourceEntity, optional): <p>The entity that you are using as a source when you create the template. In <code>SourceEntity</code>, you specify the type of object you're using as source: <code>SourceTemplate</code> for a template or <code>SourceAnalysis</code> for an analysis. Both of these require an Amazon Resource Name (ARN). For <code>SourceTemplate</code>, specify the ARN of the source template. For <code>SourceAnalysis</code>, specify the ARN of the source analysis. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> or <code>SourceAnalysis</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
+            version_description (str, optional): <p>A description of the current template version being created. This API operation creates the first version of the template. Every time <code>UpdateTemplate</code> is called, a new version is created. Each version of the template maintains a description of the version in the <code>VersionDescription</code> field.</p>
+            definition (capo_quicksight.types.template_version_definition.TemplateVersionDefinition, optional): <p>The definition of a template.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p> <p>Either a <code>SourceEntity</code> or a <code>Definition</code> must be provided in order for the request to be valid.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>TThe option to relax the validation needed to create a template with definition objects. This skips the validation step for specific errors.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4196,10 +4196,10 @@ class AsyncQuickSightClient:
         """<p>Creates a template alias for a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template that you creating an alias for.</p>
-            template_id: <p>An ID for the template.</p>
-            alias_name: <p>The name that you want to give to the template alias that you're creating. Don't start the alias name with the <code>$</code> character. Alias names that start with <code>$</code> are reserved by Quick Sight. </p>
-            template_version_number: <p>The version number of the template.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template that you creating an alias for.</p>
+            template_id (str): <p>An ID for the template.</p>
+            alias_name (str): <p>The name that you want to give to the template alias that you're creating. Don't start the alias name with the <code>$</code> character. Alias names that start with <code>$</code> are reserved by Quick Sight. </p>
+            template_version_number (int): <p>The version number of the template.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -4265,14 +4265,14 @@ class AsyncQuickSightClient:
         """<p>Creates a theme.</p> <p>A <i>theme</i> is set of configuration options for color and layout. Themes apply to analyses and dashboards. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick Sight</a> in the <i>Amazon Quick Sight User Guide</i>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you want to store the new theme. </p>
-            theme_id: <p>An ID for the theme that you want to create. The theme ID is unique per Amazon Web Services Region in each Amazon Web Services account.</p>
-            name: <p>A display name for the theme.</p>
-            base_theme_id: <p>The ID of the theme that a custom theme will inherit from. All themes inherit from one of the starting themes defined by Amazon Quick Sight. For a list of the starting themes, use <code>ListThemes</code> or choose <b>Themes</b> from within an analysis. </p>
-            version_description: <p>A description of the first version of the theme that you're creating. Every time <code>UpdateTheme</code> is called, a new version is created. Each version of the theme has a description of the version in the <code>VersionDescription</code> field.</p>
-            configuration: <p>The theme configuration, which contains the theme display properties.</p>
-            permissions: <p>A valid grouping of resource permissions to apply to the new theme. </p>
-            tags: <p>A map of the key-value pairs for the resource tag or tags that you want to add to the resource.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you want to store the new theme. </p>
+            theme_id (str): <p>An ID for the theme that you want to create. The theme ID is unique per Amazon Web Services Region in each Amazon Web Services account.</p>
+            name (str): <p>A display name for the theme.</p>
+            base_theme_id (str): <p>The ID of the theme that a custom theme will inherit from. All themes inherit from one of the starting themes defined by Amazon Quick Sight. For a list of the starting themes, use <code>ListThemes</code> or choose <b>Themes</b> from within an analysis. </p>
+            version_description (str, optional): <p>A description of the first version of the theme that you're creating. Every time <code>UpdateTheme</code> is called, a new version is created. Each version of the theme has a description of the version in the <code>VersionDescription</code> field.</p>
+            configuration (capo_quicksight.types.theme_configuration.ThemeConfiguration): <p>The theme configuration, which contains the theme display properties.</p>
+            permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A valid grouping of resource permissions to apply to the new theme. </p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A map of the key-value pairs for the resource tag or tags that you want to add to the resource.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4338,10 +4338,10 @@ class AsyncQuickSightClient:
         """<p>Creates a theme alias for a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme for the new theme alias.</p>
-            theme_id: <p>An ID for the theme alias.</p>
-            alias_name: <p>The name that you want to give to the theme alias that you are creating. The alias name can't begin with a <code>$</code>. Alias names that start with <code>$</code> are reserved by Amazon Quick Sight. </p>
-            theme_version_number: <p>The version number of the theme.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme for the new theme alias.</p>
+            theme_id (str): <p>An ID for the theme alias.</p>
+            alias_name (str): <p>The name that you want to give to the theme alias that you are creating. The alias name can't begin with a <code>$</code>. Alias names that start with <code>$</code> are reserved by Amazon Quick Sight. </p>
+            theme_version_number (int): <p>The version number of the theme.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -4406,12 +4406,12 @@ class AsyncQuickSightClient:
         """<p>Creates a new Q topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to create a topic in.</p>
-            topic_id: <p>The ID for the topic that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            topic: <p>The definition of a topic to create.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags that are assigned to the dataset.</p>
-            folder_arns: <p>The Folder ARN of the folder that you want the topic to reside in.</p>
-            custom_instructions: <p>Custom instructions for the topic.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to create a topic in.</p>
+            topic_id (str): <p>The ID for the topic that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            topic (capo_quicksight.types.topic_details.TopicDetails): <p>The definition of a topic to create.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags that are assigned to the dataset.</p>
+            folder_arns (list[str], optional): <p>The Folder ARN of the folder that you want the topic to reside in.</p>
+            custom_instructions (capo_quicksight.types.custom_instructions.CustomInstructions, optional): <p>Custom instructions for the topic.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4484,11 +4484,11 @@ class AsyncQuickSightClient:
         """<p>Creates a topic refresh schedule.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic you're creating a refresh schedule for.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            dataset_arn: <p>The Amazon Resource Name (ARN) of the dataset.</p>
-            dataset_name: <p>The name of the dataset.</p>
-            refresh_schedule: <p>The definition of a refresh schedule.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic you're creating a refresh schedule for.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            dataset_arn (str): <p>The Amazon Resource Name (ARN) of the dataset.</p>
+            dataset_name (str, optional): <p>The name of the dataset.</p>
+            refresh_schedule (capo_quicksight.types.topic_refresh_schedule.TopicRefreshSchedule): <p>The definition of a refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4555,11 +4555,11 @@ class AsyncQuickSightClient:
         """<p>Creates a new Q topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to create a topic in.</p>
-            topic_id: <p>The ID for the topic that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            topic: <p>The definition of a topic to create.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags that are assigned to the topic.</p>
-            folder_arns: <p>The Amazon Resource Names (ARNs) of the folders that you want the topic to reside in.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to create a topic in.</p>
+            topic_id (str): <p>The ID for the topic that you want to create. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            topic (capo_quicksight.types.topic_v2_details.TopicV2Details): <p>The definition of a topic to create.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>Contains a map of the key-value pairs for the resource tag or tags that are assigned to the topic.</p>
+            folder_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the folders that you want the topic to reside in.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4639,14 +4639,14 @@ class AsyncQuickSightClient:
         """<p>Creates a new VPC connection.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account where you want to create a new VPC connection.</p>
-            vpc_connection_id: <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
-            name: <p>The display name for the VPC connection.</p>
-            subnet_ids: <p>A list of subnet IDs for the VPC connection.</p>
-            security_group_ids: <p>A list of security group IDs for the VPC connection.</p>
-            dns_resolvers: <p>A list of IP addresses of DNS resolver endpoints for the VPC connection.</p>
-            role_arn: <p>The IAM role to associate with the VPC connection.</p>
-            tags: <p>A map of the key-value pairs for the resource tag or tags assigned to the VPC connection.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account where you want to create a new VPC connection.</p>
+            vpc_connection_id (str): <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
+            name (str): <p>The display name for the VPC connection.</p>
+            subnet_ids (list[str]): <p>A list of subnet IDs for the VPC connection.</p>
+            security_group_ids (list[str]): <p>A list of security group IDs for the VPC connection.</p>
+            dns_resolvers (list[str], optional): <p>A list of IP addresses of DNS resolver endpoints for the VPC connection.</p>
+            role_arn (str): <p>The IAM role to associate with the VPC connection.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>A map of the key-value pairs for the resource tag or tags assigned to the VPC connection.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4712,9 +4712,9 @@ class AsyncQuickSightClient:
         """<p>Deletes an access control application. You can't delete an access control application that is associated with an inbound connector whose status is <code>ENABLED</code>.</p> <p>If another update to the same application is in progress, Quick Sight returns a <code>ConflictException</code>. Retry the request.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application to delete.</p>
-            idc_application_arn: <p>The ARN of an IAM Identity Center application that Quick Sight created for an access control application that has already been deleted. Provide this ARN to clean up the IAM Identity Center application.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str, optional): <p>The ID of the access control application to delete.</p>
+            idc_application_arn (str, optional): <p>The ARN of an IAM Identity Center application that Quick Sight created for an access control application that has already been deleted. Provide this ARN to clean up the IAM Identity Center application.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4771,9 +4771,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a client secret from an access control application.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application.</p>
-            client_secret_id: <p>The ID of the client secret.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID of the access control application.</p>
+            client_secret_id (str): <p>The ID of the client secret.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4827,8 +4827,8 @@ class AsyncQuickSightClient:
         """<important> <p>This API permanently deletes all Quick Sight customizations for the specified Amazon Web Services account and namespace. When you delete account customizations:</p> <ul> <li> <p>All customizations are removed including themes, branding, and visual settings</p> </li> <li> <p>This action cannot be undone through the API</p> </li> <li> <p>Users will see default Quick Sight styling after customizations are deleted</p> </li> </ul> <p> <b>Before proceeding:</b> Ensure you have backups of any custom themes or branding elements you may want to recreate.</p> </important> <p>Deletes all Amazon Quick Sight customizations for the specified Amazon Web Services account and Quick Sight namespace.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to delete Quick Sight customizations from.</p>
-            namespace: <p>The Quick Sight namespace that you're deleting the customizations from.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to delete Quick Sight customizations from.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that you're deleting the customizations from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4884,7 +4884,7 @@ class AsyncQuickSightClient:
         """<p>Unapplies a custom permissions profile from an account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account from which you want to unapply the custom permissions profile.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account from which you want to unapply the custom permissions profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4934,7 +4934,7 @@ class AsyncQuickSightClient:
         """<important> <p>Deleting your Quick Sight account subscription has permanent, irreversible consequences across all Amazon Web Services regions:</p> <ul> <li> <p>Global deletion – Running this operation from any single region will delete your Quick Sight account and all data in every Amazon Web Services region where you have Quick Sight resources.</p> </li> <li> <p>Complete data loss – All dashboards, analyses, datasets, data sources, and custom visuals will be permanently deleted across all regions.</p> </li> <li> <p>Embedded content failure – All embedded dashboards and visuals in your applications will immediately stop working and display errors to end users.</p> </li> <li> <p>Shared resources removed – All shared dashboards, folders, and resources will become inaccessible to other users and external recipients.</p> </li> <li> <p>User access terminated – All Quick Sight users in your account will lose access immediately, including authors, readers, and administrators.</p> </li> <li> <p> <b>No recovery possible</b> – Once deleted, your Quick Sight account and all associated data cannot be restored.</p> </li> </ul> <p>Consider exporting critical dashboards and data before proceeding with account deletion.</p> </important> <p>Use the <code>DeleteAccountSubscription</code> operation to delete an Quick Sight account. This operation will result in an error message if you have configured your account termination protection settings to <code>True</code>. To change this setting and delete your account, call the <code>UpdateAccountSettings</code> API and set the value of the <code>TerminationProtectionEnabled</code> parameter to <code>False</code>, then make another call to the <code>DeleteAccountSubscription</code> API.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account that you want to delete.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -4987,8 +4987,8 @@ class AsyncQuickSightClient:
         """<p>Hard deletes an action connector, making it unrecoverable. This operation removes the connector and all its associated configurations. Any resources currently using this action connector will no longer be able to perform actions through it.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID that contains the action connector to delete.</p>
-            action_connector_id: <p>The unique identifier of the action connector to delete.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that contains the action connector to delete.</p>
+            action_connector_id (str): <p>The unique identifier of the action connector to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5040,8 +5040,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier for the agent to delete.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            agent_id (str): <p>The unique identifier for the agent to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5100,10 +5100,10 @@ class AsyncQuickSightClient:
         """<p>Deletes an analysis from Amazon Quick Sight. You can optionally include a recovery window during which you can restore the analysis. If you don't specify a recovery window value, the operation defaults to 30 days. Amazon Quick Sight attaches a <code>DeletionTime</code> stamp to the response that specifies the end of the recovery window. At the end of the recovery window, Amazon Quick Sight deletes the analysis permanently.</p> <p>At any time before recovery window ends, you can use the <code>RestoreAnalysis</code> API operation to remove the <code>DeletionTime</code> stamp and cancel the deletion of the analysis. The analysis remains visible in the API until it's deleted, so you can describe it but you can't make a template from it.</p> <p>An analysis that's scheduled for deletion isn't accessible in the Amazon Quick Sight console. To access it in the console, restore it. Deleting an analysis doesn't delete the dashboards that you publish from it.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you want to delete an analysis.</p>
-            analysis_id: <p>The ID of the analysis that you're deleting.</p>
-            recovery_window_in_days: <p>A value that specifies the number of days that Amazon Quick Sight waits before it deletes the analysis. You can't use this parameter with the <code>ForceDeleteWithoutRecovery</code> option in the same API call. The default value is 30.</p>
-            force_delete_without_recovery: <p>This option defaults to the value <code>NoForceDeleteWithoutRecovery</code>. To immediately delete the analysis, add the <code>ForceDeleteWithoutRecovery</code> option. You can't restore an analysis after it's deleted. </p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you want to delete an analysis.</p>
+            analysis_id (str): <p>The ID of the analysis that you're deleting.</p>
+            recovery_window_in_days (int, optional): <p>A value that specifies the number of days that Amazon Quick Sight waits before it deletes the analysis. You can't use this parameter with the <code>ForceDeleteWithoutRecovery</code> option in the same API call. The default value is 30.</p>
+            force_delete_without_recovery (bool, optional): <p>This option defaults to the value <code>NoForceDeleteWithoutRecovery</code>. To immediately delete the analysis, add the <code>ForceDeleteWithoutRecovery</code> option. You can't restore an analysis after it's deleted. </p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -5160,8 +5160,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an app.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the app.</p>
-            app_id: <p>The ID of the app that you want to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the app.</p>
+            app_id (str): <p>The ID of the app that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5212,7 +5212,7 @@ class AsyncQuickSightClient:
         """<p>Deletes an approval policy in Quick Sight.</p>
 
         Args:
-            policy_id: <p>The unique identifier of the approval policy to delete.</p>
+            policy_id (str): <p>The unique identifier of the approval policy to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5263,8 +5263,8 @@ class AsyncQuickSightClient:
         """<important> <p>This API permanently deletes the specified Quick Sight brand. When you delete a brand:</p> <ul> <li> <p>The brand and all its associated branding elements are permanently removed</p> </li> <li> <p>Any applications or dashboards using this brand will revert to default styling</p> </li> <li> <p>This action cannot be undone through the API</p> </li> </ul> <p> <b>Before proceeding:</b> Verify that the brand is no longer needed and consider the impact on any applications currently using this brand.</p> </important> <p>Deletes an Quick Sight brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5316,7 +5316,7 @@ class AsyncQuickSightClient:
         """<p>Deletes a brand assignment.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5368,8 +5368,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a custom permissions profile.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want to delete.</p>
-            custom_permissions_name: <p>The name of the custom permissions profile that you want to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want to delete.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions profile that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5428,9 +5428,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're deleting.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            version_number: <p>The version number of the dashboard. If the version number property is provided, only the specified version of the dashboard is deleted.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're deleting.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            version_number (int, optional): <p>The version number of the dashboard. If the version number property is provided, only the specified version of the dashboard is deleted.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -5485,8 +5485,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID for the dataset that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID for the dataset that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5538,8 +5538,8 @@ class AsyncQuickSightClient:
         """<p>Deletes the dataset refresh properties of the dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5593,8 +5593,8 @@ class AsyncQuickSightClient:
         """<p>Deletes the data source permanently. This operation breaks all the datasets that reference the deleted data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5646,8 +5646,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a linked Amazon Q Business application from an Quick Sight account</p>
 
         Args:
-            aws_account_id: <p>The ID of the Quick Sight account that you want to disconnect from a Amazon Q Business application.</p>
-            namespace: <p>The Quick Sight namespace that you want to delete a linked Amazon Q Business application from. If this field is left blank, the Amazon Q Business application is deleted from the default namespace. Currently, the default namespace is the only valid value for this parameter.</p>
+            aws_account_id (str): <p>The ID of the Quick Sight account that you want to disconnect from a Amazon Q Business application.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that you want to delete a linked Amazon Q Business application from. If this field is left blank, the Amazon Q Business application is deleted from the default namespace. Currently, the default namespace is the only valid value for this parameter.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5700,8 +5700,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a DLP setting configuration from an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to delete.</p>
-            dlp_setting_id: <p>The ID of the DLP setting that you want to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to delete.</p>
+            dlp_setting_id (str): <p>The ID of the DLP setting that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5753,8 +5753,8 @@ class AsyncQuickSightClient:
         """<p>Permanently deletes a flow from the specified Amazon Web Services account. This operation cannot be undone.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow that you are deleting.</p>
-            flow_id: <p>The unique identifier of the flow to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow that you are deleting.</p>
+            flow_id (str): <p>The unique identifier of the flow to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5807,8 +5807,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an empty folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5865,10 +5865,10 @@ class AsyncQuickSightClient:
         """<p>Removes an asset, such as a dashboard, analysis, or dataset, from a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The Folder ID.</p>
-            member_id: <p>The ID of the asset that you want to delete.</p>
-            member_type: <p>The member type of the asset that you want to delete from a folder.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The Folder ID.</p>
+            member_id (str): <p>The ID of the asset that you want to delete.</p>
+            member_type (capo_quicksight.types.member_type.MemberType): <p>The member type of the asset that you want to delete from a folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5924,9 +5924,9 @@ class AsyncQuickSightClient:
         """<p>Removes a user group from Amazon Quick Sight. </p>
 
         Args:
-            group_name: <p>The name of the group that you want to delete.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace of the group that you want to delete.</p>
+            group_name (str): <p>The name of the group that you want to delete.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace of the group that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -5983,10 +5983,10 @@ class AsyncQuickSightClient:
         """<p>Removes a user from a group so that the user is no longer a member of the group.</p>
 
         Args:
-            member_name: <p>The name of the user that you want to delete from the group membership.</p>
-            group_name: <p>The name of the group that you want to delete the user from.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace of the group that you want to remove a user from.</p>
+            member_name (str): <p>The name of the user that you want to delete from the group membership.</p>
+            group_name (str): <p>The name of the group that you want to delete the user from.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace of the group that you want to remove a user from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6043,9 +6043,9 @@ class AsyncQuickSightClient:
         """<p>Deletes an existing IAM policy assignment.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID where you want to delete the IAM policy assignment.</p>
-            assignment_name: <p>The name of the assignment. </p>
-            namespace: <p>The namespace that contains the assignment.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID where you want to delete the IAM policy assignment.</p>
+            assignment_name (str): <p>The name of the assignment. </p>
+            namespace (str): <p>The namespace that contains the assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6100,8 +6100,8 @@ class AsyncQuickSightClient:
         """<p>Deletes all access scopes and authorized targets that are associated with a service from the Quick Sight IAM Identity Center application.</p> <p>This operation is only supported for Quick Sight accounts that use IAM Identity Center.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that you want to delete an identity propagation configuration from.</p>
-            service: <p>The name of the Amazon Web Services service that you want to delete the associated access scopes and authorized targets from.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that you want to delete an identity propagation configuration from.</p>
+            service (capo_quicksight.types.service_type.ServiceType): <p>The name of the Amazon Web Services service that you want to delete the associated access scopes and authorized targets from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6153,8 +6153,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an inbound connector. You must disable the connector before you can delete it. When you delete a connector, Quick Sight doesn't delete the access control applications that are associated with it.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID of the inbound connector.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID of the inbound connector.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6207,8 +6207,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a knowledge base.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6265,9 +6265,9 @@ class AsyncQuickSightClient:
         """<p>Deletes the refresh schedule for an Amazon Quick Sight knowledge base. Delete the schedule when you no longer want the knowledge base to refresh automatically.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            schedule_id: <p>The unique identifier for the refresh schedule to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            schedule_id (str): <p>The unique identifier for the refresh schedule to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6322,8 +6322,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a limits profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier for the limits profile to delete.</p>
-            account_id: <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
+            profile_id (str): <p>The unique identifier for the limits profile to delete.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6376,8 +6376,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a namespace and the users and groups that are associated with the namespace. This is an asynchronous process. Assets including dashboards, analyses, datasets and data sources are not deleted. To delete these assets, you use the API operations for the relevant asset. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to delete the Quick Sight namespace from.</p>
-            namespace: <p>The namespace that you want to delete.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to delete the Quick Sight namespace from.</p>
+            namespace (str): <p>The namespace that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6431,8 +6431,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an OAuthClientApplication.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            o_auth_client_application_id: <p>The ID of the OAuthClientApplication that you want to delete.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            o_auth_client_application_id (str): <p>The ID of the OAuthClientApplication that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6487,10 +6487,10 @@ class AsyncQuickSightClient:
         """<p>Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified policy, the request succeeds and makes no change. If the principal has a different policy of the same type, the request fails with a <code>ConflictException</code>.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the principal.</p>
-            policy_arn: <p>The ARN of the policy to remove. The operation removes the assignment only if the principal currently has this policy.</p>
-            principal_arn: <p>The ARN of the user, group, or account to remove the policy from.</p>
-            revision: <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the principal.</p>
+            policy_arn (str): <p>The ARN of the policy to remove. The operation removes the assignment only if the principal currently has this policy.</p>
+            principal_arn (str): <p>The ARN of the user, group, or account to remove the policy from.</p>
+            revision (int, optional): <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6547,9 +6547,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a refresh schedule from a dataset.</p>
 
         Args:
-            data_set_id: <p>The ID of the dataset.</p>
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            schedule_id: <p>The ID of the refresh schedule.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            schedule_id (str): <p>The ID of the refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6604,9 +6604,9 @@ class AsyncQuickSightClient:
         """<p>Removes custom permissions from the role.</p>
 
         Args:
-            role: <p>The role that you want to remove permissions from.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that includes the role.</p>
+            role (capo_quicksight.types.role.Role): <p>The role that you want to remove permissions from.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that includes the role.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6663,10 +6663,10 @@ class AsyncQuickSightClient:
         """<p>Removes a group from a role.</p>
 
         Args:
-            member_name: <p>The name of the group.</p>
-            role: <p>The role that you want to remove permissions from.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that contains the role.</p>
+            member_name (str): <p>The name of the group.</p>
+            role (capo_quicksight.types.role.Role): <p>The role that you want to remove permissions from.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that contains the role.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6722,8 +6722,8 @@ class AsyncQuickSightClient:
         """<p>Deletes an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to delete.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6778,9 +6778,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template that you're deleting.</p>
-            template_id: <p>An ID for the template you want to delete.</p>
-            version_number: <p>Specifies the version of the template that you want to delete. If you don't provide a version number, <code>DeleteTemplate</code> deletes all versions of the template. </p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template that you're deleting.</p>
+            template_id (str): <p>An ID for the template you want to delete.</p>
+            version_number (int, optional): <p>Specifies the version of the template that you want to delete. If you don't provide a version number, <code>DeleteTemplate</code> deletes all versions of the template. </p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -6837,9 +6837,9 @@ class AsyncQuickSightClient:
         """<p>Deletes the item that the specified template alias points to. If you provide a specific alias, you delete the version of the template that the alias points to.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the item to delete.</p>
-            template_id: <p>The ID for the template that the specified alias is for.</p>
-            alias_name: <p>The name for the template alias. To delete a specific alias, you delete the version that the alias points to. You can specify the alias name, or specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. </p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the item to delete.</p>
+            template_id (str): <p>The ID for the template that the specified alias is for.</p>
+            alias_name (str): <p>The name for the template alias. To delete a specific alias, you delete the version that the alias points to. You can specify the alias name, or specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. </p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -6895,9 +6895,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme that you're deleting.</p>
-            theme_id: <p>An ID for the theme that you want to delete.</p>
-            version_number: <p>The version of the theme that you want to delete. </p> <p> <b>Note:</b> If you don't provide a version number, you're using this call to <code>DeleteTheme</code> to delete all versions of the theme.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme that you're deleting.</p>
+            theme_id (str): <p>An ID for the theme that you want to delete.</p>
+            version_number (int, optional): <p>The version of the theme that you want to delete. </p> <p> <b>Note:</b> If you don't provide a version number, you're using this call to <code>DeleteTheme</code> to delete all versions of the theme.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -6954,9 +6954,9 @@ class AsyncQuickSightClient:
         """<p>Deletes the version of the theme that the specified theme alias points to. If you provide a specific alias, you delete the version of the theme that the alias points to.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme alias to delete.</p>
-            theme_id: <p>The ID for the theme that the specified alias is for.</p>
-            alias_name: <p>The unique name for the theme alias to delete.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme alias to delete.</p>
+            theme_id (str): <p>The ID for the theme that the specified alias is for.</p>
+            alias_name (str): <p>The unique name for the theme alias to delete.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -7010,8 +7010,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to delete.</p>
-            topic_id: <p>The ID of the topic that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to delete.</p>
+            topic_id (str): <p>The ID of the topic that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7065,9 +7065,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a topic refresh schedule.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            dataset_id: <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7123,8 +7123,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a Q topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to delete.</p>
-            topic_id: <p>The ID of the topic that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to delete.</p>
+            topic_id (str): <p>The ID of the topic that you want to delete. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7178,9 +7178,9 @@ class AsyncQuickSightClient:
         """<p>Deletes the Amazon Quick Sight user that is associated with the identity of the IAM user or role that's making the call. The IAM user isn't deleted as a result of this call. </p>
 
         Args:
-            user_name: <p>The name of the user that you want to delete.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            user_name (str): <p>The name of the user that you want to delete.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7236,9 +7236,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a user identified by its principal ID. </p>
 
         Args:
-            principal_id: <p>The principal ID of the user.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            principal_id (str): <p>The principal ID of the user.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7294,9 +7294,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a custom permissions profile from a user.</p>
 
         Args:
-            user_name: <p>The username of the user that you want to remove custom permissions from.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permission configuration that you want to delete.</p>
-            namespace: <p>The namespace that the user belongs to.</p>
+            user_name (str): <p>The username of the user that you want to remove custom permissions from.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permission configuration that you want to delete.</p>
+            namespace (str): <p>The namespace that the user belongs to.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7352,8 +7352,8 @@ class AsyncQuickSightClient:
         """<p>Deletes a VPC connection.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account where you want to delete a VPC connection.</p>
-            vpc_connection_id: <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account where you want to delete a VPC connection.</p>
+            vpc_connection_id (str): <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7407,8 +7407,8 @@ class AsyncQuickSightClient:
         """<p>Describes an access control application. The response includes client secret metadata, but never client secret values.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID of the access control application.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7461,9 +7461,9 @@ class AsyncQuickSightClient:
         """<p>Describes the customizations associated with the provided Amazon Web Services account and Amazon Quick Sight namespace. The Quick Sight console evaluates which customizations to apply by running this API operation with the <code>Resolved</code> flag included. </p> <p>To determine what customizations display when you run this command, it can help to visualize the relationship of the entities involved. </p> <ul> <li> <p> <code>Amazon Web Services account</code> - The Amazon Web Services account exists at the top of the hierarchy. It has the potential to use all of the Amazon Web Services Regions and Amazon Web Services Services. When you subscribe to Quick Sight, you choose one Amazon Web Services Region to use as your home Region. That's where your free SPICE capacity is located. You can use Quick Sight in any supported Amazon Web Services Region. </p> </li> <li> <p> <code>Amazon Web Services Region</code> - You can sign in to Quick Sight in any Amazon Web Services Region. If you have a user directory, it resides in us-east-1, which is US East (N. Virginia). Generally speaking, these users have access to Quick Sight in any Amazon Web Services Region, unless they are constrained to a namespace. </p> <p>To run the command in a different Amazon Web Services Region, you change your Region settings. If you're using the CLI, you can use one of the following options:</p> <ul> <li> <p>Use <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html">command line options</a>. </p> </li> <li> <p>Use <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html">named profiles</a>. </p> </li> <li> <p>Run <code>aws configure</code> to change your default Amazon Web Services Region. Use Enter to key the same settings for your keys. For more information, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html">Configuring the CLI</a>.</p> </li> </ul> </li> <li> <p> <code>Namespace</code> - A Quick Sight namespace is a partition that contains users and assets (data sources, datasets, dashboards, and so on). To access assets that are in a specific namespace, users and groups must also be part of the same namespace. People who share a namespace are completely isolated from users and assets in other namespaces, even if they are in the same Amazon Web Services account and Amazon Web Services Region.</p> </li> <li> <p> <code>Applied customizations</code> - Quick Sight customizations can apply to an Amazon Web Services account or to a namespace. Settings that you apply to a namespace override settings that you apply to an Amazon Web Services account.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to describe Quick Sight customizations for.</p>
-            namespace: <p>The Quick Sight namespace that you want to describe Quick Sight customizations for.</p>
-            resolved: <p>The <code>Resolved</code> flag works with the other parameters to determine which view of Quick Sight customizations is returned. You can add this flag to your command to use the same view that Quick Sight uses to identify which customizations to apply to the console. Omit this flag, or set it to <code>no-resolved</code>, to reveal customizations that are configured at different levels. </p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to describe Quick Sight customizations for.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that you want to describe Quick Sight customizations for.</p>
+            resolved (bool, optional): <p>The <code>Resolved</code> flag works with the other parameters to determine which view of Quick Sight customizations is returned. You can add this flag to your command to use the same view that Quick Sight uses to identify which customizations to apply to the console. Omit this flag, or set it to <code>no-resolved</code>, to reveal customizations that are configured at different levels. </p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7518,7 +7518,7 @@ class AsyncQuickSightClient:
         """<p>Describes the custom permissions profile that is applied to an account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account for which you want to describe the applied custom permissions profile.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account for which you want to describe the applied custom permissions profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7568,7 +7568,7 @@ class AsyncQuickSightClient:
         """<p>Describes the settings that were used when your Quick Sight subscription was first created in this Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the settings that you want to list.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the settings that you want to list.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7619,7 +7619,7 @@ class AsyncQuickSightClient:
         """<p>Use the DescribeAccountSubscription operation to receive a description of an Quick Sight account's subscription. A successful API call returns an <code>AccountInfo</code> object that includes an account's name, subscription status, authentication type, edition, and notification email address.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID associated with your Quick Sight account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID associated with your Quick Sight account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7671,8 +7671,8 @@ class AsyncQuickSightClient:
         """<p>Retrieves detailed information about an action connector, including its configuration, authentication settings, enabled actions, and current status.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID that contains the action connector.</p>
-            action_connector_id: <p>The unique identifier of the action connector to describe.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that contains the action connector.</p>
+            action_connector_id (str): <p>The unique identifier of the action connector to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7734,8 +7734,8 @@ class AsyncQuickSightClient:
         """<p>Retrieves the permissions configuration for an action connector, showing which users, groups, and namespaces have access and what operations they can perform.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID that contains the action connector.</p>
-            action_connector_id: <p>The unique identifier of the action connector whose permissions you want to describe.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that contains the action connector.</p>
+            action_connector_id (str): <p>The unique identifier of the action connector whose permissions you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7787,8 +7787,8 @@ class AsyncQuickSightClient:
         """<p>Describes an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier for the agent.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            agent_id (str): <p>The unique identifier for the agent.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7851,8 +7851,8 @@ class AsyncQuickSightClient:
         """<p>Describes the resource permissions for an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier for the agent.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            agent_id (str): <p>The unique identifier for the agent.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7905,8 +7905,8 @@ class AsyncQuickSightClient:
         """<p>Provides a summary of the metadata for an analysis.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis. You must be using the Amazon Web Services account that the analysis is in.</p>
-            analysis_id: <p>The ID of the analysis that you're describing. The ID is part of the URL of the analysis.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis. You must be using the Amazon Web Services account that the analysis is in.</p>
+            analysis_id (str): <p>The ID of the analysis that you're describing. The ID is part of the URL of the analysis.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -7969,8 +7969,8 @@ class AsyncQuickSightClient:
         """<p>Provides a detailed description of the definition of an analysis.</p> <note> <p>If you do not need to know details about the content of an Analysis, for instance if you are trying to check the status of a recently created or updated Analysis, use the <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeAnalysis.html"> <code>DescribeAnalysis</code> </a> instead. </p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis. You must be using the Amazon Web Services account that the analysis is in.</p>
-            analysis_id: <p>The ID of the analysis that you're describing. The ID is part of the URL of the analysis.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis. You must be using the Amazon Web Services account that the analysis is in.</p>
+            analysis_id (str): <p>The ID of the analysis that you're describing. The ID is part of the URL of the analysis.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8037,8 +8037,8 @@ class AsyncQuickSightClient:
         """<p>Provides the read and write permissions for an analysis.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis whose permissions you're describing. You must be using the Amazon Web Services account that the analysis is in.</p>
-            analysis_id: <p>The ID of the analysis whose permissions you're describing. The ID is part of the analysis URL.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis whose permissions you're describing. You must be using the Amazon Web Services account that the analysis is in.</p>
+            analysis_id (str): <p>The ID of the analysis whose permissions you're describing. The ID is part of the analysis URL.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -8090,8 +8090,8 @@ class AsyncQuickSightClient:
         """<p>Describes an app.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the app.</p>
-            app_id: <p>The ID of the app that you want to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the app.</p>
+            app_id (str): <p>The ID of the app that you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8143,8 +8143,8 @@ class AsyncQuickSightClient:
         """<p>Describes the resource permissions for an app.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the app.</p>
-            app_id: <p>The ID of the app.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the app.</p>
+            app_id (str): <p>The ID of the app.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8195,7 +8195,7 @@ class AsyncQuickSightClient:
         """<p>Describes an approval policy in Quick Sight.</p>
 
         Args:
-            policy_id: <p>The unique identifier of the approval policy to describe.</p>
+            policy_id (str): <p>The unique identifier of the approval policy to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8246,8 +8246,8 @@ class AsyncQuickSightClient:
         """<p>Describes an existing export job.</p> <p>Poll job descriptions after a job starts to know the status of the job. When a job succeeds, a URL is provided to download the exported assets' data from. Download URLs are valid for five minutes after they are generated. You can call the <code>DescribeAssetBundleExportJob</code> API for a new download URL as needed.</p> <p>Job descriptions are available for 14 days after the job starts.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account the export job is executed in. </p>
-            asset_bundle_export_job_id: <p>The ID of the job that you want described. The job ID is set when you start a new job with a <code>StartAssetBundleExportJob</code> API call.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account the export job is executed in. </p>
+            asset_bundle_export_job_id (str): <p>The ID of the job that you want described. The job ID is set when you start a new job with a <code>StartAssetBundleExportJob</code> API call.</p>
 
         Raises:
             capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -8309,8 +8309,8 @@ class AsyncQuickSightClient:
         """<p>Describes an existing import job.</p> <p>Poll job descriptions after starting a job to know when it has succeeded or failed. Job descriptions are available for 14 days after job starts.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account the import job was executed in. </p>
-            asset_bundle_import_job_id: <p>The ID of the job. The job ID is set when you start a new job with a <code>StartAssetBundleImportJob</code> API call.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account the import job was executed in. </p>
+            asset_bundle_import_job_id (str): <p>The ID of the job. The job ID is set when you start a new job with a <code>StartAssetBundleImportJob</code> API call.</p>
 
         Raises:
             capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
@@ -8378,12 +8378,12 @@ class AsyncQuickSightClient:
         """<p>Retrieves the status and details of a specified automation job, including its status and outputs.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the automation job.</p>
-            automation_group_id: <p>The ID of the automation group that contains the automation.</p>
-            automation_id: <p>The ID of the automation that the job belongs to.</p>
-            include_input_payload: <p>A Boolean value that indicates whether to include the input payload in the response. If set to <code>true</code>, the input payload will be included. If set to <code>false</code>, the input payload will be returned as <code>null</code>.</p>
-            include_output_payload: <p>A Boolean value that indicates whether to include the output payload in the response. If set to <code>true</code>, the output payload will be included. If set to <code>false</code>, the output payload will be returned as <code>null</code>.</p>
-            job_id: <p>The ID of the automation job to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the automation job.</p>
+            automation_group_id (str): <p>The ID of the automation group that contains the automation.</p>
+            automation_id (str): <p>The ID of the automation that the job belongs to.</p>
+            include_input_payload (bool, optional): <p>A Boolean value that indicates whether to include the input payload in the response. If set to <code>true</code>, the input payload will be included. If set to <code>false</code>, the input payload will be returned as <code>null</code>.</p>
+            include_output_payload (bool, optional): <p>A Boolean value that indicates whether to include the output payload in the response. If set to <code>true</code>, the output payload will be included. If set to <code>false</code>, the output payload will be returned as <code>null</code>.</p>
+            job_id (str): <p>The ID of the automation job to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8456,9 +8456,9 @@ class AsyncQuickSightClient:
         """<p>Describes a brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
-            version_id: <p>The ID of the specific version. The default value is the latest version.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
+            version_id (str, optional): <p>The ID of the specific version. The default value is the latest version.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8512,7 +8512,7 @@ class AsyncQuickSightClient:
         """<p>Describes a brand assignment.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8564,8 +8564,8 @@ class AsyncQuickSightClient:
         """<p>Describes the published version of the brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8618,8 +8618,8 @@ class AsyncQuickSightClient:
         """<p>Describes a custom permissions profile.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want described.</p>
-            custom_permissions_name: <p>The name of the custom permissions profile to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want described.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions profile to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8677,10 +8677,10 @@ class AsyncQuickSightClient:
         """<p>Provides a summary for a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            version_number: <p>The version number for the dashboard. If a version number isn't passed, the latest published dashboard version is described. </p>
-            alias_name: <p>The alias name.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            version_number (int, optional): <p>The version number for the dashboard. If a version number isn't passed, the latest published dashboard version is described. </p>
+            alias_name (str, optional): <p>The alias name.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8751,10 +8751,10 @@ class AsyncQuickSightClient:
         """<p>Provides a detailed description of the definition of a dashboard.</p> <note> <p>If you do not need to know details about the content of a dashboard, for instance if you are trying to check the status of a recently created or updated dashboard, use the <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeDashboard.html"> <code>DescribeDashboard</code> </a> instead. </p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            version_number: <p>The version number for the dashboard. If a version number isn't passed, the latest published dashboard version is described. </p>
-            alias_name: <p>The alias name.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            version_number (int, optional): <p>The version number for the dashboard. If a version number isn't passed, the latest published dashboard version is described. </p>
+            alias_name (str, optional): <p>The alias name.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8825,8 +8825,8 @@ class AsyncQuickSightClient:
         """<p>Describes read and write permissions for a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing permissions for.</p>
-            dashboard_id: <p>The ID for the dashboard, also added to the IAM policy.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're describing permissions for.</p>
+            dashboard_id (str): <p>The ID for the dashboard, also added to the IAM policy.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -8879,9 +8879,9 @@ class AsyncQuickSightClient:
         """<p>Describes an existing snapshot job.</p> <p>Poll job descriptions after a job starts to know the status of the job. For information on available status codes, see <code>JobStatus</code>.</p> <p> <b>Registered user support</b> </p> <p>This API can be called as before to get status of a job started by the same Quick Sight user.</p> <p> <b>Possible error scenarios</b> </p> <p>Request will fail with an Access Denied error in the following scenarios:</p> <ul> <li> <p>The credentials have expired.</p> </li> <li> <p>Job has been started by a different user.</p> </li> <li> <p>Impersonated Quick Sight user doesn't have access to the specified dashboard in the job.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
-            dashboard_id: <p>The ID of the dashboard that you have started a snapshot job for.</p>
-            snapshot_job_id: <p>The ID of the job to be described. The job ID is set when you start a new job with a <code>StartDashboardSnapshotJob</code> API call.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
+            dashboard_id (str): <p>The ID of the dashboard that you have started a snapshot job for.</p>
+            snapshot_job_id (str): <p>The ID of the job to be described. The job ID is set when you start a new job with a <code>StartDashboardSnapshotJob</code> API call.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -8947,9 +8947,9 @@ class AsyncQuickSightClient:
         """<p>Describes the result of an existing snapshot job that has finished running.</p> <p>A finished snapshot job will return a <code>COMPLETED</code> or <code>FAILED</code> status when you poll the job with a <code>DescribeDashboardSnapshotJob</code> API call.</p> <p>If the job has not finished running, this operation returns a message that says <code>Dashboard Snapshot Job with id <SnapshotjobId> has not reached a terminal state.</code>.</p> <p> <b>Registered user support</b> </p> <p>This API can be called as before to get the result of a job started by the same Quick Sight user. The result for the user will be returned in <code>RegisteredUsers</code> response attribute. The attribute will contain a list with at most one object in it.</p> <p> <b>Possible error scenarios</b> </p> <p>The request fails with an Access Denied error in the following scenarios:</p> <ul> <li> <p>The credentials have expired.</p> </li> <li> <p>The job was started by a different user.</p> </li> <li> <p>The registered user doesn't have access to the specified dashboard.</p> </li> </ul> <p>The request succeeds but the job fails in the following scenarios:</p> <ul> <li> <p> <code>DASHBOARD_ACCESS_DENIED</code> - The registered user lost access to the dashboard.</p> </li> <li> <p> <code>CAPABILITY_RESTRICTED</code> - The registered user is restricted from exporting data in <b>all</b> selected formats.</p> </li> </ul> <p>The request succeeds but the response contains an error code in the following scenarios:</p> <ul> <li> <p> <code>CAPABILITY_RESTRICTED</code> - The registered user is restricted from exporting data in <b>some</b> selected formats.</p> </li> <li> <p> <code>RLS_CHANGED</code> - Row-level security settings have changed. Re-run the job with current settings.</p> </li> <li> <p> <code>CLS_CHANGED</code> - Column-level security settings have changed. Re-run the job with current settings.</p> </li> <li> <p> <code>DATASET_DELETED</code> - The dataset has been deleted. Verify the dataset exists before re-running the job.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
-            dashboard_id: <p>The ID of the dashboard that you have started a snapshot job for.</p>
-            snapshot_job_id: <p>The ID of the job to be described. The job ID is set when you start a new job with a <code>StartDashboardSnapshotJob</code> API call.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
+            dashboard_id (str): <p>The ID of the dashboard that you have started a snapshot job for.</p>
+            snapshot_job_id (str): <p>The ID of the job to be described. The job ID is set when you start a new job with a <code>StartDashboardSnapshotJob</code> API call.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9015,7 +9015,7 @@ class AsyncQuickSightClient:
         """<p>Describes an existing dashboard QA configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard QA configuration that you want described.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard QA configuration that you want described.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9067,8 +9067,8 @@ class AsyncQuickSightClient:
         """<p>Describes a dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID for the dataset that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID for the dataset that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9130,8 +9130,8 @@ class AsyncQuickSightClient:
         """<p>Describes the permissions on a dataset.</p> <p>The permissions resource is <code>arn:aws:quicksight:region:aws-account-id:dataset/data-set-id</code>.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID for the dataset that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID for the dataset that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9183,8 +9183,8 @@ class AsyncQuickSightClient:
         """<p>Describes the refresh properties of a dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9240,8 +9240,8 @@ class AsyncQuickSightClient:
         """<p>Describes a data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9293,8 +9293,8 @@ class AsyncQuickSightClient:
         """<p>Describes the resource permissions for a data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9346,8 +9346,8 @@ class AsyncQuickSightClient:
         """<p>Describes a Amazon Q Business application that is linked to an Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Quick Sight account that is linked to the Amazon Q Business application that you want described.</p>
-            namespace: <p>The Quick Sight namespace that contains the linked Amazon Q Business application. If this field is left blank, the default namespace is used. Currently, the default namespace is the only valid value for this parameter.</p>
+            aws_account_id (str): <p>The ID of the Quick Sight account that is linked to the Amazon Q Business application that you want described.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that contains the linked Amazon Q Business application. If this field is left blank, the default namespace is used. Currently, the default namespace is the only valid value for this parameter.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9402,8 +9402,8 @@ class AsyncQuickSightClient:
         """<p>Describes the full configuration of a DLP setting in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to describe.</p>
-            dlp_setting_id: <p>The ID of the DLP setting that you want to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to describe.</p>
+            dlp_setting_id (str): <p>The ID of the DLP setting that you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9456,9 +9456,9 @@ class AsyncQuickSightClient:
         """<p>Returns the full details of a flow for the latest version of the requested publish state.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow that you are describing.</p>
-            flow_id: <p>The unique identifier of the flow.</p>
-            publish_state: <p>The publish state of the flow version to describe. Valid values are <code>DRAFT</code>, <code>PUBLISHED</code>, or <code>PENDING_APPROVAL</code>.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow that you are describing.</p>
+            flow_id (str): <p>The unique identifier of the flow.</p>
+            publish_state (capo_quicksight.types.flow_publish_state.FlowPublishState): <p>The publish state of the flow version to describe. Valid values are <code>DRAFT</code>, <code>PUBLISHED</code>, or <code>PENDING_APPROVAL</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9519,8 +9519,8 @@ class AsyncQuickSightClient:
         """<p>Describes a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9576,11 +9576,11 @@ class AsyncQuickSightClient:
         """<p>Describes permissions for a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
-            namespace: <p>The namespace of the folder whose permissions you want described.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            next_token: <p>A pagination token for the next set of results.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            namespace (str, optional): <p>The namespace of the folder whose permissions you want described.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9671,11 +9671,11 @@ class AsyncQuickSightClient:
         """<p>Describes the folder resolved permissions. Permissions consists of both folder direct permissions and the inherited permissions from the ancestor folders.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
-            namespace: <p>The namespace of the folder whose permissions you want described.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            next_token: <p>A pagination token for the next set of results.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            namespace (str, optional): <p>The namespace of the folder whose permissions you want described.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9764,9 +9764,9 @@ class AsyncQuickSightClient:
         """<p>Returns an Amazon Quick Sight group's description and Amazon Resource Name (ARN). </p>
 
         Args:
-            group_name: <p>The name of the group that you want to describe.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace of the group that you want described.</p>
+            group_name (str): <p>The name of the group that you want to describe.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace of the group that you want described.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9823,10 +9823,10 @@ class AsyncQuickSightClient:
         """<p>Use the <code>DescribeGroupMembership</code> operation to determine if a user is a member of the specified group. If the user exists and is a member of the specified group, an associated <code>GroupMember</code> object is returned.</p>
 
         Args:
-            member_name: <p>The user name of the user that you want to search for.</p>
-            group_name: <p>The name of the group that you want to search.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that includes the group you are searching within.</p>
+            member_name (str): <p>The user name of the user that you want to search for.</p>
+            group_name (str): <p>The name of the group that you want to search.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that includes the group you are searching within.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9883,9 +9883,9 @@ class AsyncQuickSightClient:
         """<p>Describes an existing IAM policy assignment, as specified by the assignment name.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the assignment that you want to describe.</p>
-            assignment_name: <p>The name of the assignment, also called a rule.</p>
-            namespace: <p>The namespace that contains the assignment.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the assignment that you want to describe.</p>
+            assignment_name (str): <p>The name of the assignment, also called a rule.</p>
+            namespace (str): <p>The namespace that contains the assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9939,8 +9939,8 @@ class AsyncQuickSightClient:
         """<p>Describes an inbound connector.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID of the inbound connector.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID of the inbound connector.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -9993,9 +9993,9 @@ class AsyncQuickSightClient:
         """<p>Describes a SPICE ingestion.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset used in the ingestion.</p>
-            ingestion_id: <p>An ID for the ingestion.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset used in the ingestion.</p>
+            ingestion_id (str): <p>An ID for the ingestion.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10048,7 +10048,7 @@ class AsyncQuickSightClient:
         """<p>Provides a summary and status of IP rules.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the IP rules.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the IP rules.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10099,8 +10099,8 @@ class AsyncQuickSightClient:
         """<p>Describes all customer managed key registrations in a Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the customer managed key registration that you want to describe.</p>
-            default_key_only: <p>Determines whether the request returns the default key only.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the customer managed key registration that you want to describe.</p>
+            default_key_only (bool, optional): <p>Determines whether the request returns the default key only.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10152,8 +10152,8 @@ class AsyncQuickSightClient:
         """<p>Describes a knowledge base.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10220,8 +10220,8 @@ class AsyncQuickSightClient:
         """<p>Describes the resource permissions for a knowledge base.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10277,9 +10277,9 @@ class AsyncQuickSightClient:
         """<p>Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start time, and state.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            schedule_id: <p>The unique identifier for the refresh schedule.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            schedule_id (str): <p>The unique identifier for the refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10335,8 +10335,8 @@ class AsyncQuickSightClient:
         """<p>Describes the properties of an existing limits profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier for the limits profile.</p>
-            account_id: <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
+            profile_id (str): <p>The unique identifier for the limits profile.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10388,8 +10388,8 @@ class AsyncQuickSightClient:
         """<p>Describes the current namespace.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the Quick Sight namespace that you want to describe.</p>
-            namespace: <p>The namespace that you want to describe.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the Quick Sight namespace that you want to describe.</p>
+            namespace (str): <p>The namespace that you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10442,8 +10442,8 @@ class AsyncQuickSightClient:
         """<p>Describes an OAuthClientApplication.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            o_auth_client_application_id: <p>The ID of the OAuthClientApplication that you want to describe.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            o_auth_client_application_id (str): <p>The ID of the OAuthClientApplication that you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10506,7 +10506,7 @@ class AsyncQuickSightClient:
         """<p>Describes a personalization configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the personalization configuration that the user wants described.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the personalization configuration that the user wants described.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10557,7 +10557,7 @@ class AsyncQuickSightClient:
         """<p>Describes the state of a Quick Sight Q Search configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight Q Search configuration that the user wants described.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight Q Search configuration that the user wants described.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10610,9 +10610,9 @@ class AsyncQuickSightClient:
         """<p>Provides a summary of a refresh schedule.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset.</p>
-            schedule_id: <p>The ID of the refresh schedule.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
+            schedule_id (str): <p>The ID of the refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10665,7 +10665,7 @@ class AsyncQuickSightClient:
         """<p>Describes the service role configuration for your Amazon Quick Sight account.</p> <p>Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region).</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account whose service role configuration you want to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account whose service role configuration you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10717,9 +10717,9 @@ class AsyncQuickSightClient:
         """<p>Describes all custom permissions that are mapped to a role.</p>
 
         Args:
-            role: <p>The name of the role whose permissions you want described.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that contains the role.</p>
+            role (capo_quicksight.types.role.Role): <p>The name of the role whose permissions you want described.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that contains the role.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10774,8 +10774,8 @@ class AsyncQuickSightClient:
         """<p>Describes the self-upgrade configuration for a Quick account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick self-upgrade configuration.</p>
-            namespace: <p>The Quick namespace that you want to describe the Quick self-upgrade configuration for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick self-upgrade configuration.</p>
+            namespace (str): <p>The Quick namespace that you want to describe the Quick self-upgrade configuration for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10833,9 +10833,9 @@ class AsyncQuickSightClient:
         """<p>Describes an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to describe.</p>
-            max_contributors: <p>The maximum number of contributors to include in the response.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to describe.</p>
+            max_contributors (int, optional): <p>The maximum number of contributors to include in the response.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10899,8 +10899,8 @@ class AsyncQuickSightClient:
         """<p>Describes the permissions for an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to describe permissions for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to describe permissions for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -10956,10 +10956,10 @@ class AsyncQuickSightClient:
         """<p>Describes a template's metadata.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template that you're describing.</p>
-            template_id: <p>The ID for the template.</p>
-            version_number: <p>(Optional) The number for the version to describe. If a <code>VersionNumber</code> parameter value isn't provided, the latest version of the template is described.</p>
-            alias_name: <p>The alias of the template that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template that you're describing.</p>
+            template_id (str): <p>The ID for the template.</p>
+            version_number (int, optional): <p>(Optional) The number for the version to describe. If a <code>VersionNumber</code> parameter value isn't provided, the latest version of the template is described.</p>
+            alias_name (str, optional): <p>The alias of the template that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11029,9 +11029,9 @@ class AsyncQuickSightClient:
         """<p>Describes the template alias for a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template alias that you're describing.</p>
-            template_id: <p>The ID for the template.</p>
-            alias_name: <p>The name of the template alias that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template alias that you're describing.</p>
+            template_id (str): <p>The ID for the template.</p>
+            alias_name (str): <p>The name of the template alias that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -11087,10 +11087,10 @@ class AsyncQuickSightClient:
         """<p>Provides a detailed description of the definition of a template.</p> <note> <p>If you do not need to know details about the content of a template, for instance if you are trying to check the status of a recently created or updated template, use the <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeTemplate.html"> <code>DescribeTemplate</code> </a> instead. </p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template. You must be using the Amazon Web Services account that the template is in.</p>
-            template_id: <p>The ID of the template that you're describing.</p>
-            version_number: <p>The version number of the template.</p>
-            alias_name: <p>The alias of the template that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template. You must be using the Amazon Web Services account that the template is in.</p>
+            template_id (str): <p>The ID of the template that you're describing.</p>
+            version_number (int, optional): <p>The version number of the template.</p>
+            alias_name (str, optional): <p>The alias of the template that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11161,8 +11161,8 @@ class AsyncQuickSightClient:
         """<p>Describes read and write permissions on a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template that you're describing.</p>
-            template_id: <p>The ID for the template.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template that you're describing.</p>
+            template_id (str): <p>The ID for the template.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -11219,10 +11219,10 @@ class AsyncQuickSightClient:
         """<p>Describes a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme that you're describing.</p>
-            theme_id: <p>The ID for the theme.</p>
-            version_number: <p>The version number for the version to describe. If a <code>VersionNumber</code> parameter value isn't provided, the latest version of the theme is described.</p>
-            alias_name: <p>The alias of the theme that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the theme by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to themes.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme that you're describing.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            version_number (int, optional): <p>The version number for the version to describe. If a <code>VersionNumber</code> parameter value isn't provided, the latest version of the theme is described.</p>
+            alias_name (str, optional): <p>The alias of the theme that you want to describe. If you name a specific alias, you describe the version that the alias points to. You can specify the latest version of the theme by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to themes.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11283,9 +11283,9 @@ class AsyncQuickSightClient:
         """<p>Describes the alias for a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme alias that you're describing.</p>
-            theme_id: <p>The ID for the theme.</p>
-            alias_name: <p>The name of the theme alias that you want to describe.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme alias that you're describing.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            alias_name (str): <p>The name of the theme alias that you want to describe.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -11339,8 +11339,8 @@ class AsyncQuickSightClient:
         """<p>Describes the read and write permissions for a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme that you're describing.</p>
-            theme_id: <p>The ID for the theme that you want to describe permissions for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme that you're describing.</p>
+            theme_id (str): <p>The ID for the theme that you want to describe permissions for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11393,8 +11393,8 @@ class AsyncQuickSightClient:
         """<p>Describes a topic.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            topic_id: <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            topic_id (str): <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11456,8 +11456,8 @@ class AsyncQuickSightClient:
         """<p>Describes the permissions of a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want described.</p>
-            topic_id: <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want described.</p>
+            topic_id (str): <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11509,8 +11509,8 @@ class AsyncQuickSightClient:
         """<p>Describes the permissions of a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want described.</p>
-            topic_id: <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want described.</p>
+            topic_id (str): <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11563,9 +11563,9 @@ class AsyncQuickSightClient:
         """<p>Describes the status of a topic refresh.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic whose refresh you want to describe.</p>
-            topic_id: <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            refresh_id: <p>The ID of the refresh, which is performed when the topic is created or updated.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic whose refresh you want to describe.</p>
+            topic_id (str): <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            refresh_id (str): <p>The ID of the refresh, which is performed when the topic is created or updated.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11619,9 +11619,9 @@ class AsyncQuickSightClient:
         """<p>Deletes a topic refresh schedule.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            topic_id: <p>The ID of the topic that contains the refresh schedule that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            dataset_id: <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            topic_id (str): <p>The ID of the topic that contains the refresh schedule that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11677,8 +11677,8 @@ class AsyncQuickSightClient:
         """<p>Describes a Q topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to describe.</p>
-            topic_id: <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to describe.</p>
+            topic_id (str): <p>The ID of the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11741,9 +11741,9 @@ class AsyncQuickSightClient:
         """<p>Returns information about a user, given the user name. </p>
 
         Args:
-            user_name: <p>The name of the user that you want to describe.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            user_name (str): <p>The name of the user that you want to describe.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11798,8 +11798,8 @@ class AsyncQuickSightClient:
         """<p>Describes a VPC connection.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account that contains the VPC connection that you want described.</p>
-            vpc_connection_id: <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account that contains the VPC connection that you want described.</p>
+            vpc_connection_id (str): <p>The ID of the VPC connection that you're creating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11863,13 +11863,13 @@ class AsyncQuickSightClient:
         """<p>Generates an embed URL that you can use to embed an Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForAnonymousUser.html#QS-GenerateEmbedUrlForAnonymousUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
-            session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.</p>
-            namespace: <p>The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Quick custom namespace, set this to <code>default</code>.</p>
-            session_tags: <p>Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the <code>SessionTags</code> parameter, make sure that you have configured the relevant datasets using the <code>DataSet$RowLevelPermissionTagConfiguration</code> parameter so that session tags can be used to provide row-level security.</p> <p>When using <code>SessionTags</code> in <code>GenerateEmbedUrlForAnonymousUser</code>,</p> <ul> <li> <p>Treat <code>SessionTags</code> as security credentials. Do not expose <code>SessionTags</code> to end users or client-side code.</p> </li> <li> <p>Implement server-side controls. Ensure that <code>SessionTags</code> are set exclusively by your trusted backend services, not by parameters that end users can modify.</p> </li> <li> <p>Protect <code>SessionTags</code> from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.</p> </li> <li> <p>Review your architecture. If downstream customers or partners are allowed to call the <code>GenerateEmbedUrlForAnonymousUser</code> API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.</p> </li> </ul> <p>Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html">Using Row-Level Security (RLS) with Tags</a> in the <i>Quick User Guide</i>.</p>
-            authorized_resource_arns: <p>The Amazon Resource Names (ARNs) for the Quick Sight resources that the user is authorized to access during the lifetime of the session.</p> <p>If you choose <code>Dashboard</code> embedding experience, pass the list of dashboard ARNs in the account that you want the user to be able to view.</p> <p>If you want to make changes to the theme of your embedded content, pass a list of theme ARNs that the anonymous users need access to.</p> <p>Currently, you can pass up to 25 theme ARNs in each API call.</p>
-            experience_configuration: <p>The configuration of the experience that you are embedding.</p>
-            allowed_domains: <p>The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call.</p> <p>To include all subdomains under a specific domain to the allow list, use <code>*</code>. For example, <code>https://*.sapp.amazon.com</code> includes all subdomains under <code>https://sapp.amazon.com</code>.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
+            session_lifetime_in_minutes (int, optional): <p>How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.</p>
+            namespace (str): <p>The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Quick custom namespace, set this to <code>default</code>.</p>
+            session_tags (list[capo_quicksight.types.session_tag.SessionTag], optional): <p>Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the <code>SessionTags</code> parameter, make sure that you have configured the relevant datasets using the <code>DataSet$RowLevelPermissionTagConfiguration</code> parameter so that session tags can be used to provide row-level security.</p> <p>When using <code>SessionTags</code> in <code>GenerateEmbedUrlForAnonymousUser</code>,</p> <ul> <li> <p>Treat <code>SessionTags</code> as security credentials. Do not expose <code>SessionTags</code> to end users or client-side code.</p> </li> <li> <p>Implement server-side controls. Ensure that <code>SessionTags</code> are set exclusively by your trusted backend services, not by parameters that end users can modify.</p> </li> <li> <p>Protect <code>SessionTags</code> from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.</p> </li> <li> <p>Review your architecture. If downstream customers or partners are allowed to call the <code>GenerateEmbedUrlForAnonymousUser</code> API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.</p> </li> </ul> <p>Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html">Using Row-Level Security (RLS) with Tags</a> in the <i>Quick User Guide</i>.</p>
+            authorized_resource_arns (list[str]): <p>The Amazon Resource Names (ARNs) for the Quick Sight resources that the user is authorized to access during the lifetime of the session.</p> <p>If you choose <code>Dashboard</code> embedding experience, pass the list of dashboard ARNs in the account that you want the user to be able to view.</p> <p>If you want to make changes to the theme of your embedded content, pass a list of theme ARNs that the anonymous users need access to.</p> <p>Currently, you can pass up to 25 theme ARNs in each API call.</p>
+            experience_configuration (capo_quicksight.types.anonymous_user_embedding_experience_configuration.AnonymousUserEmbeddingExperienceConfiguration): <p>The configuration of the experience that you are embedding.</p>
+            allowed_domains (list[str], optional): <p>The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call.</p> <p>To include all subdomains under a specific domain to the allow list, use <code>*</code>. For example, <code>https://*.sapp.amazon.com</code> includes all subdomains under <code>https://sapp.amazon.com</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11962,11 +11962,11 @@ class AsyncQuickSightClient:
         """<p>Generates an embed URL that you can use to embed an Quick experience in your website. This action can be used for any type of user registered in an Quick account. Before you use this action, make sure that you have configured the relevant Quick resource and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForRegisteredUser.html#QS-GenerateEmbedUrlForRegisteredUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter.</p> <p>The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
-            session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.</p>
-            user_arn: <p>The Amazon Resource Name for the registered user.</p>
-            experience_configuration: <p>The experience that you want to embed. For registered users, you can embed Quick dashboards, Amazon Quick Sight visuals, the Amazon Quick Sight Q search bar, the Amazon Quick Sight Generative Q&A experience, or the entire Amazon Quick Sight console.</p>
-            allowed_domains: <p>The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call.</p> <p>To include all subdomains under a specific domain to the allow list, use <code>*</code>. For example, <code>https://*.sapp.amazon.com</code> includes all subdomains under <code>https://sapp.amazon.com</code>.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
+            session_lifetime_in_minutes (int, optional): <p>How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.</p>
+            user_arn (str): <p>The Amazon Resource Name for the registered user.</p>
+            experience_configuration (capo_quicksight.types.registered_user_embedding_experience_configuration.RegisteredUserEmbeddingExperienceConfiguration): <p>The experience that you want to embed. For registered users, you can embed Quick dashboards, Amazon Quick Sight visuals, the Amazon Quick Sight Q search bar, the Amazon Quick Sight Generative Q&A experience, or the entire Amazon Quick Sight console.</p>
+            allowed_domains (list[str], optional): <p>The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call.</p> <p>To include all subdomains under a specific domain to the allow list, use <code>*</code>. For example, <code>https://*.sapp.amazon.com</code> includes all subdomains under <code>https://sapp.amazon.com</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12045,9 +12045,9 @@ class AsyncQuickSightClient:
         """<p>Generates an embed URL that you can use to embed an Amazon Quick Sight experience in your website. This action can be used for any type of user that is registered in an Amazon Quick Sight account that uses IAM Identity Center for authentication. This API requires <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html#types-identity-enhanced-iam-role-sessions">identity-enhanced IAM Role sessions</a> for the authenticated user that the API call is being made for.</p> <p>This API uses <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation.html">trusted identity propagation</a> to ensure that an end user is authenticated and receives the embed URL that is specific to that user. The IAM Identity Center application that the user has logged into needs to have <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-using-customermanagedapps-specify-trusted-apps.html">trusted Identity Propagation enabled for Amazon Quick Sight</a> with the scope value set to <code>quicksight:read</code>. Before you use this action, make sure that you have configured the relevant Amazon Quick Sight resource and permissions.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services registered user.</p>
-            session_lifetime_in_minutes: <p>The validity of the session in minutes.</p>
-            allowed_domains: <p>A list of domains to be allowed to generate the embed URL.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services registered user.</p>
+            session_lifetime_in_minutes (int, optional): <p>The validity of the session in minutes.</p>
+            allowed_domains (list[str], optional): <p>A list of domains to be allowed to generate the embed URL.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12134,16 +12134,16 @@ class AsyncQuickSightClient:
         """<p>Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions. </p> <p>Currently, you can use <code>GetDashboardEmbedURL</code> only from the server, not from the user's browser. The following rules apply to the generated URL:</p> <ul> <li> <p>They must be used together.</p> </li> <li> <p>They can be used one time only.</p> </li> <li> <p>They are valid for 5 minutes after you run this command.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> <li> <p>The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional <code>SessionLifetimeInMinutes</code> parameter to customize session duration.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics-deprecated.html">Embedding Analytics Using GetDashboardEmbedUrl</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
-            dashboard_id: <p>The ID for the dashboard, also added to the Identity and Access Management (IAM) policy.</p>
-            identity_type: <p>The authentication method that the user uses to sign in.</p>
-            session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be 15-600 minutes.</p>
-            undo_redo_disabled: <p>Remove the undo/redo button on the embedded dashboard. The default is FALSE, which enables the undo/redo button.</p>
-            reset_disabled: <p>Remove the reset button on the embedded dashboard. The default is FALSE, which enables the reset button.</p>
-            state_persistence_enabled: <p>Adds persistence of state for the user session in an embedded dashboard. Persistence applies to the sheet and the parameter settings. These are control settings that the dashboard subscriber (Amazon Quick Sight reader) chooses while viewing the dashboard. If this is set to <code>TRUE</code>, the settings are the same when the subscriber reopens the same dashboard URL. The state is stored in Amazon Quick Sight, not in a browser cookie. If this is set to FALSE, the state of the user session is not persisted. The default is <code>FALSE</code>.</p>
-            user_arn: <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any Quick users in your account (readers, authors, or admins) authenticated as one of the following:</p> <ul> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.</p> </li> </ul> <p>Omit this parameter for users in the third group – IAM users and IAM role-based sessions.</p>
-            namespace: <p>The Amazon Quick Sight namespace that contains the dashboard IDs in this request. If you're not using a custom namespace, set <code>Namespace = default</code>.</p>
-            additional_dashboard_ids: <p>A list of one or more dashboard IDs that you want anonymous users to have tempporary access to. Currently, the <code>IdentityType</code> parameter must be set to <code>ANONYMOUS</code> because other identity types authenticate as Quick or IAM users. For example, if you set "<code>--dashboard-id dash_id1 --dashboard-id dash_id2 dash_id3 identity-type ANONYMOUS</code>", the session can access all three dashboards.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
+            dashboard_id (str): <p>The ID for the dashboard, also added to the Identity and Access Management (IAM) policy.</p>
+            identity_type (capo_quicksight.types.embedding_identity_type.EmbeddingIdentityType): <p>The authentication method that the user uses to sign in.</p>
+            session_lifetime_in_minutes (int, optional): <p>How many minutes the session is valid. The session lifetime must be 15-600 minutes.</p>
+            undo_redo_disabled (bool, optional): <p>Remove the undo/redo button on the embedded dashboard. The default is FALSE, which enables the undo/redo button.</p>
+            reset_disabled (bool, optional): <p>Remove the reset button on the embedded dashboard. The default is FALSE, which enables the reset button.</p>
+            state_persistence_enabled (bool, optional): <p>Adds persistence of state for the user session in an embedded dashboard. Persistence applies to the sheet and the parameter settings. These are control settings that the dashboard subscriber (Amazon Quick Sight reader) chooses while viewing the dashboard. If this is set to <code>TRUE</code>, the settings are the same when the subscriber reopens the same dashboard URL. The state is stored in Amazon Quick Sight, not in a browser cookie. If this is set to FALSE, the state of the user session is not persisted. The default is <code>FALSE</code>.</p>
+            user_arn (str, optional): <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any Quick users in your account (readers, authors, or admins) authenticated as one of the following:</p> <ul> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.</p> </li> </ul> <p>Omit this parameter for users in the third group – IAM users and IAM role-based sessions.</p>
+            namespace (str, optional): <p>The Amazon Quick Sight namespace that contains the dashboard IDs in this request. If you're not using a custom namespace, set <code>Namespace = default</code>.</p>
+            additional_dashboard_ids (list[str], optional): <p>A list of one or more dashboard IDs that you want anonymous users to have tempporary access to. Currently, the <code>IdentityType</code> parameter must be set to <code>ANONYMOUS</code> because other identity types authenticate as Quick or IAM users. For example, if you set "<code>--dashboard-id dash_id1 --dashboard-id dash_id2 dash_id3 identity-type ANONYMOUS</code>", the session can access all three dashboards.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12229,8 +12229,8 @@ class AsyncQuickSightClient:
         """<p>Retrieves the metadata of a flow, not including its definition specifying the steps.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow that you are getting metadata for.</p>
-            flow_id: <p>The unique identifier of the flow.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow that you are getting metadata for.</p>
+            flow_id (str): <p>The unique identifier of the flow.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12281,8 +12281,8 @@ class AsyncQuickSightClient:
         """<p>Get permissions for a flow.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow that you are getting permissions for.</p>
-            flow_id: <p>The unique identifier of the flow to get permissions from.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow that you are getting permissions for.</p>
+            flow_id (str): <p>The unique identifier of the flow to get permissions from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12338,11 +12338,11 @@ class AsyncQuickSightClient:
         """<p>Retrieves the identity context for a Quick Sight user in a specified namespace, allowing you to obtain identity tokens that can be used with identity-enhanced IAM role sessions to call identity-aware APIs.</p> <p>Currently, you can call the following APIs with identity-enhanced Credentials</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_StartDashboardSnapshotJob.html">StartDashboardSnapshotJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeDashboardSnapshotJob.html">DescribeDashboardSnapshotJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeDashboardSnapshotJobResult.html">DescribeDashboardSnapshotJobResult</a> </p> </li> </ul> <p> <b>Supported Authentication Methods</b> </p> <p>This API supports Quick Sight native users, IAM federated users, and Active Directory users. For Quick Sight users authenticated by Amazon Web Services Identity Center, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-identity-enhanced-iam-role-sessions.html">Identity Center documentation on identity-enhanced IAM role sessions</a>.</p> <p> <b>Supported Regions</b> </p> <p>The GetIdentityContext API works only in regions that support at least one of these identity types:</p> <ul> <li> <p>Amazon Quick Sight native identity</p> </li> <li> <p>IAM federated identity</p> </li> <li> <p>Active Directory</p> </li> </ul> <p>To use this API successfully, call it in the same region where your user's identity resides. For example, if your user's identity is in us-east-1, make the API call in us-east-1. For more information about managing identities in Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/userguide/identity.html">Identity and access management in Amazon Quick Sight</a> in the Amazon Quick Sight User Guide.</p> <p> <b>Getting Identity-Enhanced Credentials</b> </p> <p>To obtain identity-enhanced credentials, follow these steps:</p> <ul> <li> <p>Call the GetIdentityContext API to retrieve an identity token for the specified user.</p> </li> <li> <p>Use the identity token with the <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html">STS AssumeRole API</a> to obtain identity-enhanced IAM role session credentials.</p> </li> </ul> <p> <b>Usage with STS AssumeRole</b> </p> <p>The identity token returned by this API should be used with the STS AssumeRole API to obtain credentials for an identity-enhanced IAM role session. When calling AssumeRole, include the identity token in the <code>ProvidedContexts</code> parameter with <code>ProviderArn</code> set to <code>arn:aws:iam::aws:contextProvider/QuickSight</code> and <code>ContextAssertion</code> set to the identity token received from this API.</p> <p>The assumed role must allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code> in its trust relationship policy. The trust policy should include both actions for the principal that will be assuming the role.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user whose identity context you want to retrieve is in. Currently, you use the ID for the Amazon Web Services account that contains your Quick Sight account.</p>
-            user_identifier: <p>The identifier for the user whose identity context you want to retrieve.</p>
-            namespace: <p>The namespace of the user that you want to get identity context for. This parameter is required when the UserIdentifier is specified using Email or UserName.</p>
-            session_expires_at: <p>The timestamp at which the session will expire.</p>
-            context_region: <p>The region in which the context is to be used. Use this parameter to obtain an identity context for cross-region use.</p> <p>The specified region must meet the following conditions:</p> <ul> <li> <p>The region must be in the same Amazon Web Services partition as the region you are calling from. Cross-partition requests are not supported. For example, you cannot specify a region in the <code>aws-cn</code> partition when calling from a region in the <code>aws</code> partition.</p> </li> <li> <p>It must be a valid Amazon QuickSight supported region.</p> </li> <li> <p>The calling customer account must be enabled in the specified context region.</p> </li> <li> <p>This parameter is not supported when calling from an opt-in region.</p> </li> </ul>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user whose identity context you want to retrieve is in. Currently, you use the ID for the Amazon Web Services account that contains your Quick Sight account.</p>
+            user_identifier (capo_quicksight.types.user_identifier.UserIdentifier): <p>The identifier for the user whose identity context you want to retrieve.</p>
+            namespace (str, optional): <p>The namespace of the user that you want to get identity context for. This parameter is required when the UserIdentifier is specified using Email or UserName.</p>
+            session_expires_at (datetime.datetime, optional): <p>The timestamp at which the session will expire.</p>
+            context_region (str, optional): <p>The region in which the context is to be used. Use this parameter to obtain an identity context for cross-region use.</p> <p>The specified region must meet the following conditions:</p> <ul> <li> <p>The region must be in the same Amazon Web Services partition as the region you are calling from. Cross-partition requests are not supported. For example, you cannot specify a region in the <code>aws-cn</code> partition when calling from a region in the <code>aws</code> partition.</p> </li> <li> <p>It must be a valid Amazon QuickSight supported region.</p> </li> <li> <p>The calling customer account must be enabled in the specified context region.</p> </li> <li> <p>This parameter is not supported when calling from an opt-in region.</p> </li> </ul>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12412,9 +12412,9 @@ class AsyncQuickSightClient:
         """<p>Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the response contains no policy details.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the principal.</p>
-            policy_type: <p>The type of policy to describe. Choose one of the following values:</p> <ul> <li> <p> <code>LIMITS_PROFILE</code> – A limits profile that sets resource usage limits.</p> </li> <li> <p> <code>CUSTOM_PERMISSIONS</code> – A custom permissions profile that restricts the capabilities available to a principal.</p> </li> </ul>
-            principal_arn: <p>The ARN of the user, group, or account.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the principal.</p>
+            policy_type (capo_quicksight.types.policy_type.PolicyType): <p>The type of policy to describe. Choose one of the following values:</p> <ul> <li> <p> <code>LIMITS_PROFILE</code> – A limits profile that sets resource usage limits.</p> </li> <li> <p> <code>CUSTOM_PERMISSIONS</code> – A custom permissions profile that restricts the capabilities available to a principal.</p> </li> </ul>
+            principal_arn (str): <p>The ARN of the user, group, or account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12471,10 +12471,10 @@ class AsyncQuickSightClient:
         """<p>Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use <code>GetSessionEmbedUrl</code> where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html">UpdateUser</a> </code> API operation. Use <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_RegisterUser.html">RegisterUser</a> </code> API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the <i>Quick User Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedding Analytics</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html">Customizing Access to the Quick Console</a> </p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account associated with your Amazon Quick Sight subscription.</p>
-            entry_point: <p>The URL you use to access the embedded session. The entry point URL is constrained to the following paths:</p> <ul> <li> <p> <code>/start</code> </p> </li> <li> <p> <code>/start/analyses</code> </p> </li> <li> <p> <code>/start/dashboards</code> </p> </li> <li> <p> <code>/start/favorites</code> </p> </li> <li> <p> <code>/dashboards/<i>DashboardId</i> </code> - where <code>DashboardId</code> is the actual ID key from the Amazon Quick Sight console URL of the dashboard</p> </li> <li> <p> <code>/analyses/<i>AnalysisId</i> </code> - where <code>AnalysisId</code> is the actual ID key from the Amazon Quick Sight console URL of the analysis</p> </li> </ul>
-            session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be 15-600 minutes.</p>
-            user_arn: <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any type of Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:</p> <ol> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation</p> </li> </ol> <p>Omit this parameter for users in the third group, IAM users and IAM role-based sessions.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account associated with your Amazon Quick Sight subscription.</p>
+            entry_point (str, optional): <p>The URL you use to access the embedded session. The entry point URL is constrained to the following paths:</p> <ul> <li> <p> <code>/start</code> </p> </li> <li> <p> <code>/start/analyses</code> </p> </li> <li> <p> <code>/start/dashboards</code> </p> </li> <li> <p> <code>/start/favorites</code> </p> </li> <li> <p> <code>/dashboards/<i>DashboardId</i> </code> - where <code>DashboardId</code> is the actual ID key from the Amazon Quick Sight console URL of the dashboard</p> </li> <li> <p> <code>/analyses/<i>AnalysisId</i> </code> - where <code>AnalysisId</code> is the actual ID key from the Amazon Quick Sight console URL of the analysis</p> </li> </ul>
+            session_lifetime_in_minutes (int, optional): <p>How many minutes the session is valid. The session lifetime must be 15-600 minutes.</p>
+            user_arn (str, optional): <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any type of Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:</p> <ol> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation</p> </li> </ol> <p>Omit this parameter for users in the third group, IAM users and IAM role-based sessions.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12551,10 +12551,10 @@ class AsyncQuickSightClient:
         """<p>Lists the access control applications in a Quick Sight account in the current Amazon Web Services Region. You can filter the results by namespace. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            namespace: <p>The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.</p>
-            max_results: <p>The maximum number of results to return. The default is 100.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            namespace (str, optional): <p>The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12640,9 +12640,9 @@ class AsyncQuickSightClient:
         """<p>Lists all action connectors in the specified Amazon Web Services account. Returns summary information for each connector including its name, type, creation time, and status.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID for which to list action connectors.</p>
-            max_results: <p>The maximum number of action connectors to return in a single response. Valid range is 1 to 100.</p>
-            next_token: <p>A pagination token to retrieve the next set of results. Use the token returned from a previous call to continue listing action connectors.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID for which to list action connectors.</p>
+            max_results (int, optional): <p>The maximum number of action connectors to return in a single response. Valid range is 1 to 100.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results. Use the token returned from a previous call to continue listing action connectors.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12736,9 +12736,9 @@ class AsyncQuickSightClient:
         """<p>Lists all agents in an Amazon QuickSight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agents.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agents.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12796,9 +12796,9 @@ class AsyncQuickSightClient:
         """<p>Lists Amazon Quick Sight analyses that exist in the specified Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analyses.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analyses.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -12878,8 +12878,8 @@ class AsyncQuickSightClient:
         """<p>Lists all approval policies in the specified Quick Sight account. The results are paginated. If the response includes a <code>NextToken</code> value, pass it in a subsequent call to retrieve the next set of results.</p>
 
         Args:
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return in a single call. If you don't specify a value, the service returns a default number of results. Use the <code>NextToken</code> value in the response to retrieve additional results.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If you don't specify a value, the service returns a default number of results. Use the <code>NextToken</code> value in the response to retrieve additional results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -12957,9 +12957,9 @@ class AsyncQuickSightClient:
         """<p>Lists the apps in an Amazon Web Services account. Results are paginated; use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the apps.</p>
-            max_results: <p>The maximum number of results to return in a single request. Valid range is 1 to 100. If you don't specify a value, the default is 20.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the apps.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. Valid range is 1 to 100. If you don't specify a value, the default is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13038,9 +13038,9 @@ class AsyncQuickSightClient:
         """<p>Lists all asset bundle export jobs that have been taken place in the last 14 days. Jobs created more than 14 days ago are deleted forever and are not returned. If you are using the same job ID for multiple jobs, <code>ListAssetBundleExportJobs</code> only returns the most recent job that uses the repeated job ID.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the export jobs were executed in. </p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the export jobs were executed in. </p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13120,9 +13120,9 @@ class AsyncQuickSightClient:
         """<p>Lists all asset bundle import jobs that have taken place in the last 14 days. Jobs created more than 14 days ago are deleted forever and are not returned. If you are using the same job ID for multiple jobs, <code>ListAssetBundleImportJobs</code> only returns the most recent job that uses the repeated job ID.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the import jobs were executed in.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the import jobs were executed in.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13202,9 +13202,9 @@ class AsyncQuickSightClient:
         """<p>Lists all brands in an Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brands that you want to list.</p>
-            max_results: <p>The maximum number of results to be returned in a single request.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brands that you want to list.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in a single request.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13283,9 +13283,9 @@ class AsyncQuickSightClient:
         """<p>Returns a list of all the custom permissions profiles.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permissions profiles that you want to list.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permissions profiles that you want to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13367,9 +13367,9 @@ class AsyncQuickSightClient:
         """<p>Lists dashboards in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboards that you're listing.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboards that you're listing.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -13449,10 +13449,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the versions of the dashboards in the Amazon Quick Sight subscription.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're listing versions for.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're listing versions for.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -13536,9 +13536,9 @@ class AsyncQuickSightClient:
         """<p>Lists all of the datasets belonging to the current Amazon Web Services account in an Amazon Web Services Region.</p> <p>The permissions resource is <code>arn:aws:quicksight:region:aws-account-id:dataset/*</code>.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13618,9 +13618,9 @@ class AsyncQuickSightClient:
         """<p>Lists data sources in current Amazon Web Services Region that belong to this Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13702,9 +13702,9 @@ class AsyncQuickSightClient:
         """<p>Lists all DLP settings in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the DLP settings that you want to list.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the DLP settings that you want to list.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13787,9 +13787,9 @@ class AsyncQuickSightClient:
         """<p>Lists flows in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow list that you are getting.</p>
-            next_token: <p>The token to request the next set of results, or null if you want to retrieve the first set.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow list that you are getting.</p>
+            next_token (str, optional): <p>The token to request the next set of results, or null if you want to retrieve the first set.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13871,10 +13871,10 @@ class AsyncQuickSightClient:
         """<p>List all assets (<code>DASHBOARD</code>, <code>ANALYSIS</code>, and <code>DATASET</code>) in a folder. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            folder_id: <p>The ID of the folder.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -13959,9 +13959,9 @@ class AsyncQuickSightClient:
         """<p>Lists all folders in an account.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14044,10 +14044,10 @@ class AsyncQuickSightClient:
         """<p>List all folders that a resource is a member of.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the resource.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) the resource whose folders you need to list.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) the resource whose folders you need to list.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14134,11 +14134,11 @@ class AsyncQuickSightClient:
         """<p>Lists member users in a group.</p>
 
         Args:
-            group_name: <p>The name of the group that you want to see a membership list of.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return from this request.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace of the group that you want a list of users from.</p>
+            group_name (str): <p>The name of the group that you want to see a membership list of.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return from this request.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace of the group that you want a list of users from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14228,10 +14228,10 @@ class AsyncQuickSightClient:
         """<p>Lists all user groups in Amazon Quick Sight. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            namespace: <p>The namespace that you want a list of groups from.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            namespace (str): <p>The namespace that you want a list of groups from.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14321,11 +14321,11 @@ class AsyncQuickSightClient:
         """<p>Lists the IAM policy assignments in the current Amazon Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains these IAM policy assignments.</p>
-            assignment_status: <p>The status of the assignments.</p>
-            namespace: <p>The namespace for the assignments.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains these IAM policy assignments.</p>
+            assignment_status (capo_quicksight.types.assignment_status.AssignmentStatus, optional): <p>The status of the assignments.</p>
+            namespace (str): <p>The namespace for the assignments.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14417,11 +14417,11 @@ class AsyncQuickSightClient:
         """<p>Lists all of the IAM policy assignments, including the Amazon Resource Names (ARNs), for the IAM policies assigned to the specified user and group, or groups that the user belongs to.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the assignments.</p>
-            user_name: <p>The name of the user.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            namespace: <p>The namespace of the assignment.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the assignments.</p>
+            user_name (str): <p>The name of the user.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            namespace (str): <p>The namespace of the assignment.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14511,9 +14511,9 @@ class AsyncQuickSightClient:
         """<p>Lists all services and authorized targets that the Quick Sight IAM Identity Center application can access.</p> <p>This operation is only supported for Quick Sight accounts that use IAM Identity Center.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contain the identity propagation configurations of.</p>
-            max_results: <p>The maximum number of results to be returned.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contain the identity propagation configurations of.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14572,10 +14572,10 @@ class AsyncQuickSightClient:
         """<p>Lists the access control applications that are associated with an inbound connector. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID of the inbound connector.</p>
-            max_results: <p>The maximum number of results to return. The default is 100.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID of the inbound connector.</p>
+            max_results (int, optional): <p>The maximum number of results to return. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14666,10 +14666,10 @@ class AsyncQuickSightClient:
         """<p>Lists the inbound connectors in a Quick Sight account. You can filter the results by connector type. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            max_results: <p>The maximum number of results to return. The default is 100.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            type: <p>The inbound connector type to filter by.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            max_results (int, optional): <p>The maximum number of results to return. The default is 100.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            type (list[capo_quicksight.types.inbound_connector_type.InboundConnectorType], optional): <p>The inbound connector type to filter by.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14760,10 +14760,10 @@ class AsyncQuickSightClient:
         """<p>Lists the history of SPICE ingestions for a dataset. Limited to 5 TPS per user and 25 TPS per account.</p>
 
         Args:
-            data_set_id: <p>The ID of the dataset used in the ingestion.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            data_set_id (str): <p>The ID of the dataset used in the ingestion.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14851,10 +14851,10 @@ class AsyncQuickSightClient:
         """<p>Lists the refresh schedules for an Amazon Quick Sight knowledge base. Currently, a knowledge base can have only one refresh schedule, so the list contains at most one schedule. Results are paginated. To retrieve the next page of results, use the <code>NextToken</code> value from the previous response.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            next_token: <p>The token for the next set of results. If you don't specify a value, the request returns the first page of results.</p>
-            max_results: <p>The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            next_token (str, optional): <p>The token for the next set of results. If you don't specify a value, the request returns the first page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -14942,9 +14942,9 @@ class AsyncQuickSightClient:
         """<p>Lists all knowledge bases in an Amazon QuickSight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15042,10 +15042,10 @@ class AsyncQuickSightClient:
         """<p>Lists all limits profiles in an Amazon Quick Sight account. Results are paginated. Use the <code>maxResults</code> parameter to limit the number of results returned in a single call, and use the <code>nextToken</code> parameter to retrieve the next page of results.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the limits profiles.</p>
-            resource_type: <p>An optional filter that limits the results to profiles that contain the specified resource type. If you don't specify a value, the operation returns all profiles.</p>
-            max_results: <p>The maximum number of results to return in a single call. If you don't specify a value, the service uses the default maximum.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the limits profiles.</p>
+            resource_type (capo_quicksight.types.resource_type.ResourceType, optional): <p>An optional filter that limits the results to profiles that contain the specified resource type. If you don't specify a value, the operation returns all profiles.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If you don't specify a value, the service uses the default maximum.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15132,9 +15132,9 @@ class AsyncQuickSightClient:
         """<p>Lists the namespaces for the specified Amazon Web Services account. This operation doesn't list deleted namespaces.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the Quick Sight namespaces that you want to list.</p>
-            next_token: <p>A unique pagination token that can be used in a subsequent request. You will receive a pagination token in the response body of a previous <code>ListNameSpaces</code> API call if there is more data that can be returned. To receive the data, make another <code>ListNamespaces</code> API call with the returned token to retrieve the next page of data. Each token is valid for 24 hours. If you try to make a <code>ListNamespaces</code> API call with an expired token, you will receive a <code>HTTP 400 InvalidNextTokenException</code> error.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the Quick Sight namespaces that you want to list.</p>
+            next_token (str, optional): <p>A unique pagination token that can be used in a subsequent request. You will receive a pagination token in the response body of a previous <code>ListNameSpaces</code> API call if there is more data that can be returned. To receive the data, make another <code>ListNamespaces</code> API call with the returned token to retrieve the next page of data. Each token is valid for 24 hours. If you try to make a <code>ListNamespaces</code> API call with an expired token, you will receive a <code>HTTP 400 InvalidNextTokenException</code> error.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15217,9 +15217,9 @@ class AsyncQuickSightClient:
         """<p>Lists all OAuthClientApplications in the current Amazon Web Services Region that belong to this Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15308,11 +15308,11 @@ class AsyncQuickSightClient:
         """<p>Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated results. A page can contain fewer results than <code>MaxResults</code>, or none, and still include a <code>NextToken</code>. Continue to call the operation until the response doesn't include a <code>NextToken</code>. We recommend that you use pagination to make sure that the operation returns quickly and successfully.</p> <p>Results are eventually consistent and might not reflect recent changes. If the policy has no assignments, the response contains an empty <code>Principals</code> list. If the policy doesn't exist, the request fails with a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the policy.</p>
-            policy_arn: <p>The ARN of the policy.</p>
-            principal_type: <p>An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:</p> <ul> <li> <p> <code>USER</code> – An Amazon Quick Sight user.</p> </li> <li> <p> <code>GROUP</code> – An Amazon Quick Sight group.</p> </li> <li> <p> <code>ACCOUNT</code> – The Amazon Quick Sight account.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.</p>
-            next_token: <p>The token returned by a previous call. Use it to get the next page of results.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the policy.</p>
+            policy_arn (str): <p>The ARN of the policy.</p>
+            principal_type (capo_quicksight.types.principal_type.PrincipalType, optional): <p>An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:</p> <ul> <li> <p> <code>USER</code> – An Amazon Quick Sight user.</p> </li> <li> <p> <code>GROUP</code> – An Amazon Quick Sight group.</p> </li> <li> <p> <code>ACCOUNT</code> – The Amazon Quick Sight account.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.</p>
+            next_token (str, optional): <p>The token returned by a previous call. Use it to get the next page of results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15404,8 +15404,8 @@ class AsyncQuickSightClient:
         """<p>Lists the refresh schedules of a dataset. Each dataset can have up to 5 schedules. </p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15461,11 +15461,11 @@ class AsyncQuickSightClient:
         """<p>Lists all groups that are associated with a role.</p>
 
         Args:
-            role: <p>The name of the role.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that includes the role.</p>
+            role (capo_quicksight.types.role.Role): <p>The name of the role.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that includes the role.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15556,10 +15556,10 @@ class AsyncQuickSightClient:
         """<p>Lists all self-upgrade requests for a Quick account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the self-upgrade requests.</p>
-            namespace: <p>The Quick namespace for the self-upgrade requests.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the self-upgrade requests.</p>
+            namespace (str): <p>The Quick namespace for the self-upgrade requests.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15621,8 +15621,8 @@ class AsyncQuickSightClient:
         """<p>Lists the resources in an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to list resources for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to list resources for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15677,9 +15677,9 @@ class AsyncQuickSightClient:
         """<p>Lists all Amazon QuickSight spaces in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the spaces.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the spaces.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15741,7 +15741,7 @@ class AsyncQuickSightClient:
         """<p>Lists the tags assigned to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want a list of tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want a list of tags for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -15794,10 +15794,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the aliases of a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template aliases that you're listing.</p>
-            template_id: <p>The ID for the template.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template aliases that you're listing.</p>
+            template_id (str): <p>The ID for the template.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -15880,9 +15880,9 @@ class AsyncQuickSightClient:
         """<p>Lists all the templates in the current Amazon Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the templates that you're listing.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the templates that you're listing.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -15964,10 +15964,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the versions of the templates in the current Amazon Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the templates that you're listing.</p>
-            template_id: <p>The ID for the template.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the templates that you're listing.</p>
+            template_id (str): <p>The ID for the template.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -16052,10 +16052,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the aliases of a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme aliases that you're listing.</p>
-            theme_id: <p>The ID for the theme.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme aliases that you're listing.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -16115,10 +16115,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the themes in the current Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the themes that you're listing.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
-            type: <p>The type of themes that you want to list. Valid options include the following:</p> <ul> <li> <p> <code>ALL (default)</code>- Display all existing themes.</p> </li> <li> <p> <code>CUSTOM</code> - Display only the themes created by people using Amazon Quick Sight.</p> </li> <li> <p> <code>QUICKSIGHT</code> - Display only the starting themes defined by Quick Sight.</p> </li> </ul>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the themes that you're listing.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
+            type (capo_quicksight.types.theme_type.ThemeType, optional): <p>The type of themes that you want to list. Valid options include the following:</p> <ul> <li> <p> <code>ALL (default)</code>- Display all existing themes.</p> </li> <li> <p> <code>CUSTOM</code> - Display only the themes created by people using Amazon Quick Sight.</p> </li> <li> <p> <code>QUICKSIGHT</code> - Display only the starting themes defined by Quick Sight.</p> </li> </ul>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16205,10 +16205,10 @@ class AsyncQuickSightClient:
         """<p>Lists all the versions of the themes in the current Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the themes that you're listing.</p>
-            theme_id: <p>The ID for the theme.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the themes that you're listing.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16294,8 +16294,8 @@ class AsyncQuickSightClient:
         """<p>Lists all of the refresh schedules for a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic whose refresh schedule you want described.</p>
-            topic_id: <p>The ID for the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic whose refresh schedule you want described.</p>
+            topic_id (str): <p>The ID for the topic that you want to describe. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16350,8 +16350,8 @@ class AsyncQuickSightClient:
         """<p>Lists all reviewed answers for a Q Topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that containd the reviewed answers that you want listed.</p>
-            topic_id: <p>The ID for the topic that contains the reviewed answer that you want to list. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that containd the reviewed answers that you want listed.</p>
+            topic_id (str): <p>The ID for the topic that contains the reviewed answer that you want to list. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16414,9 +16414,9 @@ class AsyncQuickSightClient:
         """<p>Lists all of the topics within an account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topics that you want to list.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topics that you want to list.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16494,9 +16494,9 @@ class AsyncQuickSightClient:
         """<p>Lists all of the Q topics in the specified Amazon Web Services account in an Amazon Web Services Region.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topics that you want to list.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topics that you want to list.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16578,11 +16578,11 @@ class AsyncQuickSightClient:
         """<p>Lists the Amazon Quick Sight groups that an Amazon Quick Sight user is a member of.</p>
 
         Args:
-            user_name: <p>The Amazon Quick Sight user name that you want to list group memberships for.</p>
-            aws_account_id: <p>The Amazon Web Services account ID that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return from this request.</p>
+            user_name (str): <p>The Amazon Quick Sight user name that you want to list group memberships for.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return from this request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16671,10 +16671,10 @@ class AsyncQuickSightClient:
         """<p>Returns a list of all of the Amazon Quick Sight users belonging to this account. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return from this request.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return from this request.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16772,13 +16772,13 @@ class AsyncQuickSightClient:
         """<p>Lists per-user index capacity consumption for an account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the index capacity data.</p>
-            namespace: <p>The namespace to scope the user search to. Required when the userNameOrEmail filter is present.</p>
-            filters: <p>Filters to apply. Only one filter is supported per request. The userNameOrEmail and totalCapacityBytes filters are mutually exclusive.</p>
-            sort_by: <p>The field to sort results by.</p>
-            sort_order: <p>The sort order for results. Defaults to DESC if not specified.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results, received from a previous call.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the index capacity data.</p>
+            namespace (str, optional): <p>The namespace to scope the user search to. Required when the userNameOrEmail filter is present.</p>
+            filters (list[capo_quicksight.types.user_index_capacity_filter.UserIndexCapacityFilter], optional): <p>Filters to apply. Only one filter is supported per request. The userNameOrEmail and totalCapacityBytes filters are mutually exclusive.</p>
+            sort_by (capo_quicksight.types.user_index_capacity_sort_by.UserIndexCapacitySortBy, optional): <p>The field to sort results by.</p>
+            sort_order (capo_quicksight.types.user_index_capacity_sort_order.UserIndexCapacitySortOrder, optional): <p>The sort order for results. Defaults to DESC if not specified.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results, received from a previous call.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16845,9 +16845,9 @@ class AsyncQuickSightClient:
         """<p>Lists all of the VPC connections in the current set Amazon Web Services Region of an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account that contains the VPC connections that you want to list.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account that contains the VPC connections that you want to list.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -16934,11 +16934,11 @@ class AsyncQuickSightClient:
         """<p>Predicts existing visuals or generates new visuals to answer a given query.</p> <p>This API uses <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation.html">trusted identity propagation</a> to ensure that an end user is authenticated and receives the embed URL that is specific to that user. The IAM Identity Center application that the user has logged into needs to have <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-using-customermanagedapps-specify-trusted-apps.html">trusted Identity Propagation enabled for Quick</a> with the scope value set to <code>quicksight:read</code>. Before you use this action, make sure that you have configured the relevant Quick resource and permissions.</p> <p>We recommend enabling the <code>QSearchStatus</code> API to unlock the full potential of <code>PredictQnA</code>. When <code>QSearchStatus</code> is enabled, it first checks the specified dashboard for any existing visuals that match the question. If no matching visuals are found, <code>PredictQnA</code> uses generative Q&A to provide an answer. To update the <code>QSearchStatus</code>, see <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateQuickSightQSearchConfiguration.html">UpdateQuickSightQSearchConfiguration</a>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the user wants to execute Predict QA results in.</p>
-            query_text: <p>The query text to be used to predict QA results.</p>
-            include_quick_sight_q_index: <p>Indicates whether Q indicies are included or excluded.</p>
-            include_generated_answer: <p>Indicates whether generated answers are included or excluded.</p>
-            max_topics_to_consider: <p>The number of maximum topics to be considered to predict QA results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the user wants to execute Predict QA results in.</p>
+            query_text (str): <p>The query text to be used to predict QA results.</p>
+            include_quick_sight_q_index (capo_quicksight.types.include_quick_sight_q_index.IncludeQuickSightQIndex, optional): <p>Indicates whether Q indicies are included or excluded.</p>
+            include_generated_answer (capo_quicksight.types.include_generated_answer.IncludeGeneratedAnswer, optional): <p>Indicates whether generated answers are included or excluded.</p>
+            max_topics_to_consider (int, optional): <p>The number of maximum topics to be considered to predict QA results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17019,9 +17019,9 @@ class AsyncQuickSightClient:
         """<p>Creates or updates the dataset refresh properties for the dataset.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID of the dataset.</p>
-            data_set_refresh_properties: <p>The dataset refresh properties.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
+            data_set_refresh_properties (capo_quicksight.types.data_set_refresh_properties.DataSetRefreshProperties): <p>The dataset refresh properties.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17082,11 +17082,11 @@ class AsyncQuickSightClient:
         """<p>Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each policy type. If the principal already has a policy of the same type, this operation replaces it.</p> <p>To make the change conditional, specify <code>ExistingPolicyArn</code>, <code>Revision</code>, or both. If the current assignment doesn't match, the request fails with a <code>ConflictException</code> and makes no change. If the principal already has the specified policy, the request succeeds and makes no change.</p>
 
         Args:
-            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principal.</p>
-            policy_arn: <p>The Amazon Resource Name (ARN) of the policy to assign.</p>
-            principal_arn: <p>The ARN of the user, group, or account to assign the policy to.</p>
-            existing_policy_arn: <p>The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, the request fails with a <code>ConflictException</code> and makes no change. If you don't specify a value, the operation doesn't check the existing assignment.</p>
-            revision: <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the policy and the principal.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the policy to assign.</p>
+            principal_arn (str): <p>The ARN of the user, group, or account to assign the policy to.</p>
+            existing_policy_arn (str, optional): <p>The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, the request fails with a <code>ConflictException</code> and makes no change. If you don't specify a value, the operation doesn't check the existing assignment.</p>
+            revision (int, optional): <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17163,19 +17163,19 @@ class AsyncQuickSightClient:
         """<p>Creates an Amazon Quick Sight user whose identity is associated with the Identity and Access Management (IAM) identity or role specified in the request. When you register a new user from the Quick Sight API, Quick Sight generates a registration URL. The user accesses this registration URL to create their account. Quick Sight doesn't send a registration email to users who are registered from the Quick Sight API. If you want new users to receive a registration email, then add those users in the Quick Sight console. For more information on registering a new user in the Quick Sight console, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/managing-users.html#inviting-users"> Inviting users to access Quick Sight</a>.</p>
 
         Args:
-            identity_type: <p>The identity type that your Quick Sight account uses to manage the identity of users.</p>
-            email: <p>The email address of the user that you want to register.</p>
-            user_role: <p>The Amazon Quick Sight role for the user. The user role can be one of the following:</p> <ul> <li> <p> <code>READER</code>: A user who has read-only access to dashboards.</p> </li> <li> <p> <code>AUTHOR</code>: A user who can create data sources, datasets, analyses, and dashboards.</p> </li> <li> <p> <code>ADMIN</code>: A user who is an author, who can also manage Amazon Quick Sight settings.</p> </li> <li> <p> <code>READER_PRO</code>: Reader Pro adds Generative BI capabilities to the Reader role. Reader Pros have access to Amazon Q in Quick Sight, can build stories with Amazon Q, and can generate executive summaries from dashboards.</p> </li> <li> <p> <code>AUTHOR_PRO</code>: Author Pro adds Generative BI capabilities to the Author role. Author Pros can author dashboards with natural language with Amazon Q, build stories with Amazon Q, create Topics for Q&A, and generate executive summaries from dashboards.</p> </li> <li> <p> <code>ADMIN_PRO</code>: Admin Pros are Author Pros who can also manage Amazon Quick Sight administrative settings. Admin Pro users are billed at Author Pro pricing.</p> </li> <li> <p> <code>RESTRICTED_READER</code>: This role isn't currently available for use.</p> </li> <li> <p> <code>RESTRICTED_AUTHOR</code>: This role isn't currently available for use.</p> </li> </ul>
-            iam_arn: <p>The ARN of the IAM user or role that you are registering with Amazon Quick Sight. </p>
-            session_name: <p>You need to use this parameter only when you register one or more users using an assumed IAM role. You don't need to provide the session name for other scenarios, for example when you are registering an IAM user or an Amazon Quick Sight user. You can register multiple users using the same IAM role if each user has a different session name. For more information on assuming IAM roles, see <a href="https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html"> <code>assume-role</code> </a> in the <i>CLI Reference.</i> </p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
-            user_name: <p>The Amazon Quick Sight user name that you want to create for the user you are registering.</p>
-            custom_permissions_name: <p>(Enterprise edition only) The name of the custom permissions profile that you want to assign to this user. Customized permissions allows you to control a user's access by restricting access the following operations:</p> <ul> <li> <p>Create and update data sources</p> </li> <li> <p>Create and update datasets</p> </li> <li> <p>Create and update email reports</p> </li> <li> <p>Subscribe to email reports</p> </li> </ul> <p>To add custom permissions to an existing user, use <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html">UpdateUser</a> </code> instead.</p> <p>A set of custom permissions includes any combination of these restrictions. Currently, you need to create the profile names for custom permission sets by using the Quick Sight console. Then, you use the <code>RegisterUser</code> API operation to assign the named set of permissions to a Quick Sight user. </p> <p>Quick Sight custom permissions are applied through IAM policies. Therefore, they override the permissions typically granted by assigning Quick Sight users to one of the default security cohorts in Quick Sight (admin, author, reader, admin pro, author pro, reader pro).</p> <p>This feature is available only to Quick Sight Enterprise edition subscriptions.</p>
-            external_login_federation_provider_type: <p>The type of supported external login provider that provides identity to let a user federate into Amazon Quick Sight with an associated Identity and Access Management(IAM) role. The type of supported external login provider can be one of the following.</p> <ul> <li> <p> <code>COGNITO</code>: Amazon Cognito. The provider URL is cognito-identity.amazonaws.com. When choosing the <code>COGNITO</code> provider type, don’t use the "CustomFederationProviderUrl" parameter which is only needed when the external provider is custom.</p> </li> <li> <p> <code>CUSTOM_OIDC</code>: Custom OpenID Connect (OIDC) provider. When choosing <code>CUSTOM_OIDC</code> type, use the <code>CustomFederationProviderUrl</code> parameter to provide the custom OIDC provider URL.</p> </li> </ul>
-            custom_federation_provider_url: <p>The URL of the custom OpenID Connect (OIDC) provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. This parameter should only be used when <code>ExternalLoginFederationProviderType</code> parameter is set to <code>CUSTOM_OIDC</code>.</p>
-            external_login_id: <p>The identity ID for a user in the external login provider.</p>
-            tags: <p>The tags to associate with the user.</p>
+            identity_type (capo_quicksight.types.identity_type.IdentityType): <p>The identity type that your Quick Sight account uses to manage the identity of users.</p>
+            email (str): <p>The email address of the user that you want to register.</p>
+            user_role (capo_quicksight.types.user_role.UserRole): <p>The Amazon Quick Sight role for the user. The user role can be one of the following:</p> <ul> <li> <p> <code>READER</code>: A user who has read-only access to dashboards.</p> </li> <li> <p> <code>AUTHOR</code>: A user who can create data sources, datasets, analyses, and dashboards.</p> </li> <li> <p> <code>ADMIN</code>: A user who is an author, who can also manage Amazon Quick Sight settings.</p> </li> <li> <p> <code>READER_PRO</code>: Reader Pro adds Generative BI capabilities to the Reader role. Reader Pros have access to Amazon Q in Quick Sight, can build stories with Amazon Q, and can generate executive summaries from dashboards.</p> </li> <li> <p> <code>AUTHOR_PRO</code>: Author Pro adds Generative BI capabilities to the Author role. Author Pros can author dashboards with natural language with Amazon Q, build stories with Amazon Q, create Topics for Q&A, and generate executive summaries from dashboards.</p> </li> <li> <p> <code>ADMIN_PRO</code>: Admin Pros are Author Pros who can also manage Amazon Quick Sight administrative settings. Admin Pro users are billed at Author Pro pricing.</p> </li> <li> <p> <code>RESTRICTED_READER</code>: This role isn't currently available for use.</p> </li> <li> <p> <code>RESTRICTED_AUTHOR</code>: This role isn't currently available for use.</p> </li> </ul>
+            iam_arn (str, optional): <p>The ARN of the IAM user or role that you are registering with Amazon Quick Sight. </p>
+            session_name (str, optional): <p>You need to use this parameter only when you register one or more users using an assumed IAM role. You don't need to provide the session name for other scenarios, for example when you are registering an IAM user or an Amazon Quick Sight user. You can register multiple users using the same IAM role if each user has a different session name. For more information on assuming IAM roles, see <a href="https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html"> <code>assume-role</code> </a> in the <i>CLI Reference.</i> </p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            user_name (str, optional): <p>The Amazon Quick Sight user name that you want to create for the user you are registering.</p>
+            custom_permissions_name (str, optional): <p>(Enterprise edition only) The name of the custom permissions profile that you want to assign to this user. Customized permissions allows you to control a user's access by restricting access the following operations:</p> <ul> <li> <p>Create and update data sources</p> </li> <li> <p>Create and update datasets</p> </li> <li> <p>Create and update email reports</p> </li> <li> <p>Subscribe to email reports</p> </li> </ul> <p>To add custom permissions to an existing user, use <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html">UpdateUser</a> </code> instead.</p> <p>A set of custom permissions includes any combination of these restrictions. Currently, you need to create the profile names for custom permission sets by using the Quick Sight console. Then, you use the <code>RegisterUser</code> API operation to assign the named set of permissions to a Quick Sight user. </p> <p>Quick Sight custom permissions are applied through IAM policies. Therefore, they override the permissions typically granted by assigning Quick Sight users to one of the default security cohorts in Quick Sight (admin, author, reader, admin pro, author pro, reader pro).</p> <p>This feature is available only to Quick Sight Enterprise edition subscriptions.</p>
+            external_login_federation_provider_type (str, optional): <p>The type of supported external login provider that provides identity to let a user federate into Amazon Quick Sight with an associated Identity and Access Management(IAM) role. The type of supported external login provider can be one of the following.</p> <ul> <li> <p> <code>COGNITO</code>: Amazon Cognito. The provider URL is cognito-identity.amazonaws.com. When choosing the <code>COGNITO</code> provider type, don’t use the "CustomFederationProviderUrl" parameter which is only needed when the external provider is custom.</p> </li> <li> <p> <code>CUSTOM_OIDC</code>: Custom OpenID Connect (OIDC) provider. When choosing <code>CUSTOM_OIDC</code> type, use the <code>CustomFederationProviderUrl</code> parameter to provide the custom OIDC provider URL.</p> </li> </ul>
+            custom_federation_provider_url (str, optional): <p>The URL of the custom OpenID Connect (OIDC) provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. This parameter should only be used when <code>ExternalLoginFederationProviderType</code> parameter is set to <code>CUSTOM_OIDC</code>.</p>
+            external_login_id (str, optional): <p>The identity ID for a user in the external login provider.</p>
+            tags (list[capo_quicksight.types.tag.Tag], optional): <p>The tags to associate with the user.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17253,9 +17253,9 @@ class AsyncQuickSightClient:
         """<p>Restores an analysis.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis.</p>
-            analysis_id: <p>The ID of the analysis that you're restoring.</p>
-            restore_to_folders: <p>A boolean value that determines if the analysis will be restored to folders that it previously resided in. A <code>True</code> value restores analysis back to all folders that it previously resided in. A <code>False</code> value restores the analysis but does not restore the analysis back to all previously resided folders. Restoring a restricted analysis requires this parameter to be set to <code>True</code>.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis.</p>
+            analysis_id (str): <p>The ID of the analysis that you're restoring.</p>
+            restore_to_folders (bool, optional): <p>A boolean value that determines if the analysis will be restored to folders that it previously resided in. A <code>True</code> value restores analysis back to all folders that it previously resided in. A <code>False</code> value restores the analysis but does not restore the analysis back to all previously resided folders. Restoring a restricted analysis requires this parameter to be set to <code>True</code>.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -17316,10 +17316,10 @@ class AsyncQuickSightClient:
         """<p>Searches for action connectors in the specified Amazon Web Services account using filters. You can search by connector name, type, or user permissions.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID in which to search for action connectors.</p>
-            max_results: <p>The maximum number of action connectors to return in a single response. Valid range is 1 to 100.</p>
-            next_token: <p>A pagination token to retrieve the next set of results. Use the token returned from a previous call to continue searching.</p>
-            filters: <p>The search filters to apply. You can filter by connector name, type, or user permissions. Maximum of one filter is supported.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID in which to search for action connectors.</p>
+            max_results (int, optional): <p>The maximum number of action connectors to return in a single response. Valid range is 1 to 100.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next set of results. Use the token returned from a previous call to continue searching.</p>
+            filters (list[capo_quicksight.types.action_connector_search_filter.ActionConnectorSearchFilter]): <p>The search filters to apply. You can filter by connector name, type, or user permissions. Maximum of one filter is supported.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17416,10 +17416,10 @@ class AsyncQuickSightClient:
         """<p>Searches for agents based on specified filters.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agents.</p>
-            filters: <p>The filters to apply when searching agents.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agents.</p>
+            filters (list[capo_quicksight.types.agent_search_filter.AgentSearchFilter]): <p>The filters to apply when searching agents.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17478,10 +17478,10 @@ class AsyncQuickSightClient:
         """<p>Searches for analyses that belong to the user specified in the filter.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not reflect very recent updates and changes.</p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analyses that you're searching for.</p>
-            filters: <p>The structure for the search filters that you want to apply to your search. </p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analyses that you're searching for.</p>
+            filters (list[capo_quicksight.types.analysis_search_filter.AnalysisSearchFilter]): <p>The structure for the search filters that you want to apply to your search. </p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -17566,10 +17566,10 @@ class AsyncQuickSightClient:
         """<p>Searches for apps in an Amazon Web Services account using the specified filters. This operation is eventually consistent; the results might not reflect very recent updates. Results are paginated; use the <code>NextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the apps to search.</p>
-            filters: <p>The filters to apply to the search.</p>
-            max_results: <p>The maximum number of results to return in a single request. Valid range is 1 to 100. If you don't specify a value, the default is 20.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the apps to search.</p>
+            filters (list[capo_quicksight.types.search_apps_filter.SearchAppsFilter]): <p>The filters to apply to the search.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request. Valid range is 1 to 100. If you don't specify a value, the default is 20.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17652,10 +17652,10 @@ class AsyncQuickSightClient:
         """<p>Searches for dashboards that belong to a user. </p> <note> <p>This operation is eventually consistent. The results are best effort and may not reflect very recent updates and changes.</p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the user whose dashboards you're searching for. </p>
-            filters: <p>The filters to apply to the search. Currently, you can search only by user name, for example, <code>"Filters": [ { "Name": "QUICKSIGHT_USER", "Operator": "StringEquals", "Value": "arn:aws:quicksight:us-east-1:1:user/default/UserName1" } ]</code> </p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the user whose dashboards you're searching for. </p>
+            filters (list[capo_quicksight.types.dashboard_search_filter.DashboardSearchFilter]): <p>The filters to apply to the search. Currently, you can search only by user name, for example, <code>"Filters": [ { "Name": "QUICKSIGHT_USER", "Operator": "StringEquals", "Value": "arn:aws:quicksight:us-east-1:1:user/default/UserName1" } ]</code> </p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -17740,10 +17740,10 @@ class AsyncQuickSightClient:
         """<p>Use the <code>SearchDataSets</code> operation to search for datasets that belong to an account.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            filters: <p>The filters to apply to the search.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            filters (list[capo_quicksight.types.data_set_search_filter.DataSetSearchFilter]): <p>The filters to apply to the search.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17828,10 +17828,10 @@ class AsyncQuickSightClient:
         """<p>Use the <code>SearchDataSources</code> operation to search for data sources that belong to an account.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            filters: <p>The filters to apply to the search.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            filters (list[capo_quicksight.types.data_source_search_filter.DataSourceSearchFilter]): <p>The filters to apply to the search.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -17918,10 +17918,10 @@ class AsyncQuickSightClient:
         """<p>Search for the flows in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account where you are searching for flows from.</p>
-            filters: <p>The filters applied to the search when searching for flows in the Amazon Web Services account.</p>
-            next_token: <p>The token to request the next set of results, or null if you want to retrieve the first set.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account where you are searching for flows from.</p>
+            filters (list[capo_quicksight.types.search_flows_filter.SearchFlowsFilter]): <p>The filters applied to the search when searching for flows in the Amazon Web Services account.</p>
+            next_token (str, optional): <p>The token to request the next set of results, or null if you want to retrieve the first set.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18006,10 +18006,10 @@ class AsyncQuickSightClient:
         """<p>Searches the subfolders in a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder.</p>
-            filters: <p>The filters to apply to the search. Currently, you can search only by the parent folder ARN. For example, <code>"Filters": [ { "Name": "PARENT_FOLDER_ARN", "Operator": "StringEquals", "Value": "arn:aws:quicksight:us-east-1:1:folder/folderId" } ]</code>.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder.</p>
+            filters (list[capo_quicksight.types.folder_search_filter.FolderSearchFilter]): <p>The filters to apply to the search. Currently, you can search only by the parent folder ARN. For example, <code>"Filters": [ { "Name": "PARENT_FOLDER_ARN", "Operator": "StringEquals", "Value": "arn:aws:quicksight:us-east-1:1:folder/folderId" } ]</code>.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18097,11 +18097,11 @@ class AsyncQuickSightClient:
         """<p>Use the <code>SearchGroups</code> operation to search groups in a specified Quick Sight namespace using the supplied filters.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            next_token: <p>A pagination token that can be used in a subsequent request.</p>
-            max_results: <p>The maximum number of results to return from this request.</p>
-            namespace: <p>The namespace that you want to search.</p>
-            filters: <p>The structure for the search filters that you want to apply to your search.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            next_token (str, optional): <p>A pagination token that can be used in a subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of results to return from this request.</p>
+            namespace (str): <p>The namespace that you want to search.</p>
+            filters (list[capo_quicksight.types.group_search_filter.GroupSearchFilter]): <p>The structure for the search filters that you want to apply to your search.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18196,11 +18196,11 @@ class AsyncQuickSightClient:
         """<p>Searches for a subset of knowledge bases based on specified filters.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            filters: <p>The filters to apply when searching knowledge bases.</p>
-            sort_by: <p>The sort configuration for the search results.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            filters (list[capo_quicksight.types.knowledge_base_search_filter.KnowledgeBaseSearchFilter], optional): <p>The filters to apply when searching knowledge bases.</p>
+            sort_by (capo_quicksight.types.knowledge_base_sort_by.KnowledgeBaseSortBy, optional): <p>The sort configuration for the search results.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18309,10 +18309,10 @@ class AsyncQuickSightClient:
         """<p>Searches for Amazon QuickSight spaces that match the specified filters.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the spaces.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            filters: <p>The filters to apply to the search.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the spaces.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            filters (list[capo_quicksight.types.space_quicksight_search_filter.SpaceQuicksightSearchFilter]): <p>The filters to apply to the search.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18378,10 +18378,10 @@ class AsyncQuickSightClient:
         """<p>Searches for any Q topic that exists in an Quick account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to find.</p>
-            filters: <p>The filters that you want to use to search for the topic.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to find.</p>
+            filters (list[capo_quicksight.types.topic_search_filter.TopicSearchFilter]): <p>The filters that you want to use to search for the topic.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18475,10 +18475,10 @@ class AsyncQuickSightClient:
         """<p>Searches for any Q topic that exists in an Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to search.</p>
-            filters: <p>The filters that you want to use to search for the topic.</p>
-            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to search.</p>
+            filters (list[capo_quicksight.types.topic_search_filter.TopicSearchFilter]): <p>The filters that you want to use to search for the topic.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no more results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18590,17 +18590,17 @@ class AsyncQuickSightClient:
         """<p>Starts an Asset Bundle export job.</p> <p>An Asset Bundle export job exports specified Amazon Quick Sight assets. You can also choose to export any asset dependencies in the same job. Export jobs run asynchronously and can be polled with a <code>DescribeAssetBundleExportJob</code> API call. When a job is successfully completed, a download URL that contains the exported assets is returned. The URL is valid for 5 minutes and can be refreshed with a <code>DescribeAssetBundleExportJob</code> API call. Each Amazon Quick Sight account can run up to 5 export jobs concurrently.</p> <p>The API caller must have the necessary permissions in their IAM role to access each resource before the resources can be exported.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account to export assets from.</p>
-            asset_bundle_export_job_id: <p>The ID of the job. This ID is unique while the job is running. After the job is completed, you can reuse this ID for another job.</p>
-            resource_arns: <p>An array of resource ARNs to export. The following resources are supported.</p> <ul> <li> <p> <code>Analysis</code> </p> </li> <li> <p> <code>Dashboard</code> </p> </li> <li> <p> <code>DataSet</code> </p> </li> <li> <p> <code>DataSource</code> </p> </li> <li> <p> <code>RefreshSchedule</code> </p> </li> <li> <p> <code>Theme</code> </p> </li> <li> <p> <code>VPCConnection</code> </p> </li> </ul> <p>The API caller must have the necessary permissions in their IAM role to access each resource before the resources can be exported.</p>
-            include_all_dependencies: <p>A Boolean that determines whether all dependencies of each resource ARN are recursively exported with the job. For example, say you provided a Dashboard ARN to the <code>ResourceArns</code> parameter. If you set <code>IncludeAllDependencies</code> to <code>TRUE</code>, any theme, dataset, and data source resource that is a dependency of the dashboard is also exported.</p>
-            export_format: <p>The export data format.</p>
-            cloud_formation_override_property_configuration: <p>An optional collection of structures that generate CloudFormation parameters to override the existing resource property values when the resource is exported to a new CloudFormation template.</p> <p>Use this field if the <code>ExportFormat</code> field of a <code>StartAssetBundleExportJobRequest</code> API call is set to <code>CLOUDFORMATION_JSON</code>.</p>
-            include_permissions: <p>A Boolean that determines whether all permissions for each resource ARN are exported with the job. If you set <code>IncludePermissions</code> to <code>TRUE</code>, any permissions associated with each resource are exported. </p>
-            include_tags: <p> A Boolean that determines whether all tags for each resource ARN are exported with the job. If you set <code>IncludeTags</code> to <code>TRUE</code>, any tags associated with each resource are exported.</p>
-            validation_strategy: <p>An optional parameter that determines which validation strategy to use for the export job. If <code>StrictModeForAllResources</code> is set to <code>TRUE</code>, strict validation for every error is enforced. If it is set to <code>FALSE</code>, validation is skipped for specific UI errors that are shown as warnings. The default value for <code>StrictModeForAllResources</code> is <code>FALSE</code>.</p>
-            include_folder_memberships: <p>A Boolean that determines if the exported asset carries over information about the folders that the asset is a member of. </p>
-            include_folder_members: <p>A setting that indicates whether you want to include folder assets. You can also use this setting to recusrsively include all subfolders of an exported folder.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account to export assets from.</p>
+            asset_bundle_export_job_id (str): <p>The ID of the job. This ID is unique while the job is running. After the job is completed, you can reuse this ID for another job.</p>
+            resource_arns (list[str]): <p>An array of resource ARNs to export. The following resources are supported.</p> <ul> <li> <p> <code>Analysis</code> </p> </li> <li> <p> <code>Dashboard</code> </p> </li> <li> <p> <code>DataSet</code> </p> </li> <li> <p> <code>DataSource</code> </p> </li> <li> <p> <code>RefreshSchedule</code> </p> </li> <li> <p> <code>Theme</code> </p> </li> <li> <p> <code>VPCConnection</code> </p> </li> </ul> <p>The API caller must have the necessary permissions in their IAM role to access each resource before the resources can be exported.</p>
+            include_all_dependencies (bool, optional): <p>A Boolean that determines whether all dependencies of each resource ARN are recursively exported with the job. For example, say you provided a Dashboard ARN to the <code>ResourceArns</code> parameter. If you set <code>IncludeAllDependencies</code> to <code>TRUE</code>, any theme, dataset, and data source resource that is a dependency of the dashboard is also exported.</p>
+            export_format (capo_quicksight.types.asset_bundle_export_format.AssetBundleExportFormat): <p>The export data format.</p>
+            cloud_formation_override_property_configuration (capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration.AssetBundleCloudFormationOverridePropertyConfiguration, optional): <p>An optional collection of structures that generate CloudFormation parameters to override the existing resource property values when the resource is exported to a new CloudFormation template.</p> <p>Use this field if the <code>ExportFormat</code> field of a <code>StartAssetBundleExportJobRequest</code> API call is set to <code>CLOUDFORMATION_JSON</code>.</p>
+            include_permissions (bool, optional): <p>A Boolean that determines whether all permissions for each resource ARN are exported with the job. If you set <code>IncludePermissions</code> to <code>TRUE</code>, any permissions associated with each resource are exported. </p>
+            include_tags (bool, optional): <p> A Boolean that determines whether all tags for each resource ARN are exported with the job. If you set <code>IncludeTags</code> to <code>TRUE</code>, any tags associated with each resource are exported.</p>
+            validation_strategy (capo_quicksight.types.asset_bundle_export_job_validation_strategy.AssetBundleExportJobValidationStrategy, optional): <p>An optional parameter that determines which validation strategy to use for the export job. If <code>StrictModeForAllResources</code> is set to <code>TRUE</code>, strict validation for every error is enforced. If it is set to <code>FALSE</code>, validation is skipped for specific UI errors that are shown as warnings. The default value for <code>StrictModeForAllResources</code> is <code>FALSE</code>.</p>
+            include_folder_memberships (bool, optional): <p>A Boolean that determines if the exported asset carries over information about the folders that the asset is a member of. </p>
+            include_folder_members (capo_quicksight.types.include_folder_members.IncludeFolderMembers, optional): <p>A setting that indicates whether you want to include folder assets. You can also use this setting to recusrsively include all subfolders of an exported folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18688,14 +18688,14 @@ class AsyncQuickSightClient:
         """<p>Starts an Asset Bundle import job.</p> <p>An Asset Bundle import job imports specified Amazon Quick Sight assets into an Amazon Quick Sight account. You can also choose to import a naming prefix and specified configuration overrides. The assets that are contained in the bundle file that you provide are used to create or update a new or existing asset in your Amazon Quick Sight account. Each Amazon Quick Sight account can run up to 5 import jobs concurrently.</p> <p>The API caller must have the necessary <code>"create"</code>, <code>"describe"</code>, and <code>"update"</code> permissions in their IAM role to access each resource type that is contained in the bundle file before the resources can be imported.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account to import assets into. </p>
-            asset_bundle_import_job_id: <p>The ID of the job. This ID is unique while the job is running. After the job is completed, you can reuse this ID for another job.</p>
-            asset_bundle_import_source: <p>The source of the asset bundle zip file that contains the data that you want to import. The file must be in <code>QUICKSIGHT_JSON</code> format. </p>
-            override_parameters: <p>Optional overrides that are applied to the resource configuration before import.</p>
-            failure_action: <p>The failure action for the import job.</p> <p>If you choose <code>ROLLBACK</code>, failed import jobs will attempt to undo any asset changes caused by the failed job.</p> <p>If you choose <code>DO_NOTHING</code>, failed import jobs will not attempt to roll back any asset changes caused by the failed job, possibly keeping the Amazon Quick Sight account in an inconsistent state.</p>
-            override_permissions: <p>Optional permission overrides that are applied to the resource configuration before import.</p>
-            override_tags: <p>Optional tag overrides that are applied to the resource configuration before import.</p>
-            override_validation_strategy: <p>An optional validation strategy override for all analyses and dashboards that is applied to the resource configuration before import. </p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account to import assets into. </p>
+            asset_bundle_import_job_id (str): <p>The ID of the job. This ID is unique while the job is running. After the job is completed, you can reuse this ID for another job.</p>
+            asset_bundle_import_source (capo_quicksight.types.asset_bundle_import_source.AssetBundleImportSource): <p>The source of the asset bundle zip file that contains the data that you want to import. The file must be in <code>QUICKSIGHT_JSON</code> format. </p>
+            override_parameters (capo_quicksight.types.asset_bundle_import_job_override_parameters.AssetBundleImportJobOverrideParameters, optional): <p>Optional overrides that are applied to the resource configuration before import.</p>
+            failure_action (capo_quicksight.types.asset_bundle_import_failure_action.AssetBundleImportFailureAction, optional): <p>The failure action for the import job.</p> <p>If you choose <code>ROLLBACK</code>, failed import jobs will attempt to undo any asset changes caused by the failed job.</p> <p>If you choose <code>DO_NOTHING</code>, failed import jobs will not attempt to roll back any asset changes caused by the failed job, possibly keeping the Amazon Quick Sight account in an inconsistent state.</p>
+            override_permissions (capo_quicksight.types.asset_bundle_import_job_override_permissions.AssetBundleImportJobOverridePermissions, optional): <p>Optional permission overrides that are applied to the resource configuration before import.</p>
+            override_tags (capo_quicksight.types.asset_bundle_import_job_override_tags.AssetBundleImportJobOverrideTags, optional): <p>Optional tag overrides that are applied to the resource configuration before import.</p>
+            override_validation_strategy (capo_quicksight.types.asset_bundle_import_job_override_validation_strategy.AssetBundleImportJobOverrideValidationStrategy, optional): <p>An optional validation strategy override for all analyses and dashboards that is applied to the resource configuration before import. </p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18776,10 +18776,10 @@ class AsyncQuickSightClient:
         """<p>Starts a new job for a specified automation. The job runs the automation with the provided input payload.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the automation.</p>
-            automation_group_id: <p>The ID of the automation group that contains the automation to run.</p>
-            automation_id: <p>The ID of the automation to run.</p>
-            input_payload: <p>The input payload for the automation job, provided as a JSON string.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the automation.</p>
+            automation_group_id (str): <p>The ID of the automation group that contains the automation to run.</p>
+            automation_id (str): <p>The ID of the automation to run.</p>
+            input_payload (str, optional): <p>The input payload for the automation job, provided as a JSON string.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18850,11 +18850,11 @@ class AsyncQuickSightClient:
         """<p>Starts an asynchronous job that generates a snapshot of a dashboard's output. You can request one or several of the following format configurations in each API call.</p> <ul> <li> <p>1 PDF</p> </li> <li> <p>1 Excel workbook that includes up to 5 table or pivot table visuals</p> </li> <li> <p>5 CSVs from table or pivot table visuals</p> </li> </ul> <note> <p>Exporting CSV, Excel, or Pixel Perfect PDF reports requires Pixel Perfect Report Add-on.</p> </note> <p>The status of a submitted job can be polled with the <code>DescribeDashboardSnapshotJob</code> API. When you call the <code>DescribeDashboardSnapshotJob</code> API, check the <code>JobStatus</code> field in the response. Once the job reaches a <code>COMPLETED</code> or <code>FAILED</code> status, use the <code>DescribeDashboardSnapshotJobResult</code> API to obtain the URLs for the generated files. If the job fails, the <code>DescribeDashboardSnapshotJobResult</code> API returns detailed information about the error that occurred.</p> <p> <b>StartDashboardSnapshotJob API throttling</b> </p> <p>Quick Sight utilizes API throttling to create a more consistent user experience within a time span for customers when they call the <code>StartDashboardSnapshotJob</code>. By default, 12 jobs can run simlutaneously in one Amazon Web Services account and users can submit up 10 API requests per second before an account is throttled. If an overwhelming number of API requests are made by the same user in a short period of time, Quick Sight throttles the API calls to maintin an optimal experience and reliability for all Quick Sight users.</p> <p> <b>Common throttling scenarios</b> </p> <p>The following list provides information about the most commin throttling scenarios that can occur.</p> <ul> <li> <p> <b>A large number of <code>SnapshotExport</code> API jobs are running simultaneously on an Amazon Web Services account.</b> When a new <code>StartDashboardSnapshotJob</code> is created and there are already 12 jobs with the <code>RUNNING</code> status, the new job request fails and returns a <code>LimitExceededException</code> error. Wait for a current job to comlpete before you resubmit the new job.</p> </li> <li> <p> <b>A large number of API requests are submitted on an Amazon Web Services account.</b> When a user makes more than 10 API calls to the Quick Sight API in one second, a <code>ThrottlingException</code> is returned.</p> </li> </ul> <p>If your use case requires a higher throttling limit, contact your account admin or <a href="http://aws.amazon.com/contact-us/">Amazon Web ServicesSupport</a> to explore options to tailor a more optimal expereince for your account.</p> <p> <b>Best practices to handle throttling</b> </p> <p>If your use case projects high levels of API traffic, try to reduce the degree of frequency and parallelism of API calls as much as you can to avoid throttling. You can also perform a timing test to calculate an estimate for the total processing time of your projected load that stays within the throttling limits of the Quick Sight APIs. For example, if your projected traffic is 100 snapshot jobs before 12:00 PM per day, start 12 jobs in parallel and measure the amount of time it takes to proccess all 12 jobs. Once you obtain the result, multiply the duration by 9, for example <code>(12 minutes * 9 = 108 minutes)</code>. Use the new result to determine the latest time at which the jobs need to be started to meet your target deadline.</p> <p>The time that it takes to process a job can be impacted by the following factors:</p> <ul> <li> <p>The dataset type (Direct Query or SPICE).</p> </li> <li> <p>The size of the dataset.</p> </li> <li> <p>The complexity of the calculated fields that are used in the dashboard.</p> </li> <li> <p>The number of visuals that are on a sheet.</p> </li> <li> <p>The types of visuals that are on the sheet.</p> </li> <li> <p>The number of formats and snapshots that are requested in the job configuration.</p> </li> <li> <p>The size of the generated snapshots.</p> </li> </ul> <p> <b>Registered user support</b> </p> <p>You can generate snapshots for registered Quick Sight users by using the Snapshot Job APIs with <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-identity-enhanced-iam-role-sessions.html">identity-enhanced IAM role session credentials</a>. This approach allows you to create snapshots on behalf of specific Quick Sight users while respecting their row-level security (RLS), column-level security (CLS), dynamic default parameters and dashboard parameter/filter settings.</p> <p>To generate snapshots for registered Quick Sight users, you need to:</p> <ul> <li> <p>Obtain identity-enhanced IAM role session credentials from Amazon Web Services Security Token Service (STS).</p> </li> <li> <p>Use these credentials to call the Snapshot Job APIs.</p> </li> </ul> <p>Identity-enhanced credentials are credentials that contain information about the end user (e.g., registered Quick Sight user).</p> <p>If your Quick Sight users are backed by <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html">Amazon Web Services Identity Center</a>, then you need to set up a <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/setuptrustedtokenissuer.html">trusted token issuer</a>. Then, getting identity-enhanced IAM credentials for a Quick Sight user will look like the following:</p> <ul> <li> <p>Authenticate user with your OIDC compliant Identity Provider. You should get auth tokens back.</p> </li> <li> <p>Use the OIDC API, <a href="https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/API_CreateTokenWithIAM.html">CreateTokenWithIAM</a>, to exchange auth tokens to IAM tokens. One of the resulted tokens will be identity token.</p> </li> <li> <p>Call STS AssumeRole API as you normally would, but provide an extra <code>ProvidedContexts</code> parameter in the API request. The list of contexts must have a single trusted context assertion. The <code>ProviderArn</code> should be <code>arn:aws:iam::aws:contextProvider/IdentityCenter</code> while <code>ContextAssertion</code> will be the identity token you received in response from CreateTokenWithIAM</p> </li> </ul> <p>For more details, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-identity-enhanced-iam-role-sessions.html">IdC documentation on Identity-enhanced IAM role sessions</a>.</p> <p>To obtain Identity-enhanced credentials for Quick Sight native users, IAM federated users, or Active Directory users, follow the steps below:</p> <ul> <li> <p>Call Quick Sight <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GetIdentityContext.html">GetIdentityContext API</a> to get identity token.</p> </li> <li> <p>Call STS AssumeRole API as you normally would, but provide extra <code>ProvidedContexts</code> parameter in the API request. The list of contexts must have a single trusted context assertion. The <code>ProviderArn</code> should be <code>arn:aws:iam::aws:contextProvider/QuickSight</code> while <code>ContextAssertion</code> will be the identity token you received in response from GetIdentityContext</p> </li> </ul> <p>After obtaining the identity-enhanced IAM role session credentials, you can use them to start a job, describe the job and describe job result. You can use the same credentials as long as they haven't expired. All API requests made with these credentials are considered to be made by the impersonated Quick Sight user.</p> <important> <p>When using identity-enhanced session credentials, set the UserConfiguration request attribute to null. Otherwise, the request will be invalid.</p> </important> <p> <b>Possible error scenarios</b> </p> <p>The request fails with an Access Denied error in the following scenarios:</p> <ul> <li> <p>The credentials have expired.</p> </li> <li> <p>The impersonated Quick Sight user doesn't have access to the specified dashboard.</p> </li> <li> <p>The impersonated Quick Sight user is restricted from exporting data in the selected formats. For more information about export restrictions, see <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/create-custom-permisions-profile.html">Customizing access to Amazon Quick Sight capabilities</a>.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
-            dashboard_id: <p>The ID of the dashboard that you want to start a snapshot job for. </p>
-            snapshot_job_id: <p>An ID for the dashboard snapshot job. This ID is unique to the dashboard while the job is running. This ID can be used to poll the status of a job with a <code>DescribeDashboardSnapshotJob</code> while the job runs. You can reuse this ID for another job 24 hours after the current job is completed.</p>
-            user_configuration: <p>A structure that contains information about the users that the dashboard snapshot is generated for. The users can be either anonymous users or registered users. Anonymous users cannot be used together with registered users.</p> <important> <p>When using identity-enhanced session credentials, set the UserConfiguration request attribute to null. Otherwise, the request will be invalid.</p> </important>
-            snapshot_configuration: <p>A structure that describes the configuration of the dashboard snapshot.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
+            dashboard_id (str): <p>The ID of the dashboard that you want to start a snapshot job for. </p>
+            snapshot_job_id (str): <p>An ID for the dashboard snapshot job. This ID is unique to the dashboard while the job is running. This ID can be used to poll the status of a job with a <code>DescribeDashboardSnapshotJob</code> while the job runs. You can reuse this ID for another job 24 hours after the current job is completed.</p>
+            user_configuration (capo_quicksight.types.snapshot_user_configuration.SnapshotUserConfiguration, optional): <p>A structure that contains information about the users that the dashboard snapshot is generated for. The users can be either anonymous users or registered users. Anonymous users cannot be used together with registered users.</p> <important> <p>When using identity-enhanced session credentials, set the UserConfiguration request attribute to null. Otherwise, the request will be invalid.</p> </important>
+            snapshot_configuration (capo_quicksight.types.snapshot_configuration.SnapshotConfiguration): <p>A structure that describes the configuration of the dashboard snapshot.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18925,9 +18925,9 @@ class AsyncQuickSightClient:
         """<p>Starts an asynchronous job that runs an existing dashboard schedule and sends the dashboard snapshot through email. </p> <p>Only one job can run simultaneously in a given schedule. Repeated requests are skipped with a <code>202</code> HTTP status code.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sending-reports.html">Scheduling and sending Amazon Quick Sight reports by email</a> and <a href="https://docs.aws.amazon.com/quicksight/latest/user/email-reports-from-dashboard.html">Configuring email report settings for a Amazon Quick Sight dashboard</a> in the <i>Amazon Quick Sight User Guide</i>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
-            dashboard_id: <p>The ID of the dashboard that you want to start a snapshot job schedule for. </p>
-            schedule_id: <p>The ID of the schedule that you want to start a snapshot job schedule for. The schedule ID can be found in the Amazon Quick Sight console in the <b>Schedules</b> pane of the dashboard that the schedule is configured for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that the dashboard snapshot job is executed in.</p>
+            dashboard_id (str): <p>The ID of the dashboard that you want to start a snapshot job schedule for. </p>
+            schedule_id (str): <p>The ID of the schedule that you want to start a snapshot job schedule for. The schedule ID can be found in the Amazon Quick Sight console in the <b>Schedules</b> pane of the dashboard that the schedule is configured for.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -18982,8 +18982,8 @@ class AsyncQuickSightClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Quick Sight resource. </p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the <code>TagResource</code> operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource. Amazon Quick Sight supports tagging on data set, data source, dashboard, template, topic, and user. </p> <p>Tagging for Amazon Quick Sight works in a similar way to tagging for other Amazon Web Services services, except for the following:</p> <ul> <li> <p>Tags are used to track costs for users in Amazon Quick Sight. You can't tag other resources that Amazon Quick Sight costs are based on, such as storage capacoty (SPICE), session usage, alert consumption, or reporting units.</p> </li> <li> <p>Amazon Quick Sight doesn't currently support the tag editor for Resource Groups.</p> </li> </ul>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
-            tags: <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+            tags (list[capo_quicksight.types.tag.Tag]): <p>Contains a map of the key-value pairs for the resource tag or tags assigned to the resource.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19036,8 +19036,8 @@ class AsyncQuickSightClient:
         """<p>Removes a tag or tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
-            tag_keys: <p>The keys of the key-value pairs for the resource tag or tags assigned to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
+            tag_keys (list[str]): <p>The keys of the key-value pairs for the resource tag or tags assigned to the resource.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19102,13 +19102,13 @@ class AsyncQuickSightClient:
         """<p>Updates an access control application. You can change its name, description, status, IdP settings such as the client ID and issuer URL, and its Quick Sight authentication settings such as redirect URIs.</p> <p>You can't change the <code>IdpAuthorizingType</code>, the <code>QuickAuthenticationType</code>, or the trusted token issuer after the application is created. To manage client secrets, use <code>CreateAccessControlApplicationSecret</code>, <code>UpdateAccessControlApplicationSecret</code>, and <code>DeleteAccessControlApplicationSecret</code>.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application.</p>
-            name: <p>The new name of the access control application.</p>
-            description: <p>The new description of the access control application.</p>
-            idp_authorizing_configuration: <p>The identity provider settings to update, such as the client ID and issuer URL. You can't change the <code>IdpAuthorizingType</code> or the trusted token issuer. To manage client secrets, use the client secret operations.</p>
-            quick_authentication_configuration: <p>The Quick Sight authentication settings to update, such as redirect URIs. You can't change the <code>QuickAuthenticationType</code>.</p>
-            status: <p>The new status of the access control application.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID of the access control application.</p>
+            name (str, optional): <p>The new name of the access control application.</p>
+            description (str, optional): <p>The new description of the access control application.</p>
+            idp_authorizing_configuration (capo_quicksight.types.idp_authorizing_config_update_input.IdpAuthorizingConfigUpdateInput, optional): <p>The identity provider settings to update, such as the client ID and issuer URL. You can't change the <code>IdpAuthorizingType</code> or the trusted token issuer. To manage client secrets, use the client secret operations.</p>
+            quick_authentication_configuration (capo_quicksight.types.quick_authentication_config_input.QuickAuthenticationConfigInput, optional): <p>The Quick Sight authentication settings to update, such as redirect URIs. You can't change the <code>QuickAuthenticationType</code>.</p>
+            status (capo_quicksight.types.access_control_application_status.AccessControlApplicationStatus, optional): <p>The new status of the access control application.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19180,11 +19180,11 @@ class AsyncQuickSightClient:
         """<p>Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. You can add, replace, or remove the ARN for a Region, but you can't remove the last remaining Region. To remove it, delete the client secret.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            application_id: <p>The ID of the access control application.</p>
-            client_secret_id: <p>The ID of the client secret.</p>
-            update_regional_secret_manager_arns: <p>The Region ARNs to add or replace. The Region in each ARN must match its key.</p>
-            remove_regional_secret_manager_arns: <p>The Regions whose ARNs to remove. You can't remove the last remaining Region. To remove it, delete the client secret instead.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id (str): <p>The ID of the access control application.</p>
+            client_secret_id (str): <p>The ID of the client secret.</p>
+            update_regional_secret_manager_arns (dict[str, str], optional): <p>The Region ARNs to add or replace. The Region in each ARN must match its key.</p>
+            remove_regional_secret_manager_arns (list[str], optional): <p>The Regions whose ARNs to remove. You can't remove the last remaining Region. To remove it, delete the client secret instead.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19247,9 +19247,9 @@ class AsyncQuickSightClient:
         """<p>Updates Amazon Quick Sight customizations. Currently, the only customization that you can use is a theme.</p> <p>You can use customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the <code>DescribeAccountCustomization</code> API operation. </p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to update Quick Sight customizations for.</p>
-            namespace: <p>The namespace that you want to update Quick Sight customizations for.</p>
-            account_customization: <p>The Quick Sight customizations you're updating. </p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to update Quick Sight customizations for.</p>
+            namespace (str, optional): <p>The namespace that you want to update Quick Sight customizations for.</p>
+            account_customization (capo_quicksight.types.account_customization.AccountCustomization): <p>The Quick Sight customizations you're updating. </p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19305,8 +19305,8 @@ class AsyncQuickSightClient:
         """<p>Applies a custom permissions profile to an account.</p>
 
         Args:
-            custom_permissions_name: <p>The name of the custom permissions profile that you want to apply to an account.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account for which you want to apply a custom permissions profile.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions profile that you want to apply to an account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account for which you want to apply a custom permissions profile.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19362,10 +19362,10 @@ class AsyncQuickSightClient:
         """<p>Updates the Amazon Quick Sight settings in your Amazon Web Services account.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the Quick Sight settings that you want to list.</p>
-            default_namespace: <p>The default namespace for this Amazon Web Services account. Currently, the default is <code>default</code>. IAM users that register for the first time with Amazon Quick Sight provide an email address that becomes associated with the default namespace. </p>
-            notification_email: <p>The email address that you want Quick Sight to send notifications to regarding your Amazon Web Services account or Quick Sight subscription.</p>
-            termination_protection_enabled: <p>A boolean value that determines whether or not an Quick Sight account can be deleted. A <code>True</code> value doesn't allow the account to be deleted and results in an error message if a user tries to make a <code>DeleteAccountSubscription</code> request. A <code>False</code> value will allow the account to be deleted.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the Quick Sight settings that you want to list.</p>
+            default_namespace (str): <p>The default namespace for this Amazon Web Services account. Currently, the default is <code>default</code>. IAM users that register for the first time with Amazon Quick Sight provide an email address that becomes associated with the default namespace. </p>
+            notification_email (str, optional): <p>The email address that you want Quick Sight to send notifications to regarding your Amazon Web Services account or Quick Sight subscription.</p>
+            termination_protection_enabled (bool, optional): <p>A boolean value that determines whether or not an Quick Sight account can be deleted. A <code>True</code> value doesn't allow the account to be deleted and results in an error message if a user tries to make a <code>DeleteAccountSubscription</code> request. A <code>False</code> value will allow the account to be deleted.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19428,12 +19428,12 @@ class AsyncQuickSightClient:
         """<p>Updates an existing action connector with new configuration details, authentication settings, or enabled actions. You can modify the connector's name, description, authentication configuration, and which actions are enabled. For more information, <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/quick-action-auth.html">https://docs.aws.amazon.com/quicksuite/latest/userguide/quick-action-auth.html</a>.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID that contains the action connector to update.</p>
-            action_connector_id: <p>The unique identifier of the action connector to update.</p>
-            name: <p>The new name for the action connector.</p>
-            authentication_config: <p>The updated authentication configuration for connecting to the external service.</p>
-            description: <p>The updated description of the action connector.</p>
-            vpc_connection_arn: <p>The updated ARN of the VPC connection to use for secure connectivity.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that contains the action connector to update.</p>
+            action_connector_id (str): <p>The unique identifier of the action connector to update.</p>
+            name (str): <p>The new name for the action connector.</p>
+            authentication_config (capo_quicksight.types.auth_config.AuthConfig): <p>The updated authentication configuration for connecting to the external service.</p>
+            description (str, optional): <p>The updated description of the action connector.</p>
+            vpc_connection_arn (str, optional): <p>The updated ARN of the VPC connection to use for secure connectivity.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19510,10 +19510,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions for an action connector by granting or revoking access for specific users and groups. You can control who can view, use, or manage the action connector.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID that contains the action connector.</p>
-            action_connector_id: <p>The unique identifier of the action connector whose permissions you want to update.</p>
-            grant_permissions: <p>The permissions to grant to users and groups for this action connector.</p>
-            revoke_permissions: <p>The permissions to revoke from users and groups for this action connector.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID that contains the action connector.</p>
+            action_connector_id (str): <p>The unique identifier of the action connector whose permissions you want to update.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions to grant to users and groups for this action connector.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions to revoke from users and groups for this action connector.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19598,18 +19598,18 @@ class AsyncQuickSightClient:
         """<p>Updates an existing agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier for the agent to update.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
-            name: <p>The name of the agent.</p>
-            description: <p>A description of the agent.</p>
-            icon_id: <p>The icon identifier for the agent.</p>
-            starter_prompts: <p>A list of starter prompts that are displayed to users when they begin interacting with the agent.</p>
-            welcome_message: <p>The welcome message that is displayed when a user starts a conversation with the agent.</p>
-            custom_prompt_input: <p>The custom prompt configuration for the agent.</p>
-            spaces_to_add: <p>The Amazon Resource Names (ARNs) of the spaces to attach to the agent.</p>
-            spaces_to_remove: <p>The Amazon Resource Names (ARNs) of the spaces to detach from the agent.</p>
-            action_connectors_to_add: <p>The Amazon Resource Names (ARNs) of the action connectors to attach to the agent.</p>
-            action_connectors_to_remove: <p>The Amazon Resource Names (ARNs) of the action connectors to detach from the agent.</p>
+            agent_id (str): <p>The unique identifier for the agent to update.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            name (str): <p>The name of the agent.</p>
+            description (str, optional): <p>A description of the agent.</p>
+            icon_id (str, optional): <p>The icon identifier for the agent.</p>
+            starter_prompts (list[str], optional): <p>A list of starter prompts that are displayed to users when they begin interacting with the agent.</p>
+            welcome_message (str, optional): <p>The welcome message that is displayed when a user starts a conversation with the agent.</p>
+            custom_prompt_input (capo_quicksight.types.custom_prompt_input.CustomPromptInput, optional): <p>The custom prompt configuration for the agent.</p>
+            spaces_to_add (list[str], optional): <p>The Amazon Resource Names (ARNs) of the spaces to attach to the agent.</p>
+            spaces_to_remove (list[str], optional): <p>The Amazon Resource Names (ARNs) of the spaces to detach from the agent.</p>
+            action_connectors_to_add (list[str], optional): <p>The Amazon Resource Names (ARNs) of the action connectors to attach to the agent.</p>
+            action_connectors_to_remove (list[str], optional): <p>The Amazon Resource Names (ARNs) of the action connectors to detach from the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19697,10 +19697,10 @@ class AsyncQuickSightClient:
         """<p>Updates the resource permissions for an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier for the agent.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the agent.</p>
-            grant_permissions: <p>The resource permissions that you want to grant on the agent.</p>
-            revoke_permissions: <p>The resource permissions that you want to revoke from the agent.</p>
+            agent_id (str): <p>The unique identifier for the agent.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the agent.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to grant on the agent.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to revoke from the agent.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19772,14 +19772,14 @@ class AsyncQuickSightClient:
         """<p>Updates an analysis in Amazon Quick Sight</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis that you're updating.</p>
-            analysis_id: <p>The ID for the analysis that you're updating. This ID displays in the URL of the analysis.</p>
-            name: <p>A descriptive name for the analysis that you're updating. This name displays for the analysis in the Amazon Quick Sight console.</p>
-            parameters: <p>The parameter names and override values that you want to use. An analysis can have any parameter type, and some parameters might accept multiple values. </p>
-            source_entity: <p>A source entity to use for the analysis that you're updating. This metadata structure contains details that describe a source template and one or more datasets or topics.</p>
-            theme_arn: <p>The Amazon Resource Name (ARN) for the theme to apply to the analysis that you're creating. To see the theme in the Amazon Quick Sight console, make sure that you have access to it.</p>
-            definition: <p>The definition of an analysis.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
-            validation_strategy: <p>The option to relax the validation needed to update an analysis with definition objects. This skips the validation step for specific errors.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis that you're updating.</p>
+            analysis_id (str): <p>The ID for the analysis that you're updating. This ID displays in the URL of the analysis.</p>
+            name (str): <p>A descriptive name for the analysis that you're updating. This name displays for the analysis in the Amazon Quick Sight console.</p>
+            parameters (capo_quicksight.types.parameters.Parameters, optional): <p>The parameter names and override values that you want to use. An analysis can have any parameter type, and some parameters might accept multiple values. </p>
+            source_entity (capo_quicksight.types.analysis_source_entity.AnalysisSourceEntity, optional): <p>A source entity to use for the analysis that you're updating. This metadata structure contains details that describe a source template and one or more datasets or topics.</p>
+            theme_arn (str, optional): <p>The Amazon Resource Name (ARN) for the theme to apply to the analysis that you're creating. To see the theme in the Amazon Quick Sight console, make sure that you have access to it.</p>
+            definition (capo_quicksight.types.analysis_definition.AnalysisDefinition, optional): <p>The definition of an analysis.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>The option to relax the validation needed to update an analysis with definition objects. This skips the validation step for specific errors.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -19860,10 +19860,10 @@ class AsyncQuickSightClient:
         """<p>Updates the read and write permissions for an analysis.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the analysis whose permissions you're updating. You must be using the Amazon Web Services account that the analysis is in.</p>
-            analysis_id: <p>The ID of the analysis whose permissions you're updating. The ID is part of the analysis URL.</p>
-            grant_permissions: <p>A structure that describes the permissions to add and the principal to add them to.</p>
-            revoke_permissions: <p>A structure that describes the permissions to remove and the principal to remove them from.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the analysis whose permissions you're updating. You must be using the Amazon Web Services account that the analysis is in.</p>
+            analysis_id (str): <p>The ID of the analysis whose permissions you're updating. The ID is part of the analysis URL.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A structure that describes the permissions to add and the principal to add them to.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A structure that describes the permissions to remove and the principal to remove them from.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -19921,8 +19921,8 @@ class AsyncQuickSightClient:
         """<p>Updates an Quick application with a token exchange grant. This operation only supports Quick applications that are registered with IAM Identity Center.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account to be updated with a token exchange grant.</p>
-            namespace: <p>The namespace of the Quick application.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account to be updated with a token exchange grant.</p>
+            namespace (str): <p>The namespace of the Quick application.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19986,11 +19986,11 @@ class AsyncQuickSightClient:
         """<p>Updates the resource permissions for an app. You can grant or revoke permissions and, optionally, change the app's visibility.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the app.</p>
-            app_id: <p>The ID of the app.</p>
-            grant_permissions: <p>The permissions that you want to grant on the app.</p>
-            revoke_permissions: <p>The permissions that you want to revoke from the app.</p>
-            visibility: <p>The visibility to set for the app. Currently, only <code>PRIVATE</code> is accepted, which removes public (anonymous) access from the app. If you don't specify a value, the app's visibility is unchanged. Setting an app to <code>PUBLIC</code> through this operation is not supported.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the app.</p>
+            app_id (str): <p>The ID of the app.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to grant on the app.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to revoke from the app.</p>
+            visibility (capo_quicksight.types.app_visibility.AppVisibility, optional): <p>The visibility to set for the app. Currently, only <code>PRIVATE</code> is accepted, which removes public (anonymous) access from the app. If you don't specify a value, the app's visibility is unchanged. Setting an app to <code>PUBLIC</code> through this operation is not supported.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20064,13 +20064,13 @@ class AsyncQuickSightClient:
         """<p>Updates an approval policy in Quick Sight.</p>
 
         Args:
-            policy_id: <p>The unique identifier of the approval policy to update.</p>
-            name: <p>The name of the approval policy.</p>
-            description: <p>A description of the approval policy.</p>
-            actions: <p>The list of governed actions that trigger the approval workflow.</p>
-            asset_types: <p>The list of asset types that the approval policy applies to.</p>
-            applicable_to: <p>The scoping configuration that determines who the approval policy applies to.</p>
-            approval_groups: <p>The list of group ARNs whose members can approve requests.</p>
+            policy_id (str): <p>The unique identifier of the approval policy to update.</p>
+            name (str, optional): <p>The name of the approval policy.</p>
+            description (str, optional): <p>A description of the approval policy.</p>
+            actions (list[capo_quicksight.types.governed_action.GovernedAction], optional): <p>The list of governed actions that trigger the approval workflow.</p>
+            asset_types (list[capo_quicksight.types.asset_type.AssetType], optional): <p>The list of asset types that the approval policy applies to.</p>
+            applicable_to (capo_quicksight.types.applicable_to.ApplicableTo, optional): <p>The scoping configuration that determines who the approval policy applies to.</p>
+            approval_groups (list[str], optional): <p>The list of group ARNs whose members can approve requests.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20137,9 +20137,9 @@ class AsyncQuickSightClient:
         """<p>Updates a brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
-            brand_definition: <p>The definition of the brand.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
+            brand_definition (capo_quicksight.types.brand_definition.BrandDefinition, optional): <p>The definition of the brand.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20194,8 +20194,8 @@ class AsyncQuickSightClient:
         """<p>Updates a brand assignment.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
-            brand_arn: <p>The Amazon Resource Name (ARN) of the brand.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand assignment.</p>
+            brand_arn (str): <p>The Amazon Resource Name (ARN) of the brand.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20249,9 +20249,9 @@ class AsyncQuickSightClient:
         """<p>Updates the published version of a brand.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that owns the brand.</p>
-            brand_id: <p>The ID of the Quick brand.</p>
-            version_id: <p>The ID of the published version.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that owns the brand.</p>
+            brand_id (str): <p>The ID of the Quick brand.</p>
+            version_id (str): <p>The ID of the published version.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20309,10 +20309,10 @@ class AsyncQuickSightClient:
         """<p>Updates a custom permissions profile.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want to update.</p>
-            custom_permissions_name: <p>The name of the custom permissions profile that you want to update.</p>
-            capabilities: <p>A set of actions to include in the custom permissions profile.</p>
-            governance: <p>The governance configuration for the custom permissions profile. The <code>UpdateCustomPermissions</code> operation replaces all existing <code>Capabilities</code> and <code>Governance</code> values. If you omit this parameter, Amazon Quick removes governance from the profile and the existing custom permission behavior applies.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permissions profile that you want to update.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions profile that you want to update.</p>
+            capabilities (capo_quicksight.types.capabilities.Capabilities, optional): <p>A set of actions to include in the custom permissions profile.</p>
+            governance (capo_quicksight.types.governance.Governance, optional): <p>The governance configuration for the custom permissions profile. The <code>UpdateCustomPermissions</code> operation replaces all existing <code>Capabilities</code> and <code>Governance</code> values. If you omit this parameter, Amazon Quick removes governance from the profile and the existing custom permission behavior applies.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20389,16 +20389,16 @@ class AsyncQuickSightClient:
         """<p>Updates a dashboard in an Amazon Web Services account.</p> <note> <p>Updating a Dashboard creates a new dashboard version but does not immediately publish the new version. You can update the published version of a dashboard by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateDashboardPublishedVersion.html">UpdateDashboardPublishedVersion</a> </code> API operation.</p> </note>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're updating.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            name: <p>The display name of the dashboard.</p>
-            source_entity: <p>The entity that you are using as a source when you update the dashboard. In <code>SourceEntity</code>, you specify the type of object you're using as source. You can only update a dashboard from a template, so you use a <code>SourceTemplate</code> entity. If you need to update a dashboard from an analysis, first convert the analysis to a template by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a> </code> API operation. For <code>SourceTemplate</code>, specify the Amazon Resource Name (ARN) of the source template. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Amazon Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p>
-            parameters: <p>A structure that contains the parameters of the dashboard. These are parameter overrides for a dashboard. A dashboard can have any type of parameters, and some parameters might accept multiple values.</p>
-            version_description: <p>A description for the first version of the dashboard being created.</p>
-            dashboard_publish_options: <p>Options for publishing the dashboard when you create it:</p> <ul> <li> <p> <code>AvailabilityStatus</code> for <code>AdHocFilteringOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. When this is set to <code>DISABLED</code>, Amazon Quick Sight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExportToCSVOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The visual option to export data to .CSV format isn't enabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>VisibilityState</code> for <code>SheetControlsOption</code> - This visibility state can be either <code>COLLAPSED</code> or <code>EXPANDED</code>. This option is <code>COLLAPSED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>QuickSuiteActionsOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. Features related to Actions in Amazon Quick Suite on dashboards are disabled when this is set to <code>DISABLED</code>. This option is <code>DISABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExecutiveSummaryOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to build an executive summary is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>DataStoriesSharingOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to share a data story is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> </ul>
-            theme_arn: <p>The Amazon Resource Name (ARN) of the theme that is being used for this dashboard. If you add a value for this field, it overrides the value that was originally associated with the entity. The theme ARN must exist in the same Amazon Web Services account where you create the dashboard.</p>
-            definition: <p>The definition of a dashboard.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
-            validation_strategy: <p>The option to relax the validation needed to update a dashboard with definition objects. This skips the validation step for specific errors.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're updating.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            name (str): <p>The display name of the dashboard.</p>
+            source_entity (capo_quicksight.types.dashboard_source_entity.DashboardSourceEntity, optional): <p>The entity that you are using as a source when you update the dashboard. In <code>SourceEntity</code>, you specify the type of object you're using as source. You can only update a dashboard from a template, so you use a <code>SourceTemplate</code> entity. If you need to update a dashboard from an analysis, first convert the analysis to a template by using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CreateTemplate.html">CreateTemplate</a> </code> API operation. For <code>SourceTemplate</code>, specify the Amazon Resource Name (ARN) of the source template. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Amazon Quick Sight-supported Amazon Web Services Region. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p>
+            parameters (capo_quicksight.types.parameters.Parameters, optional): <p>A structure that contains the parameters of the dashboard. These are parameter overrides for a dashboard. A dashboard can have any type of parameters, and some parameters might accept multiple values.</p>
+            version_description (str, optional): <p>A description for the first version of the dashboard being created.</p>
+            dashboard_publish_options (capo_quicksight.types.dashboard_publish_options.DashboardPublishOptions, optional): <p>Options for publishing the dashboard when you create it:</p> <ul> <li> <p> <code>AvailabilityStatus</code> for <code>AdHocFilteringOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. When this is set to <code>DISABLED</code>, Amazon Quick Sight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExportToCSVOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The visual option to export data to .CSV format isn't enabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default. </p> </li> <li> <p> <code>VisibilityState</code> for <code>SheetControlsOption</code> - This visibility state can be either <code>COLLAPSED</code> or <code>EXPANDED</code>. This option is <code>COLLAPSED</code> by default. </p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>QuickSuiteActionsOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. Features related to Actions in Amazon Quick Suite on dashboards are disabled when this is set to <code>DISABLED</code>. This option is <code>DISABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>ExecutiveSummaryOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to build an executive summary is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> <li> <p> <code>AvailabilityStatus</code> for <code>DataStoriesSharingOption</code> - This status can be either <code>ENABLED</code> or <code>DISABLED</code>. The option to share a data story is disabled when this is set to <code>DISABLED</code>. This option is <code>ENABLED</code> by default.</p> </li> </ul>
+            theme_arn (str, optional): <p>The Amazon Resource Name (ARN) of the theme that is being used for this dashboard. If you add a value for this field, it overrides the value that was originally associated with the entity. The theme ARN must exist in the same Amazon Web Services account where you create the dashboard.</p>
+            definition (capo_quicksight.types.dashboard_version_definition.DashboardVersionDefinition, optional): <p>The definition of a dashboard.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>The option to relax the validation needed to update a dashboard with definition objects. This skips the validation step for specific errors.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -20478,9 +20478,9 @@ class AsyncQuickSightClient:
         """<p>Updates the linked analyses on a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard whose links you want to update.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            link_entities: <p> list of analysis Amazon Resource Names (ARNs) to be linked to the dashboard.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard whose links you want to update.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            link_entities (list[str]): <p> list of analysis Amazon Resource Names (ARNs) to be linked to the dashboard.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20547,12 +20547,12 @@ class AsyncQuickSightClient:
         """<p>Updates read and write permissions on a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard whose permissions you're updating.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            grant_permissions: <p>The permissions that you want to grant on this resource.</p>
-            revoke_permissions: <p>The permissions that you want to revoke from this resource.</p>
-            grant_link_permissions: <p>Grants link permissions to all users in a defined namespace.</p>
-            revoke_link_permissions: <p>Revokes link permissions from all users in a defined namespace.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard whose permissions you're updating.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to grant on this resource.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to revoke from this resource.</p>
+            grant_link_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>Grants link permissions to all users in a defined namespace.</p>
+            revoke_link_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>Revokes link permissions from all users in a defined namespace.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -20615,9 +20615,9 @@ class AsyncQuickSightClient:
         """<p>Updates the published version of a dashboard.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard that you're updating.</p>
-            dashboard_id: <p>The ID for the dashboard.</p>
-            version_number: <p>The version number of the dashboard.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard that you're updating.</p>
+            dashboard_id (str): <p>The ID for the dashboard.</p>
+            version_number (int): <p>The version number of the dashboard.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -20671,8 +20671,8 @@ class AsyncQuickSightClient:
         """<p>Updates a Dashboard QA configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the dashboard QA configuration that you want to update.</p>
-            dashboards_qa_status: <p>The status of dashboards QA configuration that you want to update.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the dashboard QA configuration that you want to update.</p>
+            dashboards_qa_status (capo_quicksight.types.dashboards_qa_status.DashboardsQAStatus): <p>The status of dashboards QA configuration that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20764,22 +20764,22 @@ class AsyncQuickSightClient:
         """<p>Updates a dataset. Partial updates are not supported by this operation.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID for the dataset that you want to update. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            name: <p>The display name for the dataset.</p>
-            physical_table_map: <p>Declares the physical tables that are available in the underlying data sources.</p>
-            logical_table_map: <p>Configures the combination and transformation of the data from the physical tables. This parameter is used with the legacy data preparation experience.</p>
-            import_mode: <p>Indicates whether you want to import the data into SPICE.</p>
-            column_groups: <p>Groupings of columns that work together in certain Amazon Quick Sight features. Currently, only geospatial hierarchy is supported.</p>
-            field_folders: <p>The folder that contains fields and nested subfolders for your dataset.</p>
-            row_level_permission_data_set: <p>The row-level security configuration for the data you want to create. This parameter is used with the legacy data preparation experience.</p>
-            row_level_permission_tag_configuration: <p>The configuration of tags on a dataset to set row-level security. Row-level security tags are currently supported for anonymous embedding only. This parameter is used with the legacy data preparation experience.</p>
-            column_level_permission_rules: <p>A set of one or more definitions of a <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ColumnLevelPermissionRule.html">ColumnLevelPermissionRule</a> </code>.</p>
-            dataset_parameters: <p>The parameter declarations of the dataset.</p>
-            performance_configuration: <p>The configuration for the performance optimization of the dataset that contains a <code>UniqueKey</code> configuration.</p>
-            data_prep_configuration: <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
-            semantic_model_configuration: <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
-            unmaterialized_calculated_columns: <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID for the dataset that you want to update. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            name (str): <p>The display name for the dataset.</p>
+            physical_table_map (dict[str, capo_quicksight.types.physical_table.PhysicalTable]): <p>Declares the physical tables that are available in the underlying data sources.</p>
+            logical_table_map (dict[str, capo_quicksight.types.logical_table.LogicalTable], optional): <p>Configures the combination and transformation of the data from the physical tables. This parameter is used with the legacy data preparation experience.</p>
+            import_mode (capo_quicksight.types.data_set_import_mode.DataSetImportMode): <p>Indicates whether you want to import the data into SPICE.</p>
+            column_groups (list[capo_quicksight.types.column_group.ColumnGroup], optional): <p>Groupings of columns that work together in certain Amazon Quick Sight features. Currently, only geospatial hierarchy is supported.</p>
+            field_folders (dict[str, capo_quicksight.types.field_folder.FieldFolder], optional): <p>The folder that contains fields and nested subfolders for your dataset.</p>
+            row_level_permission_data_set (capo_quicksight.types.row_level_permission_data_set.RowLevelPermissionDataSet, optional): <p>The row-level security configuration for the data you want to create. This parameter is used with the legacy data preparation experience.</p>
+            row_level_permission_tag_configuration (capo_quicksight.types.row_level_permission_tag_configuration.RowLevelPermissionTagConfiguration, optional): <p>The configuration of tags on a dataset to set row-level security. Row-level security tags are currently supported for anonymous embedding only. This parameter is used with the legacy data preparation experience.</p>
+            column_level_permission_rules (list[capo_quicksight.types.column_level_permission_rule.ColumnLevelPermissionRule], optional): <p>A set of one or more definitions of a <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ColumnLevelPermissionRule.html">ColumnLevelPermissionRule</a> </code>.</p>
+            dataset_parameters (list[capo_quicksight.types.dataset_parameter.DatasetParameter], optional): <p>The parameter declarations of the dataset.</p>
+            performance_configuration (capo_quicksight.types.performance_configuration.PerformanceConfiguration, optional): <p>The configuration for the performance optimization of the dataset that contains a <code>UniqueKey</code> configuration.</p>
+            data_prep_configuration (capo_quicksight.types.data_prep_configuration.DataPrepConfiguration, optional): <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
+            semantic_model_configuration (capo_quicksight.types.semantic_model_configuration.SemanticModelConfiguration, optional): <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
+            unmaterialized_calculated_columns (list[capo_quicksight.types.unmaterialized_calculated_column.UnmaterializedCalculatedColumn], optional): <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20882,10 +20882,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions on a dataset.</p> <p>The permissions resource is <code>arn:aws:quicksight:region:aws-account-id:dataset/data-set-id</code>.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_set_id: <p>The ID for the dataset whose permissions you want to update. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            grant_permissions: <p>The resource permissions that you want to grant to the dataset.</p>
-            revoke_permissions: <p>The resource permissions that you want to revoke from the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_set_id (str): <p>The ID for the dataset whose permissions you want to update. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to grant to the dataset.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to revoke from the dataset.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -20955,13 +20955,13 @@ class AsyncQuickSightClient:
         """<p>Updates a data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
-            name: <p>A display name for the data source.</p>
-            data_source_parameters: <p>The parameters that Amazon Quick Sight uses to connect to your underlying source.</p>
-            credentials: <p>The credentials that Amazon Quick Sight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.</p>
-            vpc_connection_properties: <p>Use this parameter only when you want Amazon Quick Sight to use a VPC connection when connecting to your underlying source.</p>
-            ssl_properties: <p>Secure Socket Layer (SSL) properties that apply when Amazon Quick Sight connects to your underlying source.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
+            name (str): <p>A display name for the data source.</p>
+            data_source_parameters (capo_quicksight.types.data_source_parameters.DataSourceParameters, optional): <p>The parameters that Amazon Quick Sight uses to connect to your underlying source.</p>
+            credentials (capo_quicksight.types.data_source_credentials.DataSourceCredentials, optional): <p>The credentials that Amazon Quick Sight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.</p>
+            vpc_connection_properties (capo_quicksight.types.vpc_connection_properties.VpcConnectionProperties, optional): <p>Use this parameter only when you want Amazon Quick Sight to use a VPC connection when connecting to your underlying source.</p>
+            ssl_properties (capo_quicksight.types.ssl_properties.SslProperties, optional): <p>Secure Socket Layer (SSL) properties that apply when Amazon Quick Sight connects to your underlying source.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21040,10 +21040,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions to a data source.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            data_source_id: <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
-            grant_permissions: <p>A list of resource permissions that you want to grant on the data source.</p>
-            revoke_permissions: <p>A list of resource permissions that you want to revoke on the data source.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            data_source_id (str): <p>The ID of the data source. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. </p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions that you want to grant on the data source.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions that you want to revoke on the data source.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21101,9 +21101,9 @@ class AsyncQuickSightClient:
         """<p>Updates a Amazon Q Business application that is linked to a Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Quick Sight account that is connected to the Amazon Q Business application that you want to update.</p>
-            namespace: <p>The Quick Sight namespace that contains the linked Amazon Q Business application. If this field is left blank, the default namespace is used. Currently, the default namespace is the only valid value for this parameter.</p>
-            application_id: <p>The ID of the Amazon Q Business application that you want to update.</p>
+            aws_account_id (str): <p>The ID of the Quick Sight account that is connected to the Amazon Q Business application that you want to update.</p>
+            namespace (str, optional): <p>The Quick Sight namespace that contains the linked Amazon Q Business application. If this field is left blank, the default namespace is used. Currently, the default namespace is the only valid value for this parameter.</p>
+            application_id (str): <p>The ID of the Amazon Q Business application that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21169,13 +21169,13 @@ class AsyncQuickSightClient:
         """<p>Updates an existing DLP setting configuration in an Amazon Web Services account. Fields that are omitted from the request retain their current values.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to update.</p>
-            dlp_setting_id: <p>The ID of the DLP setting that you want to update.</p>
-            name: <p>An updated display name for the DLP setting.</p>
-            provider_type: <p>An updated DLP provider type. Currently, the only supported value is <code>MICROSOFT_PURVIEW</code>.</p>
-            provider_config: <p>An updated provider-specific configuration for the DLP integration. This is a union type structure. For this structure to be valid, only one of the attributes can be defined.</p>
-            provider_outage_action: <p>An updated behavior to apply when the DLP provider is unreachable. Valid values are <code>ALLOW</code>, <code>WARN</code>, and <code>BLOCK</code>.</p>
-            enabled: <p>Specifies whether DLP enforcement is active for this setting. Set to <code>true</code> to enable enforcement, or <code>false</code> to disable it.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the DLP setting that you want to update.</p>
+            dlp_setting_id (str): <p>The ID of the DLP setting that you want to update.</p>
+            name (str, optional): <p>An updated display name for the DLP setting.</p>
+            provider_type (capo_quicksight.types.dlp_provider_type.DlpProviderType, optional): <p>An updated DLP provider type. Currently, the only supported value is <code>MICROSOFT_PURVIEW</code>.</p>
+            provider_config (capo_quicksight.types.provider_config.ProviderConfig, optional): <p>An updated provider-specific configuration for the DLP integration. This is a union type structure. For this structure to be valid, only one of the attributes can be defined.</p>
+            provider_outage_action (capo_quicksight.types.dlp_action.DlpAction, optional): <p>An updated behavior to apply when the DLP provider is unreachable. Valid values are <code>ALLOW</code>, <code>WARN</code>, and <code>BLOCK</code>.</p>
+            enabled (bool, optional): <p>Specifies whether DLP enforcement is active for this setting. Set to <code>true</code> to enable enforcement, or <code>false</code> to disable it.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21248,12 +21248,12 @@ class AsyncQuickSightClient:
         """<p>Updates an existing flow. Supply only the fields you want to change. Updates both DRAFT and PUBLISHED versions. When <code>FlowDefinition</code> is provided, all existing steps are replaced with the new definition.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow that you are updating.</p>
-            flow_id: <p>The unique identifier of the flow to update.</p>
-            name: <p>Updated display name for the flow. Omit to preserve the existing name.</p>
-            description: <p>Updated description for the flow. Omit to preserve the existing description.</p>
-            flow_definition: <p>The definition of the flow, specifying the steps and configurations. This is the flow definition in Quick Flow's internal format. The format is subject to change. When provided, all existing steps are replaced. Omit to preserve the existing definition.</p> <note> <p>Always derive or depend on the flow definition from the <code>DescribeFlow</code> operation to ensure you are working with the latest format.</p> </note>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow that you are updating.</p>
+            flow_id (str): <p>The unique identifier of the flow to update.</p>
+            name (str, optional): <p>Updated display name for the flow. Omit to preserve the existing name.</p>
+            description (str, optional): <p>Updated description for the flow. Omit to preserve the existing description.</p>
+            flow_definition (object, optional): <p>The definition of the flow, specifying the steps and configurations. This is the flow definition in Quick Flow's internal format. The format is subject to change. When provided, all existing steps are replaced. Omit to preserve the existing definition.</p> <note> <p>Always derive or depend on the flow definition from the <code>DescribeFlow</code> operation to ensure you are working with the latest format.</p> </note>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21329,10 +21329,10 @@ class AsyncQuickSightClient:
         """<p>Updates permissions against principals on a flow.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the flow you are updating permissions against.</p>
-            flow_id: <p>The unique identifier of the flow to update permissions for.</p>
-            grant_permissions: <p>The permissions that you want to grant on this flow.</p>
-            revoke_permissions: <p>The permissions that you want to revoke from this flow.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the flow you are updating permissions against.</p>
+            flow_id (str): <p>The unique identifier of the flow to update permissions for.</p>
+            grant_permissions (list[capo_quicksight.types.permission.Permission], optional): <p>The permissions that you want to grant on this flow.</p>
+            revoke_permissions (list[capo_quicksight.types.permission.Permission], optional): <p>The permissions that you want to revoke from this flow.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21388,9 +21388,9 @@ class AsyncQuickSightClient:
         """<p>Updates the name of a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder to update.</p>
-            folder_id: <p>The ID of the folder.</p>
-            name: <p>The name of the folder.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder to update.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            name (str): <p>The name of the folder.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21452,10 +21452,10 @@ class AsyncQuickSightClient:
         """<p>Updates permissions of a folder.</p>
 
         Args:
-            aws_account_id: <p>The ID for the Amazon Web Services account that contains the folder to update.</p>
-            folder_id: <p>The ID of the folder.</p>
-            grant_permissions: <p>The permissions that you want to grant on a resource. Namespace ARNs are not supported <code>Principal</code> values for folder permissions.</p>
-            revoke_permissions: <p>The permissions that you want to revoke from a resource. Namespace ARNs are not supported <code>Principal</code> values for folder permissions.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that contains the folder to update.</p>
+            folder_id (str): <p>The ID of the folder.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to grant on a resource. Namespace ARNs are not supported <code>Principal</code> values for folder permissions.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to revoke from a resource. Namespace ARNs are not supported <code>Principal</code> values for folder permissions.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21517,10 +21517,10 @@ class AsyncQuickSightClient:
         """<p>Changes a group description. </p>
 
         Args:
-            group_name: <p>The name of the group that you want to update.</p>
-            description: <p>The description for the group that you want to update.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace of the group that you want to update.</p>
+            group_name (str): <p>The name of the group that you want to update.</p>
+            description (str, optional): <p>The description for the group that you want to update.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the group is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace of the group that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21583,12 +21583,12 @@ class AsyncQuickSightClient:
         """<p>Updates an existing IAM policy assignment. This operation updates only the optional parameter or parameters that are specified in the request. This overwrites all of the users included in <code>Identities</code>. </p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the IAM policy assignment. </p>
-            assignment_name: <p>The name of the assignment, also called a rule. The name must be unique within the Amazon Web Services account.</p>
-            namespace: <p>The namespace of the assignment.</p>
-            assignment_status: <p>The status of the assignment. Possible values are as follows:</p> <ul> <li> <p> <code>ENABLED</code> - Anything specified in this assignment is used when creating the data source.</p> </li> <li> <p> <code>DISABLED</code> - This assignment isn't used when creating the data source.</p> </li> <li> <p> <code>DRAFT</code> - This assignment is an unfinished draft and isn't used when creating the data source.</p> </li> </ul>
-            policy_arn: <p>The ARN for the IAM policy to apply to the Amazon Quick Sight users and groups specified in this assignment.</p>
-            identities: <p>The Amazon Quick Sight users, groups, or both that you want to assign the policy to.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the IAM policy assignment. </p>
+            assignment_name (str): <p>The name of the assignment, also called a rule. The name must be unique within the Amazon Web Services account.</p>
+            namespace (str): <p>The namespace of the assignment.</p>
+            assignment_status (capo_quicksight.types.assignment_status.AssignmentStatus, optional): <p>The status of the assignment. Possible values are as follows:</p> <ul> <li> <p> <code>ENABLED</code> - Anything specified in this assignment is used when creating the data source.</p> </li> <li> <p> <code>DISABLED</code> - This assignment isn't used when creating the data source.</p> </li> <li> <p> <code>DRAFT</code> - This assignment is an unfinished draft and isn't used when creating the data source.</p> </li> </ul>
+            policy_arn (str, optional): <p>The ARN for the IAM policy to apply to the Amazon Quick Sight users and groups specified in this assignment.</p>
+            identities (dict[str, list[str]], optional): <p>The Amazon Quick Sight users, groups, or both that you want to assign the policy to.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21652,9 +21652,9 @@ class AsyncQuickSightClient:
         """<p>Adds or updates services and authorized targets to configure what the Quick Sight IAM Identity Center application can access.</p> <p>This operation is only supported for Quick Sight accounts using IAM Identity Center</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the identity propagation configuration that you want to update.</p>
-            service: <p>The name of the Amazon Web Services service that contains the authorized targets that you want to add or update.</p>
-            authorized_targets: <p>Specifies a list of application ARNs that represent the authorized targets for a service.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the identity propagation configuration that you want to update.</p>
+            service (capo_quicksight.types.service_type.ServiceType): <p>The name of the Amazon Web Services service that contains the authorized targets that you want to add or update.</p>
+            authorized_targets (list[str], optional): <p>Specifies a list of application ARNs that represent the authorized targets for a service.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21718,12 +21718,12 @@ class AsyncQuickSightClient:
         """<p>Updates an inbound connector. You can change its name, description, status, and configuration. You can't change the connector type after the connector is created.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID of the inbound connector.</p>
-            name: <p>The new name of the inbound connector.</p>
-            description: <p>The new description of the inbound connector.</p>
-            inbound_connector_configuration: <p>The new configuration of the inbound connector. You can't change the <code>InboundConnectorType</code>.</p>
-            inbound_connector_status: <p>The new status of the inbound connector.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID of the inbound connector.</p>
+            name (str, optional): <p>The new name of the inbound connector.</p>
+            description (str, optional): <p>The new description of the inbound connector.</p>
+            inbound_connector_configuration (capo_quicksight.types.inbound_connector_config.InboundConnectorConfig, optional): <p>The new configuration of the inbound connector. You can't change the <code>InboundConnectorType</code>.</p>
+            inbound_connector_status (capo_quicksight.types.inbound_connector_status.InboundConnectorStatus, optional): <p>The new status of the inbound connector.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21790,10 +21790,10 @@ class AsyncQuickSightClient:
         """<p>Associates access control applications with an inbound connector, disassociates them from it, or both. You can add up to 20 associations and remove up to 20 associations in each request. An inbound connector supports up to 6,000 associations.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
-            inbound_connector_id: <p>The ID of the inbound connector.</p>
-            associate_access_control_applications: <p>The ARNs of up to 20 access control applications to associate with the inbound connector. ARNs that are already associated are ignored.</p>
-            disassociate_access_control_applications: <p>The ARNs of up to 20 access control applications to disassociate from the inbound connector. ARNs that aren't associated are ignored.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id (str): <p>The ID of the inbound connector.</p>
+            associate_access_control_applications (list[str], optional): <p>The ARNs of up to 20 access control applications to associate with the inbound connector. ARNs that are already associated are ignored.</p>
+            disassociate_access_control_applications (list[str], optional): <p>The ARNs of up to 20 access control applications to disassociate from the inbound connector. ARNs that aren't associated are ignored.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21867,11 +21867,11 @@ class AsyncQuickSightClient:
         """<p>Updates the content and status of IP rules. Traffic from a source is allowed when the source satisfies either the <code>IpRestrictionRule</code>, <code>VpcIdRestrictionRule</code>, or <code>VpcEndpointIdRestrictionRule</code>. To use this operation, you must provide the entire map of rules. You can use the <code>DescribeIpRestriction</code> operation to get the current rule map.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the IP rules.</p>
-            ip_restriction_rule_map: <p>A map that describes the updated IP rules with CIDR ranges and descriptions.</p>
-            vpc_id_restriction_rule_map: <p>A map of VPC IDs and their corresponding rules. When you configure this parameter, traffic from all VPC endpoints that are present in the specified VPC is allowed.</p>
-            vpc_endpoint_id_restriction_rule_map: <p>A map of allowed VPC endpoint IDs and their corresponding rule descriptions.</p>
-            enabled: <p>A value that specifies whether IP rules are turned on.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the IP rules.</p>
+            ip_restriction_rule_map (dict[str, str], optional): <p>A map that describes the updated IP rules with CIDR ranges and descriptions.</p>
+            vpc_id_restriction_rule_map (dict[str, str], optional): <p>A map of VPC IDs and their corresponding rules. When you configure this parameter, traffic from all VPC endpoints that are present in the specified VPC is allowed.</p>
+            vpc_endpoint_id_restriction_rule_map (dict[str, str], optional): <p>A map of allowed VPC endpoint IDs and their corresponding rule descriptions.</p>
+            enabled (bool, optional): <p>A value that specifies whether IP rules are turned on.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -21933,8 +21933,8 @@ class AsyncQuickSightClient:
         """<p>Updates a customer managed key in a Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the customer managed key registration that you want to update.</p>
-            key_registration: <p>A list of <code>RegisteredCustomerManagedKey</code> objects to be updated to the Quick Sight account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the customer managed key registration that you want to update.</p>
+            key_registration (list[capo_quicksight.types.registered_customer_managed_key.RegisteredCustomerManagedKey]): <p>A list of <code>RegisteredCustomerManagedKey</code> objects to be updated to the Quick Sight account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22003,12 +22003,12 @@ class AsyncQuickSightClient:
         """<p>Updates the properties of an existing knowledge base.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            name: <p>The name of the knowledge base. If you don't specify a name, the existing name is retained.</p>
-            description: <p>A description for the knowledge base. If you don't specify a description, the existing description is retained.</p>
-            is_email_notification_opted_for_ingestion_failures: <p>Specifies whether email notifications are enabled for ingestion failures.</p>
-            access_control_configuration: <p>The access control configuration for the knowledge base. If you don't specify this parameter, the existing setting is retained.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            name (str, optional): <p>The name of the knowledge base. If you don't specify a name, the existing name is retained.</p>
+            description (str, optional): <p>A description for the knowledge base. If you don't specify a description, the existing description is retained.</p>
+            is_email_notification_opted_for_ingestion_failures (bool, optional): <p>Specifies whether email notifications are enabled for ingestion failures.</p>
+            access_control_configuration (capo_quicksight.types.access_control_configuration.AccessControlConfiguration, optional): <p>The access control configuration for the knowledge base. If you don't specify this parameter, the existing setting is retained.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22094,10 +22094,10 @@ class AsyncQuickSightClient:
         """<p>Updates the resource permissions for a knowledge base.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            grant_permissions: <p>The resource permissions that you want to grant on the knowledge base.</p>
-            revoke_permissions: <p>The resource permissions that you want to revoke from the knowledge base.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to grant on the knowledge base.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to revoke from the knowledge base.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22163,12 +22163,12 @@ class AsyncQuickSightClient:
         """<p>Updates the refresh schedule for an Amazon Quick Sight knowledge base. Use this operation to change how often the knowledge base refreshes, or to enable or disable the schedule. Specify the schedule by its <code>ScheduleId</code>. The operation changes only the fields that you provide. Any field that you omit keeps its existing value.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
-            schedule_id: <p>The unique identifier for the refresh schedule to update.</p>
-            schedule_frequency: <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs. If you don't specify this parameter, the schedule keeps its existing frequency.</p>
-            start_time: <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify this parameter, the schedule keeps its existing start time.</p>
-            state: <p>The state of the refresh schedule. A schedule that isn't <code>ENABLED</code> doesn't run refreshes. If you don't specify this parameter, the schedule keeps its existing state.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier for the knowledge base.</p>
+            schedule_id (str): <p>The unique identifier for the refresh schedule to update.</p>
+            schedule_frequency (capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency, optional): <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs. If you don't specify this parameter, the schedule keeps its existing frequency.</p>
+            start_time (datetime.datetime, optional): <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify this parameter, the schedule keeps its existing start time.</p>
+            state (capo_quicksight.types.schedule_state.ScheduleState, optional): <p>The state of the refresh schedule. A schedule that isn't <code>ENABLED</code> doesn't run refreshes. If you don't specify this parameter, the schedule keeps its existing state.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22237,11 +22237,11 @@ class AsyncQuickSightClient:
         """<p>Updates the properties of an existing limits profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier for the limits profile to update.</p>
-            account_id: <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
-            profile_name: <p>A new display name for the limits profile.</p>
-            description: <p>A new description for the limits profile.</p>
-            resource_limits: <p>A map of resource types to their updated limit values.</p>
+            profile_id (str): <p>The unique identifier for the limits profile to update.</p>
+            account_id (str): <p>The ID of the Amazon Web Services account that contains the limits profile.</p>
+            profile_name (str, optional): <p>A new display name for the limits profile.</p>
+            description (str, optional): <p>A new description for the limits profile.</p>
+            resource_limits (dict[capo_quicksight.types.resource_type.ResourceType, capo_quicksight.types.profile_limit_value.ProfileLimitValue], optional): <p>A map of resource types to their updated limit values.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22322,15 +22322,15 @@ class AsyncQuickSightClient:
         """<p>Updates an OAuthClientApplication.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            o_auth_client_application_id: <p>The ID of the OAuthClientApplication that you want to update.</p>
-            name: <p>The display name for the OAuthClientApplication.</p>
-            client_id: <p>The client ID of the OAuth application that is registered with the identity provider.</p>
-            client_secret: <p>The client secret of the OAuth application that is registered with the identity provider.</p>
-            o_auth_token_endpoint_url: <p>The token endpoint URL of the identity provider that is used to obtain access tokens.</p>
-            o_auth_authorization_endpoint_url: <p>The authorization endpoint URL of the identity provider that is used to obtain authorization codes.</p>
-            o_auth_scopes: <p>The OAuth scopes that are requested when the OAuthClientApplication obtains an access token from the identity provider.</p>
-            data_source_type: <p>The type of data source that the OAuthClientApplication is used with. Valid values are <code>SNOWFLAKE</code>.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            o_auth_client_application_id (str): <p>The ID of the OAuthClientApplication that you want to update.</p>
+            name (str): <p>The display name for the OAuthClientApplication.</p>
+            client_id (str, optional): <p>The client ID of the OAuth application that is registered with the identity provider.</p>
+            client_secret (str, optional): <p>The client secret of the OAuth application that is registered with the identity provider.</p>
+            o_auth_token_endpoint_url (str, optional): <p>The token endpoint URL of the identity provider that is used to obtain access tokens.</p>
+            o_auth_authorization_endpoint_url (str, optional): <p>The authorization endpoint URL of the identity provider that is used to obtain authorization codes.</p>
+            o_auth_scopes (str, optional): <p>The OAuth scopes that are requested when the OAuthClientApplication obtains an access token from the identity provider.</p>
+            data_source_type (capo_quicksight.types.data_source_type.DataSourceType, optional): <p>The type of data source that the OAuthClientApplication is used with. Valid values are <code>SNOWFLAKE</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22417,8 +22417,8 @@ class AsyncQuickSightClient:
         """<important> <p>This API controls public sharing settings for your entire Quick Sight account, affecting data security and access. When you enable public sharing:</p> <ul> <li> <p>Dashboards can be shared publicly</p> </li> <li> <p>This setting affects your entire Amazon Web Services account and all Quick Sight users</p> </li> </ul> <p> <b>Before proceeding:</b> Ensure you understand the security implications and have proper IAM permissions configured.</p> </important> <p>Use the <code>UpdatePublicSharingSettings</code> operation to turn on or turn off the public sharing settings of an Amazon Quick Sight dashboard.</p> <p>To use this operation, turn on session capacity pricing for your Amazon Quick Sight account.</p> <p>Before you can turn on public sharing on your account, make sure to give public sharing permissions to an administrative user in the Identity and Access Management (IAM) console. For more information on using IAM with Amazon Quick Sight, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/security_iam_service-with-iam.html">Using Quick with IAM</a> in the <i>Amazon Quick Sight User Guide</i>.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID associated with your Amazon Quick Sight subscription.</p>
-            public_sharing_enabled: <p>A Boolean value that indicates whether public sharing is turned on for an Quick account.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID associated with your Amazon Quick Sight subscription.</p>
+            public_sharing_enabled (bool, optional): <p>A Boolean value that indicates whether public sharing is turned on for an Quick account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22472,8 +22472,8 @@ class AsyncQuickSightClient:
         """<p>Updates a personalization configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account account that contains the personalization configuration that the user wants to update.</p>
-            personalization_mode: <p>An option to allow Amazon Quick Sight to customize data stories with user specific metadata, specifically location and job information, in your IAM Identity Center instance.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account account that contains the personalization configuration that the user wants to update.</p>
+            personalization_mode (capo_quicksight.types.personalization_mode.PersonalizationMode): <p>An option to allow Amazon Quick Sight to customize data stories with user specific metadata, specifically location and job information, in your IAM Identity Center instance.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22527,8 +22527,8 @@ class AsyncQuickSightClient:
         """<p>Updates the state of a Quick Sight Q Search configuration.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight Q Search configuration that you want to update.</p>
-            q_search_status: <p>The status of the Quick Sight Q Search configuration that the user wants to update.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick Sight Q Search configuration that you want to update.</p>
+            q_search_status (capo_quicksight.types.q_search_status.QSearchStatus): <p>The status of the Quick Sight Q Search configuration that the user wants to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22582,9 +22582,9 @@ class AsyncQuickSightClient:
         """<p>Updates a refresh schedule for a dataset.</p>
 
         Args:
-            data_set_id: <p>The ID of the dataset.</p>
-            aws_account_id: <p>The Amazon Web Services account ID.</p>
-            schedule: <p>The refresh schedule.</p>
+            data_set_id (str): <p>The ID of the dataset.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID.</p>
+            schedule (capo_quicksight.types.refresh_schedule.RefreshSchedule): <p>The refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22640,9 +22640,9 @@ class AsyncQuickSightClient:
         """<p>Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services account. To use this operation, you must have the <code>quicksight:UpdateResourcePermissions</code> and <code>iam:PassRole</code> permissions.</p> <p>Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region). You can switch from a role managed by Amazon Quick Sight to a customer-managed role, or replace one customer-managed role with another. You can't use this operation to switch back to a role managed by Amazon Quick Sight.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account whose service role configuration you want to update.</p>
-            role_type: <p>The type of service role that you want Amazon Quick Sight to use. The only supported value for this operation is <code>CUSTOMER_MANAGED</code>. Requests that specify <code>QUICKSIGHT_MANAGED</code> are rejected.</p>
-            customer_managed_role_arn: <p>The ARN of the customer-managed role that you want Amazon Quick Sight to use. To use this operation, you must have the <code>iam:PassRole</code> permission for the role.</p> <p>Configure the role as follows:</p> <ul> <li> <p>The role must belong to the Amazon Web Services account specified by <code>AwsAccountId</code>.</p> </li> <li> <p>Configure the role trust policy to allow the Amazon Quick Sight service principal to call <code>sts:AssumeRole</code>.</p> </li> <li> <p>Attach a permissions policy that allows access to the resources that you want Amazon Quick Sight to use.</p> </li> <li> <p>To use features that rely on session tags, configure the role trust policy to allow the Amazon Quick Sight service principal to call <code>sts:TagSession</code>.</p> </li> </ul> <p>If the role doesn't exist or its trust policy doesn't allow <code>sts:AssumeRole</code>, the request returns an <code>AccessDeniedException</code>.</p> <p>When you call this operation, Amazon Quick Sight attempts to assume the role with session tags and records whether the attempt succeeds. If you later add or remove <code>sts:TagSession</code> from the trust policy, call this operation again with the same role ARN to refresh the stored capability.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account whose service role configuration you want to update.</p>
+            role_type (capo_quicksight.types.service_role_type.ServiceRoleType): <p>The type of service role that you want Amazon Quick Sight to use. The only supported value for this operation is <code>CUSTOMER_MANAGED</code>. Requests that specify <code>QUICKSIGHT_MANAGED</code> are rejected.</p>
+            customer_managed_role_arn (str): <p>The ARN of the customer-managed role that you want Amazon Quick Sight to use. To use this operation, you must have the <code>iam:PassRole</code> permission for the role.</p> <p>Configure the role as follows:</p> <ul> <li> <p>The role must belong to the Amazon Web Services account specified by <code>AwsAccountId</code>.</p> </li> <li> <p>Configure the role trust policy to allow the Amazon Quick Sight service principal to call <code>sts:AssumeRole</code>.</p> </li> <li> <p>Attach a permissions policy that allows access to the resources that you want Amazon Quick Sight to use.</p> </li> <li> <p>To use features that rely on session tags, configure the role trust policy to allow the Amazon Quick Sight service principal to call <code>sts:TagSession</code>.</p> </li> </ul> <p>If the role doesn't exist or its trust policy doesn't allow <code>sts:AssumeRole</code>, the request returns an <code>AccessDeniedException</code>.</p> <p>When you call this operation, Amazon Quick Sight attempts to assume the role with session tags and records whether the attempt succeeds. If you later add or remove <code>sts:TagSession</code> from the trust policy, call this operation again with the same role ARN to refresh the stored capability.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22697,10 +22697,10 @@ class AsyncQuickSightClient:
         """<p>Updates the custom permissions that are associated with a role.</p>
 
         Args:
-            custom_permissions_name: <p>The name of the custom permission that you want to update the role with.</p>
-            role: <p>The name of role tht you want to update.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace that contains the role that you want to update.</p>
+            custom_permissions_name (str): <p>The name of the custom permission that you want to update the role with.</p>
+            role (capo_quicksight.types.role.Role): <p>The name of role tht you want to update.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that you want to create a group in. The Amazon Web Services account ID that you provide must be the same Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace that contains the role that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22758,10 +22758,10 @@ class AsyncQuickSightClient:
         """<p>Updates a self-upgrade request for a Quick user by approving, denying, or verifying the request.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the self-upgrade request.</p>
-            namespace: <p>The Quick namespace for the self-upgrade request.</p>
-            upgrade_request_id: <p>The ID of the self-upgrade request to update.</p>
-            action: <p>The action to perform on the self-upgrade request. Valid values are <code>APPROVE</code>, <code>DENY</code>, or <code>VERIFY</code>.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the self-upgrade request.</p>
+            namespace (str): <p>The Quick namespace for the self-upgrade request.</p>
+            upgrade_request_id (str): <p>The ID of the self-upgrade request to update.</p>
+            action (capo_quicksight.types.self_upgrade_admin_action.SelfUpgradeAdminAction): <p>The action to perform on the self-upgrade request. Valid values are <code>APPROVE</code>, <code>DENY</code>, or <code>VERIFY</code>.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22820,9 +22820,9 @@ class AsyncQuickSightClient:
         """<p>Updates the self-upgrade configuration for a Quick account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick self-upgrade configuration that you want to update.</p>
-            namespace: <p>The Quick namespace that you want to update the Quick self-upgrade configuration for.</p>
-            self_upgrade_status: <p>The self-upgrade status that you want to set for the Quick account.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the Quick self-upgrade configuration that you want to update.</p>
+            namespace (str): <p>The Quick namespace that you want to update the Quick self-upgrade configuration for.</p>
+            self_upgrade_status (capo_quicksight.types.self_upgrade_status.SelfUpgradeStatus): <p>The self-upgrade status that you want to set for the Quick account.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22882,10 +22882,10 @@ class AsyncQuickSightClient:
         """<p>Updates the metadata of an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to update.</p>
-            name: <p>A new display name for the space.</p>
-            description: <p>A new description for the space.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to update.</p>
+            name (str, optional): <p>A new display name for the space.</p>
+            description (str, optional): <p>A new description for the space.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -22956,10 +22956,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions for an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to update permissions for.</p>
-            grant_permissions: <p>The permissions that you want to grant on the space.</p>
-            revoke_permissions: <p>The permissions that you want to revoke from the space.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to update permissions for.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to grant on the space.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The permissions that you want to revoke from the space.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23024,10 +23024,10 @@ class AsyncQuickSightClient:
         """<p>Adds or removes resources from an Amazon QuickSight space.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the space.</p>
-            space_id: <p>The ID of the space that you want to update resources for.</p>
-            add_resources: <p>A list of resources to add to the space.</p>
-            remove_resources: <p>A list of resources to remove from the space.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the space.</p>
+            space_id (str): <p>The ID of the space that you want to update resources for.</p>
+            add_resources (list[capo_quicksight.types.space_resource_operation.SpaceResourceOperation], optional): <p>A list of resources to add to the space.</p>
+            remove_resources (list[capo_quicksight.types.space_resource_operation.SpaceResourceOperation], optional): <p>A list of resources to remove from the space.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23086,8 +23086,8 @@ class AsyncQuickSightClient:
         """<p>Updates the SPICE capacity configuration for a Quick Sight account.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the SPICE configuration that you want to update.</p>
-            purchase_mode: <p>Determines how SPICE capacity can be purchased. The following options are available. </p> <ul> <li> <p> <code>MANUAL</code>: SPICE capacity can only be purchased manually.</p> </li> <li> <p> <code>AUTO_PURCHASE</code>: Extra SPICE capacity is automatically purchased on your behalf as needed. SPICE capacity can also be purchased manually with this option.</p> </li> </ul>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the SPICE configuration that you want to update.</p>
+            purchase_mode (capo_quicksight.types.purchase_mode.PurchaseMode): <p>Determines how SPICE capacity can be purchased. The following options are available. </p> <ul> <li> <p> <code>MANUAL</code>: SPICE capacity can only be purchased manually.</p> </li> <li> <p> <code>AUTO_PURCHASE</code>: Extra SPICE capacity is automatically purchased on your behalf as needed. SPICE capacity can also be purchased manually with this option.</p> </li> </ul>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23152,13 +23152,13 @@ class AsyncQuickSightClient:
         """<p>Updates a template from an existing Amazon Quick Sight analysis or another template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template that you're updating.</p>
-            template_id: <p>The ID for the template.</p>
-            source_entity: <p>The entity that you are using as a source when you update the template. In <code>SourceEntity</code>, you specify the type of object you're using as source: <code>SourceTemplate</code> for a template or <code>SourceAnalysis</code> for an analysis. Both of these require an Amazon Resource Name (ARN). For <code>SourceTemplate</code>, specify the ARN of the source template. For <code>SourceAnalysis</code>, specify the ARN of the source analysis. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Quick Sight-supported Amazon Web Services Region;. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> or <code>SourceAnalysis</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p>
-            version_description: <p>A description of the current template version that is being updated. Every time you call <code>UpdateTemplate</code>, you create a new version of the template. Each version of the template maintains a description of the version in the <code>VersionDescription</code> field.</p>
-            name: <p>The name for the template.</p>
-            definition: <p>The definition of a template.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
-            validation_strategy: <p>The option to relax the validation needed to update a template with definition objects. This skips the validation step for specific errors.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template that you're updating.</p>
+            template_id (str): <p>The ID for the template.</p>
+            source_entity (capo_quicksight.types.template_source_entity.TemplateSourceEntity, optional): <p>The entity that you are using as a source when you update the template. In <code>SourceEntity</code>, you specify the type of object you're using as source: <code>SourceTemplate</code> for a template or <code>SourceAnalysis</code> for an analysis. Both of these require an Amazon Resource Name (ARN). For <code>SourceTemplate</code>, specify the ARN of the source template. For <code>SourceAnalysis</code>, specify the ARN of the source analysis. The <code>SourceTemplate</code> ARN can contain any Amazon Web Services account and any Quick Sight-supported Amazon Web Services Region;. </p> <p>Use the <code>DataSetReferences</code> entity within <code>SourceTemplate</code> or <code>SourceAnalysis</code> to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder. Use the <code>TopicReferences</code> entity to list the replacement topics for the topic placeholders listed in the original. The schema in each topic must match its placeholder.</p>
+            version_description (str, optional): <p>A description of the current template version that is being updated. Every time you call <code>UpdateTemplate</code>, you create a new version of the template. Each version of the template maintains a description of the version in the <code>VersionDescription</code> field.</p>
+            name (str, optional): <p>The name for the template.</p>
+            definition (capo_quicksight.types.template_version_definition.TemplateVersionDefinition, optional): <p>The definition of a template.</p> <p>A definition is the data model of all features in a Dashboard, Template, or Analysis.</p>
+            validation_strategy (capo_quicksight.types.validation_strategy.ValidationStrategy, optional): <p>The option to relax the validation needed to update a template with definition objects. This skips the validation step for specific errors.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -23235,10 +23235,10 @@ class AsyncQuickSightClient:
         """<p>Updates the template alias of a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template alias that you're updating.</p>
-            template_id: <p>The ID for the template.</p>
-            alias_name: <p>The alias of the template that you want to update. If you name a specific alias, you update the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
-            template_version_number: <p>The version number of the template.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template alias that you're updating.</p>
+            template_id (str): <p>The ID for the template.</p>
+            alias_name (str): <p>The alias of the template that you want to update. If you name a specific alias, you update the version that the alias points to. You can specify the latest version of the template by providing the keyword <code>$LATEST</code> in the <code>AliasName</code> parameter. The keyword <code>$PUBLISHED</code> doesn't apply to templates.</p>
+            template_version_number (int): <p>The version number of the template.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -23298,10 +23298,10 @@ class AsyncQuickSightClient:
         """<p>Updates the resource permissions for a template.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the template.</p>
-            template_id: <p>The ID for the template.</p>
-            grant_permissions: <p>A list of resource permissions to be granted on the template. </p>
-            revoke_permissions: <p>A list of resource permissions to be revoked from the template. </p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the template.</p>
+            template_id (str): <p>The ID for the template.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions to be granted on the template. </p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions to be revoked from the template. </p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -23367,12 +23367,12 @@ class AsyncQuickSightClient:
         """<p>Updates a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme that you're updating.</p>
-            theme_id: <p>The ID for the theme.</p>
-            name: <p>The name for the theme.</p>
-            base_theme_id: <p>The theme ID, defined by Amazon Quick Sight, that a custom theme inherits from. All themes initially inherit from a default Quick Sight theme.</p>
-            version_description: <p>A description of the theme version that you're updating Every time that you call <code>UpdateTheme</code>, you create a new version of the theme. Each version of the theme maintains a description of the version in <code>VersionDescription</code>.</p>
-            configuration: <p>The theme configuration, which contains the theme display properties.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme that you're updating.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            name (str, optional): <p>The name for the theme.</p>
+            base_theme_id (str): <p>The theme ID, defined by Amazon Quick Sight, that a custom theme inherits from. All themes initially inherit from a default Quick Sight theme.</p>
+            version_description (str, optional): <p>A description of the theme version that you're updating Every time that you call <code>UpdateTheme</code>, you create a new version of the theme. Each version of the theme maintains a description of the version in <code>VersionDescription</code>.</p>
+            configuration (capo_quicksight.types.theme_configuration.ThemeConfiguration, optional): <p>The theme configuration, which contains the theme display properties.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23436,10 +23436,10 @@ class AsyncQuickSightClient:
         """<p>Updates an alias of a theme.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme alias that you're updating.</p>
-            theme_id: <p>The ID for the theme.</p>
-            alias_name: <p>The name of the theme alias that you want to update.</p>
-            theme_version_number: <p>The version number of the theme that the alias should reference.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme alias that you're updating.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            alias_name (str): <p>The name of the theme alias that you want to update.</p>
+            theme_version_number (int): <p>The version number of the theme that the alias should reference.</p>
 
         Raises:
             capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
@@ -23501,10 +23501,10 @@ class AsyncQuickSightClient:
         """<p>Updates the resource permissions for a theme. Permissions apply to the action to grant or revoke permissions on, for example <code>"quicksight:DescribeTheme"</code>.</p> <p>Theme permissions apply in groupings. Valid groupings include the following for the three levels of permissions, which are user, owner, or no permissions: </p> <ul> <li> <p>User</p> <ul> <li> <p> <code>"quicksight:DescribeTheme"</code> </p> </li> <li> <p> <code>"quicksight:DescribeThemeAlias"</code> </p> </li> <li> <p> <code>"quicksight:ListThemeAliases"</code> </p> </li> <li> <p> <code>"quicksight:ListThemeVersions"</code> </p> </li> </ul> </li> <li> <p>Owner</p> <ul> <li> <p> <code>"quicksight:DescribeTheme"</code> </p> </li> <li> <p> <code>"quicksight:DescribeThemeAlias"</code> </p> </li> <li> <p> <code>"quicksight:ListThemeAliases"</code> </p> </li> <li> <p> <code>"quicksight:ListThemeVersions"</code> </p> </li> <li> <p> <code>"quicksight:DeleteTheme"</code> </p> </li> <li> <p> <code>"quicksight:UpdateTheme"</code> </p> </li> <li> <p> <code>"quicksight:CreateThemeAlias"</code> </p> </li> <li> <p> <code>"quicksight:DeleteThemeAlias"</code> </p> </li> <li> <p> <code>"quicksight:UpdateThemeAlias"</code> </p> </li> <li> <p> <code>"quicksight:UpdateThemePermissions"</code> </p> </li> <li> <p> <code>"quicksight:DescribeThemePermissions"</code> </p> </li> </ul> </li> <li> <p>To specify no permissions, omit the permissions list.</p> </li> </ul>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the theme.</p>
-            theme_id: <p>The ID for the theme.</p>
-            grant_permissions: <p>A list of resource permissions to be granted for the theme.</p>
-            revoke_permissions: <p>A list of resource permissions to be revoked from the theme.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the theme.</p>
+            theme_id (str): <p>The ID for the theme.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions to be granted for the theme.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>A list of resource permissions to be revoked from the theme.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23566,10 +23566,10 @@ class AsyncQuickSightClient:
         """<p>Updates a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to update.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            topic: <p>The definition of the topic that you want to update.</p>
-            custom_instructions: <p>Custom instructions for the topic.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to update.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            topic (capo_quicksight.types.topic_details.TopicDetails): <p>The definition of the topic that you want to update.</p>
+            custom_instructions (capo_quicksight.types.custom_instructions.CustomInstructions, optional): <p>Custom instructions for the topic.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23641,10 +23641,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions of a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to update the permissions for.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            grant_permissions: <p>The resource permissions that you want to grant to the topic.</p>
-            revoke_permissions: <p>The resource permissions that you want to revoke from the topic.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to update the permissions for.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to grant to the topic.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to revoke from the topic.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23709,10 +23709,10 @@ class AsyncQuickSightClient:
         """<p>Updates the permissions of a topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to update the permissions for.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            grant_permissions: <p>The resource permissions that you want to grant to the topic.</p>
-            revoke_permissions: <p>The resource permissions that you want to revoke from the topic.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to update the permissions for.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            grant_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to grant to the topic.</p>
+            revoke_permissions (list[capo_quicksight.types.resource_permission.ResourcePermission], optional): <p>The resource permissions that you want to revoke from the topic.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23773,10 +23773,10 @@ class AsyncQuickSightClient:
         """<p>Updates a topic refresh schedule.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic whose refresh schedule you want to update.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            dataset_id: <p>The ID of the dataset.</p>
-            refresh_schedule: <p>The definition of a refresh schedule.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic whose refresh schedule you want to update.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
+            refresh_schedule (capo_quicksight.types.topic_refresh_schedule.TopicRefreshSchedule): <p>The definition of a refresh schedule.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23840,10 +23840,10 @@ class AsyncQuickSightClient:
         """<p>Updates the definition of a Q topic.</p>
 
         Args:
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the topic that you want to update.</p>
-            topic_id: <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
-            topic: <p>The definition of the topic that you want to update.</p>
-            publish_option: <p>The publish option for the topic that you want to update.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the topic that you want to update.</p>
+            topic_id (str): <p>The ID of the topic that you want to modify. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p>
+            topic (capo_quicksight.types.topic_v2_details.TopicV2Details): <p>The definition of the topic that you want to update.</p>
+            publish_option (capo_quicksight.types.topic_v2_publish_option.TopicV2PublishOption, optional): <p>The publish option for the topic that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -23929,16 +23929,16 @@ class AsyncQuickSightClient:
         """<p>Updates an Amazon Quick Sight user.</p>
 
         Args:
-            user_name: <p>The Amazon Quick Sight user name that you want to update.</p>
-            aws_account_id: <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
-            namespace: <p>The namespace. Currently, you should set this to <code>default</code>.</p>
-            email: <p>The email address of the user that you want to update.</p>
-            role: <p>The Amazon Quick Sight role of the user. The role can be one of the following default security cohorts:</p> <ul> <li> <p> <code>READER</code>: A user who has read-only access to dashboards.</p> </li> <li> <p> <code>AUTHOR</code>: A user who can create data sources, datasets, analyses, and dashboards.</p> </li> <li> <p> <code>ADMIN</code>: A user who is an author, who can also manage Amazon Quick Sight settings.</p> </li> <li> <p> <code>READER_PRO</code>: Reader Pro adds Generative BI capabilities to the Reader role. Reader Pros have access to Amazon Q in Quick Sight, can build stories with Amazon Q, and can generate executive summaries from dashboards.</p> </li> <li> <p> <code>AUTHOR_PRO</code>: Author Pro adds Generative BI capabilities to the Author role. Author Pros can author dashboards with natural language with Amazon Q, build stories with Amazon Q, create Topics for Q&A, and generate executive summaries from dashboards.</p> </li> <li> <p> <code>ADMIN_PRO</code>: Admin Pros are Author Pros who can also manage Amazon Quick Sight administrative settings. Admin Pro users are billed at Author Pro pricing.</p> </li> </ul> <p>The name of the Quick Sight role is invisible to the user except for the console screens dealing with permissions.</p>
-            custom_permissions_name: <p>(Enterprise edition only) The name of the custom permissions profile that you want to assign to this user. Customized permissions allows you to control a user's access by restricting access the following operations:</p> <ul> <li> <p>Create and update data sources</p> </li> <li> <p>Create and update datasets</p> </li> <li> <p>Create and update email reports</p> </li> <li> <p>Subscribe to email reports</p> </li> </ul> <p>A set of custom permissions includes any combination of these restrictions. Currently, you need to create the profile names for custom permission sets by using the Quick Sight console. Then, you use the <code>RegisterUser</code> API operation to assign the named set of permissions to a Quick Sight user. </p> <p>Quick Sight custom permissions are applied through IAM policies. Therefore, they override the permissions typically granted by assigning Quick Sight users to one of the default security cohorts in Quick Sight (admin, author, reader).</p> <p>This feature is available only to Quick Sight Enterprise edition subscriptions.</p>
-            unapply_custom_permissions: <p>A flag that you use to indicate that you want to remove all custom permissions from this user. Using this parameter resets the user to the state it was in before a custom permissions profile was applied. This parameter defaults to NULL and it doesn't accept any other value.</p>
-            external_login_federation_provider_type: <p>The type of supported external login provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. The type of supported external login provider can be one of the following.</p> <ul> <li> <p> <code>COGNITO</code>: Amazon Cognito. The provider URL is cognito-identity.amazonaws.com. When choosing the <code>COGNITO</code> provider type, don’t use the "CustomFederationProviderUrl" parameter which is only needed when the external provider is custom.</p> </li> <li> <p> <code>CUSTOM_OIDC</code>: Custom OpenID Connect (OIDC) provider. When choosing <code>CUSTOM_OIDC</code> type, use the <code>CustomFederationProviderUrl</code> parameter to provide the custom OIDC provider URL.</p> </li> <li> <p> <code>NONE</code>: This clears all the previously saved external login information for a user. Use the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeUser.html">DescribeUser</a> </code> API operation to check the external login information.</p> </li> </ul>
-            custom_federation_provider_url: <p>The URL of the custom OpenID Connect (OIDC) provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. This parameter should only be used when <code>ExternalLoginFederationProviderType</code> parameter is set to <code>CUSTOM_OIDC</code>.</p>
-            external_login_id: <p>The identity ID for a user in the external login provider.</p>
+            user_name (str): <p>The Amazon Quick Sight user name that you want to update.</p>
+            aws_account_id (str): <p>The ID for the Amazon Web Services account that the user is in. Currently, you use the ID for the Amazon Web Services account that contains your Amazon Quick Sight account.</p>
+            namespace (str): <p>The namespace. Currently, you should set this to <code>default</code>.</p>
+            email (str): <p>The email address of the user that you want to update.</p>
+            role (capo_quicksight.types.user_role.UserRole): <p>The Amazon Quick Sight role of the user. The role can be one of the following default security cohorts:</p> <ul> <li> <p> <code>READER</code>: A user who has read-only access to dashboards.</p> </li> <li> <p> <code>AUTHOR</code>: A user who can create data sources, datasets, analyses, and dashboards.</p> </li> <li> <p> <code>ADMIN</code>: A user who is an author, who can also manage Amazon Quick Sight settings.</p> </li> <li> <p> <code>READER_PRO</code>: Reader Pro adds Generative BI capabilities to the Reader role. Reader Pros have access to Amazon Q in Quick Sight, can build stories with Amazon Q, and can generate executive summaries from dashboards.</p> </li> <li> <p> <code>AUTHOR_PRO</code>: Author Pro adds Generative BI capabilities to the Author role. Author Pros can author dashboards with natural language with Amazon Q, build stories with Amazon Q, create Topics for Q&A, and generate executive summaries from dashboards.</p> </li> <li> <p> <code>ADMIN_PRO</code>: Admin Pros are Author Pros who can also manage Amazon Quick Sight administrative settings. Admin Pro users are billed at Author Pro pricing.</p> </li> </ul> <p>The name of the Quick Sight role is invisible to the user except for the console screens dealing with permissions.</p>
+            custom_permissions_name (str, optional): <p>(Enterprise edition only) The name of the custom permissions profile that you want to assign to this user. Customized permissions allows you to control a user's access by restricting access the following operations:</p> <ul> <li> <p>Create and update data sources</p> </li> <li> <p>Create and update datasets</p> </li> <li> <p>Create and update email reports</p> </li> <li> <p>Subscribe to email reports</p> </li> </ul> <p>A set of custom permissions includes any combination of these restrictions. Currently, you need to create the profile names for custom permission sets by using the Quick Sight console. Then, you use the <code>RegisterUser</code> API operation to assign the named set of permissions to a Quick Sight user. </p> <p>Quick Sight custom permissions are applied through IAM policies. Therefore, they override the permissions typically granted by assigning Quick Sight users to one of the default security cohorts in Quick Sight (admin, author, reader).</p> <p>This feature is available only to Quick Sight Enterprise edition subscriptions.</p>
+            unapply_custom_permissions (bool, optional): <p>A flag that you use to indicate that you want to remove all custom permissions from this user. Using this parameter resets the user to the state it was in before a custom permissions profile was applied. This parameter defaults to NULL and it doesn't accept any other value.</p>
+            external_login_federation_provider_type (str, optional): <p>The type of supported external login provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. The type of supported external login provider can be one of the following.</p> <ul> <li> <p> <code>COGNITO</code>: Amazon Cognito. The provider URL is cognito-identity.amazonaws.com. When choosing the <code>COGNITO</code> provider type, don’t use the "CustomFederationProviderUrl" parameter which is only needed when the external provider is custom.</p> </li> <li> <p> <code>CUSTOM_OIDC</code>: Custom OpenID Connect (OIDC) provider. When choosing <code>CUSTOM_OIDC</code> type, use the <code>CustomFederationProviderUrl</code> parameter to provide the custom OIDC provider URL.</p> </li> <li> <p> <code>NONE</code>: This clears all the previously saved external login information for a user. Use the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeUser.html">DescribeUser</a> </code> API operation to check the external login information.</p> </li> </ul>
+            custom_federation_provider_url (str, optional): <p>The URL of the custom OpenID Connect (OIDC) provider that provides identity to let a user federate into Quick Sight with an associated Identity and Access Management(IAM) role. This parameter should only be used when <code>ExternalLoginFederationProviderType</code> parameter is set to <code>CUSTOM_OIDC</code>.</p>
+            external_login_id (str, optional): <p>The identity ID for a user in the external login provider.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -24009,10 +24009,10 @@ class AsyncQuickSightClient:
         """<p>Updates a custom permissions profile for a user.</p>
 
         Args:
-            user_name: <p>The username of the user that you want to update custom permissions for.</p>
-            aws_account_id: <p>The ID of the Amazon Web Services account that contains the custom permission configuration that you want to update.</p>
-            namespace: <p>The namespace that the user belongs to.</p>
-            custom_permissions_name: <p>The name of the custom permissions that you want to update.</p>
+            user_name (str): <p>The username of the user that you want to update custom permissions for.</p>
+            aws_account_id (str): <p>The ID of the Amazon Web Services account that contains the custom permission configuration that you want to update.</p>
+            namespace (str): <p>The namespace that the user belongs to.</p>
+            custom_permissions_name (str): <p>The name of the custom permissions that you want to update.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -24076,13 +24076,13 @@ class AsyncQuickSightClient:
         """<p>Updates a VPC connection.</p>
 
         Args:
-            aws_account_id: <p>The Amazon Web Services account ID of the account that contains the VPC connection that you want to update.</p>
-            vpc_connection_id: <p>The ID of the VPC connection that you're updating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
-            name: <p>The display name for the VPC connection.</p>
-            subnet_ids: <p>A list of subnet IDs for the VPC connection.</p>
-            security_group_ids: <p>A list of security group IDs for the VPC connection.</p>
-            dns_resolvers: <p>A list of IP addresses of DNS resolver endpoints for the VPC connection.</p>
-            role_arn: <p>An IAM role associated with the VPC connection.</p>
+            aws_account_id (str): <p>The Amazon Web Services account ID of the account that contains the VPC connection that you want to update.</p>
+            vpc_connection_id (str): <p>The ID of the VPC connection that you're updating. This ID is a unique identifier for each Amazon Web Services Region in an Amazon Web Services account.</p>
+            name (str): <p>The display name for the VPC connection.</p>
+            subnet_ids (list[str]): <p>A list of subnet IDs for the VPC connection.</p>
+            security_group_ids (list[str]): <p>A list of security group IDs for the VPC connection.</p>
+            dns_resolvers (list[str], optional): <p>A list of IP addresses of DNS resolver endpoints for the VPC connection.</p>
+            role_arn (str): <p>An IAM role associated with the VPC connection.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>

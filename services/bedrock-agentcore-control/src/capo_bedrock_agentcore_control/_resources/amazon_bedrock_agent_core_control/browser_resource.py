@@ -89,17 +89,17 @@ class BrowserResource:
         """<p>Creates a custom browser.</p>
 
         Args:
-            name: <p>The name of the browser. The name must be unique within your account.</p>
-            description: <p>The description of the browser.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
-            recording: <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
-            browser_signing: <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
-            enterprise_policies: <p>A list of enterprise policy files for the browser.</p>
-            certificates: <p>A list of certificates to install in the browser.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the browser.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration): <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
+            recording (capo_bedrock_agentcore_control.types.recording_config.RecordingConfig, optional): <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
+            browser_signing (capo_bedrock_agentcore_control.types.browser_signing_config_input.BrowserSigningConfigInput, optional): <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
+            enterprise_policies (list[capo_bedrock_agentcore_control.types.browser_enterprise_policy.BrowserEnterprisePolicy], optional): <p>A list of enterprise policy files for the browser.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the browser.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -179,7 +179,7 @@ class BrowserResource:
         """<p>Gets information about a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to retrieve.</p>
+            browser_id (str): <p>The unique identifier of the browser to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -241,8 +241,8 @@ class BrowserResource:
         """<p>Deletes a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            browser_id (str): <p>The unique identifier of the browser to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -304,9 +304,9 @@ class BrowserResource:
         """<p>Lists all custom browsers in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            type: <p>The type of browsers to list. If not specified, all browser types are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of browsers to list. If not specified, all browser types are returned.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -399,17 +399,17 @@ class AsyncBrowserResource:
         """<p>Creates a custom browser.</p>
 
         Args:
-            name: <p>The name of the browser. The name must be unique within your account.</p>
-            description: <p>The description of the browser.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
-            network_configuration: <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
-            recording: <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
-            browser_signing: <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
-            enterprise_policies: <p>A list of enterprise policy files for the browser.</p>
-            certificates: <p>A list of certificates to install in the browser.</p>
-            filesystem_configurations: <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser. The name must be unique within your account.</p>
+            description (str, optional): <p>The description of the browser.</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration): <p>The network configuration for the browser. This configuration specifies the network mode for the browser.</p>
+            recording (capo_bedrock_agentcore_control.types.recording_config.RecordingConfig, optional): <p>The recording configuration for the browser. When enabled, browser sessions are recorded and stored in the specified Amazon S3 location.</p>
+            browser_signing (capo_bedrock_agentcore_control.types.browser_signing_config_input.BrowserSigningConfigInput, optional): <p>The browser signing configuration that enables cryptographic agent identification using HTTP message signatures for web bot authentication.</p>
+            enterprise_policies (list[capo_bedrock_agentcore_control.types.browser_enterprise_policy.BrowserEnterprisePolicy], optional): <p>A list of enterprise policy files for the browser.</p>
+            certificates (list[capo_bedrock_agentcore_control.types.certificate.Certificate], optional): <p>A list of certificates to install in the browser.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.tools_file_system_configuration.ToolsFileSystemConfiguration], optional): <p>The file system configurations to mount into the browser. Use these configurations to mount your own Amazon Simple Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access points. Your sessions can then access your data. If you don't specify this field, no file systems are mounted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -490,7 +490,7 @@ class AsyncBrowserResource:
         """<p>Gets information about a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to retrieve.</p>
+            browser_id (str): <p>The unique identifier of the browser to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -553,8 +553,8 @@ class AsyncBrowserResource:
         """<p>Deletes a custom browser.</p>
 
         Args:
-            browser_id: <p>The unique identifier of the browser to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            browser_id (str): <p>The unique identifier of the browser to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -617,9 +617,9 @@ class AsyncBrowserResource:
         """<p>Lists all custom browsers in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            type: <p>The type of browsers to list. If not specified, all browser types are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. The default value is 10. The maximum value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            type (capo_bedrock_agentcore_control.types.resource_type.ResourceType, optional): <p>The type of browsers to list. If not specified, all browser types are returned.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

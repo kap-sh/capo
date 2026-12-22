@@ -239,7 +239,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves details about an application component. </p>
 
         Args:
-            application_component_id: <p> The ID of the application component. The ID is unique within an AWS account.</p>
+            application_component_id (str): <p> The ID of the application component. The ID is unique within an AWS account.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.internal_server_exception.InternalServerException: <p> The server experienced an internal error. Try again. </p>
@@ -286,7 +286,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves a list of all the recommended strategies and tools for an application component running on a server. </p>
 
         Args:
-            application_component_id: <p> The ID of the application component. The ID is unique within an AWS account.</p>
+            application_component_id (str): <p> The ID of the application component. The ID is unique within an AWS account.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.internal_server_exception.InternalServerException: <p> The server experienced an internal error. Try again. </p>
@@ -335,7 +335,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves the status of an on-going assessment. </p>
 
         Args:
-            id: <p> The <code>assessmentid</code> returned by <a>StartAssessment</a>.</p>
+            id (str): <p> The <code>assessmentid</code> returned by <a>StartAssessment</a>.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -383,7 +383,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves the details about a specific import task. </p>
 
         Args:
-            id: <p> The ID of the import file task. This ID is returned in the response of <a>StartImportFileTask</a>. </p>
+            id (str): <p> The ID of the import file task. This ID is returned in the response of <a>StartImportFileTask</a>. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -551,7 +551,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves detailed information about the specified recommendation report. </p>
 
         Args:
-            id: <p> The recommendation report generation task <code>id</code> returned by <a>StartRecommendationReportGeneration</a>. </p>
+            id (str): <p> The recommendation report generation task <code>id</code> returned by <a>StartRecommendationReportGeneration</a>. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -606,9 +606,9 @@ class MigrationHubStrategyClient:
         """<p> Retrieves detailed information about a specified server. </p>
 
         Args:
-            server_id: <p> The ID of the server. </p>
-            next_token: <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
-            max_results: <p> The maximum number of items to include in the response. The maximum value is 100. </p>
+            server_id (str): <p> The ID of the server. </p>
+            next_token (str, optional): <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
+            max_results (int, optional): <p> The maximum number of items to include in the response. The maximum value is 100. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -689,7 +689,7 @@ class MigrationHubStrategyClient:
         """<p> Retrieves recommended strategies and tools for the specified server. </p>
 
         Args:
-            server_id: <p> The ID of the server. </p>
+            server_id (str): <p> The ID of the server. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -744,9 +744,9 @@ class MigrationHubStrategyClient:
         """Retrieves a list of all the servers fetched from customer vCenter using Strategy Recommendation Collector.
 
         Args:
-            sort: Specifies whether to sort by ascending (ASC) or descending (DESC) order.
-            next_token: The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set maxResults to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10.
-            max_results: The maximum number of items to include in the response. The maximum value is 100.
+            sort (str, optional): Specifies whether to sort by ascending (ASC) or descending (DESC) order.
+            next_token (str, optional): The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set maxResults to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10.
+            max_results (int, optional): The maximum number of items to include in the response. The maximum value is 100.
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -844,12 +844,12 @@ class MigrationHubStrategyClient:
         """<p> Retrieves a list of all the application components (processes). </p>
 
         Args:
-            application_component_criteria: <p> Criteria for filtering the list of application components. </p>
-            filter_value: <p> Specify the value based on the application component criteria type. For example, if <code>applicationComponentCriteria</code> is set to <code>SERVER_ID</code> and <code>filterValue</code> is set to <code>server1</code>, then <a>ListApplicationComponents</a> returns all the application components running on server1. </p>
-            sort: <p> Specifies whether to sort by ascending (<code>ASC</code>) or descending (<code>DESC</code>) order. </p>
-            group_id_filter: <p> The group ID specified in to filter on. </p>
-            next_token: <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
-            max_results: <p> The maximum number of items to include in the response. The maximum value is 100. </p>
+            application_component_criteria (str, optional): <p> Criteria for filtering the list of application components. </p>
+            filter_value (str, optional): <p> Specify the value based on the application component criteria type. For example, if <code>applicationComponentCriteria</code> is set to <code>SERVER_ID</code> and <code>filterValue</code> is set to <code>server1</code>, then <a>ListApplicationComponents</a> returns all the application components running on server1. </p>
+            sort (str, optional): <p> Specifies whether to sort by ascending (<code>ASC</code>) or descending (<code>DESC</code>) order. </p>
+            group_id_filter (list[capo_migrationhubstrategy.types.group.Group], optional): <p> The group ID specified in to filter on. </p>
+            next_token (str, optional): <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
+            max_results (int, optional): <p> The maximum number of items to include in the response. The maximum value is 100. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -950,8 +950,8 @@ class MigrationHubStrategyClient:
         """<p> Retrieves a list of all the installed collectors. </p>
 
         Args:
-            next_token: <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
-            max_results: <p> The maximum number of items to include in the response. The maximum value is 100. </p>
+            next_token (str, optional): <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
+            max_results (int, optional): <p> The maximum number of items to include in the response. The maximum value is 100. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1028,8 +1028,8 @@ class MigrationHubStrategyClient:
         """<p> Retrieves a list of all the imports performed. </p>
 
         Args:
-            next_token: <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
-            max_results: <p> The total number of items to return. The maximum value is 100. </p>
+            next_token (str, optional): <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
+            max_results (int, optional): <p> The total number of items to return. The maximum value is 100. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1114,12 +1114,12 @@ class MigrationHubStrategyClient:
         """<p> Returns a list of all the servers. </p>
 
         Args:
-            server_criteria: <p> Criteria for filtering servers. </p>
-            filter_value: <p> Specifies the filter value, which is based on the type of server criteria. For example, if <code>serverCriteria</code> is <code>OS_NAME</code>, and the <code>filterValue</code> is equal to <code>WindowsServer</code>, then <code>ListServers</code> returns all of the servers matching the OS name <code>WindowsServer</code>. </p>
-            sort: <p> Specifies whether to sort by ascending (<code>ASC</code>) or descending (<code>DESC</code>) order. </p>
-            group_id_filter: <p> Specifies the group ID to filter on. </p>
-            next_token: <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
-            max_results: <p> The maximum number of items to include in the response. The maximum value is 100. </p>
+            server_criteria (str, optional): <p> Criteria for filtering servers. </p>
+            filter_value (str, optional): <p> Specifies the filter value, which is based on the type of server criteria. For example, if <code>serverCriteria</code> is <code>OS_NAME</code>, and the <code>filterValue</code> is equal to <code>WindowsServer</code>, then <code>ListServers</code> returns all of the servers matching the OS name <code>WindowsServer</code>. </p>
+            sort (str, optional): <p> Specifies whether to sort by ascending (<code>ASC</code>) or descending (<code>DESC</code>) order. </p>
+            group_id_filter (list[capo_migrationhubstrategy.types.group.Group], optional): <p> Specifies the group ID to filter on. </p>
+            next_token (str, optional): <p> The token from a previous call that you use to retrieve the next set of results. For example, if a previous call to this action returned 100 items, but you set <code>maxResults</code> to 10. You'll receive a set of 10 results along with a token. You then use the returned token to retrieve the next set of 10. </p>
+            max_results (int, optional): <p> The maximum number of items to include in the response. The maximum value is 100. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1226,10 +1226,10 @@ class MigrationHubStrategyClient:
         """<p> Saves the specified migration and modernization preferences. </p>
 
         Args:
-            prioritize_business_goals: <p> The rank of the business goals based on priority. </p>
-            application_preferences: <p> The transformation preferences for non-database applications. </p>
-            database_preferences: <p> The transformation preferences for database applications. </p>
-            application_mode: <p>The classification for application component types.</p>
+            prioritize_business_goals (capo_migrationhubstrategy.types.prioritize_business_goals.PrioritizeBusinessGoals, optional): <p> The rank of the business goals based on priority. </p>
+            application_preferences (capo_migrationhubstrategy.types.application_preferences.ApplicationPreferences, optional): <p> The transformation preferences for non-database applications. </p>
+            database_preferences (capo_migrationhubstrategy.types.database_preferences.DatabasePreferences, optional): <p> The transformation preferences for database applications. </p>
+            application_mode (str, optional): <p>The classification for application component types.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1295,10 +1295,10 @@ class MigrationHubStrategyClient:
         """<p> Starts the assessment of an on-premises environment. </p>
 
         Args:
-            s3bucket_for_analysis_data: <p> The S3 bucket used by the collectors to send analysis data to the service. The bucket name must begin with <code>migrationhub-strategy-</code>. </p>
-            s3bucket_for_report_data: <p> The S3 bucket where all the reports generated by the service are stored. The bucket name must begin with <code>migrationhub-strategy-</code>. </p>
-            assessment_targets: <p>List of criteria for assessment.</p>
-            assessment_data_source_type: The data source type of an assessment to be started.
+            s3bucket_for_analysis_data (str, optional): <p> The S3 bucket used by the collectors to send analysis data to the service. The bucket name must begin with <code>migrationhub-strategy-</code>. </p>
+            s3bucket_for_report_data (str, optional): <p> The S3 bucket where all the reports generated by the service are stored. The bucket name must begin with <code>migrationhub-strategy-</code>. </p>
+            assessment_targets (list[capo_migrationhubstrategy.types.assessment_target.AssessmentTarget], optional): <p>List of criteria for assessment.</p>
+            assessment_data_source_type (str, optional): The data source type of an assessment to be started.
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1361,12 +1361,12 @@ class MigrationHubStrategyClient:
         """<p> Starts a file import. </p>
 
         Args:
-            name: <p> A descriptive name for the request. </p>
-            s3_bucket: <p> The S3 bucket where the import file is located. The bucket name is required to begin with <code>migrationhub-strategy-</code>.</p>
-            s3key: <p> The Amazon S3 key name of the import file. </p>
-            data_source_type: <p>Specifies the source that the servers are coming from. By default, Strategy Recommendations assumes that the servers specified in the import file are available in AWS Application Discovery Service. </p>
-            group_id: <p>Groups the resources in the import file together with a unique name. This ID can be as filter in <code>ListApplicationComponents</code> and <code>ListServers</code>. </p>
-            s3bucket_for_report_data: <p> The S3 bucket where Strategy Recommendations uploads import results. The bucket name is required to begin with migrationhub-strategy-. </p>
+            name (str): <p> A descriptive name for the request. </p>
+            s3_bucket (str): <p> The S3 bucket where the import file is located. The bucket name is required to begin with <code>migrationhub-strategy-</code>.</p>
+            s3key (str): <p> The Amazon S3 key name of the import file. </p>
+            data_source_type (str, optional): <p>Specifies the source that the servers are coming from. By default, Strategy Recommendations assumes that the servers specified in the import file are available in AWS Application Discovery Service. </p>
+            group_id (list[capo_migrationhubstrategy.types.group.Group], optional): <p>Groups the resources in the import file together with a unique name. This ID can be as filter in <code>ListApplicationComponents</code> and <code>ListServers</code>. </p>
+            s3bucket_for_report_data (str, optional): <p> The S3 bucket where Strategy Recommendations uploads import results. The bucket name is required to begin with migrationhub-strategy-. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1428,8 +1428,8 @@ class MigrationHubStrategyClient:
         """<p> Starts generating a recommendation report. </p>
 
         Args:
-            output_format: <p> The output format for the recommendation report file. The default format is Microsoft Excel. </p>
-            group_id_filter: <p> Groups the resources in the recommendation report with a unique name. </p>
+            output_format (str, optional): <p> The output format for the recommendation report file. The default format is Microsoft Excel. </p>
+            group_id_filter (list[capo_migrationhubstrategy.types.group.Group], optional): <p> Groups the resources in the recommendation report with a unique name. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1480,7 +1480,7 @@ class MigrationHubStrategyClient:
         """<p> Stops the assessment of an on-premises environment. </p>
 
         Args:
-            assessment_id: <p> The <code>assessmentId</code> returned by <a>StartAssessment</a>. </p>
+            assessment_id (str): <p> The <code>assessmentId</code> returned by <a>StartAssessment</a>. </p>
 
         Raises:
             capo_migrationhubstrategy.errors.access_denied_exception.AccessDeniedException: <p> The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.</p>
@@ -1544,13 +1544,13 @@ class MigrationHubStrategyClient:
         """<p> Updates the configuration of an application component. </p>
 
         Args:
-            application_component_id: <p> The ID of the application component. The ID is unique within an AWS account. </p>
-            inclusion_status: <p> Indicates whether the application component has been included for server recommendation or not. </p>
-            strategy_option: <p> The preferred strategy options for the application component. Use values from the <a>GetApplicationComponentStrategies</a> response. </p>
-            source_code_list: <p> The list of source code configurations to update for the application component. </p>
-            secrets_manager_key: <p> Database credentials. </p>
-            configure_only: <p>Update the configuration request of an application component. If it is set to true, the source code and/or database credentials are updated. If it is set to false, the source code and/or database credentials are updated and an analysis is initiated.</p>
-            app_type: <p>The type of known component.</p>
+            application_component_id (str): <p> The ID of the application component. The ID is unique within an AWS account. </p>
+            inclusion_status (str, optional): <p> Indicates whether the application component has been included for server recommendation or not. </p>
+            strategy_option (capo_migrationhubstrategy.types.strategy_option.StrategyOption, optional): <p> The preferred strategy options for the application component. Use values from the <a>GetApplicationComponentStrategies</a> response. </p>
+            source_code_list (list[capo_migrationhubstrategy.types.source_code.SourceCode], optional): <p> The list of source code configurations to update for the application component. </p>
+            secrets_manager_key (str, optional): <p> Database credentials. </p>
+            configure_only (bool, optional): <p>Update the configuration request of an application component. If it is set to true, the source code and/or database credentials are updated. If it is set to false, the source code and/or database credentials are updated and an analysis is initiated.</p>
+            app_type (str, optional): <p>The type of known component.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.internal_server_exception.InternalServerException: <p> The server experienced an internal error. Try again. </p>
@@ -1625,8 +1625,8 @@ class MigrationHubStrategyClient:
         """<p> Updates the configuration of the specified server. </p>
 
         Args:
-            server_id: <p> The ID of the server. </p>
-            strategy_option: <p> The preferred strategy options for the application component. See the response from <a>GetServerStrategies</a>.</p>
+            server_id (str): <p> The ID of the server. </p>
+            strategy_option (capo_migrationhubstrategy.types.strategy_option.StrategyOption, optional): <p> The preferred strategy options for the application component. See the response from <a>GetServerStrategies</a>.</p>
 
         Raises:
             capo_migrationhubstrategy.errors.internal_server_exception.InternalServerException: <p> The server experienced an internal error. Try again. </p>

@@ -247,10 +247,10 @@ class CodeStarconnectionsClient:
         """<p>Creates a connection that can then be given to other Amazon Web Services services like CodePipeline so that it can access third-party code repositories. The connection is in pending status until the third-party connection handshake is completed from the console.</p>
 
         Args:
-            provider_type: <p>The name of the external provider where your third-party code repository is configured.</p>
-            connection_name: <p>The name of the connection to be created.</p>
-            tags: <p>The key-value pair to use when tagging the resource.</p>
-            host_arn: <p>The Amazon Resource Name (ARN) of the host associated with the connection to be created.</p>
+            provider_type (capo_codestar_connections.types.provider_type.ProviderType, optional): <p>The name of the external provider where your third-party code repository is configured.</p>
+            connection_name (str): <p>The name of the connection to be created.</p>
+            tags (list[capo_codestar_connections.types.tag.Tag], optional): <p>The key-value pair to use when tagging the resource.</p>
+            host_arn (str, optional): <p>The Amazon Resource Name (ARN) of the host associated with the connection to be created.</p>
 
         Raises:
             capo_codestar_connections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
@@ -309,11 +309,11 @@ class CodeStarconnectionsClient:
         """<p>Creates a resource that represents the infrastructure where a third-party provider is installed. The host is used when you create connections to an installed third-party provider type, such as GitHub Enterprise Server. You create one host for all connections to that provider.</p> <note> <p>A host created through the CLI or the SDK is in `PENDING` status by default. You can make its status `AVAILABLE` by setting up the host in the console.</p> </note>
 
         Args:
-            name: <p>The name of the host to be created.</p>
-            provider_type: <p>The name of the installed provider to be associated with your connection. The host resource represents the infrastructure where your provider type is installed. The valid provider type is GitHub Enterprise Server.</p>
-            provider_endpoint: <p>The endpoint of the infrastructure to be represented by the host after it is created.</p>
-            vpc_configuration: <p>The VPC configuration to be provisioned for the host. A VPC must be configured and the infrastructure to be represented by the host must already be connected to the VPC.</p>
-            tags: <p>Tags for the host to be created.</p>
+            name (str): <p>The name of the host to be created.</p>
+            provider_type (capo_codestar_connections.types.provider_type.ProviderType): <p>The name of the installed provider to be associated with your connection. The host resource represents the infrastructure where your provider type is installed. The valid provider type is GitHub Enterprise Server.</p>
+            provider_endpoint (str): <p>The endpoint of the infrastructure to be represented by the host after it is created.</p>
+            vpc_configuration (capo_codestar_connections.types.vpc_configuration.VpcConfiguration, optional): <p>The VPC configuration to be provisioned for the host. A VPC must be configured and the infrastructure to be represented by the host must already be connected to the VPC.</p>
+            tags (list[capo_codestar_connections.types.tag.Tag], optional): <p>Tags for the host to be created.</p>
 
         Raises:
             capo_codestar_connections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
@@ -370,11 +370,11 @@ class CodeStarconnectionsClient:
         """<p>Creates a link to a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.</p>
 
         Args:
-            connection_arn: <p>The Amazon Resource Name (ARN) of the connection to be associated with the repository link.</p>
-            owner_id: <p>The owner ID for the repository associated with a specific sync configuration, such as the owner ID in GitHub.</p>
-            repository_name: <p>The name of the repository to be associated with the repository link.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) encryption key for the repository to be associated with the repository link.</p>
-            tags: <p>The tags for the repository to be associated with the repository link.</p>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of the connection to be associated with the repository link.</p>
+            owner_id (str): <p>The owner ID for the repository associated with a specific sync configuration, such as the owner ID in GitHub.</p>
+            repository_name (str): <p>The name of the repository to be associated with the repository link.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) encryption key for the repository to be associated with the repository link.</p>
+            tags (list[capo_codestar_connections.types.tag.Tag], optional): <p>The tags for the repository to be associated with the repository link.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -442,14 +442,14 @@ class CodeStarconnectionsClient:
         """<p>Creates a sync configuration which allows Amazon Web Services to sync content from a Git repository to update a specified Amazon Web Services resource. Parameters for the sync configuration are determined by the sync type.</p>
 
         Args:
-            branch: <p>The branch in the repository from which changes will be synced.</p>
-            config_file: <p>The file name of the configuration file that manages syncing between the connection and the repository. This configuration file is stored in the repository.</p>
-            repository_link_id: <p>The ID of the repository link created for the connection. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.</p>
-            resource_name: <p>The name of the Amazon Web Services resource (for example, a CloudFormation stack in the case of CFN_STACK_SYNC) that will be synchronized from the linked repository.</p>
-            role_arn: <p>The ARN of the IAM role that grants permission for Amazon Web Services to use Git sync to update a given Amazon Web Services resource on your behalf.</p>
-            sync_type: <p>The type of sync configuration.</p>
-            publish_deployment_status: <p>Whether to enable or disable publishing of deployment status to source providers.</p>
-            trigger_resource_update_on: <p>When to trigger Git sync to begin the stack update.</p>
+            branch (str): <p>The branch in the repository from which changes will be synced.</p>
+            config_file (str): <p>The file name of the configuration file that manages syncing between the connection and the repository. This configuration file is stored in the repository.</p>
+            repository_link_id (str): <p>The ID of the repository link created for the connection. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource (for example, a CloudFormation stack in the case of CFN_STACK_SYNC) that will be synchronized from the linked repository.</p>
+            role_arn (str): <p>The ARN of the IAM role that grants permission for Amazon Web Services to use Git sync to update a given Amazon Web Services resource on your behalf.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The type of sync configuration.</p>
+            publish_deployment_status (capo_codestar_connections.types.publish_deployment_status.PublishDeploymentStatus, optional): <p>Whether to enable or disable publishing of deployment status to source providers.</p>
+            trigger_resource_update_on (capo_codestar_connections.types.trigger_resource_update_on.TriggerResourceUpdateOn, optional): <p>When to trigger Git sync to begin the stack update.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -509,7 +509,7 @@ class CodeStarconnectionsClient:
         """<p>The connection to be deleted.</p>
 
         Args:
-            connection_arn: <p>The Amazon Resource Name (ARN) of the connection to be deleted.</p> <note> <p>The ARN is never reused if the connection is deleted.</p> </note>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of the connection to be deleted.</p> <note> <p>The ARN is never reused if the connection is deleted.</p> </note>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -554,7 +554,7 @@ class CodeStarconnectionsClient:
         """<p>The host to be deleted. Before you delete a host, all connections associated to the host must be deleted.</p> <note> <p>A host cannot be deleted if it is in the VPC_CONFIG_INITIALIZING or VPC_CONFIG_DELETING state.</p> </note>
 
         Args:
-            host_arn: <p>The Amazon Resource Name (ARN) of the host to be deleted.</p>
+            host_arn (str): <p>The Amazon Resource Name (ARN) of the host to be deleted.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -600,7 +600,7 @@ class CodeStarconnectionsClient:
         """<p>Deletes the association between your connection and a specified external Git repository.</p>
 
         Args:
-            repository_link_id: <p>The ID of the repository link to be deleted.</p>
+            repository_link_id (str): <p>The ID of the repository link to be deleted.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -653,8 +653,8 @@ class CodeStarconnectionsClient:
         """<p>Deletes the sync configuration for a specified repository and connection.</p>
 
         Args:
-            sync_type: <p>The type of sync configuration to be deleted.</p>
-            resource_name: <p>The name of the Amazon Web Services resource associated with the sync configuration to be deleted.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The type of sync configuration to be deleted.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource associated with the sync configuration to be deleted.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -705,7 +705,7 @@ class CodeStarconnectionsClient:
         """<p>Returns the connection ARN and details such as status, owner, and provider type.</p>
 
         Args:
-            connection_arn: <p>The Amazon Resource Name (ARN) of a connection.</p>
+            connection_arn (str): <p>The Amazon Resource Name (ARN) of a connection.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -751,7 +751,7 @@ class CodeStarconnectionsClient:
         """<p>Returns the host ARN and details such as status, provider type, endpoint, and, if applicable, the VPC configuration.</p>
 
         Args:
-            host_arn: <p>The Amazon Resource Name (ARN) of the requested host.</p>
+            host_arn (str): <p>The Amazon Resource Name (ARN) of the requested host.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -797,7 +797,7 @@ class CodeStarconnectionsClient:
         """<p>Returns details about a repository link. A repository link allows Git sync to monitor and sync changes from files in a specified Git repository.</p>
 
         Args:
-            repository_link_id: <p>The ID of the repository link to get.</p>
+            repository_link_id (str): <p>The ID of the repository link to get.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -849,9 +849,9 @@ class CodeStarconnectionsClient:
         """<p>Returns details about the sync status for a repository. A repository sync uses Git sync to push and pull changes from your remote repository.</p>
 
         Args:
-            branch: <p>The branch of the repository link for the requested repository sync status.</p>
-            repository_link_id: <p>The repository link ID for the requested repository sync status.</p>
-            sync_type: <p>The sync type of the requested sync status.</p>
+            branch (str): <p>The branch of the repository link for the requested repository sync status.</p>
+            repository_link_id (str): <p>The repository link ID for the requested repository sync status.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type of the requested sync status.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -903,8 +903,8 @@ class CodeStarconnectionsClient:
         """<p>Returns the status of the sync with the Git repository for a specific Amazon Web Services resource.</p>
 
         Args:
-            resource_name: <p>The name of the Amazon Web Services resource for the sync status with the Git repository.</p>
-            sync_type: <p>The sync type for the sync status with the Git repository.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource for the sync status with the Git repository.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type for the sync status with the Git repository.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -955,8 +955,8 @@ class CodeStarconnectionsClient:
         """<p>Returns a list of the most recent sync blockers.</p>
 
         Args:
-            sync_type: <p>The sync type for the sync blocker summary.</p>
-            resource_name: <p>The name of the Amazon Web Services resource currently blocked from automatically being synced from a Git repository.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type for the sync blocker summary.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource currently blocked from automatically being synced from a Git repository.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1007,8 +1007,8 @@ class CodeStarconnectionsClient:
         """<p>Returns details about a sync configuration, including the sync type and resource name. A sync configuration allows the configuration to sync (push and pull) changes from the remote repository for a specified branch in a Git repository.</p>
 
         Args:
-            sync_type: <p>The sync type for the sync configuration for which you want to retrieve information.</p>
-            resource_name: <p>The name of the Amazon Web Services resource for the sync configuration for which you want to retrieve information.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type for the sync configuration for which you want to retrieve information.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource for the sync configuration for which you want to retrieve information.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1071,10 +1071,10 @@ class CodeStarconnectionsClient:
         """<p>Lists the connections associated with your account.</p>
 
         Args:
-            provider_type_filter: <p>Filters the list of connections to those associated with a specified provider, such as Bitbucket.</p>
-            host_arn_filter: <p>Filters the list of connections to those associated with a specified host.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token that was returned from the previous <code>ListConnections</code> call, which can be used to return the next set of connections in the list.</p>
+            provider_type_filter (capo_codestar_connections.types.provider_type.ProviderType, optional): <p>Filters the list of connections to those associated with a specified provider, such as Bitbucket.</p>
+            host_arn_filter (str, optional): <p>Filters the list of connections to those associated with a specified host.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token that was returned from the previous <code>ListConnections</code> call, which can be used to return the next set of connections in the list.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -1162,8 +1162,8 @@ class CodeStarconnectionsClient:
         """<p>Lists the hosts associated with your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token that was returned from the previous <code>ListHosts</code> call, which can be used to return the next set of hosts in the list.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token that was returned from the previous <code>ListHosts</code> call, which can be used to return the next set of hosts in the list.</p>
 
         Raises:
             capo_codestar_connections.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1238,8 +1238,8 @@ class CodeStarconnectionsClient:
         """<p>Lists the repository links created for connections in your account.</p>
 
         Args:
-            max_results: <p> A non-zero, non-negative integer used to limit the number of returned results.</p>
-            next_token: <p> An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p> A non-zero, non-negative integer used to limit the number of returned results.</p>
+            next_token (str, optional): <p> An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1316,8 +1316,8 @@ class CodeStarconnectionsClient:
         """<p>Lists the repository sync definitions for repository links in your account.</p>
 
         Args:
-            repository_link_id: <p>The ID of the repository link for the sync definition for which you want to retrieve information.</p>
-            sync_type: <p>The sync type of the repository link for the the sync definition for which you want to retrieve information.</p>
+            repository_link_id (str): <p>The ID of the repository link for the sync definition for which you want to retrieve information.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type of the repository link for the the sync definition for which you want to retrieve information.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1374,10 +1374,10 @@ class CodeStarconnectionsClient:
         """<p>Returns a list of sync configurations for a specified repository.</p>
 
         Args:
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
-            next_token: <p>An enumeration token that allows the operation to batch the results of the operation.</p>
-            repository_link_id: <p>The ID of the repository link for the requested list of sync configurations.</p>
-            sync_type: <p>The sync type for the requested list of sync configurations.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            next_token (str, optional): <p>An enumeration token that allows the operation to batch the results of the operation.</p>
+            repository_link_id (str): <p>The ID of the repository link for the requested list of sync configurations.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type for the requested list of sync configurations.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1459,7 +1459,7 @@ class CodeStarconnectionsClient:
         """<p>Gets the set of key-value pairs (metadata) that are used to manage the resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to get information about tags, if any.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to get information about tags, if any.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -1505,8 +1505,8 @@ class CodeStarconnectionsClient:
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which you want to add or update tags.</p>
-            tags: <p>The tags you want to modify or add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which you want to add or update tags.</p>
+            tags (list[capo_codestar_connections.types.tag.Tag]): <p>The tags you want to modify or add to the resource.</p>
 
         Raises:
             capo_codestar_connections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
@@ -1554,8 +1554,8 @@ class CodeStarconnectionsClient:
         """<p>Removes tags from an Amazon Web Services resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The list of keys for the tags to be removed from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The list of keys for the tags to be removed from the resource.</p>
 
         Raises:
             capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
@@ -1605,9 +1605,9 @@ class CodeStarconnectionsClient:
         """<p>Updates a specified host with the provided configurations.</p>
 
         Args:
-            host_arn: <p>The Amazon Resource Name (ARN) of the host to be updated.</p>
-            provider_endpoint: <p>The URL or endpoint of the host to be updated.</p>
-            vpc_configuration: <p>The VPC configuration of the host to be updated. A VPC must be configured and the infrastructure to be represented by the host must already be connected to the VPC.</p>
+            host_arn (str): <p>The Amazon Resource Name (ARN) of the host to be updated.</p>
+            provider_endpoint (str, optional): <p>The URL or endpoint of the host to be updated.</p>
+            vpc_configuration (capo_codestar_connections.types.vpc_configuration.VpcConfiguration, optional): <p>The VPC configuration of the host to be updated. A VPC must be configured and the infrastructure to be represented by the host must already be connected to the VPC.</p>
 
         Raises:
             capo_codestar_connections.errors.conflict_exception.ConflictException: <p>Two conflicting operations have been made on the same resource.</p>
@@ -1665,9 +1665,9 @@ class CodeStarconnectionsClient:
         """<p>Updates the association between your connection and a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository.</p>
 
         Args:
-            connection_arn: <p>The Amazon Resource Name (ARN) of the connection for the repository link to be updated. The updated connection ARN must have the same providerType (such as GitHub) as the original connection ARN for the repo link.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the encryption key for the repository link to be updated.</p>
-            repository_link_id: <p>The ID of the repository link to be updated.</p>
+            connection_arn (str, optional): <p>The Amazon Resource Name (ARN) of the connection for the repository link to be updated. The updated connection ARN must have the same providerType (such as GitHub) as the original connection ARN for the repo link.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the encryption key for the repository link to be updated.</p>
+            repository_link_id (str): <p>The ID of the repository link to be updated.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1725,10 +1725,10 @@ class CodeStarconnectionsClient:
         """<p>Allows you to update the status of a sync blocker, resolving the blocker and allowing syncing to continue.</p>
 
         Args:
-            id: <p>The ID of the sync blocker to be updated.</p>
-            sync_type: <p>The sync type of the sync blocker to be updated.</p>
-            resource_name: <p>The name of the resource for the sync blocker to be updated.</p>
-            resolved_reason: <p>The reason for resolving the sync blocker.</p>
+            id (str): <p>The ID of the sync blocker to be updated.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type of the sync blocker to be updated.</p>
+            resource_name (str): <p>The name of the resource for the sync blocker to be updated.</p>
+            resolved_reason (str): <p>The reason for resolving the sync blocker.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1801,14 +1801,14 @@ class CodeStarconnectionsClient:
         """<p>Updates the sync configuration for your connection and a specified external Git repository.</p>
 
         Args:
-            branch: <p>The branch for the sync configuration to be updated.</p>
-            config_file: <p>The configuration file for the sync configuration to be updated.</p>
-            repository_link_id: <p>The ID of the repository link for the sync configuration to be updated.</p>
-            resource_name: <p>The name of the Amazon Web Services resource for the sync configuration to be updated.</p>
-            role_arn: <p>The ARN of the IAM role for the sync configuration to be updated.</p>
-            sync_type: <p>The sync type for the sync configuration to be updated.</p>
-            publish_deployment_status: <p>Whether to enable or disable publishing of deployment status to source providers.</p>
-            trigger_resource_update_on: <p>When to trigger Git sync to begin the stack update.</p>
+            branch (str, optional): <p>The branch for the sync configuration to be updated.</p>
+            config_file (str, optional): <p>The configuration file for the sync configuration to be updated.</p>
+            repository_link_id (str, optional): <p>The ID of the repository link for the sync configuration to be updated.</p>
+            resource_name (str): <p>The name of the Amazon Web Services resource for the sync configuration to be updated.</p>
+            role_arn (str, optional): <p>The ARN of the IAM role for the sync configuration to be updated.</p>
+            sync_type (capo_codestar_connections.types.sync_configuration_type.SyncConfigurationType): <p>The sync type for the sync configuration to be updated.</p>
+            publish_deployment_status (capo_codestar_connections.types.publish_deployment_status.PublishDeploymentStatus, optional): <p>Whether to enable or disable publishing of deployment status to source providers.</p>
+            trigger_resource_update_on (capo_codestar_connections.types.trigger_resource_update_on.TriggerResourceUpdateOn, optional): <p>When to trigger Git sync to begin the stack update.</p>
 
         Raises:
             capo_codestar_connections.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

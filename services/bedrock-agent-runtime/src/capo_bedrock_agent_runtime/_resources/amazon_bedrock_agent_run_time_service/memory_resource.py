@@ -57,10 +57,10 @@ class MemoryResource:
         """<p>Deletes memory from the specified memory identifier.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to which the alias belongs.</p>
-            agent_alias_id: <p>The unique identifier of an alias of an agent.</p>
-            memory_id: <p>The unique identifier of the memory.</p>
-            session_id: <p>The unique session identifier of the memory.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of an alias of an agent.</p>
+            memory_id (str, optional): <p>The unique identifier of the memory.</p>
+            session_id (str, optional): <p>The unique session identifier of the memory.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -127,12 +127,12 @@ class MemoryResource:
         """<p>Gets the sessions stored in the memory of the agent.</p>
 
         Args:
-            next_token: <p>If the total number of results is greater than the maxItems value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_items: <p>The maximum number of items to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            agent_id: <p>The unique identifier of the agent to which the alias belongs.</p>
-            agent_alias_id: <p>The unique identifier of an alias of an agent.</p>
-            memory_type: <p>The type of memory.</p>
-            memory_id: <p>The unique identifier of the memory. </p>
+            next_token (str, optional): <p>If the total number of results is greater than the maxItems value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_items (int, optional): <p>The maximum number of items to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of an alias of an agent.</p>
+            memory_type (capo_bedrock_agent_runtime.types.memory_type.MemoryType): <p>The type of memory.</p>
+            memory_id (str): <p>The unique identifier of the memory. </p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -204,10 +204,10 @@ class AsyncMemoryResource:
         """<p>Deletes memory from the specified memory identifier.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to which the alias belongs.</p>
-            agent_alias_id: <p>The unique identifier of an alias of an agent.</p>
-            memory_id: <p>The unique identifier of the memory.</p>
-            session_id: <p>The unique session identifier of the memory.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of an alias of an agent.</p>
+            memory_id (str, optional): <p>The unique identifier of the memory.</p>
+            session_id (str, optional): <p>The unique session identifier of the memory.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -275,12 +275,12 @@ class AsyncMemoryResource:
         """<p>Gets the sessions stored in the memory of the agent.</p>
 
         Args:
-            next_token: <p>If the total number of results is greater than the maxItems value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            max_items: <p>The maximum number of items to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            agent_id: <p>The unique identifier of the agent to which the alias belongs.</p>
-            agent_alias_id: <p>The unique identifier of an alias of an agent.</p>
-            memory_type: <p>The type of memory.</p>
-            memory_id: <p>The unique identifier of the memory. </p>
+            next_token (str, optional): <p>If the total number of results is greater than the maxItems value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_items (int, optional): <p>The maximum number of items to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of an alias of an agent.</p>
+            memory_type (capo_bedrock_agent_runtime.types.memory_type.MemoryType): <p>The type of memory.</p>
+            memory_id (str): <p>The unique identifier of the memory. </p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

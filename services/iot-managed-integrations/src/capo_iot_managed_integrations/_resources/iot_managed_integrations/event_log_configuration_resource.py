@@ -62,10 +62,10 @@ class EventLogConfigurationResource:
         """<p>Set the event log configuration for the account, resource type, or specific resource.</p>
 
         Args:
-            resource_type: <p>The type of resource for the event log configuration.</p>
-            resource_id: <p>The identifier of the resource for the event log configuration.</p>
-            event_log_level: <p>The logging level for the event log configuration.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            resource_type (str): <p>The type of resource for the event log configuration.</p>
+            resource_id (str, optional): <p>The identifier of the resource for the event log configuration.</p>
+            event_log_level (capo_iot_managed_integrations.types.log_level.LogLevel): <p>The logging level for the event log configuration.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -121,7 +121,7 @@ class EventLogConfigurationResource:
         """<p>Delete an event log configuration.</p>
 
         Args:
-            id: <p>The identifier of the event log configuration.</p>
+            id (str): <p>The identifier of the event log configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -168,7 +168,7 @@ class EventLogConfigurationResource:
         """<p>Get an event log configuration.</p>
 
         Args:
-            id: <p>The identifier of the event log configuration.</p>
+            id (str): <p>The identifier of the event log configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -222,8 +222,8 @@ class EventLogConfigurationResource:
         """<p>List all event log configurations for an account.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -274,8 +274,8 @@ class EventLogConfigurationResource:
         """<p>Update an event log configuration by log configuration ID.</p>
 
         Args:
-            id: <p>The log configuration id.</p>
-            event_log_level: <p>The log level for the event in terms of severity.</p>
+            id (str): <p>The log configuration id.</p>
+            event_log_level (capo_iot_managed_integrations.types.log_level.LogLevel): <p>The log level for the event in terms of severity.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -335,10 +335,10 @@ class AsyncEventLogConfigurationResource:
         """<p>Set the event log configuration for the account, resource type, or specific resource.</p>
 
         Args:
-            resource_type: <p>The type of resource for the event log configuration.</p>
-            resource_id: <p>The identifier of the resource for the event log configuration.</p>
-            event_log_level: <p>The logging level for the event log configuration.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            resource_type (str): <p>The type of resource for the event log configuration.</p>
+            resource_id (str, optional): <p>The identifier of the resource for the event log configuration.</p>
+            event_log_level (capo_iot_managed_integrations.types.log_level.LogLevel): <p>The logging level for the event log configuration.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -395,7 +395,7 @@ class AsyncEventLogConfigurationResource:
         """<p>Delete an event log configuration.</p>
 
         Args:
-            id: <p>The identifier of the event log configuration.</p>
+            id (str): <p>The identifier of the event log configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -443,7 +443,7 @@ class AsyncEventLogConfigurationResource:
         """<p>Get an event log configuration.</p>
 
         Args:
-            id: <p>The identifier of the event log configuration.</p>
+            id (str): <p>The identifier of the event log configuration.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -498,8 +498,8 @@ class AsyncEventLogConfigurationResource:
         """<p>List all event log configurations for an account.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -551,8 +551,8 @@ class AsyncEventLogConfigurationResource:
         """<p>Update an event log configuration by log configuration ID.</p>
 
         Args:
-            id: <p>The log configuration id.</p>
-            event_log_level: <p>The log level for the event in terms of severity.</p>
+            id (str): <p>The log configuration id.</p>
+            event_log_level (capo_iot_managed_integrations.types.log_level.LogLevel): <p>The log level for the event in terms of severity.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

@@ -728,7 +728,7 @@ class AsyncBedrockClient:
         """<p>Deletes one or more advanced prompt optimization jobs.</p>
 
         Args:
-            job_identifiers: <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
+            job_identifiers (list[str]): <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -789,14 +789,14 @@ class AsyncBedrockClient:
         """<p>Creates an advanced prompt optimization job. The job optimizes your prompt templates for specific models using your evaluation dataset and criteria.</p>
 
         Args:
-            job_name: <p>A name for the advanced prompt optimization job.</p>
-            job_description: <p>A description of the advanced prompt optimization job.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            input_config: <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
-            output_config: <p>Specifies the S3 location where optimization results will be stored.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
-            tags: <p>Tags to associate with the advanced prompt optimization job.</p>
-            model_configurations: <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
+            job_name (str): <p>A name for the advanced prompt optimization job.</p>
+            job_description (str, optional): <p>A description of the advanced prompt optimization job.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            input_config (capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig): <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
+            output_config (capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig): <p>Specifies the S3 location where optimization results will be stored.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the advanced prompt optimization job.</p>
+            model_configurations (list[capo_bedrock.types.model_configuration.ModelConfiguration]): <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -861,7 +861,7 @@ class AsyncBedrockClient:
         """<p>Gets information about an advanced prompt optimization job.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -916,10 +916,10 @@ class AsyncBedrockClient:
         """<p>Lists the advanced prompt optimization jobs in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
-            sort_by: <p>The field to sort the results by.</p>
-            sort_order: <p>The sort order for the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort the results by.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1002,7 +1002,7 @@ class AsyncBedrockClient:
         """<p>Stops an advanced prompt optimization job that is in progress.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1094,7 +1094,7 @@ class AsyncBedrockClient:
         """<p>Put usecase for model access.</p>
 
         Args:
-            form_data: <p>Put customer profile Request.</p>
+            form_data (bytes): <p>Put customer profile Request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1154,12 +1154,12 @@ class AsyncBedrockClient:
         """<p>Creates an Automated Reasoning policy for Amazon Bedrock Guardrails. Automated Reasoning policies use mathematical techniques to detect hallucinations, suggest corrections, and highlight unstated assumptions in the responses of your GenAI application.</p> <p>To create a policy, you upload a source document that describes the rules that you're encoding. Automated Reasoning extracts important concepts from the source document that will become variables in the policy and infers policy rules.</p>
 
         Args:
-            name: <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
-            description: <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            policy_definition: <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
-            kms_key_id: <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
-            tags: <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
+            name (str): <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
+            description (str, optional): <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition, optional): <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
+            kms_key_id (str, optional): <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1246,7 +1246,7 @@ class AsyncBedrockClient:
         """<p>Retrieves details about an Automated Reasoning policy or policy version. Returns information including the policy definition, metadata, and timestamps.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1315,10 +1315,10 @@ class AsyncBedrockClient:
         """<p>Updates an existing Automated Reasoning policy with new rules, variables, or configuration. This creates a new version of the policy while preserving the previous version.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
-            policy_definition: <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
-            name: <p>The updated name for the Automated Reasoning policy.</p>
-            description: <p>The updated description for the Automated Reasoning policy.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition): <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
+            name (str, optional): <p>The updated name for the Automated Reasoning policy.</p>
+            description (str, optional): <p>The updated description for the Automated Reasoning policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1399,8 +1399,8 @@ class AsyncBedrockClient:
         """<p>Deletes an Automated Reasoning policy or policy version. This operation is idempotent. If you delete a policy more than once, each call succeeds. Deleting a policy removes it permanently and cannot be undone.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
-            force: <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
+            force (bool, optional): <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1460,9 +1460,9 @@ class AsyncBedrockClient:
         """<p>Lists all Automated Reasoning policies in your account, with optional filtering by policy ARN. This helps you manage and discover existing policies.</p>
 
         Args:
-            policy_arn: <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of policies to return in a single call.</p>
+            policy_arn (str, optional): <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of policies to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1557,8 +1557,8 @@ class AsyncBedrockClient:
         """<p>Cancels a running Automated Reasoning policy build workflow. This stops the policy generation process and prevents further processing of the source documents.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1621,12 +1621,12 @@ class AsyncBedrockClient:
         """<p>Creates a test for an Automated Reasoning policy. Tests validate that your policy works as expected by providing sample inputs and expected outcomes. Use tests to verify policy behavior before deploying to production.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
-            guard_content: <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
-            query_content: <p>The input query or prompt that generated the content. This provides context for the validation.</p>
-            expected_aggregated_findings_result: <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            confidence_threshold: <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
+            guard_content (str): <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
+            query_content (str, optional): <p>The input query or prompt that generated the content. This provides context for the validation.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            confidence_threshold (float, optional): <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1704,10 +1704,10 @@ class AsyncBedrockClient:
         """<p>Creates a new version of an existing Automated Reasoning policy. This allows you to iterate on your policy rules while maintaining previous versions for rollback or comparison purposes.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            last_updated_definition_hash: <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
-            tags: <p>A list of tags to associate with the policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            last_updated_definition_hash (str): <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1780,9 +1780,9 @@ class AsyncBedrockClient:
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to delete.</p>
-            last_updated_at: <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1839,9 +1839,9 @@ class AsyncBedrockClient:
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to delete.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1895,7 +1895,7 @@ class AsyncBedrockClient:
         """<p>Exports the policy definition for an Automated Reasoning policy version. Returns the complete policy definition including rules, variables, and custom variable types in a structured format.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1958,8 +1958,8 @@ class AsyncBedrockClient:
         """<p>Retrieves the current annotations for an Automated Reasoning policy build workflow. Annotations contain corrections to the rules, variables and types to be applied to the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2023,8 +2023,8 @@ class AsyncBedrockClient:
         """<p>Retrieves detailed information about an Automated Reasoning policy build workflow, including its status, configuration, and metadata.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2092,10 +2092,10 @@ class AsyncBedrockClient:
         """<p>Retrieves the resulting assets from a completed Automated Reasoning policy build workflow, including build logs, quality reports, and generated policy artifacts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
-            asset_type: <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
-            asset_id: <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
+            asset_type (capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType): <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
+            asset_id (str, optional): <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2163,8 +2163,8 @@ class AsyncBedrockClient:
         """<p>Retrieves the next test scenario for validating an Automated Reasoning policy. This is used during the interactive policy refinement process to test policy behavior.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow associated with the test scenarios.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow associated with the test scenarios.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2228,8 +2228,8 @@ class AsyncBedrockClient:
         """<p>Retrieves details about a specific Automated Reasoning policy test.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2294,9 +2294,9 @@ class AsyncBedrockClient:
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
-            test_case_id: <p>The unique identifier of the test for which to retrieve results.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
+            test_case_id (str): <p>The unique identifier of the test for which to retrieve results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2364,9 +2364,9 @@ class AsyncBedrockClient:
         """<p>Lists all build workflows for an Automated Reasoning policy, showing the history of policy creation and modification attempts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
-            max_results: <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2453,9 +2453,9 @@ class AsyncBedrockClient:
         """<p>Lists tests for an Automated Reasoning policy. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of tests to return in a single call.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of tests to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2552,10 +2552,10 @@ class AsyncBedrockClient:
         """<p>Lists test results for an Automated Reasoning policy, showing how the policy performed against various test scenarios and validation checks.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose test results you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
-            max_results: <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose test results you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2656,10 +2656,10 @@ class AsyncBedrockClient:
         """<p>Starts a new build workflow for an Automated Reasoning policy. This initiates the process of analyzing source documents and generating policy rules, variables, and types.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
-            build_workflow_type: <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            source_content: <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
+            build_workflow_type (capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType): <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            source_content (capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource): <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2736,10 +2736,10 @@ class AsyncBedrockClient:
         """<p>Initiates a test workflow to validate Automated Reasoning policy tests. The workflow executes the specified tests against the policy and generates validation results.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
-            test_case_ids: <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
+            test_case_ids (list[str], optional): <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2800,10 +2800,10 @@ class AsyncBedrockClient:
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to update.</p>
-            annotations: <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
-            last_updated_annotation_set_hash: <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to update.</p>
+            annotations (list[capo_bedrock.types.automated_reasoning_policy_annotation.AutomatedReasoningPolicyAnnotation]): <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
+            last_updated_annotation_set_hash (str): <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2882,14 +2882,14 @@ class AsyncBedrockClient:
         """<p>Updates an existing Automated Reasoning policy test. You can modify the content, query, expected result, and confidence threshold.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to update.</p>
-            guard_content: <p>The updated content to be validated by the Automated Reasoning policy.</p>
-            query_content: <p>The updated input query or prompt that generated the content.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
-            expected_aggregated_findings_result: <p>The updated expected result of the Automated Reasoning check.</p>
-            confidence_threshold: <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to update.</p>
+            guard_content (str): <p>The updated content to be validated by the Automated Reasoning policy.</p>
+            query_content (str, optional): <p>The updated input query or prompt that generated the content.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The updated expected result of the Automated Reasoning check.</p>
+            confidence_threshold (float, optional): <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2971,12 +2971,12 @@ class AsyncBedrockClient:
         """<p>Creates an endpoint for a model from Amazon Bedrock Marketplace. The endpoint is hosted by Amazon SageMaker.</p>
 
         Args:
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
-            endpoint_config: <p>The configuration for the endpoint, including the number and type of instances to use.</p>
-            accept_eula: <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
-            endpoint_name: <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
-            tags: <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The configuration for the endpoint, including the number and type of instances to use.</p>
+            accept_eula (bool, optional): <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
+            endpoint_name (str): <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3037,7 +3037,7 @@ class AsyncBedrockClient:
         """<p>Deletes an endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3087,7 +3087,7 @@ class AsyncBedrockClient:
         """<p>Deregisters an endpoint for a model from Amazon Bedrock Marketplace. This operation removes the endpoint's association with Amazon Bedrock but does not delete the underlying Amazon SageMaker endpoint.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3138,7 +3138,7 @@ class AsyncBedrockClient:
         """<p>Retrieves details about a specific endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3194,9 +3194,9 @@ class AsyncBedrockClient:
         """<p>Lists the endpoints for models from Amazon Bedrock Marketplace in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
-            model_source_equals: <p>If specified, only endpoints for the given model source identifier are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
+            model_source_equals (str, optional): <p>If specified, only endpoints for the given model source identifier are returned.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3279,8 +3279,8 @@ class AsyncBedrockClient:
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
 
         Args:
-            endpoint_identifier: <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
+            endpoint_identifier (str): <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3336,9 +3336,9 @@ class AsyncBedrockClient:
         """<p>Updates the configuration of an existing endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
-            endpoint_config: <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3402,11 +3402,11 @@ class AsyncBedrockClient:
         """<p>Deploys a custom model for on-demand inference in Amazon Bedrock. After you deploy your custom model, you use the deployment's Amazon Resource Name (ARN) as the <code>modelId</code> parameter when you submit prompts and generate responses with model inference.</p> <p> For more information about setting up on-demand inference for custom models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html">Set up inference for a custom model</a>. </p> <p>The following actions are related to the <code>CreateCustomModelDeployment</code> operation:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html">GetCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html">ListCustomModelDeployments</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html">DeleteCustomModelDeployment</a> </p> </li> </ul>
 
         Args:
-            model_deployment_name: <p>The name for the custom model deployment. The name must be unique within your Amazon Web Services account and Region.</p>
-            model_arn: <p>The Amazon Resource Name (ARN) of the custom model to deploy for on-demand inference. The custom model must be in the <code>Active</code> state.</p>
-            description: <p>A description for the custom model deployment to help you identify its purpose.</p>
-            tags: <p>Tags to assign to the custom model deployment. You can use tags to organize and track your Amazon Web Services resources for cost allocation and management purposes.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-idempotency.html">Ensuring idempotency</a>.</p>
+            model_deployment_name (str): <p>The name for the custom model deployment. The name must be unique within your Amazon Web Services account and Region.</p>
+            model_arn (str): <p>The Amazon Resource Name (ARN) of the custom model to deploy for on-demand inference. The custom model must be in the <code>Active</code> state.</p>
+            description (str, optional): <p>A description for the custom model deployment to help you identify its purpose.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to assign to the custom model deployment. You can use tags to organize and track your Amazon Web Services resources for cost allocation and management purposes.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3466,7 +3466,7 @@ class AsyncBedrockClient:
         """<p>Deletes a custom model deployment. This operation stops the deployment and removes it from your account. After deletion, the deployment ARN can no longer be used for inference requests.</p> <p>The following actions are related to the <code>DeleteCustomModelDeployment</code> operation:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html">CreateCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html">GetCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html">ListCustomModelDeployments</a> </p> </li> </ul>
 
         Args:
-            custom_model_deployment_identifier: <p>The Amazon Resource Name (ARN) or name of the custom model deployment to delete.</p>
+            custom_model_deployment_identifier (str): <p>The Amazon Resource Name (ARN) or name of the custom model deployment to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3517,7 +3517,7 @@ class AsyncBedrockClient:
         """<p>Retrieves information about a custom model deployment, including its status, configuration, and metadata. Use this operation to monitor the deployment status and retrieve details needed for inference requests.</p> <p>The following actions are related to the <code>GetCustomModelDeployment</code> operation:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html">CreateCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModelDeployments.html">ListCustomModelDeployments</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html">DeleteCustomModelDeployment</a> </p> </li> </ul>
 
         Args:
-            custom_model_deployment_identifier: <p>The Amazon Resource Name (ARN) or name of the custom model deployment to retrieve information about.</p>
+            custom_model_deployment_identifier (str): <p>The Amazon Resource Name (ARN) or name of the custom model deployment to retrieve information about.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3583,15 +3583,15 @@ class AsyncBedrockClient:
         """<p>Lists custom model deployments in your account. You can filter the results by creation time, name, status, and associated model. Use this operation to manage and monitor your custom model deployments.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>The following actions are related to the <code>ListCustomModelDeployments</code> operation:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateCustomModelDeployment.html">CreateCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModelDeployment.html">GetCustomModelDeployment</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModelDeployment.html">DeleteCustomModelDeployment</a> </p> </li> </ul>
 
         Args:
-            created_before: <p>Filters deployments created before the specified date and time.</p>
-            created_after: <p>Filters deployments created after the specified date and time.</p>
-            name_contains: <p>Filters deployments whose names contain the specified string. </p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results. Use this token to retrieve additional results when the response is truncated.</p>
-            sort_by: <p>The field to sort the results by. The only supported value is <code>CreationTime</code>.</p>
-            sort_order: <p>The sort order for the results. Valid values are <code>Ascending</code> and <code>Descending</code>. Default is <code>Descending</code>.</p>
-            status_equals: <p>Filters deployments by status. Valid values are <code>CREATING</code>, <code>ACTIVE</code>, and <code>FAILED</code>.</p>
-            model_arn_equals: <p>Filters deployments by the Amazon Resource Name (ARN) of the associated custom model.</p>
+            created_before (datetime.datetime, optional): <p>Filters deployments created before the specified date and time.</p>
+            created_after (datetime.datetime, optional): <p>Filters deployments created after the specified date and time.</p>
+            name_contains (str, optional): <p>Filters deployments whose names contain the specified string. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use this token to retrieve additional results when the response is truncated.</p>
+            sort_by (capo_bedrock.types.sort_models_by.SortModelsBy, optional): <p>The field to sort the results by. The only supported value is <code>CreationTime</code>.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order for the results. Valid values are <code>Ascending</code> and <code>Descending</code>. Default is <code>Descending</code>.</p>
+            status_equals (capo_bedrock.types.custom_model_deployment_status.CustomModelDeploymentStatus, optional): <p>Filters deployments by status. Valid values are <code>CREATING</code>, <code>ACTIVE</code>, and <code>FAILED</code>.</p>
+            model_arn_equals (str, optional): <p>Filters deployments by the Amazon Resource Name (ARN) of the associated custom model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3701,8 +3701,8 @@ class AsyncBedrockClient:
         """<p> Updates a custom model deployment with a new custom model. This allows you to deploy updated models without creating new deployment endpoints. </p>
 
         Args:
-            model_arn: <p> ARN of the new custom model to deploy. This replaces the currently deployed model. </p>
-            custom_model_deployment_identifier: <p> Identifier of the custom model deployment to update with the new custom model. </p>
+            model_arn (str): <p> ARN of the new custom model to deploy. This replaces the currently deployed model. </p>
+            custom_model_deployment_identifier (str): <p> Identifier of the custom model deployment to update with the new custom model. </p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3765,13 +3765,13 @@ class AsyncBedrockClient:
         """<p>Creates a new custom model in Amazon Bedrock. After the model is active, you can use it for inference.</p> <p>You can provide the model data source in one of the following ways:</p> <ul> <li> <p> <code>customModelDataSource</code> — Specify a SageMaker AI model package ARN. Amazon Bedrock resolves the model package to retrieve the model artifacts. This is the preferred method for new SageMaker AI training outputs.</p> </li> <li> <p> <code>modelSourceConfig</code> — Specify an Amazon S3 URI pointing to the Amazon-managed Amazon S3 bucket containing your model artifacts.</p> </li> </ul> <p>To use the model for inference, you must purchase Provisioned Throughput for it. You can't use On-demand inference with these custom models. For more information about Provisioned Throughput, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a>.</p> <p>The model appears in <code>ListCustomModels</code> with a <code>customizationType</code> of <code>imported</code>. To track the status of the new model, you use the <code>GetCustomModel</code> API operation. The model can be in the following states:</p> <ul> <li> <p> <code>Creating</code> - Initial state during validation and registration</p> </li> <li> <p> <code>Active</code> - Model is ready for use in inference</p> </li> <li> <p> <code>Failed</code> - Creation process encountered an error</p> </li> </ul> <p> <b>Related APIs</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetCustomModel.html">GetCustomModel</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListCustomModels.html">ListCustomModels</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteCustomModel.html">DeleteCustomModel</a> </p> </li> </ul>
 
         Args:
-            model_name: <p>A unique name for the custom model.</p>
-            model_source_config: <p>The data source for the model. The Amazon S3 URI in the model source must be for the Amazon-managed Amazon S3 bucket containing your model artifacts.</p>
-            custom_model_data_source: <p>The data source for the custom model. Use this field to specify a SageMaker AI model package ARN as the source for your custom model. Amazon Bedrock resolves the model package to retrieve the model artifacts.</p> <p>You can specify either <code>customModelDataSource</code> or <code>modelSourceConfig</code>, but not both.</p>
-            model_kms_key_arn: <p>The Amazon Resource Name (ARN) of the customer managed KMS key to encrypt the custom model. If you don't provide a KMS key, Amazon Bedrock uses an Amazon Web Services-managed KMS key to encrypt the model. </p> <p>If you provide a customer managed KMS key, your Amazon Bedrock service role must have permissions to use it. For more information see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-import-model.html">Encryption of imported models</a>. </p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock assumes to perform tasks on your behalf. This role must have permissions to access the Amazon S3 bucket containing your model artifacts and the KMS key (if specified). For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-import-iam-role.html">Setting up an IAM service role for importing models</a> in the Amazon Bedrock User Guide.</p> <p>This field is required when you use <code>modelSourceConfig</code> with an Amazon S3 data source. It is not required when you use <code>customModelDataSource</code> with a model package ARN, because Amazon Bedrock uses its own credentials to access the model artifacts.</p>
-            model_tags: <p>A list of key-value pairs to associate with the custom model resource. You can use these tags to organize and identify your resources.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            model_name (str): <p>A unique name for the custom model.</p>
+            model_source_config (capo_bedrock.types.model_data_source.ModelDataSource, optional): <p>The data source for the model. The Amazon S3 URI in the model source must be for the Amazon-managed Amazon S3 bucket containing your model artifacts.</p>
+            custom_model_data_source (capo_bedrock.types.custom_model_data_source.CustomModelDataSource, optional): <p>The data source for the custom model. Use this field to specify a SageMaker AI model package ARN as the source for your custom model. Amazon Bedrock resolves the model package to retrieve the model artifacts.</p> <p>You can specify either <code>customModelDataSource</code> or <code>modelSourceConfig</code>, but not both.</p>
+            model_kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer managed KMS key to encrypt the custom model. If you don't provide a KMS key, Amazon Bedrock uses an Amazon Web Services-managed KMS key to encrypt the model. </p> <p>If you provide a customer managed KMS key, your Amazon Bedrock service role must have permissions to use it. For more information see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-import-model.html">Encryption of imported models</a>. </p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock assumes to perform tasks on your behalf. This role must have permissions to access the Amazon S3 bucket containing your model artifacts and the KMS key (if specified). For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-import-iam-role.html">Setting up an IAM service role for importing models</a> in the Amazon Bedrock User Guide.</p> <p>This field is required when you use <code>modelSourceConfig</code> with an Amazon S3 data source. It is not required when you use <code>customModelDataSource</code> with a model package ARN, because Amazon Bedrock uses its own credentials to access the model artifacts.</p>
+            model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of key-value pairs to associate with the custom model resource. You can use these tags to organize and identify your resources.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3842,7 +3842,7 @@ class AsyncBedrockClient:
         """<p>Deletes a custom model that you created earlier. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            model_identifier: <p>Name of the model to delete.</p>
+            model_identifier (str): <p>Name of the model to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3893,7 +3893,7 @@ class AsyncBedrockClient:
         """<p>Get the properties associated with a Amazon Bedrock custom model that you have created. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            model_identifier: <p>Name or Amazon Resource Name (ARN) of the custom model.</p>
+            model_identifier (str): <p>Name or Amazon Resource Name (ARN) of the custom model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3967,17 +3967,17 @@ class AsyncBedrockClient:
         """<p>Returns a list of the custom models that you have created with the <code>CreateModelCustomizationJob</code> operation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_before: <p>Return custom models created before the specified time. </p>
-            creation_time_after: <p>Return custom models created after the specified time. </p>
-            name_contains: <p>Return custom models only if the job name contains these characters.</p>
-            base_model_arn_equals: <p>Return custom models only if the base model Amazon Resource Name (ARN) matches this parameter.</p>
-            foundation_model_arn_equals: <p>Return custom models only if the foundation model Amazon Resource Name (ARN) matches this parameter.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of models.</p>
-            sort_order: <p>The sort order of the results.</p>
-            is_owned: <p>Return custom models depending on if the current account owns them (<code>true</code>) or if they were shared with the current account (<code>false</code>).</p>
-            model_status: <p>The status of them model to filter results by. Possible values include:</p> <ul> <li> <p> <code>Creating</code> - Include only models that are currently being created and validated.</p> </li> <li> <p> <code>Active</code> - Include only models that have been successfully created and are ready for use.</p> </li> <li> <p> <code>Failed</code> - Include only models where the creation process failed.</p> </li> </ul> <p>If you don't specify a status, the API returns models in all states.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return custom models created before the specified time. </p>
+            creation_time_after (datetime.datetime, optional): <p>Return custom models created after the specified time. </p>
+            name_contains (str, optional): <p>Return custom models only if the job name contains these characters.</p>
+            base_model_arn_equals (str, optional): <p>Return custom models only if the base model Amazon Resource Name (ARN) matches this parameter.</p>
+            foundation_model_arn_equals (str, optional): <p>Return custom models only if the foundation model Amazon Resource Name (ARN) matches this parameter.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_models_by.SortModelsBy, optional): <p>The field to sort by in the returned list of models.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order of the results.</p>
+            is_owned (bool, optional): <p>Return custom models depending on if the current account owns them (<code>true</code>) or if they were shared with the current account (<code>false</code>).</p>
+            model_status (capo_bedrock.types.model_status.ModelStatus, optional): <p>The status of them model to filter results by. Possible values include:</p> <ul> <li> <p> <code>Creating</code> - Include only models that are currently being created and validated.</p> </li> <li> <p> <code>Active</code> - Include only models that have been successfully created and are ready for use.</p> </li> <li> <p> <code>Failed</code> - Include only models where the creation process failed.</p> </li> </ul> <p>If you don't specify a status, the API returns models in all states.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4133,7 +4133,7 @@ class AsyncBedrockClient:
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>
 
         Args:
-            mode: <p>The data retention mode to set for the account.</p>
+            mode (capo_bedrock.types.data_retention_mode.DataRetentionMode): <p>The data retention mode to set for the account.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4182,7 +4182,7 @@ class AsyncBedrockClient:
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4231,7 +4231,7 @@ class AsyncBedrockClient:
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4281,8 +4281,8 @@ class AsyncBedrockClient:
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4333,7 +4333,7 @@ class AsyncBedrockClient:
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4383,7 +4383,7 @@ class AsyncBedrockClient:
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4434,8 +4434,8 @@ class AsyncBedrockClient:
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4490,9 +4490,9 @@ class AsyncBedrockClient:
         """<p>Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4549,9 +4549,9 @@ class AsyncBedrockClient:
         """<p>Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4609,10 +4609,10 @@ class AsyncBedrockClient:
         """<p>Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns <code>ResourceNotFoundException</code>; an archived project returns <code>ValidationException</code>.</p> <p>Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns <code>ConflictException</code>. Enrollment is not required to save the configuration.</p> <p>The request replaces the complete stored configuration. The last successful write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
-            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
-            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
-            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+            project_identifier (str): <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider (capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider): <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination (capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination): <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration (capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration, optional): <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4667,7 +4667,7 @@ class AsyncBedrockClient:
         """<p>Deletes the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
+            config_id (str): <p>Unique ID for the account enforced configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4719,7 +4719,7 @@ class AsyncBedrockClient:
         """<p>Lists the account-level enforced guardrail configurations.</p>
 
         Args:
-            next_token: <p>Opaque continuation token of previous paginated response.</p>
+            next_token (str, optional): <p>Opaque continuation token of previous paginated response.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4794,8 +4794,8 @@ class AsyncBedrockClient:
         """<p>Sets the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
-            guardrail_inference_config: <p>Account-level enforced guardrail input configuration.</p>
+            config_id (str, optional): <p>Unique ID for the account enforced configuration.</p>
+            guardrail_inference_config (capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration): <p>Account-level enforced guardrail input configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4848,7 +4848,7 @@ class AsyncBedrockClient:
         """<p>Deletes a batch of evaluation jobs. An evaluation job can only be deleted if it has following status <code>FAILED</code>, <code>COMPLETED</code>, and <code>STOPPED</code>. You can request up to 25 model evaluation jobs be deleted in a single request.</p>
 
         Args:
-            job_identifiers: <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
+            job_identifiers (list[str]): <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4949,16 +4949,16 @@ class AsyncBedrockClient:
         """<p>Creates an evaluation job.</p>
 
         Args:
-            job_name: <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
-            job_description: <p>A description of the evaluation job.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
-            customer_encryption_key_id: <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
-            job_tags: <p>Tags to attach to the model evaluation job.</p>
-            application_type: <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
-            evaluation_config: <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
-            inference_config: <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
-            output_data_config: <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
+            job_name (str): <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
+            job_description (str, optional): <p>A description of the evaluation job.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
+            customer_encryption_key_id (str, optional): <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the model evaluation job.</p>
+            application_type (capo_bedrock.types.application_type.ApplicationType, optional): <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
+            evaluation_config (capo_bedrock.types.evaluation_config.EvaluationConfig): <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
+            inference_config (capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig): <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
+            output_data_config (capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig): <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5035,7 +5035,7 @@ class AsyncBedrockClient:
         """<p>Gets information about an evaluation job, such as the status of the job.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5124,15 +5124,15 @@ class AsyncBedrockClient:
         """<p>Lists all existing evaluation jobs.</p>
 
         Args:
-            creation_time_after: <p>A filter to only list evaluation jobs created after a specified time.</p>
-            creation_time_before: <p>A filter to only list evaluation jobs created before a specified time.</p>
-            status_equals: <p>A filter to only list evaluation jobs that are of a certain status.</p>
-            application_type_equals: <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
-            name_contains: <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
-            sort_by: <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
-            sort_order: <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>A filter to only list evaluation jobs created after a specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>A filter to only list evaluation jobs created before a specified time.</p>
+            status_equals (capo_bedrock.types.evaluation_job_status.EvaluationJobStatus, optional): <p>A filter to only list evaluation jobs that are of a certain status.</p>
+            application_type_equals (capo_bedrock.types.application_type.ApplicationType, optional): <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
+            name_contains (str, optional): <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5241,7 +5241,7 @@ class AsyncBedrockClient:
         """<p>Stops an evaluation job that is current being created or running.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5333,20 +5333,20 @@ class AsyncBedrockClient:
         """<p>Creates a guardrail to block topics and to implement safeguards for your generative AI applications.</p> <p>You can configure the following policies in a guardrail to avoid undesirable and harmful content, filter out denied topics and words, and remove sensitive information for privacy protection.</p> <ul> <li> <p> <b>Content filters</b> - Adjust filter strengths to block input prompts or model responses containing harmful content.</p> </li> <li> <p> <b>Denied topics</b> - Define a set of topics that are undesirable in the context of your application. These topics will be blocked if detected in user queries or model responses.</p> </li> <li> <p> <b>Word filters</b> - Configure filters to block undesirable words, phrases, and profanity. Such words can include offensive terms, competitor names etc.</p> </li> <li> <p> <b>Sensitive information filters</b> - Block or mask sensitive information such as personally identifiable information (PII) or custom regex in user inputs and model responses.</p> </li> </ul> <p>In addition to the above policies, you can also configure the messages to be returned to the user if a user input or model response is in violation of the policies defined in the guardrail.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">Amazon Bedrock Guardrails</a> in the <i>Amazon Bedrock User Guide</i>.</p>
 
         Args:
-            name: <p>The name to give the guardrail.</p>
-            description: <p>A description of the guardrail.</p>
-            topic_policy_config: <p>The topic policies to configure for the guardrail.</p>
-            content_policy_config: <p>The content filter policies to configure for the guardrail.</p>
-            word_policy_config: <p>The word policy you configure for the guardrail.</p>
-            sensitive_information_policy_config: <p>The sensitive information policy to configure for the guardrail.</p>
-            contextual_grounding_policy_config: <p>The contextual grounding policy configuration used to create a guardrail.</p>
-            automated_reasoning_policy_config: <p>Optional configuration for integrating Automated Reasoning policies with the new guardrail.</p>
-            cross_region_config: <p>The system-defined guardrail profile that you're using with your guardrail. Guardrail profiles define the destination Amazon Web Services Regions where guardrail inference requests can be automatically routed.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html">Amazon Bedrock User Guide</a>.</p>
-            blocked_input_messaging: <p>The message to return when the guardrail blocks a prompt.</p>
-            blocked_outputs_messaging: <p>The message to return when the guardrail blocks a model response.</p>
-            kms_key_id: <p>The ARN of the KMS key that you use to encrypt the guardrail.</p>
-            tags: <p>The tags that you want to attach to the guardrail. </p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the <i>Amazon S3 User Guide</i>.</p>
+            name (str): <p>The name to give the guardrail.</p>
+            description (str, optional): <p>A description of the guardrail.</p>
+            topic_policy_config (capo_bedrock.types.guardrail_topic_policy_config.GuardrailTopicPolicyConfig, optional): <p>The topic policies to configure for the guardrail.</p>
+            content_policy_config (capo_bedrock.types.guardrail_content_policy_config.GuardrailContentPolicyConfig, optional): <p>The content filter policies to configure for the guardrail.</p>
+            word_policy_config (capo_bedrock.types.guardrail_word_policy_config.GuardrailWordPolicyConfig, optional): <p>The word policy you configure for the guardrail.</p>
+            sensitive_information_policy_config (capo_bedrock.types.guardrail_sensitive_information_policy_config.GuardrailSensitiveInformationPolicyConfig, optional): <p>The sensitive information policy to configure for the guardrail.</p>
+            contextual_grounding_policy_config (capo_bedrock.types.guardrail_contextual_grounding_policy_config.GuardrailContextualGroundingPolicyConfig, optional): <p>The contextual grounding policy configuration used to create a guardrail.</p>
+            automated_reasoning_policy_config (capo_bedrock.types.guardrail_automated_reasoning_policy_config.GuardrailAutomatedReasoningPolicyConfig, optional): <p>Optional configuration for integrating Automated Reasoning policies with the new guardrail.</p>
+            cross_region_config (capo_bedrock.types.guardrail_cross_region_config.GuardrailCrossRegionConfig, optional): <p>The system-defined guardrail profile that you're using with your guardrail. Guardrail profiles define the destination Amazon Web Services Regions where guardrail inference requests can be automatically routed.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html">Amazon Bedrock User Guide</a>.</p>
+            blocked_input_messaging (str): <p>The message to return when the guardrail blocks a prompt.</p>
+            blocked_outputs_messaging (str): <p>The message to return when the guardrail blocks a model response.</p>
+            kms_key_id (str, optional): <p>The ARN of the KMS key that you use to encrypt the guardrail.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>The tags that you want to attach to the guardrail. </p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the <i>Amazon S3 User Guide</i>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5441,8 +5441,8 @@ class AsyncBedrockClient:
         """<p>Gets details about a guardrail. If you don't specify a version, the response returns details for the <code>DRAFT</code> version.</p>
 
         Args:
-            guardrail_identifier: <p>The unique identifier of the guardrail for which to get details. This can be an ID or the ARN.</p>
-            guardrail_version: <p>The version of the guardrail for which to get details. If you don't specify a version, the response returns details for the <code>DRAFT</code> version.</p>
+            guardrail_identifier (str): <p>The unique identifier of the guardrail for which to get details. This can be an ID or the ARN.</p>
+            guardrail_version (str, optional): <p>The version of the guardrail for which to get details. If you don't specify a version, the response returns details for the <code>DRAFT</code> version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5530,19 +5530,19 @@ class AsyncBedrockClient:
         """<p>Updates a guardrail with the values you specify.</p> <ul> <li> <p>Specify a <code>name</code> and optional <code>description</code>.</p> </li> <li> <p>Specify messages for when the guardrail successfully blocks a prompt or a model response in the <code>blockedInputMessaging</code> and <code>blockedOutputsMessaging</code> fields.</p> </li> <li> <p>Specify topics for the guardrail to deny in the <code>topicPolicyConfig</code> object. Each <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailTopicConfig.html">GuardrailTopicConfig</a> object in the <code>topicsConfig</code> list pertains to one topic.</p> <ul> <li> <p>Give a <code>name</code> and <code>description</code> so that the guardrail can properly identify the topic.</p> </li> <li> <p>Specify <code>DENY</code> in the <code>type</code> field.</p> </li> <li> <p>(Optional) Provide up to five prompts that you would categorize as belonging to the topic in the <code>examples</code> list.</p> </li> </ul> </li> <li> <p>Specify filter strengths for the harmful categories defined in Amazon Bedrock in the <code>contentPolicyConfig</code> object. Each <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html">GuardrailContentFilterConfig</a> object in the <code>filtersConfig</code> list pertains to a harmful category. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters">Content filters</a>. For more information about the fields in a content filter, see <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html">GuardrailContentFilterConfig</a>.</p> <ul> <li> <p>Specify the category in the <code>type</code> field.</p> </li> <li> <p>Specify the strength of the filter for prompts in the <code>inputStrength</code> field and for model responses in the <code>strength</code> field of the <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GuardrailContentFilterConfig.html">GuardrailContentFilterConfig</a>.</p> </li> </ul> </li> <li> <p>(Optional) For security, include the ARN of a KMS key in the <code>kmsKeyId</code> field.</p> </li> </ul>
 
         Args:
-            guardrail_identifier: <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
-            name: <p>A name for the guardrail.</p>
-            description: <p>A description of the guardrail.</p>
-            topic_policy_config: <p>The topic policy to configure for the guardrail.</p>
-            content_policy_config: <p>The content policy to configure for the guardrail.</p>
-            word_policy_config: <p>The word policy to configure for the guardrail.</p>
-            sensitive_information_policy_config: <p>The sensitive information policy to configure for the guardrail.</p>
-            contextual_grounding_policy_config: <p>The contextual grounding policy configuration used to update a guardrail.</p>
-            automated_reasoning_policy_config: <p>Updated configuration for Automated Reasoning policies associated with the guardrail.</p>
-            cross_region_config: <p>The system-defined guardrail profile that you're using with your guardrail. Guardrail profiles define the destination Amazon Web Services Regions where guardrail inference requests can be automatically routed.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html">Amazon Bedrock User Guide</a>.</p>
-            blocked_input_messaging: <p>The message to return when the guardrail blocks a prompt.</p>
-            blocked_outputs_messaging: <p>The message to return when the guardrail blocks a model response.</p>
-            kms_key_id: <p>The ARN of the KMS key with which to encrypt the guardrail.</p>
+            guardrail_identifier (str): <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
+            name (str): <p>A name for the guardrail.</p>
+            description (str, optional): <p>A description of the guardrail.</p>
+            topic_policy_config (capo_bedrock.types.guardrail_topic_policy_config.GuardrailTopicPolicyConfig, optional): <p>The topic policy to configure for the guardrail.</p>
+            content_policy_config (capo_bedrock.types.guardrail_content_policy_config.GuardrailContentPolicyConfig, optional): <p>The content policy to configure for the guardrail.</p>
+            word_policy_config (capo_bedrock.types.guardrail_word_policy_config.GuardrailWordPolicyConfig, optional): <p>The word policy to configure for the guardrail.</p>
+            sensitive_information_policy_config (capo_bedrock.types.guardrail_sensitive_information_policy_config.GuardrailSensitiveInformationPolicyConfig, optional): <p>The sensitive information policy to configure for the guardrail.</p>
+            contextual_grounding_policy_config (capo_bedrock.types.guardrail_contextual_grounding_policy_config.GuardrailContextualGroundingPolicyConfig, optional): <p>The contextual grounding policy configuration used to update a guardrail.</p>
+            automated_reasoning_policy_config (capo_bedrock.types.guardrail_automated_reasoning_policy_config.GuardrailAutomatedReasoningPolicyConfig, optional): <p>Updated configuration for Automated Reasoning policies associated with the guardrail.</p>
+            cross_region_config (capo_bedrock.types.guardrail_cross_region_config.GuardrailCrossRegionConfig, optional): <p>The system-defined guardrail profile that you're using with your guardrail. Guardrail profiles define the destination Amazon Web Services Regions where guardrail inference requests can be automatically routed.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html">Amazon Bedrock User Guide</a>.</p>
+            blocked_input_messaging (str): <p>The message to return when the guardrail blocks a prompt.</p>
+            blocked_outputs_messaging (str): <p>The message to return when the guardrail blocks a model response.</p>
+            kms_key_id (str, optional): <p>The ARN of the KMS key with which to encrypt the guardrail.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5632,8 +5632,8 @@ class AsyncBedrockClient:
         """<p>Deletes a guardrail.</p> <ul> <li> <p>To delete a guardrail, only specify the ARN of the guardrail in the <code>guardrailIdentifier</code> field. If you delete a guardrail, all of its versions will be deleted.</p> </li> <li> <p>To delete a version of a guardrail, specify the ARN of the guardrail in the <code>guardrailIdentifier</code> field and the version in the <code>guardrailVersion</code> field.</p> </li> </ul>
 
         Args:
-            guardrail_identifier: <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
-            guardrail_version: <p>The version of the guardrail.</p>
+            guardrail_identifier (str): <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
+            guardrail_version (str, optional): <p>The version of the guardrail.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5693,9 +5693,9 @@ class AsyncBedrockClient:
         """<p>Lists details about all the guardrails in an account. To list the <code>DRAFT</code> version of all your guardrails, don't specify the <code>guardrailIdentifier</code> field. To list all versions of a guardrail, specify the ARN of the guardrail in the <code>guardrailIdentifier</code> field.</p> <p>You can set the maximum number of results to return in a response in the <code>maxResults</code> field. If there are more results than the number you set, the response returns a <code>nextToken</code> that you can send in another <code>ListGuardrails</code> request to see the next batch of results.</p>
 
         Args:
-            guardrail_identifier: <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>If there are more results than were returned in the response, the response returns a <code>nextToken</code> that you can send in another <code>ListGuardrails</code> request to see the next batch of results.</p>
+            guardrail_identifier (str, optional): <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>If there are more results than were returned in the response, the response returns a <code>nextToken</code> that you can send in another <code>ListGuardrails</code> request to see the next batch of results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5791,9 +5791,9 @@ class AsyncBedrockClient:
         """<p>Creates a version of the guardrail. Use this API to create a snapshot of the guardrail when you are satisfied with a configuration, or to compare the configuration with another version.</p>
 
         Args:
-            guardrail_identifier: <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
-            description: <p>A description of the guardrail version.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the <i>Amazon S3 User Guide</i>.</p>
+            guardrail_identifier (str): <p>The unique identifier of the guardrail. This can be an ID or the ARN.</p>
+            description (str, optional): <p>A description of the guardrail version.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the <i>Amazon S3 User Guide</i>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5868,11 +5868,11 @@ class AsyncBedrockClient:
         """<p>Creates an application inference profile to track metrics and costs when invoking a model. To create an application inference profile for a foundation model in one region, specify the ARN of the model in that region. To create an application inference profile for a foundation model across multiple regions, specify the ARN of the system-defined inference profile that contains the regions that you want to route requests to. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
         Args:
-            inference_profile_name: <p>A name for the inference profile.</p>
-            description: <p>A description for the inference profile.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            model_source: <p>The foundation model or system-defined inference profile that the inference profile will track metrics and costs for.</p>
-            tags: <p>An array of objects, each of which contains a tag and its value. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            inference_profile_name (str): <p>A name for the inference profile.</p>
+            description (str, optional): <p>A description for the inference profile.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            model_source (capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource): <p>The foundation model or system-defined inference profile that the inference profile will track metrics and costs for.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of objects, each of which contains a tag and its value. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5948,8 +5948,8 @@ class AsyncBedrockClient:
         """<p>Gets information about an inference profile. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
         Args:
-            inference_profile_identifier: <p>The ID or Amazon Resource Name (ARN) of the inference profile.</p>
-            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> for an application inference profile also causes a <code>ValidationException</code>.</p>
+            inference_profile_identifier (str): <p>The ID or Amazon Resource Name (ARN) of the inference profile.</p>
+            project_identifier (str, optional): <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> for an application inference profile also causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6011,7 +6011,7 @@ class AsyncBedrockClient:
         """<p>Deletes an application inference profile. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
         Args:
-            inference_profile_identifier: <p>The Amazon Resource Name (ARN) or ID of the application inference profile to delete.</p>
+            inference_profile_identifier (str): <p>The Amazon Resource Name (ARN) or ID of the application inference profile to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6071,10 +6071,10 @@ class AsyncBedrockClient:
         """<p>Returns a list of inference profiles that you can use. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            type_equals: <p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>
-            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            type_equals (capo_bedrock.types.inference_profile_type.InferenceProfileType, optional): <p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>
+            project_identifier (str, optional): <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6252,7 +6252,7 @@ class AsyncBedrockClient:
         """<p>Set the configuration values for model invocation logging.</p>
 
         Args:
-            logging_config: <p>The logging configuration values to set.</p>
+            logging_config (capo_bedrock.types.logging_config.LoggingConfig): <p>The logging configuration values to set.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6307,11 +6307,11 @@ class AsyncBedrockClient:
         """<p>Copies a model to another region so that it can be used there. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            source_model_arn: <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
-            target_model_name: <p>A name for the copied model.</p>
-            model_kms_key_id: <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
-            target_model_tags: <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            source_model_arn (str): <p>The Amazon Resource Name (ARN) of the model to be copied.</p>
+            target_model_name (str): <p>A name for the copied model.</p>
+            model_kms_key_id (str, optional): <p>The ARN of the KMS key that you use to encrypt the model copy.</p>
+            target_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the target model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tag resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6368,7 +6368,7 @@ class AsyncBedrockClient:
         """<p>Retrieves information about a model copy job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_arn: <p>The Amazon Resource Name (ARN) of the model copy job.</p>
+            job_arn (str): <p>The Amazon Resource Name (ARN) of the model copy job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6437,16 +6437,16 @@ class AsyncBedrockClient:
         """<p>Returns a list of model copy jobs that you have submitted. You can filter the jobs to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html">Copy models to be used in other regions</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Filters for model copy jobs created after the specified time.</p>
-            creation_time_before: <p>Filters for model copy jobs created before the specified time. </p>
-            status_equals: <p>Filters for model copy jobs whose status matches the value that you specify.</p>
-            source_account_equals: <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
-            source_model_arn_equals: <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
-            target_model_name_contains: <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of model copy jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Filters for model copy jobs created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Filters for model copy jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.model_copy_job_status.ModelCopyJobStatus, optional): <p>Filters for model copy jobs whose status matches the value that you specify.</p>
+            source_account_equals (str, optional): <p>Filters for model copy jobs in which the account that the source model belongs to is equal to the value that you specify.</p>
+            source_model_arn_equals (str, optional): <p>Filters for model copy jobs in which the Amazon Resource Name (ARN) of the source model to is equal to the value that you specify.</p>
+            target_model_name_contains (str, optional): <p>Filters for model copy jobs in which the name of the copied model contains the string that you specify.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of model copy jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6574,15 +6574,15 @@ class AsyncBedrockClient:
         """<p>Creates a model import job to import model that you have customized in other environments, such as Amazon SageMaker. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> </p>
 
         Args:
-            job_name: <p>The name of the import job.</p>
-            imported_model_name: <p>The name of the imported model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the model import job.</p>
-            model_data_source: <p>The data source for the imported model.</p>
-            job_tags: <p>Tags to attach to this import job. </p>
-            imported_model_tags: <p>Tags to attach to the imported model.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            vpc_config: <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
-            imported_model_kms_key_id: <p>The imported model is encrypted at rest using this key.</p>
+            job_name (str): <p>The name of the import job.</p>
+            imported_model_name (str): <p>The name of the imported model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the model import job.</p>
+            model_data_source (capo_bedrock.types.model_data_source.ModelDataSource): <p>The data source for the imported model.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to this import job. </p>
+            imported_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the imported model.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>VPC configuration parameters for the private Virtual Private Cloud (VPC) that contains the resources you are using for the import job.</p>
+            imported_model_kms_key_id (str, optional): <p>The imported model is encrypted at rest using this key.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6650,7 +6650,7 @@ class AsyncBedrockClient:
         """<p>Deletes a custom model that you imported earlier. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>. </p>
 
         Args:
-            model_identifier: <p>Name of the imported model to delete.</p>
+            model_identifier (str): <p>Name of the imported model to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6701,7 +6701,7 @@ class AsyncBedrockClient:
         """<p>Gets properties associated with a customized model you imported. </p>
 
         Args:
-            model_identifier: <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
+            model_identifier (str): <p>Name or Amazon Resource Name (ARN) of the imported model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6751,7 +6751,7 @@ class AsyncBedrockClient:
         """<p>Retrieves the properties associated with import model job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>The identifier of the import job.</p>
+            job_identifier (str): <p>The identifier of the import job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6811,13 +6811,13 @@ class AsyncBedrockClient:
         """<p>Returns a list of models you've imported. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_before: <p>Return imported models that created before the specified time.</p>
-            creation_time_after: <p>Return imported models that were created after the specified time.</p>
-            name_contains: <p>Return imported models only if the model name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported models.</p>
-            sort_order: <p>Specifies whetehr to sort the results in ascending or descending order.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return imported models that created before the specified time.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return imported models that were created after the specified time.</p>
+            name_contains (str, optional): <p>Return imported models only if the model name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_models_by.SortModelsBy, optional): <p>The field to sort by in the returned list of imported models.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whetehr to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6929,14 +6929,14 @@ class AsyncBedrockClient:
         """<p>Returns a list of import jobs you've submitted. You can filter the results to return based on one or more criteria. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">Import a customized model</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return import jobs that were created after the specified time.</p>
-            creation_time_before: <p>Return import jobs that were created before the specified time.</p>
-            status_equals: <p>Return imported jobs with the specified status.</p>
-            name_contains: <p>Return imported jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of imported jobs.</p>
-            sort_order: <p>Specifies whether to sort the results in ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return import jobs that were created after the specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return import jobs that were created before the specified time.</p>
+            status_equals (capo_bedrock.types.model_import_job_status.ModelImportJobStatus, optional): <p>Return imported jobs with the specified status.</p>
+            name_contains (str, optional): <p>Return imported jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of imported jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results in ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7052,16 +7052,16 @@ class AsyncBedrockClient:
         """<p>Creates a batch inference job to invoke a model on multiple prompts. Format your data according to <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data">Format your inference data</a> and upload it to an Amazon S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html">Process multiple prompts with batch inference</a>.</p> <p>The response returns a <code>jobArn</code> that you can use to stop or get details about the job.</p>
 
         Args:
-            job_name: <p>A name to give the batch inference job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the service role with permissions to carry out and manage batch inference. You can use the console to create a default service role or follow the steps at <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-iam-sr.html">Create a service role for batch inference</a>.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            model_id: <p>The unique identifier of the foundation model to use for the batch inference job.</p>
-            input_data_config: <p>Details about the location of the input to the batch inference job.</p>
-            output_data_config: <p>Details about the location of the output of the batch inference job.</p>
-            vpc_config: <p>The configuration of the Virtual Private Cloud (VPC) for the data in the batch inference job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-vpc">Protect batch inference jobs using a VPC</a>.</p>
-            timeout_duration_in_hours: <p>The number of hours after which to force the batch inference job to time out.</p>
-            tags: <p>Any tags to associate with the batch inference job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging Amazon Bedrock resources</a>.</p>
-            model_invocation_type: <p>The invocation endpoint for ModelInvocationJob</p>
+            job_name (str): <p>A name to give the batch inference job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the service role with permissions to carry out and manage batch inference. You can use the console to create a default service role or follow the steps at <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-iam-sr.html">Create a service role for batch inference</a>.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            model_id (str): <p>The unique identifier of the foundation model to use for the batch inference job.</p>
+            input_data_config (capo_bedrock.types.model_invocation_job_input_data_config.ModelInvocationJobInputDataConfig): <p>Details about the location of the input to the batch inference job.</p>
+            output_data_config (capo_bedrock.types.model_invocation_job_output_data_config.ModelInvocationJobOutputDataConfig): <p>Details about the location of the output of the batch inference job.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>The configuration of the Virtual Private Cloud (VPC) for the data in the batch inference job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-vpc">Protect batch inference jobs using a VPC</a>.</p>
+            timeout_duration_in_hours (int, optional): <p>The number of hours after which to force the batch inference job to time out.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Any tags to associate with the batch inference job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging Amazon Bedrock resources</a>.</p>
+            model_invocation_type (capo_bedrock.types.model_invocation_type.ModelInvocationType, optional): <p>The invocation endpoint for ModelInvocationJob</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7128,7 +7128,7 @@ class AsyncBedrockClient:
         """<p>Gets details about a batch inference job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-monitor">Monitor batch inference jobs</a> </p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the batch inference job.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the batch inference job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7203,14 +7203,14 @@ class AsyncBedrockClient:
         """<p>Lists all batch inference jobs in the account. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-view.html">View details about a batch inference job</a>.</p>
 
         Args:
-            submit_time_after: <p>Specify a time to filter for batch inference jobs that were submitted after the time you specify.</p>
-            submit_time_before: <p>Specify a time to filter for batch inference jobs that were submitted before the time you specify.</p>
-            status_equals: <p>Specify a status to filter for batch inference jobs whose statuses match the string you specify.</p> <p>The following statuses are possible:</p> <ul> <li> <p>Submitted – This job has been submitted to a queue for validation.</p> </li> <li> <p>Validating – This job is being validated for the requirements described in <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html">Format and upload your batch inference data</a>. The criteria include the following:</p> <ul> <li> <p>Your IAM service role has access to the Amazon S3 buckets containing your files.</p> </li> <li> <p>Your files are .jsonl files and each individual record is a JSON object in the correct format. Note that validation doesn't check if the <code>modelInput</code> value matches the request body for the model.</p> </li> <li> <p>Your files fulfill the requirements for file size and number of records. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Quotas for Amazon Bedrock</a>.</p> </li> </ul> </li> <li> <p>Scheduled – This job has been validated and is now in a queue. The job will automatically start when it reaches its turn.</p> </li> <li> <p>Expired – This job timed out because it was scheduled but didn't begin before the set timeout duration. Submit a new job request.</p> </li> <li> <p>InProgress – This job has begun. You can start viewing the results in the output S3 location.</p> </li> <li> <p>Completed – This job has successfully completed. View the output files in the output S3 location.</p> </li> <li> <p>PartiallyCompleted – This job has partially completed. Not all of your records could be processed in time. View the output files in the output S3 location.</p> </li> <li> <p>Failed – This job has failed. Check the failure message for any further details. For further assistance, reach out to the <a href="https://console.aws.amazon.com/support/home/">Amazon Web Services Support Center</a>.</p> </li> <li> <p>Stopped – This job was stopped by a user.</p> </li> <li> <p>Stopping – This job is being stopped by a user.</p> </li> </ul>
-            name_contains: <p>Specify a string to filter for batch inference jobs whose names contain the string.</p>
-            max_results: <p>The maximum number of results to return. If there are more results than the number that you specify, a <code>nextToken</code> value is returned. Use the <code>nextToken</code> in a request to return the next batch of results.</p>
-            next_token: <p>If there were more results than the value you specified in the <code>maxResults</code> field in a previous <code>ListModelInvocationJobs</code> request, the response would have returned a <code>nextToken</code> value. To see the next batch of results, send the <code>nextToken</code> value in another request.</p>
-            sort_by: <p>An attribute by which to sort the results.</p>
-            sort_order: <p>Specifies whether to sort the results by ascending or descending order.</p>
+            submit_time_after (datetime.datetime, optional): <p>Specify a time to filter for batch inference jobs that were submitted after the time you specify.</p>
+            submit_time_before (datetime.datetime, optional): <p>Specify a time to filter for batch inference jobs that were submitted before the time you specify.</p>
+            status_equals (capo_bedrock.types.model_invocation_job_status.ModelInvocationJobStatus, optional): <p>Specify a status to filter for batch inference jobs whose statuses match the string you specify.</p> <p>The following statuses are possible:</p> <ul> <li> <p>Submitted – This job has been submitted to a queue for validation.</p> </li> <li> <p>Validating – This job is being validated for the requirements described in <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html">Format and upload your batch inference data</a>. The criteria include the following:</p> <ul> <li> <p>Your IAM service role has access to the Amazon S3 buckets containing your files.</p> </li> <li> <p>Your files are .jsonl files and each individual record is a JSON object in the correct format. Note that validation doesn't check if the <code>modelInput</code> value matches the request body for the model.</p> </li> <li> <p>Your files fulfill the requirements for file size and number of records. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Quotas for Amazon Bedrock</a>.</p> </li> </ul> </li> <li> <p>Scheduled – This job has been validated and is now in a queue. The job will automatically start when it reaches its turn.</p> </li> <li> <p>Expired – This job timed out because it was scheduled but didn't begin before the set timeout duration. Submit a new job request.</p> </li> <li> <p>InProgress – This job has begun. You can start viewing the results in the output S3 location.</p> </li> <li> <p>Completed – This job has successfully completed. View the output files in the output S3 location.</p> </li> <li> <p>PartiallyCompleted – This job has partially completed. Not all of your records could be processed in time. View the output files in the output S3 location.</p> </li> <li> <p>Failed – This job has failed. Check the failure message for any further details. For further assistance, reach out to the <a href="https://console.aws.amazon.com/support/home/">Amazon Web Services Support Center</a>.</p> </li> <li> <p>Stopped – This job was stopped by a user.</p> </li> <li> <p>Stopping – This job is being stopped by a user.</p> </li> </ul>
+            name_contains (str, optional): <p>Specify a string to filter for batch inference jobs whose names contain the string.</p>
+            max_results (int, optional): <p>The maximum number of results to return. If there are more results than the number that you specify, a <code>nextToken</code> value is returned. Use the <code>nextToken</code> in a request to return the next batch of results.</p>
+            next_token (str, optional): <p>If there were more results than the value you specified in the <code>maxResults</code> field in a previous <code>ListModelInvocationJobs</code> request, the response would have returned a <code>nextToken</code> value. To see the next batch of results, send the <code>nextToken</code> value in another request.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>An attribute by which to sort the results.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the results by ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7325,7 +7325,7 @@ class AsyncBedrockClient:
         """<p>Stops a batch inference job. You're only charged for tokens that were already processed. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-stop.html">Stop a batch inference job</a>.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the batch inference job to stop.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the batch inference job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7379,8 +7379,8 @@ class AsyncBedrockClient:
         """<p>Get details about a Amazon Bedrock foundation model.</p>
 
         Args:
-            model_identifier: <p>The model identifier. </p>
-            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. A model outside the project's available model catalog causes a <code>ResourceNotFoundException</code>.</p>
+            model_identifier (str): <p>The model identifier. </p>
+            project_identifier (str, optional): <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. A model outside the project's available model catalog causes a <code>ResourceNotFoundException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7444,11 +7444,11 @@ class AsyncBedrockClient:
         """<p>Lists Amazon Bedrock foundation models that you can use. You can filter the results with the request parameters. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models.html">Foundation models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            by_provider: <p>Return models belonging to the model provider that you specify.</p>
-            by_customization_type: <p>Return models that support the customization type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            by_output_modality: <p>Return models that support the output modality that you specify.</p>
-            by_inference_type: <p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>
+            by_provider (str, optional): <p>Return models belonging to the model provider that you specify.</p>
+            by_customization_type (capo_bedrock.types.model_customization.ModelCustomization, optional): <p>Return models that support the customization type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            by_output_modality (capo_bedrock.types.model_modality.ModelModality, optional): <p>Return models that support the output modality that you specify.</p>
+            by_inference_type (capo_bedrock.types.inference_type.InferenceType, optional): <p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            project_identifier (str, optional): <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7505,7 +7505,7 @@ class AsyncBedrockClient:
         """<p>Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to archive.</p>
+            project_identifier (str): <p>The id or ARN of the project to archive.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7568,9 +7568,9 @@ class AsyncBedrockClient:
         """<p>Creates a project: a workload boundary within the account that inference requests can be associated with.</p>
 
         Args:
-            name: <p>The display name for the project. Project names do not have to be unique.</p>
-            tags: <p>The tags to associate with the project.</p>
-            data_retention: <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
+            name (str): <p>The display name for the project. Project names do not have to be unique.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>The tags to associate with the project.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7645,7 +7645,7 @@ class AsyncBedrockClient:
         """<p>Retrieves a project.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to retrieve.</p>
+            project_identifier (str): <p>The id or ARN of the project to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7711,9 +7711,9 @@ class AsyncBedrockClient:
         """<p>Lists the account's projects. Results are paginated: when the response includes <code>nextToken</code>, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set <code>statusFilter</code> to list only active or only archived projects.</p>
 
         Args:
-            next_token: <p>Continuation token from a previous ListProjects response.</p>
-            max_results: <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
-            status_filter: <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
+            next_token (str, optional): <p>Continuation token from a previous ListProjects response.</p>
+            max_results (int, optional): <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
+            status_filter (capo_bedrock.types.project_status.ProjectStatus, optional): <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7808,9 +7808,9 @@ class AsyncBedrockClient:
         """<p>Updates one mutable project field per call: exactly one of <code>name</code> or <code>dataRetention</code> must be set. The default project and archived projects cannot be updated.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to update.</p>
-            name: <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
-            data_retention: <p>The project's new data-retention mode. Must be set on its own.</p>
+            project_identifier (str): <p>The id or ARN of the project to update.</p>
+            name (str, optional): <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's new data-retention mode. Must be set on its own.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7894,13 +7894,13 @@ class AsyncBedrockClient:
         """<p>Creates a prompt router that manages the routing of requests between multiple foundation models based on the routing criteria.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
-            prompt_router_name: <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
-            models: <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
-            description: <p>An optional description of the prompt router to help identify its purpose.</p>
-            routing_criteria: <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
-            fallback_model: <p>The default model to use when the routing criteria is not met.</p>
-            tags: <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
+            prompt_router_name (str): <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
+            models (list[capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel]): <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
+            description (str, optional): <p>An optional description of the prompt router to help identify its purpose.</p>
+            routing_criteria (capo_bedrock.types.routing_criteria.RoutingCriteria): <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
+            fallback_model (capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel): <p>The default model to use when the routing criteria is not met.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7973,7 +7973,7 @@ class AsyncBedrockClient:
         """<p>Retrieves details about a prompt router.</p>
 
         Args:
-            prompt_router_arn: <p>The prompt router's ARN</p>
+            prompt_router_arn (str): <p>The prompt router's ARN</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8033,7 +8033,7 @@ class AsyncBedrockClient:
         """<p>Deletes a specified prompt router. This action cannot be undone.</p>
 
         Args:
-            prompt_router_arn: <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
+            prompt_router_arn (str): <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8087,9 +8087,9 @@ class AsyncBedrockClient:
         """<p>Retrieves a list of prompt routers.</p>
 
         Args:
-            max_results: <p>The maximum number of prompt routers to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            type: <p>The type of the prompt routers, such as whether it's default or custom.</p>
+            max_results (int, optional): <p>The maximum number of prompt routers to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            type (capo_bedrock.types.prompt_router_type.PromptRouterType, optional): <p>The type of the prompt routers, such as whether it's default or custom.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8187,12 +8187,12 @@ class AsyncBedrockClient:
         """<p>Creates dedicated throughput for a base or custom model with the model units and for the duration that you specify. For pricing details, see <a href="http://aws.amazon.com/bedrock/pricing/">Amazon Bedrock Pricing</a>. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the Amazon S3 User Guide.</p>
-            model_units: <p>Number of model units to allocate. A model unit delivers a specific throughput level for the specified model. The throughput level of a model unit specifies the total number of input and output tokens that it can process and generate within a span of one minute. By default, your account has no model units for purchasing Provisioned Throughputs with commitment. You must first visit the <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase">Amazon Web Services support center</a> to request MUs.</p> <p>For model unit quotas, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html#prov-thru-quotas">Provisioned Throughput quotas</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p> <p>For more information about what an MU specifies, contact your Amazon Web Services account manager.</p>
-            provisioned_model_name: <p>The name for this Provisioned Throughput.</p>
-            model_id: <p>The Amazon Resource Name (ARN) or name of the model to associate with this Provisioned Throughput. For a list of models for which you can purchase Provisioned Throughput, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#prov-throughput-models">Amazon Bedrock model IDs for purchasing Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
-            commitment_duration: <p>The commitment duration requested for the Provisioned Throughput. Billing occurs hourly and is discounted for longer commitment terms. To request a no-commit Provisioned Throughput, omit this field.</p> <p>Custom models support all levels of commitment. To see which base models support no commitment, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/pt-supported.html">Supported regions and models for Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a> </p>
-            tags: <p>Tags to associate with this Provisioned Throughput.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a> in the Amazon S3 User Guide.</p>
+            model_units (int): <p>Number of model units to allocate. A model unit delivers a specific throughput level for the specified model. The throughput level of a model unit specifies the total number of input and output tokens that it can process and generate within a span of one minute. By default, your account has no model units for purchasing Provisioned Throughputs with commitment. You must first visit the <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase">Amazon Web Services support center</a> to request MUs.</p> <p>For model unit quotas, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html#prov-thru-quotas">Provisioned Throughput quotas</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p> <p>For more information about what an MU specifies, contact your Amazon Web Services account manager.</p>
+            provisioned_model_name (str): <p>The name for this Provisioned Throughput.</p>
+            model_id (str): <p>The Amazon Resource Name (ARN) or name of the model to associate with this Provisioned Throughput. For a list of models for which you can purchase Provisioned Throughput, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#prov-throughput-models">Amazon Bedrock model IDs for purchasing Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            commitment_duration (capo_bedrock.types.commitment_duration.CommitmentDuration, optional): <p>The commitment duration requested for the Provisioned Throughput. Billing occurs hourly and is discounted for longer commitment terms. To request a no-commit Provisioned Throughput, omit this field.</p> <p>Custom models support all levels of commitment. To see which base models support no commitment, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/pt-supported.html">Supported regions and models for Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a> </p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with this Provisioned Throughput.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8253,7 +8253,7 @@ class AsyncBedrockClient:
         """<p>Deletes a Provisioned Throughput. You can't delete a Provisioned Throughput before the commitment term is over. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            provisioned_model_id: <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput.</p>
+            provisioned_model_id (str): <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8304,7 +8304,7 @@ class AsyncBedrockClient:
         """<p>Returns details for a Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            provisioned_model_id: <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput.</p>
+            provisioned_model_id (str): <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8370,15 +8370,15 @@ class AsyncBedrockClient:
         """<p>Lists the Provisioned Throughputs in the account. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>A filter that returns Provisioned Throughputs created after the specified time. </p>
-            creation_time_before: <p>A filter that returns Provisioned Throughputs created before the specified time. </p>
-            status_equals: <p>A filter that returns Provisioned Throughputs if their statuses matches the value that you specify.</p>
-            model_arn_equals: <p>A filter that returns Provisioned Throughputs whose model Amazon Resource Name (ARN) is equal to the value that you specify.</p>
-            name_contains: <p>A filter that returns Provisioned Throughputs if their name contains the expression that you specify.</p>
-            max_results: <p>THe maximum number of results to return in the response. If there are more results than the number you specified, the response returns a <code>nextToken</code> value. To see the next batch of results, send the <code>nextToken</code> value in another list request.</p>
-            next_token: <p>If there are more results than the number you specified in the <code>maxResults</code> field, the response returns a <code>nextToken</code> value. To see the next batch of results, specify the <code>nextToken</code> value in this field.</p>
-            sort_by: <p>The field by which to sort the returned list of Provisioned Throughputs.</p>
-            sort_order: <p>The sort order of the results.</p>
+            creation_time_after (datetime.datetime, optional): <p>A filter that returns Provisioned Throughputs created after the specified time. </p>
+            creation_time_before (datetime.datetime, optional): <p>A filter that returns Provisioned Throughputs created before the specified time. </p>
+            status_equals (capo_bedrock.types.provisioned_model_status.ProvisionedModelStatus, optional): <p>A filter that returns Provisioned Throughputs if their statuses matches the value that you specify.</p>
+            model_arn_equals (str, optional): <p>A filter that returns Provisioned Throughputs whose model Amazon Resource Name (ARN) is equal to the value that you specify.</p>
+            name_contains (str, optional): <p>A filter that returns Provisioned Throughputs if their name contains the expression that you specify.</p>
+            max_results (int, optional): <p>THe maximum number of results to return in the response. If there are more results than the number you specified, the response returns a <code>nextToken</code> value. To see the next batch of results, send the <code>nextToken</code> value in another list request.</p>
+            next_token (str, optional): <p>If there are more results than the number you specified in the <code>maxResults</code> field, the response returns a <code>nextToken</code> value. To see the next batch of results, specify the <code>nextToken</code> value in this field.</p>
+            sort_by (capo_bedrock.types.sort_by_provisioned_models.SortByProvisionedModels, optional): <p>The field by which to sort the returned list of Provisioned Throughputs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order of the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8493,9 +8493,9 @@ class AsyncBedrockClient:
         """<p>Updates the name or associated model for a Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            provisioned_model_id: <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput to update.</p>
-            desired_provisioned_model_name: <p>The new name for this Provisioned Throughput.</p>
-            desired_model_id: <p>The Amazon Resource Name (ARN) of the new model to associate with this Provisioned Throughput. You can't specify this field if this Provisioned Throughput is associated with a base model.</p> <p>If this Provisioned Throughput is associated with a custom model, you can specify one of the following options:</p> <ul> <li> <p>The base model from which the custom model was customized.</p> </li> <li> <p>Another custom model that was customized from the same base model as the custom model.</p> </li> </ul>
+            provisioned_model_id (str): <p>The Amazon Resource Name (ARN) or name of the Provisioned Throughput to update.</p>
+            desired_provisioned_model_name (str, optional): <p>The new name for this Provisioned Throughput.</p>
+            desired_model_id (str, optional): <p>The Amazon Resource Name (ARN) of the new model to associate with this Provisioned Throughput. You can't specify this field if this Provisioned Throughput is associated with a base model.</p> <p>If this Provisioned Throughput is associated with a custom model, you can specify one of the following options:</p> <ul> <li> <p>The base model from which the custom model was customized.</p> </li> <li> <p>Another custom model that was customized from the same base model as the custom model.</p> </li> </ul>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8549,7 +8549,7 @@ class AsyncBedrockClient:
         """<p>Deletes a previously created Bedrock resource policy.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8599,7 +8599,7 @@ class AsyncBedrockClient:
         """<p>Gets the resource policy document for a Bedrock resource</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8650,8 +8650,8 @@ class AsyncBedrockClient:
         """<p>Adds a resource policy for a Bedrock resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
-            resource_policy: <p>The JSON string representing the Bedrock resource policy.</p>
+            resource_arn (str): <p>The ARN of the Bedrock resource to which this resource policy applies.</p>
+            resource_policy (str): <p>The JSON string representing the Bedrock resource policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8703,8 +8703,8 @@ class AsyncBedrockClient:
         """<p>Request a model access agreement for the specified model.</p>
 
         Args:
-            offer_token: <p>An offer token encapsulates the information for an offer.</p>
-            model_id: <p>Model Id of the model for the access request.</p>
+            offer_token (str): <p>An offer token encapsulates the information for an offer.</p>
+            model_id (str): <p>Model Id of the model for the access request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8756,7 +8756,7 @@ class AsyncBedrockClient:
         """<p>Delete the model access agreement for the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the model access to delete.</p>
+            model_id (str): <p>Model Id of the model access to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8807,7 +8807,7 @@ class AsyncBedrockClient:
         """<p>Get information about the Foundation model availability.</p>
 
         Args:
-            model_id: <p>The model Id of the foundation model.</p>
+            model_id (str): <p>The model Id of the foundation model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8858,8 +8858,8 @@ class AsyncBedrockClient:
         """<p>Get the offers associated with the specified model.</p>
 
         Args:
-            model_id: <p>Model Id of the foundation model.</p>
-            offer_type: <p>Type of offer associated with the model.</p>
+            model_id (str): <p>Model Id of the foundation model.</p>
+            offer_type (capo_bedrock.types.offer_type.OfferType, optional): <p>Type of offer associated with the model.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8913,7 +8913,7 @@ class AsyncBedrockClient:
         """<p>List the tags associated with the specified resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -8964,8 +8964,8 @@ class AsyncBedrockClient:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>Tags to associate with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (list[capo_bedrock.types.tag.Tag]): <p>Tags to associate with the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9018,8 +9018,8 @@ class AsyncBedrockClient:
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
-            tag_keys: <p>Tag keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to untag.</p>
+            tag_keys (list[str]): <p>Tag keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9096,21 +9096,21 @@ class AsyncBedrockClient:
         """<p>Creates a fine-tuning job to customize a base model.</p> <p>You specify the base foundation model and the location of the training data. After the model-customization job completes successfully, your custom model resource will be ready to use. Amazon Bedrock returns validation loss metrics and output generations after the job completes. </p> <p>For information on the format of training and validation data, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html">Prepare the datasets</a>.</p> <p> Model-customization jobs are asynchronous and the completion time depends on the base model and the training/validation data size. To monitor a job, use the <code>GetModelCustomizationJob</code> operation to retrieve the job status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_name: <p>A name for the fine-tuning job.</p>
-            custom_model_name: <p>A name for the resulting custom model.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            base_model_identifier: <p>Name of the base model.</p>
-            customization_type: <p>The customization type.</p>
-            custom_model_kms_key_id: <p>The custom model is encrypted at rest using this key.</p>
-            job_tags: <p>Tags to attach to the job.</p>
-            custom_model_tags: <p>Tags to attach to the resulting custom model.</p>
-            training_data_config: <p>Information about the training dataset.</p>
-            validation_data_config: <p>Information about the validation dataset. </p>
-            output_data_config: <p>S3 location for the output data.</p>
-            hyper_parameters: <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
-            vpc_config: <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
-            customization_config: <p>The customization configuration for the model customization job.</p>
+            job_name (str): <p>A name for the fine-tuning job.</p>
+            custom_model_name (str): <p>A name for the resulting custom model.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. For example, during model training, Amazon Bedrock needs your permission to read input data from an S3 bucket, write model artifacts to an S3 bucket. To pass this role to Amazon Bedrock, the caller of this API must have the <code>iam:PassRole</code> permission. </p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            base_model_identifier (str): <p>Name of the base model.</p>
+            customization_type (capo_bedrock.types.customization_type.CustomizationType, optional): <p>The customization type.</p>
+            custom_model_kms_key_id (str, optional): <p>The custom model is encrypted at rest using this key.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the job.</p>
+            custom_model_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the resulting custom model.</p>
+            training_data_config (capo_bedrock.types.training_data_config.TrainingDataConfig): <p>Information about the training dataset.</p>
+            validation_data_config (capo_bedrock.types.validation_data_config.ValidationDataConfig, optional): <p>Information about the validation dataset. </p>
+            output_data_config (capo_bedrock.types.output_data_config.OutputDataConfig): <p>S3 location for the output data.</p>
+            hyper_parameters (dict[str, str], optional): <p>Parameters related to tuning the model. For details on the format for different models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html">Custom model hyperparameters</a>.</p>
+            vpc_config (capo_bedrock.types.vpc_config.VpcConfig, optional): <p>The configuration of the Virtual Private Cloud (VPC) that contains the resources that you're using for this job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-model-customization.html">Protect your model customization jobs using a VPC</a>.</p>
+            customization_config (capo_bedrock.types.customization_config.CustomizationConfig, optional): <p>The customization configuration for the model customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9197,7 +9197,7 @@ class AsyncBedrockClient:
         """<p>Retrieves the properties associated with a model-customization job, including the status of the job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Identifier for the customization job.</p>
+            job_identifier (str): <p>Identifier for the customization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9268,14 +9268,14 @@ class AsyncBedrockClient:
         """<p>Returns a list of model customization jobs that you have submitted. You can filter the jobs to return based on one or more criteria.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            creation_time_after: <p>Return customization jobs created after the specified time. </p>
-            creation_time_before: <p>Return customization jobs created before the specified time. </p>
-            status_equals: <p>Return customization jobs with the specified status. </p>
-            name_contains: <p>Return customization jobs only if the job name contains these characters.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-            sort_by: <p>The field to sort by in the returned list of jobs.</p>
-            sort_order: <p>The sort order of the results.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return customization jobs created after the specified time. </p>
+            creation_time_before (datetime.datetime, optional): <p>Return customization jobs created before the specified time. </p>
+            status_equals (capo_bedrock.types.fine_tuning_job_status.FineTuningJobStatus, optional): <p>Return customization jobs with the specified status. </p>
+            name_contains (str, optional): <p>Return customization jobs only if the job name contains these characters.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort by in the returned list of jobs.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order of the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9376,7 +9376,7 @@ class AsyncBedrockClient:
         """<p>Stops an active model customization job. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            job_identifier: <p>Job identifier of the job to stop.</p>
+            job_identifier (str): <p>Job identifier of the job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9430,8 +9430,8 @@ class AsyncBedrockClient:
         """<p>Gets trusted access program details and resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Returns the same flat summary as a ListTrustedAccessPrograms item. An absent or invisible program returns ResourceNotFoundException.</p>
 
         Args:
-            program_identifier: <p>Identifier of the trusted access program.</p>
-            project_identifier: <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            program_identifier (str): <p>Identifier of the trusted access program.</p>
+            project_identifier (str, optional): <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9483,7 +9483,7 @@ class AsyncBedrockClient:
         """<p>Gets the calling account's stored enrollment setting for a trusted access program. The account is derived from the authenticated caller. Use GetTrustedAccessProgram to retrieve the resolved participation status, including organization inheritance. If no enrollment is stored, returns inherit without timestamps.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9534,7 +9534,7 @@ class AsyncBedrockClient:
         """<p>Gets the current organization's stored enrollment setting for a trusted access program. The organization and payer account are derived from the authenticated context. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. The setting can differ from the caller's resolved status returned by GetTrustedAccessProgram. If no enrollment is stored, returns inherit without timestamps.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9586,8 +9586,8 @@ class AsyncBedrockClient:
         """<p>Gets a named project's stored enrollment setting for a trusted access program. The project must exist in this Region and be owned by the calling account. Archived projects remain readable until they expire. Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved participation, including account and organization inheritance. If no enrollment is stored, returns inherit without timestamps.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
-            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use GetTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
+            project_identifier (str): <p>The id or ARN of the named Bedrock project. The default project is not supported; use GetTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9645,9 +9645,9 @@ class AsyncBedrockClient:
         """<p>Lists all trusted access programs visible to your account, ordered by program ID. Amazon Bedrock resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Amazon Bedrock returns all visible programs in one response.</p>
 
         Args:
-            project_identifier: <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
-            max_results: <p>Reserved for future pagination support. Currently ignored; the response includes all visible programs.</p>
-            next_token: <p>Reserved for future pagination support. Omit this field.</p>
+            project_identifier (str, optional): <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            max_results (int, optional): <p>Reserved for future pagination support. Currently ignored; the response includes all visible programs.</p>
+            next_token (str, optional): <p>Reserved for future pagination support. Omit this field.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9730,8 +9730,8 @@ class AsyncBedrockClient:
         """<p>Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns <code>ConflictException</code> and preserves the stored setting. With the required permissions, you can set <code>disabled</code> or <code>inherit</code> even if your account is ineligible or its eligibility is revoked.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
-            opt_in: <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
+            opt_in (capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn): <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9785,8 +9785,8 @@ class AsyncBedrockClient:
         """<p>Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to <code>disabled</code> or <code>inherit</code> even if your organization is ineligible or its eligibility is revoked.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
-            opt_in: <p>The enrollment preference to store for the organization. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
+            opt_in (capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn): <p>The enrollment preference to store for the organization. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9841,9 +9841,9 @@ class AsyncBedrockClient:
         """<p>Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.</p>
 
         Args:
-            program_identifier: <p>The identifier of the trusted access program.</p>
-            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use PutTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
-            opt_in: <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+            program_identifier (str): <p>The identifier of the trusted access program.</p>
+            project_identifier (str): <p>The id or ARN of the named Bedrock project. The default project is not supported; use PutTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            opt_in (capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn): <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9897,7 +9897,7 @@ class AsyncBedrockClient:
         """<p>Prepare a provider application handoff for the calling account. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
 
         Args:
-            program_identifier: <p>Identifier of the trusted access program.</p>
+            program_identifier (str): <p>Identifier of the trusted access program.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -9960,7 +9960,7 @@ class AsyncBedrockClient:
         """<p>Prepare a provider application handoff for the calling account's current organization. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
 
         Args:
-            program_identifier: <p>Identifier of the trusted access program.</p>
+            program_identifier (str): <p>Identifier of the trusted access program.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -10024,8 +10024,8 @@ class AsyncBedrockClient:
         """<p>Prepare a provider application handoff for a named project. The project must be active in this Region and owned by the calling account. Archived projects return ValidationException. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
 
         Args:
-            program_identifier: <p>Identifier of the trusted access program.</p>
-            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use StartTrustedAccessProgramAccountApplication for an account-level application. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            program_identifier (str): <p>Identifier of the trusted access program.</p>
+            project_identifier (str): <p>The id or ARN of the named Bedrock project. The default project is not supported; use StartTrustedAccessProgramAccountApplication for an account-level application. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

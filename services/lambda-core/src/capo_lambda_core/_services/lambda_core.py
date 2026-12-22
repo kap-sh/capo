@@ -255,11 +255,11 @@ class LambdaCoreClient:
         """Creates a customer-managed runtime, a resource providing a centrally managed execution environment for your Lambda functions. The runtime resource is the parent of the runtime version and runtime alias child resources.
 
         Args:
-            name: The name of the runtime to create.
-            tags: A map of tag keys and values to associate with the runtime.
-            description: A description of the runtime.
-            license_info: The license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
+            name (str): The name of the runtime to create.
+            tags (dict[str, str], optional): A map of tag keys and values to associate with the runtime.
+            description (str, optional): A description of the runtime.
+            license_info (str, optional): The license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -322,7 +322,7 @@ class LambdaCoreClient:
         """Retrieves the configuration and metadata of a runtime.
 
         Args:
-            runtime_name: The name or ARN of the runtime to retrieve.
+            runtime_name (str): The name or ARN of the runtime to retrieve.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -385,10 +385,10 @@ class LambdaCoreClient:
         """Updates the properties of an existing customer-managed runtime, such as its description, license information, or lifecycle information.
 
         Args:
-            runtime_name: The name or ARN of the runtime to update.
-            description: The updated description of the runtime.
-            license_info: The updated license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
+            runtime_name (str): The name or ARN of the runtime to update.
+            description (str, optional): The updated description of the runtime.
+            license_info (str, optional): The updated license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -450,8 +450,8 @@ class LambdaCoreClient:
         """Schedules a customer-managed runtime to be deleted. Runtimes scheduled for deletion enter the PENDING_DELETION state and can be restored during the scheduled deletion window. Runtime versions and aliases must be deleted or scheduled for deletion before deleting the runtime. Function invokes fail for functions using runtime versions or aliases that are deleted or pending deletion.
 
         Args:
-            runtime_name: The name or ARN of the runtime to delete.
-            recovery_window_in_days: Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
+            runtime_name (str): The name or ARN of the runtime to delete.
+            recovery_window_in_days (int, optional): Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -509,8 +509,8 @@ class LambdaCoreClient:
         """Returns a paginated list of runtimes in your account for the current Region.
 
         Args:
-            next_token: The pagination token from a previous response. Use it to retrieve the next page of results.
-            max_results: The maximum number of runtimes to return per page. Valid range: 1 to 100.
+            next_token (str, optional): The pagination token from a previous response. Use it to retrieve the next page of results.
+            max_results (int, optional): The maximum number of runtimes to return per page. Valid range: 1 to 100.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -593,9 +593,9 @@ class LambdaCoreClient:
         """Cancels a pending scheduled deletion, returning the resource to the ACTIVE state. Scope is determined by the RuntimeName path parameter plus an optional, mutually exclusive RuntimeVersion or RuntimeAlias query parameter: with neither, the runtime itself is restored; with RuntimeVersion, the named runtime version; with RuntimeAlias, the named runtime alias. Restoring a resource that is already ACTIVE is a no-op success. Restore only works while the target is PENDING_DELETION; once the scheduled deletion has begun executing (DELETING) or has completed, the call fails.
 
         Args:
-            runtime_name: The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
-            runtime_version: Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
-            runtime_alias: Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
+            runtime_name (str): The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
+            runtime_version (str, optional): Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
+            runtime_alias (str, optional): Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -666,11 +666,11 @@ class LambdaCoreClient:
         """Creates a new customer-managed runtime alias. The alias is a named pointer to a runtime version. Functions consume the customer-managed runtime through the runtime alias.
 
         Args:
-            runtime_name: The name or ARN of the runtime to create an alias for.
-            runtime_version: The name of the runtime version the alias points to.
-            name: The name to assign to the new runtime alias.
-            description: A description of the runtime alias.
-            release_lifecycle: The runtime lifecycle for the alias. By default, this is inherited from the runtime lifecycle. Optionally, you can override the lifecycle information at the alias level, if required.
+            runtime_name (str): The name or ARN of the runtime to create an alias for.
+            runtime_version (str): The name of the runtime version the alias points to.
+            name (str): The name to assign to the new runtime alias.
+            description (str, optional): A description of the runtime alias.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the alias. By default, this is inherited from the runtime lifecycle. Optionally, you can override the lifecycle information at the alias level, if required.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -733,8 +733,8 @@ class LambdaCoreClient:
         """Retrieves the configuration, state, and metadata of a runtime alias.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime alias to retrieve.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime alias to retrieve.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -793,11 +793,11 @@ class LambdaCoreClient:
         """Wait until a runtime alias has finished provisioning/updating and reached the ACTIVE state.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime alias to retrieve.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime alias to retrieve.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -846,11 +846,11 @@ class LambdaCoreClient:
         """Updates an existing runtime alias to point to a different runtime version or to change its description or lifecycle information.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime alias to update.
-            runtime_version: The name of the runtime version the alias should point to.
-            description: A description of the runtime alias.
-            release_lifecycle: The lifecycle for the alias. By default, this is inherited from the runtime lifecycle. Optionally, you can override the lifecycle information at the alias level, if required. Omitting or providing an empty object removes the existing lifecycle override.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime alias to update.
+            runtime_version (str): The name of the runtime version the alias should point to.
+            description (str, optional): A description of the runtime alias.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The lifecycle for the alias. By default, this is inherited from the runtime lifecycle. Optionally, you can override the lifecycle information at the alias level, if required. Omitting or providing an empty object removes the existing lifecycle override.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -913,9 +913,9 @@ class LambdaCoreClient:
         """Schedules a runtime alias to be deleted. Runtime aliases scheduled for deletion enter the PENDING_DELETION state and can be restored during the scheduled deletion window. Function invokes fail for functions using runtime aliases that are deleted or pending deletion.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime alias to delete.
-            recovery_window_in_days: Optional. The waiting period, in days (7-30), before the runtime alias is permanently deleted.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime alias to delete.
+            recovery_window_in_days (int, optional): Optional. The waiting period, in days (7-30), before the runtime alias is permanently deleted.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -975,9 +975,9 @@ class LambdaCoreClient:
         """Returns a paginated list of aliases for the specified runtime.
 
         Args:
-            runtime_name: The name or ARN of the runtime whose aliases to list.
-            next_token: The pagination token from a previous response. Use it to retrieve the next page of results.
-            max_results: The maximum number of runtime aliases to return per page. Valid range: 1 to 100.
+            runtime_name (str): The name or ARN of the runtime whose aliases to list.
+            next_token (str, optional): The pagination token from a previous response. Use it to retrieve the next page of results.
+            max_results (int, optional): The maximum number of runtime aliases to return per page. Valid range: 1 to 100.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1063,11 +1063,11 @@ class LambdaCoreClient:
         """Creates a new runtime version. A runtime version defines the function execution environment by referencing a container image. Runtime versions are immutable. To update the runtime, create a new runtime version and migrate functions by updating the runtime aliases to point to the new runtime version.
 
         Args:
-            runtime_name: The name or ARN of the runtime to create a version for.
-            image_uri: The URI of the container image used to define the function execution environment for this runtime version.
-            name: The name to assign to the new runtime version.
-            release_notes: The release notes to associate with the runtime version.
-            dry_run: When set to true, the request is validated without creating a new runtime version. Use this to check that the request would succeed. No runtime version is created and no changes are made.
+            runtime_name (str): The name or ARN of the runtime to create a version for.
+            image_uri (str): The URI of the container image used to define the function execution environment for this runtime version.
+            name (str): The name to assign to the new runtime version.
+            release_notes (str, optional): The release notes to associate with the runtime version.
+            dry_run (bool, optional): When set to true, the request is validated without creating a new runtime version. Use this to check that the request would succeed. No runtime version is created and no changes are made.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1132,8 +1132,8 @@ class LambdaCoreClient:
         """Retrieves the configuration, state, and metadata of a runtime version.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime version to retrieve.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime version to retrieve.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1194,11 +1194,11 @@ class LambdaCoreClient:
         """Wait until a runtime version has finished provisioning and reached the ACTIVE state.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime version to retrieve.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime version to retrieve.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1248,9 +1248,9 @@ class LambdaCoreClient:
         """Updates the runtime version release notes. The runtime version must be in the ACTIVE state. The runtime version image is immutable. To change the runtime contents, create a new runtime version.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime version to update.
-            release_notes: The release notes to associate with the runtime version.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime version to update.
+            release_notes (str): The release notes to associate with the runtime version.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1309,9 +1309,9 @@ class LambdaCoreClient:
         """Schedules a runtime version to be deleted. Runtime versions scheduled for deletion enter the PENDING_DELETION state and can be restored during the scheduled deletion window. Function invokes fail for functions using a runtime version that is deleted or pending deletion.
 
         Args:
-            runtime_name: The name or ARN of the runtime.
-            name: The name of the runtime version to delete.
-            recovery_window_in_days: Optional. The waiting period, in days (7-30), before the runtime version is permanently deleted.
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime version to delete.
+            recovery_window_in_days (int, optional): Optional. The waiting period, in days (7-30), before the runtime version is permanently deleted.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1371,9 +1371,9 @@ class LambdaCoreClient:
         """Returns a paginated list of versions for the specified runtime.
 
         Args:
-            runtime_name: The name or ARN of the runtime whose versions to list.
-            next_token: The pagination token from a previous response. Use it to retrieve the next page of results.
-            max_results: The maximum number of runtime versions to return per page. Valid range: 1 to 100.
+            runtime_name (str): The name or ARN of the runtime whose versions to list.
+            next_token (str, optional): The pagination token from a previous response. Use it to retrieve the next page of results.
+            max_results (int, optional): The maximum number of runtime versions to return per page. Valid range: 1 to 100.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1465,11 +1465,11 @@ class LambdaCoreClient:
         """<p>Creates a network connector that enables Lambda compute resources to route outbound traffic through your Amazon VPC. The network connector provisions elastic network interfaces (ENIs) in the subnets you specify, providing a managed network path to private resources such as databases, caches, and internal APIs.</p> <p>This operation is asynchronous. The network connector starts in <code>PENDING</code> state while ENIs are provisioned in your VPC (provisioning typically takes up to 10 minutes). Use <code>GetNetworkConnector</code> to poll the connector state until it reaches <code>ACTIVE</code>. Once active, you can attach the connector to supported Lambda compute resources — such as MicroVMs and WebFunctions — at run time. For how to attach a connector, see the documentation for the specific compute type.</p> <p>This operation is idempotent when you provide a <code>ClientToken</code> — if you retry a request that completed successfully using the same client token, the operation returns the existing connector without creating a duplicate.</p>
 
         Args:
-            name: <p>A unique name for the network connector within your account and Region. You can use the name to identify the connector in subsequent API calls.</p>
-            configuration: <p>The network configuration for the connector. Specify a <code>VpcEgressConfiguration</code> to enable outbound traffic routing through your VPC.</p>
-            operator_role: <p>The ARN of the IAM role that Lambda assumes to manage elastic network interfaces in your VPC. This role must have permissions for <code>ec2:CreateNetworkInterface</code>, <code>ec2:DeleteNetworkInterface</code>, and related describe operations.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the API returns the existing connector without creating a duplicate.</p>
-            tags: <p>A map of key-value pairs to associate with the network connector for organization, cost allocation, or access control.</p>
+            name (str): <p>A unique name for the network connector within your account and Region. You can use the name to identify the connector in subsequent API calls.</p>
+            configuration (capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration): <p>The network configuration for the connector. Specify a <code>VpcEgressConfiguration</code> to enable outbound traffic routing through your VPC.</p>
+            operator_role (str, optional): <p>The ARN of the IAM role that Lambda assumes to manage elastic network interfaces in your VPC. This role must have permissions for <code>ec2:CreateNetworkInterface</code>, <code>ec2:DeleteNetworkInterface</code>, and related describe operations.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the API returns the existing connector without creating a duplicate.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs to associate with the network connector for organization, cost allocation, or access control.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1526,7 +1526,7 @@ class LambdaCoreClient:
         """<p>Retrieves the current configuration, state, and metadata of a network connector. The <code>Identifier</code> parameter accepts the connector ID, name, or full ARN. Use this operation to poll connector state after creation or update, or to inspect the current VPC configuration and any failure reasons.</p> <p>The response includes the full connector configuration, current state, and — if the connector has been updated — the <code>LastUpdateStatus</code> and <code>LastUpdateStatusReasonCode</code> fields that indicate whether the most recent update succeeded or failed.</p>
 
         Args:
-            identifier: <p>The identifier of the network connector to retrieve. You can specify the connector ID, name, or ARN. Provide an unqualified ARN (or an ID or name) to retrieve the connector's latest version, or a version-qualified ARN — one that includes the immutable version suffix — to retrieve a specific historical version.</p>
+            identifier (str): <p>The identifier of the network connector to retrieve. You can specify the connector ID, name, or ARN. Provide an unqualified ARN (or an ID or name) to retrieve the connector's latest version, or a version-qualified ARN — one that includes the immutable version suffix — to retrieve a specific historical version.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1583,10 +1583,10 @@ class LambdaCoreClient:
         """<p>Updates the VPC configuration or operator role of an existing network connector. You can modify the subnet IDs, security group IDs, network protocol, or operator role. The connector must be in <code>ACTIVE</code> state to accept updates.</p> <p>This operation is asynchronous. The connector remains in <code>ACTIVE</code> state during the update — existing workloads that reference this connector are not disrupted. Use <code>GetNetworkConnector</code> to monitor the <code>LastUpdateStatus</code> field, which transitions through <code>InProgress</code> to <code>Successful</code> or <code>Failed</code>. If the update fails, the <code>LastUpdateStatusReasonCode</code> field provides a specific error code for troubleshooting. This operation is idempotent when you provide a <code>ClientToken</code>.</p> <p>Each successful configuration change creates a new immutable version. A connector can have a limited number of versions; once that limit is reached, further updates fail with <code>NetworkConnectorLimitExceededException</code> until you delete older versions.</p>
 
         Args:
-            identifier: <p>The identifier of the network connector to update. You can specify the connector ID, name, or full ARN.</p>
-            configuration: <p>The updated network configuration for the connector. Provide the full <code>VpcEgressConfiguration</code> including all subnet IDs and security group IDs — this replaces the existing configuration.</p>
-            operator_role: <p>The updated ARN of the IAM role that Lambda assumes to manage ENIs. Use this to change the operator role without recreating the connector.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the update request.</p>
+            identifier (str): <p>The identifier of the network connector to update. You can specify the connector ID, name, or full ARN.</p>
+            configuration (capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration, optional): <p>The updated network configuration for the connector. Provide the full <code>VpcEgressConfiguration</code> including all subnet IDs and security group IDs — this replaces the existing configuration.</p>
+            operator_role (str, optional): <p>The updated ARN of the IAM role that Lambda assumes to manage ENIs. Use this to change the operator role without recreating the connector.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the update request.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1643,7 +1643,7 @@ class LambdaCoreClient:
         """<p>Initiates deletion of a network connector. The connector transitions to <code>DELETING</code> state while elastic network interfaces are cleaned up asynchronously. After deletion completes, subsequent calls to <code>GetNetworkConnector</code> return <code>ResourceNotFoundException</code>.</p> <p>This operation is idempotent — calling delete on a connector that is already deleting or has been deleted succeeds without error. You can delete connectors in <code>ACTIVE</code> or <code>FAILED</code> states. Before deleting a connector, ensure that no Lambda compute resources are using it, as they will lose VPC egress connectivity immediately.</p> <p>Deleting with an unqualified identifier removes the connector and all of its versions. To remove a single historical version, supply its version-qualified ARN; the connector and its remaining versions are unaffected. You can't delete the latest version on its own — delete the connector to remove it.</p>
 
         Args:
-            identifier: <p>The identifier of the network connector to delete. Provide an unqualified ARN (or an ID or name) to delete the entire connector and all of its versions, or a version-qualified ARN — one that includes the immutable version suffix — to delete a specific historical version. You can't delete the latest version with a version-qualified identifier; delete the connector instead.</p>
+            identifier (str): <p>The identifier of the network connector to delete. Provide an unqualified ARN (or an ID or name) to delete the entire connector and all of its versions, or a version-qualified ARN — one that includes the immutable version suffix — to delete a specific historical version. You can't delete the latest version with a version-qualified identifier; delete the connector instead.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1700,9 +1700,9 @@ class LambdaCoreClient:
         """<p>Returns a paginated list of network connectors in your account for the current Region. You can optionally filter results by connector state. Use the <code>Marker</code> parameter from a previous response to retrieve the next page of results.</p> <p>Each item in the response includes the connector ARN, name, ID, type, current state, and last modified timestamp. To retrieve full configuration details for a specific connector, use <code>GetNetworkConnector</code>.</p>
 
         Args:
-            state: <p>Optional filter to return only connectors in the specified state (for example, <code>ACTIVE</code> or <code>FAILED</code>).</p>
-            marker: <p>The pagination token from a previous <code>ListNetworkConnectors</code> response. Use this value to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of connectors to return per page. Valid range: 1 to 100.</p>
+            state (capo_lambda_core.types.network_connector_state.NetworkConnectorState, optional): <p>Optional filter to return only connectors in the specified state (for example, <code>ACTIVE</code> or <code>FAILED</code>).</p>
+            marker (str, optional): <p>The pagination token from a previous <code>ListNetworkConnectors</code> response. Use this value to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of connectors to return per page. Valid range: 1 to 100.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -1792,10 +1792,10 @@ class LambdaCoreClient:
         """<p>Returns a paginated list of the versions of a network connector. Each configuration update creates a new immutable version; this operation lists those versions for the connector you specify. You can optionally filter results by version state. Use the <code>Marker</code> parameter from a previous response to retrieve the next page of results.</p> <p>Each item in the response includes the version-qualified ARN, version number, current state, and last modified timestamp for that version. To retrieve the current (latest) configuration of the connector, use <code>GetNetworkConnector</code>; to inspect a specific version, call <code>GetNetworkConnector</code> with a version-qualified identifier.</p>
 
         Args:
-            identifier: <p>The identifier of the network connector whose versions you want to list. You can specify the connector ID, name, or full ARN. Specify an unqualified identifier — this operation lists all versions of the connector, not a specific version.</p>
-            state: <p>Optional filter to return only versions in the specified state (for example, <code>ACTIVE</code> or <code>FAILED</code>).</p>
-            marker: <p>The pagination token from a previous <code>ListNetworkConnectorVersions</code> response. Use this value to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of versions to return per page. Valid range: 1 to 100.</p>
+            identifier (str): <p>The identifier of the network connector whose versions you want to list. You can specify the connector ID, name, or full ARN. Specify an unqualified identifier — this operation lists all versions of the connector, not a specific version.</p>
+            state (capo_lambda_core.types.network_connector_state.NetworkConnectorState, optional): <p>Optional filter to return only versions in the specified state (for example, <code>ACTIVE</code> or <code>FAILED</code>).</p>
+            marker (str, optional): <p>The pagination token from a previous <code>ListNetworkConnectorVersions</code> response. Use this value to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of versions to return per page. Valid range: 1 to 100.</p>
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>

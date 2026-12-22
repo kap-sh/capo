@@ -278,10 +278,10 @@ class CODAClient:
         """<p>Accepts a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>ACCEPTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p> <p>You must have permission to create and view CloudFormation stacks and stack sets and to create the IAM CODA service-linked role in the target account. For an organization or OU target, you must call from the organization's management account and have permission to view the organization, list the accounts in each OU, and activate trusted access for CloudFormation StackSets, which this operation activates if it is not active. If provisioning cannot start, the operation fails with <code>ValidationException</code> or <code>ConflictException</code>. If acceptance would exceed the service provider's quota for active delegations, the operation fails with <code>ServiceQuotaExceededException</code>. In all cases, the delegation remains <code>REQUESTED</code>.</p> <p>After acceptance, IAM CODA creates a capability grant for each capability in the delegated package in each account that the delegation covers, and associates the grants with the delegation's default access group.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation to accept.</p>
-            acknowledgments: <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
-            capability_parameters: <p>Per-capability inputs, keyed by capability ARN. You can set only <code>RoleName</code>, which replaces the role name set on CreateDelegation. <code>RoleName</code> is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets <code>Parameters</code> or sets neither member, the request fails.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation to accept.</p>
+            acknowledgments (list[capo_coda.types.delegation_acknowledgment.DelegationAcknowledgment]): <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+            capability_parameters (list[capo_coda.types.delegation_capability_parameter.DelegationCapabilityParameter], optional): <p>Per-capability inputs, keyed by capability ARN. You can set only <code>RoleName</code>, which replaces the role name set on CreateDelegation. <code>RoleName</code> is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets <code>Parameters</code> or sets neither member, the request fails.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -349,8 +349,8 @@ class CODAClient:
         """<p>Accepts a pending renewal and changes the delegation's expiration to its <code>ProposedExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation whose pending renewal to accept.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation whose pending renewal to accept.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -405,9 +405,9 @@ class CODAClient:
         """<p>Associates a capability grant with an access group. The capability grant must be <code>ACTIVE</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            access_group_arn: <p>The ARN of the access group to associate the capability grant with.</p>
-            capability_grant_arn: <p>The ARN of the capability grant to associate.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            access_group_arn (str): <p>The ARN of the access group to associate the capability grant with.</p>
+            capability_grant_arn (str): <p>The ARN of the capability grant to associate.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -462,8 +462,8 @@ class CODAClient:
         """<p>Cancels a delegation that you offered. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>CANCELLED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation to cancel.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation to cancel.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -527,10 +527,10 @@ class CODAClient:
         """<p>Creates an access group. The default resource policy of the access group allows principals in your account to call the IssueGrantContext operation of IAM CODA Access if their identity-based policies also allow it.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the access group. Names do not have to be unique.</p>
-            description: <p>A description of the access group.</p>
-            tags: <p>The tags to attach to the access group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the access group. Names do not have to be unique.</p>
+            description (str, optional): <p>A description of the access group.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the access group.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -601,15 +601,15 @@ class CODAClient:
         """<p>Creates a capability: a permission template that you can bundle in a package and delegate. If the request would exceed your quota for capabilities, the operation fails with <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the capability. Names do not have to be unique.</p>
-            type: <p>The type of the capability. A <code>DELEGATION_AND_ACCESS</code> capability must specify <code>ManagedPolicyArns</code>, <code>PolicyDocument</code>, or both. A <code>DELEGATION_ONLY</code> capability cannot specify <code>DefaultRoleName</code>, <code>ManagedPolicyArns</code>, or <code>PolicyDocument</code>.</p>
-            description: <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
-            default_role_name: <p>The default name for the IAM role provisioned in linked accounts.</p>
-            managed_policy_arns: <p>The ARNs of the Amazon Web Services managed policies to attach to the role. Each ARN must identify an existing Amazon Web Services managed policy.</p>
-            policy_document: <p>The inline IAM policy template of the capability. String values can use <code>{{AccountId}}</code>, which resolves to the account that each role is created in, and <code>{{params.&lt;name&gt;}}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>. If the template contains any other <code>{{...}}</code> text, the request fails. With its variables resolved, the document must be a valid IAM identity-based policy of at most 10,240 characters, not counting white space.</p>
-            parameter_definitions: <p>The parameters that the capability accepts.</p>
-            tags: <p>The tags to attach to the capability.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the capability. Names do not have to be unique.</p>
+            type (capo_coda.types.capability_type.CapabilityType): <p>The type of the capability. A <code>DELEGATION_AND_ACCESS</code> capability must specify <code>ManagedPolicyArns</code>, <code>PolicyDocument</code>, or both. A <code>DELEGATION_ONLY</code> capability cannot specify <code>DefaultRoleName</code>, <code>ManagedPolicyArns</code>, or <code>PolicyDocument</code>.</p>
+            description (str, optional): <p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>
+            default_role_name (str, optional): <p>The default name for the IAM role provisioned in linked accounts.</p>
+            managed_policy_arns (list[str], optional): <p>The ARNs of the Amazon Web Services managed policies to attach to the role. Each ARN must identify an existing Amazon Web Services managed policy.</p>
+            policy_document (str, optional): <p>The inline IAM policy template of the capability. String values can use <code>{{AccountId}}</code>, which resolves to the account that each role is created in, and <code>{{params.&lt;name&gt;}}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>. If the template contains any other <code>{{...}}</code> text, the request fails. With its variables resolved, the document must be a valid IAM identity-based policy of at most 10,240 characters, not counting white space.</p>
+            parameter_definitions (list[capo_coda.types.capability_parameter_definition.CapabilityParameterDefinition], optional): <p>The parameters that the capability accepts.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the capability.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -686,16 +686,16 @@ class CODAClient:
         """<p>Offers a package of capabilities to a customer account, or to an organization or organizational units (OUs) in Organizations. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>. The delegation starts in <code>REQUESTED</code> status. If the customer does not accept or reject it within 7 days, it moves to <code>REQUEST_EXPIRED</code>. If the request would exceed your quota for pending delegations, or for the rate of delegations offered to the same target account, the operation fails with <code>ServiceQuotaExceededException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            package_arn: <p>The ARN of the package to delegate. You must own the package.</p>
-            default_access_group_arn: <p>The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.</p>
-            target: <p>The customer target: a single account, an entire organization, or specific organizational units (OUs). The target account, or the management account of the target organization, cannot be your account.</p>
-            target_name: <p>A label that you assign to the delegation's target, such as the customer's name. It cannot be changed after creation.</p>
-            expires_at: <p>The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.</p>
-            description: <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
-            capability_parameters: <p>Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter values and a <code>RoleName</code> to use for the capability in place of its <code>DefaultRoleName</code>. An entry that sets neither has no effect.</p>
-            role_tags: <p>The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with <code>aws:</code> or <code>coda:</code>.</p>
-            tags: <p>The tags to attach to the delegation.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            package_arn (str): <p>The ARN of the package to delegate. You must own the package.</p>
+            default_access_group_arn (str): <p>The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.</p>
+            target (capo_coda.types.delegation_target.DelegationTarget): <p>The customer target: a single account, an entire organization, or specific organizational units (OUs). The target account, or the management account of the target organization, cannot be your account.</p>
+            target_name (str, optional): <p>A label that you assign to the delegation's target, such as the customer's name. It cannot be changed after creation.</p>
+            expires_at (datetime.datetime): <p>The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.</p>
+            description (str, optional): <p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>
+            capability_parameters (list[capo_coda.types.delegation_capability_parameter.DelegationCapabilityParameter], optional): <p>Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter values and a <code>RoleName</code> to use for the capability in place of its <code>DefaultRoleName</code>. An entry that sets neither has no effect.</p>
+            role_tags (dict[str, str], optional): <p>The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with <code>aws:</code> or <code>coda:</code>.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the delegation.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -785,9 +785,9 @@ class CODAClient:
         """<p>Proposes a new expiration date for a delegation. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has no pending renewal. Otherwise, the operation fails with <code>ConflictException</code>. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>.</p> <p>The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. While the renewal is pending, the delegation's <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code> and its <code>Status</code> does not change. You cannot replace a pending renewal; propose a new one after the customer accepts or rejects it.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation to renew.</p>
-            proposed_expires_at: <p>The proposed expiration date and time. The value must be in the future, after the delegation's current <code>ExpiresAt</code>, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation to renew.</p>
+            proposed_expires_at (datetime.datetime): <p>The proposed expiration date and time. The value must be in the future, after the delegation's current <code>ExpiresAt</code>, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -855,11 +855,11 @@ class CODAClient:
         """<p>Creates a package bundling one or more capabilities.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the package. Names do not have to be unique.</p>
-            capability_arns: <p>The ARNs of the capabilities to bundle.</p>
-            description: <p>A description of the package.</p>
-            tags: <p>The tags to attach to the package.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the package. Names do not have to be unique.</p>
+            capability_arns (list[str]): <p>The ARNs of the capabilities to bundle.</p>
+            description (str, optional): <p>A description of the package.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the package.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -919,8 +919,8 @@ class CODAClient:
         """<p>Deletes the specified access group. If capability grants are associated with the access group, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            access_group_arn: <p>The ARN of the access group to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            access_group_arn (str): <p>The ARN of the access group to delete.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -974,8 +974,8 @@ class CODAClient:
         """<p>Deletes the specified capability. If a package includes the capability, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>. You cannot delete an Amazon Web Services managed capability.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            capability_arn: <p>The ARN of the capability to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            capability_arn (str): <p>The ARN of the capability to delete.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1029,8 +1029,8 @@ class CODAClient:
         """<p>Deletes the specified package. If a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            package_arn: <p>The ARN of the package to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            package_arn (str): <p>The ARN of the package to delete.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1085,9 +1085,9 @@ class CODAClient:
         """<p>Disassociates a capability grant from an access group. If the capability grant is not associated with the access group, the operation fails with <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            access_group_arn: <p>The ARN of the access group to disassociate the capability grant from.</p>
-            capability_grant_arn: <p>The ARN of the capability grant to disassociate.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            access_group_arn (str): <p>The ARN of the access group to disassociate the capability grant from.</p>
+            capability_grant_arn (str): <p>The ARN of the capability grant to disassociate.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1141,7 +1141,7 @@ class CODAClient:
         """<p>Returns the specified access group.</p>
 
         Args:
-            access_group_arn: <p>The ARN of the access group to return.</p>
+            access_group_arn (str): <p>The ARN of the access group to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1190,7 +1190,7 @@ class CODAClient:
         """<p>Returns the resource policy of the specified access group.</p>
 
         Args:
-            access_group_arn: <p>The ARN of the access group whose resource policy to return.</p>
+            access_group_arn (str): <p>The ARN of the access group whose resource policy to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1239,7 +1239,7 @@ class CODAClient:
         """<p>Returns the specified capability.</p>
 
         Args:
-            capability_arn: <p>The ARN of the capability to return.</p>
+            capability_arn (str): <p>The ARN of the capability to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1288,7 +1288,7 @@ class CODAClient:
         """<p>Returns the specified capability grant.</p>
 
         Args:
-            capability_grant_arn: <p>The ARN of the capability grant to return.</p>
+            capability_grant_arn (str): <p>The ARN of the capability grant to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1345,7 +1345,7 @@ class CODAClient:
         """<p>Returns the specified delegation, including the permissions that each capability provisions.</p>
 
         Args:
-            delegation_arn: <p>The ARN of the delegation to return.</p>
+            delegation_arn (str): <p>The ARN of the delegation to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1402,7 +1402,7 @@ class CODAClient:
         """<p>Returns the specified linked account.</p>
 
         Args:
-            linked_account_arn: <p>The ARN of the linked account to return.</p>
+            linked_account_arn (str): <p>The ARN of the linked account to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1451,7 +1451,7 @@ class CODAClient:
         """<p>Returns the specified package.</p>
 
         Args:
-            package_arn: <p>The ARN of the package to return.</p>
+            package_arn (str): <p>The ARN of the package to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1544,11 +1544,11 @@ class CODAClient:
         """<p>Lists your access groups.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            name: <p>A filter that returns only access groups whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
-            capability_grant_arn: <p>A filter that returns only access groups that the specified capability grant is associated with. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
-            linked_account_arn: <p>A filter that returns only access groups that have associated grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            name (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only access groups whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+            capability_grant_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only access groups that the specified capability grant is associated with. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
+            linked_account_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only access groups that have associated grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1642,11 +1642,11 @@ class CODAClient:
         """<p>Lists your capabilities or Amazon Web Services managed capabilities.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            owner_type: <p>The ownership scope to list. <code>SERVICE_PROVIDER</code> lists your capabilities, and <code>AWS_MANAGED</code> lists Amazon Web Services managed capabilities.</p>
-            name: <p>A filter that returns only capabilities whose name contains the specified value (case-sensitive). The value can have up to 128 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
-            type: <p>A filter that returns only capabilities of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            owner_type (capo_coda.types.owner_type.OwnerType): <p>The ownership scope to list. <code>SERVICE_PROVIDER</code> lists your capabilities, and <code>AWS_MANAGED</code> lists Amazon Web Services managed capabilities.</p>
+            name (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only capabilities whose name contains the specified value (case-sensitive). The value can have up to 128 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+            type (list[capo_coda.types.capability_type_filter.CapabilityTypeFilter], optional): <p>A filter that returns only capabilities of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1751,14 +1751,14 @@ class CODAClient:
         """<p>Lists your capability grants. The target account of a delegation can list that delegation's grants; see <code>CapabilityArn</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            access_group_arn: <p>A filter that returns only grants associated with the specified access group. This filter accepts the <code>EQUALS</code> comparison.</p>
-            capability_arn: <p>A filter on the capability of the grants. If you own the grants, only grants for the specified capability are returned. If you are the delegation's target account, you must specify this filter with <code>DelegationArn</code>, the capability must be in the delegation, and the grants of all of the delegation's capabilities are returned. This filter accepts the <code>EQUALS</code> comparison.</p>
-            delegation_arn: <p>A filter that returns only grants produced by the specified delegation. This filter accepts the <code>EQUALS</code> comparison.</p>
-            linked_account_arn: <p>A filter that returns only grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison.</p>
-            status: <p>A filter that returns only grants with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
-            type: <p>A filter that returns only grants of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            access_group_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only grants associated with the specified access group. This filter accepts the <code>EQUALS</code> comparison.</p>
+            capability_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter on the capability of the grants. If you own the grants, only grants for the specified capability are returned. If you are the delegation's target account, you must specify this filter with <code>DelegationArn</code>, the capability must be in the delegation, and the grants of all of the delegation's capabilities are returned. This filter accepts the <code>EQUALS</code> comparison.</p>
+            delegation_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only grants produced by the specified delegation. This filter accepts the <code>EQUALS</code> comparison.</p>
+            linked_account_arn (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison.</p>
+            status (list[capo_coda.types.grant_status_filter.GrantStatusFilter], optional): <p>A filter that returns only grants with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
+            type (list[capo_coda.types.grant_type_filter.GrantTypeFilter], optional): <p>A filter that returns only grants of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1879,12 +1879,12 @@ class CODAClient:
         """<p>Lists the delegations that you offered (<code>OUTGOING</code>) or that target your account (<code>INCOMING</code>).</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            direction: <p>The direction of the listing. <code>OUTGOING</code> lists delegations that you offered. <code>INCOMING</code> lists delegations whose <code>TargetAccountId</code> is your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default is <code>OUTGOING</code>.</p>
-            status: <p>A filter that returns only delegations with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
-            renewal_status: <p>A filter that returns only delegations with the specified renewal status. You can combine this filter with <code>Status</code>, which remains <code>ACCEPTED</code> throughout a renewal. This filter accepts the <code>EQUALS</code> comparison.</p>
-            target_account_id: <p>A filter that returns only delegations that target the specified Amazon Web Services account. For a delegation that targets an organization or organizational units (OUs), this is the organization's management account, not a member account. If <code>Direction</code> is <code>INCOMING</code>, the request fails. This filter accepts the <code>EQUALS</code> comparison.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            direction (capo_coda.types.delegation_direction.DelegationDirection, optional): <p>The direction of the listing. <code>OUTGOING</code> lists delegations that you offered. <code>INCOMING</code> lists delegations whose <code>TargetAccountId</code> is your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default is <code>OUTGOING</code>.</p>
+            status (list[capo_coda.types.delegation_status_filter.DelegationStatusFilter], optional): <p>A filter that returns only delegations with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
+            renewal_status (list[capo_coda.types.renewal_status_filter.RenewalStatusFilter], optional): <p>A filter that returns only delegations with the specified renewal status. You can combine this filter with <code>Status</code>, which remains <code>ACCEPTED</code> throughout a renewal. This filter accepts the <code>EQUALS</code> comparison.</p>
+            target_account_id (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only delegations that target the specified Amazon Web Services account. For a delegation that targets an organization or organizational units (OUs), this is the organization's management account, not a member account. If <code>Direction</code> is <code>INCOMING</code>, the request fails. This filter accepts the <code>EQUALS</code> comparison.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -1992,9 +1992,9 @@ class CODAClient:
         """<p>Lists your linked accounts, which are the accounts that you have capability grants for.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            display_name: <p>A filter that returns only linked accounts whose display name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            display_name (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only linked accounts whose display name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2074,9 +2074,9 @@ class CODAClient:
         """<p>Lists your packages.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
-            next_token: <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
-            name: <p>A filter that returns only packages whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+            name (list[capo_coda.types.string_filter.StringFilter], optional): <p>A filter that returns only packages whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2152,7 +2152,7 @@ class CODAClient:
         """<p>Lists the tags attached to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource whose tags to return.</p>
+            resource_arn (str): <p>The ARN of the resource whose tags to return.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2203,9 +2203,9 @@ class CODAClient:
         """<p>Sets the resource policy of the specified access group. The change can take a short time to apply to calls to the IssueGrantContext operation of IAM CODA Access.</p> <p>An empty policy document resets the access group to its default policy, which allows principals in the owning account to call that operation if their identity-based policies also allow it.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            access_group_arn: <p>The ARN of the access group whose resource policy to set.</p>
-            policy_document: <p>The resource policy to set, in JSON format. Every principal that the policy names must exist. Specify an empty string to reset the access group to its default policy.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            access_group_arn (str): <p>The ARN of the access group whose resource policy to set.</p>
+            policy_document (str): <p>The resource policy to set, in JSON format. Every principal that the policy names must exist. Specify an empty string to reset the access group to its default policy.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2260,8 +2260,8 @@ class CODAClient:
         """<p>Rejects a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>REJECTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation to reject.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation to reject.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2317,8 +2317,8 @@ class CODAClient:
         """<p>Rejects a pending renewal. The delegation keeps its current <code>ExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code> and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation whose pending renewal to reject.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation whose pending renewal to reject.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2372,8 +2372,8 @@ class CODAClient:
         """<p>Revokes a delegation. Only the service provider that created the delegation or the customer that it targets can call this operation, and only while the delegation is <code>ACCEPTED</code>. If the delegation is already <code>REVOKED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            delegation_arn: <p>The ARN of the delegation to revoke.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            delegation_arn (str): <p>The ARN of the delegation to revoke.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2428,9 +2428,9 @@ class CODAClient:
         """<p>Adds or overwrites tags on the specified resource.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            resource_arn: <p>The ARN of the resource to tag.</p>
-            tags: <p>The tags to add. A resource can have up to 50 tags.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            resource_arn (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to add. A resource can have up to 50 tags.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2484,9 +2484,9 @@ class CODAClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            resource_arn: <p>The ARN of the resource to untag.</p>
-            tag_keys: <p>The keys of the tags to remove from the resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            resource_arn (str): <p>The ARN of the resource to untag.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2543,10 +2543,10 @@ class CODAClient:
         """<p>Updates the name or description of the specified access group.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            access_group_arn: <p>The ARN of the access group to update.</p>
-            name: <p>The new name of the access group. If you do not specify this parameter, the name does not change.</p>
-            description: <p>The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string to remove the description.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            access_group_arn (str): <p>The ARN of the access group to update.</p>
+            name (str, optional): <p>The new name of the access group. If you do not specify this parameter, the name does not change.</p>
+            description (str, optional): <p>The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string to remove the description.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2605,9 +2605,9 @@ class CODAClient:
         """<p>Updates the display name of the specified linked account.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            linked_account_arn: <p>The ARN of the linked account to update.</p>
-            display_name: <p>The new display name of the linked account. If you do not specify this parameter, the display name does not change. Specify an empty string to remove the display name.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            linked_account_arn (str): <p>The ARN of the linked account to update.</p>
+            display_name (str, optional): <p>The new display name of the linked account. If you do not specify this parameter, the display name does not change. Specify an empty string to remove the display name.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>
@@ -2663,8 +2663,8 @@ class CODAClient:
         """<p>Replaces the session context mapping of your service provider account. The operation replaces the entire mapping.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            session_context_mapping: <p>The new session context mapping.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            session_context_mapping (capo_coda.types.session_context_mapping.SessionContextMapping): <p>The new session context mapping.</p>
 
         Raises:
             capo_coda.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>

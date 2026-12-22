@@ -362,10 +362,10 @@ class DirectConnectClient:
         """<p>Accepts a proposal request to attach a virtual private gateway or transit gateway to a Direct Connect gateway.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            proposal_id: <p>The ID of the request proposal.</p>
-            associated_gateway_owner_account: <p>The ID of the Amazon Web Services account that owns the virtual private gateway or transit gateway.</p>
-            override_allowed_prefixes_to_direct_connect_gateway: <p>Overrides the Amazon VPC prefixes advertised to the Direct Connect gateway.</p> <p>For information about how to set the prefixes, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/multi-account-associate-vgw.html#allowed-prefixes">Allowed Prefixes</a> in the <i>Direct Connect User Guide</i>.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway.</p>
+            proposal_id (str): <p>The ID of the request proposal.</p>
+            associated_gateway_owner_account (str): <p>The ID of the Amazon Web Services account that owns the virtual private gateway or transit gateway.</p>
+            override_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>Overrides the Amazon VPC prefixes advertised to the Direct Connect gateway.</p> <p>For information about how to set the prefixes, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/multi-account-associate-vgw.html#allowed-prefixes">Allowed Prefixes</a> in the <i>Direct Connect User Guide</i>.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -433,11 +433,11 @@ class DirectConnectClient:
         """<note> <p>Deprecated. Use <a>AllocateHostedConnection</a> instead.</p> </note> <p>Creates a hosted connection on an interconnect.</p> <p>Allocates a VLAN number and a specified amount of bandwidth for use by a hosted connection on the specified interconnect.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            bandwidth: <p>The bandwidth of the connection. The possible values are 50Mbps, 100Mbps, 200Mbps, 300Mbps, 400Mbps, 500Mbps, 1Gbps, 2Gbps, 5Gbps, and 10Gbps. Note that only those Direct Connect Partners who have met specific requirements are allowed to create a 1Gbps, 2Gbps, 5Gbps or 10Gbps hosted connection.</p>
-            connection_name: <p>The name of the provisioned connection.</p>
-            owner_account: <p>The ID of the Amazon Web Services account of the customer for whom the connection will be provisioned.</p>
-            interconnect_id: <p>The ID of the interconnect on which the connection will be provisioned.</p>
-            vlan: <p>The dedicated VLAN provisioned to the connection.</p>
+            bandwidth (str): <p>The bandwidth of the connection. The possible values are 50Mbps, 100Mbps, 200Mbps, 300Mbps, 400Mbps, 500Mbps, 1Gbps, 2Gbps, 5Gbps, and 10Gbps. Note that only those Direct Connect Partners who have met specific requirements are allowed to create a 1Gbps, 2Gbps, 5Gbps or 10Gbps hosted connection.</p>
+            connection_name (str): <p>The name of the provisioned connection.</p>
+            owner_account (str): <p>The ID of the Amazon Web Services account of the customer for whom the connection will be provisioned.</p>
+            interconnect_id (str): <p>The ID of the interconnect on which the connection will be provisioned.</p>
+            vlan (int): <p>The dedicated VLAN provisioned to the connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -501,12 +501,12 @@ class DirectConnectClient:
         """<p>Creates a hosted connection on the specified interconnect or a link aggregation group (LAG) of interconnects.</p> <p>Allocates a VLAN number and a specified amount of capacity (bandwidth) for use by a hosted connection on the specified interconnect or LAG of interconnects. Amazon Web Services polices the hosted connection for the specified capacity and the Direct Connect Partner must also police the hosted connection for the specified capacity.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            connection_id: <p>The ID of the interconnect or LAG.</p>
-            owner_account: <p>The ID of the Amazon Web Services account ID of the customer for the connection.</p>
-            bandwidth: <p>The bandwidth of the connection. The possible values are 50Mbps, 100Mbps, 200Mbps, 300Mbps, 400Mbps, 500Mbps, 1Gbps, 2Gbps, 5Gbps, 10Gbps, and 25Gbps. Note that only those Direct Connect Partners who have met specific requirements are allowed to create a 1Gbps, 2Gbps, 5Gbps, 10Gbps, or 25Gbps hosted connection. </p>
-            connection_name: <p>The name of the hosted connection.</p>
-            vlan: <p>The dedicated VLAN provisioned to the hosted connection.</p>
-            tags: <p>The tags associated with the connection.</p>
+            connection_id (str): <p>The ID of the interconnect or LAG.</p>
+            owner_account (str): <p>The ID of the Amazon Web Services account ID of the customer for the connection.</p>
+            bandwidth (str): <p>The bandwidth of the connection. The possible values are 50Mbps, 100Mbps, 200Mbps, 300Mbps, 400Mbps, 500Mbps, 1Gbps, 2Gbps, 5Gbps, 10Gbps, and 25Gbps. Note that only those Direct Connect Partners who have met specific requirements are allowed to create a 1Gbps, 2Gbps, 5Gbps, 10Gbps, or 25Gbps hosted connection. </p>
+            connection_name (str): <p>The name of the hosted connection.</p>
+            vlan (int): <p>The dedicated VLAN provisioned to the hosted connection.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags associated with the connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -571,9 +571,9 @@ class DirectConnectClient:
         """<p>Provisions a private virtual interface to be owned by the specified Amazon Web Services account.</p> <p>Virtual interfaces created using this action must be confirmed by the owner using <a>ConfirmPrivateVirtualInterface</a>. Until then, the virtual interface is in the <code>Confirming</code> state and is not available to handle traffic.</p>
 
         Args:
-            connection_id: <p>The ID of the connection on which the private virtual interface is provisioned.</p>
-            owner_account: <p>The ID of the Amazon Web Services account that owns the virtual private interface.</p>
-            new_private_virtual_interface_allocation: <p>Information about the private virtual interface.</p>
+            connection_id (str): <p>The ID of the connection on which the private virtual interface is provisioned.</p>
+            owner_account (str): <p>The ID of the Amazon Web Services account that owns the virtual private interface.</p>
+            new_private_virtual_interface_allocation (capo_direct_connect.types.new_private_virtual_interface_allocation.NewPrivateVirtualInterfaceAllocation): <p>Information about the private virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -637,9 +637,9 @@ class DirectConnectClient:
         """<p>Provisions a public virtual interface to be owned by the specified Amazon Web Services account.</p> <p>The owner of a connection calls this function to provision a public virtual interface to be owned by the specified Amazon Web Services account.</p> <p>Virtual interfaces created using this function must be confirmed by the owner using <a>ConfirmPublicVirtualInterface</a>. Until this step has been completed, the virtual interface is in the <code>confirming</code> state and is not available to handle traffic.</p> <p>When creating an IPv6 public virtual interface, omit the Amazon address and customer address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom IPv6 addresses.</p>
 
         Args:
-            connection_id: <p>The ID of the connection on which the public virtual interface is provisioned.</p>
-            owner_account: <p>The ID of the Amazon Web Services account that owns the public virtual interface.</p>
-            new_public_virtual_interface_allocation: <p>Information about the public virtual interface.</p>
+            connection_id (str): <p>The ID of the connection on which the public virtual interface is provisioned.</p>
+            owner_account (str): <p>The ID of the Amazon Web Services account that owns the public virtual interface.</p>
+            new_public_virtual_interface_allocation (capo_direct_connect.types.new_public_virtual_interface_allocation.NewPublicVirtualInterfaceAllocation): <p>Information about the public virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -703,9 +703,9 @@ class DirectConnectClient:
         """<p>Provisions a transit virtual interface to be owned by the specified Amazon Web Services account. Use this type of interface to connect a transit gateway to your Direct Connect gateway.</p> <p>The owner of a connection provisions a transit virtual interface to be owned by the specified Amazon Web Services account.</p> <p>After you create a transit virtual interface, it must be confirmed by the owner using <a>ConfirmTransitVirtualInterface</a>. Until this step has been completed, the transit virtual interface is in the <code>requested</code> state and is not available to handle traffic.</p>
 
         Args:
-            connection_id: <p>The ID of the connection on which the transit virtual interface is provisioned.</p>
-            owner_account: <p>The ID of the Amazon Web Services account that owns the transit virtual interface.</p>
-            new_transit_virtual_interface_allocation: <p>Information about the transit virtual interface.</p>
+            connection_id (str): <p>The ID of the connection on which the transit virtual interface is provisioned.</p>
+            owner_account (str): <p>The ID of the Amazon Web Services account that owns the transit virtual interface.</p>
+            new_transit_virtual_interface_allocation (capo_direct_connect.types.new_transit_virtual_interface_allocation.NewTransitVirtualInterfaceAllocation): <p>Information about the transit virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -771,9 +771,9 @@ class DirectConnectClient:
         """<p>Associates one or more connections with the specified resiliency group. This operation is atomic: either all of the specified connections are associated, or the operation fails and no changes are made.</p>
 
         Args:
-            connection_identifiers: <p>The IDs or ARNs of the connections to associate with the resiliency group.</p>
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            connection_identifiers (list[str]): <p>The IDs or ARNs of the connections to associate with the resiliency group.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -835,8 +835,8 @@ class DirectConnectClient:
         """<p>Associates an existing connection with a link aggregation group (LAG). The connection is interrupted and re-established as a member of the LAG (connectivity to Amazon Web Services is interrupted). The connection must be hosted on the same Direct Connect endpoint as the LAG, and its bandwidth must match the bandwidth for the LAG. You can re-associate a connection that's currently associated with a different LAG; however, if removing the connection would cause the original LAG to fall below its setting for minimum number of operational connections, the request fails.</p> <p>Any virtual interfaces that are directly associated with the connection are automatically re-associated with the LAG. If the connection was originally associated with a different LAG, the virtual interfaces remain associated with the original LAG.</p> <p>For interconnects, any hosted connections are automatically re-associated with the LAG. If the interconnect was originally associated with a different LAG, the hosted connections remain associated with the original LAG.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            lag_id: <p>The ID of the LAG with which to associate the connection.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            lag_id (str): <p>The ID of the LAG with which to associate the connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -894,8 +894,8 @@ class DirectConnectClient:
         """<p>Associates a hosted connection and its virtual interfaces with a link aggregation group (LAG) or interconnect. If the target interconnect or LAG has an existing hosted connection with a conflicting VLAN number or IP address, the operation fails. This action temporarily interrupts the hosted connection's connectivity to Amazon Web Services as it is being migrated.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            connection_id: <p>The ID of the hosted connection.</p>
-            parent_connection_id: <p>The ID of the interconnect or the LAG.</p>
+            connection_id (str): <p>The ID of the hosted connection.</p>
+            parent_connection_id (str): <p>The ID of the interconnect or the LAG.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -954,10 +954,10 @@ class DirectConnectClient:
         """<p>Associates a MAC Security (MACsec) Connection Key Name (CKN)/ Connectivity Association Key (CAK) pair with a Direct Connect connection.</p> <p>You must supply either the <code>secretARN,</code> or the CKN/CAK (<code>ckn</code> and <code>cak</code>) pair in the request.</p> <p>For information about MAC Security (MACsec) key considerations, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-key-consideration">MACsec pre-shared CKN/CAK key considerations </a> in the <i>Direct Connect User Guide</i>.</p>
 
         Args:
-            connection_id: <p>The ID of the dedicated connection (dxcon-xxxx), interconnect (dxcon-xxxx), or LAG (dxlag-xxxx).</p> <p>You can use <a>DescribeConnections</a>, <a>DescribeInterconnects</a>, or <a>DescribeLags</a> to retrieve connection ID.</p>
-            secret_arn: <p>The Amazon Resource Name (ARN) of the MAC Security (MACsec) secret key to associate with the connection.</p> <p>You can use <a>DescribeConnections</a> or <a>DescribeLags</a> to retrieve the MAC Security (MACsec) secret key.</p> <p>If you use this request parameter, you do not use the <code>ckn</code> and <code>cak</code> request parameters.</p>
-            ckn: <p>The MAC Security (MACsec) CKN to associate with the connection.</p> <p>You can create the CKN/CAK pair using an industry standard tool.</p> <p> The valid values are 64 hexadecimal characters (0-9, A-E).</p> <p>If you use this request parameter, you must use the <code>cak</code> request parameter and not use the <code>secretARN</code> request parameter.</p>
-            cak: <p>The MAC Security (MACsec) CAK to associate with the connection.</p> <p>You can create the CKN/CAK pair using an industry standard tool.</p> <p> The valid values are 64 hexadecimal characters (0-9, A-E).</p> <p>If you use this request parameter, you must use the <code>ckn</code> request parameter and not use the <code>secretARN</code> request parameter.</p>
+            connection_id (str): <p>The ID of the dedicated connection (dxcon-xxxx), interconnect (dxcon-xxxx), or LAG (dxlag-xxxx).</p> <p>You can use <a>DescribeConnections</a>, <a>DescribeInterconnects</a>, or <a>DescribeLags</a> to retrieve connection ID.</p>
+            secret_arn (str, optional): <p>The Amazon Resource Name (ARN) of the MAC Security (MACsec) secret key to associate with the connection.</p> <p>You can use <a>DescribeConnections</a> or <a>DescribeLags</a> to retrieve the MAC Security (MACsec) secret key.</p> <p>If you use this request parameter, you do not use the <code>ckn</code> and <code>cak</code> request parameters.</p>
+            ckn (str, optional): <p>The MAC Security (MACsec) CKN to associate with the connection.</p> <p>You can create the CKN/CAK pair using an industry standard tool.</p> <p> The valid values are 64 hexadecimal characters (0-9, A-E).</p> <p>If you use this request parameter, you must use the <code>cak</code> request parameter and not use the <code>secretARN</code> request parameter.</p>
+            cak (str, optional): <p>The MAC Security (MACsec) CAK to associate with the connection.</p> <p>You can create the CKN/CAK pair using an industry standard tool.</p> <p> The valid values are 64 hexadecimal characters (0-9, A-E).</p> <p>If you use this request parameter, you must use the <code>ckn</code> request parameter and not use the <code>secretARN</code> request parameter.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1021,8 +1021,8 @@ class DirectConnectClient:
         """<p>Associates a virtual interface with a specified link aggregation group (LAG) or connection. Connectivity to Amazon Web Services is temporarily interrupted as the virtual interface is being migrated. If the target connection or LAG has an associated virtual interface with a conflicting VLAN number or a conflicting IP address, the operation fails.</p> <p>Virtual interfaces associated with a hosted connection cannot be associated with a LAG; hosted connections must be migrated along with their virtual interfaces using <a>AssociateHostedConnection</a>.</p> <p>To reassociate a virtual interface to a new connection or LAG, the requester must own either the virtual interface itself or the connection to which the virtual interface is currently associated. Additionally, the requester must own the connection or LAG for the association.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            connection_id: <p>The ID of the LAG or connection.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
+            connection_id (str): <p>The ID of the LAG or connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1080,7 +1080,7 @@ class DirectConnectClient:
         """<p>Confirms the creation of the specified hosted connection on an interconnect.</p> <p>Upon creation, the hosted connection is initially in the <code>Ordering</code> state, and remains in this state until the owner confirms creation of the hosted connection.</p>
 
         Args:
-            connection_id: <p>The ID of the hosted connection.</p>
+            connection_id (str): <p>The ID of the hosted connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1139,7 +1139,7 @@ class DirectConnectClient:
         """<p> The confirmation of the terms of agreement when creating the connection/link aggregation group (LAG). </p>
 
         Args:
-            agreement_name: <p> The name of the customer agreement. </p>
+            agreement_name (str, optional): <p> The name of the customer agreement. </p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1202,9 +1202,9 @@ class DirectConnectClient:
         """<p>Accepts ownership of a private virtual interface created by another Amazon Web Services account.</p> <p>After the virtual interface owner makes this call, the virtual interface is created and attached to the specified virtual private gateway or Direct Connect gateway, and is made available to handle traffic.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            virtual_gateway_id: <p>The ID of the virtual private gateway.</p>
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
+            virtual_gateway_id (str, optional): <p>The ID of the virtual private gateway.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1265,7 +1265,7 @@ class DirectConnectClient:
         """<p>Accepts ownership of a public virtual interface created by another Amazon Web Services account.</p> <p>After the virtual interface owner makes this call, the specified virtual interface is created and made available to handle traffic.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1323,8 +1323,8 @@ class DirectConnectClient:
         """<p>Accepts ownership of a transit virtual interface created by another Amazon Web Services account.</p> <p> After the owner of the transit virtual interface makes this call, the specified transit virtual interface is created and made available to handle traffic.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1387,8 +1387,8 @@ class DirectConnectClient:
         """<p>Creates a BGP peer on the specified virtual interface.</p> <p>You must create a BGP peer for the corresponding address family (IPv4/IPv6) in order to access Amazon Web Services resources that also use that address family.</p> <p>If logical redundancy is not supported by the connection, interconnect, or LAG, the BGP peer cannot be in the same address family as an existing BGP peer on the virtual interface.</p> <p>When creating a IPv6 BGP peer, omit the Amazon address and customer address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom IPv6 addresses.</p> <important> <p>If you let Amazon Web Services auto-assign IPv4 addresses, a /30 CIDR will be allocated from 169.254.0.0/16. Amazon Web Services does not recommend this option if you intend to use the customer router peer IP address as the source and destination for traffic. Instead you should use RFC 1918 or other addressing, and specify the address yourself. For more information about RFC 1918 see <a href="https://datatracker.ietf.org/doc/html/rfc1918"> Address Allocation for Private Internets</a>.</p> </important> <p>For a public virtual interface, the Autonomous System Number (ASN) must be private or already on the allow list for the virtual interface.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            new_bgp_peer: <p>Information about the BGP peer.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface.</p>
+            new_bgp_peer (capo_direct_connect.types.new_bgp_peer.NewBGPPeer, optional): <p>Information about the BGP peer.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1460,14 +1460,14 @@ class DirectConnectClient:
         """<p>Creates a connection between a customer network and a specific Direct Connect location.</p> <p>A connection links your internal network to an Direct Connect location over a standard Ethernet fiber-optic cable. One end of the cable is connected to your router, the other to an Direct Connect router.</p> <p>To find the locations for your Region, use <a>DescribeLocations</a>.</p> <p>You can automatically add the new connection to a link aggregation group (LAG) by specifying a LAG ID in the request. This ensures that the new connection is allocated on the same Direct Connect endpoint that hosts the specified LAG. If there are no available ports on the endpoint, the request fails and no connection is created.</p>
 
         Args:
-            location: <p>The location of the connection.</p>
-            bandwidth: <p>The bandwidth of the connection.</p>
-            connection_name: <p>The name of the connection.</p>
-            lag_id: <p>The ID of the LAG.</p>
-            tags: <p>The tags to associate with the lag.</p>
-            provider_name: <p>The name of the service provider associated with the requested connection.</p>
-            request_mac_sec: <p>Indicates whether you want the connection to support MAC Security (MACsec).</p> <p>MAC Security (MACsec) is unavailable on hosted connections. For information about MAC Security (MACsec) prerequisites, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACSec.html">MAC Security in Direct Connect</a> in the <i>Direct Connect User Guide</i>.</p>
-            billing_mode: <p>The billing mode for the connection.</p>
+            location (str): <p>The location of the connection.</p>
+            bandwidth (str): <p>The bandwidth of the connection.</p>
+            connection_name (str): <p>The name of the connection.</p>
+            lag_id (str, optional): <p>The ID of the LAG.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags to associate with the lag.</p>
+            provider_name (str, optional): <p>The name of the service provider associated with the requested connection.</p>
+            request_mac_sec (bool, optional): <p>Indicates whether you want the connection to support MAC Security (MACsec).</p> <p>MAC Security (MACsec) is unavailable on hosted connections. For information about MAC Security (MACsec) prerequisites, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACSec.html">MAC Security in Direct Connect</a> in the <i>Direct Connect User Guide</i>.</p>
+            billing_mode (capo_direct_connect.types.request_billing_mode.RequestBillingMode, optional): <p>The billing mode for the connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1538,9 +1538,9 @@ class DirectConnectClient:
         """<p>Creates a Direct Connect gateway, which is an intermediate object that enables you to connect a set of virtual interfaces and virtual private gateways. A Direct Connect gateway is global and visible in any Amazon Web Services Region after it is created. The virtual interfaces and virtual private gateways that are connected through a Direct Connect gateway can be in different Amazon Web Services Regions. This enables you to connect to a VPC in any Region, regardless of the Region in which the virtual interfaces are located, and pass traffic between them.</p>
 
         Args:
-            direct_connect_gateway_name: <p>The name of the Direct Connect gateway.</p>
-            tags: <p>The key-value pair tags associated with the request.</p>
-            amazon_side_asn: <p>The autonomous system number (ASN) for Border Gateway Protocol (BGP) to be configured on the Amazon side of the connection. The ASN must be in the private range of 64,512 to 65,534 or 4,200,000,000 to 4,294,967,294. The default is 64512.</p>
+            direct_connect_gateway_name (str): <p>The name of the Direct Connect gateway.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The key-value pair tags associated with the request.</p>
+            amazon_side_asn (int, optional): <p>The autonomous system number (ASN) for Border Gateway Protocol (BGP) to be configured on the Amazon side of the connection. The ASN must be in the private range of 64,512 to 65,534 or 4,200,000,000 to 4,294,967,294. The default is 64512.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1610,10 +1610,10 @@ class DirectConnectClient:
         """<p>Creates an association between a Direct Connect gateway and a virtual private gateway. The virtual private gateway must be attached to a VPC and must not be associated with another Direct Connect gateway.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            gateway_id: <p>The ID of the virtual private gateway or transit gateway.</p>
-            add_allowed_prefixes_to_direct_connect_gateway: <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway</p> <p>This parameter is required when you create an association to a transit gateway.</p> <p>For information about how to set the prefixes, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/multi-account-associate-vgw.html#allowed-prefixes">Allowed Prefixes</a> in the <i>Direct Connect User Guide</i>.</p>
-            virtual_gateway_id: <p>The ID of the virtual private gateway.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway.</p>
+            gateway_id (str, optional): <p>The ID of the virtual private gateway or transit gateway.</p>
+            add_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway</p> <p>This parameter is required when you create an association to a transit gateway.</p> <p>For information about how to set the prefixes, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/multi-account-associate-vgw.html#allowed-prefixes">Allowed Prefixes</a> in the <i>Direct Connect User Guide</i>.</p>
+            virtual_gateway_id (str, optional): <p>The ID of the virtual private gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1686,11 +1686,11 @@ class DirectConnectClient:
         """<p>Creates a proposal to associate the specified virtual private gateway or transit gateway with the specified Direct Connect gateway.</p> <p>You can associate a Direct Connect gateway and virtual private gateway or transit gateway that is owned by any Amazon Web Services account. </p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            direct_connect_gateway_owner_account: <p>The ID of the Amazon Web Services account that owns the Direct Connect gateway.</p>
-            gateway_id: <p>The ID of the virtual private gateway or transit gateway.</p>
-            add_allowed_prefixes_to_direct_connect_gateway: <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway.</p>
-            remove_allowed_prefixes_to_direct_connect_gateway: <p>The Amazon VPC prefixes to no longer advertise to the Direct Connect gateway.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway.</p>
+            direct_connect_gateway_owner_account (str): <p>The ID of the Amazon Web Services account that owns the Direct Connect gateway.</p>
+            gateway_id (str): <p>The ID of the virtual private gateway or transit gateway.</p>
+            add_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway.</p>
+            remove_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>The Amazon VPC prefixes to no longer advertise to the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1768,13 +1768,13 @@ class DirectConnectClient:
         """<p>Creates an interconnect between an Direct Connect Partner's network and a specific Direct Connect location.</p> <p>An interconnect is a connection that is capable of hosting other connections. The Direct Connect Partner can use an interconnect to provide Direct Connect hosted connections to customers through their own network services. Like a standard connection, an interconnect links the partner's network to an Direct Connect location over a standard Ethernet fiber-optic cable. One end is connected to the partner's router, the other to an Direct Connect router.</p> <p>You can automatically add the new interconnect to a link aggregation group (LAG) by specifying a LAG ID in the request. This ensures that the new interconnect is allocated on the same Direct Connect endpoint that hosts the specified LAG. If there are no available ports on the endpoint, the request fails and no interconnect is created.</p> <p>For each end customer, the Direct Connect Partner provisions a connection on their interconnect by calling <a>AllocateHostedConnection</a>. The end customer can then connect to Amazon Web Services resources by creating a virtual interface on their connection, using the VLAN assigned to them by the Direct Connect Partner.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            interconnect_name: <p>The name of the interconnect.</p>
-            bandwidth: <p>The port bandwidth, in Gbps. The possible values are 1, 10, and 100.</p>
-            location: <p>The location of the interconnect.</p>
-            lag_id: <p>The ID of the LAG.</p>
-            tags: <p>The tags to associate with the interconnect.</p>
-            provider_name: <p>The name of the service provider associated with the interconnect.</p>
-            request_mac_sec: <p>Indicates whether you want the interconnect to support MAC Security (MACsec).</p>
+            interconnect_name (str): <p>The name of the interconnect.</p>
+            bandwidth (str): <p>The port bandwidth, in Gbps. The possible values are 1, 10, and 100.</p>
+            location (str): <p>The location of the interconnect.</p>
+            lag_id (str, optional): <p>The ID of the LAG.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags to associate with the interconnect.</p>
+            provider_name (str, optional): <p>The name of the service provider associated with the interconnect.</p>
+            request_mac_sec (bool, optional): <p>Indicates whether you want the interconnect to support MAC Security (MACsec).</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1860,16 +1860,16 @@ class DirectConnectClient:
         """<p>Creates a link aggregation group (LAG) with the specified number of bundled physical dedicated connections between the customer network and a specific Direct Connect location. A LAG is a logical interface that uses the Link Aggregation Control Protocol (LACP) to aggregate multiple interfaces, enabling you to treat them as a single interface.</p> <p>All connections in a LAG must use the same bandwidth (either 1Gbps, 10Gbps, 100Gbps, or 400Gbps) and must terminate at the same Direct Connect endpoint.</p> <p>You can have up to 10 dedicated connections per location. Regardless of this limit, if you request more connections for the LAG than Direct Connect can allocate on a single endpoint, no LAG is created..</p> <p>You can specify an existing physical dedicated connection or interconnect to include in the LAG (which counts towards the total number of connections). Doing so interrupts the current physical dedicated connection, and re-establishes them as a member of the LAG. The LAG will be created on the same Direct Connect endpoint to which the dedicated connection terminates. Any virtual interfaces associated with the dedicated connection are automatically disassociated and re-associated with the LAG. The connection ID does not change.</p> <p>If the Amazon Web Services account used to create a LAG is a registered Direct Connect Partner, the LAG is automatically enabled to host sub-connections. For a LAG owned by a partner, any associated virtual interfaces cannot be directly configured.</p>
 
         Args:
-            number_of_connections: <p>The number of physical dedicated connections initially provisioned and bundled by the LAG. You can have a maximum of four connections when the port speed is 1Gbps or 10Gbps, or two when the port speed is 100Gbps or 400Gbps.</p>
-            location: <p>The location for the LAG.</p>
-            connections_bandwidth: <p>The bandwidth of the individual physical dedicated connections bundled by the LAG. The possible values are 1Gbps,10Gbps, 100Gbps, and 400Gbps. </p>
-            lag_name: <p>The name of the LAG.</p>
-            connection_id: <p>The ID of an existing dedicated connection to migrate to the LAG.</p>
-            tags: <p>The tags to associate with the LAG.</p>
-            child_connection_tags: <p>The tags to associate with the automtically created LAGs.</p>
-            provider_name: <p>The name of the service provider associated with the LAG.</p>
-            request_mac_sec: <p>Indicates whether the connection will support MAC Security (MACsec).</p> <note> <p>All connections in the LAG must be capable of supporting MAC Security (MACsec). For information about MAC Security (MACsec) prerequisties, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-prerequisites">MACsec prerequisties</a> in the <i>Direct Connect User Guide</i>.</p> </note>
-            billing_mode: <p>The billing mode for the LAG.</p>
+            number_of_connections (int): <p>The number of physical dedicated connections initially provisioned and bundled by the LAG. You can have a maximum of four connections when the port speed is 1Gbps or 10Gbps, or two when the port speed is 100Gbps or 400Gbps.</p>
+            location (str): <p>The location for the LAG.</p>
+            connections_bandwidth (str): <p>The bandwidth of the individual physical dedicated connections bundled by the LAG. The possible values are 1Gbps,10Gbps, 100Gbps, and 400Gbps. </p>
+            lag_name (str): <p>The name of the LAG.</p>
+            connection_id (str, optional): <p>The ID of an existing dedicated connection to migrate to the LAG.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags to associate with the LAG.</p>
+            child_connection_tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags to associate with the automtically created LAGs.</p>
+            provider_name (str, optional): <p>The name of the service provider associated with the LAG.</p>
+            request_mac_sec (bool, optional): <p>Indicates whether the connection will support MAC Security (MACsec).</p> <note> <p>All connections in the LAG must be capable of supporting MAC Security (MACsec). For information about MAC Security (MACsec) prerequisties, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-prerequisites">MACsec prerequisties</a> in the <i>Direct Connect User Guide</i>.</p> </note>
+            billing_mode (capo_direct_connect.types.request_billing_mode.RequestBillingMode, optional): <p>The billing mode for the LAG.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -1942,8 +1942,8 @@ class DirectConnectClient:
         """<p>Creates a private virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A private virtual interface can be connected to either a Direct Connect gateway or a Virtual Private Gateway (VGW). Connecting the private virtual interface to a Direct Connect gateway enables the possibility for connecting to multiple VPCs, including VPCs in different Amazon Web Services Regions. Connecting the private virtual interface to a VGW only provides access to a single VPC within the same Region.</p> <p>Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call <a>DescribeConnections</a>. To check whether your virtual interface supports jumbo frames, call <a>DescribeVirtualInterfaces</a>.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            new_private_virtual_interface: <p>Information about the private virtual interface.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            new_private_virtual_interface (capo_direct_connect.types.new_private_virtual_interface.NewPrivateVirtualInterface): <p>Information about the private virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2005,8 +2005,8 @@ class DirectConnectClient:
         """<p>Creates a public virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A public virtual interface supports sending traffic to public services of Amazon Web Services such as Amazon S3.</p> <p>When creating an IPv6 public virtual interface (<code>addressFamily</code> is <code>ipv6</code>), leave the <code>customer</code> and <code>amazon</code> address fields blank to use auto-assigned IPv6 space. Custom IPv6 addresses are not supported.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            new_public_virtual_interface: <p>Information about the public virtual interface.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            new_public_virtual_interface (capo_direct_connect.types.new_public_virtual_interface.NewPublicVirtualInterface): <p>Information about the public virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2072,10 +2072,10 @@ class DirectConnectClient:
         """<p>Creates a resiliency group. A resiliency group lets you group Direct Connect connections together and manage them as a single unit to meet a target resiliency model.</p>
 
         Args:
-            resiliency_group_name: <p>The name of the resiliency group.</p>
-            intended_resiliency_model: <p>The resiliency model that the resiliency group is intended to meet. The valid values are <code>maximum-resiliency</code>, <code>high-resiliency</code>, and <code>basic-resiliency</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>The tags to associate with the resiliency group.</p>
+            resiliency_group_name (str): <p>The name of the resiliency group.</p>
+            intended_resiliency_model (capo_direct_connect.types.resiliency_model.ResiliencyModel): <p>The resiliency model that the resiliency group is intended to meet. The valid values are <code>maximum-resiliency</code>, <code>high-resiliency</code>, and <code>basic-resiliency</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (list[capo_direct_connect.types.tag.Tag], optional): <p>The tags to associate with the resiliency group.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2141,8 +2141,8 @@ class DirectConnectClient:
         """<p>Creates a transit virtual interface. A transit virtual interface should be used to access one or more transit gateways associated with Direct Connect gateways. A transit virtual interface enables the connection of multiple VPCs attached to a transit gateway to a Direct Connect gateway.</p> <important> <p>If you associate your transit gateway with one or more Direct Connect gateways, the Autonomous System Number (ASN) used by the transit gateway and the Direct Connect gateway must be different. For example, if you use the default ASN 64512 for both your the transit gateway and Direct Connect gateway, the association request fails.</p> </important> <p>A jumbo MTU value must be either 1500 or 8500. No other values will be accepted. Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call <a>DescribeConnections</a>. To check whether your virtual interface supports jumbo frames, call <a>DescribeVirtualInterfaces</a>.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            new_transit_virtual_interface: <p>Information about the transit virtual interface.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            new_transit_virtual_interface (capo_direct_connect.types.new_transit_virtual_interface.NewTransitVirtualInterface): <p>Information about the transit virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2211,11 +2211,11 @@ class DirectConnectClient:
         """<p>Deletes the specified BGP peer on the specified virtual interface with the specified customer address and ASN.</p> <p>You cannot delete the last BGP peer from a virtual interface.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            asn: <p>The autonomous system number (ASN). The valid range is from 1 to 2147483646 for Border Gateway Protocol (BGP) configuration. If you provide a number greater than the maximum, an error is returned. Use <code>asnLong</code> instead.</p> <ul> <li> <p>You can use <code>asnLong</code> or <code>asn</code>, but not both. We recommend using <code>asnLong</code> as it supports a greater pool of numbers. </p> </li> <li> <p>If you provide a value in the same API call for both <code>asn</code> and <code>asnLong</code>, the API will only accept the value for <code>asnLong</code>. </p> </li> <li> <p>If you enter a 4-byte ASN for the <code>asn</code> parameter, the API returns an error. </p> </li> <li> <p>If you are using a 2-byte ASN, the API response will include the 2-byte value for both the <code>asn</code> and <code>asnLong</code> fields.</p> </li> </ul>
-            asn_long: <p>The long ASN for the BGP peer to be deleted from a Direct Connect virtual interface. The valid range is from 1 to 4294967294 for BGP configuration. </p> <p>Note the following limitations when using <code>asnLong</code>:</p> <ul> <li> <p>You can use <code>asnLong</code> or <code>asn</code>, but not both. We recommend using <code>asnLong</code> as it supports a greater pool of numbers. </p> </li> <li> <p> <code>asnLong</code> accepts any valid ASN value, regardless if it's 2-byte or 4-byte. </p> </li> <li> <p>When using a 4-byte <code>asnLong</code>, the API response returns <code>0</code> for the legacy <code>asn</code> attribute since 4-byte ASN values exceed the maximum supported value of 2,147,483,647.</p> </li> <li> <p>If you are using a 2-byte ASN, the API response will include the 2-byte value for both the <code>asn</code> and <code>asnLong</code> fields.</p> </li> <li> <p>If you provide a value in the same API call for both <code>asn</code> and <code>asnLong</code>, the API will only accept the value for <code>asnLong</code>.</p> </li> </ul>
-            customer_address: <p>The IP address assigned to the customer interface.</p>
-            bgp_peer_id: <p>The ID of the BGP peer.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface.</p>
+            asn (int, optional): <p>The autonomous system number (ASN). The valid range is from 1 to 2147483646 for Border Gateway Protocol (BGP) configuration. If you provide a number greater than the maximum, an error is returned. Use <code>asnLong</code> instead.</p> <ul> <li> <p>You can use <code>asnLong</code> or <code>asn</code>, but not both. We recommend using <code>asnLong</code> as it supports a greater pool of numbers. </p> </li> <li> <p>If you provide a value in the same API call for both <code>asn</code> and <code>asnLong</code>, the API will only accept the value for <code>asnLong</code>. </p> </li> <li> <p>If you enter a 4-byte ASN for the <code>asn</code> parameter, the API returns an error. </p> </li> <li> <p>If you are using a 2-byte ASN, the API response will include the 2-byte value for both the <code>asn</code> and <code>asnLong</code> fields.</p> </li> </ul>
+            asn_long (int, optional): <p>The long ASN for the BGP peer to be deleted from a Direct Connect virtual interface. The valid range is from 1 to 4294967294 for BGP configuration. </p> <p>Note the following limitations when using <code>asnLong</code>:</p> <ul> <li> <p>You can use <code>asnLong</code> or <code>asn</code>, but not both. We recommend using <code>asnLong</code> as it supports a greater pool of numbers. </p> </li> <li> <p> <code>asnLong</code> accepts any valid ASN value, regardless if it's 2-byte or 4-byte. </p> </li> <li> <p>When using a 4-byte <code>asnLong</code>, the API response returns <code>0</code> for the legacy <code>asn</code> attribute since 4-byte ASN values exceed the maximum supported value of 2,147,483,647.</p> </li> <li> <p>If you are using a 2-byte ASN, the API response will include the 2-byte value for both the <code>asn</code> and <code>asnLong</code> fields.</p> </li> <li> <p>If you provide a value in the same API call for both <code>asn</code> and <code>asnLong</code>, the API will only accept the value for <code>asnLong</code>.</p> </li> </ul>
+            customer_address (str, optional): <p>The IP address assigned to the customer interface.</p>
+            bgp_peer_id (str, optional): <p>The ID of the BGP peer.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2280,7 +2280,7 @@ class DirectConnectClient:
         """<p>Deletes the specified connection.</p> <p>Deleting a connection only stops the Direct Connect port hour and data transfer charges. If you are partnering with any third parties to connect with the Direct Connect location, you must cancel your service with them separately.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
+            connection_id (str): <p>The ID of the connection.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2335,7 +2335,7 @@ class DirectConnectClient:
         """<p>Deletes the specified Direct Connect gateway. You must first delete all virtual interfaces that are attached to the Direct Connect gateway and disassociate all virtual private gateways associated with the Direct Connect gateway.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2400,9 +2400,9 @@ class DirectConnectClient:
         """<p>Deletes the association between the specified Direct Connect gateway and virtual private gateway.</p> <p>We recommend that you specify the <code>associationID</code> to delete the association. Alternatively, if you own virtual gateway and a Direct Connect gateway association, you can specify the <code>virtualGatewayId</code> and <code>directConnectGatewayId</code> to delete an association.</p>
 
         Args:
-            association_id: <p>The ID of the Direct Connect gateway association.</p>
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            virtual_gateway_id: <p>The ID of the virtual private gateway.</p>
+            association_id (str, optional): <p>The ID of the Direct Connect gateway association.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
+            virtual_gateway_id (str, optional): <p>The ID of the virtual private gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2463,7 +2463,7 @@ class DirectConnectClient:
         """<p>Deletes the association proposal request between the specified Direct Connect gateway and virtual private gateway or transit gateway.</p>
 
         Args:
-            proposal_id: <p>The ID of the proposal.</p>
+            proposal_id (str): <p>The ID of the proposal.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2521,7 +2521,7 @@ class DirectConnectClient:
         """<p>Deletes the specified interconnect.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            interconnect_id: <p>The ID of the interconnect.</p>
+            interconnect_id (str): <p>The ID of the interconnect.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2578,7 +2578,7 @@ class DirectConnectClient:
         """<p>Deletes the specified link aggregation group (LAG). You cannot delete a LAG if it has active virtual interfaces or hosted connections.</p>
 
         Args:
-            lag_id: <p>The ID of the LAG.</p>
+            lag_id (str): <p>The ID of the LAG.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2633,7 +2633,7 @@ class DirectConnectClient:
         """<p>Deletes the specified resiliency group. Deletion is asynchronous: the resiliency group transitions through the <code>deleting</code> state before it reaches the <code>deleted</code> state. The response returns the resiliency group so you can observe its current state without a subsequent <a>GetResiliencyGroup</a> call.</p>
 
         Args:
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2690,7 +2690,7 @@ class DirectConnectClient:
         """<p>Deletes a virtual interface.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2753,9 +2753,9 @@ class DirectConnectClient:
         """<note> <p>Deprecated. Use <a>DescribeLoa</a> instead.</p> </note> <p>Gets the LOA-CFA for a connection.</p> <p>The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that your APN partner or service provider uses when establishing your cross connect to Amazon Web Services at the colocation facility. For more information, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html">Requesting Cross Connects at Direct Connect Locations</a> in the <i>Direct Connect User Guide</i>.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            provider_name: <p>The name of the APN partner or service provider who establishes connectivity on your behalf. If you specify this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
-            loa_content_type: <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            provider_name (str, optional): <p>The name of the APN partner or service provider who establishes connectivity on your behalf. If you specify this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
+            loa_content_type (capo_direct_connect.types.loa_content_type.LoaContentType, optional): <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2824,9 +2824,9 @@ class DirectConnectClient:
         """<p>Displays the specified connection or all connections in this Region.</p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            connection_id (str, optional): <p>The ID of the connection.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -2885,7 +2885,7 @@ class DirectConnectClient:
         """<note> <p>Deprecated. Use <a>DescribeHostedConnections</a> instead.</p> </note> <p>Lists the connections that have been provisioned on the specified interconnect.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            interconnect_id: <p>The ID of the interconnect.</p>
+            interconnect_id (str): <p>The ID of the interconnect.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3002,11 +3002,11 @@ class DirectConnectClient:
         """<p>Describes one or more association proposals for connection between a virtual private gateway or transit gateway and a Direct Connect gateway. </p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            proposal_id: <p>The ID of the proposal.</p>
-            associated_gateway_id: <p>The ID of the associated gateway.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
+            proposal_id (str, optional): <p>The ID of the proposal.</p>
+            associated_gateway_id (str, optional): <p>The ID of the associated gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3089,12 +3089,12 @@ class DirectConnectClient:
         """<p>Lists the associations between your Direct Connect gateways and virtual private gateways and transit gateways. You must specify one of the following:</p> <ul> <li> <p>A Direct Connect gateway</p> <p>The response contains all virtual private gateways and transit gateways associated with the Direct Connect gateway.</p> </li> <li> <p>A virtual private gateway</p> <p>The response contains the Direct Connect gateway.</p> </li> <li> <p>A transit gateway</p> <p>The response contains the Direct Connect gateway.</p> </li> <li> <p>A Direct Connect gateway and a virtual private gateway</p> <p>The response contains the association between the Direct Connect gateway and virtual private gateway.</p> </li> <li> <p>A Direct Connect gateway and a transit gateway</p> <p>The response contains the association between the Direct Connect gateway and transit gateway.</p> </li> <li> <p>A Direct Connect gateway and a virtual private gateway</p> <p>The response contains the association between the Direct Connect gateway and virtual private gateway.</p> </li> <li> <p>A Direct Connect gateway association to a Cloud WAN core network</p> <p>The response contains the Cloud WAN core network ID that the Direct Connect gateway is associated to.</p> </li> </ul>
 
         Args:
-            association_id: <p>The ID of the Direct Connect gateway association.</p>
-            associated_gateway_id: <p>The ID of the associated gateway.</p>
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token provided in the previous call to retrieve the next page.</p>
-            virtual_gateway_id: <p>The ID of the virtual private gateway or transit gateway.</p>
+            association_id (str, optional): <p>The ID of the Direct Connect gateway association.</p>
+            associated_gateway_id (str, optional): <p>The ID of the associated gateway.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token provided in the previous call to retrieve the next page.</p>
+            virtual_gateway_id (str, optional): <p>The ID of the virtual private gateway or transit gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3173,10 +3173,10 @@ class DirectConnectClient:
         """<p>Lists the attachments between your Direct Connect gateways and virtual interfaces. You must specify a Direct Connect gateway, a virtual interface, or both. If you specify a Direct Connect gateway, the response contains all virtual interfaces attached to the Direct Connect gateway. If you specify a virtual interface, the response contains all Direct Connect gateways attached to the virtual interface. If you specify both, the response contains the attachment between the Direct Connect gateway and the virtual interface.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token provided in the previous call to retrieve the next page.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token provided in the previous call to retrieve the next page.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3248,9 +3248,9 @@ class DirectConnectClient:
         """<p>Lists all your Direct Connect gateways or only the specified Direct Connect gateway. Deleted Direct Connect gateways are not returned.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token provided in the previous call to retrieve the next page.</p>
+            direct_connect_gateway_id (str, optional): <p>The ID of the Direct Connect gateway.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token provided in the previous call to retrieve the next page.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3317,9 +3317,9 @@ class DirectConnectClient:
         """<p>Lists the hosted connections that have been provisioned on the specified interconnect or link aggregation group (LAG).</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
 
         Args:
-            connection_id: <p>The ID of the interconnect or LAG.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            connection_id (str): <p>The ID of the interconnect or LAG.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3384,9 +3384,9 @@ class DirectConnectClient:
         """<note> <p>Deprecated. Use <a>DescribeLoa</a> instead.</p> </note> <p>Gets the LOA-CFA for the specified interconnect.</p> <p>The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is used when establishing your cross connect to Amazon Web Services at the colocation facility. For more information, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html">Requesting Cross Connects at Direct Connect Locations</a> in the <i>Direct Connect User Guide</i>.</p>
 
         Args:
-            interconnect_id: <p>The ID of the interconnect.</p>
-            provider_name: <p>The name of the service provider who establishes connectivity on your behalf. If you supply this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
-            loa_content_type: <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
+            interconnect_id (str): <p>The ID of the interconnect.</p>
+            provider_name (str, optional): <p>The name of the service provider who establishes connectivity on your behalf. If you supply this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
+            loa_content_type (capo_direct_connect.types.loa_content_type.LoaContentType, optional): <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3455,9 +3455,9 @@ class DirectConnectClient:
         """<p>Lists the interconnects owned by the Amazon Web Services account or only the specified interconnect.</p>
 
         Args:
-            interconnect_id: <p>The ID of the interconnect.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            interconnect_id (str, optional): <p>The ID of the interconnect.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3522,9 +3522,9 @@ class DirectConnectClient:
         """<p>Describes all your link aggregation groups (LAG) or the specified LAG.</p>
 
         Args:
-            lag_id: <p>The ID of the LAG.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            lag_id (str, optional): <p>The ID of the LAG.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3589,9 +3589,9 @@ class DirectConnectClient:
         """<p>Gets the LOA-CFA for a connection, interconnect, or link aggregation group (LAG).</p> <p>The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is used when establishing your cross connect to Amazon Web Services at the colocation facility. For more information, see <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html">Requesting Cross Connects at Direct Connect Locations</a> in the <i>Direct Connect User Guide</i>.</p>
 
         Args:
-            connection_id: <p>The ID of a connection, LAG, or interconnect.</p>
-            provider_name: <p>The name of the service provider who establishes connectivity on your behalf. If you specify this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
-            loa_content_type: <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
+            connection_id (str): <p>The ID of a connection, LAG, or interconnect.</p>
+            provider_name (str, optional): <p>The name of the service provider who establishes connectivity on your behalf. If you specify this parameter, the LOA-CFA lists the provider name alongside your company name as the requester of the cross connect.</p>
+            loa_content_type (capo_direct_connect.types.loa_content_type.LoaContentType, optional): <p>The standard media type for the LOA-CFA document. The only supported value is application/pdf.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3699,8 +3699,8 @@ class DirectConnectClient:
         """<p> Details about the router. </p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            router_type_identifier: <p>Identifies the router by a combination of vendor, platform, and software version. For example, <code>CiscoSystemsInc-2900SeriesRouters-IOS124</code>.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface.</p>
+            router_type_identifier (str, optional): <p>Identifies the router by a combination of vendor, platform, and software version. For example, <code>CiscoSystemsInc-2900SeriesRouters-IOS124</code>.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3759,7 +3759,7 @@ class DirectConnectClient:
         """<p>Describes the tags associated with the specified Direct Connect resources.</p>
 
         Args:
-            resource_arns: <p>The Amazon Resource Names (ARNs) of the resources.</p>
+            resource_arns (list[str]): <p>The Amazon Resource Names (ARNs) of the resources.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3875,10 +3875,10 @@ class DirectConnectClient:
         """<p>Displays all virtual interfaces for an Amazon Web Services account. Virtual interfaces deleted fewer than 15 minutes before you make the request are also returned. If you specify a connection ID, only the virtual interfaces associated with the connection are returned. If you specify a virtual interface ID, then only a single virtual interface is returned.</p> <p>A virtual interface (VLAN) transmits the traffic between the Direct Connect location and the customer network.</p> <ul> <li> <p>If you're using an <code>asn</code>, the response includes the ASN value in both the <code>asn</code> and <code>asnLong</code> fields.</p> </li> <li> <p>If you're using <code>asnLong</code>, the response returns a value of <code>0</code> (zero) for the <code>asn</code> attribute because it exceeds the highest ASN value of 2,147,483,647 that it can support</p> </li> </ul>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            connection_id (str, optional): <p>The ID of the connection.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -3942,8 +3942,8 @@ class DirectConnectClient:
         """<p>Disassociates a connection from a link aggregation group (LAG). The connection is interrupted and re-established as a standalone connection (the connection is not deleted; to delete the connection, use the <a>DeleteConnection</a> request). If the LAG has associated virtual interfaces or hosted connections, they remain associated with the LAG. A disassociated connection owned by an Direct Connect Partner is automatically converted to an interconnect.</p> <p>If disassociating the connection would cause the LAG to fall below its setting for minimum number of operational connections, the request fails, except when it's the last member of the LAG. If all connections are disassociated, the LAG continues to exist as an empty LAG with no physical connections. </p>
 
         Args:
-            connection_id: <p>The ID of the connection.</p>
-            lag_id: <p>The ID of the LAG.</p>
+            connection_id (str): <p>The ID of the connection.</p>
+            lag_id (str): <p>The ID of the LAG.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4003,9 +4003,9 @@ class DirectConnectClient:
         """<p>Disassociates one or more connections from the specified resiliency group. This operation is atomic: either all of the specified connections are disassociated, or the operation fails and no changes are made.</p>
 
         Args:
-            connection_identifiers: <p>The IDs or ARNs of the connections to disassociate from the resiliency group.</p>
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            connection_identifiers (list[str]): <p>The IDs or ARNs of the connections to disassociate from the resiliency group.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4067,8 +4067,8 @@ class DirectConnectClient:
         """<p>Removes the association between a MAC Security (MACsec) security key and a Direct Connect connection.</p>
 
         Args:
-            connection_id: <p>The ID of the dedicated connection (dxcon-xxxx), interconnect (dxcon-xxxx), or LAG (dxlag-xxxx).</p> <p>You can use <a>DescribeConnections</a>, <a>DescribeInterconnects</a>, or <a>DescribeLags</a> to retrieve connection ID.</p>
-            secret_arn: <p>The Amazon Resource Name (ARN) of the MAC Security (MACsec) secret key.</p> <p>You can use <a>DescribeConnections</a> to retrieve the ARN of the MAC Security (MACsec) secret key.</p>
+            connection_id (str): <p>The ID of the dedicated connection (dxcon-xxxx), interconnect (dxcon-xxxx), or LAG (dxlag-xxxx).</p> <p>You can use <a>DescribeConnections</a>, <a>DescribeInterconnects</a>, or <a>DescribeLags</a> to retrieve connection ID.</p>
+            secret_arn (str): <p>The Amazon Resource Name (ARN) of the MAC Security (MACsec) secret key.</p> <p>You can use <a>DescribeConnections</a> to retrieve the ARN of the MAC Security (MACsec) secret key.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4128,7 +4128,7 @@ class DirectConnectClient:
         """<p>Gets information about the specified resiliency group.</p>
 
         Args:
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4191,9 +4191,9 @@ class DirectConnectClient:
         """<p>Lists the connection associations for the specified resiliency group.</p>
 
         Args:
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4259,8 +4259,8 @@ class DirectConnectClient:
         """<p>Lists the resiliency groups owned by your Amazon Web Services account in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4330,10 +4330,10 @@ class DirectConnectClient:
         """<p>Lists the routes for the specified virtual interface.</p> <p>Use the <code>routeDirection</code> filter to control which routes are returned:</p> <ul> <li> <p> <code>accepted</code>: routes received from the customer network over the virtual interface.</p> </li> <li> <p> <code>advertised</code>: routes advertised to the customer network over the virtual interface.</p> </li> </ul>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface.</p>
-            filters: <p>The filters to apply to the routes returned.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface.</p>
+            filters (capo_direct_connect.types.route_filters.RouteFilters, optional): <p>The filters to apply to the routes returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4411,12 +4411,12 @@ class DirectConnectClient:
         """<p>Lists the virtual interface failover test history.</p>
 
         Args:
-            test_id: <p>The ID of the virtual interface failover test.</p>
-            virtual_interface_id: <p>The ID of the virtual interface that was tested.</p>
-            bgp_peers: <p>The BGP peers that were placed in the DOWN state during the virtual interface failover test.</p>
-            status: <p>The status of the virtual interface failover test.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
-            next_token: <p>The token for the next page of results.</p>
+            test_id (str, optional): <p>The ID of the virtual interface failover test.</p>
+            virtual_interface_id (str, optional): <p>The ID of the virtual interface that was tested.</p>
+            bgp_peers (list[str], optional): <p>The BGP peers that were placed in the DOWN state during the virtual interface failover test.</p>
+            status (str, optional): <p>The status of the virtual interface failover test.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p> <p>If <code>MaxResults</code> is given a value larger than 100, only 100 results are returned.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4489,9 +4489,9 @@ class DirectConnectClient:
         """<p>Starts the virtual interface failover test that verifies your configuration meets your resiliency requirements by placing the BGP peering session in the DOWN state. You can then send traffic to verify that there are no outages.</p> <p>You can run the test on public, private, transit, and hosted virtual interfaces.</p> <p>You can use <a href="https://docs.aws.amazon.com/directconnect/latest/APIReference/API_ListVirtualInterfaceTestHistory.html">ListVirtualInterfaceTestHistory</a> to view the virtual interface test history.</p> <p>If you need to stop the test before the test interval completes, use <a href="https://docs.aws.amazon.com/directconnect/latest/APIReference/API_StopBgpFailoverTest.html">StopBgpFailoverTest</a>.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface you want to test.</p>
-            bgp_peers: <p>The BGP peers to place in the DOWN state.</p>
-            test_duration_in_minutes: <p>The time in minutes that the virtual interface failover test will last.</p> <p>Maximum value: 4,320 minutes (72 hours).</p> <p>Default: 180 minutes (3 hours).</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface you want to test.</p>
+            bgp_peers (list[str], optional): <p>The BGP peers to place in the DOWN state.</p>
+            test_duration_in_minutes (int, optional): <p>The time in minutes that the virtual interface failover test will last.</p> <p>Maximum value: 4,320 minutes (72 hours).</p> <p>Default: 180 minutes (3 hours).</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4552,7 +4552,7 @@ class DirectConnectClient:
         """<p>Stops the virtual interface failover test.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual interface you no longer want to test.</p>
+            virtual_interface_id (str): <p>The ID of the virtual interface you no longer want to test.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4610,8 +4610,8 @@ class DirectConnectClient:
         """<p>Adds the specified tags to the specified Direct Connect resource. Each resource can have a maximum of 50 tags.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags to add.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (list[capo_direct_connect.types.tag.Tag]): <p>The tags to add.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4672,8 +4672,8 @@ class DirectConnectClient:
         """<p>Removes one or more tags from the specified Direct Connect resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys of the tags to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys of the tags to remove.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4737,9 +4737,9 @@ class DirectConnectClient:
         """<p>Updates the Direct Connect connection configuration.</p> <p>You can update the following parameters for a connection:</p> <ul> <li> <p>The connection name</p> </li> <li> <p>The connection's MAC Security (MACsec) encryption mode.</p> </li> </ul>
 
         Args:
-            connection_id: <p>The ID of the connection.</p> <p>You can use <a>DescribeConnections</a> to retrieve the connection ID.</p>
-            connection_name: <p>The name of the connection.</p>
-            encryption_mode: <p>The connection MAC Security (MACsec) encryption mode.</p> <p>The valid values are <code>no_encrypt</code>, <code>should_encrypt</code>, and <code>must_encrypt</code>.</p>
+            connection_id (str): <p>The ID of the connection.</p> <p>You can use <a>DescribeConnections</a> to retrieve the connection ID.</p>
+            connection_name (str, optional): <p>The name of the connection.</p>
+            encryption_mode (str, optional): <p>The connection MAC Security (MACsec) encryption mode.</p> <p>The valid values are <code>no_encrypt</code>, <code>should_encrypt</code>, and <code>must_encrypt</code>.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4799,8 +4799,8 @@ class DirectConnectClient:
         """<p>Updates the billing mode for the specified Direct Connect connections. You can update the billing mode for up to 200 connections in a single request.</p>
 
         Args:
-            connection_ids: <p>The IDs of the connections to update. You can specify from 1 to 200 connections.</p>
-            billing_mode: <p>The billing mode to apply to the specified connections. The valid values are <code>PayAsYouGo</code>, <code>FlatRateTier1</code>, <code>FlatRateTier2</code>, <code>FlatRateTier3</code>, <code>FlatRateTier4</code>, and <code>FlatRateTier5</code>.</p>
+            connection_ids (list[str]): <p>The IDs of the connections to update. You can specify from 1 to 200 connections.</p>
+            billing_mode (capo_direct_connect.types.request_billing_mode.RequestBillingMode): <p>The billing mode to apply to the specified connections. The valid values are <code>PayAsYouGo</code>, <code>FlatRateTier1</code>, <code>FlatRateTier2</code>, <code>FlatRateTier3</code>, <code>FlatRateTier4</code>, and <code>FlatRateTier5</code>.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4859,8 +4859,8 @@ class DirectConnectClient:
         """<p>Updates the name of a current Direct Connect gateway.</p>
 
         Args:
-            direct_connect_gateway_id: <p>The ID of the Direct Connect gateway to update.</p>
-            new_direct_connect_gateway_name: <p>The new name for the Direct Connect gateway.</p>
+            direct_connect_gateway_id (str): <p>The ID of the Direct Connect gateway to update.</p>
+            new_direct_connect_gateway_name (str): <p>The new name for the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4926,9 +4926,9 @@ class DirectConnectClient:
         """<p>Updates the specified attributes of the Direct Connect gateway association.</p> <p>Add or remove prefixes from the association.</p>
 
         Args:
-            association_id: <p>The ID of the Direct Connect gateway association.</p>
-            add_allowed_prefixes_to_direct_connect_gateway: <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway.</p>
-            remove_allowed_prefixes_to_direct_connect_gateway: <p>The Amazon VPC prefixes to no longer advertise to the Direct Connect gateway.</p>
+            association_id (str, optional): <p>The ID of the Direct Connect gateway association.</p>
+            add_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>The Amazon VPC prefixes to advertise to the Direct Connect gateway.</p>
+            remove_allowed_prefixes_to_direct_connect_gateway (list[capo_direct_connect.types.route_filter_prefix.RouteFilterPrefix], optional): <p>The Amazon VPC prefixes to no longer advertise to the Direct Connect gateway.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -4998,10 +4998,10 @@ class DirectConnectClient:
         """<p>Updates the attributes of the specified link aggregation group (LAG).</p> <p>You can update the following LAG attributes:</p> <ul> <li> <p>The name of the LAG.</p> </li> <li> <p>The value for the minimum number of connections that must be operational for the LAG itself to be operational. </p> </li> <li> <p>The LAG's MACsec encryption mode.</p> <p>Amazon Web Services assigns this value to each connection which is part of the LAG.</p> </li> <li> <p>The tags</p> </li> </ul> <note> <p>If you adjust the threshold value for the minimum number of operational connections, ensure that the new value does not cause the LAG to fall below the threshold and become non-operational.</p> </note>
 
         Args:
-            lag_id: <p>The ID of the LAG.</p>
-            lag_name: <p>The name of the LAG.</p>
-            minimum_links: <p>The minimum number of physical connections that must be operational for the LAG itself to be operational.</p>
-            encryption_mode: <p>The LAG MAC Security (MACsec) encryption mode.</p> <p>Amazon Web Services applies the value to all connections which are part of the LAG.</p>
+            lag_id (str): <p>The ID of the LAG.</p>
+            lag_name (str, optional): <p>The name of the LAG.</p>
+            minimum_links (int, optional): <p>The minimum number of physical connections that must be operational for the LAG itself to be operational.</p>
+            encryption_mode (str, optional): <p>The LAG MAC Security (MACsec) encryption mode.</p> <p>Amazon Web Services applies the value to all connections which are part of the LAG.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -5066,9 +5066,9 @@ class DirectConnectClient:
         """<p>Updates the name of the specified resiliency group.</p>
 
         Args:
-            resiliency_group_id: <p>The ID of the resiliency group.</p>
-            resiliency_group_name: <p>The new name of the resiliency group.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            resiliency_group_id (str): <p>The ID of the resiliency group.</p>
+            resiliency_group_name (str): <p>The new name of the resiliency group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>
@@ -5142,13 +5142,13 @@ class DirectConnectClient:
         """<p>Updates the specified attributes of the specified virtual private interface.</p> <p>Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call <a>DescribeConnections</a>. To check whether your virtual interface supports jumbo frames, call <a>DescribeVirtualInterfaces</a>.</p>
 
         Args:
-            virtual_interface_id: <p>The ID of the virtual private interface.</p>
-            mtu: <p>The maximum transmission unit (MTU), in bytes. The supported values are 1500 and 8500. The default value is 1500.</p>
-            enable_site_link: <p>Indicates whether to enable or disable SiteLink.</p>
-            virtual_interface_name: <p>The name of the virtual private interface.</p>
-            prefix_pool_allocated_count_ipv4: <p>The number of inbound IPv4 route prefixes to allocate to the virtual interface. Not applicable to public virtual interfaces.</p>
-            prefix_pool_allocated_count_ipv6: <p>The number of inbound IPv6 route prefixes to allocate to the virtual interface. Not applicable to public virtual interfaces.</p>
-            rate_limit: <p>The rate limit (bandwidth allocation) to apply to the virtual interface. Use this to update the bandwidth allocation on an existing virtual interface.</p>
+            virtual_interface_id (str): <p>The ID of the virtual private interface.</p>
+            mtu (int, optional): <p>The maximum transmission unit (MTU), in bytes. The supported values are 1500 and 8500. The default value is 1500.</p>
+            enable_site_link (bool, optional): <p>Indicates whether to enable or disable SiteLink.</p>
+            virtual_interface_name (str, optional): <p>The name of the virtual private interface.</p>
+            prefix_pool_allocated_count_ipv4 (int, optional): <p>The number of inbound IPv4 route prefixes to allocate to the virtual interface. Not applicable to public virtual interfaces.</p>
+            prefix_pool_allocated_count_ipv6 (int, optional): <p>The number of inbound IPv6 route prefixes to allocate to the virtual interface. Not applicable to public virtual interfaces.</p>
+            rate_limit (str, optional): <p>The rate limit (bandwidth allocation) to apply to the virtual interface. Use this to update the bandwidth allocation on an existing virtual interface.</p>
 
         Raises:
             capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException: <p>One or more parameters are not valid.</p>

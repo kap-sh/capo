@@ -281,9 +281,9 @@ class b2biClient:
         """<p>Amazon Web Services B2B Data Interchange uses a mapping template in JSONata or XSLT format to transform a customer input file into a JSON or XML file that can be converted to EDI.</p> <p>If you provide a sample EDI file with the same structure as the EDI files that you wish to generate, then the service can generate a mapping template. The starter template contains placeholder values which you can replace with JSONata or XSLT expressions to take data from your input file and insert it into the JSON or XML file that is used to generate the EDI.</p> <p>If you do not provide a sample EDI file, then the service can generate a mapping template based on the EDI settings in the <code>templateDetails</code> parameter. </p> <p> Currently, we only support generating a template that can generate the input to produce an Outbound X12 EDI file.</p>
 
         Args:
-            output_sample_location: <p>Specify the location of the sample EDI file that is used to generate the mapping template.</p>
-            mapping_type: <p>Specify the format for the mapping template: either JSONATA or XSLT.</p>
-            template_details: <p> Describes the details needed for generating the template. Specify the X12 transaction set and version for which the template is used: currently, we only support X12. </p>
+            output_sample_location (capo_b2bi.types.s3_location.S3Location, optional): <p>Specify the location of the sample EDI file that is used to generate the mapping template.</p>
+            mapping_type (capo_b2bi.types.mapping_type.MappingType): <p>Specify the format for the mapping template: either JSONATA or XSLT.</p>
+            template_details (capo_b2bi.types.template_details.TemplateDetails): <p> Describes the details needed for generating the template. Specify the X12 transaction set and version for which the template is used: currently, we only support X12. </p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -341,9 +341,9 @@ class b2biClient:
         """<p>Takes sample input and output documents and uses Amazon Bedrock to generate a mapping automatically. Depending on the accuracy and other factors, you can then edit the mapping for your needs.</p> <note> <p>Before you can use the AI-assisted feature for Amazon Web Services B2B Data Interchange you must enable models in Amazon Bedrock. For details, see <a href="https://docs.aws.amazon.com/b2bi/latest/userguide/ai-assisted-mapping.html#ai-assist-prereq">AI-assisted template mapping prerequisites</a> in the <i>Amazon Web Services B2B Data Interchange User guide</i>.</p> </note> <p>To generate a mapping, perform the following steps:</p> <ol> <li> <p>Start with an X12 EDI document to use as the input.</p> </li> <li> <p>Call <code>TestMapping</code> using your EDI document.</p> </li> <li> <p>Use the output from the <code>TestMapping</code> operation as either input or output for your GenerateMapping call, along with your sample file.</p> </li> </ol>
 
         Args:
-            input_file_content: <p>Provide the contents of a sample X12 EDI file, either in JSON or XML format, to use as a starting point for the mapping.</p>
-            output_file_content: <p>Provide the contents of a sample X12 EDI file, either in JSON or XML format, to use as a target for the mapping.</p>
-            mapping_type: <p>Specify the mapping type: either <code>JSONATA</code> or <code>XSLT.</code> </p>
+            input_file_content (str): <p>Provide the contents of a sample X12 EDI file, either in JSON or XML format, to use as a starting point for the mapping.</p>
+            output_file_content (str): <p>Provide the contents of a sample X12 EDI file, either in JSON or XML format, to use as a target for the mapping.</p>
+            mapping_type (capo_b2bi.types.mapping_type.MappingType): <p>Specify the mapping type: either <code>JSONATA</code> or <code>XSLT.</code> </p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -399,8 +399,8 @@ class b2biClient:
         """<p>Returns the details of the transformer run, based on the Transformer job ID.</p> <note> <p>If 30 days have elapsed since your transformer job was started, the system deletes it. So, if you run <code>GetTransformerJob</code> and supply a <code>transformerId</code> and <code>transformerJobId</code> for a job that was started more than 30 days previously, you receive a 404 response.</p> </note>
 
         Args:
-            transformer_job_id: <p>Specifies the unique, system-generated identifier for a transformer run.</p>
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_job_id (str): <p>Specifies the unique, system-generated identifier for a transformer run.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -459,11 +459,11 @@ class b2biClient:
         """Wait for transformer_job_succeeded.
 
         Args:
-            transformer_job_id: <p>Specifies the unique, system-generated identifier for a transformer run.</p>
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            transformer_job_id (str): <p>Specifies the unique, system-generated identifier for a transformer run.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -511,7 +511,7 @@ class b2biClient:
         """<p>Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a capability, partnership, profile, or transformer.</p>
 
         Args:
-            resource_arn: <p>Requests the tags associated with a particular Amazon Resource Name (ARN). An ARN is an identifier for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
+            resource_arn (str): <p>Requests the tags associated with a particular Amazon Resource Name (ARN). An ARN is an identifier for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
 
         Raises:
             capo_b2bi.errors.internal_server_exception.InternalServerException: <p>This exception is thrown when an error occurs in the Amazon Web Services B2B Data Interchange service.</p>
@@ -566,10 +566,10 @@ class b2biClient:
         """<p>Runs a job, using a transformer, to parse input EDI (electronic data interchange) file into the output structures used by Amazon Web Services B2B Data Interchange.</p> <p>If you only want to transform EDI (electronic data interchange) documents, you don't need to create profiles, partnerships or capabilities. Just create and configure a transformer, and then run the <code>StartTransformerJob</code> API to process your files.</p> <note> <p>The system stores transformer jobs for 30 days. During that period, you can run <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_GetTransformerJob.html">GetTransformerJob</a> and supply its <code>transformerId</code> and <code>transformerJobId</code> to return details of the job.</p> </note>
 
         Args:
-            input_file: <p>Specifies the location of the input file for the transformation. The location consists of an Amazon S3 bucket and prefix.</p>
-            output_location: <p>Specifies the location of the output file for the transformation. The location consists of an Amazon S3 bucket and prefix.</p>
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
-            client_token: <p>Reserved for future use.</p>
+            input_file (capo_b2bi.types.s3_location.S3Location): <p>Specifies the location of the input file for the transformation. The location consists of an Amazon S3 bucket and prefix.</p>
+            output_location (capo_b2bi.types.s3_location.S3Location): <p>Specifies the location of the output file for the transformation. The location consists of an Amazon S3 bucket and prefix.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -630,8 +630,8 @@ class b2biClient:
         """<p>Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.</p> <p>There is no response returned from this call.</p>
 
         Args:
-            resource_arn: <p>Specifies an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            resource_arn (str): <p>Specifies an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
+            tags (list[capo_b2bi.types.tag.Tag]): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.internal_server_exception.InternalServerException: <p>This exception is thrown when an error occurs in the Amazon Web Services B2B Data Interchange service.</p>
@@ -684,8 +684,8 @@ class b2biClient:
         """<p>This operation mimics the latter half of a typical Outbound EDI request. It takes an input JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string.</p>
 
         Args:
-            source: <p>Specify the source file for an outbound EDI request.</p>
-            target: <p>Specify the format (X12 is the only currently supported format), and other details for the conversion target.</p>
+            source (capo_b2bi.types.conversion_source.ConversionSource): <p>Specify the source file for an outbound EDI request.</p>
+            target (capo_b2bi.types.conversion_target.ConversionTarget): <p>Specify the format (X12 is the only currently supported format), and other details for the conversion target.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -742,9 +742,9 @@ class b2biClient:
         """<p>Maps the input file according to the provided template file. The API call downloads the file contents from the Amazon S3 location, and passes the contents in as a string, to the <code>inputFileContent</code> parameter.</p>
 
         Args:
-            input_file_content: <p>Specify the contents of the EDI (electronic data interchange) XML or JSON file that is used as input for the transform.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            input_file_content (str): <p>Specify the contents of the EDI (electronic data interchange) XML or JSON file that is used as input for the transform.</p>
+            mapping_template (str): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            file_format (capo_b2bi.types.file_format.FileFormat): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -805,10 +805,10 @@ class b2biClient:
         """<p>Parses the input EDI (electronic data interchange) file. The input file has a file size limit of 250 KB.</p>
 
         Args:
-            input_file: <p>Specifies an <code>S3Location</code> object, which contains the Amazon S3 bucket and prefix for the location of the input file.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            advanced_options: <p>Specifies advanced options for parsing the input EDI file. These options allow for more granular control over the parsing process, including split options for X12 files.</p>
+            input_file (capo_b2bi.types.s3_location.S3Location): <p>Specifies an <code>S3Location</code> object, which contains the Amazon S3 bucket and prefix for the location of the input file.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            edi_type (capo_b2bi.types.edi_type.EdiType): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            advanced_options (capo_b2bi.types.advanced_options.AdvancedOptions, optional): <p>Specifies advanced options for parsing the input EDI file. These options allow for more granular control over the parsing process, including split options for X12 files.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -876,8 +876,8 @@ class b2biClient:
         """<p>Detaches a key-value pair from the specified resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.</p>
 
         Args:
-            resource_arn: <p>Specifies an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
-            tag_keys: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            resource_arn (str): <p>Specifies an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such as a capability, partnership, profile, or transformer.</p>
+            tag_keys (list[str]): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.internal_server_exception.InternalServerException: <p>This exception is thrown when an error occurs in the Amazon Web Services B2B Data Interchange service.</p>
@@ -935,12 +935,12 @@ class b2biClient:
         """<p>Instantiates a capability based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            name: <p>Specifies the name of the capability, used to identify it.</p>
-            type: <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the capability, used to identify it.</p>
+            type (capo_b2bi.types.capability_type.CapabilityType): <p>Specifies the type of the capability. Currently, only <code>edi</code> is supported.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1005,7 +1005,7 @@ class b2biClient:
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1066,10 +1066,10 @@ class b2biClient:
         """<p>Updates some of the parameters for a capability, based on the specified parameters. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
-            name: <p>Specifies a new name for the capability, to replace the existing name.</p>
-            configuration: <p>Specifies a structure that contains the details for a capability.</p>
-            instructions_documents: <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
+            name (str, optional): <p>Specifies a new name for the capability, to replace the existing name.</p>
+            configuration (capo_b2bi.types.capability_configuration.CapabilityConfiguration, optional): <p>Specifies a structure that contains the details for a capability.</p>
+            instructions_documents (list[capo_b2bi.types.s3_location.S3Location], optional): <p>Specifies one or more locations in Amazon S3, each specifying an EDI document that can be used with this capability. Each item contains the name of the bucket and the key, to identify the document's location.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1131,7 +1131,7 @@ class b2biClient:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            capability_id: <p>Specifies a system-assigned unique identifier for the capability.</p>
+            capability_id (str): <p>Specifies a system-assigned unique identifier for the capability.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1185,8 +1185,8 @@ class b2biClient:
         """<p>Lists the capabilities associated with your Amazon Web Services account for your current or specified region. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1272,14 +1272,14 @@ class b2biClient:
         """<p>Creates a partnership between a customer and a trading partner, based on the supplied parameters. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            name: <p>Specifies a descriptive name for the partnership.</p>
-            email: <p>Specifies the email address associated with this trading partner.</p>
-            phone: <p>Specifies the phone number associated with the partnership.</p>
-            capabilities: <p>Specifies a list of the capabilities associated with this partnership.</p>
-            capability_options: <p>Specify the structure that contains the details for the associated capabilities.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            name (str): <p>Specifies a descriptive name for the partnership.</p>
+            email (str): <p>Specifies the email address associated with this trading partner.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the partnership.</p>
+            capabilities (list[str]): <p>Specifies a list of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>Specify the structure that contains the details for the associated capabilities.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1366,7 +1366,7 @@ class b2biClient:
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1435,10 +1435,10 @@ class b2biClient:
         """<p>Updates some of the parameters for a partnership between a customer and trading partner. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
-            name: <p>The name of the partnership, used to identify it.</p>
-            capabilities: <p>List of the capabilities associated with this partnership.</p>
-            capability_options: <p>To update, specify the structure that contains the details for the associated capabilities.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            name (str, optional): <p>The name of the partnership, used to identify it.</p>
+            capabilities (list[str], optional): <p>List of the capabilities associated with this partnership.</p>
+            capability_options (capo_b2bi.types.capability_options.CapabilityOptions, optional): <p>To update, specify the structure that contains the details for the associated capabilities.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1508,7 +1508,7 @@ class b2biClient:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            partnership_id: <p>Specifies the unique, system-generated identifier for a partnership.</p>
+            partnership_id (str): <p>Specifies the unique, system-generated identifier for a partnership.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1563,9 +1563,9 @@ class b2biClient:
         """<p>Lists the partnerships associated with your Amazon Web Services account for your current or specified region. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of capabilities to return.</p>
+            profile_id (str, optional): <p>Specifies the unique, system-generated identifier for the profile connected to this partnership.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of capabilities to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1653,13 +1653,13 @@ class b2biClient:
         """<p>Creates a customer profile. You can have up to five customer profiles, each representing a distinct private network. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            name: <p>Specifies the name of the profile.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
-            logging: <p>Specifies whether or not logging is enabled for this profile.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            name (str): <p>Specifies the name of the profile.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str): <p>Specifies the name for the business associated with this profile.</p>
+            logging (capo_b2bi.types.logging.Logging): <p>Specifies whether or not logging is enabled for this profile.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1744,7 +1744,7 @@ class b2biClient:
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1808,11 +1808,11 @@ class b2biClient:
         """<p>Updates the specified parameters for a profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
-            name: <p>The name of the profile, used to identify it.</p>
-            email: <p>Specifies the email address associated with this customer profile.</p>
-            phone: <p>Specifies the phone number associated with the profile.</p>
-            business_name: <p>Specifies the name for the business associated with this profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
+            name (str, optional): <p>The name of the profile, used to identify it.</p>
+            email (str, optional): <p>Specifies the email address associated with this customer profile.</p>
+            phone (str, optional): <p>Specifies the phone number associated with the profile.</p>
+            business_name (str, optional): <p>Specifies the name for the business associated with this profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1895,7 +1895,7 @@ class b2biClient:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            profile_id: <p>Specifies the unique, system-generated identifier for the profile.</p>
+            profile_id (str): <p>Specifies the unique, system-generated identifier for the profile.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1949,8 +1949,8 @@ class b2biClient:
         """<p>Lists the profiles associated with your Amazon Web Services account for your current or specified region. A profile is the mechanism used to create the concept of a private network.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the maximum number of profiles to return.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the maximum number of profiles to return.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2045,17 +2045,17 @@ class b2biClient:
         """<p>Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two scenarios:</p> <ul> <li> <p> <i>Inbound EDI</i>: the Amazon Web Services customer receives an EDI file from their trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or XML file with a service-defined structure. A mapping template provided by the customer, in JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with the structure the customer requires.</p> </li> <li> <p> <i>Outbound EDI</i>: the Amazon Web Services customer has a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, provided by the customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML file in the service-defined structure. This file is then converted to an EDI file.</p> </li> </ul> <note> <p>The following fields are provided for backwards compatibility only: <code>fileFormat</code>, <code>mappingTemplate</code>, <code>ediType</code>, and <code>sampleDocument</code>.</p> <ul> <li> <p>Use the <code>mapping</code> data type in place of <code>mappingTemplate</code> and <code>fileFormat</code> </p> </li> <li> <p>Use the <code>sampleDocuments</code> data type in place of <code>sampleDocument</code> </p> </li> <li> <p>Use either the <code>inputConversion</code> or <code>outputConversion</code> in place of <code>ediType</code> </p> </li> </ul> </note>
 
         Args:
-            name: <p>Specifies the name of the transformer, used to identify it.</p>
-            client_token: <p>Reserved for future use.</p>
-            tags: <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            name (str): <p>Specifies the name of the transformer, used to identify it.</p>
+            client_token (str, optional): <p>Reserved for future use.</p>
+            tags (list[capo_b2bi.types.tag.Tag], optional): <p>Specifies the key-value pairs assigned to ARNs that you can use to group and search for resources by type. You can attach this metadata to resources (capabilities, partnerships, and so on) for any purpose.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>Specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>A structure that contains the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2132,7 +2132,7 @@ class b2biClient:
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2204,17 +2204,17 @@ class b2biClient:
         """<p>Updates the specified parameters for a transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
-            name: <p>Specify a new name for the transformer, if you want to update it.</p>
-            status: <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
-            file_format: <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
-            mapping_template: <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
-            edi_type: <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
-            sample_document: <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
-            input_conversion: <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
-            mapping: <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
-            output_conversion: <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
-            sample_documents: <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            name (str, optional): <p>Specify a new name for the transformer, if you want to update it.</p>
+            status (capo_b2bi.types.transformer_status.TransformerStatus, optional): <p>Specifies the transformer's status. You can update the state of the transformer from <code>inactive</code> to <code>active</code>.</p>
+            file_format (capo_b2bi.types.file_format.FileFormat, optional): <p>Specifies that the currently supported file formats for EDI transformations are <code>JSON</code> and <code>XML</code>.</p>
+            mapping_template (str, optional): <p>Specifies the mapping template for the transformer. This template is used to map the parsed EDI file using JSONata or XSLT.</p> <note> <p>This parameter is available for backwards compatibility. Use the <a href="https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html">Mapping</a> data type instead.</p> </note>
+            edi_type (capo_b2bi.types.edi_type.EdiType, optional): <p>Specifies the details for the EDI standard that is being used for the transformer. Currently, only X12 is supported. X12 is a set of standards and corresponding messages that define specific business documents.</p>
+            sample_document (str, optional): <p>Specifies a sample EDI document that is used by a transformer as a guide for processing the EDI data.</p>
+            input_conversion (capo_b2bi.types.input_conversion.InputConversion, optional): <p>To update, specify the <code>InputConversion</code> object, which contains the format options for the inbound transformation.</p>
+            mapping (capo_b2bi.types.mapping.Mapping, optional): <p>Specify the structure that contains the mapping template and its language (either XSLT or JSONATA).</p>
+            output_conversion (capo_b2bi.types.output_conversion.OutputConversion, optional): <p>To update, specify the <code>OutputConversion</code> object, which contains the format options for the outbound transformation.</p>
+            sample_documents (capo_b2bi.types.sample_documents.SampleDocuments, optional): <p>Specify a structure that contains the Amazon S3 bucket and an array of the corresponding keys used to identify the location for your sample documents.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2290,7 +2290,7 @@ class b2biClient:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2344,8 +2344,8 @@ class b2biClient:
         """<p>Lists the available transformers. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
 
         Args:
-            next_token: <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
-            max_results: <p>Specifies the number of items to return for the API response.</p>
+            next_token (str, optional): <p>When additional results are obtained from the command, a <code>NextToken</code> parameter is returned in the output. You can then pass the <code>NextToken</code> parameter in a subsequent command to continue listing additional resources.</p>
+            max_results (int, optional): <p>Specifies the number of items to return for the API response.</p>
 
         Raises:
             capo_b2bi.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

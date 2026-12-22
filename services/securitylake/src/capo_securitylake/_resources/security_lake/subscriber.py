@@ -74,12 +74,12 @@ class Subscriber:
         """<p>Creates a subscriber for accounts that are already enabled in Amazon Security Lake. You can create a subscriber with access to data in the current Amazon Web Services Region.</p>
 
         Args:
-            subscriber_identity: <p>The Amazon Web Services identity used to access your data.</p>
-            subscriber_name: <p>The name of your Security Lake subscriber account.</p>
-            subscriber_description: <p>The description for your subscriber account in Security Lake.</p>
-            sources: <p>The supported Amazon Web Services services from which logs and events are collected. Security Lake supports log and event collection for natively supported Amazon Web Services services.</p>
-            access_types: <p>The Amazon S3 or Lake Formation access type.</p>
-            tags: <p>An array of objects, one for each tag to associate with the subscriber. For each tag, you must specify both a tag key and a tag value. A tag value cannot be null, but it can be an empty string.</p>
+            subscriber_identity (capo_securitylake.types.aws_identity.AwsIdentity): <p>The Amazon Web Services identity used to access your data.</p>
+            subscriber_name (str): <p>The name of your Security Lake subscriber account.</p>
+            subscriber_description (str, optional): <p>The description for your subscriber account in Security Lake.</p>
+            sources (list[capo_securitylake.types.log_source_resource.LogSourceResource]): <p>The supported Amazon Web Services services from which logs and events are collected. Security Lake supports log and event collection for natively supported Amazon Web Services services.</p>
+            access_types (list[capo_securitylake.types.access_type.AccessType], optional): <p>The Amazon S3 or Lake Formation access type.</p>
+            tags (list[capo_securitylake.types.tag.Tag], optional): <p>An array of objects, one for each tag to associate with the subscriber. For each tag, you must specify both a tag key and a tag value. A tag value cannot be null, but it can be an empty string.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -137,7 +137,7 @@ class Subscriber:
         """<p>Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.</p>
 
         Args:
-            subscriber_id: <p>A value created by Amazon Security Lake that uniquely identifies your <code>GetSubscriber</code> API request.</p>
+            subscriber_id (str): <p>A value created by Amazon Security Lake that uniquely identifies your <code>GetSubscriber</code> API request.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -199,11 +199,11 @@ class Subscriber:
         """<p>Updates an existing subscription for the given Amazon Security Lake account ID. You can update a subscriber by changing the sources that the subscriber consumes data from.</p>
 
         Args:
-            subscriber_id: <p>A value created by Security Lake that uniquely identifies your subscription.</p>
-            subscriber_identity: <p>The Amazon Web Services identity used to access your data.</p>
-            subscriber_name: <p>The name of the Security Lake account subscriber.</p>
-            subscriber_description: <p>The description of the Security Lake account subscriber.</p>
-            sources: <p>The supported Amazon Web Services services from which logs and events are collected. For the list of supported Amazon Web Services services, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html">Amazon Security Lake User Guide</a>.</p>
+            subscriber_id (str): <p>A value created by Security Lake that uniquely identifies your subscription.</p>
+            subscriber_identity (capo_securitylake.types.aws_identity.AwsIdentity, optional): <p>The Amazon Web Services identity used to access your data.</p>
+            subscriber_name (str, optional): <p>The name of the Security Lake account subscriber.</p>
+            subscriber_description (str, optional): <p>The description of the Security Lake account subscriber.</p>
+            sources (list[capo_securitylake.types.log_source_resource.LogSourceResource], optional): <p>The supported Amazon Web Services services from which logs and events are collected. For the list of supported Amazon Web Services services, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html">Amazon Security Lake User Guide</a>.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -261,7 +261,7 @@ class Subscriber:
         """<p>Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run <code>DeleteSubscriber</code>, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.</p>
 
         Args:
-            subscriber_id: <p>A value created by Security Lake that uniquely identifies your <code>DeleteSubscriber</code> API request.</p>
+            subscriber_id (str): <p>A value created by Security Lake that uniquely identifies your <code>DeleteSubscriber</code> API request.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -312,8 +312,8 @@ class Subscriber:
         """<p>Lists all subscribers for the specific Amazon Security Lake account ID. You can retrieve a list of subscriptions associated with a specific organization or Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>If nextToken is returned, there are more results available. You can repeat the call using the returned token to retrieve the next page.</p>
-            max_results: <p>The maximum number of accounts for which the configuration is displayed.</p>
+            next_token (str, optional): <p>If nextToken is returned, there are more results available. You can repeat the call using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>The maximum number of accounts for which the configuration is displayed.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -366,8 +366,8 @@ class Subscriber:
         """<p>Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.</p>
 
         Args:
-            subscriber_id: <p>The subscriber ID for the notification subscription.</p>
-            configuration: <p>Specify the configuration using which you want to create the subscriber notification.</p>
+            subscriber_id (str): <p>The subscriber ID for the notification subscription.</p>
+            configuration (capo_securitylake.types.notification_configuration.NotificationConfiguration): <p>Specify the configuration using which you want to create the subscriber notification.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -418,7 +418,7 @@ class Subscriber:
         """<p>Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.</p>
 
         Args:
-            subscriber_id: <p>The ID of the Security Lake subscriber account.</p>
+            subscriber_id (str): <p>The ID of the Security Lake subscriber account.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -469,8 +469,8 @@ class Subscriber:
         """<p>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</p>
 
         Args:
-            subscriber_id: <p>The subscription ID for which the subscription notification is specified.</p>
-            configuration: <p>The configuration for subscriber notification.</p>
+            subscriber_id (str): <p>The subscription ID for which the subscription notification is specified.</p>
+            configuration (capo_securitylake.types.notification_configuration.NotificationConfiguration): <p>The configuration for subscriber notification.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -535,12 +535,12 @@ class AsyncSubscriber:
         """<p>Creates a subscriber for accounts that are already enabled in Amazon Security Lake. You can create a subscriber with access to data in the current Amazon Web Services Region.</p>
 
         Args:
-            subscriber_identity: <p>The Amazon Web Services identity used to access your data.</p>
-            subscriber_name: <p>The name of your Security Lake subscriber account.</p>
-            subscriber_description: <p>The description for your subscriber account in Security Lake.</p>
-            sources: <p>The supported Amazon Web Services services from which logs and events are collected. Security Lake supports log and event collection for natively supported Amazon Web Services services.</p>
-            access_types: <p>The Amazon S3 or Lake Formation access type.</p>
-            tags: <p>An array of objects, one for each tag to associate with the subscriber. For each tag, you must specify both a tag key and a tag value. A tag value cannot be null, but it can be an empty string.</p>
+            subscriber_identity (capo_securitylake.types.aws_identity.AwsIdentity): <p>The Amazon Web Services identity used to access your data.</p>
+            subscriber_name (str): <p>The name of your Security Lake subscriber account.</p>
+            subscriber_description (str, optional): <p>The description for your subscriber account in Security Lake.</p>
+            sources (list[capo_securitylake.types.log_source_resource.LogSourceResource]): <p>The supported Amazon Web Services services from which logs and events are collected. Security Lake supports log and event collection for natively supported Amazon Web Services services.</p>
+            access_types (list[capo_securitylake.types.access_type.AccessType], optional): <p>The Amazon S3 or Lake Formation access type.</p>
+            tags (list[capo_securitylake.types.tag.Tag], optional): <p>An array of objects, one for each tag to associate with the subscriber. For each tag, you must specify both a tag key and a tag value. A tag value cannot be null, but it can be an empty string.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -599,7 +599,7 @@ class AsyncSubscriber:
         """<p>Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.</p>
 
         Args:
-            subscriber_id: <p>A value created by Amazon Security Lake that uniquely identifies your <code>GetSubscriber</code> API request.</p>
+            subscriber_id (str): <p>A value created by Amazon Security Lake that uniquely identifies your <code>GetSubscriber</code> API request.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -662,11 +662,11 @@ class AsyncSubscriber:
         """<p>Updates an existing subscription for the given Amazon Security Lake account ID. You can update a subscriber by changing the sources that the subscriber consumes data from.</p>
 
         Args:
-            subscriber_id: <p>A value created by Security Lake that uniquely identifies your subscription.</p>
-            subscriber_identity: <p>The Amazon Web Services identity used to access your data.</p>
-            subscriber_name: <p>The name of the Security Lake account subscriber.</p>
-            subscriber_description: <p>The description of the Security Lake account subscriber.</p>
-            sources: <p>The supported Amazon Web Services services from which logs and events are collected. For the list of supported Amazon Web Services services, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html">Amazon Security Lake User Guide</a>.</p>
+            subscriber_id (str): <p>A value created by Security Lake that uniquely identifies your subscription.</p>
+            subscriber_identity (capo_securitylake.types.aws_identity.AwsIdentity, optional): <p>The Amazon Web Services identity used to access your data.</p>
+            subscriber_name (str, optional): <p>The name of the Security Lake account subscriber.</p>
+            subscriber_description (str, optional): <p>The description of the Security Lake account subscriber.</p>
+            sources (list[capo_securitylake.types.log_source_resource.LogSourceResource], optional): <p>The supported Amazon Web Services services from which logs and events are collected. For the list of supported Amazon Web Services services, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html">Amazon Security Lake User Guide</a>.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -725,7 +725,7 @@ class AsyncSubscriber:
         """<p>Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run <code>DeleteSubscriber</code>, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.</p>
 
         Args:
-            subscriber_id: <p>A value created by Security Lake that uniquely identifies your <code>DeleteSubscriber</code> API request.</p>
+            subscriber_id (str): <p>A value created by Security Lake that uniquely identifies your <code>DeleteSubscriber</code> API request.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -777,8 +777,8 @@ class AsyncSubscriber:
         """<p>Lists all subscribers for the specific Amazon Security Lake account ID. You can retrieve a list of subscriptions associated with a specific organization or Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>If nextToken is returned, there are more results available. You can repeat the call using the returned token to retrieve the next page.</p>
-            max_results: <p>The maximum number of accounts for which the configuration is displayed.</p>
+            next_token (str, optional): <p>If nextToken is returned, there are more results available. You can repeat the call using the returned token to retrieve the next page.</p>
+            max_results (int, optional): <p>The maximum number of accounts for which the configuration is displayed.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -832,8 +832,8 @@ class AsyncSubscriber:
         """<p>Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.</p>
 
         Args:
-            subscriber_id: <p>The subscriber ID for the notification subscription.</p>
-            configuration: <p>Specify the configuration using which you want to create the subscriber notification.</p>
+            subscriber_id (str): <p>The subscriber ID for the notification subscription.</p>
+            configuration (capo_securitylake.types.notification_configuration.NotificationConfiguration): <p>Specify the configuration using which you want to create the subscriber notification.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -885,7 +885,7 @@ class AsyncSubscriber:
         """<p>Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.</p>
 
         Args:
-            subscriber_id: <p>The ID of the Security Lake subscriber account.</p>
+            subscriber_id (str): <p>The ID of the Security Lake subscriber account.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>
@@ -937,8 +937,8 @@ class AsyncSubscriber:
         """<p>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</p>
 
         Args:
-            subscriber_id: <p>The subscription ID for which the subscription notification is specified.</p>
-            configuration: <p>The configuration for subscriber notification.</p>
+            subscriber_id (str): <p>The subscription ID for which the subscription notification is specified.</p>
+            configuration (capo_securitylake.types.notification_configuration.NotificationConfiguration): <p>The configuration for subscriber notification.</p>
 
         Raises:
             capo_securitylake.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Access denied errors appear when Amazon Security Lake explicitly or implicitly denies an authorization request. An explicit denial occurs when a policy contains a Deny statement for the specific Amazon Web Services action. An implicit denial occurs when there is no applicable Deny statement and also no applicable Allow statement.</p>

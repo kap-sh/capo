@@ -69,11 +69,11 @@ class ManagedRuntime:
         """Creates a customer-managed runtime, a resource providing a centrally managed execution environment for your Lambda functions. The runtime resource is the parent of the runtime version and runtime alias child resources.
 
         Args:
-            name: The name of the runtime to create.
-            tags: A map of tag keys and values to associate with the runtime.
-            description: A description of the runtime.
-            license_info: The license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
+            name (str): The name of the runtime to create.
+            tags (dict[str, str], optional): A map of tag keys and values to associate with the runtime.
+            description (str, optional): A description of the runtime.
+            license_info (str, optional): The license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -136,7 +136,7 @@ class ManagedRuntime:
         """Retrieves the configuration and metadata of a runtime.
 
         Args:
-            runtime_name: The name or ARN of the runtime to retrieve.
+            runtime_name (str): The name or ARN of the runtime to retrieve.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -199,10 +199,10 @@ class ManagedRuntime:
         """Updates the properties of an existing customer-managed runtime, such as its description, license information, or lifecycle information.
 
         Args:
-            runtime_name: The name or ARN of the runtime to update.
-            description: The updated description of the runtime.
-            license_info: The updated license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
+            runtime_name (str): The name or ARN of the runtime to update.
+            description (str, optional): The updated description of the runtime.
+            license_info (str, optional): The updated license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -264,8 +264,8 @@ class ManagedRuntime:
         """Schedules a customer-managed runtime to be deleted. Runtimes scheduled for deletion enter the PENDING_DELETION state and can be restored during the scheduled deletion window. Runtime versions and aliases must be deleted or scheduled for deletion before deleting the runtime. Function invokes fail for functions using runtime versions or aliases that are deleted or pending deletion.
 
         Args:
-            runtime_name: The name or ARN of the runtime to delete.
-            recovery_window_in_days: Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
+            runtime_name (str): The name or ARN of the runtime to delete.
+            recovery_window_in_days (int, optional): Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -323,8 +323,8 @@ class ManagedRuntime:
         """Returns a paginated list of runtimes in your account for the current Region.
 
         Args:
-            next_token: The pagination token from a previous response. Use it to retrieve the next page of results.
-            max_results: The maximum number of runtimes to return per page. Valid range: 1 to 100.
+            next_token (str, optional): The pagination token from a previous response. Use it to retrieve the next page of results.
+            max_results (int, optional): The maximum number of runtimes to return per page. Valid range: 1 to 100.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -385,9 +385,9 @@ class ManagedRuntime:
         """Cancels a pending scheduled deletion, returning the resource to the ACTIVE state. Scope is determined by the RuntimeName path parameter plus an optional, mutually exclusive RuntimeVersion or RuntimeAlias query parameter: with neither, the runtime itself is restored; with RuntimeVersion, the named runtime version; with RuntimeAlias, the named runtime alias. Restoring a resource that is already ACTIVE is a no-op success. Restore only works while the target is PENDING_DELETION; once the scheduled deletion has begun executing (DELETING) or has completed, the call fails.
 
         Args:
-            runtime_name: The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
-            runtime_version: Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
-            runtime_alias: Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
+            runtime_name (str): The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
+            runtime_version (str, optional): Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
+            runtime_alias (str, optional): Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -465,11 +465,11 @@ class AsyncManagedRuntime:
         """Creates a customer-managed runtime, a resource providing a centrally managed execution environment for your Lambda functions. The runtime resource is the parent of the runtime version and runtime alias child resources.
 
         Args:
-            name: The name of the runtime to create.
-            tags: A map of tag keys and values to associate with the runtime.
-            description: A description of the runtime.
-            license_info: The license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
+            name (str): The name of the runtime to create.
+            tags (dict[str, str], optional): A map of tag keys and values to associate with the runtime.
+            description (str, optional): A description of the runtime.
+            license_info (str, optional): The license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime (optional). Use this to schedule runtime deprecation.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -533,7 +533,7 @@ class AsyncManagedRuntime:
         """Retrieves the configuration and metadata of a runtime.
 
         Args:
-            runtime_name: The name or ARN of the runtime to retrieve.
+            runtime_name (str): The name or ARN of the runtime to retrieve.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -597,10 +597,10 @@ class AsyncManagedRuntime:
         """Updates the properties of an existing customer-managed runtime, such as its description, license information, or lifecycle information.
 
         Args:
-            runtime_name: The name or ARN of the runtime to update.
-            description: The updated description of the runtime.
-            license_info: The updated license information for the runtime.
-            release_lifecycle: The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
+            runtime_name (str): The name or ARN of the runtime to update.
+            description (str, optional): The updated description of the runtime.
+            license_info (str, optional): The updated license information for the runtime.
+            release_lifecycle (capo_lambda_core.types.runtime_release_lifecycle.RuntimeReleaseLifecycle, optional): The runtime lifecycle for the runtime. Optional. Used to schedule runtime deprecation. Omitting or providing an empty object removes the existing lifecycle.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -663,8 +663,8 @@ class AsyncManagedRuntime:
         """Schedules a customer-managed runtime to be deleted. Runtimes scheduled for deletion enter the PENDING_DELETION state and can be restored during the scheduled deletion window. Runtime versions and aliases must be deleted or scheduled for deletion before deleting the runtime. Function invokes fail for functions using runtime versions or aliases that are deleted or pending deletion.
 
         Args:
-            runtime_name: The name or ARN of the runtime to delete.
-            recovery_window_in_days: Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
+            runtime_name (str): The name or ARN of the runtime to delete.
+            recovery_window_in_days (int, optional): Optional. The waiting period, in days (7-30), before the runtime is permanently deleted.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -723,8 +723,8 @@ class AsyncManagedRuntime:
         """Returns a paginated list of runtimes in your account for the current Region.
 
         Args:
-            next_token: The pagination token from a previous response. Use it to retrieve the next page of results.
-            max_results: The maximum number of runtimes to return per page. Valid range: 1 to 100.
+            next_token (str, optional): The pagination token from a previous response. Use it to retrieve the next page of results.
+            max_results (int, optional): The maximum number of runtimes to return per page. Valid range: 1 to 100.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
@@ -786,9 +786,9 @@ class AsyncManagedRuntime:
         """Cancels a pending scheduled deletion, returning the resource to the ACTIVE state. Scope is determined by the RuntimeName path parameter plus an optional, mutually exclusive RuntimeVersion or RuntimeAlias query parameter: with neither, the runtime itself is restored; with RuntimeVersion, the named runtime version; with RuntimeAlias, the named runtime alias. Restoring a resource that is already ACTIVE is a no-op success. Restore only works while the target is PENDING_DELETION; once the scheduled deletion has begun executing (DELETING) or has completed, the call fails.
 
         Args:
-            runtime_name: The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
-            runtime_version: Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
-            runtime_alias: Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
+            runtime_name (str): The name or ARN of the runtime to restore. When RuntimeVersion or RuntimeAlias is specified, the runtime that owns the runtime version or runtime alias to restore.
+            runtime_version (str, optional): Optional. Restores the named RuntimeVersion under RuntimeName. Mutually exclusive with RuntimeAlias; supplying both is rejected with InvalidParameterValueException.
+            runtime_alias (str, optional): Optional. Restores the named RuntimeAlias under RuntimeName. Mutually exclusive with RuntimeVersion; supplying both is rejected with InvalidParameterValueException.
 
         Raises:
             capo_lambda_core.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>

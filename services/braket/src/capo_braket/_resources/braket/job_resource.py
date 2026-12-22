@@ -80,19 +80,19 @@ class JobResource:
         """<p>Creates an Amazon Braket hybrid job.</p>
 
         Args:
-            client_token: <p>The client token associated with this request that guarantees that the request is idempotent.</p>
-            algorithm_specification: <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
-            input_data_config: <p>A list of parameters that specify the name and type of input data and where it is located.</p>
-            output_data_config: <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
-            checkpoint_config: <p>Information about the output locations for hybrid job checkpoint data.</p>
-            job_name: <p>The name of the Amazon Braket hybrid job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
-            stopping_condition: <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
-            instance_config: <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
-            hyper_parameters: <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
-            device_config: <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
-            tags: <p>Tags to be added to the hybrid job you're creating.</p>
-            associations: <p>The list of Amazon Braket resources associated with the hybrid job.</p>
+            client_token (str, optional): <p>The client token associated with this request that guarantees that the request is idempotent.</p>
+            algorithm_specification (capo_braket.types.algorithm_specification.AlgorithmSpecification): <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
+            input_data_config (list[capo_braket.types.input_file_config.InputFileConfig], optional): <p>A list of parameters that specify the name and type of input data and where it is located.</p>
+            output_data_config (capo_braket.types.job_output_data_config.JobOutputDataConfig): <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
+            checkpoint_config (capo_braket.types.job_checkpoint_config.JobCheckpointConfig, optional): <p>Information about the output locations for hybrid job checkpoint data.</p>
+            job_name (str): <p>The name of the Amazon Braket hybrid job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
+            stopping_condition (capo_braket.types.job_stopping_condition.JobStoppingCondition, optional): <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
+            instance_config (capo_braket.types.instance_config.InstanceConfig): <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
+            hyper_parameters (dict[str, str], optional): <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
+            device_config (capo_braket.types.device_config.DeviceConfig): <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the hybrid job you're creating.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the hybrid job.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -167,8 +167,8 @@ class JobResource:
         """<p>Retrieves the specified Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the hybrid job to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
+            job_arn (str): <p>The ARN of the hybrid job to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -213,7 +213,7 @@ class JobResource:
         """<p>Cancels an Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
+            job_arn (str): <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -265,9 +265,9 @@ class JobResource:
         """<p>Searches for Amazon Braket hybrid jobs that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_jobs_filter.SearchJobsFilter]): <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -344,19 +344,19 @@ class AsyncJobResource:
         """<p>Creates an Amazon Braket hybrid job.</p>
 
         Args:
-            client_token: <p>The client token associated with this request that guarantees that the request is idempotent.</p>
-            algorithm_specification: <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
-            input_data_config: <p>A list of parameters that specify the name and type of input data and where it is located.</p>
-            output_data_config: <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
-            checkpoint_config: <p>Information about the output locations for hybrid job checkpoint data.</p>
-            job_name: <p>The name of the Amazon Braket hybrid job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
-            stopping_condition: <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
-            instance_config: <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
-            hyper_parameters: <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
-            device_config: <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
-            tags: <p>Tags to be added to the hybrid job you're creating.</p>
-            associations: <p>The list of Amazon Braket resources associated with the hybrid job.</p>
+            client_token (str, optional): <p>The client token associated with this request that guarantees that the request is idempotent.</p>
+            algorithm_specification (capo_braket.types.algorithm_specification.AlgorithmSpecification): <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
+            input_data_config (list[capo_braket.types.input_file_config.InputFileConfig], optional): <p>A list of parameters that specify the name and type of input data and where it is located.</p>
+            output_data_config (capo_braket.types.job_output_data_config.JobOutputDataConfig): <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
+            checkpoint_config (capo_braket.types.job_checkpoint_config.JobCheckpointConfig, optional): <p>Information about the output locations for hybrid job checkpoint data.</p>
+            job_name (str): <p>The name of the Amazon Braket hybrid job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
+            stopping_condition (capo_braket.types.job_stopping_condition.JobStoppingCondition, optional): <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
+            instance_config (capo_braket.types.instance_config.InstanceConfig): <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
+            hyper_parameters (dict[str, str], optional): <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
+            device_config (capo_braket.types.device_config.DeviceConfig): <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the hybrid job you're creating.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the hybrid job.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -432,8 +432,8 @@ class AsyncJobResource:
         """<p>Retrieves the specified Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the hybrid job to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
+            job_arn (str): <p>The ARN of the hybrid job to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -483,7 +483,7 @@ class AsyncJobResource:
         """<p>Cancels an Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
+            job_arn (str): <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -536,9 +536,9 @@ class AsyncJobResource:
         """<p>Searches for Amazon Braket hybrid jobs that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_jobs_filter.SearchJobsFilter]): <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

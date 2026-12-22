@@ -170,11 +170,11 @@ class AsyncSignerDataClient:
         """<p>Retrieves the revocation status for a signed artifact by checking if the signing profile, job, or certificate has been revoked.</p>
 
         Args:
-            signature_timestamp: <p>The timestamp when the artifact was signed, in ISO 8601 format.</p>
-            platform_id: <p>The platform identifier for the signing platform used.</p>
-            profile_version_arn: <p>The ARN of the signing profile version used to sign the artifact.</p>
-            job_arn: <p>The ARN of the signing job that produced the signature.</p>
-            certificate_hashes: <p>List of certificate hashes to check for revocation.</p>
+            signature_timestamp (datetime.datetime): <p>The timestamp when the artifact was signed, in ISO 8601 format.</p>
+            platform_id (str): <p>The platform identifier for the signing platform used.</p>
+            profile_version_arn (str): <p>The ARN of the signing profile version used to sign the artifact.</p>
+            job_arn (str): <p>The ARN of the signing job that produced the signature.</p>
+            certificate_hashes (list[str]): <p>List of certificate hashes to check for revocation.</p>
 
         Raises:
             capo_signer_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

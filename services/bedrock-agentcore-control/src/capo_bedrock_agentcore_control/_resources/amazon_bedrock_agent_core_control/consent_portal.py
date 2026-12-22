@@ -63,12 +63,12 @@ class ConsentPortal:
         """<p>Creates a new consent portal.</p>
 
         Args:
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            name: <p>The name of the consent portal. The name must be unique within your account.</p>
-            sources: <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
-            description: <p>The description of the consent portal.</p>
-            tags: <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            name (str): <p>The name of the consent portal. The name must be unique within your account.</p>
+            sources (list[capo_bedrock_agentcore_control.types.consent_portal_source.ConsentPortalSource]): <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -127,7 +127,7 @@ class ConsentPortal:
         """<p>Retrieves information about a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -186,10 +186,10 @@ class ConsentPortal:
         """<p>Updates an existing consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            description: <p>The description of the consent portal.</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig, optional): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -246,7 +246,7 @@ class ConsentPortal:
         """<p>Deletes a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -298,8 +298,8 @@ class ConsentPortal:
         """<p>Lists all of the consent portals in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of consent portals to return in a single call.</p>
-            next_token: <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
+            max_results (int, optional): <p>The maximum number of consent portals to return in a single call.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -362,12 +362,12 @@ class AsyncConsentPortal:
         """<p>Creates a new consent portal.</p>
 
         Args:
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            name: <p>The name of the consent portal. The name must be unique within your account.</p>
-            sources: <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
-            description: <p>The description of the consent portal.</p>
-            tags: <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            name (str): <p>The name of the consent portal. The name must be unique within your account.</p>
+            sources (list[capo_bedrock_agentcore_control.types.consent_portal_source.ConsentPortalSource]): <p>The resources served by the consent portal. Currently, we only support type <code>agentcore-gateway</code>.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the consent portal. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -427,7 +427,7 @@ class AsyncConsentPortal:
         """<p>Retrieves information about a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -487,10 +487,10 @@ class AsyncConsentPortal:
         """<p>Updates an existing consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
-            idp_config: <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
-            description: <p>The description of the consent portal.</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            execution_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that the consent portal assumes to access the resources defined in its sources.</p>
+            idp_config (capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig, optional): <p>The identity provider configuration that the consent portal uses to authenticate end users.</p>
+            description (str, optional): <p>The description of the consent portal.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -548,7 +548,7 @@ class AsyncConsentPortal:
         """<p>Deletes a consent portal.</p>
 
         Args:
-            consent_portal_identifier: <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
+            consent_portal_identifier (str): <p>The identifier of the consent portal. You can specify either the consent portal ID or its Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -601,8 +601,8 @@ class AsyncConsentPortal:
         """<p>Lists all of the consent portals in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of consent portals to return in a single call.</p>
-            next_token: <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
+            max_results (int, optional): <p>The maximum number of consent portals to return in a single call.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results. Use the value returned in a previous response to request the next page.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

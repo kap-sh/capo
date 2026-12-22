@@ -62,11 +62,11 @@ class EventRule:
         """<p>Creates an <a href="https://docs.aws.amazon.com/notifications/latest/userguide/glossary.html"> <code>EventRule</code> </a> that is associated with a specified <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
-            source: <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_type: <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
+            source (str): <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_type (str): <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str]): <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -126,9 +126,9 @@ class EventRule:
         """<p>Updates an existing <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str], optional): <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -182,7 +182,7 @@ class EventRule:
         """<p>Returns a specified <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -231,7 +231,7 @@ class EventRule:
         """<p>Deletes an <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -283,9 +283,9 @@ class EventRule:
         """<p>Returns a list of <code>EventRules</code> according to specified filters, in reverse chronological order (newest first).</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -349,11 +349,11 @@ class AsyncEventRule:
         """<p>Creates an <a href="https://docs.aws.amazon.com/notifications/latest/userguide/glossary.html"> <code>EventRule</code> </a> that is associated with a specified <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
-            source: <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_type: <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code> associated with this <code>EventRule</code>.</p>
+            source (str): <p>The matched event source.</p> <p>Must match one of the valid EventBridge sources. Only Amazon Web Services service sourced events are supported. For example, <code>aws.ec2</code> and <code>aws.cloudwatch</code>. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_type (str): <p>The event type to match.</p> <p>Must match one of the valid Amazon EventBridge event types. For example, EC2 Instance State-change Notification and Amazon CloudWatch Alarm State Change. For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-service-event-delivery-level">Event delivery from Amazon Web Services services</a> in the <i>Amazon EventBridge User Guide</i>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str]): <p>A list of Amazon Web Services Regions that send events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -414,9 +414,9 @@ class AsyncEventRule:
         """<p>Updates an existing <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
-            event_pattern: <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
-            regions: <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) to use to update the <code>EventRule</code>.</p>
+            event_pattern (str, optional): <p>An additional event pattern used to further filter the events this <code>EventRule</code> receives.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html">Amazon EventBridge event patterns</a> in the <i>Amazon EventBridge User Guide.</i> </p>
+            regions (list[str], optional): <p>A list of Amazon Web Services Regions that sends events to this <code>EventRule</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -471,7 +471,7 @@ class AsyncEventRule:
         """<p>Returns a specified <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to return.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -521,7 +521,7 @@ class AsyncEventRule:
         """<p>Deletes an <code>EventRule</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>EventRule</code> to delete.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -574,9 +574,9 @@ class AsyncEventRule:
         """<p>Returns a list of <code>EventRules</code> according to specified filters, in reverse chronological order (newest first).</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListEventRules</code> call. Next token uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

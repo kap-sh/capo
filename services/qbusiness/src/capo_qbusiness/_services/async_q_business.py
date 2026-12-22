@@ -482,11 +482,11 @@ class AsyncQBusinessClient:
         """<p>Adds or updates a permission policy for a Amazon Q Business application, allowing cross-account access for an ISV. This operation creates a new policy statement for the specified Amazon Q Business application. The policy statement defines the IAM actions that the ISV is allowed to perform on the Amazon Q Business application's resources.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            statement_id: <p>A unique identifier for the policy statement.</p>
-            actions: <p>The list of Amazon Q Business actions that the ISV is allowed to perform.</p>
-            conditions: <p>The conditions that restrict when the permission is effective. These conditions can be used to limit the permission based on specific attributes of the request.</p>
-            principal: <p>The Amazon Resource Name of the IAM role for the ISV that is being granted permission.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            statement_id (str): <p>A unique identifier for the policy statement.</p>
+            actions (list[str]): <p>The list of Amazon Q Business actions that the ISV is allowed to perform.</p>
+            conditions (list[capo_qbusiness.types.permission_condition.PermissionCondition], optional): <p>The conditions that restrict when the permission is effective. These conditions can be used to limit the permission based on specific attributes of the request.</p>
+            principal (str): <p>The Amazon Resource Name of the IAM role for the ISV that is being granted permission.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -548,10 +548,10 @@ class AsyncQBusinessClient:
         """<p>Asynchronously deletes one or more documents added using the <code>BatchPutDocument</code> API from an Amazon Q Business index.</p> <p>You can see the progress of the deletion, and any error messages related to the process, by using CloudWatch.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            index_id: <p>The identifier of the Amazon Q Business index that contains the documents to delete.</p>
-            documents: <p>Documents deleted from the Amazon Q Business index.</p>
-            data_source_sync_id: <p>The identifier of the data source sync during which the documents were deleted.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            index_id (str): <p>The identifier of the Amazon Q Business index that contains the documents to delete.</p>
+            documents (list[capo_qbusiness.types.delete_document.DeleteDocument]): <p>Documents deleted from the Amazon Q Business index.</p>
+            data_source_sync_id (str, optional): <p>The identifier of the data source sync during which the documents were deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -612,11 +612,11 @@ class AsyncQBusinessClient:
         """<p>Adds one or more documents to an Amazon Q Business index.</p> <p>You use this API to:</p> <ul> <li> <p>ingest your structured and unstructured documents and documents stored in an Amazon S3 bucket into an Amazon Q Business index.</p> </li> <li> <p>add custom attributes to documents in an Amazon Q Business index.</p> </li> <li> <p>attach an access control list to the documents added to an Amazon Q Business index.</p> </li> </ul> <p>You can see the progress of the deletion, and any error messages related to the process, by using CloudWatch.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            index_id: <p>The identifier of the Amazon Q Business index to add the documents to. </p>
-            documents: <p>One or more documents to add to the index.</p> <important> <p>Ensure that the name of your document doesn't contain any confidential information. Amazon Q Business returns document names in chat responses and citations when relevant.</p> </important>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role with permission to access your S3 bucket.</p>
-            data_source_sync_id: <p>The identifier of the data source sync during which the documents were added.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            index_id (str): <p>The identifier of the Amazon Q Business index to add the documents to. </p>
+            documents (list[capo_qbusiness.types.document.Document]): <p>One or more documents to add to the index.</p> <important> <p>Ensure that the name of your document doesn't contain any confidential information. Amazon Q Business returns document names in chat responses and citations when relevant.</p> </important>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role with permission to access your S3 bucket.</p>
+            data_source_sync_id (str, optional): <p>The identifier of the data source sync during which the documents were added.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -675,8 +675,8 @@ class AsyncQBusinessClient:
         """<p>Unsubscribes a user or a group from their pricing tier in an Amazon Q Business application. An unsubscribed user or group loses all Amazon Q Business feature access at the start of next month. </p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application for which the subscription is being cancelled.</p>
-            subscription_id: <p>The identifier of the Amazon Q Business subscription being cancelled.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application for which the subscription is being cancelled.</p>
+            subscription_id (str): <p>The identifier of the Amazon Q Business subscription being cancelled.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -738,13 +738,13 @@ class AsyncQBusinessClient:
         """<p>Starts or continues a streaming Amazon Q Business conversation.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to a streaming Amazon Q Business conversation.</p>
-            user_id: <p>The identifier of the user attached to the chat input. </p>
-            user_groups: <p>The group names that a user associated with the chat input belongs to.</p>
-            conversation_id: <p>The identifier of the Amazon Q Business conversation.</p>
-            parent_message_id: <p>The identifier used to associate a user message with a AI generated response.</p>
-            client_token: <p>A token that you provide to identify the chat input.</p>
-            input_stream: <p>The streaming input for the <code>Chat</code> API.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to a streaming Amazon Q Business conversation.</p>
+            user_id (str, optional): <p>The identifier of the user attached to the chat input. </p>
+            user_groups (list[str], optional): <p>The group names that a user associated with the chat input belongs to.</p>
+            conversation_id (str, optional): <p>The identifier of the Amazon Q Business conversation.</p>
+            parent_message_id (str, optional): <p>The identifier used to associate a user message with a AI generated response.</p>
+            client_token (str, optional): <p>A token that you provide to identify the chat input.</p>
+            input_stream (AsyncIterator[capo_qbusiness.types.chat_input_stream._ChatInputStream] | capo_qbusiness.types.chat_input_stream._ChatInputStream, optional): <p>The streaming input for the <code>Chat</code> API.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -852,19 +852,19 @@ class AsyncQBusinessClient:
         """<p>Starts or continues a non-streaming Amazon Q Business conversation.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the Amazon Q Business conversation.</p>
-            user_id: <p>The identifier of the user attached to the chat input.</p>
-            user_groups: <p>The group names that a user associated with the chat input belongs to.</p>
-            user_message: <p>A end user message in a conversation.</p>
-            attachments: <p>A list of files uploaded directly during chat. You can upload a maximum of 5 files of upto 10 MB each.</p>
-            action_execution: <p>A request from an end user to perform an Amazon Q Business plugin action.</p>
-            auth_challenge_response: <p>An authentication verification event response by a third party authentication server to Amazon Q Business.</p>
-            conversation_id: <p>The identifier of the Amazon Q Business conversation.</p>
-            parent_message_id: <p>The identifier of the previous system message in a conversation.</p>
-            attribute_filter: <p>Enables filtering of Amazon Q Business web experience responses based on document attributes or metadata fields.</p>
-            chat_mode: <p>The <code>chatMode</code> parameter determines the chat modes available to Amazon Q Business users:</p> <ul> <li> <p> <code>RETRIEVAL_MODE</code> - If you choose this mode, Amazon Q generates responses solely from the data sources connected and indexed by the application. If an answer is not found in the data sources or there are no data sources available, Amazon Q will respond with a "<i>No Answer Found</i>" message, unless LLM knowledge has been enabled. In that case, Amazon Q will generate a response from the LLM knowledge</p> </li> <li> <p> <code>CREATOR_MODE</code> - By selecting this mode, you can choose to generate responses only from the LLM knowledge. You can also attach files and have Amazon Q generate a response based on the data in those files. If the attached files do not contain an answer for the query, Amazon Q will automatically fall back to generating a response from the LLM knowledge.</p> </li> <li> <p> <code>PLUGIN_MODE</code> - By selecting this mode, users can choose to use plugins in chat to get their responses.</p> </li> </ul> <note> <p>If none of the modes are selected, Amazon Q will only respond using the information from the attached files.</p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/guardrails.html">Admin controls and guardrails</a>, <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/plugins.html">Plugins</a>, and <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/using-web-experience.html#chat-source-scope">Response sources</a>.</p>
-            chat_mode_configuration: <p>The chat mode configuration for an Amazon Q Business application.</p>
-            client_token: <p>A token that you provide to identify a chat request.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the Amazon Q Business conversation.</p>
+            user_id (str, optional): <p>The identifier of the user attached to the chat input.</p>
+            user_groups (list[str], optional): <p>The group names that a user associated with the chat input belongs to.</p>
+            user_message (str, optional): <p>A end user message in a conversation.</p>
+            attachments (list[capo_qbusiness.types.attachment_input.AttachmentInput], optional): <p>A list of files uploaded directly during chat. You can upload a maximum of 5 files of upto 10 MB each.</p>
+            action_execution (capo_qbusiness.types.action_execution.ActionExecution, optional): <p>A request from an end user to perform an Amazon Q Business plugin action.</p>
+            auth_challenge_response (capo_qbusiness.types.auth_challenge_response.AuthChallengeResponse, optional): <p>An authentication verification event response by a third party authentication server to Amazon Q Business.</p>
+            conversation_id (str, optional): <p>The identifier of the Amazon Q Business conversation.</p>
+            parent_message_id (str, optional): <p>The identifier of the previous system message in a conversation.</p>
+            attribute_filter (capo_qbusiness.types.attribute_filter.AttributeFilter, optional): <p>Enables filtering of Amazon Q Business web experience responses based on document attributes or metadata fields.</p>
+            chat_mode (capo_qbusiness.types.chat_mode.ChatMode, optional): <p>The <code>chatMode</code> parameter determines the chat modes available to Amazon Q Business users:</p> <ul> <li> <p> <code>RETRIEVAL_MODE</code> - If you choose this mode, Amazon Q generates responses solely from the data sources connected and indexed by the application. If an answer is not found in the data sources or there are no data sources available, Amazon Q will respond with a "<i>No Answer Found</i>" message, unless LLM knowledge has been enabled. In that case, Amazon Q will generate a response from the LLM knowledge</p> </li> <li> <p> <code>CREATOR_MODE</code> - By selecting this mode, you can choose to generate responses only from the LLM knowledge. You can also attach files and have Amazon Q generate a response based on the data in those files. If the attached files do not contain an answer for the query, Amazon Q will automatically fall back to generating a response from the LLM knowledge.</p> </li> <li> <p> <code>PLUGIN_MODE</code> - By selecting this mode, users can choose to use plugins in chat to get their responses.</p> </li> </ul> <note> <p>If none of the modes are selected, Amazon Q will only respond using the information from the attached files.</p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/guardrails.html">Admin controls and guardrails</a>, <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/plugins.html">Plugins</a>, and <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/using-web-experience.html#chat-source-scope">Response sources</a>.</p>
+            chat_mode_configuration (capo_qbusiness.types.chat_mode_configuration.ChatModeConfiguration, optional): <p>The chat mode configuration for an Amazon Q Business application.</p>
+            client_token (str, optional): <p>A token that you provide to identify a chat request.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -948,11 +948,11 @@ class AsyncQBusinessClient:
         """<p>Verifies if a user has access permissions for a specified document and returns the actual ACL attached to the document. Resolves user access on the document via user aliases and groups when verifying user access.</p>
 
         Args:
-            application_id: <p>The unique identifier of the application. This is required to identify the specific Amazon Q Business application context for the document access check.</p>
-            index_id: <p>The unique identifier of the index. Used to locate the correct index within the application where the document is stored.</p>
-            user_id: <p>The unique identifier of the user. Used to check the access permissions for this specific user against the document's ACL.</p>
-            document_id: <p>The unique identifier of the document. Specifies which document's access permissions are being checked.</p>
-            data_source_id: <p>The unique identifier of the data source. Identifies the specific data source from which the document originates. Should not be used when a document is uploaded directly with BatchPutDocument, as no dataSourceId is available or necessary. </p>
+            application_id (str): <p>The unique identifier of the application. This is required to identify the specific Amazon Q Business application context for the document access check.</p>
+            index_id (str): <p>The unique identifier of the index. Used to locate the correct index within the application where the document is stored.</p>
+            user_id (str): <p>The unique identifier of the user. Used to check the access permissions for this specific user against the document's ACL.</p>
+            document_id (str): <p>The unique identifier of the document. Specifies which document's access permissions are being checked.</p>
+            data_source_id (str, optional): <p>The unique identifier of the data source. Identifies the specific data source from which the document originates. Should not be used when a document is uploaded directly with BatchPutDocument, as no dataSourceId is available or necessary. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1011,9 +1011,9 @@ class AsyncQBusinessClient:
         """<p>Creates a unique URL for anonymous Amazon Q Business web experience. This URL can only be used once and must be used within 5 minutes after it's generated.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application environment attached to the web experience.</p>
-            web_experience_id: <p>The identifier of the web experience.</p>
-            session_duration_in_minutes: <p>The duration of the session associated with the unique URL for the web experience.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application environment attached to the web experience.</p>
+            web_experience_id (str): <p>The identifier of the web experience.</p>
+            session_duration_in_minutes (int, optional): <p>The duration of the session associated with the unique URL for the web experience.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1071,11 +1071,11 @@ class AsyncQBusinessClient:
         """<p>Creates a new chat response configuration for an Amazon Q Business application. This operation establishes a set of parameters that define how the system generates and formats responses to user queries in chat interactions.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application for which to create the new chat response configuration.</p>
-            display_name: <p>A human-readable name for the new chat response configuration, making it easier to identify and manage among multiple configurations.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This helps prevent the same configuration from being created multiple times if retries occur.</p>
-            response_configurations: <p>A collection of response configuration settings that define how Amazon Q Business will generate and format responses to user queries in chat interactions.</p>
-            tags: <p>A list of key-value pairs to apply as tags to the new chat response configuration, enabling categorization and management of resources across Amazon Web Services services.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application for which to create the new chat response configuration.</p>
+            display_name (str): <p>A human-readable name for the new chat response configuration, making it easier to identify and manage among multiple configurations.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This helps prevent the same configuration from being created multiple times if retries occur.</p>
+            response_configurations (dict[capo_qbusiness.types.response_configuration_type.ResponseConfigurationType, capo_qbusiness.types.response_configuration.ResponseConfiguration]): <p>A collection of response configuration settings that define how Amazon Q Business will generate and format responses to user queries in chat interactions.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs to apply as tags to the new chat response configuration, enabling categorization and management of resources across Amazon Web Services services.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1137,10 +1137,10 @@ class AsyncQBusinessClient:
         """<p>Subscribes an IAM Identity Center user or a group to a pricing tier for an Amazon Q Business application.</p> <p>Amazon Q Business offers two subscription tiers: <code>Q_LITE</code> and <code>Q_BUSINESS</code>. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see <a href="https://aws.amazon.com/q/business/pricing/">Amazon Q Business pricing</a>.</p> <note> <p>For an example IAM role policy for assigning subscriptions, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.html#permissions">Set up required permissions</a> in the Amazon Q Business User Guide.</p> </note>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application the subscription should be added to.</p>
-            principal: <p>The IAM Identity Center <code>UserId</code> or <code>GroupId</code> of a user or group in the IAM Identity Center instance connected to the Amazon Q Business application.</p>
-            type: <p>The type of Amazon Q Business subscription you want to create.</p>
-            client_token: <p>A token that you provide to identify the request to create a subscription for your Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application the subscription should be added to.</p>
+            principal (capo_qbusiness.types.subscription_principal.SubscriptionPrincipal): <p>The IAM Identity Center <code>UserId</code> or <code>GroupId</code> of a user or group in the IAM Identity Center instance connected to the Amazon Q Business application.</p>
+            type (capo_qbusiness.types.subscription_type.SubscriptionType): <p>The type of Amazon Q Business subscription you want to create.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create a subscription for your Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1199,10 +1199,10 @@ class AsyncQBusinessClient:
         """<p>Creates a universally unique identifier (UUID) mapped to a list of local user ids within an application.</p>
 
         Args:
-            application_id: <p>The identifier of the application for which the user mapping will be created.</p>
-            user_id: <p>The user emails attached to a user mapping.</p>
-            user_aliases: <p>The list of user aliases in the mapping.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business user mapping.</p>
+            application_id (str): <p>The identifier of the application for which the user mapping will be created.</p>
+            user_id (str): <p>The user emails attached to a user mapping.</p>
+            user_aliases (list[capo_qbusiness.types.user_alias.UserAlias], optional): <p>The list of user aliases in the mapping.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business user mapping.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1263,10 +1263,10 @@ class AsyncQBusinessClient:
         """<p>Deletes an attachment associated with a specific Amazon Q Business conversation.</p>
 
         Args:
-            application_id: <p>The unique identifier for the Amazon Q Business application environment.</p>
-            conversation_id: <p>The unique identifier of the conversation.</p>
-            attachment_id: <p>The unique identifier for the attachment.</p>
-            user_id: <p>The unique identifier of the user involved in the conversation.</p>
+            application_id (str): <p>The unique identifier for the Amazon Q Business application environment.</p>
+            conversation_id (str): <p>The unique identifier of the conversation.</p>
+            attachment_id (str): <p>The unique identifier for the attachment.</p>
+            user_id (str, optional): <p>The unique identifier of the user involved in the conversation.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1321,7 +1321,7 @@ class AsyncQBusinessClient:
         """<p>Deletes chat controls configured for an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the application the chat controls have been configured for.</p>
+            application_id (str): <p>The identifier of the application the chat controls have been configured for.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1372,8 +1372,8 @@ class AsyncQBusinessClient:
         """<p>Deletes a specified chat response configuration from an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The unique identifier of theAmazon Q Business application from which to delete the chat response configuration.</p>
-            chat_response_configuration_id: <p>The unique identifier of the chat response configuration to delete from the specified application. </p>
+            application_id (str): <p>The unique identifier of theAmazon Q Business application from which to delete the chat response configuration.</p>
+            chat_response_configuration_id (str): <p>The unique identifier of the chat response configuration to delete from the specified application. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1427,9 +1427,9 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business web experience conversation.</p>
 
         Args:
-            conversation_id: <p>The identifier of the Amazon Q Business web experience conversation being deleted.</p>
-            application_id: <p>The identifier of the Amazon Q Business application associated with the conversation.</p>
-            user_id: <p>The identifier of the user who is deleting the conversation.</p>
+            conversation_id (str): <p>The identifier of the Amazon Q Business web experience conversation being deleted.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application associated with the conversation.</p>
+            user_id (str, optional): <p>The identifier of the user who is deleting the conversation.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1489,10 +1489,10 @@ class AsyncQBusinessClient:
         """<p>Deletes a group so that all users and sub groups that belong to the group can no longer access documents only available to that group. For example, after deleting the group "Summer Interns", all interns who belonged to that group no longer see intern-only documents in their chat results. </p> <p>If you want to delete, update, or replace users or sub groups of a group, you need to use the <code>PutGroup</code> operation. For example, if a user in the group "Engineering" leaves the engineering team and another user takes their place, you provide an updated list of users or sub groups that belong to the "Engineering" group when calling <code>PutGroup</code>.</p>
 
         Args:
-            application_id: <p>The identifier of the application in which the group mapping belongs.</p>
-            index_id: <p>The identifier of the index you want to delete the group from.</p>
-            group_name: <p>The name of the group you want to delete.</p>
-            data_source_id: <p>The identifier of the data source linked to the group</p> <p>A group can be tied to multiple data sources. You can delete a group from accessing documents in a certain data source. For example, the groups "Research", "Engineering", and "Sales and Marketing" are all tied to the company's documents stored in the data sources Confluence and Salesforce. You want to delete "Research" and "Engineering" groups from Salesforce, so that these groups cannot access customer-related documents stored in Salesforce. Only "Sales and Marketing" should access documents in the Salesforce data source.</p>
+            application_id (str): <p>The identifier of the application in which the group mapping belongs.</p>
+            index_id (str): <p>The identifier of the index you want to delete the group from.</p>
+            group_name (str): <p>The name of the group you want to delete.</p>
+            data_source_id (str, optional): <p>The identifier of the data source linked to the group</p> <p>A group can be tied to multiple data sources. You can delete a group from accessing documents in a certain data source. For example, the groups "Research", "Engineering", and "Sales and Marketing" are all tied to the company's documents stored in the data sources Confluence and Salesforce. You want to delete "Research" and "Engineering" groups from Salesforce, so that these groups cannot access customer-related documents stored in Salesforce. Only "Sales and Marketing" should access documents in the Salesforce data source.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1548,8 +1548,8 @@ class AsyncQBusinessClient:
         """<p>Deletes a user by email id.</p>
 
         Args:
-            application_id: <p>The identifier of the application from which the user is being deleted.</p>
-            user_id: <p>The user email being deleted.</p>
+            application_id (str): <p>The identifier of the application from which the user is being deleted.</p>
+            user_id (str): <p>The user email being deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1602,8 +1602,8 @@ class AsyncQBusinessClient:
         """<p>Removes a permission policy from a Amazon Q Business application, revoking the cross-account access that was previously granted to an ISV. This operation deletes the specified policy statement from the application's permission policy.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            statement_id: <p>The statement ID of the permission to remove.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            statement_id (str): <p>The statement ID of the permission to remove.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1659,9 +1659,9 @@ class AsyncQBusinessClient:
         """<p>Gets information about chat controls configured for an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the application for which the chat controls are configured.</p>
-            max_results: <p>The maximum number of configured chat controls to return.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business chat controls configured.</p>
+            application_id (str): <p>The identifier of the application for which the chat controls are configured.</p>
+            max_results (int, optional): <p>The maximum number of configured chat controls to return.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business chat controls configured.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1742,8 +1742,8 @@ class AsyncQBusinessClient:
         """<p>Retrieves detailed information about a specific chat response configuration from an Amazon Q Business application. This operation returns the complete configuration settings and metadata.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application containing the chat response configuration to retrieve.</p>
-            chat_response_configuration_id: <p>The unique identifier of the chat response configuration to retrieve from the specified application.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application containing the chat response configuration to retrieve.</p>
+            chat_response_configuration_id (str): <p>The unique identifier of the chat response configuration to retrieve from the specified application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1804,11 +1804,11 @@ class AsyncQBusinessClient:
         """<p>Retrieves the content of a document that was ingested into Amazon Q Business. This API validates user authorization against document ACLs before returning a pre-signed URL for secure document access. You can download or view source documents referenced in chat responses through the URL.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application containing the document. This ensures the request is scoped to the correct application environment and its associated security policies.</p>
-            index_id: <p>The identifier of the index where documents are indexed.</p>
-            data_source_id: <p>The identifier of the data source from which the document was ingested. This field is not present if the document is ingested by directly calling the BatchPutDocument API. If the document is from a file-upload data source, the datasource will be "uploaded-docs-file-stat-datasourceid".</p>
-            document_id: <p>The unique identifier of the document that is indexed via BatchPutDocument API or file-upload or connector sync. It is also found in chat or chatSync response.</p>
-            output_format: <p>Document outputFormat. Defaults to RAW if not selected.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application containing the document. This ensures the request is scoped to the correct application environment and its associated security policies.</p>
+            index_id (str): <p>The identifier of the index where documents are indexed.</p>
+            data_source_id (str, optional): <p>The identifier of the data source from which the document was ingested. This field is not present if the document is ingested by directly calling the BatchPutDocument API. If the document is from a file-upload data source, the datasource will be "uploaded-docs-file-stat-datasourceid".</p>
+            document_id (str): <p>The unique identifier of the document that is indexed via BatchPutDocument API or file-upload or connector sync. It is also found in chat or chatSync response.</p>
+            output_format (capo_qbusiness.types.output_format.OutputFormat, optional): <p>Document outputFormat. Defaults to RAW if not selected.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1869,10 +1869,10 @@ class AsyncQBusinessClient:
         """<p>Describes a group by group name.</p>
 
         Args:
-            application_id: <p>The identifier of the application id the group is attached to.</p>
-            index_id: <p>The identifier of the index the group is attached to.</p>
-            group_name: <p>The name of the group.</p>
-            data_source_id: <p>The identifier of the data source the group is attached to.</p>
+            application_id (str): <p>The identifier of the application id the group is attached to.</p>
+            index_id (str): <p>The identifier of the index the group is attached to.</p>
+            group_name (str): <p>The name of the group.</p>
+            data_source_id (str, optional): <p>The identifier of the data source the group is attached to.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1930,10 +1930,10 @@ class AsyncQBusinessClient:
         """<p>Returns the image bytes corresponding to a media object. If you have implemented your own application with the Chat and ChatSync APIs, and have enabled content extraction from visual data in Amazon Q Business, you use the GetMedia API operation to download the images so you can show them in your UI with responses.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/extracting-meaning-from-images.html">Extracting semantic meaning from images and visuals</a>.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business which contains the media object.</p>
-            conversation_id: <p>The identifier of the Amazon Q Business conversation.</p>
-            message_id: <p>The identifier of the Amazon Q Business message.</p>
-            media_id: <p>The identifier of the media object. You can find this in the <code>sourceAttributions</code> returned by the <code>Chat</code>, <code>ChatSync</code>, and <code>ListMessages</code> API responses.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business which contains the media object.</p>
+            conversation_id (str): <p>The identifier of the Amazon Q Business conversation.</p>
+            message_id (str): <p>The identifier of the Amazon Q Business message.</p>
+            media_id (str): <p>The identifier of the media object. You can find this in the <code>sourceAttributions</code> returned by the <code>Chat</code>, <code>ChatSync</code>, and <code>ListMessages</code> API responses.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -1988,7 +1988,7 @@ class AsyncQBusinessClient:
         """<p>Retrieves the current permission policy for a Amazon Q Business application. The policy is returned as a JSON-formatted string and defines the IAM actions that are allowed or denied for the application's resources.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2039,8 +2039,8 @@ class AsyncQBusinessClient:
         """<p>Describes the universally unique identifier (UUID) associated with a local user in a data source.</p>
 
         Args:
-            application_id: <p>The identifier of the application connected to the user.</p>
-            user_id: <p>The user email address attached to the user.</p>
+            application_id (str): <p>The identifier of the application connected to the user.</p>
+            user_id (str): <p>The user email address attached to the user.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2100,11 +2100,11 @@ class AsyncQBusinessClient:
         """<p>Gets a list of attachments associated with an Amazon Q Business web experience or a list of attachements associated with a specific Amazon Q Business conversation.</p>
 
         Args:
-            application_id: <p>The unique identifier for the Amazon Q Business application.</p>
-            conversation_id: <p>The unique identifier of the Amazon Q Business web experience conversation.</p>
-            user_id: <p>The unique identifier of the user involved in the Amazon Q Business web experience conversation.</p>
-            next_token: <p>If the number of attachments returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of attachments.</p>
-            max_results: <p>The maximum number of attachements to return.</p>
+            application_id (str): <p>The unique identifier for the Amazon Q Business application.</p>
+            conversation_id (str, optional): <p>The unique identifier of the Amazon Q Business web experience conversation.</p>
+            user_id (str, optional): <p>The unique identifier of the user involved in the Amazon Q Business web experience conversation.</p>
+            next_token (str, optional): <p>If the number of attachments returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of attachments.</p>
+            max_results (int, optional): <p>The maximum number of attachements to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2197,9 +2197,9 @@ class AsyncQBusinessClient:
         """<p>Retrieves a list of all chat response configurations available in a specified Amazon Q Business application. This operation returns summary information about each configuration to help administrators manage and select appropriate response settings.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application for which to list available chat response configurations.</p>
-            max_results: <p>The maximum number of chat response configurations to return in a single response. This parameter helps control pagination of results when many configurations exist.</p>
-            next_token: <p>A pagination token used to retrieve the next set of results when the number of configurations exceeds the specified <code>maxResults</code> value.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application for which to list available chat response configurations.</p>
+            max_results (int, optional): <p>The maximum number of chat response configurations to return in a single response. This parameter helps control pagination of results when many configurations exist.</p>
+            next_token (str, optional): <p>A pagination token used to retrieve the next set of results when the number of configurations exceeds the specified <code>maxResults</code> value.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2282,10 +2282,10 @@ class AsyncQBusinessClient:
         """<p>Lists one or more Amazon Q Business conversations.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            user_id: <p>The identifier of the user involved in the Amazon Q Business web experience conversation. </p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business conversations.</p>
-            max_results: <p>The maximum number of Amazon Q Business conversations to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            user_id (str, optional): <p>The identifier of the user involved in the Amazon Q Business web experience conversation. </p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business conversations.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business conversations to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2381,14 +2381,14 @@ class AsyncQBusinessClient:
         """<p>Get information about an Amazon Q Business data source connector synchronization.</p>
 
         Args:
-            data_source_id: <p> The identifier of the data source connector.</p>
-            application_id: <p>The identifier of the Amazon Q Business application connected to the data source.</p>
-            index_id: <p>The identifier of the index used with the Amazon Q Business data source connector.</p>
-            next_token: <p>If the <code>maxResults</code> response was incpmplete because there is more data to retriever, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of responses.</p>
-            max_results: <p>The maximum number of synchronization jobs to return in the response.</p>
-            start_time: <p> The start time of the data source connector sync. </p>
-            end_time: <p> The end time of the data source connector sync.</p>
-            status_filter: <p>Only returns synchronization jobs with the <code>Status</code> field equal to the specified status.</p>
+            data_source_id (str): <p> The identifier of the data source connector.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application connected to the data source.</p>
+            index_id (str): <p>The identifier of the index used with the Amazon Q Business data source connector.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incpmplete because there is more data to retriever, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of responses.</p>
+            max_results (int, optional): <p>The maximum number of synchronization jobs to return in the response.</p>
+            start_time (datetime.datetime, optional): <p> The start time of the data source connector sync. </p>
+            end_time (datetime.datetime, optional): <p> The end time of the data source connector sync.</p>
+            status_filter (capo_qbusiness.types.data_source_sync_job_status.DataSourceSyncJobStatus, optional): <p>Only returns synchronization jobs with the <code>Status</code> field equal to the specified status.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2497,11 +2497,11 @@ class AsyncQBusinessClient:
         """<p>A list of documents attached to an index.</p>
 
         Args:
-            application_id: <p>The identifier of the application id the documents are attached to.</p>
-            index_id: <p>The identifier of the index the documents are attached to.</p>
-            data_source_ids: <p>The identifier of the data sources the documents are attached to.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of documents.</p>
-            max_results: <p>The maximum number of documents to return.</p>
+            application_id (str): <p>The identifier of the application id the documents are attached to.</p>
+            index_id (str): <p>The identifier of the index the documents are attached to.</p>
+            data_source_ids (list[str], optional): <p>The identifier of the data sources the documents are attached to.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of documents.</p>
+            max_results (int, optional): <p>The maximum number of documents to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2599,12 +2599,12 @@ class AsyncQBusinessClient:
         """<p>Provides a list of groups that are mapped to users.</p>
 
         Args:
-            application_id: <p>The identifier of the application for getting a list of groups mapped to users.</p>
-            index_id: <p>The identifier of the index for getting a list of groups mapped to users.</p>
-            updated_earlier_than: <p>The timestamp identifier used for the latest <code>PUT</code> or <code>DELETE</code> action for mapping users to their groups.</p>
-            data_source_id: <p>The identifier of the data source for getting a list of groups mapped to users.</p>
-            next_token: <p>If the previous response was incomplete (because there is more data to retrieve), Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of groups that are mapped to users.</p>
-            max_results: <p>The maximum number of returned groups that are mapped to users.</p>
+            application_id (str): <p>The identifier of the application for getting a list of groups mapped to users.</p>
+            index_id (str): <p>The identifier of the index for getting a list of groups mapped to users.</p>
+            updated_earlier_than (datetime.datetime): <p>The timestamp identifier used for the latest <code>PUT</code> or <code>DELETE</code> action for mapping users to their groups.</p>
+            data_source_id (str, optional): <p>The identifier of the data source for getting a list of groups mapped to users.</p>
+            next_token (str, optional): <p>If the previous response was incomplete (because there is more data to retrieve), Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of groups that are mapped to users.</p>
+            max_results (int, optional): <p>The maximum number of returned groups that are mapped to users.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2703,11 +2703,11 @@ class AsyncQBusinessClient:
         """<p>Gets a list of messages associated with an Amazon Q Business web experience.</p>
 
         Args:
-            conversation_id: <p>The identifier of the Amazon Q Business web experience conversation.</p>
-            application_id: <p>The identifier for the Amazon Q Business application.</p>
-            user_id: <p>The identifier of the user involved in the Amazon Q Business web experience conversation.</p>
-            next_token: <p>If the number of messages returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of messages.</p>
-            max_results: <p>The maximum number of messages to return.</p>
+            conversation_id (str): <p>The identifier of the Amazon Q Business web experience conversation.</p>
+            application_id (str): <p>The identifier for the Amazon Q Business application.</p>
+            user_id (str, optional): <p>The identifier of the user involved in the Amazon Q Business web experience conversation.</p>
+            next_token (str, optional): <p>If the number of messages returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of messages.</p>
+            max_results (int, optional): <p>The maximum number of messages to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2800,10 +2800,10 @@ class AsyncQBusinessClient:
         """<p>Lists configured Amazon Q Business actions for a specific plugin in an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application the plugin is attached to.</p>
-            plugin_id: <p>The identifier of the Amazon Q Business plugin.</p>
-            next_token: <p>If the number of plugin actions returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of plugin actions.</p>
-            max_results: <p>The maximum number of plugin actions to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application the plugin is attached to.</p>
+            plugin_id (str): <p>The identifier of the Amazon Q Business plugin.</p>
+            next_token (str, optional): <p>If the number of plugin actions returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of plugin actions.</p>
+            max_results (int, optional): <p>The maximum number of plugin actions to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2890,9 +2890,9 @@ class AsyncQBusinessClient:
         """<p>Lists configured Amazon Q Business actions for any plugin type—both built-in and custom.</p>
 
         Args:
-            plugin_type: <p>The type of the plugin.</p>
-            next_token: <p>If the number of plugins returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of plugins.</p>
-            max_results: <p>The maximum number of plugins to return.</p>
+            plugin_type (capo_qbusiness.types.plugin_type.PluginType): <p>The type of the plugin.</p>
+            next_token (str, optional): <p>If the number of plugins returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of plugins.</p>
+            max_results (int, optional): <p>The maximum number of plugins to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -2974,8 +2974,8 @@ class AsyncQBusinessClient:
         """<p>Lists metadata for all Amazon Q Business plugin types.</p>
 
         Args:
-            next_token: <p>If the metadata returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of metadata.</p>
-            max_results: <p>The maximum number of plugin metadata items to return.</p>
+            next_token (str, optional): <p>If the metadata returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of metadata.</p>
+            max_results (int, optional): <p>The maximum number of plugin metadata items to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3054,9 +3054,9 @@ class AsyncQBusinessClient:
         """<p> Lists all subscriptions created in an Amazon Q Business application. </p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the subscription.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business subscriptions.</p>
-            max_results: <p>The maximum number of Amazon Q Business subscriptions to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the subscription.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business subscriptions.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business subscriptions to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3137,7 +3137,7 @@ class AsyncQBusinessClient:
         """<p>Gets a list of tags associated with a specified resource. Amazon Q Business applications and data sources can have tags associated with them.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Q Business application or data source to get a list of tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Q Business application or data source to get a list of tags for.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3194,12 +3194,12 @@ class AsyncQBusinessClient:
         """<p>Enables your end user to provide feedback on their Amazon Q Business generated chat responses.</p>
 
         Args:
-            application_id: <p>The identifier of the application associated with the feedback.</p>
-            user_id: <p>The identifier of the user giving the feedback.</p>
-            conversation_id: <p>The identifier of the conversation the feedback is attached to.</p>
-            message_id: <p>The identifier of the chat message that the feedback was given for.</p>
-            message_copied_at: <p>The timestamp for when the feedback was recorded.</p>
-            message_usefulness: <p>The feedback usefulness value given by the user to the chat message.</p>
+            application_id (str): <p>The identifier of the application associated with the feedback.</p>
+            user_id (str, optional): <p>The identifier of the user giving the feedback.</p>
+            conversation_id (str): <p>The identifier of the conversation the feedback is attached to.</p>
+            message_id (str): <p>The identifier of the chat message that the feedback was given for.</p>
+            message_copied_at (datetime.datetime, optional): <p>The timestamp for when the feedback was recorded.</p>
+            message_usefulness (capo_qbusiness.types.message_usefulness_feedback.MessageUsefulnessFeedback, optional): <p>The feedback usefulness value given by the user to the chat message.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3263,12 +3263,12 @@ class AsyncQBusinessClient:
         """<p>Create, or updates, a mapping of users—who have access to a document—to groups.</p> <p>You can also map sub groups to groups. For example, the group "Company Intellectual Property Teams" includes sub groups "Research" and "Engineering". These sub groups include their own list of users or people who work in these teams. Only users who work in research and engineering, and therefore belong in the intellectual property group, can see top-secret company documents in their Amazon Q Business chat results.</p> <p>There are two options for creating groups, either passing group members inline or using an S3 file via the S3PathForGroupMembers field. For inline groups, there is a limit of 1000 members per group and for provided S3 files there is a limit of 100 thousand members. When creating a group using an S3 file, you provide both an S3 file and a <code>RoleArn</code> for Amazon Q Buisness to access the file.</p>
 
         Args:
-            application_id: <p>The identifier of the application in which the user and group mapping belongs.</p>
-            index_id: <p>The identifier of the index in which you want to map users to their groups.</p>
-            group_name: <p>The list that contains your users or sub groups that belong the same group. For example, the group "Company" includes the user "CEO" and the sub groups "Research", "Engineering", and "Sales and Marketing".</p>
-            data_source_id: <p>The identifier of the data source for which you want to map users to their groups. This is useful if a group is tied to multiple data sources, but you only want the group to access documents of a certain data source. For example, the groups "Research", "Engineering", and "Sales and Marketing" are all tied to the company's documents stored in the data sources Confluence and Salesforce. However, "Sales and Marketing" team only needs access to customer-related documents stored in Salesforce.</p>
-            type: <p>The type of the group.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that has access to the S3 file that contains your list of users that belong to a group.</p>
+            application_id (str): <p>The identifier of the application in which the user and group mapping belongs.</p>
+            index_id (str): <p>The identifier of the index in which you want to map users to their groups.</p>
+            group_name (str): <p>The list that contains your users or sub groups that belong the same group. For example, the group "Company" includes the user "CEO" and the sub groups "Research", "Engineering", and "Sales and Marketing".</p>
+            data_source_id (str, optional): <p>The identifier of the data source for which you want to map users to their groups. This is useful if a group is tied to multiple data sources, but you only want the group to access documents of a certain data source. For example, the groups "Research", "Engineering", and "Sales and Marketing" are all tied to the company's documents stored in the data sources Confluence and Salesforce. However, "Sales and Marketing" team only needs access to customer-related documents stored in Salesforce.</p>
+            type (capo_qbusiness.types.membership_type.MembershipType): <p>The type of the group.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role that has access to the S3 file that contains your list of users that belong to a group.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3335,11 +3335,11 @@ class AsyncQBusinessClient:
         """<p>Searches for relevant content in a Amazon Q Business application based on a query. This operation takes a search query text, the Amazon Q Business application identifier, and optional filters (such as content source and maximum results) as input. It returns a list of relevant content items, where each item includes the content text, the unique document identifier, the document title, the document URI, any relevant document attributes, and score attributes indicating the confidence level of the relevance.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application to search.</p>
-            query_text: <p>The text to search for.</p>
-            content_source: <p>The source of content to search in.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token for the next set of results. (You received this token from a previous call.)</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application to search.</p>
+            query_text (str): <p>The text to search for.</p>
+            content_source (capo_qbusiness.types.content_source.ContentSource): <p>The source of content to search in.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next set of results. (You received this token from a previous call.)</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3432,9 +3432,9 @@ class AsyncQBusinessClient:
         """<p>Starts a data source connector synchronization job. If a synchronization job is already in progress, Amazon Q Business returns a <code>ConflictException</code>.</p>
 
         Args:
-            data_source_id: <p> The identifier of the data source connector. </p>
-            application_id: <p>The identifier of Amazon Q Business application the data source is connected to.</p>
-            index_id: <p>The identifier of the index used with the data source connector.</p>
+            data_source_id (str): <p> The identifier of the data source connector. </p>
+            application_id (str): <p>The identifier of Amazon Q Business application the data source is connected to.</p>
+            index_id (str): <p>The identifier of the index used with the data source connector.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3490,9 +3490,9 @@ class AsyncQBusinessClient:
         """<p>Stops an Amazon Q Business data source connector synchronization job already in progress.</p>
 
         Args:
-            data_source_id: <p> The identifier of the data source connector. </p>
-            application_id: <p>The identifier of the Amazon Q Business application that the data source is connected to.</p>
-            index_id: <p>The identifier of the index used with the Amazon Q Business data source connector.</p>
+            data_source_id (str): <p> The identifier of the data source connector. </p>
+            application_id (str): <p>The identifier of the Amazon Q Business application that the data source is connected to.</p>
+            index_id (str): <p>The identifier of the index used with the Amazon Q Business data source connector.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3546,8 +3546,8 @@ class AsyncQBusinessClient:
         """<p>Adds the specified tag to the specified Amazon Q Business application or data source resource. If the tag already exists, the existing value is replaced with the new value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Q Business application or data source to tag.</p>
-            tags: <p>A list of tag keys to add to the Amazon Q Business application or data source. If a tag already exists, the existing value is replaced with the new value.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Q Business application or data source to tag.</p>
+            tags (list[capo_qbusiness.types.tag.Tag]): <p>A list of tag keys to add to the Amazon Q Business application or data source. If a tag already exists, the existing value is replaced with the new value.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3600,8 +3600,8 @@ class AsyncQBusinessClient:
         """<p>Removes a tag from an Amazon Q Business application or a data source.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Q Business application, or data source to remove the tag from.</p>
-            tag_keys: <p>A list of tag keys to remove from the Amazon Q Business application or data source. If a tag key does not exist on the resource, it is ignored.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Q Business application, or data source to remove the tag from.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the Amazon Q Business application or data source. If a tag key does not exist on the resource, it is ignored.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3674,15 +3674,15 @@ class AsyncQBusinessClient:
         """<p>Updates a set of chat controls configured for an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the application for which the chat controls are configured.</p>
-            client_token: <p>A token that you provide to identify the request to update a Amazon Q Business application chat configuration.</p>
-            response_scope: <p>The response scope configured for your application. This determines whether your application uses its retrieval augmented generation (RAG) system to generate answers only from your enterprise data, or also uses the large language models (LLM) knowledge to respons to end user questions in chat.</p>
-            orchestration_configuration: <p> The chat response orchestration settings for your application.</p>
-            blocked_phrases_configuration_update: <p>The phrases blocked from chat by your chat control configuration.</p>
-            topic_configurations_to_create_or_update: <p>The configured topic specific chat controls you want to update.</p>
-            topic_configurations_to_delete: <p>The configured topic specific chat controls you want to delete.</p>
-            creator_mode_configuration: <p>The configuration details for <code>CREATOR_MODE</code>.</p>
-            hallucination_reduction_configuration: <p> The hallucination reduction settings for your application.</p>
+            application_id (str): <p>The identifier of the application for which the chat controls are configured.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to update a Amazon Q Business application chat configuration.</p>
+            response_scope (capo_qbusiness.types.response_scope.ResponseScope, optional): <p>The response scope configured for your application. This determines whether your application uses its retrieval augmented generation (RAG) system to generate answers only from your enterprise data, or also uses the large language models (LLM) knowledge to respons to end user questions in chat.</p>
+            orchestration_configuration (capo_qbusiness.types.orchestration_configuration.OrchestrationConfiguration, optional): <p> The chat response orchestration settings for your application.</p>
+            blocked_phrases_configuration_update (capo_qbusiness.types.blocked_phrases_configuration_update.BlockedPhrasesConfigurationUpdate, optional): <p>The phrases blocked from chat by your chat control configuration.</p>
+            topic_configurations_to_create_or_update (list[capo_qbusiness.types.topic_configuration.TopicConfiguration], optional): <p>The configured topic specific chat controls you want to update.</p>
+            topic_configurations_to_delete (list[capo_qbusiness.types.topic_configuration.TopicConfiguration], optional): <p>The configured topic specific chat controls you want to delete.</p>
+            creator_mode_configuration (capo_qbusiness.types.creator_mode_configuration.CreatorModeConfiguration, optional): <p>The configuration details for <code>CREATOR_MODE</code>.</p>
+            hallucination_reduction_configuration (capo_qbusiness.types.hallucination_reduction_configuration.HallucinationReductionConfiguration, optional): <p> The hallucination reduction settings for your application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3761,11 +3761,11 @@ class AsyncQBusinessClient:
         """<p>Updates an existing chat response configuration in an Amazon Q Business application. This operation allows administrators to modify configuration settings, display name, and response parameters to refine how the system generates responses.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application containing the chat response configuration to update.</p>
-            chat_response_configuration_id: <p>The unique identifier of the chat response configuration to update within the specified application.</p>
-            display_name: <p>The new human-readable name to assign to the chat response configuration, making it easier to identify among multiple configurations.</p>
-            response_configurations: <p>The updated collection of response configuration settings that define how Amazon Q Business generates and formats responses to user queries.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This helps prevent the same update from being processed multiple times if retries occur.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application containing the chat response configuration to update.</p>
+            chat_response_configuration_id (str): <p>The unique identifier of the chat response configuration to update within the specified application.</p>
+            display_name (str, optional): <p>The new human-readable name to assign to the chat response configuration, making it easier to identify among multiple configurations.</p>
+            response_configurations (dict[capo_qbusiness.types.response_configuration_type.ResponseConfigurationType, capo_qbusiness.types.response_configuration.ResponseConfiguration]): <p>The updated collection of response configuration settings that define how Amazon Q Business generates and formats responses to user queries.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This helps prevent the same update from being processed multiple times if retries occur.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3825,9 +3825,9 @@ class AsyncQBusinessClient:
         """<p>Updates the pricing tier for an Amazon Q Business subscription. Upgrades are instant. Downgrades apply at the start of the next month. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see <a href="https://aws.amazon.com/q/business/pricing/">Amazon Q Business pricing</a>.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application where the subscription update should take effect.</p>
-            subscription_id: <p>The identifier of the Amazon Q Business subscription to be updated.</p>
-            type: <p>The type of the Amazon Q Business subscription to be updated.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application where the subscription update should take effect.</p>
+            subscription_id (str): <p>The identifier of the Amazon Q Business subscription to be updated.</p>
+            type (capo_qbusiness.types.subscription_type.SubscriptionType): <p>The type of the Amazon Q Business subscription to be updated.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3887,10 +3887,10 @@ class AsyncQBusinessClient:
         """<p>Updates a information associated with a user id.</p>
 
         Args:
-            application_id: <p>The identifier of the application the user is attached to.</p>
-            user_id: <p>The email id attached to the user.</p>
-            user_aliases_to_update: <p>The user aliases attached to the user id that are to be updated.</p>
-            user_aliases_to_delete: <p>The user aliases attached to the user id that are to be deleted.</p>
+            application_id (str): <p>The identifier of the application the user is attached to.</p>
+            user_id (str): <p>The email id attached to the user.</p>
+            user_aliases_to_update (list[capo_qbusiness.types.user_alias.UserAlias], optional): <p>The user aliases attached to the user id that are to be updated.</p>
+            user_aliases_to_delete (list[capo_qbusiness.types.user_alias.UserAlias], optional): <p>The user aliases attached to the user id that are to be deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -3978,20 +3978,20 @@ class AsyncQBusinessClient:
         """<p>Creates an Amazon Q Business application.</p> <note> <p>There are new tiers for Amazon Q Business. Not all features in Amazon Q Business Pro are also available in Amazon Q Business Lite. For information on what's included in Amazon Q Business Lite and what's included in Amazon Q Business Pro, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#user-sub-tiers">Amazon Q Business tiers</a>. You must use the Amazon Q Business console to assign subscription tiers to users. </p> <p>An Amazon Q Apps service linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html"> Using service-linked roles for Q Apps</a>.</p> <p>When you create an application, Amazon Q Business may securely transmit data for processing from your selected Amazon Web Services region, but within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            display_name: <p>A name for the Amazon Q Business application. </p>
-            role_arn: <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
-            identity_type: <p>The authentication type being used by a Amazon Q Business application.</p>
-            iam_identity_provider_arn: <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            client_ids_for_oidc: <p>The OIDC client ID for a Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application. </p>
-            encryption_configuration: <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
-            tags: <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
-            quick_sight_configuration: <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
+            display_name (str): <p>A name for the Amazon Q Business application. </p>
+            role_arn (str, optional): <p> The Amazon Resource Name (ARN) of an IAM role with permissions to access your Amazon CloudWatch logs and metrics. If this property is not specified, Amazon Q Business will create a <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles.html#slr-permissions">service linked role (SLR)</a> and use it as the application's role.</p>
+            identity_type (capo_qbusiness.types.identity_type.IdentityType, optional): <p>The authentication type being used by a Amazon Q Business application.</p>
+            iam_identity_provider_arn (str, optional): <p>The Amazon Resource Name (ARN) of an identity provider being used by an Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            client_ids_for_oidc (list[str], optional): <p>The OIDC client ID for a Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application. </p>
+            encryption_configuration (capo_qbusiness.types.encryption_configuration.EncryptionConfiguration, optional): <p>The identifier of the KMS key that is used to encrypt your data. Amazon Q Business doesn't support asymmetric keys.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize your Amazon Q Business application. You can also use tags to help control access to the application. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business application.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a> </p>
+            quick_sight_configuration (capo_qbusiness.types.quick_sight_configuration.QuickSightConfiguration, optional): <p>The Amazon Quick Suite configuration for an Amazon Q Business application that uses Quick Suite for authentication. This configuration is required if your application uses Quick Suite as the identity provider. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-quicksight-integrated-application.html">Creating an Amazon Quick Suite integrated application</a>.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4080,7 +4080,7 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4160,15 +4160,15 @@ class AsyncQBusinessClient:
         """<p>Updates an existing Amazon Q Business application.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note> <note> <p>An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when <code>QAppsConfiguration</code> is enabled in the request. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html">Using service-linked roles for Q Apps</a>. </p> </note>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            identity_center_instance_arn: <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
-            display_name: <p>A name for the Amazon Q Business application.</p>
-            description: <p>A description for the Amazon Q Business application.</p>
-            role_arn: <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
-            attachments_configuration: <p>An option to allow end users to upload files directly during chat.</p>
-            q_apps_configuration: <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
-            personalization_configuration: <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
-            auto_subscription_configuration: <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            identity_center_instance_arn (str, optional): <p> The Amazon Resource Name (ARN) of the IAM Identity Center instance you are either creating for—or connecting to—your Amazon Q Business application.</p>
+            display_name (str, optional): <p>A name for the Amazon Q Business application.</p>
+            description (str, optional): <p>A description for the Amazon Q Business application.</p>
+            role_arn (str, optional): <p>An Amazon Web Services Identity and Access Management (IAM) role that gives Amazon Q Business permission to access Amazon CloudWatch logs and metrics.</p>
+            attachments_configuration (capo_qbusiness.types.attachments_configuration.AttachmentsConfiguration, optional): <p>An option to allow end users to upload files directly during chat.</p>
+            q_apps_configuration (capo_qbusiness.types.q_apps_configuration.QAppsConfiguration, optional): <p>An option to allow end users to create and use Amazon Q Apps in the web experience.</p>
+            personalization_configuration (capo_qbusiness.types.personalization_configuration.PersonalizationConfiguration, optional): <p>Configuration information about chat response personalization. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/personalizing-chat-responses.html">Personalizing chat responses</a>.</p>
+            auto_subscription_configuration (capo_qbusiness.types.auto_subscription_configuration.AutoSubscriptionConfiguration, optional): <p>An option to enable updating the default subscription type assigned to an Amazon Q Business application using IAM identity federation for user management.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4235,7 +4235,7 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4289,8 +4289,8 @@ class AsyncQBusinessClient:
         """<p>Lists Amazon Q Business applications.</p> <note> <p>Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html">Cross region inference in Amazon Q Business</a>.</p> </note>
 
         Args:
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
-            max_results: <p>The maximum number of Amazon Q Business applications to return.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business applications.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business applications to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4375,13 +4375,13 @@ class AsyncQBusinessClient:
         """<p>Creates a new data accessor for an ISV to access data from a Amazon Q Business application. The data accessor is an entity that represents the ISV's access to the Amazon Q Business application's data. It includes the IAM role ARN for the ISV, a friendly name, and a set of action configurations that define the specific actions the ISV is allowed to perform and any associated data filters. When the data accessor is created, an IAM Identity Center application is also created to manage the ISV's identity and authentication for accessing the Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            principal: <p>The Amazon Resource Name (ARN) of the IAM role for the ISV that will be accessing the data.</p>
-            action_configurations: <p>A list of action configurations specifying the allowed actions and any associated filters.</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure idempotency of the request.</p>
-            display_name: <p>A friendly name for the data accessor.</p>
-            authentication_detail: <p>The authentication configuration details for the data accessor. This specifies how the ISV will authenticate when accessing data through this data accessor.</p>
-            tags: <p>The tags to associate with the data accessor.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            principal (str): <p>The Amazon Resource Name (ARN) of the IAM role for the ISV that will be accessing the data.</p>
+            action_configurations (list[capo_qbusiness.types.action_configuration.ActionConfiguration]): <p>A list of action configurations specifying the allowed actions and any associated filters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure idempotency of the request.</p>
+            display_name (str): <p>A friendly name for the data accessor.</p>
+            authentication_detail (capo_qbusiness.types.data_accessor_authentication_detail.DataAccessorAuthenticationDetail, optional): <p>The authentication configuration details for the data accessor. This specifies how the ISV will authenticate when accessing data through this data accessor.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>The tags to associate with the data accessor.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4454,8 +4454,8 @@ class AsyncQBusinessClient:
         """<p>Retrieves information about a specified data accessor. This operation returns details about the data accessor, including its display name, unique identifier, Amazon Resource Name (ARN), the associated Amazon Q Business application and IAM Identity Center application, the IAM role for the ISV, the action configurations, and the timestamps for when the data accessor was created and last updated.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            data_accessor_id: <p>The unique identifier of the data accessor to retrieve.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            data_accessor_id (str): <p>The unique identifier of the data accessor to retrieve.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4526,11 +4526,11 @@ class AsyncQBusinessClient:
         """<p>Updates an existing data accessor. This operation allows modifying the action configurations (the allowed actions and associated filters) and the display name of the data accessor. It does not allow changing the IAM role associated with the data accessor or other core properties of the data accessor.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            data_accessor_id: <p>The unique identifier of the data accessor to update.</p>
-            action_configurations: <p>The updated list of action configurations specifying the allowed actions and any associated filters.</p>
-            authentication_detail: <p>The updated authentication configuration details for the data accessor. This specifies how the ISV will authenticate when accessing data through this data accessor.</p>
-            display_name: <p>The updated friendly name for the data accessor.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            data_accessor_id (str): <p>The unique identifier of the data accessor to update.</p>
+            action_configurations (list[capo_qbusiness.types.action_configuration.ActionConfiguration]): <p>The updated list of action configurations specifying the allowed actions and any associated filters.</p>
+            authentication_detail (capo_qbusiness.types.data_accessor_authentication_detail.DataAccessorAuthenticationDetail, optional): <p>The updated authentication configuration details for the data accessor. This specifies how the ISV will authenticate when accessing data through this data accessor.</p>
+            display_name (str, optional): <p>The updated friendly name for the data accessor.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4600,8 +4600,8 @@ class AsyncQBusinessClient:
         """<p>Deletes a specified data accessor. This operation permanently removes the data accessor and its associated IAM Identity Center application. Any access granted to the ISV through this data accessor will be revoked.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            data_accessor_id: <p>The unique identifier of the data accessor to delete.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            data_accessor_id (str): <p>The unique identifier of the data accessor to delete.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4659,9 +4659,9 @@ class AsyncQBusinessClient:
         """<p>Lists the data accessors for a Amazon Q Business application. This operation returns a paginated list of data accessor summaries, including the friendly name, unique identifier, ARN, associated IAM role, and creation/update timestamps for each data accessor.</p>
 
         Args:
-            application_id: <p>The unique identifier of the Amazon Q Business application.</p>
-            next_token: <p>The token for the next set of results. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            application_id (str): <p>The unique identifier of the Amazon Q Business application.</p>
+            next_token (str, optional): <p>The token for the next set of results. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4761,13 +4761,13 @@ class AsyncQBusinessClient:
         """<p>Creates an Amazon Q Business index.</p> <p>To determine if index creation has completed, check the <code>Status</code> field returned from a call to <code>DescribeIndex</code>. The <code>Status</code> field is set to <code>ACTIVE</code> when the index is ready to use.</p> <p>Once the index is active, you can index your documents using the <a href="https://docs.aws.amazon.com/amazonq/latest/api-reference/API_BatchPutDocument.html"> <code>BatchPutDocument</code> </a> API or the <a href="https://docs.aws.amazon.com/amazonq/latest/api-reference/API_CreateDataSource.html"> <code>CreateDataSource</code> </a> API.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application using the index.</p>
-            display_name: <p>A name for the Amazon Q Business index.</p>
-            description: <p>A description for the Amazon Q Business index.</p>
-            type: <p>The index type that's suitable for your needs. For more information on what's included in each type of index, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#index-tiers">Amazon Q Business tiers</a>.</p>
-            tags: <p>A list of key-value pairs that identify or categorize the index. You can also use tags to help control access to the index. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            capacity_configuration: <p>The capacity units you want to provision for your index. You can add and remove capacity to fit your usage needs.</p>
-            client_token: <p>A token that you provide to identify the request to create an index. Multiple calls to the <code>CreateIndex</code> API with the same client token will create only one index.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application using the index.</p>
+            display_name (str): <p>A name for the Amazon Q Business index.</p>
+            description (str, optional): <p>A description for the Amazon Q Business index.</p>
+            type (capo_qbusiness.types.index_type.IndexType, optional): <p>The index type that's suitable for your needs. For more information on what's included in each type of index, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#index-tiers">Amazon Q Business tiers</a>.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize the index. You can also use tags to help control access to the index. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            capacity_configuration (capo_qbusiness.types.index_capacity_configuration.IndexCapacityConfiguration, optional): <p>The capacity units you want to provision for your index. You can add and remove capacity to fit your usage needs.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create an index. Multiple calls to the <code>CreateIndex</code> API with the same client token will create only one index.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4832,8 +4832,8 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing Amazon Q Business index.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application connected to the index.</p>
-            index_id: <p>The identifier of the Amazon Q Business index you want information on.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application connected to the index.</p>
+            index_id (str): <p>The identifier of the Amazon Q Business index you want information on.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4895,12 +4895,12 @@ class AsyncQBusinessClient:
         """<p>Updates an Amazon Q Business index.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application connected to the index.</p>
-            index_id: <p>The identifier of the Amazon Q Business index.</p>
-            display_name: <p>The name of the Amazon Q Business index.</p>
-            description: <p>The description of the Amazon Q Business index.</p>
-            capacity_configuration: <p>The storage capacity units you want to provision for your Amazon Q Business index. You can add and remove capacity to fit your usage needs.</p>
-            document_attribute_configurations: <p>Configuration information for document metadata or fields. Document metadata are fields or attributes associated with your documents. For example, the company department name associated with each document. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/doc-attributes-types.html#doc-attributes">Understanding document attributes</a>.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application connected to the index.</p>
+            index_id (str): <p>The identifier of the Amazon Q Business index.</p>
+            display_name (str, optional): <p>The name of the Amazon Q Business index.</p>
+            description (str, optional): <p>The description of the Amazon Q Business index.</p>
+            capacity_configuration (capo_qbusiness.types.index_capacity_configuration.IndexCapacityConfiguration, optional): <p>The storage capacity units you want to provision for your Amazon Q Business index. You can add and remove capacity to fit your usage needs.</p>
+            document_attribute_configurations (list[capo_qbusiness.types.document_attribute_configuration.DocumentAttributeConfiguration], optional): <p>Configuration information for document metadata or fields. Document metadata are fields or attributes associated with your documents. For example, the company department name associated with each document. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/doc-attributes-types.html#doc-attributes">Understanding document attributes</a>.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -4964,8 +4964,8 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business index.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application the Amazon Q Business index is linked to.</p>
-            index_id: <p>The identifier of the Amazon Q Business index.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application the Amazon Q Business index is linked to.</p>
+            index_id (str): <p>The identifier of the Amazon Q Business index.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5021,9 +5021,9 @@ class AsyncQBusinessClient:
         """<p>Lists the Amazon Q Business indices you have created.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application connected to the index.</p>
-            next_token: <p>If the maxResults response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business indices.</p>
-            max_results: <p>The maximum number of indices to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application connected to the index.</p>
+            next_token (str, optional): <p>If the maxResults response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business indices.</p>
+            max_results (int, optional): <p>The maximum number of indices to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5122,17 +5122,17 @@ class AsyncQBusinessClient:
         """<p>Creates a data source connector for an Amazon Q Business application.</p> <p> <code>CreateDataSource</code> is a synchronous operation. The operation returns 200 if the data source was successfully created. Otherwise, an exception is raised.</p>
 
         Args:
-            application_id: <p> The identifier of the Amazon Q Business application the data source will be attached to.</p>
-            index_id: <p>The identifier of the index that you want to use with the data source connector.</p>
-            display_name: <p>A name for the data source connector.</p>
-            configuration: <p>Configuration information to connect your data source repository to Amazon Q Business. Use this parameter to provide a JSON schema with configuration information specific to your data source connector.</p> <p>Each data source has a JSON schema provided by Amazon Q Business that you must use. For example, the Amazon S3 and Web Crawler connectors require the following JSON schemas:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html">Amazon S3 JSON schema</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html">Web Crawler JSON schema</a> </p> </li> </ul> <p>You can find configuration templates for your specific data source using the following steps:</p> <ol> <li> <p>Navigate to the <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html">Supported connectors</a> page in the Amazon Q Business User Guide, and select the data source of your choice.</p> </li> <li> <p>Then, from your specific data source connector page, select <b>Using the API</b>. You will find the JSON schema for your data source, including parameter descriptions, in this section.</p> </li> </ol>
-            vpc_configuration: <p>Configuration information for an Amazon VPC (Virtual Private Cloud) to connect to your data source. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connector-vpc.html">Using Amazon VPC with Amazon Q Business connectors</a>.</p>
-            description: <p>A description for the data source connector.</p>
-            tags: <p>A list of key-value pairs that identify or categorize the data source connector. You can also use tags to help control access to the data source connector. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            sync_schedule: <p>Sets the frequency for Amazon Q Business to check the documents in your data source repository and update your index. If you don't set a schedule, Amazon Q Business won't periodically update the index.</p> <p>Specify a <code>cron-</code> format schedule string or an empty string to indicate that the index is updated on demand. You can't specify the <code>Schedule</code> parameter when the <code>Type</code> parameter is set to <code>CUSTOM</code>. If you do, you receive a <code>ValidationException</code> exception. </p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the data source and required resources. This field is required for all connector types except custom connectors, where it is optional.</p>
-            client_token: <p>A token you provide to identify a request to create a data source connector. Multiple calls to the <code>CreateDataSource</code> API with the same client token will create only one data source connector. </p>
-            media_extraction_configuration: <p>The configuration for extracting information from media in documents during ingestion.</p>
+            application_id (str): <p> The identifier of the Amazon Q Business application the data source will be attached to.</p>
+            index_id (str): <p>The identifier of the index that you want to use with the data source connector.</p>
+            display_name (str): <p>A name for the data source connector.</p>
+            configuration (object): <p>Configuration information to connect your data source repository to Amazon Q Business. Use this parameter to provide a JSON schema with configuration information specific to your data source connector.</p> <p>Each data source has a JSON schema provided by Amazon Q Business that you must use. For example, the Amazon S3 and Web Crawler connectors require the following JSON schemas:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html">Amazon S3 JSON schema</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html">Web Crawler JSON schema</a> </p> </li> </ul> <p>You can find configuration templates for your specific data source using the following steps:</p> <ol> <li> <p>Navigate to the <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html">Supported connectors</a> page in the Amazon Q Business User Guide, and select the data source of your choice.</p> </li> <li> <p>Then, from your specific data source connector page, select <b>Using the API</b>. You will find the JSON schema for your data source, including parameter descriptions, in this section.</p> </li> </ol>
+            vpc_configuration (capo_qbusiness.types.data_source_vpc_configuration.DataSourceVpcConfiguration, optional): <p>Configuration information for an Amazon VPC (Virtual Private Cloud) to connect to your data source. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connector-vpc.html">Using Amazon VPC with Amazon Q Business connectors</a>.</p>
+            description (str, optional): <p>A description for the data source connector.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize the data source connector. You can also use tags to help control access to the data source connector. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            sync_schedule (str, optional): <p>Sets the frequency for Amazon Q Business to check the documents in your data source repository and update your index. If you don't set a schedule, Amazon Q Business won't periodically update the index.</p> <p>Specify a <code>cron-</code> format schedule string or an empty string to indicate that the index is updated on demand. You can't specify the <code>Schedule</code> parameter when the <code>Type</code> parameter is set to <code>CUSTOM</code>. If you do, you receive a <code>ValidationException</code> exception. </p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the data source and required resources. This field is required for all connector types except custom connectors, where it is optional.</p>
+            client_token (str, optional): <p>A token you provide to identify a request to create a data source connector. Multiple calls to the <code>CreateDataSource</code> API with the same client token will create only one data source connector. </p>
+            media_extraction_configuration (capo_qbusiness.types.media_extraction_configuration.MediaExtractionConfiguration, optional): <p>The configuration for extracting information from media in documents during ingestion.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5208,9 +5208,9 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing Amazon Q Business data source connector.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application.</p>
-            index_id: <p>The identfier of the index used with the data source connector.</p>
-            data_source_id: <p>The identifier of the data source connector.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application.</p>
+            index_id (str): <p>The identfier of the index used with the data source connector.</p>
+            data_source_id (str): <p>The identifier of the data source connector.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5284,14 +5284,14 @@ class AsyncQBusinessClient:
         """<p>Updates an existing Amazon Q Business data source connector.</p>
 
         Args:
-            application_id: <p> The identifier of the Amazon Q Business application the data source is attached to.</p>
-            index_id: <p>The identifier of the index attached to the data source connector.</p>
-            data_source_id: <p>The identifier of the data source connector.</p>
-            display_name: <p>A name of the data source connector.</p>
-            description: <p>The description of the data source connector.</p>
-            sync_schedule: <p>The chosen update frequency for your data source.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the data source and required resources.</p>
-            media_extraction_configuration: <p>The configuration for extracting information from media in documents for your data source.</p>
+            application_id (str): <p> The identifier of the Amazon Q Business application the data source is attached to.</p>
+            index_id (str): <p>The identifier of the index attached to the data source connector.</p>
+            data_source_id (str): <p>The identifier of the data source connector.</p>
+            display_name (str, optional): <p>A name of the data source connector.</p>
+            description (str, optional): <p>The description of the data source connector.</p>
+            sync_schedule (str, optional): <p>The chosen update frequency for your data source.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the data source and required resources.</p>
+            media_extraction_configuration (capo_qbusiness.types.media_extraction_configuration.MediaExtractionConfiguration, optional): <p>The configuration for extracting information from media in documents for your data source.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5364,9 +5364,9 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business data source connector. While the data source is being deleted, the <code>Status</code> field returned by a call to the <code>DescribeDataSource</code> API is set to <code>DELETING</code>. </p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application used with the data source connector.</p>
-            index_id: <p>The identifier of the index used with the data source connector.</p>
-            data_source_id: <p>The identifier of the data source connector that you want to delete. </p>
+            application_id (str): <p>The identifier of the Amazon Q Business application used with the data source connector.</p>
+            index_id (str): <p>The identifier of the index used with the data source connector.</p>
+            data_source_id (str): <p>The identifier of the data source connector that you want to delete. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5424,10 +5424,10 @@ class AsyncQBusinessClient:
         """<p>Lists the Amazon Q Business data source connectors that you have created.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the data source connectors.</p>
-            index_id: <p>The identifier of the index used with one or more data source connectors.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business data source connectors.</p>
-            max_results: <p>The maximum number of data source connectors to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the data source connectors.</p>
+            index_id (str): <p>The identifier of the index used with one or more data source connectors.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business data source connectors.</p>
+            max_results (int, optional): <p>The maximum number of data source connectors to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5519,13 +5519,13 @@ class AsyncQBusinessClient:
         """<p>Creates an Amazon Q Business plugin.</p>
 
         Args:
-            application_id: <p>The identifier of the application that will contain the plugin.</p>
-            display_name: <p>A the name for your plugin.</p>
-            type: <p>The type of plugin you want to create.</p>
-            server_url: <p>The source URL used for plugin configuration.</p>
-            custom_plugin_configuration: <p>Contains configuration for a custom plugin.</p>
-            tags: <p>A list of key-value pairs that identify or categorize the data source connector. You can also use tags to help control access to the data source connector. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business plugin.</p>
+            application_id (str): <p>The identifier of the application that will contain the plugin.</p>
+            display_name (str): <p>A the name for your plugin.</p>
+            type (capo_qbusiness.types.plugin_type.PluginType): <p>The type of plugin you want to create.</p>
+            server_url (str, optional): <p>The source URL used for plugin configuration.</p>
+            custom_plugin_configuration (capo_qbusiness.types.custom_plugin_configuration.CustomPluginConfiguration, optional): <p>Contains configuration for a custom plugin.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize the data source connector. You can also use tags to help control access to the data source connector. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business plugin.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5598,8 +5598,8 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing Amazon Q Business plugin.</p>
 
         Args:
-            application_id: <p>The identifier of the application which contains the plugin.</p>
-            plugin_id: <p>The identifier of the plugin.</p>
+            application_id (str): <p>The identifier of the application which contains the plugin.</p>
+            plugin_id (str): <p>The identifier of the plugin.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5668,13 +5668,13 @@ class AsyncQBusinessClient:
         """<p>Updates an Amazon Q Business plugin.</p>
 
         Args:
-            application_id: <p>The identifier of the application the plugin is attached to.</p>
-            plugin_id: <p>The identifier of the plugin.</p>
-            display_name: <p>The name of the plugin.</p>
-            state: <p>The status of the plugin. </p>
-            server_url: <p>The source URL used for plugin configuration.</p>
-            custom_plugin_configuration: <p>The configuration for a custom plugin.</p>
-            auth_configuration: <p>The authentication configuration the plugin is using.</p>
+            application_id (str): <p>The identifier of the application the plugin is attached to.</p>
+            plugin_id (str): <p>The identifier of the plugin.</p>
+            display_name (str, optional): <p>The name of the plugin.</p>
+            state (capo_qbusiness.types.plugin_state.PluginState, optional): <p>The status of the plugin. </p>
+            server_url (str, optional): <p>The source URL used for plugin configuration.</p>
+            custom_plugin_configuration (capo_qbusiness.types.custom_plugin_configuration.CustomPluginConfiguration, optional): <p>The configuration for a custom plugin.</p>
+            auth_configuration (capo_qbusiness.types.plugin_auth_configuration.PluginAuthConfiguration, optional): <p>The authentication configuration the plugin is using.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5746,8 +5746,8 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business plugin.</p>
 
         Args:
-            application_id: <p>The identifier the application attached to the Amazon Q Business plugin.</p>
-            plugin_id: <p>The identifier of the plugin being deleted.</p>
+            application_id (str): <p>The identifier the application attached to the Amazon Q Business plugin.</p>
+            plugin_id (str): <p>The identifier of the plugin being deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5803,9 +5803,9 @@ class AsyncQBusinessClient:
         """<p>Lists configured Amazon Q Business plugins.</p>
 
         Args:
-            application_id: <p>The identifier of the application the plugin is attached to.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of plugins.</p>
-            max_results: <p>The maximum number of documents to return.</p>
+            application_id (str): <p>The identifier of the application the plugin is attached to.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of plugins.</p>
+            max_results (int, optional): <p>The maximum number of documents to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5891,12 +5891,12 @@ class AsyncQBusinessClient:
         """<p>Adds a retriever to your Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of your Amazon Q Business application.</p>
-            type: <p>The type of retriever you are using.</p>
-            display_name: <p>The name of your retriever.</p>
-            role_arn: <p>The ARN of an IAM role used by Amazon Q Business to access the basic authentication credentials stored in a Secrets Manager secret.</p>
-            client_token: <p>A token that you provide to identify the request to create your Amazon Q Business application retriever.</p>
-            tags: <p>A list of key-value pairs that identify or categorize the retriever. You can also use tags to help control access to the retriever. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            application_id (str): <p>The identifier of your Amazon Q Business application.</p>
+            type (capo_qbusiness.types.retriever_type.RetrieverType): <p>The type of retriever you are using.</p>
+            display_name (str): <p>The name of your retriever.</p>
+            role_arn (str, optional): <p>The ARN of an IAM role used by Amazon Q Business to access the basic authentication credentials stored in a Secrets Manager secret.</p>
+            client_token (str, optional): <p>A token that you provide to identify the request to create your Amazon Q Business application retriever.</p>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize the retriever. You can also use tags to help control access to the retriever. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -5959,8 +5959,8 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing retriever used by an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application using the retriever.</p>
-            retriever_id: <p>The identifier of the retriever.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application using the retriever.</p>
+            retriever_id (str): <p>The identifier of the retriever.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6019,10 +6019,10 @@ class AsyncQBusinessClient:
         """<p>Updates the retriever used for your Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of your Amazon Q Business application.</p>
-            retriever_id: <p>The identifier of your retriever.</p>
-            display_name: <p>The name of your retriever.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the retriever and required resources. </p>
+            application_id (str): <p>The identifier of your Amazon Q Business application.</p>
+            retriever_id (str): <p>The identifier of your retriever.</p>
+            display_name (str, optional): <p>The name of your retriever.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role with permission to access the retriever and required resources. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6082,8 +6082,8 @@ class AsyncQBusinessClient:
         """<p>Deletes the retriever used by an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application using the retriever.</p>
-            retriever_id: <p>The identifier of the retriever being deleted.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application using the retriever.</p>
+            retriever_id (str): <p>The identifier of the retriever being deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6139,9 +6139,9 @@ class AsyncQBusinessClient:
         """<p>Lists the retriever used by an Amazon Q Business application.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application using the retriever.</p>
-            next_token: <p>If the number of retrievers returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of retrievers.</p>
-            max_results: <p>The maximum number of retrievers returned.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application using the retriever.</p>
+            next_token (str, optional): <p>If the number of retrievers returned exceeds <code>maxResults</code>, Amazon Q Business returns a next token as a pagination token to retrieve the next set of retrievers.</p>
+            max_results (int, optional): <p>The maximum number of retrievers returned.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6248,18 +6248,18 @@ class AsyncQBusinessClient:
         """<p>Creates an Amazon Q Business web experience.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business web experience.</p>
-            title: <p>The title for your Amazon Q Business web experience.</p>
-            subtitle: <p>A subtitle to personalize your Amazon Q Business web experience.</p>
-            welcome_message: <p>The customized welcome message for end users of an Amazon Q Business web experience.</p>
-            sample_prompts_control_mode: <p>Determines whether sample prompts are enabled in the web experience for an end user.</p>
-            origins: <p>Sets the website domain origins that are allowed to embed the Amazon Q Business web experience. The <i>domain origin</i> refers to the base URL for accessing a website including the protocol (<code>http/https</code>), the domain name, and the port number (if specified). </p> <note> <p>You must only submit a <i>base URL</i> and not a full path. For example, <code>https://docs.aws.amazon.com</code>.</p> </note>
-            role_arn: <p>The Amazon Resource Name (ARN) of the service role attached to your web experience.</p> <note> <p>The <code>roleArn</code> parameter is required when your Amazon Q Business application is created with IAM Identity Center. It is not required for SAML-based applications.</p> </note>
-            tags: <p>A list of key-value pairs that identify or categorize your Amazon Q Business web experience. You can also use tags to help control access to the web experience. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
-            client_token: <p>A token you provide to identify a request to create an Amazon Q Business web experience. </p>
-            identity_provider_configuration: <p>Information about the identity provider (IdP) used to authenticate end users of an Amazon Q Business web experience.</p>
-            browser_extension_configuration: <p>The browser extension configuration for an Amazon Q Business web experience.</p> <note> <p> For Amazon Q Business application using external OIDC-compliant identity providers (IdPs). The IdP administrator must add the browser extension sign-in redirect URLs to the IdP application. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html">Configure external OIDC identity provider for your browser extensions.</a>. </p> </note>
-            customization_configuration: <p>Sets the custom logo, favicon, font, and color used in the Amazon Q web experience. </p>
+            application_id (str): <p>The identifier of the Amazon Q Business web experience.</p>
+            title (str, optional): <p>The title for your Amazon Q Business web experience.</p>
+            subtitle (str, optional): <p>A subtitle to personalize your Amazon Q Business web experience.</p>
+            welcome_message (str, optional): <p>The customized welcome message for end users of an Amazon Q Business web experience.</p>
+            sample_prompts_control_mode (capo_qbusiness.types.web_experience_sample_prompts_control_mode.WebExperienceSamplePromptsControlMode, optional): <p>Determines whether sample prompts are enabled in the web experience for an end user.</p>
+            origins (list[str], optional): <p>Sets the website domain origins that are allowed to embed the Amazon Q Business web experience. The <i>domain origin</i> refers to the base URL for accessing a website including the protocol (<code>http/https</code>), the domain name, and the port number (if specified). </p> <note> <p>You must only submit a <i>base URL</i> and not a full path. For example, <code>https://docs.aws.amazon.com</code>.</p> </note>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the service role attached to your web experience.</p> <note> <p>The <code>roleArn</code> parameter is required when your Amazon Q Business application is created with IAM Identity Center. It is not required for SAML-based applications.</p> </note>
+            tags (list[capo_qbusiness.types.tag.Tag], optional): <p>A list of key-value pairs that identify or categorize your Amazon Q Business web experience. You can also use tags to help control access to the web experience. Tag keys and values can consist of Unicode letters, digits, white space, and any of the following symbols: _ . : / = + - @.</p>
+            client_token (str, optional): <p>A token you provide to identify a request to create an Amazon Q Business web experience. </p>
+            identity_provider_configuration (capo_qbusiness.types.identity_provider_configuration.IdentityProviderConfiguration, optional): <p>Information about the identity provider (IdP) used to authenticate end users of an Amazon Q Business web experience.</p>
+            browser_extension_configuration (capo_qbusiness.types.browser_extension_configuration.BrowserExtensionConfiguration, optional): <p>The browser extension configuration for an Amazon Q Business web experience.</p> <note> <p> For Amazon Q Business application using external OIDC-compliant identity providers (IdPs). The IdP administrator must add the browser extension sign-in redirect URLs to the IdP application. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html">Configure external OIDC identity provider for your browser extensions.</a>. </p> </note>
+            customization_configuration (capo_qbusiness.types.customization_configuration.CustomizationConfiguration, optional): <p>Sets the custom logo, favicon, font, and color used in the Amazon Q web experience. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6335,8 +6335,8 @@ class AsyncQBusinessClient:
         """<p>Gets information about an existing Amazon Q Business web experience.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the web experience.</p>
-            web_experience_id: <p>The identifier of the Amazon Q Business web experience. </p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the web experience.</p>
+            web_experience_id (str): <p>The identifier of the Amazon Q Business web experience. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6416,18 +6416,18 @@ class AsyncQBusinessClient:
         """<p>Updates an Amazon Q Business web experience. </p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application attached to the web experience.</p>
-            web_experience_id: <p>The identifier of the Amazon Q Business web experience.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the role with permission to access the Amazon Q Business web experience and required resources.</p>
-            authentication_configuration: <p>The authentication configuration of the Amazon Q Business web experience.</p>
-            title: <p>The title of the Amazon Q Business web experience.</p>
-            subtitle: <p>The subtitle of the Amazon Q Business web experience.</p>
-            welcome_message: <p>A customized welcome message for an end user in an Amazon Q Business web experience.</p>
-            sample_prompts_control_mode: <p>Determines whether sample prompts are enabled in the web experience for an end user.</p>
-            identity_provider_configuration: <p>Information about the identity provider (IdP) used to authenticate end users of an Amazon Q Business web experience.</p>
-            origins: <p>Updates the website domain origins that are allowed to embed the Amazon Q Business web experience. The <i>domain origin</i> refers to the <i>base URL</i> for accessing a website including the protocol (<code>http/https</code>), the domain name, and the port number (if specified).</p> <note> <ul> <li> <p>Any values except <code>null</code> submitted as part of this update will replace all previous values.</p> </li> <li> <p>You must only submit a <i>base URL</i> and not a full path. For example, <code>https://docs.aws.amazon.com</code>.</p> </li> </ul> </note>
-            browser_extension_configuration: <p>The browser extension configuration for an Amazon Q Business web experience.</p> <note> <p> For Amazon Q Business application using external OIDC-compliant identity providers (IdPs). The IdP administrator must add the browser extension sign-in redirect URLs to the IdP application. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html">Configure external OIDC identity provider for your browser extensions.</a>. </p> </note>
-            customization_configuration: <p>Updates the custom logo, favicon, font, and color used in the Amazon Q web experience. </p>
+            application_id (str): <p>The identifier of the Amazon Q Business application attached to the web experience.</p>
+            web_experience_id (str): <p>The identifier of the Amazon Q Business web experience.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the role with permission to access the Amazon Q Business web experience and required resources.</p>
+            authentication_configuration (capo_qbusiness.types.web_experience_auth_configuration.WebExperienceAuthConfiguration, optional): <p>The authentication configuration of the Amazon Q Business web experience.</p>
+            title (str, optional): <p>The title of the Amazon Q Business web experience.</p>
+            subtitle (str, optional): <p>The subtitle of the Amazon Q Business web experience.</p>
+            welcome_message (str, optional): <p>A customized welcome message for an end user in an Amazon Q Business web experience.</p>
+            sample_prompts_control_mode (capo_qbusiness.types.web_experience_sample_prompts_control_mode.WebExperienceSamplePromptsControlMode, optional): <p>Determines whether sample prompts are enabled in the web experience for an end user.</p>
+            identity_provider_configuration (capo_qbusiness.types.identity_provider_configuration.IdentityProviderConfiguration, optional): <p>Information about the identity provider (IdP) used to authenticate end users of an Amazon Q Business web experience.</p>
+            origins (list[str], optional): <p>Updates the website domain origins that are allowed to embed the Amazon Q Business web experience. The <i>domain origin</i> refers to the <i>base URL</i> for accessing a website including the protocol (<code>http/https</code>), the domain name, and the port number (if specified).</p> <note> <ul> <li> <p>Any values except <code>null</code> submitted as part of this update will replace all previous values.</p> </li> <li> <p>You must only submit a <i>base URL</i> and not a full path. For example, <code>https://docs.aws.amazon.com</code>.</p> </li> </ul> </note>
+            browser_extension_configuration (capo_qbusiness.types.browser_extension_configuration.BrowserExtensionConfiguration, optional): <p>The browser extension configuration for an Amazon Q Business web experience.</p> <note> <p> For Amazon Q Business application using external OIDC-compliant identity providers (IdPs). The IdP administrator must add the browser extension sign-in redirect URLs to the IdP application. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html">Configure external OIDC identity provider for your browser extensions.</a>. </p> </note>
+            customization_configuration (capo_qbusiness.types.customization_configuration.CustomizationConfiguration, optional): <p>Updates the custom logo, favicon, font, and color used in the Amazon Q web experience. </p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6500,8 +6500,8 @@ class AsyncQBusinessClient:
         """<p>Deletes an Amazon Q Business web experience.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the Amazon Q Business web experience.</p>
-            web_experience_id: <p>The identifier of the Amazon Q Business web experience being deleted.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the Amazon Q Business web experience.</p>
+            web_experience_id (str): <p>The identifier of the Amazon Q Business web experience being deleted.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>
@@ -6559,9 +6559,9 @@ class AsyncQBusinessClient:
         """<p>Lists one or more Amazon Q Business Web Experiences.</p>
 
         Args:
-            application_id: <p>The identifier of the Amazon Q Business application linked to the listed web experiences.</p>
-            next_token: <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business conversations.</p>
-            max_results: <p>The maximum number of Amazon Q Business Web Experiences to return.</p>
+            application_id (str): <p>The identifier of the Amazon Q Business application linked to the listed web experiences.</p>
+            next_token (str, optional): <p>If the <code>maxResults</code> response was incomplete because there is more data to retrieve, Amazon Q Business returns a pagination token in the response. You can use this pagination token to retrieve the next set of Amazon Q Business conversations.</p>
+            max_results (int, optional): <p>The maximum number of Amazon Q Business Web Experiences to return.</p>
 
         Raises:
             capo_qbusiness.errors.access_denied_exception.AccessDeniedException: <p> You don't have access to perform this action. Make sure you have the required permission policies and user accounts and try again.</p>

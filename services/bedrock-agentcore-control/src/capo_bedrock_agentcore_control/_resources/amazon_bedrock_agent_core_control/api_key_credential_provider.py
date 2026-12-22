@@ -65,11 +65,11 @@ class ApiKeyCredentialProvider:
         """<p>Creates a new API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider. The name must be unique within your account.</p>
-            api_key: <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-            tags: <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the API key credential provider. The name must be unique within your account.</p>
+            api_key (str, optional): <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -144,7 +144,7 @@ class ApiKeyCredentialProvider:
         """<p>Retrieves information about an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to retrieve.</p>
+            name (str): <p>The name of the API key credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -204,10 +204,10 @@ class ApiKeyCredentialProvider:
         """<p>Updates an existing API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to update.</p>
-            api_key: <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            name (str): <p>The name of the API key credential provider to update.</p>
+            api_key (str, optional): <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -279,7 +279,7 @@ class ApiKeyCredentialProvider:
         """<p>Deletes an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to delete.</p>
+            name (str): <p>The name of the API key credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -332,8 +332,8 @@ class ApiKeyCredentialProvider:
         """<p>Lists all API key credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -400,11 +400,11 @@ class AsyncApiKeyCredentialProvider:
         """<p>Creates a new API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider. The name must be unique within your account.</p>
-            api_key: <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-            tags: <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the API key credential provider. The name must be unique within your account.</p>
+            api_key (str, optional): <p>The API key to use for authentication. This value is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the API key credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -480,7 +480,7 @@ class AsyncApiKeyCredentialProvider:
         """<p>Retrieves information about an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to retrieve.</p>
+            name (str): <p>The name of the API key credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -541,10 +541,10 @@ class AsyncApiKeyCredentialProvider:
         """<p>Updates an existing API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to update.</p>
-            api_key: <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
-            api_key_secret_config: <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-            api_key_secret_source: <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+            name (str): <p>The name of the API key credential provider to update.</p>
+            api_key (str, optional): <p>The new API key to use for authentication. This value replaces the existing API key and is encrypted and stored securely.</p>
+            api_key_secret_config (capo_bedrock_agentcore_control.types.secret_reference.SecretReference, optional): <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+            api_key_secret_source (capo_bedrock_agentcore_control.types.secret_source_type.SecretSourceType, optional): <p>The source type of the API key secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -617,7 +617,7 @@ class AsyncApiKeyCredentialProvider:
         """<p>Deletes an API key credential provider.</p>
 
         Args:
-            name: <p>The name of the API key credential provider to delete.</p>
+            name (str): <p>The name of the API key credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -671,8 +671,8 @@ class AsyncApiKeyCredentialProvider:
         """<p>Lists all API key credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

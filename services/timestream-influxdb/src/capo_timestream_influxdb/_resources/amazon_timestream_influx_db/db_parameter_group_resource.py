@@ -56,10 +56,10 @@ class DbParameterGroupResource:
         """<p>Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances.</p>
 
         Args:
-            name: <p>The name of the DB parameter group. The name must be unique per customer and per region.</p>
-            description: <p>A description of the DB parameter group.</p>
-            parameters: <p>A list of the parameters that comprise the DB parameter group.</p>
-            tags: <p>A list of key-value pairs to associate with the DB parameter group.</p>
+            name (str): <p>The name of the DB parameter group. The name must be unique per customer and per region.</p>
+            description (str, optional): <p>A description of the DB parameter group.</p>
+            parameters (capo_timestream_influxdb.types.parameters.Parameters, optional): <p>A list of the parameters that comprise the DB parameter group.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the DB parameter group.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -116,7 +116,7 @@ class DbParameterGroupResource:
         """<p>Returns a Timestream for InfluxDB DB parameter group.</p>
 
         Args:
-            identifier: <p>The id of the DB parameter group.</p>
+            identifier (str): <p>The id of the DB parameter group.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -170,8 +170,8 @@ class DbParameterGroupResource:
         """<p>Returns a list of Timestream for InfluxDB DB parameter groups.</p>
 
         Args:
-            next_token: <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,10 +234,10 @@ class AsyncDbParameterGroupResource:
         """<p>Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances.</p>
 
         Args:
-            name: <p>The name of the DB parameter group. The name must be unique per customer and per region.</p>
-            description: <p>A description of the DB parameter group.</p>
-            parameters: <p>A list of the parameters that comprise the DB parameter group.</p>
-            tags: <p>A list of key-value pairs to associate with the DB parameter group.</p>
+            name (str): <p>The name of the DB parameter group. The name must be unique per customer and per region.</p>
+            description (str, optional): <p>A description of the DB parameter group.</p>
+            parameters (capo_timestream_influxdb.types.parameters.Parameters, optional): <p>A list of the parameters that comprise the DB parameter group.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the DB parameter group.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -295,7 +295,7 @@ class AsyncDbParameterGroupResource:
         """<p>Returns a Timestream for InfluxDB DB parameter group.</p>
 
         Args:
-            identifier: <p>The id of the DB parameter group.</p>
+            identifier (str): <p>The id of the DB parameter group.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -350,8 +350,8 @@ class AsyncDbParameterGroupResource:
         """<p>Returns a list of Timestream for InfluxDB DB parameter groups.</p>
 
         Args:
-            next_token: <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a NextToken is provided in the output. To resume pagination, provide the NextToken value as argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

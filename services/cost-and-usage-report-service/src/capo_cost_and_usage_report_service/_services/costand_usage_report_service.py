@@ -182,7 +182,7 @@ class CostandUsageReportServiceClient:
         """<p>Deletes the specified report. Any tags associated with the report are also deleted.</p>
 
         Args:
-            report_name: <p>The name of the report that you want to delete. The name must be unique, is case sensitive, and can't include spaces.</p>
+            report_name (str): <p>The name of the report that you want to delete. The name must be unique, is case sensitive, and can't include spaces.</p>
 
         Raises:
             capo_cost_and_usage_report_service.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -313,7 +313,7 @@ class CostandUsageReportServiceClient:
         """<p>Lists the tags associated with the specified report definition.</p>
 
         Args:
-            report_name: <p>The report name of the report definition that tags are to be returned for.</p>
+            report_name (str): <p>The report name of the report definition that tags are to be returned for.</p>
 
         Raises:
             capo_cost_and_usage_report_service.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -408,8 +408,8 @@ class CostandUsageReportServiceClient:
         """<p>Creates a new report using the description that you provide.</p>
 
         Args:
-            report_definition: <p>Represents the output of the PutReportDefinition operation. The content consists of the detailed metadata and data file information. </p>
-            tags: <p>The tags to be assigned to the report definition resource.</p>
+            report_definition (capo_cost_and_usage_report_service.types.report_definition.ReportDefinition): <p>Represents the output of the PutReportDefinition operation. The content consists of the detailed metadata and data file information. </p>
+            tags (list[capo_cost_and_usage_report_service.types.tag.Tag], optional): <p>The tags to be assigned to the report definition resource.</p>
 
         Raises:
             capo_cost_and_usage_report_service.errors.duplicate_report_name_exception.DuplicateReportNameException: <p>A report with the specified name already exists in the account. Specify a different report name.</p>
@@ -467,8 +467,8 @@ class CostandUsageReportServiceClient:
         """<p>Associates a set of tags with a report definition.</p>
 
         Args:
-            report_name: <p>The report name of the report definition that tags are to be associated with.</p>
-            tags: <p>The tags to be assigned to the report definition resource.</p>
+            report_name (str): <p>The report name of the report definition that tags are to be associated with.</p>
+            tags (list[capo_cost_and_usage_report_service.types.tag.Tag]): <p>The tags to be assigned to the report definition resource.</p>
 
         Raises:
             capo_cost_and_usage_report_service.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -517,8 +517,8 @@ class CostandUsageReportServiceClient:
         """<p>Disassociates a set of tags from a report definition.</p>
 
         Args:
-            report_name: <p>The report name of the report definition that tags are to be disassociated from.</p>
-            tag_keys: <p>The tags to be disassociated from the report definition resource.</p>
+            report_name (str): <p>The report name of the report definition that tags are to be disassociated from.</p>
+            tag_keys (list[str]): <p>The tags to be disassociated from the report definition resource.</p>
 
         Raises:
             capo_cost_and_usage_report_service.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>

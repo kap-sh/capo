@@ -49,7 +49,7 @@ class ControlOperationResource:
         """<p>Returns the status of a particular <code>EnableControl</code> or <code>DisableControl</code> operation. Displays a message in case of error. Details for an operation are available for 90 days. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            operation_identifier: <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
+            operation_identifier (str): <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -106,9 +106,9 @@ class ControlOperationResource:
         """<p>Provides a list of operations in progress or queued. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html#list-control-operations-api-examples">ListControlOperation examples</a>.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            filter (capo_controltower.types.control_operation_filter.ControlOperationFilter, optional): <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -167,7 +167,7 @@ class AsyncControlOperationResource:
         """<p>Returns the status of a particular <code>EnableControl</code> or <code>DisableControl</code> operation. Displays a message in case of error. Details for an operation are available for 90 days. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            operation_identifier: <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
+            operation_identifier (str): <p>The ID of the asynchronous operation, which is used to track status. The operation is available for 90 days.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -225,9 +225,9 @@ class AsyncControlOperationResource:
         """<p>Provides a list of operations in progress or queued. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html#list-control-operations-api-examples">ListControlOperation examples</a>.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
+            filter (capo_controltower.types.control_operation_filter.ControlOperationFilter, optional): <p>An input filter for the <code>ListControlOperations</code> API that lets you select the types of control operations to view.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

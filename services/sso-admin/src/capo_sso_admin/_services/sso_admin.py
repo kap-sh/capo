@@ -402,8 +402,8 @@ class SSOAdminClient:
         """<p>Adds a Region to an IAM Identity Center instance. This operation initiates an asynchronous workflow to replicate the IAM Identity Center instance to the target Region. The Region status is set to ADDING at first and changes to ACTIVE when the workflow completes.</p> <p>To use this operation, your IAM Identity Center instance and the target Region must meet the requirements described in the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html#multi-region-prerequisites">IAM Identity Center User Guide</a>. </p> <p>The following actions are related to <code>AddRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_RemoveRegion.html">RemoveRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_DescribeRegion.html">DescribeRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
 
         Args:
-            instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to replicate to the target Region.</p>
-            region_name: <p>The name of the Amazon Web Services Region to add to the IAM Identity Center instance. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1).</p>
+            instance_arn (str): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to replicate to the target Region.</p>
+            region_name (str): <p>The name of the Amazon Web Services Region to add to the IAM Identity Center instance. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1).</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -456,9 +456,9 @@ class SSOAdminClient:
         """<p>Attaches the specified customer managed policy to the specified <a>PermissionSet</a>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>.</p>
-            customer_managed_policy_reference: <p>Specifies the name and path of a customer managed policy. You must have an IAM policy that matches the name and path in each Amazon Web Services account where you want to deploy your permission set.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>.</p>
+            customer_managed_policy_reference (capo_sso_admin.types.customer_managed_policy_reference.CustomerManagedPolicyReference): <p>Specifies the name and path of a customer managed policy. You must have an IAM policy that matches the name and path in each Amazon Web Services account where you want to deploy your permission set.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -514,9 +514,9 @@ class SSOAdminClient:
         """<p>Attaches an Amazon Web Services managed policy ARN to a permission set.</p> <note> <p>If the permission set is already referenced by one or more account assignments, you will need to call <code> <a>ProvisionPermissionSet</a> </code> after this operation. Calling <code>ProvisionPermissionSet</code> applies the corresponding IAM policy updates to all assigned accounts.</p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the <a>PermissionSet</a> that the managed policy should be attached to.</p>
-            managed_policy_arn: <p>The Amazon Web Services managed policy ARN to be attached to a permission set.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the <a>PermissionSet</a> that the managed policy should be attached to.</p>
+            managed_policy_arn (str): <p>The Amazon Web Services managed policy ARN to be attached to a permission set.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -574,12 +574,12 @@ class SSOAdminClient:
         """<p>Assigns access to a principal for a specified Amazon Web Services account using a specified permission set.</p> <note> <p>The term <i>principal</i> here refers to a user or group that is defined in IAM Identity Center.</p> </note> <note> <p>As part of a successful <code>CreateAccountAssignment</code> call, the specified permission set will automatically be provisioned to the account in the form of an IAM policy. That policy is attached to the IAM role created in IAM Identity Center. If the permission set is subsequently updated, the corresponding IAM policies attached to roles in your accounts will not be updated automatically. In this case, you must call <code> <a>ProvisionPermissionSet</a> </code> to make these updates.</p> </note> <note> <p> After a successful response, call <code>DescribeAccountAssignmentCreationStatus</code> to describe the status of an assignment creation request. </p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            target_id: <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
-            target_type: <p>The entity type for which the assignment will be created.</p>
-            permission_set_arn: <p>The ARN of the permission set that the admin wants to grant the principal access to.</p>
-            principal_type: <p>The entity type for which the assignment will be created.</p>
-            principal_id: <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            target_id (str): <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
+            target_type (capo_sso_admin.types.target_type.TargetType): <p>The entity type for which the assignment will be created.</p>
+            permission_set_arn (str): <p>The ARN of the permission set that the admin wants to grant the principal access to.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>The entity type for which the assignment will be created.</p>
+            principal_id (str): <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -646,14 +646,14 @@ class SSOAdminClient:
         """<p>Creates an OAuth 2.0 customer managed application in IAM Identity Center for the given application provider.</p> <note> <p>This API does not support creating SAML 2.0 customer managed applications or Amazon Web Services managed applications. To learn how to create an Amazon Web Services managed application, see the application user guide. You can create a SAML 2.0 customer managed application in the Amazon Web Services Management Console only. See <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-setup.html">Setting up customer managed SAML 2.0 applications</a>. For more information on these application types, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps.html">Amazon Web Services managed applications</a>.</p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the instance of IAM Identity Center under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            application_provider_arn: <p>The ARN of the application provider under which the operation will run.</p>
-            name: <p>The name of the .</p>
-            description: <p>The description of the .</p>
-            portal_options: <p>A structure that describes the options for the portal associated with an application.</p>
-            tags: <p>Specifies tags to be attached to the application.</p>
-            status: <p>Specifies whether the application is enabled or disabled.</p>
-            client_token: <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            instance_arn (str): <p>The ARN of the instance of IAM Identity Center under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            application_provider_arn (str): <p>The ARN of the application provider under which the operation will run.</p>
+            name (str): <p>The name of the .</p>
+            description (str, optional): <p>The description of the .</p>
+            portal_options (capo_sso_admin.types.portal_options.PortalOptions, optional): <p>A structure that describes the options for the portal associated with an application.</p>
+            tags (list[capo_sso_admin.types.tag.Tag], optional): <p>Specifies tags to be attached to the application.</p>
+            status (capo_sso_admin.types.application_status.ApplicationStatus, optional): <p>Specifies whether the application is enabled or disabled.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -719,9 +719,9 @@ class SSOAdminClient:
         """<p>Grant application access to a user or group.</p>
 
         Args:
-            application_arn: <p>The ARN of the application for which the assignment is created.</p>
-            principal_id: <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
-            principal_type: <p>The entity type for which the assignment will be created.</p>
+            application_arn (str): <p>The ARN of the application for which the assignment is created.</p>
+            principal_id (str): <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>The entity type for which the assignment will be created.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -776,9 +776,9 @@ class SSOAdminClient:
         """<p>Creates an instance of IAM Identity Center for a standalone Amazon Web Services account that is not managed by Organizations or a member Amazon Web Services account in an organization. You can create only one instance per account and across all Amazon Web Services Regions.</p> <p>The CreateInstance request is rejected if the following apply: </p> <ul> <li> <p>The instance is created within the organization management account.</p> </li> <li> <p>An instance already exists in the same account.</p> </li> </ul>
 
         Args:
-            name: <p>The name of the instance of IAM Identity Center.</p>
-            client_token: <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            tags: <p>Specifies tags to be attached to the instance of IAM Identity Center.</p>
+            name (str, optional): <p>The name of the instance of IAM Identity Center.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            tags (list[capo_sso_admin.types.tag.Tag], optional): <p>Specifies tags to be attached to the instance of IAM Identity Center.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -834,8 +834,8 @@ class SSOAdminClient:
         """<p>Enables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance. You can also specify new attributes to add to your ABAC configuration during the enabling process. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p> <note> <p>After a successful response, call <code>DescribeInstanceAccessControlAttributeConfiguration</code> to validate that <code>InstanceAccessControlAttributeConfiguration</code> was created.</p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
-            instance_access_control_attribute_configuration: <p>Specifies the IAM Identity Center identity store attributes to add to your ABAC configuration. When using an external identity provider as an identity source, you can pass attributes through the SAML assertion. Doing so provides an alternative to configuring attributes from the IAM Identity Center identity store. If a SAML assertion passes any of these attributes, IAM Identity Center will replace the attribute value with the value from the IAM Identity Center identity store.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
+            instance_access_control_attribute_configuration (capo_sso_admin.types.instance_access_control_attribute_configuration.InstanceAccessControlAttributeConfiguration): <p>Specifies the IAM Identity Center identity store attributes to add to your ABAC configuration. When using an external identity provider as an identity source, you can pass attributes through the SAML assertion. Doing so provides an alternative to configuring attributes from the IAM Identity Center identity store. If a SAML assertion passes any of these attributes, IAM Identity Center will replace the attribute value with the value from the IAM Identity Center identity store.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -894,12 +894,12 @@ class SSOAdminClient:
         """<p>Creates a permission set within a specified IAM Identity Center instance.</p> <note> <p>To grant users and groups access to Amazon Web Services account resources, use <code> <a>CreateAccountAssignment</a> </code>.</p> </note>
 
         Args:
-            name: <p>The name of the <a>PermissionSet</a>.</p>
-            description: <p>The description of the <a>PermissionSet</a>.</p>
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            session_duration: <p>The length of time that the application user sessions are valid in the ISO-8601 standard.</p>
-            relay_state: <p>Used to redirect users within the application during the federation authentication process.</p>
-            tags: <p>The tags to attach to the new <a>PermissionSet</a>.</p>
+            name (str): <p>The name of the <a>PermissionSet</a>.</p>
+            description (str, optional): <p>The description of the <a>PermissionSet</a>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            session_duration (str, optional): <p>The length of time that the application user sessions are valid in the ISO-8601 standard.</p>
+            relay_state (str, optional): <p>Used to redirect users within the application during the federation authentication process.</p>
+            tags (list[capo_sso_admin.types.tag.Tag], optional): <p>The tags to attach to the new <a>PermissionSet</a>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -964,12 +964,12 @@ class SSOAdminClient:
         """<p>Creates a connection to a trusted token issuer in an instance of IAM Identity Center. A trusted token issuer enables trusted identity propagation to be used with applications that authenticate outside of Amazon Web Services.</p> <p>This trusted token issuer describes an external identity provider (IdP) that can generate claims or assertions in the form of access tokens for a user. Applications enabled for IAM Identity Center can use these tokens for authentication. </p>
 
         Args:
-            instance_arn: <p>Specifies the ARN of the instance of IAM Identity Center to contain the new trusted token issuer configuration.</p>
-            name: <p>Specifies the name of the new trusted token issuer configuration.</p>
-            trusted_token_issuer_type: <p>Specifies the type of the new trusted token issuer.</p>
-            trusted_token_issuer_configuration: <p>Specifies settings that apply to the new trusted token issuer configuration. The settings that are available depend on what <code>TrustedTokenIssuerType</code> you specify.</p>
-            client_token: <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value.</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            tags: <p>Specifies tags to be attached to the new trusted token issuer configuration.</p>
+            instance_arn (str): <p>Specifies the ARN of the instance of IAM Identity Center to contain the new trusted token issuer configuration.</p>
+            name (str): <p>Specifies the name of the new trusted token issuer configuration.</p>
+            trusted_token_issuer_type (capo_sso_admin.types.trusted_token_issuer_type.TrustedTokenIssuerType): <p>Specifies the type of the new trusted token issuer.</p>
+            trusted_token_issuer_configuration (capo_sso_admin.types.trusted_token_issuer_configuration.TrustedTokenIssuerConfiguration): <p>Specifies settings that apply to the new trusted token issuer configuration. The settings that are available depend on what <code>TrustedTokenIssuerType</code> you specify.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive ID that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value.</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>ClientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            tags (list[capo_sso_admin.types.tag.Tag], optional): <p>Specifies tags to be attached to the new trusted token issuer configuration.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1032,12 +1032,12 @@ class SSOAdminClient:
         """<p>Deletes a principal's access from a specified Amazon Web Services account using a specified permission set.</p> <note> <p>After a successful response, call <code>DescribeAccountAssignmentDeletionStatus</code> to describe the status of an assignment deletion request.</p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            target_id: <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
-            target_type: <p>The entity type for which the assignment will be deleted.</p>
-            permission_set_arn: <p>The ARN of the permission set that will be used to remove access.</p>
-            principal_type: <p>The entity type for which the assignment will be deleted.</p>
-            principal_id: <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            target_id (str): <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
+            target_type (capo_sso_admin.types.target_type.TargetType): <p>The entity type for which the assignment will be deleted.</p>
+            permission_set_arn (str): <p>The ARN of the permission set that will be used to remove access.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>The entity type for which the assignment will be deleted.</p>
+            principal_id (str): <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1092,7 +1092,7 @@ class SSOAdminClient:
         """<p>Deletes the association with the application. The connected service resource still exists.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>. </p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>. </p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1144,9 +1144,9 @@ class SSOAdminClient:
         """<p>Revoke application access to an application by deleting application assignments for a user or group.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            principal_id: <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
-            principal_type: <p>The entity type for which the assignment will be deleted.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            principal_id (str): <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>The entity type for which the assignment will be deleted.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1199,8 +1199,8 @@ class SSOAdminClient:
         """<p>Deletes the inline policy from a specified permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set that will be used to remove access.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set that will be used to remove access.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1251,7 +1251,7 @@ class SSOAdminClient:
         """<p>Deletes the instance of IAM Identity Center. Only the account that owns the instance can call this API. Neither the delegated administrator nor member account can delete the organization instance, but those roles can delete their own instance.</p>
 
         Args:
-            instance_arn: <p>The ARN of the instance of IAM Identity Center under which the operation will run.</p>
+            instance_arn (str): <p>The ARN of the instance of IAM Identity Center under which the operation will run.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1300,7 +1300,7 @@ class SSOAdminClient:
         """<p>Disables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance and deletes all of the attribute mappings that have been configured. Once deleted, any attributes that are received from an identity source and any custom attributes you have previously configured will not be passed. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1352,8 +1352,8 @@ class SSOAdminClient:
         """<p>Deletes the permissions boundary from a specified <a>PermissionSet</a>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1406,8 +1406,8 @@ class SSOAdminClient:
         """<p>Deletes the specified permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set that should be deleted.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set that should be deleted.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1458,7 +1458,7 @@ class SSOAdminClient:
         """<p>Deletes a trusted token issuer configuration from an instance of IAM Identity Center.</p> <note> <p>Deleting this trusted token issuer configuration will cause users to lose access to any applications that are configured to use the trusted token issuer.</p> </note>
 
         Args:
-            trusted_token_issuer_arn: <p>Specifies the ARN of the trusted token issuer configuration to delete.</p>
+            trusted_token_issuer_arn (str): <p>Specifies the ARN of the trusted token issuer configuration to delete.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1509,8 +1509,8 @@ class SSOAdminClient:
         """<p>Describes the status of the assignment creation request.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            account_assignment_creation_request_id: <p>The identifier that is used to track the request operation progress.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            account_assignment_creation_request_id (str): <p>The identifier that is used to track the request operation progress.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1562,8 +1562,8 @@ class SSOAdminClient:
         """<p>Describes the status of the assignment deletion request.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            account_assignment_deletion_request_id: <p>The identifier that is used to track the request operation progress.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            account_assignment_deletion_request_id (str): <p>The identifier that is used to track the request operation progress.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1616,7 +1616,7 @@ class SSOAdminClient:
         """<p>Retrieves the details of an application associated with an instance of IAM Identity Center.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1667,9 +1667,9 @@ class SSOAdminClient:
         """<p>Retrieves a direct assignment of a user or group to an application. If the user doesn’t have a direct assignment to the application, the user may still have access to the application through a group. Therefore, don’t use this API to test access to an application for a user. Instead use <a>ListApplicationAssignmentsForPrincipal</a>.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            principal_id: <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
-            principal_type: <p>The entity type for which the assignment will be created.</p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            principal_id (str): <p>An identifier for an object in IAM Identity Center, such as a user or group. PrincipalIds are GUIDs (For example, f81d4fae-7dec-11d0-a765-00a0c91e6bf6). For more information about PrincipalIds in IAM Identity Center, see the <a href="https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html">IAM Identity Center Identity Store API Reference</a>.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>The entity type for which the assignment will be created.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1720,7 +1720,7 @@ class SSOAdminClient:
         """<p>Retrieves details about a provider that can be used to connect an Amazon Web Services managed application or customer managed application to IAM Identity Center.</p>
 
         Args:
-            application_provider_arn: <p>Specifies the ARN of the application provider for which you want details.</p>
+            application_provider_arn (str): <p>Specifies the ARN of the application provider for which you want details.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1769,7 +1769,7 @@ class SSOAdminClient:
         """<p>Returns the details of an instance of IAM Identity Center. The status can be one of the following:</p> <ul> <li> <p> <code>CREATE_IN_PROGRESS</code> - The instance is in the process of being created. When the instance is ready for use, DescribeInstance returns the status of <code>ACTIVE</code>. While the instance is in the <code>CREATE_IN_PROGRESS</code> state, you can call only DescribeInstance and DeleteInstance operations.</p> </li> <li> <p> <code>DELETE_IN_PROGRESS</code> - The instance is being deleted. Returns <code>AccessDeniedException</code> after the delete operation completes. </p> </li> <li> <p> <code>ACTIVE</code> - The instance is active.</p> </li> </ul>
 
         Args:
-            instance_arn: <p>The ARN of the instance of IAM Identity Center under which the operation will run.</p>
+            instance_arn (str): <p>The ARN of the instance of IAM Identity Center under which the operation will run.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1817,7 +1817,7 @@ class SSOAdminClient:
         """<p>Returns the list of IAM Identity Center identity store attributes that have been configured to work with attributes-based access control (ABAC) for the specified IAM Identity Center instance. This will not return attributes configured and sent by an external identity provider. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1868,8 +1868,8 @@ class SSOAdminClient:
         """<p>Gets the details of the permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set. </p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set. </p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1920,8 +1920,8 @@ class SSOAdminClient:
         """<p>Describes the status for the given permission set provisioning request.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            provision_permission_set_request_id: <p>The identifier that is provided by the <a>ProvisionPermissionSet</a> call to retrieve the current status of the provisioning workflow.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            provision_permission_set_request_id (str): <p>The identifier that is provided by the <a>ProvisionPermissionSet</a> call to retrieve the current status of the provisioning workflow.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1973,8 +1973,8 @@ class SSOAdminClient:
         """<p>Retrieves details about a specific Region enabled in an IAM Identity Center instance. Details include the Region name, current status (ACTIVE, ADDING, or REMOVING), the date when the Region was added, and whether it is the primary Region. The request must be made from one of the enabled Regions of the IAM Identity Center instance.</p> <p>The following actions are related to <code>DescribeRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AddRegion.html"> AddRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_RemoveRegion.html">RemoveRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
 
         Args:
-            instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
-            region_name: <p>The name of the Amazon Web Services Region to retrieve information about. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1).</p>
+            instance_arn (str): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
+            region_name (str): <p>The name of the Amazon Web Services Region to retrieve information about. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1).</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2024,7 +2024,7 @@ class SSOAdminClient:
         """<p>Retrieves details about a trusted token issuer configuration stored in an instance of IAM Identity Center. Details include the name of the trusted token issuer, the issuer URL, and the path of the source attribute and the destination attribute for a trusted token issuer configuration. </p>
 
         Args:
-            trusted_token_issuer_arn: <p>Specifies the ARN of the trusted token issuer configuration that you want details about.</p>
+            trusted_token_issuer_arn (str): <p>Specifies the ARN of the trusted token issuer configuration that you want details about.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2075,9 +2075,9 @@ class SSOAdminClient:
         """<p>Detaches the specified customer managed policy from the specified <a>PermissionSet</a>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>.</p>
-            customer_managed_policy_reference: <p>Specifies the name and path of a customer managed policy. You must have an IAM policy that matches the name and path in each Amazon Web Services account where you want to deploy your permission set.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>.</p>
+            customer_managed_policy_reference (capo_sso_admin.types.customer_managed_policy_reference.CustomerManagedPolicyReference): <p>Specifies the name and path of a customer managed policy. You must have an IAM policy that matches the name and path in each Amazon Web Services account where you want to deploy your permission set.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2132,9 +2132,9 @@ class SSOAdminClient:
         """<p>Detaches the attached Amazon Web Services managed policy ARN from the specified permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the <a>PermissionSet</a> from which the policy should be detached.</p>
-            managed_policy_arn: <p>The Amazon Web Services managed policy ARN to be detached from a permission set.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the <a>PermissionSet</a> from which the policy should be detached.</p>
+            managed_policy_arn (str): <p>The Amazon Web Services managed policy ARN to be detached from a permission set.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2186,7 +2186,7 @@ class SSOAdminClient:
         """<p>Retrieves the configuration of <a>PutApplicationAssignmentConfiguration</a>.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2235,7 +2235,7 @@ class SSOAdminClient:
         """<p>Retrieves the session configuration for an application in IAM Identity Center.</p> <p>The session configuration determines how users can access an application. This includes whether user background sessions are enabled. User background sessions allow users to start a job on a supported Amazon Web Services managed application without having to remain signed in to an active session while the job runs.</p>
 
         Args:
-            application_arn: <p>The Amazon Resource Name (ARN) of the application for which to retrieve the session configuration.</p>
+            application_arn (str): <p>The Amazon Resource Name (ARN) of the application for which to retrieve the session configuration.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2285,8 +2285,8 @@ class SSOAdminClient:
         """<p>Obtains the inline policy assigned to the permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2337,8 +2337,8 @@ class SSOAdminClient:
         """<p>Obtains the permissions boundary for a specified <a>PermissionSet</a>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2393,10 +2393,10 @@ class SSOAdminClient:
         """<p>Lists the status of the Amazon Web Services account assignment creation requests for a specified IAM Identity Center instance.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
-            filter: <p>Filters results based on the passed attribute value.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            filter (capo_sso_admin.types.operation_status_filter.OperationStatusFilter, optional): <p>Filters results based on the passed attribute value.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2484,10 +2484,10 @@ class SSOAdminClient:
         """<p>Lists the status of the Amazon Web Services account assignment deletion requests for a specified IAM Identity Center instance.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
-            filter: <p>Filters results based on the passed attribute value.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            filter (capo_sso_admin.types.operation_status_filter.OperationStatusFilter, optional): <p>Filters results based on the passed attribute value.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2574,11 +2574,11 @@ class SSOAdminClient:
         """<p>Lists the assignee of the specified Amazon Web Services account with the specified permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            account_id: <p>The identifier of the Amazon Web Services account from which to list the assignments.</p>
-            permission_set_arn: <p>The ARN of the permission set from which to list assignments.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            account_id (str): <p>The identifier of the Amazon Web Services account from which to list the assignments.</p>
+            permission_set_arn (str): <p>The ARN of the permission set from which to list assignments.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2668,12 +2668,12 @@ class SSOAdminClient:
         """<p>Retrieves a list of the IAM Identity Center associated Amazon Web Services accounts that the principal has access to. This action must be called from the management account containing your organization instance of IAM Identity Center. This action is not valid for account instances of IAM Identity Center.</p>
 
         Args:
-            instance_arn: <p>Specifies the ARN of the instance of IAM Identity Center that contains the principal.</p>
-            principal_id: <p>Specifies the principal for which you want to retrieve the list of account assignments.</p>
-            principal_type: <p>Specifies the type of the principal.</p>
-            filter: <p>Specifies an Amazon Web Services account ID number. Results are filtered to only those that match this ID number.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            instance_arn (str): <p>Specifies the ARN of the instance of IAM Identity Center that contains the principal.</p>
+            principal_id (str): <p>Specifies the principal for which you want to retrieve the list of account assignments.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>Specifies the type of the principal.</p>
+            filter (capo_sso_admin.types.list_account_assignments_filter.ListAccountAssignmentsFilter, optional): <p>Specifies an Amazon Web Services account ID number. Results are filtered to only those that match this ID number.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2768,11 +2768,11 @@ class SSOAdminClient:
         """<p>Lists all the Amazon Web Services accounts where the specified permission set is provisioned.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the <a>PermissionSet</a> from which the associated Amazon Web Services accounts will be listed.</p>
-            provisioning_status: <p>The permission set provisioning status for an Amazon Web Services account.</p>
-            max_results: <p>The maximum number of results to display for the <a>PermissionSet</a>.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the <a>PermissionSet</a> from which the associated Amazon Web Services accounts will be listed.</p>
+            provisioning_status (capo_sso_admin.types.provisioning_status.ProvisioningStatus, optional): <p>The permission set provisioning status for an Amazon Web Services account.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the <a>PermissionSet</a>.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2861,9 +2861,9 @@ class SSOAdminClient:
         """<p>Lists Amazon Web Services account users that are assigned to an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2947,12 +2947,12 @@ class SSOAdminClient:
         """<p>Lists the applications to which a specified principal is assigned. You must provide a filter when calling this action from a member account against your organization instance of IAM Identity Center. A filter is not required when called from the management account against an organization instance of IAM Identity Center, or from a member account against an account instance of IAM Identity Center in the same account.</p>
 
         Args:
-            instance_arn: <p>Specifies the instance of IAM Identity Center that contains principal and applications.</p>
-            principal_id: <p>Specifies the unique identifier of the principal for which you want to retrieve its assignments.</p>
-            principal_type: <p>Specifies the type of the principal for which you want to retrieve its assignments.</p>
-            filter: <p>Filters the output to include only assignments associated with the application that has the specified ARN.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            instance_arn (str): <p>Specifies the instance of IAM Identity Center that contains principal and applications.</p>
+            principal_id (str): <p>Specifies the unique identifier of the principal for which you want to retrieve its assignments.</p>
+            principal_type (capo_sso_admin.types.principal_type.PrincipalType): <p>Specifies the type of the principal for which you want to retrieve its assignments.</p>
+            filter (capo_sso_admin.types.list_application_assignments_filter.ListApplicationAssignmentsFilter, optional): <p>Filters the output to include only assignments associated with the application that has the specified ARN.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3042,8 +3042,8 @@ class SSOAdminClient:
         """<p>Lists the application providers configured in the IAM Identity Center identity store.</p>
 
         Args:
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3120,10 +3120,10 @@ class SSOAdminClient:
         """<p>Lists all applications associated with the instance of IAM Identity Center. When listing applications for an organization instance in the management account, member accounts must use the <code>applicationAccount</code> parameter to filter the list to only applications created from that account. When listing applications for an account instance in the same member account, a filter is not required.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center application under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
-            filter: <p>Filters response results. </p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center application under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            filter (capo_sso_admin.types.list_applications_filter.ListApplicationsFilter, optional): <p>Filters response results. </p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3208,10 +3208,10 @@ class SSOAdminClient:
         """<p>Lists all customer managed policies attached to a specified <a>PermissionSet</a>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>. </p>
-            max_results: <p>The maximum number of results to display for the list call.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>. </p>
+            max_results (int, optional): <p>The maximum number of results to display for the list call.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3294,9 +3294,9 @@ class SSOAdminClient:
         """<p>Lists the details of the organization and account instances of IAM Identity Center that were created in or visible to the account calling this API. </p>
 
         Args:
-            max_results: <p>The maximum number of results to display for the instance.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
-            region_scope: <p>Specifies which Amazon Web Services Regions to list IAM Identity Center instances from. Valid values:</p> <ul> <li> <p> <code>CURRENT_REGION</code> - Lists only the instances in the Region that you call this API from.</p> </li> <li> <p> <code>ALL_REGIONS</code> - Lists the instances that the caller owns or that are shared with the caller across all Regions.</p> </li> </ul> <p>If you don't specify a value, the default is <code>CURRENT_REGION</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the instance.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            region_scope (capo_sso_admin.types.region_scope.RegionScope, optional): <p>Specifies which Amazon Web Services Regions to list IAM Identity Center instances from. Valid values:</p> <ul> <li> <p> <code>CURRENT_REGION</code> - Lists only the instances in the Region that you call this API from.</p> </li> <li> <p> <code>ALL_REGIONS</code> - Lists the instances that the caller owns or that are shared with the caller across all Regions.</p> </li> </ul> <p>If you don't specify a value, the default is <code>CURRENT_REGION</code>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3375,10 +3375,10 @@ class SSOAdminClient:
         """<p>Lists the Amazon Web Services managed policy that is attached to a specified permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the <a>PermissionSet</a> whose managed policies will be listed.</p>
-            max_results: <p>The maximum number of results to display for the <a>PermissionSet</a>.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the <a>PermissionSet</a> whose managed policies will be listed.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the <a>PermissionSet</a>.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3463,10 +3463,10 @@ class SSOAdminClient:
         """<p>Lists the status of the permission set provisioning requests for a specified IAM Identity Center instance.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
-            filter: <p>Filters results based on the passed attribute value.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            filter (capo_sso_admin.types.operation_status_filter.OperationStatusFilter, optional): <p>Filters results based on the passed attribute value.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3553,9 +3553,9 @@ class SSOAdminClient:
         """<p>Lists the <a>PermissionSet</a>s in an IAM Identity Center instance.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3638,11 +3638,11 @@ class SSOAdminClient:
         """<p>Lists all the permission sets that are provisioned to a specified Amazon Web Services account.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            account_id: <p>The identifier of the Amazon Web Services account from which to list the assignments.</p>
-            provisioning_status: <p>The status object for the permission set provisioning operation.</p>
-            max_results: <p>The maximum number of results to display for the assignment.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            account_id (str): <p>The identifier of the Amazon Web Services account from which to list the assignments.</p>
+            provisioning_status (capo_sso_admin.types.provisioning_status.ProvisioningStatus, optional): <p>The status object for the permission set provisioning operation.</p>
+            max_results (int, optional): <p>The maximum number of results to display for the assignment.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3730,9 +3730,9 @@ class SSOAdminClient:
         """<p>Lists all enabled Regions of an IAM Identity Center instance, including those that are being added or removed. This operation returns Regions with ACTIVE, ADDING, or REMOVING status.</p> <p>The following actions are related to <code>ListRegions</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AddRegion.html"> AddRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_RemoveRegion.html">RemoveRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_DescribeRegion.html">DescribeRegion</a> </p> </li> </ul>
 
         Args:
-            instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
-            max_results: <p>The maximum number of results to return in a single call. Default is 100.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Default is 100.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3810,9 +3810,9 @@ class SSOAdminClient:
         """<p>Lists the tags that are attached to a specified resource.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            resource_arn: <p>The ARN of the resource with the tags to be listed.</p>
-            next_token: <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
+            instance_arn (str, optional): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            resource_arn (str): <p>The ARN of the resource with the tags to be listed.</p>
+            next_token (str, optional): <p>The pagination token for the list API. Initially the value is null. Use the output of previous API calls to make subsequent calls.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3891,9 +3891,9 @@ class SSOAdminClient:
         """<p>Lists all the trusted token issuers configured in an instance of IAM Identity Center.</p>
 
         Args:
-            instance_arn: <p>Specifies the ARN of the instance of IAM Identity Center with the trusted token issuer configurations that you want to list.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            instance_arn (str): <p>Specifies the ARN of the instance of IAM Identity Center with the trusted token issuer configurations that you want to list.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3972,10 +3972,10 @@ class SSOAdminClient:
         """<p>The process by which a specified permission set is provisioned to the specified target.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set.</p>
-            target_id: <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
-            target_type: <p>The entity type for which the assignment will be created.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set.</p>
+            target_id (str, optional): <p>TargetID is an Amazon Web Services account identifier, (For example, 123456789012).</p>
+            target_type (capo_sso_admin.types.provision_target_type.ProvisionTargetType): <p>The entity type for which the assignment will be created.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4030,8 +4030,8 @@ class SSOAdminClient:
         """<p>Configure how users gain access to an application. If <code>AssignmentsRequired</code> is <code>true</code> (default value), users don’t have access to the application unless an assignment is created using the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment API</a>. If <code>false</code>, all users have access to the application. If an assignment is created using <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment</a>., the user retains access if <code>AssignmentsRequired</code> is set to <code>true</code>. </p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            assignment_required: <p>If <code>AssignmentsRequired</code> is <code>true</code> (default value), users don’t have access to the application unless an assignment is created using the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment API</a>. If <code>false</code>, all users have access to the application. </p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            assignment_required (bool): <p>If <code>AssignmentsRequired</code> is <code>true</code> (default value), users don’t have access to the application unless an assignment is created using the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment API</a>. If <code>false</code>, all users have access to the application. </p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4085,8 +4085,8 @@ class SSOAdminClient:
         """<p>Updates the session configuration for an application in IAM Identity Center.</p> <p>The session configuration determines how users can access an application. This includes whether user background sessions are enabled. User background sessions allow users to start a job on a supported Amazon Web Services managed application without having to remain signed in to an active session while the job runs.</p>
 
         Args:
-            application_arn: <p>The Amazon Resource Name (ARN) of the application for which to update the session configuration.</p>
-            user_background_session_application_status: <p>The status of user background sessions for the application.</p>
+            application_arn (str): <p>The Amazon Resource Name (ARN) of the application for which to update the session configuration.</p>
+            user_background_session_application_status (capo_sso_admin.types.user_background_session_application_status.UserBackgroundSessionApplicationStatus, optional): <p>The status of user background sessions for the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4142,9 +4142,9 @@ class SSOAdminClient:
         """<p>Attaches an inline policy to a permission set.</p> <note> <p>If the permission set is already referenced by one or more account assignments, you will need to call <code> <a>ProvisionPermissionSet</a> </code> after this action to apply the corresponding IAM policy updates to all assigned accounts.</p> </note>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set.</p>
-            inline_policy: <p>The inline policy to attach to a <a>PermissionSet</a>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set.</p>
+            inline_policy (str): <p>The inline policy to attach to a <a>PermissionSet</a>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4199,9 +4199,9 @@ class SSOAdminClient:
         """<p>Attaches an Amazon Web Services managed or customer managed policy to the specified <a>PermissionSet</a> as a permissions boundary.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
-            permission_set_arn: <p>The ARN of the <code>PermissionSet</code>.</p>
-            permissions_boundary: <p>The permissions boundary that you want to attach to a <code>PermissionSet</code>.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. </p>
+            permission_set_arn (str): <p>The ARN of the <code>PermissionSet</code>.</p>
+            permissions_boundary (capo_sso_admin.types.permissions_boundary.PermissionsBoundary): <p>The permissions boundary that you want to attach to a <code>PermissionSet</code>.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4254,8 +4254,8 @@ class SSOAdminClient:
         """<p>Removes an additional Region from an IAM Identity Center instance. This operation initiates an asynchronous workflow to clean up IAM Identity Center resources in the specified additional Region. The Region status is set to REMOVING and the Region record is deleted when the workflow completes. The request must be made from the primary Region. The target Region cannot be the primary Region, and no other add or remove Region workflows can be in progress.</p> <p>The following actions are related to <code>RemoveRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AddRegion.html"> AddRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_DescribeRegion.html">DescribeRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
 
         Args:
-            instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
-            region_name: <p>The name of the Amazon Web Services Region to remove from the IAM Identity Center instance. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1). The primary Region cannot be removed.</p>
+            instance_arn (str): <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
+            region_name (str): <p>The name of the Amazon Web Services Region to remove from the IAM Identity Center instance. The Region name must be 1-32 characters long and follow the pattern of Amazon Web Services Region names (for example, us-east-1). The primary Region cannot be removed.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4308,9 +4308,9 @@ class SSOAdminClient:
         """<p>Associates a set of tags with a specified resource.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            resource_arn: <p>The ARN of the resource with the tags to be listed.</p>
-            tags: <p>A set of key-value pairs that are used to manage the resource.</p>
+            instance_arn (str, optional): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            resource_arn (str): <p>The ARN of the resource with the tags to be listed.</p>
+            tags (list[capo_sso_admin.types.tag.Tag]): <p>A set of key-value pairs that are used to manage the resource.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4366,9 +4366,9 @@ class SSOAdminClient:
         """<p>Disassociates a set of tags from a specified resource.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            resource_arn: <p>The ARN of the resource with the tags to be listed.</p>
-            tag_keys: <p>The keys of tags that are attached to the resource.</p>
+            instance_arn (str, optional): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            resource_arn (str): <p>The ARN of the resource with the tags to be listed.</p>
+            tag_keys (list[str]): <p>The keys of tags that are attached to the resource.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4431,11 +4431,11 @@ class SSOAdminClient:
         """<p>Updates application properties. </p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            name: <p>Specifies the updated name for the application.</p>
-            description: <p>The description of the .</p>
-            status: <p>Specifies whether the application is enabled or disabled.</p>
-            portal_options: <p>A structure that describes the options for the portal associated with an application.</p>
+            application_arn (str): <p>Specifies the ARN of the application. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            name (str, optional): <p>Specifies the updated name for the application.</p>
+            description (str, optional): <p>The description of the .</p>
+            status (capo_sso_admin.types.application_status.ApplicationStatus, optional): <p>Specifies whether the application is enabled or disabled.</p>
+            portal_options (capo_sso_admin.types.update_application_portal_options.UpdateApplicationPortalOptions, optional): <p>A structure that describes the options for the portal associated with an application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4501,11 +4501,11 @@ class SSOAdminClient:
         """<p>Update the details for the instance of IAM Identity Center that is owned by the Amazon Web Services account.</p> <p>In a single <code>UpdateInstance</code> request, you can perform only one of the following operations:</p> <ul> <li> <p>Update the encryption configuration of the instance by specifying <code>EncryptionConfiguration</code>.</p> </li> <li> <p>Enable permission sets for the instance by specifying <code>PermissionSetsEnabled</code>.</p> </li> <li> <p>Update the network configuration of the instance by specifying <code>NetworkConfiguration</code>.</p> </li> </ul> <p>A request that specifies more than one of <code>EncryptionConfiguration</code>, <code>PermissionSetsEnabled</code>, and <code>NetworkConfiguration</code> returns a <code>ValidationException</code>. To perform more than one of these operations, call <code>UpdateInstance</code> separately for each. The calls can be made in parallel.</p>
 
         Args:
-            name: <p>Updates the instance name.</p>
-            instance_arn: <p>The ARN of the instance of IAM Identity Center under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            encryption_configuration: <p>Specifies the encryption configuration for your IAM Identity Center instance. You can use this to configure customer managed KMS keys or Amazon Web Services owned KMS keys for encrypting your instance data.</p> <note> <p>You can't set more than one of <code>EncryptionConfiguration</code>, <code>PermissionSetsEnabled</code>, and <code>NetworkConfiguration</code> in the same request. To configure more than one of them, make a separate <code>UpdateInstance</code> call for each. These calls can be made in parallel.</p> </note>
-            permission_sets_enabled: <p>Enables permission sets for this Identity Center instance. The only accepted value is <code>true </code>. After permission sets are enabled, they cannot be disabled.</p>
-            network_configuration: <p>Specifies the network access controls for your Identity Center instance. Use this to require that access to your instance and to applications originates from VPC endpoints, and to optionally restrict which VPCs are permitted, allow specific IP address ranges that bypass the VPC endpoint requirement, or exempt specific applications from the controls.</p> <p>If you omit <code>NetworkConfiguration</code>, the stored network configuration is preserved. If you specify <code>NetworkConfiguration</code>, it replaces the stored network configuration in its entirety. Any list that you omit from the object, or include as an empty list, is cleared.</p>
+            name (str, optional): <p>Updates the instance name.</p>
+            instance_arn (str): <p>The ARN of the instance of IAM Identity Center under which the operation will run. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            encryption_configuration (capo_sso_admin.types.encryption_configuration.EncryptionConfiguration, optional): <p>Specifies the encryption configuration for your IAM Identity Center instance. You can use this to configure customer managed KMS keys or Amazon Web Services owned KMS keys for encrypting your instance data.</p> <note> <p>You can't set more than one of <code>EncryptionConfiguration</code>, <code>PermissionSetsEnabled</code>, and <code>NetworkConfiguration</code> in the same request. To configure more than one of them, make a separate <code>UpdateInstance</code> call for each. These calls can be made in parallel.</p> </note>
+            permission_sets_enabled (bool, optional): <p>Enables permission sets for this Identity Center instance. The only accepted value is <code>true </code>. After permission sets are enabled, they cannot be disabled.</p>
+            network_configuration (capo_sso_admin.types.network_configuration_info.NetworkConfigurationInfo, optional): <p>Specifies the network access controls for your Identity Center instance. Use this to require that access to your instance and to applications originates from VPC endpoints, and to optionally restrict which VPCs are permitted, allow specific IP address ranges that bypass the VPC endpoint requirement, or exempt specific applications from the controls.</p> <p>If you omit <code>NetworkConfiguration</code>, the stored network configuration is preserved. If you specify <code>NetworkConfiguration</code>, it replaces the stored network configuration in its entirety. Any list that you omit from the object, or include as an empty list, is cleared.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4564,8 +4564,8 @@ class SSOAdminClient:
         """<p>Updates the IAM Identity Center identity store attributes that you can use with the IAM Identity Center instance for attributes-based access control (ABAC). When using an external identity provider as an identity source, you can pass attributes through the SAML assertion as an alternative to configuring attributes from the IAM Identity Center identity store. If a SAML assertion passes any of these attributes, IAM Identity Center replaces the attribute value with the value from the IAM Identity Center identity store. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
-            instance_access_control_attribute_configuration: <p>Updates the attributes for your ABAC configuration.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed.</p>
+            instance_access_control_attribute_configuration (capo_sso_admin.types.instance_access_control_attribute_configuration.InstanceAccessControlAttributeConfiguration): <p>Updates the attributes for your ABAC configuration.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4623,11 +4623,11 @@ class SSOAdminClient:
         """<p>Updates an existing permission set.</p>
 
         Args:
-            instance_arn: <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            permission_set_arn: <p>The ARN of the permission set.</p>
-            description: <p>The description of the <a>PermissionSet</a>.</p>
-            session_duration: <p>The length of time that the application user sessions are valid for in the ISO-8601 standard.</p>
-            relay_state: <p>Used to redirect users within the application during the federation authentication process.</p>
+            instance_arn (str): <p>The ARN of the IAM Identity Center instance under which the operation will be executed. For more information about ARNs, see <a href="/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            permission_set_arn (str): <p>The ARN of the permission set.</p>
+            description (str, optional): <p>The description of the <a>PermissionSet</a>.</p>
+            session_duration (str, optional): <p>The length of time that the application user sessions are valid for in the ISO-8601 standard.</p>
+            relay_state (str, optional): <p>Used to redirect users within the application during the federation authentication process.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4690,9 +4690,9 @@ class SSOAdminClient:
         """<p>Updates the name of the trusted token issuer, or the path of a source attribute or destination attribute for a trusted token issuer configuration.</p> <note> <p>Updating this trusted token issuer configuration might cause users to lose access to any applications that are configured to use the trusted token issuer.</p> </note>
 
         Args:
-            trusted_token_issuer_arn: <p>Specifies the ARN of the trusted token issuer configuration that you want to update.</p>
-            name: <p>Specifies the updated name to be applied to the trusted token issuer configuration.</p>
-            trusted_token_issuer_configuration: <p>Specifies a structure with settings to apply to the specified trusted token issuer. The settings that you can provide are determined by the type of the trusted token issuer that you are updating.</p>
+            trusted_token_issuer_arn (str): <p>Specifies the ARN of the trusted token issuer configuration that you want to update.</p>
+            name (str, optional): <p>Specifies the updated name to be applied to the trusted token issuer configuration.</p>
+            trusted_token_issuer_configuration (capo_sso_admin.types.trusted_token_issuer_update_configuration.TrustedTokenIssuerUpdateConfiguration, optional): <p>Specifies a structure with settings to apply to the specified trusted token issuer. The settings that you can provide are determined by the type of the trusted token issuer that you are updating.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4752,9 +4752,9 @@ class SSOAdminClient:
         """<p>Adds or updates the list of authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            scope: <p>Specifies the name of the access scope to be associated with the specified targets.</p>
-            authorized_targets: <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
-            application_arn: <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
+            scope (str): <p>Specifies the name of the access scope to be associated with the specified targets.</p>
+            authorized_targets (list[str], optional): <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4806,8 +4806,8 @@ class SSOAdminClient:
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
-            scope: <p>Specifies the name of the access scope for which you want the authorized targets.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
+            scope (str): <p>Specifies the name of the access scope for which you want the authorized targets.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4858,8 +4858,8 @@ class SSOAdminClient:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope to delete.</p>
-            scope: <p>Specifies the name of the access scope to remove from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope to delete.</p>
+            scope (str): <p>Specifies the name of the access scope to remove from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4910,9 +4910,9 @@ class SSOAdminClient:
         """<p>Lists the access scopes and authorized targets associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4991,9 +4991,9 @@ class SSOAdminClient:
         """<p>Adds or updates an authentication method for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to add or update.</p>
-            authentication_method_type: <p>Specifies the type of the authentication method that you want to add or update.</p>
-            authentication_method: <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to add or update.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of the authentication method that you want to add or update.</p>
+            authentication_method (capo_sso_admin.types.authentication_method.AuthenticationMethod): <p>Specifies a structure that describes the authentication method to add or update. The structure type you provide is determined by the <code>AuthenticationMethodType</code> parameter.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5044,8 +5044,8 @@ class SSOAdminClient:
         """<p>Retrieves details about an authentication method used by an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            authentication_method_type: <p>Specifies the type of authentication method for which you want details.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the type of authentication method for which you want details.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5096,8 +5096,8 @@ class SSOAdminClient:
         """<p>Deletes an authentication method from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication method to delete.</p>
-            authentication_method_type: <p>Specifies the authentication method type to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication method to delete.</p>
+            authentication_method_type (capo_sso_admin.types.authentication_method_type.AuthenticationMethodType): <p>Specifies the authentication method type to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5147,8 +5147,8 @@ class SSOAdminClient:
         """<p>Lists all of the authentication methods supported by the specified application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the authentication methods you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5223,9 +5223,9 @@ class SSOAdminClient:
         """<p>Creates a configuration for an application to use grants. Conceptually grants are authorization to request actions related to tokens. This configuration will be used when parties are requesting and receiving tokens during the trusted identity propagation process. For more information on the IAM Identity Center supported grant workflows, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.html">SAML 2.0 and OAuth 2.0</a>.</p> <p>A grant is created between your applications and Identity Center instance which enables an application to use specified mechanisms to obtain tokens. These tokens are used by your applications to gain access to Amazon Web Services resources on behalf of users. The following elements are within these exchanges:</p> <ul> <li> <p> <b>Requester</b> - The application requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Subject</b> - Typically the user that is requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Grant</b> - Conceptually, a grant is authorization to access Amazon Web Services resources. These grants authorize token generation for authenticating access to the requester and for the request to make requests on behalf of the subjects. There are four types of grants:</p> <ul> <li> <p> <b>AuthorizationCode</b> - Allows an application to request authorization through a series of user-agent redirects.</p> </li> <li> <p> <b>JWT bearer </b> - Authorizes an application to exchange a JSON Web Token that came from an external identity provider. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> </li> <li> <p> <b>Refresh token</b> - Enables application to request new access tokens to replace expiring or expired access tokens.</p> </li> <li> <p> <b>Exchange token</b> - A grant that requests tokens from the authorization server by providing a ‘subject’ token with access scope authorizing trusted identity propagation to this application. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc8693">RFC 8693</a>.</p> </li> </ul> </li> <li> <p> <b>Authorization server</b> - IAM Identity Center requests tokens.</p> </li> </ul> <p>User credentials are never shared directly within these exchanges. Instead, applications use grants to request access tokens from IAM Identity Center. For more information, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> <p class="title"> <b>Use cases</b> </p> <ul> <li> <p>Connecting to custom applications.</p> </li> <li> <p>Configuring an Amazon Web Services service to make calls to another Amazon Web Services services using JWT tokens.</p> </li> </ul>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to update.</p>
-            grant_type: <p>Specifies the type of grant to update.</p>
-            grant: <p>Specifies a structure that describes the grant to update.</p>
+            application_arn (str): <p>Specifies the ARN of the application to update.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to update.</p>
+            grant (capo_sso_admin.types.grant.Grant): <p>Specifies a structure that describes the grant to update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5276,8 +5276,8 @@ class SSOAdminClient:
         """<p>Retrieves details about an application grant.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that contains the grant.</p>
-            grant_type: <p>Specifies the type of grant.</p>
+            application_arn (str): <p>Specifies the ARN of the application that contains the grant.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5328,8 +5328,8 @@ class SSOAdminClient:
         """<p>Deletes a grant from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the grant to delete.</p>
-            grant_type: <p>Specifies the type of grant to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the grant to delete.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5379,8 +5379,8 @@ class SSOAdminClient:
         """<p>List the grants associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application whose grants you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application whose grants you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -304,7 +304,7 @@ class RTBFabricClient:
         """<p>Returns a module that you can attach. If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one.</p>
 
         Args:
-            module_id: <p>The module's ID.</p>
+            module_id (str): <p>The module's ID.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -360,8 +360,8 @@ class RTBFabricClient:
         """<p>Returns an ACTIVE or DEPRECATED version of a module that you can attach. If you can't attach the module, or the version is in another status, the operation returns ResourceNotFoundException, the same as for a missing one.</p>
 
         Args:
-            module_id: <p>The module's ID.</p>
-            version: <p>The version.</p>
+            module_id (str): <p>The module's ID.</p>
+            version (str): <p>The version.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -421,9 +421,9 @@ class RTBFabricClient:
         """<p>Lists the modules that you can attach, newest first by <code>createdAt</code>. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
 
         Args:
-            subscription_type: <p>Lists only modules that you have access to this way.</p>
-            max_results: <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
-            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+            subscription_type (capo_rtbfabric.types.subscription_type.SubscriptionType, optional): <p>Lists only modules that you have access to this way.</p>
+            max_results (int, optional): <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+            next_token (str, optional): <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -514,10 +514,10 @@ class RTBFabricClient:
         """<p>Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can inspect one that you've attached, but you can't attach them. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
 
         Args:
-            module_id: <p>The module's ID.</p>
-            status: <p>Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.</p>
-            max_results: <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
-            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+            module_id (str): <p>The module's ID.</p>
+            status (capo_rtbfabric.types.module_version_status.ModuleVersionStatus, optional): <p>Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.</p>
+            max_results (int, optional): <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+            next_token (str, optional): <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -607,8 +607,8 @@ class RTBFabricClient:
         """<p>Lists requester gateways.</p>
 
         Args:
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
 
         Raises:
             capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
@@ -689,8 +689,8 @@ class RTBFabricClient:
         """<p>Lists reponder gateways.</p>
 
         Args:
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
 
         Raises:
             capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
@@ -770,7 +770,7 @@ class RTBFabricClient:
         """<p>Lists tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -826,8 +826,8 @@ class RTBFabricClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+            tags (dict[str, str]): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -884,8 +884,8 @@ class RTBFabricClient:
         """<p>Removes a tag or tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
-            tag_keys: <p>The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
+            tag_keys (list[str]): <p>The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -951,13 +951,13 @@ class RTBFabricClient:
         """<p>Creates a new link between gateways.</p> <p>Establishes a connection that allows gateways to communicate and exchange bid requests and responses.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            peer_gateway_id: <p>The unique identifier of the peer gateway.</p>
-            attributes: <p>Attributes of the link.</p>
-            http_responder_allowed: <p>Boolean to specify if an HTTP responder is allowed.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
-            log_settings: <p>Application log settings for the link. This value is required. Under <code>applicationLogs.sampling</code>, the <code>errorLog</code> and <code>filterLog</code> fields set the percentage of eligible events to log. Valid values range from <code>0</code> through <code>100</code>. To turn off application logs, set both fields to <code>0</code>, as in <code>{"applicationLogs":{"sampling":{"errorLog":0,"filterLog":0}}}</code>.</p>
-            timeout_in_millis: <p>The timeout value in milliseconds.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            peer_gateway_id (str): <p>The unique identifier of the peer gateway.</p>
+            attributes (capo_rtbfabric.types.link_attributes.LinkAttributes, optional): <p>Attributes of the link.</p>
+            http_responder_allowed (bool, optional): <p>Boolean to specify if an HTTP responder is allowed.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            log_settings (capo_rtbfabric.types.link_log_settings.LinkLogSettings): <p>Application log settings for the link. This value is required. Under <code>applicationLogs.sampling</code>, the <code>errorLog</code> and <code>filterLog</code> fields set the percentage of eligible events to log. Valid values range from <code>0</code> through <code>100</code>. To turn off application logs, set both fields to <code>0</code>, as in <code>{"applicationLogs":{"sampling":{"errorLog":0,"filterLog":0}}}</code>.</p>
+            timeout_in_millis (int, optional): <p>The timeout value in milliseconds.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1025,8 +1025,8 @@ class RTBFabricClient:
         """<p>Retrieves information about a link between gateways.</p> <p>Returns detailed information about the link configuration, status, and associated gateways.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1087,11 +1087,11 @@ class RTBFabricClient:
         """Wait for link_accepted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1163,11 +1163,11 @@ class RTBFabricClient:
         """Wait for link_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1237,11 +1237,11 @@ class RTBFabricClient:
         """Wait for link_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1303,8 +1303,8 @@ class RTBFabricClient:
         """<p>Deletes a link between gateways.</p> <p>Permanently removes the connection between gateways. This action cannot be undone.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1363,9 +1363,9 @@ class RTBFabricClient:
         """<p>Lists links associated with gateways.</p> <p>Returns a list of all links for the specified gateways, including their status and configuration details.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1456,11 +1456,11 @@ class RTBFabricClient:
         """<p>Accepts a link request between gateways.</p> <p>When a requester gateway requests to link with a responder gateway, the responder can use this operation to accept the link request and establish the connection.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            attributes: <p>Attributes of the link.</p>
-            log_settings: <p>Settings for the application logs.</p>
-            timeout_in_millis: <p>The timeout value in milliseconds.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            attributes (capo_rtbfabric.types.link_attributes.LinkAttributes, optional): <p>Attributes of the link.</p>
+            log_settings (capo_rtbfabric.types.link_log_settings.LinkLogSettings): <p>Settings for the application logs.</p>
+            timeout_in_millis (int, optional): <p>The timeout value in milliseconds.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1526,11 +1526,11 @@ class RTBFabricClient:
         """<p>Replaces a link's flow configuration. The change applies asynchronously. The call returns once the change is accepted, and the link serves its prior flows until the update commits atomically. RTB Fabric validates the request before accepting it, and a request that fails validation changes nothing. After the call, use GetLink. Once the change completes, the link's status is ACTIVE again and its flows show the change.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original <code>updateId</code> before <code>lockToken</code> is checked.</p>
-            lock_token: <p>The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.</p>
-            flows: <p>The link's flows, replacing the current ones. An empty list removes every flow.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original <code>updateId</code> before <code>lockToken</code> is checked.</p>
+            lock_token (str): <p>The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.</p>
+            flows (list[capo_rtbfabric.types.flow.Flow]): <p>The link's flows, replacing the current ones. An empty list removes every flow.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1601,8 +1601,8 @@ class RTBFabricClient:
         """<p>Rejects a link request between gateways.</p> <p>When a requester gateway requests to link with a responder gateway, the responder can use this operation to decline the link request.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1667,11 +1667,11 @@ class RTBFabricClient:
         """<p>Updates the configuration of a link between gateways.</p> <p>Allows you to modify settings and parameters for an existing link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            log_settings: <p>Settings for the application logs.</p>
-            timeout_in_millis: <p>The timeout value in milliseconds.</p>
-            client_token: <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            log_settings (capo_rtbfabric.types.link_log_settings.LinkLogSettings, optional): <p>Settings for the application logs.</p>
+            timeout_in_millis (int, optional): <p>The timeout value in milliseconds.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1738,10 +1738,10 @@ class RTBFabricClient:
         """<p>Updates a link module flow.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            modules: <p>The configuration of a module.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            modules (list[capo_rtbfabric.types.module_configuration.ModuleConfiguration]): <p>The configuration of a module.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1808,12 +1808,12 @@ class RTBFabricClient:
         """<p>Creates a routing rule for a link.</p> <p>Routing rules use priority-based evaluation where lower priority numbers are evaluated first. Each rule specifies conditions that must all match for the rule to apply.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            priority: <p>The priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
-            conditions: <p>The conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            priority (int): <p>The priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
+            conditions (capo_rtbfabric.types.rule_condition.RuleCondition): <p>The conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1882,9 +1882,9 @@ class RTBFabricClient:
         """<p>Retrieves the details of a routing rule for a link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            rule_id: <p>The unique identifier of the routing rule.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1948,12 +1948,12 @@ class RTBFabricClient:
         """Wait for link_routing_rule_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            rule_id: <p>The unique identifier of the routing rule.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2021,12 +2021,12 @@ class RTBFabricClient:
         """Wait for link_routing_rule_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            rule_id: <p>The unique identifier of the routing rule.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2089,12 +2089,12 @@ class RTBFabricClient:
         """<p>Updates a routing rule for a link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            rule_id: <p>The unique identifier of the routing rule.</p>
-            priority: <p>The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
-            conditions: <p>The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
-            client_token: <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
+            priority (int): <p>The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
+            conditions (capo_rtbfabric.types.rule_condition.RuleCondition): <p>The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2159,9 +2159,9 @@ class RTBFabricClient:
         """<p>Deletes a routing rule from a link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            rule_id: <p>The unique identifier of the routing rule.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2222,10 +2222,10 @@ class RTBFabricClient:
         """<p>Lists the routing rules for a link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2312,8 +2312,8 @@ class RTBFabricClient:
         """<p>Returns ResourceNotFoundException for an updateId past the 90-day retention window, indistinguishable in the response from an id that never existed.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            update_id: <p>The unique identifier of the update.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            update_id (str): <p>The unique identifier of the update.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2383,13 +2383,13 @@ class RTBFabricClient:
         """<p>Lists the updates on a gateway. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The ID of a link on this gateway, to list only that link's updates. Omit both <code>linkId</code> and <code>ruleId</code> to list the gateway's own updates.</p>
-            rule_id: <p>The ID of a routing rule, to list only that rule's updates. Requires <code>linkId</code>, because you address a rule through its link. A <code>ruleId</code> without <code>linkId</code> fails with ValidationException.</p>
-            type: <p>Lists only updates of this type.</p>
-            status: <p>Lists only updates in this status.</p>
-            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.</p>
-            max_results: <p>The maximum number of results to return for each call.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str, optional): <p>The ID of a link on this gateway, to list only that link's updates. Omit both <code>linkId</code> and <code>ruleId</code> to list the gateway's own updates.</p>
+            rule_id (str, optional): <p>The ID of a routing rule, to list only that rule's updates. Requires <code>linkId</code>, because you address a rule through its link. A <code>ruleId</code> without <code>linkId</code> fails with ValidationException.</p>
+            type (capo_rtbfabric.types.update_type.UpdateType, optional): <p>Lists only updates of this type.</p>
+            status (capo_rtbfabric.types.update_status.UpdateStatus, optional): <p>Lists only updates in this status.</p>
+            next_token (str, optional): <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each call.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2493,12 +2493,12 @@ class RTBFabricClient:
         """<p>Creates a requester gateway.</p>
 
         Args:
-            vpc_id: <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
-            subnet_ids: <p>The unique identifiers of the subnets.</p>
-            security_group_ids: <p>The unique identifiers of the security groups.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            description: <p>An optional description for the requester gateway.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            vpc_id (str): <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+            subnet_ids (list[str]): <p>The unique identifiers of the subnets.</p>
+            security_group_ids (list[str]): <p>The unique identifiers of the security groups.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2563,7 +2563,7 @@ class RTBFabricClient:
         """<p>Retrieves information about a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2621,10 +2621,10 @@ class RTBFabricClient:
         """Wait for requester_gateway_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2687,10 +2687,10 @@ class RTBFabricClient:
         """Wait for requester_gateway_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2745,7 +2745,7 @@ class RTBFabricClient:
         """<p>Deletes a requester gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2803,9 +2803,9 @@ class RTBFabricClient:
         """<p>Updates a requester gateway.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            description: <p>An optional description for the requester gateway.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            description (str, optional): <p>An optional description for the requester gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2873,12 +2873,12 @@ class RTBFabricClient:
         """<p>Creates an outbound external link.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            attributes: <p>Attributes of the link.</p>
-            public_endpoint: <p>The public endpoint of the link.</p>
-            log_settings: <p>Settings for the application logs.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            attributes (capo_rtbfabric.types.link_attributes.LinkAttributes, optional): <p>Attributes of the link.</p>
+            public_endpoint (str): <p>The public endpoint of the link.</p>
+            log_settings (capo_rtbfabric.types.link_log_settings.LinkLogSettings): <p>Settings for the application logs.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -2945,8 +2945,8 @@ class RTBFabricClient:
         """<p>Deletes an outbound external link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3004,8 +3004,8 @@ class RTBFabricClient:
         """<p>Retrieves information about an outbound external link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3065,11 +3065,11 @@ class RTBFabricClient:
         """Wait for outbound_external_link_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3149,11 +3149,11 @@ class RTBFabricClient:
         """Wait for outbound_external_link_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3238,19 +3238,19 @@ class RTBFabricClient:
         """<p>Creates a responder gateway.</p> <important> <p>A domain name or managed endpoint is required.</p> </important>
 
         Args:
-            vpc_id: <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
-            subnet_ids: <p>Unique identifiers of the subnets. A service quota for your account sets the number of Availability Zones that your subnets can span. By default, this quota is one Availability Zone. To span more Availability Zones, request a quota increase.</p>
-            security_group_ids: <p>The unique identifiers of the security groups.</p>
-            domain_name: <p>The domain name for the responder gateway.</p>
-            port: <p>The networking port to use.</p>
-            protocol: <p>The networking protocol to use.</p>
-            trust_store_configuration: <p>The configuration of the trust store.</p>
-            managed_endpoint_configuration: <p>The configuration for the managed endpoint.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            description: <p>An optional description for the responder gateway.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
-            gateway_type: <p>The type of gateway. Valid values are <code>EXTERNAL</code> or <code>INTERNAL</code>.</p>
-            client_routing_policy: <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, RTB Fabric uses <code>AVAILABILITY_ZONE_AFFINITY</code>. To get the behavior of <code>ANY_AVAILABILITY_ZONE</code>, create the gateway with subnets in more than one Availability Zone. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+            vpc_id (str): <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+            subnet_ids (list[str]): <p>Unique identifiers of the subnets. A service quota for your account sets the number of Availability Zones that your subnets can span. By default, this quota is one Availability Zone. To span more Availability Zones, request a quota increase.</p>
+            security_group_ids (list[str]): <p>The unique identifiers of the security groups.</p>
+            domain_name (str, optional): <p>The domain name for the responder gateway.</p>
+            port (int): <p>The networking port to use.</p>
+            protocol (capo_rtbfabric.types.protocol.Protocol): <p>The networking protocol to use.</p>
+            trust_store_configuration (capo_rtbfabric.types.trust_store_configuration.TrustStoreConfiguration, optional): <p>The configuration of the trust store.</p>
+            managed_endpoint_configuration (capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration, optional): <p>The configuration for the managed endpoint.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            description (str, optional): <p>An optional description for the responder gateway.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            gateway_type (capo_rtbfabric.types.gateway_type.GatewayType, optional): <p>The type of gateway. Valid values are <code>EXTERNAL</code> or <code>INTERNAL</code>.</p>
+            client_routing_policy (capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy, optional): <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, RTB Fabric uses <code>AVAILABILITY_ZONE_AFFINITY</code>. To get the behavior of <code>ANY_AVAILABILITY_ZONE</code>, create the gateway with subnets in more than one Availability Zone. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3341,7 +3341,7 @@ class RTBFabricClient:
         """<p>Retrieves information about a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3409,10 +3409,10 @@ class RTBFabricClient:
         """Wait for responder_gateway_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3475,10 +3475,10 @@ class RTBFabricClient:
         """Wait for responder_gateway_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3533,7 +3533,7 @@ class RTBFabricClient:
         """<p>Deletes a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3591,9 +3591,9 @@ class RTBFabricClient:
         """<p>Associates an ACM certificate with a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate to associate.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate to associate.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3655,8 +3655,8 @@ class RTBFabricClient:
         """<p>Removes a certificate association from a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate to disassociate.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate to disassociate.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3715,8 +3715,8 @@ class RTBFabricClient:
         """<p>Retrieves the details of a certificate association with a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -3776,11 +3776,11 @@ class RTBFabricClient:
         """Wait for certificate_associated.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3853,11 +3853,11 @@ class RTBFabricClient:
         """Wait for certificate_disassociated.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3918,9 +3918,9 @@ class RTBFabricClient:
         """<p>Lists the certificate associations for a responder gateway.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            next_token (str, optional): <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -4020,16 +4020,16 @@ class RTBFabricClient:
         """<p>Updates the description, Auto Scaling group managed endpoint configuration, trust store configuration, and client routing policy of a responder gateway. This operation also updates the <code>protocols</code> list in the listener configuration.</p> <p>You cannot change the <code>domainName</code>, <code>port</code>, and <code>protocol</code> values that you set when you create a responder gateway. To change any of them, delete the gateway and create a new one.</p>
 
         Args:
-            domain_name: <p>Domain name for the responder gateway. This operation does not change the domain name of an existing gateway. To use a different domain name, delete the gateway and create a new one.</p>
-            port: <p>Networking port to use. This operation does not change the port of an existing gateway. To use a different port, delete the gateway and create a new one.</p>
-            protocol: <p>Networking protocol to use. This operation does not change the protocol of an existing gateway. To use a different protocol, delete the gateway and create a new one.</p>
-            listener_config: <p>The listener configuration for the responder gateway.</p>
-            trust_store_configuration: <p>The configuration of the trust store.</p>
-            managed_endpoint_configuration: <p>The configuration for the managed endpoint.</p>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            description: <p>An optional description for the responder gateway.</p>
-            client_routing_policy: <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, the gateway keeps its current client routing policy. Changing the policy sets the gateway status to <code>PENDING_UPDATE</code> until the change is complete. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+            domain_name (str, optional): <p>Domain name for the responder gateway. This operation does not change the domain name of an existing gateway. To use a different domain name, delete the gateway and create a new one.</p>
+            port (int): <p>Networking port to use. This operation does not change the port of an existing gateway. To use a different port, delete the gateway and create a new one.</p>
+            protocol (capo_rtbfabric.types.protocol.Protocol): <p>Networking protocol to use. This operation does not change the protocol of an existing gateway. To use a different protocol, delete the gateway and create a new one.</p>
+            listener_config (capo_rtbfabric.types.listener_config.ListenerConfig, optional): <p>The listener configuration for the responder gateway.</p>
+            trust_store_configuration (capo_rtbfabric.types.trust_store_configuration.TrustStoreConfiguration, optional): <p>The configuration of the trust store.</p>
+            managed_endpoint_configuration (capo_rtbfabric.types.managed_endpoint_configuration.ManagedEndpointConfiguration, optional): <p>The configuration for the managed endpoint.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            description (str, optional): <p>An optional description for the responder gateway.</p>
+            client_routing_policy (capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy, optional): <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, the gateway keeps its current client routing policy. Changing the policy sets the gateway status to <code>PENDING_UPDATE</code> until the change is complete. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -4120,11 +4120,11 @@ class RTBFabricClient:
         """<p>Creates an inbound external link.</p>
 
         Args:
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            attributes: <p>Attributes of the link.</p>
-            log_settings: <p>Settings for the application logs.</p>
-            tags: <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            attributes (capo_rtbfabric.types.link_attributes.LinkAttributes, optional): <p>Attributes of the link.</p>
+            log_settings (capo_rtbfabric.types.link_log_settings.LinkLogSettings): <p>Settings for the application logs.</p>
+            tags (dict[str, str], optional): <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -4190,8 +4190,8 @@ class RTBFabricClient:
         """<p>Deletes an inbound external link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -4249,8 +4249,8 @@ class RTBFabricClient:
         """<p>Retrieves information about an inbound external link.</p>
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -4310,11 +4310,11 @@ class RTBFabricClient:
         """Wait for inbound_external_link_active.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4394,11 +4394,11 @@ class RTBFabricClient:
         """Wait for inbound_external_link_deleted.
 
         Args:
-            gateway_id: <p>The unique identifier of the gateway.</p>
-            link_id: <p>The unique identifier of the link.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0

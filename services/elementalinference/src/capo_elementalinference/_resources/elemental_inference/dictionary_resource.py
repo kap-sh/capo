@@ -61,10 +61,10 @@ class DictionaryResource:
         """<p>Creates a custom dictionary for improving transcription accuracy. A dictionary contains custom words and phrases that the ASR engine might not recognize, such as brand names, technical terms, or proper nouns. You can reference a dictionary when configuring a smart subtitles output. </p>
 
         Args:
-            name: <p>A user-friendly name for this dictionary.</p>
-            language: <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
-            entries: <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
-            tags: <p>Optional tags to associate with the dictionary.</p>
+            name (str): <p>A user-friendly name for this dictionary.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage): <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
+            entries (str, optional): <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the dictionary.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -119,7 +119,7 @@ class DictionaryResource:
         """<p>Retrieves information about the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to retrieve.</p>
+            id (str): <p>The ID of the dictionary to retrieve.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -177,10 +177,10 @@ class DictionaryResource:
         """<p>Updates the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to update.</p>
-            name: <p>A new name for the dictionary. If not specified, the name is not changed.</p>
-            language: <p>A new language for the dictionary. If not specified, the language is not changed.</p>
-            entries: <p>New dictionary entries. If not specified, the entries are not changed.</p>
+            id (str): <p>The ID of the dictionary to update.</p>
+            name (str, optional): <p>A new name for the dictionary. If not specified, the name is not changed.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage, optional): <p>A new language for the dictionary. If not specified, the language is not changed.</p>
+            entries (str, optional): <p>New dictionary entries. If not specified, the entries are not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -236,7 +236,7 @@ class DictionaryResource:
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
 
         Args:
-            id: <p>The ID of the dictionary to delete.</p>
+            id (str): <p>The ID of the dictionary to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -287,8 +287,8 @@ class DictionaryResource:
         """<p>Lists the dictionaries in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -338,7 +338,7 @@ class DictionaryResource:
         """<p>Exports the entries from the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary whose entries you want to export.</p>
+            id (str): <p>The ID of the dictionary whose entries you want to export.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -397,10 +397,10 @@ class AsyncDictionaryResource:
         """<p>Creates a custom dictionary for improving transcription accuracy. A dictionary contains custom words and phrases that the ASR engine might not recognize, such as brand names, technical terms, or proper nouns. You can reference a dictionary when configuring a smart subtitles output. </p>
 
         Args:
-            name: <p>A user-friendly name for this dictionary.</p>
-            language: <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
-            entries: <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
-            tags: <p>Optional tags to associate with the dictionary.</p>
+            name (str): <p>A user-friendly name for this dictionary.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage): <p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>
+            entries (str, optional): <p>The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters. </p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the dictionary.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -456,7 +456,7 @@ class AsyncDictionaryResource:
         """<p>Retrieves information about the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to retrieve.</p>
+            id (str): <p>The ID of the dictionary to retrieve.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -515,10 +515,10 @@ class AsyncDictionaryResource:
         """<p>Updates the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary to update.</p>
-            name: <p>A new name for the dictionary. If not specified, the name is not changed.</p>
-            language: <p>A new language for the dictionary. If not specified, the language is not changed.</p>
-            entries: <p>New dictionary entries. If not specified, the entries are not changed.</p>
+            id (str): <p>The ID of the dictionary to update.</p>
+            name (str, optional): <p>A new name for the dictionary. If not specified, the name is not changed.</p>
+            language (capo_elementalinference.types.dictionary_language.DictionaryLanguage, optional): <p>A new language for the dictionary. If not specified, the language is not changed.</p>
+            entries (str, optional): <p>New dictionary entries. If not specified, the entries are not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -575,7 +575,7 @@ class AsyncDictionaryResource:
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
 
         Args:
-            id: <p>The ID of the dictionary to delete.</p>
+            id (str): <p>The ID of the dictionary to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -627,8 +627,8 @@ class AsyncDictionaryResource:
         """<p>Lists the dictionaries in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -679,7 +679,7 @@ class AsyncDictionaryResource:
         """<p>Exports the entries from the specified dictionary.</p>
 
         Args:
-            id: <p>The ID of the dictionary whose entries you want to export.</p>
+            id (str): <p>The ID of the dictionary whose entries you want to export.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

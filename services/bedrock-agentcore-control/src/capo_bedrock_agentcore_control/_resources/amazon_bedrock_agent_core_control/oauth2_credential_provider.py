@@ -56,10 +56,10 @@ class Oauth2CredentialProvider:
         """<p>Creates a new OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
-            oauth2_provider_config_input: <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
-            tags: <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -141,7 +141,7 @@ class Oauth2CredentialProvider:
         """<p>Retrieves information about an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to retrieve.</p>
+            name (str): <p>The name of the OAuth2 credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -206,9 +206,9 @@ class Oauth2CredentialProvider:
         """<p>Updates an existing OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider.</p>
-            oauth2_provider_config_input: <p>The configuration input for the OAuth2 provider.</p>
+            name (str): <p>The name of the OAuth2 credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration input for the OAuth2 provider.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -287,7 +287,7 @@ class Oauth2CredentialProvider:
         """<p>Deletes an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to delete.</p>
+            name (str): <p>The name of the OAuth2 credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -339,8 +339,8 @@ class Oauth2CredentialProvider:
         """<p>Lists all OAuth2 credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -400,10 +400,10 @@ class AsyncOauth2CredentialProvider:
         """<p>Creates a new OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
-            oauth2_provider_config_input: <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
-            tags: <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the OAuth2 credential provider. The name must be unique within your account.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider. This specifies which OAuth2 implementation to use.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration settings for the OAuth2 provider, including client ID, client secret, and other vendor-specific settings.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the OAuth2 credential provider. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -486,7 +486,7 @@ class AsyncOauth2CredentialProvider:
         """<p>Retrieves information about an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to retrieve.</p>
+            name (str): <p>The name of the OAuth2 credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -552,9 +552,9 @@ class AsyncOauth2CredentialProvider:
         """<p>Updates an existing OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor of the OAuth2 credential provider.</p>
-            oauth2_provider_config_input: <p>The configuration input for the OAuth2 provider.</p>
+            name (str): <p>The name of the OAuth2 credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType): <p>The vendor of the OAuth2 credential provider.</p>
+            oauth2_provider_config_input (capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput): <p>The configuration input for the OAuth2 provider.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -634,7 +634,7 @@ class AsyncOauth2CredentialProvider:
         """<p>Deletes an OAuth2 credential provider.</p>
 
         Args:
-            name: <p>The name of the OAuth2 credential provider to delete.</p>
+            name (str): <p>The name of the OAuth2 credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -687,8 +687,8 @@ class AsyncOauth2CredentialProvider:
         """<p>Lists all OAuth2 credential providers in your account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

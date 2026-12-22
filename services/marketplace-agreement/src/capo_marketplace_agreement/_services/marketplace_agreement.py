@@ -305,7 +305,7 @@ class MarketplaceAgreementClient:
         """<p>Allows the management account or a delegated administrator of the buyer's AWS organization to approve an agreement approval that is in <code>PENDING_APPROVAL</code> status, as the organization administrator approver or on behalf of another approver. Once every level is approved, the agreement approval transitions to <code>APPROVED</code> status. You can optionally provide purchase order references and a note.</p>
 
         Args:
-            buyer_agreement_approval_approver_input: <p>The approval decision for an agreement approval that the buyer's organization requires.</p>
+            buyer_agreement_approval_approver_input (capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.BuyerAgreementApprovalApproverInput, optional): <p>The approval decision for an agreement approval that the buyer's organization requires.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -384,8 +384,8 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to accept a cancellation request that is in <code>PENDING_APPROVAL</code> status. Once accepted, the cancellation request transitions to <code>APPROVED</code> status and the agreement cancellation will be processed.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be accepted. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement associated with the cancellation request.</p>
-            agreement_cancellation_request_id: <p>The unique identifier of the cancellation request to accept.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the cancellation request.</p>
+            agreement_cancellation_request_id (str): <p>The unique identifier of the cancellation request to accept.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -463,9 +463,9 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to accept a payment request that is in <code>PENDING_APPROVAL</code> status. Once accepted, the payment request transitions to <code>APPROVED</code> status and the charge will be processed. Buyers can optionally provide a purchase order reference for their internal tracking.</p> <note> <p>Only payment requests in <code>PENDING_APPROVAL</code> status can be accepted. A <code>ConflictException</code> is thrown if the payment request is in any other status.</p> </note>
 
         Args:
-            payment_request_id: <p>The unique identifier of the payment request to accept.</p>
-            agreement_id: <p>The unique identifier of the agreement associated with the payment request.</p>
-            purchase_order_reference: <p>An optional purchase order reference that buyers can provide to associate the payment request with their internal purchase order system.</p>
+            payment_request_id (str): <p>The unique identifier of the payment request to accept.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the payment request.</p>
+            purchase_order_reference (str, optional): <p>An optional purchase order reference that buyers can provide to associate the payment request with their internal purchase order system.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -544,8 +544,8 @@ class MarketplaceAgreementClient:
         """<p>Accepts an agreement request to finalize the agreement. The acceptor can optionally provide purchase orders to associate with the agreement charges.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request.</p>
-            purchase_orders: <p>A list of purchase orders associated with accepting a marketplace agreement request.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request.</p>
+            purchase_orders (list[capo_marketplace_agreement.types.purchase_order.PurchaseOrder], optional): <p>A list of purchase orders associated with accepting a marketplace agreement request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -609,7 +609,7 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to submit billing adjustment requests for one or more invoices within an agreement. Each entry in the batch specifies an invoice and the adjustment amount. The operation returns successfully created adjustment request IDs and any errors for entries that failed to process.</p> <note> <p>Each entry requires a unique <code>clientToken</code> for idempotency.</p> </note>
 
         Args:
-            billing_adjustment_request_entries: <p>A list of billing adjustment request entries. Each entry specifies the invoice and adjustment details.</p>
+            billing_adjustment_request_entries (list[capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry.BatchCreateBillingAdjustmentRequestEntry]): <p>A list of billing adjustment request entries. Each entry specifies the invoice and adjustment details.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -688,7 +688,7 @@ class MarketplaceAgreementClient:
         """<p>Allows an acceptor to cancel an active agreement. Not all agreements are eligible for cancellation. Use the error response to determine why a cancellation request was rejected.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -751,9 +751,9 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to withdraw an existing agreement cancellation request that is in a pending state. Once cancelled, the cancellation request transitions to <code>CANCELLED</code> status and can no longer be approved or rejected by the buyer.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be cancelled. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement associated with the cancellation request.</p>
-            agreement_cancellation_request_id: <p>The unique identifier of the cancellation request to cancel.</p>
-            cancellation_reason: <p>A required message explaining why the cancellation request is being withdrawn (1-2000 characters).</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the cancellation request.</p>
+            agreement_cancellation_request_id (str): <p>The unique identifier of the cancellation request to cancel.</p>
+            cancellation_reason (str): <p>A required message explaining why the cancellation request is being withdrawn (1-2000 characters).</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -845,8 +845,8 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to cancel a payment request that is in <code>PENDING_APPROVAL</code> status. Once cancelled, the payment request transitions to <code>CANCELLED</code> status and can no longer be accepted or rejected by the buyer.</p> <note> <p>Only payment requests in <code>PENDING_APPROVAL</code> status can be cancelled. A <code>ConflictException</code> is thrown if the payment request is in any other status.</p> </note>
 
         Args:
-            payment_request_id: <p>The unique identifier of the payment request to cancel.</p>
-            agreement_id: <p>The unique identifier of the agreement associated with the payment request.</p>
+            payment_request_id (str): <p>The unique identifier of the payment request to cancel.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the payment request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -920,7 +920,7 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to cancel an agreement request that is in <code>PENDING_APPROVAL</code> status, or in <code>APPROVED</code> status when no agreement has been created from it. Once cancelled, the agreement request transitions to <code>CANCELLED</code> status and its open agreement approvals are cancelled.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request to cancel.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request to cancel.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1002,13 +1002,13 @@ class MarketplaceAgreementClient:
         """<p>Creates an agreement request that acts as a quote for the terms you want to accept. The agreement request captures the requested terms, calculates charges, and returns a summary. Use <code>AcceptAgreementRequest</code> with the returned <code>agreementRequestId</code> to finalize the agreement.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            intent: <p>The purpose and desired outcome of the agreement request. This is a required parameter that determines how the agreement request is processed.</p> <ul> <li> <p> <code>NEW</code> – Creates a new agreement for terms in the request.</p> </li> <li> <p> <code>AMEND</code> – Modifies an existing agreement with terms that are accepted in the request.</p> </li> <li> <p> <code>REPLACE</code> – Creates a new agreement with accepted terms and replaces the existing agreement.</p> </li> </ul>
-            requested_terms: <p>A list of terms that define what is being accepted as part of the agreement. Some terms require configuration.</p>
-            source_agreement_identifier: <p>The agreement's identifier that the request acts upon.</p> <important> <p> This parameter is required for all non-<code>NEW</code> intents (i.e., <code>AMEND</code> or <code>REPLACE</code>). Don't provide this parameter if the intent is <code>NEW</code>. </p> </important>
-            agreement_proposal_identifier: <p>The agreement proposal signed by the proposer. The proposal includes the requested resources and the terms that outline an agreement outcome.</p> <important> <p> This parameter is required if the intent is not <code>AMEND</code>.</p> </important>
-            tax_configuration: <p>Configuration for tax estimation in the agreement request response.</p>
-            acceptor_contact: <p>The contact information of the acceptor.</p> <important> <p>Don't provide this parameter if the intent is <code>AMEND</code>.</p> </important>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            intent (capo_marketplace_agreement.types.intent.Intent): <p>The purpose and desired outcome of the agreement request. This is a required parameter that determines how the agreement request is processed.</p> <ul> <li> <p> <code>NEW</code> – Creates a new agreement for terms in the request.</p> </li> <li> <p> <code>AMEND</code> – Modifies an existing agreement with terms that are accepted in the request.</p> </li> <li> <p> <code>REPLACE</code> – Creates a new agreement with accepted terms and replaces the existing agreement.</p> </li> </ul>
+            requested_terms (list[capo_marketplace_agreement.types.requested_term.RequestedTerm]): <p>A list of terms that define what is being accepted as part of the agreement. Some terms require configuration.</p>
+            source_agreement_identifier (str, optional): <p>The agreement's identifier that the request acts upon.</p> <important> <p> This parameter is required for all non-<code>NEW</code> intents (i.e., <code>AMEND</code> or <code>REPLACE</code>). Don't provide this parameter if the intent is <code>NEW</code>. </p> </important>
+            agreement_proposal_identifier (str, optional): <p>The agreement proposal signed by the proposer. The proposal includes the requested resources and the terms that outline an agreement outcome.</p> <important> <p> This parameter is required if the intent is not <code>AMEND</code>.</p> </important>
+            tax_configuration (capo_marketplace_agreement.types.tax_configuration.TaxConfiguration, optional): <p>Configuration for tax estimation in the agreement request response.</p>
+            acceptor_contact (capo_marketplace_agreement.types.acceptor_contact.AcceptorContact, optional): <p>The contact information of the acceptor.</p> <important> <p>Don't provide this parameter if the intent is <code>AMEND</code>.</p> </important>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1092,7 +1092,7 @@ class MarketplaceAgreementClient:
         """<p>Provides details about an agreement, such as the proposer, acceptor, start date, and end date.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1152,7 +1152,7 @@ class MarketplaceAgreementClient:
         """<p>Retrieves detailed information about a specific agreement approval, including its approval levels, the approvers at each level, and the decision of each approver. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.</p>
 
         Args:
-            agreement_approval_id: <p>The unique identifier of the agreement approval to retrieve.</p>
+            agreement_approval_id (str): <p>The unique identifier of the agreement approval to retrieve.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1228,8 +1228,8 @@ class MarketplaceAgreementClient:
         """<p>Retrieves detailed information about a specific agreement cancellation request. Both sellers (proposers) and buyers (acceptors) can use this operation to view cancellation requests associated with their agreements.</p>
 
         Args:
-            agreement_cancellation_request_id: <p>The unique identifier of the cancellation request.</p>
-            agreement_id: <p>The unique identifier of the agreement associated with the cancellation request.</p>
+            agreement_cancellation_request_id (str): <p>The unique identifier of the cancellation request.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the cancellation request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1307,7 +1307,7 @@ class MarketplaceAgreementClient:
         """<p>Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or manufacturer.</p> <note> <p>If the acceptor's contact information isn't available, the operation succeeds but doesn't return <code>acceptorContact</code>. This happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.</p> </note>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1388,9 +1388,9 @@ class MarketplaceAgreementClient:
         """<p>Obtains details about the entitlements of an agreement.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            max_results: <p>The maximum number of agreement entitlements to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            max_results (int, optional): <p>The maximum number of agreement entitlements to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1493,8 +1493,8 @@ class MarketplaceAgreementClient:
         """<p>Retrieves detailed information about a specific payment request. Both sellers (proposers) and buyers (acceptors) can use this operation to view payment requests associated with their agreements. The response includes the current status, charge details, timestamps, and the charge ID if the request has been approved.</p> <note> <p>The calling identity must be either the acceptor or proposer of the payment request. A <code>ResourceNotFoundException</code> is returned if the payment request does not exist.</p> </note>
 
         Args:
-            payment_request_id: <p>The identifier of the payment request.</p>
-            agreement_id: <p>The unique identifier of the agreement associated with the payment request.</p>
+            payment_request_id (str): <p>The identifier of the payment request.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the payment request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1567,7 +1567,7 @@ class MarketplaceAgreementClient:
         """<p>Retrieves detailed information about a specific agreement request, including its status, intent, approval requirement, and charges. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1638,9 +1638,9 @@ class MarketplaceAgreementClient:
         """<p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request to retrieve the approval plans for.</p>
-            max_results: <p>The maximum number of approval plans to return in a single response (1-50). Default is 10.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request to retrieve the approval plans for.</p>
+            max_results (int, optional): <p>The maximum number of approval plans to return in a single response (1-50). Default is 10.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1755,9 +1755,9 @@ class MarketplaceAgreementClient:
         """<p>Retrieves the terms proposed for an agreement request, such as pricing, legal, and renewal terms. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. This operation is similar to <code>GetAgreementTerms</code>, but it takes an <code>agreementRequestId</code> instead of an <code>agreementId</code>.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request.</p>
-            max_results: <p>The maximum number of terms to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request.</p>
+            max_results (int, optional): <p>The maximum number of terms to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1860,9 +1860,9 @@ class MarketplaceAgreementClient:
         """<p>Obtains details about the terms in an agreement that you participated in as proposer or acceptor.</p> <p>The details include:</p> <ul> <li> <p> <code>TermType</code> – The type of term, such as <code>LegalTerm</code>, <code>RenewalTerm</code>, or <code>ConfigurableUpfrontPricingTerm</code>.</p> </li> <li> <p> <code>TermID</code> – The ID of the particular term, which is common between offer and agreement.</p> </li> <li> <p> <code>TermPayload</code> – The key information contained in the term, such as the EULA for <code>LegalTerm</code> or pricing and dimensions for various pricing terms, such as <code>ConfigurableUpfrontPricingTerm</code> or <code>UsageBasedPricingTerm</code>.</p> </li> </ul> <ul> <li> <p> <code>Configuration</code> – The buyer/acceptor's selection at the time of agreement creation, such as the number of units purchased for a dimension or setting the <code>EnableAutoRenew</code> flag.</p> </li> </ul>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            max_results: <p>The maximum number of agreements to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            max_results (int, optional): <p>The maximum number of agreements to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1955,8 +1955,8 @@ class MarketplaceAgreementClient:
         """<p>Retrieves detailed information about a specific billing adjustment request. Sellers (proposers) can use this operation to view the status and details of a billing adjustment request they submitted.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement associated with the billing adjustment request.</p>
-            billing_adjustment_request_id: <p>The unique identifier of the billing adjustment request.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the billing adjustment request.</p>
+            billing_adjustment_request_id (str): <p>The unique identifier of the billing adjustment request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2038,13 +2038,13 @@ class MarketplaceAgreementClient:
         """<p>Lists agreement approvals available to you as a buyer. Use <code>REQUESTER</code> as the <code>partyType</code> to list the agreement approvals that your account started. Use <code>AWS_ORGANIZATION_ADMIN</code> to list the agreement approvals in your AWS organization, if your account is the management account or a delegated administrator of the organization. You can filter the results by agreement request, approval type, and status.</p>
 
         Args:
-            catalog: <p>An optional parameter to filter agreement approvals by catalog (for example, <code>AWSMarketplace</code>).</p>
-            party_type: <p>The party type for the agreement approvals. Required parameter. Use <code>REQUESTER</code> to list agreement approvals for agreement requests that you created, or <code>AWS_ORGANIZATION_ADMIN</code> to list agreement approvals as an AWS Organizations administrator.</p>
-            agreement_request_id: <p>An optional parameter to filter agreement approvals for a specific agreement request.</p>
-            approval_type: <p>An optional parameter to filter agreement approvals by type. The only valid value is <code>BUYER_AGREEMENT_APPROVAL</code>.</p>
-            status: <p>An optional parameter to filter agreement approvals by status. Valid values include <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>REJECTED</code>, <code>EXPIRED</code>, and <code>CANCELLED</code>. If you don't specify a status, agreement approvals of all statuses are returned.</p>
-            max_results: <p>The maximum number of agreement approvals to return in a single response (1-50). Default is 20.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            catalog (str, optional): <p>An optional parameter to filter agreement approvals by catalog (for example, <code>AWSMarketplace</code>).</p>
+            party_type (capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType): <p>The party type for the agreement approvals. Required parameter. Use <code>REQUESTER</code> to list agreement approvals for agreement requests that you created, or <code>AWS_ORGANIZATION_ADMIN</code> to list agreement approvals as an AWS Organizations administrator.</p>
+            agreement_request_id (str, optional): <p>An optional parameter to filter agreement approvals for a specific agreement request.</p>
+            approval_type (capo_marketplace_agreement.types.agreement_approval_type.AgreementApprovalType, optional): <p>An optional parameter to filter agreement approvals by type. The only valid value is <code>BUYER_AGREEMENT_APPROVAL</code>.</p>
+            status (capo_marketplace_agreement.types.agreement_approval_status.AgreementApprovalStatus, optional): <p>An optional parameter to filter agreement approvals by status. Valid values include <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>REJECTED</code>, <code>EXPIRED</code>, and <code>CANCELLED</code>. If you don't specify a status, agreement approvals of all statuses are returned.</p>
+            max_results (int, optional): <p>The maximum number of agreement approvals to return in a single response (1-50). Default is 20.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2178,13 +2178,13 @@ class MarketplaceAgreementClient:
         """<p>Lists agreement cancellation requests available to you as a seller or buyer. Both sellers (proposers) and buyers (acceptors) can use this operation to find cancellation requests by specifying their party type and applying optional filters.</p> <note> <p> <code>PartyType</code> is a required parameter. A <code>ValidationException</code> is returned if <code>PartyType</code> is not provided.</p> </note>
 
         Args:
-            party_type: <p>The party type for the cancellation requests. Required parameter. Use <code>Proposer</code> to list cancellation requests where you are the seller, or <code>Acceptor</code> to list cancellation requests where you are the buyer.</p>
-            agreement_id: <p>An optional parameter to filter cancellation requests for a specific agreement.</p>
-            status: <p>An optional parameter to filter cancellation requests by status.</p>
-            agreement_type: <p>An optional parameter to filter cancellation requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
-            catalog: <p>An optional parameter to filter cancellation requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
-            max_results: <p>The maximum number of cancellation requests to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            party_type (str): <p>The party type for the cancellation requests. Required parameter. Use <code>Proposer</code> to list cancellation requests where you are the seller, or <code>Acceptor</code> to list cancellation requests where you are the buyer.</p>
+            agreement_id (str, optional): <p>An optional parameter to filter cancellation requests for a specific agreement.</p>
+            status (capo_marketplace_agreement.types.agreement_cancellation_request_status.AgreementCancellationRequestStatus, optional): <p>An optional parameter to filter cancellation requests by status.</p>
+            agreement_type (str, optional): <p>An optional parameter to filter cancellation requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
+            catalog (str, optional): <p>An optional parameter to filter cancellation requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
+            max_results (int, optional): <p>The maximum number of cancellation requests to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2314,11 +2314,11 @@ class MarketplaceAgreementClient:
         """<p>Allows acceptors to view charges and purchase orders that are associated with an agreement. The response includes details about all charges regardless of whether a purchase order is linked to each charge.</p>
 
         Args:
-            catalog: <p>The catalog in which the charges were created.</p>
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            agreement_type: <p>Filter to retrieve charges of a specific agreement type (for example, <code>PurchaseAgreement</code>).</p>
-            max_results: <p>The maximum number of charges to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            catalog (str, optional): <p>The catalog in which the charges were created.</p>
+            agreement_id (str, optional): <p>The unique identifier of the agreement.</p>
+            agreement_type (str, optional): <p>Filter to retrieve charges of a specific agreement type (for example, <code>PurchaseAgreement</code>).</p>
+            max_results (int, optional): <p>The maximum number of charges to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2443,15 +2443,15 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to retrieve aggregated billing data from AWS Marketplace agreements using flexible grouping. Supports invoice-level aggregation with filtering by billing period, invoice type, and issued date.</p> <note> <p>The <code>groupBy</code> parameter is required and supports only <code>INVOICE_ID</code> as a value. The <code>agreementId</code> parameter is required.</p> </note>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            group_by: <p>Specifies a grouping strategy for line items. Currently supports <code>INVOICE_ID</code>.</p>
-            invoice_id: <p>An optional filter to retrieve invoice information for a specific invoice.</p>
-            invoice_type: <p>An optional filter for the type of invoice. Valid values are <code>INVOICE</code> and <code>CREDIT_MEMO</code>.</p>
-            invoice_billing_period: <p>An optional filter for the billing period associated with the invoice.</p>
-            before_issued_time: <p>An optional filter for invoices issued before the specified timestamp.</p>
-            after_issued_time: <p>An optional filter for invoices issued after the specified timestamp.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            group_by (capo_marketplace_agreement.types.line_item_group_by.LineItemGroupBy): <p>Specifies a grouping strategy for line items. Currently supports <code>INVOICE_ID</code>.</p>
+            invoice_id (str, optional): <p>An optional filter to retrieve invoice information for a specific invoice.</p>
+            invoice_type (capo_marketplace_agreement.types.invoice_type.InvoiceType, optional): <p>An optional filter for the type of invoice. Valid values are <code>INVOICE</code> and <code>CREDIT_MEMO</code>.</p>
+            invoice_billing_period (capo_marketplace_agreement.types.invoice_billing_period.InvoiceBillingPeriod, optional): <p>An optional filter for the billing period associated with the invoice.</p>
+            before_issued_time (datetime.datetime, optional): <p>An optional filter for invoices issued before the specified timestamp.</p>
+            after_issued_time (datetime.datetime, optional): <p>An optional filter for invoices issued after the specified timestamp.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2599,13 +2599,13 @@ class MarketplaceAgreementClient:
         """<p>Lists payment requests available to you as a seller or buyer. Both sellers (proposers) and buyers (acceptors) can use this operation to find payment requests by specifying their party type and applying optional parameters.</p> <note> <p> <code>PartyType</code> is a required parameter. A <code>ValidationException</code> is returned if <code>PartyType</code> is not provided. Pagination is supported through <code>maxResults</code> (1-50, default 50) and <code>nextToken</code> parameters.</p> </note>
 
         Args:
-            party_type: <p>The party type for the payment requests. Required parameter. Use <code>Proposer</code> to list payment requests where you are the seller, or <code>Acceptor</code> to list payment requests where you are the buyer.</p>
-            agreement_type: <p>An optional parameter to list payment requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
-            catalog: <p>An optional parameter to list payment requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
-            agreement_id: <p>An optional parameter to list payment requests for a specific agreement.</p>
-            status: <p>An optional parameter to list payment requests by status. Valid values include <code>VALIDATING</code>, <code>VALIDATION_FAILED</code>, <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>REJECTED</code>, and <code>CANCELLED</code>.</p>
-            max_results: <p>The maximum number of payment requests to return in a single response (1-50). Default is 50.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            party_type (str): <p>The party type for the payment requests. Required parameter. Use <code>Proposer</code> to list payment requests where you are the seller, or <code>Acceptor</code> to list payment requests where you are the buyer.</p>
+            agreement_type (str, optional): <p>An optional parameter to list payment requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
+            catalog (str, optional): <p>An optional parameter to list payment requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
+            agreement_id (str, optional): <p>An optional parameter to list payment requests for a specific agreement.</p>
+            status (capo_marketplace_agreement.types.payment_request_status.PaymentRequestStatus, optional): <p>An optional parameter to list payment requests by status. Valid values include <code>VALIDATING</code>, <code>VALIDATION_FAILED</code>, <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>REJECTED</code>, and <code>CANCELLED</code>.</p>
+            max_results (int, optional): <p>The maximum number of payment requests to return in a single response (1-50). Default is 50.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2730,11 +2730,11 @@ class MarketplaceAgreementClient:
         """<p>Lists agreement requests available to you as a buyer (acceptor). You can filter the results by <code>catalog</code>, <code>status</code>, and <code>resourceId</code>.</p>
 
         Args:
-            catalog: <p>An optional parameter to list agreement requests by catalog (for example, <code>AWSMarketplace</code>).</p>
-            status: <p>An optional parameter to list agreement requests by status. Valid values include <code>DRAFT</code>, <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>ACCEPTED</code>, <code>REJECTED</code>, and <code>CANCELLED</code>. If you don't specify a status, agreement requests of all statuses are returned.</p>
-            resource_id: <p>An optional parameter to list agreement requests for a specific resource, such as a product.</p>
-            max_results: <p>The maximum number of agreement requests to return in a single response (1-50). Default is 20.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            catalog (str, optional): <p>An optional parameter to list agreement requests by catalog (for example, <code>AWSMarketplace</code>).</p>
+            status (capo_marketplace_agreement.types.agreement_request_status.AgreementRequestStatus, optional): <p>An optional parameter to list agreement requests by status. Valid values include <code>DRAFT</code>, <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>ACCEPTED</code>, <code>REJECTED</code>, and <code>CANCELLED</code>. If you don't specify a status, agreement requests of all statuses are returned.</p>
+            resource_id (str, optional): <p>An optional parameter to list agreement requests for a specific resource, such as a product.</p>
+            max_results (int, optional): <p>The maximum number of agreement requests to return in a single response (1-50). Default is 20.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2863,14 +2863,14 @@ class MarketplaceAgreementClient:
         """<p>Lists billing adjustment requests for a specific agreement. Sellers (proposers) can use this operation to view all billing adjustment requests associated with an agreement.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement to list billing adjustment requests for.</p>
-            status: <p>An optional filter to return billing adjustment requests with the specified status.</p>
-            created_after: <p>An optional filter to return billing adjustment requests created after the specified timestamp.</p>
-            created_before: <p>An optional filter to return billing adjustment requests created before the specified timestamp.</p>
-            max_results: <p>The maximum number of billing adjustment requests to return in the response.</p>
-            catalog: <p>An optional filter to return billing adjustment requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
-            agreement_type: <p>An optional filter to return billing adjustment requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            agreement_id (str, optional): <p>The unique identifier of the agreement to list billing adjustment requests for.</p>
+            status (capo_marketplace_agreement.types.billing_adjustment_status.BillingAdjustmentStatus, optional): <p>An optional filter to return billing adjustment requests with the specified status.</p>
+            created_after (datetime.datetime, optional): <p>An optional filter to return billing adjustment requests created after the specified timestamp.</p>
+            created_before (datetime.datetime, optional): <p>An optional filter to return billing adjustment requests created before the specified timestamp.</p>
+            max_results (int, optional): <p>The maximum number of billing adjustment requests to return in the response.</p>
+            catalog (str, optional): <p>An optional filter to return billing adjustment requests by catalog (e.g., <code>AWSMarketplace</code>).</p>
+            agreement_type (str, optional): <p>An optional filter to return billing adjustment requests by agreement type (e.g., <code>PurchaseAgreement</code>).</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2998,7 +2998,7 @@ class MarketplaceAgreementClient:
         """<p>Allows the management account or a delegated administrator of the buyer's AWS organization to reject an agreement approval that is in <code>PENDING_APPROVAL</code> status, as the organization administrator approver or on behalf of another approver. Once rejected, the agreement approval and its agreement request transition to <code>REJECTED</code> status. You must provide a reason for the rejection.</p>
 
         Args:
-            buyer_agreement_approval_rejection_input: <p>The rejection decision for an agreement approval that the buyer's organization requires.</p>
+            buyer_agreement_approval_rejection_input (capo_marketplace_agreement.types.buyer_agreement_approval_rejection_input.BuyerAgreementApprovalRejectionInput, optional): <p>The rejection decision for an agreement approval that the buyer's organization requires.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3078,9 +3078,9 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to reject a cancellation request that is in <code>PENDING_APPROVAL</code> status. Once rejected, the cancellation request transitions to <code>REJECTED</code> status and the agreement remains active. Buyers must provide a reason for the rejection.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be rejected. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement associated with the cancellation request.</p>
-            agreement_cancellation_request_id: <p>The unique identifier of the cancellation request to reject.</p>
-            rejection_reason: <p>The reason for rejecting the cancellation request (1-2000 characters). This message is visible to the seller.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the cancellation request.</p>
+            agreement_cancellation_request_id (str): <p>The unique identifier of the cancellation request to reject.</p>
+            rejection_reason (str): <p>The reason for rejecting the cancellation request (1-2000 characters). This message is visible to the seller.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3170,9 +3170,9 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to reject a payment request that is in <code>PENDING_APPROVAL</code> status. Once rejected, the payment request transitions to <code>REJECTED</code> status and cannot be accepted. Buyers can optionally provide a reason for the rejection.</p> <note> <p>Only payment requests in <code>PENDING_APPROVAL</code> status can be rejected. A <code>ConflictException</code> is thrown if the payment request is in any other status.</p> </note>
 
         Args:
-            payment_request_id: <p>The unique identifier of the payment request to reject.</p>
-            agreement_id: <p>The unique identifier of the agreement associated with the payment request.</p>
-            rejection_reason: <p>An optional reason for rejecting the payment request (1-250 characters). This message is visible to the seller.</p>
+            payment_request_id (str): <p>The unique identifier of the payment request to reject.</p>
+            agreement_id (str): <p>The unique identifier of the agreement associated with the payment request.</p>
+            rejection_reason (str, optional): <p>An optional reason for rejecting the payment request (1-250 characters). This message is visible to the seller.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3258,11 +3258,11 @@ class MarketplaceAgreementClient:
         """<p>Searches across all agreements that a proposer or an acceptor has in AWS Marketplace. The search returns a list of agreements with basic agreement information.</p>
 
         Args:
-            catalog: <p>The catalog in which the agreement was created.</p>
-            filters: <p>The filter name and value pair used to return a specific list of results.</p> <p>The following filters are supported:</p> <ul> <li> <p> <code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p> </li> <li> <p> <code>AcceptorAccountId</code> – The AWS account ID of the party accepting the agreement terms.</p> </li> <li> <p> <code>OfferId</code> – The unique identifier of the offer in which the terms are registered in the agreement token.</p> </li> <li> <p> <code>Status</code> – The current status of the agreement. Values include <code>ACTIVE</code>, <code>CANCELLED</code>, <code>EXPIRED</code>, <code>RENEWED</code>, <code>REPLACED</code>, and <code>TERMINATED</code>.</p> </li> <li> <p> <code>BeforeEndTime</code> – A date used to filter agreements with a date before the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>AfterEndTime</code> – A date used to filter agreements with a date after the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeStartTime</code> – A date used to filter agreements with a date before the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>AfterStartTime</code> – A date used to filter agreements with a date after the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeLastUpdateTime</code> – A date used to filter agreements with a date before the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p> </li> <li> <p> <code>EndTimeBehaviorType</code> – What happens to the agreement when it reaches its end date. Values include <code>RENEW</code>, <code>REPLACE</code>, and <code>EXPIRE</code>.</p> </li> <li> <p> <code>EndTimeBehaviorReasonCode</code> – The reason why the agreement doesn't renew at its end date. Values include <code>PROPOSER_RENEW_OPTED_OUT</code>, <code>ACCEPTOR_RENEW_OPTED_OUT</code>, <code>NO_RENEWAL_TERM</code>, and <code>RENEWAL_LIMIT_EXHAUSTED</code>.</p> </li> <li> <p> <code>InitialAgreementId</code> – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.</p> </li> <li> <p> <code>LicenseArn</code> – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.</p> </li> <li> <p> <code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p> </li> </ul> <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p> <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <note> <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p> </note>
-            sort: <p>An object that contains the <code>SortBy</code> and <code>SortOrder</code> attributes. For <code>SearchAgreements</code>, <code>SortBy</code> supports <code>EndTime</code> for both party types, and <code>StartTime</code> and <code>LastUpdateTime</code> only when <code>PartyType</code> is <code>Proposer</code>. The default <code>SortBy</code> value is <code>EndTime</code>.</p>
-            max_results: <p>The maximum number of agreements to return in the response.</p>
-            next_token: <p>A token to specify where to start pagination.</p>
+            catalog (str, optional): <p>The catalog in which the agreement was created.</p>
+            filters (list[capo_marketplace_agreement.types.filter.Filter], optional): <p>The filter name and value pair used to return a specific list of results.</p> <p>The following filters are supported:</p> <ul> <li> <p> <code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p> </li> <li> <p> <code>AcceptorAccountId</code> – The AWS account ID of the party accepting the agreement terms.</p> </li> <li> <p> <code>OfferId</code> – The unique identifier of the offer in which the terms are registered in the agreement token.</p> </li> <li> <p> <code>Status</code> – The current status of the agreement. Values include <code>ACTIVE</code>, <code>CANCELLED</code>, <code>EXPIRED</code>, <code>RENEWED</code>, <code>REPLACED</code>, and <code>TERMINATED</code>.</p> </li> <li> <p> <code>BeforeEndTime</code> – A date used to filter agreements with a date before the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>AfterEndTime</code> – A date used to filter agreements with a date after the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeStartTime</code> – A date used to filter agreements with a date before the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>AfterStartTime</code> – A date used to filter agreements with a date after the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeLastUpdateTime</code> – A date used to filter agreements with a date before the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p> </li> <li> <p> <code>EndTimeBehaviorType</code> – What happens to the agreement when it reaches its end date. Values include <code>RENEW</code>, <code>REPLACE</code>, and <code>EXPIRE</code>.</p> </li> <li> <p> <code>EndTimeBehaviorReasonCode</code> – The reason why the agreement doesn't renew at its end date. Values include <code>PROPOSER_RENEW_OPTED_OUT</code>, <code>ACCEPTOR_RENEW_OPTED_OUT</code>, <code>NO_RENEWAL_TERM</code>, and <code>RENEWAL_LIMIT_EXHAUSTED</code>.</p> </li> <li> <p> <code>InitialAgreementId</code> – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.</p> </li> <li> <p> <code>LicenseArn</code> – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.</p> </li> <li> <p> <code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p> </li> </ul> <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p> <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <note> <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p> </note>
+            sort (capo_marketplace_agreement.types.sort.Sort, optional): <p>An object that contains the <code>SortBy</code> and <code>SortOrder</code> attributes. For <code>SearchAgreements</code>, <code>SortBy</code> supports <code>EndTime</code> for both party types, and <code>StartTime</code> and <code>LastUpdateTime</code> only when <code>PartyType</code> is <code>Proposer</code>. The default <code>SortBy</code> value is <code>EndTime</code>.</p>
+            max_results (int, optional): <p>The maximum number of agreements to return in the response.</p>
+            next_token (str, optional): <p>A token to specify where to start pagination.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3370,10 +3370,10 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to submit a cancellation request for an active agreement. The cancellation request is created in <code>PENDING_APPROVAL</code> status, at which point the buyer can review it.</p>
 
         Args:
-            agreement_id: <p>The unique identifier of the agreement for which the cancellation request is being submitted.</p>
-            reason_code: <p>The reason code for the cancellation request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            description: <p>An optional detailed description of the cancellation reason (1-2000 characters).</p>
+            agreement_id (str): <p>The unique identifier of the agreement for which the cancellation request is being submitted.</p>
+            reason_code (capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.AgreementCancellationRequestReasonCode): <p>The reason code for the cancellation request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>An optional detailed description of the cancellation reason (1-2000 characters).</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3480,13 +3480,13 @@ class MarketplaceAgreementClient:
         """<p>Allows sellers (proposers) to submit a payment request to buyers (acceptors) for a specific charge amount for an agreement that includes a <code>VariablePaymentTerm</code>. The payment request is created in <code>PENDING_APPROVAL</code> status, at which point the buyer can accept or reject it.</p> <note> <p>The agreement must be active and have a <code>VariablePaymentTerm</code> to support payment requests. The <code>chargeAmount</code> must not exceed the remaining available balance under the <code>VariablePaymentTerm</code> <code>maxTotalChargeAmount</code>.</p> </note>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            agreement_id: <p>The unique identifier of the agreement for which the payment request is being submitted. Use <code>GetAgreementTerms</code> to retrieve agreement term details.</p>
-            term_id: <p>The unique identifier of the <code>VariablePaymentTerm</code> for the agreement that the payment request is being sent for.</p>
-            name: <p>A descriptive name for the payment request (5-64 characters).</p>
-            charge_amount: <p>The amount requested to be charged to the buyer, positive decimal value in the currency of the accepted term.</p> <note> <p>A <code>ValidationException</code> is returned if the <code>chargeAmount</code> exceeds the available balance, if the agreement doesn't have an active <code>VariablePaymentTerm</code>, or if the <code>termId</code> is invalid.</p> </note>
-            description: <p>An optional detailed description of the payment request (1-2000 characters).</p>
-            invoice_description: <p>An optional description to include on the invoice generated for the payment request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            agreement_id (str): <p>The unique identifier of the agreement for which the payment request is being submitted. Use <code>GetAgreementTerms</code> to retrieve agreement term details.</p>
+            term_id (str): <p>The unique identifier of the <code>VariablePaymentTerm</code> for the agreement that the payment request is being sent for.</p>
+            name (str): <p>A descriptive name for the payment request (5-64 characters).</p>
+            charge_amount (str): <p>The amount requested to be charged to the buyer, positive decimal value in the currency of the accepted term.</p> <note> <p>A <code>ValidationException</code> is returned if the <code>chargeAmount</code> exceeds the available balance, if the agreement doesn't have an active <code>VariablePaymentTerm</code>, or if the <code>termId</code> is invalid.</p> </note>
+            description (str, optional): <p>An optional detailed description of the payment request (1-2000 characters).</p>
+            invoice_description (str, optional): <p>An optional description to include on the invoice generated for the payment request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3584,9 +3584,9 @@ class MarketplaceAgreementClient:
         """<p>Allows buyers (acceptors) to start the approvals that their organization requires for an agreement request. You start one agreement approval for each approval plan that you specify. Use <code>GetAgreementRequestApprovalPlans</code> to retrieve the approval plans of the agreement request. Once the agreement approvals start, the agreement request transitions to <code>PENDING_APPROVAL</code> status.</p>
 
         Args:
-            agreement_request_id: <p>The unique identifier of the agreement request to start approvals for.</p>
-            plan_inputs: <p>The approval plans to start agreement approvals for.</p>
-            purchase_orders: <p>An optional list of purchase order references to associate with charges on the agreement request.</p>
+            agreement_request_id (str): <p>The unique identifier of the agreement request to start approvals for.</p>
+            plan_inputs (list[capo_marketplace_agreement.types.agreement_approval_plan_input.AgreementApprovalPlanInput]): <p>The approval plans to start agreement approvals for.</p>
+            purchase_orders (list[capo_marketplace_agreement.types.agreement_approval_purchase_order.AgreementApprovalPurchaseOrder], optional): <p>An optional list of purchase order references to associate with charges on the agreement request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3665,7 +3665,7 @@ class MarketplaceAgreementClient:
         """<p>Allows acceptors to associate purchase orders with agreement charges after an agreement is created.</p>
 
         Args:
-            purchase_orders: <p>Contains information about purchase order associations.</p>
+            purchase_orders (list[capo_marketplace_agreement.types.purchase_order.PurchaseOrder]): <p>Contains information about purchase order associations.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

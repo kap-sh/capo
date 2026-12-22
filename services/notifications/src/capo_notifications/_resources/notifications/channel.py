@@ -48,8 +48,8 @@ class Channel:
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -102,8 +102,8 @@ class Channel:
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -155,9 +155,9 @@ class Channel:
         """<p>Returns a list of Channels for a <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -216,8 +216,8 @@ class AsyncChannel:
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to associate with the <code>NotificationConfiguration</code>.</p> <p>Supported ARNs include Amazon Q Developer in chat applications, the Console Mobile Application, and notifications-contacts.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to associate with the Channel.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -271,8 +271,8 @@ class AsyncChannel:
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
-            notification_configuration_arn: <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Channel to disassociate.</p>
+            notification_configuration_arn (str): <p>The ARN of the <code>NotificationConfiguration</code> to disassociate.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -325,9 +325,9 @@ class AsyncChannel:
         """<p>Returns a list of Channels for a <code>NotificationConfiguration</code>.</p>
 
         Args:
-            notification_configuration_arn: <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
-            max_results: <p>The maximum number of results to be returned in this call. The default value is 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
+            notification_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the <code>NotificationConfiguration</code>.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. The default value is 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous ListNotificationEvents call. <code>NextToken</code> uses Base64 encoding.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

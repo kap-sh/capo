@@ -56,12 +56,12 @@ class Stream:
         """<p>Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.</p> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateStream</dt> <dd> <p>Permission to create a new stream.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/cluster-id</code> </p> </dd> <dt>iam:PassRole</dt> <dd> <p>Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.</p> <p>Resources: ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code> </p> </dd> <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.</p> <p>Resources: ARN of the KMS key used by the cluster</p> </dd> </dl>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster for which to create the stream.</p>
-            target_definition: <p>The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.</p>
-            ordering: <p>The ordering mode for the stream. Determines how change events are ordered when delivered to the target.</p>
-            format: <p>The format of the stream records.</p>
-            tags: <p>A map of key and value pairs to use to tag your stream.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+            cluster_identifier (str): <p>The ID of the cluster for which to create the stream.</p>
+            target_definition (capo_dsql.types.target_definition.TargetDefinition): <p>The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.</p>
+            ordering (capo_dsql.types.stream_ordering.StreamOrdering): <p>The ordering mode for the stream. Determines how change events are ordered when delivered to the target.</p>
+            format (capo_dsql.types.stream_format.StreamFormat): <p>The format of the stream records.</p>
+            tags (dict[str, str], optional): <p>A map of key and value pairs to use to tag your stream.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -121,8 +121,8 @@ class Stream:
         """<p>Retrieves information about a stream.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster containing the stream to retrieve.</p>
-            stream_identifier: <p>The ID of the stream to retrieve.</p>
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
+            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -170,9 +170,9 @@ class Stream:
         """<p>Deletes a stream from a cluster.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster containing the stream to delete.</p>
-            stream_identifier: <p>The ID of the stream to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to delete.</p>
+            stream_identifier (str): <p>The ID of the stream to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -228,9 +228,9 @@ class Stream:
         """<p>Retrieves information about a list of streams for a cluster.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster for which to list streams.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10.</p>
-            next_token: <p>If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page.</p>
+            cluster_identifier (str): <p>The ID of the cluster for which to list streams.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10.</p>
+            next_token (str, optional): <p>If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -291,12 +291,12 @@ class AsyncStream:
         """<p>Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.</p> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateStream</dt> <dd> <p>Permission to create a new stream.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/cluster-id</code> </p> </dd> <dt>iam:PassRole</dt> <dd> <p>Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.</p> <p>Resources: ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code> </p> </dd> <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.</p> <p>Resources: ARN of the KMS key used by the cluster</p> </dd> </dl>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster for which to create the stream.</p>
-            target_definition: <p>The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.</p>
-            ordering: <p>The ordering mode for the stream. Determines how change events are ordered when delivered to the target.</p>
-            format: <p>The format of the stream records.</p>
-            tags: <p>A map of key and value pairs to use to tag your stream.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+            cluster_identifier (str): <p>The ID of the cluster for which to create the stream.</p>
+            target_definition (capo_dsql.types.target_definition.TargetDefinition): <p>The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.</p>
+            ordering (capo_dsql.types.stream_ordering.StreamOrdering): <p>The ordering mode for the stream. Determines how change events are ordered when delivered to the target.</p>
+            format (capo_dsql.types.stream_format.StreamFormat): <p>The format of the stream records.</p>
+            tags (dict[str, str], optional): <p>A map of key and value pairs to use to tag your stream.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -357,8 +357,8 @@ class AsyncStream:
         """<p>Retrieves information about a stream.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster containing the stream to retrieve.</p>
-            stream_identifier: <p>The ID of the stream to retrieve.</p>
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
+            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -411,9 +411,9 @@ class AsyncStream:
         """<p>Deletes a stream from a cluster.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster containing the stream to delete.</p>
-            stream_identifier: <p>The ID of the stream to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to delete.</p>
+            stream_identifier (str): <p>The ID of the stream to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -470,9 +470,9 @@ class AsyncStream:
         """<p>Retrieves information about a list of streams for a cluster.</p>
 
         Args:
-            cluster_identifier: <p>The ID of the cluster for which to list streams.</p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10.</p>
-            next_token: <p>If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page.</p>
+            cluster_identifier (str): <p>The ID of the cluster for which to list streams.</p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10.</p>
+            next_token (str, optional): <p>If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

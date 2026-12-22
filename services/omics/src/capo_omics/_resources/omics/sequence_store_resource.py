@@ -138,15 +138,15 @@ class SequenceStoreResource:
         """<p>Creates a sequence store and returns its metadata. Sequence stores are used to store sequence data files called read sets that are saved in FASTQ, BAM, uBAM, or CRAM formats. For aligned formats (BAM and CRAM), a sequence store can only use one reference genome. For unaligned formats (FASTQ and uBAM), a reference genome is not required. You can create multiple sequence stores per region per account. </p> <p>The following are optional parameters you can specify for your sequence store:</p> <ul> <li> <p>Use <code>s3AccessConfig</code> to configure your sequence store with S3 access logs (recommended).</p> </li> <li> <p>Use <code>sseConfig</code> to define your own KMS key for encryption.</p> </li> <li> <p>Use <code>eTagAlgorithmFamily</code> to define which algorithm to use for the HealthOmics eTag on objects.</p> </li> <li> <p>Use <code>fallbackLocation</code> to define a backup location for storing files that have failed a direct upload.</p> </li> <li> <p>Use <code>propagatedSetLevelTags</code> to configure tags that propagate to all objects in your store.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-sequence-store.html">Creating a HealthOmics sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            tags: <p>Tags for the store. You can configure up to 50 tags.</p>
-            client_token: <p>An idempotency token used to dedupe retry requests so that duplicate runs are not created.</p>
-            fallback_location: <p>An S3 location that is used to store files that have failed a direct upload. You can add or change the <code>fallbackLocation</code> after creating a sequence store. This is not required if you are uploading files from a different S3 bucket.</p>
-            e_tag_algorithm_family: <p>The ETag algorithm family to use for ingested read sets. The default value is MD5up. For more information on ETags, see <a href="https://docs.aws.amazon.com/omics/latest/dev/etags-and-provenance.html">ETags and data provenance</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
-            propagated_set_level_tags: <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store. These tags can be used as input to add metadata to your read sets.</p>
-            s3_access_config: <p>S3 access configuration parameters. This specifies the parameters needed to access logs stored in S3 buckets. The S3 bucket must be in the same region and account as the sequence store. </p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store. You can configure up to 50 tags.</p>
+            client_token (str, optional): <p>An idempotency token used to dedupe retry requests so that duplicate runs are not created.</p>
+            fallback_location (str, optional): <p>An S3 location that is used to store files that have failed a direct upload. You can add or change the <code>fallbackLocation</code> after creating a sequence store. This is not required if you are uploading files from a different S3 bucket.</p>
+            e_tag_algorithm_family (str, optional): <p>The ETag algorithm family to use for ingested read sets. The default value is MD5up. For more information on ETags, see <a href="https://docs.aws.amazon.com/omics/latest/dev/etags-and-provenance.html">ETags and data provenance</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
+            propagated_set_level_tags (list[str], optional): <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store. These tags can be used as input to add metadata to your read sets.</p>
+            s3_access_config (capo_omics.types.s3_access_config.S3AccessConfig, optional): <p>S3 access configuration parameters. This specifies the parameters needed to access logs stored in S3 buckets. The S3 bucket must be in the same region and account as the sequence store. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -213,7 +213,7 @@ class SequenceStoreResource:
         """<p>Retrieves metadata for a sequence store using its ID and returns it in JSON format.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -277,13 +277,13 @@ class SequenceStoreResource:
         """<p>Update one or more parameters for the sequence store.</p>
 
         Args:
-            id: <p>The ID of the sequence store.</p>
-            name: <p>A name for the sequence store.</p>
-            description: <p>A description for the sequence store.</p>
-            client_token: <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
-            fallback_location: <p>The S3 URI of a bucket and folder to store Read Sets that fail to upload.</p>
-            propagated_set_level_tags: <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store.</p>
-            s3_access_config: <p>S3 access configuration parameters.</p>
+            id (str): <p>The ID of the sequence store.</p>
+            name (str, optional): <p>A name for the sequence store.</p>
+            description (str, optional): <p>A description for the sequence store.</p>
+            client_token (str, optional): <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
+            fallback_location (str, optional): <p>The S3 URI of a bucket and folder to store Read Sets that fail to upload.</p>
+            propagated_set_level_tags (list[str], optional): <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store.</p>
+            s3_access_config (capo_omics.types.s3_access_config.S3AccessConfig, optional): <p>S3 access configuration parameters.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -347,7 +347,7 @@ class SequenceStoreResource:
         """<p>Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets.</p> <p>Use the <code>BatchDeleteReadSet</code> API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The sequence store's ID.</p>
+            id (str): <p>The sequence store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -402,9 +402,9 @@ class SequenceStoreResource:
         """<p>Retrieves a list of sequence stores and returns each sequence store's metadata.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-sequence-store.html">Creating a HealthOmics sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.sequence_store_filter.SequenceStoreFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -458,8 +458,8 @@ class SequenceStoreResource:
         """<p>Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the <code>ListMultipartReadSetUploads</code> API operation to view all active multipart read set uploads.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store involved in the multipart upload.</p>
-            upload_id: <p>The ID for the multipart upload.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store involved in the multipart upload.</p>
+            upload_id (str): <p>The ID for the multipart upload.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -514,9 +514,9 @@ class SequenceStoreResource:
         """<p>Completes a multipart read set upload into a sequence store after you have initiated the upload process with <code>CreateMultipartReadSetUpload</code> and uploaded all read set parts using <code>UploadReadSetPart</code>. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store involved in the multipart upload.</p>
-            upload_id: <p>The ID for the multipart upload.</p>
-            parts: <p>The individual uploads or parts of a multipart upload.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store involved in the multipart upload.</p>
+            upload_id (str): <p>The ID for the multipart upload.</p>
+            parts (list[capo_omics.types.complete_read_set_upload_part_list_item.CompleteReadSetUploadPartListItem]): <p>The individual uploads or parts of a multipart upload.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -583,16 +583,16 @@ class SequenceStoreResource:
         """<p>Initiates a multipart read set upload for uploading partitioned source files into a sequence store. You can directly import source files from an EC2 instance and other local compute, or from an S3 bucket. To separate these source files into parts, use the <code>split</code> operation. Each part cannot be larger than 100 MB. If the operation is successful, it provides an <code>uploadId</code> which is required by the <code>UploadReadSetPart</code> API operation to upload parts into a sequence store.</p> <p>To continue uploading a multipart read set into your sequence store, you must use the <code>UploadReadSetPart</code> API operation to upload each part individually following the steps below:</p> <ul> <li> <p>Specify the <code>uploadId</code> obtained from the previous call to <code>CreateMultipartReadSetUpload</code>.</p> </li> <li> <p>Upload parts for that <code>uploadId</code>.</p> </li> </ul> <p>When you have finished uploading parts, use the <code>CompleteMultipartReadSetUpload</code> API to complete the multipart read set upload and to retrieve the final read set IDs in the response.</p> <p>To learn more about creating parts and the <code>split</code> operation, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store that is the destination of the multipart uploads.</p>
-            client_token: <p>An idempotency token that can be used to avoid triggering multiple multipart uploads.</p>
-            source_file_type: <p>The type of file being uploaded.</p>
-            subject_id: <p>The source's subject ID.</p>
-            sample_id: <p>The source's sample ID.</p>
-            generated_from: <p>Where the source originated.</p>
-            reference_arn: <p>The ARN of the reference.</p>
-            name: <p>The name of the read set.</p>
-            description: <p>The description of the read set.</p>
-            tags: <p>Any tags to add to the read set.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store that is the destination of the multipart uploads.</p>
+            client_token (str, optional): <p>An idempotency token that can be used to avoid triggering multiple multipart uploads.</p>
+            source_file_type (str): <p>The type of file being uploaded.</p>
+            subject_id (str): <p>The source's subject ID.</p>
+            sample_id (str): <p>The source's sample ID.</p>
+            generated_from (str, optional): <p>Where the source originated.</p>
+            reference_arn (str, optional): <p>The ARN of the reference.</p>
+            name (str): <p>The name of the read set.</p>
+            description (str, optional): <p>The description of the read set.</p>
+            tags (dict[str, str], optional): <p>Any tags to add to the read set.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -659,8 +659,8 @@ class SequenceStoreResource:
         """<p>Returns detailed information about the status of a read set activation job in JSON format.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            sequence_store_id: <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -714,8 +714,8 @@ class SequenceStoreResource:
         """<p>Retrieves status information about a read set export job and returns the data in JSON format. Use this operation to actively monitor the progress of an export job.</p>
 
         Args:
-            sequence_store_id: <p>The job's sequence store ID.</p>
-            id: <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -769,8 +769,8 @@ class SequenceStoreResource:
         """<p>Gets detailed and status information about a read set import job and returns the data in JSON format.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            sequence_store_id: <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -823,9 +823,9 @@ class SequenceStoreResource:
         """<p>Lists in-progress multipart read set uploads for a sequence store and returns it in a JSON formatted output. Multipart read set uploads are initiated by the <code>CreateMultipartReadSetUploads</code> API operation. This operation returns a response with no body when the upload is complete. </p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart uploads.</p>
-            max_results: <p>The maximum number of multipart uploads returned in a page.</p>
-            next_token: <p>Next token returned in the response of a previous ListMultipartReadSetUploads call. Used to get the next page of results.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart uploads.</p>
+            max_results (int, optional): <p>The maximum number of multipart uploads returned in a page.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListMultipartReadSetUploads call. Used to get the next page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -886,10 +886,10 @@ class SequenceStoreResource:
         """<p>Retrieves a list of read set activation jobs and returns the metadata in a JSON formatted output. To extract metadata from a read set activation job, use the <code>GetReadSetActivationJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            max_results: <p>The maximum number of read set activation jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            max_results (int, optional): <p>The maximum number of read set activation jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.activate_read_set_filter.ActivateReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -950,10 +950,10 @@ class SequenceStoreResource:
         """<p>Retrieves a list of read set export jobs in a JSON formatted response. This API operation is used to check the status of a read set export job initiated by the <code>StartReadSetExportJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The jobs' sequence store ID.</p>
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            sequence_store_id (str): <p>The jobs' sequence store ID.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.export_read_set_filter.ExportReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1014,10 +1014,10 @@ class SequenceStoreResource:
         """<p>Retrieves a list of read set import jobs and returns the data in JSON format.</p>
 
         Args:
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            sequence_store_id: <p>The jobs' sequence store ID.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            sequence_store_id (str): <p>The jobs' sequence store ID.</p>
+            filter (capo_omics.types.import_read_set_filter.ImportReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1080,12 +1080,12 @@ class SequenceStoreResource:
         """<p>Lists all parts in a multipart read set upload for a sequence store and returns the metadata in a JSON formatted output.</p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart uploads.</p>
-            upload_id: <p>The ID for the initiated multipart upload.</p>
-            part_source: <p>The source file for the upload part.</p>
-            max_results: <p>The maximum number of read set upload parts returned in a page.</p>
-            next_token: <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
-            filter: <p>Attributes used to filter for a specific subset of read set part uploads.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart uploads.</p>
+            upload_id (str): <p>The ID for the initiated multipart upload.</p>
+            part_source (str): <p>The source file for the upload part.</p>
+            max_results (int, optional): <p>The maximum number of read set upload parts returned in a page.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
+            filter (capo_omics.types.read_set_upload_part_list_filter.ReadSetUploadPartListFilter, optional): <p>Attributes used to filter for a specific subset of read set part uploads.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1147,9 +1147,9 @@ class SequenceStoreResource:
         """<p>Activates an archived read set and returns its metadata in a JSON formatted output. Amazon Web Services HealthOmics automatically archives unused read sets after 30 days. To monitor the status of your read set activation job, use the <code>GetReadSetActivationJob</code> operation.</p> <p>To learn more, see <a href="https://docs.aws.amazon.com/omics/latest/dev/activating-read-sets.html">Activating read sets</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_read_set_activation_job_source_item.StartReadSetActivationJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1207,11 +1207,11 @@ class SequenceStoreResource:
         """<p>Starts a read set export job. When the export job is finished, the read set is exported to an Amazon S3 bucket which can be retrieved using the <code>GetReadSetExportJob</code> API operation.</p> <p>To monitor the status of the export job, use the <code>ListReadSetExportJobs</code> API operation. </p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            destination: <p>A location for exported files in Amazon S3.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            destination (str): <p>A location for exported files in Amazon S3.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.export_read_set.ExportReadSet]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1270,10 +1270,10 @@ class SequenceStoreResource:
         """<p>Imports a read set from the sequence store. Read set import jobs support a maximum of 100 read sets of different types. Monitor the progress of your read set import job by calling the <code>GetReadSetImportJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_read_set_import_job_source_item.StartReadSetImportJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1332,11 +1332,11 @@ class SequenceStoreResource:
         """<p>Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart upload.</p>
-            upload_id: <p>The ID for the initiated multipart upload.</p>
-            part_source: <p>The source file for an upload part.</p>
-            part_number: <p>The number of the part being uploaded.</p>
-            payload: <p>The read set data to upload for a part.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart upload.</p>
+            upload_id (str): <p>The ID for the initiated multipart upload.</p>
+            part_source (str): <p>The source file for an upload part.</p>
+            part_number (int): <p>The number of the part being uploaded.</p>
+            payload (Body[Iterator[bytes]] | Iterator[bytes] | bytes): <p>The read set data to upload for a part.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1426,15 +1426,15 @@ class AsyncSequenceStoreResource:
         """<p>Creates a sequence store and returns its metadata. Sequence stores are used to store sequence data files called read sets that are saved in FASTQ, BAM, uBAM, or CRAM formats. For aligned formats (BAM and CRAM), a sequence store can only use one reference genome. For unaligned formats (FASTQ and uBAM), a reference genome is not required. You can create multiple sequence stores per region per account. </p> <p>The following are optional parameters you can specify for your sequence store:</p> <ul> <li> <p>Use <code>s3AccessConfig</code> to configure your sequence store with S3 access logs (recommended).</p> </li> <li> <p>Use <code>sseConfig</code> to define your own KMS key for encryption.</p> </li> <li> <p>Use <code>eTagAlgorithmFamily</code> to define which algorithm to use for the HealthOmics eTag on objects.</p> </li> <li> <p>Use <code>fallbackLocation</code> to define a backup location for storing files that have failed a direct upload.</p> </li> <li> <p>Use <code>propagatedSetLevelTags</code> to configure tags that propagate to all objects in your store.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-sequence-store.html">Creating a HealthOmics sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            tags: <p>Tags for the store. You can configure up to 50 tags.</p>
-            client_token: <p>An idempotency token used to dedupe retry requests so that duplicate runs are not created.</p>
-            fallback_location: <p>An S3 location that is used to store files that have failed a direct upload. You can add or change the <code>fallbackLocation</code> after creating a sequence store. This is not required if you are uploading files from a different S3 bucket.</p>
-            e_tag_algorithm_family: <p>The ETag algorithm family to use for ingested read sets. The default value is MD5up. For more information on ETags, see <a href="https://docs.aws.amazon.com/omics/latest/dev/etags-and-provenance.html">ETags and data provenance</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
-            propagated_set_level_tags: <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store. These tags can be used as input to add metadata to your read sets.</p>
-            s3_access_config: <p>S3 access configuration parameters. This specifies the parameters needed to access logs stored in S3 buckets. The S3 bucket must be in the same region and account as the sequence store. </p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store. You can configure up to 50 tags.</p>
+            client_token (str, optional): <p>An idempotency token used to dedupe retry requests so that duplicate runs are not created.</p>
+            fallback_location (str, optional): <p>An S3 location that is used to store files that have failed a direct upload. You can add or change the <code>fallbackLocation</code> after creating a sequence store. This is not required if you are uploading files from a different S3 bucket.</p>
+            e_tag_algorithm_family (str, optional): <p>The ETag algorithm family to use for ingested read sets. The default value is MD5up. For more information on ETags, see <a href="https://docs.aws.amazon.com/omics/latest/dev/etags-and-provenance.html">ETags and data provenance</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
+            propagated_set_level_tags (list[str], optional): <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store. These tags can be used as input to add metadata to your read sets.</p>
+            s3_access_config (capo_omics.types.s3_access_config.S3AccessConfig, optional): <p>S3 access configuration parameters. This specifies the parameters needed to access logs stored in S3 buckets. The S3 bucket must be in the same region and account as the sequence store. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1502,7 +1502,7 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves metadata for a sequence store using its ID and returns it in JSON format.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1567,13 +1567,13 @@ class AsyncSequenceStoreResource:
         """<p>Update one or more parameters for the sequence store.</p>
 
         Args:
-            id: <p>The ID of the sequence store.</p>
-            name: <p>A name for the sequence store.</p>
-            description: <p>A description for the sequence store.</p>
-            client_token: <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
-            fallback_location: <p>The S3 URI of a bucket and folder to store Read Sets that fail to upload.</p>
-            propagated_set_level_tags: <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store.</p>
-            s3_access_config: <p>S3 access configuration parameters.</p>
+            id (str): <p>The ID of the sequence store.</p>
+            name (str, optional): <p>A name for the sequence store.</p>
+            description (str, optional): <p>A description for the sequence store.</p>
+            client_token (str, optional): <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
+            fallback_location (str, optional): <p>The S3 URI of a bucket and folder to store Read Sets that fail to upload.</p>
+            propagated_set_level_tags (list[str], optional): <p>The tags keys to propagate to the S3 objects associated with read sets in the sequence store.</p>
+            s3_access_config (capo_omics.types.s3_access_config.S3AccessConfig, optional): <p>S3 access configuration parameters.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1638,7 +1638,7 @@ class AsyncSequenceStoreResource:
         """<p>Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets.</p> <p>Use the <code>BatchDeleteReadSet</code> API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The sequence store's ID.</p>
+            id (str): <p>The sequence store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1694,9 +1694,9 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves a list of sequence stores and returns each sequence store's metadata.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-sequence-store.html">Creating a HealthOmics sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.sequence_store_filter.SequenceStoreFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1751,8 +1751,8 @@ class AsyncSequenceStoreResource:
         """<p>Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the <code>ListMultipartReadSetUploads</code> API operation to view all active multipart read set uploads.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store involved in the multipart upload.</p>
-            upload_id: <p>The ID for the multipart upload.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store involved in the multipart upload.</p>
+            upload_id (str): <p>The ID for the multipart upload.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1808,9 +1808,9 @@ class AsyncSequenceStoreResource:
         """<p>Completes a multipart read set upload into a sequence store after you have initiated the upload process with <code>CreateMultipartReadSetUpload</code> and uploaded all read set parts using <code>UploadReadSetPart</code>. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store involved in the multipart upload.</p>
-            upload_id: <p>The ID for the multipart upload.</p>
-            parts: <p>The individual uploads or parts of a multipart upload.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store involved in the multipart upload.</p>
+            upload_id (str): <p>The ID for the multipart upload.</p>
+            parts (list[capo_omics.types.complete_read_set_upload_part_list_item.CompleteReadSetUploadPartListItem]): <p>The individual uploads or parts of a multipart upload.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1878,16 +1878,16 @@ class AsyncSequenceStoreResource:
         """<p>Initiates a multipart read set upload for uploading partitioned source files into a sequence store. You can directly import source files from an EC2 instance and other local compute, or from an S3 bucket. To separate these source files into parts, use the <code>split</code> operation. Each part cannot be larger than 100 MB. If the operation is successful, it provides an <code>uploadId</code> which is required by the <code>UploadReadSetPart</code> API operation to upload parts into a sequence store.</p> <p>To continue uploading a multipart read set into your sequence store, you must use the <code>UploadReadSetPart</code> API operation to upload each part individually following the steps below:</p> <ul> <li> <p>Specify the <code>uploadId</code> obtained from the previous call to <code>CreateMultipartReadSetUpload</code>.</p> </li> <li> <p>Upload parts for that <code>uploadId</code>.</p> </li> </ul> <p>When you have finished uploading parts, use the <code>CompleteMultipartReadSetUpload</code> API to complete the multipart read set upload and to retrieve the final read set IDs in the response.</p> <p>To learn more about creating parts and the <code>split</code> operation, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The sequence store ID for the store that is the destination of the multipart uploads.</p>
-            client_token: <p>An idempotency token that can be used to avoid triggering multiple multipart uploads.</p>
-            source_file_type: <p>The type of file being uploaded.</p>
-            subject_id: <p>The source's subject ID.</p>
-            sample_id: <p>The source's sample ID.</p>
-            generated_from: <p>Where the source originated.</p>
-            reference_arn: <p>The ARN of the reference.</p>
-            name: <p>The name of the read set.</p>
-            description: <p>The description of the read set.</p>
-            tags: <p>Any tags to add to the read set.</p>
+            sequence_store_id (str): <p>The sequence store ID for the store that is the destination of the multipart uploads.</p>
+            client_token (str, optional): <p>An idempotency token that can be used to avoid triggering multiple multipart uploads.</p>
+            source_file_type (str): <p>The type of file being uploaded.</p>
+            subject_id (str): <p>The source's subject ID.</p>
+            sample_id (str): <p>The source's sample ID.</p>
+            generated_from (str, optional): <p>Where the source originated.</p>
+            reference_arn (str, optional): <p>The ARN of the reference.</p>
+            name (str): <p>The name of the read set.</p>
+            description (str, optional): <p>The description of the read set.</p>
+            tags (dict[str, str], optional): <p>Any tags to add to the read set.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1955,8 +1955,8 @@ class AsyncSequenceStoreResource:
         """<p>Returns detailed information about the status of a read set activation job in JSON format.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            sequence_store_id: <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2011,8 +2011,8 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves status information about a read set export job and returns the data in JSON format. Use this operation to actively monitor the progress of an export job.</p>
 
         Args:
-            sequence_store_id: <p>The job's sequence store ID.</p>
-            id: <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2067,8 +2067,8 @@ class AsyncSequenceStoreResource:
         """<p>Gets detailed and status information about a read set import job and returns the data in JSON format.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            sequence_store_id: <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2122,9 +2122,9 @@ class AsyncSequenceStoreResource:
         """<p>Lists in-progress multipart read set uploads for a sequence store and returns it in a JSON formatted output. Multipart read set uploads are initiated by the <code>CreateMultipartReadSetUploads</code> API operation. This operation returns a response with no body when the upload is complete. </p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart uploads.</p>
-            max_results: <p>The maximum number of multipart uploads returned in a page.</p>
-            next_token: <p>Next token returned in the response of a previous ListMultipartReadSetUploads call. Used to get the next page of results.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart uploads.</p>
+            max_results (int, optional): <p>The maximum number of multipart uploads returned in a page.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListMultipartReadSetUploads call. Used to get the next page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2186,10 +2186,10 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves a list of read set activation jobs and returns the metadata in a JSON formatted output. To extract metadata from a read set activation job, use the <code>GetReadSetActivationJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            max_results: <p>The maximum number of read set activation jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            max_results (int, optional): <p>The maximum number of read set activation jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.activate_read_set_filter.ActivateReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2251,10 +2251,10 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves a list of read set export jobs in a JSON formatted response. This API operation is used to check the status of a read set export job initiated by the <code>StartReadSetExportJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The jobs' sequence store ID.</p>
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            sequence_store_id (str): <p>The jobs' sequence store ID.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.export_read_set_filter.ExportReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2316,10 +2316,10 @@ class AsyncSequenceStoreResource:
         """<p>Retrieves a list of read set import jobs and returns the data in JSON format.</p>
 
         Args:
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            sequence_store_id: <p>The jobs' sequence store ID.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            sequence_store_id (str): <p>The jobs' sequence store ID.</p>
+            filter (capo_omics.types.import_read_set_filter.ImportReadSetFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2383,12 +2383,12 @@ class AsyncSequenceStoreResource:
         """<p>Lists all parts in a multipart read set upload for a sequence store and returns the metadata in a JSON formatted output.</p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart uploads.</p>
-            upload_id: <p>The ID for the initiated multipart upload.</p>
-            part_source: <p>The source file for the upload part.</p>
-            max_results: <p>The maximum number of read set upload parts returned in a page.</p>
-            next_token: <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
-            filter: <p>Attributes used to filter for a specific subset of read set part uploads.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart uploads.</p>
+            upload_id (str): <p>The ID for the initiated multipart upload.</p>
+            part_source (str): <p>The source file for the upload part.</p>
+            max_results (int, optional): <p>The maximum number of read set upload parts returned in a page.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
+            filter (capo_omics.types.read_set_upload_part_list_filter.ReadSetUploadPartListFilter, optional): <p>Attributes used to filter for a specific subset of read set part uploads.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2451,9 +2451,9 @@ class AsyncSequenceStoreResource:
         """<p>Activates an archived read set and returns its metadata in a JSON formatted output. Amazon Web Services HealthOmics automatically archives unused read sets after 30 days. To monitor the status of your read set activation job, use the <code>GetReadSetActivationJob</code> operation.</p> <p>To learn more, see <a href="https://docs.aws.amazon.com/omics/latest/dev/activating-read-sets.html">Activating read sets</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_read_set_activation_job_source_item.StartReadSetActivationJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2512,11 +2512,11 @@ class AsyncSequenceStoreResource:
         """<p>Starts a read set export job. When the export job is finished, the read set is exported to an Amazon S3 bucket which can be retrieved using the <code>GetReadSetExportJob</code> API operation.</p> <p>To monitor the status of the export job, use the <code>ListReadSetExportJobs</code> API operation. </p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            destination: <p>A location for exported files in Amazon S3.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            destination (str): <p>A location for exported files in Amazon S3.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.export_read_set.ExportReadSet]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2576,10 +2576,10 @@ class AsyncSequenceStoreResource:
         """<p>Imports a read set from the sequence store. Read set import jobs support a maximum of 100 read sets of different types. Monitor the progress of your read set import job by calling the <code>GetReadSetImportJob</code> API operation.</p>
 
         Args:
-            sequence_store_id: <p>The read set's sequence store ID.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            sequence_store_id (str): <p>The read set's sequence store ID.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_read_set_import_job_source_item.StartReadSetImportJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2639,11 +2639,11 @@ class AsyncSequenceStoreResource:
         """<p>Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            sequence_store_id: <p>The Sequence Store ID used for the multipart upload.</p>
-            upload_id: <p>The ID for the initiated multipart upload.</p>
-            part_source: <p>The source file for an upload part.</p>
-            part_number: <p>The number of the part being uploaded.</p>
-            payload: <p>The read set data to upload for a part.</p>
+            sequence_store_id (str): <p>The Sequence Store ID used for the multipart upload.</p>
+            upload_id (str): <p>The ID for the initiated multipart upload.</p>
+            part_source (str): <p>The source file for an upload part.</p>
+            part_number (int): <p>The number of the part being uploaded.</p>
+            payload (Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes): <p>The read set data to upload for a part.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

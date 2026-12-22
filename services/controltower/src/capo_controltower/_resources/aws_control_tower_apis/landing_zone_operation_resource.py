@@ -46,7 +46,7 @@ class LandingZoneOperationResource:
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>
 
         Args:
-            operation_identifier: <p>A unique identifier assigned to a landing zone operation.</p>
+            operation_identifier (str): <p>A unique identifier assigned to a landing zone operation.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -101,9 +101,9 @@ class LandingZoneOperationResource:
         """<p>Lists all landing zone operations from the past 90 days. Results are sorted by time, with the most recent operation first.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.landing_zone_operation_filter.LandingZoneOperationFilter, optional): <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -160,7 +160,7 @@ class AsyncLandingZoneOperationResource:
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>
 
         Args:
-            operation_identifier: <p>A unique identifier assigned to a landing zone operation.</p>
+            operation_identifier (str): <p>A unique identifier assigned to a landing zone operation.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -216,9 +216,9 @@ class AsyncLandingZoneOperationResource:
         """<p>Lists all landing zone operations from the past 90 days. Results are sorted by time, with the most recent operation first.</p>
 
         Args:
-            filter: <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
-            next_token: <p>The token to continue the list from a previous API call with the same parameters.</p>
-            max_results: <p>How many results to return per API call.</p>
+            filter (capo_controltower.types.landing_zone_operation_filter.LandingZoneOperationFilter, optional): <p>An input filter for the <code>ListLandingZoneOperations</code> API that lets you select the types of landing zone operations to view.</p>
+            next_token (str, optional): <p>The token to continue the list from a previous API call with the same parameters.</p>
+            max_results (int, optional): <p>How many results to return per API call.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -128,26 +128,26 @@ class AgentResource:
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_name: <p>The name of the AgentCore Runtime.</p>
-            agent_runtime_artifact: <p>The artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The network configuration for the AgentCore Runtime.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            description: <p>The description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
-            environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
-            capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-            platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+            agent_runtime_name (str): <p>The name of the AgentCore Runtime.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The network configuration for the AgentCore Runtime.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            platform_version (str, optional): <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -247,8 +247,8 @@ class AgentResource:
         """<p>Gets an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -362,26 +362,26 @@ class AgentResource:
         """<p>Updates an existing Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to update.</p>
-            agent_runtime_artifact: <p>The updated artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The updated network configuration for the AgentCore Runtime.</p>
-            description: <p>The updated description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The updated life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
-            metadata_configuration: <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
-            environment_variables: <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
-            capacity_provider_configuration: <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
-            platform_version: <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to update.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The updated artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The updated network configuration for the AgentCore Runtime.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The updated life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.runtime_metadata_configuration.RuntimeMetadataConfiguration, optional): <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
+            environment_variables (dict[str, str], optional): <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
+            platform_version (str, optional): <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -485,9 +485,9 @@ class AgentResource:
         """<p>Deletes an Amazon Bedrock AgentCore Runtime, or a single version of an AgentCore Runtime when you provide the version qualifier.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to delete.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to delete.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -546,8 +546,8 @@ class AgentResource:
         """<p>Lists all Amazon Secure Agents in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -613,9 +613,9 @@ class AgentResource:
         """<p>Lists all versions of a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -734,26 +734,26 @@ class AsyncAgentResource:
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_name: <p>The name of the AgentCore Runtime.</p>
-            agent_runtime_artifact: <p>The artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The network configuration for the AgentCore Runtime.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            description: <p>The description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
-            environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
-            capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-            platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+            agent_runtime_name (str): <p>The name of the AgentCore Runtime.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The network configuration for the AgentCore Runtime.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            description (str, optional): <p>The description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>Configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            platform_version (str, optional): <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -854,8 +854,8 @@ class AsyncAgentResource:
         """<p>Gets an Amazon Bedrock AgentCore Runtime.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to retrieve.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -970,26 +970,26 @@ class AsyncAgentResource:
         """<p>Updates an existing Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to update.</p>
-            agent_runtime_artifact: <p>The updated artifact of the AgentCore Runtime.</p>
-            role_arn: <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
-            network_configuration: <p>The updated network configuration for the AgentCore Runtime.</p>
-            description: <p>The updated description of the AgentCore Runtime.</p>
-            authorizer_configuration: <p>The updated authorizer configuration for the AgentCore Runtime.</p>
-            request_header_configuration: <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
-            protocol_configuration: <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
-            lifecycle_configuration: <p>The updated life cycle configuration for the AgentCore Runtime.</p>
-            hooks_configuration: <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
-            metadata_configuration: <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
-            environment_variables: <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
-            filesystem_configurations: <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
-            capacity_provider_configuration: <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
-            platform_version: <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
-            allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
-            resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
-            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to update.</p>
+            agent_runtime_artifact (capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact): <p>The updated artifact of the AgentCore Runtime.</p>
+            role_arn (str): <p>The updated IAM role ARN that provides permissions for the AgentCore Runtime.</p>
+            network_configuration (capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration, optional): <p>The updated network configuration for the AgentCore Runtime.</p>
+            description (str, optional): <p>The updated description of the AgentCore Runtime.</p>
+            authorizer_configuration (capo_bedrock_agentcore_control.types.authorizer_configuration.AuthorizerConfiguration, optional): <p>The updated authorizer configuration for the AgentCore Runtime.</p>
+            request_header_configuration (capo_bedrock_agentcore_control.types.request_header_configuration.RequestHeaderConfiguration, optional): <p>The updated configuration for HTTP request headers that will be passed through to the runtime.</p>
+            protocol_configuration (capo_bedrock_agentcore_control.types.protocol_configuration.ProtocolConfiguration, optional): <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
+            lifecycle_configuration (capo_bedrock_agentcore_control.types.lifecycle_configuration.LifecycleConfiguration, optional): <p>The updated life cycle configuration for the AgentCore Runtime.</p>
+            hooks_configuration (capo_bedrock_agentcore_control.types.runtime_hooks_configuration.RuntimeHooksConfiguration, optional): <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
+            metadata_configuration (capo_bedrock_agentcore_control.types.runtime_metadata_configuration.RuntimeMetadataConfiguration, optional): <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
+            environment_variables (dict[str, str], optional): <p>Updated environment variables to set in the AgentCore Runtime environment.</p>
+            filesystem_configurations (list[capo_bedrock_agentcore_control.types.filesystem_configuration.FilesystemConfiguration], optional): <p>The updated filesystem configurations to mount into the AgentCore Runtime.</p>
+            capacity_provider_configuration (capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration, optional): <p>The updated capacity provider configuration for the AgentCore Runtime.</p>
+            platform_version (str, optional): <p>The updated version of the runtime platform to use for the AgentCore Runtime.</p>
+            allowed_ports (list[capo_bedrock_agentcore_control.types.allowed_port.AllowedPort], optional): <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+            resource_configurations (list[capo_bedrock_agentcore_control.types.resource_configuration.ResourceConfiguration], optional): <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations (list[capo_bedrock_agentcore_control.types.cpu_configuration.CpuConfiguration], optional): <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn (str, optional): <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1094,9 +1094,9 @@ class AsyncAgentResource:
         """<p>Deletes an Amazon Bedrock AgentCore Runtime, or a single version of an AgentCore Runtime when you provide the version qualifier.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to delete.</p>
-            agent_runtime_version: <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to delete.</p>
+            agent_runtime_version (str, optional): <p>The version of the AgentCore Runtime to delete. When you provide this value, only that version is deleted. When you omit it, the entire AgentCore Runtime and all of its versions are deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1156,8 +1156,8 @@ class AsyncAgentResource:
         """<p>Lists all Amazon Secure Agents in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1224,9 +1224,9 @@ class AsyncAgentResource:
         """<p>Lists all versions of a specific Amazon Secure Agent.</p>
 
         Args:
-            agent_runtime_id: <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
+            agent_runtime_id (str): <p>The unique identifier of the AgentCore Runtime to list versions for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

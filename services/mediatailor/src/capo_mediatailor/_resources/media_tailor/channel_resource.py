@@ -81,14 +81,14 @@ class ChannelResource:
         """<p>Creates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            playback_mode: <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
-            tags: <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            tier: <p>The tier of the channel.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            playback_mode (capo_mediatailor.types.playback_mode.PlaybackMode): <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            tier (capo_mediatailor.types.tier.Tier, optional): <p>The tier of the channel.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -144,7 +144,7 @@ class ChannelResource:
         """<p>Describes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -196,11 +196,11 @@ class ChannelResource:
         """<p>Updates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -251,7 +251,7 @@ class ChannelResource:
         """<p>Deletes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -296,8 +296,8 @@ class ChannelResource:
         """<p>Retrieves information about the channels that are associated with the current AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of channels that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channels, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
-            next_token: <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListChannels</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
+            max_results (int, optional): <p>The maximum number of channels that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channels, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListChannels</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -344,8 +344,8 @@ class ChannelResource:
         """<p>Configures Amazon CloudWatch log settings for a channel.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            log_types: <p>The types of logs to collect.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            log_types (list[capo_mediatailor.types.log_type.LogType]): <p>The types of logs to collect.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -403,14 +403,14 @@ class ChannelResource:
         """<p>Creates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            playback_mode: <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
-            tags: <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            tier: <p>The tier of the channel.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            playback_mode (capo_mediatailor.types.playback_mode.PlaybackMode): <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            tier (capo_mediatailor.types.tier.Tier, optional): <p>The tier of the channel.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -470,11 +470,11 @@ class ChannelResource:
         """<p>Retrieves information about your channel's schedule.</p>
 
         Args:
-            channel_name: <p>The name of the channel associated with this Channel Schedule.</p>
-            duration_minutes: <p>The duration in minutes of the channel schedule.</p>
-            max_results: <p>The maximum number of channel schedules that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channel schedules, use the value of <code>NextToken</code> in the response to get the next page of results.</p>
-            next_token: <p>(Optional) If the playback configuration has more than <code>MaxResults</code> channel schedules, use <code>NextToken</code> to get the second and subsequent pages of results.</p> <p>For the first <code>GetChannelScheduleRequest</code> request, omit this value.</p> <p>For the second and subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request.</p> <p>If the previous response didn't include a <code>NextToken</code> element, there are no more channel schedules to get.</p>
-            audience: <p>The single audience for GetChannelScheduleRequest.</p>
+            channel_name (str): <p>The name of the channel associated with this Channel Schedule.</p>
+            duration_minutes (str, optional): <p>The duration in minutes of the channel schedule.</p>
+            max_results (int, optional): <p>The maximum number of channel schedules that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channel schedules, use the value of <code>NextToken</code> in the response to get the next page of results.</p>
+            next_token (str, optional): <p>(Optional) If the playback configuration has more than <code>MaxResults</code> channel schedules, use <code>NextToken</code> to get the second and subsequent pages of results.</p> <p>For the first <code>GetChannelScheduleRequest</code> request, omit this value.</p> <p>For the second and subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request.</p> <p>If the previous response didn't include a <code>NextToken</code> element, there are no more channel schedules to get.</p>
+            audience (str, optional): <p>The single audience for GetChannelScheduleRequest.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -526,7 +526,7 @@ class ChannelResource:
         """<p>Starts a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -570,7 +570,7 @@ class ChannelResource:
         """<p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -632,14 +632,14 @@ class AsyncChannelResource:
         """<p>Creates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            playback_mode: <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
-            tags: <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            tier: <p>The tier of the channel.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            playback_mode (capo_mediatailor.types.playback_mode.PlaybackMode): <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            tier (capo_mediatailor.types.tier.Tier, optional): <p>The tier of the channel.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -696,7 +696,7 @@ class AsyncChannelResource:
         """<p>Describes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -749,11 +749,11 @@ class AsyncChannelResource:
         """<p>Updates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -805,7 +805,7 @@ class AsyncChannelResource:
         """<p>Deletes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -851,8 +851,8 @@ class AsyncChannelResource:
         """<p>Retrieves information about the channels that are associated with the current AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of channels that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channels, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
-            next_token: <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListChannels</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
+            max_results (int, optional): <p>The maximum number of channels that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channels, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListChannels</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -900,8 +900,8 @@ class AsyncChannelResource:
         """<p>Configures Amazon CloudWatch log settings for a channel.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            log_types: <p>The types of logs to collect.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            log_types (list[capo_mediatailor.types.log_type.LogType]): <p>The types of logs to collect.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -960,14 +960,14 @@ class AsyncChannelResource:
         """<p>Creates a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
-            filler_slate: <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
-            outputs: <p>The channel's output properties.</p>
-            playback_mode: <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
-            tags: <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            tier: <p>The tier of the channel.</p>
-            time_shift_configuration: <p> The time-shifted viewing configuration you want to associate to the channel. </p>
-            audiences: <p>The list of audiences defined in channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
+            filler_slate (capo_mediatailor.types.slate_source.SlateSource, optional): <p>The slate used to fill gaps between programs in the schedule. You must configure filler slate if your channel uses the <code>LINEAR</code> <code>PlaybackMode</code>. MediaTailor doesn't support filler slate for channels using the <code>LOOP</code> <code>PlaybackMode</code>.</p>
+            outputs (list[capo_mediatailor.types.request_output_item.RequestOutputItem]): <p>The channel's output properties.</p>
+            playback_mode (capo_mediatailor.types.playback_mode.PlaybackMode): <p>The type of playback mode to use for this channel.</p> <p> <code>LINEAR</code> - The programs in the schedule play once back-to-back in the schedule.</p> <p> <code>LOOP</code> - The programs in the schedule play back-to-back in an endless loop. When the last program in the schedule stops playing, playback loops back to the first program in the schedule.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the channel. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            tier (capo_mediatailor.types.tier.Tier, optional): <p>The tier of the channel.</p>
+            time_shift_configuration (capo_mediatailor.types.time_shift_configuration.TimeShiftConfiguration, optional): <p> The time-shifted viewing configuration you want to associate to the channel. </p>
+            audiences (list[str], optional): <p>The list of audiences defined in channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1028,11 +1028,11 @@ class AsyncChannelResource:
         """<p>Retrieves information about your channel's schedule.</p>
 
         Args:
-            channel_name: <p>The name of the channel associated with this Channel Schedule.</p>
-            duration_minutes: <p>The duration in minutes of the channel schedule.</p>
-            max_results: <p>The maximum number of channel schedules that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channel schedules, use the value of <code>NextToken</code> in the response to get the next page of results.</p>
-            next_token: <p>(Optional) If the playback configuration has more than <code>MaxResults</code> channel schedules, use <code>NextToken</code> to get the second and subsequent pages of results.</p> <p>For the first <code>GetChannelScheduleRequest</code> request, omit this value.</p> <p>For the second and subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request.</p> <p>If the previous response didn't include a <code>NextToken</code> element, there are no more channel schedules to get.</p>
-            audience: <p>The single audience for GetChannelScheduleRequest.</p>
+            channel_name (str): <p>The name of the channel associated with this Channel Schedule.</p>
+            duration_minutes (str, optional): <p>The duration in minutes of the channel schedule.</p>
+            max_results (int, optional): <p>The maximum number of channel schedules that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> channel schedules, use the value of <code>NextToken</code> in the response to get the next page of results.</p>
+            next_token (str, optional): <p>(Optional) If the playback configuration has more than <code>MaxResults</code> channel schedules, use <code>NextToken</code> to get the second and subsequent pages of results.</p> <p>For the first <code>GetChannelScheduleRequest</code> request, omit this value.</p> <p>For the second and subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request.</p> <p>If the previous response didn't include a <code>NextToken</code> element, there are no more channel schedules to get.</p>
+            audience (str, optional): <p>The single audience for GetChannelScheduleRequest.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1085,7 +1085,7 @@ class AsyncChannelResource:
         """<p>Starts a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1130,7 +1130,7 @@ class AsyncChannelResource:
         """<p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
 
         Args:
-            channel_name: <p>The name of the channel.</p>
+            channel_name (str): <p>The name of the channel.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.

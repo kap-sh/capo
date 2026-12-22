@@ -58,11 +58,11 @@ class DomainResource:
         """<p>Creates a domain that contains all Amazon Connect Voice ID data, such as speakers, fraudsters, customer audio, and voiceprints. Every domain is created with a default watchlist that fraudsters can be a part of.</p>
 
         Args:
-            name: <p>The name of the domain.</p>
-            description: <p>A brief description of this domain.</p>
-            server_side_encryption_configuration: <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Refer to <a href="https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid"> Amazon Connect Voice ID encryption at rest</a> for more details on how the KMS key is used. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>A list of tags you want added to the domain.</p>
+            name (str): <p>The name of the domain.</p>
+            description (str, optional): <p>A brief description of this domain.</p>
+            server_side_encryption_configuration (capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration): <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Refer to <a href="https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid"> Amazon Connect Voice ID encryption at rest</a> for more details on how the KMS key is used. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (list[capo_voice_id.types.tag.Tag], optional): <p>A list of tags you want added to the domain.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -138,7 +138,7 @@ class DomainResource:
         """<p>Describes the specified domain.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain that you are describing.</p>
+            domain_id (str): <p>The identifier of the domain that you are describing.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -198,10 +198,10 @@ class DomainResource:
         """<p>Updates the specified domain. This API has clobber behavior, and clears and replaces all attributes. If an optional field, such as 'Description' is not provided, it is removed from the domain.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain to be updated.</p>
-            name: <p>The name of the domain.</p>
-            description: <p>A brief description about this domain.</p>
-            server_side_encryption_configuration: <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Changing the domain's associated KMS key immediately triggers an asynchronous process to remove dependency on the old KMS key, such that the domain's data can only be accessed using the new KMS key. The domain's <code>ServerSideEncryptionUpdateDetails</code> contains the details for this process.</p>
+            domain_id (str): <p>The identifier of the domain to be updated.</p>
+            name (str): <p>The name of the domain.</p>
+            description (str, optional): <p>A brief description about this domain.</p>
+            server_side_encryption_configuration (capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration): <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Changing the domain's associated KMS key immediately triggers an asynchronous process to remove dependency on the old KMS key, such that the domain's data can only be accessed using the new KMS key. The domain's <code>ServerSideEncryptionUpdateDetails</code> contains the details for this process.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -272,7 +272,7 @@ class DomainResource:
         """<p>Deletes the specified domain from Voice ID.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain you want to delete.</p>
+            domain_id (str): <p>The identifier of the domain you want to delete.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -323,8 +323,8 @@ class DomainResource:
         """<p>Lists all the domains in the Amazon Web Services account. </p>
 
         Args:
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>NextToken</code> to obtain more pages of results. The default is 100; the maximum allowed page size is also 100.</p>
-            next_token: <p>If <code>NextToken</code> is returned, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>NextToken</code> to obtain more pages of results. The default is 100; the maximum allowed page size is also 100.</p>
+            next_token (str, optional): <p>If <code>NextToken</code> is returned, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -393,11 +393,11 @@ class AsyncDomainResource:
         """<p>Creates a domain that contains all Amazon Connect Voice ID data, such as speakers, fraudsters, customer audio, and voiceprints. Every domain is created with a default watchlist that fraudsters can be a part of.</p>
 
         Args:
-            name: <p>The name of the domain.</p>
-            description: <p>A brief description of this domain.</p>
-            server_side_encryption_configuration: <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Refer to <a href="https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid"> Amazon Connect Voice ID encryption at rest</a> for more details on how the KMS key is used. </p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>A list of tags you want added to the domain.</p>
+            name (str): <p>The name of the domain.</p>
+            description (str, optional): <p>A brief description of this domain.</p>
+            server_side_encryption_configuration (capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration): <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Refer to <a href="https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid"> Amazon Connect Voice ID encryption at rest</a> for more details on how the KMS key is used. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (list[capo_voice_id.types.tag.Tag], optional): <p>A list of tags you want added to the domain.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -474,7 +474,7 @@ class AsyncDomainResource:
         """<p>Describes the specified domain.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain that you are describing.</p>
+            domain_id (str): <p>The identifier of the domain that you are describing.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -535,10 +535,10 @@ class AsyncDomainResource:
         """<p>Updates the specified domain. This API has clobber behavior, and clears and replaces all attributes. If an optional field, such as 'Description' is not provided, it is removed from the domain.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain to be updated.</p>
-            name: <p>The name of the domain.</p>
-            description: <p>A brief description about this domain.</p>
-            server_side_encryption_configuration: <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Changing the domain's associated KMS key immediately triggers an asynchronous process to remove dependency on the old KMS key, such that the domain's data can only be accessed using the new KMS key. The domain's <code>ServerSideEncryptionUpdateDetails</code> contains the details for this process.</p>
+            domain_id (str): <p>The identifier of the domain to be updated.</p>
+            name (str): <p>The name of the domain.</p>
+            description (str, optional): <p>A brief description about this domain.</p>
+            server_side_encryption_configuration (capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration): <p>The configuration, containing the KMS key identifier, to be used by Voice ID for the server-side encryption of your data. Changing the domain's associated KMS key immediately triggers an asynchronous process to remove dependency on the old KMS key, such that the domain's data can only be accessed using the new KMS key. The domain's <code>ServerSideEncryptionUpdateDetails</code> contains the details for this process.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -610,7 +610,7 @@ class AsyncDomainResource:
         """<p>Deletes the specified domain from Voice ID.</p>
 
         Args:
-            domain_id: <p>The identifier of the domain you want to delete.</p>
+            domain_id (str): <p>The identifier of the domain you want to delete.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>
@@ -662,8 +662,8 @@ class AsyncDomainResource:
         """<p>Lists all the domains in the Amazon Web Services account. </p>
 
         Args:
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>NextToken</code> to obtain more pages of results. The default is 100; the maximum allowed page size is also 100.</p>
-            next_token: <p>If <code>NextToken</code> is returned, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned per call. You can use <code>NextToken</code> to obtain more pages of results. The default is 100; the maximum allowed page size is also 100.</p>
+            next_token (str, optional): <p>If <code>NextToken</code> is returned, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours.</p>
 
         Raises:
             capo_voice_id.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. Check the error message and try again.</p>

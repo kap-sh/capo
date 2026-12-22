@@ -79,7 +79,7 @@ class SourceServerResource:
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to be deleted.</p>
+            source_server_id (str): <p>The ID of the Source Server to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -136,9 +136,9 @@ class SourceServerResource:
         """<p>Lists all Source Servers or multiple Source Servers filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Servers.</p>
-            max_results: <p>Maximum number of Source Servers to retrieve.</p>
-            next_token: <p>The token of the next Source Server to retrieve.</p>
+            filters (capo_drs.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>A set of filters by which to return Source Servers.</p>
+            max_results (int, optional): <p>Maximum number of Source Servers to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Server to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -210,11 +210,11 @@ class SourceServerResource:
         """<p>Lists all Recovery Snapshots for a single Source Server.</p>
 
         Args:
-            source_server_id: <p>Filter Recovery Snapshots by Source Server ID.</p>
-            filters: <p>A set of filters by which to return Recovery Snapshots.</p>
-            order: <p>The sorted ordering by which to return Recovery Snapshots.</p>
-            max_results: <p>Maximum number of Recovery Snapshots to retrieve.</p>
-            next_token: <p>The token of the next Recovery Snapshot to retrieve.</p>
+            source_server_id (str): <p>Filter Recovery Snapshots by Source Server ID.</p>
+            filters (capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters, optional): <p>A set of filters by which to return Recovery Snapshots.</p>
+            order (str, optional): <p>The sorted ordering by which to return Recovery Snapshots.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Snapshots to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Snapshot to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -271,7 +271,7 @@ class SourceServerResource:
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to disconnect.</p>
+            source_server_id (str): <p>The ID of the Source Server to disconnect.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -326,7 +326,7 @@ class SourceServerResource:
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -374,7 +374,7 @@ class SourceServerResource:
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Serve for this Replication Configuration.r</p>
+            source_server_id (str): <p>The ID of the Source Serve for this Replication Configuration.r</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -433,7 +433,7 @@ class SourceServerResource:
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server whose data replication should be retried.</p>
+            source_server_id (str): <p>The ID of the Source Server whose data replication should be retried.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -488,7 +488,7 @@ class SourceServerResource:
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to start replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to start replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -545,7 +545,7 @@ class SourceServerResource:
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to stop replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to stop replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -617,16 +617,16 @@ class SourceServerResource:
         """<p>Updates a LaunchConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
-            name: <p>The name of the launch configuration.</p>
-            launch_disposition: <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
-            target_instance_type_right_sizing_method: <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
-            copy_private_ip: <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
-            copy_tags: <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
-            licensing: <p>The licensing configuration to be used for this launch configuration.</p>
-            post_launch_enabled: <p>Whether we want to enable post-launch actions for the Source Server.</p>
-            launch_into_instance_properties: <p>Launch into existing instance properties.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            name (str, optional): <p>The name of the launch configuration.</p>
+            launch_disposition (str, optional): <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
+            copy_private_ip (bool, optional): <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
+            copy_tags (bool, optional): <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>The licensing configuration to be used for this launch configuration.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to enable post-launch actions for the Source Server.</p>
+            launch_into_instance_properties (capo_drs.types.launch_into_instance_properties.LaunchIntoInstanceProperties, optional): <p>Launch into existing instance properties.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -729,24 +729,24 @@ class SourceServerResource:
         """<p>Allows you to update a ReplicationConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server for this Replication Configuration.</p>
-            name: <p>The name of the Replication Configuration.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            replicated_disks: <p>The configuration of the disks of the Source Server to be replicated.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            source_server_id (str): <p>The ID of the Source Server for this Replication Configuration.</p>
+            name (str, optional): <p>The name of the Replication Configuration.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            replicated_disks (list[capo_drs.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>The configuration of the disks of the Source Server to be replicated.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -862,9 +862,9 @@ class SourceServerResource:
         """<p>Launches Recovery Instances for the specified Source Servers. For each Source Server you may choose a point in time snapshot to launch from, or use an on demand snapshot.</p>
 
         Args:
-            source_servers: <p>The Source Servers that we want to start a Recovery Job for.</p>
-            is_drill: <p>Whether this Source Server Recovery operation is a drill or not.</p>
-            tags: <p>The tags to be associated with the Recovery Job.</p>
+            source_servers (list[capo_drs.types.start_recovery_request_source_server.StartRecoveryRequestSourceServer]): <p>The Source Servers that we want to start a Recovery Job for.</p>
+            is_drill (bool, optional): <p>Whether this Source Server Recovery operation is a drill or not.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -941,7 +941,7 @@ class AsyncSourceServerResource:
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to be deleted.</p>
+            source_server_id (str): <p>The ID of the Source Server to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -999,9 +999,9 @@ class AsyncSourceServerResource:
         """<p>Lists all Source Servers or multiple Source Servers filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Servers.</p>
-            max_results: <p>Maximum number of Source Servers to retrieve.</p>
-            next_token: <p>The token of the next Source Server to retrieve.</p>
+            filters (capo_drs.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>A set of filters by which to return Source Servers.</p>
+            max_results (int, optional): <p>Maximum number of Source Servers to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Server to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1074,11 +1074,11 @@ class AsyncSourceServerResource:
         """<p>Lists all Recovery Snapshots for a single Source Server.</p>
 
         Args:
-            source_server_id: <p>Filter Recovery Snapshots by Source Server ID.</p>
-            filters: <p>A set of filters by which to return Recovery Snapshots.</p>
-            order: <p>The sorted ordering by which to return Recovery Snapshots.</p>
-            max_results: <p>Maximum number of Recovery Snapshots to retrieve.</p>
-            next_token: <p>The token of the next Recovery Snapshot to retrieve.</p>
+            source_server_id (str): <p>Filter Recovery Snapshots by Source Server ID.</p>
+            filters (capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters, optional): <p>A set of filters by which to return Recovery Snapshots.</p>
+            order (str, optional): <p>The sorted ordering by which to return Recovery Snapshots.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Snapshots to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Snapshot to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1136,7 +1136,7 @@ class AsyncSourceServerResource:
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to disconnect.</p>
+            source_server_id (str): <p>The ID of the Source Server to disconnect.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1192,7 +1192,7 @@ class AsyncSourceServerResource:
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1241,7 +1241,7 @@ class AsyncSourceServerResource:
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Serve for this Replication Configuration.r</p>
+            source_server_id (str): <p>The ID of the Source Serve for this Replication Configuration.r</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1301,7 +1301,7 @@ class AsyncSourceServerResource:
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server whose data replication should be retried.</p>
+            source_server_id (str): <p>The ID of the Source Server whose data replication should be retried.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1357,7 +1357,7 @@ class AsyncSourceServerResource:
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to start replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to start replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1415,7 +1415,7 @@ class AsyncSourceServerResource:
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to stop replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to stop replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1488,16 +1488,16 @@ class AsyncSourceServerResource:
         """<p>Updates a LaunchConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
-            name: <p>The name of the launch configuration.</p>
-            launch_disposition: <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
-            target_instance_type_right_sizing_method: <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
-            copy_private_ip: <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
-            copy_tags: <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
-            licensing: <p>The licensing configuration to be used for this launch configuration.</p>
-            post_launch_enabled: <p>Whether we want to enable post-launch actions for the Source Server.</p>
-            launch_into_instance_properties: <p>Launch into existing instance properties.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            name (str, optional): <p>The name of the launch configuration.</p>
+            launch_disposition (str, optional): <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
+            copy_private_ip (bool, optional): <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
+            copy_tags (bool, optional): <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>The licensing configuration to be used for this launch configuration.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to enable post-launch actions for the Source Server.</p>
+            launch_into_instance_properties (capo_drs.types.launch_into_instance_properties.LaunchIntoInstanceProperties, optional): <p>Launch into existing instance properties.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1601,24 +1601,24 @@ class AsyncSourceServerResource:
         """<p>Allows you to update a ReplicationConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server for this Replication Configuration.</p>
-            name: <p>The name of the Replication Configuration.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            replicated_disks: <p>The configuration of the disks of the Source Server to be replicated.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            source_server_id (str): <p>The ID of the Source Server for this Replication Configuration.</p>
+            name (str, optional): <p>The name of the Replication Configuration.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            replicated_disks (list[capo_drs.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>The configuration of the disks of the Source Server to be replicated.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1735,9 +1735,9 @@ class AsyncSourceServerResource:
         """<p>Launches Recovery Instances for the specified Source Servers. For each Source Server you may choose a point in time snapshot to launch from, or use an on demand snapshot.</p>
 
         Args:
-            source_servers: <p>The Source Servers that we want to start a Recovery Job for.</p>
-            is_drill: <p>Whether this Source Server Recovery operation is a drill or not.</p>
-            tags: <p>The tags to be associated with the Recovery Job.</p>
+            source_servers (list[capo_drs.types.start_recovery_request_source_server.StartRecoveryRequestSourceServer]): <p>The Source Servers that we want to start a Recovery Job for.</p>
+            is_drill (bool, optional): <p>Whether this Source Server Recovery operation is a drill or not.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

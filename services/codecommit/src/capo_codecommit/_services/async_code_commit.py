@@ -371,8 +371,8 @@ class AsyncCodeCommitClient:
         """<p>Creates an association between an approval rule template and a specified repository. Then, the next time a pull request is created in the repository where the destination reference (if specified) matches the destination reference (branch) for the pull request, an approval rule that matches the template conditions is automatically created for that pull request. If no destination references are specified in the template, an approval rule that matches the template contents is created for all pull requests in that repository.</p>
 
         Args:
-            approval_rule_template_name: <p>The name for the approval rule template. </p>
-            repository_name: <p>The name of the repository that you want to associate with the template.</p>
+            approval_rule_template_name (str): <p>The name for the approval rule template. </p>
+            repository_name (str): <p>The name of the repository that you want to associate with the template.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -430,8 +430,8 @@ class AsyncCodeCommitClient:
         """<p>Creates an association between an approval rule template and one or more specified repositories. </p>
 
         Args:
-            approval_rule_template_name: <p>The name of the template you want to associate with one or more repositories.</p>
-            repository_names: <p>The names of the repositories you want to associate with the template.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
+            approval_rule_template_name (str): <p>The name of the template you want to associate with one or more repositories.</p>
+            repository_names (list[str]): <p>The names of the repositories you want to associate with the template.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -505,16 +505,16 @@ class AsyncCodeCommitClient:
         """<p>Returns information about one or more merge conflicts in the attempted merge of two commit specifiers using the squash or three-way merge strategy.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the merge conflicts you want to review.</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            merge_option: <p>The merge option or strategy you want to use to merge the code.</p>
-            max_merge_hunks: <p>The maximum number of merge hunks to include in the output.</p>
-            max_conflict_files: <p>The maximum number of files to include in the output.</p>
-            file_paths: <p>The path of the target files used to describe the conflicts. If not specified, the default is all conflict files.</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            repository_name (str): <p>The name of the repository that contains the merge conflicts you want to review.</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            merge_option (capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum): <p>The merge option or strategy you want to use to merge the code.</p>
+            max_merge_hunks (int, optional): <p>The maximum number of merge hunks to include in the output.</p>
+            max_conflict_files (int, optional): <p>The maximum number of files to include in the output.</p>
+            file_paths (list[str], optional): <p>The path of the target files used to describe the conflicts. If not specified, the default is all conflict files.</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -596,8 +596,8 @@ class AsyncCodeCommitClient:
         """<p>Removes the association between an approval rule template and one or more specified repositories. </p>
 
         Args:
-            approval_rule_template_name: <p>The name of the template that you want to disassociate from one or more repositories.</p>
-            repository_names: <p>The repository names that you want to disassociate from the approval rule template.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
+            approval_rule_template_name (str): <p>The name of the template that you want to disassociate from one or more repositories.</p>
+            repository_names (list[str]): <p>The repository names that you want to disassociate from the approval rule template.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -655,8 +655,8 @@ class AsyncCodeCommitClient:
         """<p>Returns information about the contents of one or more commits in a repository.</p>
 
         Args:
-            commit_ids: <p>The full commit IDs of the commits to get information about.</p> <note> <p>You must supply the full SHA IDs of each commit. You cannot use shortened SHA IDs.</p> </note>
-            repository_name: <p>The name of the repository that contains the commits.</p>
+            commit_ids (list[str]): <p>The full commit IDs of the commits to get information about.</p> <note> <p>You must supply the full SHA IDs of each commit. You cannot use shortened SHA IDs.</p> </note>
+            repository_name (str): <p>The name of the repository that contains the commits.</p>
 
         Raises:
             capo_codecommit.errors.commit_ids_limit_exceeded_exception.CommitIdsLimitExceededException: <p>The maximum number of allowed commit IDs in a batch request is 100. Verify that your batch requests contains no more than 100 commit IDs, and then try again.</p>
@@ -714,7 +714,7 @@ class AsyncCodeCommitClient:
         """<p>Returns information about one or more repositories.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
 
         Args:
-            repository_names: <p>The names of the repositories to get information about.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
+            repository_names (list[str]): <p>The names of the repositories to get information about.</p> <note> <p>The length constraint limit is for each string in the array. The array itself can be empty.</p> </note>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -771,9 +771,9 @@ class AsyncCodeCommitClient:
         """<p>Creates a template for approval rules that can then be associated with one or more repositories in your Amazon Web Services account. When you associate a template with a repository, CodeCommit creates an approval rule that matches the conditions of the template for all pull requests that meet the conditions of the template. For more information, see <a>AssociateApprovalRuleTemplateWithRepository</a>.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template. Provide descriptive names, because this name is applied to the approval rules created automatically in associated repositories.</p>
-            approval_rule_template_content: <p>The content of the approval rule that is created on pull requests in associated repositories. If you specify one or more destination references (branches), approval rules are created in an associated repository only if their destination references (branches) match those specified in the template.</p> <note> <p>When you create the content of the approval rule template, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following are counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
-            approval_rule_template_description: <p>The description of the approval rule template. Consider providing a description that explains what this template does and when it might be appropriate to associate it with repositories.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template. Provide descriptive names, because this name is applied to the approval rules created automatically in associated repositories.</p>
+            approval_rule_template_content (str): <p>The content of the approval rule that is created on pull requests in associated repositories. If you specify one or more destination references (branches), approval rules are created in an associated repository only if their destination references (branches) match those specified in the template.</p> <note> <p>When you create the content of the approval rule template, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following are counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
+            approval_rule_template_description (str, optional): <p>The description of the approval rule template. Consider providing a description that explains what this template does and when it might be appropriate to associate it with repositories.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_content_required_exception.ApprovalRuleTemplateContentRequiredException: <p>The content for the approval rule template is empty. You must provide some content for an approval rule template. The content cannot be null.</p>
@@ -832,9 +832,9 @@ class AsyncCodeCommitClient:
         """<p>Creates a branch in a repository and points the branch to a commit.</p> <note> <p>Calling the create branch operation does not set a repository's default branch. To do this, call the update default branch operation.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository in which you want to create the new branch.</p>
-            branch_name: <p>The name of the new branch to create.</p>
-            commit_id: <p>The ID of the commit to point the new branch to.</p>
+            repository_name (str): <p>The name of the repository in which you want to create the new branch.</p>
+            branch_name (str): <p>The name of the new branch to create.</p>
+            commit_id (str): <p>The ID of the commit to point the new branch to.</p>
 
         Raises:
             capo_codecommit.errors.branch_name_exists_exception.BranchNameExistsException: <p>Cannot create the branch with the specified name because the commit conflicts with an existing branch with the same name. Branch names must be unique.</p>
@@ -910,16 +910,16 @@ class AsyncCodeCommitClient:
         """<p>Creates a commit for a repository on the tip of a specified branch.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you create the commit.</p>
-            branch_name: <p>The name of the branch where you create the commit.</p>
-            parent_commit_id: <p>The ID of the commit that is the parent of the commit you create. Not required if this is an empty repository.</p>
-            author_name: <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address of the person who created the commit.</p>
-            commit_message: <p>The commit message you want to include in the commit. Commit messages are limited to 256 KB. If no message is specified, a default message is used.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a ..gitkeep file is created for empty folders. The default is false.</p>
-            put_files: <p>The files to add or update in this commit.</p>
-            delete_files: <p>The files to delete in this commit. These files still exist in earlier commits.</p>
-            set_file_modes: <p>The file modes to update for files in this commit.</p>
+            repository_name (str): <p>The name of the repository where you create the commit.</p>
+            branch_name (str): <p>The name of the branch where you create the commit.</p>
+            parent_commit_id (str, optional): <p>The ID of the commit that is the parent of the commit you create. Not required if this is an empty repository.</p>
+            author_name (str, optional): <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address of the person who created the commit.</p>
+            commit_message (str, optional): <p>The commit message you want to include in the commit. Commit messages are limited to 256 KB. If no message is specified, a default message is used.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a ..gitkeep file is created for empty folders. The default is false.</p>
+            put_files (list[capo_codecommit.types.put_file_entry.PutFileEntry], optional): <p>The files to add or update in this commit.</p>
+            delete_files (list[capo_codecommit.types.delete_file_entry.DeleteFileEntry], optional): <p>The files to delete in this commit. These files still exist in earlier commits.</p>
+            set_file_modes (list[capo_codecommit.types.set_file_mode_entry.SetFileModeEntry], optional): <p>The file modes to update for files in this commit.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -1024,10 +1024,10 @@ class AsyncCodeCommitClient:
         """<p>Creates a pull request in the specified repository.</p>
 
         Args:
-            title: <p>The title of the pull request. This title is used to identify the pull request to other users in the repository.</p>
-            description: <p>A description of the pull request.</p>
-            targets: <p>The targets for the pull request, including the source of the code to be reviewed (the source branch) and the destination where the creator of the pull request intends the code to be merged after the pull request is closed (the destination branch).</p>
-            client_request_token: <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p> <note> <p>The Amazon Web ServicesSDKs prepopulate client request tokens. If you are using an Amazon Web ServicesSDK, an idempotency token is created for you.</p> </note>
+            title (str): <p>The title of the pull request. This title is used to identify the pull request to other users in the repository.</p>
+            description (str, optional): <p>A description of the pull request.</p>
+            targets (list[capo_codecommit.types.target.Target]): <p>The targets for the pull request, including the source of the code to be reviewed (the source branch) and the destination where the creator of the pull request intends the code to be merged after the pull request is closed (the destination branch).</p>
+            client_request_token (str, optional): <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p> <note> <p>The Amazon Web ServicesSDKs prepopulate client request tokens. If you are using an Amazon Web ServicesSDK, an idempotency token is created for you.</p> </note>
 
         Raises:
             capo_codecommit.errors.client_request_token_required_exception.ClientRequestTokenRequiredException: <p>A client request token is required. A client request token is an unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
@@ -1105,9 +1105,9 @@ class AsyncCodeCommitClient:
         """<p>Creates an approval rule for a pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request for which you want to create the approval rule.</p>
-            approval_rule_name: <p>The name for the approval rule.</p>
-            approval_rule_content: <p>The content of the approval rule, including the number of approvals needed and the structure of an approval pool defined for approvals, if any. For more information about approval pools, see the CodeCommit User Guide.</p> <note> <p>When you create the content of the approval rule, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following would be counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
+            pull_request_id (str): <p>The system-generated ID of the pull request for which you want to create the approval rule.</p>
+            approval_rule_name (str): <p>The name for the approval rule.</p>
+            approval_rule_content (str): <p>The content of the approval rule, including the number of approvals needed and the structure of an approval pool defined for approvals, if any. For more information about approval pools, see the CodeCommit User Guide.</p> <note> <p>When you create the content of the approval rule, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following would be counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
 
         Raises:
             capo_codecommit.errors.approval_rule_content_required_exception.ApprovalRuleContentRequiredException: <p>The content for the approval rule is empty. You must provide some content for an approval rule. The content cannot be null.</p>
@@ -1174,10 +1174,10 @@ class AsyncCodeCommitClient:
         """<p>Creates a new, empty repository.</p>
 
         Args:
-            repository_name: <p>The name of the new repository to be created.</p> <note> <p>The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. For more information about the limits on repository names, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html">Quotas</a> in the <i> CodeCommit User Guide</i>. The suffix .git is prohibited.</p> </note>
-            repository_description: <p>A comment or description about the new repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
-            tags: <p>One or more tag key-value pairs to use when tagging this repository.</p>
-            kms_key_id: <p>The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for kmsKeyID, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId">KeyId</a> in the Decrypt API description in the <i> Key Management Service API Reference</i>.</p> <p>If no key is specified, the default <code>aws/codecommit</code> Amazon Web Services managed key is used.</p>
+            repository_name (str): <p>The name of the new repository to be created.</p> <note> <p>The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. For more information about the limits on repository names, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html">Quotas</a> in the <i> CodeCommit User Guide</i>. The suffix .git is prohibited.</p> </note>
+            repository_description (str, optional): <p>A comment or description about the new repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
+            tags (dict[str, str], optional): <p>One or more tag key-value pairs to use when tagging this repository.</p>
+            kms_key_id (str, optional): <p>The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for kmsKeyID, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId">KeyId</a> in the Decrypt API description in the <i> Key Management Service API Reference</i>.</p> <p>If no key is specified, the default <code>aws/codecommit</code> Amazon Web Services managed key is used.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -1263,17 +1263,17 @@ class AsyncCodeCommitClient:
         """<p>Creates an unreferenced commit that represents the result of merging two branches using a specified merge strategy. This can help you determine the outcome of a potential merge. This API cannot be used with the fast-forward merge strategy because that strategy does not create a merge commit.</p> <note> <p>This unreferenced merge commit can only be accessed using the GetCommit API or through git commands such as git fetch. To retrieve this commit, you must specify its commit ID or otherwise reference it.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository where you want to create the unreferenced merge commit.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            merge_option: <p>The merge option or strategy you want to use to merge the code.</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            author_name: <p>The name of the author who created the unreferenced commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address for the person who created the unreferenced commit.</p>
-            commit_message: <p>The commit message for the unreferenced commit.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If this is specified as true, a .gitkeep file is created for empty folders. The default is false.</p>
-            conflict_resolution: <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
+            repository_name (str): <p>The name of the repository where you want to create the unreferenced merge commit.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            merge_option (capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum): <p>The merge option or strategy you want to use to merge the code.</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            author_name (str, optional): <p>The name of the author who created the unreferenced commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address for the person who created the unreferenced commit.</p>
+            commit_message (str, optional): <p>The commit message for the unreferenced commit.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If this is specified as true, a .gitkeep file is created for empty folders. The default is false.</p>
+            conflict_resolution (capo_codecommit.types.conflict_resolution.ConflictResolution, optional): <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -1371,7 +1371,7 @@ class AsyncCodeCommitClient:
         """<p>Deletes a specified approval rule template. Deleting a template does not remove approval rules on pull requests already created with the template.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template to delete.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template to delete.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_in_use_exception.ApprovalRuleTemplateInUseException: <p>The approval rule template is associated with one or more repositories. You cannot delete a template that is associated with a repository. Remove all associations, and then try again.</p>
@@ -1420,8 +1420,8 @@ class AsyncCodeCommitClient:
         """<p>Deletes a branch from a repository, unless that branch is the default branch for the repository. </p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the branch to be deleted.</p>
-            branch_name: <p>The name of the branch to delete.</p>
+            repository_name (str): <p>The name of the repository that contains the branch to be deleted.</p>
+            branch_name (str): <p>The name of the branch to delete.</p>
 
         Raises:
             capo_codecommit.errors.branch_name_required_exception.BranchNameRequiredException: <p>A branch name is required, but was not specified.</p>
@@ -1480,7 +1480,7 @@ class AsyncCodeCommitClient:
         """<p>Deletes the content of a comment made on a change, file, or commit in a repository.</p>
 
         Args:
-            comment_id: <p>The unique, system-generated ID of the comment. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
+            comment_id (str): <p>The unique, system-generated ID of the comment. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
 
         Raises:
             capo_codecommit.errors.comment_deleted_exception.CommentDeletedException: <p>This comment has already been deleted. You cannot edit or delete a deleted comment.</p>
@@ -1538,14 +1538,14 @@ class AsyncCodeCommitClient:
         """<p>Deletes a specified file from a specified branch. A commit is created on the branch that contains the revision. The file still exists in the commits earlier to the commit that contains the deletion.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the file to delete.</p>
-            branch_name: <p>The name of the branch where the commit that deletes the file is made.</p>
-            file_path: <p>The fully qualified path to the file that to be deleted, including the full name and extension of that file. For example, /examples/file.md is a fully qualified path to a file named file.md in a folder named examples.</p>
-            parent_commit_id: <p>The ID of the commit that is the tip of the branch where you want to create the commit that deletes the file. This must be the HEAD commit for the branch. The commit that deletes the file is created from this commit ID.</p>
-            keep_empty_folders: <p>If a file is the only object in the folder or directory, specifies whether to delete the folder or directory that contains the file. By default, empty folders are deleted. This includes empty folders that are part of the directory structure. For example, if the path to a file is dir1/dir2/dir3/dir4, and dir2 and dir3 are empty, deleting the last file in dir4 also deletes the empty folders dir4, dir3, and dir2.</p>
-            commit_message: <p>The commit message you want to include as part of deleting the file. Commit messages are limited to 256 KB. If no message is specified, a default message is used.</p>
-            name: <p>The name of the author of the commit that deletes the file. If no name is specified, the user's ARN is used as the author name and committer name.</p>
-            email: <p>The email address for the commit that deletes the file. If no email address is specified, the email address is left blank.</p>
+            repository_name (str): <p>The name of the repository that contains the file to delete.</p>
+            branch_name (str): <p>The name of the branch where the commit that deletes the file is made.</p>
+            file_path (str): <p>The fully qualified path to the file that to be deleted, including the full name and extension of that file. For example, /examples/file.md is a fully qualified path to a file named file.md in a folder named examples.</p>
+            parent_commit_id (str): <p>The ID of the commit that is the tip of the branch where you want to create the commit that deletes the file. This must be the HEAD commit for the branch. The commit that deletes the file is created from this commit ID.</p>
+            keep_empty_folders (bool, optional): <p>If a file is the only object in the folder or directory, specifies whether to delete the folder or directory that contains the file. By default, empty folders are deleted. This includes empty folders that are part of the directory structure. For example, if the path to a file is dir1/dir2/dir3/dir4, and dir2 and dir3 are empty, deleting the last file in dir4 also deletes the empty folders dir4, dir3, and dir2.</p>
+            commit_message (str, optional): <p>The commit message you want to include as part of deleting the file. Commit messages are limited to 256 KB. If no message is specified, a default message is used.</p>
+            name (str, optional): <p>The name of the author of the commit that deletes the file. If no name is specified, the user's ARN is used as the author name and committer name.</p>
+            email (str, optional): <p>The email address for the commit that deletes the file. If no email address is specified, the email address is left blank.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -1624,8 +1624,8 @@ class AsyncCodeCommitClient:
         """<p>Deletes an approval rule from a specified pull request. Approval rules can be deleted from a pull request only if the pull request is open, and if the approval rule was created specifically for a pull request and not generated from an approval rule template associated with the repository where the pull request was created. You cannot delete an approval rule from a merged or closed pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request that contains the approval rule you want to delete.</p>
-            approval_rule_name: <p>The name of the approval rule you want to delete.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request that contains the approval rule you want to delete.</p>
+            approval_rule_name (str): <p>The name of the approval rule you want to delete.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_name_required_exception.ApprovalRuleNameRequiredException: <p>An approval rule name is required, but was not specified.</p>
@@ -1683,7 +1683,7 @@ class AsyncCodeCommitClient:
         """<p>Deletes a repository. If a specified repository was already deleted, a null repository ID is returned.</p> <important> <p>Deleting a repository also deletes all associated objects and metadata. After a repository is deleted, all future push calls to the deleted repository fail.</p> </important>
 
         Args:
-            repository_name: <p>The name of the repository to delete.</p>
+            repository_name (str): <p>The name of the repository to delete.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -1749,15 +1749,15 @@ class AsyncCodeCommitClient:
         """<p>Returns information about one or more merge conflicts in the attempted merge of two commit specifiers using the squash or three-way merge strategy. If the merge option for the attempted merge is specified as FAST_FORWARD_MERGE, an exception is thrown.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to get information about a merge conflict.</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            merge_option: <p>The merge option or strategy you want to use to merge the code.</p>
-            max_merge_hunks: <p>The maximum number of merge hunks to include in the output.</p>
-            file_path: <p>The path of the target files used to describe the conflicts. </p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            repository_name (str): <p>The name of the repository where you want to get information about a merge conflict.</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            merge_option (capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum): <p>The merge option or strategy you want to use to merge the code.</p>
+            max_merge_hunks (int, optional): <p>The maximum number of merge hunks to include in the output.</p>
+            file_path (str): <p>The path of the target files used to describe the conflicts. </p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -1883,11 +1883,11 @@ class AsyncCodeCommitClient:
         """<p>Returns information about one or more pull request events.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            pull_request_event_type: <p>Optional. The pull request event type about which you want to return information.</p>
-            actor_arn: <p>The Amazon Resource Name (ARN) of the user whose actions resulted in the event. Examples include updating the pull request with more commits or changing the status of a pull request.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 events, which is also the maximum number of events that can be returned in a result.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            pull_request_event_type (capo_codecommit.types.pull_request_event_type.PullRequestEventType, optional): <p>Optional. The pull request event type about which you want to return information.</p>
+            actor_arn (str, optional): <p>The Amazon Resource Name (ARN) of the user whose actions resulted in the event. Examples include updating the pull request with more commits or changing the status of a pull request.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 events, which is also the maximum number of events that can be returned in a result.</p>
 
         Raises:
             capo_codecommit.errors.actor_does_not_exist_exception.ActorDoesNotExistException: <p>The specified Amazon Resource Name (ARN) does not exist in the Amazon Web Services account.</p>
@@ -1982,8 +1982,8 @@ class AsyncCodeCommitClient:
         """<p>Removes the association between a template and a repository so that approval rules based on the template are not automatically created when pull requests are created in the specified repository. This does not delete any approval rules previously created for pull requests through the template association.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template to disassociate from a specified repository.</p>
-            repository_name: <p>The name of the repository you want to disassociate from the template.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template to disassociate from a specified repository.</p>
+            repository_name (str): <p>The name of the repository you want to disassociate from the template.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -2040,8 +2040,8 @@ class AsyncCodeCommitClient:
         """<p>Evaluates whether a pull request has met all the conditions specified in its associated approval rules.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request you want to evaluate.</p>
-            revision_id: <p>The system-generated ID for the pull request revision. To retrieve the most recent revision ID for a pull request, use <a>GetPullRequest</a>.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request you want to evaluate.</p>
+            revision_id (str): <p>The system-generated ID for the pull request revision. To retrieve the most recent revision ID for a pull request, use <a>GetPullRequest</a>.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -2098,7 +2098,7 @@ class AsyncCodeCommitClient:
         """<p>Returns information about a specified approval rule template.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template for which you want to get information.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template for which you want to get information.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -2147,8 +2147,8 @@ class AsyncCodeCommitClient:
         """<p>Returns the base-64 encoded content of an individual blob in a repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the blob.</p>
-            blob_id: <p>The ID of the blob, which is its SHA-1 pointer.</p>
+            repository_name (str): <p>The name of the repository that contains the blob.</p>
+            blob_id (str): <p>The ID of the blob, which is its SHA-1 pointer.</p>
 
         Raises:
             capo_codecommit.errors.blob_id_does_not_exist_exception.BlobIdDoesNotExistException: <p>The specified blob does not exist.</p>
@@ -2216,13 +2216,13 @@ class AsyncCodeCommitClient:
         """<p>Returns a structured, line-level diff between two blob versions in a repository. The diff is returned as an ordered list of hunks, where each hunk represents a contiguous run of changed lines together with any surrounding unchanged context lines.</p> <p>Results are paginated. Use <code>MaxResults</code> and <code>NextToken</code> to retrieve additional pages.</p> <p>For the typical usage workflow, see <a>GetDifferences</a>.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the blobs to compare.</p>
-            after_blob_id: <p>The ID of the "after" (destination) blob in the diff. Typically the value of <code>afterBlob.blobId</code> from a <code>Difference</code> object returned by <a>GetDifferences</a>.</p>
-            before_blob_id: <p>The ID of the "before" (source) blob in the diff. Typically the value of <code>beforeBlob.blobId</code> from a <code>Difference</code> object returned by <a>GetDifferences</a>.</p> <p>If you do not specify a value, the operation returns a diff against an empty before-state. This is equivalent to treating the file as newly added.</p>
-            context_lines: <p>The number of unchanged lines of context to include before and after each block of changes in a hunk. Valid values are 0 through 20. Defaults to <code>3</code>.</p>
-            ignore_whitespace: <p>Specifies whether to ignore whitespace-only changes when computing the diff. When <code>true</code>, the operation treats lines that differ only in whitespace as unchanged. Defaults to <code>false</code>.</p>
-            max_results: <p>The maximum number of <code>DiffHunk</code> entries to return in a single response page. Defaults to <code>100</code>.</p>
-            next_token: <p>An enumeration token that returns the next batch of results when present in a request.</p>
+            repository_name (str): <p>The name of the repository that contains the blobs to compare.</p>
+            after_blob_id (str): <p>The ID of the "after" (destination) blob in the diff. Typically the value of <code>afterBlob.blobId</code> from a <code>Difference</code> object returned by <a>GetDifferences</a>.</p>
+            before_blob_id (str, optional): <p>The ID of the "before" (source) blob in the diff. Typically the value of <code>beforeBlob.blobId</code> from a <code>Difference</code> object returned by <a>GetDifferences</a>.</p> <p>If you do not specify a value, the operation returns a diff against an empty before-state. This is equivalent to treating the file as newly added.</p>
+            context_lines (int, optional): <p>The number of unchanged lines of context to include before and after each block of changes in a hunk. Valid values are 0 through 20. Defaults to <code>3</code>.</p>
+            ignore_whitespace (bool, optional): <p>Specifies whether to ignore whitespace-only changes when computing the diff. When <code>true</code>, the operation treats lines that differ only in whitespace as unchanged. Defaults to <code>false</code>.</p>
+            max_results (int, optional): <p>The maximum number of <code>DiffHunk</code> entries to return in a single response page. Defaults to <code>100</code>.</p>
+            next_token (str, optional): <p>An enumeration token that returns the next batch of results when present in a request.</p>
 
         Raises:
             capo_codecommit.errors.blob_id_does_not_exist_exception.BlobIdDoesNotExistException: <p>The specified blob does not exist.</p>
@@ -2332,8 +2332,8 @@ class AsyncCodeCommitClient:
         """<p>Returns information about a repository branch, including its name and the last commit ID.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the branch for which you want to retrieve information.</p>
-            branch_name: <p>The name of the branch for which you want to retrieve information.</p>
+            repository_name (str, optional): <p>The name of the repository that contains the branch for which you want to retrieve information.</p>
+            branch_name (str, optional): <p>The name of the branch for which you want to retrieve information.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -2391,7 +2391,7 @@ class AsyncCodeCommitClient:
         """<p>Returns the content of a comment made on a change, file, or commit in a repository. </p> <note> <p>Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of reactions from active identities, use GetCommentReactions.</p> </note>
 
         Args:
-            comment_id: <p>The unique, system-generated ID of the comment. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
+            comment_id (str): <p>The unique, system-generated ID of the comment. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
 
         Raises:
             capo_codecommit.errors.comment_deleted_exception.CommentDeletedException: <p>This comment has already been deleted. You cannot edit or delete a deleted comment.</p>
@@ -2448,10 +2448,10 @@ class AsyncCodeCommitClient:
         """<p>Returns information about reactions to a specified comment ID. Reactions from users who have been deleted will not be included in the count.</p>
 
         Args:
-            comment_id: <p>The ID of the comment for which you want to get reactions information.</p>
-            reaction_user_arn: <p>Optional. The Amazon Resource Name (ARN) of the user or identity for which you want to get reaction information.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results. </p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results. The default is the same as the allowed maximum, 1,000.</p>
+            comment_id (str): <p>The ID of the comment for which you want to get reactions information.</p>
+            reaction_user_arn (str, optional): <p>Optional. The Amazon Resource Name (ARN) of the user or identity for which you want to get reaction information.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results. </p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results. The default is the same as the allowed maximum, 1,000.</p>
 
         Raises:
             capo_codecommit.errors.comment_deleted_exception.CommentDeletedException: <p>This comment has already been deleted. You cannot edit or delete a deleted comment.</p>
@@ -2537,11 +2537,11 @@ class AsyncCodeCommitClient:
         """<p>Returns information about comments made on the comparison between two commits.</p> <note> <p>Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of reactions from active identities, use GetCommentReactions.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository where you want to compare commits.</p>
-            before_commit_id: <p>To establish the directionality of the comparison, the full commit ID of the before commit.</p>
-            after_commit_id: <p>To establish the directionality of the comparison, the full commit ID of the after commit.</p>
-            next_token: <p>An enumeration token that when provided in a request, returns the next batch of the results. </p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 comments, but you can configure up to 500.</p>
+            repository_name (str): <p>The name of the repository where you want to compare commits.</p>
+            before_commit_id (str, optional): <p>To establish the directionality of the comparison, the full commit ID of the before commit.</p>
+            after_commit_id (str): <p>To establish the directionality of the comparison, the full commit ID of the after commit.</p>
+            next_token (str, optional): <p>An enumeration token that when provided in a request, returns the next batch of the results. </p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 comments, but you can configure up to 500.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -2639,12 +2639,12 @@ class AsyncCodeCommitClient:
         """<p>Returns comments made on a pull request.</p> <note> <p>Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of reactions from active identities, use GetCommentReactions.</p> </note>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            repository_name: <p>The name of the repository that contains the pull request. Requirement is conditional: <code>repositoryName</code> must be specified when <code>beforeCommitId</code> and <code>afterCommitId</code> are included.</p>
-            before_commit_id: <p>The full commit ID of the commit in the destination branch that was the tip of the branch at the time the pull request was created. Requirement is conditional: <code>beforeCommitId</code> must be specified when <code>repositoryName</code> is included.</p>
-            after_commit_id: <p>The full commit ID of the commit in the source branch that was the tip of the branch at the time the comment was made. Requirement is conditional: <code>afterCommitId</code> must be specified when <code>repositoryName</code> is included.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 comments. You can return up to 500 comments with a single request.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            repository_name (str, optional): <p>The name of the repository that contains the pull request. Requirement is conditional: <code>repositoryName</code> must be specified when <code>beforeCommitId</code> and <code>afterCommitId</code> are included.</p>
+            before_commit_id (str, optional): <p>The full commit ID of the commit in the destination branch that was the tip of the branch at the time the pull request was created. Requirement is conditional: <code>beforeCommitId</code> must be specified when <code>repositoryName</code> is included.</p>
+            after_commit_id (str, optional): <p>The full commit ID of the commit in the source branch that was the tip of the branch at the time the comment was made. Requirement is conditional: <code>afterCommitId</code> must be specified when <code>repositoryName</code> is included.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results. The default is 100 comments. You can return up to 500 comments with a single request.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -2747,8 +2747,8 @@ class AsyncCodeCommitClient:
         """<p>Returns information about a commit, including commit message and committer information.</p>
 
         Args:
-            repository_name: <p>The name of the repository to which the commit was made.</p>
-            commit_id: <p>The commit ID. Commit IDs are the full SHA ID of the commit.</p>
+            repository_name (str): <p>The name of the repository to which the commit was made.</p>
+            commit_id (str): <p>The commit ID. Commit IDs are the full SHA ID of the commit.</p>
 
         Raises:
             capo_codecommit.errors.commit_id_does_not_exist_exception.CommitIdDoesNotExistException: <p>The specified commit ID does not exist.</p>
@@ -2813,13 +2813,13 @@ class AsyncCodeCommitClient:
         """<p>Returns information about the differences in a valid commit specifier (such as a branch, tag, HEAD, commit ID, or other fully qualified reference). Results can be limited to a specified path.</p> <p>For line-level diff details, pass the <code>beforeBlob.blobId</code> and <code>afterBlob.blobId</code> values from a <code>Difference</code> object to <a>GetBlobDifferences</a>.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to get differences.</p>
-            before_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, the full commit ID). Optional. If not specified, all changes before the <code>afterCommitSpecifier</code> value are shown. If you do not use <code>beforeCommitSpecifier</code> in your request, consider limiting the results with <code>maxResults</code>.</p>
-            after_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit.</p>
-            before_path: <p>The file path in which to check for differences. Limits the results to this path. Can also be used to specify the previous name of a directory or folder. If <code>beforePath</code> and <code>afterPath</code> are not specified, differences are shown for all paths.</p>
-            after_path: <p>The file path in which to check differences. Limits the results to this path. Can also be used to specify the changed name of a directory or folder, if it has changed. If not specified, differences are shown for all paths.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            repository_name (str): <p>The name of the repository where you want to get differences.</p>
+            before_commit_specifier (str, optional): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, the full commit ID). Optional. If not specified, all changes before the <code>afterCommitSpecifier</code> value are shown. If you do not use <code>beforeCommitSpecifier</code> in your request, consider limiting the results with <code>maxResults</code>.</p>
+            after_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit.</p>
+            before_path (str, optional): <p>The file path in which to check for differences. Limits the results to this path. Can also be used to specify the previous name of a directory or folder. If <code>beforePath</code> and <code>afterPath</code> are not specified, differences are shown for all paths.</p>
+            after_path (str, optional): <p>The file path in which to check differences. Limits the results to this path. Can also be used to specify the changed name of a directory or folder, if it has changed. If not specified, differences are shown for all paths.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -2927,9 +2927,9 @@ class AsyncCodeCommitClient:
         """<p>Returns the base-64 encoded contents of a specified file and its metadata.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the file.</p>
-            commit_specifier: <p>The fully quaified reference that identifies the commit that contains the file. For example, you can specify a full commit ID, a tag, a branch name, or a reference such as refs/heads/main. If none is provided, the head commit is used.</p>
-            file_path: <p>The fully qualified path to the file, including the full name and extension of the file. For example, /examples/file.md is the fully qualified path to a file named file.md in a folder named examples.</p>
+            repository_name (str): <p>The name of the repository that contains the file.</p>
+            commit_specifier (str, optional): <p>The fully quaified reference that identifies the commit that contains the file. For example, you can specify a full commit ID, a tag, a branch name, or a reference such as refs/heads/main. If none is provided, the head commit is used.</p>
+            file_path (str): <p>The fully qualified path to the file, including the full name and extension of the file. For example, /examples/file.md is the fully qualified path to a file named file.md in a folder named examples.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -2995,9 +2995,9 @@ class AsyncCodeCommitClient:
         """<p>Returns the contents of a specified folder in a repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository.</p>
-            commit_specifier: <p>A fully qualified reference used to identify a commit that contains the version of the folder's content to return. A fully qualified reference can be a commit ID, branch name, tag, or reference such as HEAD. If no specifier is provided, the folder content is returned as it exists in the HEAD commit.</p>
-            folder_path: <p>The fully qualified path to the folder whose contents are returned, including the folder name. For example, /examples is a fully-qualified path to a folder named examples that was created off of the root directory (/) of a repository. </p>
+            repository_name (str): <p>The name of the repository.</p>
+            commit_specifier (str, optional): <p>A fully qualified reference used to identify a commit that contains the version of the folder's content to return. A fully qualified reference can be a commit ID, branch name, tag, or reference such as HEAD. If no specifier is provided, the folder content is returned as it exists in the HEAD commit.</p>
+            folder_path (str): <p>The fully qualified path to the folder whose contents are returned, including the folder name. For example, /examples is a fully-qualified path to a folder named examples that was created off of the root directory (/) of a repository. </p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -3066,11 +3066,11 @@ class AsyncCodeCommitClient:
         """<p>Returns information about a specified merge commit.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the merge commit about which you want to get information.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            repository_name (str): <p>The name of the repository that contains the merge commit about which you want to get information.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -3147,14 +3147,14 @@ class AsyncCodeCommitClient:
         """<p>Returns information about merge conflicts between the before and after commit IDs for a pull request in a repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository where the pull request was created.</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            merge_option: <p>The merge option or strategy you want to use to merge the code. </p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            max_conflict_files: <p>The maximum number of files to include in the output.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            repository_name (str): <p>The name of the repository where the pull request was created.</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            merge_option (capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum): <p>The merge option or strategy you want to use to merge the code. </p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            max_conflict_files (int, optional): <p>The maximum number of files to include in the output.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -3278,11 +3278,11 @@ class AsyncCodeCommitClient:
         """<p>Returns information about the merge options available for merging two specified branches. For details about why a merge option is not available, use GetMergeConflicts or DescribeMergeConflicts.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the commits about which you want to get merge options.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            repository_name (str): <p>The name of the repository that contains the commits about which you want to get merge options.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -3349,7 +3349,7 @@ class AsyncCodeCommitClient:
         """<p>Gets information about a pull request in a specified repository.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3403,8 +3403,8 @@ class AsyncCodeCommitClient:
         """<p>Gets information about the approval states for a specified pull request. Approval states only apply to pull requests that have one or more approval rules applied to them.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID for the pull request.</p>
-            revision_id: <p>The system-generated ID for the pull request revision.</p>
+            pull_request_id (str): <p>The system-generated ID for the pull request.</p>
+            revision_id (str): <p>The system-generated ID for the pull request revision.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3461,8 +3461,8 @@ class AsyncCodeCommitClient:
         """<p>Returns information about whether approval rules have been set aside (overridden) for a pull request, and if so, the Amazon Resource Name (ARN) of the user or identity that overrode the rules and their requirements for the pull request.</p>
 
         Args:
-            pull_request_id: <p>The ID of the pull request for which you want to get information about whether approval rules have been set aside (overridden).</p>
-            revision_id: <p>The system-generated ID of the revision for the pull request. To retrieve the most recent revision ID, use <a>GetPullRequest</a>.</p>
+            pull_request_id (str): <p>The ID of the pull request for which you want to get information about whether approval rules have been set aside (overridden).</p>
+            revision_id (str): <p>The system-generated ID of the revision for the pull request. To retrieve the most recent revision ID, use <a>GetPullRequest</a>.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3518,7 +3518,7 @@ class AsyncCodeCommitClient:
         """<p>Returns information about a repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository to get information about.</p>
+            repository_name (str): <p>The name of the repository to get information about.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3571,7 +3571,7 @@ class AsyncCodeCommitClient:
         """<p>Gets information about triggers configured for a repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository for which the trigger is configured.</p>
+            repository_name (str): <p>The name of the repository for which the trigger is configured.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3625,8 +3625,8 @@ class AsyncCodeCommitClient:
         """<p>Lists all approval rule templates in the specified Amazon Web Services Region in your Amazon Web Services account. If an Amazon Web Services Region is not specified, the Amazon Web Services Region where you are signed in is used.</p>
 
         Args:
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
 
         Raises:
             capo_codecommit.errors.invalid_continuation_token_exception.InvalidContinuationTokenException: <p>The specified continuation token is not valid.</p>
@@ -3697,9 +3697,9 @@ class AsyncCodeCommitClient:
         """<p>Lists all approval rule templates that are associated with a specified repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository for which you want to list all associated approval rule templates.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            repository_name (str): <p>The name of the repository for which you want to list all associated approval rule templates.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3784,8 +3784,8 @@ class AsyncCodeCommitClient:
         """<p>Gets information about one or more branches in a repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the branches.</p>
-            next_token: <p>An enumeration token that allows the operation to batch the results.</p>
+            repository_name (str): <p>The name of the repository that contains the branches.</p>
+            next_token (str, optional): <p>An enumeration token that allows the operation to batch the results.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -3869,11 +3869,11 @@ class AsyncCodeCommitClient:
         """<p>Retrieves a list of commits and changes to a specified file.</p>
 
         Args:
-            repository_name: <p>The name of the repository that contains the file.</p>
-            commit_specifier: <p>The fully quaified reference that identifies the commit that contains the file. For example, you can specify a full commit ID, a tag, a branch name, or a reference such as <code>refs/heads/main</code>. If none is provided, the head commit is used.</p>
-            file_path: <p>The full path of the file whose history you want to retrieve, including the name of the file.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
-            next_token: <p>An enumeration token that allows the operation to batch the results.</p>
+            repository_name (str): <p>The name of the repository that contains the file.</p>
+            commit_specifier (str, optional): <p>The fully quaified reference that identifies the commit that contains the file. For example, you can specify a full commit ID, a tag, a branch name, or a reference such as <code>refs/heads/main</code>. If none is provided, the head commit is used.</p>
+            file_path (str): <p>The full path of the file whose history you want to retrieve, including the name of the file.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            next_token (str, optional): <p>An enumeration token that allows the operation to batch the results.</p>
 
         Raises:
             capo_codecommit.errors.commit_does_not_exist_exception.CommitDoesNotExistException: <p>The specified commit does not exist or no commit was specified, and the specified repository has no default branch.</p>
@@ -3973,11 +3973,11 @@ class AsyncCodeCommitClient:
         """<p>Returns a list of pull requests for a specified repository. The return list can be refined by pull request status or pull request author ARN.</p>
 
         Args:
-            repository_name: <p>The name of the repository for which you want to list pull requests.</p>
-            author_arn: <p>Optional. The Amazon Resource Name (ARN) of the user who created the pull request. If used, this filters the results to pull requests created by that user.</p>
-            pull_request_status: <p>Optional. The status of the pull request. If used, this refines the results to the pull requests that match the specified status.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            repository_name (str): <p>The name of the repository for which you want to list pull requests.</p>
+            author_arn (str, optional): <p>Optional. The Amazon Resource Name (ARN) of the user who created the pull request. If used, this filters the results to pull requests created by that user.</p>
+            pull_request_status (capo_codecommit.types.pull_request_status_enum.PullRequestStatusEnum, optional): <p>Optional. The status of the pull request. If used, this refines the results to the pull requests that match the specified status.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
 
         Raises:
             capo_codecommit.errors.author_does_not_exist_exception.AuthorDoesNotExistException: <p>The specified Amazon Resource Name (ARN) does not exist in the Amazon Web Services account.</p>
@@ -4073,9 +4073,9 @@ class AsyncCodeCommitClient:
         """<p>Gets information about one or more repositories.</p>
 
         Args:
-            next_token: <p>An enumeration token that allows the operation to batch the results of the operation. Batch sizes are 1,000 for list repository operations. When the client sends the token back to CodeCommit, another page of 1,000 records is retrieved.</p>
-            sort_by: <p>The criteria used to sort the results of a list repositories operation.</p>
-            order: <p>The order in which to sort the results of a list repositories operation.</p>
+            next_token (str, optional): <p>An enumeration token that allows the operation to batch the results of the operation. Batch sizes are 1,000 for list repository operations. When the client sends the token back to CodeCommit, another page of 1,000 records is retrieved.</p>
+            sort_by (capo_codecommit.types.sort_by_enum.SortByEnum, optional): <p>The criteria used to sort the results of a list repositories operation.</p>
+            order (capo_codecommit.types.order_enum.OrderEnum, optional): <p>The order in which to sort the results of a list repositories operation.</p>
 
         Raises:
             capo_codecommit.errors.invalid_continuation_token_exception.InvalidContinuationTokenException: <p>The specified continuation token is not valid.</p>
@@ -4153,9 +4153,9 @@ class AsyncCodeCommitClient:
         """<p>Lists all repositories associated with the specified approval rule template.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template for which you want to list repositories that are associated with that template.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
-            max_results: <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template for which you want to list repositories that are associated with that template.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            max_results (int, optional): <p>A non-zero, non-negative integer used to limit the number of returned results.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -4240,8 +4240,8 @@ class AsyncCodeCommitClient:
         """<p>Gets information about Amazon Web Servicestags for a specified Amazon Resource Name (ARN) in CodeCommit. For a list of valid resources in CodeCommit, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats"> CodeCommit Resources and Operations</a> in the<i> CodeCommit User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to get information about tags, if any.</p>
-            next_token: <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to get information about tags, if any.</p>
+            next_token (str, optional): <p>An enumeration token that, when provided in a request, returns the next batch of the results.</p>
 
         Raises:
             capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException: <p>A specified repository name is not valid.</p> <note> <p>This exception occurs only when a specified repository name is not valid. Other exceptions occur when a required repository parameter is missing, or when a specified repository does not exist.</p> </note>
@@ -4295,10 +4295,10 @@ class AsyncCodeCommitClient:
         """<p>Merges two branches using the fast-forward merge strategy.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to merge two branches.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            target_branch: <p>The branch where the merge is applied.</p>
+            repository_name (str): <p>The name of the repository where you want to merge two branches.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            target_branch (str, optional): <p>The branch where the merge is applied.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -4384,17 +4384,17 @@ class AsyncCodeCommitClient:
         """<p>Merges two branches using the squash merge strategy.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to merge two branches.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            target_branch: <p>The branch where the merge is applied. </p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            author_name: <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
-            commit_message: <p>The commit message for the merge.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If this is specified as true, a .gitkeep file is created for empty folders. The default is false.</p>
-            conflict_resolution: <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
+            repository_name (str): <p>The name of the repository where you want to merge two branches.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            target_branch (str, optional): <p>The branch where the merge is applied. </p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            author_name (str, optional): <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
+            commit_message (str, optional): <p>The commit message for the merge.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If this is specified as true, a .gitkeep file is created for empty folders. The default is false.</p>
+            conflict_resolution (capo_codecommit.types.conflict_resolution.ConflictResolution, optional): <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -4514,17 +4514,17 @@ class AsyncCodeCommitClient:
         """<p>Merges two specified branches using the three-way merge strategy.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to merge two branches.</p>
-            source_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            destination_commit_specifier: <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
-            target_branch: <p>The branch where the merge is applied. </p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            author_name: <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
-            commit_message: <p>The commit message to include in the commit information for the merge.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
-            conflict_resolution: <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
+            repository_name (str): <p>The name of the repository where you want to merge two branches.</p>
+            source_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            destination_commit_specifier (str): <p>The branch, tag, HEAD, or other fully qualified reference used to identify a commit (for example, a branch name or a full commit ID).</p>
+            target_branch (str, optional): <p>The branch where the merge is applied. </p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            author_name (str, optional): <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
+            commit_message (str, optional): <p>The commit message to include in the commit information for the merge.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
+            conflict_resolution (capo_codecommit.types.conflict_resolution.ConflictResolution, optional): <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -4628,9 +4628,9 @@ class AsyncCodeCommitClient:
         """<p>Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the fast-forward merge strategy. If the merge is successful, it closes the pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            repository_name: <p>The name of the repository where the pull request was created.</p>
-            source_commit_id: <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            repository_name (str): <p>The name of the repository where the pull request was created.</p>
+            source_commit_id (str, optional): <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
 
         Raises:
             capo_codecommit.errors.concurrent_reference_update_exception.ConcurrentReferenceUpdateException: <p>The merge cannot be completed because the target branch has been modified. Another user might have modified the target branch while the merge was in progress. Wait a few minutes, and then try again.</p>
@@ -4714,16 +4714,16 @@ class AsyncCodeCommitClient:
         """<p>Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the squash merge strategy. If the merge is successful, it closes the pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            repository_name: <p>The name of the repository where the pull request was created.</p>
-            source_commit_id: <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            commit_message: <p>The commit message to include in the commit information for the merge.</p>
-            author_name: <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
-            conflict_resolution: <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            repository_name (str): <p>The name of the repository where the pull request was created.</p>
+            source_commit_id (str, optional): <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            commit_message (str, optional): <p>The commit message to include in the commit information for the merge.</p>
+            author_name (str, optional): <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
+            conflict_resolution (capo_codecommit.types.conflict_resolution.ConflictResolution, optional): <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
 
         Raises:
             capo_codecommit.errors.commit_message_length_exceeded_exception.CommitMessageLengthExceededException: <p>The commit message is too long. Provide a shorter string. </p>
@@ -4840,16 +4840,16 @@ class AsyncCodeCommitClient:
         """<p>Attempts to merge the source commit of a pull request into the specified destination branch for that pull request at the specified commit using the three-way merge strategy. If the merge is successful, it closes the pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            repository_name: <p>The name of the repository where the pull request was created.</p>
-            source_commit_id: <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
-            conflict_detail_level: <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
-            conflict_resolution_strategy: <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
-            commit_message: <p>The commit message to include in the commit information for the merge.</p>
-            author_name: <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
-            email: <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
-            keep_empty_folders: <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
-            conflict_resolution: <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            repository_name (str): <p>The name of the repository where the pull request was created.</p>
+            source_commit_id (str, optional): <p>The full commit ID of the original or updated commit in the pull request source branch. Pass this value if you want an exception thrown if the current commit ID of the tip of the source branch does not match this commit ID.</p>
+            conflict_detail_level (capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum, optional): <p>The level of conflict detail to use. If unspecified, the default FILE_LEVEL is used, which returns a not-mergeable result if the same file has differences in both branches. If LINE_LEVEL is specified, a conflict is considered not mergeable if the same file in both branches has differences on the same line.</p>
+            conflict_resolution_strategy (capo_codecommit.types.conflict_resolution_strategy_type_enum.ConflictResolutionStrategyTypeEnum, optional): <p>Specifies which branch to use when resolving conflicts, or whether to attempt automatically merging two versions of a file. The default is NONE, which requires any conflicts to be resolved manually before the merge operation is successful.</p>
+            commit_message (str, optional): <p>The commit message to include in the commit information for the merge.</p>
+            author_name (str, optional): <p>The name of the author who created the commit. This information is used as both the author and committer for the commit.</p>
+            email (str, optional): <p>The email address of the person merging the branches. This information is used in the commit information for the merge.</p>
+            keep_empty_folders (bool, optional): <p>If the commit contains deletions, whether to keep a folder or folder structure if the changes leave the folders empty. If true, a .gitkeep file is created for empty folders. The default is false.</p>
+            conflict_resolution (capo_codecommit.types.conflict_resolution.ConflictResolution, optional): <p>If AUTOMERGE is the conflict resolution strategy, a list of inputs to use when resolving conflicts during a merge.</p>
 
         Raises:
             capo_codecommit.errors.commit_message_length_exceeded_exception.CommitMessageLengthExceededException: <p>The commit message is too long. Provide a shorter string. </p>
@@ -4951,9 +4951,9 @@ class AsyncCodeCommitClient:
         """<p>Sets aside (overrides) all approval rule requirements for a specified pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request for which you want to override all approval rule requirements. To get this information, use <a>GetPullRequest</a>.</p>
-            revision_id: <p>The system-generated ID of the most recent revision of the pull request. You cannot override approval rules for anything but the most recent revision of a pull request. To get the revision ID, use GetPullRequest.</p>
-            override_status: <p>Whether you want to set aside approval rule requirements for the pull request (OVERRIDE) or revoke a previous override and apply approval rule requirements (REVOKE). REVOKE status is not stored.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request for which you want to override all approval rule requirements. To get this information, use <a>GetPullRequest</a>.</p>
+            revision_id (str): <p>The system-generated ID of the most recent revision of the pull request. You cannot override approval rules for anything but the most recent revision of a pull request. To get the revision ID, use GetPullRequest.</p>
+            override_status (capo_codecommit.types.override_status.OverrideStatus): <p>Whether you want to set aside approval rule requirements for the pull request (OVERRIDE) or revoke a previous override and apply approval rule requirements (REVOKE). REVOKE status is not stored.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -5020,12 +5020,12 @@ class AsyncCodeCommitClient:
         """<p>Posts a comment on the comparison between two commits.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to post a comment on the comparison between commits.</p>
-            before_commit_id: <p>To establish the directionality of the comparison, the full commit ID of the before commit. Required for commenting on any commit unless that commit is the initial commit.</p>
-            after_commit_id: <p>To establish the directionality of the comparison, the full commit ID of the after commit.</p>
-            location: <p>The location of the comparison where you want to comment.</p>
-            content: <p>The content of the comment you want to make.</p>
-            client_request_token: <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
+            repository_name (str): <p>The name of the repository where you want to post a comment on the comparison between commits.</p>
+            before_commit_id (str, optional): <p>To establish the directionality of the comparison, the full commit ID of the before commit. Required for commenting on any commit unless that commit is the initial commit.</p>
+            after_commit_id (str): <p>To establish the directionality of the comparison, the full commit ID of the after commit.</p>
+            location (capo_codecommit.types.location.Location, optional): <p>The location of the comparison where you want to comment.</p>
+            content (str): <p>The content of the comment you want to make.</p>
+            client_request_token (str, optional): <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
 
         Raises:
             capo_codecommit.errors.before_commit_id_and_after_commit_id_are_same_exception.BeforeCommitIdAndAfterCommitIdAreSameException: <p>The before commit ID and the after commit ID are the same, which is not valid. The before commit ID and the after commit ID must be different commit IDs.</p>
@@ -5110,13 +5110,13 @@ class AsyncCodeCommitClient:
         """<p>Posts a comment on a pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            repository_name: <p>The name of the repository where you want to post a comment on a pull request.</p>
-            before_commit_id: <p>The full commit ID of the commit in the destination branch that was the tip of the branch at the time the pull request was created.</p>
-            after_commit_id: <p>The full commit ID of the commit in the source branch that is the current tip of the branch for the pull request when you post the comment.</p>
-            location: <p>The location of the change where you want to post your comment. If no location is provided, the comment is posted as a general comment on the pull request difference between the before commit ID and the after commit ID.</p>
-            content: <p>The content of your comment on the change.</p>
-            client_request_token: <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            repository_name (str): <p>The name of the repository where you want to post a comment on a pull request.</p>
+            before_commit_id (str): <p>The full commit ID of the commit in the destination branch that was the tip of the branch at the time the pull request was created.</p>
+            after_commit_id (str): <p>The full commit ID of the commit in the source branch that is the current tip of the branch for the pull request when you post the comment.</p>
+            location (capo_codecommit.types.location.Location, optional): <p>The location of the change where you want to post your comment. If no location is provided, the comment is posted as a general comment on the pull request difference between the before commit ID and the after commit ID.</p>
+            content (str): <p>The content of your comment on the change.</p>
+            client_request_token (str, optional): <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
 
         Raises:
             capo_codecommit.errors.before_commit_id_and_after_commit_id_are_same_exception.BeforeCommitIdAndAfterCommitIdAreSameException: <p>The before commit ID and the after commit ID are the same, which is not valid. The before commit ID and the after commit ID must be different commit IDs.</p>
@@ -5201,9 +5201,9 @@ class AsyncCodeCommitClient:
         """<p>Posts a comment in reply to an existing comment on a comparison between commits or a pull request.</p>
 
         Args:
-            in_reply_to: <p>The system-generated ID of the comment to which you want to reply. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
-            client_request_token: <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
-            content: <p>The contents of your reply to a comment.</p>
+            in_reply_to (str): <p>The system-generated ID of the comment to which you want to reply. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
+            client_request_token (str, optional): <p>A unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
+            content (str): <p>The contents of your reply to a comment.</p>
 
         Raises:
             capo_codecommit.errors.client_request_token_required_exception.ClientRequestTokenRequiredException: <p>A client request token is required. A client request token is an unique, client-generated idempotency token that, when provided in a request, ensures the request cannot be repeated with a changed parameter. If a request is received with the same parameters and a token is included, the request returns information about the initial request that used that token.</p>
@@ -5261,8 +5261,8 @@ class AsyncCodeCommitClient:
         """<p>Adds or updates a reaction to a specified comment for the user whose identity is used to make the request. You can only add or update a reaction for yourself. You cannot add, modify, or delete a reaction for another user.</p>
 
         Args:
-            comment_id: <p>The ID of the comment to which you want to add or update a reaction.</p>
-            reaction_value: <p>The emoji reaction you want to add or update. To remove a reaction, provide a value of blank or null. You can also provide the value of none. For information about emoji reaction values supported in CodeCommit, see the <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-commit-comment.html#emoji-reaction-table"> CodeCommit User Guide</a>.</p>
+            comment_id (str): <p>The ID of the comment to which you want to add or update a reaction.</p>
+            reaction_value (str): <p>The emoji reaction you want to add or update. To remove a reaction, provide a value of blank or null. You can also provide the value of none. For information about emoji reaction values supported in CodeCommit, see the <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-commit-comment.html#emoji-reaction-table"> CodeCommit User Guide</a>.</p>
 
         Raises:
             capo_codecommit.errors.comment_deleted_exception.CommentDeletedException: <p>This comment has already been deleted. You cannot edit or delete a deleted comment.</p>
@@ -5323,15 +5323,15 @@ class AsyncCodeCommitClient:
         """<p>Adds or updates a file in a branch in an CodeCommit repository, and generates a commit for the addition in the specified branch.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to add or update the file.</p>
-            branch_name: <p>The name of the branch where you want to add or update the file. If this is an empty repository, this branch is created.</p>
-            file_content: <p>The content of the file, in binary object format. </p>
-            file_path: <p>The name of the file you want to add or update, including the relative path to the file in the repository.</p> <note> <p>If the path does not currently exist in the repository, the path is created as part of adding the file.</p> </note>
-            file_mode: <p>The file mode permissions of the blob. Valid file mode permissions are listed here.</p>
-            parent_commit_id: <p>The full commit ID of the head commit in the branch where you want to add or update the file. If this is an empty repository, no commit ID is required. If this is not an empty repository, a commit ID is required. </p> <p>The commit ID must match the ID of the head commit at the time of the operation. Otherwise, an error occurs, and the file is not added or updated.</p>
-            commit_message: <p>A message about why this file was added or updated. Although it is optional, a message makes the commit history for your repository more useful.</p>
-            name: <p>The name of the person adding or updating the file. Although it is optional, a name makes the commit history for your repository more useful.</p>
-            email: <p>An email address for the person adding or updating the file.</p>
+            repository_name (str): <p>The name of the repository where you want to add or update the file.</p>
+            branch_name (str): <p>The name of the branch where you want to add or update the file. If this is an empty repository, this branch is created.</p>
+            file_content (bytes): <p>The content of the file, in binary object format. </p>
+            file_path (str): <p>The name of the file you want to add or update, including the relative path to the file in the repository.</p> <note> <p>If the path does not currently exist in the repository, the path is created as part of adding the file.</p> </note>
+            file_mode (capo_codecommit.types.file_mode_type_enum.FileModeTypeEnum, optional): <p>The file mode permissions of the blob. Valid file mode permissions are listed here.</p>
+            parent_commit_id (str, optional): <p>The full commit ID of the head commit in the branch where you want to add or update the file. If this is an empty repository, no commit ID is required. If this is not an empty repository, a commit ID is required. </p> <p>The commit ID must match the ID of the head commit at the time of the operation. Otherwise, an error occurs, and the file is not added or updated.</p>
+            commit_message (str, optional): <p>A message about why this file was added or updated. Although it is optional, a message makes the commit history for your repository more useful.</p>
+            name (str, optional): <p>The name of the person adding or updating the file. Although it is optional, a name makes the commit history for your repository more useful.</p>
+            email (str, optional): <p>An email address for the person adding or updating the file.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -5420,8 +5420,8 @@ class AsyncCodeCommitClient:
         """<p>Replaces all triggers for a repository. Used to create or delete triggers.</p>
 
         Args:
-            repository_name: <p>The name of the repository where you want to create or update the trigger.</p>
-            triggers: <p>The JSON block of configuration information for each trigger.</p>
+            repository_name (str): <p>The name of the repository where you want to create or update the trigger.</p>
+            triggers (list[capo_codecommit.types.repository_trigger.RepositoryTrigger]): <p>The JSON block of configuration information for each trigger.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -5489,8 +5489,8 @@ class AsyncCodeCommitClient:
         """<p>Adds or updates tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats"> CodeCommit Resources and Operations</a> in the <i> CodeCommit User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which you want to add or update tags.</p>
-            tags: <p>The key-value pair to use when tagging this repository.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which you want to add or update tags.</p>
+            tags (dict[str, str]): <p>The key-value pair to use when tagging this repository.</p>
 
         Raises:
             capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException: <p>A specified repository name is not valid.</p> <note> <p>This exception occurs only when a specified repository name is not valid. Other exceptions occur when a required repository parameter is missing, or when a specified repository does not exist.</p> </note>
@@ -5544,8 +5544,8 @@ class AsyncCodeCommitClient:
         """<p>Tests the functionality of repository triggers by sending information to the trigger target. If real data is available in the repository, the test sends data from the last commit. If no data is available, sample data is generated.</p>
 
         Args:
-            repository_name: <p>The name of the repository in which to test the triggers.</p>
-            triggers: <p>The list of triggers to test.</p>
+            repository_name (str): <p>The name of the repository in which to test the triggers.</p>
+            triggers (list[capo_codecommit.types.repository_trigger.RepositoryTrigger]): <p>The list of triggers to test.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -5613,8 +5613,8 @@ class AsyncCodeCommitClient:
         """<p>Removes tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats"> CodeCommit Resources and Operations</a> in the <i> CodeCommit User Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which you want to remove tags.</p>
-            tag_keys: <p>The tag key for each tag that you want to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which you want to remove tags.</p>
+            tag_keys (list[str]): <p>The tag key for each tag that you want to remove from the resource.</p>
 
         Raises:
             capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException: <p>A specified repository name is not valid.</p> <note> <p>This exception occurs only when a specified repository name is not valid. Other exceptions occur when a required repository parameter is missing, or when a specified repository does not exist.</p> </note>
@@ -5671,9 +5671,9 @@ class AsyncCodeCommitClient:
         """<p>Updates the content of an approval rule template. You can change the number of required approvals, the membership of the approval rule, and whether an approval pool is defined.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the approval rule template where you want to update the content of the rule. </p>
-            new_rule_content: <p>The content that replaces the existing content of the rule. Content statements must be complete. You cannot provide only the changes.</p>
-            existing_rule_content_sha256: <p>The SHA-256 hash signature for the content of the approval rule. You can retrieve this information by using <a>GetPullRequest</a>.</p>
+            approval_rule_template_name (str): <p>The name of the approval rule template where you want to update the content of the rule. </p>
+            new_rule_content (str): <p>The content that replaces the existing content of the rule. Content statements must be complete. You cannot provide only the changes.</p>
+            existing_rule_content_sha256 (str, optional): <p>The SHA-256 hash signature for the content of the approval rule. You can retrieve this information by using <a>GetPullRequest</a>.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_content_required_exception.ApprovalRuleTemplateContentRequiredException: <p>The content for the approval rule template is empty. You must provide some content for an approval rule template. The content cannot be null.</p>
@@ -5728,8 +5728,8 @@ class AsyncCodeCommitClient:
         """<p>Updates the description for a specified approval rule template.</p>
 
         Args:
-            approval_rule_template_name: <p>The name of the template for which you want to update the description.</p>
-            approval_rule_template_description: <p>The updated description of the approval rule template.</p>
+            approval_rule_template_name (str): <p>The name of the template for which you want to update the description.</p>
+            approval_rule_template_description (str): <p>The updated description of the approval rule template.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -5780,8 +5780,8 @@ class AsyncCodeCommitClient:
         """<p>Updates the name of a specified approval rule template.</p>
 
         Args:
-            old_approval_rule_template_name: <p>The current name of the approval rule template.</p>
-            new_approval_rule_template_name: <p>The new name you want to apply to the approval rule template.</p>
+            old_approval_rule_template_name (str): <p>The current name of the approval rule template.</p>
+            new_approval_rule_template_name (str): <p>The new name you want to apply to the approval rule template.</p>
 
         Raises:
             capo_codecommit.errors.approval_rule_template_does_not_exist_exception.ApprovalRuleTemplateDoesNotExistException: <p>The specified approval rule template does not exist. Verify that the name is correct and that you are signed in to the Amazon Web Services Region where the template was created, and then try again.</p>
@@ -5832,8 +5832,8 @@ class AsyncCodeCommitClient:
         """<p>Replaces the contents of a comment.</p>
 
         Args:
-            comment_id: <p>The system-generated ID of the comment you want to update. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
-            content: <p>The updated content to replace the existing content of the comment.</p>
+            comment_id (str): <p>The system-generated ID of the comment you want to update. To get this ID, use <a>GetCommentsForComparedCommit</a> or <a>GetCommentsForPullRequest</a>.</p>
+            content (str): <p>The updated content to replace the existing content of the comment.</p>
 
         Raises:
             capo_codecommit.errors.comment_content_required_exception.CommentContentRequiredException: <p>The comment is empty. You must provide some content for a comment. The content cannot be null.</p>
@@ -5887,8 +5887,8 @@ class AsyncCodeCommitClient:
         """<p>Sets or changes the default branch name for the specified repository.</p> <note> <p>If you use this operation to change the default branch name to the current default branch name, a success message is returned even though the default branch did not change.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository for which you want to set or change the default branch.</p>
-            default_branch_name: <p>The name of the branch to set as the default branch.</p>
+            repository_name (str): <p>The name of the repository for which you want to set or change the default branch.</p>
+            default_branch_name (str): <p>The name of the branch to set as the default branch.</p>
 
         Raises:
             capo_codecommit.errors.branch_does_not_exist_exception.BranchDoesNotExistException: <p>The specified branch does not exist.</p>
@@ -5948,10 +5948,10 @@ class AsyncCodeCommitClient:
         """<p>Updates the structure of an approval rule created specifically for a pull request. For example, you can change the number of required approvers and the approval pool for approvers. </p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request.</p>
-            approval_rule_name: <p>The name of the approval rule you want to update.</p>
-            existing_rule_content_sha256: <p>The SHA-256 hash signature for the content of the approval rule. You can retrieve this information by using <a>GetPullRequest</a>.</p>
-            new_rule_content: <p>The updated content for the approval rule.</p> <note> <p>When you update the content of the approval rule, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following are counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
+            pull_request_id (str): <p>The system-generated ID of the pull request.</p>
+            approval_rule_name (str): <p>The name of the approval rule you want to update.</p>
+            existing_rule_content_sha256 (str, optional): <p>The SHA-256 hash signature for the content of the approval rule. You can retrieve this information by using <a>GetPullRequest</a>.</p>
+            new_rule_content (str): <p>The updated content for the approval rule.</p> <note> <p>When you update the content of the approval rule, you can specify approvers in an approval pool in one of two ways:</p> <ul> <li> <p> <b>CodeCommitApprovers</b>: This option only requires an Amazon Web Services account and a resource. It can be used for both IAM users and federated access users whose name matches the provided resource name. This is a very powerful option that offers a great deal of flexibility. For example, if you specify the Amazon Web Services account <i>123456789012</i> and <i>Mary_Major</i>, all of the following are counted as approvals coming from that user:</p> <ul> <li> <p>An IAM user in the account (arn:aws:iam::<i>123456789012</i>:user/<i>Mary_Major</i>)</p> </li> <li> <p>A federated user identified in IAM as Mary_Major (arn:aws:sts::<i>123456789012</i>:federated-user/<i>Mary_Major</i>)</p> </li> </ul> <p>This option does not recognize an active session of someone assuming the role of CodeCommitReview with a role session name of <i>Mary_Major</i> (arn:aws:sts::<i>123456789012</i>:assumed-role/CodeCommitReview/<i>Mary_Major</i>) unless you include a wildcard (*Mary_Major).</p> </li> <li> <p> <b>Fully qualified ARN</b>: This option allows you to specify the fully qualified Amazon Resource Name (ARN) of the IAM user or role. </p> </li> </ul> <p>For more information about IAM ARNs, wildcards, and formats, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>.</p> </note>
 
         Raises:
             capo_codecommit.errors.approval_rule_content_required_exception.ApprovalRuleContentRequiredException: <p>The content for the approval rule is empty. You must provide some content for an approval rule. The content cannot be null.</p>
@@ -6018,9 +6018,9 @@ class AsyncCodeCommitClient:
         """<p>Updates the state of a user's approval on a pull request. The user is derived from the signed-in account when the request is made.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request.</p>
-            revision_id: <p>The system-generated ID of the revision.</p>
-            approval_state: <p>The approval state to associate with the user on the pull request.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request.</p>
+            revision_id (str): <p>The system-generated ID of the revision.</p>
+            approval_state (capo_codecommit.types.approval_state.ApprovalState): <p>The approval state to associate with the user on the pull request.</p>
 
         Raises:
             capo_codecommit.errors.approval_state_required_exception.ApprovalStateRequiredException: <p>An approval state is required, but was not specified.</p>
@@ -6082,8 +6082,8 @@ class AsyncCodeCommitClient:
         """<p>Replaces the contents of the description of a pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            description: <p>The updated content of the description for the pull request. This content replaces the existing description.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            description (str): <p>The updated content of the description for the pull request. This content replaces the existing description.</p>
 
         Raises:
             capo_codecommit.errors.invalid_description_exception.InvalidDescriptionException: <p>The pull request description is not valid. Descriptions cannot be more than 1,000 characters.</p>
@@ -6135,8 +6135,8 @@ class AsyncCodeCommitClient:
         """<p>Updates the status of a pull request. </p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            pull_request_status: <p>The status of the pull request. The only valid operations are to update the status from <code>OPEN</code> to <code>OPEN</code>, <code>OPEN</code> to <code>CLOSED</code> or from <code>CLOSED</code> to <code>CLOSED</code>.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            pull_request_status (capo_codecommit.types.pull_request_status_enum.PullRequestStatusEnum): <p>The status of the pull request. The only valid operations are to update the status from <code>OPEN</code> to <code>OPEN</code>, <code>OPEN</code> to <code>CLOSED</code> or from <code>CLOSED</code> to <code>CLOSED</code>.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -6194,8 +6194,8 @@ class AsyncCodeCommitClient:
         """<p>Replaces the title of a pull request.</p>
 
         Args:
-            pull_request_id: <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
-            title: <p>The updated title of the pull request. This replaces the existing title.</p>
+            pull_request_id (str): <p>The system-generated ID of the pull request. To get this ID, use <a>ListPullRequests</a>.</p>
+            title (str): <p>The updated title of the pull request. This replaces the existing title.</p>
 
         Raises:
             capo_codecommit.errors.invalid_pull_request_id_exception.InvalidPullRequestIdException: <p>The pull request ID is not valid. Make sure that you have provided the full ID and that the pull request is in the specified repository, and then try again.</p>
@@ -6250,8 +6250,8 @@ class AsyncCodeCommitClient:
         """<p>Sets or changes the comment or description for a repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
 
         Args:
-            repository_name: <p>The name of the repository to set or change the comment or description for.</p>
-            repository_description: <p>The new comment or description for the specified repository. Repository descriptions are limited to 1,000 characters.</p>
+            repository_name (str): <p>The name of the repository to set or change the comment or description for.</p>
+            repository_description (str, optional): <p>The new comment or description for the specified repository. Repository descriptions are limited to 1,000 characters.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -6306,8 +6306,8 @@ class AsyncCodeCommitClient:
         """<p>Updates the Key Management Service encryption key used to encrypt and decrypt a CodeCommit repository.</p>
 
         Args:
-            repository_name: <p>The name of the repository for which you want to update the KMS encryption key used to encrypt and decrypt the repository.</p>
-            kms_key_id: <p>The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for keyID, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId">KeyId</a> in the Decrypt API description in the <i> Key Management Service API Reference</i>.</p>
+            repository_name (str): <p>The name of the repository for which you want to update the KMS encryption key used to encrypt and decrypt the repository.</p>
+            kms_key_id (str): <p>The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for keyID, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html#KMS-Decrypt-request-KeyId">KeyId</a> in the Decrypt API description in the <i> Key Management Service API Reference</i>.</p>
 
         Raises:
             capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException: <p>An encryption integrity check failed.</p>
@@ -6365,8 +6365,8 @@ class AsyncCodeCommitClient:
         """<p>Renames a repository. The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. The suffix .git is prohibited. For more information about the limits on repository names, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html">Quotas</a> in the CodeCommit User Guide.</p>
 
         Args:
-            old_name: <p>The current name of the repository.</p>
-            new_name: <p>The new name for the repository.</p>
+            old_name (str): <p>The current name of the repository.</p>
+            new_name (str): <p>The new name for the repository.</p>
 
         Raises:
             capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException: <p>A specified repository name is not valid.</p> <note> <p>This exception occurs only when a specified repository name is not valid. Other exceptions occur when a required repository parameter is missing, or when a specified repository does not exist.</p> </note>

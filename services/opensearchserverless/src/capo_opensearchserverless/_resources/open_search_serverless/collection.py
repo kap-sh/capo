@@ -79,16 +79,16 @@ class Collection:
         """<p>Creates a new OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            name: <p>Name of the collection.</p>
-            type: <p>The type of collection.</p>
-            description: <p>Description of the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
-            standby_replicas: <p>Indicates whether standby replicas should be used for a collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            collection_group_name: <p>The name of the collection group to associate with the collection.</p>
-            encryption_config: <p>Encryption settings for the collection.</p>
-            deletion_protection: <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>Name of the collection.</p>
+            type (str, optional): <p>The type of collection.</p>
+            description (str, optional): <p>Description of the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
+            standby_replicas (str, optional): <p>Indicates whether standby replicas should be used for a collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            collection_group_name (str, optional): <p>The name of the collection group to associate with the collection.</p>
+            encryption_config (capo_opensearchserverless.types.encryption_config.EncryptionConfig, optional): <p>Encryption settings for the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -169,11 +169,11 @@ class Collection:
         """<p>Updates an OpenSearch Serverless collection.</p>
 
         Args:
-            id: <p>The unique identifier of the collection.</p>
-            description: <p>A description of the collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            deletion_protection: <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection.</p>
+            description (str, optional): <p>A description of the collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -234,8 +234,8 @@ class Collection:
         """<p>Deletes an OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -290,9 +290,9 @@ class Collection:
         """<p>Lists all OpenSearch Serverless collections. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p> <note> <p>Make sure to include an empty request body {} if you don't include any collection filters in the request.</p> </note>
 
         Args:
-            collection_filters: <p> A list of filter names and values that you can use for requests.</p>
-            next_token: <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
+            collection_filters (capo_opensearchserverless.types.collection_filters.CollectionFilters, optional): <p> A list of filter names and values that you can use for requests.</p>
+            next_token (str, optional): <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -370,16 +370,16 @@ class AsyncCollection:
         """<p>Creates a new OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            name: <p>Name of the collection.</p>
-            type: <p>The type of collection.</p>
-            description: <p>Description of the collection.</p>
-            tags: <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
-            standby_replicas: <p>Indicates whether standby replicas should be used for a collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            collection_group_name: <p>The name of the collection group to associate with the collection.</p>
-            encryption_config: <p>Encryption settings for the collection.</p>
-            deletion_protection: <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            name (str): <p>Name of the collection.</p>
+            type (str, optional): <p>The type of collection.</p>
+            description (str, optional): <p>Description of the collection.</p>
+            tags (list[capo_opensearchserverless.types.tag.Tag], optional): <p>An arbitrary set of tags (key–value pairs) to associate with the OpenSearch Serverless collection.</p>
+            standby_replicas (str, optional): <p>Indicates whether standby replicas should be used for a collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            collection_group_name (str, optional): <p>The name of the collection group to associate with the collection.</p>
+            encryption_config (capo_opensearchserverless.types.encryption_config.EncryptionConfig, optional): <p>Encryption settings for the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -461,11 +461,11 @@ class AsyncCollection:
         """<p>Updates an OpenSearch Serverless collection.</p>
 
         Args:
-            id: <p>The unique identifier of the collection.</p>
-            description: <p>A description of the collection.</p>
-            vector_options: <p>Configuration options for vector search capabilities in the collection.</p>
-            deletion_protection: <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
-            client_token: <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection.</p>
+            description (str, optional): <p>A description of the collection.</p>
+            vector_options (capo_opensearchserverless.types.vector_options.VectorOptions, optional): <p>Configuration options for vector search capabilities in the collection.</p>
+            deletion_protection (str, optional): <p>Indicates whether to enable or disable deletion protection for the collection. When set to <code>ENABLED</code>, the collection cannot be deleted.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -527,8 +527,8 @@ class AsyncCollection:
         """<p>Deletes an OpenSearch Serverless collection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            id (str): <p>The unique identifier of the collection. For example, <code>1iu5usc406kd</code>. The ID is part of the collection endpoint. You can also retrieve it using the <a href="https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_ListCollections.html">ListCollections</a> API.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -584,9 +584,9 @@ class AsyncCollection:
         """<p>Lists all OpenSearch Serverless collections. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html">Creating and managing Amazon OpenSearch Serverless collections</a>.</p> <note> <p>Make sure to include an empty request body {} if you don't include any collection filters in the request.</p> </note>
 
         Args:
-            collection_filters: <p> A list of filter names and values that you can use for requests.</p>
-            next_token: <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
-            max_results: <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
+            collection_filters (capo_opensearchserverless.types.collection_filters.CollectionFilters, optional): <p> A list of filter names and values that you can use for requests.</p>
+            next_token (str, optional): <p>If your initial <code>ListCollections</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListCollections</code> operations, which returns results in the next page.</p>
+            max_results (int, optional): <p>The maximum number of results to return. Default is 20. You can use <code>nextToken</code> to get the next page of results.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

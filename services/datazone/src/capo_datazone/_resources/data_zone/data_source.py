@@ -83,20 +83,20 @@ class DataSource:
         """<p>Creates an Amazon DataZone data source.</p>
 
         Args:
-            name: <p>The name of the data source.</p>
-            description: <p>The description of the data source.</p>
-            domain_identifier: <p>The ID of the Amazon DataZone domain where the data source is created.</p>
-            project_identifier: <p>The identifier of the Amazon DataZone project in which you want to add this data source.</p>
-            environment_identifier: <p>The unique identifier of the Amazon DataZone environment to which the data source publishes assets. </p>
-            connection_identifier: <p>The ID of the connection.</p>
-            type: <p>The type of the data source. In Amazon DataZone, you can use data sources to import technical metadata of assets (data) from the source databases or data warehouses into Amazon DataZone. In the current release of Amazon DataZone, you can create and run data sources for Amazon Web Services Glue and Amazon Redshift.</p>
-            configuration: <p>Specifies the configuration of the data source. It can be set to either <code>glueRunConfiguration</code> or <code>redshiftRunConfiguration</code>.</p>
-            recommendation: <p>Specifies whether the business name generation is to be enabled for this data source.</p>
-            enable_setting: <p>Specifies whether the data source is enabled.</p>
-            schedule: <p>The schedule of the data source runs.</p>
-            publish_on_import: <p>Specifies whether the assets that this data source creates in the inventory are to be also automatically published to the catalog.</p>
-            asset_forms_input: <p>The metadata forms that are to be attached to the assets that this data source works with.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the data source.</p>
+            description (str, optional): <p>The description of the data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where the data source is created.</p>
+            project_identifier (str): <p>The identifier of the Amazon DataZone project in which you want to add this data source.</p>
+            environment_identifier (str, optional): <p>The unique identifier of the Amazon DataZone environment to which the data source publishes assets. </p>
+            connection_identifier (str, optional): <p>The ID of the connection.</p>
+            type (str): <p>The type of the data source. In Amazon DataZone, you can use data sources to import technical metadata of assets (data) from the source databases or data warehouses into Amazon DataZone. In the current release of Amazon DataZone, you can create and run data sources for Amazon Web Services Glue and Amazon Redshift.</p>
+            configuration (capo_datazone.types.data_source_configuration_input.DataSourceConfigurationInput, optional): <p>Specifies the configuration of the data source. It can be set to either <code>glueRunConfiguration</code> or <code>redshiftRunConfiguration</code>.</p>
+            recommendation (capo_datazone.types.recommendation_configuration.RecommendationConfiguration, optional): <p>Specifies whether the business name generation is to be enabled for this data source.</p>
+            enable_setting (capo_datazone.types.enable_setting.EnableSetting, optional): <p>Specifies whether the data source is enabled.</p>
+            schedule (capo_datazone.types.schedule_configuration.ScheduleConfiguration, optional): <p>The schedule of the data source runs.</p>
+            publish_on_import (bool, optional): <p>Specifies whether the assets that this data source creates in the inventory are to be also automatically published to the catalog.</p>
+            asset_forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms that are to be attached to the assets that this data source works with.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -194,8 +194,8 @@ class DataSource:
         """<p>Gets an Amazon DataZone data source.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data source exists.</p>
-            identifier: <p>The ID of the Amazon DataZone data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data source exists.</p>
+            identifier (str): <p>The ID of the Amazon DataZone data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -276,17 +276,17 @@ class DataSource:
         """<p>Updates the specified data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the domain in which to update a data source.</p>
-            identifier: <p>The identifier of the data source to be updated.</p>
-            name: <p>The name to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            description: <p>The description to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            enable_setting: <p>The enable setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            publish_on_import: <p>The publish on import setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            asset_forms_input: <p>The asset forms to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            schedule: <p>The schedule to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            configuration: <p>The configuration to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            recommendation: <p>The recommendation to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            retain_permissions_on_revoke_failure: <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
+            domain_identifier (str): <p>The identifier of the domain in which to update a data source.</p>
+            identifier (str): <p>The identifier of the data source to be updated.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            description (str, optional): <p>The description to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            enable_setting (capo_datazone.types.enable_setting.EnableSetting, optional): <p>The enable setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            publish_on_import (bool, optional): <p>The publish on import setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            asset_forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The asset forms to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            schedule (capo_datazone.types.schedule_configuration.ScheduleConfiguration, optional): <p>The schedule to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            configuration (capo_datazone.types.data_source_configuration_input.DataSourceConfigurationInput, optional): <p>The configuration to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            recommendation (capo_datazone.types.recommendation_configuration.RecommendationConfiguration, optional): <p>The recommendation to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            retain_permissions_on_revoke_failure (bool, optional): <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -383,10 +383,10 @@ class DataSource:
         """<p>Deletes a data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data source is deleted.</p>
-            identifier: <p>The identifier of the data source that is deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
-            retain_permissions_on_revoke_failure: <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data source is deleted.</p>
+            identifier (str): <p>The identifier of the data source that is deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            retain_permissions_on_revoke_failure (bool, optional): <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -468,15 +468,15 @@ class DataSource:
         """<p>Lists data sources in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to list the data sources.</p>
-            project_identifier: <p>The identifier of the project in which to list data sources.</p>
-            environment_identifier: <p>The identifier of the environment in which to list the data sources.</p>
-            connection_identifier: <p>The ID of the connection.</p>
-            type: <p>The type of the data source.</p>
-            status: <p>The status of the data source.</p>
-            name: <p>The name of the data source.</p>
-            next_token: <p>When the number of data sources is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of data sources, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
-            max_results: <p>The maximum number of data sources to return in a single call to <code>ListDataSources</code>. When the number of data sources to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to list the data sources.</p>
+            project_identifier (str): <p>The identifier of the project in which to list data sources.</p>
+            environment_identifier (str, optional): <p>The identifier of the environment in which to list the data sources.</p>
+            connection_identifier (str, optional): <p>The ID of the connection.</p>
+            type (str, optional): <p>The type of the data source.</p>
+            status (capo_datazone.types.data_source_status.DataSourceStatus, optional): <p>The status of the data source.</p>
+            name (str, optional): <p>The name of the data source.</p>
+            next_token (str, optional): <p>When the number of data sources is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of data sources, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
+            max_results (int, optional): <p>The maximum number of data sources to return in a single call to <code>ListDataSources</code>. When the number of data sources to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -590,20 +590,20 @@ class AsyncDataSource:
         """<p>Creates an Amazon DataZone data source.</p>
 
         Args:
-            name: <p>The name of the data source.</p>
-            description: <p>The description of the data source.</p>
-            domain_identifier: <p>The ID of the Amazon DataZone domain where the data source is created.</p>
-            project_identifier: <p>The identifier of the Amazon DataZone project in which you want to add this data source.</p>
-            environment_identifier: <p>The unique identifier of the Amazon DataZone environment to which the data source publishes assets. </p>
-            connection_identifier: <p>The ID of the connection.</p>
-            type: <p>The type of the data source. In Amazon DataZone, you can use data sources to import technical metadata of assets (data) from the source databases or data warehouses into Amazon DataZone. In the current release of Amazon DataZone, you can create and run data sources for Amazon Web Services Glue and Amazon Redshift.</p>
-            configuration: <p>Specifies the configuration of the data source. It can be set to either <code>glueRunConfiguration</code> or <code>redshiftRunConfiguration</code>.</p>
-            recommendation: <p>Specifies whether the business name generation is to be enabled for this data source.</p>
-            enable_setting: <p>Specifies whether the data source is enabled.</p>
-            schedule: <p>The schedule of the data source runs.</p>
-            publish_on_import: <p>Specifies whether the assets that this data source creates in the inventory are to be also automatically published to the catalog.</p>
-            asset_forms_input: <p>The metadata forms that are to be attached to the assets that this data source works with.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the data source.</p>
+            description (str, optional): <p>The description of the data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where the data source is created.</p>
+            project_identifier (str): <p>The identifier of the Amazon DataZone project in which you want to add this data source.</p>
+            environment_identifier (str, optional): <p>The unique identifier of the Amazon DataZone environment to which the data source publishes assets. </p>
+            connection_identifier (str, optional): <p>The ID of the connection.</p>
+            type (str): <p>The type of the data source. In Amazon DataZone, you can use data sources to import technical metadata of assets (data) from the source databases or data warehouses into Amazon DataZone. In the current release of Amazon DataZone, you can create and run data sources for Amazon Web Services Glue and Amazon Redshift.</p>
+            configuration (capo_datazone.types.data_source_configuration_input.DataSourceConfigurationInput, optional): <p>Specifies the configuration of the data source. It can be set to either <code>glueRunConfiguration</code> or <code>redshiftRunConfiguration</code>.</p>
+            recommendation (capo_datazone.types.recommendation_configuration.RecommendationConfiguration, optional): <p>Specifies whether the business name generation is to be enabled for this data source.</p>
+            enable_setting (capo_datazone.types.enable_setting.EnableSetting, optional): <p>Specifies whether the data source is enabled.</p>
+            schedule (capo_datazone.types.schedule_configuration.ScheduleConfiguration, optional): <p>The schedule of the data source runs.</p>
+            publish_on_import (bool, optional): <p>Specifies whether the assets that this data source creates in the inventory are to be also automatically published to the catalog.</p>
+            asset_forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The metadata forms that are to be attached to the assets that this data source works with.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -702,8 +702,8 @@ class AsyncDataSource:
         """<p>Gets an Amazon DataZone data source.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data source exists.</p>
-            identifier: <p>The ID of the Amazon DataZone data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data source exists.</p>
+            identifier (str): <p>The ID of the Amazon DataZone data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -785,17 +785,17 @@ class AsyncDataSource:
         """<p>Updates the specified data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the domain in which to update a data source.</p>
-            identifier: <p>The identifier of the data source to be updated.</p>
-            name: <p>The name to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            description: <p>The description to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            enable_setting: <p>The enable setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            publish_on_import: <p>The publish on import setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            asset_forms_input: <p>The asset forms to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            schedule: <p>The schedule to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            configuration: <p>The configuration to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            recommendation: <p>The recommendation to be updated as part of the <code>UpdateDataSource</code> action.</p>
-            retain_permissions_on_revoke_failure: <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
+            domain_identifier (str): <p>The identifier of the domain in which to update a data source.</p>
+            identifier (str): <p>The identifier of the data source to be updated.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            description (str, optional): <p>The description to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            enable_setting (capo_datazone.types.enable_setting.EnableSetting, optional): <p>The enable setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            publish_on_import (bool, optional): <p>The publish on import setting to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            asset_forms_input (list[capo_datazone.types.form_input.FormInput], optional): <p>The asset forms to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            schedule (capo_datazone.types.schedule_configuration.ScheduleConfiguration, optional): <p>The schedule to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            configuration (capo_datazone.types.data_source_configuration_input.DataSourceConfigurationInput, optional): <p>The configuration to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            recommendation (capo_datazone.types.recommendation_configuration.RecommendationConfiguration, optional): <p>The recommendation to be updated as part of the <code>UpdateDataSource</code> action.</p>
+            retain_permissions_on_revoke_failure (bool, optional): <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -893,10 +893,10 @@ class AsyncDataSource:
         """<p>Deletes a data source in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the data source is deleted.</p>
-            identifier: <p>The identifier of the data source that is deleted.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
-            retain_permissions_on_revoke_failure: <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the data source is deleted.</p>
+            identifier (str): <p>The identifier of the data source that is deleted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            retain_permissions_on_revoke_failure (bool, optional): <p>Specifies that the granted permissions are retained in case of a self-subscribe functionality failure for a data source.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -979,15 +979,15 @@ class AsyncDataSource:
         """<p>Lists data sources in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which to list the data sources.</p>
-            project_identifier: <p>The identifier of the project in which to list data sources.</p>
-            environment_identifier: <p>The identifier of the environment in which to list the data sources.</p>
-            connection_identifier: <p>The ID of the connection.</p>
-            type: <p>The type of the data source.</p>
-            status: <p>The status of the data source.</p>
-            name: <p>The name of the data source.</p>
-            next_token: <p>When the number of data sources is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of data sources, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
-            max_results: <p>The maximum number of data sources to return in a single call to <code>ListDataSources</code>. When the number of data sources to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which to list the data sources.</p>
+            project_identifier (str): <p>The identifier of the project in which to list data sources.</p>
+            environment_identifier (str, optional): <p>The identifier of the environment in which to list the data sources.</p>
+            connection_identifier (str, optional): <p>The ID of the connection.</p>
+            type (str, optional): <p>The type of the data source.</p>
+            status (capo_datazone.types.data_source_status.DataSourceStatus, optional): <p>The status of the data source.</p>
+            name (str, optional): <p>The name of the data source.</p>
+            next_token (str, optional): <p>When the number of data sources is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of data sources, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
+            max_results (int, optional): <p>The maximum number of data sources to return in a single call to <code>ListDataSources</code>. When the number of data sources to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListDataSources</code> to list the next set of data sources.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

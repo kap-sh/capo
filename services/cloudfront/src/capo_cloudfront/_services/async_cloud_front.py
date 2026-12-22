@@ -546,8 +546,8 @@ class AsyncCloudFrontClient:
         """<note> <p>The <code>AssociateAlias</code> API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDomainAssociation.html">UpdateDomainAssociation</a> API operation instead.</p> </note> <p>Associates an alias with a CloudFront standard distribution. An alias is commonly known as a custom domain or vanity domain. It can also be called a CNAME or alternate domain name.</p> <p>With this operation, you can move an alias that's already used for a standard distribution to a different standard distribution. This prevents the downtime that could occur if you first remove the alias from one standard distribution and then separately add the alias to another standard distribution.</p> <p>To use this operation, specify the alias and the ID of the target standard distribution.</p> <p>For more information, including how to set up the target standard distribution, prerequisites that you must complete, and other restrictions, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-move">Moving an alternate domain name to a different standard distribution or distribution tenant</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            target_distribution_id: <p>The ID of the standard distribution that you're associating the alias with.</p>
-            alias: <p>The alias (also known as a CNAME) to add to the target standard distribution.</p>
+            target_distribution_id (str): <p>The ID of the standard distribution that you're associating the alias with.</p>
+            alias (str): <p>The alias (also known as a CNAME) to add to the target standard distribution.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -598,9 +598,9 @@ class AsyncCloudFrontClient:
         """<p>Associates the WAF web ACL with a distribution tenant.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant.</p>
-            web_acl_arn: <p>The Amazon Resource Name (ARN) of the WAF web ACL to associate.</p>
-            if_match: <p>The current <code>ETag</code> of the distribution tenant. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
+            id (str): <p>The ID of the distribution tenant.</p>
+            web_acl_arn (str): <p>The Amazon Resource Name (ARN) of the WAF web ACL to associate.</p>
+            if_match (str, optional): <p>The current <code>ETag</code> of the distribution tenant. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -656,9 +656,9 @@ class AsyncCloudFrontClient:
         """<p>Associates the WAF web ACL with a distribution.</p>
 
         Args:
-            id: <p>The ID of the distribution.</p>
-            web_acl_arn: <p>The Amazon Resource Name (ARN) of the WAF web ACL to associate.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution that you're associating with the WAF web ACL.</p>
+            id (str): <p>The ID of the distribution.</p>
+            web_acl_arn (str): <p>The Amazon Resource Name (ARN) of the WAF web ACL to associate.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the distribution that you're associating with the WAF web ACL.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -716,11 +716,11 @@ class AsyncCloudFrontClient:
         """<p>Creates a staging distribution using the configuration of the provided primary distribution. A staging distribution is a copy of an existing distribution (called the primary distribution) that you can use in a continuous deployment workflow.</p> <p>After you create a staging distribution, you can use <code>UpdateDistribution</code> to modify the staging distribution's configuration. Then you can use <code>CreateContinuousDeploymentPolicy</code> to incrementally move traffic to the staging distribution.</p> <p>This API operation requires the following IAM permissions:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html">GetDistribution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html">CreateDistribution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CopyDistribution.html">CopyDistribution</a> </p> </li> </ul>
 
         Args:
-            primary_distribution_id: <p>The identifier of the primary distribution whose configuration you are copying. To get a distribution ID, use <code>ListDistributions</code>.</p>
-            staging: <p>The type of distribution that your primary distribution will be copied to. The only valid value is <code>True</code>, indicating that you are copying to a staging distribution.</p>
-            if_match: <p>The version identifier of the primary distribution whose configuration you are copying. This is the <code>ETag</code> value returned in the response to <code>GetDistribution</code> and <code>GetDistributionConfig</code>.</p>
-            caller_reference: <p>A value that uniquely identifies a request to create a resource. This helps to prevent CloudFront from creating a duplicate resource if you accidentally resubmit an identical request.</p>
-            enabled: <p>A Boolean flag to specify the state of the staging distribution when it's created. When you set this value to <code>True</code>, the staging distribution is enabled. When you set this value to <code>False</code>, the staging distribution is disabled.</p> <p>If you omit this field, the default value is <code>True</code>.</p>
+            primary_distribution_id (str): <p>The identifier of the primary distribution whose configuration you are copying. To get a distribution ID, use <code>ListDistributions</code>.</p>
+            staging (bool, optional): <p>The type of distribution that your primary distribution will be copied to. The only valid value is <code>True</code>, indicating that you are copying to a staging distribution.</p>
+            if_match (str, optional): <p>The version identifier of the primary distribution whose configuration you are copying. This is the <code>ETag</code> value returned in the response to <code>GetDistribution</code> and <code>GetDistributionConfig</code>.</p>
+            caller_reference (str): <p>A value that uniquely identifies a request to create a resource. This helps to prevent CloudFront from creating a duplicate resource if you accidentally resubmit an identical request.</p>
+            enabled (bool, optional): <p>A Boolean flag to specify the state of the staging distribution when it's created. When you set this value to <code>True</code>, the staging distribution is enabled. When you set this value to <code>False</code>, the staging distribution is disabled.</p> <p>If you omit this field, the default value is <code>True</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -856,10 +856,10 @@ class AsyncCloudFrontClient:
         """<p>Creates an Anycast static IP list.</p>
 
         Args:
-            name: <p>Name of the Anycast static IP list.</p>
-            ip_count: <p>The number of static IP addresses that are allocated to the Anycast static IP list. Valid values: 21 or 3.</p>
-            ip_address_type: <p>The IP address type for the Anycast static IP list. You can specify one of the following options:</p> <ul> <li> <p> <code>ipv4</code> only</p> </li> <li> <p> <code>ipv6</code> only </p> </li> <li> <p> <code>dualstack</code> - Allocate a list of both IPv4 and IPv6 addresses</p> </li> </ul>
-            ipam_cidr_configs: <p> A list of IPAM CIDR configurations that specify the IP address ranges and IPAM pool settings for creating the Anycast static IP list. </p>
+            name (str): <p>Name of the Anycast static IP list.</p>
+            ip_count (int): <p>The number of static IP addresses that are allocated to the Anycast static IP list. Valid values: 21 or 3.</p>
+            ip_address_type (capo_cloudfront.types.ip_address_type.IpAddressType, optional): <p>The IP address type for the Anycast static IP list. You can specify one of the following options:</p> <ul> <li> <p> <code>ipv4</code> only</p> </li> <li> <p> <code>ipv6</code> only </p> </li> <li> <p> <code>dualstack</code> - Allocate a list of both IPv4 and IPv6 addresses</p> </li> </ul>
+            ipam_cidr_configs (list[capo_cloudfront.types.ipam_cidr_config.IpamCidrConfig], optional): <p> A list of IPAM CIDR configurations that specify the IP address ranges and IPAM pool settings for creating the Anycast static IP list. </p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -917,7 +917,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a cache policy.</p> <p>After you create a cache policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the cache policy determines the following:</p> <ul> <li> <p>The values that CloudFront includes in the <i>cache key</i>. These values can include HTTP headers, cookies, and URL query strings. CloudFront uses the cache key to find an object in its cache that it can return to the viewer.</p> </li> <li> <p>The default, minimum, and maximum time to live (TTL) values that you want objects to stay in the CloudFront cache.</p> <important> <p>If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the <code>Cache-Control: no-cache</code>, <code>no-store</code>, or <code>private</code> directives are present in the origin headers.</p> </important> </li> </ul> <p>The headers, cookies, and query strings that are included in the cache key are also included in requests that CloudFront sends to the origin. CloudFront sends a request when it can't find an object in its cache that matches the request's cache key. If you want to send values to the origin but <i>not</i> include them in the cache key, use <code>OriginRequestPolicy</code>.</p> <p>For more information about cache policies, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html">Controlling the cache key</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            cache_policy_config: <p>A cache policy configuration.</p>
+            cache_policy_config (capo_cloudfront.types.cache_policy_config.CachePolicyConfig): <p>A cache policy configuration.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -970,7 +970,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">Serving Private Content through CloudFront</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            cloud_front_origin_access_identity_config: <p>The current configuration information for the identity.</p>
+            cloud_front_origin_access_identity_config (capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig): <p>The current configuration information for the identity.</p>
 
         Raises:
             capo_cloudfront.errors.cloud_front_origin_access_identity_already_exists.CloudFrontOriginAccessIdentityAlreadyExists: <p>If the <code>CallerReference</code> is a value you already sent in a previous request to create an identity but the content of the <code>CloudFrontOriginAccessIdentityConfig</code> is different from the original request, CloudFront returns a <code>CloudFrontOriginAccessIdentityAlreadyExists</code> error. </p>
@@ -1023,8 +1023,8 @@ class AsyncCloudFrontClient:
         """<p>Creates a connection function.</p>
 
         Args:
-            name: <p>A name for the connection function.</p>
-            connection_function_code: <p>The code for the connection function.</p>
+            name (str): <p>A name for the connection function.</p>
+            connection_function_code (bytes): <p>The code for the connection function.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1097,11 +1097,11 @@ class AsyncCloudFrontClient:
         """<p>Creates a connection group.</p>
 
         Args:
-            name: <p>The name of the connection group. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the connection group.</p>
-            ipv6_enabled: <p>Enable IPv6 for the connection group. The default is <code>true</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
-            anycast_ip_list_id: <p>The ID of the Anycast static IP list.</p>
-            enabled: <p>Enable the connection group.</p>
-            viewer_fallback: <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
+            name (str): <p>The name of the connection group. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the connection group.</p>
+            ipv6_enabled (bool, optional): <p>Enable IPv6 for the connection group. The default is <code>true</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            anycast_ip_list_id (str, optional): <p>The ID of the Anycast static IP list.</p>
+            enabled (bool, optional): <p>Enable the connection group.</p>
+            viewer_fallback (capo_cloudfront.types.viewer_fallback.ViewerFallback, optional): <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1162,7 +1162,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions.</p> <p>To use a continuous deployment policy, first use <code>CopyDistribution</code> to create a staging distribution, then use <code>UpdateDistribution</code> to modify the staging distribution's configuration.</p> <p>After you create and update a staging distribution, you can use a continuous deployment policy to incrementally move traffic to the staging distribution. This workflow enables you to test changes to a distribution's configuration before moving all of your domain's production traffic to the new configuration.</p>
 
         Args:
-            continuous_deployment_policy_config: <p>Contains the configuration for a continuous deployment policy.</p>
+            continuous_deployment_policy_config (capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig): <p>Contains the configuration for a continuous deployment policy.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1213,7 +1213,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a CloudFront distribution.</p>
 
         Args:
-            distribution_config: <p>The distribution's configuration information.</p>
+            distribution_config (capo_cloudfront.types.distribution_config.DistributionConfig): <p>The distribution's configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1369,15 +1369,15 @@ class AsyncCloudFrontClient:
         """<p>Creates a distribution tenant.</p>
 
         Args:
-            distribution_id: <p>The ID of the multi-tenant distribution to use for creating the distribution tenant.</p>
-            name: <p>The name of the distribution tenant. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the distribution tenant.</p>
-            domains: <p>The domains associated with the distribution tenant. You must specify at least one domain in the request.</p>
-            customizations: <p>Customizations for the distribution tenant. For each distribution tenant, you can specify the geographic restrictions, and the Amazon Resource Names (ARNs) for the ACM certificate and WAF web ACL. These are specific values that you can override or disable from the multi-tenant distribution that was used to create the distribution tenant.</p>
-            parameters: <p>A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.</p>
-            connection_group_id: <p>The ID of the connection group to associate with the distribution tenant.</p>
-            managed_certificate_request: <p>The configuration for the CloudFront managed ACM certificate request.</p>
-            enabled: <p>Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic.</p>
-            on_domain_takeover: <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
+            distribution_id (str): <p>The ID of the multi-tenant distribution to use for creating the distribution tenant.</p>
+            name (str): <p>The name of the distribution tenant. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the distribution tenant.</p>
+            domains (list[capo_cloudfront.types.domain_item.DomainItem]): <p>The domains associated with the distribution tenant. You must specify at least one domain in the request.</p>
+            customizations (capo_cloudfront.types.customizations.Customizations, optional): <p>Customizations for the distribution tenant. For each distribution tenant, you can specify the geographic restrictions, and the Amazon Resource Names (ARNs) for the ACM certificate and WAF web ACL. These are specific values that you can override or disable from the multi-tenant distribution that was used to create the distribution tenant.</p>
+            parameters (list[capo_cloudfront.types.parameter.Parameter], optional): <p>A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.</p>
+            connection_group_id (str, optional): <p>The ID of the connection group to associate with the distribution tenant.</p>
+            managed_certificate_request (capo_cloudfront.types.managed_certificate_request.ManagedCertificateRequest, optional): <p>The configuration for the CloudFront managed ACM certificate request.</p>
+            enabled (bool, optional): <p>Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic.</p>
+            on_domain_takeover (capo_cloudfront.types.on_domain_takeover.OnDomainTakeover, optional): <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1446,7 +1446,7 @@ class AsyncCloudFrontClient:
         """<p>Create a new distribution with tags. This API operation requires the following IAM permissions:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html">CreateDistribution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_TagResource.html">TagResource</a> </p> </li> </ul>
 
         Args:
-            distribution_config_with_tags: <p>The distribution's configuration information.</p>
+            distribution_config_with_tags (capo_cloudfront.types.distribution_config_with_tags.DistributionConfigWithTags): <p>The distribution's configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1581,7 +1581,7 @@ class AsyncCloudFrontClient:
         """<p>Create a new field-level encryption configuration.</p>
 
         Args:
-            field_level_encryption_config: <p>The request to create a new field-level encryption configuration.</p>
+            field_level_encryption_config (capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig): <p>The request to create a new field-level encryption configuration.</p>
 
         Raises:
             capo_cloudfront.errors.field_level_encryption_config_already_exists.FieldLevelEncryptionConfigAlreadyExists: <p>The specified configuration for field-level encryption already exists.</p>
@@ -1634,7 +1634,7 @@ class AsyncCloudFrontClient:
         """<p>Create a field-level encryption profile.</p>
 
         Args:
-            field_level_encryption_profile_config: <p>The request to create a field-level encryption profile.</p>
+            field_level_encryption_profile_config (capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig): <p>The request to create a field-level encryption profile.</p>
 
         Raises:
             capo_cloudfront.errors.field_level_encryption_profile_already_exists.FieldLevelEncryptionProfileAlreadyExists: <p>The specified profile for field-level encryption already exists.</p>
@@ -1690,9 +1690,9 @@ class AsyncCloudFrontClient:
         """<p>Creates a CloudFront function.</p> <p>To create a function, you provide the function code and some configuration information about the function. The response contains an Amazon Resource Name (ARN) that uniquely identifies the function.</p> <p>When you create a function, it's in the <code>DEVELOPMENT</code> stage. In this stage, you can test the function with <code>TestFunction</code>, and update it with <code>UpdateFunction</code>.</p> <p>When you're ready to use your function with a CloudFront distribution, use <code>PublishFunction</code> to copy the function from the <code>DEVELOPMENT</code> stage to <code>LIVE</code>. When it's live, you can attach the function to a distribution's cache behavior, using the function's ARN.</p>
 
         Args:
-            name: <p>A name to identify the function.</p>
-            function_config: <p>Configuration information about the function, including an optional comment and the function's runtime.</p>
-            function_code: <p>The function code. For more information about writing a CloudFront function, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html">Writing function code for CloudFront Functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            name (str): <p>A name to identify the function.</p>
+            function_config (capo_cloudfront.types.function_config.FunctionConfig): <p>Configuration information about the function, including an optional comment and the function's runtime.</p>
+            function_code (bytes): <p>The function code. For more information about writing a CloudFront function, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html">Writing function code for CloudFront Functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Raises:
             capo_cloudfront.errors.function_already_exists.FunctionAlreadyExists: <p>A function with the same name already exists in this Amazon Web Services account. To create a function, you must provide a unique name. To update an existing function, use <code>UpdateFunction</code>.</p>
@@ -1763,8 +1763,8 @@ class AsyncCloudFrontClient:
         """<p>Create a new invalidation. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html">Invalidating files</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            distribution_id: <p>The distribution's id.</p>
-            invalidation_batch: <p>The batch information for the invalidation.</p>
+            distribution_id (str): <p>The distribution's id.</p>
+            invalidation_batch (capo_cloudfront.types.invalidation_batch.InvalidationBatch): <p>The batch information for the invalidation.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1828,7 +1828,7 @@ class AsyncCloudFrontClient:
         """<p>Creates an invalidation for a distribution tenant. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html">Invalidating files</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant.</p>
+            id (str): <p>The ID of the distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1882,7 +1882,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a key group that you can use with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">CloudFront signed URLs and signed cookies</a>.</p> <p>To create a key group, you must specify at least one public key for the key group. After you create a key group, you can reference it from one or more cache behaviors. When you reference a key group in a cache behavior, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with a private key whose corresponding public key is in the key group. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">Serving private content</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            key_group_config: <p>A key group configuration.</p>
+            key_group_config (capo_cloudfront.types.key_group_config.KeyGroupConfig): <p>A key group configuration.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -1940,9 +1940,9 @@ class AsyncCloudFrontClient:
         """<p>Specifies the key value store resource to add to your account. In your account, the key value store names must be unique. You can also import key value store data in JSON format from an S3 bucket by providing a valid <code>ImportSource</code> that you own.</p>
 
         Args:
-            name: <p>The name of the key value store. The minimum length is 1 character and the maximum length is 64 characters.</p>
-            comment: <p>The comment of the key value store.</p>
-            import_source: <p>The S3 bucket that provides the source for the import. The source must be in a valid JSON format.</p>
+            name (str): <p>The name of the key value store. The minimum length is 1 character and the maximum length is 64 characters.</p>
+            comment (str, optional): <p>The comment of the key value store.</p>
+            import_source (capo_cloudfront.types.import_source.ImportSource, optional): <p>The S3 bucket that provides the source for the import. The source must be in a valid JSON format.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2006,8 +2006,8 @@ class AsyncCloudFrontClient:
         """<p>Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/viewing-cloudfront-metrics.html#monitoring-console.distributions-additional">Viewing additional CloudFront distribution metrics</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            distribution_id: <p>The ID of the distribution that you are enabling metrics for.</p>
-            monitoring_subscription: <p>A monitoring subscription. This structure contains information about whether additional CloudWatch metrics are enabled for a given CloudFront distribution.</p>
+            distribution_id (str): <p>The ID of the distribution that you are enabling metrics for.</p>
+            monitoring_subscription (capo_cloudfront.types.monitoring_subscription.MonitoringSubscription): <p>A monitoring subscription. This structure contains information about whether additional CloudWatch metrics are enabled for a given CloudFront distribution.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2057,7 +2057,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin.</p> <p>This makes it possible to block public access to the origin, allowing viewers (users) to access the origin's content only through CloudFront.</p> <p>For more information about using a CloudFront origin access control, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html">Restricting access to an Amazon Web Services origin</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            origin_access_control_config: <p>Contains the origin access control.</p>
+            origin_access_control_config (capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig): <p>Contains the origin access control.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -2105,7 +2105,7 @@ class AsyncCloudFrontClient:
         """<p>Creates an origin request policy.</p> <p>After you create an origin request policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the origin request policy determines the values that CloudFront includes in requests that it sends to the origin. Each request that CloudFront sends to the origin includes the following:</p> <ul> <li> <p>The request body and the URL path (without the domain name) from the viewer request.</p> </li> <li> <p>The headers that CloudFront automatically includes in every origin request, including <code>Host</code>, <code>User-Agent</code>, and <code>X-Amz-Cf-Id</code>.</p> </li> <li> <p>All HTTP headers, cookies, and URL query strings that are specified in the cache policy or the origin request policy. These can include items from the viewer request and, in the case of headers, additional ones that are added by CloudFront.</p> </li> </ul> <p>CloudFront sends a request when it can't find a valid object in its cache that matches the request. If you want to send values to the origin and also include them in the cache key, use <code>CachePolicy</code>.</p> <p>For more information about origin request policies, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html">Controlling origin requests</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            origin_request_policy_config: <p>An origin request policy configuration.</p>
+            origin_request_policy_config (capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig): <p>An origin request policy configuration.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2158,7 +2158,7 @@ class AsyncCloudFrontClient:
         """<p>Uploads a public key to CloudFront that you can use with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">signed URLs and signed cookies</a>, or with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html">field-level encryption</a>.</p>
 
         Args:
-            public_key_config: <p>A CloudFront public key configuration.</p>
+            public_key_config (capo_cloudfront.types.public_key_config.PublicKeyConfig): <p>A CloudFront public key configuration.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -2209,10 +2209,10 @@ class AsyncCloudFrontClient:
         """<p>Creates a real-time log configuration.</p> <p>After you create a real-time log configuration, you can attach it to one or more cache behaviors to send real-time log data to the specified Amazon Kinesis data stream.</p> <p>For more information about real-time log configurations, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html">Real-time logs</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            end_points: <p>Contains information about the Amazon Kinesis data stream where you are sending real-time log data.</p>
-            fields: <p>A list of fields to include in each real-time log record.</p> <p>For more information about fields, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html#understand-real-time-log-config-fields">Real-time log configuration fields</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
-            name: <p>A unique name to identify this real-time log configuration.</p>
-            sampling_rate: <p>The sampling rate for this real-time log configuration. You can specify a whole number between 1 and 100 (inclusive) to determine the percentage of viewer requests that are represented in the real-time log data.</p>
+            end_points (list[capo_cloudfront.types.end_point.EndPoint]): <p>Contains information about the Amazon Kinesis data stream where you are sending real-time log data.</p>
+            fields (list[str]): <p>A list of fields to include in each real-time log record.</p> <p>For more information about fields, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html#understand-real-time-log-config-fields">Real-time log configuration fields</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            name (str): <p>A unique name to identify this real-time log configuration.</p>
+            sampling_rate (int): <p>The sampling rate for this real-time log configuration. You can specify a whole number between 1 and 100 (inclusive) to determine the percentage of viewer requests that are represented in the real-time log data.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2264,7 +2264,7 @@ class AsyncCloudFrontClient:
         """<p>Creates a response headers policy.</p> <p>A response headers policy contains information about a set of HTTP headers. To create a response headers policy, you provide some metadata about the policy and a set of configurations that specify the headers.</p> <p>After you create a response headers policy, you can use its ID to attach it to one or more cache behaviors in a CloudFront distribution. When it's attached to a cache behavior, the response headers policy affects the HTTP headers that CloudFront includes in HTTP responses to requests that match the cache behavior. CloudFront adds or removes response headers according to the configuration of the response headers policy.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html">Adding or removing HTTP headers in CloudFront responses</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            response_headers_policy_config: <p>Contains metadata about the response headers policy, and a set of configurations that specify the HTTP headers.</p>
+            response_headers_policy_config (capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig): <p>Contains metadata about the response headers policy, and a set of configurations that specify the HTTP headers.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2317,7 +2317,7 @@ class AsyncCloudFrontClient:
         """<p>This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, <a href="http://forums.aws.amazon.com/ann.jspa?annID=7356">read the announcement</a> on the Amazon CloudFront discussion forum.</p>
 
         Args:
-            streaming_distribution_config: <p>The streaming distribution's configuration information.</p>
+            streaming_distribution_config (capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig): <p>The streaming distribution's configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2375,7 +2375,7 @@ class AsyncCloudFrontClient:
         """<p>This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, <a href="http://forums.aws.amazon.com/ann.jspa?annID=7356">read the announcement</a> on the Amazon CloudFront discussion forum.</p>
 
         Args:
-            streaming_distribution_config_with_tags: <p>The streaming distribution's configuration information.</p>
+            streaming_distribution_config_with_tags (capo_cloudfront.types.streaming_distribution_config_with_tags.StreamingDistributionConfigWithTags): <p>The streaming distribution's configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2439,9 +2439,9 @@ class AsyncCloudFrontClient:
         """<p>Creates a trust store.</p>
 
         Args:
-            name: <p>A name for the trust store.</p>
-            ca_certificates_bundle_source: <p>The CA certificates bundle source for the trust store.</p>
-            use_client_certificate_ocsp_endpoint: <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
+            name (str): <p>A name for the trust store.</p>
+            ca_certificates_bundle_source (capo_cloudfront.types.ca_certificates_bundle_source.CaCertificatesBundleSource): <p>The CA certificates bundle source for the trust store.</p>
+            use_client_certificate_ocsp_endpoint (bool, optional): <p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2500,7 +2500,7 @@ class AsyncCloudFrontClient:
         """<p>Create an Amazon CloudFront VPC origin.</p>
 
         Args:
-            vpc_origin_endpoint_config: <p>The VPC origin endpoint configuration.</p>
+            vpc_origin_endpoint_config (capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig): <p>The VPC origin endpoint configuration.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2561,8 +2561,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes an Anycast static IP list.</p>
 
         Args:
-            id: <p>The ID of the Anycast static IP list.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the Anycast static IP list that you are deleting.</p>
+            id (str): <p>The ID of the Anycast static IP list.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the Anycast static IP list that you are deleting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2615,8 +2615,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a cache policy.</p> <p>You cannot delete a cache policy if it's attached to a cache behavior. First update your distributions to remove the cache policy from all cache behaviors, then delete the cache policy.</p> <p>To delete a cache policy, you must provide the policy's identifier and version. To get these values, you can use <code>ListCachePolicies</code> or <code>GetCachePolicy</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the cache policy that you are deleting. To get the identifier, you can use <code>ListCachePolicies</code>.</p>
-            if_match: <p>The version of the cache policy that you are deleting. The version is the cache policy's <code>ETag</code> value, which you can get using <code>ListCachePolicies</code>, <code>GetCachePolicy</code>, or <code>GetCachePolicyConfig</code>.</p>
+            id (str): <p>The unique identifier for the cache policy that you are deleting. To get the identifier, you can use <code>ListCachePolicies</code>.</p>
+            if_match (str, optional): <p>The version of the cache policy that you are deleting. The version is the cache policy's <code>ETag</code> value, which you can get using <code>ListCachePolicies</code>, <code>GetCachePolicy</code>, or <code>GetCachePolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2668,8 +2668,8 @@ class AsyncCloudFrontClient:
         """<p>Delete an origin access identity.</p>
 
         Args:
-            id: <p>The origin access identity's ID.</p>
-            if_match: <p>The value of the <code>ETag</code> header you received from a previous <code>GET</code> or <code>PUT</code> request. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>The origin access identity's ID.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header you received from a previous <code>GET</code> or <code>PUT</code> request. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2720,8 +2720,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a connection function.</p>
 
         Args:
-            id: <p>The connection function's ID.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the connection function you are deleting.</p>
+            id (str): <p>The connection function's ID.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the connection function you are deleting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2773,8 +2773,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a connection group.</p>
 
         Args:
-            id: <p>The ID of the connection group to delete.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the connection group to delete.</p>
+            id (str): <p>The ID of the connection group to delete.</p>
+            if_match (str): <p>The value of the <code>ETag</code> header that you received when retrieving the connection group to delete.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2825,8 +2825,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a continuous deployment policy.</p> <p>You cannot delete a continuous deployment policy that's attached to a primary distribution. First update your distribution to remove the continuous deployment policy, then you can delete the policy.</p>
 
         Args:
-            id: <p>The identifier of the continuous deployment policy that you are deleting.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the continuous deployment policy that you are deleting.</p>
+            id (str): <p>The identifier of the continuous deployment policy that you are deleting.</p>
+            if_match (str, optional): <p>The current version (<code>ETag</code> value) of the continuous deployment policy that you are deleting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2878,8 +2878,8 @@ class AsyncCloudFrontClient:
         """<p>Delete a distribution.</p> <important> <p>Before you can delete a distribution, you must disable it, which requires permission to update the distribution. Once deleted, a distribution cannot be recovered.</p> </important>
 
         Args:
-            id: <p>The distribution ID.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when you disabled the distribution. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>The distribution ID.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when you disabled the distribution. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2931,8 +2931,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail.</p> <p>To delete a distribution tenant, you must first disable the distribution tenant by using the <code>UpdateDistributionTenant</code> API operation.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant to delete.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution tenant. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
+            id (str): <p>The ID of the distribution tenant to delete.</p>
+            if_match (str): <p>The value of the <code>ETag</code> header that you received when retrieving the distribution tenant. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -2982,8 +2982,8 @@ class AsyncCloudFrontClient:
         """<p>Remove a field-level encryption configuration.</p>
 
         Args:
-            id: <p>The ID of the configuration you want to delete from CloudFront.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the configuration identity to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>The ID of the configuration you want to delete from CloudFront.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the configuration identity to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3034,8 +3034,8 @@ class AsyncCloudFrontClient:
         """<p>Remove a field-level encryption profile.</p>
 
         Args:
-            id: <p>Request the ID of the profile you want to delete from CloudFront.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the profile to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>Request the ID of the profile you want to delete from CloudFront.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the profile to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3086,8 +3086,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a CloudFront function.</p> <p>You cannot delete a function if it's associated with a cache behavior. First, update your distributions to remove the function association from all cache behaviors, then delete the function.</p> <p>To delete a function, you must provide the function's name and version (<code>ETag</code> value). To get these values, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
 
         Args:
-            name: <p>The name of the function that you are deleting.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the function that you are deleting, which you can get using <code>DescribeFunction</code>.</p>
+            name (str): <p>The name of the function that you are deleting.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the function that you are deleting, which you can get using <code>DescribeFunction</code>.</p>
 
         Raises:
             capo_cloudfront.errors.function_in_use.FunctionInUse: <p>Cannot delete the function because it's attached to one or more cache behaviors.</p>
@@ -3137,8 +3137,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a key group.</p> <p>You cannot delete a key group that is referenced in a cache behavior. First update your distributions to remove the key group from all cache behaviors, then delete the key group.</p> <p>To delete a key group, you must provide the key group's identifier and version. To get these values, use <code>ListKeyGroups</code> followed by <code>GetKeyGroup</code> or <code>GetKeyGroupConfig</code>.</p>
 
         Args:
-            id: <p>The identifier of the key group that you are deleting. To get the identifier, use <code>ListKeyGroups</code>.</p>
-            if_match: <p>The version of the key group that you are deleting. The version is the key group's <code>ETag</code> value. To get the <code>ETag</code>, use <code>GetKeyGroup</code> or <code>GetKeyGroupConfig</code>.</p>
+            id (str): <p>The identifier of the key group that you are deleting. To get the identifier, use <code>ListKeyGroups</code>.</p>
+            if_match (str, optional): <p>The version of the key group that you are deleting. The version is the key group's <code>ETag</code> value. To get the <code>ETag</code>, use <code>GetKeyGroup</code> or <code>GetKeyGroupConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion: <p>The <code>If-Match</code> version is missing or not valid.</p>
@@ -3188,8 +3188,8 @@ class AsyncCloudFrontClient:
         """<p>Specifies the key value store to delete.</p>
 
         Args:
-            name: <p>The name of the key value store.</p>
-            if_match: <p>The key value store to delete, if a match occurs.</p>
+            name (str): <p>The name of the key value store.</p>
+            if_match (str): <p>The key value store to delete, if a match occurs.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3245,7 +3245,7 @@ class AsyncCloudFrontClient:
         """<p>Disables additional CloudWatch metrics for the specified CloudFront distribution.</p>
 
         Args:
-            distribution_id: <p>The ID of the distribution that you are disabling metrics for.</p>
+            distribution_id (str): <p>The ID of the distribution that you are disabling metrics for.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3295,8 +3295,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a CloudFront origin access control.</p> <p>You cannot delete an origin access control if it's in use. First, update all distributions to remove the origin access control from all origins, then delete the origin access control.</p>
 
         Args:
-            id: <p>The unique identifier of the origin access control that you are deleting.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the origin access control that you are deleting.</p>
+            id (str): <p>The unique identifier of the origin access control that you are deleting.</p>
+            if_match (str, optional): <p>The current version (<code>ETag</code> value) of the origin access control that you are deleting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3347,8 +3347,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes an origin request policy.</p> <p>You cannot delete an origin request policy if it's attached to any cache behaviors. First update your distributions to remove the origin request policy from all cache behaviors, then delete the origin request policy.</p> <p>To delete an origin request policy, you must provide the policy's identifier and version. To get the identifier, you can use <code>ListOriginRequestPolicies</code> or <code>GetOriginRequestPolicy</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the origin request policy that you are deleting. To get the identifier, you can use <code>ListOriginRequestPolicies</code>.</p>
-            if_match: <p>The version of the origin request policy that you are deleting. The version is the origin request policy's <code>ETag</code> value, which you can get using <code>ListOriginRequestPolicies</code>, <code>GetOriginRequestPolicy</code>, or <code>GetOriginRequestPolicyConfig</code>.</p>
+            id (str): <p>The unique identifier for the origin request policy that you are deleting. To get the identifier, you can use <code>ListOriginRequestPolicies</code>.</p>
+            if_match (str, optional): <p>The version of the origin request policy that you are deleting. The version is the origin request policy's <code>ETag</code> value, which you can get using <code>ListOriginRequestPolicies</code>, <code>GetOriginRequestPolicy</code>, or <code>GetOriginRequestPolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3400,8 +3400,8 @@ class AsyncCloudFrontClient:
         """<p>Remove a public key you previously added to CloudFront.</p>
 
         Args:
-            id: <p>The ID of the public key you want to remove from CloudFront.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the public key identity to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>The ID of the public key you want to remove from CloudFront.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the public key identity to delete. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3452,8 +3452,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a real-time log configuration.</p> <p>You cannot delete a real-time log configuration if it's attached to a cache behavior. First update your distributions to remove the real-time log configuration from all cache behaviors, then delete the real-time log configuration.</p> <p>To delete a real-time log configuration, you can provide the configuration's name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to delete.</p>
 
         Args:
-            name: <p>The name of the real-time log configuration to delete.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the real-time log configuration to delete.</p>
+            name (str, optional): <p>The name of the real-time log configuration to delete.</p>
+            arn (str, optional): <p>The Amazon Resource Name (ARN) of the real-time log configuration to delete.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3502,7 +3502,7 @@ class AsyncCloudFrontClient:
         """<p>Deletes the resource policy attached to the CloudFront resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the CloudFront resource for which the resource policy should be deleted.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the CloudFront resource for which the resource policy should be deleted.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3552,8 +3552,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a response headers policy.</p> <p>You cannot delete a response headers policy if it's attached to a cache behavior. First update your distributions to remove the response headers policy from all cache behaviors, then delete the response headers policy.</p> <p>To delete a response headers policy, you must provide the policy's identifier and version. To get these values, you can use <code>ListResponseHeadersPolicies</code> or <code>GetResponseHeadersPolicy</code>.</p>
 
         Args:
-            id: <p>The identifier for the response headers policy that you are deleting.</p> <p>To get the identifier, you can use <code>ListResponseHeadersPolicies</code>.</p>
-            if_match: <p>The version of the response headers policy that you are deleting.</p> <p>The version is the response headers policy's <code>ETag</code> value, which you can get using <code>ListResponseHeadersPolicies</code>, <code>GetResponseHeadersPolicy</code>, or <code>GetResponseHeadersPolicyConfig</code>.</p>
+            id (str): <p>The identifier for the response headers policy that you are deleting.</p> <p>To get the identifier, you can use <code>ListResponseHeadersPolicies</code>.</p>
+            if_match (str, optional): <p>The version of the response headers policy that you are deleting.</p> <p>The version is the response headers policy's <code>ETag</code> value, which you can get using <code>ListResponseHeadersPolicies</code>, <code>GetResponseHeadersPolicy</code>, or <code>GetResponseHeadersPolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3605,8 +3605,8 @@ class AsyncCloudFrontClient:
         """<p>Delete a streaming distribution. To delete an RTMP distribution using the CloudFront API, perform the following steps.</p> <p> <b>To delete an RTMP distribution using the CloudFront API</b>:</p> <ol> <li> <p>Disable the RTMP distribution.</p> </li> <li> <p>Submit a <code>GET Streaming Distribution Config</code> request to get the current configuration and the <code>Etag</code> header for the distribution. </p> </li> <li> <p>Update the XML document that was returned in the response to your <code>GET Streaming Distribution Config</code> request to change the value of <code>Enabled</code> to <code>false</code>.</p> </li> <li> <p>Submit a <code>PUT Streaming Distribution Config</code> request to update the configuration for your distribution. In the request body, include the XML document that you updated in Step 3. Then set the value of the HTTP <code>If-Match</code> header to the value of the <code>ETag</code> header that CloudFront returned when you submitted the <code>GET Streaming Distribution Config</code> request in Step 2.</p> </li> <li> <p>Review the response to the <code>PUT Streaming Distribution Config</code> request to confirm that the distribution was successfully disabled.</p> </li> <li> <p>Submit a <code>GET Streaming Distribution Config</code> request to confirm that your changes have propagated. When propagation is complete, the value of <code>Status</code> is <code>Deployed</code>.</p> </li> <li> <p>Submit a <code>DELETE Streaming Distribution</code> request. Set the value of the HTTP <code>If-Match</code> header to the value of the <code>ETag</code> header that CloudFront returned when you submitted the <code>GET Streaming Distribution Config</code> request in Step 2.</p> </li> <li> <p>Review the response to your <code>DELETE Streaming Distribution</code> request to confirm that the distribution was successfully deleted.</p> </li> </ol> <p>For information about deleting a distribution using the CloudFront console, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowToDeleteDistribution.html">Deleting a Distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            id: <p>The distribution ID.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when you disabled the streaming distribution. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            id (str): <p>The distribution ID.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when you disabled the streaming distribution. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3657,8 +3657,8 @@ class AsyncCloudFrontClient:
         """<p>Deletes a trust store.</p>
 
         Args:
-            id: <p>The trust store's ID.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the trust store you are deleting.</p>
+            id (str): <p>The trust store's ID.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the trust store you are deleting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3709,8 +3709,8 @@ class AsyncCloudFrontClient:
         """<p>Delete an Amazon CloudFront VPC origin.</p>
 
         Args:
-            id: <p>The VPC origin ID.</p>
-            if_match: <p>The version identifier of the VPC origin to delete. This is the <code>ETag</code> value returned in the response to <a>GetVpcOrigin</a>.</p>
+            id (str): <p>The VPC origin ID.</p>
+            if_match (str): <p>The version identifier of the VPC origin to delete. This is the <code>ETag</code> value returned in the response to <a>GetVpcOrigin</a>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3771,8 +3771,8 @@ class AsyncCloudFrontClient:
         """<p>Describes a connection function.</p>
 
         Args:
-            identifier: <p>The connection function's identifier.</p>
-            stage: <p>The connection function's stage.</p>
+            identifier (str): <p>The connection function's identifier.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The connection function's stage.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3824,8 +3824,8 @@ class AsyncCloudFrontClient:
         """<p>Gets configuration information and metadata about a CloudFront function, but not the function's code. To get a function's code, use <code>GetFunction</code>.</p> <p>To get configuration information and metadata about a function, you must provide the function's name and stage. To get these values, you can use <code>ListFunctions</code>.</p>
 
         Args:
-            name: <p>The name of the function that you are getting information about.</p>
-            stage: <p>The function's stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
+            name (str): <p>The name of the function that you are getting information about.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The function's stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
 
         Raises:
             capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists: <p>The function does not exist.</p>
@@ -3874,7 +3874,7 @@ class AsyncCloudFrontClient:
         """<p>Specifies the key value store and its configuration.</p>
 
         Args:
-            name: <p>The name of the key value store.</p>
+            name (str): <p>The name of the key value store.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3930,8 +3930,8 @@ class AsyncCloudFrontClient:
         """<p>Disassociates a distribution tenant from the WAF web ACL.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant.</p>
-            if_match: <p>The current version of the distribution tenant that you're disassociating from the WAF web ACL. This is the <code>ETag</code> value returned in the response to the <code>GetDistributionTenant</code> API operation.</p>
+            id (str): <p>The ID of the distribution tenant.</p>
+            if_match (str, optional): <p>The current version of the distribution tenant that you're disassociating from the WAF web ACL. This is the <code>ETag</code> value returned in the response to the <code>GetDistributionTenant</code> API operation.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -3984,8 +3984,8 @@ class AsyncCloudFrontClient:
         """<p>Disassociates a distribution from the WAF web ACL.</p>
 
         Args:
-            id: <p>The ID of the distribution.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution that you're disassociating from the WAF web ACL.</p>
+            id (str): <p>The ID of the distribution.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the distribution that you're disassociating from the WAF web ACL.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4037,7 +4037,7 @@ class AsyncCloudFrontClient:
         """<p>Gets an Anycast static IP list.</p>
 
         Args:
-            id: <p>The ID of the Anycast static IP list.</p>
+            id (str): <p>The ID of the Anycast static IP list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4086,7 +4086,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a cache policy, including the following metadata:</p> <ul> <li> <p>The policy's identifier.</p> </li> <li> <p>The date and time when the policy was last modified.</p> </li> </ul> <p>To get a cache policy, you must provide the policy's identifier. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the cache policy. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
+            id (str): <p>The unique identifier for the cache policy. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4133,7 +4133,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a cache policy configuration.</p> <p>To get a cache policy configuration, you must provide the policy's identifier. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the cache policy. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
+            id (str): <p>The unique identifier for the cache policy. If the cache policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the cache policy is not attached to a cache behavior, you can get the identifier using <code>ListCachePolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4180,7 +4180,7 @@ class AsyncCloudFrontClient:
         """<p>Get the information about an origin access identity.</p>
 
         Args:
-            id: <p>The identity's ID.</p>
+            id (str): <p>The identity's ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4227,7 +4227,7 @@ class AsyncCloudFrontClient:
         """<p>Get the configuration information about an origin access identity.</p>
 
         Args:
-            id: <p>The identity's ID.</p>
+            id (str): <p>The identity's ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4276,8 +4276,8 @@ class AsyncCloudFrontClient:
         """<p>Gets a connection function.</p>
 
         Args:
-            identifier: <p>The connection function's identifier.</p>
-            stage: <p>The connection function's stage.</p>
+            identifier (str): <p>The connection function's identifier.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The connection function's stage.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4339,7 +4339,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a connection group.</p>
 
         Args:
-            identifier: <p>The ID, name, or Amazon Resource Name (ARN) of the connection group.</p>
+            identifier (str): <p>The ID, name, or Amazon Resource Name (ARN) of the connection group.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4386,7 +4386,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a connection group by using the endpoint that you specify.</p>
 
         Args:
-            routing_endpoint: <p>The routing endpoint for the target connection group, such as d111111abcdef8.cloudfront.net.</p>
+            routing_endpoint (str): <p>The routing endpoint for the target connection group, such as d111111abcdef8.cloudfront.net.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4433,7 +4433,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a continuous deployment policy, including metadata (the policy's identifier and the date and time when the policy was last modified).</p>
 
         Args:
-            id: <p>The identifier of the continuous deployment policy that you are getting.</p>
+            id (str): <p>The identifier of the continuous deployment policy that you are getting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4480,7 +4480,7 @@ class AsyncCloudFrontClient:
         """<p>Gets configuration information about a continuous deployment policy.</p>
 
         Args:
-            id: <p>The identifier of the continuous deployment policy whose configuration you are getting.</p>
+            id (str): <p>The identifier of the continuous deployment policy whose configuration you are getting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4527,7 +4527,7 @@ class AsyncCloudFrontClient:
         """<p>Get the information about a distribution.</p>
 
         Args:
-            id: <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
+            id (str): <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4587,10 +4587,10 @@ class AsyncCloudFrontClient:
         """Wait until a distribution is deployed.
 
         Args:
-            id: <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4631,7 +4631,7 @@ class AsyncCloudFrontClient:
         """<p>Get the configuration information about a distribution.</p>
 
         Args:
-            id: <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
+            id (str): <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4690,7 +4690,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a distribution tenant.</p>
 
         Args:
-            identifier: <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
+            identifier (str): <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4737,7 +4737,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a distribution tenant by the associated domain.</p>
 
         Args:
-            domain: <p>A domain name associated with the target distribution tenant.</p>
+            domain (str): <p>A domain name associated with the target distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4784,7 +4784,7 @@ class AsyncCloudFrontClient:
         """<p>Get the field-level encryption configuration information.</p>
 
         Args:
-            id: <p>Request the ID for the field-level encryption configuration information.</p>
+            id (str): <p>Request the ID for the field-level encryption configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4831,7 +4831,7 @@ class AsyncCloudFrontClient:
         """<p>Get the field-level encryption configuration information.</p>
 
         Args:
-            id: <p>Request the ID for the field-level encryption configuration information.</p>
+            id (str): <p>Request the ID for the field-level encryption configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4878,7 +4878,7 @@ class AsyncCloudFrontClient:
         """<p>Get the field-level encryption profile information.</p>
 
         Args:
-            id: <p>Get the ID for the field-level encryption profile information.</p>
+            id (str): <p>Get the ID for the field-level encryption profile information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4925,7 +4925,7 @@ class AsyncCloudFrontClient:
         """<p>Get the field-level encryption profile configuration information.</p>
 
         Args:
-            id: <p>Get the ID for the field-level encryption profile configuration information.</p>
+            id (str): <p>Get the ID for the field-level encryption profile configuration information.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -4973,8 +4973,8 @@ class AsyncCloudFrontClient:
         """<p>Gets the code of a CloudFront function. To get configuration information and metadata about a function, use <code>DescribeFunction</code>.</p> <p>To get a function's code, you must provide the function's name and stage. To get these values, you can use <code>ListFunctions</code>.</p>
 
         Args:
-            name: <p>The name of the function whose code you are getting.</p>
-            stage: <p>The function's stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
+            name (str): <p>The name of the function whose code you are getting.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The function's stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
 
         Raises:
             capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists: <p>The function does not exist.</p>
@@ -5032,8 +5032,8 @@ class AsyncCloudFrontClient:
         """<p>Get the information about an invalidation.</p>
 
         Args:
-            distribution_id: <p>The distribution's ID.</p>
-            id: <p>The identifier for the invalidation request, for example, <code>IDFDVBD632BHDS5</code>.</p>
+            distribution_id (str): <p>The distribution's ID.</p>
+            id (str): <p>The identifier for the invalidation request, for example, <code>IDFDVBD632BHDS5</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5086,11 +5086,11 @@ class AsyncCloudFrontClient:
         """Wait until an invalidation has completed.
 
         Args:
-            distribution_id: <p>The distribution's ID.</p>
-            id: <p>The identifier for the invalidation request, for example, <code>IDFDVBD632BHDS5</code>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            distribution_id (str): <p>The distribution's ID.</p>
+            id (str): <p>The identifier for the invalidation request, for example, <code>IDFDVBD632BHDS5</code>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5134,8 +5134,8 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a specific invalidation for a distribution tenant.</p>
 
         Args:
-            distribution_tenant_id: <p>The ID of the distribution tenant.</p>
-            id: <p>The ID of the invalidation to retrieve.</p>
+            distribution_tenant_id (str): <p>The ID of the distribution tenant.</p>
+            id (str): <p>The ID of the invalidation to retrieve.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5188,11 +5188,11 @@ class AsyncCloudFrontClient:
         """Wait until an invalidation for distribution tenant has completed.
 
         Args:
-            distribution_tenant_id: <p>The ID of the distribution tenant.</p>
-            id: <p>The ID of the invalidation to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            distribution_tenant_id (str): <p>The ID of the distribution tenant.</p>
+            id (str): <p>The ID of the invalidation to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5237,7 +5237,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a key group, including the date and time when the key group was last modified.</p> <p>To get a key group, you must provide the key group's identifier. If the key group is referenced in a distribution's cache behavior, you can get the key group's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the key group is not referenced in a cache behavior, you can get the identifier using <code>ListKeyGroups</code>.</p>
 
         Args:
-            id: <p>The identifier of the key group that you are getting. To get the identifier, use <code>ListKeyGroups</code>.</p>
+            id (str): <p>The identifier of the key group that you are getting. To get the identifier, use <code>ListKeyGroups</code>.</p>
 
         Raises:
             capo_cloudfront.errors.no_such_resource.NoSuchResource: <p>A resource that was specified is not valid.</p>
@@ -5283,7 +5283,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a key group configuration.</p> <p>To get a key group configuration, you must provide the key group's identifier. If the key group is referenced in a distribution's cache behavior, you can get the key group's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the key group is not referenced in a cache behavior, you can get the identifier using <code>ListKeyGroups</code>.</p>
 
         Args:
-            id: <p>The identifier of the key group whose configuration you are getting. To get the identifier, use <code>ListKeyGroups</code>.</p>
+            id (str): <p>The identifier of the key group whose configuration you are getting. To get the identifier, use <code>ListKeyGroups</code>.</p>
 
         Raises:
             capo_cloudfront.errors.no_such_resource.NoSuchResource: <p>A resource that was specified is not valid.</p>
@@ -5329,7 +5329,7 @@ class AsyncCloudFrontClient:
         """<p>Gets details about the CloudFront managed ACM certificate.</p>
 
         Args:
-            identifier: <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
+            identifier (str): <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5376,7 +5376,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about whether additional CloudWatch metrics are enabled for the specified CloudFront distribution.</p>
 
         Args:
-            distribution_id: <p>The ID of the distribution that you are getting metrics information for.</p>
+            distribution_id (str): <p>The ID of the distribution that you are getting metrics information for.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5425,7 +5425,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a CloudFront origin access control, including its unique identifier.</p>
 
         Args:
-            id: <p>The unique identifier of the origin access control.</p>
+            id (str): <p>The unique identifier of the origin access control.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5472,7 +5472,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a CloudFront origin access control configuration.</p>
 
         Args:
-            id: <p>The unique identifier of the origin access control.</p>
+            id (str): <p>The unique identifier of the origin access control.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5519,7 +5519,7 @@ class AsyncCloudFrontClient:
         """<p>Gets an origin request policy, including the following metadata:</p> <ul> <li> <p>The policy's identifier.</p> </li> <li> <p>The date and time when the policy was last modified.</p> </li> </ul> <p>To get an origin request policy, you must provide the policy's identifier. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the origin request policy. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
+            id (str): <p>The unique identifier for the origin request policy. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5566,7 +5566,7 @@ class AsyncCloudFrontClient:
         """<p>Gets an origin request policy configuration.</p> <p>To get an origin request policy configuration, you must provide the policy's identifier. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
 
         Args:
-            id: <p>The unique identifier for the origin request policy. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
+            id (str): <p>The unique identifier for the origin request policy. If the origin request policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the origin request policy is not attached to a cache behavior, you can get the identifier using <code>ListOriginRequestPolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5613,7 +5613,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a public key.</p>
 
         Args:
-            id: <p>The identifier of the public key you are getting.</p>
+            id (str): <p>The identifier of the public key you are getting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5660,7 +5660,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a public key configuration.</p>
 
         Args:
-            id: <p>The identifier of the public key whose configuration you are getting.</p>
+            id (str): <p>The identifier of the public key whose configuration you are getting.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5708,8 +5708,8 @@ class AsyncCloudFrontClient:
         """<p>Gets a real-time log configuration.</p> <p>To get a real-time log configuration, you can provide the configuration's name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to get.</p>
 
         Args:
-            name: <p>The name of the real-time log configuration to get.</p>
-            arn: <p>The Amazon Resource Name (ARN) of the real-time log configuration to get.</p>
+            name (str, optional): <p>The name of the real-time log configuration to get.</p>
+            arn (str, optional): <p>The Amazon Resource Name (ARN) of the real-time log configuration to get.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5759,7 +5759,7 @@ class AsyncCloudFrontClient:
         """<p>Retrieves the resource policy for the specified CloudFront resource that you own and have shared.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the CloudFront resource that is associated with the resource policy.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the CloudFront resource that is associated with the resource policy.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5808,7 +5808,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a response headers policy, including metadata (the policy's identifier and the date and time when the policy was last modified).</p> <p>To get a response headers policy, you must provide the policy's identifier. If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
 
         Args:
-            id: <p>The identifier for the response headers policy.</p> <p>If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
+            id (str): <p>The identifier for the response headers policy.</p> <p>If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5855,7 +5855,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a response headers policy configuration.</p> <p>To get a response headers policy configuration, you must provide the policy's identifier. If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
 
         Args:
-            id: <p>The identifier for the response headers policy.</p> <p>If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
+            id (str): <p>The identifier for the response headers policy.</p> <p>If the response headers policy is attached to a distribution's cache behavior, you can get the policy's identifier using <code>ListDistributions</code> or <code>GetDistribution</code>. If the response headers policy is not attached to a cache behavior, you can get the identifier using <code>ListResponseHeadersPolicies</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5902,7 +5902,7 @@ class AsyncCloudFrontClient:
         """<p>Gets information about a specified RTMP distribution, including the distribution configuration.</p>
 
         Args:
-            id: <p>The streaming distribution's ID.</p>
+            id (str): <p>The streaming distribution's ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -5952,10 +5952,10 @@ class AsyncCloudFrontClient:
         """Wait until a streaming distribution is deployed.
 
         Args:
-            id: <p>The streaming distribution's ID.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The streaming distribution's ID.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5998,7 +5998,7 @@ class AsyncCloudFrontClient:
         """<p>Get the configuration information about a streaming distribution.</p>
 
         Args:
-            id: <p>The streaming distribution's ID.</p>
+            id (str): <p>The streaming distribution's ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6045,7 +6045,7 @@ class AsyncCloudFrontClient:
         """<p>Gets a trust store.</p>
 
         Args:
-            identifier: <p>The trust store's identifier.</p>
+            identifier (str): <p>The trust store's identifier.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6093,7 +6093,7 @@ class AsyncCloudFrontClient:
         """<p>Get the details of an Amazon CloudFront VPC origin.</p>
 
         Args:
-            id: <p>The VPC origin ID.</p>
+            id (str): <p>The VPC origin ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6149,8 +6149,8 @@ class AsyncCloudFrontClient:
         """<p>Lists your Anycast static IP lists.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of Anycast static IP lists that you want returned in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of Anycast static IP lists that you want returned in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6205,9 +6205,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of cache policies.</p> <p>You can optionally apply a filter to return only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            type: <p>A filter to return only the specified kinds of cache policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Returns only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Returns only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of cache policies. The response includes cache policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of cache policies that you want in the response.</p>
+            type (capo_cloudfront.types.cache_policy_type.CachePolicyType, optional): <p>A filter to return only the specified kinds of cache policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Returns only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Returns only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of cache policies. The response includes cache policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of cache policies that you want in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6260,8 +6260,8 @@ class AsyncCloudFrontClient:
         """<p>Lists origin access identities.</p>
 
         Args:
-            marker: <p>Use this when paginating results to indicate where to begin in your list of origin access identities. The results include identities in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last identity on that page).</p>
-            max_items: <p>The maximum number of origin access identities you want in the response body.</p>
+            marker (str, optional): <p>Use this when paginating results to indicate where to begin in your list of origin access identities. The results include identities in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last identity on that page).</p>
+            max_items (int, optional): <p>The maximum number of origin access identities you want in the response body.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -6340,10 +6340,10 @@ class AsyncCloudFrontClient:
         """<note> <p>The <code>ListConflictingAliases</code> API operation only supports standard distributions. To list domain conflicts for both standard distributions and distribution tenants, we recommend that you use the <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDomainConflicts.html">ListDomainConflicts</a> API operation instead.</p> </note> <p>Gets a list of aliases that conflict or overlap with the provided alias, and the associated CloudFront standard distribution and Amazon Web Services accounts for each conflicting alias. An alias is commonly known as a custom domain or vanity domain. It can also be called a CNAME or alternate domain name.</p> <p>In the returned list, the standard distribution and account IDs are partially hidden, which allows you to identify the standard distribution and accounts that you own, and helps to protect the information of ones that you don't own.</p> <p>Use this operation to find aliases that are in use in CloudFront that conflict or overlap with the provided alias. For example, if you provide <code>www.example.com</code> as input, the returned list can include <code>www.example.com</code> and the overlapping wildcard alternate domain name (<code>*.example.com</code>), if they exist. If you provide <code>*.example.com</code> as input, the returned list can include <code>*.example.com</code> and any alternate domain names covered by that wildcard (for example, <code>www.example.com</code>, <code>test.example.com</code>, <code>dev.example.com</code>, and so on), if they exist.</p> <p>To list conflicting aliases, specify the alias to search and the ID of a standard distribution in your account that has an attached TLS certificate that includes the provided alias. For more information, including how to set up the standard distribution and certificate, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-move">Moving an alternate domain name to a different standard distribution or distribution tenant</a> in the <i>Amazon CloudFront Developer Guide</i>.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            distribution_id: <p>The ID of a standard distribution in your account that has an attached TLS certificate that includes the provided alias.</p>
-            alias: <p>The alias (also called a CNAME) to search for conflicting aliases.</p>
-            marker: <p>Use this field when paginating results to indicate where to begin in the list of conflicting aliases. The response includes conflicting aliases in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of conflicting aliases that you want in the response.</p>
+            distribution_id (str): <p>The ID of a standard distribution in your account that has an attached TLS certificate that includes the provided alias.</p>
+            alias (str): <p>The alias (also called a CNAME) to search for conflicting aliases.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in the list of conflicting aliases. The response includes conflicting aliases in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of conflicting aliases that you want in the response.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -6397,9 +6397,9 @@ class AsyncCloudFrontClient:
         """<p>Lists connection functions.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of connection functions that you want returned in the response.</p>
-            stage: <p>The connection function's stage.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of connection functions that you want returned in the response.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The connection function's stage.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6481,9 +6481,9 @@ class AsyncCloudFrontClient:
         """<p>Lists the connection groups in your Amazon Web Services account.</p>
 
         Args:
-            association_filter: <p>Filter by associated Anycast IP list ID.</p>
-            marker: <p>The marker for the next set of connection groups to retrieve.</p>
-            max_items: <p>The maximum number of connection groups to return.</p>
+            association_filter (capo_cloudfront.types.connection_group_association_filter.ConnectionGroupAssociationFilter, optional): <p>Filter by associated Anycast IP list ID.</p>
+            marker (str, optional): <p>The marker for the next set of connection groups to retrieve.</p>
+            max_items (int, optional): <p>The maximum number of connection groups to return.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6562,8 +6562,8 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of the continuous deployment policies in your Amazon Web Services account.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of continuous deployment policies. The response includes policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of continuous deployment policies that you want returned in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of continuous deployment policies. The response includes policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of continuous deployment policies that you want returned in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6614,8 +6614,8 @@ class AsyncCloudFrontClient:
         """<p>List CloudFront distributions.</p>
 
         Args:
-            marker: <p>Use this when paginating results to indicate where to begin in your list of distributions. The results include distributions in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last distribution on that page).</p>
-            max_items: <p>The maximum number of distributions you want in the response body.</p>
+            marker (str, optional): <p>Use this when paginating results to indicate where to begin in your list of distributions. The results include distributions in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last distribution on that page).</p>
+            max_items (int, optional): <p>The maximum number of distributions you want in the response body.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -6699,9 +6699,9 @@ class AsyncCloudFrontClient:
         """<p>Lists the distributions in your account that are associated with the specified <code>AnycastIpListId</code>.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distributions that you want returned in the response.</p>
-            anycast_ip_list_id: <p>The ID of the Anycast static IP list.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distributions that you want returned in the response.</p>
+            anycast_ip_list_id (str): <p>The ID of the Anycast static IP list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6768,9 +6768,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified cache policy.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distribution IDs that you want in the response.</p>
-            cache_policy_id: <p>The ID of the cache policy whose associated distribution IDs you want to list.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distribution IDs that you want in the response.</p>
+            cache_policy_id (str): <p>The ID of the cache policy whose associated distribution IDs you want to list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6824,9 +6824,9 @@ class AsyncCloudFrontClient:
         """<p>Lists distributions by connection function.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distributions that you want returned in the response.</p>
-            connection_function_identifier: <p>The distributions by connection function identifier.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distributions that you want returned in the response.</p>
+            connection_function_identifier (str): <p>The distributions by connection function identifier.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -6918,9 +6918,9 @@ class AsyncCloudFrontClient:
         """<p>Lists the distributions by the connection mode that you specify.</p>
 
         Args:
-            marker: <p> The marker for the next set of distributions to retrieve.</p>
-            max_items: <p>The maximum number of distributions to return.</p>
-            connection_mode: <p>This field specifies whether the connection mode is through a standard distribution (direct) or a multi-tenant distribution with distribution tenants (tenant-only).</p>
+            marker (str, optional): <p> The marker for the next set of distributions to retrieve.</p>
+            max_items (int, optional): <p>The maximum number of distributions to return.</p>
+            connection_mode (capo_cloudfront.types.connection_mode.ConnectionMode): <p>This field specifies whether the connection mode is through a standard distribution (direct) or a multi-tenant distribution with distribution tenants (tenant-only).</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7011,9 +7011,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of distribution IDs for distributions that have a cache behavior that references the specified key group.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distribution IDs that you want in the response.</p>
-            key_group_id: <p>The ID of the key group whose associated distribution IDs you are listing.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distribution IDs that you want in the response.</p>
+            key_group_id (str): <p>The ID of the key group whose associated distribution IDs you are listing.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7066,9 +7066,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified origin request policy.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distribution IDs that you want in the response.</p>
-            origin_request_policy_id: <p>The ID of the origin request policy whose associated distribution IDs you want to list.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distribution IDs that you want in the response.</p>
+            origin_request_policy_id (str): <p>The ID of the origin request policy whose associated distribution IDs you want to list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7123,9 +7123,9 @@ class AsyncCloudFrontClient:
         """<p>Lists the CloudFront distributions that are associated with the specified resource that you own.</p>
 
         Args:
-            resource_arn: <p>The ARN of the CloudFront resource that you've shared with other Amazon Web Services accounts.</p>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distributions. The response includes distributions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distributions to return.</p>
+            resource_arn (str): <p>The ARN of the CloudFront resource that you've shared with other Amazon Web Services accounts.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distributions. The response includes distributions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distributions to return.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7183,10 +7183,10 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of distributions that have a cache behavior that's associated with the specified real-time log configuration.</p> <p>You can specify the real-time log configuration by its name or its Amazon Resource Name (ARN). You must provide at least one. If you provide both, CloudFront uses the name to identify the real-time log configuration to list distributions for.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distributions. The response includes distributions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distributions that you want in the response.</p>
-            realtime_log_config_name: <p>The name of the real-time log configuration whose associated distributions you want to list.</p>
-            realtime_log_config_arn: <p>The Amazon Resource Name (ARN) of the real-time log configuration whose associated distributions you want to list.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distributions. The response includes distributions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distributions that you want in the response.</p>
+            realtime_log_config_name (str, optional): <p>The name of the real-time log configuration whose associated distributions you want to list.</p>
+            realtime_log_config_arn (str, optional): <p>The Amazon Resource Name (ARN) of the real-time log configuration whose associated distributions you want to list.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7252,9 +7252,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of distribution IDs for distributions that have a cache behavior that's associated with the specified response headers policy.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distribution IDs that you want to get in the response.</p>
-            response_headers_policy_id: <p>The ID of the response headers policy whose associated distribution IDs you want to list.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of distribution IDs. The response includes distribution IDs in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distribution IDs that you want to get in the response.</p>
+            response_headers_policy_id (str): <p>The ID of the response headers policy whose associated distribution IDs you want to list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7309,9 +7309,9 @@ class AsyncCloudFrontClient:
         """<p>Lists distributions by trust store.</p>
 
         Args:
-            trust_store_identifier: <p>The distributions by trust store identifier.</p>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of distributions that you want returned in the response.</p>
+            trust_store_identifier (str): <p>The distributions by trust store identifier.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of distributions that you want returned in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7403,9 +7403,9 @@ class AsyncCloudFrontClient:
         """<p>List CloudFront distributions by their VPC origin ID.</p>
 
         Args:
-            marker: <p>The marker associated with the VPC origin distributions list.</p>
-            max_items: <p>The maximum number of items included in the list.</p>
-            vpc_origin_id: <p>The VPC origin ID.</p>
+            marker (str, optional): <p>The marker associated with the VPC origin distributions list.</p>
+            max_items (int, optional): <p>The maximum number of items included in the list.</p>
+            vpc_origin_id (str): <p>The VPC origin ID.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7466,9 +7466,9 @@ class AsyncCloudFrontClient:
         """<p>List the distributions that are associated with a specified WAF web ACL.</p>
 
         Args:
-            marker: <p>Use <code>Marker</code> and <code>MaxItems</code> to control pagination of results. If you have more than <code>MaxItems</code> distributions that satisfy the request, the response includes a <code>NextMarker</code> element. To get the next page of results, submit another request. For the value of <code>Marker</code>, specify the value of <code>NextMarker</code> from the last response. (For the first request, omit <code>Marker</code>.)</p>
-            max_items: <p>The maximum number of distributions that you want CloudFront to return in the response body. The maximum and default values are both 100.</p>
-            web_acl_id: <p>The ID of the WAF web ACL that you want to list the associated distributions. If you specify "null" for the ID, the request returns a list of the distributions that aren't associated with a web ACL. </p> <p>For WAFV2, this is the ARN of the web ACL, such as <code>arn:aws:wafv2:us-east-1:123456789012:global/webacl/ExampleWebACL/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>.</p> <p>For WAF Classic, this is the ID of the web ACL, such as <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>.</p>
+            marker (str, optional): <p>Use <code>Marker</code> and <code>MaxItems</code> to control pagination of results. If you have more than <code>MaxItems</code> distributions that satisfy the request, the response includes a <code>NextMarker</code> element. To get the next page of results, submit another request. For the value of <code>Marker</code>, specify the value of <code>NextMarker</code> from the last response. (For the first request, omit <code>Marker</code>.)</p>
+            max_items (int, optional): <p>The maximum number of distributions that you want CloudFront to return in the response body. The maximum and default values are both 100.</p>
+            web_acl_id (str): <p>The ID of the WAF web ACL that you want to list the associated distributions. If you specify "null" for the ID, the request returns a list of the distributions that aren't associated with a web ACL. </p> <p>For WAFV2, this is the ARN of the web ACL, such as <code>arn:aws:wafv2:us-east-1:123456789012:global/webacl/ExampleWebACL/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>.</p> <p>For WAF Classic, this is the ID of the web ACL, such as <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7535,8 +7535,8 @@ class AsyncCloudFrontClient:
         """<p>Lists the distribution tenants in your Amazon Web Services account.</p>
 
         Args:
-            marker: <p>The marker for the next set of results.</p>
-            max_items: <p>The maximum number of distribution tenants to return.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            max_items (int, optional): <p>The maximum number of distribution tenants to return.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7617,10 +7617,10 @@ class AsyncCloudFrontClient:
         """<p>Lists distribution tenants by the customization that you specify.</p> <p>You must specify either the <code>CertificateArn</code> parameter or <code>WebACLArn</code> parameter, but not both in the same request.</p>
 
         Args:
-            web_acl_arn: <p>Filter by the ARN of the associated WAF web ACL.</p>
-            certificate_arn: <p>Filter by the ARN of the associated ACM certificate.</p>
-            marker: <p>The marker for the next set of results.</p>
-            max_items: <p>The maximum number of distribution tenants to return by the specified customization.</p>
+            web_acl_arn (str, optional): <p>Filter by the ARN of the associated WAF web ACL.</p>
+            certificate_arn (str, optional): <p>Filter by the ARN of the associated ACM certificate.</p>
+            marker (str, optional): <p>The marker for the next set of results.</p>
+            max_items (int, optional): <p>The maximum number of distribution tenants to return by the specified customization.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7703,10 +7703,10 @@ class AsyncCloudFrontClient:
         """<note> <p>We recommend that you use the <code>ListDomainConflicts</code> API operation to check for domain conflicts, as it supports both standard distributions and distribution tenants. <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListConflictingAliases.html">ListConflictingAliases</a> performs similar checks but only supports standard distributions.</p> </note> <p>Lists existing domain associations that conflict with the domain that you specify.</p> <p>You can use this API operation to identify potential domain conflicts when moving domains between standard distributions and/or distribution tenants. Domain conflicts must be resolved first before they can be moved. </p> <p>For example, if you provide <code>www.example.com</code> as input, the returned list can include <code>www.example.com</code> and the overlapping wildcard alternate domain name (<code>*.example.com</code>), if they exist. If you provide <code>*.example.com</code> as input, the returned list can include <code>*.example.com</code> and any alternate domain names covered by that wildcard (for example, <code>www.example.com</code>, <code>test.example.com</code>, <code>dev.example.com</code>, and so on), if they exist.</p> <p>To list conflicting domains, specify the following:</p> <ul> <li> <p>The domain to search for</p> </li> <li> <p>The ID of a standard distribution or distribution tenant in your account that has an attached TLS certificate, which covers the specified domain</p> </li> </ul> <p>For more information, including how to set up the standard distribution or distribution tenant, and the certificate, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-move">Moving an alternate domain name to a different standard distribution or distribution tenant</a> in the <i>Amazon CloudFront Developer Guide</i>.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            domain: <p>The domain to check for conflicts.</p>
-            domain_control_validation_resource: <p>The distribution resource identifier. This can be the standard distribution or distribution tenant that has a valid certificate, which covers the domain that you specify.</p>
-            max_items: <p>The maximum number of domain conflicts to return.</p>
-            marker: <p>The marker for the next set of domain conflicts.</p>
+            domain (str): <p>The domain to check for conflicts.</p>
+            domain_control_validation_resource (capo_cloudfront.types.distribution_resource_id.DistributionResourceId): <p>The distribution resource identifier. This can be the standard distribution or distribution tenant that has a valid certificate, which covers the domain that you specify.</p>
+            max_items (int, optional): <p>The maximum number of domain conflicts to return.</p>
+            marker (str, optional): <p>The marker for the next set of domain conflicts.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -7786,8 +7786,8 @@ class AsyncCloudFrontClient:
         """<p>List all field-level encryption configurations that have been created in CloudFront for this account.</p>
 
         Args:
-            marker: <p>Use this when paginating results to indicate where to begin in your list of configurations. The results include configurations in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last configuration on that page).</p>
-            max_items: <p>The maximum number of field-level encryption configurations you want in the response body.</p>
+            marker (str, optional): <p>Use this when paginating results to indicate where to begin in your list of configurations. The results include configurations in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last configuration on that page).</p>
+            max_items (int, optional): <p>The maximum number of field-level encryption configurations you want in the response body.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7836,8 +7836,8 @@ class AsyncCloudFrontClient:
         """<p>Request a list of field-level encryption profiles that have been created in CloudFront for this account.</p>
 
         Args:
-            marker: <p>Use this when paginating results to indicate where to begin in your list of profiles. The results include profiles in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last profile on that page).</p>
-            max_items: <p>The maximum number of field-level encryption profiles you want in the response body. </p>
+            marker (str, optional): <p>Use this when paginating results to indicate where to begin in your list of profiles. The results include profiles in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last profile on that page).</p>
+            max_items (int, optional): <p>The maximum number of field-level encryption profiles you want in the response body. </p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7887,9 +7887,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of all CloudFront functions in your Amazon Web Services account.</p> <p>You can optionally apply a filter to return only the functions that are in the specified stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of functions. The response includes functions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of functions that you want in the response.</p>
-            stage: <p>An optional filter to return only the functions that are in the specified stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of functions. The response includes functions in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of functions that you want in the response.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>An optional filter to return only the functions that are in the specified stage, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -7942,9 +7942,9 @@ class AsyncCloudFrontClient:
         """<p>Lists invalidation batches.</p>
 
         Args:
-            distribution_id: <p>The distribution's ID.</p>
-            marker: <p>Use this parameter when paginating results to indicate where to begin in your list of invalidation batches. Because the results are returned in decreasing order from most recent to oldest, the most recent results are on the first page, the second page will contain earlier results, and so on. To get the next page of results, set <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response. This value is the same as the ID of the last invalidation batch on that page.</p>
-            max_items: <p>The maximum number of invalidation batches that you want in the response body.</p>
+            distribution_id (str): <p>The distribution's ID.</p>
+            marker (str, optional): <p>Use this parameter when paginating results to indicate where to begin in your list of invalidation batches. Because the results are returned in decreasing order from most recent to oldest, the most recent results are on the first page, the second page will contain earlier results, and so on. To get the next page of results, set <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response. This value is the same as the ID of the last invalidation batch on that page.</p>
+            max_items (int, optional): <p>The maximum number of invalidation batches that you want in the response body.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8024,9 +8024,9 @@ class AsyncCloudFrontClient:
         """<p>Lists the invalidations for a distribution tenant.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant.</p>
-            marker: <p>Use this parameter when paginating results to indicate where to begin in your list of invalidation batches. Because the results are returned in decreasing order from most recent to oldest, the most recent results are on the first page, the second page will contain earlier results, and so on. To get the next page of results, set <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response. This value is the same as the ID of the last invalidation batch on that page.</p>
-            max_items: <p>The maximum number of invalidations to return for the distribution tenant.</p>
+            id (str): <p>The ID of the distribution tenant.</p>
+            marker (str, optional): <p>Use this parameter when paginating results to indicate where to begin in your list of invalidation batches. Because the results are returned in decreasing order from most recent to oldest, the most recent results are on the first page, the second page will contain earlier results, and so on. To get the next page of results, set <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response. This value is the same as the ID of the last invalidation batch on that page.</p>
+            max_items (int, optional): <p>The maximum number of invalidations to return for the distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8105,8 +8105,8 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of key groups.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of key groups. The response includes key groups in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of key groups that you want in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of key groups. The response includes key groups in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of key groups that you want in the response.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -8156,9 +8156,9 @@ class AsyncCloudFrontClient:
         """<p>Specifies the key value stores to list.</p>
 
         Args:
-            marker: <p>The marker associated with the key value stores list.</p>
-            max_items: <p>The maximum number of items in the key value stores list.</p>
-            status: <p>The status of the request for the key value stores list.</p>
+            marker (str, optional): <p>The marker associated with the key value stores list.</p>
+            max_items (int, optional): <p>The maximum number of items in the key value stores list.</p>
+            status (str, optional): <p>The status of the request for the key value stores list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8243,8 +8243,8 @@ class AsyncCloudFrontClient:
         """<p>Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Services account.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send another request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the next request.</p> <note> <p>If you're not using origin access controls for your Amazon Web Services account, the <code>ListOriginAccessControls</code> operation doesn't return the <code>Items</code> element in the response.</p> </note>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of origin access controls. The response includes the items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of origin access controls that you want in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of origin access controls. The response includes the items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of origin access controls that you want in the response.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -8320,9 +8320,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of origin request policies.</p> <p>You can optionally apply a filter to return only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            type: <p>A filter to return only the specified kinds of origin request policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Returns only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Returns only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of origin request policies. The response includes origin request policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of origin request policies that you want in the response.</p>
+            type (capo_cloudfront.types.origin_request_policy_type.OriginRequestPolicyType, optional): <p>A filter to return only the specified kinds of origin request policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Returns only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Returns only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of origin request policies. The response includes origin request policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of origin request policies that you want in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8375,8 +8375,8 @@ class AsyncCloudFrontClient:
         """<p>List all public keys that have been added to CloudFront for this account.</p>
 
         Args:
-            marker: <p>Use this when paginating results to indicate where to begin in your list of public keys. The results include public keys in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last public key on that page).</p>
-            max_items: <p>The maximum number of public keys you want in the response body.</p>
+            marker (str, optional): <p>Use this when paginating results to indicate where to begin in your list of public keys. The results include public keys in the list that occur after the marker. To get the next page of results, set the <code>Marker</code> to the value of the <code>NextMarker</code> from the current page's response (which is also the ID of the last public key on that page).</p>
+            max_items (int, optional): <p>The maximum number of public keys you want in the response body.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -8447,8 +8447,8 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of real-time log configurations.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            max_items: <p>The maximum number of real-time log configurations that you want in the response.</p>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of real-time log configurations. The response includes real-time log configurations in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of real-time log configurations that you want in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of real-time log configurations. The response includes real-time log configurations in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8502,9 +8502,9 @@ class AsyncCloudFrontClient:
         """<p>Gets a list of response headers policies.</p> <p>You can optionally apply a filter to get only the managed policies created by Amazon Web Services, or only the custom policies created in your Amazon Web Services account.</p> <p>You can optionally specify the maximum number of items to receive in the response. If the total number of items in the list exceeds the maximum that you specify, or the default maximum, the response is paginated. To get the next page of items, send a subsequent request that specifies the <code>NextMarker</code> value from the current response as the <code>Marker</code> value in the subsequent request.</p>
 
         Args:
-            type: <p>A filter to get only the specified kind of response headers policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Gets only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Gets only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
-            marker: <p>Use this field when paginating results to indicate where to begin in your list of response headers policies. The response includes response headers policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of response headers policies that you want to get in the response.</p>
+            type (capo_cloudfront.types.response_headers_policy_type.ResponseHeadersPolicyType, optional): <p>A filter to get only the specified kind of response headers policies. Valid values are:</p> <ul> <li> <p> <code>managed</code> – Gets only the managed policies created by Amazon Web Services.</p> </li> <li> <p> <code>custom</code> – Gets only the custom policies created in your Amazon Web Services account.</p> </li> </ul>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list of response headers policies. The response includes response headers policies in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of response headers policies that you want to get in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8557,8 +8557,8 @@ class AsyncCloudFrontClient:
         """<p>List streaming distributions.</p>
 
         Args:
-            marker: <p>The value that you provided for the <code>Marker</code> request parameter.</p>
-            max_items: <p>The value that you provided for the <code>MaxItems</code> request parameter.</p>
+            marker (str, optional): <p>The value that you provided for the <code>Marker</code> request parameter.</p>
+            max_items (int, optional): <p>The value that you provided for the <code>MaxItems</code> request parameter.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -8632,7 +8632,7 @@ class AsyncCloudFrontClient:
         """<p>List tags for a CloudFront resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/tagging.html">Tagging a distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            resource: <p>An ARN of a CloudFront resource.</p>
+            resource (str): <p>An ARN of a CloudFront resource.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8682,8 +8682,8 @@ class AsyncCloudFrontClient:
         """<p>Lists trust stores.</p>
 
         Args:
-            marker: <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
-            max_items: <p>The maximum number of trust stores that you want returned in the response.</p>
+            marker (str, optional): <p>Use this field when paginating results to indicate where to begin in your list. The response includes items in the list that occur after the marker. To get the next page of the list, set this field's value to the value of <code>NextMarker</code> from the current page's response.</p>
+            max_items (int, optional): <p>The maximum number of trust stores that you want returned in the response.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8756,8 +8756,8 @@ class AsyncCloudFrontClient:
         """<p>List the CloudFront VPC origins in your account.</p>
 
         Args:
-            marker: <p>The marker associated with the VPC origins list.</p>
-            max_items: <p>The maximum number of items included in the list.</p>
+            marker (str, optional): <p>The marker associated with the VPC origins list.</p>
+            max_items (int, optional): <p>The maximum number of items included in the list.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8815,8 +8815,8 @@ class AsyncCloudFrontClient:
         """<p>Publishes a connection function.</p>
 
         Args:
-            id: <p>The connection function ID.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the connection function.</p>
+            id (str): <p>The connection function ID.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the connection function.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8869,8 +8869,8 @@ class AsyncCloudFrontClient:
         """<p>Publishes a CloudFront function by copying the function code from the <code>DEVELOPMENT</code> stage to <code>LIVE</code>. This automatically updates all cache behaviors that are using this function to use the newly published copy in the <code>LIVE</code> stage.</p> <p>When a function is published to the <code>LIVE</code> stage, you can attach the function to a distribution's cache behavior, using the function's Amazon Resource Name (ARN).</p> <p>To publish a function, you must provide the function's name and version (<code>ETag</code> value). To get these values, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
 
         Args:
-            name: <p>The name of the function that you are publishing.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the function that you are publishing, which you can get using <code>DescribeFunction</code>.</p>
+            name (str): <p>The name of the function that you are publishing.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the function that you are publishing, which you can get using <code>DescribeFunction</code>.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -8922,8 +8922,8 @@ class AsyncCloudFrontClient:
         """<p>Creates a resource control policy for a given CloudFront resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the CloudFront resource for which the policy is being created.</p>
-            policy_document: <p>The JSON-formatted resource policy to create.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the CloudFront resource for which the policy is being created.</p>
+            policy_document (str): <p>The JSON-formatted resource policy to create.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -8976,8 +8976,8 @@ class AsyncCloudFrontClient:
         """<p>Add tags to a CloudFront resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/tagging.html">Tagging a distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            resource: <p>An ARN of a CloudFront resource.</p>
-            tags: <p>A complex type that contains zero or more <code>Tag</code> elements.</p>
+            resource (str): <p>An ARN of a CloudFront resource.</p>
+            tags (capo_cloudfront.types.tags.Tags): <p>A complex type that contains zero or more <code>Tag</code> elements.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9028,10 +9028,10 @@ class AsyncCloudFrontClient:
         """<p>Tests a connection function.</p>
 
         Args:
-            id: <p>The connection function ID.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the connection function.</p>
-            stage: <p>The connection function stage.</p>
-            connection_object: <p>The connection object.</p>
+            id (str): <p>The connection function ID.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the connection function.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The connection function stage.</p>
+            connection_object (bytes): <p>The connection object.</p>
 
         Raises:
             capo_cloudfront.errors.entity_not_found.EntityNotFound: <p>The entity was not found.</p>
@@ -9116,10 +9116,10 @@ class AsyncCloudFrontClient:
         """<p>Tests a CloudFront function.</p> <p>To test a function, you provide an <i>event object</i> that represents an HTTP request or response that your CloudFront distribution could receive in production. CloudFront runs the function, passing it the event object that you provided, and returns the function's result (the modified event object) in the response. The response also contains function logs and error messages, if any exist. For more information about testing functions, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/managing-functions.html#test-function">Testing functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p> <p>To test a function, you provide the function's name and version (<code>ETag</code> value) along with the event object. To get the function's name and version, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
 
         Args:
-            name: <p>The name of the function that you are testing.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the function that you are testing, which you can get using <code>DescribeFunction</code>.</p>
-            stage: <p>The stage of the function that you are testing, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
-            event_object: <p>The event object to test the function with. For more information about the structure of the event object, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/managing-functions.html#test-function">Testing functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            name (str): <p>The name of the function that you are testing.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the function that you are testing, which you can get using <code>DescribeFunction</code>.</p>
+            stage (capo_cloudfront.types.function_stage.FunctionStage, optional): <p>The stage of the function that you are testing, either <code>DEVELOPMENT</code> or <code>LIVE</code>.</p>
+            event_object (bytes): <p>The event object to test the function with. For more information about the structure of the event object, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/managing-functions.html#test-function">Testing functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -9191,8 +9191,8 @@ class AsyncCloudFrontClient:
         """<p>Remove tags from a CloudFront resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/tagging.html">Tagging a distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            resource: <p>An ARN of a CloudFront resource.</p>
-            tag_keys: <p>A complex type that contains zero or more <code>Tag</code> key elements.</p>
+            resource (str): <p>An ARN of a CloudFront resource.</p>
+            tag_keys (capo_cloudfront.types.tag_keys.TagKeys): <p>A complex type that contains zero or more <code>Tag</code> key elements.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9249,10 +9249,10 @@ class AsyncCloudFrontClient:
         """<p>Updates an Anycast static IP list.</p>
 
         Args:
-            id: <p>The ID of the Anycast static IP list.</p>
-            ip_address_type: <p>The IP address type for the Anycast static IP list. You can specify one of the following options:</p> <ul> <li> <p> <code>ipv4</code> only</p> </li> <li> <p> <code>ipv6</code> only</p> </li> <li> <p> <code>dualstack</code> - Allocate a list of both IPv4 and IPv6 addresses</p> </li> </ul>
-            ipam_cidr_configs: <p>A list of IPAM CIDR configurations that specify the IP address ranges and IPAM pool settings for updating the Anycast static IP list.</p>
-            if_match: <p>The current version (ETag value) of the Anycast static IP list that you are updating.</p>
+            id (str): <p>The ID of the Anycast static IP list.</p>
+            ip_address_type (capo_cloudfront.types.ip_address_type.IpAddressType, optional): <p>The IP address type for the Anycast static IP list. You can specify one of the following options:</p> <ul> <li> <p> <code>ipv4</code> only</p> </li> <li> <p> <code>ipv6</code> only</p> </li> <li> <p> <code>dualstack</code> - Allocate a list of both IPv4 and IPv6 addresses</p> </li> </ul>
+            ipam_cidr_configs (list[capo_cloudfront.types.ipam_cidr_config.IpamCidrConfig], optional): <p>A list of IPAM CIDR configurations that specify the IP address ranges and IPAM pool settings for updating the Anycast static IP list.</p>
+            if_match (str): <p>The current version (ETag value) of the Anycast static IP list that you are updating.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9310,9 +9310,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a cache policy configuration.</p> <p>When you update a cache policy configuration, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a cache policy configuration:</p> <ol> <li> <p>Use <code>GetCachePolicyConfig</code> to get the current configuration.</p> </li> <li> <p>Locally modify the fields in the cache policy configuration that you want to update.</p> </li> <li> <p>Call <code>UpdateCachePolicy</code> by providing the entire cache policy configuration, including the fields that you modified and those that you didn't.</p> </li> </ol> <important> <p>If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the <code>Cache-Control: no-cache</code>, <code>no-store</code>, or <code>private</code> directives are present in the origin headers.</p> </important>
 
         Args:
-            cache_policy_config: <p>A cache policy configuration.</p>
-            id: <p>The unique identifier for the cache policy that you are updating. The identifier is returned in a cache behavior's <code>CachePolicyId</code> field in the response to <code>GetDistributionConfig</code>.</p>
-            if_match: <p>The version of the cache policy that you are updating. The version is returned in the cache policy's <code>ETag</code> field in the response to <code>GetCachePolicyConfig</code>.</p>
+            cache_policy_config (capo_cloudfront.types.cache_policy_config.CachePolicyConfig): <p>A cache policy configuration.</p>
+            id (str): <p>The unique identifier for the cache policy that you are updating. The identifier is returned in a cache behavior's <code>CachePolicyId</code> field in the response to <code>GetDistributionConfig</code>.</p>
+            if_match (str, optional): <p>The version of the cache policy that you are updating. The version is returned in the cache policy's <code>ETag</code> field in the response to <code>GetCachePolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9373,9 +9373,9 @@ class AsyncCloudFrontClient:
         """<p>Update an origin access identity.</p>
 
         Args:
-            cloud_front_origin_access_identity_config: <p>The identity's configuration information.</p>
-            id: <p>The identity's id.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the identity's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            cloud_front_origin_access_identity_config (capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig): <p>The identity's configuration information.</p>
+            id (str): <p>The identity's id.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the identity's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9434,9 +9434,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a connection function.</p>
 
         Args:
-            id: <p>The connection function ID.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the connection function you are updating.</p>
-            connection_function_code: <p>The connection function code.</p>
+            id (str): <p>The connection function ID.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the connection function you are updating.</p>
+            connection_function_code (bytes): <p>The connection function code.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9508,12 +9508,12 @@ class AsyncCloudFrontClient:
         """<p>Updates a connection group.</p>
 
         Args:
-            id: <p>The ID of the connection group.</p>
-            ipv6_enabled: <p>Enable IPv6 for the connection group. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the connection group that you're updating.</p>
-            anycast_ip_list_id: <p>The ID of the Anycast static IP list.</p>
-            enabled: <p>Whether the connection group is enabled.</p>
-            viewer_fallback: <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
+            id (str): <p>The ID of the connection group.</p>
+            ipv6_enabled (bool, optional): <p>Enable IPv6 for the connection group. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            if_match (str): <p>The value of the <code>ETag</code> header that you received when retrieving the connection group that you're updating.</p>
+            anycast_ip_list_id (str, optional): <p>The ID of the Anycast static IP list.</p>
+            enabled (bool, optional): <p>Whether the connection group is enabled.</p>
+            viewer_fallback (capo_cloudfront.types.viewer_fallback.ViewerFallback, optional): <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9577,9 +9577,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a continuous deployment policy. You can update a continuous deployment policy to enable or disable it, to change the percentage of traffic that it sends to the staging distribution, or to change the staging distribution that it sends traffic to.</p> <p>When you update a continuous deployment policy configuration, all the fields are updated with the values that are provided in the request. You cannot update some fields independent of others. To update a continuous deployment policy configuration:</p> <ol> <li> <p>Use <code>GetContinuousDeploymentPolicyConfig</code> to get the current configuration.</p> </li> <li> <p>Locally modify the fields in the continuous deployment policy configuration that you want to update.</p> </li> <li> <p>Use <code>UpdateContinuousDeploymentPolicy</code>, providing the entire continuous deployment policy configuration, including the fields that you modified and those that you didn't.</p> </li> </ol>
 
         Args:
-            continuous_deployment_policy_config: <p>The continuous deployment policy configuration.</p>
-            id: <p>The identifier of the continuous deployment policy that you are updating.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the continuous deployment policy that you are updating.</p>
+            continuous_deployment_policy_config (capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig): <p>The continuous deployment policy configuration.</p>
+            id (str): <p>The identifier of the continuous deployment policy that you are updating.</p>
+            if_match (str, optional): <p>The current version (<code>ETag</code> value) of the continuous deployment policy that you are updating.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9636,9 +9636,9 @@ class AsyncCloudFrontClient:
         """<p>Updates the configuration for a CloudFront distribution.</p> <p>The update process includes getting the current distribution configuration, updating it to make your changes, and then submitting an <code>UpdateDistribution</code> request to make the updates.</p> <p> <b>To update a web distribution using the CloudFront API</b> </p> <ol> <li> <p>Use <code>GetDistributionConfig</code> to get the current configuration, including the version identifier (<code>ETag</code>).</p> </li> <li> <p>Update the distribution configuration that was returned in the response. Note the following important requirements and restrictions:</p> <ul> <li> <p>You must copy the <code>ETag</code> field value from the response. (You'll use it for the <code>IfMatch</code> parameter in your request.) Then, remove the <code>ETag</code> field from the distribution configuration.</p> </li> <li> <p>You can't change the value of <code>CallerReference</code>.</p> </li> </ul> </li> <li> <p>Submit an <code>UpdateDistribution</code> request, providing the updated distribution configuration. The new configuration replaces the existing configuration. The values that you specify in an <code>UpdateDistribution</code> request are not merged into your existing configuration. Make sure to include all fields: the ones that you modified and also the ones that you didn't.</p> </li> </ol>
 
         Args:
-            distribution_config: <p>The distribution's configuration information.</p>
-            id: <p>The distribution's id.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            distribution_config (capo_cloudfront.types.distribution_config.DistributionConfig): <p>The distribution's configuration information.</p>
+            id (str): <p>The distribution's id.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the distribution's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9792,16 +9792,16 @@ class AsyncCloudFrontClient:
         """<p>Updates a distribution tenant.</p>
 
         Args:
-            id: <p>The ID of the distribution tenant.</p>
-            distribution_id: <p>The ID for the multi-tenant distribution.</p>
-            domains: <p>The domains to update for the distribution tenant. A domain object can contain only a domain property. You must specify at least one domain. Each distribution tenant can have up to 5 domains.</p>
-            customizations: <p>Customizations for the distribution tenant. For each distribution tenant, you can specify the geographic restrictions, and the Amazon Resource Names (ARNs) for the ACM certificate and WAF web ACL. These are specific values that you can override or disable from the multi-tenant distribution that was used to create the distribution tenant.</p>
-            parameters: <p>A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.</p>
-            connection_group_id: <p>The ID of the target connection group.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution tenant to update. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
-            managed_certificate_request: <p>An object that contains the CloudFront managed ACM certificate request.</p>
-            enabled: <p>Indicates whether the distribution tenant should be updated to an enabled state. If you update the distribution tenant and it's not enabled, the distribution tenant won't serve traffic.</p>
-            on_domain_takeover: <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
+            id (str): <p>The ID of the distribution tenant.</p>
+            distribution_id (str, optional): <p>The ID for the multi-tenant distribution.</p>
+            domains (list[capo_cloudfront.types.domain_item.DomainItem], optional): <p>The domains to update for the distribution tenant. A domain object can contain only a domain property. You must specify at least one domain. Each distribution tenant can have up to 5 domains.</p>
+            customizations (capo_cloudfront.types.customizations.Customizations, optional): <p>Customizations for the distribution tenant. For each distribution tenant, you can specify the geographic restrictions, and the Amazon Resource Names (ARNs) for the ACM certificate and WAF web ACL. These are specific values that you can override or disable from the multi-tenant distribution that was used to create the distribution tenant.</p>
+            parameters (list[capo_cloudfront.types.parameter.Parameter], optional): <p>A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.</p>
+            connection_group_id (str, optional): <p>The ID of the target connection group.</p>
+            if_match (str): <p>The value of the <code>ETag</code> header that you received when retrieving the distribution tenant to update. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
+            managed_certificate_request (capo_cloudfront.types.managed_certificate_request.ManagedCertificateRequest, optional): <p>An object that contains the CloudFront managed ACM certificate request.</p>
+            enabled (bool, optional): <p>Indicates whether the distribution tenant should be updated to an enabled state. If you update the distribution tenant and it's not enabled, the distribution tenant won't serve traffic.</p>
+            on_domain_takeover (capo_cloudfront.types.on_domain_takeover.OnDomainTakeover, optional): <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9874,9 +9874,9 @@ class AsyncCloudFrontClient:
         """<p>Copies the staging distribution's configuration to its corresponding primary distribution. The primary distribution retains its <code>Aliases</code> (also known as alternate domain names or CNAMEs) and <code>ContinuousDeploymentPolicyId</code> value, but otherwise its configuration is overwritten to match the staging distribution.</p> <p>You can use this operation in a continuous deployment workflow after you have tested configuration changes on the staging distribution. After using a continuous deployment policy to move a portion of your domain name's traffic to the staging distribution and verifying that it works as intended, you can use this operation to copy the staging distribution's configuration to the primary distribution. This action will disable the continuous deployment policy and move your domain's traffic back to the primary distribution.</p> <p>This API operation requires the following IAM permissions:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistribution.html">GetDistribution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html">UpdateDistribution</a> </p> </li> </ul>
 
         Args:
-            id: <p>The identifier of the primary distribution to which you are copying a staging distribution's configuration.</p>
-            staging_distribution_id: <p>The identifier of the staging distribution whose configuration you are copying to the primary distribution.</p>
-            if_match: <p>The current versions (<code>ETag</code> values) of both primary and staging distributions. Provide these in the following format:</p> <p> <code>&lt;primary ETag&gt;, &lt;staging ETag&gt;</code> </p>
+            id (str): <p>The identifier of the primary distribution to which you are copying a staging distribution's configuration.</p>
+            staging_distribution_id (str, optional): <p>The identifier of the staging distribution whose configuration you are copying to the primary distribution.</p>
+            if_match (str, optional): <p>The current versions (<code>ETag</code> values) of both primary and staging distributions. Provide these in the following format:</p> <p> <code>&lt;primary ETag&gt;, &lt;staging ETag&gt;</code> </p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10002,9 +10002,9 @@ class AsyncCloudFrontClient:
         """<note> <p>We recommend that you use the <code>UpdateDomainAssociation</code> API operation to move a domain association, as it supports both standard distributions and distribution tenants. <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_AssociateAlias.html">AssociateAlias</a> performs similar checks but only supports standard distributions.</p> </note> <p>Moves a domain from its current standard distribution or distribution tenant to another one.</p> <p>You must first disable the source distribution (standard distribution or distribution tenant) and then separately call this operation to move the domain to another target distribution (standard distribution or distribution tenant).</p> <p>To use this operation, specify the domain and the ID of the target resource (standard distribution or distribution tenant). For more information, including how to set up the target resource, prerequisites that you must complete, and other restrictions, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-move">Moving an alternate domain name to a different standard distribution or distribution tenant</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Args:
-            domain: <p>The domain to update.</p>
-            target_resource: <p>The target standard distribution or distribution tenant resource for the domain. You can specify either <code>DistributionId</code> or <code>DistributionTenantId</code>, but not both.</p>
-            if_match: <p>The value of the <code>ETag</code> identifier for the standard distribution or distribution tenant that will be associated with the domain.</p>
+            domain (str): <p>The domain to update.</p>
+            target_resource (capo_cloudfront.types.distribution_resource_id.DistributionResourceId): <p>The target standard distribution or distribution tenant resource for the domain. You can specify either <code>DistributionId</code> or <code>DistributionTenantId</code>, but not both.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> identifier for the standard distribution or distribution tenant that will be associated with the domain.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10062,9 +10062,9 @@ class AsyncCloudFrontClient:
         """<p>Update a field-level encryption configuration.</p>
 
         Args:
-            field_level_encryption_config: <p>Request to update a field-level encryption configuration.</p>
-            id: <p>The ID of the configuration you want to update.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the configuration identity to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            field_level_encryption_config (capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig): <p>Request to update a field-level encryption configuration.</p>
+            id (str): <p>The ID of the configuration you want to update.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the configuration identity to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10125,9 +10125,9 @@ class AsyncCloudFrontClient:
         """<p>Update a field-level encryption profile.</p>
 
         Args:
-            field_level_encryption_profile_config: <p>Request to update a field-level encryption profile.</p>
-            id: <p>The ID of the field-level encryption profile request.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the profile identity to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            field_level_encryption_profile_config (capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig): <p>Request to update a field-level encryption profile.</p>
+            id (str): <p>The ID of the field-level encryption profile request.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the profile identity to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10190,10 +10190,10 @@ class AsyncCloudFrontClient:
         """<p>Updates a CloudFront function.</p> <p>You can update a function's code or the comment that describes the function. You cannot update a function's name.</p> <p>To update a function, you provide the function's name and version (<code>ETag</code> value) along with the updated function code. To get the name and version, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
 
         Args:
-            name: <p>The name of the function that you are updating.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the function that you are updating, which you can get using <code>DescribeFunction</code>.</p>
-            function_config: <p>Configuration information about the function.</p>
-            function_code: <p>The function code. For more information about writing a CloudFront function, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html">Writing function code for CloudFront Functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            name (str): <p>The name of the function that you are updating.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the function that you are updating, which you can get using <code>DescribeFunction</code>.</p>
+            function_config (capo_cloudfront.types.function_config.FunctionConfig): <p>Configuration information about the function.</p>
+            function_code (bytes): <p>The function code. For more information about writing a CloudFront function, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html">Writing function code for CloudFront Functions</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
 
         Raises:
             capo_cloudfront.errors.function_size_limit_exceeded.FunctionSizeLimitExceeded: <p>The function is too large. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html">Quotas</a> (formerly known as limits) in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -10265,9 +10265,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a key group.</p> <p>When you update a key group, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update a key group:</p> <ol> <li> <p>Get the current key group with <code>GetKeyGroup</code> or <code>GetKeyGroupConfig</code>.</p> </li> <li> <p>Locally modify the fields in the key group that you want to update. For example, add or remove public key IDs.</p> </li> <li> <p>Call <code>UpdateKeyGroup</code> with the entire key group object, including the fields that you modified and those that you didn't.</p> </li> </ol>
 
         Args:
-            key_group_config: <p>The key group configuration.</p>
-            id: <p>The identifier of the key group that you are updating.</p>
-            if_match: <p>The version of the key group that you are updating. The version is the key group's <code>ETag</code> value.</p>
+            key_group_config (capo_cloudfront.types.key_group_config.KeyGroupConfig): <p>The key group configuration.</p>
+            id (str): <p>The identifier of the key group that you are updating.</p>
+            if_match (str, optional): <p>The version of the key group that you are updating. The version is the key group's <code>ETag</code> value.</p>
 
         Raises:
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
@@ -10325,9 +10325,9 @@ class AsyncCloudFrontClient:
         """<p>Specifies the key value store to update.</p>
 
         Args:
-            name: <p>The name of the key value store to update.</p>
-            comment: <p>The comment of the key value store to update.</p>
-            if_match: <p>The key value store to update, if a match occurs.</p>
+            name (str): <p>The name of the key value store to update.</p>
+            comment (str): <p>The comment of the key value store to update.</p>
+            if_match (str): <p>The key value store to update, if a match occurs.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10388,9 +10388,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a CloudFront origin access control.</p>
 
         Args:
-            origin_access_control_config: <p>An origin access control.</p>
-            id: <p>The unique identifier of the origin access control that you are updating.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the origin access control that you are updating.</p>
+            origin_access_control_config (capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig): <p>An origin access control.</p>
+            id (str): <p>The unique identifier of the origin access control that you are updating.</p>
+            if_match (str, optional): <p>The current version (<code>ETag</code> value) of the origin access control that you are updating.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10447,9 +10447,9 @@ class AsyncCloudFrontClient:
         """<p>Updates an origin request policy configuration.</p> <p>When you update an origin request policy configuration, all the fields are updated with the values provided in the request. You cannot update some fields independent of others. To update an origin request policy configuration:</p> <ol> <li> <p>Use <code>GetOriginRequestPolicyConfig</code> to get the current configuration.</p> </li> <li> <p>Locally modify the fields in the origin request policy configuration that you want to update.</p> </li> <li> <p>Call <code>UpdateOriginRequestPolicy</code> by providing the entire origin request policy configuration, including the fields that you modified and those that you didn't.</p> </li> </ol>
 
         Args:
-            origin_request_policy_config: <p>An origin request policy configuration.</p>
-            id: <p>The unique identifier for the origin request policy that you are updating. The identifier is returned in a cache behavior's <code>OriginRequestPolicyId</code> field in the response to <code>GetDistributionConfig</code>.</p>
-            if_match: <p>The version of the origin request policy that you are updating. The version is returned in the origin request policy's <code>ETag</code> field in the response to <code>GetOriginRequestPolicyConfig</code>.</p>
+            origin_request_policy_config (capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig): <p>An origin request policy configuration.</p>
+            id (str): <p>The unique identifier for the origin request policy that you are updating. The identifier is returned in a cache behavior's <code>OriginRequestPolicyId</code> field in the response to <code>GetDistributionConfig</code>.</p>
+            if_match (str, optional): <p>The version of the origin request policy that you are updating. The version is returned in the origin request policy's <code>ETag</code> field in the response to <code>GetOriginRequestPolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10510,9 +10510,9 @@ class AsyncCloudFrontClient:
         """<p>Update public key information. Note that the only value you can change is the comment.</p>
 
         Args:
-            public_key_config: <p>A public key configuration.</p>
-            id: <p>The identifier of the public key that you are updating.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the public key to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            public_key_config (capo_cloudfront.types.public_key_config.PublicKeyConfig): <p>A public key configuration.</p>
+            id (str): <p>The identifier of the public key that you are updating.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the public key to update. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10573,11 +10573,11 @@ class AsyncCloudFrontClient:
         """<p>Updates a real-time log configuration.</p> <p>When you update a real-time log configuration, all the parameters are updated with the values provided in the request. You cannot update some parameters independent of others. To update a real-time log configuration:</p> <ol> <li> <p>Call <code>GetRealtimeLogConfig</code> to get the current real-time log configuration.</p> </li> <li> <p>Locally modify the parameters in the real-time log configuration that you want to update.</p> </li> <li> <p>Call this API (<code>UpdateRealtimeLogConfig</code>) by providing the entire real-time log configuration, including the parameters that you modified and those that you didn't.</p> </li> </ol> <p>You cannot update a real-time log configuration's <code>Name</code> or <code>ARN</code>.</p>
 
         Args:
-            end_points: <p>Contains information about the Amazon Kinesis data stream where you are sending real-time log data.</p>
-            fields: <p>A list of fields to include in each real-time log record.</p> <p>For more information about fields, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html#understand-real-time-log-config-fields">Real-time log configuration fields</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
-            name: <p>The name for this real-time log configuration.</p>
-            arn: <p>The Amazon Resource Name (ARN) for this real-time log configuration.</p>
-            sampling_rate: <p>The sampling rate for this real-time log configuration. The sampling rate determines the percentage of viewer requests that are represented in the real-time log data. You must provide an integer between 1 and 100, inclusive.</p>
+            end_points (list[capo_cloudfront.types.end_point.EndPoint], optional): <p>Contains information about the Amazon Kinesis data stream where you are sending real-time log data.</p>
+            fields (list[str], optional): <p>A list of fields to include in each real-time log record.</p> <p>For more information about fields, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html#understand-real-time-log-config-fields">Real-time log configuration fields</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+            name (str, optional): <p>The name for this real-time log configuration.</p>
+            arn (str, optional): <p>The Amazon Resource Name (ARN) for this real-time log configuration.</p>
+            sampling_rate (int, optional): <p>The sampling rate for this real-time log configuration. The sampling rate determines the percentage of viewer requests that are represented in the real-time log data. You must provide an integer between 1 and 100, inclusive.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10635,9 +10635,9 @@ class AsyncCloudFrontClient:
         """<p>Updates a response headers policy.</p> <p>When you update a response headers policy, the entire policy is replaced. You cannot update some policy fields independent of others. To update a response headers policy configuration:</p> <ol> <li> <p>Use <code>GetResponseHeadersPolicyConfig</code> to get the current policy's configuration.</p> </li> <li> <p>Modify the fields in the response headers policy configuration that you want to update.</p> </li> <li> <p>Call <code>UpdateResponseHeadersPolicy</code>, providing the entire response headers policy configuration, including the fields that you modified and those that you didn't.</p> </li> </ol>
 
         Args:
-            response_headers_policy_config: <p>A response headers policy configuration.</p>
-            id: <p>The identifier for the response headers policy that you are updating.</p>
-            if_match: <p>The version of the response headers policy that you are updating.</p> <p>The version is returned in the cache policy's <code>ETag</code> field in the response to <code>GetResponseHeadersPolicyConfig</code>.</p>
+            response_headers_policy_config (capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig): <p>A response headers policy configuration.</p>
+            id (str): <p>The identifier for the response headers policy that you are updating.</p>
+            if_match (str, optional): <p>The version of the response headers policy that you are updating.</p> <p>The version is returned in the cache policy's <code>ETag</code> field in the response to <code>GetResponseHeadersPolicyConfig</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10698,9 +10698,9 @@ class AsyncCloudFrontClient:
         """<p>Update a streaming distribution.</p>
 
         Args:
-            streaming_distribution_config: <p>The streaming distribution's configuration information.</p>
-            id: <p>The streaming distribution's id.</p>
-            if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the streaming distribution's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
+            streaming_distribution_config (capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig): <p>The streaming distribution's configuration information.</p>
+            id (str): <p>The streaming distribution's id.</p>
+            if_match (str, optional): <p>The value of the <code>ETag</code> header that you received when retrieving the streaming distribution's configuration. For example: <code>E2QWRUHAPOMQZL</code>.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10769,10 +10769,10 @@ class AsyncCloudFrontClient:
         """<p>Updates a trust store.</p>
 
         Args:
-            id: <p>The trust store ID.</p>
-            ca_certificates_bundle_source: <p>The CA certificates bundle source.</p>
-            use_client_certificate_ocsp_endpoint: <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
-            if_match: <p>The current version (<code>ETag</code> value) of the trust store you are updating.</p>
+            id (str): <p>The trust store ID.</p>
+            ca_certificates_bundle_source (capo_cloudfront.types.ca_certificates_bundle_source.CaCertificatesBundleSource, optional): <p>The CA certificates bundle source.</p>
+            use_client_certificate_ocsp_endpoint (bool, optional): <p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>
+            if_match (str): <p>The current version (<code>ETag</code> value) of the trust store you are updating.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10831,9 +10831,9 @@ class AsyncCloudFrontClient:
         """<p>Update an Amazon CloudFront VPC origin in your account.</p>
 
         Args:
-            vpc_origin_endpoint_config: <p>The VPC origin endpoint configuration.</p>
-            id: <p>The VPC origin ID.</p>
-            if_match: <p>The VPC origin to update, if a match occurs.</p>
+            vpc_origin_endpoint_config (capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig): <p>The VPC origin endpoint configuration.</p>
+            id (str): <p>The VPC origin ID.</p>
+            if_match (str): <p>The VPC origin to update, if a match occurs.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -10898,8 +10898,8 @@ class AsyncCloudFrontClient:
         """<p>Verify the DNS configuration for your domain names. This API operation checks whether your domain name points to the correct routing endpoint of the connection group, such as d111111abcdef8.cloudfront.net. You can use this API operation to troubleshoot and resolve DNS configuration issues.</p>
 
         Args:
-            domain: <p>The domain name that you're verifying.</p>
-            identifier: <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
+            domain (str, optional): <p>The domain name that you're verifying.</p>
+            identifier (str): <p>The identifier of the distribution tenant. You can specify the ARN, ID, or name of the distribution tenant.</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>

@@ -64,11 +64,11 @@ class EnabledBaselineResource:
         """<p>Enable (apply) a <code>Baseline</code> to a Target. This API starts an asynchronous operation to deploy resources specified by the <code>Baseline</code> to the specified Target. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>The specific version to be enabled of the specified baseline.</p>
-            parameters: <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
-            baseline_identifier: <p>The ARN of the baseline to be enabled.</p>
-            target_identifier: <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
-            tags: <p>Tags associated with input to <code>EnableBaseline</code>.</p>
+            baseline_version (str): <p>The specific version to be enabled of the specified baseline.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
+            baseline_identifier (str): <p>The ARN of the baseline to be enabled.</p>
+            target_identifier (str): <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
+            tags (dict[str, str], optional): <p>Tags associated with input to <code>EnableBaseline</code>.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -125,7 +125,7 @@ class EnabledBaselineResource:
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -178,9 +178,9 @@ class EnabledBaselineResource:
         """<p>Updates an <code>EnabledBaseline</code> resource's applied parameters or version. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
-            parameters: <p>Parameters to apply when making an update.</p>
-            enabled_baseline_identifier: <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
+            baseline_version (str): <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>Parameters to apply when making an update.</p>
+            enabled_baseline_identifier (str): <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,7 +234,7 @@ class EnabledBaselineResource:
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -294,10 +294,10 @@ class EnabledBaselineResource:
         """<p>Returns a list of summaries describing <code>EnabledBaseline</code> resources. You can filter the list by the corresponding <code>Baseline</code> or <code>Target</code> of the <code>EnabledBaseline</code> resources. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            filter: <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
-            include_children: <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
+            filter (capo_controltower.types.enabled_baseline_filter.EnabledBaselineFilter, optional): <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
+            include_children (bool, optional): <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -351,7 +351,7 @@ class EnabledBaselineResource:
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -413,11 +413,11 @@ class AsyncEnabledBaselineResource:
         """<p>Enable (apply) a <code>Baseline</code> to a Target. This API starts an asynchronous operation to deploy resources specified by the <code>Baseline</code> to the specified Target. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>The specific version to be enabled of the specified baseline.</p>
-            parameters: <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
-            baseline_identifier: <p>The ARN of the baseline to be enabled.</p>
-            target_identifier: <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
-            tags: <p>Tags associated with input to <code>EnableBaseline</code>.</p>
+            baseline_version (str): <p>The specific version to be enabled of the specified baseline.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>A list of <code>key-value</code> objects that specify enablement parameters, where <code>key</code> is a string and <code>value</code> is a document of any type.</p>
+            baseline_identifier (str): <p>The ARN of the baseline to be enabled.</p>
+            target_identifier (str): <p>The ARN of the target on which the baseline will be enabled. Only OUs are supported as targets.</p>
+            tags (dict[str, str], optional): <p>Tags associated with input to <code>EnableBaseline</code>.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -475,7 +475,7 @@ class AsyncEnabledBaselineResource:
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be retrieved, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -529,9 +529,9 @@ class AsyncEnabledBaselineResource:
         """<p>Updates an <code>EnabledBaseline</code> resource's applied parameters or version. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            baseline_version: <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
-            parameters: <p>Parameters to apply when making an update.</p>
-            enabled_baseline_identifier: <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
+            baseline_version (str): <p>Specifies the new <code>Baseline</code> version, to which the <code>EnabledBaseline</code> should be updated.</p>
+            parameters (list[capo_controltower.types.enabled_baseline_parameter.EnabledBaselineParameter], optional): <p>Parameters to apply when making an update.</p>
+            enabled_baseline_identifier (str): <p>Specifies the <code>EnabledBaseline</code> resource to be updated.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -586,7 +586,7 @@ class AsyncEnabledBaselineResource:
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Identifier of the <code>EnabledBaseline</code> resource to be deactivated, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -647,10 +647,10 @@ class AsyncEnabledBaselineResource:
         """<p>Returns a list of summaries describing <code>EnabledBaseline</code> resources. You can filter the list by the corresponding <code>Baseline</code> or <code>Target</code> of the <code>EnabledBaseline</code> resources. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            filter: <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
-            next_token: <p>A pagination token.</p>
-            max_results: <p>The maximum number of results to be shown.</p>
-            include_children: <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
+            filter (capo_controltower.types.enabled_baseline_filter.EnabledBaselineFilter, optional): <p>A filter applied on the <code>ListEnabledBaseline</code> operation. Allowed filters are <code>baselineIdentifiers</code> and <code>targetIdentifiers</code>. The filter can be applied for either, or both.</p>
+            next_token (str, optional): <p>A pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to be shown.</p>
+            include_children (bool, optional): <p>A value that can be set to include the child enabled baselines in responses. The default value is false.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -705,7 +705,7 @@ class AsyncEnabledBaselineResource:
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
 
         Args:
-            enabled_baseline_identifier: <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
+            enabled_baseline_identifier (str): <p>Specifies the ID of the <code>EnabledBaseline</code> resource to be re-enabled, in ARN format.</p>
 
         Raises:
             capo_controltower.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

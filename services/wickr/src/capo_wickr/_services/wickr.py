@@ -301,9 +301,9 @@ class WickrClient:
         """<p>Creates multiple users in a specified Wickr network. This operation allows you to provision multiple user accounts simultaneously, optionally specifying security groups, and validation requirements for each user.</p> <note> <p> <code>codeValidation</code>, <code>inviteCode</code>, and <code>inviteCodeTtl</code> are restricted to networks under preview only.</p> </note>
 
         Args:
-            network_id: <p>The ID of the Wickr network where users will be created.</p>
-            users: <p>A list of user objects containing the details for each user to be created, including username, name, security groups, and optional invite codes. Maximum 50 users per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without creating duplicate users.</p>
+            network_id (str): <p>The ID of the Wickr network where users will be created.</p>
+            users (list[capo_wickr.types.batch_create_user_request_item.BatchCreateUserRequestItem]): <p>A list of user objects containing the details for each user to be created, including username, name, security groups, and optional invite codes. Maximum 50 users per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without creating duplicate users.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -387,9 +387,9 @@ class WickrClient:
         """<p>Deletes multiple users from a specified Wickr network. This operation permanently removes user accounts and their associated data from the network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which users will be deleted.</p>
-            user_ids: <p>A list of user IDs identifying the users to be deleted from the network. Maximum 50 users per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete users again.</p>
+            network_id (str): <p>The ID of the Wickr network from which users will be deleted.</p>
+            user_ids (list[str]): <p>A list of user IDs identifying the users to be deleted from the network. Maximum 50 users per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete users again.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -464,9 +464,9 @@ class WickrClient:
         """<p>Looks up multiple user usernames from their unique username hashes (unames). This operation allows you to retrieve the email addresses associated with a list of username hashes.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where the users will be looked up.</p>
-            unames: <p>A list of username hashes (unames) to look up. Each uname is a unique identifier for a user's username. Maximum 50 unames per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            network_id (str): <p>The ID of the Wickr network where the users will be looked up.</p>
+            unames (list[str]): <p>A list of username hashes (unames) to look up. Each uname is a unique identifier for a user's username. Maximum 50 unames per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -541,9 +541,9 @@ class WickrClient:
         """<p>Resends invitation codes to multiple users who have pending invitations in a Wickr network. This operation is useful when users haven't accepted their initial invitations or when invitations have expired.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where users will be reinvited.</p>
-            user_ids: <p>A list of user IDs identifying the users to be reinvited to the network. Maximum 50 users per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            network_id (str): <p>The ID of the Wickr network where users will be reinvited.</p>
+            user_ids (list[str]): <p>A list of user IDs identifying the users to be reinvited to the network. Maximum 50 users per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -620,10 +620,10 @@ class WickrClient:
         """<p>Resets multiple devices for a specific user in a Wickr network. This operation forces the selected devices to log out and requires users to re-authenticate, which is useful for security purposes or when devices need to be revoked.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the user whose devices will be reset.</p>
-            user_id: <p>The ID of the user whose devices will be reset.</p>
-            app_ids: <p>A list of application IDs identifying the specific devices to be reset for the user. Maximum 50 devices per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            network_id (str): <p>The ID of the Wickr network containing the user whose devices will be reset.</p>
+            user_id (str): <p>The ID of the user whose devices will be reset.</p>
+            app_ids (list[str]): <p>A list of application IDs identifying the specific devices to be reset for the user. Maximum 50 devices per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -705,10 +705,10 @@ class WickrClient:
         """<p>Suspends or unsuspends multiple users in a Wickr network. Suspended users cannot access the network until they are unsuspended. This operation is useful for temporarily restricting access without deleting user accounts.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where users will be suspended or unsuspended.</p>
-            suspend: <p>A boolean value indicating whether to suspend (true) or unsuspend (false) the specified users.</p>
-            user_ids: <p>A list of user IDs identifying the users whose suspend status will be toggled. Maximum 50 users per batch request.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            network_id (str): <p>The ID of the Wickr network where users will be suspended or unsuspended.</p>
+            suspend (bool): <p>A boolean value indicating whether to suspend (true) or unsuspend (false) the specified users.</p>
+            user_ids (list[str]): <p>A list of user IDs identifying the users whose suspend status will be toggled. Maximum 50 users per batch request.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -788,11 +788,11 @@ class WickrClient:
         """<p>Creates a new bot in a specified Wickr network. Bots are automated accounts that can send and receive messages, enabling integration with external systems and automation of tasks.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where the bot will be created.</p>
-            username: <p>The username for the bot. This must be unique within the network and follow the network's naming conventions.</p>
-            display_name: <p>The display name for the bot that will be visible to users in the network.</p>
-            group_id: <p>The ID of the security group to which the bot will be assigned.</p>
-            challenge: <p>The password for the bot account.</p>
+            network_id (str): <p>The ID of the Wickr network where the bot will be created.</p>
+            username (str): <p>The username for the bot. This must be unique within the network and follow the network's naming conventions.</p>
+            display_name (str, optional): <p>The display name for the bot that will be visible to users in the network.</p>
+            group_id (str): <p>The ID of the security group to which the bot will be assigned.</p>
+            challenge (str): <p>The password for the bot account.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -866,7 +866,7 @@ class WickrClient:
         """<p>Creates a data retention bot in a Wickr network. Data retention bots are specialized bots that handle message archiving and compliance by capturing and storing messages for regulatory or organizational requirements.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where the data retention bot will be created.</p>
+            network_id (str): <p>The ID of the Wickr network where the data retention bot will be created.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -925,7 +925,7 @@ class WickrClient:
         """<p>Creates a new challenge password for the data retention bot. This password is used for authentication when the bot connects to the network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the data retention bot.</p>
+            network_id (str): <p>The ID of the Wickr network containing the data retention bot.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -996,10 +996,10 @@ class WickrClient:
         """<p>Creates a new security group in a Wickr network. Security groups allow you to organize users and control their permissions, features, and security settings.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where the security group will be created.</p>
-            name: <p>The name for the new security group.</p>
-            security_group_settings: <p>The configuration settings for the security group, including permissions, federation settings, and feature controls.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            network_id (str): <p>The ID of the Wickr network where the security group will be created.</p>
+            name (str): <p>The name for the new security group.</p>
+            security_group_settings (capo_wickr.types.security_group_settings_request.SecurityGroupSettingsRequest): <p>The configuration settings for the security group, including permissions, federation settings, and feature controls.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1074,8 +1074,8 @@ class WickrClient:
         """<p>Deletes a bot from a specified Wickr network. This operation permanently removes the bot account and its associated data from the network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which the bot will be deleted.</p>
-            bot_id: <p>The unique identifier of the bot to be deleted.</p>
+            network_id (str): <p>The ID of the Wickr network from which the bot will be deleted.</p>
+            bot_id (str): <p>The unique identifier of the bot to be deleted.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1135,7 +1135,7 @@ class WickrClient:
         """<p>Deletes the data retention bot from a Wickr network. This operation permanently removes the bot and all its associated data from the database.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which the data retention bot will be deleted.</p>
+            network_id (str): <p>The ID of the Wickr network from which the data retention bot will be deleted.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1192,8 +1192,8 @@ class WickrClient:
         """<p>Deletes a security group from a Wickr network. This operation cannot be performed on the default security group.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which the security group will be deleted.</p>
-            group_id: <p>The unique identifier of the security group to delete.</p>
+            network_id (str): <p>The ID of the Wickr network from which the security group will be deleted.</p>
+            group_id (str): <p>The unique identifier of the security group to delete.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1254,8 +1254,8 @@ class WickrClient:
         """<p>Retrieves detailed information about a specific bot in a Wickr network, including its status, group membership, and authentication details.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the bot.</p>
-            bot_id: <p>The unique identifier of the bot to retrieve.</p>
+            network_id (str): <p>The ID of the Wickr network containing the bot.</p>
+            bot_id (str): <p>The unique identifier of the bot to retrieve.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1313,7 +1313,7 @@ class WickrClient:
         """<p>Retrieves the count of bots in a Wickr network, categorized by their status (pending, active, and total).</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to retrieve bot counts.</p>
+            network_id (str): <p>The ID of the Wickr network for which to retrieve bot counts.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1372,7 +1372,7 @@ class WickrClient:
         """<p>Retrieves information about the data retention bot in a Wickr network, including its status and whether the data retention service is enabled.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the data retention bot.</p>
+            network_id (str): <p>The ID of the Wickr network containing the data retention bot.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1431,7 +1431,7 @@ class WickrClient:
         """<p>Retrieves historical guest user count data for a Wickr network, showing the number of guest users per billing period over the past 90 days.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to retrieve guest user history.</p>
+            network_id (str): <p>The ID of the Wickr network for which to retrieve guest user history.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1490,7 +1490,7 @@ class WickrClient:
         """<p>Retrieves all network-level settings for a Wickr network, including client metrics, data retention, and other configuration options.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network whose settings will be retrieved.</p>
+            network_id (str): <p>The ID of the Wickr network whose settings will be retrieved.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1562,15 +1562,15 @@ class WickrClient:
         """<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network whose OIDC configuration will be retrieved.</p>
-            client_id: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
-            code: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
-            grant_type: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
-            redirect_uri: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
-            url: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
-            client_secret: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
-            code_verifier: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
-            certificate: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+            network_id (str): <p>The ID of the Wickr network whose OIDC configuration will be retrieved.</p>
+            client_id (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+            code (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+            grant_type (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+            redirect_uri (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+            url (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+            client_secret (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+            code_verifier (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+            certificate (str, optional): <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1662,7 +1662,7 @@ class WickrClient:
         """<p>Retrieves the OpenTDF integration configuration for a Wickr network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which OpenTDF integration will be retrieved.</p>
+            network_id (str): <p>The ID of the Wickr network for which OpenTDF integration will be retrieved.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1730,8 +1730,8 @@ class WickrClient:
         """<p>Retrieves detailed information about a specific security group in a Wickr network, including its settings, member counts, and configuration.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the security group.</p>
-            group_id: <p>The unique identifier of the security group to retrieve.</p>
+            network_id (str): <p>The ID of the Wickr network containing the security group.</p>
+            group_id (str): <p>The unique identifier of the security group to retrieve.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1791,7 +1791,7 @@ class WickrClient:
         """<p>Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>
+            network_id (str): <p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1850,10 +1850,10 @@ class WickrClient:
         """<p>Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the user.</p>
-            user_id: <p>The unique identifier of the user to retrieve.</p>
-            start_time: <p>The start time for filtering the user's last activity. Only activity after this timestamp will be considered. Time is specified in epoch seconds.</p>
-            end_time: <p>The end time for filtering the user's last activity. Only activity before this timestamp will be considered. Time is specified in epoch seconds.</p>
+            network_id (str): <p>The ID of the Wickr network containing the user.</p>
+            user_id (str): <p>The unique identifier of the user to retrieve.</p>
+            start_time (datetime.datetime, optional): <p>The start time for filtering the user's last activity. Only activity after this timestamp will be considered. Time is specified in epoch seconds.</p>
+            end_time (datetime.datetime, optional): <p>The end time for filtering the user's last activity. Only activity before this timestamp will be considered. Time is specified in epoch seconds.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1928,7 +1928,7 @@ class WickrClient:
         """<p>Retrieves the count of users in a Wickr network, categorized by their status (pending, active, rejected) and showing how many users can still be added.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to retrieve user counts.</p>
+            network_id (str): <p>The ID of the Wickr network for which to retrieve user counts.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1995,13 +1995,13 @@ class WickrClient:
         """<p>Retrieves a paginated list of guest users who have been blocked from a Wickr network. You can filter and sort the results.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which to list blocked guest users.</p>
-            max_results: <p>The maximum number of blocked guest users to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            sort_fields: <p>The field to sort blocked guest users by. Accepted values include 'username', 'admin', and 'modified'.</p>
-            username: <p>Filter results to only include blocked guest users with usernames matching this value.</p>
-            admin: <p>Filter results to only include blocked guest users that were blocked by this administrator.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            network_id (str): <p>The ID of the Wickr network from which to list blocked guest users.</p>
+            max_results (int, optional): <p>The maximum number of blocked guest users to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            sort_fields (str, optional): <p>The field to sort blocked guest users by. Accepted values include 'username', 'admin', and 'modified'.</p>
+            username (str, optional): <p>Filter results to only include blocked guest users with usernames matching this value.</p>
+            admin (str, optional): <p>Filter results to only include blocked guest users that were blocked by this administrator.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2119,15 +2119,15 @@ class WickrClient:
         """<p>Retrieves a paginated list of bots in a specified Wickr network. You can filter and sort the results based on various criteria.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which to list bots.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-            max_results: <p>The maximum number of bots to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The fields to sort bots by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', 'displayName', 'status', and 'groupId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            display_name: <p>Filter results to only include bots with display names matching this value.</p>
-            username: <p>Filter results to only include bots with usernames matching this value.</p>
-            status: <p>Filter results to only include bots with this status (1 for pending, 2 for active).</p>
-            group_id: <p>Filter results to only include bots belonging to this security group.</p>
+            network_id (str): <p>The ID of the Wickr network from which to list bots.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of bots to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The fields to sort bots by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', 'displayName', 'status', and 'groupId'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            display_name (str, optional): <p>Filter results to only include bots with display names matching this value.</p>
+            username (str, optional): <p>Filter results to only include bots with usernames matching this value.</p>
+            status (capo_wickr.types.bot_status.BotStatus, optional): <p>Filter results to only include bots with this status (1 for pending, 2 for active).</p>
+            group_id (str, optional): <p>Filter results to only include bots belonging to this security group.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2245,12 +2245,12 @@ class WickrClient:
         """<p>Retrieves a paginated list of devices associated with a specific user in a Wickr network. This operation returns information about all devices where the user has logged into Wickr.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the user.</p>
-            user_id: <p>The unique identifier of the user whose devices will be listed.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-            max_results: <p>The maximum number of devices to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The fields to sort devices by. Multiple fields can be specified by separating them with '+'. Accepted values include 'lastlogin', 'type', 'suspend', and 'created'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            network_id (str): <p>The ID of the Wickr network containing the user.</p>
+            user_id (str): <p>The unique identifier of the user whose devices will be listed.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of devices to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The fields to sort devices by. Multiple fields can be specified by separating them with '+'. Accepted values include 'lastlogin', 'type', 'suspend', and 'created'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2363,13 +2363,13 @@ class WickrClient:
         """<p>Retrieves a paginated list of guest users who have communicated with your Wickr network. Guest users are external users from federated networks who can communicate with network members.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which to list guest users.</p>
-            max_results: <p>The maximum number of guest users to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            sort_fields: <p>The field to sort guest users by. Accepted values include 'username' and 'billingPeriod'.</p>
-            username: <p>Filter results to only include guest users with usernames matching this value.</p>
-            billing_period: <p>Filter results to only include guest users from this billing period (e.g., '2024-01').</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            network_id (str): <p>The ID of the Wickr network from which to list guest users.</p>
+            max_results (int, optional): <p>The maximum number of guest users to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            sort_fields (str, optional): <p>The field to sort guest users by. Accepted values include 'username' and 'billingPeriod'.</p>
+            username (str, optional): <p>Filter results to only include guest users with usernames matching this value.</p>
+            billing_period (str, optional): <p>Filter results to only include guest users from this billing period (e.g., '2024-01').</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2485,11 +2485,11 @@ class WickrClient:
         """<p>Retrieves a paginated list of security groups in a specified Wickr network. You can sort the results by various criteria.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which to list security groups.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-            max_results: <p>The maximum number of security groups to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort security groups by. Accepted values include 'id' and 'name'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            network_id (str): <p>The ID of the Wickr network from which to list security groups.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of security groups to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The field to sort security groups by. Accepted values include 'id' and 'name'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2593,12 +2593,12 @@ class WickrClient:
         """<p>Retrieves a paginated list of users who belong to a specific security group in a Wickr network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the security group.</p>
-            group_id: <p>The unique identifier of the security group whose users will be listed.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-            max_results: <p>The maximum number of users to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort users by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', and 'lastName'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            network_id (str): <p>The ID of the Wickr network containing the security group.</p>
+            group_id (str): <p>The unique identifier of the security group whose users will be listed.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of users to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The field to sort users by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', and 'lastName'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2705,7 +2705,7 @@ class WickrClient:
         """<p>Lists the tags associated with a specified Wickr network.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2769,16 +2769,16 @@ class WickrClient:
         """<p>Retrieves a paginated list of users in a specified Wickr network. You can filter and sort the results based on various criteria such as name, status, or security group membership.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network from which to list users.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-            max_results: <p>The maximum number of users to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The fields to sort users by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', 'lastName', 'status', and 'groupId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            first_name: <p>Filter results to only include users with first names matching this value.</p>
-            last_name: <p>Filter results to only include users with last names matching this value.</p>
-            username: <p>Filter results to only include users with usernames matching this value.</p>
-            status: <p>Filter results to only include users with this status (1 for pending, 2 for active).</p>
-            group_id: <p>Filter results to only include users belonging to this security group.</p>
+            network_id (str): <p>The ID of the Wickr network from which to list users.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of users to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The fields to sort users by. Multiple fields can be specified by separating them with '+'. Accepted values include 'username', 'firstName', 'lastName', 'status', and 'groupId'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            first_name (str, optional): <p>Filter results to only include users with first names matching this value.</p>
+            last_name (str, optional): <p>Filter results to only include users with last names matching this value.</p>
+            username (str, optional): <p>Filter results to only include users with usernames matching this value.</p>
+            status (capo_wickr.types.user_status.UserStatus, optional): <p>Filter results to only include users with this status (1 for pending, 2 for active).</p>
+            group_id (str, optional): <p>Filter results to only include users belonging to this security group.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2922,10 +2922,10 @@ class WickrClient:
         """<p>Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to configure serverless data retention resources.</p>
-            s3_bucket_name: <p>The name of the Amazon S3 bucket where retained data is stored.</p>
-            kms_key_arn: <p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>
-            password_recovery_kms_key_arn: <p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>
+            network_id (str): <p>The ID of the Wickr network for which to configure serverless data retention resources.</p>
+            s3_bucket_name (str): <p>The name of the Amazon S3 bucket where retained data is stored.</p>
+            kms_key_arn (str): <p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>
+            password_recovery_kms_key_arn (str, optional): <p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -2997,15 +2997,15 @@ class WickrClient:
         """<p>Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which OIDC will be configured.</p>
-            company_id: <p>Custom identifier your end users will use to sign in with SSO.</p>
-            custom_username: <p>A custom field mapping to extract the username from the OIDC token (optional). </p> <note> <p>The customUsername is only required if you use something other than email as the username field.</p> </note>
-            extra_auth_params: <p>Additional authentication parameters to include in the OIDC flow (optional).</p>
-            issuer: <p>The issuer URL of the OIDC provider (e.g., 'https://login.example.com').</p>
-            scopes: <p>The OAuth scopes to request from the OIDC provider (e.g., 'openid profile email').</p>
-            secret: <p>The client secret for authenticating with the OIDC provider (optional).</p>
-            sso_token_buffer_minutes: <p>The buffer time in minutes before the SSO token expires to refresh it (optional).</p>
-            user_id: <p>Unique identifier provided by your identity provider to authenticate the access request. Also referred to as clientID.</p>
+            network_id (str): <p>The ID of the Wickr network for which OIDC will be configured.</p>
+            company_id (str): <p>Custom identifier your end users will use to sign in with SSO.</p>
+            custom_username (str, optional): <p>A custom field mapping to extract the username from the OIDC token (optional). </p> <note> <p>The customUsername is only required if you use something other than email as the username field.</p> </note>
+            extra_auth_params (str, optional): <p>Additional authentication parameters to include in the OIDC flow (optional).</p>
+            issuer (str): <p>The issuer URL of the OIDC provider (e.g., 'https://login.example.com').</p>
+            scopes (str): <p>The OAuth scopes to request from the OIDC provider (e.g., 'openid profile email').</p>
+            secret (str, optional): <p>The client secret for authenticating with the OIDC provider (optional).</p>
+            sso_token_buffer_minutes (int, optional): <p>The buffer time in minutes before the SSO token expires to refresh it (optional).</p>
+            user_id (str, optional): <p>Unique identifier provided by your identity provider to authenticate the access request. Also referred to as clientID.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3109,11 +3109,11 @@ class WickrClient:
         """<p>Tests an OpenID Connect (OIDC) configuration for a Wickr network by validating the connection to the identity provider and retrieving its supported capabilities.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which the OIDC configuration will be tested.</p>
-            extra_auth_params: <p>Additional authentication parameters to include in the test (optional).</p>
-            issuer: <p>The issuer URL of the OIDC provider to test.</p>
-            scopes: <p>The OAuth scopes to test with the OIDC provider.</p>
-            certificate: <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+            network_id (str): <p>The ID of the Wickr network for which the OIDC configuration will be tested.</p>
+            extra_auth_params (str, optional): <p>Additional authentication parameters to include in the test (optional).</p>
+            issuer (str): <p>The issuer URL of the OIDC provider to test.</p>
+            scopes (str): <p>The OAuth scopes to test with the OIDC provider.</p>
+            certificate (str, optional): <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3186,12 +3186,12 @@ class WickrClient:
         """<p>Registers and saves OpenTDF configuration for a Wickr network, enabling attribute-based access control for Wickr through an OpenTDF provider.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which OpenTDF integration will be configured.</p>
-            client_id: <p>The OIDC client ID used for authenticating with the OpenTDF provider.</p>
-            client_secret: <p>The OIDC client secret used for authenticating with the OpenTDF provider</p>
-            domain: <p>The domain of the OpenTDF server.</p>
-            provider: <p>The provider of the OpenTDF platform.</p> <note> <p>Currently only Virtru is supported as the OpenTDF provider.</p> </note>
-            dry_run: <p>Perform dry-run test connection of OpenTDF configuration (optional).</p>
+            network_id (str): <p>The ID of the Wickr network for which OpenTDF integration will be configured.</p>
+            client_id (str): <p>The OIDC client ID used for authenticating with the OpenTDF provider.</p>
+            client_secret (str): <p>The OIDC client secret used for authenticating with the OpenTDF provider</p>
+            domain (str): <p>The domain of the OpenTDF server.</p>
+            provider (str): <p>The provider of the OpenTDF platform.</p> <note> <p>Currently only Virtru is supported as the OpenTDF provider.</p> </note>
+            dry_run (bool, optional): <p>Perform dry-run test connection of OpenTDF configuration (optional).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3288,7 +3288,7 @@ class WickrClient:
         """<p>Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to register for serverless data retention.</p>
+            network_id (str): <p>The ID of the Wickr network to register for serverless data retention.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3345,7 +3345,7 @@ class WickrClient:
         """<p>Starts the serverless data retention bot device for a Wickr network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>
+            network_id (str): <p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3402,8 +3402,8 @@ class WickrClient:
         """<p>Stops the data retention bot device for a Wickr network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network for which to stop the data retention bot device.</p>
-            data_retention_type: <p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>
+            network_id (str): <p>The ID of the Wickr network for which to stop the data retention bot device.</p>
+            data_retention_type (str): <p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3464,8 +3464,8 @@ class WickrClient:
         """<p>Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
-            tags: <p>The tag key-value pairs to add or update.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+            tags (dict[str, str]): <p>The tag key-value pairs to add or update.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3516,8 +3516,8 @@ class WickrClient:
         """<p>Removes the specified tag keys from a Wickr network.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
-            tag_keys: <p>The tag keys to remove from the network.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the network.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3572,12 +3572,12 @@ class WickrClient:
         """<p>Updates the properties of an existing bot in a Wickr network. This operation allows you to modify the bot's display name, security group, password, or suspension status.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the bot to update.</p>
-            bot_id: <p>The unique identifier of the bot to update.</p>
-            display_name: <p>The new display name for the bot.</p>
-            group_id: <p>The ID of the new security group to assign the bot to.</p>
-            challenge: <p>The new password for the bot account.</p>
-            suspend: <p>Set to true to suspend the bot or false to unsuspend it. Omit this field for standard updates that don't affect suspension status.</p>
+            network_id (str): <p>The ID of the Wickr network containing the bot to update.</p>
+            bot_id (str): <p>The unique identifier of the bot to update.</p>
+            display_name (str, optional): <p>The new display name for the bot.</p>
+            group_id (str, optional): <p>The ID of the new security group to assign the bot to.</p>
+            challenge (str, optional): <p>The new password for the bot account.</p>
+            suspend (bool, optional): <p>Set to true to suspend the bot or false to unsuspend it. Omit this field for standard updates that don't affect suspension status.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3653,8 +3653,8 @@ class WickrClient:
         """<p>Updates the data retention bot settings, allowing you to enable or disable the data retention service, or acknowledge the public key message.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the data retention bot.</p>
-            action_type: <p>The action to perform. Valid values are 'ENABLE' (to enable the data retention service), 'DISABLE' (to disable the service), or 'PUBKEY_MSG_ACK' (to acknowledge the public key message).</p>
+            network_id (str): <p>The ID of the Wickr network containing the data retention bot.</p>
+            action_type (capo_wickr.types.data_retention_action_type.DataRetentionActionType): <p>The action to perform. Valid values are 'ENABLE' (to enable the data retention service), 'DISABLE' (to disable the service), or 'PUBKEY_MSG_ACK' (to acknowledge the public key message).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3719,9 +3719,9 @@ class WickrClient:
         """<p>Updates the block status of a guest user in a Wickr network. This operation allows you to block or unblock a guest user from accessing the network.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network where the guest user's status will be updated.</p>
-            username_hash: <p>The username hash (unique identifier) of the guest user to update.</p>
-            block: <p>Set to true to block the guest user or false to unblock them.</p>
+            network_id (str): <p>The ID of the Wickr network where the guest user's status will be updated.</p>
+            username_hash (str): <p>The username hash (unique identifier) of the guest user to update.</p>
+            block (bool): <p>Set to true to block the guest user or false to unblock them.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3786,8 +3786,8 @@ class WickrClient:
         """<p>Updates network-level settings for a Wickr network. You can modify settings such as client metrics, data retention, and other network-wide options.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network whose settings will be updated.</p>
-            settings: <p>A map of setting names to their new values. Each setting should be provided with its appropriate type (boolean, string, number, etc.).</p>
+            network_id (str): <p>The ID of the Wickr network whose settings will be updated.</p>
+            settings (capo_wickr.types.network_settings.NetworkSettings): <p>A map of setting names to their new values. Each setting should be provided with its appropriate type (boolean, string, number, etc.).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3864,10 +3864,10 @@ class WickrClient:
         """<p>Updates the properties of an existing security group in a Wickr network, such as its name or settings.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the security group to update.</p>
-            group_id: <p>The unique identifier of the security group to update.</p>
-            name: <p>The new name for the security group.</p>
-            security_group_settings: <p>The updated configuration settings for the security group.</p> <p>Federation mode - 0 (Local federation), 1 (Restricted federation), 2 (Global federation) </p>
+            network_id (str): <p>The ID of the Wickr network containing the security group to update.</p>
+            group_id (str): <p>The unique identifier of the security group to update.</p>
+            name (str, optional): <p>The new name for the security group.</p>
+            security_group_settings (capo_wickr.types.security_group_settings.SecurityGroupSettings, optional): <p>The updated configuration settings for the security group.</p> <p>Federation mode - 0 (Local federation), 1 (Restricted federation), 2 (Global federation) </p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -3935,9 +3935,9 @@ class WickrClient:
         """<p>Updates the properties of an existing user in a Wickr network. This operation allows you to modify the user's name, password, security group membership, and invite code settings.</p> <note> <p> <code>codeValidation</code>, <code>inviteCode</code>, and <code>inviteCodeTtl</code> are restricted to networks under preview only.</p> </note>
 
         Args:
-            network_id: <p>The ID of the Wickr network containing the user to update.</p>
-            user_id: <p>The unique identifier of the user to update.</p>
-            user_details: <p>An object containing the user details to be updated, such as name, password, security groups, and invite code settings.</p>
+            network_id (str): <p>The ID of the Wickr network containing the user to update.</p>
+            user_id (str): <p>The unique identifier of the user to update.</p>
+            user_details (capo_wickr.types.update_user_details.UpdateUserDetails, optional): <p>An object containing the user details to be updated, such as name, password, security groups, and invite code settings.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -4029,12 +4029,12 @@ class WickrClient:
         """<p>Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.</p>
 
         Args:
-            network_name: <p>The name for the new network. Must be between 1 and 20 characters.</p>
-            access_level: <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
-            enable_premium_free_trial: <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
-            client_token: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-            tags: <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
+            network_name (str): <p>The name for the new network. Must be between 1 and 20 characters.</p>
+            access_level (capo_wickr.types.access_level.AccessLevel): <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
+            enable_premium_free_trial (bool, optional): <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
+            client_token (str, optional): A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            tags (dict[str, str], optional): <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -4114,7 +4114,7 @@ class WickrClient:
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to retrieve.</p>
+            network_id (str): <p>The ID of the Wickr network to retrieve.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -4178,10 +4178,10 @@ class WickrClient:
         """<p>Updates the properties of an existing Wickr network, such as its name or encryption key configuration.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to update.</p>
-            network_name: <p>The new name for the network. Must be between 1 and 20 characters.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            network_id (str): <p>The ID of the Wickr network to update.</p>
+            network_name (str): <p>The new name for the network. Must be between 1 and 20 characters.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
+            encryption_key_arn (str, optional): <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -4258,8 +4258,8 @@ class WickrClient:
         """<p>Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.</p>
 
         Args:
-            network_id: <p>The ID of the Wickr network to delete.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
+            network_id (str): <p>The ID of the Wickr network to delete.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -4334,10 +4334,10 @@ class WickrClient:
         """<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>
 
         Args:
-            max_results: <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields (str, optional): <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
+            sort_direction (capo_wickr.types.sort_direction.SortDirection, optional): <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>

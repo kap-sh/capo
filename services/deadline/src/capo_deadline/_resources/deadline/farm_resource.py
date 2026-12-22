@@ -103,12 +103,12 @@ class FarmResource:
         """Creates a farm to allow space for queues and fleets. Farms are the space where the components of your renders gather and are pieced together in the cloud. Farms contain budgets and allow you to enforce permissions. Deadline Cloud farms are a useful container for large projects.
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The description of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            kms_key_arn: The ARN of the KMS key to use on the farm.
-            cost_scale_factor: A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment. The default value is 1.
-            tags: The tags to add to your farm. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The description of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            kms_key_arn (str, optional): The ARN of the KMS key to use on the farm.
+            cost_scale_factor (float, optional): A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment. The default value is 1.
+            tags (dict[str, str], optional): The tags to add to your farm. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -176,7 +176,7 @@ class FarmResource:
         """Get a farm.
 
         Args:
-            farm_id: The farm ID of the farm.
+            farm_id (str): The farm ID of the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -235,10 +235,10 @@ class FarmResource:
         """Updates a farm.
 
         Args:
-            farm_id: The farm ID to update.
-            display_name: <p>The display name of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The description of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            cost_scale_factor: A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment.
+            farm_id (str): The farm ID to update.
+            display_name (str, optional): <p>The display name of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The description of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            cost_scale_factor (float, optional): A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -300,7 +300,7 @@ class FarmResource:
         """Deletes a farm.
 
         Args:
-            farm_id: The farm ID of the farm to delete.
+            farm_id (str): The farm ID of the farm to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -353,9 +353,9 @@ class FarmResource:
         """Lists farms.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
-            principal_id: The principal ID of the member to list on the farm.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            principal_id (str, optional): The principal ID of the member to list on the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -412,12 +412,12 @@ class FarmResource:
         """Assigns a farm membership level to a member.
 
         Args:
-            farm_id: The ID of the farm to associate with the member.
-            principal_type: The principal type of the member to associate with the farm.
-            identity_store_id: The identity store ID of the member to associate with the farm.
-            membership_level: The principal's membership level for the associated farm.
-            principal_id: The member's principal ID to associate with the farm.
-            identity_center_region: The Region of the IAM Identity Center instance. If not provided, the service defaults to the Region of the farm.
+            farm_id (str): The ID of the farm to associate with the member.
+            principal_type (capo_deadline.types.deadline_principal_type.DeadlinePrincipalType): The principal type of the member to associate with the farm.
+            identity_store_id (str): The identity store ID of the member to associate with the farm.
+            membership_level (capo_deadline.types.membership_level.MembershipLevel): The principal's membership level for the associated farm.
+            principal_id (str): The member's principal ID to associate with the farm.
+            identity_center_region (str, optional): The Region of the IAM Identity Center instance. If not provided, the service defaults to the Region of the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -478,12 +478,12 @@ class FarmResource:
         """<p>Creates a limit that manages the distribution of shared resources, such as floating licenses. A limit can throttle work assignments, help manage workloads, and track current usage. Before you use a limit, you must associate the limit with one or more queues. </p> <p>You must add the <code>amountRequirementName</code> to a step in a job template to declare the limit requirement.</p>
 
         Args:
-            farm_id: The farm ID of the farm that contains the limit.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            amount_requirement_name: The value that you specify as the <code>name</code> in the <code>amounts</code> field of the <code>hostRequirements</code> in a step of a job template to declare the limit requirement.
-            max_count: <p>The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.</p> <p>The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.</p>
-            description: <p>A description of the limit. A description helps you identify the purpose of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            farm_id (str): The farm ID of the farm that contains the limit.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            amount_requirement_name (str): The value that you specify as the <code>name</code> in the <code>amounts</code> field of the <code>hostRequirements</code> in a step of a job template to declare the limit requirement.
+            max_count (int): <p>The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.</p> <p>The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.</p>
+            description (str, optional): <p>A description of the limit. A description helps you identify the purpose of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -555,11 +555,11 @@ class FarmResource:
         """Creates a storage profile that specifies the operating system, file type, and file location of resources used on a farm.
 
         Args:
-            farm_id: The farm ID of the farm to connect to the storage profile.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the storage profile.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            os_family: The type of operating system (OS) for the storage profile.
-            file_system_locations: File system paths to include in the storage profile.
+            farm_id (str): The farm ID of the farm to connect to the storage profile.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the storage profile.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            os_family (capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily): The type of operating system (OS) for the storage profile.
+            file_system_locations (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): File system paths to include in the storage profile.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -627,8 +627,8 @@ class FarmResource:
         """<p>Removes a limit from the specified farm. Before you delete a limit you must use the <code>DeleteQueueLimitAssociation</code> operation to remove the association with any queues. </p>
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit to delete.
-            limit_id: The unique identifier of the limit to delete.
+            farm_id (str): The unique identifier of the farm that contains the limit to delete.
+            limit_id (str): The unique identifier of the limit to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -678,8 +678,8 @@ class FarmResource:
         """Deletes a storage profile.
 
         Args:
-            farm_id: The farm ID of the farm from which to remove the storage profile.
-            storage_profile_id: The storage profile ID of the storage profile to delete.
+            farm_id (str): The farm ID of the farm from which to remove the storage profile.
+            storage_profile_id (str): The storage profile ID of the storage profile to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -729,8 +729,8 @@ class FarmResource:
         """Disassociates a member from a farm.
 
         Args:
-            farm_id: The farm ID of the farm to disassociate from the member.
-            principal_id: A member's principal ID to disassociate from a farm.
+            farm_id (str): The farm ID of the farm to disassociate from the member.
+            principal_id (str): A member's principal ID to disassociate from a farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -781,8 +781,8 @@ class FarmResource:
         """Gets information about a specific limit.
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit.
-            limit_id: The unique identifier of the limit to return.
+            farm_id (str): The unique identifier of the farm that contains the limit.
+            limit_id (str): The unique identifier of the limit to return.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -840,8 +840,8 @@ class FarmResource:
         """Gets a storage profile.
 
         Args:
-            farm_id: The farm ID for the storage profile.
-            storage_profile_id: The storage profile ID.
+            farm_id (str): The farm ID for the storage profile.
+            storage_profile_id (str): The storage profile ID.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -903,9 +903,9 @@ class FarmResource:
         """Lists the members of a farm.
 
         Args:
-            farm_id: The farm ID.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            farm_id (str): The farm ID.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -960,9 +960,9 @@ class FarmResource:
         """Gets a list of limits defined in the specified farm.
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limits.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of limits to return in each page of results.
+            farm_id (str): The unique identifier of the farm that contains the limits.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of limits to return in each page of results.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1019,9 +1019,9 @@ class FarmResource:
         """Lists storage profiles.
 
         Args:
-            farm_id: The farm ID of the storage profile.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            farm_id (str): The farm ID of the storage profile.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1078,11 +1078,11 @@ class FarmResource:
         """<p>Updates the properties of the specified limit. </p>
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit.
-            limit_id: The unique identifier of the limit to update.
-            display_name: <p>The new display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The new description of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            max_count: The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number. The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
+            farm_id (str): The unique identifier of the farm that contains the limit.
+            limit_id (str): The unique identifier of the limit to update.
+            display_name (str, optional): <p>The new display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The new description of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            max_count (int, optional): The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number. The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1158,13 +1158,13 @@ class FarmResource:
         """Updates a storage profile.
 
         Args:
-            farm_id: The farm ID to update.
-            storage_profile_id: The storage profile ID to update.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the storage profile to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            os_family: The OS system to update.
-            file_system_locations_to_add: The file system location names to add.
-            file_system_locations_to_remove: The file system location names to remove.
+            farm_id (str): The farm ID to update.
+            storage_profile_id (str): The storage profile ID to update.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str, optional): <p>The display name of the storage profile to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            os_family (capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily, optional): The OS system to update.
+            file_system_locations_to_add (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): The file system location names to add.
+            file_system_locations_to_remove (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): The file system location names to remove.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1247,12 +1247,12 @@ class AsyncFarmResource:
         """Creates a farm to allow space for queues and fleets. Farms are the space where the components of your renders gather and are pieced together in the cloud. Farms contain budgets and allow you to enforce permissions. Deadline Cloud farms are a useful container for large projects.
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The description of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            kms_key_arn: The ARN of the KMS key to use on the farm.
-            cost_scale_factor: A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment. The default value is 1.
-            tags: The tags to add to your farm. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The description of the farm.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            kms_key_arn (str, optional): The ARN of the KMS key to use on the farm.
+            cost_scale_factor (float, optional): A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment. The default value is 1.
+            tags (dict[str, str], optional): The tags to add to your farm. Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1321,7 +1321,7 @@ class AsyncFarmResource:
         """Get a farm.
 
         Args:
-            farm_id: The farm ID of the farm.
+            farm_id (str): The farm ID of the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1383,10 +1383,10 @@ class AsyncFarmResource:
         """Updates a farm.
 
         Args:
-            farm_id: The farm ID to update.
-            display_name: <p>The display name of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The description of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            cost_scale_factor: A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment.
+            farm_id (str): The farm ID to update.
+            display_name (str, optional): <p>The display name of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The description of the farm to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            cost_scale_factor (float, optional): A multiplier applied to the farm's calculated costs for usage data and budget tracking. A value less than 1 represents a discount, a value greater than 1 represents a premium, and a value of 1 represents no adjustment.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1449,7 +1449,7 @@ class AsyncFarmResource:
         """Deletes a farm.
 
         Args:
-            farm_id: The farm ID of the farm to delete.
+            farm_id (str): The farm ID of the farm to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1503,9 +1503,9 @@ class AsyncFarmResource:
         """Lists farms.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
-            principal_id: The principal ID of the member to list on the farm.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            principal_id (str, optional): The principal ID of the member to list on the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1563,12 +1563,12 @@ class AsyncFarmResource:
         """Assigns a farm membership level to a member.
 
         Args:
-            farm_id: The ID of the farm to associate with the member.
-            principal_type: The principal type of the member to associate with the farm.
-            identity_store_id: The identity store ID of the member to associate with the farm.
-            membership_level: The principal's membership level for the associated farm.
-            principal_id: The member's principal ID to associate with the farm.
-            identity_center_region: The Region of the IAM Identity Center instance. If not provided, the service defaults to the Region of the farm.
+            farm_id (str): The ID of the farm to associate with the member.
+            principal_type (capo_deadline.types.deadline_principal_type.DeadlinePrincipalType): The principal type of the member to associate with the farm.
+            identity_store_id (str): The identity store ID of the member to associate with the farm.
+            membership_level (capo_deadline.types.membership_level.MembershipLevel): The principal's membership level for the associated farm.
+            principal_id (str): The member's principal ID to associate with the farm.
+            identity_center_region (str, optional): The Region of the IAM Identity Center instance. If not provided, the service defaults to the Region of the farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1630,12 +1630,12 @@ class AsyncFarmResource:
         """<p>Creates a limit that manages the distribution of shared resources, such as floating licenses. A limit can throttle work assignments, help manage workloads, and track current usage. Before you use a limit, you must associate the limit with one or more queues. </p> <p>You must add the <code>amountRequirementName</code> to a step in a job template to declare the limit requirement.</p>
 
         Args:
-            farm_id: The farm ID of the farm that contains the limit.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            amount_requirement_name: The value that you specify as the <code>name</code> in the <code>amounts</code> field of the <code>hostRequirements</code> in a step of a job template to declare the limit requirement.
-            max_count: <p>The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.</p> <p>The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.</p>
-            description: <p>A description of the limit. A description helps you identify the purpose of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            farm_id (str): The farm ID of the farm that contains the limit.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            amount_requirement_name (str): The value that you specify as the <code>name</code> in the <code>amounts</code> field of the <code>hostRequirements</code> in a step of a job template to declare the limit requirement.
+            max_count (int): <p>The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.</p> <p>The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.</p>
+            description (str, optional): <p>A description of the limit. A description helps you identify the purpose of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1708,11 +1708,11 @@ class AsyncFarmResource:
         """Creates a storage profile that specifies the operating system, file type, and file location of resources used on a farm.
 
         Args:
-            farm_id: The farm ID of the farm to connect to the storage profile.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the storage profile.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            os_family: The type of operating system (OS) for the storage profile.
-            file_system_locations: File system paths to include in the storage profile.
+            farm_id (str): The farm ID of the farm to connect to the storage profile.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str): <p>The display name of the storage profile.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            os_family (capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily): The type of operating system (OS) for the storage profile.
+            file_system_locations (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): File system paths to include in the storage profile.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1781,8 +1781,8 @@ class AsyncFarmResource:
         """<p>Removes a limit from the specified farm. Before you delete a limit you must use the <code>DeleteQueueLimitAssociation</code> operation to remove the association with any queues. </p>
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit to delete.
-            limit_id: The unique identifier of the limit to delete.
+            farm_id (str): The unique identifier of the farm that contains the limit to delete.
+            limit_id (str): The unique identifier of the limit to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1833,8 +1833,8 @@ class AsyncFarmResource:
         """Deletes a storage profile.
 
         Args:
-            farm_id: The farm ID of the farm from which to remove the storage profile.
-            storage_profile_id: The storage profile ID of the storage profile to delete.
+            farm_id (str): The farm ID of the farm from which to remove the storage profile.
+            storage_profile_id (str): The storage profile ID of the storage profile to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1885,8 +1885,8 @@ class AsyncFarmResource:
         """Disassociates a member from a farm.
 
         Args:
-            farm_id: The farm ID of the farm to disassociate from the member.
-            principal_id: A member's principal ID to disassociate from a farm.
+            farm_id (str): The farm ID of the farm to disassociate from the member.
+            principal_id (str): A member's principal ID to disassociate from a farm.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1938,8 +1938,8 @@ class AsyncFarmResource:
         """Gets information about a specific limit.
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit.
-            limit_id: The unique identifier of the limit to return.
+            farm_id (str): The unique identifier of the farm that contains the limit.
+            limit_id (str): The unique identifier of the limit to return.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -1998,8 +1998,8 @@ class AsyncFarmResource:
         """Gets a storage profile.
 
         Args:
-            farm_id: The farm ID for the storage profile.
-            storage_profile_id: The storage profile ID.
+            farm_id (str): The farm ID for the storage profile.
+            storage_profile_id (str): The storage profile ID.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -2062,9 +2062,9 @@ class AsyncFarmResource:
         """Lists the members of a farm.
 
         Args:
-            farm_id: The farm ID.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            farm_id (str): The farm ID.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -2120,9 +2120,9 @@ class AsyncFarmResource:
         """Gets a list of limits defined in the specified farm.
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limits.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of limits to return in each page of results.
+            farm_id (str): The unique identifier of the farm that contains the limits.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of limits to return in each page of results.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -2180,9 +2180,9 @@ class AsyncFarmResource:
         """Lists storage profiles.
 
         Args:
-            farm_id: The farm ID of the storage profile.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            farm_id (str): The farm ID of the storage profile.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -2240,11 +2240,11 @@ class AsyncFarmResource:
         """<p>Updates the properties of the specified limit. </p>
 
         Args:
-            farm_id: The unique identifier of the farm that contains the limit.
-            limit_id: The unique identifier of the limit to update.
-            display_name: <p>The new display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            description: <p>The new description of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            max_count: The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number. The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
+            farm_id (str): The unique identifier of the farm that contains the limit.
+            limit_id (str): The unique identifier of the limit to update.
+            display_name (str, optional): <p>The new display name of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            description (str, optional): <p>The new description of the limit.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            max_count (int, optional): The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number. The <code>maxCount</code> must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -2321,13 +2321,13 @@ class AsyncFarmResource:
         """Updates a storage profile.
 
         Args:
-            farm_id: The farm ID to update.
-            storage_profile_id: The storage profile ID to update.
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            display_name: <p>The display name of the storage profile to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
-            os_family: The OS system to update.
-            file_system_locations_to_add: The file system location names to add.
-            file_system_locations_to_remove: The file system location names to remove.
+            farm_id (str): The farm ID to update.
+            storage_profile_id (str): The storage profile ID to update.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            display_name (str, optional): <p>The display name of the storage profile to update.</p> <important> <p>This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.</p> </important>
+            os_family (capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily, optional): The OS system to update.
+            file_system_locations_to_add (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): The file system location names to add.
+            file_system_locations_to_remove (list[capo_deadline.types.file_system_location.FileSystemLocation], optional): The file system location names to remove.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.

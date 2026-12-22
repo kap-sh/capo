@@ -71,15 +71,15 @@ class AgenticRetrieveStreamResource:
         """<p>Retrieves information from one or more knowledge bases using an agentic approach. Agentic retrieval uses a foundation model to intelligently decompose complex queries into sub-queries and iteratively retrieve relevant information from your knowledge bases. This approach improves retrieval accuracy for complex, multi-step questions that a single retrieval pass might not fully address.</p> <p>The operation returns results through a stream that includes retrieval results, trace events for visibility into the process, and a generated response synthesized from the results by default, which can be turned off.</p>
 
         Args:
-            messages: <p>The list of messages for the agentic retrieval conversation.</p>
-            retrievers: <p>The list of retrievers to use for agentic retrieval.</p>
-            agentic_retrieve_configuration: <p>Configuration settings for the agentic retrieval operation.</p>
-            policy_configuration: <p>Policy configuration for guardrails and content filtering.</p>
-            next_token: <p>Opaque continuation token for paginated results.</p>
-            user_context: <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
-            memory_configuration: <p>The configuration for using an Amazon Bedrock AgentCore Memory resource with this retrieval.</p>
-            retrieval_instruction_configuration: <p>A retrieval instruction to apply to this request.</p>
-            generate_response: <p>Whether to generate a response based on the retrieved results.</p>
+            messages (list[capo_bedrock_agent_runtime.types.agentic_retrieve_message.AgenticRetrieveMessage]): <p>The list of messages for the agentic retrieval conversation.</p>
+            retrievers (list[capo_bedrock_agent_runtime.types.agentic_retriever.AgenticRetriever]): <p>The list of retrievers to use for agentic retrieval.</p>
+            agentic_retrieve_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.AgenticRetrieveConfiguration): <p>Configuration settings for the agentic retrieval operation.</p>
+            policy_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.AgenticRetrievePolicyConfiguration, optional): <p>Policy configuration for guardrails and content filtering.</p>
+            next_token (str, optional): <p>Opaque continuation token for paginated results.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext, optional): <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
+            memory_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration.AgenticRetrieveMemoryConfiguration, optional): <p>The configuration for using an Amazon Bedrock AgentCore Memory resource with this retrieval.</p>
+            retrieval_instruction_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration.AgenticRetrieveInstructionConfiguration, optional): <p>A retrieval instruction to apply to this request.</p>
+            generate_response (bool, optional): <p>Whether to generate a response based on the retrieved results.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -198,15 +198,15 @@ class AsyncAgenticRetrieveStreamResource:
         """<p>Retrieves information from one or more knowledge bases using an agentic approach. Agentic retrieval uses a foundation model to intelligently decompose complex queries into sub-queries and iteratively retrieve relevant information from your knowledge bases. This approach improves retrieval accuracy for complex, multi-step questions that a single retrieval pass might not fully address.</p> <p>The operation returns results through a stream that includes retrieval results, trace events for visibility into the process, and a generated response synthesized from the results by default, which can be turned off.</p>
 
         Args:
-            messages: <p>The list of messages for the agentic retrieval conversation.</p>
-            retrievers: <p>The list of retrievers to use for agentic retrieval.</p>
-            agentic_retrieve_configuration: <p>Configuration settings for the agentic retrieval operation.</p>
-            policy_configuration: <p>Policy configuration for guardrails and content filtering.</p>
-            next_token: <p>Opaque continuation token for paginated results.</p>
-            user_context: <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
-            memory_configuration: <p>The configuration for using an Amazon Bedrock AgentCore Memory resource with this retrieval.</p>
-            retrieval_instruction_configuration: <p>A retrieval instruction to apply to this request.</p>
-            generate_response: <p>Whether to generate a response based on the retrieved results.</p>
+            messages (list[capo_bedrock_agent_runtime.types.agentic_retrieve_message.AgenticRetrieveMessage]): <p>The list of messages for the agentic retrieval conversation.</p>
+            retrievers (list[capo_bedrock_agent_runtime.types.agentic_retriever.AgenticRetriever]): <p>The list of retrievers to use for agentic retrieval.</p>
+            agentic_retrieve_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.AgenticRetrieveConfiguration): <p>Configuration settings for the agentic retrieval operation.</p>
+            policy_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.AgenticRetrievePolicyConfiguration, optional): <p>Policy configuration for guardrails and content filtering.</p>
+            next_token (str, optional): <p>Opaque continuation token for paginated results.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext, optional): <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
+            memory_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_memory_configuration.AgenticRetrieveMemoryConfiguration, optional): <p>The configuration for using an Amazon Bedrock AgentCore Memory resource with this retrieval.</p>
+            retrieval_instruction_configuration (capo_bedrock_agent_runtime.types.agentic_retrieve_instruction_configuration.AgenticRetrieveInstructionConfiguration, optional): <p>A retrieval instruction to apply to this request.</p>
+            generate_response (bool, optional): <p>Whether to generate a response based on the retrieved results.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

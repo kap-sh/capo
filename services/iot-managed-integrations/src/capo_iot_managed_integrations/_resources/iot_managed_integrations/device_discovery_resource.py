@@ -94,18 +94,18 @@ class DeviceDiscoveryResource:
         """<p> This API is used to start device discovery for hub-connected and third-party-connected devices. The authentication material (install code) is delivered as a message to the controller instructing it to start the discovery.</p>
 
         Args:
-            discovery_type: <p>The discovery type supporting the type of device to be discovered in the device discovery task request.</p>
-            custom_protocol_detail: <p>Additional protocol-specific details required for device discovery, which vary based on the discovery type.</p> <note> <p>For a <code>DiscoveryType</code> of <code>CUSTOM</code>, the string-to-string map must have a key value of <code>Name</code> set to a non-empty-string.</p> </note>
-            controller_identifier: <p>The id of the end-user's IoT hub.</p>
-            connector_association_identifier: <p>The id of the connector association.</p>
-            account_association_id: <p>The identifier of the cloud-to-cloud account association to use for discovery of third-party devices.</p>
-            authentication_material: <p>The authentication material required to start the local device discovery job request.</p>
-            authentication_material_type: <p>The type of authentication material used for device discovery jobs.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the device discovery request.</p>
-            connector_device_id_list: <p>Used as a filter for PLA discoveries.</p>
-            protocol: <p>The protocol type for capability rediscovery (ZWAVE, ZIGBEE, or CUSTOM).</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
-            end_device_identifier: <p>The unique id of the end device for capability rediscovery.</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
+            discovery_type (capo_iot_managed_integrations.types.discovery_type.DiscoveryType): <p>The discovery type supporting the type of device to be discovered in the device discovery task request.</p>
+            custom_protocol_detail (dict[str, str], optional): <p>Additional protocol-specific details required for device discovery, which vary based on the discovery type.</p> <note> <p>For a <code>DiscoveryType</code> of <code>CUSTOM</code>, the string-to-string map must have a key value of <code>Name</code> set to a non-empty-string.</p> </note>
+            controller_identifier (str, optional): <p>The id of the end-user's IoT hub.</p>
+            connector_association_identifier (str, optional): <p>The id of the connector association.</p>
+            account_association_id (str, optional): <p>The identifier of the cloud-to-cloud account association to use for discovery of third-party devices.</p>
+            authentication_material (str, optional): <p>The authentication material required to start the local device discovery job request.</p>
+            authentication_material_type (capo_iot_managed_integrations.types.discovery_auth_material_type.DiscoveryAuthMaterialType, optional): <p>The type of authentication material used for device discovery jobs.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the device discovery request.</p>
+            connector_device_id_list (list[str], optional): <p>Used as a filter for PLA discoveries.</p>
+            protocol (capo_iot_managed_integrations.types.protocol_type.ProtocolType, optional): <p>The protocol type for capability rediscovery (ZWAVE, ZIGBEE, or CUSTOM).</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
+            end_device_identifier (str, optional): <p>The unique id of the end device for capability rediscovery.</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -191,7 +191,7 @@ class DeviceDiscoveryResource:
         """<p> Get the current state of a device discovery.</p>
 
         Args:
-            identifier: <p>The id of the device discovery job request.</p>
+            identifier (str): <p>The id of the device discovery job request.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -263,10 +263,10 @@ class DeviceDiscoveryResource:
         """<p>Lists all device discovery tasks, with optional filtering by type and status.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of device discovery jobs to return in a single response.</p>
-            type_filter: <p>The discovery type to filter device discovery jobs by.</p>
-            status_filter: <p>The status to filter device discovery jobs by.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of device discovery jobs to return in a single response.</p>
+            type_filter (capo_iot_managed_integrations.types.discovery_type.DiscoveryType, optional): <p>The discovery type to filter device discovery jobs by.</p>
+            status_filter (capo_iot_managed_integrations.types.device_discovery_status.DeviceDiscoveryStatus, optional): <p>The status to filter device discovery jobs by.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -328,9 +328,9 @@ class DeviceDiscoveryResource:
         """<p>Lists all devices discovered during a specific device discovery task.</p>
 
         Args:
-            identifier: <p>The identifier of the device discovery job to list discovered devices for.</p>
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of discovered devices to return in a single response.</p>
+            identifier (str): <p>The identifier of the device discovery job to list discovered devices for.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of discovered devices to return in a single response.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -431,18 +431,18 @@ class AsyncDeviceDiscoveryResource:
         """<p> This API is used to start device discovery for hub-connected and third-party-connected devices. The authentication material (install code) is delivered as a message to the controller instructing it to start the discovery.</p>
 
         Args:
-            discovery_type: <p>The discovery type supporting the type of device to be discovered in the device discovery task request.</p>
-            custom_protocol_detail: <p>Additional protocol-specific details required for device discovery, which vary based on the discovery type.</p> <note> <p>For a <code>DiscoveryType</code> of <code>CUSTOM</code>, the string-to-string map must have a key value of <code>Name</code> set to a non-empty-string.</p> </note>
-            controller_identifier: <p>The id of the end-user's IoT hub.</p>
-            connector_association_identifier: <p>The id of the connector association.</p>
-            account_association_id: <p>The identifier of the cloud-to-cloud account association to use for discovery of third-party devices.</p>
-            authentication_material: <p>The authentication material required to start the local device discovery job request.</p>
-            authentication_material_type: <p>The type of authentication material used for device discovery jobs.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the device discovery request.</p>
-            connector_device_id_list: <p>Used as a filter for PLA discoveries.</p>
-            protocol: <p>The protocol type for capability rediscovery (ZWAVE, ZIGBEE, or CUSTOM).</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
-            end_device_identifier: <p>The unique id of the end device for capability rediscovery.</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
+            discovery_type (capo_iot_managed_integrations.types.discovery_type.DiscoveryType): <p>The discovery type supporting the type of device to be discovered in the device discovery task request.</p>
+            custom_protocol_detail (dict[str, str], optional): <p>Additional protocol-specific details required for device discovery, which vary based on the discovery type.</p> <note> <p>For a <code>DiscoveryType</code> of <code>CUSTOM</code>, the string-to-string map must have a key value of <code>Name</code> set to a non-empty-string.</p> </note>
+            controller_identifier (str, optional): <p>The id of the end-user's IoT hub.</p>
+            connector_association_identifier (str, optional): <p>The id of the connector association.</p>
+            account_association_id (str, optional): <p>The identifier of the cloud-to-cloud account association to use for discovery of third-party devices.</p>
+            authentication_material (str, optional): <p>The authentication material required to start the local device discovery job request.</p>
+            authentication_material_type (capo_iot_managed_integrations.types.discovery_auth_material_type.DiscoveryAuthMaterialType, optional): <p>The type of authentication material used for device discovery jobs.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the device discovery request.</p>
+            connector_device_id_list (list[str], optional): <p>Used as a filter for PLA discoveries.</p>
+            protocol (capo_iot_managed_integrations.types.protocol_type.ProtocolType, optional): <p>The protocol type for capability rediscovery (ZWAVE, ZIGBEE, or CUSTOM).</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
+            end_device_identifier (str, optional): <p>The unique id of the end device for capability rediscovery.</p> <note> <p>This parameter is only available when the discovery type is CONTROLLER_CAPABILITY_REDISCOVERY.</p> </note>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -529,7 +529,7 @@ class AsyncDeviceDiscoveryResource:
         """<p> Get the current state of a device discovery.</p>
 
         Args:
-            identifier: <p>The id of the device discovery job request.</p>
+            identifier (str): <p>The id of the device discovery job request.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -602,10 +602,10 @@ class AsyncDeviceDiscoveryResource:
         """<p>Lists all device discovery tasks, with optional filtering by type and status.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of device discovery jobs to return in a single response.</p>
-            type_filter: <p>The discovery type to filter device discovery jobs by.</p>
-            status_filter: <p>The status to filter device discovery jobs by.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of device discovery jobs to return in a single response.</p>
+            type_filter (capo_iot_managed_integrations.types.discovery_type.DiscoveryType, optional): <p>The discovery type to filter device discovery jobs by.</p>
+            status_filter (capo_iot_managed_integrations.types.device_discovery_status.DeviceDiscoveryStatus, optional): <p>The status to filter device discovery jobs by.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -668,9 +668,9 @@ class AsyncDeviceDiscoveryResource:
         """<p>Lists all devices discovered during a specific device discovery task.</p>
 
         Args:
-            identifier: <p>The identifier of the device discovery job to list discovered devices for.</p>
-            next_token: <p>A token used for pagination of results.</p>
-            max_results: <p>The maximum number of discovered devices to return in a single response.</p>
+            identifier (str): <p>The identifier of the device discovery job to list discovered devices for.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
+            max_results (int, optional): <p>The maximum number of discovered devices to return in a single response.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

@@ -63,11 +63,11 @@ class SecurityRequirementPackResource:
         """<p>Creates a customer managed security requirement pack.</p>
 
         Args:
-            name: <p>The name of the security requirement pack.</p>
-            description: <p>A description of the security requirement pack.</p>
-            status: <p>The status of the pack. Defaults to ENABLED if not provided.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
-            tags: <p>The tags to associate with the security requirement pack.</p>
+            name (str): <p>The name of the security requirement pack.</p>
+            description (str, optional): <p>A description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The status of the pack. Defaults to ENABLED if not provided.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -125,7 +125,7 @@ class SecurityRequirementPackResource:
         """<p>Retrieves information about a security requirement pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to retrieve.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -181,10 +181,10 @@ class SecurityRequirementPackResource:
         """<p>Updates a security requirement pack. For customer managed packs, both metadata and status can be updated. For AWS managed packs, only status can be updated.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to update.</p>
-            name: <p>The updated name of the security requirement pack.</p>
-            description: <p>The updated description of the security requirement pack.</p>
-            status: <p>The updated status of the security requirement pack.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to update.</p>
+            name (str, optional): <p>The updated name of the security requirement pack.</p>
+            description (str, optional): <p>The updated description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The updated status of the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -240,7 +240,7 @@ class SecurityRequirementPackResource:
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to delete.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -294,9 +294,9 @@ class SecurityRequirementPackResource:
         """<p>Lists all security requirement packs in the caller's account.</p>
 
         Args:
-            filter: <p>The filter criteria for listing security requirement packs.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single request.</p>
+            filter (capo_securityagent.types.list_security_requirement_pack_filter.ListSecurityRequirementPackFilter, optional): <p>The filter criteria for listing security requirement packs.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -359,11 +359,11 @@ class AsyncSecurityRequirementPackResource:
         """<p>Creates a customer managed security requirement pack.</p>
 
         Args:
-            name: <p>The name of the security requirement pack.</p>
-            description: <p>A description of the security requirement pack.</p>
-            status: <p>The status of the pack. Defaults to ENABLED if not provided.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
-            tags: <p>The tags to associate with the security requirement pack.</p>
+            name (str): <p>The name of the security requirement pack.</p>
+            description (str, optional): <p>A description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The status of the pack. Defaults to ENABLED if not provided.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key used to encrypt pack contents.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -422,7 +422,7 @@ class AsyncSecurityRequirementPackResource:
         """<p>Retrieves information about a security requirement pack.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to retrieve.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -479,10 +479,10 @@ class AsyncSecurityRequirementPackResource:
         """<p>Updates a security requirement pack. For customer managed packs, both metadata and status can be updated. For AWS managed packs, only status can be updated.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to update.</p>
-            name: <p>The updated name of the security requirement pack.</p>
-            description: <p>The updated description of the security requirement pack.</p>
-            status: <p>The updated status of the security requirement pack.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to update.</p>
+            name (str, optional): <p>The updated name of the security requirement pack.</p>
+            description (str, optional): <p>The updated description of the security requirement pack.</p>
+            status (capo_securityagent.types.security_requirement_pack_status.SecurityRequirementPackStatus, optional): <p>The updated status of the security requirement pack.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -539,7 +539,7 @@ class AsyncSecurityRequirementPackResource:
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>
 
         Args:
-            pack_id: <p>The unique identifier of the security requirement pack to delete.</p>
+            pack_id (str): <p>The unique identifier of the security requirement pack to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -594,9 +594,9 @@ class AsyncSecurityRequirementPackResource:
         """<p>Lists all security requirement packs in the caller's account.</p>
 
         Args:
-            filter: <p>The filter criteria for listing security requirement packs.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single request.</p>
+            filter (capo_securityagent.types.list_security_requirement_pack_filter.ListSecurityRequirementPackFilter, optional): <p>The filter criteria for listing security requirement packs.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single request.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

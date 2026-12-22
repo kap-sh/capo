@@ -62,9 +62,9 @@ class CustomerAccountBulkJob:
         """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.</p>
-            file_uri: <p>Specifies the location of the file that contains the customer accounts to create.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.</p>
+            file_uri (str): <p>Specifies the location of the file that contains the customer accounts to create.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -129,8 +129,8 @@ class CustomerAccountBulkJob:
         """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -189,10 +189,10 @@ class CustomerAccountBulkJob:
         """<p>Use <code>ListCustomerAccountBulkJobs</code> to list the bulk jobs in the specified catalog. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies criteria to filter the bulk jobs, such as the job identifier or status.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter, optional): <p>Specifies criteria to filter the bulk jobs, such as the job identifier or status.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -250,9 +250,9 @@ class CustomerAccountBulkJob:
         """<p>Use <code>GetCustomerAccountBulkJobReportUrl</code> to get a temporary URL for downloading the report of a bulk job, such as the list of records that failed. A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. For a job that is still running, the request fails with a <code>ConflictException</code>.</p> <p>The report is generated on request. If <code>ReportStatus</code> is not <code>AVAILABLE</code>, call the operation again later.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
-            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
+            report_type (capo_partnercentral_selling.types.bulk_report_type.BulkReportType, optional): <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -327,11 +327,11 @@ class CustomerAccountBulkJob:
         """<p>Use <code>ListCustomerAccountBulkJobResults</code> to list the outcome of each record in a bulk job. You can filter the results to records that succeeded or failed. A job that failed before it processed any records returns an empty list.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
-            status: <p>Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
+            status (capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus, optional): <p>Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -396,9 +396,9 @@ class AsyncCustomerAccountBulkJob:
         """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.</p>
-            file_uri: <p>Specifies the location of the file that contains the customer accounts to create.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token (str, optional): <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.</p>
+            file_uri (str): <p>Specifies the location of the file that contains the customer accounts to create.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -464,8 +464,8 @@ class AsyncCustomerAccountBulkJob:
         """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -525,10 +525,10 @@ class AsyncCustomerAccountBulkJob:
         """<p>Use <code>ListCustomerAccountBulkJobs</code> to list the bulk jobs in the specified catalog. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            filter: <p>Specifies criteria to filter the bulk jobs, such as the job identifier or status.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter (capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter, optional): <p>Specifies criteria to filter the bulk jobs, such as the job identifier or status.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -587,9 +587,9 @@ class AsyncCustomerAccountBulkJob:
         """<p>Use <code>GetCustomerAccountBulkJobReportUrl</code> to get a temporary URL for downloading the report of a bulk job, such as the list of records that failed. A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. For a job that is still running, the request fails with a <code>ConflictException</code>.</p> <p>The report is generated on request. If <code>ReportStatus</code> is not <code>AVAILABLE</code>, call the operation again later.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
-            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
+            report_type (capo_partnercentral_selling.types.bulk_report_type.BulkReportType, optional): <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -665,11 +665,11 @@ class AsyncCustomerAccountBulkJob:
         """<p>Use <code>ListCustomerAccountBulkJobResults</code> to list the outcome of each record in a bulk job. You can filter the results to records that succeeded or failed. A job that failed before it processed any records returns an empty list.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
 
         Args:
-            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
-            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
-            status: <p>Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.</p>
-            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
-            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+            catalog (str): <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier (str): <p>Specifies the ARN or the identifier of the bulk job.</p>
+            status (capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus, optional): <p>Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token (str, optional): <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

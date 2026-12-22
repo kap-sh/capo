@@ -59,10 +59,10 @@ class ThemeResource:
         """<p>Creates a theme to apply to the components in an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            theme_to_create: <p>Represents the configuration of the theme to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            theme_to_create (capo_amplifyuibuilder.types.create_theme_data.CreateThemeData): <p>Represents the configuration of the theme to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -117,9 +117,9 @@ class ThemeResource:
         """<p>Returns an existing theme for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -172,11 +172,11 @@ class ThemeResource:
         """<p>Updates an existing theme.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
-            client_token: <p>The unique client token.</p>
-            updated_theme: <p>The configuration of the updated theme.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_theme (capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData): <p>The configuration of the updated theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -231,9 +231,9 @@ class ThemeResource:
         """<p>Deletes a theme from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the theme to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the theme to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -285,10 +285,10 @@ class ThemeResource:
         """<p>Retrieves a list of themes for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of theme results to return in the response.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of theme results to return in the response.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -341,9 +341,9 @@ class ThemeResource:
         """<p>Exports theme configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export the themes to.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export the themes to.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -400,10 +400,10 @@ class AsyncThemeResource:
         """<p>Creates a theme to apply to the components in an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            theme_to_create: <p>Represents the configuration of the theme to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            theme_to_create (capo_amplifyuibuilder.types.create_theme_data.CreateThemeData): <p>Represents the configuration of the theme to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -459,9 +459,9 @@ class AsyncThemeResource:
         """<p>Returns an existing theme for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -515,11 +515,11 @@ class AsyncThemeResource:
         """<p>Updates an existing theme.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
-            client_token: <p>The unique client token.</p>
-            updated_theme: <p>The configuration of the updated theme.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_theme (capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData): <p>The configuration of the updated theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -575,9 +575,9 @@ class AsyncThemeResource:
         """<p>Deletes a theme from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the theme to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the theme to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -630,10 +630,10 @@ class AsyncThemeResource:
         """<p>Retrieves a list of themes for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of theme results to return in the response.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of theme results to return in the response.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -687,9 +687,9 @@ class AsyncThemeResource:
         """<p>Exports theme configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export the themes to.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export the themes to.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>

@@ -134,26 +134,26 @@ class ApplicationResource:
         """<p>Creates an application.</p>
 
         Args:
-            name: <p>The name of the application.</p>
-            release_label: <p>The Amazon EMR release associated with the application.</p>
-            type: <p>The type of application you want to start, such as Spark or Hive.</p>
-            client_token: <p>The client idempotency token of the application to create. Its value must be unique for each request.</p>
-            initial_capacity: <p>The capacity to initialize when the application is created.</p>
-            maximum_capacity: <p>The maximum capacity to allocate when the application is created. This is cumulative across all workers at any given point in time, not just when an application is created. No new resources will be created once any one of the defined limits is hit.</p>
-            tags: <p>The tags assigned to the application.</p>
-            auto_start_configuration: <p>The configuration for an application to automatically start on job submission.</p>
-            auto_stop_configuration: <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
-            network_configuration: <p>The network configuration for customer VPC connectivity.</p>
-            architecture: <p>The CPU architecture of an application.</p>
-            image_configuration: <p>The image configuration for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>workerTypeSpecifications</code>.</p>
-            worker_type_specifications: <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
-            runtime_configuration: <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when creating an application. Each configuration consists of a classification and properties. This configuration is applied to all the job runs submitted under the application.</p>
-            monitoring_configuration: <p>The configuration setting for monitoring.</p>
-            disk_encryption_configuration: <p>The configuration object that allows encrypting local disks.</p>
-            interactive_configuration: <p>The interactive configuration object that enables the interactive use cases to use when running an application.</p>
-            scheduler_configuration: <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
-            identity_center_configuration: <p>The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation. This configuration allows identity propagation between integrated services and the Identity Center instance.</p>
-            job_level_cost_allocation_configuration: <p>The configuration object that enables job level cost allocation.</p>
+            name (str, optional): <p>The name of the application.</p>
+            release_label (str): <p>The Amazon EMR release associated with the application.</p>
+            type (str): <p>The type of application you want to start, such as Spark or Hive.</p>
+            client_token (str, optional): <p>The client idempotency token of the application to create. Its value must be unique for each request.</p>
+            initial_capacity (dict[str, capo_emr_serverless.types.initial_capacity_config.InitialCapacityConfig], optional): <p>The capacity to initialize when the application is created.</p>
+            maximum_capacity (capo_emr_serverless.types.maximum_allowed_resources.MaximumAllowedResources, optional): <p>The maximum capacity to allocate when the application is created. This is cumulative across all workers at any given point in time, not just when an application is created. No new resources will be created once any one of the defined limits is hit.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the application.</p>
+            auto_start_configuration (capo_emr_serverless.types.auto_start_config.AutoStartConfig, optional): <p>The configuration for an application to automatically start on job submission.</p>
+            auto_stop_configuration (capo_emr_serverless.types.auto_stop_config.AutoStopConfig, optional): <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
+            network_configuration (capo_emr_serverless.types.network_configuration.NetworkConfiguration, optional): <p>The network configuration for customer VPC connectivity.</p>
+            architecture (str, optional): <p>The CPU architecture of an application.</p>
+            image_configuration (capo_emr_serverless.types.image_configuration_input.ImageConfigurationInput, optional): <p>The image configuration for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>workerTypeSpecifications</code>.</p>
+            worker_type_specifications (dict[str, capo_emr_serverless.types.worker_type_specification_input.WorkerTypeSpecificationInput], optional): <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
+            runtime_configuration (list[capo_emr_serverless.types.configuration.Configuration], optional): <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when creating an application. Each configuration consists of a classification and properties. This configuration is applied to all the job runs submitted under the application.</p>
+            monitoring_configuration (capo_emr_serverless.types.monitoring_configuration.MonitoringConfiguration, optional): <p>The configuration setting for monitoring.</p>
+            disk_encryption_configuration (capo_emr_serverless.types.disk_encryption_configuration.DiskEncryptionConfiguration, optional): <p>The configuration object that allows encrypting local disks.</p>
+            interactive_configuration (capo_emr_serverless.types.interactive_configuration.InteractiveConfiguration, optional): <p>The interactive configuration object that enables the interactive use cases to use when running an application.</p>
+            scheduler_configuration (capo_emr_serverless.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
+            identity_center_configuration (capo_emr_serverless.types.identity_center_configuration_input.IdentityCenterConfigurationInput, optional): <p>The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation. This configuration allows identity propagation between integrated services and the Identity Center instance.</p>
+            job_level_cost_allocation_configuration (capo_emr_serverless.types.job_level_cost_allocation_configuration.JobLevelCostAllocationConfiguration, optional): <p>The configuration object that enables job level cost allocation.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -253,7 +253,7 @@ class ApplicationResource:
         """<p>Displays detailed information about a specified application.</p>
 
         Args:
-            application_id: <p>The ID of the application that will be described.</p>
+            application_id (str): <p>The ID of the application that will be described.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -361,23 +361,23 @@ class ApplicationResource:
         """<p>Updates a specified application. An application has to be in a stopped or created state in order to be updated.</p>
 
         Args:
-            application_id: <p>The ID of the application to update.</p>
-            client_token: <p>The client idempotency token of the application to update. Its value must be unique for each request.</p>
-            initial_capacity: <p>The capacity to initialize when the application is updated.</p>
-            maximum_capacity: <p>The maximum capacity to allocate when the application is updated. This is cumulative across all workers at any given point in time during the lifespan of the application. No new resources will be created once any one of the defined limits is hit.</p>
-            auto_start_configuration: <p>The configuration for an application to automatically start on job submission.</p>
-            auto_stop_configuration: <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
-            architecture: <p>The CPU architecture of an application.</p>
-            image_configuration: <p>The image configuration to be used for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>WorkerTypeSpecificationInput</code>.</p>
-            worker_type_specifications: <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
-            interactive_configuration: <p>The interactive configuration object that contains new interactive use cases when the application is updated.</p>
-            release_label: <p>The Amazon EMR release label for the application. You can change the release label to use a different release of Amazon EMR.</p>
-            runtime_configuration: <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when updating an application. Each configuration consists of a classification and properties. This configuration is applied across all the job runs submitted under the application.</p>
-            monitoring_configuration: <p>The configuration setting for monitoring.</p>
-            disk_encryption_configuration: <p>The configuration object that allows encrypting local disks.</p>
-            scheduler_configuration: <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
-            identity_center_configuration: <p>Specifies the IAM Identity Center configuration used to enable or disable trusted identity propagation. When provided, this configuration determines how the application interacts with IAM Identity Center for user authentication and access control.</p>
-            job_level_cost_allocation_configuration: <p>The configuration object that enables job level cost allocation.</p>
+            application_id (str): <p>The ID of the application to update.</p>
+            client_token (str, optional): <p>The client idempotency token of the application to update. Its value must be unique for each request.</p>
+            initial_capacity (dict[str, capo_emr_serverless.types.initial_capacity_config.InitialCapacityConfig], optional): <p>The capacity to initialize when the application is updated.</p>
+            maximum_capacity (capo_emr_serverless.types.maximum_allowed_resources.MaximumAllowedResources, optional): <p>The maximum capacity to allocate when the application is updated. This is cumulative across all workers at any given point in time during the lifespan of the application. No new resources will be created once any one of the defined limits is hit.</p>
+            auto_start_configuration (capo_emr_serverless.types.auto_start_config.AutoStartConfig, optional): <p>The configuration for an application to automatically start on job submission.</p>
+            auto_stop_configuration (capo_emr_serverless.types.auto_stop_config.AutoStopConfig, optional): <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
+            architecture (str, optional): <p>The CPU architecture of an application.</p>
+            image_configuration (capo_emr_serverless.types.image_configuration_input.ImageConfigurationInput, optional): <p>The image configuration to be used for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>WorkerTypeSpecificationInput</code>.</p>
+            worker_type_specifications (dict[str, capo_emr_serverless.types.worker_type_specification_input.WorkerTypeSpecificationInput], optional): <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
+            interactive_configuration (capo_emr_serverless.types.interactive_configuration.InteractiveConfiguration, optional): <p>The interactive configuration object that contains new interactive use cases when the application is updated.</p>
+            release_label (str, optional): <p>The Amazon EMR release label for the application. You can change the release label to use a different release of Amazon EMR.</p>
+            runtime_configuration (list[capo_emr_serverless.types.configuration.Configuration], optional): <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when updating an application. Each configuration consists of a classification and properties. This configuration is applied across all the job runs submitted under the application.</p>
+            monitoring_configuration (capo_emr_serverless.types.monitoring_configuration.MonitoringConfiguration, optional): <p>The configuration setting for monitoring.</p>
+            disk_encryption_configuration (capo_emr_serverless.types.disk_encryption_configuration.DiskEncryptionConfiguration, optional): <p>The configuration object that allows encrypting local disks.</p>
+            scheduler_configuration (capo_emr_serverless.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
+            identity_center_configuration (capo_emr_serverless.types.identity_center_configuration_input.IdentityCenterConfigurationInput, optional): <p>Specifies the IAM Identity Center configuration used to enable or disable trusted identity propagation. When provided, this configuration determines how the application interacts with IAM Identity Center for user authentication and access control.</p>
+            job_level_cost_allocation_configuration (capo_emr_serverless.types.job_level_cost_allocation_configuration.JobLevelCostAllocationConfiguration, optional): <p>The configuration object that enables job level cost allocation.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -488,7 +488,7 @@ class ApplicationResource:
         """<p>Deletes an application. An application has to be in a stopped or created state in order to be deleted.</p>
 
         Args:
-            application_id: <p>The ID of the application that will be deleted.</p>
+            application_id (str): <p>The ID of the application that will be deleted.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -541,9 +541,9 @@ class ApplicationResource:
         """<p>Lists applications based on a set of parameters.</p>
 
         Args:
-            next_token: <p>The token for the next set of application results.</p>
-            max_results: <p>The maximum number of applications that can be listed.</p>
-            states: <p>An optional filter for application states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            next_token (str, optional): <p>The token for the next set of application results.</p>
+            max_results (int, optional): <p>The maximum number of applications that can be listed.</p>
+            states (list[str], optional): <p>An optional filter for application states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -596,10 +596,10 @@ class ApplicationResource:
         """<p>Returns a URL that you can use to access the application UIs for a specified resource, such as a session.</p> <p>For resources in a running state, the application UI is a live user interface such as the Spark web UI. For terminated resources, the application UI is a persistent application user interface such as the Spark History Server.</p> <note> <p>The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.</p> </note>
 
         Args:
-            application_id: <p>The ID of the application that the resource belongs to.</p>
-            resource_id: <p>The ID of the resource.</p>
-            resource_type: <p>The type of resource to access the dashboard for. Currently, only <code>Session</code> is supported.</p>
-            access_system_profile_logs: <p>Allows access to system profile logs for Lake Formation-enabled sessions. Default is false.</p>
+            application_id (str): <p>The ID of the application that the resource belongs to.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            resource_type (str): <p>The type of resource to access the dashboard for. Currently, only <code>Session</code> is supported.</p>
+            access_system_profile_logs (bool, optional): <p>Allows access to system profile logs for Lake Formation-enabled sessions. Default is false.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -652,7 +652,7 @@ class ApplicationResource:
         """<p>Starts a specified application and initializes initial capacity if configured.</p>
 
         Args:
-            application_id: <p>The ID of the application to start.</p>
+            application_id (str): <p>The ID of the application to start.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -700,7 +700,7 @@ class ApplicationResource:
         """<p>Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.</p>
 
         Args:
-            application_id: <p>The ID of the application to stop.</p>
+            application_id (str): <p>The ID of the application to stop.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -805,26 +805,26 @@ class AsyncApplicationResource:
         """<p>Creates an application.</p>
 
         Args:
-            name: <p>The name of the application.</p>
-            release_label: <p>The Amazon EMR release associated with the application.</p>
-            type: <p>The type of application you want to start, such as Spark or Hive.</p>
-            client_token: <p>The client idempotency token of the application to create. Its value must be unique for each request.</p>
-            initial_capacity: <p>The capacity to initialize when the application is created.</p>
-            maximum_capacity: <p>The maximum capacity to allocate when the application is created. This is cumulative across all workers at any given point in time, not just when an application is created. No new resources will be created once any one of the defined limits is hit.</p>
-            tags: <p>The tags assigned to the application.</p>
-            auto_start_configuration: <p>The configuration for an application to automatically start on job submission.</p>
-            auto_stop_configuration: <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
-            network_configuration: <p>The network configuration for customer VPC connectivity.</p>
-            architecture: <p>The CPU architecture of an application.</p>
-            image_configuration: <p>The image configuration for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>workerTypeSpecifications</code>.</p>
-            worker_type_specifications: <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
-            runtime_configuration: <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when creating an application. Each configuration consists of a classification and properties. This configuration is applied to all the job runs submitted under the application.</p>
-            monitoring_configuration: <p>The configuration setting for monitoring.</p>
-            disk_encryption_configuration: <p>The configuration object that allows encrypting local disks.</p>
-            interactive_configuration: <p>The interactive configuration object that enables the interactive use cases to use when running an application.</p>
-            scheduler_configuration: <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
-            identity_center_configuration: <p>The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation. This configuration allows identity propagation between integrated services and the Identity Center instance.</p>
-            job_level_cost_allocation_configuration: <p>The configuration object that enables job level cost allocation.</p>
+            name (str, optional): <p>The name of the application.</p>
+            release_label (str): <p>The Amazon EMR release associated with the application.</p>
+            type (str): <p>The type of application you want to start, such as Spark or Hive.</p>
+            client_token (str, optional): <p>The client idempotency token of the application to create. Its value must be unique for each request.</p>
+            initial_capacity (dict[str, capo_emr_serverless.types.initial_capacity_config.InitialCapacityConfig], optional): <p>The capacity to initialize when the application is created.</p>
+            maximum_capacity (capo_emr_serverless.types.maximum_allowed_resources.MaximumAllowedResources, optional): <p>The maximum capacity to allocate when the application is created. This is cumulative across all workers at any given point in time, not just when an application is created. No new resources will be created once any one of the defined limits is hit.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the application.</p>
+            auto_start_configuration (capo_emr_serverless.types.auto_start_config.AutoStartConfig, optional): <p>The configuration for an application to automatically start on job submission.</p>
+            auto_stop_configuration (capo_emr_serverless.types.auto_stop_config.AutoStopConfig, optional): <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
+            network_configuration (capo_emr_serverless.types.network_configuration.NetworkConfiguration, optional): <p>The network configuration for customer VPC connectivity.</p>
+            architecture (str, optional): <p>The CPU architecture of an application.</p>
+            image_configuration (capo_emr_serverless.types.image_configuration_input.ImageConfigurationInput, optional): <p>The image configuration for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>workerTypeSpecifications</code>.</p>
+            worker_type_specifications (dict[str, capo_emr_serverless.types.worker_type_specification_input.WorkerTypeSpecificationInput], optional): <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
+            runtime_configuration (list[capo_emr_serverless.types.configuration.Configuration], optional): <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when creating an application. Each configuration consists of a classification and properties. This configuration is applied to all the job runs submitted under the application.</p>
+            monitoring_configuration (capo_emr_serverless.types.monitoring_configuration.MonitoringConfiguration, optional): <p>The configuration setting for monitoring.</p>
+            disk_encryption_configuration (capo_emr_serverless.types.disk_encryption_configuration.DiskEncryptionConfiguration, optional): <p>The configuration object that allows encrypting local disks.</p>
+            interactive_configuration (capo_emr_serverless.types.interactive_configuration.InteractiveConfiguration, optional): <p>The interactive configuration object that enables the interactive use cases to use when running an application.</p>
+            scheduler_configuration (capo_emr_serverless.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
+            identity_center_configuration (capo_emr_serverless.types.identity_center_configuration_input.IdentityCenterConfigurationInput, optional): <p>The IAM Identity Center Configuration accepts the Identity Center instance parameter required to enable trusted identity propagation. This configuration allows identity propagation between integrated services and the Identity Center instance.</p>
+            job_level_cost_allocation_configuration (capo_emr_serverless.types.job_level_cost_allocation_configuration.JobLevelCostAllocationConfiguration, optional): <p>The configuration object that enables job level cost allocation.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -925,7 +925,7 @@ class AsyncApplicationResource:
         """<p>Displays detailed information about a specified application.</p>
 
         Args:
-            application_id: <p>The ID of the application that will be described.</p>
+            application_id (str): <p>The ID of the application that will be described.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1034,23 +1034,23 @@ class AsyncApplicationResource:
         """<p>Updates a specified application. An application has to be in a stopped or created state in order to be updated.</p>
 
         Args:
-            application_id: <p>The ID of the application to update.</p>
-            client_token: <p>The client idempotency token of the application to update. Its value must be unique for each request.</p>
-            initial_capacity: <p>The capacity to initialize when the application is updated.</p>
-            maximum_capacity: <p>The maximum capacity to allocate when the application is updated. This is cumulative across all workers at any given point in time during the lifespan of the application. No new resources will be created once any one of the defined limits is hit.</p>
-            auto_start_configuration: <p>The configuration for an application to automatically start on job submission.</p>
-            auto_stop_configuration: <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
-            architecture: <p>The CPU architecture of an application.</p>
-            image_configuration: <p>The image configuration to be used for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>WorkerTypeSpecificationInput</code>.</p>
-            worker_type_specifications: <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
-            interactive_configuration: <p>The interactive configuration object that contains new interactive use cases when the application is updated.</p>
-            release_label: <p>The Amazon EMR release label for the application. You can change the release label to use a different release of Amazon EMR.</p>
-            runtime_configuration: <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when updating an application. Each configuration consists of a classification and properties. This configuration is applied across all the job runs submitted under the application.</p>
-            monitoring_configuration: <p>The configuration setting for monitoring.</p>
-            disk_encryption_configuration: <p>The configuration object that allows encrypting local disks.</p>
-            scheduler_configuration: <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
-            identity_center_configuration: <p>Specifies the IAM Identity Center configuration used to enable or disable trusted identity propagation. When provided, this configuration determines how the application interacts with IAM Identity Center for user authentication and access control.</p>
-            job_level_cost_allocation_configuration: <p>The configuration object that enables job level cost allocation.</p>
+            application_id (str): <p>The ID of the application to update.</p>
+            client_token (str, optional): <p>The client idempotency token of the application to update. Its value must be unique for each request.</p>
+            initial_capacity (dict[str, capo_emr_serverless.types.initial_capacity_config.InitialCapacityConfig], optional): <p>The capacity to initialize when the application is updated.</p>
+            maximum_capacity (capo_emr_serverless.types.maximum_allowed_resources.MaximumAllowedResources, optional): <p>The maximum capacity to allocate when the application is updated. This is cumulative across all workers at any given point in time during the lifespan of the application. No new resources will be created once any one of the defined limits is hit.</p>
+            auto_start_configuration (capo_emr_serverless.types.auto_start_config.AutoStartConfig, optional): <p>The configuration for an application to automatically start on job submission.</p>
+            auto_stop_configuration (capo_emr_serverless.types.auto_stop_config.AutoStopConfig, optional): <p>The configuration for an application to automatically stop after a certain amount of time being idle.</p>
+            architecture (str, optional): <p>The CPU architecture of an application.</p>
+            image_configuration (capo_emr_serverless.types.image_configuration_input.ImageConfigurationInput, optional): <p>The image configuration to be used for all worker types. You can either set this parameter or <code>imageConfiguration</code> for each worker type in <code>WorkerTypeSpecificationInput</code>.</p>
+            worker_type_specifications (dict[str, capo_emr_serverless.types.worker_type_specification_input.WorkerTypeSpecificationInput], optional): <p>The key-value pairs that specify worker type to <code>WorkerTypeSpecificationInput</code>. This parameter must contain all valid worker types for a Spark or Hive application. Valid worker types include <code>Driver</code> and <code>Executor</code> for Spark applications and <code>HiveDriver</code> and <code>TezTask</code> for Hive applications. You can either set image details in this parameter for each worker type, or in <code>imageConfiguration</code> for all worker types.</p>
+            interactive_configuration (capo_emr_serverless.types.interactive_configuration.InteractiveConfiguration, optional): <p>The interactive configuration object that contains new interactive use cases when the application is updated.</p>
+            release_label (str, optional): <p>The Amazon EMR release label for the application. You can change the release label to use a different release of Amazon EMR.</p>
+            runtime_configuration (list[capo_emr_serverless.types.configuration.Configuration], optional): <p>The <a href="https://docs.aws.amazon.com/emr-serverless/latest/APIReference/API_Configuration.html">Configuration</a> specifications to use when updating an application. Each configuration consists of a classification and properties. This configuration is applied across all the job runs submitted under the application.</p>
+            monitoring_configuration (capo_emr_serverless.types.monitoring_configuration.MonitoringConfiguration, optional): <p>The configuration setting for monitoring.</p>
+            disk_encryption_configuration (capo_emr_serverless.types.disk_encryption_configuration.DiskEncryptionConfiguration, optional): <p>The configuration object that allows encrypting local disks.</p>
+            scheduler_configuration (capo_emr_serverless.types.scheduler_configuration.SchedulerConfiguration, optional): <p>The scheduler configuration for batch and streaming jobs running on this application. Supported with release labels emr-7.0.0 and above.</p>
+            identity_center_configuration (capo_emr_serverless.types.identity_center_configuration_input.IdentityCenterConfigurationInput, optional): <p>Specifies the IAM Identity Center configuration used to enable or disable trusted identity propagation. When provided, this configuration determines how the application interacts with IAM Identity Center for user authentication and access control.</p>
+            job_level_cost_allocation_configuration (capo_emr_serverless.types.job_level_cost_allocation_configuration.JobLevelCostAllocationConfiguration, optional): <p>The configuration object that enables job level cost allocation.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1162,7 +1162,7 @@ class AsyncApplicationResource:
         """<p>Deletes an application. An application has to be in a stopped or created state in order to be deleted.</p>
 
         Args:
-            application_id: <p>The ID of the application that will be deleted.</p>
+            application_id (str): <p>The ID of the application that will be deleted.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1216,9 +1216,9 @@ class AsyncApplicationResource:
         """<p>Lists applications based on a set of parameters.</p>
 
         Args:
-            next_token: <p>The token for the next set of application results.</p>
-            max_results: <p>The maximum number of applications that can be listed.</p>
-            states: <p>An optional filter for application states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            next_token (str, optional): <p>The token for the next set of application results.</p>
+            max_results (int, optional): <p>The maximum number of applications that can be listed.</p>
+            states (list[str], optional): <p>An optional filter for application states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1272,10 +1272,10 @@ class AsyncApplicationResource:
         """<p>Returns a URL that you can use to access the application UIs for a specified resource, such as a session.</p> <p>For resources in a running state, the application UI is a live user interface such as the Spark web UI. For terminated resources, the application UI is a persistent application user interface such as the Spark History Server.</p> <note> <p>The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.</p> </note>
 
         Args:
-            application_id: <p>The ID of the application that the resource belongs to.</p>
-            resource_id: <p>The ID of the resource.</p>
-            resource_type: <p>The type of resource to access the dashboard for. Currently, only <code>Session</code> is supported.</p>
-            access_system_profile_logs: <p>Allows access to system profile logs for Lake Formation-enabled sessions. Default is false.</p>
+            application_id (str): <p>The ID of the application that the resource belongs to.</p>
+            resource_id (str): <p>The ID of the resource.</p>
+            resource_type (str): <p>The type of resource to access the dashboard for. Currently, only <code>Session</code> is supported.</p>
+            access_system_profile_logs (bool, optional): <p>Allows access to system profile logs for Lake Formation-enabled sessions. Default is false.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1329,7 +1329,7 @@ class AsyncApplicationResource:
         """<p>Starts a specified application and initializes initial capacity if configured.</p>
 
         Args:
-            application_id: <p>The ID of the application to start.</p>
+            application_id (str): <p>The ID of the application to start.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -1378,7 +1378,7 @@ class AsyncApplicationResource:
         """<p>Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.</p>
 
         Args:
-            application_id: <p>The ID of the application to stop.</p>
+            application_id (str): <p>The ID of the application to stop.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>

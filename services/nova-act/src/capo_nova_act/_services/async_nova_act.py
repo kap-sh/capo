@@ -247,12 +247,12 @@ class AsyncNovaActClient:
         """<p>Creates a new AI task (act) within a session that can interact with tools and perform specific actions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to create the act in.</p>
-            task: <p>The task description that defines what the act should accomplish.</p>
-            tool_specs: <p>A list of tool specifications that the act can invoke to complete its task.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str): <p>The unique identifier of the session to create the act in.</p>
+            task (str): <p>The task description that defines what the act should accomplish.</p>
+            tool_specs (list[capo_nova_act.types.tool_spec.ToolSpec], optional): <p>A list of tool specifications that the act can invoke to complete its task.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -324,12 +324,12 @@ class AsyncNovaActClient:
         """<p>Lists all acts within a specific session with their current status and execution details.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to list acts for.</p>
-            max_results: <p>The maximum number of acts to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned acts (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str, optional): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str, optional): <p>The unique identifier of the session to list acts for.</p>
+            max_results (int, optional): <p>The maximum number of acts to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned acts (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -425,12 +425,12 @@ class AsyncNovaActClient:
         """<p>Executes the next step of an act, processing tool call results and returning new tool calls if needed.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to invoke the next step for.</p>
-            call_results: <p>The results from previous tool calls that the act requested.</p>
-            previous_step_id: <p>The identifier of the previous step, used for tracking execution flow.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to invoke the next step for.</p>
+            call_results (list[capo_nova_act.types.call_result.CallResult]): <p>The results from previous tool calls that the act requested.</p>
+            previous_step_id (str, optional): <p>The identifier of the previous step, used for tracking execution flow.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -512,12 +512,12 @@ class AsyncNovaActClient:
         """<p>Updates an existing act's configuration, status, or error information.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to update.</p>
-            status: <p>The new status to set for the act.</p>
-            error: <p>Error information to associate with the act, if applicable.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to update.</p>
+            status (capo_nova_act.types.act_status.ActStatus): <p>The new status to set for the act.</p>
+            error (capo_nova_act.types.act_error.ActError, optional): <p>Error information to associate with the act, if applicable.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -581,7 +581,7 @@ class AsyncNovaActClient:
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>
 
         Args:
-            client_compatibility_version: <p>The client compatibility version to filter models by compatibility.</p>
+            client_compatibility_version (int): <p>The client compatibility version to filter models by compatibility.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -631,9 +631,9 @@ class AsyncNovaActClient:
         """<p>Creates a new session context within a workflow run to manage conversation state and acts.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to create the session in.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to create the session in.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -693,11 +693,11 @@ class AsyncNovaActClient:
         """<p>Lists all sessions within a specific workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to list sessions for.</p>
-            max_results: <p>The maximum number of sessions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned sessions (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to list sessions for.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned sessions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -790,10 +790,10 @@ class AsyncNovaActClient:
         """<p>Creates a new workflow definition template that can be used to execute multiple workflow runs.</p>
 
         Args:
-            name: <p>The name of the workflow definition. Must be unique within your account and region.</p>
-            description: <p>An optional description of the workflow definition's purpose and functionality.</p>
-            export_config: <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the workflow definition. Must be unique within your account and region.</p>
+            description (str, optional): <p>An optional description of the workflow definition's purpose and functionality.</p>
+            export_config (capo_nova_act.types.workflow_export_config.WorkflowExportConfig, optional): <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -863,7 +863,7 @@ class AsyncNovaActClient:
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -925,7 +925,7 @@ class AsyncNovaActClient:
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -978,9 +978,9 @@ class AsyncNovaActClient:
         """<p>Lists all workflow definitions in your account with optional filtering and pagination.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow definitions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow definitions (ascending or descending).</p>
+            max_results (int, optional): <p>The maximum number of workflow definitions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow definitions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -1063,11 +1063,11 @@ class AsyncNovaActClient:
         """<p>Creates a new execution instance of a workflow definition with specified parameters.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to execute.</p>
-            model_id: <p>The ID of the AI model to use for workflow execution.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            log_group_name: <p>The CloudWatch log group name for storing workflow execution logs.</p>
-            client_info: <p>Information about the client making the request, including compatibility version and SDK version.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to execute.</p>
+            model_id (str): <p>The ID of the AI model to use for workflow execution.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            log_group_name (str, optional): <p>The CloudWatch log group name for storing workflow execution logs.</p>
+            client_info (capo_nova_act.types.client_info.ClientInfo): <p>Information about the client making the request, including compatibility version and SDK version.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -1126,8 +1126,8 @@ class AsyncNovaActClient:
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -1181,9 +1181,9 @@ class AsyncNovaActClient:
         """<p>Updates the configuration or state of an active workflow run.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to update.</p>
-            status: <p>The new status to set for the workflow run.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to update.</p>
+            status (capo_nova_act.types.workflow_run_status.WorkflowRunStatus): <p>The new status to set for the workflow run.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -1237,8 +1237,8 @@ class AsyncNovaActClient:
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the workflow run.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the workflow run.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -1293,10 +1293,10 @@ class AsyncNovaActClient:
         """<p>Lists all workflow runs for a specific workflow definition with optional filtering and pagination.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to list workflow runs for.</p>
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow runs (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to list workflow runs for.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow runs (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

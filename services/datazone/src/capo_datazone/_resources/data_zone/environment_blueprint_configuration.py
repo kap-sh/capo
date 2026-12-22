@@ -75,17 +75,17 @@ class EnvironmentBlueprintConfiguration:
         """<p>Writes the configuration for the specified environment blueprint in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain.</p>
-            environment_blueprint_identifier: <p>The identifier of the environment blueprint.</p>
-            provisioning_role_arn: <p>The ARN of the provisioning role.</p>
-            manage_access_role_arn: <p>The ARN of the manage access role.</p>
-            environment_role_permission_boundary: <p>The environment role permissions boundary.</p>
-            enabled_regions: <p>Specifies the enabled Amazon Web Services Regions.</p>
-            regional_parameters: <p>The regional parameters in the environment blueprint.</p>
-            resource_configurations: <p>The resource configurations of the environment blueprint.</p>
-            allow_user_provided_configurations: <p>Specifies whether user-provided resource configurations are allowed for the environment blueprint.</p>
-            global_parameters: <p>Region-agnostic environment blueprint parameters. </p>
-            provisioning_configurations: <p>The provisioning configuration of a blueprint.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain.</p>
+            environment_blueprint_identifier (str): <p>The identifier of the environment blueprint.</p>
+            provisioning_role_arn (str, optional): <p>The ARN of the provisioning role.</p>
+            manage_access_role_arn (str, optional): <p>The ARN of the manage access role.</p>
+            environment_role_permission_boundary (str, optional): <p>The environment role permissions boundary.</p>
+            enabled_regions (list[str]): <p>Specifies the enabled Amazon Web Services Regions.</p>
+            regional_parameters (dict[str, dict[str, str]], optional): <p>The regional parameters in the environment blueprint.</p>
+            resource_configurations (list[capo_datazone.types.put_resource_configuration.PutResourceConfiguration], optional): <p>The resource configurations of the environment blueprint.</p>
+            allow_user_provided_configurations (bool, optional): <p>Specifies whether user-provided resource configurations are allowed for the environment blueprint.</p>
+            global_parameters (dict[str, str], optional): <p>Region-agnostic environment blueprint parameters. </p>
+            provisioning_configurations (list[capo_datazone.types.provisioning_configuration.ProvisioningConfiguration], optional): <p>The provisioning configuration of a blueprint.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -159,8 +159,8 @@ class EnvironmentBlueprintConfiguration:
         """<p>Gets the blueprint configuration in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where this blueprint exists.</p>
-            environment_blueprint_identifier: <p>He ID of the blueprint.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where this blueprint exists.</p>
+            environment_blueprint_identifier (str): <p>He ID of the blueprint.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -212,8 +212,8 @@ class EnvironmentBlueprintConfiguration:
         """<p>Deletes the blueprint configuration in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the blueprint configuration is deleted.</p>
-            environment_blueprint_identifier: <p>The ID of the blueprint the configuration of which is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the blueprint configuration is deleted.</p>
+            environment_blueprint_identifier (str): <p>The ID of the blueprint the configuration of which is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -268,9 +268,9 @@ class EnvironmentBlueprintConfiguration:
         """<p>Lists blueprint configurations for a Amazon DataZone environment.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain.</p>
-            max_results: <p>The maximum number of blueprint configurations to return in a single call to <code>ListEnvironmentBlueprintConfigurations</code>. When the number of configurations to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
-            next_token: <p>When the number of blueprint configurations is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of configurations, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain.</p>
+            max_results (int, optional): <p>The maximum number of blueprint configurations to return in a single call to <code>ListEnvironmentBlueprintConfigurations</code>. When the number of configurations to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
+            next_token (str, optional): <p>When the number of blueprint configurations is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of configurations, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -349,17 +349,17 @@ class AsyncEnvironmentBlueprintConfiguration:
         """<p>Writes the configuration for the specified environment blueprint in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain.</p>
-            environment_blueprint_identifier: <p>The identifier of the environment blueprint.</p>
-            provisioning_role_arn: <p>The ARN of the provisioning role.</p>
-            manage_access_role_arn: <p>The ARN of the manage access role.</p>
-            environment_role_permission_boundary: <p>The environment role permissions boundary.</p>
-            enabled_regions: <p>Specifies the enabled Amazon Web Services Regions.</p>
-            regional_parameters: <p>The regional parameters in the environment blueprint.</p>
-            resource_configurations: <p>The resource configurations of the environment blueprint.</p>
-            allow_user_provided_configurations: <p>Specifies whether user-provided resource configurations are allowed for the environment blueprint.</p>
-            global_parameters: <p>Region-agnostic environment blueprint parameters. </p>
-            provisioning_configurations: <p>The provisioning configuration of a blueprint.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain.</p>
+            environment_blueprint_identifier (str): <p>The identifier of the environment blueprint.</p>
+            provisioning_role_arn (str, optional): <p>The ARN of the provisioning role.</p>
+            manage_access_role_arn (str, optional): <p>The ARN of the manage access role.</p>
+            environment_role_permission_boundary (str, optional): <p>The environment role permissions boundary.</p>
+            enabled_regions (list[str]): <p>Specifies the enabled Amazon Web Services Regions.</p>
+            regional_parameters (dict[str, dict[str, str]], optional): <p>The regional parameters in the environment blueprint.</p>
+            resource_configurations (list[capo_datazone.types.put_resource_configuration.PutResourceConfiguration], optional): <p>The resource configurations of the environment blueprint.</p>
+            allow_user_provided_configurations (bool, optional): <p>Specifies whether user-provided resource configurations are allowed for the environment blueprint.</p>
+            global_parameters (dict[str, str], optional): <p>Region-agnostic environment blueprint parameters. </p>
+            provisioning_configurations (list[capo_datazone.types.provisioning_configuration.ProvisioningConfiguration], optional): <p>The provisioning configuration of a blueprint.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -434,8 +434,8 @@ class AsyncEnvironmentBlueprintConfiguration:
         """<p>Gets the blueprint configuration in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain where this blueprint exists.</p>
-            environment_blueprint_identifier: <p>He ID of the blueprint.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain where this blueprint exists.</p>
+            environment_blueprint_identifier (str): <p>He ID of the blueprint.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -488,8 +488,8 @@ class AsyncEnvironmentBlueprintConfiguration:
         """<p>Deletes the blueprint configuration in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the blueprint configuration is deleted.</p>
-            environment_blueprint_identifier: <p>The ID of the blueprint the configuration of which is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the blueprint configuration is deleted.</p>
+            environment_blueprint_identifier (str): <p>The ID of the blueprint the configuration of which is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -545,9 +545,9 @@ class AsyncEnvironmentBlueprintConfiguration:
         """<p>Lists blueprint configurations for a Amazon DataZone environment.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain.</p>
-            max_results: <p>The maximum number of blueprint configurations to return in a single call to <code>ListEnvironmentBlueprintConfigurations</code>. When the number of configurations to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
-            next_token: <p>When the number of blueprint configurations is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of configurations, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain.</p>
+            max_results (int, optional): <p>The maximum number of blueprint configurations to return in a single call to <code>ListEnvironmentBlueprintConfigurations</code>. When the number of configurations to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
+            next_token (str, optional): <p>When the number of blueprint configurations is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of configurations, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListEnvironmentBlueprintConfigurations</code> to list the next set of configurations.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

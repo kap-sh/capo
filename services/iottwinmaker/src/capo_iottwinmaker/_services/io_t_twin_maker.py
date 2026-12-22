@@ -295,8 +295,8 @@ class IoTTwinMakerClient:
         """<p>Sets values for multiple time series properties.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the properties to set.</p>
-            entries: <p>An object that maps strings to the property value entries to set. Each string in the mapping must be unique to this object.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the properties to set.</p>
+            entries (list[capo_iottwinmaker.types.property_value_entry.PropertyValueEntry]): <p>An object that maps strings to the property value entries to set. Each string in the mapping must be unique to this object.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -345,7 +345,7 @@ class IoTTwinMakerClient:
         """<p>Cancels the metadata transfer job.</p>
 
         Args:
-            metadata_transfer_job_id: <p>The metadata transfer job Id.</p>
+            metadata_transfer_job_id (str): <p>The metadata transfer job Id.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -417,17 +417,17 @@ class IoTTwinMakerClient:
         """<p>Creates a component type.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the component type.</p>
-            is_singleton: <p>A Boolean value that specifies whether an entity can have more than one component of this type.</p>
-            component_type_id: <p>The ID of the component type.</p>
-            description: <p>The description of the component type.</p>
-            property_definitions: <p>An object that maps strings to the property definitions in the component type. Each string in the mapping must be unique to this object.</p>
-            extends_from: <p>Specifies the parent component type to extend.</p>
-            functions: <p>An object that maps strings to the functions in the component type. Each string in the mapping must be unique to this object.</p>
-            tags: <p>Metadata that you can use to manage the component type.</p>
-            property_groups: <p/>
-            component_type_name: <p>A friendly name for the component type.</p>
-            composite_component_types: <p>This is an object that maps strings to <code>compositeComponentTypes</code> of the <code>componentType</code>. <code>CompositeComponentType</code> is referenced by <code>componentTypeId</code>.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the component type.</p>
+            is_singleton (bool, optional): <p>A Boolean value that specifies whether an entity can have more than one component of this type.</p>
+            component_type_id (str): <p>The ID of the component type.</p>
+            description (str, optional): <p>The description of the component type.</p>
+            property_definitions (dict[str, capo_iottwinmaker.types.property_definition_request.PropertyDefinitionRequest], optional): <p>An object that maps strings to the property definitions in the component type. Each string in the mapping must be unique to this object.</p>
+            extends_from (list[str], optional): <p>Specifies the parent component type to extend.</p>
+            functions (dict[str, capo_iottwinmaker.types.function_request.FunctionRequest], optional): <p>An object that maps strings to the functions in the component type. Each string in the mapping must be unique to this object.</p>
+            tags (dict[str, str], optional): <p>Metadata that you can use to manage the component type.</p>
+            property_groups (dict[str, capo_iottwinmaker.types.property_group_request.PropertyGroupRequest], optional): <p/>
+            component_type_name (str, optional): <p>A friendly name for the component type.</p>
+            composite_component_types (dict[str, capo_iottwinmaker.types.composite_component_type_request.CompositeComponentTypeRequest], optional): <p>This is an object that maps strings to <code>compositeComponentTypes</code> of the <code>componentType</code>. <code>CompositeComponentType</code> is referenced by <code>componentTypeId</code>.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -509,14 +509,14 @@ class IoTTwinMakerClient:
         """<p>Creates an entity.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the entity.</p>
-            entity_id: <p>The ID of the entity.</p>
-            entity_name: <p>The name of the entity.</p>
-            description: <p>The description of the entity.</p>
-            components: <p>An object that maps strings to the components in the entity. Each string in the mapping must be unique to this object.</p>
-            composite_components: <p>This is an object that maps strings to <code>compositeComponent</code> updates in the request. Each key of the map represents the <code>componentPath</code> of the <code>compositeComponent</code>.</p>
-            parent_entity_id: <p>The ID of the entity's parent entity.</p>
-            tags: <p>Metadata that you can use to manage the entity.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the entity.</p>
+            entity_id (str, optional): <p>The ID of the entity.</p>
+            entity_name (str): <p>The name of the entity.</p>
+            description (str, optional): <p>The description of the entity.</p>
+            components (dict[str, capo_iottwinmaker.types.component_request.ComponentRequest], optional): <p>An object that maps strings to the components in the entity. Each string in the mapping must be unique to this object.</p>
+            composite_components (dict[str, capo_iottwinmaker.types.composite_component_request.CompositeComponentRequest], optional): <p>This is an object that maps strings to <code>compositeComponent</code> updates in the request. Each key of the map represents the <code>componentPath</code> of the <code>compositeComponent</code>.</p>
+            parent_entity_id (str, optional): <p>The ID of the entity's parent entity.</p>
+            tags (dict[str, str], optional): <p>Metadata that you can use to manage the entity.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -582,10 +582,10 @@ class IoTTwinMakerClient:
         """<p>Creates a new metadata transfer job.</p>
 
         Args:
-            metadata_transfer_job_id: <p>The metadata transfer job Id.</p>
-            description: <p>The metadata transfer job description.</p>
-            sources: <p>The metadata transfer job sources.</p>
-            destination: <p>The metadata transfer job destination.</p>
+            metadata_transfer_job_id (str, optional): <p>The metadata transfer job Id.</p>
+            description (str, optional): <p>The metadata transfer job description.</p>
+            sources (list[capo_iottwinmaker.types.source_configuration.SourceConfiguration]): <p>The metadata transfer job sources.</p>
+            destination (capo_iottwinmaker.types.destination_configuration.DestinationConfiguration): <p>The metadata transfer job destination.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -651,13 +651,13 @@ class IoTTwinMakerClient:
         """<p>Creates a scene.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the scene.</p>
-            scene_id: <p>The ID of the scene.</p>
-            content_location: <p>The relative path that specifies the location of the content definition file.</p>
-            description: <p>The description for this scene.</p>
-            capabilities: <p>A list of capabilities that the scene uses to render itself.</p>
-            tags: <p>Metadata that you can use to manage the scene.</p>
-            scene_metadata: <p>The request metadata.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the scene.</p>
+            scene_id (str): <p>The ID of the scene.</p>
+            content_location (str): <p>The relative path that specifies the location of the content definition file.</p>
+            description (str, optional): <p>The description for this scene.</p>
+            capabilities (list[str], optional): <p>A list of capabilities that the scene uses to render itself.</p>
+            tags (dict[str, str], optional): <p>Metadata that you can use to manage the scene.</p>
+            scene_metadata (dict[str, str], optional): <p>The request metadata.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -720,10 +720,10 @@ class IoTTwinMakerClient:
         """<p>This action creates a SyncJob.</p>
 
         Args:
-            workspace_id: <p>The workspace ID.</p>
-            sync_source: <p>The sync source.</p> <note> <p>Currently the only supported syncSoource is <code>SITEWISE </code>.</p> </note>
-            sync_role: <p>The SyncJob IAM role. This IAM role is used by the SyncJob to read from the syncSource, and create, update, or delete the corresponding resources.</p>
-            tags: <p>The SyncJob tags.</p>
+            workspace_id (str): <p>The workspace ID.</p>
+            sync_source (str): <p>The sync source.</p> <note> <p>Currently the only supported syncSoource is <code>SITEWISE </code>.</p> </note>
+            sync_role (str): <p>The SyncJob IAM role. This IAM role is used by the SyncJob to read from the syncSource, and create, update, or delete the corresponding resources.</p>
+            tags (dict[str, str], optional): <p>The SyncJob tags.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -781,11 +781,11 @@ class IoTTwinMakerClient:
         """<p>Creates a workplace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            description: <p>The description of the workspace.</p>
-            s3_location: <p>The ARN of the S3 bucket where resources associated with the workspace are stored.</p>
-            role: <p>The ARN of the execution role associated with the workspace.</p>
-            tags: <p>Metadata that you can use to manage the workspace</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            description (str, optional): <p>The description of the workspace.</p>
+            s3_location (str, optional): <p>The ARN of the S3 bucket where resources associated with the workspace are stored.</p>
+            role (str, optional): <p>The ARN of the execution role associated with the workspace.</p>
+            tags (dict[str, str], optional): <p>Metadata that you can use to manage the workspace</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -844,8 +844,8 @@ class IoTTwinMakerClient:
         """<p>Deletes a component type.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the component type.</p>
-            component_type_id: <p>The ID of the component type to delete.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the component type.</p>
+            component_type_id (str): <p>The ID of the component type to delete.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -897,9 +897,9 @@ class IoTTwinMakerClient:
         """<p>Deletes an entity.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the entity to delete.</p>
-            entity_id: <p>The ID of the entity to delete.</p>
-            is_recursive: <p>A Boolean value that specifies whether the operation deletes child entities.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the entity to delete.</p>
+            entity_id (str): <p>The ID of the entity to delete.</p>
+            is_recursive (bool, optional): <p>A Boolean value that specifies whether the operation deletes child entities.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -952,8 +952,8 @@ class IoTTwinMakerClient:
         """<p>Deletes a scene.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            scene_id: <p>The ID of the scene to delete.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            scene_id (str): <p>The ID of the scene to delete.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1004,8 +1004,8 @@ class IoTTwinMakerClient:
         """<p>Delete the SyncJob.</p>
 
         Args:
-            workspace_id: <p>The workspace ID.</p>
-            sync_source: <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
+            workspace_id (str): <p>The workspace ID.</p>
+            sync_source (str): <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1056,7 +1056,7 @@ class IoTTwinMakerClient:
         """<p>Deletes a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace to delete.</p>
+            workspace_id (str): <p>The ID of the workspace to delete.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1110,10 +1110,10 @@ class IoTTwinMakerClient:
         """<p>Run queries to access information from your knowledge graph of entities within individual workspaces.</p> <note> <p>The ExecuteQuery action only works with <a href="https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/home.html">Amazon Web Services Java SDK2</a>. ExecuteQuery will not work with any Amazon Web Services Java SDK version &lt; 2.x.</p> </note>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            query_statement: <p>The query statement.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 50.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            query_statement (str): <p>The query statement.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 50.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1197,8 +1197,8 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about a component type.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the component type.</p>
-            component_type_id: <p>The ID of the component type.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the component type.</p>
+            component_type_id (str): <p>The ID of the component type.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1249,8 +1249,8 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about an entity.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            entity_id: <p>The ID of the entity.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            entity_id (str): <p>The ID of the entity.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -1300,7 +1300,7 @@ class IoTTwinMakerClient:
         """<p>Gets a nmetadata transfer job.</p>
 
         Args:
-            metadata_transfer_job_id: <p>The metadata transfer job Id.</p>
+            metadata_transfer_job_id (str): <p>The metadata transfer job Id.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1404,16 +1404,16 @@ class IoTTwinMakerClient:
         """<p>Gets the property values for a component, component type, entity, or workspace.</p> <p>You must specify a value for either <code>componentName</code>, <code>componentTypeId</code>, <code>entityId</code>, or <code>workspaceId</code>.</p>
 
         Args:
-            component_name: <p>The name of the component whose property values the operation returns.</p>
-            component_path: <p>This string specifies the path to the composite component, starting from the top-level component.</p>
-            component_type_id: <p>The ID of the component type whose property values the operation returns.</p>
-            entity_id: <p>The ID of the entity whose property values the operation returns.</p>
-            selected_properties: <p>The properties whose values the operation returns.</p>
-            workspace_id: <p>The ID of the workspace whose values the operation returns.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
-            property_group_name: <p>The property group name.</p>
-            tabular_conditions: <p>The tabular conditions.</p>
+            component_name (str, optional): <p>The name of the component whose property values the operation returns.</p>
+            component_path (str, optional): <p>This string specifies the path to the composite component, starting from the top-level component.</p>
+            component_type_id (str, optional): <p>The ID of the component type whose property values the operation returns.</p>
+            entity_id (str, optional): <p>The ID of the entity whose property values the operation returns.</p>
+            selected_properties (list[str]): <p>The properties whose values the operation returns.</p>
+            workspace_id (str): <p>The ID of the workspace whose values the operation returns.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
+            property_group_name (str, optional): <p>The property group name.</p>
+            tabular_conditions (capo_iottwinmaker.types.tabular_conditions.TabularConditions, optional): <p>The tabular conditions.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1547,21 +1547,21 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about the history of a time series property value for a component, component type, entity, or workspace.</p> <p>You must specify a value for <code>workspaceId</code>. For entity-specific queries, specify values for <code>componentName</code> and <code>entityId</code>. For cross-entity quries, specify a value for <code>componentTypeId</code>.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            entity_id: <p>The ID of the entity.</p>
-            component_name: <p>The name of the component.</p>
-            component_path: <p>This string specifies the path to the composite component, starting from the top-level component.</p>
-            component_type_id: <p>The ID of the component type.</p>
-            selected_properties: <p>A list of properties whose value histories the request retrieves.</p>
-            property_filters: <p>A list of objects that filter the property value history request.</p>
-            start_date_time: <p>The date and time of the earliest property value to return.</p>
-            end_date_time: <p>The date and time of the latest property value to return.</p>
-            interpolation: <p>An object that specifies the interpolation type and the interval over which to interpolate data.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
-            order_by_time: <p>The time direction to use in the result order.</p>
-            start_time: <p>The ISO8601 DateTime of the earliest property value to return.</p> <p>For more information about the ISO8601 DateTime format, see the data type <a href="https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_PropertyValue.html">PropertyValue</a>.</p>
-            end_time: <p>The ISO8601 DateTime of the latest property value to return.</p> <p>For more information about the ISO8601 DateTime format, see the data type <a href="https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_PropertyValue.html">PropertyValue</a>.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            entity_id (str, optional): <p>The ID of the entity.</p>
+            component_name (str, optional): <p>The name of the component.</p>
+            component_path (str, optional): <p>This string specifies the path to the composite component, starting from the top-level component.</p>
+            component_type_id (str, optional): <p>The ID of the component type.</p>
+            selected_properties (list[str]): <p>A list of properties whose value histories the request retrieves.</p>
+            property_filters (list[capo_iottwinmaker.types.property_filter.PropertyFilter], optional): <p>A list of objects that filter the property value history request.</p>
+            start_date_time (datetime.datetime, optional): <p>The date and time of the earliest property value to return.</p>
+            end_date_time (datetime.datetime, optional): <p>The date and time of the latest property value to return.</p>
+            interpolation (capo_iottwinmaker.types.interpolation_parameters.InterpolationParameters, optional): <p>An object that specifies the interpolation type and the interval over which to interpolate data.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            order_by_time (str, optional): <p>The time direction to use in the result order.</p>
+            start_time (str, optional): <p>The ISO8601 DateTime of the earliest property value to return.</p> <p>For more information about the ISO8601 DateTime format, see the data type <a href="https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_PropertyValue.html">PropertyValue</a>.</p>
+            end_time (str, optional): <p>The ISO8601 DateTime of the latest property value to return.</p> <p>For more information about the ISO8601 DateTime format, see the data type <a href="https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_PropertyValue.html">PropertyValue</a>.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1696,8 +1696,8 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about a scene.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the scene.</p>
-            scene_id: <p>The ID of the scene.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the scene.</p>
+            scene_id (str): <p>The ID of the scene.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1748,8 +1748,8 @@ class IoTTwinMakerClient:
         """<p>Gets the SyncJob.</p>
 
         Args:
-            sync_source: <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
-            workspace_id: <p>The workspace ID.</p>
+            sync_source (str): <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
+            workspace_id (str, optional): <p>The workspace ID.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1801,7 +1801,7 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -1856,11 +1856,11 @@ class IoTTwinMakerClient:
         """<p>This API lists the components of an entity.</p>
 
         Args:
-            workspace_id: <p>The workspace ID.</p>
-            entity_id: <p>The ID for the entity whose metadata (component/properties) is returned by the operation.</p>
-            component_path: <p>This string specifies the path to the composite component, starting from the top-level component.</p>
-            max_results: <p>The maximum number of results returned at one time. The default is 25.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The workspace ID.</p>
+            entity_id (str): <p>The ID for the entity whose metadata (component/properties) is returned by the operation.</p>
+            component_path (str, optional): <p>This string specifies the path to the composite component, starting from the top-level component.</p>
+            max_results (int, optional): <p>The maximum number of results returned at one time. The default is 25.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1949,10 +1949,10 @@ class IoTTwinMakerClient:
         """<p>Lists all component types in a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            filters: <p>A list of objects that filter the request.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            filters (list[capo_iottwinmaker.types.list_component_types_filter.ListComponentTypesFilter], optional): <p>A list of objects that filter the request.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2037,10 +2037,10 @@ class IoTTwinMakerClient:
         """<p>Lists all entities in a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            filters: <p>A list of objects that filter the request.</p> <note> <p>Only one object is accepted as a valid input.</p> </note>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            filters (list[capo_iottwinmaker.types.list_entities_filter.ListEntitiesFilter], optional): <p>A list of objects that filter the request.</p> <note> <p>Only one object is accepted as a valid input.</p> </note>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -2128,11 +2128,11 @@ class IoTTwinMakerClient:
         """<p>Lists the metadata transfer jobs.</p>
 
         Args:
-            source_type: <p>The metadata transfer job's source type.</p>
-            destination_type: <p>The metadata transfer job's destination type.</p>
-            filters: <p>An object that filters metadata transfer jobs.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            source_type (str): <p>The metadata transfer job's source type.</p>
+            destination_type (str): <p>The metadata transfer job's destination type.</p>
+            filters (list[capo_iottwinmaker.types.list_metadata_transfer_jobs_filter.ListMetadataTransferJobsFilter], optional): <p>An object that filters metadata transfer jobs.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2222,12 +2222,12 @@ class IoTTwinMakerClient:
         """<p>This API lists the properties of a component.</p>
 
         Args:
-            workspace_id: <p>The workspace ID.</p>
-            component_name: <p>The name of the component whose properties are returned by the operation.</p>
-            component_path: <p>This string specifies the path to the composite component, starting from the top-level component.</p>
-            entity_id: <p>The ID for the entity whose metadata (component/properties) is returned by the operation.</p>
-            max_results: <p>The maximum number of results returned at one time. The default is 25.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The workspace ID.</p>
+            component_name (str, optional): <p>The name of the component whose properties are returned by the operation.</p>
+            component_path (str, optional): <p>This string specifies the path to the composite component, starting from the top-level component.</p>
+            entity_id (str): <p>The ID for the entity whose metadata (component/properties) is returned by the operation.</p>
+            max_results (int, optional): <p>The maximum number of results returned at one time. The default is 25.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2317,9 +2317,9 @@ class IoTTwinMakerClient:
         """<p>Lists all scenes in a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the scenes.</p>
-            max_results: <p>Specifies the maximum number of results to display.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the scenes.</p>
+            max_results (int, optional): <p>Specifies the maximum number of results to display.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2395,9 +2395,9 @@ class IoTTwinMakerClient:
         """<p>List all SyncJobs.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the sync job.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 50.</p> <p>Valid Range: Minimum value of 0. Maximum value of 200.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the sync job.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 50.</p> <p>Valid Range: Minimum value of 0. Maximum value of 200.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2482,11 +2482,11 @@ class IoTTwinMakerClient:
         """<p>Lists the sync resources.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the sync job.</p>
-            sync_source: <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
-            filters: <p>A list of objects that filter the request.</p> <p>The following filter combinations are supported:</p> <ul> <li> <p>Filter with state</p> </li> <li> <p>Filter with ResourceType and ResourceId</p> </li> <li> <p>Filter with ResourceType and ExternalId</p> </li> </ul>
-            max_results: <p>The maximum number of results to return at one time. The default is 50.</p> <p>Valid Range: Minimum value of 0. Maximum value of 200.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the sync job.</p>
+            sync_source (str): <p>The sync source.</p> <note> <p>Currently the only supported syncSource is <code>SITEWISE </code>.</p> </note>
+            filters (list[capo_iottwinmaker.types.sync_resource_filter.SyncResourceFilter], optional): <p>A list of objects that filter the request.</p> <p>The following filter combinations are supported:</p> <ul> <li> <p>Filter with state</p> </li> <li> <p>Filter with ResourceType and ResourceId</p> </li> <li> <p>Filter with ResourceType and ExternalId</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 50.</p> <p>Valid Range: Minimum value of 0. Maximum value of 200.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2572,9 +2572,9 @@ class IoTTwinMakerClient:
         """<p>Lists all tags associated with a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2625,8 +2625,8 @@ class IoTTwinMakerClient:
         """<p>Retrieves information about workspaces in the current account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time. The default is 25.</p> <p>Valid Range: Minimum value of 1. Maximum value of 250.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
 
         Raises:
             capo_iottwinmaker.errors.internal_server_exception.InternalServerException: <p>An unexpected error has occurred.</p>
@@ -2697,8 +2697,8 @@ class IoTTwinMakerClient:
         """<p>Adds tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tags: <p>Metadata to add to this resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tags (dict[str, str]): <p>Metadata to add to this resource.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2747,8 +2747,8 @@ class IoTTwinMakerClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>A list of tag key names to remove from the resource. You don't specify the value. Both the key and its associated value are removed.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>A list of tag key names to remove from the resource. You don't specify the value. Both the key and its associated value are removed.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2816,16 +2816,16 @@ class IoTTwinMakerClient:
         """<p>Updates information in a component type.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            is_singleton: <p>A Boolean value that specifies whether an entity can have more than one component of this type.</p>
-            component_type_id: <p>The ID of the component type.</p>
-            description: <p>The description of the component type.</p>
-            property_definitions: <p>An object that maps strings to the property definitions in the component type. Each string in the mapping must be unique to this object.</p>
-            extends_from: <p>Specifies the component type that this component type extends.</p>
-            functions: <p>An object that maps strings to the functions in the component type. Each string in the mapping must be unique to this object.</p>
-            property_groups: <p>The property groups.</p>
-            component_type_name: <p>The component type name.</p>
-            composite_component_types: <p>This is an object that maps strings to <code>compositeComponentTypes</code> of the <code>componentType</code>. <code>CompositeComponentType</code> is referenced by <code>componentTypeId</code>.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            is_singleton (bool, optional): <p>A Boolean value that specifies whether an entity can have more than one component of this type.</p>
+            component_type_id (str): <p>The ID of the component type.</p>
+            description (str, optional): <p>The description of the component type.</p>
+            property_definitions (dict[str, capo_iottwinmaker.types.property_definition_request.PropertyDefinitionRequest], optional): <p>An object that maps strings to the property definitions in the component type. Each string in the mapping must be unique to this object.</p>
+            extends_from (list[str], optional): <p>Specifies the component type that this component type extends.</p>
+            functions (dict[str, capo_iottwinmaker.types.function_request.FunctionRequest], optional): <p>An object that maps strings to the functions in the component type. Each string in the mapping must be unique to this object.</p>
+            property_groups (dict[str, capo_iottwinmaker.types.property_group_request.PropertyGroupRequest], optional): <p>The property groups.</p>
+            component_type_name (str, optional): <p>The component type name.</p>
+            composite_component_types (dict[str, capo_iottwinmaker.types.composite_component_type_request.CompositeComponentTypeRequest], optional): <p>This is an object that maps strings to <code>compositeComponentTypes</code> of the <code>componentType</code>. <code>CompositeComponentType</code> is referenced by <code>componentTypeId</code>.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2904,13 +2904,13 @@ class IoTTwinMakerClient:
         """<p>Updates an entity.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the entity.</p>
-            entity_id: <p>The ID of the entity.</p>
-            entity_name: <p>The name of the entity.</p>
-            description: <p>The description of the entity.</p>
-            component_updates: <p>An object that maps strings to the component updates in the request. Each string in the mapping must be unique to this object.</p>
-            composite_component_updates: <p>This is an object that maps strings to <code>compositeComponent</code> updates in the request. Each key of the map represents the <code>componentPath</code> of the <code>compositeComponent</code>.</p>
-            parent_entity_update: <p>An object that describes the update request for a parent entity.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the entity.</p>
+            entity_id (str): <p>The ID of the entity.</p>
+            entity_name (str, optional): <p>The name of the entity.</p>
+            description (str, optional): <p>The description of the entity.</p>
+            component_updates (dict[str, capo_iottwinmaker.types.component_update_request.ComponentUpdateRequest], optional): <p>An object that maps strings to the component updates in the request. Each string in the mapping must be unique to this object.</p>
+            composite_component_updates (dict[str, capo_iottwinmaker.types.composite_component_update_request.CompositeComponentUpdateRequest], optional): <p>This is an object that maps strings to <code>compositeComponent</code> updates in the request. Each key of the map represents the <code>componentPath</code> of the <code>compositeComponent</code>.</p>
+            parent_entity_update (capo_iottwinmaker.types.parent_entity_update_request.ParentEntityUpdateRequest, optional): <p>An object that describes the update request for a parent entity.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2977,8 +2977,8 @@ class IoTTwinMakerClient:
         """<p>Update the pricing plan.</p>
 
         Args:
-            pricing_mode: <p>The pricing mode.</p>
-            bundle_names: <p>The bundle names.</p>
+            pricing_mode (str): <p>The pricing mode.</p>
+            bundle_names (list[str], optional): <p>The bundle names.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3037,12 +3037,12 @@ class IoTTwinMakerClient:
         """<p>Updates a scene.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace that contains the scene.</p>
-            scene_id: <p>The ID of the scene.</p>
-            content_location: <p>The relative path that specifies the location of the content definition file.</p>
-            description: <p>The description of this scene.</p>
-            capabilities: <p>A list of capabilities that the scene uses to render.</p>
-            scene_metadata: <p>The scene metadata.</p>
+            workspace_id (str): <p>The ID of the workspace that contains the scene.</p>
+            scene_id (str): <p>The ID of the scene.</p>
+            content_location (str, optional): <p>The relative path that specifies the location of the content definition file.</p>
+            description (str, optional): <p>The description of this scene.</p>
+            capabilities (list[str], optional): <p>A list of capabilities that the scene uses to render.</p>
+            scene_metadata (dict[str, str], optional): <p>The scene metadata.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3103,10 +3103,10 @@ class IoTTwinMakerClient:
         """<p>Updates a workspace.</p>
 
         Args:
-            workspace_id: <p>The ID of the workspace.</p>
-            description: <p>The description of the workspace.</p>
-            role: <p>The ARN of the execution role associated with the workspace.</p>
-            s3_location: <p>The ARN of the S3 bucket where resources associated with the workspace are stored.</p>
+            workspace_id (str): <p>The ID of the workspace.</p>
+            description (str, optional): <p>The description of the workspace.</p>
+            role (str, optional): <p>The ARN of the execution role associated with the workspace.</p>
+            s3_location (str, optional): <p>The ARN of the S3 bucket where resources associated with the workspace are stored.</p>
 
         Raises:
             capo_iottwinmaker.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>

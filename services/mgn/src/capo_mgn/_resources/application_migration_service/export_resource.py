@@ -51,10 +51,10 @@ class ExportResource:
         """<p>Start export.</p>
 
         Args:
-            s3_bucket: <p>Start export request s3 bucket.</p>
-            s3_key: <p>Start export request s3key.</p>
-            s3_bucket_owner: <p>Start export request s3 bucket owner.</p>
-            tags: <p>Start export request tags.</p>
+            s3_bucket (str): <p>Start export request s3 bucket.</p>
+            s3_key (str): <p>Start export request s3key.</p>
+            s3_bucket_owner (str, optional): <p>Start export request s3 bucket owner.</p>
+            tags (dict[str, str], optional): <p>Start export request tags.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -127,8 +127,8 @@ class ExportResource:
         """<p>List exports.</p>
 
         Args:
-            max_results: <p>List export request max results.</p>
-            next_token: <p>List export request next token.</p>
+            max_results (int, optional): <p>List export request max results.</p>
+            next_token (str, optional): <p>List export request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -187,9 +187,9 @@ class ExportResource:
         """<p>List export errors.</p>
 
         Args:
-            export_id: <p>List export errors request export id.</p>
-            max_results: <p>List export errors request max results.</p>
-            next_token: <p>List export errors request next token.</p>
+            export_id (str): <p>List export errors request export id.</p>
+            max_results (int, optional): <p>List export errors request max results.</p>
+            next_token (str, optional): <p>List export errors request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -247,10 +247,10 @@ class AsyncExportResource:
         """<p>Start export.</p>
 
         Args:
-            s3_bucket: <p>Start export request s3 bucket.</p>
-            s3_key: <p>Start export request s3key.</p>
-            s3_bucket_owner: <p>Start export request s3 bucket owner.</p>
-            tags: <p>Start export request tags.</p>
+            s3_bucket (str): <p>Start export request s3 bucket.</p>
+            s3_key (str): <p>Start export request s3key.</p>
+            s3_bucket_owner (str, optional): <p>Start export request s3 bucket owner.</p>
+            tags (dict[str, str], optional): <p>Start export request tags.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -324,8 +324,8 @@ class AsyncExportResource:
         """<p>List exports.</p>
 
         Args:
-            max_results: <p>List export request max results.</p>
-            next_token: <p>List export request next token.</p>
+            max_results (int, optional): <p>List export request max results.</p>
+            next_token (str, optional): <p>List export request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -385,9 +385,9 @@ class AsyncExportResource:
         """<p>List export errors.</p>
 
         Args:
-            export_id: <p>List export errors request export id.</p>
-            max_results: <p>List export errors request max results.</p>
-            next_token: <p>List export errors request next token.</p>
+            export_id (str): <p>List export errors request export id.</p>
+            max_results (int, optional): <p>List export errors request max results.</p>
+            next_token (str, optional): <p>List export errors request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>

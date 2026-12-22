@@ -62,12 +62,12 @@ class SearchJob:
         """<p>This operation creates a search job which returns recovery points filtered by SearchScope and items filtered by ItemFilters.</p> <p>You can optionally include ClientToken, EncryptionKeyArn, Name, and/or Tags.</p>
 
         Args:
-            tags: <p>List of tags returned by the operation.</p>
-            name: <p>Include alphanumeric characters to create a name for this search job.</p>
-            encryption_key_arn: <p>The encryption key for the specified search job.</p>
-            client_token: <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
-            search_scope: <p>This object can contain BackupResourceTypes, BackupResourceArns, BackupResourceCreationTime, BackupResourceTags, and SourceResourceArns to filter the recovery points returned by the search job.</p>
-            item_filters: <p>Item Filters represent all input item properties specified when the search was created.</p> <p>Contains either EBSItemFilters or S3ItemFilters</p>
+            tags (dict[str, str | None], optional): <p>List of tags returned by the operation.</p>
+            name (str, optional): <p>Include alphanumeric characters to create a name for this search job.</p>
+            encryption_key_arn (str, optional): <p>The encryption key for the specified search job.</p>
+            client_token (str, optional): <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
+            search_scope (capo_backupsearch.types.search_scope.SearchScope): <p>This object can contain BackupResourceTypes, BackupResourceArns, BackupResourceCreationTime, BackupResourceTags, and SourceResourceArns to filter the recovery points returned by the search job.</p>
+            item_filters (capo_backupsearch.types.item_filters.ItemFilters, optional): <p>Item Filters represent all input item properties specified when the search was created.</p> <p>Contains either EBSItemFilters or S3ItemFilters</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -128,7 +128,7 @@ class SearchJob:
         """<p>This operation retrieves metadata of a search job, including its progress.</p>
 
         Args:
-            search_job_identifier: <p>Required unique string that specifies the search job.</p>
+            search_job_identifier (str): <p>Required unique string that specifies the search job.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -177,7 +177,7 @@ class SearchJob:
         """<p>This operations ends a search job.</p> <p>Only a search job with a status of <code>RUNNING</code> can be stopped.</p>
 
         Args:
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
+            search_job_identifier (str): <p>The unique string that specifies the search job.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -231,9 +231,9 @@ class SearchJob:
         """<p>This operation returns a list of search jobs belonging to an account.</p>
 
         Args:
-            by_status: <p>Include this parameter to filter list by search job status.</p>
-            next_token: <p>The next item following a partial list of returned search jobs.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
-            max_results: <p>The maximum number of resource list items to be returned.</p>
+            by_status (capo_backupsearch.types.search_job_state.SearchJobState, optional): <p>Include this parameter to filter list by search job status.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned search jobs.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of resource list items to be returned.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -299,12 +299,12 @@ class AsyncSearchJob:
         """<p>This operation creates a search job which returns recovery points filtered by SearchScope and items filtered by ItemFilters.</p> <p>You can optionally include ClientToken, EncryptionKeyArn, Name, and/or Tags.</p>
 
         Args:
-            tags: <p>List of tags returned by the operation.</p>
-            name: <p>Include alphanumeric characters to create a name for this search job.</p>
-            encryption_key_arn: <p>The encryption key for the specified search job.</p>
-            client_token: <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
-            search_scope: <p>This object can contain BackupResourceTypes, BackupResourceArns, BackupResourceCreationTime, BackupResourceTags, and SourceResourceArns to filter the recovery points returned by the search job.</p>
-            item_filters: <p>Item Filters represent all input item properties specified when the search was created.</p> <p>Contains either EBSItemFilters or S3ItemFilters</p>
+            tags (dict[str, str | None], optional): <p>List of tags returned by the operation.</p>
+            name (str, optional): <p>Include alphanumeric characters to create a name for this search job.</p>
+            encryption_key_arn (str, optional): <p>The encryption key for the specified search job.</p>
+            client_token (str, optional): <p>Include this parameter to allow multiple identical calls for idempotency.</p> <p>A client token is valid for 8 hours after the first request that uses it is completed. After this time, any request with the same token is treated as a new request.</p>
+            search_scope (capo_backupsearch.types.search_scope.SearchScope): <p>This object can contain BackupResourceTypes, BackupResourceArns, BackupResourceCreationTime, BackupResourceTags, and SourceResourceArns to filter the recovery points returned by the search job.</p>
+            item_filters (capo_backupsearch.types.item_filters.ItemFilters, optional): <p>Item Filters represent all input item properties specified when the search was created.</p> <p>Contains either EBSItemFilters or S3ItemFilters</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -366,7 +366,7 @@ class AsyncSearchJob:
         """<p>This operation retrieves metadata of a search job, including its progress.</p>
 
         Args:
-            search_job_identifier: <p>Required unique string that specifies the search job.</p>
+            search_job_identifier (str): <p>Required unique string that specifies the search job.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -416,7 +416,7 @@ class AsyncSearchJob:
         """<p>This operations ends a search job.</p> <p>Only a search job with a status of <code>RUNNING</code> can be stopped.</p>
 
         Args:
-            search_job_identifier: <p>The unique string that specifies the search job.</p>
+            search_job_identifier (str): <p>The unique string that specifies the search job.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -471,9 +471,9 @@ class AsyncSearchJob:
         """<p>This operation returns a list of search jobs belonging to an account.</p>
 
         Args:
-            by_status: <p>Include this parameter to filter list by search job status.</p>
-            next_token: <p>The next item following a partial list of returned search jobs.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
-            max_results: <p>The maximum number of resource list items to be returned.</p>
+            by_status (capo_backupsearch.types.search_job_state.SearchJobState, optional): <p>Include this parameter to filter list by search job status.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned search jobs.</p> <p>For example, if a request is made to return <code>MaxResults</code> number of backups, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of resource list items to be returned.</p>
 
         Raises:
             capo_backupsearch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

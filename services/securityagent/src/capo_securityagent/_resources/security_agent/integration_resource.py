@@ -66,12 +66,12 @@ class IntegrationResource:
         """<p>Creates a new integration with a third-party provider, such as GitHub, for code review and remediation.</p>
 
         Args:
-            provider: <p>The integration provider.</p>
-            input: <p>The provider-specific input required to create the integration.</p>
-            integration_display_name: <p>The display name for the integration.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
-            tags: <p>The tags to associate with the integration.</p>
-            private_connection_name: <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
+            provider (capo_securityagent.types.provider.Provider): <p>The integration provider.</p>
+            input (capo_securityagent.types.provider_input.ProviderInput): <p>The provider-specific input required to create the integration.</p>
+            integration_display_name (str): <p>The display name for the integration.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the integration.</p>
+            private_connection_name (str, optional): <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -139,7 +139,7 @@ class IntegrationResource:
         """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id (str): <p>The unique identifier of the integration to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -189,8 +189,8 @@ class IntegrationResource:
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
 
         Args:
-            integration_id: <p>The ID of the integration whose webhook you want to create or rotate.</p>
-            webhook_action: <p>The action to perform on the integration's webhook.</p>
+            integration_id (str): <p>The ID of the integration whose webhook you want to create or rotate.</p>
+            webhook_action (capo_securityagent.types.webhook_action.WebhookAction): <p>The action to perform on the integration's webhook.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -251,7 +251,7 @@ class IntegrationResource:
         """<p>Deletes an integration with a third-party provider.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id (str): <p>The unique identifier of the integration to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -305,9 +305,9 @@ class IntegrationResource:
         """<p>Lists the integrations in your account, optionally filtered by provider or provider type.</p>
 
         Args:
-            filter: <p>A filter to apply to the list of integrations.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filter (capo_securityagent.types.integration_filter.IntegrationFilter, optional): <p>A filter to apply to the list of integrations.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -372,12 +372,12 @@ class AsyncIntegrationResource:
         """<p>Creates a new integration with a third-party provider, such as GitHub, for code review and remediation.</p>
 
         Args:
-            provider: <p>The integration provider.</p>
-            input: <p>The provider-specific input required to create the integration.</p>
-            integration_display_name: <p>The display name for the integration.</p>
-            kms_key_id: <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
-            tags: <p>The tags to associate with the integration.</p>
-            private_connection_name: <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
+            provider (capo_securityagent.types.provider.Provider): <p>The integration provider.</p>
+            input (capo_securityagent.types.provider_input.ProviderInput): <p>The provider-specific input required to create the integration.</p>
+            integration_display_name (str): <p>The display name for the integration.</p>
+            kms_key_id (str, optional): <p>The identifier of the AWS KMS key to use for encrypting data associated with the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the integration.</p>
+            private_connection_name (str, optional): <p>The name of an active private connection used to reach a self-hosted provider instance over private networking. Specify this when the instance is not publicly reachable.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -446,7 +446,7 @@ class AsyncIntegrationResource:
         """<p>Retrieves information about an integration.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to retrieve.</p>
+            integration_id (str): <p>The unique identifier of the integration to retrieve.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -497,8 +497,8 @@ class AsyncIntegrationResource:
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
 
         Args:
-            integration_id: <p>The ID of the integration whose webhook you want to create or rotate.</p>
-            webhook_action: <p>The action to perform on the integration's webhook.</p>
+            integration_id (str): <p>The ID of the integration whose webhook you want to create or rotate.</p>
+            webhook_action (capo_securityagent.types.webhook_action.WebhookAction): <p>The action to perform on the integration's webhook.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -560,7 +560,7 @@ class AsyncIntegrationResource:
         """<p>Deletes an integration with a third-party provider.</p>
 
         Args:
-            integration_id: <p>The unique identifier of the integration to delete.</p>
+            integration_id (str): <p>The unique identifier of the integration to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -615,9 +615,9 @@ class AsyncIntegrationResource:
         """<p>Lists the integrations in your account, optionally filtered by provider or provider type.</p>
 
         Args:
-            filter: <p>A filter to apply to the list of integrations.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filter (capo_securityagent.types.integration_filter.IntegrationFilter, optional): <p>A filter to apply to the list of integrations.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

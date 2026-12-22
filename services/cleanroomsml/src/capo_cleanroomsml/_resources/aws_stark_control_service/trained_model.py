@@ -94,20 +94,20 @@ class TrainedModel:
         """<p>Creates a trained model from an associated configured model algorithm using data from any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the trained model.</p>
-            name: <p>The name of the trained model.</p>
-            configured_model_algorithm_association_arn: <p>The associated configured model algorithm used to train this model.</p>
-            hyperparameters: <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            resource_config: <p>Information about the EC2 resources that are used to train this model.</p>
-            stopping_condition: <p>The criteria that is used to stop model training.</p>
-            incremental_training_data_channels: <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
-            data_channels: <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
-            training_input_mode: <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
-            description: <p>The description of the trained model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_training_payer_account_id: <p>The account ID of the member that is responsible for paying for model training costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the trained model.</p>
+            name (str): <p>The name of the trained model.</p>
+            configured_model_algorithm_association_arn (str): <p>The associated configured model algorithm used to train this model.</p>
+            hyperparameters (dict[str, str], optional): <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            resource_config (capo_cleanroomsml.types.resource_config.ResourceConfig): <p>Information about the EC2 resources that are used to train this model.</p>
+            stopping_condition (capo_cleanroomsml.types.stopping_condition.StoppingCondition, optional): <p>The criteria that is used to stop model training.</p>
+            incremental_training_data_channels (list[capo_cleanroomsml.types.incremental_training_data_channel.IncrementalTrainingDataChannel], optional): <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
+            data_channels (list[capo_cleanroomsml.types.model_training_data_channel.ModelTrainingDataChannel]): <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
+            training_input_mode (capo_cleanroomsml.types.training_input_mode.TrainingInputMode, optional): <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
+            description (str, optional): <p>The description of the trained model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_training_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model training costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -186,9 +186,9 @@ class TrainedModel:
         """<p>Returns information about a trained model.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained model that you are interested in.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained model that you are interested in.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -241,9 +241,9 @@ class TrainedModel:
         """<p>Deletes the model artifacts stored by the service.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the trained model output.</p>
-            version_identifier: <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the trained model output.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -297,9 +297,9 @@ class TrainedModel:
         """<p>Returns a list of trained models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained models you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained models you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -352,9 +352,9 @@ class TrainedModel:
         """<p>Submits a request to cancel the trained model job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model job that you want to cancel.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
-            version_identifier: <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
+            membership_identifier (str): <p>The membership ID of the trained model job that you want to cancel.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -406,9 +406,9 @@ class TrainedModel:
         """<p>Returns information about a trained model in a collaboration.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID that contains the trained model that you want to return information about.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID that contains the trained model that you want to return information about.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -465,11 +465,11 @@ class TrainedModel:
         """<p>Returns a list of trained model versions for a specified trained model. This operation allows you to view all versions of a trained model, including information about their status and creation details. You can use this to track the evolution of your trained models and select specific versions for inference or further training.</p>
 
         Args:
-            next_token: <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
-            membership_identifier: <p>The membership identifier for the collaboration that contains the trained model.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
-            status: <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
+            next_token (str, optional): <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
+            membership_identifier (str): <p>The membership identifier for the collaboration that contains the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
+            status (capo_cleanroomsml.types.trained_model_status.TrainedModelStatus, optional): <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -554,20 +554,20 @@ class AsyncTrainedModel:
         """<p>Creates a trained model from an associated configured model algorithm using data from any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the trained model.</p>
-            name: <p>The name of the trained model.</p>
-            configured_model_algorithm_association_arn: <p>The associated configured model algorithm used to train this model.</p>
-            hyperparameters: <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            resource_config: <p>Information about the EC2 resources that are used to train this model.</p>
-            stopping_condition: <p>The criteria that is used to stop model training.</p>
-            incremental_training_data_channels: <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
-            data_channels: <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
-            training_input_mode: <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
-            description: <p>The description of the trained model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_training_payer_account_id: <p>The account ID of the member that is responsible for paying for model training costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the trained model.</p>
+            name (str): <p>The name of the trained model.</p>
+            configured_model_algorithm_association_arn (str): <p>The associated configured model algorithm used to train this model.</p>
+            hyperparameters (dict[str, str], optional): <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            resource_config (capo_cleanroomsml.types.resource_config.ResourceConfig): <p>Information about the EC2 resources that are used to train this model.</p>
+            stopping_condition (capo_cleanroomsml.types.stopping_condition.StoppingCondition, optional): <p>The criteria that is used to stop model training.</p>
+            incremental_training_data_channels (list[capo_cleanroomsml.types.incremental_training_data_channel.IncrementalTrainingDataChannel], optional): <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
+            data_channels (list[capo_cleanroomsml.types.model_training_data_channel.ModelTrainingDataChannel]): <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
+            training_input_mode (capo_cleanroomsml.types.training_input_mode.TrainingInputMode, optional): <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
+            description (str, optional): <p>The description of the trained model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_training_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model training costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -647,9 +647,9 @@ class AsyncTrainedModel:
         """<p>Returns information about a trained model.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained model that you are interested in.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained model that you are interested in.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -703,9 +703,9 @@ class AsyncTrainedModel:
         """<p>Deletes the model artifacts stored by the service.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the trained model output.</p>
-            version_identifier: <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the trained model output.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -760,9 +760,9 @@ class AsyncTrainedModel:
         """<p>Returns a list of trained models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained models you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained models you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -816,9 +816,9 @@ class AsyncTrainedModel:
         """<p>Submits a request to cancel the trained model job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model job that you want to cancel.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
-            version_identifier: <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
+            membership_identifier (str): <p>The membership ID of the trained model job that you want to cancel.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -871,9 +871,9 @@ class AsyncTrainedModel:
         """<p>Returns information about a trained model in a collaboration.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID that contains the trained model that you want to return information about.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID that contains the trained model that you want to return information about.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -931,11 +931,11 @@ class AsyncTrainedModel:
         """<p>Returns a list of trained model versions for a specified trained model. This operation allows you to view all versions of a trained model, including information about their status and creation details. You can use this to track the evolution of your trained models and select specific versions for inference or further training.</p>
 
         Args:
-            next_token: <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
-            membership_identifier: <p>The membership identifier for the collaboration that contains the trained model.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
-            status: <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
+            next_token (str, optional): <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
+            membership_identifier (str): <p>The membership identifier for the collaboration that contains the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
+            status (capo_cleanroomsml.types.trained_model_status.TrainedModelStatus, optional): <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

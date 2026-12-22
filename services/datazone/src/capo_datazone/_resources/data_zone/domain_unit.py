@@ -60,11 +60,11 @@ class DomainUnit:
         """<p>Creates a domain unit in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to crate a domain unit.</p>
-            name: <p>The name of the domain unit.</p>
-            parent_domain_unit_identifier: <p>The ID of the parent domain unit.</p>
-            description: <p>The description of the domain unit.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to crate a domain unit.</p>
+            name (str): <p>The name of the domain unit.</p>
+            parent_domain_unit_identifier (str): <p>The ID of the parent domain unit.</p>
+            description (str, optional): <p>The description of the domain unit.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -144,8 +144,8 @@ class DomainUnit:
         """<p>Gets the details of the specified domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to get a domain unit.</p>
-            identifier: <p>The identifier of the domain unit that you want to get.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to get a domain unit.</p>
+            identifier (str): <p>The identifier of the domain unit that you want to get.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -209,10 +209,10 @@ class DomainUnit:
         """<p>Updates the domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to update a domain unit.</p>
-            identifier: <p>The ID of the domain unit that you want to update.</p>
-            description: <p>The description of the domain unit that you want to update.</p>
-            name: <p>The name of the domain unit that you want to update.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to update a domain unit.</p>
+            identifier (str): <p>The ID of the domain unit that you want to update.</p>
+            description (str, optional): <p>The description of the domain unit that you want to update.</p>
+            name (str, optional): <p>The name of the domain unit that you want to update.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -290,8 +290,8 @@ class DomainUnit:
         """<p>Deletes a domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to delete a domain unit.</p>
-            identifier: <p>The ID of the domain unit that you want to delete.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to delete a domain unit.</p>
+            identifier (str): <p>The ID of the domain unit that you want to delete.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -350,10 +350,10 @@ class DomainUnit:
         """<p>Lists child domain units for the specified parent domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which you want to list domain units for a parent domain unit.</p>
-            parent_domain_unit_identifier: <p>The ID of the parent domain unit.</p>
-            max_results: <p>The maximum number of domain units to return in a single call to ListDomainUnitsForParent. When the number of domain units to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
-            next_token: <p>When the number of domain units is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of domain units, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
+            domain_identifier (str): <p>The ID of the domain in which you want to list domain units for a parent domain unit.</p>
+            parent_domain_unit_identifier (str): <p>The ID of the parent domain unit.</p>
+            max_results (int, optional): <p>The maximum number of domain units to return in a single call to ListDomainUnitsForParent. When the number of domain units to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
+            next_token (str, optional): <p>When the number of domain units is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of domain units, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -418,11 +418,11 @@ class AsyncDomainUnit:
         """<p>Creates a domain unit in Amazon DataZone.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to crate a domain unit.</p>
-            name: <p>The name of the domain unit.</p>
-            parent_domain_unit_identifier: <p>The ID of the parent domain unit.</p>
-            description: <p>The description of the domain unit.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to crate a domain unit.</p>
+            name (str): <p>The name of the domain unit.</p>
+            parent_domain_unit_identifier (str): <p>The ID of the parent domain unit.</p>
+            description (str, optional): <p>The description of the domain unit.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -503,8 +503,8 @@ class AsyncDomainUnit:
         """<p>Gets the details of the specified domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to get a domain unit.</p>
-            identifier: <p>The identifier of the domain unit that you want to get.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to get a domain unit.</p>
+            identifier (str): <p>The identifier of the domain unit that you want to get.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -569,10 +569,10 @@ class AsyncDomainUnit:
         """<p>Updates the domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to update a domain unit.</p>
-            identifier: <p>The ID of the domain unit that you want to update.</p>
-            description: <p>The description of the domain unit that you want to update.</p>
-            name: <p>The name of the domain unit that you want to update.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to update a domain unit.</p>
+            identifier (str): <p>The ID of the domain unit that you want to update.</p>
+            description (str, optional): <p>The description of the domain unit that you want to update.</p>
+            name (str, optional): <p>The name of the domain unit that you want to update.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -651,8 +651,8 @@ class AsyncDomainUnit:
         """<p>Deletes a domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain where you want to delete a domain unit.</p>
-            identifier: <p>The ID of the domain unit that you want to delete.</p>
+            domain_identifier (str): <p>The ID of the domain where you want to delete a domain unit.</p>
+            identifier (str): <p>The ID of the domain unit that you want to delete.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -712,10 +712,10 @@ class AsyncDomainUnit:
         """<p>Lists child domain units for the specified parent domain unit.</p>
 
         Args:
-            domain_identifier: <p>The ID of the domain in which you want to list domain units for a parent domain unit.</p>
-            parent_domain_unit_identifier: <p>The ID of the parent domain unit.</p>
-            max_results: <p>The maximum number of domain units to return in a single call to ListDomainUnitsForParent. When the number of domain units to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
-            next_token: <p>When the number of domain units is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of domain units, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
+            domain_identifier (str): <p>The ID of the domain in which you want to list domain units for a parent domain unit.</p>
+            parent_domain_unit_identifier (str): <p>The ID of the parent domain unit.</p>
+            max_results (int, optional): <p>The maximum number of domain units to return in a single call to ListDomainUnitsForParent. When the number of domain units to be listed is greater than the value of MaxResults, the response contains a NextToken value that you can use in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
+            next_token (str, optional): <p>When the number of domain units is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of domain units, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListDomainUnitsForParent to list the next set of domain units.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

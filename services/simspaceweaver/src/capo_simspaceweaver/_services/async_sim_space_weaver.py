@@ -213,7 +213,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Lists all tags on a SimSpace Weaver resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Raises:
             capo_simspaceweaver.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
@@ -261,8 +261,8 @@ class AsyncSimSpaceWeaverClient:
         """<p>Adds tags to a SimSpace Weaver resource. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to add tags to. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            tags: <p>A list of tags to apply to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to add tags to. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            tags (dict[str, str]): <p>A list of tags to apply to the resource.</p>
 
         Raises:
             capo_simspaceweaver.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
@@ -312,8 +312,8 @@ class AsyncSimSpaceWeaverClient:
         """<p>Removes tags from a SimSpace Weaver resource. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            tag_keys: <p>A list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            tag_keys (list[str]): <p>A list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_simspaceweaver.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
@@ -378,14 +378,14 @@ class AsyncSimSpaceWeaverClient:
         """<p>Starts a simulation with the given name. You must choose to start your simulation from a schema or from a snapshot. For more information about the schema, see the <a href="https://docs.aws.amazon.com/simspaceweaver/latest/userguide/schema-reference.html">schema reference</a> in the <i>SimSpace Weaver User Guide</i>. For more information about snapshots, see <a href="https://docs.aws.amazon.com/simspaceweaver/latest/userguide/working-with_snapshots.html">Snapshots</a> in the <i>SimSpace Weaver User Guide</i>.</p>
 
         Args:
-            client_token: <p>A value that you provide to ensure that repeated calls to this API operation using the same parameters complete only once. A <code>ClientToken</code> is also known as an <i>idempotency token</i>. A <code>ClientToken</code> expires after 24 hours.</p>
-            name: <p>The name of the simulation.</p>
-            description: <p>The description of the simulation.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that the simulation assumes to perform actions. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>. For more information about IAM roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>Identity and Access Management User Guide</i>.</p>
-            schema_s3_location: <p>The location of the simulation schema in Amazon Simple Storage Service (Amazon S3). For more information about Amazon S3, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"> <i>Amazon Simple Storage Service User Guide</i> </a>.</p> <p>Provide a <code>SchemaS3Location</code> to start your simulation from a schema.</p> <p>If you provide a <code>SchemaS3Location</code> then you can't provide a <code>SnapshotS3Location</code>.</p>
-            maximum_duration: <p>The maximum running time of the simulation, specified as a number of minutes (m or M), hours (h or H), or days (d or D). The simulation stops when it reaches this limit. The maximum value is <code>14D</code>, or its equivalent in the other units. The default value is <code>14D</code>. A value equivalent to <code>0</code> makes the simulation immediately transition to <code>Stopping</code> as soon as it reaches <code>Started</code>.</p>
-            tags: <p>A list of tags for the simulation. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
-            snapshot_s3_location: <p>The location of the snapshot .zip file in Amazon Simple Storage Service (Amazon S3). For more information about Amazon S3, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"> <i>Amazon Simple Storage Service User Guide</i> </a>.</p> <p>Provide a <code>SnapshotS3Location</code> to start your simulation from a snapshot.</p> <p>The Amazon S3 bucket must be in the same Amazon Web Services Region as the simulation.</p> <p>If you provide a <code>SnapshotS3Location</code> then you can't provide a <code>SchemaS3Location</code>.</p>
+            client_token (str, optional): <p>A value that you provide to ensure that repeated calls to this API operation using the same parameters complete only once. A <code>ClientToken</code> is also known as an <i>idempotency token</i>. A <code>ClientToken</code> expires after 24 hours.</p>
+            name (str): <p>The name of the simulation.</p>
+            description (str, optional): <p>The description of the simulation.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that the simulation assumes to perform actions. For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>. For more information about IAM roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>Identity and Access Management User Guide</i>.</p>
+            schema_s3_location (capo_simspaceweaver.types.s3_location.S3Location, optional): <p>The location of the simulation schema in Amazon Simple Storage Service (Amazon S3). For more information about Amazon S3, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"> <i>Amazon Simple Storage Service User Guide</i> </a>.</p> <p>Provide a <code>SchemaS3Location</code> to start your simulation from a schema.</p> <p>If you provide a <code>SchemaS3Location</code> then you can't provide a <code>SnapshotS3Location</code>.</p>
+            maximum_duration (str, optional): <p>The maximum running time of the simulation, specified as a number of minutes (m or M), hours (h or H), or days (d or D). The simulation stops when it reaches this limit. The maximum value is <code>14D</code>, or its equivalent in the other units. The default value is <code>14D</code>. A value equivalent to <code>0</code> makes the simulation immediately transition to <code>Stopping</code> as soon as it reaches <code>Started</code>.</p>
+            tags (dict[str, str], optional): <p>A list of tags for the simulation. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            snapshot_s3_location (capo_simspaceweaver.types.s3_location.S3Location, optional): <p>The location of the snapshot .zip file in Amazon Simple Storage Service (Amazon S3). For more information about Amazon S3, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"> <i>Amazon Simple Storage Service User Guide</i> </a>.</p> <p>Provide a <code>SnapshotS3Location</code> to start your simulation from a snapshot.</p> <p>The Amazon S3 bucket must be in the same Amazon Web Services Region as the simulation.</p> <p>If you provide a <code>SnapshotS3Location</code> then you can't provide a <code>SchemaS3Location</code>.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -461,7 +461,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Returns the current state of the given simulation.</p>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -510,7 +510,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Stops the given simulation.</p> <important> <p>You can't restart a simulation after you stop it. If you want to restart a simulation, then you must stop it, delete it, and start a new instance of it.</p> </important>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -560,7 +560,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Deletes all SimSpace Weaver resources assigned to the given simulation.</p> <note> <p>Your simulation uses resources in other Amazon Web Services. This API operation doesn't delete resources in other Amazon Web Services.</p> </note>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -615,8 +615,8 @@ class AsyncSimSpaceWeaverClient:
         """<p>Lists the SimSpace Weaver simulations in the Amazon Web Services account used to make the API call.</p>
 
         Args:
-            max_results: <p>The maximum number of simulations to list.</p>
-            next_token: <p>If SimSpace Weaver returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an <i>HTTP 400 ValidationException</i> error.</p>
+            max_results (int, optional): <p>The maximum number of simulations to list.</p>
+            next_token (str, optional): <p>If SimSpace Weaver returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an <i>HTTP 400 ValidationException</i> error.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -691,8 +691,8 @@ class AsyncSimSpaceWeaverClient:
         """<p>Creates a snapshot of the specified simulation. A snapshot is a file that contains simulation state data at a specific time. The state data saved in a snapshot includes entity data from the State Fabric, the simulation configuration specified in the schema, and the clock tick number. You can use the snapshot to initialize a new simulation. For more information about snapshots, see <a href="https://docs.aws.amazon.com/simspaceweaver/latest/userguide/working-with_snapshots.html">Snapshots</a> in the <i>SimSpace Weaver User Guide</i>. </p> <p>You specify a <code>Destination</code> when you create a snapshot. The <code>Destination</code> is the name of an Amazon S3 bucket and an optional <code>ObjectKeyPrefix</code>. The <code>ObjectKeyPrefix</code> is usually the name of a folder in the bucket. SimSpace Weaver creates a <code>snapshot</code> folder inside the <code>Destination</code> and places the snapshot file there.</p> <p>The snapshot file is an Amazon S3 object. It has an object key with the form: <code> <i>object-key-prefix</i>/snapshot/<i>simulation-name</i>-<i>YYMMdd</i>-<i>HHmm</i>-<i>ss</i>.zip</code>, where: </p> <ul> <li> <p> <code> <i>YY</i> </code> is the 2-digit year</p> </li> <li> <p> <code> <i>MM</i> </code> is the 2-digit month</p> </li> <li> <p> <code> <i>dd</i> </code> is the 2-digit day of the month</p> </li> <li> <p> <code> <i>HH</i> </code> is the 2-digit hour (24-hour clock)</p> </li> <li> <p> <code> <i>mm</i> </code> is the 2-digit minutes</p> </li> <li> <p> <code> <i>ss</i> </code> is the 2-digit seconds</p> </li> </ul>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
-            destination: <p>The Amazon S3 bucket and optional folder (object key prefix) where SimSpace Weaver creates the snapshot file.</p> <p>The Amazon S3 bucket must be in the same Amazon Web Services Region as the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
+            destination (capo_simspaceweaver.types.s3_destination.S3Destination): <p>The Amazon S3 bucket and optional folder (object key prefix) where SimSpace Weaver creates the snapshot file.</p> <p>The Amazon S3 bucket must be in the same Amazon Web Services Region as the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -745,9 +745,9 @@ class AsyncSimSpaceWeaverClient:
         """<p>Deletes the instance of the given custom app.</p>
 
         Args:
-            simulation: <p>The name of the simulation of the app.</p>
-            domain: <p>The name of the domain of the app.</p>
-            app: <p>The name of the app.</p>
+            simulation (str): <p>The name of the simulation of the app.</p>
+            domain (str): <p>The name of the domain of the app.</p>
+            app (str): <p>The name of the app.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -801,9 +801,9 @@ class AsyncSimSpaceWeaverClient:
         """<p>Returns the state of the given custom app.</p>
 
         Args:
-            simulation: <p>The name of the simulation of the app.</p>
-            domain: <p>The name of the domain of the app.</p>
-            app: <p>The name of the app.</p>
+            simulation (str): <p>The name of the simulation of the app.</p>
+            domain (str): <p>The name of the domain of the app.</p>
+            app (str): <p>The name of the app.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -863,10 +863,10 @@ class AsyncSimSpaceWeaverClient:
         """<p>Lists all custom apps or service apps for the given simulation and domain.</p>
 
         Args:
-            simulation: <p>The name of the simulation that you want to list apps for.</p>
-            domain: <p>The name of the domain that you want to list apps for.</p>
-            max_results: <p>The maximum number of apps to list.</p>
-            next_token: <p>If SimSpace Weaver returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an <i>HTTP 400 ValidationException</i> error.</p>
+            simulation (str): <p>The name of the simulation that you want to list apps for.</p>
+            domain (str, optional): <p>The name of the domain that you want to list apps for.</p>
+            max_results (int, optional): <p>The maximum number of apps to list.</p>
+            next_token (str, optional): <p>If SimSpace Weaver returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an <i>HTTP 400 ValidationException</i> error.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -962,11 +962,11 @@ class AsyncSimSpaceWeaverClient:
         """<p>Starts a custom app with the configuration specified in the simulation schema.</p>
 
         Args:
-            client_token: <p>A value that you provide to ensure that repeated calls to this API operation using the same parameters complete only once. A <code>ClientToken</code> is also known as an <i>idempotency token</i>. A <code>ClientToken</code> expires after 24 hours.</p>
-            simulation: <p>The name of the simulation of the app.</p>
-            domain: <p>The name of the domain of the app.</p>
-            name: <p>The name of the app.</p>
-            description: <p>The description of the app.</p>
+            client_token (str, optional): <p>A value that you provide to ensure that repeated calls to this API operation using the same parameters complete only once. A <code>ClientToken</code> is also known as an <i>idempotency token</i>. A <code>ClientToken</code> expires after 24 hours.</p>
+            simulation (str): <p>The name of the simulation of the app.</p>
+            domain (str): <p>The name of the domain of the app.</p>
+            name (str): <p>The name of the app.</p>
+            description (str, optional): <p>The description of the app.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1032,7 +1032,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Starts the simulation clock.</p>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1084,9 +1084,9 @@ class AsyncSimSpaceWeaverClient:
         """<p>Stops the given custom app and shuts down all of its allocated compute resources.</p>
 
         Args:
-            simulation: <p>The name of the simulation of the app.</p>
-            domain: <p>The name of the domain of the app.</p>
-            app: <p>The name of the app.</p>
+            simulation (str): <p>The name of the simulation of the app.</p>
+            domain (str): <p>The name of the domain of the app.</p>
+            app (str): <p>The name of the app.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1138,7 +1138,7 @@ class AsyncSimSpaceWeaverClient:
         """<p>Stops the simulation clock.</p>
 
         Args:
-            simulation: <p>The name of the simulation.</p>
+            simulation (str): <p>The name of the simulation.</p>
 
         Raises:
             capo_simspaceweaver.errors.access_denied_exception.AccessDeniedException: <p/>

@@ -164,21 +164,21 @@ class CollaborationResource:
         """<p>Creates a new collaboration.</p>
 
         Args:
-            members: <p>A list of initial members, not including the creator. This list is immutable.</p>
-            name: <p>The display name for a collaboration.</p>
-            description: <p>A description of the collaboration provided by the collaboration owner.</p>
-            creator_member_abilities: <p>The abilities granted to the collaboration creator.</p>
-            creator_ml_member_abilities: <p>The ML abilities granted to the collaboration creator.</p>
-            creator_display_name: <p>The display name of the collaboration creator.</p>
-            data_encryption_metadata: <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            creator_payment_configuration: <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
-            analytics_engine: <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
-            auto_approved_change_request_types: <p>The types of change requests that are automatically approved for this collaboration.</p>
-            allowed_result_regions: <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
-            is_metrics_enabled: <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
+            members (list[capo_cleanrooms.types.member_specification.MemberSpecification]): <p>A list of initial members, not including the creator. This list is immutable.</p>
+            name (str): <p>The display name for a collaboration.</p>
+            description (str, optional): <p>A description of the collaboration provided by the collaboration owner.</p>
+            creator_member_abilities (list[capo_cleanrooms.types.member_ability.MemberAbility]): <p>The abilities granted to the collaboration creator.</p>
+            creator_ml_member_abilities (capo_cleanrooms.types.ml_member_abilities.MLMemberAbilities, optional): <p>The ML abilities granted to the collaboration creator.</p>
+            creator_display_name (str): <p>The display name of the collaboration creator.</p>
+            data_encryption_metadata (capo_cleanrooms.types.data_encryption_metadata.DataEncryptionMetadata, optional): <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
+            query_log_status (capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.collaboration_job_log_status.CollaborationJobLogStatus, optional): <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            creator_payment_configuration (capo_cleanrooms.types.payment_configuration.PaymentConfiguration, optional): <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            auto_approved_change_request_types (list[capo_cleanrooms.types.auto_approved_change_type.AutoApprovedChangeType], optional): <p>The types of change requests that are automatically approved for this collaboration.</p>
+            allowed_result_regions (list[capo_cleanrooms.types.supported_s3_region.SupportedS3Region], optional): <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -253,7 +253,7 @@ class CollaborationResource:
         """<p>Returns metadata about a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -310,10 +310,10 @@ class CollaborationResource:
         """<p>Updates collaboration metadata and can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
-            name: <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
-            description: <p>A description of the collaboration.</p>
-            analytics_engine: <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
+            name (str, optional): <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
+            description (str, optional): <p>A description of the collaboration.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -367,7 +367,7 @@ class CollaborationResource:
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -421,9 +421,9 @@ class CollaborationResource:
         """<p>Lists collaborations the caller owns, is active in, or has been invited to.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            member_status: <p>The caller's status in a collaboration.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            member_status (str, optional): <p>The caller's status in a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -476,8 +476,8 @@ class CollaborationResource:
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arns: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arns (list[str]): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -540,8 +540,8 @@ class CollaborationResource:
         """<p>Retrieves multiple schemas by their identifiers.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
-            names: <p>The names for the schema objects to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
+            names (list[str]): <p>The names for the schema objects to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -592,8 +592,8 @@ class CollaborationResource:
         """<p>Retrieves multiple analysis rule schemas.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
-            schema_analysis_rule_requests: <p>The information that's necessary to retrieve a schema analysis rule.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
+            schema_analysis_rule_requests (list[capo_cleanrooms.types.schema_analysis_rule_request.SchemaAnalysisRuleRequest]): <p>The information that's necessary to retrieve a schema analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -644,8 +644,8 @@ class CollaborationResource:
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            changes: <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            changes (list[capo_cleanrooms.types.change_input.ChangeInput]): <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -698,8 +698,8 @@ class CollaborationResource:
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier for the associated collaboration.</p>
-            account_id: <p>The account ID of the member to remove.</p>
+            collaboration_identifier (str): <p>The unique identifier for the associated collaboration.</p>
+            account_id (str): <p>The account ID of the member to remove.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -751,8 +751,8 @@ class CollaborationResource:
         """<p>Retrieves an analysis template within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arn: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arn (str): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -815,8 +815,8 @@ class CollaborationResource:
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            change_request_identifier: <p>A unique identifier for the change request to retrieve.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            change_request_identifier (str): <p>A unique identifier for the change request to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -867,8 +867,8 @@ class CollaborationResource:
         """<p>Retrieves a configured audience model association within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -920,8 +920,8 @@ class CollaborationResource:
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -972,8 +972,8 @@ class CollaborationResource:
         """<p>Returns details about a specified privacy budget template.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for one of your privacy budget templates.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for one of your privacy budget templates.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1024,8 +1024,8 @@ class CollaborationResource:
         """<p>Retrieves the schema for a relation within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the relation to retrieve the schema for.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the relation to retrieve the schema for.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1077,9 +1077,9 @@ class CollaborationResource:
         """<p>Retrieves a schema analysis rule.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the schema to retrieve the analysis rule for.</p>
-            type: <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the schema to retrieve the analysis rule for.</p>
+            type (capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType): <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1134,9 +1134,9 @@ class CollaborationResource:
         """<p>Lists analysis templates within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1196,10 +1196,10 @@ class CollaborationResource:
         """<p>Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            status: <p>A filter to only return change requests with the specified status.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            status (capo_cleanrooms.types.change_request_status.ChangeRequestStatus, optional): <p>A filter to only return change requests with the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1258,9 +1258,9 @@ class CollaborationResource:
         """<p>Lists configured audience model associations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1318,9 +1318,9 @@ class CollaborationResource:
         """<p>Returns a list of the ID namespace associations in a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1382,11 +1382,11 @@ class CollaborationResource:
         """<p>Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1446,9 +1446,9 @@ class CollaborationResource:
         """<p>Returns an array that summarizes each privacy budget template in a specified collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1506,9 +1506,9 @@ class CollaborationResource:
         """<p>Lists all members within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration in which the members are listed.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration in which the members are listed.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1566,10 +1566,10 @@ class CollaborationResource:
         """<p>Lists the schemas for relations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            schema_type: <p>If present, filter schemas by schema type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            schema_type (capo_cleanrooms.types.schema_type.SchemaType, optional): <p>If present, filter schemas by schema type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1626,9 +1626,9 @@ class CollaborationResource:
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
-            change_request_identifier: <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
-            action: <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
+            change_request_identifier (str): <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
+            action (capo_cleanrooms.types.change_request_action.ChangeRequestAction): <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1715,21 +1715,21 @@ class AsyncCollaborationResource:
         """<p>Creates a new collaboration.</p>
 
         Args:
-            members: <p>A list of initial members, not including the creator. This list is immutable.</p>
-            name: <p>The display name for a collaboration.</p>
-            description: <p>A description of the collaboration provided by the collaboration owner.</p>
-            creator_member_abilities: <p>The abilities granted to the collaboration creator.</p>
-            creator_ml_member_abilities: <p>The ML abilities granted to the collaboration creator.</p>
-            creator_display_name: <p>The display name of the collaboration creator.</p>
-            data_encryption_metadata: <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
-            query_log_status: <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            job_log_status: <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
-            creator_payment_configuration: <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
-            analytics_engine: <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
-            auto_approved_change_request_types: <p>The types of change requests that are automatically approved for this collaboration.</p>
-            allowed_result_regions: <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
-            is_metrics_enabled: <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
+            members (list[capo_cleanrooms.types.member_specification.MemberSpecification]): <p>A list of initial members, not including the creator. This list is immutable.</p>
+            name (str): <p>The display name for a collaboration.</p>
+            description (str, optional): <p>A description of the collaboration provided by the collaboration owner.</p>
+            creator_member_abilities (list[capo_cleanrooms.types.member_ability.MemberAbility]): <p>The abilities granted to the collaboration creator.</p>
+            creator_ml_member_abilities (capo_cleanrooms.types.ml_member_abilities.MLMemberAbilities, optional): <p>The ML abilities granted to the collaboration creator.</p>
+            creator_display_name (str): <p>The display name of the collaboration creator.</p>
+            data_encryption_metadata (capo_cleanrooms.types.data_encryption_metadata.DataEncryptionMetadata, optional): <p>The settings for client-side encryption with Cryptographic Computing for Clean Rooms.</p>
+            query_log_status (capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus): <p>An indicator as to whether query logging has been enabled or disabled for the collaboration.</p> <p>When <code>ENABLED</code>, Clean Rooms logs details about queries run within this collaboration and those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            job_log_status (capo_cleanrooms.types.collaboration_job_log_status.CollaborationJobLogStatus, optional): <p>Specifies whether job logs are enabled for this collaboration. </p> <p>When <code>ENABLED</code>, Clean Rooms logs details about jobs run within this collaboration; those logs can be viewed in Amazon CloudWatch Logs. The default value is <code>DISABLED</code>.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            creator_payment_configuration (capo_cleanrooms.types.payment_configuration.PaymentConfiguration, optional): <p>The collaboration creator's payment responsibilities set by the collaboration creator. </p> <p>If the collaboration creator hasn't specified anyone as the member paying for query compute costs, then the member who can query is the default payer.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p> The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            auto_approved_change_request_types (list[capo_cleanrooms.types.auto_approved_change_type.AutoApprovedChangeType], optional): <p>The types of change requests that are automatically approved for this collaboration.</p>
+            allowed_result_regions (list[capo_cleanrooms.types.supported_s3_region.SupportedS3Region], optional): <p>The Amazon Web Services Regions where collaboration query results can be stored. When specified, results can only be written to these Regions. This parameter enables you to meet your compliance and data governance requirements, and implement regional data governance policies.</p>
+            is_metrics_enabled (bool, optional): <p>An indicator as to whether metrics have been enabled or disabled for the collaboration.</p> <p>When <code>true</code>, collaboration members can opt in to Amazon CloudWatch metrics for their membership queries. The default value is <code>false</code>.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1805,7 +1805,7 @@ class AsyncCollaborationResource:
         """<p>Returns metadata about a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1863,10 +1863,10 @@ class AsyncCollaborationResource:
         """<p>Updates collaboration metadata and can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
-            name: <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
-            description: <p>A description of the collaboration.</p>
-            analytics_engine: <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
+            name (str, optional): <p>A human-readable identifier provided by the collaboration owner. Display names are not unique.</p>
+            description (str, optional): <p>A description of the collaboration.</p>
+            analytics_engine (capo_cleanrooms.types.analytics_engine.AnalyticsEngine, optional): <p>The analytics engine.</p> <note> <p>After July 16, 2025, the <code>CLEAN_ROOMS_SQL</code> parameter will no longer be available. </p> </note>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1921,7 +1921,7 @@ class AsyncCollaborationResource:
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier for the collaboration.</p>
+            collaboration_identifier (str): <p>The identifier for the collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1976,9 +1976,9 @@ class AsyncCollaborationResource:
         """<p>Lists collaborations the caller owns, is active in, or has been invited to.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            member_status: <p>The caller's status in a collaboration.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            member_status (str, optional): <p>The caller's status in a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2032,8 +2032,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arns: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arns (list[str]): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2097,8 +2097,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves multiple schemas by their identifiers.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
-            names: <p>The names for the schema objects to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schemas belong to. Currently accepts collaboration ID.</p>
+            names (list[str]): <p>The names for the schema objects to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2150,8 +2150,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves multiple analysis rule schemas.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
-            schema_analysis_rule_requests: <p>The information that's necessary to retrieve a schema analysis rule.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the schema analysis rule.</p>
+            schema_analysis_rule_requests (list[capo_cleanrooms.types.schema_analysis_rule_request.SchemaAnalysisRuleRequest]): <p>The information that's necessary to retrieve a schema analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2203,8 +2203,8 @@ class AsyncCollaborationResource:
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            changes: <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            changes (list[capo_cleanrooms.types.change_input.ChangeInput]): <p>The list of changes to apply to the collaboration. Each change specifies the type of modification and the details of what should be changed.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2258,8 +2258,8 @@ class AsyncCollaborationResource:
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier for the associated collaboration.</p>
-            account_id: <p>The account ID of the member to remove.</p>
+            collaboration_identifier (str): <p>The unique identifier for the associated collaboration.</p>
+            account_id (str): <p>The account ID of the member to remove.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2312,8 +2312,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves an analysis template within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            analysis_template_arn: <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            analysis_template_arn (str): <p>The Amazon Resource Name (ARN) associated with the analysis template within a collaboration.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2377,8 +2377,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            change_request_identifier: <p>A unique identifier for the change request to retrieve.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            change_request_identifier (str): <p>A unique identifier for the change request to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2430,8 +2430,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves a configured audience model association within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            configured_audience_model_association_identifier: <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            configured_audience_model_association_identifier (str): <p>A unique identifier for the configured audience model association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2484,8 +2484,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
-            id_namespace_association_identifier: <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace association that you want to retrieve.</p>
+            id_namespace_association_identifier (str): <p>The unique identifier of the ID namespace association that you want to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2537,8 +2537,8 @@ class AsyncCollaborationResource:
         """<p>Returns details about a specified privacy budget template.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for one of your privacy budget templates.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for one of your privacy budget templates.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2590,8 +2590,8 @@ class AsyncCollaborationResource:
         """<p>Retrieves the schema for a relation within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the relation to retrieve the schema for.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the relation to retrieve the schema for.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2644,9 +2644,9 @@ class AsyncCollaborationResource:
         """<p>Retrieves a schema analysis rule.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            name: <p>The name of the schema to retrieve the analysis rule for.</p>
-            type: <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            name (str): <p>The name of the schema to retrieve the analysis rule for.</p>
+            type (capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType): <p>The type of the schema analysis rule to retrieve. Schema analysis rules are uniquely identified by a combination of the collaboration, the schema name, and their type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2702,9 +2702,9 @@ class AsyncCollaborationResource:
         """<p>Lists analysis templates within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the analysis templates belong to. Currently accepts collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2765,10 +2765,10 @@ class AsyncCollaborationResource:
         """<p>Lists all change requests for a collaboration with pagination support. Returns change requests sorted by creation time.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration that the change request is made against.</p>
-            status: <p>A filter to only return change requests with the specified status.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration that the change request is made against.</p>
+            status (capo_cleanrooms.types.change_request_status.ChangeRequestStatus, optional): <p>A filter to only return change requests with the specified status.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2828,9 +2828,9 @@ class AsyncCollaborationResource:
         """<p>Lists configured audience model associations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the configured audience model association belongs to. Accepts a collaboration ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2889,9 +2889,9 @@ class AsyncCollaborationResource:
         """<p>Returns a list of the ID namespace associations in a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the ID namespace associations that you want to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call. Service chooses a default if it has not been set. Service may return a nextToken even if the maximum results has not been met.&gt;</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -2954,11 +2954,11 @@ class AsyncCollaborationResource:
         """<p>Returns an array that summarizes each privacy budget in a specified collaboration. The summary includes the collaboration ARN, creation time, creating account, and privacy budget details.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            access_budget_resource_arn: <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            access_budget_resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Configured Table Association (ConfiguredTableAssociation) used to filter privacy budgets.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3019,9 +3019,9 @@ class AsyncCollaborationResource:
         """<p>Returns an array that summarizes each privacy budget template in a specified collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for one of your collaborations.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for one of your collaborations.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3080,9 +3080,9 @@ class AsyncCollaborationResource:
         """<p>Lists all members within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>The identifier of the collaboration in which the members are listed.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>The identifier of the collaboration in which the members are listed.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3141,10 +3141,10 @@ class AsyncCollaborationResource:
         """<p>Lists the schemas for relations within a collaboration.</p>
 
         Args:
-            collaboration_identifier: <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
-            schema_type: <p>If present, filter schemas by schema type.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            collaboration_identifier (str): <p>A unique identifier for the collaboration that the schema belongs to. Currently accepts a collaboration ID.</p>
+            schema_type (capo_cleanrooms.types.schema_type.SchemaType, optional): <p>If present, filter schemas by schema type.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -3202,9 +3202,9 @@ class AsyncCollaborationResource:
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Args:
-            collaboration_identifier: <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
-            change_request_identifier: <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
-            action: <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
+            collaboration_identifier (str): <p>The unique identifier of the collaboration that contains the change request to be updated.</p>
+            change_request_identifier (str): <p>The unique identifier of the specific change request to be updated within the collaboration.</p>
+            action (capo_cleanrooms.types.change_request_action.ChangeRequestAction): <p>The action to perform on the change request. Valid values include APPROVE (approve the change), DENY (reject the change), CANCEL (cancel the request), and COMMIT (commit after the request is approved).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

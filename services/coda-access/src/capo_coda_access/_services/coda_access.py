@@ -158,8 +158,8 @@ class CODAAccessClient:
         """<p>Returns a grant context for a capability grant. To assume the grant's role, call the STS AssumeRole operation with the grant context's <code>RoleArn</code> as the role to assume and its <code>ProvidedContext</code> as an entry in <code>ProvidedContexts</code>. You must have permission for <code>sts:AssumeRole</code> and <code>sts:SetContext</code> on the role.</p> <p>The access group's resource policy must allow you, and the grant must be associated with the access group. The grant must be <code>ACTIVE</code> and of type <code>DELEGATION_AND_ACCESS</code>, and its delegation must be <code>ACCEPTED</code> and not about to expire. Otherwise, or if the access group or the grant does not exist or is not in your account, the operation fails with <code>AccessDeniedException</code>. The session context mapping of your account must set <code>Operator</code> and <code>OperatorEntity</code>, and both must resolve for the calling principal; otherwise, the operation fails with <code>ValidationException</code>.</p> <p>The grant context is valid only for the calling principal and only for the role in its <code>RoleArn</code>. The session that you obtain lasts up to 1 hour and ends no later than the delegation's <code>ExpiresAt</code>. IAM CODA does not issue credentials, and a grant context does not guarantee that the role's trust policy allows you to assume the role. Each call returns a new grant context, and an unused grant context expires.</p>
 
         Args:
-            access_group_arn: <p>The ARN of the access group to issue the grant context for.</p>
-            capability_grant_arn: <p>The ARN of the capability grant to issue the grant context for.</p>
+            access_group_arn (str): <p>The ARN of the access group to issue the grant context for.</p>
+            capability_grant_arn (str): <p>The ARN of the capability grant to issue the grant context for.</p>
 
         Raises:
             capo_coda_access.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action.</p>

@@ -73,23 +73,23 @@ class CloudAutonomousVmClusterResource:
         """<p>Creates a new Autonomous VM cluster in the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure where the VM cluster will be created.</p>
-            odb_network_id: <p>The unique identifier of the ODB network to be used for the VM cluster.</p>
-            display_name: <p>The display name for the Autonomous VM cluster. The name does not need to be unique.</p>
-            client_token: <p>A client-provided token to ensure idempotency of the request.</p>
-            autonomous_data_storage_size_in_t_bs: <p>The data disk group size to be allocated for Autonomous Databases, in terabytes (TB).</p>
-            cpu_core_count_per_node: <p>The number of CPU cores to be enabled per VM cluster node.</p>
-            db_servers: <p>The list of database servers to be used for the Autonomous VM cluster.</p>
-            description: <p>A user-provided description of the Autonomous VM cluster.</p>
-            is_mtls_enabled_vm_cluster: <p>Specifies whether to enable mutual TLS (mTLS) authentication for the Autonomous VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
-            maintenance_window: <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
-            memory_per_oracle_compute_unit_in_g_bs: <p>The amount of memory to be allocated per OCPU, in GB.</p>
-            scan_listener_port_non_tls: <p>The SCAN listener port for non-TLS (TCP) protocol.</p>
-            scan_listener_port_tls: <p>The SCAN listener port for TLS (TCP) protocol.</p>
-            tags: <p>Free-form tags for this resource. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
-            time_zone: <p>The time zone to use for the Autonomous VM cluster.</p>
-            total_container_databases: <p>The total number of Autonomous CDBs that you can create in the Autonomous VM cluster.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure where the VM cluster will be created.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to be used for the VM cluster.</p>
+            display_name (str): <p>The display name for the Autonomous VM cluster. The name does not need to be unique.</p>
+            client_token (str, optional): <p>A client-provided token to ensure idempotency of the request.</p>
+            autonomous_data_storage_size_in_t_bs (float): <p>The data disk group size to be allocated for Autonomous Databases, in terabytes (TB).</p>
+            cpu_core_count_per_node (int): <p>The number of CPU cores to be enabled per VM cluster node.</p>
+            db_servers (list[str], optional): <p>The list of database servers to be used for the Autonomous VM cluster.</p>
+            description (str, optional): <p>A user-provided description of the Autonomous VM cluster.</p>
+            is_mtls_enabled_vm_cluster (bool, optional): <p>Specifies whether to enable mutual TLS (mTLS) authentication for the Autonomous VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
+            memory_per_oracle_compute_unit_in_g_bs (int): <p>The amount of memory to be allocated per OCPU, in GB.</p>
+            scan_listener_port_non_tls (int, optional): <p>The SCAN listener port for non-TLS (TCP) protocol.</p>
+            scan_listener_port_tls (int, optional): <p>The SCAN listener port for TLS (TCP) protocol.</p>
+            tags (dict[str, str], optional): <p>Free-form tags for this resource. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            time_zone (str, optional): <p>The time zone to use for the Autonomous VM cluster.</p>
+            total_container_databases (int): <p>The total number of Autonomous CDBs that you can create in the Autonomous VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -167,7 +167,7 @@ class CloudAutonomousVmClusterResource:
         """<p>Gets information about a specific Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to retrieve information about.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -227,14 +227,14 @@ class CloudAutonomousVmClusterResource:
         """<p>Updates the properties of the specified Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to update.</p>
-            autonomous_data_storage_size_in_t_bs: <p>The data storage size to allocate for Autonomous Databases in the Autonomous VM cluster, in terabytes (TB).</p>
-            cpu_core_count_per_node: <p>The number of CPU cores to enable per node in the Autonomous VM cluster. If you don't specify a value, the existing number of CPU cores per node is retained.</p>
-            description: <p>A user-provided description of the Autonomous VM cluster.</p>
-            display_name: <p>A new user-friendly name for the Autonomous VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
-            maintenance_window: <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
-            total_container_databases: <p>The total number of Autonomous Container Databases that can be created in the Autonomous VM cluster.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to update.</p>
+            autonomous_data_storage_size_in_t_bs (float, optional): <p>The data storage size to allocate for Autonomous Databases in the Autonomous VM cluster, in terabytes (TB).</p>
+            cpu_core_count_per_node (int, optional): <p>The number of CPU cores to enable per node in the Autonomous VM cluster. If you don't specify a value, the existing number of CPU cores per node is retained.</p>
+            description (str, optional): <p>A user-provided description of the Autonomous VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Autonomous VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
+            total_container_databases (int, optional): <p>The total number of Autonomous Container Databases that can be created in the Autonomous VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -300,7 +300,7 @@ class CloudAutonomousVmClusterResource:
         """<p>Deletes an Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to delete.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -353,9 +353,9 @@ class CloudAutonomousVmClusterResource:
         """<p>Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return per page.</p>
-            next_token: <p>The pagination token to continue listing from.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Cloud Exadata Infrastructure that hosts the Autonomous VM clusters to be listed.</p>
+            max_results (int, optional): <p>The maximum number of items to return per page.</p>
+            next_token (str, optional): <p>The pagination token to continue listing from.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier of the Cloud Exadata Infrastructure that hosts the Autonomous VM clusters to be listed.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -410,9 +410,9 @@ class CloudAutonomousVmClusterResource:
         """<p>Lists all Autonomous VMs in an Autonomous VM cluster.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return per page.</p>
-            next_token: <p>The pagination token to continue listing from.</p>
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster whose virtual machines you're listing.</p>
+            max_results (int, optional): <p>The maximum number of items to return per page.</p>
+            next_token (str, optional): <p>The pagination token to continue listing from.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster whose virtual machines you're listing.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -490,23 +490,23 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Creates a new Autonomous VM cluster in the specified Exadata infrastructure.</p>
 
         Args:
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Exadata infrastructure where the VM cluster will be created.</p>
-            odb_network_id: <p>The unique identifier of the ODB network to be used for the VM cluster.</p>
-            display_name: <p>The display name for the Autonomous VM cluster. The name does not need to be unique.</p>
-            client_token: <p>A client-provided token to ensure idempotency of the request.</p>
-            autonomous_data_storage_size_in_t_bs: <p>The data disk group size to be allocated for Autonomous Databases, in terabytes (TB).</p>
-            cpu_core_count_per_node: <p>The number of CPU cores to be enabled per VM cluster node.</p>
-            db_servers: <p>The list of database servers to be used for the Autonomous VM cluster.</p>
-            description: <p>A user-provided description of the Autonomous VM cluster.</p>
-            is_mtls_enabled_vm_cluster: <p>Specifies whether to enable mutual TLS (mTLS) authentication for the Autonomous VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
-            maintenance_window: <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
-            memory_per_oracle_compute_unit_in_g_bs: <p>The amount of memory to be allocated per OCPU, in GB.</p>
-            scan_listener_port_non_tls: <p>The SCAN listener port for non-TLS (TCP) protocol.</p>
-            scan_listener_port_tls: <p>The SCAN listener port for TLS (TCP) protocol.</p>
-            tags: <p>Free-form tags for this resource. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
-            time_zone: <p>The time zone to use for the Autonomous VM cluster.</p>
-            total_container_databases: <p>The total number of Autonomous CDBs that you can create in the Autonomous VM cluster.</p>
+            cloud_exadata_infrastructure_id (str): <p>The unique identifier of the Exadata infrastructure where the VM cluster will be created.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network to be used for the VM cluster.</p>
+            display_name (str): <p>The display name for the Autonomous VM cluster. The name does not need to be unique.</p>
+            client_token (str, optional): <p>A client-provided token to ensure idempotency of the request.</p>
+            autonomous_data_storage_size_in_t_bs (float): <p>The data disk group size to be allocated for Autonomous Databases, in terabytes (TB).</p>
+            cpu_core_count_per_node (int): <p>The number of CPU cores to be enabled per VM cluster node.</p>
+            db_servers (list[str], optional): <p>The list of database servers to be used for the Autonomous VM cluster.</p>
+            description (str, optional): <p>A user-provided description of the Autonomous VM cluster.</p>
+            is_mtls_enabled_vm_cluster (bool, optional): <p>Specifies whether to enable mutual TLS (mTLS) authentication for the Autonomous VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
+            memory_per_oracle_compute_unit_in_g_bs (int): <p>The amount of memory to be allocated per OCPU, in GB.</p>
+            scan_listener_port_non_tls (int, optional): <p>The SCAN listener port for non-TLS (TCP) protocol.</p>
+            scan_listener_port_tls (int, optional): <p>The SCAN listener port for TLS (TCP) protocol.</p>
+            tags (dict[str, str], optional): <p>Free-form tags for this resource. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            time_zone (str, optional): <p>The time zone to use for the Autonomous VM cluster.</p>
+            total_container_databases (int): <p>The total number of Autonomous CDBs that you can create in the Autonomous VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -585,7 +585,7 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Gets information about a specific Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to retrieve information about.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -646,14 +646,14 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Updates the properties of the specified Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to update.</p>
-            autonomous_data_storage_size_in_t_bs: <p>The data storage size to allocate for Autonomous Databases in the Autonomous VM cluster, in terabytes (TB).</p>
-            cpu_core_count_per_node: <p>The number of CPU cores to enable per node in the Autonomous VM cluster. If you don't specify a value, the existing number of CPU cores per node is retained.</p>
-            description: <p>A user-provided description of the Autonomous VM cluster.</p>
-            display_name: <p>A new user-friendly name for the Autonomous VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
-            maintenance_window: <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
-            total_container_databases: <p>The total number of Autonomous Container Databases that can be created in the Autonomous VM cluster.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to update.</p>
+            autonomous_data_storage_size_in_t_bs (float, optional): <p>The data storage size to allocate for Autonomous Databases in the Autonomous VM cluster, in terabytes (TB).</p>
+            cpu_core_count_per_node (int, optional): <p>The number of CPU cores to enable per node in the Autonomous VM cluster. If you don't specify a value, the existing number of CPU cores per node is retained.</p>
+            description (str, optional): <p>A user-provided description of the Autonomous VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Autonomous VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Autonomous VM cluster.</p>
+            maintenance_window (capo_odb.types.maintenance_window.MaintenanceWindow, optional): <p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>
+            total_container_databases (int, optional): <p>The total number of Autonomous Container Databases that can be created in the Autonomous VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -720,7 +720,7 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Deletes an Autonomous VM cluster.</p>
 
         Args:
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster to delete.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -774,9 +774,9 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return per page.</p>
-            next_token: <p>The pagination token to continue listing from.</p>
-            cloud_exadata_infrastructure_id: <p>The unique identifier of the Cloud Exadata Infrastructure that hosts the Autonomous VM clusters to be listed.</p>
+            max_results (int, optional): <p>The maximum number of items to return per page.</p>
+            next_token (str, optional): <p>The pagination token to continue listing from.</p>
+            cloud_exadata_infrastructure_id (str, optional): <p>The unique identifier of the Cloud Exadata Infrastructure that hosts the Autonomous VM clusters to be listed.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -832,9 +832,9 @@ class AsyncCloudAutonomousVmClusterResource:
         """<p>Lists all Autonomous VMs in an Autonomous VM cluster.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return per page.</p>
-            next_token: <p>The pagination token to continue listing from.</p>
-            cloud_autonomous_vm_cluster_id: <p>The unique identifier of the Autonomous VM cluster whose virtual machines you're listing.</p>
+            max_results (int, optional): <p>The maximum number of items to return per page.</p>
+            next_token (str, optional): <p>The pagination token to continue listing from.</p>
+            cloud_autonomous_vm_cluster_id (str): <p>The unique identifier of the Autonomous VM cluster whose virtual machines you're listing.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

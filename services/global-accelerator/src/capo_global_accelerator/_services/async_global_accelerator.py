@@ -308,8 +308,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Associate a virtual private cloud (VPC) subnet endpoint with your custom routing accelerator.</p> <p>The listener port range must be large enough to support the number of IP addresses that can be specified in your subnet. The number of ports required is: subnet size times the number of ports per destination EC2 instances. For example, a subnet defined as /24 requires a listener port range of at least 255 ports. </p> <p>Note: You must have enough remaining listener ports available to map to the subnet ports, or the call will fail with a LimitExceededException.</p> <p>By default, all destinations in a subnet in a custom routing accelerator cannot receive traffic. To enable all destinations to receive traffic, or to specify individual port mappings that can receive traffic, see the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html"> AllowCustomRoutingTraffic</a> operation.</p>
 
         Args:
-            endpoint_configurations: <p>The list of endpoint objects to add to a custom routing accelerator.</p>
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group for the custom routing endpoint.</p>
+            endpoint_configurations (list[capo_global_accelerator.types.custom_routing_endpoint_configuration.CustomRoutingEndpointConfiguration]): <p>The list of endpoint objects to add to a custom routing accelerator.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group for the custom routing endpoint.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -363,8 +363,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Add endpoints to an endpoint group. The <code>AddEndpoints</code> API operation is the recommended option for adding endpoints. The alternative options are to add endpoints when you create an endpoint group (with the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_CreateEndpointGroup.html">CreateEndpointGroup</a> API) or when you update an endpoint group (with the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html">UpdateEndpointGroup</a> API). </p> <p>There are two advantages to using <code>AddEndpoints</code> to add endpoints in Global Accelerator:</p> <ul> <li> <p>It's faster, because Global Accelerator only has to resolve the new endpoints that you're adding, rather than resolving new and existing endpoints.</p> </li> <li> <p>It's more convenient, because you don't need to specify the current endpoints that are already in the endpoint group, in addition to the new endpoints that you want to add.</p> </li> </ul> <p>For information about endpoint types and requirements for endpoints that you can add to Global Accelerator, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html"> Endpoints for standard accelerators</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            endpoint_configurations: <p>The list of endpoint objects.</p>
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
+            endpoint_configurations (list[capo_global_accelerator.types.endpoint_configuration.EndpointConfiguration]): <p>The list of endpoint objects.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -416,7 +416,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Advertises an IPv4 address range that is provisioned for use with your Amazon Web Services resources through bring your own IP addresses (BYOIP). It can take a few minutes before traffic to the specified addresses starts routing to Amazon Web Services because of propagation delays. </p> <p>To stop advertising the BYOIP address range, use <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html"> WithdrawByoipCidr</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            cidr: <p>The address range, in CIDR notation. This must be the exact range that you provisioned. You can't advertise only a portion of the provisioned range.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
+            cidr (str): <p>The address range, in CIDR notation. This must be the exact range that you provisioned. You can't advertise only a portion of the provisioned range.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -476,11 +476,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Specify the Amazon EC2 instance (destination) IP addresses and ports for a VPC subnet endpoint that can receive traffic for a custom routing accelerator. You can allow traffic to all destinations in the subnet endpoint, or allow traffic to a specified list of destination IP addresses and ports in the subnet. Note that you cannot specify IP addresses or ports outside of the range that you configured for the endpoint group.</p> <p>After you make changes, you can verify that the updates are complete by checking the status of your accelerator: the status changes from IN_PROGRESS to DEPLOYED.</p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
-            endpoint_id: <p>An ID for the endpoint. For custom routing accelerators, this is the virtual private cloud (VPC) subnet ID.</p>
-            destination_addresses: <p>A list of specific Amazon EC2 instance IP addresses (destination addresses) in a subnet that you want to allow to receive traffic. The IP addresses must be a subset of the IP addresses that you specified for the endpoint group.</p> <p> <code>DestinationAddresses</code> is required if <code>AllowAllTrafficToEndpoint</code> is <code>FALSE</code> or is not specified.</p>
-            destination_ports: <p>A list of specific Amazon EC2 instance ports (destination ports) that you want to allow to receive traffic.</p>
-            allow_all_traffic_to_endpoint: <p>Indicates whether all destination IP addresses and ports for a specified VPC subnet endpoint can receive traffic from a custom routing accelerator. The value is TRUE or FALSE. </p> <p>When set to TRUE, <i>all</i> destinations in the custom routing VPC subnet can receive traffic. Note that you cannot specify destination IP addresses and ports when the value is set to TRUE.</p> <p>When set to FALSE (or not specified), you <i>must</i> specify a list of destination IP addresses that are allowed to receive traffic. A list of ports is optional. If you don't specify a list of ports, the ports that can accept traffic is the same as the ports configured for the endpoint group.</p> <p>The default value is FALSE.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
+            endpoint_id (str): <p>An ID for the endpoint. For custom routing accelerators, this is the virtual private cloud (VPC) subnet ID.</p>
+            destination_addresses (list[str], optional): <p>A list of specific Amazon EC2 instance IP addresses (destination addresses) in a subnet that you want to allow to receive traffic. The IP addresses must be a subset of the IP addresses that you specified for the endpoint group.</p> <p> <code>DestinationAddresses</code> is required if <code>AllowAllTrafficToEndpoint</code> is <code>FALSE</code> or is not specified.</p>
+            destination_ports (list[int], optional): <p>A list of specific Amazon EC2 instance ports (destination ports) that you want to allow to receive traffic.</p>
+            allow_all_traffic_to_endpoint (bool, optional): <p>Indicates whether all destination IP addresses and ports for a specified VPC subnet endpoint can receive traffic from a custom routing accelerator. The value is TRUE or FALSE. </p> <p>When set to TRUE, <i>all</i> destinations in the custom routing VPC subnet can receive traffic. Note that you cannot specify destination IP addresses and ports when the value is set to TRUE.</p> <p>When set to FALSE (or not specified), you <i>must</i> specify a list of destination IP addresses that are allowed to receive traffic. A list of ports is optional. If you don't specify a list of ports, the ports that can accept traffic is the same as the ports configured for the endpoint group.</p> <p>The default value is FALSE.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -546,12 +546,12 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create an accelerator. An accelerator includes one or more listeners that process inbound connections and direct traffic to one or more endpoint groups, each of which includes endpoints, such as Network Load Balancers. </p> <important> <p>Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify <code>--region us-west-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            name: <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
-            ip_address_type: <p>The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.</p>
-            ip_addresses: <p>Optionally, if you've added your own IP address pool to Global Accelerator (BYOIP), you can choose an IPv4 address from your own pool to use for the accelerator's static IPv4 address when you create an accelerator. </p> <p>After you bring an address range to Amazon Web Services, it appears in your account as an address pool. When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is because Global Accelerator assigns each address range to a different network zone, for high availability.</p> <p>You can specify one or two addresses, separated by a space. Do not include the /32 suffix.</p> <p>If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
-            enabled: <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, an accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of an accelerator.</p>
-            tags: <p>Create tags for an accelerator.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            name (str): <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
+            ip_address_type (capo_global_accelerator.types.ip_address_type.IpAddressType, optional): <p>The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.</p>
+            ip_addresses (list[str], optional): <p>Optionally, if you've added your own IP address pool to Global Accelerator (BYOIP), you can choose an IPv4 address from your own pool to use for the accelerator's static IPv4 address when you create an accelerator. </p> <p>After you bring an address range to Amazon Web Services, it appears in your account as an address pool. When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is because Global Accelerator assigns each address range to a different network zone, for high availability.</p> <p>You can specify one or two addresses, separated by a space. Do not include the /32 suffix.</p> <p>If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            enabled (bool, optional): <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, an accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of an accelerator.</p>
+            tags (list[capo_global_accelerator.types.tag.Tag], optional): <p>Create tags for an accelerator.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -620,11 +620,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create a cross-account attachment in Global Accelerator. You create a cross-account attachment to specify the <i>principals</i> who have permission to work with <i>resources</i> in accelerators in their own account. You specify, in the same attachment, the resources that are shared.</p> <p>A principal can be an Amazon Web Services account number or the Amazon Resource Name (ARN) for an accelerator. For account numbers that are listed as principals, to work with a resource listed in the attachment, you must sign in to an account specified as a principal. Then, you can work with resources that are listed, with any of your accelerators. If an accelerator ARN is listed in the cross-account attachment as a principal, anyone with permission to make updates to the accelerator can work with resources that are listed in the attachment. </p> <p>Specify each principal and resource separately. To specify two CIDR address pools, list them individually under <code>Resources</code>, and so on. For a command line operation, for example, you might use a statement like the following:</p> <p> <code> "Resources": [{"Cidr": "169.254.60.0/24"},{"Cidr": "169.254.59.0/24"}]</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html"> Working with cross-account attachments and resources in Global Accelerator</a> in the <i> Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            name: <p>The name of the cross-account attachment. </p>
-            principals: <p>The principals to include in the cross-account attachment. A principal can be an Amazon Web Services account number or the Amazon Resource Name (ARN) for an accelerator. </p>
-            resources: <p>The Amazon Resource Names (ARNs) for the resources to include in the cross-account attachment. A resource can be any supported Amazon Web Services resource type for Global Accelerator or a CIDR range for a bring your own IP address (BYOIP) address pool. </p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
-            tags: <p>Add tags for a cross-account attachment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            name (str): <p>The name of the cross-account attachment. </p>
+            principals (list[str], optional): <p>The principals to include in the cross-account attachment. A principal can be an Amazon Web Services account number or the Amazon Resource Name (ARN) for an accelerator. </p>
+            resources (list[capo_global_accelerator.types.resource.Resource], optional): <p>The Amazon Resource Names (ARNs) for the resources to include in the cross-account attachment. A resource can be any supported Amazon Web Services resource type for Global Accelerator or a CIDR range for a bring your own IP address (BYOIP) address pool. </p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            tags (list[capo_global_accelerator.types.tag.Tag], optional): <p>Add tags for a cross-account attachment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -696,12 +696,12 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create a custom routing accelerator. A custom routing accelerator directs traffic to one of possibly thousands of Amazon EC2 instance destinations running in a single or multiple virtual private clouds (VPC) subnet endpoints.</p> <p>Be aware that, by default, all destination EC2 instances in a VPC subnet endpoint cannot receive traffic. To enable all destinations to receive traffic, or to specify individual port mappings that can receive traffic, see the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html"> AllowCustomRoutingTraffic</a> operation.</p> <important> <p>Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify <code>--region us-west-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            name: <p>The name of a custom routing accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters or hyphens (-), and must not begin or end with a hyphen.</p>
-            ip_address_type: <p>The IP address type that an accelerator supports. For a custom routing accelerator, the value must be IPV4.</p>
-            ip_addresses: <p>Optionally, if you've added your own IP address pool to Global Accelerator (BYOIP), you can choose an IPv4 address from your own pool to use for the accelerator's static IPv4 address when you create an accelerator. </p> <p>After you bring an address range to Amazon Web Services, it appears in your account as an address pool. When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is because Global Accelerator assigns each address range to a different network zone, for high availability.</p> <p>You can specify one or two addresses, separated by a space. Do not include the /32 suffix.</p> <p>If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
-            enabled: <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, an accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
-            tags: <p>Create tags for an accelerator.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            name (str): <p>The name of a custom routing accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters or hyphens (-), and must not begin or end with a hyphen.</p>
+            ip_address_type (capo_global_accelerator.types.ip_address_type.IpAddressType, optional): <p>The IP address type that an accelerator supports. For a custom routing accelerator, the value must be IPV4.</p>
+            ip_addresses (list[str], optional): <p>Optionally, if you've added your own IP address pool to Global Accelerator (BYOIP), you can choose an IPv4 address from your own pool to use for the accelerator's static IPv4 address when you create an accelerator. </p> <p>After you bring an address range to Amazon Web Services, it appears in your account as an address pool. When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is because Global Accelerator assigns each address range to a different network zone, for high availability.</p> <p>You can specify one or two addresses, separated by a space. Do not include the /32 suffix.</p> <p>If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            enabled (bool, optional): <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, an accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            tags (list[capo_global_accelerator.types.tag.Tag], optional): <p>Create tags for an accelerator.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -767,10 +767,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create an endpoint group for the specified listener for a custom routing accelerator. An endpoint group is a collection of endpoints in one Amazon Web Services Region. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener for a custom routing endpoint.</p>
-            endpoint_group_region: <p>The Amazon Web Services Region where the endpoint group is located. A listener can have only one endpoint group in a specific Region.</p>
-            destination_configurations: <p>Sets the port range and protocol for all endpoints (virtual private cloud subnets) in a custom routing endpoint group to accept client traffic on.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener for a custom routing endpoint.</p>
+            endpoint_group_region (str): <p>The Amazon Web Services Region where the endpoint group is located. A listener can have only one endpoint group in a specific Region.</p>
+            destination_configurations (list[capo_global_accelerator.types.custom_routing_destination_configuration.CustomRoutingDestinationConfiguration]): <p>Sets the port range and protocol for all endpoints (virtual private cloud subnets) in a custom routing endpoint group to accept client traffic on.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -832,9 +832,9 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create a listener to process inbound connections from clients to a custom routing accelerator. Connections arrive to assigned static IP addresses on the port range that you specify. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator for a custom routing listener.</p>
-            port_ranges: <p>The port range to support for connections from clients to your accelerator.</p> <p>Separately, you set port ranges for endpoints. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-custom-routing-endpoints.html">About endpoints for custom routing accelerators</a>.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator for a custom routing listener.</p>
+            port_ranges (list[capo_global_accelerator.types.port_range.PortRange]): <p>The port range to support for connections from clients to your accelerator.</p> <p>Separately, you set port ranges for endpoints. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-custom-routing-endpoints.html">About endpoints for custom routing accelerators</a>.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -916,17 +916,17 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create an endpoint group for the specified listener. An endpoint group is a collection of endpoints in one Amazon Web Services Region. A resource must be valid and active when you add it as an endpoint.</p> <p>For more information about endpoint types and requirements for endpoints that you can add to Global Accelerator, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html"> Endpoints for standard accelerators</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener.</p>
-            endpoint_group_region: <p>The Amazon Web Services Region where the endpoint group is located. A listener can have only one endpoint group in a specific Region.</p>
-            endpoint_configurations: <p>The list of endpoint objects.</p>
-            traffic_dial_percentage: <p>The percentage of traffic to send to an Amazon Web Services Region. Additional traffic is distributed to other endpoint groups for this listener. </p> <p>Use this action to increase (dial up) or decrease (dial down) traffic to a specific Region. The percentage is applied to the traffic that would otherwise have been routed to the Region based on optimal routing.</p> <p>The default value is 100.</p>
-            health_check_port: <p>The port that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default port is the listener port that this endpoint group is associated with. If listener port is a list of ports, Global Accelerator uses the first port in the list.</p>
-            health_check_protocol: <p>The protocol that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default value is TCP.</p>
-            health_check_path: <p>If the protocol is HTTP/S, then this specifies the path that is the destination for health check targets. The default value is slash (/).</p>
-            health_check_interval_seconds: <p>The time—10 seconds or 30 seconds—between each health check for an endpoint. The default value is 30.</p>
-            threshold_count: <p>The number of consecutive health checks required to set the state of a healthy endpoint to unhealthy, or to set an unhealthy endpoint to healthy. The default value is 3.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
-            port_overrides: <p>Override specific listener ports used to route traffic to endpoints that are part of this endpoint group. For example, you can create a port override in which the listener receives user traffic on ports 80 and 443, but your accelerator routes that traffic to ports 1080 and 1443, respectively, on the endpoints.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-port-override.html"> Overriding listener ports</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener.</p>
+            endpoint_group_region (str): <p>The Amazon Web Services Region where the endpoint group is located. A listener can have only one endpoint group in a specific Region.</p>
+            endpoint_configurations (list[capo_global_accelerator.types.endpoint_configuration.EndpointConfiguration], optional): <p>The list of endpoint objects.</p>
+            traffic_dial_percentage (float, optional): <p>The percentage of traffic to send to an Amazon Web Services Region. Additional traffic is distributed to other endpoint groups for this listener. </p> <p>Use this action to increase (dial up) or decrease (dial down) traffic to a specific Region. The percentage is applied to the traffic that would otherwise have been routed to the Region based on optimal routing.</p> <p>The default value is 100.</p>
+            health_check_port (int, optional): <p>The port that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default port is the listener port that this endpoint group is associated with. If listener port is a list of ports, Global Accelerator uses the first port in the list.</p>
+            health_check_protocol (capo_global_accelerator.types.health_check_protocol.HealthCheckProtocol, optional): <p>The protocol that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default value is TCP.</p>
+            health_check_path (str, optional): <p>If the protocol is HTTP/S, then this specifies the path that is the destination for health check targets. The default value is slash (/).</p>
+            health_check_interval_seconds (int, optional): <p>The time—10 seconds or 30 seconds—between each health check for an endpoint. The default value is 30.</p>
+            threshold_count (int, optional): <p>The number of consecutive health checks required to set the state of a healthy endpoint to unhealthy, or to set an unhealthy endpoint to healthy. The default value is 3.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            port_overrides (list[capo_global_accelerator.types.port_override.PortOverride], optional): <p>Override specific listener ports used to route traffic to endpoints that are part of this endpoint group. For example, you can create a port override in which the listener receives user traffic on ports 80 and 443, but your accelerator routes that traffic to ports 1080 and 1443, respectively, on the endpoints.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-port-override.html"> Overriding listener ports</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1008,11 +1008,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Create a listener to process inbound connections from clients to an accelerator. Connections arrive to assigned static IP addresses on a port, port range, or list of port ranges that you specify. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of your accelerator.</p>
-            port_ranges: <p>The list of port ranges to support for connections from clients to your accelerator.</p>
-            protocol: <p>The protocol for connections from clients to your accelerator.</p>
-            client_affinity: <p>Client affinity lets you direct all requests from a user to the same endpoint, if you have stateful applications, regardless of the port and protocol of the client request. Client affinity gives you control over whether to always route each client to the same specific endpoint.</p> <p>Global Accelerator uses a consistent-flow hashing algorithm to choose the optimal endpoint for a connection. If client affinity is <code>NONE</code>, Global Accelerator uses the "five-tuple" (5-tuple) properties—source IP address, source port, destination IP address, destination port, and protocol—to select the hash value, and then chooses the best endpoint. However, with this setting, if someone uses different ports to connect to Global Accelerator, their connections might not be always routed to the same endpoint because the hash value changes. </p> <p>If you want a given client to always be routed to the same endpoint, set client affinity to <code>SOURCE_IP</code> instead. When you use the <code>SOURCE_IP</code> setting, Global Accelerator uses the "two-tuple" (2-tuple) properties— source (client) IP address and destination IP address—to select the hash value.</p> <p>The default value is <code>NONE</code>.</p>
-            idempotency_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of your accelerator.</p>
+            port_ranges (list[capo_global_accelerator.types.port_range.PortRange]): <p>The list of port ranges to support for connections from clients to your accelerator.</p>
+            protocol (capo_global_accelerator.types.protocol.Protocol): <p>The protocol for connections from clients to your accelerator.</p>
+            client_affinity (capo_global_accelerator.types.client_affinity.ClientAffinity, optional): <p>Client affinity lets you direct all requests from a user to the same endpoint, if you have stateful applications, regardless of the port and protocol of the client request. Client affinity gives you control over whether to always route each client to the same specific endpoint.</p> <p>Global Accelerator uses a consistent-flow hashing algorithm to choose the optimal endpoint for a connection. If client affinity is <code>NONE</code>, Global Accelerator uses the "five-tuple" (5-tuple) properties—source IP address, source port, destination IP address, destination port, and protocol—to select the hash value, and then chooses the best endpoint. However, with this setting, if someone uses different ports to connect to Global Accelerator, their connections might not be always routed to the same endpoint because the hash value changes. </p> <p>If you want a given client to always be routed to the same endpoint, set client affinity to <code>SOURCE_IP</code> instead. When you use the <code>SOURCE_IP</code> setting, Global Accelerator uses the "two-tuple" (2-tuple) properties— source (client) IP address and destination IP address—to select the hash value.</p> <p>The default value is <code>NONE</code>.</p>
+            idempotency_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency—that is, the uniqueness—of the request.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1069,7 +1069,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete an accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set <code>Enabled</code> to false.</p> <important> <p>When you create an accelerator, by default, Global Accelerator provides you with a set of two static IP addresses. Alternatively, you can bring your own IP address ranges to Global Accelerator and assign IP addresses from those ranges. </p> <p>The IP addresses are assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you <i>delete</i> an accelerator, you lose the static IP addresses that are assigned to the accelerator, so you can no longer route traffic by using them. As a best practice, ensure that you have permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html">Identity and access management</a> in the <i>Global Accelerator Developer Guide</i>.</p> </important>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of an accelerator.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of an accelerator.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_disabled_exception.AcceleratorNotDisabledException: <p>The accelerator that you specified could not be disabled.</p>
@@ -1118,7 +1118,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete a cross-account attachment. When you delete an attachment, Global Accelerator revokes the permission to use the resources in the attachment from all principals in the list of principals. Global Accelerator revokes the permission for specific resources.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html"> Working with cross-account attachments and resources in Global Accelerator</a> in the <i> Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            attachment_arn: <p>The Amazon Resource Name (ARN) for the cross-account attachment to delete.</p>
+            attachment_arn (str): <p>The Amazon Resource Name (ARN) for the cross-account attachment to delete.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -1166,7 +1166,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete a custom routing accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set <code>Enabled</code> to false.</p> <important> <p>When you create a custom routing accelerator, by default, Global Accelerator provides you with a set of two static IP addresses. </p> <p>The IP addresses are assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you <i>delete</i> an accelerator, you lose the static IP addresses that are assigned to the accelerator, so you can no longer route traffic by using them. As a best practice, ensure that you have permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html">Identity and access management</a> in the <i>Global Accelerator Developer Guide</i>.</p> </important>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the custom routing accelerator to delete.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the custom routing accelerator to delete.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_disabled_exception.AcceleratorNotDisabledException: <p>The accelerator that you specified could not be disabled.</p>
@@ -1215,7 +1215,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete an endpoint group from a listener for a custom routing accelerator.</p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to delete.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group to delete.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -1261,7 +1261,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete a listener for a custom routing accelerator.</p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to delete.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to delete.</p>
 
         Raises:
             capo_global_accelerator.errors.associated_endpoint_group_found_exception.AssociatedEndpointGroupFoundException: <p>The listener that you specified has an endpoint group associated with it. You must remove all dependent resources from a listener before you can delete it.</p>
@@ -1308,7 +1308,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete an endpoint group from a listener.</p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to delete.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group to delete.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -1354,7 +1354,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Delete a listener from an accelerator.</p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener.</p>
 
         Raises:
             capo_global_accelerator.errors.associated_endpoint_group_found_exception.AssociatedEndpointGroupFoundException: <p>The listener that you specified has an endpoint group associated with it. You must remove all dependent resources from a listener before you can delete it.</p>
@@ -1411,11 +1411,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Specify the Amazon EC2 instance (destination) IP addresses and ports for a VPC subnet endpoint that cannot receive traffic for a custom routing accelerator. You can deny traffic to all destinations in the VPC endpoint, or deny traffic to a specified list of destination IP addresses and ports. Note that you cannot specify IP addresses or ports outside of the range that you configured for the endpoint group.</p> <p>After you make changes, you can verify that the updates are complete by checking the status of your accelerator: the status changes from IN_PROGRESS to DEPLOYED.</p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
-            endpoint_id: <p>An ID for the endpoint. For custom routing accelerators, this is the virtual private cloud (VPC) subnet ID.</p>
-            destination_addresses: <p>A list of specific Amazon EC2 instance IP addresses (destination addresses) in a subnet that you want to prevent from receiving traffic. The IP addresses must be a subset of the IP addresses allowed for the VPC subnet associated with the endpoint group.</p>
-            destination_ports: <p>A list of specific Amazon EC2 instance ports (destination ports) in a subnet endpoint that you want to prevent from receiving traffic.</p>
-            deny_all_traffic_to_endpoint: <p>Indicates whether all destination IP addresses and ports for a specified VPC subnet endpoint <i>cannot</i> receive traffic from a custom routing accelerator. The value is TRUE or FALSE. </p> <p>When set to TRUE, <i>no</i> destinations in the custom routing VPC subnet can receive traffic. Note that you cannot specify destination IP addresses and ports when the value is set to TRUE.</p> <p>When set to FALSE (or not specified), you <i>must</i> specify a list of destination IP addresses that cannot receive traffic. A list of ports is optional. If you don't specify a list of ports, the ports that can accept traffic is the same as the ports configured for the endpoint group.</p> <p>The default value is FALSE.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
+            endpoint_id (str): <p>An ID for the endpoint. For custom routing accelerators, this is the virtual private cloud (VPC) subnet ID.</p>
+            destination_addresses (list[str], optional): <p>A list of specific Amazon EC2 instance IP addresses (destination addresses) in a subnet that you want to prevent from receiving traffic. The IP addresses must be a subset of the IP addresses allowed for the VPC subnet associated with the endpoint group.</p>
+            destination_ports (list[int], optional): <p>A list of specific Amazon EC2 instance ports (destination ports) in a subnet endpoint that you want to prevent from receiving traffic.</p>
+            deny_all_traffic_to_endpoint (bool, optional): <p>Indicates whether all destination IP addresses and ports for a specified VPC subnet endpoint <i>cannot</i> receive traffic from a custom routing accelerator. The value is TRUE or FALSE. </p> <p>When set to TRUE, <i>no</i> destinations in the custom routing VPC subnet can receive traffic. Note that you cannot specify destination IP addresses and ports when the value is set to TRUE.</p> <p>When set to FALSE (or not specified), you <i>must</i> specify a list of destination IP addresses that cannot receive traffic. A list of ports is optional. If you don't specify a list of ports, the ports that can accept traffic is the same as the ports configured for the endpoint group.</p> <p>The default value is FALSE.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -1468,7 +1468,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Releases the specified address range that you provisioned to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and deletes the corresponding address pool. </p> <p>Before you can release an address range, you must stop advertising it by using <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html">WithdrawByoipCidr</a> and you must not have any accelerators that are using static IP addresses allocated from its address range. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            cidr: <p>The address range, in CIDR notation. The prefix must be the same prefix that you specified when you provisioned the address range.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
+            cidr (str): <p>The address range, in CIDR notation. The prefix must be the same prefix that you specified when you provisioned the address range.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -1518,7 +1518,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe an accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to describe.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1566,7 +1566,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe the attributes of an accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator with the attributes that you want to describe.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator with the attributes that you want to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1614,7 +1614,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Gets configuration information about a cross-account attachment.</p>
 
         Args:
-            attachment_arn: <p>The Amazon Resource Name (ARN) for the cross-account attachment to describe.</p>
+            attachment_arn (str): <p>The Amazon Resource Name (ARN) for the cross-account attachment to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -1663,7 +1663,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe a custom routing accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to describe.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1711,7 +1711,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe the attributes of a custom routing accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the custom routing accelerator to describe the attributes for.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the custom routing accelerator to describe the attributes for.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -1760,7 +1760,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe an endpoint group for a custom routing accelerator. </p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to describe.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -1808,7 +1808,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>The description of a listener for a custom routing accelerator.</p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to describe.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -1856,7 +1856,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe an endpoint group. </p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to describe.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_group_not_found_exception.EndpointGroupNotFoundException: <p>The endpoint group that you specified doesn't exist.</p>
@@ -1904,7 +1904,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Describe a listener. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to describe.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to describe.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -1957,8 +1957,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the accelerators for an Amazon Web Services account. </p>
 
         Args:
-            max_results: <p>The number of Global Accelerator objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of Global Accelerator objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -2041,8 +2041,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Lists the IP address ranges that were specified in calls to <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/ProvisionByoipCidr.html">ProvisionByoipCidr</a>, including the current state and a history of state changes.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -2124,8 +2124,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the cross-account attachments that have been created in Global Accelerator.</p>
 
         Args:
-            max_results: <p>The number of cross-account attachment objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of cross-account attachment objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -2250,10 +2250,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the cross-account resources available to work with.</p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of an accelerator in a cross-account attachment.</p>
-            resource_owner_aws_account_id: <p>The account ID of a resource owner in a cross-account attachment.</p>
-            max_results: <p>The number of cross-account resource objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            accelerator_arn (str, optional): <p>The Amazon Resource Name (ARN) of an accelerator in a cross-account attachment.</p>
+            resource_owner_aws_account_id (str): <p>The account ID of a resource owner in a cross-account attachment.</p>
+            max_results (int, optional): <p>The number of cross-account resource objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -2346,8 +2346,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the custom routing accelerators for an Amazon Web Services account. </p>
 
         Args:
-            max_results: <p>The number of custom routing Global Accelerator objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            max_results (int, optional): <p>The number of custom routing Global Accelerator objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -2429,9 +2429,9 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the endpoint groups that are associated with a listener for a custom routing accelerator. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to list endpoint groups for.</p>
-            max_results: <p>The number of endpoint group objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to list endpoint groups for.</p>
+            max_results (int, optional): <p>The number of endpoint group objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -2518,9 +2518,9 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the listeners for a custom routing accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to list listeners for.</p>
-            max_results: <p>The number of listener objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to list listeners for.</p>
+            max_results (int, optional): <p>The number of listener objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -2610,10 +2610,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance IP addresses and ports in the virtual private cloud (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers. </p> <p>If you remove a subnet from your accelerator, Global Accelerator removes (reclaims) the port mappings. If you add a subnet to your accelerator, Global Accelerator creates new port mappings (the existing ones don't change). If you add or remove EC2 instances in your subnet, the port mappings don't change, because the mappings are created when you add the subnet to Global Accelerator.</p> <p>The mappings also include a flag for each destination denoting which destination IP addresses and ports are allowed or denied traffic.</p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to list the custom routing port mappings for.</p>
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to list the custom routing port mappings for.</p>
-            max_results: <p>The number of destination port mappings that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to list the custom routing port mappings for.</p>
+            endpoint_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the endpoint group to list the custom routing port mappings for.</p>
+            max_results (int, optional): <p>The number of destination port mappings that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -2708,10 +2708,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the port mappings for a specific EC2 instance (destination) in a VPC subnet endpoint. The response is the mappings for one destination IP address. This is useful when your subnet endpoint has mappings that span multiple custom routing accelerators in your account, or for scenarios where you only want to list the port mappings for a specific destination instance.</p>
 
         Args:
-            endpoint_id: <p>The ID for the virtual private cloud (VPC) subnet.</p>
-            destination_address: <p>The endpoint IP address in a virtual private cloud (VPC) subnet for which you want to receive back port mappings.</p>
-            max_results: <p>The number of destination port mappings that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            endpoint_id (str): <p>The ID for the virtual private cloud (VPC) subnet.</p>
+            destination_address (str): <p>The endpoint IP address in a virtual private cloud (VPC) subnet for which you want to receive back port mappings.</p>
+            max_results (int, optional): <p>The number of destination port mappings that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.endpoint_not_found_exception.EndpointNotFoundException: <p>The endpoint that you specified doesn't exist.</p>
@@ -2802,9 +2802,9 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the endpoint groups that are associated with a listener. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener.</p>
-            max_results: <p>The number of endpoint group objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener.</p>
+            max_results (int, optional): <p>The number of endpoint group objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -2891,9 +2891,9 @@ class AsyncGlobalAcceleratorClient:
         """<p>List the listeners for an accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator for which you want to list listener objects.</p>
-            max_results: <p>The number of listener objects that you want to return with this call. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous call.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator for which you want to list listener objects.</p>
+            max_results (int, optional): <p>The number of listener objects that you want to return with this call. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous call.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -2974,7 +2974,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>List all tags for an accelerator. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the accelerator to list tags for. An ARN uniquely identifies an accelerator.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to list tags for. An ARN uniquely identifies an accelerator.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3026,8 +3026,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Provisions an IP address range to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range is provisioned, it is ready to be advertised using <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/AdvertiseByoipCidr.html"> AdvertiseByoipCidr</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            cidr: <p>The public IPv4 address range, in CIDR notation. The most specific IP prefix that you can specify is /24. The address range cannot overlap with another address range that you've brought to this Amazon Web Services Region or another Region.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
-            cidr_authorization_context: <p>A signed document that proves that you are authorized to bring the specified IP address range to Amazon using BYOIP. </p>
+            cidr (str): <p>The public IPv4 address range, in CIDR notation. The most specific IP prefix that you can specify is /24. The address range cannot overlap with another address range that you've brought to this Amazon Web Services Region or another Region.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
+            cidr_authorization_context (capo_global_accelerator.types.cidr_authorization_context.CidrAuthorizationContext): <p>A signed document that proves that you are authorized to bring the specified IP address range to Amazon using BYOIP. </p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -3079,8 +3079,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Remove endpoints from a custom routing accelerator.</p>
 
         Args:
-            endpoint_ids: <p>The IDs for the endpoints. For custom routing accelerators, endpoint IDs are the virtual private cloud (VPC) subnet IDs. </p>
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group to remove endpoints from.</p>
+            endpoint_ids (list[str]): <p>The IDs for the endpoints. For custom routing accelerators, endpoint IDs are the virtual private cloud (VPC) subnet IDs. </p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group to remove endpoints from.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -3131,8 +3131,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Remove endpoints from an endpoint group. </p> <p>The <code>RemoveEndpoints</code> API operation is the recommended option for removing endpoints. The alternative is to remove endpoints by updating an endpoint group by using the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html">UpdateEndpointGroup</a> API operation. There are two advantages to using <code>RemoveEndpoints</code> to remove endpoints instead:</p> <ul> <li> <p>It's more convenient, because you only need to specify the endpoints that you want to remove. With the <code>UpdateEndpointGroup</code> API operation, you must specify all of the endpoints in the endpoint group except the ones that you want to remove from the group.</p> </li> <li> <p>It's faster, because Global Accelerator doesn't need to resolve any endpoints. With the <code>UpdateEndpointGroup</code> API operation, Global Accelerator must resolve all of the endpoints that remain in the group.</p> </li> </ul>
 
         Args:
-            endpoint_identifiers: <p>The identifiers of the endpoints that you want to remove.</p>
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
+            endpoint_identifiers (list[capo_global_accelerator.types.endpoint_identifier.EndpointIdentifier]): <p>The identifiers of the endpoints that you want to remove.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -3182,8 +3182,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Add tags to an accelerator resource. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Global Accelerator resource to add tags to. An ARN uniquely identifies a resource.</p>
-            tags: <p>The tags to add to a resource. A tag consists of a key and a value that you define.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Global Accelerator resource to add tags to. An ARN uniquely identifies a resource.</p>
+            tags (list[capo_global_accelerator.types.tag.Tag]): <p>The tags to add to a resource. A tag consists of a key and a value that you define.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3233,8 +3233,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Remove tags from a Global Accelerator resource. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from an accelerator that was already removed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Global Accelerator resource to remove tags from. An ARN uniquely identifies a resource.</p>
-            tag_keys: <p>The tag key pairs that you want to remove from the specified resources.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Global Accelerator resource to remove tags from. An ARN uniquely identifies a resource.</p>
+            tag_keys (list[str]): <p>The tag key pairs that you want to remove from the specified resources.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3295,11 +3295,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update an accelerator to make changes, such as the following: </p> <ul> <li> <p>Change the name of the accelerator.</p> </li> <li> <p>Disable the accelerator so that it no longer accepts or routes traffic, or so that you can delete it.</p> </li> <li> <p>Enable the accelerator, if it is disabled.</p> </li> <li> <p>Change the IP address type to dual-stack if it is IPv4, or change the IP address type to IPv4 if it's dual-stack.</p> </li> </ul> <p>Be aware that static IP addresses remain assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you delete the accelerator, you lose the static IP addresses that are assigned to it, so you can no longer route traffic by using them.</p> <important> <p>Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify <code>--region us-west-2</code> on Amazon Web Services CLI commands.</p> </important>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to update.</p>
-            name: <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
-            ip_address_type: <p>The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.</p>
-            ip_addresses: <p>The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include the /32 suffix.</p> <p>You can update IP addresses only for an accelerator that you created with at least one BYOIP address. You can't update an accelerator that has only IP addresses provided by Global Accelerator to use BYOIP addresses. Instead, create a new accelerator with your BYOIP addresses.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p>
-            enabled: <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to update.</p>
+            name (str, optional): <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
+            ip_address_type (capo_global_accelerator.types.ip_address_type.IpAddressType, optional): <p>The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.</p>
+            ip_addresses (list[str], optional): <p>The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include the /32 suffix.</p> <p>You can update IP addresses only for an accelerator that you created with at least one BYOIP address. You can't update an accelerator that has only IP addresses provided by Global Accelerator to use BYOIP addresses. Instead, create a new accelerator with your BYOIP addresses.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            enabled (bool, optional): <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3367,10 +3367,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update the attributes for an accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator that you want to update.</p>
-            flow_logs_enabled: <p>Update whether flow logs are enabled. The default value is false. If the value is true, <code>FlowLogsS3Bucket</code> and <code>FlowLogsS3Prefix</code> must be specified.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/monitoring-global-accelerator.flow-logs.html">Flow Logs</a> in the <i>Global Accelerator Developer Guide</i>.</p>
-            flow_logs_s3_bucket: <p>The name of the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. The bucket must exist and have a bucket policy that grants Global Accelerator permission to write to the bucket.</p>
-            flow_logs_s3_prefix: <p>Update the prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. </p> <p>If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following:</p> <p>s3-bucket_name//AWSLogs/aws_account_id</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator that you want to update.</p>
+            flow_logs_enabled (bool, optional): <p>Update whether flow logs are enabled. The default value is false. If the value is true, <code>FlowLogsS3Bucket</code> and <code>FlowLogsS3Prefix</code> must be specified.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/monitoring-global-accelerator.flow-logs.html">Flow Logs</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            flow_logs_s3_bucket (str, optional): <p>The name of the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. The bucket must exist and have a bucket policy that grants Global Accelerator permission to write to the bucket.</p>
+            flow_logs_s3_prefix (str, optional): <p>Update the prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. </p> <p>If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following:</p> <p>s3-bucket_name//AWSLogs/aws_account_id</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3441,12 +3441,12 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update a cross-account attachment to add or remove principals or resources. When you update an attachment to remove a principal (account ID or accelerator) or a resource, Global Accelerator revokes the permission for specific resources. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html"> Working with cross-account attachments and resources in Global Accelerator</a> in the <i> Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            attachment_arn: <p>The Amazon Resource Name (ARN) of the cross-account attachment to update.</p>
-            name: <p>The name of the cross-account attachment. </p>
-            add_principals: <p>The principals to add to the cross-account attachment. A principal is an account or the Amazon Resource Name (ARN) of an accelerator that the attachment gives permission to work with resources from another account. The resources are also listed in the attachment.</p> <p>To add more than one principal, separate the account numbers or accelerator ARNs, or both, with commas.</p>
-            remove_principals: <p>The principals to remove from the cross-account attachment. A principal is an account or the Amazon Resource Name (ARN) of an accelerator that the attachment gives permission to work with resources from another account. The resources are also listed in the attachment.</p> <p>To remove more than one principal, separate the account numbers or accelerator ARNs, or both, with commas.</p>
-            add_resources: <p>The resources to add to the cross-account attachment. A resource listed in a cross-account attachment can be used with an accelerator by the principals that are listed in the attachment.</p> <p>To add more than one resource, separate the resource ARNs with commas.</p>
-            remove_resources: <p>The resources to remove from the cross-account attachment. A resource listed in a cross-account attachment can be used with an accelerator by the principals that are listed in the attachment.</p> <p>To remove more than one resource, separate the resource ARNs with commas.</p>
+            attachment_arn (str): <p>The Amazon Resource Name (ARN) of the cross-account attachment to update.</p>
+            name (str, optional): <p>The name of the cross-account attachment. </p>
+            add_principals (list[str], optional): <p>The principals to add to the cross-account attachment. A principal is an account or the Amazon Resource Name (ARN) of an accelerator that the attachment gives permission to work with resources from another account. The resources are also listed in the attachment.</p> <p>To add more than one principal, separate the account numbers or accelerator ARNs, or both, with commas.</p>
+            remove_principals (list[str], optional): <p>The principals to remove from the cross-account attachment. A principal is an account or the Amazon Resource Name (ARN) of an accelerator that the attachment gives permission to work with resources from another account. The resources are also listed in the attachment.</p> <p>To remove more than one principal, separate the account numbers or accelerator ARNs, or both, with commas.</p>
+            add_resources (list[capo_global_accelerator.types.resource.Resource], optional): <p>The resources to add to the cross-account attachment. A resource listed in a cross-account attachment can be used with an accelerator by the principals that are listed in the attachment.</p> <p>To add more than one resource, separate the resource ARNs with commas.</p>
+            remove_resources (list[capo_global_accelerator.types.resource.Resource], optional): <p>The resources to remove from the cross-account attachment. A resource listed in a cross-account attachment can be used with an accelerator by the principals that are listed in the attachment.</p> <p>To remove more than one resource, separate the resource ARNs with commas.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -3519,11 +3519,11 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update a custom routing accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the accelerator to update.</p>
-            name: <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
-            ip_address_type: <p>The IP address type that an accelerator supports. For a custom routing accelerator, the value must be IPV4.</p>
-            ip_addresses: <p>The IP addresses for an accelerator.</p>
-            enabled: <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the accelerator to update.</p>
+            name (str, optional): <p>The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters, periods (.), or hyphens (-), and must not begin or end with a hyphen or period.</p>
+            ip_address_type (capo_global_accelerator.types.ip_address_type.IpAddressType, optional): <p>The IP address type that an accelerator supports. For a custom routing accelerator, the value must be IPV4.</p>
+            ip_addresses (list[str], optional): <p>The IP addresses for an accelerator.</p>
+            enabled (bool, optional): <p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3590,10 +3590,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update the attributes for a custom routing accelerator. </p>
 
         Args:
-            accelerator_arn: <p>The Amazon Resource Name (ARN) of the custom routing accelerator to update attributes for.</p>
-            flow_logs_enabled: <p>Update whether flow logs are enabled. The default value is false. If the value is true, <code>FlowLogsS3Bucket</code> and <code>FlowLogsS3Prefix</code> must be specified.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/monitoring-global-accelerator.flow-logs.html">Flow logs</a> in the <i>Global Accelerator Developer Guide</i>.</p>
-            flow_logs_s3_bucket: <p>The name of the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. The bucket must exist and have a bucket policy that grants Global Accelerator permission to write to the bucket.</p>
-            flow_logs_s3_prefix: <p>Update the prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. </p> <p>If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following:</p> <p>DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id</p>
+            accelerator_arn (str): <p>The Amazon Resource Name (ARN) of the custom routing accelerator to update attributes for.</p>
+            flow_logs_enabled (bool, optional): <p>Update whether flow logs are enabled. The default value is false. If the value is true, <code>FlowLogsS3Bucket</code> and <code>FlowLogsS3Prefix</code> must be specified.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/monitoring-global-accelerator.flow-logs.html">Flow logs</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            flow_logs_s3_bucket (str, optional): <p>The name of the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. The bucket must exist and have a bucket policy that grants Global Accelerator permission to write to the bucket.</p>
+            flow_logs_s3_prefix (str, optional): <p>Update the prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if <code>FlowLogsEnabled</code> is <code>true</code>. </p> <p>If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following:</p> <p>DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id</p>
 
         Raises:
             capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException: <p>The accelerator that you specified doesn't exist.</p>
@@ -3651,8 +3651,8 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update a listener for a custom routing accelerator. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to update.</p>
-            port_ranges: <p>The updated port range to support for connections from clients to your accelerator. If you remove ports that are currently being used by a subnet endpoint, the call fails.</p> <p>Separately, you set port ranges for endpoints. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-custom-routing-endpoints.html">About endpoints for custom routing accelerators</a>.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to update.</p>
+            port_ranges (list[capo_global_accelerator.types.port_range.PortRange]): <p>The updated port range to support for connections from clients to your accelerator. If you remove ports that are currently being used by a subnet endpoint, the call fails.</p> <p>Separately, you set port ranges for endpoints. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-custom-routing-endpoints.html">About endpoints for custom routing accelerators</a>.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -3727,15 +3727,15 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update an endpoint group. A resource must be valid and active when you add it as an endpoint.</p>
 
         Args:
-            endpoint_group_arn: <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
-            endpoint_configurations: <p>The list of endpoint objects. A resource must be valid and active when you add it as an endpoint.</p>
-            traffic_dial_percentage: <p>The percentage of traffic to send to an Amazon Web Services Region. Additional traffic is distributed to other endpoint groups for this listener. </p> <p>Use this action to increase (dial up) or decrease (dial down) traffic to a specific Region. The percentage is applied to the traffic that would otherwise have been routed to the Region based on optimal routing.</p> <p>The default value is 100.</p>
-            health_check_port: <p>The port that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default port is the listener port that this endpoint group is associated with. If the listener port is a list of ports, Global Accelerator uses the first port in the list.</p>
-            health_check_protocol: <p>The protocol that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default value is TCP.</p>
-            health_check_path: <p>If the protocol is HTTP/S, then this specifies the path that is the destination for health check targets. The default value is slash (/).</p>
-            health_check_interval_seconds: <p>The time—10 seconds or 30 seconds—between each health check for an endpoint. The default value is 30.</p>
-            threshold_count: <p>The number of consecutive health checks required to set the state of a healthy endpoint to unhealthy, or to set an unhealthy endpoint to healthy. The default value is 3.</p>
-            port_overrides: <p>Override specific listener ports used to route traffic to endpoints that are part of this endpoint group. For example, you can create a port override in which the listener receives user traffic on ports 80 and 443, but your accelerator routes that traffic to ports 1080 and 1443, respectively, on the endpoints.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-port-override.html"> Overriding listener ports</a> in the <i>Global Accelerator Developer Guide</i>.</p>
+            endpoint_group_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint group.</p>
+            endpoint_configurations (list[capo_global_accelerator.types.endpoint_configuration.EndpointConfiguration], optional): <p>The list of endpoint objects. A resource must be valid and active when you add it as an endpoint.</p>
+            traffic_dial_percentage (float, optional): <p>The percentage of traffic to send to an Amazon Web Services Region. Additional traffic is distributed to other endpoint groups for this listener. </p> <p>Use this action to increase (dial up) or decrease (dial down) traffic to a specific Region. The percentage is applied to the traffic that would otherwise have been routed to the Region based on optimal routing.</p> <p>The default value is 100.</p>
+            health_check_port (int, optional): <p>The port that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default port is the listener port that this endpoint group is associated with. If the listener port is a list of ports, Global Accelerator uses the first port in the list.</p>
+            health_check_protocol (capo_global_accelerator.types.health_check_protocol.HealthCheckProtocol, optional): <p>The protocol that Global Accelerator uses to check the health of endpoints that are part of this endpoint group. The default value is TCP.</p>
+            health_check_path (str, optional): <p>If the protocol is HTTP/S, then this specifies the path that is the destination for health check targets. The default value is slash (/).</p>
+            health_check_interval_seconds (int, optional): <p>The time—10 seconds or 30 seconds—between each health check for an endpoint. The default value is 30.</p>
+            threshold_count (int, optional): <p>The number of consecutive health checks required to set the state of a healthy endpoint to unhealthy, or to set an unhealthy endpoint to healthy. The default value is 3.</p>
+            port_overrides (list[capo_global_accelerator.types.port_override.PortOverride], optional): <p>Override specific listener ports used to route traffic to endpoints that are part of this endpoint group. For example, you can create a port override in which the listener receives user traffic on ports 80 and 443, but your accelerator routes that traffic to ports 1080 and 1443, respectively, on the endpoints.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-port-override.html"> Overriding listener ports</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>
@@ -3810,10 +3810,10 @@ class AsyncGlobalAcceleratorClient:
         """<p>Update a listener. </p>
 
         Args:
-            listener_arn: <p>The Amazon Resource Name (ARN) of the listener to update.</p>
-            port_ranges: <p>The updated list of port ranges for the connections from clients to the accelerator.</p>
-            protocol: <p>The updated protocol for the connections from clients to the accelerator.</p>
-            client_affinity: <p>Client affinity lets you direct all requests from a user to the same endpoint, if you have stateful applications, regardless of the port and protocol of the client request. Client affinity gives you control over whether to always route each client to the same specific endpoint.</p> <p>Global Accelerator uses a consistent-flow hashing algorithm to choose the optimal endpoint for a connection. If client affinity is <code>NONE</code>, Global Accelerator uses the "five-tuple" (5-tuple) properties—source IP address, source port, destination IP address, destination port, and protocol—to select the hash value, and then chooses the best endpoint. However, with this setting, if someone uses different ports to connect to Global Accelerator, their connections might not be always routed to the same endpoint because the hash value changes. </p> <p>If you want a given client to always be routed to the same endpoint, set client affinity to <code>SOURCE_IP</code> instead. When you use the <code>SOURCE_IP</code> setting, Global Accelerator uses the "two-tuple" (2-tuple) properties— source (client) IP address and destination IP address—to select the hash value.</p> <p>The default value is <code>NONE</code>.</p>
+            listener_arn (str): <p>The Amazon Resource Name (ARN) of the listener to update.</p>
+            port_ranges (list[capo_global_accelerator.types.port_range.PortRange], optional): <p>The updated list of port ranges for the connections from clients to the accelerator.</p>
+            protocol (capo_global_accelerator.types.protocol.Protocol, optional): <p>The updated protocol for the connections from clients to the accelerator.</p>
+            client_affinity (capo_global_accelerator.types.client_affinity.ClientAffinity, optional): <p>Client affinity lets you direct all requests from a user to the same endpoint, if you have stateful applications, regardless of the port and protocol of the client request. Client affinity gives you control over whether to always route each client to the same specific endpoint.</p> <p>Global Accelerator uses a consistent-flow hashing algorithm to choose the optimal endpoint for a connection. If client affinity is <code>NONE</code>, Global Accelerator uses the "five-tuple" (5-tuple) properties—source IP address, source port, destination IP address, destination port, and protocol—to select the hash value, and then chooses the best endpoint. However, with this setting, if someone uses different ports to connect to Global Accelerator, their connections might not be always routed to the same endpoint because the hash value changes. </p> <p>If you want a given client to always be routed to the same endpoint, set client affinity to <code>SOURCE_IP</code> instead. When you use the <code>SOURCE_IP</code> setting, Global Accelerator uses the "two-tuple" (2-tuple) properties— source (client) IP address and destination IP address—to select the hash value.</p> <p>The default value is <code>NONE</code>.</p>
 
         Raises:
             capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException: <p>There was an internal error for Global Accelerator.</p>
@@ -3869,7 +3869,7 @@ class AsyncGlobalAcceleratorClient:
         """<p>Stops advertising an address range that is provisioned as an address pool. You can perform this operation at most once every 10 seconds, even if you specify different address ranges each time.</p> <p>It can take a few minutes before traffic to the specified addresses stops routing to Amazon Web Services because of propagation delays.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
 
         Args:
-            cidr: <p>The address range, in CIDR notation.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
+            cidr (str): <p>The address range, in CIDR notation.</p> <p> For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the Global Accelerator Developer Guide.</p>
 
         Raises:
             capo_global_accelerator.errors.access_denied_exception.AccessDeniedException: <p>You don't have access permission.</p>

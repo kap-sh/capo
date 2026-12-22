@@ -52,12 +52,12 @@ class Permission:
         """<p>Lists the users and groups who have the Grafana <code>Admin</code> and <code>Editor</code> roles in this workspace. If you use this operation without specifying <code>userId</code> or <code>groupId</code>, the operation returns the roles of all users and groups. If you specify a <code>userId</code> or a <code>groupId</code>, only the roles for that user or group are returned. If you do this, you can specify only one <code>userId</code> or one <code>groupId</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response.</p>
-            next_token: <p>The token to use when requesting the next set of results. You received this token from a previous <code>ListPermissions</code> operation.</p>
-            user_type: <p>(Optional) If you specify <code>SSO_USER</code>, then only the permissions of IAM Identity Center users are returned. If you specify <code>SSO_GROUP</code>, only the permissions of IAM Identity Center groups are returned.</p>
-            user_id: <p>(Optional) Limits the results to only the user that matches this ID.</p>
-            group_id: <p>(Optional) Limits the results to only the group that matches this ID.</p>
-            workspace_id: <p>The ID of the workspace to list permissions for. This parameter is required.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response.</p>
+            next_token (str, optional): <p>The token to use when requesting the next set of results. You received this token from a previous <code>ListPermissions</code> operation.</p>
+            user_type (str, optional): <p>(Optional) If you specify <code>SSO_USER</code>, then only the permissions of IAM Identity Center users are returned. If you specify <code>SSO_GROUP</code>, only the permissions of IAM Identity Center groups are returned.</p>
+            user_id (str, optional): <p>(Optional) Limits the results to only the user that matches this ID.</p>
+            group_id (str, optional): <p>(Optional) Limits the results to only the group that matches this ID.</p>
+            workspace_id (str): <p>The ID of the workspace to list permissions for. This parameter is required.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -117,8 +117,8 @@ class Permission:
         """<p>Updates which users in a workspace have the Grafana <code>Admin</code> or <code>Editor</code> roles.</p>
 
         Args:
-            update_instruction_batch: <p>An array of structures that contain the permission updates to make.</p>
-            workspace_id: <p>The ID of the workspace to update.</p>
+            update_instruction_batch (list[capo_grafana.types.update_instruction.UpdateInstruction]): <p>An array of structures that contain the permission updates to make.</p>
+            workspace_id (str): <p>The ID of the workspace to update.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -180,12 +180,12 @@ class AsyncPermission:
         """<p>Lists the users and groups who have the Grafana <code>Admin</code> and <code>Editor</code> roles in this workspace. If you use this operation without specifying <code>userId</code> or <code>groupId</code>, the operation returns the roles of all users and groups. If you specify a <code>userId</code> or a <code>groupId</code>, only the roles for that user or group are returned. If you do this, you can specify only one <code>userId</code> or one <code>groupId</code>.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response.</p>
-            next_token: <p>The token to use when requesting the next set of results. You received this token from a previous <code>ListPermissions</code> operation.</p>
-            user_type: <p>(Optional) If you specify <code>SSO_USER</code>, then only the permissions of IAM Identity Center users are returned. If you specify <code>SSO_GROUP</code>, only the permissions of IAM Identity Center groups are returned.</p>
-            user_id: <p>(Optional) Limits the results to only the user that matches this ID.</p>
-            group_id: <p>(Optional) Limits the results to only the group that matches this ID.</p>
-            workspace_id: <p>The ID of the workspace to list permissions for. This parameter is required.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response.</p>
+            next_token (str, optional): <p>The token to use when requesting the next set of results. You received this token from a previous <code>ListPermissions</code> operation.</p>
+            user_type (str, optional): <p>(Optional) If you specify <code>SSO_USER</code>, then only the permissions of IAM Identity Center users are returned. If you specify <code>SSO_GROUP</code>, only the permissions of IAM Identity Center groups are returned.</p>
+            user_id (str, optional): <p>(Optional) Limits the results to only the user that matches this ID.</p>
+            group_id (str, optional): <p>(Optional) Limits the results to only the group that matches this ID.</p>
+            workspace_id (str): <p>The ID of the workspace to list permissions for. This parameter is required.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>
@@ -246,8 +246,8 @@ class AsyncPermission:
         """<p>Updates which users in a workspace have the Grafana <code>Admin</code> or <code>Editor</code> roles.</p>
 
         Args:
-            update_instruction_batch: <p>An array of structures that contain the permission updates to make.</p>
-            workspace_id: <p>The ID of the workspace to update.</p>
+            update_instruction_batch (list[capo_grafana.types.update_instruction.UpdateInstruction]): <p>An array of structures that contain the permission updates to make.</p>
+            workspace_id (str): <p>The ID of the workspace to update.</p>
 
         Raises:
             capo_grafana.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action. </p>

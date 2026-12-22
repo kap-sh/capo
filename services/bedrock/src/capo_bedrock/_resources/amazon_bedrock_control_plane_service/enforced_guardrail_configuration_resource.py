@@ -45,7 +45,7 @@ class EnforcedGuardrailConfigurationResource:
         """<p>Deletes the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
+            config_id (str): <p>Unique ID for the account enforced configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -96,7 +96,7 @@ class EnforcedGuardrailConfigurationResource:
         """<p>Lists the account-level enforced guardrail configurations.</p>
 
         Args:
-            next_token: <p>Opaque continuation token of previous paginated response.</p>
+            next_token (str, optional): <p>Opaque continuation token of previous paginated response.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -148,8 +148,8 @@ class EnforcedGuardrailConfigurationResource:
         """<p>Sets the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
-            guardrail_inference_config: <p>Account-level enforced guardrail input configuration.</p>
+            config_id (str, optional): <p>Unique ID for the account enforced configuration.</p>
+            guardrail_inference_config (capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration): <p>Account-level enforced guardrail input configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -206,7 +206,7 @@ class AsyncEnforcedGuardrailConfigurationResource:
         """<p>Deletes the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
+            config_id (str): <p>Unique ID for the account enforced configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -258,7 +258,7 @@ class AsyncEnforcedGuardrailConfigurationResource:
         """<p>Lists the account-level enforced guardrail configurations.</p>
 
         Args:
-            next_token: <p>Opaque continuation token of previous paginated response.</p>
+            next_token (str, optional): <p>Opaque continuation token of previous paginated response.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -311,8 +311,8 @@ class AsyncEnforcedGuardrailConfigurationResource:
         """<p>Sets the account-level enforced guardrail configuration.</p>
 
         Args:
-            config_id: <p>Unique ID for the account enforced configuration.</p>
-            guardrail_inference_config: <p>Account-level enforced guardrail input configuration.</p>
+            config_id (str, optional): <p>Unique ID for the account enforced configuration.</p>
+            guardrail_inference_config (capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration): <p>Account-level enforced guardrail input configuration.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

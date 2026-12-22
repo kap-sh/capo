@@ -100,15 +100,15 @@ class Case:
         """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.</p> <p>You can also set the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.</p> <p>The following field is always required when creating a case:</p> <ul> <li> <p> <code>title</code> - Provide it in <code>fields</code> or through the top-level <code>title</code> parameter.</p> </li> </ul> <p>The following field may be required depending on the template configuration:</p> <ul> <li> <p> <code>customer_id</code> - Required only if the template's <code>requiredFields</code> list includes <code>customer_id</code>. When required, provide the full customer profile ARN in this format: <code>arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID</code>. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            template_id: <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
-            fields: <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
-            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
-            title: <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
-            status: <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
-            template_name: <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            template_id (str, optional): <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
+            fields (list[capo_connectcases.types.field_value.FieldValue], optional): <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title (str, optional): <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status (str, optional): <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            template_name (str, optional): <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -192,11 +192,11 @@ class Case:
         """<p>Returns information about a specific case if it exists. </p> <p>To return all fields on the case, omit <code>fields</code> or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in <code>fields</code>.</p>
 
         Args:
-            case_id: <p>A unique identifier of the case.</p>
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            fields: <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier], optional): <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -265,13 +265,13 @@ class Case:
         """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the <code>CreateCase</code> input.</p> <p>You can also update the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>A unique identifier of the case.</p>
-            fields: <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
-            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
-            title: <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
-            status: <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            fields (list[capo_connectcases.types.field_value.FieldValue], optional): <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title (str, optional): <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status (str, optional): <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -345,9 +345,9 @@ class Case:
         """<p> The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:</p> <ul> <li> <p>Retrieve related items</p> </li> <li> <p>Access audit history</p> </li> <li> <p>Perform any operations that require the CaseID</p> </li> </ul> <p>You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <important> <p>This action is irreversible. After you delete a case, you cannot recover its data.</p> </important>
 
         Args:
-            domain_id: <p>A unique identifier of the Cases domain.</p>
-            case_id: <p>A unique identifier of the case.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>A unique identifier of the Cases domain.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -403,10 +403,10 @@ class Case:
         """<p>Returns the audit history about a specific case if it exists.</p>
 
         Args:
-            case_id: <p>A unique identifier of the case.</p>
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            max_results: <p>The maximum number of audit events to return. When no value is provided, 25 is the default.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            max_results (int, optional): <p>The maximum number of audit events to return. When no value is provided, 25 is the default.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,8 +473,8 @@ class Case:
         """<p>Returns the merge status of a case. Use this operation to track a merge that you started with <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>, or to check whether a case is part of a merge before you modify it.</p> <p>The operation returns the following, depending on the case:</p> <ul> <li> <p>For the primary case or the secondary case of a merge that is running, it returns <code>IN_PROGRESS</code>.</p> </li> <li> <p>For a case that was merged into another case as the secondary case, it returns <code>COMPLETED</code>.</p> </li> <li> <p>For any other case, it returns a <code>ResourceNotFoundException</code>. This includes the primary case after its merge finishes.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>The unique identifier of the case. This can be the primary case or the secondary case of a merge.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>The unique identifier of the case. This can be the primary case or the secondary case of a merge.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -533,12 +533,12 @@ class Case:
         """<p>Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain.</p> <p>The merge runs asynchronously. To track its progress, call <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetMergeCasesStatus.html">GetMergeCasesStatus</a>. When the merge finishes, the selected field values and related items from the secondary case are on the primary case, the two cases are linked, and the secondary case is closed. Both cases record the merge in their audit history. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetCaseAuditEvents.html">GetCaseAuditEvents</a>.</p> <p> <b>Important things to know</b> </p> <ul> <li> <p>Both cases must have the same customer, or at least one of them must have no customer.</p> </li> <li> <p>While the merge runs, you can't modify the secondary case or its related items, and you can't delete the primary case. These requests return a <code>ConflictException</code>.</p> </li> <li> <p>After the merge, the secondary case can be reopened, updated, and deleted, but it can't be merged again.</p> </li> </ul> <p>The request fails with a <code>ValidationException</code>, and no merge starts, if:</p> <ul> <li> <p>The primary case and the secondary case are the same case.</p> </li> <li> <p>Either case is closed.</p> </li> <li> <p>Both cases have a customer, and the customers are different.</p> </li> <li> <p> <code>fieldsConfiguration</code> selects a field that can't be merged, or a field that the secondary case doesn't have.</p> </li> <li> <p>After the merge, the primary case would have more than 500 field values, or would exceed the maximum case size.</p> </li> </ul> <p>The request fails with a <code>ServiceQuotaExceededException</code> if, after the merge, either case would exceed the quota for related items per case. For the primary case, the count is its existing related items, plus the related items moved from the secondary case, plus the new case link. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> <p>The request fails with a <code>ConflictException</code> if either case is already part of a merge that is running, or was previously merged into another case as the secondary case.</p> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.</p>
-            secondary_case_ids: <p>The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.</p>
-            fields_configuration: <p>The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: <code>assigned_queue</code>, <code>assigned_user</code>, <code>summary</code>, and <code>case_reason</code>. If you select any other system field, the request fails with a <code>ValidationException</code>.</p> <p>For each field that can be merged, the merge works as follows:</p> <ul> <li> <p>If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.</p> </li> <li> <p>If you don't select the field and the primary case has a value for it, the primary case keeps its value.</p> </li> <li> <p>If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.</p> </li> </ul> <p>Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account.</p> <p>Specify at most one entry, and set its <code>sourceCaseId</code> to the secondary case ID.</p>
-            related_items_configuration: <p>The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to <code>false</code>, stay on the closed secondary case. If you omit this parameter, no related items are moved.</p> <p>File, SLA, and work plan related items are never moved. They stay on the secondary case.</p>
-            performed_by: <p>The user who performed the merge. If you provide <code>userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of that user.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.</p>
+            secondary_case_ids (list[str]): <p>The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.</p>
+            fields_configuration (list[capo_connectcases.types.fields_configuration.FieldsConfiguration], optional): <p>The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: <code>assigned_queue</code>, <code>assigned_user</code>, <code>summary</code>, and <code>case_reason</code>. If you select any other system field, the request fails with a <code>ValidationException</code>.</p> <p>For each field that can be merged, the merge works as follows:</p> <ul> <li> <p>If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.</p> </li> <li> <p>If you don't select the field and the primary case has a value for it, the primary case keeps its value.</p> </li> <li> <p>If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.</p> </li> </ul> <p>Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account.</p> <p>Specify at most one entry, and set its <code>sourceCaseId</code> to the secondary case ID.</p>
+            related_items_configuration (capo_connectcases.types.related_items_configuration.RelatedItemsConfiguration, optional): <p>The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to <code>false</code>, stay on the closed secondary case. If you omit this parameter, no related items are moved.</p> <p>File, SLA, and work plan related items are never moved. They stay on the secondary case.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The user who performed the merge. If you provide <code>userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of that user.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -611,11 +611,11 @@ class Case:
         """<p>Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type.</p> <p>Each case is processed independently. If some cases fail, the remaining cases still receive the related item. To determine whether individual items failed, inspect the <code>failedItems</code> array in the response.</p> <p>The entire request fails, and no related items are created, in the following cases:</p> <ul> <li> <p>The specified domain doesn't exist.</p> </li> <li> <p>A reference ID doesn't match any case in the domain.</p> </li> <li> <p>The request contains duplicate case IDs.</p> </li> <li> <p>The content isn't comment content.</p> </li> </ul> <note> <p>This operation uses the same IAM action as <a href="https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateRelatedItem.html">CreateRelatedItem</a> (<code>cases:CreateRelatedItem</code>). You can use the <code>cases:IsBatchAction</code> condition key in IAM policies to allow or deny batch operations independently from single-case operations.</p> </note> <note> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </note> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            content: <p>The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.</p>
-            cases: <p>The list of cases to associate the related item with. All cases must belong to the same domain.</p>
-            performed_by: <p>The entity that created the related item.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            content (capo_connectcases.types.related_item_input_content.RelatedItemInputContent): <p>The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.</p>
+            cases (list[capo_connectcases.types.batch_create_related_item_identifier.BatchCreateRelatedItemIdentifier]): <p>The list of cases to associate the related item with. All cases must belong to the same domain.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The entity that created the related item.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -692,14 +692,14 @@ class Case:
         """<p>Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters, and set other fields through the <code>fields</code> array.</p> <p>Each case is processed independently. If some cases fail, the remaining cases are still updated. To determine whether individual cases failed, inspect the <code>failedCases</code> array in the response.</p> <p>The entire request fails, and no cases are updated, in the following cases:</p> <ul> <li> <p>The specified domain doesn't exist.</p> </li> <li> <p>A reference ID doesn't match any case in the domain.</p> </li> <li> <p>The request contains duplicate case IDs.</p> </li> <li> <p>The request doesn't specify any update. Provide at least one entry in <code>fields</code>, or a <code>title</code>, <code>status</code>, or <code>customerId</code>.</p> </li> <li> <p>A field identifier in <code>fields</code> doesn't resolve to a field in the domain, for example, an unknown field name.</p> </li> <li> <p>A field name contains a pipe (<code>|</code>) or comma (<code>,</code>) character.</p> </li> <li> <p> <code>fields</code> includes <code>title</code>, <code>status</code>, or <code>customerId</code>.</p> </li> </ul> <note> <p>This operation uses the same IAM action as <a href="https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateCase.html">UpdateCase</a> (<code>cases:UpdateCase</code>). You can use the <code>cases:IsBatchAction</code> condition key in IAM policies to allow or deny batch operations independently from single-case operations.</p> </note> <note> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </note> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            cases: <p>The list of cases to update. All cases must belong to the same domain.</p>
-            fields: <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
-            performed_by: <p>The entity that performed the action.</p>
-            title: <p>The title to apply to all cases in the request.</p>
-            status: <p>The status to apply to all cases in the request.</p>
-            customer_id: <p>The ARN of the customer profile to associate with all cases in the request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            cases (list[capo_connectcases.types.batch_update_case_identifier.BatchUpdateCaseIdentifier]): <p>The list of cases to update. All cases must belong to the same domain.</p>
+            fields (list[capo_connectcases.types.field_value_input.FieldValueInput]): <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The entity that performed the action.</p>
+            title (str, optional): <p>The title to apply to all cases in the request.</p>
+            status (str, optional): <p>The status to apply to all cases in the request.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with all cases in the request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -775,10 +775,10 @@ class Case:
         """<p>Lists cases for a given contact.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            contact_arn: <p>A unique identifier of a contact in Connect Customer.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            contact_arn (str): <p>A unique identifier of a contact in Connect Customer.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -840,13 +840,13 @@ class Case:
         """<p>Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents.</p> <note> <p>For <code>customer_id</code> you must provide the full customer profile ARN in this format: <code> arn:aws:profile:your AWS Region:your AWS account ID:domains/profiles domain name/profiles/profile ID</code>. </p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of cases to return. When no value is provided, 25 is the default.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            search_term: <p>A word or phrase used to perform a quick search.</p>
-            filter: <p>A list of filter objects.</p>
-            sorts: <p>A list of sorts where each sort specifies a field and their sort order to be applied to the results. </p>
-            fields: <p>The list of field identifiers to be returned as part of the response.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of cases to return. When no value is provided, 25 is the default.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            search_term (str, optional): <p>A word or phrase used to perform a quick search.</p>
+            filter (capo_connectcases.types.case_filter.CaseFilter, optional): <p>A list of filter objects.</p>
+            sorts (list[capo_connectcases.types.sort.Sort], optional): <p>A list of sorts where each sort specifies a field and their sort order to be applied to the results. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier], optional): <p>The list of field identifiers to be returned as part of the response.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -927,15 +927,15 @@ class AsyncCase:
         """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.</p> <p>You can also set the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.</p> <p>The following field is always required when creating a case:</p> <ul> <li> <p> <code>title</code> - Provide it in <code>fields</code> or through the top-level <code>title</code> parameter.</p> </li> </ul> <p>The following field may be required depending on the template configuration:</p> <ul> <li> <p> <code>customer_id</code> - Required only if the template's <code>requiredFields</code> list includes <code>customer_id</code>. When required, provide the full customer profile ARN in this format: <code>arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID</code>. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.</p> </li> </ul>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            template_id: <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
-            fields: <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-            tags: <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
-            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
-            title: <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
-            status: <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
-            template_name: <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            template_id (str, optional): <p>A unique identifier of a template. Provide <code>templateId</code> or <code>templateName</code>, not both.</p>
+            fields (list[capo_connectcases.types.field_value.FieldValue], optional): <p>An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters provide all the values that you set.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title (str, optional): <p>The title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status (str, optional): <p>The status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            template_name (str, optional): <p>The name of the template. You can provide <code>templateName</code> instead of <code>templateId</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1020,11 +1020,11 @@ class AsyncCase:
         """<p>Returns information about a specific case if it exists. </p> <p>To return all fields on the case, omit <code>fields</code> or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in <code>fields</code>.</p>
 
         Args:
-            case_id: <p>A unique identifier of the case.</p>
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            fields: <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier], optional): <p>A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1094,13 +1094,13 @@ class AsyncCase:
         """<note> <p>If you provide a value for <code>PerformedBy.UserArn</code>, you must also have the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">connect:DescribeUser</a> permission on the user ARN that you provide.</p> </note> <p>Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the <code>CreateCase</code> input.</p> <p>You can also update the title, status, and customer profile of the case through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters. Don't set the same value both at the top level and in <code>fields</code>.</p> <p>If the case is the secondary case of a merge that is running, the request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <p>If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>A unique identifier of the case.</p>
-            fields: <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
-            customer_id: <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
-            title: <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
-            status: <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            fields (list[capo_connectcases.types.field_value.FieldValue], optional): <p>An array of objects with <code>fieldId</code> (matching ListFields/DescribeField) and value union data, structured identical to <code>CreateCase</code>. You can omit this list when you update only the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with the case. You can set it here or as the <code>customer_id</code> field in <code>fields</code>, but not both.</p>
+            title (str, optional): <p>The new title of the case. You can set the title here or as the <code>title</code> field in <code>fields</code>, but not both.</p>
+            status (str, optional): <p>The new status of the case. You can set the status here or as the <code>status</code> field in <code>fields</code>, but not both.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1175,9 +1175,9 @@ class AsyncCase:
         """<p> The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:</p> <ul> <li> <p>Retrieve related items</p> </li> <li> <p>Access audit history</p> </li> <li> <p>Perform any operations that require the CaseID</p> </li> </ul> <p>You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <important> <p>This action is irreversible. After you delete a case, you cannot recover its data.</p> </important>
 
         Args:
-            domain_id: <p>A unique identifier of the Cases domain.</p>
-            case_id: <p>A unique identifier of the case.</p>
-            identifier_type: <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
+            domain_id (str): <p>A unique identifier of the Cases domain.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            identifier_type (str, optional): <p>Specifies how to read <code>caseId</code>. To identify the case by its reference ID, set this to <code>NAME</code>. The default is <code>ID</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1234,10 +1234,10 @@ class AsyncCase:
         """<p>Returns the audit history about a specific case if it exists.</p>
 
         Args:
-            case_id: <p>A unique identifier of the case.</p>
-            domain_id: <p>The unique identifier of the Cases domain.</p>
-            max_results: <p>The maximum number of audit events to return. When no value is provided, 25 is the default.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            case_id (str): <p>A unique identifier of the case.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain.</p>
+            max_results (int, optional): <p>The maximum number of audit events to return. When no value is provided, 25 is the default.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1305,8 +1305,8 @@ class AsyncCase:
         """<p>Returns the merge status of a case. Use this operation to track a merge that you started with <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>, or to check whether a case is part of a merge before you modify it.</p> <p>The operation returns the following, depending on the case:</p> <ul> <li> <p>For the primary case or the secondary case of a merge that is running, it returns <code>IN_PROGRESS</code>.</p> </li> <li> <p>For a case that was merged into another case as the secondary case, it returns <code>COMPLETED</code>.</p> </li> <li> <p>For any other case, it returns a <code>ResourceNotFoundException</code>. This includes the primary case after its merge finishes.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>The unique identifier of the case. This can be the primary case or the secondary case of a merge.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>The unique identifier of the case. This can be the primary case or the secondary case of a merge.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1366,12 +1366,12 @@ class AsyncCase:
         """<p>Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain.</p> <p>The merge runs asynchronously. To track its progress, call <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetMergeCasesStatus.html">GetMergeCasesStatus</a>. When the merge finishes, the selected field values and related items from the secondary case are on the primary case, the two cases are linked, and the secondary case is closed. Both cases record the merge in their audit history. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetCaseAuditEvents.html">GetCaseAuditEvents</a>.</p> <p> <b>Important things to know</b> </p> <ul> <li> <p>Both cases must have the same customer, or at least one of them must have no customer.</p> </li> <li> <p>While the merge runs, you can't modify the secondary case or its related items, and you can't delete the primary case. These requests return a <code>ConflictException</code>.</p> </li> <li> <p>After the merge, the secondary case can be reopened, updated, and deleted, but it can't be merged again.</p> </li> </ul> <p>The request fails with a <code>ValidationException</code>, and no merge starts, if:</p> <ul> <li> <p>The primary case and the secondary case are the same case.</p> </li> <li> <p>Either case is closed.</p> </li> <li> <p>Both cases have a customer, and the customers are different.</p> </li> <li> <p> <code>fieldsConfiguration</code> selects a field that can't be merged, or a field that the secondary case doesn't have.</p> </li> <li> <p>After the merge, the primary case would have more than 500 field values, or would exceed the maximum case size.</p> </li> </ul> <p>The request fails with a <code>ServiceQuotaExceededException</code> if, after the merge, either case would exceed the quota for related items per case. For the primary case, the count is its existing related items, plus the related items moved from the secondary case, plus the new case link. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect Customer Cases quotas</a>.</p> <p>The request fails with a <code>ConflictException</code> if either case is already part of a merge that is running, or was previously merged into another case as the secondary case.</p> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            case_id: <p>The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.</p>
-            secondary_case_ids: <p>The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.</p>
-            fields_configuration: <p>The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: <code>assigned_queue</code>, <code>assigned_user</code>, <code>summary</code>, and <code>case_reason</code>. If you select any other system field, the request fails with a <code>ValidationException</code>.</p> <p>For each field that can be merged, the merge works as follows:</p> <ul> <li> <p>If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.</p> </li> <li> <p>If you don't select the field and the primary case has a value for it, the primary case keeps its value.</p> </li> <li> <p>If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.</p> </li> </ul> <p>Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account.</p> <p>Specify at most one entry, and set its <code>sourceCaseId</code> to the secondary case ID.</p>
-            related_items_configuration: <p>The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to <code>false</code>, stay on the closed secondary case. If you omit this parameter, no related items are moved.</p> <p>File, SLA, and work plan related items are never moved. They stay on the secondary case.</p>
-            performed_by: <p>The user who performed the merge. If you provide <code>userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of that user.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            case_id (str): <p>The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.</p>
+            secondary_case_ids (list[str]): <p>The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.</p>
+            fields_configuration (list[capo_connectcases.types.fields_configuration.FieldsConfiguration], optional): <p>The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: <code>assigned_queue</code>, <code>assigned_user</code>, <code>summary</code>, and <code>case_reason</code>. If you select any other system field, the request fails with a <code>ValidationException</code>.</p> <p>For each field that can be merged, the merge works as follows:</p> <ul> <li> <p>If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.</p> </li> <li> <p>If you don't select the field and the primary case has a value for it, the primary case keeps its value.</p> </li> <li> <p>If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.</p> </li> </ul> <p>Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account.</p> <p>Specify at most one entry, and set its <code>sourceCaseId</code> to the secondary case ID.</p>
+            related_items_configuration (capo_connectcases.types.related_items_configuration.RelatedItemsConfiguration, optional): <p>The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to <code>false</code>, stay on the closed secondary case. If you omit this parameter, no related items are moved.</p> <p>File, SLA, and work plan related items are never moved. They stay on the secondary case.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The user who performed the merge. If you provide <code>userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of that user.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1445,11 +1445,11 @@ class AsyncCase:
         """<p>Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type.</p> <p>Each case is processed independently. If some cases fail, the remaining cases still receive the related item. To determine whether individual items failed, inspect the <code>failedItems</code> array in the response.</p> <p>The entire request fails, and no related items are created, in the following cases:</p> <ul> <li> <p>The specified domain doesn't exist.</p> </li> <li> <p>A reference ID doesn't match any case in the domain.</p> </li> <li> <p>The request contains duplicate case IDs.</p> </li> <li> <p>The content isn't comment content.</p> </li> </ul> <note> <p>This operation uses the same IAM action as <a href="https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateRelatedItem.html">CreateRelatedItem</a> (<code>cases:CreateRelatedItem</code>). You can use the <code>cases:IsBatchAction</code> condition key in IAM policies to allow or deny batch operations independently from single-case operations.</p> </note> <note> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </note> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            content: <p>The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.</p>
-            cases: <p>The list of cases to associate the related item with. All cases must belong to the same domain.</p>
-            performed_by: <p>The entity that created the related item.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            content (capo_connectcases.types.related_item_input_content.RelatedItemInputContent): <p>The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.</p>
+            cases (list[capo_connectcases.types.batch_create_related_item_identifier.BatchCreateRelatedItemIdentifier]): <p>The list of cases to associate the related item with. All cases must belong to the same domain.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The entity that created the related item.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1527,14 +1527,14 @@ class AsyncCase:
         """<p>Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level <code>title</code>, <code>status</code>, and <code>customerId</code> parameters, and set other fields through the <code>fields</code> array.</p> <p>Each case is processed independently. If some cases fail, the remaining cases are still updated. To determine whether individual cases failed, inspect the <code>failedCases</code> array in the response.</p> <p>The entire request fails, and no cases are updated, in the following cases:</p> <ul> <li> <p>The specified domain doesn't exist.</p> </li> <li> <p>A reference ID doesn't match any case in the domain.</p> </li> <li> <p>The request contains duplicate case IDs.</p> </li> <li> <p>The request doesn't specify any update. Provide at least one entry in <code>fields</code>, or a <code>title</code>, <code>status</code>, or <code>customerId</code>.</p> </li> <li> <p>A field identifier in <code>fields</code> doesn't resolve to a field in the domain, for example, an unknown field name.</p> </li> <li> <p>A field name contains a pipe (<code>|</code>) or comma (<code>,</code>) character.</p> </li> <li> <p> <code>fields</code> includes <code>title</code>, <code>status</code>, or <code>customerId</code>.</p> </li> </ul> <note> <p>This operation uses the same IAM action as <a href="https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateCase.html">UpdateCase</a> (<code>cases:UpdateCase</code>). You can use the <code>cases:IsBatchAction</code> condition key in IAM policies to allow or deny batch operations independently from single-case operations.</p> </note> <note> <p>If you provide a value for <code>performedBy.userArn</code>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a> permission on the ARN of the user that you provide.</p> </note> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            cases: <p>The list of cases to update. All cases must belong to the same domain.</p>
-            fields: <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
-            performed_by: <p>The entity that performed the action.</p>
-            title: <p>The title to apply to all cases in the request.</p>
-            status: <p>The status to apply to all cases in the request.</p>
-            customer_id: <p>The ARN of the customer profile to associate with all cases in the request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            cases (list[capo_connectcases.types.batch_update_case_identifier.BatchUpdateCaseIdentifier]): <p>The list of cases to update. All cases must belong to the same domain.</p>
+            fields (list[capo_connectcases.types.field_value_input.FieldValueInput]): <p>An array of objects, each with a <code>fieldIdentifier</code> and a <code>value</code>. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level <code>title</code>, <code>status</code>, or <code>customerId</code> parameters. Do not include <code>title</code>, <code>status</code>, or <code>customerId</code> in this list; set those values only through their top-level parameters. Duplicating them in <code>fields</code> results in a validation error.</p>
+            performed_by (capo_connectcases.types.user_union.UserUnion, optional): <p>The entity that performed the action.</p>
+            title (str, optional): <p>The title to apply to all cases in the request.</p>
+            status (str, optional): <p>The status to apply to all cases in the request.</p>
+            customer_id (str, optional): <p>The ARN of the customer profile to associate with all cases in the request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p> <p>If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a <code>ConflictException</code>.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1611,10 +1611,10 @@ class AsyncCase:
         """<p>Lists cases for a given contact.</p>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            contact_arn: <p>A unique identifier of a contact in Connect Customer.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            contact_arn (str): <p>A unique identifier of a contact in Connect Customer.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1677,13 +1677,13 @@ class AsyncCase:
         """<p>Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents.</p> <note> <p>For <code>customer_id</code> you must provide the full customer profile ARN in this format: <code> arn:aws:profile:your AWS Region:your AWS account ID:domains/profiles domain name/profiles/profile ID</code>. </p> </note>
 
         Args:
-            domain_id: <p>The unique identifier of the Cases domain. </p>
-            max_results: <p>The maximum number of cases to return. When no value is provided, 25 is the default.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            search_term: <p>A word or phrase used to perform a quick search.</p>
-            filter: <p>A list of filter objects.</p>
-            sorts: <p>A list of sorts where each sort specifies a field and their sort order to be applied to the results. </p>
-            fields: <p>The list of field identifiers to be returned as part of the response.</p>
+            domain_id (str): <p>The unique identifier of the Cases domain. </p>
+            max_results (int, optional): <p>The maximum number of cases to return. When no value is provided, 25 is the default.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            search_term (str, optional): <p>A word or phrase used to perform a quick search.</p>
+            filter (capo_connectcases.types.case_filter.CaseFilter, optional): <p>A list of filter objects.</p>
+            sorts (list[capo_connectcases.types.sort.Sort], optional): <p>A list of sorts where each sort specifies a field and their sort order to be applied to the results. </p>
+            fields (list[capo_connectcases.types.field_identifier.FieldIdentifier], optional): <p>The list of field identifiers to be returned as part of the response.</p>
 
         Raises:
             capo_connectcases.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

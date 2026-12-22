@@ -71,15 +71,15 @@ class AutomationJobResource:
         """Async API: Invoke data automation.
 
         Args:
-            client_token: Idempotency token.
-            input_configuration: Input configuration.
-            output_configuration: Output configuration.
-            data_automation_configuration: Data automation configuration.
-            encryption_configuration: Encryption configuration.
-            notification_configuration: Notification configuration.
-            blueprints: Blueprint list.
-            data_automation_profile_arn: Data automation profile ARN
-            tags: List of tags.
+            client_token (str, optional): Idempotency token.
+            input_configuration (capo_bedrock_data_automation_runtime.types.input_configuration.InputConfiguration): Input configuration.
+            output_configuration (capo_bedrock_data_automation_runtime.types.output_configuration.OutputConfiguration): Output configuration.
+            data_automation_configuration (capo_bedrock_data_automation_runtime.types.data_automation_configuration.DataAutomationConfiguration, optional): Data automation configuration.
+            encryption_configuration (capo_bedrock_data_automation_runtime.types.encryption_configuration.EncryptionConfiguration, optional): Encryption configuration.
+            notification_configuration (capo_bedrock_data_automation_runtime.types.notification_configuration.NotificationConfiguration, optional): Notification configuration.
+            blueprints (list[capo_bedrock_data_automation_runtime.types.blueprint.Blueprint], optional): Blueprint list.
+            data_automation_profile_arn (str): Data automation profile ARN
+            tags (list[capo_bedrock_data_automation_runtime.types.tag.Tag], optional): List of tags.
 
         Raises:
             capo_bedrock_data_automation_runtime.errors.access_denied_exception.AccessDeniedException: This exception will be thrown when customer does not have access to API.
@@ -143,7 +143,7 @@ class AutomationJobResource:
         """API used to get data automation status.
 
         Args:
-            invocation_arn: Invocation arn.
+            invocation_arn (str): Invocation arn.
 
         Raises:
             capo_bedrock_data_automation_runtime.errors.access_denied_exception.AccessDeniedException: This exception will be thrown when customer does not have access to API.
@@ -219,15 +219,15 @@ class AsyncAutomationJobResource:
         """Async API: Invoke data automation.
 
         Args:
-            client_token: Idempotency token.
-            input_configuration: Input configuration.
-            output_configuration: Output configuration.
-            data_automation_configuration: Data automation configuration.
-            encryption_configuration: Encryption configuration.
-            notification_configuration: Notification configuration.
-            blueprints: Blueprint list.
-            data_automation_profile_arn: Data automation profile ARN
-            tags: List of tags.
+            client_token (str, optional): Idempotency token.
+            input_configuration (capo_bedrock_data_automation_runtime.types.input_configuration.InputConfiguration): Input configuration.
+            output_configuration (capo_bedrock_data_automation_runtime.types.output_configuration.OutputConfiguration): Output configuration.
+            data_automation_configuration (capo_bedrock_data_automation_runtime.types.data_automation_configuration.DataAutomationConfiguration, optional): Data automation configuration.
+            encryption_configuration (capo_bedrock_data_automation_runtime.types.encryption_configuration.EncryptionConfiguration, optional): Encryption configuration.
+            notification_configuration (capo_bedrock_data_automation_runtime.types.notification_configuration.NotificationConfiguration, optional): Notification configuration.
+            blueprints (list[capo_bedrock_data_automation_runtime.types.blueprint.Blueprint], optional): Blueprint list.
+            data_automation_profile_arn (str): Data automation profile ARN
+            tags (list[capo_bedrock_data_automation_runtime.types.tag.Tag], optional): List of tags.
 
         Raises:
             capo_bedrock_data_automation_runtime.errors.access_denied_exception.AccessDeniedException: This exception will be thrown when customer does not have access to API.
@@ -294,7 +294,7 @@ class AsyncAutomationJobResource:
         """API used to get data automation status.
 
         Args:
-            invocation_arn: Invocation arn.
+            invocation_arn (str): Invocation arn.
 
         Raises:
             capo_bedrock_data_automation_runtime.errors.access_denied_exception.AccessDeniedException: This exception will be thrown when customer does not have access to API.

@@ -64,10 +64,10 @@ class SignalCatalogResource:
         """<p> Creates a collection of standardized signals that can be reused to create vehicle models.</p>
 
         Args:
-            name: <p> The name of the signal catalog to create. </p>
-            description: <p>A brief description of the signal catalog.</p>
-            nodes: <p> A list of information about nodes, which are a general abstraction of signals. For more information, see the API data type.</p>
-            tags: <p>Metadata that can be used to manage the signal catalog.</p>
+            name (str): <p> The name of the signal catalog to create. </p>
+            description (str, optional): <p>A brief description of the signal catalog.</p>
+            nodes (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes, which are a general abstraction of signals. For more information, see the API data type.</p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -125,7 +125,7 @@ class SignalCatalogResource:
         """<p> Retrieves information about a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to retrieve information about. </p>
+            name (str): <p> The name of the signal catalog to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -180,11 +180,11 @@ class SignalCatalogResource:
         """<p> Updates a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to update. </p>
-            description: <p> A brief description of the signal catalog to update.</p>
-            nodes_to_add: <p> A list of information about nodes to add to the signal catalog. </p>
-            nodes_to_update: <p> A list of information about nodes to update in the signal catalog. </p>
-            nodes_to_remove: <p> A list of <code>fullyQualifiedName</code> of nodes to remove from the signal catalog. </p>
+            name (str): <p> The name of the signal catalog to update. </p>
+            description (str, optional): <p> A brief description of the signal catalog to update.</p>
+            nodes_to_add (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes to add to the signal catalog. </p>
+            nodes_to_update (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes to update in the signal catalog. </p>
+            nodes_to_remove (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes to remove from the signal catalog. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -245,7 +245,7 @@ class SignalCatalogResource:
         """<p> Deletes a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to delete. </p>
+            name (str): <p> The name of the signal catalog to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -295,8 +295,8 @@ class SignalCatalogResource:
         """<p> Lists all the created signal catalogs in an Amazon Web Services account. </p> <p>You can use to list information about each signal (node) specified in a signal catalog.</p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -349,10 +349,10 @@ class SignalCatalogResource:
         """<p> Creates a signal catalog using your existing VSS formatted content from your local device. </p>
 
         Args:
-            name: <p>The name of the signal catalog to import.</p>
-            description: <p> A brief description of the signal catalog. </p>
-            vss: <p>The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise language used to describe and model signals in vehicle networks.</p>
-            tags: <p>Metadata that can be used to manage the signal catalog.</p>
+            name (str): <p>The name of the signal catalog to import.</p>
+            description (str, optional): <p> A brief description of the signal catalog. </p>
+            vss (capo_iotfleetwise.types.formatted_vss.FormattedVss, optional): <p>The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise language used to describe and model signals in vehicle networks.</p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -415,10 +415,10 @@ class SignalCatalogResource:
         """<p> Lists of information about the signals (nodes) specified in a signal catalog. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the signal catalog to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            signal_node_type: <p>The type of node in the signal catalog.</p>
+            name (str): <p> The name of the signal catalog to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            signal_node_type (capo_iotfleetwise.types.signal_node_type.SignalNodeType, optional): <p>The type of node in the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -482,10 +482,10 @@ class AsyncSignalCatalogResource:
         """<p> Creates a collection of standardized signals that can be reused to create vehicle models.</p>
 
         Args:
-            name: <p> The name of the signal catalog to create. </p>
-            description: <p>A brief description of the signal catalog.</p>
-            nodes: <p> A list of information about nodes, which are a general abstraction of signals. For more information, see the API data type.</p>
-            tags: <p>Metadata that can be used to manage the signal catalog.</p>
+            name (str): <p> The name of the signal catalog to create. </p>
+            description (str, optional): <p>A brief description of the signal catalog.</p>
+            nodes (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes, which are a general abstraction of signals. For more information, see the API data type.</p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -544,7 +544,7 @@ class AsyncSignalCatalogResource:
         """<p> Retrieves information about a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to retrieve information about. </p>
+            name (str): <p> The name of the signal catalog to retrieve information about. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -600,11 +600,11 @@ class AsyncSignalCatalogResource:
         """<p> Updates a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to update. </p>
-            description: <p> A brief description of the signal catalog to update.</p>
-            nodes_to_add: <p> A list of information about nodes to add to the signal catalog. </p>
-            nodes_to_update: <p> A list of information about nodes to update in the signal catalog. </p>
-            nodes_to_remove: <p> A list of <code>fullyQualifiedName</code> of nodes to remove from the signal catalog. </p>
+            name (str): <p> The name of the signal catalog to update. </p>
+            description (str, optional): <p> A brief description of the signal catalog to update.</p>
+            nodes_to_add (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes to add to the signal catalog. </p>
+            nodes_to_update (list[capo_iotfleetwise.types.node.Node], optional): <p> A list of information about nodes to update in the signal catalog. </p>
+            nodes_to_remove (list[str], optional): <p> A list of <code>fullyQualifiedName</code> of nodes to remove from the signal catalog. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -666,7 +666,7 @@ class AsyncSignalCatalogResource:
         """<p> Deletes a signal catalog. </p>
 
         Args:
-            name: <p> The name of the signal catalog to delete. </p>
+            name (str): <p> The name of the signal catalog to delete. </p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -717,8 +717,8 @@ class AsyncSignalCatalogResource:
         """<p> Lists all the created signal catalogs in an Amazon Web Services account. </p> <p>You can use to list information about each signal (node) specified in a signal catalog.</p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -772,10 +772,10 @@ class AsyncSignalCatalogResource:
         """<p> Creates a signal catalog using your existing VSS formatted content from your local device. </p>
 
         Args:
-            name: <p>The name of the signal catalog to import.</p>
-            description: <p> A brief description of the signal catalog. </p>
-            vss: <p>The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise language used to describe and model signals in vehicle networks.</p>
-            tags: <p>Metadata that can be used to manage the signal catalog.</p>
+            name (str): <p>The name of the signal catalog to import.</p>
+            description (str, optional): <p> A brief description of the signal catalog. </p>
+            vss (capo_iotfleetwise.types.formatted_vss.FormattedVss, optional): <p>The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise language used to describe and model signals in vehicle networks.</p>
+            tags (list[capo_iotfleetwise.types.tag.Tag], optional): <p>Metadata that can be used to manage the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>
@@ -839,10 +839,10 @@ class AsyncSignalCatalogResource:
         """<p> Lists of information about the signals (nodes) specified in a signal catalog. </p> <note> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the request to return more results.</p> </note>
 
         Args:
-            name: <p> The name of the signal catalog to list information about. </p>
-            next_token: <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
-            max_results: <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
-            signal_node_type: <p>The type of node in the signal catalog.</p>
+            name (str): <p> The name of the signal catalog to list information about. </p>
+            next_token (str, optional): <p>A pagination token for the next set of results.</p> <p>If the results of a search are large, only a portion of the results are returned, and a <code>nextToken</code> pagination token is returned in the response. To retrieve the next set of results, reissue the search request and include the returned token. When all results have been returned, the response does not contain a pagination token value. </p>
+            max_results (int, optional): <p>The maximum number of items to return, between 1 and 100, inclusive.</p>
+            signal_node_type (capo_iotfleetwise.types.signal_node_type.SignalNodeType, optional): <p>The type of node in the signal catalog.</p>
 
         Raises:
             capo_iotfleetwise.errors.internal_server_exception.InternalServerException: <p>The request couldn't be completed because the server temporarily failed.</p>

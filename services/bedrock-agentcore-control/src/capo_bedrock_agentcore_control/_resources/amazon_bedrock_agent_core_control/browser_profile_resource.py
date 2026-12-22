@@ -62,10 +62,10 @@ class BrowserProfileResource:
         """<p>Creates a browser profile in Amazon Bedrock AgentCore. A browser profile stores persistent browser data such as cookies, local storage, session storage, and browsing history that can be saved from browser sessions and reused in subsequent sessions.</p>
 
         Args:
-            name: <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
-            description: <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
+            description (str, optional): <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -132,7 +132,7 @@ class BrowserProfileResource:
         """<p>Gets information about a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to retrieve.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -194,8 +194,8 @@ class BrowserProfileResource:
         """<p>Deletes a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -256,9 +256,9 @@ class BrowserProfileResource:
         """<p>Lists all browser profiles in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            name: <p>The name of the browser profile to filter results by.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            name (str, optional): <p>The name of the browser profile to filter results by.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -332,10 +332,10 @@ class AsyncBrowserProfileResource:
         """<p>Creates a browser profile in Amazon Bedrock AgentCore. A browser profile stores persistent browser data such as cookies, local storage, session storage, and browsing history that can be saved from browser sessions and reused in subsequent sessions.</p>
 
         Args:
-            name: <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
-            description: <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
-            tags: <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            name (str): <p>The name of the browser profile. The name must be unique within your account and can contain alphanumeric characters and underscores.</p>
+            description (str, optional): <p>A description of the browser profile. Use this field to describe the purpose or contents of the profile.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request but does not return an error.</p>
+            tags (dict[str, str], optional): <p>A map of tag keys and values to assign to the browser profile. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -403,7 +403,7 @@ class AsyncBrowserProfileResource:
         """<p>Gets information about a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to retrieve.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -466,8 +466,8 @@ class AsyncBrowserProfileResource:
         """<p>Deletes a browser profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of the browser profile to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            profile_id (str): <p>The unique identifier of the browser profile to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -529,9 +529,9 @@ class AsyncBrowserProfileResource:
         """<p>Lists all browser profiles in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>A token to retrieve the next page of results.</p>
-            name: <p>The name of the browser profile to filter results by.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>A token to retrieve the next page of results.</p>
+            name (str, optional): <p>The name of the browser profile to filter results by.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

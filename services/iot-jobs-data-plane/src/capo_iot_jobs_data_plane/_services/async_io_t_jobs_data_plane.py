@@ -193,10 +193,10 @@ class AsyncIoTJobsDataPlaneClient:
         """<p>Gets details of a job execution.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeJobExecution</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier assigned to this job when it was created.</p>
-            thing_name: <p>The thing name associated with the device the job execution is running on.</p>
-            include_job_document: <p>Optional. Unless set to false, the response contains the job document. The default is true.</p>
-            execution_number: <p>Optional. A number that identifies a particular job execution on a particular device. If not specified, the latest job execution is returned.</p>
+            job_id (str): <p>The unique identifier assigned to this job when it was created.</p>
+            thing_name (str): <p>The thing name associated with the device the job execution is running on.</p>
+            include_job_document (bool, optional): <p>Optional. Unless set to false, the response contains the job document. The default is true.</p>
+            execution_number (int, optional): <p>Optional. A number that identifies a particular job execution on a particular device. If not specified, the latest job execution is returned.</p>
 
         Raises:
             capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -252,7 +252,7 @@ class AsyncIoTJobsDataPlaneClient:
         """<p>Gets the list of all jobs for a thing that are not in a terminal status.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPendingJobExecutions</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing that is executing the job.</p>
+            thing_name (str): <p>The name of the thing that is executing the job.</p>
 
         Raises:
             capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -312,11 +312,11 @@ class AsyncIoTJobsDataPlaneClient:
         """<p>Using the command created with the <code>CreateCommand</code> API, start a command execution on a specific device.</p>
 
         Args:
-            target_arn: <p>The Amazon Resource Number (ARN) of the device where the command execution is occurring.</p>
-            command_arn: <p>The Amazon Resource Number (ARN) of the command. For example, <code>arn:aws:iot:<region>:<accountid>:command/<commandName></code> </p>
-            parameters: <p>A list of parameters that are required by the <code>StartCommandExecution</code> API when performing the command on a device.</p>
-            execution_timeout_seconds: <p>Specifies the amount of time in second the device has to finish the command execution. A timer is started as soon as the command execution is created. If the command execution status is not set to another terminal state before the timer expires, it will automatically update to <code>TIMED_OUT</code>.</p>
-            client_token: <p>The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you retry the request using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
+            target_arn (str): <p>The Amazon Resource Number (ARN) of the device where the command execution is occurring.</p>
+            command_arn (str): <p>The Amazon Resource Number (ARN) of the command. For example, <code>arn:aws:iot:<region>:<accountid>:command/<commandName></code> </p>
+            parameters (dict[str, capo_iot_jobs_data_plane.types.command_parameter_value.CommandParameterValue], optional): <p>A list of parameters that are required by the <code>StartCommandExecution</code> API when performing the command on a device.</p>
+            execution_timeout_seconds (int, optional): <p>Specifies the amount of time in second the device has to finish the command execution. A timer is started as soon as the command execution is created. If the command execution status is not set to another terminal state before the timer expires, it will automatically update to <code>TIMED_OUT</code>.</p>
+            client_token (str, optional): <p>The client token is used to implement idempotency. It ensures that the request completes no more than one time. If you retry a request with the same token and the same parameters, the request will complete successfully. However, if you retry the request using the same token but different parameters, an HTTP 409 conflict occurs. If you omit this value, Amazon Web Services SDKs will automatically generate a unique client request.</p>
 
         Raises:
             capo_iot_jobs_data_plane.errors.conflict_exception.ConflictException: <p>A conflict has occurred when performing the API request.</p>
@@ -381,9 +381,9 @@ class AsyncIoTJobsDataPlaneClient:
         """<p>Gets and starts the next pending (status IN_PROGRESS or QUEUED) job execution for a thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartNextPendingJobExecution</a> action.</p>
 
         Args:
-            thing_name: <p>The name of the thing associated with the device.</p>
-            status_details: <p>A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.</p> <p>The maximum length of the value in the name/value pair is 1,024 characters.</p>
-            step_timeout_in_minutes: <p>Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code>, and specifying a new timeout value in field <code>stepTimeoutInMinutes</code>) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting the step timeout has no effect on the in progress timeout that may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).</p> <p>Valid values for this parameter range from 1 to 10080 (1 minute to 7 days).</p>
+            thing_name (str): <p>The name of the thing associated with the device.</p>
+            status_details (dict[str, str], optional): <p>A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.</p> <p>The maximum length of the value in the name/value pair is 1,024 characters.</p>
+            step_timeout_in_minutes (int, optional): <p>Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code>, and specifying a new timeout value in field <code>stepTimeoutInMinutes</code>) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting the step timeout has no effect on the in progress timeout that may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).</p> <p>Valid values for this parameter range from 1 to 10080 (1 minute to 7 days).</p>
 
         Raises:
             capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>
@@ -457,15 +457,15 @@ class AsyncIoTJobsDataPlaneClient:
         """<p>Updates the status of a job execution.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiotjobsdataplane.html">UpdateJobExecution</a> action.</p>
 
         Args:
-            job_id: <p>The unique identifier assigned to this job when it was created.</p>
-            thing_name: <p>The name of the thing associated with the device.</p>
-            status: <p>The new status for the job execution (IN_PROGRESS, FAILED, SUCCESS, or REJECTED). This must be specified on every update.</p>
-            status_details: <p> Optional. A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.</p> <p>The maximum length of the value in the name/value pair is 1,024 characters.</p>
-            step_timeout_in_minutes: <p>Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by again calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code>, and specifying a new timeout value in this field) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting or resetting the step timeout has no effect on the in progress timeout that may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).</p> <p>Valid values for this parameter range from 1 to 10080 (1 minute to 7 days). A value of -1 is also valid and will cancel the current step timer (created by an earlier use of <code>UpdateJobExecutionRequest</code>).</p>
-            expected_version: <p>Optional. The expected current version of the job execution. Each time you update the job execution, its version is incremented. If the version of the job execution stored in Jobs does not match, the update is rejected with a VersionMismatch error, and an ErrorResponse that contains the current job execution status data is returned. (This makes it unnecessary to perform a separate DescribeJobExecution request in order to obtain the job execution status data.)</p>
-            include_job_execution_state: <p>Optional. When included and set to true, the response contains the JobExecutionState data. The default is false.</p>
-            include_job_document: <p>Optional. When set to true, the response contains the job document. The default is false.</p>
-            execution_number: <p>Optional. A number that identifies a particular job execution on a particular device.</p>
+            job_id (str): <p>The unique identifier assigned to this job when it was created.</p>
+            thing_name (str): <p>The name of the thing associated with the device.</p>
+            status (capo_iot_jobs_data_plane.types.job_execution_status.JobExecutionStatus): <p>The new status for the job execution (IN_PROGRESS, FAILED, SUCCESS, or REJECTED). This must be specified on every update.</p>
+            status_details (dict[str, str], optional): <p> Optional. A collection of name/value pairs that describe the status of the job execution. If not specified, the statusDetails are unchanged.</p> <p>The maximum length of the value in the name/value pair is 1,024 characters.</p>
+            step_timeout_in_minutes (int, optional): <p>Specifies the amount of time this device has to finish execution of this job. If the job execution status is not set to a terminal state before this timer expires, or before the timer is reset (by again calling <code>UpdateJobExecution</code>, setting the status to <code>IN_PROGRESS</code>, and specifying a new timeout value in this field) the job execution status will be automatically set to <code>TIMED_OUT</code>. Note that setting or resetting the step timeout has no effect on the in progress timeout that may have been specified when the job was created (<code>CreateJob</code> using field <code>timeoutConfig</code>).</p> <p>Valid values for this parameter range from 1 to 10080 (1 minute to 7 days). A value of -1 is also valid and will cancel the current step timer (created by an earlier use of <code>UpdateJobExecutionRequest</code>).</p>
+            expected_version (int, optional): <p>Optional. The expected current version of the job execution. Each time you update the job execution, its version is incremented. If the version of the job execution stored in Jobs does not match, the update is rejected with a VersionMismatch error, and an ErrorResponse that contains the current job execution status data is returned. (This makes it unnecessary to perform a separate DescribeJobExecution request in order to obtain the job execution status data.)</p>
+            include_job_execution_state (bool, optional): <p>Optional. When included and set to true, the response contains the JobExecutionState data. The default is false.</p>
+            include_job_document (bool, optional): <p>Optional. When set to true, the response contains the job document. The default is false.</p>
+            execution_number (int, optional): <p>Optional. A number that identifies a particular job execution on a particular device.</p>
 
         Raises:
             capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException: <p>The certificate is invalid.</p>

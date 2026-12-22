@@ -61,12 +61,12 @@ class EnvironmentTemplateVersionResource:
         """<p>Create a new major or minor version of an environment template. A major version of an environment template is a version that <i>isn't</i> backwards compatible. A minor version of an environment template is a version that's backwards compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
-            template_name: <p>The name of the environment template.</p>
-            description: <p>A description of the new version of an environment template.</p>
-            major_version: <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            description (str, optional): <p>A description of the new version of an environment template.</p>
+            major_version (str, optional): <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -152,9 +152,9 @@ class EnvironmentTemplateVersionResource:
         """<p>Get detailed data for a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get environment template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -223,11 +223,11 @@ class EnvironmentTemplateVersionResource:
         """<p>Update a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To update a major version of an environment template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
-            description: <p>A description of environment template version to update.</p>
-            status: <p>The status of the environment template minor version to update.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>To update a major version of an environment template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of environment template version to update.</p>
+            status (str, optional): <p>The status of the environment template minor version to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -308,9 +308,9 @@ class EnvironmentTemplateVersionResource:
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>The environment template major version to delete.</p>
-            minor_version: <p>The environment template minor version to delete.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>The environment template major version to delete.</p>
+            minor_version (str): <p>The environment template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -381,10 +381,10 @@ class EnvironmentTemplateVersionResource:
         """<p>List major or minor versions of an environment template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of an environment template to list.</p>
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of an environment template to list.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -463,12 +463,12 @@ class AsyncEnvironmentTemplateVersionResource:
         """<p>Create a new major or minor version of an environment template. A major version of an environment template is a version that <i>isn't</i> backwards compatible. A minor version of an environment template is a version that's backwards compatible within its major version.</p>
 
         Args:
-            client_token: <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
-            template_name: <p>The name of the environment template.</p>
-            description: <p>A description of the new version of an environment template.</p>
-            major_version: <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
-            source: <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>When included, if two identical requests are made with the same client token, Proton returns the environment template version that the first request created.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            description (str, optional): <p>A description of the new version of an environment template.</p>
+            major_version (str, optional): <p>To create a new minor version of the environment template, include <code>major Version</code>.</p> <p>To create a new major and minor version of the environment template, exclude <code>major Version</code>.</p>
+            source (capo_proton.types.template_version_source_input.TemplateVersionSourceInput): <p>An object that includes the template bundle S3 bucket path and name for the new version of an template.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton environment template version. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -555,9 +555,9 @@ class AsyncEnvironmentTemplateVersionResource:
         """<p>Get detailed data for a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template a version of which you want to get detailed data for.</p>
-            major_version: <p>To get environment template major version detail data, include <code>major Version</code>.</p>
-            minor_version: <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
+            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -627,11 +627,11 @@ class AsyncEnvironmentTemplateVersionResource:
         """<p>Update a major or minor version of an environment template.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To update a major version of an environment template, include <code>major Version</code>.</p>
-            minor_version: <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
-            description: <p>A description of environment template version to update.</p>
-            status: <p>The status of the environment template minor version to update.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>To update a major version of an environment template, include <code>major Version</code>.</p>
+            minor_version (str): <p>To update a minor version of an environment template, include <code>minorVersion</code>.</p>
+            description (str, optional): <p>A description of environment template version to update.</p>
+            status (str, optional): <p>The status of the environment template minor version to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -713,9 +713,9 @@ class AsyncEnvironmentTemplateVersionResource:
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
 
         Args:
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>The environment template major version to delete.</p>
-            minor_version: <p>The environment template minor version to delete.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str): <p>The environment template major version to delete.</p>
+            minor_version (str): <p>The environment template minor version to delete.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -787,10 +787,10 @@ class AsyncEnvironmentTemplateVersionResource:
         """<p>List major or minor versions of an environment template with detail data.</p>
 
         Args:
-            next_token: <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
-            max_results: <p>The maximum number of major or minor versions of an environment template to list.</p>
-            template_name: <p>The name of the environment template.</p>
-            major_version: <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next major or minor version in the array of major or minor versions of an environment template, after the list of major or minor versions that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of major or minor versions of an environment template to list.</p>
+            template_name (str): <p>The name of the environment template.</p>
+            major_version (str, optional): <p>To view a list of minor of versions under a major version of an environment template, include <code>major Version</code>.</p> <p>To view a list of major versions of an environment template, <i>exclude</i> <code>major Version</code>.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

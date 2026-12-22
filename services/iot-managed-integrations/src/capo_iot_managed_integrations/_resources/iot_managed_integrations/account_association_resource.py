@@ -72,12 +72,12 @@ class AccountAssociationResource:
         """<p>Creates a new account association via the destination id.</p>
 
         Args:
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            connector_destination_id: <p>The identifier of the connector destination.</p>
-            name: <p>The name of the destination for the new account association.</p>
-            description: <p>A description of the account association request.</p>
-            tags: <p>A set of key/value pairs that are used to manage the account association.</p>
-            general_authorization: <p>The General Authorization reference by authorization material name.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            connector_destination_id (str): <p>The identifier of the connector destination.</p>
+            name (str, optional): <p>The name of the destination for the new account association.</p>
+            description (str, optional): <p>A description of the account association request.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the account association.</p>
+            general_authorization (capo_iot_managed_integrations.types.general_authorization_name.GeneralAuthorizationName, optional): <p>The General Authorization reference by authorization material name.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -163,7 +163,7 @@ class AccountAssociationResource:
         """<p>Get an account association for an Amazon Web Services account linked to a customer-managed destination.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to retrieve.</p>
+            account_association_id (str): <p>The unique identifier of the account association to retrieve.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -229,9 +229,9 @@ class AccountAssociationResource:
         """<p>Updates the properties of an existing account association.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to update.</p>
-            name: <p>The new name to assign to the account association.</p>
-            description: <p>The new description to assign to the account association.</p>
+            account_association_id (str): <p>The unique identifier of the account association to update.</p>
+            name (str, optional): <p>The new name to assign to the account association.</p>
+            description (str, optional): <p>The new description to assign to the account association.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -284,7 +284,7 @@ class AccountAssociationResource:
         """<p>Remove a third-party account association for an end user.</p> <note> <p>You must first call the <code>DeregisterAccountAssociation</code> to remove the connection between the managed thing and the third-party account before calling the <code>DeleteAccountAssociation</code> API.</p> </note>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to be deleted.</p>
+            account_association_id (str): <p>The unique identifier of the account association to be deleted.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -340,9 +340,9 @@ class AccountAssociationResource:
         """<p>Lists all account associations, with optional filtering by connector destination ID.</p>
 
         Args:
-            connector_destination_id: <p>The identifier of the connector destination to filter account associations by.</p>
-            max_results: <p>The maximum number of account associations to return in a single response.</p>
-            next_token: <p>A token used for pagination of results.</p>
+            connector_destination_id (str, optional): <p>The identifier of the connector destination to filter account associations by.</p>
+            max_results (int, optional): <p>The maximum number of account associations to return in a single response.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -395,7 +395,7 @@ class AccountAssociationResource:
         """<p>Initiates a refresh of an existing account association to update its authorization and connection status.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to refresh.</p>
+            account_association_id (str): <p>The unique identifier of the account association to refresh.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -476,12 +476,12 @@ class AsyncAccountAssociationResource:
         """<p>Creates a new account association via the destination id.</p>
 
         Args:
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            connector_destination_id: <p>The identifier of the connector destination.</p>
-            name: <p>The name of the destination for the new account association.</p>
-            description: <p>A description of the account association request.</p>
-            tags: <p>A set of key/value pairs that are used to manage the account association.</p>
-            general_authorization: <p>The General Authorization reference by authorization material name.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            connector_destination_id (str): <p>The identifier of the connector destination.</p>
+            name (str, optional): <p>The name of the destination for the new account association.</p>
+            description (str, optional): <p>A description of the account association request.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the account association.</p>
+            general_authorization (capo_iot_managed_integrations.types.general_authorization_name.GeneralAuthorizationName, optional): <p>The General Authorization reference by authorization material name.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -568,7 +568,7 @@ class AsyncAccountAssociationResource:
         """<p>Get an account association for an Amazon Web Services account linked to a customer-managed destination.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to retrieve.</p>
+            account_association_id (str): <p>The unique identifier of the account association to retrieve.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -635,9 +635,9 @@ class AsyncAccountAssociationResource:
         """<p>Updates the properties of an existing account association.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to update.</p>
-            name: <p>The new name to assign to the account association.</p>
-            description: <p>The new description to assign to the account association.</p>
+            account_association_id (str): <p>The unique identifier of the account association to update.</p>
+            name (str, optional): <p>The new name to assign to the account association.</p>
+            description (str, optional): <p>The new description to assign to the account association.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -691,7 +691,7 @@ class AsyncAccountAssociationResource:
         """<p>Remove a third-party account association for an end user.</p> <note> <p>You must first call the <code>DeregisterAccountAssociation</code> to remove the connection between the managed thing and the third-party account before calling the <code>DeleteAccountAssociation</code> API.</p> </note>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to be deleted.</p>
+            account_association_id (str): <p>The unique identifier of the account association to be deleted.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -748,9 +748,9 @@ class AsyncAccountAssociationResource:
         """<p>Lists all account associations, with optional filtering by connector destination ID.</p>
 
         Args:
-            connector_destination_id: <p>The identifier of the connector destination to filter account associations by.</p>
-            max_results: <p>The maximum number of account associations to return in a single response.</p>
-            next_token: <p>A token used for pagination of results.</p>
+            connector_destination_id (str, optional): <p>The identifier of the connector destination to filter account associations by.</p>
+            max_results (int, optional): <p>The maximum number of account associations to return in a single response.</p>
+            next_token (str, optional): <p>A token used for pagination of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -804,7 +804,7 @@ class AsyncAccountAssociationResource:
         """<p>Initiates a refresh of an existing account association to update its authorization and connection status.</p>
 
         Args:
-            account_association_id: <p>The unique identifier of the account association to refresh.</p>
+            account_association_id (str): <p>The unique identifier of the account association to refresh.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

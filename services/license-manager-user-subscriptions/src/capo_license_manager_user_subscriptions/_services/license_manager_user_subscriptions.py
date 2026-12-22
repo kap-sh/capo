@@ -220,11 +220,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Associates the user to an EC2 instance to utilize user-based subscriptions.</p> <note> <p>Your estimated bill for charges on the number of users and related costs will take 48 hours to appear for billing periods that haven't closed (marked as <b>Pending</b> billing status) in Amazon Web Services Billing. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/invoice.html">Viewing your monthly charges</a> in the <i>Amazon Web Services Billing User Guide</i>.</p> </note>
 
         Args:
-            username: <p>The user name from the identity provider.</p>
-            instance_id: <p>The ID of the EC2 instance that provides the user-based subscription.</p>
-            identity_provider: <p>The identity provider for the user.</p>
-            domain: <p>The domain name of the Active Directory that contains information for the user to associate.</p>
-            tags: <p>The tags that apply for the user association.</p>
+            username (str): <p>The user name from the identity provider.</p>
+            instance_id (str): <p>The ID of the EC2 instance that provides the user-based subscription.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider): <p>The identity provider for the user.</p>
+            domain (str, optional): <p>The domain name of the Active Directory that contains information for the user to associate.</p>
+            tags (dict[str, str], optional): <p>The tags that apply for the user association.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -295,9 +295,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Creates a network endpoint for the Remote Desktop Services (RDS) license server.</p>
 
         Args:
-            identity_provider_arn: <p>The Amazon Resource Name (ARN) that identifies the <code>IdentityProvider</code> resource that contains details about a registered identity provider. In the case of Active Directory, that can be a self-managed Active Directory or an Amazon Web Services Managed Active Directory that contains user identity details.</p>
-            license_server_settings: <p>The <code>LicenseServerSettings</code> resource to create for the endpoint. The settings include the type of license server and the Secrets Manager secret that enables administrators to add or remove users associated with the license server.</p>
-            tags: <p>The tags that apply for the license server endpoint.</p>
+            identity_provider_arn (str): <p>The Amazon Resource Name (ARN) that identifies the <code>IdentityProvider</code> resource that contains details about a registered identity provider. In the case of Active Directory, that can be a self-managed Active Directory or an Amazon Web Services Managed Active Directory that contains user identity details.</p>
+            license_server_settings (capo_license_manager_user_subscriptions.types.license_server_settings.LicenseServerSettings): <p>The <code>LicenseServerSettings</code> resource to create for the endpoint. The settings include the type of license server and the Secrets Manager secret that enables administrators to add or remove users associated with the license server.</p>
+            tags (dict[str, str], optional): <p>The tags that apply for the license server endpoint.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -362,8 +362,8 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Deletes a <code>LicenseServerEndpoint</code> resource.</p>
 
         Args:
-            license_server_endpoint_arn: <p>The Amazon Resource Name (ARN) that identifies the <code>LicenseServerEndpoint</code> resource to delete.</p>
-            server_type: <p>The type of License Server that the delete request refers to.</p>
+            license_server_endpoint_arn (str): <p>The Amazon Resource Name (ARN) that identifies the <code>LicenseServerEndpoint</code> resource to delete.</p>
+            server_type (str): <p>The type of License Server that the delete request refers to.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -421,9 +421,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Deregisters the Active Directory identity provider from License Manager user-based subscriptions.</p>
 
         Args:
-            identity_provider: <p>An object that specifies details for the Active Directory identity provider.</p>
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            identity_provider_arn: <p>The Amazon Resource Name (ARN) that identifies the identity provider to deregister.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider, optional): <p>An object that specifies details for the Active Directory identity provider.</p>
+            product (str, optional): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            identity_provider_arn (str, optional): <p>The Amazon Resource Name (ARN) that identifies the identity provider to deregister.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -486,11 +486,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Disassociates the user from an EC2 instance providing user-based subscriptions.</p>
 
         Args:
-            username: <p>The user name from the Active Directory identity provider for the user.</p>
-            instance_id: <p>The ID of the EC2 instance which provides user-based subscriptions.</p>
-            identity_provider: <p>An object that specifies details for the Active Directory identity provider.</p>
-            instance_user_arn: <p>The Amazon Resource Name (ARN) of the user to disassociate from the EC2 instance.</p>
-            domain: <p>The domain name of the Active Directory that contains information for the user to disassociate.</p>
+            username (str, optional): <p>The user name from the Active Directory identity provider for the user.</p>
+            instance_id (str, optional): <p>The ID of the EC2 instance which provides user-based subscriptions.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider, optional): <p>An object that specifies details for the Active Directory identity provider.</p>
+            instance_user_arn (str, optional): <p>The Amazon Resource Name (ARN) of the user to disassociate from the EC2 instance.</p>
+            domain (str, optional): <p>The domain name of the Active Directory that contains information for the user to disassociate.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -555,9 +555,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Lists the Active Directory identity providers for user-based subscriptions.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return from a single request.</p>
-            filters: <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Product</p> </li> <li> <p>DirectoryId</p> </li> </ul>
-            next_token: <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
+            max_results (int, optional): <p>The maximum number of results to return from a single request.</p>
+            filters (list[capo_license_manager_user_subscriptions.types.filter.Filter], optional): <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Product</p> </li> <li> <p>DirectoryId</p> </li> </ul>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -646,9 +646,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Lists the EC2 instances providing user-based subscriptions.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return from a single request.</p>
-            next_token: <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
-            filters: <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>InstanceId</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return from a single request.</p>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
+            filters (list[capo_license_manager_user_subscriptions.types.filter.Filter], optional): <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>InstanceId</p> </li> </ul>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -737,9 +737,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>List the Remote Desktop Services (RDS) License Server endpoints </p>
 
         Args:
-            max_results: <p>The maximum number of results to return from a single request.</p>
-            filters: <p>You can use the following filters to streamline results:</p> <ul> <li> <p>IdentityProviderArn</p> </li> </ul>
-            next_token: <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
+            max_results (int, optional): <p>The maximum number of results to return from a single request.</p>
+            filters (list[capo_license_manager_user_subscriptions.types.filter.Filter], optional): <p>You can use the following filters to streamline results:</p> <ul> <li> <p>IdentityProviderArn</p> </li> </ul>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -829,11 +829,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Lists the user-based subscription products available from an identity provider.</p>
 
         Args:
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            identity_provider: <p>An object that specifies details for the identity provider.</p>
-            max_results: <p>The maximum number of results to return from a single request.</p>
-            filters: <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>Username</p> </li> <li> <p>Domain</p> </li> </ul>
-            next_token: <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
+            product (str, optional): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider): <p>An object that specifies details for the identity provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return from a single request.</p>
+            filters (list[capo_license_manager_user_subscriptions.types.filter.Filter], optional): <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>Username</p> </li> <li> <p>Domain</p> </li> </ul>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -924,7 +924,7 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Returns the list of tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource whose tags you want to retrieve.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource whose tags you want to retrieve.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -989,11 +989,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Lists user associations for an identity provider.</p>
 
         Args:
-            instance_id: <p>The ID of the EC2 instance, which provides user-based subscriptions.</p>
-            identity_provider: <p>An object that specifies details for the identity provider.</p>
-            max_results: <p>The maximum number of results to return from a single request.</p>
-            filters: <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>Username</p> </li> <li> <p>Domain</p> </li> </ul>
-            next_token: <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
+            instance_id (str): <p>The ID of the EC2 instance, which provides user-based subscriptions.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider): <p>An object that specifies details for the identity provider.</p>
+            max_results (int, optional): <p>The maximum number of results to return from a single request.</p>
+            filters (list[capo_license_manager_user_subscriptions.types.filter.Filter], optional): <p>You can use the following filters to streamline results:</p> <ul> <li> <p>Status</p> </li> <li> <p>Username</p> </li> <li> <p>Domain</p> </li> </ul>
+            next_token (str, optional): <p>A token to specify where to start paginating. This is the nextToken from a previously truncated response.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1090,10 +1090,10 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Registers an identity provider for user-based subscriptions.</p>
 
         Args:
-            identity_provider: <p>An object that specifies details for the identity provider to register.</p>
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            settings: <p>The registered identity provider’s product related configuration settings such as the subnets to provision VPC endpoints.</p>
-            tags: <p>The tags that apply to the identity provider's registration.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider): <p>An object that specifies details for the identity provider to register.</p>
+            product (str): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            settings (capo_license_manager_user_subscriptions.types.settings.Settings, optional): <p>The registered identity provider’s product related configuration settings such as the subnets to provision VPC endpoints.</p>
+            tags (dict[str, str], optional): <p>The tags that apply to the identity provider's registration.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1165,11 +1165,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Starts a product subscription for a user with the specified identity provider.</p> <note> <p>Your estimated bill for charges on the number of users and related costs will take 48 hours to appear for billing periods that haven't closed (marked as <b>Pending</b> billing status) in Amazon Web Services Billing. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/invoice.html">Viewing your monthly charges</a> in the <i>Amazon Web Services Billing User Guide</i>.</p> </note>
 
         Args:
-            username: <p>The user name from the identity provider of the user.</p>
-            identity_provider: <p>An object that specifies details for the identity provider.</p>
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            domain: <p>The domain name of the Active Directory that contains the user for whom to start the product subscription.</p>
-            tags: <p>The tags that apply to the product subscription.</p>
+            username (str): <p>The user name from the identity provider of the user.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider): <p>An object that specifies details for the identity provider.</p>
+            product (str): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            domain (str, optional): <p>The domain name of the Active Directory that contains the user for whom to start the product subscription.</p>
+            tags (dict[str, str], optional): <p>The tags that apply to the product subscription.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1244,11 +1244,11 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Stops a product subscription for a user with the specified identity provider.</p>
 
         Args:
-            username: <p>The user name from the identity provider for the user.</p>
-            identity_provider: <p>An object that specifies details for the identity provider.</p>
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            product_user_arn: <p>The Amazon Resource Name (ARN) of the product user.</p>
-            domain: <p>The domain name of the Active Directory that contains the user for whom to stop the product subscription.</p>
+            username (str, optional): <p>The user name from the identity provider for the user.</p>
+            identity_provider (capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider, optional): <p>An object that specifies details for the identity provider.</p>
+            product (str, optional): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            product_user_arn (str, optional): <p>The Amazon Resource Name (ARN) of the product user.</p>
+            domain (str, optional): <p>The domain name of the Active Directory that contains the user for whom to stop the product subscription.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1308,8 +1308,8 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Adds tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
-            tags: <p>The tags to apply to the specified resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+            tags (dict[str, str]): <p>The tags to apply to the specified resource.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1368,8 +1368,8 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
-            tag_keys: <p>The tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource.</p>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.internal_server_exception.InternalServerException: <p>An exception occurred with the service.</p>
@@ -1433,9 +1433,9 @@ class LicenseManagerUserSubscriptionsClient:
         """<p>Updates additional product configuration settings for the registered identity provider.</p>
 
         Args:
-            product: <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
-            identity_provider_arn: <p>The Amazon Resource Name (ARN) of the identity provider to update.</p>
-            update_settings: <p>Updates the registered identity provider’s product related configuration settings. You can update any combination of settings in a single operation such as the:</p> <ul> <li> <p>Subnets which you want to add to provision VPC endpoints.</p> </li> <li> <p>Subnets which you want to remove the VPC endpoints from.</p> </li> <li> <p>Security group ID which permits traffic to the VPC endpoints.</p> </li> </ul>
+            product (str, optional): <p>The name of the user-based subscription product.</p> <p>Valid values: <code>VISUAL_STUDIO_ENTERPRISE</code> | <code>VISUAL_STUDIO_PROFESSIONAL</code> | <code>OFFICE_PROFESSIONAL_PLUS</code> | <code>OFFICE_STANDARD</code> | <code>REMOTE_DESKTOP_SERVICES</code> </p>
+            identity_provider_arn (str, optional): <p>The Amazon Resource Name (ARN) of the identity provider to update.</p>
+            update_settings (capo_license_manager_user_subscriptions.types.update_settings.UpdateSettings): <p>Updates the registered identity provider’s product related configuration settings. You can update any combination of settings in a single operation such as the:</p> <ul> <li> <p>Subnets which you want to add to provision VPC endpoints.</p> </li> <li> <p>Subnets which you want to remove the VPC endpoints from.</p> </li> <li> <p>Security group ID which permits traffic to the VPC endpoints.</p> </li> </ul>
 
         Raises:
             capo_license_manager_user_subscriptions.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

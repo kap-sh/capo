@@ -73,10 +73,10 @@ class DbBackupResource:
         """<p>Creates a new on-demand backup of a Timestream for InfluxDB resource.</p>
 
         Args:
-            name: <p>The name of the backup. Must be unique within the account and region.</p>
-            db_resource_id: <p>The id of the DB instance or DB cluster to back up.</p>
-            retention_days: <p>The number of days to retain the backup. Valid values are 1 to 3650.</p>
-            tags: <p>A list of key-value pairs to associate with the backup.</p>
+            name (str): <p>The name of the backup. Must be unique within the account and region.</p>
+            db_resource_id (str): <p>The id of the DB instance or DB cluster to back up.</p>
+            retention_days (int, optional): <p>The number of days to retain the backup. Valid values are 1 to 3650.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the backup.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -132,7 +132,7 @@ class DbBackupResource:
         """<p>Returns information about a specific Timestream for InfluxDB backup.</p>
 
         Args:
-            identifier: <p>The identifier of the backup to retrieve information for.</p>
+            identifier (str): <p>The identifier of the backup to retrieve information for.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -181,7 +181,7 @@ class DbBackupResource:
         """<p>Deletes a Timestream for InfluxDB backup.</p>
 
         Args:
-            identifier: <p>The identifier of the backup to delete.</p>
+            identifier (str): <p>The identifier of the backup to delete.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -239,9 +239,9 @@ class DbBackupResource:
         """<p>Returns a list of Timestream for InfluxDB backups.</p>
 
         Args:
-            db_resource_id: <p>The identifier of the DB instance or DB cluster to list backups for. If not specified, returns all backups in the account and region.</p>
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            db_resource_id (str, optional): <p>The identifier of the DB instance or DB cluster to list backups for. If not specified, returns all backups in the account and region.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -328,21 +328,21 @@ class DbBackupResource:
         """<p>Restores a Timestream for InfluxDB resource from a backup. By default, a new resource is created. You can optionally restore to the same resource using the REPLACE_EXISTING restore mode.</p>
 
         Args:
-            name: <p>The name of the new resource to create from the restore. If restoring to an existing resource, the name must match the existing resource name.</p>
-            db_backup_id: <p>The identifier of the backup to restore from.</p>
-            restore_to_time: <p>The point in time to restore to, for continuous backups. Must be within the backup's retention window.</p>
-            restore_mode: <p>Specifies whether to restore to a new resource or replace the existing resource. Valid values are NEW_RESOURCE (default) and REPLACE_EXISTING.</p>
-            vpc_subnet_ids: <p>A list of VPC subnet IDs for the restored resource. If not specified, the restored resource uses the same subnets as the backup.</p>
-            vpc_security_group_ids: <p>A list of VPC security group IDs for the restored resource. If not specified, the restored resource uses the same security groups as the backup.</p>
-            publicly_accessible: <p>Specifies whether the restored resource is publicly accessible.</p>
-            log_delivery_configuration: <p>Configuration for sending InfluxDB engine logs to the specified S3 bucket for the restored resource.</p>
-            maintenance_schedule: <p>The maintenance schedule for the restored resource.</p>
-            tags: <p>A list of key-value pairs to associate with the restored resource.</p>
-            port: <p>The port number on which the restored InfluxDB resource accepts connections.</p>
-            network_type: <p>Specifies the network type of the restored resource. Valid values are IPV4 and DUAL.</p>
-            deployment_type: <p>Specifies the deployment type of the restored resource. Valid values are SINGLE_AZ, WITH_MULTIAZ_STANDBY, and MULTI_NODE_READ_REPLICAS.</p>
-            db_backup_configurations: <p>A list of backup configurations to apply to the restored resource.</p>
-            kms_key_id: <p>The Amazon Web Services KMS key identifier to use for encryption of the restored resource. Can be a key ID, key ARN, alias name, or alias ARN.</p>
+            name (str): <p>The name of the new resource to create from the restore. If restoring to an existing resource, the name must match the existing resource name.</p>
+            db_backup_id (str): <p>The identifier of the backup to restore from.</p>
+            restore_to_time (datetime.datetime, optional): <p>The point in time to restore to, for continuous backups. Must be within the backup's retention window.</p>
+            restore_mode (capo_timestream_influxdb.types.restore_mode.RestoreMode, optional): <p>Specifies whether to restore to a new resource or replace the existing resource. Valid values are NEW_RESOURCE (default) and REPLACE_EXISTING.</p>
+            vpc_subnet_ids (list[str], optional): <p>A list of VPC subnet IDs for the restored resource. If not specified, the restored resource uses the same subnets as the backup.</p>
+            vpc_security_group_ids (list[str], optional): <p>A list of VPC security group IDs for the restored resource. If not specified, the restored resource uses the same security groups as the backup.</p>
+            publicly_accessible (bool, optional): <p>Specifies whether the restored resource is publicly accessible.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>Configuration for sending InfluxDB engine logs to the specified S3 bucket for the restored resource.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>The maintenance schedule for the restored resource.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the restored resource.</p>
+            port (int, optional): <p>The port number on which the restored InfluxDB resource accepts connections.</p>
+            network_type (capo_timestream_influxdb.types.network_type.NetworkType, optional): <p>Specifies the network type of the restored resource. Valid values are IPV4 and DUAL.</p>
+            deployment_type (capo_timestream_influxdb.types.resource_deployment_type.ResourceDeploymentType, optional): <p>Specifies the deployment type of the restored resource. Valid values are SINGLE_AZ, WITH_MULTIAZ_STANDBY, and MULTI_NODE_READ_REPLICAS.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to apply to the restored resource.</p>
+            kms_key_id (str, optional): <p>The Amazon Web Services KMS key identifier to use for encryption of the restored resource. Can be a key ID, key ARN, alias name, or alias ARN.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -432,10 +432,10 @@ class AsyncDbBackupResource:
         """<p>Creates a new on-demand backup of a Timestream for InfluxDB resource.</p>
 
         Args:
-            name: <p>The name of the backup. Must be unique within the account and region.</p>
-            db_resource_id: <p>The id of the DB instance or DB cluster to back up.</p>
-            retention_days: <p>The number of days to retain the backup. Valid values are 1 to 3650.</p>
-            tags: <p>A list of key-value pairs to associate with the backup.</p>
+            name (str): <p>The name of the backup. Must be unique within the account and region.</p>
+            db_resource_id (str): <p>The id of the DB instance or DB cluster to back up.</p>
+            retention_days (int, optional): <p>The number of days to retain the backup. Valid values are 1 to 3650.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the backup.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -492,7 +492,7 @@ class AsyncDbBackupResource:
         """<p>Returns information about a specific Timestream for InfluxDB backup.</p>
 
         Args:
-            identifier: <p>The identifier of the backup to retrieve information for.</p>
+            identifier (str): <p>The identifier of the backup to retrieve information for.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -542,7 +542,7 @@ class AsyncDbBackupResource:
         """<p>Deletes a Timestream for InfluxDB backup.</p>
 
         Args:
-            identifier: <p>The identifier of the backup to delete.</p>
+            identifier (str): <p>The identifier of the backup to delete.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -601,9 +601,9 @@ class AsyncDbBackupResource:
         """<p>Returns a list of Timestream for InfluxDB backups.</p>
 
         Args:
-            db_resource_id: <p>The identifier of the DB instance or DB cluster to list backups for. If not specified, returns all backups in the account and region.</p>
-            next_token: <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
-            max_results: <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            db_resource_id (str, optional): <p>The identifier of the DB instance or DB cluster to list backups for. If not specified, returns all backups in the account and region.</p>
+            next_token (str, optional): <p>The pagination token. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the output. If the total number of items available is more than the value specified, a nextToken is provided in the output. To resume pagination, provide the nextToken value as an argument of a subsequent API invocation.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -691,21 +691,21 @@ class AsyncDbBackupResource:
         """<p>Restores a Timestream for InfluxDB resource from a backup. By default, a new resource is created. You can optionally restore to the same resource using the REPLACE_EXISTING restore mode.</p>
 
         Args:
-            name: <p>The name of the new resource to create from the restore. If restoring to an existing resource, the name must match the existing resource name.</p>
-            db_backup_id: <p>The identifier of the backup to restore from.</p>
-            restore_to_time: <p>The point in time to restore to, for continuous backups. Must be within the backup's retention window.</p>
-            restore_mode: <p>Specifies whether to restore to a new resource or replace the existing resource. Valid values are NEW_RESOURCE (default) and REPLACE_EXISTING.</p>
-            vpc_subnet_ids: <p>A list of VPC subnet IDs for the restored resource. If not specified, the restored resource uses the same subnets as the backup.</p>
-            vpc_security_group_ids: <p>A list of VPC security group IDs for the restored resource. If not specified, the restored resource uses the same security groups as the backup.</p>
-            publicly_accessible: <p>Specifies whether the restored resource is publicly accessible.</p>
-            log_delivery_configuration: <p>Configuration for sending InfluxDB engine logs to the specified S3 bucket for the restored resource.</p>
-            maintenance_schedule: <p>The maintenance schedule for the restored resource.</p>
-            tags: <p>A list of key-value pairs to associate with the restored resource.</p>
-            port: <p>The port number on which the restored InfluxDB resource accepts connections.</p>
-            network_type: <p>Specifies the network type of the restored resource. Valid values are IPV4 and DUAL.</p>
-            deployment_type: <p>Specifies the deployment type of the restored resource. Valid values are SINGLE_AZ, WITH_MULTIAZ_STANDBY, and MULTI_NODE_READ_REPLICAS.</p>
-            db_backup_configurations: <p>A list of backup configurations to apply to the restored resource.</p>
-            kms_key_id: <p>The Amazon Web Services KMS key identifier to use for encryption of the restored resource. Can be a key ID, key ARN, alias name, or alias ARN.</p>
+            name (str): <p>The name of the new resource to create from the restore. If restoring to an existing resource, the name must match the existing resource name.</p>
+            db_backup_id (str): <p>The identifier of the backup to restore from.</p>
+            restore_to_time (datetime.datetime, optional): <p>The point in time to restore to, for continuous backups. Must be within the backup's retention window.</p>
+            restore_mode (capo_timestream_influxdb.types.restore_mode.RestoreMode, optional): <p>Specifies whether to restore to a new resource or replace the existing resource. Valid values are NEW_RESOURCE (default) and REPLACE_EXISTING.</p>
+            vpc_subnet_ids (list[str], optional): <p>A list of VPC subnet IDs for the restored resource. If not specified, the restored resource uses the same subnets as the backup.</p>
+            vpc_security_group_ids (list[str], optional): <p>A list of VPC security group IDs for the restored resource. If not specified, the restored resource uses the same security groups as the backup.</p>
+            publicly_accessible (bool, optional): <p>Specifies whether the restored resource is publicly accessible.</p>
+            log_delivery_configuration (capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration, optional): <p>Configuration for sending InfluxDB engine logs to the specified S3 bucket for the restored resource.</p>
+            maintenance_schedule (capo_timestream_influxdb.types.maintenance_schedule.MaintenanceSchedule, optional): <p>The maintenance schedule for the restored resource.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to associate with the restored resource.</p>
+            port (int, optional): <p>The port number on which the restored InfluxDB resource accepts connections.</p>
+            network_type (capo_timestream_influxdb.types.network_type.NetworkType, optional): <p>Specifies the network type of the restored resource. Valid values are IPV4 and DUAL.</p>
+            deployment_type (capo_timestream_influxdb.types.resource_deployment_type.ResourceDeploymentType, optional): <p>Specifies the deployment type of the restored resource. Valid values are SINGLE_AZ, WITH_MULTIAZ_STANDBY, and MULTI_NODE_READ_REPLICAS.</p>
+            db_backup_configurations (list[capo_timestream_influxdb.types.db_backup_configuration.DbBackupConfiguration], optional): <p>A list of backup configurations to apply to the restored resource.</p>
+            kms_key_id (str, optional): <p>The Amazon Web Services KMS key identifier to use for encryption of the restored resource. Can be a key ID, key ARN, alias name, or alias ARN.</p>
 
         Raises:
             capo_timestream_influxdb.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

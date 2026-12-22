@@ -177,8 +177,8 @@ class AsyncFreeTierClient:
         """<p> Returns a specific activity record that is available to the customer. </p>
 
         Args:
-            activity_id: <p> A unique identifier that identifies the activity. </p>
-            language_code: <p> The language code used to return translated title and description fields. </p>
+            activity_id (str): <p> A unique identifier that identifies the activity. </p>
+            language_code (capo_freetier.types.language_code.LanguageCode, optional): <p> The language code used to return translated title and description fields. </p>
 
         Raises:
             capo_freetier.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during the processing of your request.</p>
@@ -297,9 +297,9 @@ class AsyncFreeTierClient:
         """<p>Returns a list of all Free Tier usage objects that match your filters.</p>
 
         Args:
-            filter: <p>An expression that specifies the conditions that you want each <code>FreeTierUsage</code> object to meet.</p>
-            max_results: <p>The maximum number of results to return in the response. <code>MaxResults</code> means that there can be up to the specified number of values, but there might be fewer results based on your filters.</p>
-            next_token: <p>The pagination token that indicates the next set of results to retrieve.</p>
+            filter (capo_freetier.types.expression.Expression, optional): <p>An expression that specifies the conditions that you want each <code>FreeTierUsage</code> object to meet.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. <code>MaxResults</code> means that there can be up to the specified number of values, but there might be fewer results based on your filters.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results to retrieve.</p>
 
         Raises:
             capo_freetier.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during the processing of your request.</p>
@@ -386,10 +386,10 @@ class AsyncFreeTierClient:
         """<p> Returns a list of activities that are available. This operation supports pagination and filtering by status. </p>
 
         Args:
-            filter_activity_statuses: <p> The activity status filter. This field can be used to filter the response by activities status. </p>
-            next_token: <p> A token from a previous paginated response. If this is specified, the response includes records beginning from this token (inclusive), up to the number specified by <code>maxResults</code>. </p>
-            max_results: <p> The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. </p>
-            language_code: <p> The language code used to return translated titles. </p>
+            filter_activity_statuses (list[capo_freetier.types.activity_status.ActivityStatus], optional): <p> The activity status filter. This field can be used to filter the response by activities status. </p>
+            next_token (str, optional): <p> A token from a previous paginated response. If this is specified, the response includes records beginning from this token (inclusive), up to the number specified by <code>maxResults</code>. </p>
+            max_results (int, optional): <p> The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. </p>
+            language_code (capo_freetier.types.language_code.LanguageCode, optional): <p> The language code used to return translated titles. </p>
 
         Raises:
             capo_freetier.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during the processing of your request.</p>
@@ -480,7 +480,7 @@ class AsyncFreeTierClient:
         """<p> The account plan type for the Amazon Web Services account. </p>
 
         Args:
-            account_plan_type: <p> The target account plan type. This makes it explicit about the change and latest value of the <code>accountPlanType</code>. </p>
+            account_plan_type (capo_freetier.types.account_plan_type.AccountPlanType): <p> The target account plan type. This makes it explicit about the change and latest value of the <code>accountPlanType</code>. </p>
 
         Raises:
             capo_freetier.errors.access_denied_exception.AccessDeniedException: <p> You don't have sufficient access to perform this action. </p>

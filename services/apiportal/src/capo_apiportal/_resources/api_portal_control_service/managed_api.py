@@ -59,7 +59,7 @@ class ManagedApi:
         """Promote a discovered API in the API inventory into the managed API list.
 
         Args:
-            api_signature: The resource, method, host, port, and path that identify the API.
+            api_signature (capo_apiportal.types.api_signature.ApiSignature): The resource, method, host, port, and path that identify the API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -109,7 +109,7 @@ class ManagedApi:
         """Returns a Managed API, including its security posture findings.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -157,7 +157,7 @@ class ManagedApi:
         """Deletes a Managed API.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -208,9 +208,9 @@ class ManagedApi:
         """Lists the Managed APIs in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            product_id: Optional filter: when supplied, only Managed APIs associated with this product are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            product_id (str, optional): Optional filter: when supplied, only Managed APIs associated with this product are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -267,11 +267,11 @@ class ManagedApi:
         """Lists API-security events for a single managed API, most recent first. Returns up to 20 of the most recent events (not paginated).
 
         Args:
-            managed_api_id: The identifier of the Managed API.
-            started_after: Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
-            started_before: Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
-            max_results: The maximum number of results to return in one page, from 1 to 20.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            managed_api_id (str): The identifier of the Managed API.
+            started_after (datetime.datetime, optional): Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
+            started_before (datetime.datetime, optional): Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 20.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -334,7 +334,7 @@ class AsyncManagedApi:
         """Promote a discovered API in the API inventory into the managed API list.
 
         Args:
-            api_signature: The resource, method, host, port, and path that identify the API.
+            api_signature (capo_apiportal.types.api_signature.ApiSignature): The resource, method, host, port, and path that identify the API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -385,7 +385,7 @@ class AsyncManagedApi:
         """Returns a Managed API, including its security posture findings.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -434,7 +434,7 @@ class AsyncManagedApi:
         """Deletes a Managed API.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -486,9 +486,9 @@ class AsyncManagedApi:
         """Lists the Managed APIs in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            product_id: Optional filter: when supplied, only Managed APIs associated with this product are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            product_id (str, optional): Optional filter: when supplied, only Managed APIs associated with this product are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -546,11 +546,11 @@ class AsyncManagedApi:
         """Lists API-security events for a single managed API, most recent first. Returns up to 20 of the most recent events (not paginated).
 
         Args:
-            managed_api_id: The identifier of the Managed API.
-            started_after: Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
-            started_before: Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
-            max_results: The maximum number of results to return in one page, from 1 to 20.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            managed_api_id (str): The identifier of the Managed API.
+            started_after (datetime.datetime, optional): Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
+            started_before (datetime.datetime, optional): Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 20.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

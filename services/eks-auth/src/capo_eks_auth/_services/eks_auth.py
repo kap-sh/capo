@@ -161,11 +161,11 @@ class EKSAuthClient:
         """<p>The Amazon EKS Auth API and the <code>AssumeRoleForPodIdentity</code> action are only used by the EKS Pod Identity Agent.</p> <p>We recommend that applications use the Amazon Web Services SDKs to connect to Amazon Web Services services; if credentials from an EKS Pod Identity association are available in the pod, the latest versions of the SDKs use them automatically.</p>
 
         Args:
-            cluster_name: <p>The name of the cluster for the request.</p>
-            token: <p>The token of the Kubernetes service account for the pod.</p>
-            eks_node_name: <p>The Kubernetes node name of the worker node where the pod is running.</p>
-            instance_id: <p>The Amazon EC2 instance ID of the worker node where the pod is running.</p>
-            zone: <p>The Availability Zone ID of the worker node where the pod is running.</p>
+            cluster_name (str): <p>The name of the cluster for the request.</p>
+            token (str): <p>The token of the Kubernetes service account for the pod.</p>
+            eks_node_name (str, optional): <p>The Kubernetes node name of the worker node where the pod is running.</p>
+            instance_id (str, optional): <p>The Amazon EC2 instance ID of the worker node where the pod is running.</p>
+            zone (str, optional): <p>The Availability Zone ID of the worker node where the pod is running.</p>
 
         Raises:
             capo_eks_auth.errors.access_denied_exception.AccessDeniedException: <p>You don't have permissions to perform the requested operation. The IAM principal making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management</a> in the <i>IAM User Guide</i>. </p>

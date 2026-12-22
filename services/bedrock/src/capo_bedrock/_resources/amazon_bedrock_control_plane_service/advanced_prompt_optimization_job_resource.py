@@ -61,7 +61,7 @@ class AdvancedPromptOptimizationJobResource:
         """<p>Deletes one or more advanced prompt optimization jobs.</p>
 
         Args:
-            job_identifiers: <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
+            job_identifiers (list[str]): <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -121,14 +121,14 @@ class AdvancedPromptOptimizationJobResource:
         """<p>Creates an advanced prompt optimization job. The job optimizes your prompt templates for specific models using your evaluation dataset and criteria.</p>
 
         Args:
-            job_name: <p>A name for the advanced prompt optimization job.</p>
-            job_description: <p>A description of the advanced prompt optimization job.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            input_config: <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
-            output_config: <p>Specifies the S3 location where optimization results will be stored.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
-            tags: <p>Tags to associate with the advanced prompt optimization job.</p>
-            model_configurations: <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
+            job_name (str): <p>A name for the advanced prompt optimization job.</p>
+            job_description (str, optional): <p>A description of the advanced prompt optimization job.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            input_config (capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig): <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
+            output_config (capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig): <p>Specifies the S3 location where optimization results will be stored.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the advanced prompt optimization job.</p>
+            model_configurations (list[capo_bedrock.types.model_configuration.ModelConfiguration]): <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -192,7 +192,7 @@ class AdvancedPromptOptimizationJobResource:
         """<p>Gets information about an advanced prompt optimization job.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -246,10 +246,10 @@ class AdvancedPromptOptimizationJobResource:
         """<p>Lists the advanced prompt optimization jobs in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
-            sort_by: <p>The field to sort the results by.</p>
-            sort_order: <p>The sort order for the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort the results by.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -303,7 +303,7 @@ class AdvancedPromptOptimizationJobResource:
         """<p>Stops an advanced prompt optimization job that is in progress.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -358,7 +358,7 @@ class AsyncAdvancedPromptOptimizationJobResource:
         """<p>Deletes one or more advanced prompt optimization jobs.</p>
 
         Args:
-            job_identifiers: <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
+            job_identifiers (list[str]): <p>A list of advanced prompt optimization job identifiers (ARNs or IDs) to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -419,14 +419,14 @@ class AsyncAdvancedPromptOptimizationJobResource:
         """<p>Creates an advanced prompt optimization job. The job optimizes your prompt templates for specific models using your evaluation dataset and criteria.</p>
 
         Args:
-            job_name: <p>A name for the advanced prompt optimization job.</p>
-            job_description: <p>A description of the advanced prompt optimization job.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
-            input_config: <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
-            output_config: <p>Specifies the S3 location where optimization results will be stored.</p>
-            encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
-            tags: <p>Tags to associate with the advanced prompt optimization job.</p>
-            model_configurations: <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
+            job_name (str): <p>A name for the advanced prompt optimization job.</p>
+            job_description (str, optional): <p>A description of the advanced prompt optimization job.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but does not return an error.</p>
+            input_config (capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig): <p>Specifies the S3 location of your JSONL input file containing prompt templates and evaluation samples.</p>
+            output_config (capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig): <p>Specifies the S3 location where optimization results will be stored.</p>
+            encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used for encrypting the output data. If not specified, the output is encrypted with an Amazon-owned KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to associate with the advanced prompt optimization job.</p>
+            model_configurations (list[capo_bedrock.types.model_configuration.ModelConfiguration]): <p>A list of model configurations specifying the target models for prompt optimization. You can specify up to 5 models.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -491,7 +491,7 @@ class AsyncAdvancedPromptOptimizationJobResource:
         """<p>Gets information about an advanced prompt optimization job.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -546,10 +546,10 @@ class AsyncAdvancedPromptOptimizationJobResource:
         """<p>Lists the advanced prompt optimization jobs in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
-            sort_by: <p>The field to sort the results by.</p>
-            sort_order: <p>The sort order for the results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token in a subsequent request to get the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>The field to sort the results by.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -604,7 +604,7 @@ class AsyncAdvancedPromptOptimizationJobResource:
         """<p>Stops an advanced prompt optimization job that is in progress.</p>
 
         Args:
-            job_identifier: <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
+            job_identifier (str): <p>The ARN or ID of the advanced prompt optimization job to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

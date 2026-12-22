@@ -57,11 +57,11 @@ class AutonomousDatabaseBackupResource:
         """<p>Creates a new backup of the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to back up.</p>
-            display_name: <p>The user-friendly name for the Autonomous Database backup.</p>
-            retention_period_in_days: <p>The retention period, in days, for the Autonomous Database backup.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
-            tags: <p>The list of resource tags to apply to the Autonomous Database backup. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to back up.</p>
+            display_name (str, optional): <p>The user-friendly name for the Autonomous Database backup.</p>
+            retention_period_in_days (int, optional): <p>The retention period, in days, for the Autonomous Database backup.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Autonomous Database backup. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -121,7 +121,7 @@ class AutonomousDatabaseBackupResource:
         """<p>Gets information about a specific Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to retrieve information about.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -171,8 +171,8 @@ class AutonomousDatabaseBackupResource:
         """<p>Updates the properties of an Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to update.</p>
-            retention_period_in_days: <p>The retention period, in days, for the Autonomous Database backup.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to update.</p>
+            retention_period_in_days (int, optional): <p>The retention period, in days, for the Autonomous Database backup.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -224,7 +224,7 @@ class AutonomousDatabaseBackupResource:
         """<p>Deletes the specified Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to delete.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -282,11 +282,11 @@ class AutonomousDatabaseBackupResource:
         """<p>Lists the backups of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database whose backups you want to list.</p>
-            status: <p>The status of the Autonomous Database backups to return results for.</p>
-            type: <p>The type of the Autonomous Database backups to return results for.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database whose backups you want to list.</p>
+            status (capo_odb.types.autonomous_database_backup_status.AutonomousDatabaseBackupStatus, optional): <p>The status of the Autonomous Database backups to return results for.</p>
+            type (capo_odb.types.autonomous_database_backup_type.AutonomousDatabaseBackupType, optional): <p>The type of the Autonomous Database backups to return results for.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -356,11 +356,11 @@ class AsyncAutonomousDatabaseBackupResource:
         """<p>Creates a new backup of the specified Autonomous Database.</p>
 
         Args:
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database to back up.</p>
-            display_name: <p>The user-friendly name for the Autonomous Database backup.</p>
-            retention_period_in_days: <p>The retention period, in days, for the Autonomous Database backup.</p>
-            client_token: <p>A client-provided token to ensure the idempotency of the request.</p>
-            tags: <p>The list of resource tags to apply to the Autonomous Database backup. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database to back up.</p>
+            display_name (str, optional): <p>The user-friendly name for the Autonomous Database backup.</p>
+            retention_period_in_days (int, optional): <p>The retention period, in days, for the Autonomous Database backup.</p>
+            client_token (str, optional): <p>A client-provided token to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Autonomous Database backup. Each tag is a key-value pair with no predefined name, type, or namespace.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -421,7 +421,7 @@ class AsyncAutonomousDatabaseBackupResource:
         """<p>Gets information about a specific Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to retrieve information about.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to retrieve information about.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -472,8 +472,8 @@ class AsyncAutonomousDatabaseBackupResource:
         """<p>Updates the properties of an Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to update.</p>
-            retention_period_in_days: <p>The retention period, in days, for the Autonomous Database backup.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to update.</p>
+            retention_period_in_days (int, optional): <p>The retention period, in days, for the Autonomous Database backup.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -526,7 +526,7 @@ class AsyncAutonomousDatabaseBackupResource:
         """<p>Deletes the specified Autonomous Database backup.</p>
 
         Args:
-            autonomous_database_backup_id: <p>The unique identifier of the Autonomous Database backup to delete.</p>
+            autonomous_database_backup_id (str): <p>The unique identifier of the Autonomous Database backup to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -585,11 +585,11 @@ class AsyncAutonomousDatabaseBackupResource:
         """<p>Lists the backups of the specified Autonomous Database.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-            autonomous_database_id: <p>The unique identifier of the Autonomous Database whose backups you want to list.</p>
-            status: <p>The status of the Autonomous Database backups to return results for.</p>
-            type: <p>The type of the Autonomous Database backups to return results for.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id (str): <p>The unique identifier of the Autonomous Database whose backups you want to list.</p>
+            status (capo_odb.types.autonomous_database_backup_status.AutonomousDatabaseBackupStatus, optional): <p>The status of the Autonomous Database backups to return results for.</p>
+            type (capo_odb.types.autonomous_database_backup_type.AutonomousDatabaseBackupType, optional): <p>The type of the Autonomous Database backups to return results for.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

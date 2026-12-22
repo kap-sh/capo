@@ -59,11 +59,11 @@ class UsageLimitResource:
         """<p>Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
-            usage_type: <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
-            amount: <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            period: <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
-            breach_action: <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
+            usage_type (str): <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
+            amount (int): <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            period (str, optional): <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
+            breach_action (str, optional): <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -118,7 +118,7 @@ class UsageLimitResource:
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to delete.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -168,7 +168,7 @@ class UsageLimitResource:
         """<p>Returns information about a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to return information for.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -223,10 +223,10 @@ class UsageLimitResource:
         """<p>Lists all usage limits within Amazon Redshift Serverless.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
-            usage_type: <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
-            next_token: <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
+            usage_type (str, optional): <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
+            next_token (str, optional): <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -285,9 +285,9 @@ class UsageLimitResource:
         """<p>Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The identifier of the usage limit to update.</p>
-            amount: <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            breach_action: <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
+            usage_limit_id (str): <p>The identifier of the usage limit to update.</p>
+            amount (int, optional): <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            breach_action (str, optional): <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -352,11 +352,11 @@ class AsyncUsageLimitResource:
         """<p>Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
-            usage_type: <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
-            amount: <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            period: <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
-            breach_action: <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
+            usage_type (str): <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
+            amount (int): <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            period (str, optional): <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
+            breach_action (str, optional): <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -412,7 +412,7 @@ class AsyncUsageLimitResource:
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to delete.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to delete.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -463,7 +463,7 @@ class AsyncUsageLimitResource:
         """<p>Returns information about a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The unique identifier of the usage limit to return information for.</p>
+            usage_limit_id (str): <p>The unique identifier of the usage limit to return information for.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -519,10 +519,10 @@ class AsyncUsageLimitResource:
         """<p>Lists all usage limits within Amazon Redshift Serverless.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
-            usage_type: <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
-            next_token: <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
-            max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
+            usage_type (str, optional): <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
+            next_token (str, optional): <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
+            max_results (int, optional): <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -582,9 +582,9 @@ class AsyncUsageLimitResource:
         """<p>Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit.</p>
 
         Args:
-            usage_limit_id: <p>The identifier of the usage limit to update.</p>
-            amount: <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
-            breach_action: <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
+            usage_limit_id (str): <p>The identifier of the usage limit to update.</p>
+            amount (int, optional): <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+            breach_action (str, optional): <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>

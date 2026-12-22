@@ -46,9 +46,9 @@ class ApplicationGrantResource:
         """<p>Creates a configuration for an application to use grants. Conceptually grants are authorization to request actions related to tokens. This configuration will be used when parties are requesting and receiving tokens during the trusted identity propagation process. For more information on the IAM Identity Center supported grant workflows, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.html">SAML 2.0 and OAuth 2.0</a>.</p> <p>A grant is created between your applications and Identity Center instance which enables an application to use specified mechanisms to obtain tokens. These tokens are used by your applications to gain access to Amazon Web Services resources on behalf of users. The following elements are within these exchanges:</p> <ul> <li> <p> <b>Requester</b> - The application requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Subject</b> - Typically the user that is requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Grant</b> - Conceptually, a grant is authorization to access Amazon Web Services resources. These grants authorize token generation for authenticating access to the requester and for the request to make requests on behalf of the subjects. There are four types of grants:</p> <ul> <li> <p> <b>AuthorizationCode</b> - Allows an application to request authorization through a series of user-agent redirects.</p> </li> <li> <p> <b>JWT bearer </b> - Authorizes an application to exchange a JSON Web Token that came from an external identity provider. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> </li> <li> <p> <b>Refresh token</b> - Enables application to request new access tokens to replace expiring or expired access tokens.</p> </li> <li> <p> <b>Exchange token</b> - A grant that requests tokens from the authorization server by providing a ‘subject’ token with access scope authorizing trusted identity propagation to this application. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc8693">RFC 8693</a>.</p> </li> </ul> </li> <li> <p> <b>Authorization server</b> - IAM Identity Center requests tokens.</p> </li> </ul> <p>User credentials are never shared directly within these exchanges. Instead, applications use grants to request access tokens from IAM Identity Center. For more information, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> <p class="title"> <b>Use cases</b> </p> <ul> <li> <p>Connecting to custom applications.</p> </li> <li> <p>Configuring an Amazon Web Services service to make calls to another Amazon Web Services services using JWT tokens.</p> </li> </ul>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to update.</p>
-            grant_type: <p>Specifies the type of grant to update.</p>
-            grant: <p>Specifies a structure that describes the grant to update.</p>
+            application_arn (str): <p>Specifies the ARN of the application to update.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to update.</p>
+            grant (capo_sso_admin.types.grant.Grant): <p>Specifies a structure that describes the grant to update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -99,8 +99,8 @@ class ApplicationGrantResource:
         """<p>Retrieves details about an application grant.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that contains the grant.</p>
-            grant_type: <p>Specifies the type of grant.</p>
+            application_arn (str): <p>Specifies the ARN of the application that contains the grant.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -151,8 +151,8 @@ class ApplicationGrantResource:
         """<p>Deletes a grant from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the grant to delete.</p>
-            grant_type: <p>Specifies the type of grant to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the grant to delete.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -202,8 +202,8 @@ class ApplicationGrantResource:
         """<p>List the grants associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application whose grants you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application whose grants you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -261,9 +261,9 @@ class AsyncApplicationGrantResource:
         """<p>Creates a configuration for an application to use grants. Conceptually grants are authorization to request actions related to tokens. This configuration will be used when parties are requesting and receiving tokens during the trusted identity propagation process. For more information on the IAM Identity Center supported grant workflows, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.html">SAML 2.0 and OAuth 2.0</a>.</p> <p>A grant is created between your applications and Identity Center instance which enables an application to use specified mechanisms to obtain tokens. These tokens are used by your applications to gain access to Amazon Web Services resources on behalf of users. The following elements are within these exchanges:</p> <ul> <li> <p> <b>Requester</b> - The application requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Subject</b> - Typically the user that is requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Grant</b> - Conceptually, a grant is authorization to access Amazon Web Services resources. These grants authorize token generation for authenticating access to the requester and for the request to make requests on behalf of the subjects. There are four types of grants:</p> <ul> <li> <p> <b>AuthorizationCode</b> - Allows an application to request authorization through a series of user-agent redirects.</p> </li> <li> <p> <b>JWT bearer </b> - Authorizes an application to exchange a JSON Web Token that came from an external identity provider. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> </li> <li> <p> <b>Refresh token</b> - Enables application to request new access tokens to replace expiring or expired access tokens.</p> </li> <li> <p> <b>Exchange token</b> - A grant that requests tokens from the authorization server by providing a ‘subject’ token with access scope authorizing trusted identity propagation to this application. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc8693">RFC 8693</a>.</p> </li> </ul> </li> <li> <p> <b>Authorization server</b> - IAM Identity Center requests tokens.</p> </li> </ul> <p>User credentials are never shared directly within these exchanges. Instead, applications use grants to request access tokens from IAM Identity Center. For more information, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> <p class="title"> <b>Use cases</b> </p> <ul> <li> <p>Connecting to custom applications.</p> </li> <li> <p>Configuring an Amazon Web Services service to make calls to another Amazon Web Services services using JWT tokens.</p> </li> </ul>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application to update.</p>
-            grant_type: <p>Specifies the type of grant to update.</p>
-            grant: <p>Specifies a structure that describes the grant to update.</p>
+            application_arn (str): <p>Specifies the ARN of the application to update.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to update.</p>
+            grant (capo_sso_admin.types.grant.Grant): <p>Specifies a structure that describes the grant to update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -315,8 +315,8 @@ class AsyncApplicationGrantResource:
         """<p>Retrieves details about an application grant.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application that contains the grant.</p>
-            grant_type: <p>Specifies the type of grant.</p>
+            application_arn (str): <p>Specifies the ARN of the application that contains the grant.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -368,8 +368,8 @@ class AsyncApplicationGrantResource:
         """<p>Deletes a grant from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the grant to delete.</p>
-            grant_type: <p>Specifies the type of grant to delete from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the grant to delete.</p>
+            grant_type (capo_sso_admin.types.grant_type.GrantType): <p>Specifies the type of grant to delete from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -420,8 +420,8 @@ class AsyncApplicationGrantResource:
         """<p>List the grants associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application whose grants you want to list.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application whose grants you want to list.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

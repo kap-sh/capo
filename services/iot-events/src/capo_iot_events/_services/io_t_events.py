@@ -256,16 +256,16 @@ class IoTEventsClient:
         """<p>Creates an alarm model to monitor an AWS IoT Events input attribute. You can use the alarm to get notified when the value is outside a specified range. For more information, see <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/create-alarms.html">Create an alarm model</a> in the <i>AWS IoT Events Developer Guide</i>.</p>
 
         Args:
-            alarm_model_name: <p>A unique name that helps you identify the alarm model. You can't change this name after you create the alarm model.</p>
-            alarm_model_description: <p>A description that tells you what the alarm model detects.</p>
-            role_arn: <p>The ARN of the IAM role that allows the alarm to perform actions and access AWS resources. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>AWS General Reference</i>.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the alarm model. The tags help you manage the alarm model. For more information, see <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/tagging-iotevents.html">Tagging your AWS IoT Events resources</a> in the <i>AWS IoT Events Developer Guide</i>.</p> <p>You can create up to 50 tags for one alarm model.</p>
-            key: <p>An input attribute used as a key to create an alarm. AWS IoT Events routes <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_Input.html">inputs</a> associated with this key to the alarm.</p>
-            severity: <p>A non-negative integer that reflects the severity level of the alarm.</p>
-            alarm_rule: <p>Defines when your alarm is invoked.</p>
-            alarm_notification: <p>Contains information about one or more notification actions.</p>
-            alarm_event_actions: <p>Contains information about one or more alarm actions.</p>
-            alarm_capabilities: <p>Contains the configuration information of alarm state changes.</p>
+            alarm_model_name (str): <p>A unique name that helps you identify the alarm model. You can't change this name after you create the alarm model.</p>
+            alarm_model_description (str, optional): <p>A description that tells you what the alarm model detects.</p>
+            role_arn (str): <p>The ARN of the IAM role that allows the alarm to perform actions and access AWS resources. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>AWS General Reference</i>.</p>
+            tags (list[capo_iot_events.types.tag.Tag], optional): <p>A list of key-value pairs that contain metadata for the alarm model. The tags help you manage the alarm model. For more information, see <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/tagging-iotevents.html">Tagging your AWS IoT Events resources</a> in the <i>AWS IoT Events Developer Guide</i>.</p> <p>You can create up to 50 tags for one alarm model.</p>
+            key (str, optional): <p>An input attribute used as a key to create an alarm. AWS IoT Events routes <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_Input.html">inputs</a> associated with this key to the alarm.</p>
+            severity (int, optional): <p>A non-negative integer that reflects the severity level of the alarm.</p>
+            alarm_rule (capo_iot_events.types.alarm_rule.AlarmRule): <p>Defines when your alarm is invoked.</p>
+            alarm_notification (capo_iot_events.types.alarm_notification.AlarmNotification, optional): <p>Contains information about one or more notification actions.</p>
+            alarm_event_actions (capo_iot_events.types.alarm_event_actions.AlarmEventActions, optional): <p>Contains information about one or more alarm actions.</p>
+            alarm_capabilities (capo_iot_events.types.alarm_capabilities.AlarmCapabilities, optional): <p>Contains the configuration information of alarm state changes.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -344,13 +344,13 @@ class IoTEventsClient:
         """<p>Creates a detector model.</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model.</p>
-            detector_model_definition: <p>Information that defines how the detectors operate.</p>
-            detector_model_description: <p>A brief description of the detector model.</p>
-            key: <p>The input attribute key used to identify a device or system to create a detector (an instance of the detector model) and then to route each input received to the appropriate detector (instance). This parameter uses a JSON-path expression in the message payload of each input to specify the attribute-value pair that is used to identify the device associated with the input.</p>
-            role_arn: <p>The ARN of the role that grants permission to AWS IoT Events to perform its operations.</p>
-            tags: <p>Metadata that can be used to manage the detector model.</p>
-            evaluation_method: <p>Information about the order in which events are evaluated and how actions are executed. </p>
+            detector_model_name (str): <p>The name of the detector model.</p>
+            detector_model_definition (capo_iot_events.types.detector_model_definition.DetectorModelDefinition): <p>Information that defines how the detectors operate.</p>
+            detector_model_description (str, optional): <p>A brief description of the detector model.</p>
+            key (str, optional): <p>The input attribute key used to identify a device or system to create a detector (an instance of the detector model) and then to route each input received to the appropriate detector (instance). This parameter uses a JSON-path expression in the message payload of each input to specify the attribute-value pair that is used to identify the device associated with the input.</p>
+            role_arn (str): <p>The ARN of the role that grants permission to AWS IoT Events to perform its operations.</p>
+            tags (list[capo_iot_events.types.tag.Tag], optional): <p>Metadata that can be used to manage the detector model.</p>
+            evaluation_method (capo_iot_events.types.evaluation_method.EvaluationMethod, optional): <p>Information about the order in which events are evaluated and how actions are executed. </p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -416,10 +416,10 @@ class IoTEventsClient:
         """<p>Creates an input.</p>
 
         Args:
-            input_name: <p>The name you want to give to the input.</p>
-            input_description: <p>A brief description of the input.</p>
-            input_definition: <p>The definition of the input.</p>
-            tags: <p>Metadata that can be used to manage the input.</p>
+            input_name (str): <p>The name you want to give to the input.</p>
+            input_description (str, optional): <p>A brief description of the input.</p>
+            input_definition (capo_iot_events.types.input_definition.InputDefinition): <p>The definition of the input.</p>
+            tags (list[capo_iot_events.types.tag.Tag], optional): <p>Metadata that can be used to manage the input.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -473,7 +473,7 @@ class IoTEventsClient:
         """<p>Deletes an alarm model. Any alarm instances that were created based on this alarm model are also deleted. This action can't be undone.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -523,7 +523,7 @@ class IoTEventsClient:
         """<p>Deletes a detector model. Any active instances of the detector model are also deleted.</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model to be deleted.</p>
+            detector_model_name (str): <p>The name of the detector model to be deleted.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -573,7 +573,7 @@ class IoTEventsClient:
         """<p>Deletes an input.</p>
 
         Args:
-            input_name: <p>The name of the input to delete.</p>
+            input_name (str): <p>The name of the input to delete.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -628,8 +628,8 @@ class IoTEventsClient:
         """<p>Retrieves information about an alarm model. If you don't specify a value for the <code>alarmModelVersion</code> parameter, the latest version is returned.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
-            alarm_model_version: <p>The version of the alarm model.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
+            alarm_model_version (str, optional): <p>The version of the alarm model.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -683,8 +683,8 @@ class IoTEventsClient:
         """<p>Describes a detector model. If the <code>version</code> parameter is not specified, information about the latest version is returned.</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model.</p>
-            detector_model_version: <p>The version of the detector model.</p>
+            detector_model_name (str): <p>The name of the detector model.</p>
+            detector_model_version (str, optional): <p>The version of the detector model.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -735,7 +735,7 @@ class IoTEventsClient:
         """<p>Retrieves runtime information about a detector model analysis.</p> <note> <p>After AWS IoT Events starts analyzing your detector model, you have up to 24 hours to retrieve the analysis results.</p> </note>
 
         Args:
-            analysis_id: <p>The ID of the analysis result that you want to retrieve.</p>
+            analysis_id (str): <p>The ID of the analysis result that you want to retrieve.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -784,7 +784,7 @@ class IoTEventsClient:
         """<p>Describes an input.</p>
 
         Args:
-            input_name: <p>The name of the input.</p>
+            input_name (str): <p>The name of the input.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -879,9 +879,9 @@ class IoTEventsClient:
         """<p>Retrieves one or more analysis results of the detector model.</p> <note> <p>After AWS IoT Events starts analyzing your detector model, you have up to 24 hours to retrieve the analysis results.</p> </note>
 
         Args:
-            analysis_id: <p>The ID of the analysis result that you want to retrieve.</p>
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            analysis_id (str): <p>The ID of the analysis result that you want to retrieve.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -935,8 +935,8 @@ class IoTEventsClient:
         """<p>Lists the alarm models that you created. The operation returns only the metadata associated with each alarm model.</p>
 
         Args:
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -988,9 +988,9 @@ class IoTEventsClient:
         """<p>Lists all the versions of an alarm model. The operation returns only the metadata associated with each alarm model version.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1046,8 +1046,8 @@ class IoTEventsClient:
         """<p>Lists the detector models you have created. Only the metadata associated with each detector model is returned.</p>
 
         Args:
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1099,9 +1099,9 @@ class IoTEventsClient:
         """<p>Lists all the versions of a detector model. Only the metadata associated with each detector model version is returned.</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model whose versions are returned.</p>
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            detector_model_name (str): <p>The name of the detector model whose versions are returned.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1156,9 +1156,9 @@ class IoTEventsClient:
         """<p> Lists one or more input routings. </p>
 
         Args:
-            input_identifier: <p> The identifer of the routed input. </p>
-            max_results: <p> The maximum number of results to be returned per request. </p>
-            next_token: <p> The token that you can use to return the next set of results. </p>
+            input_identifier (capo_iot_events.types.input_identifier.InputIdentifier): <p> The identifer of the routed input. </p>
+            max_results (int, optional): <p> The maximum number of results to be returned per request. </p>
+            next_token (str, optional): <p> The token that you can use to return the next set of results. </p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1212,8 +1212,8 @@ class IoTEventsClient:
         """<p>Lists the inputs you have created.</p>
 
         Args:
-            next_token: <p>The token that you can use to return the next set of results.</p>
-            max_results: <p>The maximum number of results to be returned per request.</p>
+            next_token (str, optional): <p>The token that you can use to return the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned per request.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1263,7 +1263,7 @@ class IoTEventsClient:
         """<p>Lists the tags (metadata) you have assigned to the resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1312,7 +1312,7 @@ class IoTEventsClient:
         """<p>Sets or updates the AWS IoT Events logging options.</p> <p>If you update the value of any <code>loggingOptions</code> field, it takes up to one minute for the change to take effect. If you change the policy attached to the role you specified in the <code>roleArn</code> field (for example, to correct an invalid policy), it takes up to five minutes for that change to take effect.</p>
 
         Args:
-            logging_options: <p>The new values of the AWS IoT Events logging options.</p>
+            logging_options (capo_iot_events.types.logging_options.LoggingOptions): <p>The new values of the AWS IoT Events logging options.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1407,8 +1407,8 @@ class IoTEventsClient:
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tags: <p>The new or modified tags for the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tags (list[capo_iot_events.types.tag.Tag]): <p>The new or modified tags for the resource.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1460,8 +1460,8 @@ class IoTEventsClient:
         """<p>Removes the given tags (metadata) from the resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>A list of the keys of the tags to be removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>A list of the keys of the tags to be removed from the resource.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1526,14 +1526,14 @@ class IoTEventsClient:
         """<p>Updates an alarm model. Any alarms that were created based on the previous version are deleted and then created again as new data arrives.</p>
 
         Args:
-            alarm_model_name: <p>The name of the alarm model.</p>
-            alarm_model_description: <p>The description of the alarm model.</p>
-            role_arn: <p>The ARN of the IAM role that allows the alarm to perform actions and access AWS resources. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>AWS General Reference</i>.</p>
-            severity: <p>A non-negative integer that reflects the severity level of the alarm.</p>
-            alarm_rule: <p>Defines when your alarm is invoked.</p>
-            alarm_notification: <p>Contains information about one or more notification actions.</p>
-            alarm_event_actions: <p>Contains information about one or more alarm actions.</p>
-            alarm_capabilities: <p>Contains the configuration information of alarm state changes.</p>
+            alarm_model_name (str): <p>The name of the alarm model.</p>
+            alarm_model_description (str, optional): <p>The description of the alarm model.</p>
+            role_arn (str): <p>The ARN of the IAM role that allows the alarm to perform actions and access AWS resources. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>AWS General Reference</i>.</p>
+            severity (int, optional): <p>A non-negative integer that reflects the severity level of the alarm.</p>
+            alarm_rule (capo_iot_events.types.alarm_rule.AlarmRule): <p>Defines when your alarm is invoked.</p>
+            alarm_notification (capo_iot_events.types.alarm_notification.AlarmNotification, optional): <p>Contains information about one or more notification actions.</p>
+            alarm_event_actions (capo_iot_events.types.alarm_event_actions.AlarmEventActions, optional): <p>Contains information about one or more alarm actions.</p>
+            alarm_capabilities (capo_iot_events.types.alarm_capabilities.AlarmCapabilities, optional): <p>Contains the configuration information of alarm state changes.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1603,11 +1603,11 @@ class IoTEventsClient:
         """<p>Updates a detector model. Detectors (instances) spawned by the previous version are deleted and then re-created as new inputs arrive.</p>
 
         Args:
-            detector_model_name: <p>The name of the detector model that is updated.</p>
-            detector_model_definition: <p>Information that defines how a detector operates.</p>
-            detector_model_description: <p>A brief description of the detector model.</p>
-            role_arn: <p>The ARN of the role that grants permission to AWS IoT Events to perform its operations.</p>
-            evaluation_method: <p>Information about the order in which events are evaluated and how actions are executed. </p>
+            detector_model_name (str): <p>The name of the detector model that is updated.</p>
+            detector_model_definition (capo_iot_events.types.detector_model_definition.DetectorModelDefinition): <p>Information that defines how a detector operates.</p>
+            detector_model_description (str, optional): <p>A brief description of the detector model.</p>
+            role_arn (str): <p>The ARN of the role that grants permission to AWS IoT Events to perform its operations.</p>
+            evaluation_method (capo_iot_events.types.evaluation_method.EvaluationMethod, optional): <p>Information about the order in which events are evaluated and how actions are executed. </p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
@@ -1667,9 +1667,9 @@ class IoTEventsClient:
         """<p>Updates an input.</p>
 
         Args:
-            input_name: <p>The name of the input you want to update.</p>
-            input_description: <p>A brief description of the input.</p>
-            input_definition: <p>The definition of the input.</p>
+            input_name (str): <p>The name of the input you want to update.</p>
+            input_description (str, optional): <p>A brief description of the input.</p>
+            input_definition (capo_iot_events.types.input_definition.InputDefinition): <p>The definition of the input.</p>
 
         Raises:
             capo_iot_events.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>

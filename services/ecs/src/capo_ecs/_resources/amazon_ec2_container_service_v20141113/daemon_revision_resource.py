@@ -33,7 +33,7 @@ class DaemonRevisionResource:
         """<p>Describes one or more of your daemon revisions.</p> <p>A daemon revision is a snapshot of a daemon's configuration at the time a deployment was initiated. It captures the daemon task definition, container images, tag propagation, and execute command settings. Daemon revisions are immutable.</p>
 
         Args:
-            daemon_revision_arns: <p>The ARN of the daemon revisions to describe. You can specify up to 20 ARNs.</p>
+            daemon_revision_arns (list[str]): <p>The ARN of the daemon revisions to describe. You can specify up to 20 ARNs.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>
@@ -94,7 +94,7 @@ class AsyncDaemonRevisionResource:
         """<p>Describes one or more of your daemon revisions.</p> <p>A daemon revision is a snapshot of a daemon's configuration at the time a deployment was initiated. It captures the daemon task definition, container images, tag propagation, and execute command settings. Daemon revisions are immutable.</p>
 
         Args:
-            daemon_revision_arns: <p>The ARN of the daemon revisions to describe. You can specify up to 20 ARNs.</p>
+            daemon_revision_arns (list[str]): <p>The ARN of the daemon revisions to describe. You can specify up to 20 ARNs.</p>
 
         Raises:
             capo_ecs.errors.access_denied_exception.AccessDeniedException: <p>You don't have authorization to perform the requested action.</p>

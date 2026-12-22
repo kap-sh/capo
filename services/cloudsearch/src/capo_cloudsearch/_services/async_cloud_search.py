@@ -271,7 +271,7 @@ class AsyncCloudSearchClient:
         """<p>Creates a new search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/creating-domains.html" target="_blank">Creating a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>A name for the domain you are creating. Allowed characters are a-z (lower-case letters), 0-9, and hyphen (-). Domain names must start with a letter or number and be at least 3 and no more than 28 characters long.</p>
+            domain_name (str): <p>A name for the domain you are creating. Allowed characters are a-z (lower-case letters), 0-9, and hyphen (-). Domain names must start with a letter or number and be at least 3 and no more than 28 characters long.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -422,7 +422,7 @@ class AsyncCloudSearchClient:
         """<p>Configures an <code><a>IndexField</a></code> for the search domain. Used to create new fields and modify existing ones. You must specify the name of the domain you are configuring and an index field configuration. The index field configuration specifies a unique name, the index field type, and the options you want to configure for the field. The options you can specify depend on the <code><a>IndexFieldType</a></code>. If the field exists, the new configuration replaces the old one. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html" target="_blank">Configuring Index Fields</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
 
         Args:
-            index_field: <p>The index field and field options you want to configure. </p>
+            index_field (capo_cloudsearch.types.index_field.IndexField): <p>The index field and field options you want to configure. </p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -525,7 +525,7 @@ class AsyncCloudSearchClient:
         """<p>Deletes an analysis scheme. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html" target="_blank">Configuring Analysis Schemes</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
 
         Args:
-            analysis_scheme_name: <p>The name of the analysis scheme you want to delete.</p>
+            analysis_scheme_name (str): <p>The name of the analysis scheme you want to delete.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -576,7 +576,7 @@ class AsyncCloudSearchClient:
         """<p>Permanently deletes a search domain and all of its data. Once a domain has been deleted, it cannot be recovered. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/deleting-domains.html" target="_blank">Deleting a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
 
         Args:
-            domain_name: <p>The name of the domain you want to permanently delete.</p>
+            domain_name (str): <p>The name of the domain you want to permanently delete.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -624,7 +624,7 @@ class AsyncCloudSearchClient:
         """<p>Removes an <code><a>Expression</a></code> from the search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html" target="_blank">Configuring Expressions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            expression_name: <p>The name of the <code><a>Expression</a></code> to delete.</p>
+            expression_name (str): <p>The name of the <code><a>Expression</a></code> to delete.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -676,7 +676,7 @@ class AsyncCloudSearchClient:
         """<p>Removes an <code><a>IndexField</a></code> from the search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html" target="_blank">Configuring Index Fields</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            index_field_name: <p>The name of the index field your want to remove from the domain's indexing options.</p>
+            index_field_name (str): <p>The name of the index field your want to remove from the domain's indexing options.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -728,7 +728,7 @@ class AsyncCloudSearchClient:
         """<p>Deletes a suggester. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html" target="_blank">Getting Search Suggestions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            suggester_name: <p>Specifies the name of the suggester you want to delete.</p>
+            suggester_name (str): <p>Specifies the name of the suggester you want to delete.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -783,9 +783,9 @@ class AsyncCloudSearchClient:
         """<p>Gets the analysis schemes configured for a domain. An analysis scheme defines language-specific text processing options for a <code>text</code> field. Can be limited to specific analysis schemes by name. By default, shows all analysis schemes and includes any pending changes to the configuration. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html" target="_blank">Configuring Analysis Schemes</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            analysis_scheme_names: <p>The analysis schemes you want to describe.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            analysis_scheme_names (list[str], optional): <p>The analysis schemes you want to describe.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -838,8 +838,8 @@ class AsyncCloudSearchClient:
         """<p>Gets the availability options configured for a domain. By default, shows the configuration with any pending changes. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html" target="_blank">Configuring Availability Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -893,8 +893,8 @@ class AsyncCloudSearchClient:
         """<p>Returns the domain's endpoint options, specifically whether all requests to the domain must arrive over HTTPS. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html" target="_blank">Configuring Domain Endpoint Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>A string that represents the name of a domain.</p>
-            deployed: <p>Whether to retrieve the latest configuration (which might be in a Processing state) or the current, active configuration. Defaults to <code>false</code>.</p>
+            domain_name (str): <p>A string that represents the name of a domain.</p>
+            deployed (bool, optional): <p>Whether to retrieve the latest configuration (which might be in a Processing state) or the current, active configuration. Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -948,7 +948,7 @@ class AsyncCloudSearchClient:
         """<p>Gets information about the search domains owned by this account. Can be limited to specific domains. Shows all domains by default. To get the number of searchable documents in a domain, use the console or submit a <code>matchall</code> request to your domain's search endpoint: <code>q=matchall&amp;q.parser=structured&amp;size=0</code>. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html" target="_blank">Getting Information about a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_names: <p>The names of the domains you want to include in the response.</p>
+            domain_names (list[str], optional): <p>The names of the domains you want to include in the response.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -999,9 +999,9 @@ class AsyncCloudSearchClient:
         """<p>Gets the expressions configured for the search domain. Can be limited to specific expressions by name. By default, shows all expressions and includes any pending changes to the configuration. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html" target="_blank">Configuring Expressions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            expression_names: <p>Limits the <code><a>DescribeExpressions</a></code> response to the specified expressions. If not specified, all expressions are shown.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            expression_names (list[str], optional): <p>Limits the <code><a>DescribeExpressions</a></code> response to the specified expressions. If not specified, all expressions are shown.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1057,9 +1057,9 @@ class AsyncCloudSearchClient:
         """<p>Gets information about the index fields configured for the search domain. Can be limited to specific fields by name. By default, shows all fields and includes any pending changes to the configuration. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html" target="_blank">Getting Domain Information</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            field_names: <p>A list of the index fields you want to describe. If not specified, information is returned for all configured index fields.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            field_names (list[str], optional): <p>A list of the index fields you want to describe. If not specified, information is returned for all configured index fields.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1157,8 +1157,8 @@ class AsyncCloudSearchClient:
         """<p>Gets information about the access policies that control access to the domain's document and search endpoints. By default, shows the configuration with any pending changes. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html" target="_blank">Configuring Access for a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1214,9 +1214,9 @@ class AsyncCloudSearchClient:
         """<p>Gets the suggesters configured for a domain. A suggester enables you to display possible matches before users finish typing their queries. Can be limited to specific suggesters by name. By default, shows all suggesters and includes any pending changes to the configuration. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html" target="_blank">Getting Search Suggestions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>The name of the domain you want to describe.</p>
-            suggester_names: <p>The suggesters you want to describe.</p>
-            deployed: <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
+            domain_name (str): <p>The name of the domain you want to describe.</p>
+            suggester_names (list[str], optional): <p>The suggesters you want to describe.</p>
+            deployed (bool, optional): <p>Whether to display the deployed configuration (<code>true</code>) or include any pending changes (<code>false</code>). Defaults to <code>false</code>.</p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1352,7 +1352,7 @@ class AsyncCloudSearchClient:
         """<p>Configures the availability options for a domain. Enabling the Multi-AZ option expands an Amazon CloudSearch domain to an additional Availability Zone in the same Region to increase fault tolerance in the event of a service disruption. Changes to the Multi-AZ option can take about half an hour to become active. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html" target="_blank">Configuring Availability Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            multi_az: <p>You expand an existing search domain to a second Availability Zone by setting the Multi-AZ option to true. Similarly, you can turn off the Multi-AZ option to downgrade the domain to a single Availability Zone by setting the Multi-AZ option to <code>false</code>. </p>
+            multi_az (bool): <p>You expand an existing search domain to a second Availability Zone by setting the Multi-AZ option to true. Similarly, you can turn off the Multi-AZ option to downgrade the domain to a single Availability Zone by setting the Multi-AZ option to <code>false</code>. </p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1406,8 +1406,8 @@ class AsyncCloudSearchClient:
         """<p>Updates the domain's endpoint options, specifically whether all requests to the domain must arrive over HTTPS. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html" target="_blank">Configuring Domain Endpoint Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
 
         Args:
-            domain_name: <p>A string that represents the name of a domain.</p>
-            domain_endpoint_options: <p>Whether to require that all requests to the domain arrive over HTTPS. We recommend Policy-Min-TLS-1-2-2019-07 for TLSSecurityPolicy. For compatibility with older clients, the default is Policy-Min-TLS-1-0-2019-07. </p>
+            domain_name (str): <p>A string that represents the name of a domain.</p>
+            domain_endpoint_options (capo_cloudsearch.types.domain_endpoint_options.DomainEndpointOptions): <p>Whether to require that all requests to the domain arrive over HTTPS. We recommend Policy-Min-TLS-1-2-2019-07 for TLSSecurityPolicy. For compatibility with older clients, the default is Policy-Min-TLS-1-0-2019-07. </p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>
@@ -1511,7 +1511,7 @@ class AsyncCloudSearchClient:
         """<p>Configures the access rules that control access to the domain's document and search endpoints. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html" target="_blank"> Configuring Access for an Amazon CloudSearch Domain</a>.</p>
 
         Args:
-            access_policies: <p>The access rules you want to configure. These rules replace any existing rules. </p>
+            access_policies (str): <p>The access rules you want to configure. These rules replace any existing rules. </p>
 
         Raises:
             capo_cloudsearch.errors.base_exception.BaseException: <p>An error occurred while processing the request.</p>

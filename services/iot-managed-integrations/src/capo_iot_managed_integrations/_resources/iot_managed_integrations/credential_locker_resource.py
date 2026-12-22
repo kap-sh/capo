@@ -59,9 +59,9 @@ class CredentialLockerResource:
         """<p>Create a credential locker.</p> <note> <p>This operation will not trigger the creation of all the manufacturing resources.</p> </note>
 
         Args:
-            name: <p>The name of the credential locker.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the credential locker.</p>
+            name (str, optional): <p>The name of the credential locker.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -127,7 +127,7 @@ class CredentialLockerResource:
         """<p>Get information on an existing credential locker</p>
 
         Args:
-            identifier: <p>The identifier of the credential locker.</p>
+            identifier (str): <p>The identifier of the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -187,7 +187,7 @@ class CredentialLockerResource:
         """<p>Delete a credential locker. </p> <note> <p>This operation can't be undone and any existing device won't be able to use IoT managed integrations.</p> </note>
 
         Args:
-            identifier: <p>The identifier of the credential locker.</p>
+            identifier (str): <p>The identifier of the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -240,8 +240,8 @@ class CredentialLockerResource:
         """<p>List information on an existing credential locker.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -313,9 +313,9 @@ class AsyncCredentialLockerResource:
         """<p>Create a credential locker.</p> <note> <p>This operation will not trigger the creation of all the manufacturing resources.</p> </note>
 
         Args:
-            name: <p>The name of the credential locker.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            tags: <p>A set of key/value pairs that are used to manage the credential locker.</p>
+            name (str, optional): <p>The name of the credential locker.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -382,7 +382,7 @@ class AsyncCredentialLockerResource:
         """<p>Get information on an existing credential locker</p>
 
         Args:
-            identifier: <p>The identifier of the credential locker.</p>
+            identifier (str): <p>The identifier of the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -443,7 +443,7 @@ class AsyncCredentialLockerResource:
         """<p>Delete a credential locker. </p> <note> <p>This operation can't be undone and any existing device won't be able to use IoT managed integrations.</p> </note>
 
         Args:
-            identifier: <p>The identifier of the credential locker.</p>
+            identifier (str): <p>The identifier of the credential locker.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -497,8 +497,8 @@ class AsyncCredentialLockerResource:
         """<p>List information on an existing credential locker.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

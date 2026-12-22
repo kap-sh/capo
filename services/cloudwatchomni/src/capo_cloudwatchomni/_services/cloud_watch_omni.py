@@ -467,9 +467,9 @@ class CloudWatchOmniClient:
         """Returns the current measurements of up to 50 SLOs in one space: state, attainment, error budget consumed, burn rate over one recent window, and the estimated time the budget runs out. GetOmniSlo and ListOmniSlos report the measurement taken when the state last changed; this operation reports it as of now. Each requested SLO appears exactly once, in reports or in errors. An SLO that does not exist in the space is a NOT_FOUND entry in errors, not a failure of the call.
 
         Args:
-            space_id: The unique ID of the space that owns the SLOs.
-            slo_ids: The SLOs to report on: 1 to 50 identifiers, each at most once.
-            burn_rate: The burn-rate window. Omitted means a 60-minute window.
+            space_id (str): The unique ID of the space that owns the SLOs.
+            slo_ids (list[str]): The SLOs to report on: 1 to 50 identifiers, each at most once.
+            burn_rate (capo_cloudwatchomni.types.slo_report_burn_rate_input.SloReportBurnRateInput, optional): The burn-rate window. Omitted means a 60-minute window.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -538,14 +538,14 @@ class CloudWatchOmniClient:
         """Creates an AccessGrant that authorizes a principal to perform a set of actions on resources in a space. Optionally narrow the grant with scoped actions that limit it to specific resources and fields. Use ListAccessGrants and GetAccessGrant to retrieve grants, and DeleteAccessGrant to remove them.
 
         Args:
-            domain_id: The ID of the domain that contains the space.
-            space_id: The ID of the space to scope the grant to.
-            name: A name that identifies the access grant.
-            principal: The principal receiving the grant.
-            permission: The permission to grant. Exactly one permission is granted per request.
-            scoped_actions: Groups of actions to allow, each with the resource scopes and conditions that limit those actions.
-            tags: The tags to associate with the access grant.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            domain_id (str): The ID of the domain that contains the space.
+            space_id (str): The ID of the space to scope the grant to.
+            name (str): A name that identifies the access grant.
+            principal (capo_cloudwatchomni.types.access_grant_principal.AccessGrantPrincipal): The principal receiving the grant.
+            permission (capo_cloudwatchomni.types.access_grant_permission.AccessGrantPermission): The permission to grant. Exactly one permission is granted per request.
+            scoped_actions (list[capo_cloudwatchomni.types.scoped_actions.ScopedActions], optional): Groups of actions to allow, each with the resource scopes and conditions that limit those actions.
+            tags (dict[str, str], optional): The tags to associate with the access grant.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -619,11 +619,11 @@ class CloudWatchOmniClient:
         """Creates an access profile in a space. Use GetAccessProfile and ListAccessProfiles to retrieve profiles, and UpdateAccessProfile to modify one.
 
         Args:
-            space_id: The unique ID of the space to create the profile in.
-            name: A name that identifies the access profile.
-            description: An optional description of the access profile.
-            tags: The tags to associate with the access profile.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            space_id (str): The unique ID of the space to create the profile in.
+            name (str): A name that identifies the access profile.
+            description (str, optional): An optional description of the access profile.
+            tags (dict[str, str], optional): The tags to associate with the access profile.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -698,15 +698,15 @@ class CloudWatchOmniClient:
         r"""Creates a new alert within a space. Use GetAlert and ListAlerts to retrieve alerts, UpdateAlert to modify one, and DeleteAlert to remove it.
 
         Args:
-            space_id: The unique ID of the space to create the alert in.
-            profile_id: The ID of the access profile the alert uses to evaluate its query and execute notifications. The caller supplies it: there is no managed alert profile, and the service does not pick one on the caller's behalf.
-            name: Alert name, for display. Max 256 (the AlarmName budget). Not the alert's identity: the backend mints a separate uuid as the {@link AlertId}, so the name need not be unique within a space and addressing an alert never depends on it. UpdateAlert accepts a new name to rename the alert.
-            description: An optional description of the alert.
-            rule: The rule that defines how the alert is evaluated.
-            notifications_enabled: Whether actions (notifications) are enabled for this alert. Defaults to true when omitted.
-            tags: The tags to associate with the alert.
-            notification_rules: The notification rules that determine when and where notifications are sent.
-            client_token: Idempotency token for safe retries. Retrying with the same token within the idempotency window returns the original alert instead of creating a duplicate.
+            space_id (str): The unique ID of the space to create the alert in.
+            profile_id (str): The ID of the access profile the alert uses to evaluate its query and execute notifications. The caller supplies it: there is no managed alert profile, and the service does not pick one on the caller's behalf.
+            name (str): Alert name, for display. Max 256 (the AlarmName budget). Not the alert's identity: the backend mints a separate uuid as the {@link AlertId}, so the name need not be unique within a space and addressing an alert never depends on it. UpdateAlert accepts a new name to rename the alert.
+            description (str, optional): An optional description of the alert.
+            rule (capo_cloudwatchomni.types.rule.Rule): The rule that defines how the alert is evaluated.
+            notifications_enabled (bool, optional): Whether actions (notifications) are enabled for this alert. Defaults to true when omitted.
+            tags (dict[str, str], optional): The tags to associate with the alert.
+            notification_rules (list[capo_cloudwatchomni.types.notification_rule.NotificationRule], optional): The notification rules that determine when and where notifications are sent.
+            client_token (str, optional): Idempotency token for safe retries. Retrying with the same token within the idempotency window returns the original alert instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -793,11 +793,11 @@ class CloudWatchOmniClient:
         """Creates a domain with identity provider configuration. Use GetDomain to retrieve the domain, UpdateDomain to change its configuration, and CreateSpace to add spaces within it.
 
         Args:
-            name: A name that identifies the domain. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            identity_providers: The identity providers to configure for the domain.
-            identity_provider_configuration: Identity provider configuration for the domain.
-            tags: The tags to associate with the domain.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            name (str): A name that identifies the domain. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            identity_providers (list[capo_cloudwatchomni.types.identity_provider.IdentityProvider]): The identity providers to configure for the domain.
+            identity_provider_configuration (capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration, optional): Identity provider configuration for the domain.
+            tags (dict[str, str], optional): The tags to associate with the domain.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -868,12 +868,12 @@ class CloudWatchOmniClient:
         """Creates an AccessGrant that authorizes a principal to administer an organization domain.
 
         Args:
-            domain_id: The ID of the organization domain to create the grant on.
-            name: A name that identifies the access grant.
-            principal: The principal receiving the grant.
-            permission: The permission to grant.
-            tags: The tags to associate with the access grant.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            domain_id (str): The ID of the organization domain to create the grant on.
+            name (str): A name that identifies the access grant.
+            principal (capo_cloudwatchomni.types.organization_access_grant_principal.OrganizationAccessGrantPrincipal): The principal receiving the grant.
+            permission (capo_cloudwatchomni.types.organization_grant_permission.OrganizationGrantPermission): The permission to grant.
+            tags (dict[str, str], optional): The tags to associate with the access grant.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -947,12 +947,12 @@ class CloudWatchOmniClient:
         """Creates an organization-scoped domain for the caller's AWS Organization. Only the organization's management account can call this operation.
 
         Args:
-            name: A name that identifies the organization domain. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            identity_providers: The identity providers to configure for the domain.
-            identity_provider_configuration: Identity provider configuration for the domain.
-            domain_access_role_arn: The ARN of an IAM role in the management account used for domain access. You must create this role, and its trust policy must allow the service principal to assume it.
-            tags: The tags to associate with the domain.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            name (str): A name that identifies the organization domain. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            identity_providers (list[capo_cloudwatchomni.types.identity_provider.IdentityProvider]): The identity providers to configure for the domain.
+            identity_provider_configuration (capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration, optional): Identity provider configuration for the domain.
+            domain_access_role_arn (str): The ARN of an IAM role in the management account used for domain access. You must create this role, and its trust policy must allow the service principal to assume it.
+            tags (dict[str, str], optional): The tags to associate with the domain.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1026,13 +1026,13 @@ class CloudWatchOmniClient:
         """Creates an integration with a third-party provider. Returns the integration identifier and its initial status; when the provider requires interactive consent, an authorization URL is returned for the user to complete setup.
 
         Args:
-            integration_type: The type of third-party provider to integrate with.
-            name: The name for the new integration; unique within the account.
-            credential: The credential used to authenticate with the third-party provider.
-            integration_attributes: Provider-specific attributes to associate with the integration.
-            role_arn: The Amazon Resource Name of the IAM role assumed to access the integration.
-            tags: Tags to apply to the integration at creation time (Tagris tag-on-create).
-            client_token: Idempotency token for safe retries. Retrying with the same token returns the original integration instead of creating a duplicate.
+            integration_type (capo_cloudwatchomni.types.integration_type.IntegrationType): The type of third-party provider to integrate with.
+            name (str): The name for the new integration; unique within the account.
+            credential (capo_cloudwatchomni.types.integration_credential.IntegrationCredential, optional): The credential used to authenticate with the third-party provider.
+            integration_attributes (dict[str, str], optional): Provider-specific attributes to associate with the integration.
+            role_arn (str, optional): The Amazon Resource Name of the IAM role assumed to access the integration.
+            tags (dict[str, str], optional): Tags to apply to the integration at creation time (Tagris tag-on-create).
+            client_token (str, optional): Idempotency token for safe retries. Retrying with the same token returns the original integration instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1122,13 +1122,13 @@ class CloudWatchOmniClient:
         r"""Creates a lookup table from CSV content. A lookup table is a named set of rows that telemetry queries can join against. Every column is stored as a string. Lookup table names must be unique within the account and Region.
 
         Args:
-            name: The name of the lookup table. Lookup table names must be unique within the account and Region.
-            description: A description of the lookup table. An empty string is equivalent to omitting this field: the table is created with no description.
-            body: The CSV content of the lookup table. Exactly one of body and queryId must be specified.
-            query_id: The identifier of a query whose results become the lookup table's content.
-            kms_key_arn: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
-            tags: Resource tags.
-            client_token: Idempotency token for safe retries. Retrying with the same token returns the original lookup table instead of creating a duplicate.
+            name (str): The name of the lookup table. Lookup table names must be unique within the account and Region.
+            description (str, optional): A description of the lookup table. An empty string is equivalent to omitting this field: the table is created with no description.
+            body (str, optional): The CSV content of the lookup table. Exactly one of body and queryId must be specified.
+            query_id (str, optional): The identifier of a query whose results become the lookup table's content.
+            kms_key_arn (str, optional): The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+            tags (dict[str, str], optional): Resource tags.
+            client_token (str, optional): Idempotency token for safe retries. Retrying with the same token returns the original lookup table instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1214,12 +1214,12 @@ class CloudWatchOmniClient:
         r"""Creates a new dashboard within a space. Use GetOmniDashboard and ListOmniDashboards to retrieve dashboards, UpdateOmniDashboard to modify one, and DeleteOmniDashboard to remove it.
 
         Args:
-            space_id: The unique ID of the space to create the dashboard in.
-            name: A name that identifies the dashboard.
-            body: The dashboard definition, as a JSON document. Maximum 1 MiB.
-            description: An optional description of the dashboard.
-            tags: The tags to associate with the dashboard.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            space_id (str): The unique ID of the space to create the dashboard in.
+            name (str): A name that identifies the dashboard.
+            body (str): The dashboard definition, as a JSON document. Maximum 1 MiB.
+            description (str, optional): An optional description of the dashboard.
+            tags (dict[str, str], optional): The tags to associate with the dashboard.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1296,14 +1296,14 @@ class CloudWatchOmniClient:
         """Creates a service level objective (SLO) within a space. The SLO measures a service against a reliability target over a time window.
 
         Args:
-            space_id: The unique ID of the space to create the SLO in.
-            name: The display name of the SLO. Not unique within a space; the sloId returned in the response identifies the SLO.
-            description: An optional description of the SLO.
-            service_attributes: The service the SLO is about. Descriptive only: it is not checked against the SLI and never used for authorization.
-            sli: What the SLO measures.
-            objective: The reliability target, the warning threshold and the window the target is measured over.
-            tags: The tags to associate with the SLO.
-            client_token: Idempotency token for safe retries. Retrying with the same token returns the original SLO instead of creating a duplicate.
+            space_id (str): The unique ID of the space to create the SLO in.
+            name (str): The display name of the SLO. Not unique within a space; the sloId returned in the response identifies the SLO.
+            description (str, optional): An optional description of the SLO.
+            service_attributes (capo_cloudwatchomni.types.slo_service_attributes.SloServiceAttributes): The service the SLO is about. Descriptive only: it is not checked against the SLI and never used for authorization.
+            sli (capo_cloudwatchomni.types.sli.Sli): What the SLO measures.
+            objective (capo_cloudwatchomni.types.slo_objective.SloObjective): The reliability target, the warning threshold and the window the target is measured over.
+            tags (dict[str, str], optional): The tags to associate with the SLO.
+            client_token (str, optional): Idempotency token for safe retries. Retrying with the same token returns the original SLO instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1377,9 +1377,9 @@ class CloudWatchOmniClient:
         """Generates a one-time code for deep-link authentication. Direct the user's browser to the returned deepLinkUrl before it expires. The code is exchanged for an authenticated, domain-scoped session and can be used only once.
 
         Args:
-            domain_id: The ID of the domain to generate the code for.
-            ttl_seconds: How long the code remains valid, in seconds. Defaults to 300.
-            redirect_url: The URL to redirect to after the deep-link code is used. Must be an HTTPS URL in the domain with a path of /auth/callback, and cannot include a query string or fragment. If omitted, no redirect is applied.
+            domain_id (str): The ID of the domain to generate the code for.
+            ttl_seconds (int, optional): How long the code remains valid, in seconds. Defaults to 300.
+            redirect_url (str, optional): The URL to redirect to after the deep-link code is used. Must be an HTTPS URL in the domain with a path of /auth/callback, and cannot include a query string or fragment. If omitted, no redirect is applied.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1458,11 +1458,11 @@ class CloudWatchOmniClient:
         """Creates the IAM roles that an organization member account needs before a space can be set up in it: the provisioning role, the space data access role, and the dataset integration role. It also creates an AgentCore evaluation role when `agentCoreEvaluationRoleConfiguration` is set. The provisioning role is reused when it already exists in the target account. The other roles are created once per `clientToken`: retrying with the same token and input returns the same roles. The caller must be the organization's management account or a delegated administrator with an access grant on the organization domain. The target account must be an active member of the same organization as the domain, and must not be the management account. Fails with ServiceQuotaExceededException when the target member account already has the maximum number of roles of a type the call creates, or has reached an IAM quota.
 
         Args:
-            domain_id: The ID of the organization domain.
-            target_account_id: The ID of the member account to create the roles in.
-            space_data_access_role_configuration: Settings for the space data access role, which is always created. Omit for the default: only CloudWatchOmniSpaceAccessPolicy is attached.
-            agent_core_evaluation_role_configuration: Settings for the AgentCore evaluation role. Omit this to create none.
-            client_token: A unique token that makes retries create a single set of roles. Reusing a token with different input is an error. A concurrent request with the same token returns a ConflictException and can be retried.
+            domain_id (str): The ID of the organization domain.
+            target_account_id (str): The ID of the member account to create the roles in.
+            space_data_access_role_configuration (capo_cloudwatchomni.types.space_data_access_role_configuration.SpaceDataAccessRoleConfiguration, optional): Settings for the space data access role, which is always created. Omit for the default: only CloudWatchOmniSpaceAccessPolicy is attached.
+            agent_core_evaluation_role_configuration (capo_cloudwatchomni.types.agent_core_evaluation_role_configuration.AgentCoreEvaluationRoleConfiguration, optional): Settings for the AgentCore evaluation role. Omit this to create none.
+            client_token (str, optional): A unique token that makes retries create a single set of roles. Reusing a token with different input is an error. A concurrent request with the same token returns a ConflictException and can be retried.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1546,14 +1546,14 @@ class CloudWatchOmniClient:
         """Creates a space in a domain. Use GetSpace to retrieve the space, ListSpaces to enumerate spaces, UpdateSpace to modify it, and DeleteSpace to remove it.
 
         Args:
-            name: A name that identifies the space. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            domain_id: The ID of the domain to create the space in.
-            identity_center_configuration: Identity Center settings for this space. Omit to use the space's Region.
-            data_access_role_arn: The ARN of the IAM role used for data access. The role must be in the caller's account.
-            agent_core_evaluation_role_arn: The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
-            encryption_configuration: How to encrypt the space's data at rest. Omit for service owned encryption, which is equivalent to passing `encryptionStrategy` AWS_OWNED.
-            tags: The tags to associate with the space.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
+            name (str): A name that identifies the space. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            domain_id (str): The ID of the domain to create the space in.
+            identity_center_configuration (capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration, optional): Identity Center settings for this space. Omit to use the space's Region.
+            data_access_role_arn (str): The ARN of the IAM role used for data access. The role must be in the caller's account.
+            agent_core_evaluation_role_arn (str, optional): The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
+            encryption_configuration (capo_cloudwatchomni.types.encryption_configuration.EncryptionConfiguration, optional): How to encrypt the space's data at rest. Omit for service owned encryption, which is equivalent to passing `encryptionStrategy` AWS_OWNED.
+            tags (dict[str, str], optional): The tags to associate with the space.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1629,11 +1629,11 @@ class CloudWatchOmniClient:
         r"""Creates a new SQL view. A view is a named, reusable SQL query that can be referenced from telemetry queries. View names must be unique within the account and region. Only USER views can be created — MANAGED views are provisioned by AWS.
 
         Args:
-            name: The name of the view. Must begin with the "view." prefix. View names must be unique within the account and region.
-            definition: The SQL query that defines the view.
-            description: A description of the view.
-            tags: Resource tags.
-            client_token: Idempotency token for safe retries. Retrying with the same token returns the original view instead of creating a duplicate.
+            name (str): The name of the view. Must begin with the "view." prefix. View names must be unique within the account and region.
+            definition (str): The SQL query that defines the view.
+            description (str, optional): A description of the view.
+            tags (dict[str, str], optional): Resource tags.
+            client_token (str, optional): Idempotency token for safe retries. Retrying with the same token returns the original view instead of creating a duplicate.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1696,7 +1696,7 @@ class CloudWatchOmniClient:
         """Removes an existing AccessGrant, revoking the access it granted. A service-managed grant cannot be deleted.
 
         Args:
-            grant_id: The ID of the access grant to delete.
+            grant_id (str): The ID of the access grant to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1752,8 +1752,8 @@ class CloudWatchOmniClient:
         """Removes an access profile. An access profile cannot be deleted while access grants reference it.
 
         Args:
-            space_id: The unique ID of the space.
-            profile_id: The unique ID of the access profile to delete.
+            space_id (str): The unique ID of the space.
+            profile_id (str): The unique ID of the access profile to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1810,8 +1810,8 @@ class CloudWatchOmniClient:
         """Deletes an alert by its identifier. Idempotent: deleting an alert that has already been removed succeeds without error.
 
         Args:
-            space_id: The unique ID of the space.
-            alert_id: The alert to delete.
+            space_id (str): The unique ID of the space.
+            alert_id (str): The alert to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1866,7 +1866,7 @@ class CloudWatchOmniClient:
         """Removes a domain and all of its resources. Call this operation in the Region where the domain was created. A domain cannot be deleted while it contains spaces.
 
         Args:
-            domain_id: The unique ID of the domain to delete.
+            domain_id (str): The unique ID of the domain to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1921,7 +1921,7 @@ class CloudWatchOmniClient:
         """Removes an existing organization access grant, revoking the access it granted. A service-managed grant cannot be deleted.
 
         Args:
-            grant_id: The ID of the access grant to delete.
+            grant_id (str): The ID of the access grant to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -1976,7 +1976,7 @@ class CloudWatchOmniClient:
         """Removes an organization domain and all of its resources. Call this operation in the Region where the domain was created. A domain cannot be deleted while it contains spaces.
 
         Args:
-            domain_id: The ID of the organization domain to delete.
+            domain_id (str): The ID of the organization domain to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2031,7 +2031,7 @@ class CloudWatchOmniClient:
         """Deletes an integration. Returns the resulting status.
 
         Args:
-            identifier: Identifies the integration to delete — exactly one of integrationId, integrationArn, or integrationName.
+            identifier (capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier): Identifies the integration to delete — exactly one of integrationId, integrationArn, or integrationName.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2085,7 +2085,7 @@ class CloudWatchOmniClient:
         """Deletes the specified lookup table. Queries that join against the lookup table fail after it is deleted.
 
         Args:
-            identifier: The id of the lookup table to delete.
+            identifier (str): The id of the lookup table to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2141,8 +2141,8 @@ class CloudWatchOmniClient:
         """Removes a dashboard from a space.
 
         Args:
-            space_id: The unique ID of the space.
-            dashboard_id: The unique ID of the dashboard.
+            space_id (str): The unique ID of the space.
+            dashboard_id (str): The unique ID of the dashboard.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2200,9 +2200,9 @@ class CloudWatchOmniClient:
         """Deletes an SLO by its identifier and stops its evaluation. Idempotent: deleting an SLO that has already been removed succeeds without error. An SLO that alerts reference is refused with a ConflictException (conflictType RESOURCE_IN_USE) unless force is true. The error does not name the alerts; ListAlerts with filterCriteria.sloIds lists them. With force, the alerts are not changed: the SLO's metrics stop being published, so they report their noData state (NODATA by default) until they are deleted or pointed at another SLO.
 
         Args:
-            space_id: The unique ID of the space that owns the SLO.
-            slo_id: The SLO to delete.
-            force: Delete the SLO even when alerts reference it. Those alerts go to their noData state. Defaults to false.
+            space_id (str): The unique ID of the space that owns the SLO.
+            slo_id (str): The SLO to delete.
+            force (bool, optional): Delete the SLO even when alerts reference it. Those alerts go to their noData state. Defaults to false.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2264,7 +2264,7 @@ class CloudWatchOmniClient:
         """Removes a space and all of its resources.
 
         Args:
-            space_id: The unique ID of the space to delete.
+            space_id (str): The unique ID of the space to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2319,7 +2319,7 @@ class CloudWatchOmniClient:
         """Deletes the specified view. Queries that reference the view fail after it is deleted. Managed views cannot be deleted.
 
         Args:
-            name: The name of the view to delete.
+            name (str): The name of the view to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2374,7 +2374,7 @@ class CloudWatchOmniClient:
         """Retrieves the full detail of a single AccessGrant by ID.
 
         Args:
-            grant_id: The ID of the access grant to retrieve.
+            grant_id (str): The ID of the access grant to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2430,8 +2430,8 @@ class CloudWatchOmniClient:
         """Retrieves an access profile by ID. The response indicates whether the calling principal is currently allowed to assume the profile.
 
         Args:
-            space_id: The unique ID of the space.
-            profile_id: The unique ID of the access profile.
+            space_id (str): The unique ID of the space.
+            profile_id (str): The unique ID of the access profile.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2488,8 +2488,8 @@ class CloudWatchOmniClient:
         """Retrieves a single alert by its identifier. Use ListAlerts to enumerate alerts in the space.
 
         Args:
-            space_id: The unique ID of the space.
-            alert_id: The alert to retrieve.
+            space_id (str): The unique ID of the space.
+            alert_id (str): The alert to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2559,15 +2559,15 @@ class CloudWatchOmniClient:
         """Queries the context graph with filtering, traversal, and pagination support. Pagination note: nodes and edges are returned together as a coherent subgraph. Pagination cursors advance over nodes (the primary collection); each page includes all edges connecting nodes within that page. Callers should treat nodes as the paginated collection and edges as supplementary relationship data attached to those nodes.
 
         Args:
-            node_filters: Criteria restricting which nodes are returned.
-            edge_filters: Criteria restricting which edges are returned.
-            start_time: Start of the time range (UTC), inclusive.
-            end_time: End of the time range (UTC), inclusive.
-            depth: How many hops to traverse out from the nodes matched by nodeFilters. 0 returns only the matched nodes themselves.
-            max_results: The maximum number of nodes to return in a single page.
-            max_edges_per_node: The maximum number of edges to return per node, bounding the fan-out of a densely connected node.
-            include_metadata: Whether to return the metadata block, semantics included, on each node and edge. Off by default because it costs an extra lookup per returned node.
-            next_token: Pagination token from a previous response, to retrieve the next page.
+            node_filters (capo_cloudwatchomni.types.node_filters.NodeFilters, optional): Criteria restricting which nodes are returned.
+            edge_filters (capo_cloudwatchomni.types.edge_filters.EdgeFilters, optional): Criteria restricting which edges are returned.
+            start_time (datetime.datetime): Start of the time range (UTC), inclusive.
+            end_time (datetime.datetime): End of the time range (UTC), inclusive.
+            depth (int, optional): How many hops to traverse out from the nodes matched by nodeFilters. 0 returns only the matched nodes themselves.
+            max_results (int, optional): The maximum number of nodes to return in a single page.
+            max_edges_per_node (int, optional): The maximum number of edges to return per node, bounding the fan-out of a densely connected node.
+            include_metadata (bool, optional): Whether to return the metadata block, semantics included, on each node and edge. Off by default because it costs an extra lookup per returned node.
+            next_token (str, optional): Pagination token from a previous response, to retrieve the next page.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2682,7 +2682,7 @@ class CloudWatchOmniClient:
         """Retrieves the details of a domain by ID.
 
         Args:
-            domain_id: The unique ID of the domain.
+            domain_id (str): The unique ID of the domain.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2737,7 +2737,7 @@ class CloudWatchOmniClient:
         """Retrieves the full detail of a single organization access grant by ID.
 
         Args:
-            grant_id: The ID of the access grant to retrieve.
+            grant_id (str): The ID of the access grant to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2792,7 +2792,7 @@ class CloudWatchOmniClient:
         """Retrieves the details of an organization domain by ID.
 
         Args:
-            domain_id: The ID of the organization domain.
+            domain_id (str): The ID of the organization domain.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2847,7 +2847,7 @@ class CloudWatchOmniClient:
         """Returns the details of a single integration, identified by its identifier, Amazon Resource Name, or name.
 
         Args:
-            identifier: Identifies the integration to return — exactly one of integrationId, integrationArn, or integrationName.
+            identifier (capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier): Identifies the integration to return — exactly one of integrationId, integrationArn, or integrationName.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2948,7 +2948,7 @@ class CloudWatchOmniClient:
         """Returns the metadata of the specified lookup table.
 
         Args:
-            identifier: The id of the lookup table to return.
+            identifier (str): The id of the lookup table to return.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3003,7 +3003,7 @@ class CloudWatchOmniClient:
         """Returns the content of the specified lookup table as CSV.
 
         Args:
-            identifier: The id of the lookup table whose content to return.
+            identifier (str): The id of the lookup table whose content to return.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3069,8 +3069,8 @@ class CloudWatchOmniClient:
         """Retrieves a dashboard by ID within a space.
 
         Args:
-            space_id: The unique ID of the space.
-            dashboard_id: The unique ID of the dashboard.
+            space_id (str): The unique ID of the space.
+            dashboard_id (str): The unique ID of the dashboard.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3127,8 +3127,8 @@ class CloudWatchOmniClient:
         """Retrieves a single service level objective (SLO) by its identifier, including its definition and its current state. The state reports the measurement taken when the state last changed, not a live figure. Use ListOmniSlos to enumerate the SLOs in a space.
 
         Args:
-            space_id: The unique ID of the space that owns the SLO.
-            slo_id: The identifier of the SLO to retrieve.
+            space_id (str): The unique ID of the space that owns the SLO.
+            slo_id (str): The identifier of the SLO to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3184,7 +3184,7 @@ class CloudWatchOmniClient:
         """Retrieves the details of a space by ID.
 
         Args:
-            space_id: The unique ID of the space.
+            space_id (str): The unique ID of the space.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3240,8 +3240,8 @@ class CloudWatchOmniClient:
         """Returns temporary credentials for a space in an organization member account. The credentials are valid for one hour. The caller must be the organization's management account or a delegated administrator with access to the target space. The target account must be an active member of the same organization as the domain, and the space must already exist.
 
         Args:
-            context: Context for credential resolution.
-            credential_type: Selects which member-account credential to return.
+            context (capo_cloudwatchomni.types.space_credential_request_context.SpaceCredentialRequestContext): Context for credential resolution.
+            credential_type (capo_cloudwatchomni.types.organization_credential_type.OrganizationCredentialType): Selects which member-account credential to return.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3314,10 +3314,10 @@ class CloudWatchOmniClient:
         """Returns temporary credentials for working with data in a space, limited to the actions you request. The credentials allow only the requested actions that can be granted in the space and that your access grants allow. Requested actions that cannot be conferred are ignored rather than rejected.
 
         Args:
-            space_id: The unique ID of the space to return credentials for.
-            target_scopes: The actions to include in the credentials, grouped by service.
-            duration_seconds: The lifetime of the credentials, in seconds. Defaults to 3600.
-            audit_context: Caller-supplied key-value pairs that are recorded for auditing. They do not affect authorization or the permissions of the credentials.
+            space_id (str): The unique ID of the space to return credentials for.
+            target_scopes (list[capo_cloudwatchomni.types.data_access_target.DataAccessTarget]): The actions to include in the credentials, grouped by service.
+            duration_seconds (int, optional): The lifetime of the credentials, in seconds. Defaults to 3600.
+            audit_context (dict[str, str], optional): Caller-supplied key-value pairs that are recorded for auditing. They do not affect authorization or the permissions of the credentials.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3392,9 +3392,9 @@ class CloudWatchOmniClient:
         """Returns the results for the specified query.
 
         Args:
-            query_id: The unique ID of the query.
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of result rows to return per page.
+            query_id (str): The unique ID of the query.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of result rows to return per page.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3477,7 +3477,7 @@ class CloudWatchOmniClient:
         """Returns the definition and metadata of the specified view.
 
         Args:
-            name: The name of the view.
+            name (str): The name of the view.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -3543,13 +3543,13 @@ class CloudWatchOmniClient:
         """Returns AccessGrants, with optional filtering by domain, space, principal, or permission. A grant is returned only when it matches every filter supplied. With no filters, returns the grants for the current account and Region.
 
         Args:
-            domain_id: Filter by domain ID.
-            space_id: Filter by space ID.
-            principal_id: Filter by principal ID.
-            principal_type: Filter by principal type.
-            permission: Filter by permission level.
-            next_token: A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
-            max_results: The maximum number of access grants to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
+            domain_id (str, optional): Filter by domain ID.
+            space_id (str, optional): Filter by space ID.
+            principal_id (str, optional): Filter by principal ID.
+            principal_type (capo_cloudwatchomni.types.access_grant_principal_type.AccessGrantPrincipalType, optional): Filter by principal type.
+            permission (capo_cloudwatchomni.types.access_grant_permission.AccessGrantPermission, optional): Filter by permission level.
+            next_token (str, optional): A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
+            max_results (int, optional): The maximum number of access grants to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3658,9 +3658,9 @@ class CloudWatchOmniClient:
         """Returns the access profiles in a space.
 
         Args:
-            space_id: The unique ID of the space.
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of access profiles to return per page. Defaults to 100.
+            space_id (str): The unique ID of the space.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of access profiles to return per page. Defaults to 100.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3754,12 +3754,12 @@ class CloudWatchOmniClient:
         """Lists alerts within a space, optionally filtered by exact name(s), a single name prefix, or exact alertId(s), with pagination. Use GetAlert to retrieve a single alert's full detail.
 
         Args:
-            space_id: The unique ID of the space.
-            filter_criteria: Filter criteria narrowing which alerts are returned. All members are optional; the three name/id filters are mutually exclusive.
-            sort_by: The field to sort results by.
-            sort_order: The order in which to sort results.
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of alerts to return per page.
+            space_id (str): The unique ID of the space.
+            filter_criteria (capo_cloudwatchomni.types.alert_filter_criteria.AlertFilterCriteria, optional): Filter criteria narrowing which alerts are returned. All members are optional; the three name/id filters are mutually exclusive.
+            sort_by (capo_cloudwatchomni.types.alert_sort_field.AlertSortField, optional): The field to sort results by.
+            sort_order (capo_cloudwatchomni.types.alert_sort_order.AlertSortOrder, optional): The order in which to sort results.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of alerts to return per page.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3879,14 +3879,14 @@ class CloudWatchOmniClient:
         """This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. Retrieves the anomalies matching the given filters.
 
         Args:
-            time_range: Time window to scope the anomaly search.
-            services: Filter by service names.
-            signal_types: Filter by signal types (e.g. logs, metrics, traces).
-            max_results: Maximum number of anomalies to return per page.
-            next_token: Pagination token from a previous response.
-            severity: Filter by severity level. Anomaly severities are lowercase, so send "high", not "HIGH". One level only; there is no severity list and no minimum-severity filter.
-            source_account_id: Filter by the accounts that produced the signal.
-            anomaly_ids: Optional batch-get filter. When set, anomalies are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned anomalies per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. anomalyIds is mutually exclusive with the other filters (timeRange, services, signalTypes, severity, sourceAccountId) — passing any of them alongside anomalyIds returns a ValidationException. Use a follow-up ListAnomalies call without anomalyIds for filtered queries.
+            time_range (capo_cloudwatchomni.types.intelligence_time_range.IntelligenceTimeRange, optional): Time window to scope the anomaly search.
+            services (list[str], optional): Filter by service names.
+            signal_types (list[capo_cloudwatchomni.types.anomaly_signal_type.AnomalySignalType], optional): Filter by signal types (e.g. logs, metrics, traces).
+            max_results (int, optional): Maximum number of anomalies to return per page.
+            next_token (str, optional): Pagination token from a previous response.
+            severity (capo_cloudwatchomni.types.severity.Severity, optional): Filter by severity level. Anomaly severities are lowercase, so send "high", not "HIGH". One level only; there is no severity list and no minimum-severity filter.
+            source_account_id (list[str], optional): Filter by the accounts that produced the signal.
+            anomaly_ids (list[str], optional): Optional batch-get filter. When set, anomalies are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned anomalies per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. anomalyIds is mutually exclusive with the other filters (timeRange, services, signalTypes, severity, sourceAccountId) — passing any of them alongside anomalyIds returns a ValidationException. Use a follow-up ListAnomalies call without anomalyIds for filtered queries.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4033,12 +4033,12 @@ class CloudWatchOmniClient:
         """Returns organization-level domain access grants, with optional filtering by domain, principal, or permission. A grant is returned only when it matches every filter supplied. With no filters, returns the grants for the caller's organization.
 
         Args:
-            domain_id: Filter by domain ID.
-            principal_id: Filter by principal ID.
-            principal_type: Filter by principal type.
-            permission: Filter by permission level.
-            next_token: A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
-            max_results: The maximum number of access grants to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
+            domain_id (str, optional): Filter by domain ID.
+            principal_id (str, optional): Filter by principal ID.
+            principal_type (capo_cloudwatchomni.types.organization_grant_principal_type.OrganizationGrantPrincipalType, optional): Filter by principal type.
+            permission (capo_cloudwatchomni.types.organization_grant_permission.OrganizationGrantPermission, optional): Filter by permission level.
+            next_token (str, optional): A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
+            max_results (int, optional): The maximum number of access grants to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4140,8 +4140,8 @@ class CloudWatchOmniClient:
         """Returns the caller's domains: the account-scoped domain and the organization-scoped domain, if either exists. At most two domains are returned.
 
         Args:
-            next_token: A token to retrieve the next page of results. Tokens expire after 24 hours.
-            max_results: The maximum number of domains to return per page. Defaults to 100.
+            next_token (str, optional): A token to retrieve the next page of results. Tokens expire after 24 hours.
+            max_results (int, optional): The maximum number of domains to return per page. Defaults to 100.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4227,11 +4227,11 @@ class CloudWatchOmniClient:
         """Lists the integrations in the account, optionally filtered by type, status, or name. Results are paginated.
 
         Args:
-            integration_type: Returns only integrations of this provider type.
-            status: Returns only integrations in this status.
-            name: Returns only the integration with this exact name.
-            next_token: Pagination token from a previous response; omit for the first page.
-            max_results: Maximum number of integrations to return in one page.
+            integration_type (capo_cloudwatchomni.types.integration_type.IntegrationType, optional): Returns only integrations of this provider type.
+            status (capo_cloudwatchomni.types.integration_status.IntegrationStatus, optional): Returns only integrations in this status.
+            name (str, optional): Returns only the integration with this exact name.
+            next_token (str, optional): Pagination token from a previous response; omit for the first page.
+            max_results (int, optional): Maximum number of integrations to return in one page.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4326,8 +4326,8 @@ class CloudWatchOmniClient:
         """Lists the lookup tables in the caller's account and Region. Returns a summary for each table. Content is not included.
 
         Args:
-            max_results: The maximum number of lookup tables to return per page.
-            next_token: A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of lookup tables to return per page.
+            next_token (str, optional): A token to retrieve the next page of results.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -4413,10 +4413,10 @@ class CloudWatchOmniClient:
         """This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. Lists observations matching the given filters.
 
         Args:
-            filters: Criteria restricting which observations are returned.
-            max_results: The maximum number of observations to return in a single page. Valid range is 1 to 100. When omitted, the service defaults to 50.
-            next_token: Pagination token from a previous response, to retrieve the next page.
-            observation_ids: Optional batch-get filter. When set, observations are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned observations per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. observationIds is mutually exclusive with filters: passing filters alongside observationIds returns a ValidationException. Use a follow-up ListObservations call without observationIds for filtered queries.
+            filters (capo_cloudwatchomni.types.observation_filters.ObservationFilters, optional): Criteria restricting which observations are returned.
+            max_results (int, optional): The maximum number of observations to return in a single page. Valid range is 1 to 100. When omitted, the service defaults to 50.
+            next_token (str, optional): Pagination token from a previous response, to retrieve the next page.
+            observation_ids (list[str], optional): Optional batch-get filter. When set, observations are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned observations per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. observationIds is mutually exclusive with filters: passing filters alongside observationIds returns a ValidationException. Use a follow-up ListObservations call without observationIds for filtered queries.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4523,10 +4523,10 @@ class CloudWatchOmniClient:
         """Returns the dashboards in a space, optionally filtered by name prefix.
 
         Args:
-            space_id: The unique ID of the space.
-            name_prefix: Filter to dashboards whose name starts with this prefix.
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of dashboards to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
+            space_id (str): The unique ID of the space.
+            name_prefix (str, optional): Filter to dashboards whose name starts with this prefix.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of dashboards to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4624,12 +4624,12 @@ class CloudWatchOmniClient:
         """Lists the SLOs in a space, with their current state, optionally filtered and sorted, with pagination. Each item reports the measurement taken when its state last changed.
 
         Args:
-            space_id: The unique ID of the space.
-            filter_criteria: Filters that narrow which SLOs are returned. All members are optional; the names, namePrefix and ids filters are mutually exclusive.
-            sort_by: The field to sort results by. Defaults to NAME.
-            sort_order: The order in which to sort results.
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of SLOs to return per page. Defaults to 50.
+            space_id (str): The unique ID of the space.
+            filter_criteria (capo_cloudwatchomni.types.slo_filter_criteria.SloFilterCriteria, optional): Filters that narrow which SLOs are returned. All members are optional; the names, namePrefix and ids filters are mutually exclusive.
+            sort_by (capo_cloudwatchomni.types.slo_sort_field.SloSortField, optional): The field to sort results by. Defaults to NAME.
+            sort_order (capo_cloudwatchomni.types.slo_sort_order.SloSortOrder, optional): The order in which to sort results.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of SLOs to return per page. Defaults to 50.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4732,9 +4732,9 @@ class CloudWatchOmniClient:
         """Returns the spaces in the account, optionally filtered by domain.
 
         Args:
-            domain_id: Filter by domain ID.
-            next_token: A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
-            max_results: The maximum number of spaces to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
+            domain_id (str, optional): Filter by domain ID.
+            next_token (str, optional): A token to retrieve the next page of results. Supply the same filters used on the request that returned it. Tokens expire after 24 hours.
+            max_results (int, optional): The maximum number of spaces to return per page. Defaults to 100. A page can contain fewer results than this value even when more results remain; continue while nextToken is present.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4818,8 +4818,8 @@ class CloudWatchOmniClient:
         """Returns the spaces across all member accounts in the organization.
 
         Args:
-            next_token: A token to retrieve the next page of results. Tokens expire after 24 hours.
-            max_results: The maximum number of spaces to return per page. Defaults to 100.
+            next_token (str, optional): A token to retrieve the next page of results. Tokens expire after 24 hours.
+            max_results (int, optional): The maximum number of spaces to return per page. Defaults to 100.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -4904,11 +4904,11 @@ class CloudWatchOmniClient:
         """Lists fields available for telemetry queries. Returns a list of fields included in the specified dataset, granular to telemetry type. Returned field names reflect the exact stored casing and are case-sensitive when referenced in query expressions; the query engine does not normalize identifier case.
 
         Args:
-            data_set_name: The name of the dataset to list fields for.
-            telemetry_type: The type of telemetry to filter fields by.
-            start_time: Inclusive start of the lookback window. When omitted, the service defaults to the configured lookback before endTime.
-            end_time: Inclusive end of the lookback window. When omitted, the service defaults to the current time.
-            next_token: A token to retrieve the next page of results. Reserved for future pagination; the service does not paginate at this time and returns null.
+            data_set_name (str): The name of the dataset to list fields for.
+            telemetry_type (capo_cloudwatchomni.types.telemetry_type.TelemetryType, optional): The type of telemetry to filter fields by.
+            start_time (datetime.datetime, optional): Inclusive start of the lookback window. When omitted, the service defaults to the configured lookback before endTime.
+            end_time (datetime.datetime, optional): Inclusive end of the lookback window. When omitted, the service defaults to the current time.
+            next_token (str, optional): A token to retrieve the next page of results. Reserved for future pagination; the service does not paginate at this time and returns null.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -5001,8 +5001,8 @@ class CloudWatchOmniClient:
         """Lists telemetry query sessions. Returns a list of telemetry query sessions owned by the caller.
 
         Args:
-            next_token: A token to retrieve the next page of results.
-            max_results: The maximum number of sessions to return per page.
+            next_token (str, optional): A token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of sessions to return per page.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -5081,9 +5081,9 @@ class CloudWatchOmniClient:
         """Lists the views in the caller's account and region. Returns a summary for each view, optionally filtered by view type. View definitions are not included — use GetView to retrieve them.
 
         Args:
-            type: Return only views of this ownership category.
-            max_results: The maximum number of views to return per page.
-            next_token: A token to retrieve the next page of results.
+            type (capo_cloudwatchomni.types.view_type.ViewType, optional): Return only views of this ownership category.
+            max_results (int, optional): The maximum number of views to return per page.
+            next_token (str, optional): A token to retrieve the next page of results.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -5177,12 +5177,12 @@ class CloudWatchOmniClient:
         """Creates or updates the intelligence configuration for the calling account in the current Region. The account is the account of the caller's credentials; the request does not name it. Set intelligenceEnabled to true to enable Observations, or to false to disable it. A request that sets no setting fails with ValidationException. Each setting that the request sends replaces the stored value, and each setting that it omits stays unchanged. An automatic-investigation entry for the stored integration sent without minimumSeverity keeps the stored minimumSeverity. The service does not check whether the configuration changed after the caller last read it. The request carries no version, so a request based on an earlier GetIntelligenceConfiguration response replaces any change saved after that read, and no error is returned. One exception is a notification target sent with a targetId that is no longer stored, for example because another save removed it, which fails with ValidationException. ConflictException means only that another update was saved while this request was being processed, after the service read the configuration for this request and before it saved the result. The service checks for such a change to the notification targets when the request carries notificationTargets, to the automatic-investigation entries when it carries autoInvestigations, and to the KMS key when it sets a new key or removes the key. A request that adds a notification target or changes its filter also fails with ConflictException if Observations is turned off while the request is being processed. Other updates saved while the request is being processed can also cause ConflictException. When the request fails with ConflictException, nothing is saved. To lower the chance of replacing another caller's change, call GetIntelligenceConfiguration right before saving, and omit each setting that you do not mean to change. The service does not use clientToken to recognize a retry, so a retried request is processed again like a new one (see clientToken).
 
         Args:
-            intelligence_enabled: Whether to enable Observations, which detects anomalies and correlates them into observations, for the calling account. Set it to true to enable and to false to disable. Observations is in preview release and is subject to change.
-            kms_key_arn: Optional KMS key ARN to configure customer-managed encryption for anomaly data. The key must be in the calling account and in the current Region. A key in another account or another Region fails with ValidationException and nothing is saved.
-            remove_kms_key: Set to true to disassociate the configured KMS key. Mutually exclusive with kmsKeyArn; the service returns ValidationException if both are provided.
-            client_token: A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces. For this operation, the token does not make a retry safe: the service checks only its format, and does not store the token or compare it with earlier requests, so a request sent again with the same token is processed again as a new request, not answered with the first result. Sending the same settings again saves them again, and a notification target sent without a targetId is added again with a new targetId. A retry fails with ConflictException only if another update of the configuration is saved while the retry is being processed. To find out whether an earlier attempt was saved, call GetIntelligenceConfiguration.
-            notification_targets: The destinations Intelligence notifications are sent to. Omit it to leave the stored targets unchanged, send an empty list to remove all targets, and send any other list to replace the stored list in full. Send a new entry without a targetId; the service assigns one. For an existing entry, echo its targetId and its target, including metadata, unchanged; its filter may change. Every write that changes the list re-validates all of its targets, and if any target fails, the request fails with ValidationException and nothing is stored. A save that adds a target, or changes the filter of a stored target, needs Intelligence already enabled on the account and not turned off by the same request, permission to view observations (cloudwatch:ListObservations), and kms:Decrypt on the configuration's customer managed key when one is set. A save that adds a slack or pagerduty target, or changes its filter, also needs cloudwatch:InvokeIntegration on its integration. A save that adds an sns target also needs sns:GetTopicAttributes on its topic. Removing targets and sending an empty list need none of these. The list replaces the targets stored when the service reads the configuration for this request, so of two requests that change the targets one after the other, the later one replaces the list the earlier one saved. If the stored targets change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for the targets: the service compares against the targets it read for this request. Observations is in preview release and is subject to change.
-            auto_investigations: The automatic-investigation entries for the account in this Region. Omit it to leave the stored entries unchanged, send an empty list to turn automatic investigations off, and send any other list to replace the stored entries in full. An entry for the stored integration sent without minimumSeverity keeps the stored minimumSeverity. Each entry names the ARN of an active AWS DevOps Agent integration in the account and Region. For each entry that the request adds, or whose integration or effective minimumSeverity it changes, the caller needs permission to view and to invoke that integration. At most one entry is accepted, and it covers the entire account. If any check fails, the request fails and nothing is stored. If the stored entries change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for these entries: the service compares against the entries it read for this request. Observations is in preview release and is subject to change.
+            intelligence_enabled (bool, optional): Whether to enable Observations, which detects anomalies and correlates them into observations, for the calling account. Set it to true to enable and to false to disable. Observations is in preview release and is subject to change.
+            kms_key_arn (str, optional): Optional KMS key ARN to configure customer-managed encryption for anomaly data. The key must be in the calling account and in the current Region. A key in another account or another Region fails with ValidationException and nothing is saved.
+            remove_kms_key (bool, optional): Set to true to disassociate the configured KMS key. Mutually exclusive with kmsKeyArn; the service returns ValidationException if both are provided.
+            client_token (str, optional): A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces. For this operation, the token does not make a retry safe: the service checks only its format, and does not store the token or compare it with earlier requests, so a request sent again with the same token is processed again as a new request, not answered with the first result. Sending the same settings again saves them again, and a notification target sent without a targetId is added again with a new targetId. A retry fails with ConflictException only if another update of the configuration is saved while the retry is being processed. To find out whether an earlier attempt was saved, call GetIntelligenceConfiguration.
+            notification_targets (list[capo_cloudwatchomni.types.intelligence_notification_target_entry.IntelligenceNotificationTargetEntry], optional): The destinations Intelligence notifications are sent to. Omit it to leave the stored targets unchanged, send an empty list to remove all targets, and send any other list to replace the stored list in full. Send a new entry without a targetId; the service assigns one. For an existing entry, echo its targetId and its target, including metadata, unchanged; its filter may change. Every write that changes the list re-validates all of its targets, and if any target fails, the request fails with ValidationException and nothing is stored. A save that adds a target, or changes the filter of a stored target, needs Intelligence already enabled on the account and not turned off by the same request, permission to view observations (cloudwatch:ListObservations), and kms:Decrypt on the configuration's customer managed key when one is set. A save that adds a slack or pagerduty target, or changes its filter, also needs cloudwatch:InvokeIntegration on its integration. A save that adds an sns target also needs sns:GetTopicAttributes on its topic. Removing targets and sending an empty list need none of these. The list replaces the targets stored when the service reads the configuration for this request, so of two requests that change the targets one after the other, the later one replaces the list the earlier one saved. If the stored targets change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for the targets: the service compares against the targets it read for this request. Observations is in preview release and is subject to change.
+            auto_investigations (list[capo_cloudwatchomni.types.auto_investigation_entry.AutoInvestigationEntry], optional): The automatic-investigation entries for the account in this Region. Omit it to leave the stored entries unchanged, send an empty list to turn automatic investigations off, and send any other list to replace the stored entries in full. An entry for the stored integration sent without minimumSeverity keeps the stored minimumSeverity. Each entry names the ARN of an active AWS DevOps Agent integration in the account and Region. For each entry that the request adds, or whose integration or effective minimumSeverity it changes, the caller needs permission to view and to invoke that integration. At most one entry is accepted, and it covers the entire account. If any check fails, the request fails and nothing is stored. If the stored entries change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for these entries: the service compares against the entries it read for this request. Observations is in preview release and is subject to change.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5257,10 +5257,10 @@ class CloudWatchOmniClient:
         """Searches Identity Center for users and groups in a domain. The domain must be configured with Identity Center. To grant access to a result, pass its principalId to CreateAccessGrant with a principalType of IDC_USER for a user or IDC_GROUP for a group.
 
         Args:
-            domain_id: The ID of the domain to search within.
-            search_query: A search term to match against user names, display names, and IDs. Pass * to list all principals. Maximum 128 characters.
-            max_results: The maximum number of results to return. Defaults to 100.
-            next_token: A token to retrieve the next page of results. Supply the same searchQuery used on the request that returned it. Tokens expire after 24 hours.
+            domain_id (str): The ID of the domain to search within.
+            search_query (str): A search term to match against user names, display names, and IDs. Pass * to list all principals. Maximum 128 characters.
+            max_results (int, optional): The maximum number of results to return. Defaults to 100.
+            next_token (str, optional): A token to retrieve the next page of results. Supply the same searchQuery used on the request that returned it. Tokens expire after 24 hours.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5349,8 +5349,8 @@ class CloudWatchOmniClient:
         r"""Starts a telemetry query within a session. Submits the provided query string for execution in the specified session. Use GetTelemetryQueryResults to poll for results and check query status.
 
         Args:
-            query_string: The query string to execute.
-            session_id: The unique ID of the session.
+            query_string (str): The query string to execute.
+            session_id (str): The unique ID of the session.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5405,7 +5405,7 @@ class CloudWatchOmniClient:
         """Starts a new telemetry query session. A session provides a logical grouping for one or more telemetry queries. The returned session ID is required when starting queries via StartTelemetryQuery.
 
         Args:
-            session_name: A human-readable name for the session. Names under `/aws/` are reserved for service integrations.
+            session_name (str, optional): A human-readable name for the session. Names under `/aws/` are reserved for service integrations.
 
         Raises:
             capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
@@ -5460,7 +5460,7 @@ class CloudWatchOmniClient:
         """Stops a running telemetry query.
 
         Args:
-            query_id: The unique ID of the query.
+            query_id (str): The unique ID of the query.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5515,7 +5515,7 @@ class CloudWatchOmniClient:
         """Stops a telemetry query session. Terminates the specified session. After a session is stopped it cannot be reused.
 
         Args:
-            session_id: The unique ID of the session.
+            session_id (str): The unique ID of the session.
 
         Raises:
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
@@ -5569,7 +5569,7 @@ class CloudWatchOmniClient:
         """This operation is in preview release for Amazon CloudWatch Omni and is subject to change. Sends feedback about the CloudWatch Omni observability experience. Describe what was helpful, wrong, or missing in the `text` member. The feedback is recorded against the calling account, which is taken from the caller's identity rather than from the request.
 
         Args:
-            text: The feedback to record, as free text — what was helpful, wrong, or missing. A request that omits it, or whose value is only whitespace, returns a ValidationException.
+            text (str): The feedback to record, as free text — what was helpful, wrong, or missing. A request that omits it, or whose value is only whitespace, returns a ValidationException.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5638,10 +5638,10 @@ class CloudWatchOmniClient:
         """Updates the name or description of an access profile. Only the provided fields are changed; omitted fields are left unchanged.
 
         Args:
-            space_id: The unique ID of the space.
-            profile_id: The unique ID of the access profile to update.
-            name: A new name for the access profile. Omit to leave unchanged.
-            description: A new description of the access profile. Omit to leave unchanged.
+            space_id (str): The unique ID of the space.
+            profile_id (str): The unique ID of the access profile to update.
+            name (str, optional): A new name for the access profile. Omit to leave unchanged.
+            description (str, optional): A new description of the access profile. Omit to leave unchanged.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5712,14 +5712,14 @@ class CloudWatchOmniClient:
         """Updates an existing alert. Only non-null fields overwrite existing values.
 
         Args:
-            space_id: The unique ID of the space.
-            alert_id: The alert to update.
-            profile_id: The ID of the access profile associated with the alert.
-            name: A new display name for the alert. Omit to leave the name unchanged (apply-if-present / PATCH). Same constraints as CreateAlert.name; the name is not the alert's identity, so a rename never changes the alertId.
-            description: A new description of the alert. Omit to leave unchanged.
-            rule: The rule that defines how the alert is evaluated. Omit to leave unchanged. For a telemetryRule, each of {@code query}, {@code condition}, {@code evaluation} and {@code noData} is replaced whole when present. For an sloRule, each of {@code sloId}, {@code condition}, {@code evaluation} and {@code noData} is applied only when supplied; omitted members keep their stored value, and a supplied block is replaced whole. Within any supplied block, an omitted optional member is cleared to unset (null/absent), not preserved from the stored alert or defaulted. The rule kind cannot change: supplying a sloRule for a telemetry alert, or a telemetryRule for an SLO alert, is a validation error.
-            notifications_enabled: Whether actions (notifications) are enabled for this alert. Omitted = leave existing value unchanged.
-            notification_rules: Replaces the entire notification rule list when present; full-replace, not merge. Omitted = leave existing rules unchanged. An empty list clears all rules (the alert keeps evaluating; only notifications stop).
+            space_id (str): The unique ID of the space.
+            alert_id (str): The alert to update.
+            profile_id (str, optional): The ID of the access profile associated with the alert.
+            name (str, optional): A new display name for the alert. Omit to leave the name unchanged (apply-if-present / PATCH). Same constraints as CreateAlert.name; the name is not the alert's identity, so a rename never changes the alertId.
+            description (str, optional): A new description of the alert. Omit to leave unchanged.
+            rule (capo_cloudwatchomni.types.rule.Rule, optional): The rule that defines how the alert is evaluated. Omit to leave unchanged. For a telemetryRule, each of {@code query}, {@code condition}, {@code evaluation} and {@code noData} is replaced whole when present. For an sloRule, each of {@code sloId}, {@code condition}, {@code evaluation} and {@code noData} is applied only when supplied; omitted members keep their stored value, and a supplied block is replaced whole. Within any supplied block, an omitted optional member is cleared to unset (null/absent), not preserved from the stored alert or defaulted. The rule kind cannot change: supplying a sloRule for a telemetry alert, or a telemetryRule for an SLO alert, is a validation error.
+            notifications_enabled (bool, optional): Whether actions (notifications) are enabled for this alert. Omitted = leave existing value unchanged.
+            notification_rules (list[capo_cloudwatchomni.types.notification_rule.NotificationRule], optional): Replaces the entire notification rule list when present; full-replace, not merge. Omitted = leave existing rules unchanged. An empty list clears all rules (the alert keeps evaluating; only notifications stop).
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5795,10 +5795,10 @@ class CloudWatchOmniClient:
         """Updates a domain's name or identity provider configuration. Only the provided fields are changed; omitted fields are left unchanged. Renaming a domain also changes the endpoint URLs derived from its name.
 
         Args:
-            domain_id: The unique ID of the domain to update.
-            name: A new name for the domain. Omit to leave unchanged. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            identity_providers: The identity providers to configure for the domain.
-            identity_provider_configuration: Identity provider configuration for the domain.
+            domain_id (str): The unique ID of the domain to update.
+            name (str, optional): A new name for the domain. Omit to leave unchanged. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            identity_providers (list[capo_cloudwatchomni.types.identity_provider.IdentityProvider], optional): The identity providers to configure for the domain.
+            identity_provider_configuration (capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration, optional): Identity provider configuration for the domain.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5868,10 +5868,10 @@ class CloudWatchOmniClient:
         """Updates an organization domain's name or identity provider configuration. Call this operation in the Region where the domain was created. Only the provided fields are changed; omitted fields are left unchanged. Renaming a domain also changes the endpoint URLs derived from its name.
 
         Args:
-            domain_id: The ID of the organization domain to update.
-            name: A new name for the organization domain. Omit to leave unchanged. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            identity_providers: The identity providers to configure for the domain. Omit to leave unchanged.
-            identity_provider_configuration: Identity provider configuration for the domain. Omit to leave unchanged.
+            domain_id (str): The ID of the organization domain to update.
+            name (str, optional): A new name for the organization domain. Omit to leave unchanged. Must be 3-63 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            identity_providers (list[capo_cloudwatchomni.types.identity_provider.IdentityProvider], optional): The identity providers to configure for the domain. Omit to leave unchanged.
+            identity_provider_configuration (capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration, optional): Identity provider configuration for the domain. Omit to leave unchanged.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -5940,10 +5940,10 @@ class CloudWatchOmniClient:
         """Updates an existing integration, identified by its id, ARN, or name. Only the fields you provide are changed.
 
         Args:
-            identifier: Identifies the integration to update — exactly one of integrationId, integrationArn, or integrationName.
-            credential: The replacement credential used to authenticate with the provider.
-            integration_attributes: The provider-specific attributes to associate with the integration.
-            role_arn: The Amazon Resource Name of the IAM role assumed to access the integration.
+            identifier (capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier): Identifies the integration to update — exactly one of integrationId, integrationArn, or integrationName.
+            credential (capo_cloudwatchomni.types.integration_credential.IntegrationCredential, optional): The replacement credential used to authenticate with the provider.
+            integration_attributes (dict[str, str], optional): The provider-specific attributes to associate with the integration.
+            role_arn (str, optional): The Amazon Resource Name of the IAM role assumed to access the integration.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6022,11 +6022,11 @@ class CloudWatchOmniClient:
         r"""Replaces a lookup table's content, its description, or both. Only the fields you provide are changed. Replacing the content replaces every row: there is no partial row update.
 
         Args:
-            identifier: The id of the lookup table to update.
-            description: The new description of the lookup table. Omit to leave the description unchanged, or supply an empty string to remove it, leaving the table with no description.
-            body: The replacement CSV content of the lookup table. Omit to leave the content unchanged. At most one of body and queryId may be specified.
-            query_id: The identifier of a query whose results become the lookup table's content.
-            kms_key_arn: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+            identifier (str): The id of the lookup table to update.
+            description (str, optional): The new description of the lookup table. Omit to leave the description unchanged, or supply an empty string to remove it, leaving the table with no description.
+            body (str, optional): The replacement CSV content of the lookup table. Omit to leave the content unchanged. At most one of body and queryId may be specified.
+            query_id (str, optional): The identifier of a query whose results become the lookup table's content.
+            kms_key_arn (str, optional): The ARN of a customer managed KMS key used to encrypt the lookup table's content.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6104,11 +6104,11 @@ class CloudWatchOmniClient:
         r"""Updates an existing dashboard within a space. Only the provided fields are changed; omitted fields are left unchanged.
 
         Args:
-            space_id: The unique ID of the space.
-            dashboard_id: The unique ID of the dashboard.
-            body: The new dashboard definition, as a JSON document. Maximum 1 MiB. Omit to leave unchanged.
-            name: A new name for the dashboard. Omit to leave unchanged.
-            description: A new description of the dashboard. Omit to leave unchanged.
+            space_id (str): The unique ID of the space.
+            dashboard_id (str): The unique ID of the dashboard.
+            body (str, optional): The new dashboard definition, as a JSON document. Maximum 1 MiB. Omit to leave unchanged.
+            name (str, optional): A new name for the dashboard. Omit to leave unchanged.
+            description (str, optional): A new description of the dashboard. Omit to leave unchanged.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6184,13 +6184,13 @@ class CloudWatchOmniClient:
         """Updates an existing SLO. Omitted members are left unchanged, and a member that is present replaces that block whole, so read the SLO, change it, and write it back. Changing the SLI starts a new revision, which restarts the window totals.
 
         Args:
-            space_id: The unique ID of the space that owns the SLO.
-            slo_id: The SLO to update.
-            name: A new display name. Renaming never changes the sloId or the ARN.
-            description: A new description.
-            service_attributes: Replaces the whole service attributes block, so resend every member to keep. Omit it to leave the stored attributes unchanged.
-            sli: Replaces the whole SLI. Starts a new revision.
-            objective: Replaces the whole objective, including the time window, so resend every member to keep. The error budget is recomputed from the stored window totals; no new revision starts.
+            space_id (str): The unique ID of the space that owns the SLO.
+            slo_id (str): The SLO to update.
+            name (str, optional): A new display name. Renaming never changes the sloId or the ARN.
+            description (str, optional): A new description.
+            service_attributes (capo_cloudwatchomni.types.slo_service_attributes.SloServiceAttributes, optional): Replaces the whole service attributes block, so resend every member to keep. Omit it to leave the stored attributes unchanged.
+            sli (capo_cloudwatchomni.types.sli.Sli, optional): Replaces the whole SLI. Starts a new revision.
+            objective (capo_cloudwatchomni.types.slo_objective.SloObjective, optional): Replaces the whole objective, including the time window, so resend every member to keep. The error budget is recomputed from the stored window totals; no new revision starts.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6271,11 +6271,11 @@ class CloudWatchOmniClient:
         """Updates a space. Only the provided fields are changed; omitted fields are left unchanged.
 
         Args:
-            space_id: The unique ID of the space to update.
-            identity_center_configuration: Identity Center settings for this space. Omit to leave the configuration unchanged.
-            name: A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
-            agent_core_evaluation_role_arn: The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
-            encryption_configuration: How to encrypt the space's data at rest. Omit to leave encryption unchanged. Pass `encryptionStrategy` AWS_OWNED to stop using a customer managed key and revert to service owned encryption.
+            space_id (str): The unique ID of the space to update.
+            identity_center_configuration (capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration, optional): Identity Center settings for this space. Omit to leave the configuration unchanged.
+            name (str, optional): A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
+            agent_core_evaluation_role_arn (str, optional): The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
+            encryption_configuration (capo_cloudwatchomni.types.encryption_configuration.EncryptionConfiguration, optional): How to encrypt the space's data at rest. Omit to leave encryption unchanged. Pass `encryptionStrategy` AWS_OWNED to stop using a customer managed key and revert to service owned encryption.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6346,9 +6346,9 @@ class CloudWatchOmniClient:
         r"""Updates an existing view's definition and/or description. Only the fields you provide are changed. Managed views cannot be updated.
 
         Args:
-            name: The name of the view to update.
-            definition: The new SQL query that defines the view. Omit to leave unchanged.
-            description: The new description of the view. Omit to leave unchanged.
+            name (str): The name of the view to update.
+            definition (str, optional): The new SQL query that defines the view. Omit to leave unchanged.
+            description (str, optional): The new description of the view. Omit to leave unchanged.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6420,13 +6420,13 @@ class CloudWatchOmniClient:
         """Creates an experiment. An experiment defines the target its runs are tested against and the configuration for its type; each run specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration can be changed later, but the target and type cannot. Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment to remove it.
 
         Args:
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
-            name: The name of the experiment.
-            description: An optional description of the experiment. Up to 1,024 characters, with no control characters.
-            target: The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
-            experiment_type: The type of the experiment. Cannot be changed after the experiment is created.
-            experiment_config: The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
-            tags: The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
+            name (str, optional): The name of the experiment.
+            description (str, optional): An optional description of the experiment. Up to 1,024 characters, with no control characters.
+            target (capo_cloudwatchomni.types.experiment_target.ExperimentTarget): The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType): The type of the experiment. Cannot be changed after the experiment is created.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig): The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
+            tags (dict[str, str], optional): The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6516,7 +6516,7 @@ class CloudWatchOmniClient:
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
 
         Args:
-            experiment_id: The ID of the experiment.
+            experiment_id (str): The ID of the experiment.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6593,11 +6593,11 @@ class CloudWatchOmniClient:
         """Updates an experiment. Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the name, description, or baseline run are always allowed.
 
         Args:
-            experiment_id: The ID of the experiment to update.
-            name: A new name for the experiment. Omit to leave unchanged.
-            description: A new description of the experiment. Omit to leave unchanged; an empty string clears it.
-            experiment_config: A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
-            baseline_run_id: The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
+            experiment_id (str): The ID of the experiment to update.
+            name (str, optional): A new name for the experiment. Omit to leave unchanged.
+            description (str, optional): A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+            experiment_config (capo_cloudwatchomni.types.experiment_config.ExperimentConfig, optional): A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
+            baseline_run_id (str, optional): The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6684,7 +6684,7 @@ class CloudWatchOmniClient:
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment to delete.
+            experiment_id (str): The ID of the experiment to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6746,12 +6746,12 @@ class CloudWatchOmniClient:
         """Lists the experiments in the caller's account. Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
 
         Args:
-            max_results: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
-            experiment_type: Filter by experiment type.
-            target_service_name: Filter by target service name.
-            created_after: Returns only experiments created after this time.
-            created_before: Returns only experiments created before this time.
+            max_results (int, optional): The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
+            experiment_type (capo_cloudwatchomni.types.experiment_type.ExperimentType, optional): Filter by experiment type.
+            target_service_name (str, optional): Filter by target service name.
+            created_after (datetime.datetime, optional): Returns only experiments created after this time.
+            created_before (datetime.datetime, optional): Returns only experiments created before this time.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6858,8 +6858,8 @@ class CloudWatchOmniClient:
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to complete.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to complete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6927,8 +6927,8 @@ class CloudWatchOmniClient:
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to. The experiment must exist.
-            run_id: The ID of the run to delete.
+            experiment_id (str): The ID of the experiment the run belongs to. The experiment must exist.
+            run_id (str): The ID of the run to delete.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -6986,8 +6986,8 @@ class CloudWatchOmniClient:
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to retrieve.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to retrieve.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -7057,9 +7057,9 @@ class CloudWatchOmniClient:
         """Lists the runs of an experiment. Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's full details.
 
         Args:
-            experiment_id: The ID of the experiment to list runs for.
-            max_results: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
-            next_token: A token to retrieve the next page of results.
+            experiment_id (str): The ID of the experiment to list runs for.
+            max_results (int, optional): The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+            next_token (str, optional): A token to retrieve the next page of results.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -7162,11 +7162,11 @@ class CloudWatchOmniClient:
         """Reports a batch of scored cases for a run. Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25 cases. The first call with a new runId creates the run and must include the run block. Repeat the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted run. The batch is atomic: an invalid item fails the whole request with a ValidationException that names the item and field (for example, results[3].caseId), and nothing is written. A request is at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with a ValidationException, and a larger request is rejected before it reaches the API.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
-            run: The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
-            results: The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
+            run (capo_cloudwatchomni.types.reported_run_info.ReportedRunInfo, optional): The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
+            results (list[capo_cloudwatchomni.types.experiment_case_result.ExperimentCaseResult]): The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -7260,15 +7260,15 @@ class CloudWatchOmniClient:
         """Starts a hosted run of an experiment. The service runs the dataset's cases against the given version of the experiment's target with an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun to check the run's progress. When the run has a rule, it gets a verdict when it ends. A target control starts a second, live control run alongside this one.
 
         Args:
-            experiment_id: The ID of the experiment to start the run in.
-            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
-            rule: An optional rule. When present, the run gets a verdict when it ends.
-            evaluators: The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
-            target: The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
-            dataset: The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
-            control: An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
-            metadata: Additional details about what the run tested, beyond the target and dataset versions.
-            description: An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
+            experiment_id (str): The ID of the experiment to start the run in.
+            client_token (str, optional): Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
+            rule (capo_cloudwatchomni.types.experiment_rule.ExperimentRule, optional): An optional rule. When present, the run gets a verdict when it ends.
+            evaluators (list[capo_cloudwatchomni.types.experiment_evaluator.ExperimentEvaluator]): The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
+            target (capo_cloudwatchomni.types.target_config.TargetConfig): The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+            dataset (capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset): The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
+            control (capo_cloudwatchomni.types.control_source.ControlSource, optional): An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
+            metadata (dict[str, str], optional): Additional details about what the run tested, beyond the target and dataset versions.
+            description (str, optional): An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -7368,9 +7368,9 @@ class CloudWatchOmniClient:
         """Stops a run. Applies to runs reported from the caller's code and to hosted runs. The run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing the run; retry CompleteExperimentRun instead.
 
         Args:
-            experiment_id: The ID of the experiment the run belongs to.
-            run_id: The ID of the run to stop.
-            detail: An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
+            experiment_id (str): The ID of the experiment the run belongs to.
+            run_id (str): The ID of the run to stop.
+            detail (str, optional): An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.

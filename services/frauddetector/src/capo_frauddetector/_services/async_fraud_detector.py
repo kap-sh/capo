@@ -375,8 +375,8 @@ class AsyncFraudDetectorClient:
         """<p>Creates a batch of variables.</p>
 
         Args:
-            variable_entries: <p>The list of variables for the batch create variable request.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            variable_entries (list[capo_frauddetector.types.variable_entry.VariableEntry]): <p>The list of variables for the batch create variable request.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -427,7 +427,7 @@ class AsyncFraudDetectorClient:
         """<p>Gets a batch of variables.</p>
 
         Args:
-            names: <p>The list of variable names to get.</p>
+            names (list[str]): <p>The list of variable names to get.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -476,7 +476,7 @@ class AsyncFraudDetectorClient:
         """<p> Cancels an in-progress batch import job.</p>
 
         Args:
-            job_id: <p> The ID of an in-progress batch import job to cancel. </p> <p>Amazon Fraud Detector will throw an error if the batch import job is in <code>FAILED</code>, <code>CANCELED</code>, or <code>COMPLETED</code> state.</p>
+            job_id (str): <p> The ID of an in-progress batch import job to cancel. </p> <p>Amazon Fraud Detector will throw an error if the batch import job is in <code>FAILED</code>, <code>CANCELED</code>, or <code>COMPLETED</code> state.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -526,7 +526,7 @@ class AsyncFraudDetectorClient:
         """<p>Cancels the specified batch prediction job.</p>
 
         Args:
-            job_id: <p>The ID of the batch prediction job to cancel.</p>
+            job_id (str): <p>The ID of the batch prediction job to cancel.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -581,12 +581,12 @@ class AsyncFraudDetectorClient:
         """<p>Creates a batch import job. </p>
 
         Args:
-            job_id: <p>The ID of the batch import job. The ID cannot be of a past job, unless the job exists in <code>CREATE_FAILED</code> state.</p>
-            input_path: <p>The URI that points to the Amazon S3 location of your data file.</p>
-            output_path: <p>The URI that points to the Amazon S3 location for storing your results. </p>
-            event_type_name: <p>The name of the event type.</p>
-            iam_role_arn: <p>The ARN of the IAM role created for Amazon S3 bucket that holds your data file.</p> <p>The IAM role must have read permissions to your input S3 bucket and write permissions to your output S3 bucket. For more information about bucket permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html">User policy examples</a> in the <i>Amazon S3 User Guide</i>.</p>
-            tags: <p>A collection of key-value pairs associated with this request. </p>
+            job_id (str): <p>The ID of the batch import job. The ID cannot be of a past job, unless the job exists in <code>CREATE_FAILED</code> state.</p>
+            input_path (str): <p>The URI that points to the Amazon S3 location of your data file.</p>
+            output_path (str): <p>The URI that points to the Amazon S3 location for storing your results. </p>
+            event_type_name (str): <p>The name of the event type.</p>
+            iam_role_arn (str): <p>The ARN of the IAM role created for Amazon S3 bucket that holds your data file.</p> <p>The IAM role must have read permissions to your input S3 bucket and write permissions to your output S3 bucket. For more information about bucket permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html">User policy examples</a> in the <i>Amazon S3 User Guide</i>.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key-value pairs associated with this request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -651,14 +651,14 @@ class AsyncFraudDetectorClient:
         """<p>Creates a batch prediction job.</p>
 
         Args:
-            job_id: <p>The ID of the batch prediction job.</p>
-            input_path: <p>The Amazon S3 location of your training file.</p>
-            output_path: <p>The Amazon S3 location of your output file.</p>
-            event_type_name: <p>The name of the event type.</p>
-            detector_name: <p>The name of the detector.</p>
-            detector_version: <p>The detector version.</p>
-            iam_role_arn: <p>The ARN of the IAM role to use for this job request.</p> <p>The IAM Role must have read permissions to your input S3 bucket and write permissions to your output S3 bucket. For more information about bucket permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html">User policy examples</a> in the <i>Amazon S3 User Guide</i>.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            job_id (str): <p>The ID of the batch prediction job.</p>
+            input_path (str): <p>The Amazon S3 location of your training file.</p>
+            output_path (str): <p>The Amazon S3 location of your output file.</p>
+            event_type_name (str): <p>The name of the event type.</p>
+            detector_name (str): <p>The name of the detector.</p>
+            detector_version (str, optional): <p>The detector version.</p>
+            iam_role_arn (str): <p>The ARN of the IAM role to use for this job request.</p> <p>The IAM Role must have read permissions to your input S3 bucket and write permissions to your output S3 bucket. For more information about bucket permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html">User policy examples</a> in the <i>Amazon S3 User Guide</i>.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -731,13 +731,13 @@ class AsyncFraudDetectorClient:
         """<p>Creates a detector version. The detector version starts in a <code>DRAFT</code> status.</p>
 
         Args:
-            detector_id: <p>The ID of the detector under which you want to create a new version.</p>
-            description: <p>The description of the detector version.</p>
-            external_model_endpoints: <p>The Amazon Sagemaker model endpoints to include in the detector version.</p>
-            rules: <p>The rules to include in the detector version.</p>
-            model_versions: <p>The model versions to include in the detector version.</p>
-            rule_execution_mode: <p>The rule execution mode for the rules included in the detector version.</p> <p>You can define and edit the rule mode at the detector version level, when it is in draft status.</p> <p>If you specify <code>FIRST_MATCHED</code>, Amazon Fraud Detector evaluates rules sequentially, first to last, stopping at the first matched rule. Amazon Fraud dectector then provides the outcomes for that single rule.</p> <p>If you specifiy <code>ALL_MATCHED</code>, Amazon Fraud Detector evaluates all rules and returns the outcomes for all matched rules. </p> <p>The default behavior is <code>FIRST_MATCHED</code>.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            detector_id (str): <p>The ID of the detector under which you want to create a new version.</p>
+            description (str, optional): <p>The description of the detector version.</p>
+            external_model_endpoints (list[str], optional): <p>The Amazon Sagemaker model endpoints to include in the detector version.</p>
+            rules (list[capo_frauddetector.types.rule.Rule]): <p>The rules to include in the detector version.</p>
+            model_versions (list[capo_frauddetector.types.model_version.ModelVersion], optional): <p>The model versions to include in the detector version.</p>
+            rule_execution_mode (capo_frauddetector.types.rule_execution_mode.RuleExecutionMode, optional): <p>The rule execution mode for the rules included in the detector version.</p> <p>You can define and edit the rule mode at the detector version level, when it is in draft status.</p> <p>If you specify <code>FIRST_MATCHED</code>, Amazon Fraud Detector evaluates rules sequentially, first to last, stopping at the first matched rule. Amazon Fraud dectector then provides the outcomes for that single rule.</p> <p>If you specifiy <code>ALL_MATCHED</code>, Amazon Fraud Detector evaluates all rules and returns the outcomes for all matched rules. </p> <p>The default behavior is <code>FIRST_MATCHED</code>.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -808,11 +808,11 @@ class AsyncFraudDetectorClient:
         """<p> Creates a list. </p> <p>List is a set of input data for a variable in your event dataset. You use the input data in a rule that's associated with your detector. For more information, see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/lists.html">Lists</a>.</p>
 
         Args:
-            name: <p> The name of the list. </p>
-            elements: <p> The names of the elements, if providing. You can also create an empty list and add elements later using the <a href="https://docs.aws.amazon.com/frauddetector/latest/api/API_Updatelist.html">UpdateList</a> API. </p>
-            variable_type: <p> The variable type of the list. You can only assign the variable type with String data type. For more information, see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>. </p>
-            description: <p> The description of the list. </p>
-            tags: <p> A collection of the key and value pairs. </p>
+            name (str): <p> The name of the list. </p>
+            elements (list[str], optional): <p> The names of the elements, if providing. You can also create an empty list and add elements later using the <a href="https://docs.aws.amazon.com/frauddetector/latest/api/API_Updatelist.html">UpdateList</a> API. </p>
+            variable_type (str, optional): <p> The variable type of the list. You can only assign the variable type with String data type. For more information, see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>. </p>
+            description (str, optional): <p> The description of the list. </p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p> A collection of the key and value pairs. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -882,11 +882,11 @@ class AsyncFraudDetectorClient:
         """<p>Creates a model using the specified model type.</p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_type: <p>The model type. </p>
-            description: <p>The model description. </p>
-            event_type_name: <p>The name of the event type.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            model_id (str): <p>The model ID.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type. </p>
+            description (str, optional): <p>The model description. </p>
+            event_type_name (str): <p>The name of the event type.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -953,13 +953,13 @@ class AsyncFraudDetectorClient:
         """<p>Creates a version of the model using the specified model type and model id. </p>
 
         Args:
-            model_id: <p>The model ID. </p>
-            model_type: <p>The model type.</p>
-            training_data_source: <p>The training data source location in Amazon S3. </p>
-            training_data_schema: <p>The training data schema.</p>
-            external_events_detail: <p>Details of the external events data used for model version training. Required if <code>trainingDataSource</code> is <code>EXTERNAL_EVENTS</code>.</p>
-            ingested_events_detail: <p>Details of the ingested events data used for model version training. Required if <code>trainingDataSource</code> is <code>INGESTED_EVENTS</code>.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            model_id (str): <p>The model ID. </p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type.</p>
+            training_data_source (capo_frauddetector.types.training_data_source_enum.TrainingDataSourceEnum): <p>The training data source location in Amazon S3. </p>
+            training_data_schema (capo_frauddetector.types.training_data_schema.TrainingDataSchema): <p>The training data schema.</p>
+            external_events_detail (capo_frauddetector.types.external_events_detail.ExternalEventsDetail, optional): <p>Details of the external events data used for model version training. Required if <code>trainingDataSource</code> is <code>EXTERNAL_EVENTS</code>.</p>
+            ingested_events_detail (capo_frauddetector.types.ingested_events_detail.IngestedEventsDetail, optional): <p>Details of the ingested events data used for model version training. Required if <code>trainingDataSource</code> is <code>INGESTED_EVENTS</code>.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1026,13 +1026,13 @@ class AsyncFraudDetectorClient:
         """<p>Creates a rule for use with the specified detector. </p>
 
         Args:
-            rule_id: <p>The rule ID.</p>
-            detector_id: <p>The detector ID for the rule's parent detector.</p>
-            description: <p>The rule description.</p>
-            expression: <p>The rule expression.</p>
-            language: <p>The language of the rule.</p>
-            outcomes: <p>The outcome or outcomes returned when the rule expression matches.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            rule_id (str): <p>The rule ID.</p>
+            detector_id (str): <p>The detector ID for the rule's parent detector.</p>
+            description (str, optional): <p>The rule description.</p>
+            expression (str): <p>The rule expression.</p>
+            language (capo_frauddetector.types.language.Language): <p>The language of the rule.</p>
+            outcomes (list[str]): <p>The outcome or outcomes returned when the rule expression matches.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1102,13 +1102,13 @@ class AsyncFraudDetectorClient:
         """<p>Creates a variable.</p>
 
         Args:
-            name: <p>The name of the variable.</p>
-            data_type: <p>The data type of the variable.</p>
-            data_source: <p>The source of the data.</p>
-            default_value: <p>The default value for the variable when no value is received.</p>
-            description: <p>The description.</p>
-            variable_type: <p>The variable type. For more information see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>. </p> <p>Valid Values: <code>AUTH_CODE | AVS | BILLING_ADDRESS_L1 | BILLING_ADDRESS_L2 | BILLING_CITY | BILLING_COUNTRY | BILLING_NAME | BILLING_PHONE | BILLING_STATE | BILLING_ZIP | CARD_BIN | CATEGORICAL | CURRENCY_CODE | EMAIL_ADDRESS | FINGERPRINT | FRAUD_LABEL | FREE_FORM_TEXT | IP_ADDRESS | NUMERIC | ORDER_ID | PAYMENT_TYPE | PHONE_NUMBER | PRICE | PRODUCT_CATEGORY | SHIPPING_ADDRESS_L1 | SHIPPING_ADDRESS_L2 | SHIPPING_CITY | SHIPPING_COUNTRY | SHIPPING_NAME | SHIPPING_PHONE | SHIPPING_STATE | SHIPPING_ZIP | USERAGENT</code> </p>
-            tags: <p>A collection of key and value pairs.</p>
+            name (str): <p>The name of the variable.</p>
+            data_type (capo_frauddetector.types.data_type.DataType): <p>The data type of the variable.</p>
+            data_source (capo_frauddetector.types.data_source.DataSource): <p>The source of the data.</p>
+            default_value (str): <p>The default value for the variable when no value is received.</p>
+            description (str, optional): <p>The description.</p>
+            variable_type (str, optional): <p>The variable type. For more information see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>. </p> <p>Valid Values: <code>AUTH_CODE | AVS | BILLING_ADDRESS_L1 | BILLING_ADDRESS_L2 | BILLING_CITY | BILLING_COUNTRY | BILLING_NAME | BILLING_PHONE | BILLING_STATE | BILLING_ZIP | CARD_BIN | CATEGORICAL | CURRENCY_CODE | EMAIL_ADDRESS | FINGERPRINT | FRAUD_LABEL | FREE_FORM_TEXT | IP_ADDRESS | NUMERIC | ORDER_ID | PAYMENT_TYPE | PHONE_NUMBER | PRICE | PRODUCT_CATEGORY | SHIPPING_ADDRESS_L1 | SHIPPING_ADDRESS_L2 | SHIPPING_CITY | SHIPPING_COUNTRY | SHIPPING_NAME | SHIPPING_PHONE | SHIPPING_STATE | SHIPPING_ZIP | USERAGENT</code> </p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1166,7 +1166,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes the specified batch import job ID record. This action does not delete the data that was batch imported. </p>
 
         Args:
-            job_id: <p>The ID of the batch import job to delete. </p>
+            job_id (str): <p>The ID of the batch import job to delete. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1215,7 +1215,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes a batch prediction job.</p>
 
         Args:
-            job_id: <p>The ID of the batch prediction job to delete.</p>
+            job_id (str): <p>The ID of the batch prediction job to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1264,7 +1264,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes the detector. Before deleting a detector, you must first delete all detector versions and rule versions associated with the detector.</p> <p>When you delete a detector, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            detector_id: <p>The ID of the detector to delete.</p>
+            detector_id (str): <p>The ID of the detector to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1315,8 +1315,8 @@ class AsyncFraudDetectorClient:
         """<p>Deletes the detector version. You cannot delete detector versions that are in <code>ACTIVE</code> status.</p> <p>When you delete a detector version, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            detector_id: <p>The ID of the parent detector for the detector version to delete.</p>
-            detector_version_id: <p>The ID of the detector version to delete.</p>
+            detector_id (str): <p>The ID of the parent detector for the detector version to delete.</p>
+            detector_version_id (str): <p>The ID of the detector version to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1368,7 +1368,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes an entity type.</p> <p>You cannot delete an entity type that is included in an event type.</p> <p>When you delete an entity type, Amazon Fraud Detector permanently deletes that entity type and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            name: <p>The name of the entity type to delete.</p>
+            name (str): <p>The name of the entity type to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1422,9 +1422,9 @@ class AsyncFraudDetectorClient:
         """<p>Deletes the specified event.</p> <p>When you delete an event, Amazon Fraud Detector permanently deletes that event and the event data is no longer stored in Amazon Fraud Detector. If <code>deleteAuditHistory</code> is <code>True</code>, event data is available through search for up to 30 seconds after the delete operation is completed.</p>
 
         Args:
-            event_id: <p>The ID of the event to delete.</p>
-            event_type_name: <p>The name of the event type.</p>
-            delete_audit_history: <p>Specifies whether or not to delete any predictions associated with the event. If set to <code>True</code>, </p>
+            event_id (str): <p>The ID of the event to delete.</p>
+            event_type_name (str): <p>The name of the event type.</p>
+            delete_audit_history (bool, optional): <p>Specifies whether or not to delete any predictions associated with the event. If set to <code>True</code>, </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1476,7 +1476,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes all events of a particular event type.</p>
 
         Args:
-            event_type_name: <p>The name of the event type.</p>
+            event_type_name (str): <p>The name of the event type.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1527,7 +1527,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes an event type.</p> <p>You cannot delete an event type that is used in a detector or a model.</p> <p>When you delete an event type, Amazon Fraud Detector permanently deletes that event type and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            name: <p>The name of the event type to delete.</p>
+            name (str): <p>The name of the event type to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1577,7 +1577,7 @@ class AsyncFraudDetectorClient:
         """<p>Removes a SageMaker model from Amazon Fraud Detector.</p> <p>You can remove an Amazon SageMaker model if it is not associated with a detector version. Removing a SageMaker model disconnects it from Amazon Fraud Detector, but the model remains available in SageMaker.</p>
 
         Args:
-            model_endpoint: <p>The endpoint of the Amazon Sagemaker model to delete.</p>
+            model_endpoint (str): <p>The endpoint of the Amazon Sagemaker model to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1627,7 +1627,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes a label.</p> <p>You cannot delete labels that are included in an event type in Amazon Fraud Detector.</p> <p>You cannot delete a label assigned to an event ID. You must first delete the relevant event ID.</p> <p>When you delete a label, Amazon Fraud Detector permanently deletes that label and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            name: <p>The name of the label to delete.</p>
+            name (str): <p>The name of the label to delete.</p>
 
         Raises:
             capo_frauddetector.errors.conflict_exception.ConflictException: <p>An exception indicating there was a conflict during a delete operation.</p>
@@ -1676,7 +1676,7 @@ class AsyncFraudDetectorClient:
         """<p> Deletes the list, provided it is not used in a rule. </p> <p> When you delete a list, Amazon Fraud Detector permanently deletes that list and the elements in the list.</p>
 
         Args:
-            name: <p> The name of the list to delete. </p>
+            name (str): <p> The name of the list to delete. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1727,8 +1727,8 @@ class AsyncFraudDetectorClient:
         """<p>Deletes a model.</p> <p>You can delete models and model versions in Amazon Fraud Detector, provided that they are not associated with a detector version.</p> <p> When you delete a model, Amazon Fraud Detector permanently deletes that model and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            model_id: <p>The model ID of the model to delete.</p>
-            model_type: <p>The model type of the model to delete.</p>
+            model_id (str): <p>The model ID of the model to delete.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type of the model to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1783,9 +1783,9 @@ class AsyncFraudDetectorClient:
         """<p>Deletes a model version.</p> <p>You can delete models and model versions in Amazon Fraud Detector, provided that they are not associated with a detector version.</p> <p> When you delete a model version, Amazon Fraud Detector permanently deletes that model version and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            model_id: <p>The model ID of the model version to delete.</p>
-            model_type: <p>The model type of the model version to delete.</p>
-            model_version_number: <p>The model version number of the model version to delete.</p>
+            model_id (str): <p>The model ID of the model version to delete.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type of the model version to delete.</p>
+            model_version_number (str): <p>The model version number of the model version to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1837,7 +1837,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes an outcome.</p> <p>You cannot delete an outcome that is used in a rule version.</p> <p>When you delete an outcome, Amazon Fraud Detector permanently deletes that outcome and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            name: <p>The name of the outcome to delete.</p>
+            name (str): <p>The name of the outcome to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1934,7 +1934,7 @@ class AsyncFraudDetectorClient:
         """<p>Deletes a variable.</p> <p>You can't delete variables that are included in an event type in Amazon Fraud Detector.</p> <p>Amazon Fraud Detector automatically deletes model output variables and SageMaker model output variables when you delete the model. You can't delete these variables manually.</p> <p>When you delete a variable, Amazon Fraud Detector permanently deletes that variable and the data is no longer stored in Amazon Fraud Detector.</p>
 
         Args:
-            name: <p>The name of the variable to delete.</p>
+            name (str): <p>The name of the variable to delete.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -1988,9 +1988,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all versions for a specified detector.</p>
 
         Args:
-            detector_id: <p>The detector ID.</p>
-            next_token: <p>The next token from the previous response.</p>
-            max_results: <p>The maximum number of results to return for the request.</p>
+            detector_id (str): <p>The detector ID.</p>
+            next_token (str, optional): <p>The next token from the previous response.</p>
+            max_results (int, optional): <p>The maximum number of results to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2056,11 +2056,11 @@ class AsyncFraudDetectorClient:
         """<p>Gets all of the model versions for the specified model type or for the specified model type and model ID. You can also get details for a single, specified model version. </p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_version_number: <p>The model version number.</p>
-            model_type: <p>The model type.</p>
-            next_token: <p>The next token from the previous results.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            model_id (str, optional): <p>The model ID.</p>
+            model_version_number (str, optional): <p>The model version number.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum, optional): <p>The model type.</p>
+            next_token (str, optional): <p>The next token from the previous results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2158,9 +2158,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all batch import jobs or a specific job of the specified ID. This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 50 records per page. If you provide a <code>maxResults</code>, the value must be between 1 and 50. To get the next page results, provide the pagination token from the <code>GetBatchImportJobsResponse</code> as part of your request. A null pagination token fetches the records from the beginning.</p>
 
         Args:
-            job_id: <p>The ID of the batch import job to get.</p>
-            max_results: <p>The maximum number of objects to return for request.</p>
-            next_token: <p>The next token from the previous request.</p>
+            job_id (str, optional): <p>The ID of the batch import job to get.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for request.</p>
+            next_token (str, optional): <p>The next token from the previous request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2242,9 +2242,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all batch prediction jobs or a specific job if you specify a job ID. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 50 records per page. If you provide a maxResults, the value must be between 1 and 50. To get the next page results, provide the pagination token from the GetBatchPredictionJobsResponse as part of your request. A null pagination token fetches the records from the beginning.</p>
 
         Args:
-            job_id: <p>The batch prediction job for which to get the details.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
-            next_token: <p>The next token from the previous request.</p>
+            job_id (str, optional): <p>The batch prediction job for which to get the details.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
+            next_token (str, optional): <p>The next token from the previous request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2322,7 +2322,7 @@ class AsyncFraudDetectorClient:
         """<p>Retrieves the status of a <code>DeleteEventsByEventType</code> action.</p>
 
         Args:
-            event_type_name: <p>Name of event type for which to get the deletion status.</p>
+            event_type_name (str): <p>Name of event type for which to get the deletion status.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2376,9 +2376,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all detectors or a single detector if a <code>detectorId</code> is specified. This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 5 and 10. To get the next page results, provide the pagination token from the <code>GetDetectorsResponse</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            detector_id: <p>The detector ID.</p>
-            next_token: <p>The next token for the subsequent request.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
+            detector_id (str, optional): <p>The detector ID.</p>
+            next_token (str, optional): <p>The next token for the subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2459,8 +2459,8 @@ class AsyncFraudDetectorClient:
         """<p>Gets a particular detector version. </p>
 
         Args:
-            detector_id: <p>The detector ID.</p>
-            detector_version_id: <p>The detector version ID.</p>
+            detector_id (str): <p>The detector ID.</p>
+            detector_version_id (str): <p>The detector version ID.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2515,9 +2515,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all entity types or a specific entity type if a name is specified. This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 5 and 10. To get the next page results, provide the pagination token from the <code>GetEntityTypesResponse</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            name: <p>The name.</p>
-            next_token: <p>The next token for the subsequent request.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
+            name (str, optional): <p>The name.</p>
+            next_token (str, optional): <p>The next token for the subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2596,8 +2596,8 @@ class AsyncFraudDetectorClient:
         """<p>Retrieves details of events stored with Amazon Fraud Detector. This action does not retrieve prediction results.</p>
 
         Args:
-            event_id: <p>The ID of the event to retrieve.</p>
-            event_type_name: <p>The event type of the event to retrieve.</p>
+            event_id (str): <p>The ID of the event to retrieve.</p>
+            event_type_name (str): <p>The event type of the event to retrieve.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2668,14 +2668,14 @@ class AsyncFraudDetectorClient:
         """<p>Evaluates an event against a detector version. If a version ID is not provided, the detector’s (<code>ACTIVE</code>) version is used.</p>
 
         Args:
-            detector_id: <p>The detector ID.</p>
-            detector_version_id: <p>The detector version ID.</p>
-            event_id: <p>The unique ID used to identify the event.</p>
-            event_type_name: <p>The event type associated with the detector specified for the prediction.</p>
-            entities: <p>The entity type (associated with the detector's event type) and specific entity ID representing who performed the event. If an entity id is not available, use "UNKNOWN."</p>
-            event_timestamp: <p>Timestamp that defines when the event under evaluation occurred. The timestamp must be specified using ISO 8601 standard in UTC.</p>
-            event_variables: <p>Names of the event type's variables you defined in Amazon Fraud Detector to represent data elements and their corresponding values for the event you are sending for evaluation.</p> <important> <p>You must provide at least one eventVariable</p> </important> <p>To ensure most accurate fraud prediction and to simplify your data preparation, Amazon Fraud Detector will replace all missing variables or values as follows:</p> <p> <b>For Amazon Fraud Detector trained models:</b> </p> <p>If a null value is provided explicitly for a variable or if a variable is missing, model will replace the null value or the missing variable (no variable name in the eventVariables map) with calculated default mean/medians for numeric variables and with special values for categorical variables.</p> <p> <b>For imported SageMaker models:</b> </p> <p>If a null value is provided explicitly for a variable, the model and rules will use “null” as the value. If a variable is not provided (no variable name in the eventVariables map), model and rules will use the default value that is provided for the variable. </p>
-            external_model_endpoint_data_blobs: <p>The Amazon SageMaker model endpoint input data blobs.</p>
+            detector_id (str): <p>The detector ID.</p>
+            detector_version_id (str, optional): <p>The detector version ID.</p>
+            event_id (str): <p>The unique ID used to identify the event.</p>
+            event_type_name (str): <p>The event type associated with the detector specified for the prediction.</p>
+            entities (list[capo_frauddetector.types.entity.Entity]): <p>The entity type (associated with the detector's event type) and specific entity ID representing who performed the event. If an entity id is not available, use "UNKNOWN."</p>
+            event_timestamp (str): <p>Timestamp that defines when the event under evaluation occurred. The timestamp must be specified using ISO 8601 standard in UTC.</p>
+            event_variables (dict[str, str]): <p>Names of the event type's variables you defined in Amazon Fraud Detector to represent data elements and their corresponding values for the event you are sending for evaluation.</p> <important> <p>You must provide at least one eventVariable</p> </important> <p>To ensure most accurate fraud prediction and to simplify your data preparation, Amazon Fraud Detector will replace all missing variables or values as follows:</p> <p> <b>For Amazon Fraud Detector trained models:</b> </p> <p>If a null value is provided explicitly for a variable or if a variable is missing, model will replace the null value or the missing variable (no variable name in the eventVariables map) with calculated default mean/medians for numeric variables and with special values for categorical variables.</p> <p> <b>For imported SageMaker models:</b> </p> <p>If a null value is provided explicitly for a variable, the model and rules will use “null” as the value. If a variable is not provided (no variable name in the eventVariables map), model and rules will use the default value that is provided for the variable. </p>
+            external_model_endpoint_data_blobs (dict[str, capo_frauddetector.types.model_endpoint_data_blob.ModelEndpointDataBlob], optional): <p>The Amazon SageMaker model endpoint input data blobs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2754,11 +2754,11 @@ class AsyncFraudDetectorClient:
         """<p> Gets details of the past fraud predictions for the specified event ID, event type, detector ID, and detector version ID that was generated in the specified time period. </p>
 
         Args:
-            event_id: <p> The event ID. </p>
-            event_type_name: <p> The event type associated with the detector specified for the prediction. </p>
-            detector_id: <p> The detector ID. </p>
-            detector_version_id: <p> The detector version ID. </p>
-            prediction_timestamp: <p> The timestamp that defines when the prediction was generated. The timestamp must be specified using ISO 8601 standard in UTC.</p> <p>We recommend calling <a href="https://docs.aws.amazon.com/frauddetector/latest/api/API_ListEventPredictions.html">ListEventPredictions</a> first, and using the <code>predictionTimestamp</code> value in the response to provide an accurate prediction timestamp value.</p>
+            event_id (str): <p> The event ID. </p>
+            event_type_name (str): <p> The event type associated with the detector specified for the prediction. </p>
+            detector_id (str): <p> The detector ID. </p>
+            detector_version_id (str): <p> The detector version ID. </p>
+            prediction_timestamp (str): <p> The timestamp that defines when the prediction was generated. The timestamp must be specified using ISO 8601 standard in UTC.</p> <p>We recommend calling <a href="https://docs.aws.amazon.com/frauddetector/latest/api/API_ListEventPredictions.html">ListEventPredictions</a> first, and using the <code>predictionTimestamp</code> value in the response to provide an accurate prediction timestamp value.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2828,9 +2828,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all event types or a specific event type if name is provided. This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 5 and 10. To get the next page results, provide the pagination token from the <code>GetEventTypesResponse</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            name: <p>The name.</p>
-            next_token: <p>The next token for the subsequent request.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
+            name (str, optional): <p>The name.</p>
+            next_token (str, optional): <p>The next token for the subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -2922,9 +2922,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets the details for one or more Amazon SageMaker models that have been imported into the service. This is a paginated API. If you provide a null <code>maxResults</code>, this actions retrieves a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 5 and 10. To get the next page results, provide the pagination token from the <code>GetExternalModelsResult</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            model_endpoint: <p>The Amazon SageMaker model endpoint.</p>
-            next_token: <p>The next page token for the request.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
+            model_endpoint (str, optional): <p>The Amazon SageMaker model endpoint.</p>
+            next_token (str, optional): <p>The next page token for the request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3046,9 +3046,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all labels or a specific label if name is provided. This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 50 records per page. If you provide a <code>maxResults</code>, the value must be between 10 and 50. To get the next page results, provide the pagination token from the <code>GetGetLabelsResponse</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            name: <p>The name of the label or labels to get.</p>
-            next_token: <p>The next token for the subsequent request.</p>
-            max_results: <p>The maximum number of objects to return for the request.</p>
+            name (str, optional): <p>The name of the label or labels to get.</p>
+            next_token (str, optional): <p>The next token for the subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3130,9 +3130,9 @@ class AsyncFraudDetectorClient:
         """<p> Gets all the elements in the specified list. </p>
 
         Args:
-            name: <p> The name of the list. </p>
-            next_token: <p> The next token for the subsequent request. </p>
-            max_results: <p> The maximum number of objects to return for the request. </p>
+            name (str): <p> The name of the list. </p>
+            next_token (str, optional): <p> The next token for the subsequent request. </p>
+            max_results (int, optional): <p> The maximum number of objects to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3226,9 +3226,9 @@ class AsyncFraudDetectorClient:
         """<p> Gets the metadata of either all the lists under the account or the specified list. </p>
 
         Args:
-            name: <p> The name of the list. </p>
-            next_token: <p> The next token for the subsequent request. </p>
-            max_results: <p> The maximum number of objects to return for the request. </p>
+            name (str, optional): <p> The name of the list. </p>
+            next_token (str, optional): <p> The next token for the subsequent request. </p>
+            max_results (int, optional): <p> The maximum number of objects to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3317,10 +3317,10 @@ class AsyncFraudDetectorClient:
         """<p>Gets one or more models. Gets all models for the Amazon Web Services account if no model type and no model id provided. Gets all models for the Amazon Web Services account and model type, if the model type is specified but model id is not provided. Gets a specific model if (model type, model id) tuple is specified. </p> <p>This is a paginated API. If you provide a null <code>maxResults</code>, this action retrieves a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 1 and 10. To get the next page results, provide the pagination token from the response as part of your request. A null pagination token fetches the records from the beginning.</p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_type: <p>The model type.</p>
-            next_token: <p>The next token for the subsequent request.</p>
-            max_results: <p>The maximum number of objects to return for the request. </p>
+            model_id (str, optional): <p>The model ID.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum, optional): <p>The model type.</p>
+            next_token (str, optional): <p>The next token for the subsequent request.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3408,9 +3408,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets the details of the specified model version.</p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_type: <p>The model type.</p>
-            model_version_number: <p>The model version number.</p>
+            model_id (str): <p>The model ID.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type.</p>
+            model_version_number (str): <p>The model version number.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3466,9 +3466,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets one or more outcomes. This is a paginated API. If you provide a null <code>maxResults</code>, this actions retrieves a maximum of 100 records per page. If you provide a <code>maxResults</code>, the value must be between 50 and 100. To get the next page results, provide the pagination token from the <code>GetOutcomesResult</code> as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            name: <p>The name of the outcome or outcomes to get.</p>
-            next_token: <p>The next page token for the request. </p>
-            max_results: <p>The maximum number of objects to return for the request. </p>
+            name (str, optional): <p>The name of the outcome or outcomes to get.</p>
+            next_token (str, optional): <p>The next page token for the request. </p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3556,11 +3556,11 @@ class AsyncFraudDetectorClient:
         """<p>Get all rules for a detector (paginated) if <code>ruleId</code> and <code>ruleVersion</code> are not specified. Gets all rules for the detector and the <code>ruleId</code> if present (paginated). Gets a specific rule if both the <code>ruleId</code> and the <code>ruleVersion</code> are specified.</p> <p>This is a paginated API. Providing null maxResults results in retrieving maximum of 100 records per page. If you provide maxResults the value must be between 50 and 100. To get the next page result, a provide a pagination token from GetRulesResult as part of your request. Null pagination token fetches the records from the beginning.</p>
 
         Args:
-            rule_id: <p>The rule ID.</p>
-            detector_id: <p>The detector ID.</p>
-            rule_version: <p>The rule version.</p>
-            next_token: <p>The next page token.</p>
-            max_results: <p>The maximum number of rules to return for the request.</p>
+            rule_id (str, optional): <p>The rule ID.</p>
+            detector_id (str): <p>The detector ID.</p>
+            rule_version (str, optional): <p>The rule version.</p>
+            next_token (str, optional): <p>The next page token.</p>
+            max_results (int, optional): <p>The maximum number of rules to return for the request.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3659,9 +3659,9 @@ class AsyncFraudDetectorClient:
         """<p>Gets all of the variables or the specific variable. This is a paginated API. Providing null <code>maxSizePerPage</code> results in retrieving maximum of 100 records per page. If you provide <code>maxSizePerPage</code> the value must be between 50 and 100. To get the next page result, a provide a pagination token from <code>GetVariablesResult</code> as part of your request. Null pagination token fetches the records from the beginning. </p>
 
         Args:
-            name: <p>The name of the variable. </p>
-            next_token: <p>The next page token of the get variable request. </p>
-            max_results: <p>The max size per page determined for the get variable request. </p>
+            name (str, optional): <p>The name of the variable. </p>
+            next_token (str, optional): <p>The next page token of the get variable request. </p>
+            max_results (int, optional): <p>The max size per page determined for the get variable request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3757,13 +3757,13 @@ class AsyncFraudDetectorClient:
         """<p>Gets a list of past predictions. The list can be filtered by detector ID, detector version ID, event ID, event type, or by specifying a time period. If filter is not specified, the most recent prediction is returned.</p> <p>For example, the following filter lists all past predictions for <code>xyz</code> event type - <code>{ "eventType":{ "value": "xyz" }” } </code> </p> <p>This is a paginated API. If you provide a null <code>maxResults</code>, this action will retrieve a maximum of 10 records per page. If you provide a <code>maxResults</code>, the value must be between 50 and 100. To get the next page results, provide the <code>nextToken</code> from the response as part of your request. A null <code>nextToken</code> fetches the records from the beginning. </p>
 
         Args:
-            event_id: <p> The event ID. </p>
-            event_type: <p> The event type associated with the detector. </p>
-            detector_id: <p> The detector ID. </p>
-            detector_version_id: <p> The detector version ID. </p>
-            prediction_time_range: <p> The time period for when the predictions were generated. </p>
-            next_token: <p> Identifies the next page of results to return. Use the token to make the call again to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. </p>
-            max_results: <p> The maximum number of predictions to return for the request. </p>
+            event_id (capo_frauddetector.types.filter_condition.FilterCondition, optional): <p> The event ID. </p>
+            event_type (capo_frauddetector.types.filter_condition.FilterCondition, optional): <p> The event type associated with the detector. </p>
+            detector_id (capo_frauddetector.types.filter_condition.FilterCondition, optional): <p> The detector ID. </p>
+            detector_version_id (capo_frauddetector.types.filter_condition.FilterCondition, optional): <p> The detector version ID. </p>
+            prediction_time_range (capo_frauddetector.types.prediction_time_range.PredictionTimeRange, optional): <p> The time period for when the predictions were generated. </p>
+            next_token (str, optional): <p> Identifies the next page of results to return. Use the token to make the call again to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. </p>
+            max_results (int, optional): <p> The maximum number of predictions to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3870,9 +3870,9 @@ class AsyncFraudDetectorClient:
         """<p>Lists all tags associated with the resource. This is a paginated API. To get the next page results, provide the pagination token from the response as part of your request. A null pagination token fetches the records from the beginning. </p>
 
         Args:
-            resource_arn: <p>The ARN that specifies the resource whose tags you want to list.</p>
-            next_token: <p>The next token from the previous results.</p>
-            max_results: <p>The maximum number of objects to return for the request. </p>
+            resource_arn (str): <p>The ARN that specifies the resource whose tags you want to list.</p>
+            next_token (str, optional): <p>The next token from the previous results.</p>
+            max_results (int, optional): <p>The maximum number of objects to return for the request. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -3954,10 +3954,10 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates a detector. </p>
 
         Args:
-            detector_id: <p>The detector ID. </p>
-            description: <p>The description of the detector.</p>
-            event_type_name: <p>The name of the event type.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            detector_id (str): <p>The detector ID. </p>
+            description (str, optional): <p>The description of the detector.</p>
+            event_type_name (str): <p>The name of the event type.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4016,9 +4016,9 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates an entity type. An entity represents who is performing the event. As part of a fraud prediction, you pass the entity ID to indicate the specific entity who performed the event. An entity type classifies the entity. Example classifications include customer, merchant, or account.</p>
 
         Args:
-            name: <p>The name of the entity type.</p>
-            description: <p>The description.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            name (str): <p>The name of the entity type.</p>
+            description (str, optional): <p>The description.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4087,14 +4087,14 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates an event type. An event is a business activity that is evaluated for fraud risk. With Amazon Fraud Detector, you generate fraud predictions for events. An event type defines the structure for an event sent to Amazon Fraud Detector. This includes the variables sent as part of the event, the entity performing the event (such as a customer), and the labels that classify the event. Example event types include online payment transactions, account registrations, and authentications.</p>
 
         Args:
-            name: <p>The name.</p>
-            description: <p>The description of the event type.</p>
-            event_variables: <p>The event type variables.</p>
-            labels: <p>The event type labels.</p>
-            entity_types: <p>The entity type for the event type. Example entity types: customer, merchant, account.</p>
-            event_ingestion: <p>Specifies if ingestion is enabled or disabled.</p>
-            tags: <p>A collection of key and value pairs.</p>
-            event_orchestration: <p>Enables or disables event orchestration. If enabled, you can send event predictions to select AWS services for downstream processing of the events.</p>
+            name (str): <p>The name.</p>
+            description (str, optional): <p>The description of the event type.</p>
+            event_variables (list[str]): <p>The event type variables.</p>
+            labels (list[str], optional): <p>The event type labels.</p>
+            entity_types (list[str]): <p>The entity type for the event type. Example entity types: customer, merchant, account.</p>
+            event_ingestion (capo_frauddetector.types.event_ingestion.EventIngestion, optional): <p>Specifies if ingestion is enabled or disabled.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
+            event_orchestration (capo_frauddetector.types.event_orchestration.EventOrchestration, optional): <p>Enables or disables event orchestration. If enabled, you can send event predictions to select AWS services for downstream processing of the events.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4162,13 +4162,13 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates an Amazon SageMaker model endpoint. You can also use this action to update the configuration of the model endpoint, including the IAM role and/or the mapped variables. </p>
 
         Args:
-            model_endpoint: <p>The model endpoints name.</p>
-            model_source: <p>The source of the model.</p>
-            invoke_model_endpoint_role_arn: <p>The IAM role used to invoke the model endpoint.</p>
-            input_configuration: <p>The model endpoint input configuration.</p>
-            output_configuration: <p>The model endpoint output configuration.</p>
-            model_endpoint_status: <p>The model endpoint’s status in Amazon Fraud Detector.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            model_endpoint (str): <p>The model endpoints name.</p>
+            model_source (capo_frauddetector.types.model_source.ModelSource): <p>The source of the model.</p>
+            invoke_model_endpoint_role_arn (str): <p>The IAM role used to invoke the model endpoint.</p>
+            input_configuration (capo_frauddetector.types.model_input_configuration.ModelInputConfiguration): <p>The model endpoint input configuration.</p>
+            output_configuration (capo_frauddetector.types.model_output_configuration.ModelOutputConfiguration): <p>The model endpoint output configuration.</p>
+            model_endpoint_status (capo_frauddetector.types.model_endpoint_status.ModelEndpointStatus): <p>The model endpoint’s status in Amazon Fraud Detector.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4225,7 +4225,7 @@ class AsyncFraudDetectorClient:
         """<p>Specifies the KMS key to be used to encrypt content in Amazon Fraud Detector.</p>
 
         Args:
-            kms_encryption_key_arn: <p>The KMS encryption key ARN.</p> <p>The KMS key must be single-Region key. Amazon Fraud Detector does not support multi-Region KMS key.</p>
+            kms_encryption_key_arn (str): <p>The KMS encryption key ARN.</p> <p>The KMS key must be single-Region key. Amazon Fraud Detector does not support multi-Region KMS key.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4280,9 +4280,9 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates label. A label classifies an event as fraudulent or legitimate. Labels are associated with event types and used to train supervised machine learning models in Amazon Fraud Detector. </p>
 
         Args:
-            name: <p>The label name.</p>
-            description: <p>The label description.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            name (str): <p>The label name.</p>
+            description (str, optional): <p>The label description.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4340,9 +4340,9 @@ class AsyncFraudDetectorClient:
         """<p>Creates or updates an outcome. </p>
 
         Args:
-            name: <p>The name of the outcome.</p>
-            description: <p>The outcome description.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            name (str): <p>The name of the outcome.</p>
+            description (str, optional): <p>The outcome description.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4406,13 +4406,13 @@ class AsyncFraudDetectorClient:
         """<p>Stores events in Amazon Fraud Detector without generating fraud predictions for those events. For example, you can use <code>SendEvent</code> to upload a historical dataset, which you can then later use to train a model.</p>
 
         Args:
-            event_id: <p>The event ID to upload.</p>
-            event_type_name: <p>The event type name of the event.</p>
-            event_timestamp: <p>The timestamp that defines when the event under evaluation occurred. The timestamp must be specified using ISO 8601 standard in UTC.</p>
-            event_variables: <p>Names of the event type's variables you defined in Amazon Fraud Detector to represent data elements and their corresponding values for the event you are sending for evaluation.</p>
-            assigned_label: <p>The label to associate with the event. Required if specifying <code>labelTimestamp</code>.</p>
-            label_timestamp: <p>The timestamp associated with the label. Required if specifying <code>assignedLabel</code>.</p>
-            entities: <p>An array of entities.</p>
+            event_id (str): <p>The event ID to upload.</p>
+            event_type_name (str): <p>The event type name of the event.</p>
+            event_timestamp (str): <p>The timestamp that defines when the event under evaluation occurred. The timestamp must be specified using ISO 8601 standard in UTC.</p>
+            event_variables (dict[str, str]): <p>Names of the event type's variables you defined in Amazon Fraud Detector to represent data elements and their corresponding values for the event you are sending for evaluation.</p>
+            assigned_label (str, optional): <p>The label to associate with the event. Required if specifying <code>labelTimestamp</code>.</p>
+            label_timestamp (str, optional): <p>The timestamp associated with the label. Required if specifying <code>assignedLabel</code>.</p>
+            entities (list[capo_frauddetector.types.entity.Entity]): <p>An array of entities.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4479,8 +4479,8 @@ class AsyncFraudDetectorClient:
         """<p>Assigns tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tags: <p>The tags to assign to the resource.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tags (list[capo_frauddetector.types.tag.Tag]): <p>The tags to assign to the resource.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4531,8 +4531,8 @@ class AsyncFraudDetectorClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource from which to remove the tag.</p>
-            tag_keys: <p>The resource ARN.</p>
+            resource_arn (str): <p>The ARN of the resource from which to remove the tag.</p>
+            tag_keys (list[str]): <p>The resource ARN.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4594,13 +4594,13 @@ class AsyncFraudDetectorClient:
         """<p> Updates a detector version. The detector version attributes that you can update include models, external model endpoints, rules, rule execution mode, and description. You can only update a <code>DRAFT</code> detector version.</p>
 
         Args:
-            detector_id: <p>The parent detector ID for the detector version you want to update.</p>
-            detector_version_id: <p>The detector version ID. </p>
-            external_model_endpoints: <p>The Amazon SageMaker model endpoints to include in the detector version.</p>
-            rules: <p>The rules to include in the detector version.</p>
-            description: <p>The detector version description. </p>
-            model_versions: <p>The model versions to include in the detector version.</p>
-            rule_execution_mode: <p>The rule execution mode to add to the detector.</p> <p>If you specify <code>FIRST_MATCHED</code>, Amazon Fraud Detector evaluates rules sequentially, first to last, stopping at the first matched rule. Amazon Fraud dectector then provides the outcomes for that single rule.</p> <p>If you specifiy <code>ALL_MATCHED</code>, Amazon Fraud Detector evaluates all rules and returns the outcomes for all matched rules. You can define and edit the rule mode at the detector version level, when it is in draft status.</p> <p>The default behavior is <code>FIRST_MATCHED</code>.</p>
+            detector_id (str): <p>The parent detector ID for the detector version you want to update.</p>
+            detector_version_id (str): <p>The detector version ID. </p>
+            external_model_endpoints (list[str]): <p>The Amazon SageMaker model endpoints to include in the detector version.</p>
+            rules (list[capo_frauddetector.types.rule.Rule]): <p>The rules to include in the detector version.</p>
+            description (str, optional): <p>The detector version description. </p>
+            model_versions (list[capo_frauddetector.types.model_version.ModelVersion], optional): <p>The model versions to include in the detector version.</p>
+            rule_execution_mode (capo_frauddetector.types.rule_execution_mode.RuleExecutionMode, optional): <p>The rule execution mode to add to the detector.</p> <p>If you specify <code>FIRST_MATCHED</code>, Amazon Fraud Detector evaluates rules sequentially, first to last, stopping at the first matched rule. Amazon Fraud dectector then provides the outcomes for that single rule.</p> <p>If you specifiy <code>ALL_MATCHED</code>, Amazon Fraud Detector evaluates all rules and returns the outcomes for all matched rules. You can define and edit the rule mode at the detector version level, when it is in draft status.</p> <p>The default behavior is <code>FIRST_MATCHED</code>.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4662,9 +4662,9 @@ class AsyncFraudDetectorClient:
         """<p>Updates the detector version's description. You can update the metadata for any detector version (<code>DRAFT, ACTIVE,</code> or <code>INACTIVE</code>). </p>
 
         Args:
-            detector_id: <p>The detector ID.</p>
-            detector_version_id: <p>The detector version ID. </p>
-            description: <p>The description.</p>
+            detector_id (str): <p>The detector ID.</p>
+            detector_version_id (str): <p>The detector version ID. </p>
+            description (str): <p>The description.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4718,9 +4718,9 @@ class AsyncFraudDetectorClient:
         """<p>Updates the detector version’s status. You can perform the following promotions or demotions using <code>UpdateDetectorVersionStatus</code>: <code>DRAFT</code> to <code>ACTIVE</code>, <code>ACTIVE</code> to <code>INACTIVE</code>, and <code>INACTIVE</code> to <code>ACTIVE</code>.</p>
 
         Args:
-            detector_id: <p>The detector ID. </p>
-            detector_version_id: <p>The detector version ID. </p>
-            status: <p>The new status.</p> <p>The only supported values are <code>ACTIVE</code> and <code>INACTIVE</code> </p>
+            detector_id (str): <p>The detector ID. </p>
+            detector_version_id (str): <p>The detector version ID. </p>
+            status (capo_frauddetector.types.detector_version_status.DetectorVersionStatus): <p>The new status.</p> <p>The only supported values are <code>ACTIVE</code> and <code>INACTIVE</code> </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4776,10 +4776,10 @@ class AsyncFraudDetectorClient:
         """<p>Updates the specified event with a new label.</p>
 
         Args:
-            event_id: <p>The ID of the event associated with the label to update.</p>
-            event_type_name: <p>The event type of the event associated with the label to update.</p>
-            assigned_label: <p>The new label to assign to the event.</p>
-            label_timestamp: <p>The timestamp associated with the label. The timestamp must be specified using ISO 8601 standard in UTC. </p>
+            event_id (str): <p>The ID of the event associated with the label to update.</p>
+            event_type_name (str): <p>The event type of the event associated with the label to update.</p>
+            assigned_label (str): <p>The new label to assign to the event.</p>
+            label_timestamp (str): <p>The timestamp associated with the label. The timestamp must be specified using ISO 8601 standard in UTC. </p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4845,11 +4845,11 @@ class AsyncFraudDetectorClient:
         """<p> Updates a list. </p>
 
         Args:
-            name: <p> The name of the list to update. </p>
-            elements: <p> One or more list elements to add or replace. If you are providing the elements, make sure to specify the <code>updateMode</code> to use. </p> <p>If you are deleting all elements from the list, use <code>REPLACE</code> for the <code>updateMode</code> and provide an empty list (0 elements).</p>
-            description: <p> The new description. </p>
-            update_mode: <p> The update mode (type). </p> <ul> <li> <p>Use <code>APPEND</code> if you are adding elements to the list.</p> </li> <li> <p>Use <code>REPLACE</code> if you replacing existing elements in the list.</p> </li> <li> <p>Use <code>REMOVE</code> if you are removing elements from the list.</p> </li> </ul>
-            variable_type: <p> The variable type you want to assign to the list. </p> <note> <p>You cannot update a variable type of a list that already has a variable type assigned to it. You can assign a variable type to a list only if the list does not already have a variable type.</p> </note>
+            name (str): <p> The name of the list to update. </p>
+            elements (list[str], optional): <p> One or more list elements to add or replace. If you are providing the elements, make sure to specify the <code>updateMode</code> to use. </p> <p>If you are deleting all elements from the list, use <code>REPLACE</code> for the <code>updateMode</code> and provide an empty list (0 elements).</p>
+            description (str, optional): <p> The new description. </p>
+            update_mode (capo_frauddetector.types.list_update_mode.ListUpdateMode, optional): <p> The update mode (type). </p> <ul> <li> <p>Use <code>APPEND</code> if you are adding elements to the list.</p> </li> <li> <p>Use <code>REPLACE</code> if you replacing existing elements in the list.</p> </li> <li> <p>Use <code>REMOVE</code> if you are removing elements from the list.</p> </li> </ul>
+            variable_type (str, optional): <p> The variable type you want to assign to the list. </p> <note> <p>You cannot update a variable type of a list that already has a variable type assigned to it. You can assign a variable type to a list only if the list does not already have a variable type.</p> </note>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4919,9 +4919,9 @@ class AsyncFraudDetectorClient:
         """<p>Updates model description.</p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_type: <p>The model type.</p>
-            description: <p>The new model description.</p>
+            model_id (str): <p>The model ID.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type.</p>
+            description (str, optional): <p>The new model description.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -4986,12 +4986,12 @@ class AsyncFraudDetectorClient:
         """<p>Updates a model version. Updating a model version retrains an existing model version using updated training data and produces a new minor version of the model. You can update the training data set location and data access role attributes using this action. This action creates and trains a new minor version of the model, for example version 1.01, 1.02, 1.03.</p>
 
         Args:
-            model_id: <p>The model ID.</p>
-            model_type: <p>The model type.</p>
-            major_version_number: <p>The major version number.</p>
-            external_events_detail: <p>The details of the external events data used for training the model version. Required if <code>trainingDataSource</code> is <code>EXTERNAL_EVENTS</code>.</p>
-            ingested_events_detail: <p>The details of the ingested event used for training the model version. Required if your <code>trainingDataSource</code> is <code>INGESTED_EVENTS</code>.</p>
-            tags: <p>A collection of key and value pairs.</p>
+            model_id (str): <p>The model ID.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type.</p>
+            major_version_number (str): <p>The major version number.</p>
+            external_events_detail (capo_frauddetector.types.external_events_detail.ExternalEventsDetail, optional): <p>The details of the external events data used for training the model version. Required if <code>trainingDataSource</code> is <code>EXTERNAL_EVENTS</code>.</p>
+            ingested_events_detail (capo_frauddetector.types.ingested_events_detail.IngestedEventsDetail, optional): <p>The details of the ingested event used for training the model version. Required if your <code>trainingDataSource</code> is <code>INGESTED_EVENTS</code>.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>A collection of key and value pairs.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -5053,10 +5053,10 @@ class AsyncFraudDetectorClient:
         """<p>Updates the status of a model version.</p> <p>You can perform the following status updates:</p> <ol> <li> <p>Change the <code>TRAINING_IN_PROGRESS</code> status to <code>TRAINING_CANCELLED</code>.</p> </li> <li> <p>Change the <code>TRAINING_COMPLETE</code> status to <code>ACTIVE</code>.</p> </li> <li> <p>Change <code>ACTIVE</code> to <code>INACTIVE</code>.</p> </li> </ol>
 
         Args:
-            model_id: <p>The model ID of the model version to update.</p>
-            model_type: <p>The model type.</p>
-            model_version_number: <p>The model version number.</p>
-            status: <p>The model version status.</p>
+            model_id (str): <p>The model ID of the model version to update.</p>
+            model_type (capo_frauddetector.types.model_type_enum.ModelTypeEnum): <p>The model type.</p>
+            model_version_number (str): <p>The model version number.</p>
+            status (capo_frauddetector.types.model_version_status.ModelVersionStatus): <p>The model version status.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -5113,8 +5113,8 @@ class AsyncFraudDetectorClient:
         """<p>Updates a rule's metadata. The description attribute can be updated.</p>
 
         Args:
-            rule: <p>The rule to update.</p>
-            description: <p>The rule description.</p>
+            rule (capo_frauddetector.types.rule.Rule): <p>The rule to update.</p>
+            description (str): <p>The rule description.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -5173,12 +5173,12 @@ class AsyncFraudDetectorClient:
         """<p>Updates a rule version resulting in a new rule version. Updates a rule version resulting in a new rule version (version 1, 2, 3 ...). </p>
 
         Args:
-            rule: <p>The rule to update.</p>
-            description: <p>The description.</p>
-            expression: <p>The rule expression.</p>
-            language: <p>The language.</p>
-            outcomes: <p>The outcomes.</p>
-            tags: <p>The tags to assign to the rule version.</p>
+            rule (capo_frauddetector.types.rule.Rule): <p>The rule to update.</p>
+            description (str, optional): <p>The description.</p>
+            expression (str): <p>The rule expression.</p>
+            language (capo_frauddetector.types.language.Language): <p>The language.</p>
+            outcomes (list[str]): <p>The outcomes.</p>
+            tags (list[capo_frauddetector.types.tag.Tag], optional): <p>The tags to assign to the rule version.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>
@@ -5251,10 +5251,10 @@ class AsyncFraudDetectorClient:
         """<p>Updates a variable.</p>
 
         Args:
-            name: <p>The name of the variable.</p>
-            default_value: <p>The new default value of the variable.</p>
-            description: <p>The new description.</p>
-            variable_type: <p>The variable type. For more information see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>.</p>
+            name (str): <p>The name of the variable.</p>
+            default_value (str, optional): <p>The new default value of the variable.</p>
+            description (str, optional): <p>The new description.</p>
+            variable_type (str, optional): <p>The variable type. For more information see <a href="https://docs.aws.amazon.com/frauddetector/latest/ug/create-a-variable.html#variable-types">Variable types</a>.</p>
 
         Raises:
             capo_frauddetector.errors.access_denied_exception.AccessDeniedException: <p>An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as <code>PutExternalModel</code>, that specifies a role that is not in your account.</p>

@@ -47,9 +47,9 @@ class TaskInstanceResource:
         """<p>Retrieves detailed information about a specific task instance within a workflow run. Task instances represent individual tasks that are executed as part of a workflow in the Amazon Managed Workflows for Apache Airflow Serverless environment. Each task instance runs in an isolated ECS container with dedicated resources and security boundaries. The service tracks task execution state, retry attempts, and provides detailed timing and error information for troubleshooting and monitoring purposes.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
-            task_instance_id: <p>The unique identifier of the task instance to retrieve.</p>
-            run_id: <p>The unique identifier of the workflow run that contains the task instance.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
+            task_instance_id (str): <p>The unique identifier of the task instance to retrieve.</p>
+            run_id (str): <p>The unique identifier of the workflow run that contains the task instance.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -104,10 +104,10 @@ class TaskInstanceResource:
         """<p>Lists all task instances for a specific workflow run, with optional pagination support.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
-            max_results: <p>The maximum number of task instances to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
+            max_results (int, optional): <p>The maximum number of task instances to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -170,9 +170,9 @@ class AsyncTaskInstanceResource:
         """<p>Retrieves detailed information about a specific task instance within a workflow run. Task instances represent individual tasks that are executed as part of a workflow in the Amazon Managed Workflows for Apache Airflow Serverless environment. Each task instance runs in an isolated ECS container with dedicated resources and security boundaries. The service tracks task execution state, retry attempts, and provides detailed timing and error information for troubleshooting and monitoring purposes.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
-            task_instance_id: <p>The unique identifier of the task instance to retrieve.</p>
-            run_id: <p>The unique identifier of the workflow run that contains the task instance.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the task instance.</p>
+            task_instance_id (str): <p>The unique identifier of the task instance to retrieve.</p>
+            run_id (str): <p>The unique identifier of the workflow run that contains the task instance.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -228,10 +228,10 @@ class AsyncTaskInstanceResource:
         """<p>Lists all task instances for a specific workflow run, with optional pagination support.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
-            max_results: <p>The maximum number of task instances to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run for which you want a list of task instances.</p>
+            max_results (int, optional): <p>The maximum number of task instances to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListTaskInstances</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>

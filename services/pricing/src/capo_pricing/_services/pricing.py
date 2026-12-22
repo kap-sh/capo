@@ -196,10 +196,10 @@ class PricingClient:
         """<p>Returns the metadata for one service or a list of the metadata for all services. Use this without a service code to get the service codes for all services. Use it with a service code, such as <code>AmazonEC2</code>, to get information specific to that service, such as the attribute names available for that service. For example, some of the attribute names available for EC2 are <code>volumeType</code>, <code>maxIopsVolume</code>, <code>operation</code>, <code>locationType</code>, and <code>instanceCapacity10xlarge</code>.</p>
 
         Args:
-            service_code: <p>The code for the service whose information you want to retrieve, such as <code>AmazonEC2</code>. You can use the <code>ServiceCode</code> to filter the results in a <code>GetProducts</code> call. To retrieve a list of all services, leave this blank.</p>
-            format_version: <p>The format version that you want the response to be in.</p> <p>Valid values are: <code>aws_v1</code> </p>
-            next_token: <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
-            max_results: <p>The maximum number of results that you want returned in the response.</p>
+            service_code (str, optional): <p>The code for the service whose information you want to retrieve, such as <code>AmazonEC2</code>. You can use the <code>ServiceCode</code> to filter the results in a <code>GetProducts</code> call. To retrieve a list of all services, leave this blank.</p>
+            format_version (str, optional): <p>The format version that you want the response to be in.</p> <p>Valid values are: <code>aws_v1</code> </p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of results that you want returned in the response.</p>
 
         Raises:
             capo_pricing.errors.access_denied_exception.AccessDeniedException: <p>General authentication failure. The request wasn't signed correctly.</p>
@@ -297,10 +297,10 @@ class PricingClient:
         """<p>Returns a list of attribute values. Attributes are similar to the details in a Price List API offer file. For a list of available attributes, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/reading-an-offer.html#pps-defs">Offer File Definitions</a> in the <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html">Billing and Cost Management User Guide</a>.</p>
 
         Args:
-            service_code: <p>The service code for the service whose attributes you want to retrieve. For example, if you want the retrieve an EC2 attribute, use <code>AmazonEC2</code>.</p>
-            attribute_name: <p>The name of the attribute that you want to retrieve the values for, such as <code>volumeType</code>.</p>
-            next_token: <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
-            max_results: <p>The maximum number of results to return in response.</p>
+            service_code (str): <p>The service code for the service whose attributes you want to retrieve. For example, if you want the retrieve an EC2 attribute, use <code>AmazonEC2</code>.</p>
+            attribute_name (str): <p>The name of the attribute that you want to retrieve the values for, such as <code>volumeType</code>.</p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of results to return in response.</p>
 
         Raises:
             capo_pricing.errors.access_denied_exception.AccessDeniedException: <p>General authentication failure. The request wasn't signed correctly.</p>
@@ -391,8 +391,8 @@ class PricingClient:
         """<p> <i> <b>This feature is in preview release and is subject to change. Your use of Amazon Web Services Price List API is subject to the Beta Service Participation terms of the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Section 1.10).</b> </i> </p> <p>This returns the URL that you can retrieve your Price List file from. This URL is based on the <code>PriceListArn</code> and <code>FileFormat</code> that you retrieve from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
 
         Args:
-            price_list_arn: <p>The unique identifier that maps to where your Price List files are located. <code>PriceListArn</code> can be obtained from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
-            file_format: <p>The format that you want to retrieve your Price List files in. The <code>FileFormat</code> can be obtained from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
+            price_list_arn (str): <p>The unique identifier that maps to where your Price List files are located. <code>PriceListArn</code> can be obtained from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
+            file_format (str): <p>The format that you want to retrieve your Price List files in. The <code>FileFormat</code> can be obtained from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
 
         Raises:
             capo_pricing.errors.access_denied_exception.AccessDeniedException: <p>General authentication failure. The request wasn't signed correctly.</p>
@@ -451,11 +451,11 @@ class PricingClient:
         """<p>Returns a list of all products that match the filter criteria.</p>
 
         Args:
-            service_code: <p>The code for the service whose products you want to retrieve. </p>
-            filters: <p>The list of filters that limit the returned products. only products that match all filters are returned.</p>
-            format_version: <p>The format version that you want the response to be in.</p> <p>Valid values are: <code>aws_v1</code> </p>
-            next_token: <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            service_code (str): <p>The code for the service whose products you want to retrieve. </p>
+            filters (list[capo_pricing.types.filter.Filter], optional): <p>The list of filters that limit the returned products. only products that match all filters are returned.</p>
+            format_version (str, optional): <p>The format version that you want the response to be in.</p> <p>Valid values are: <code>aws_v1</code> </p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results that you want to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_pricing.errors.access_denied_exception.AccessDeniedException: <p>General authentication failure. The request wasn't signed correctly.</p>
@@ -551,12 +551,12 @@ class PricingClient:
         """<p> <i> <b>This feature is in preview release and is subject to change. Your use of Amazon Web Services Price List API is subject to the Beta Service Participation terms of the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Section 1.10).</b> </i> </p> <p>This returns a list of Price List references that the requester if authorized to view, given a <code>ServiceCode</code>, <code>CurrencyCode</code>, and an <code>EffectiveDate</code>. Use without a <code>RegionCode</code> filter to list Price List references from all available Amazon Web Services Regions. Use with a <code>RegionCode</code> filter to get the Price List reference that's specific to a specific Amazon Web Services Region. You can use the <code>PriceListArn</code> from the response to get your preferred Price List files through the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetPriceListFileUrl.html">GetPriceListFileUrl</a> API.</p>
 
         Args:
-            service_code: <p>The service code or the Savings Plans service code for the attributes that you want to retrieve. For example, to get the list of applicable Amazon EC2 price lists, use <code>AmazonEC2</code>. For a full list of service codes containing On-Demand and Reserved Instance (RI) pricing, use the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_DescribeServices.html#awscostmanagement-pricing_DescribeServices-request-FormatVersion">DescribeServices</a> API.</p> <p>To retrieve the Reserved Instance and Compute Savings Plans price lists, use <code>ComputeSavingsPlans</code>. </p> <p>To retrieve Machine Learning Savings Plans price lists, use <code>MachineLearningSavingsPlans</code>. </p>
-            effective_date: <p>The date that the Price List file prices are effective from. </p>
-            region_code: <p>This is used to filter the Price List by Amazon Web Services Region. For example, to get the price list only for the <code>US East (N. Virginia)</code> Region, use <code>us-east-1</code>. If nothing is specified, you retrieve price lists for all applicable Regions. The available <code>RegionCode</code> list can be retrieved from <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetAttributeValues.html">GetAttributeValues</a> API.</p>
-            currency_code: <p>The three alphabetical character ISO-4217 currency code that the Price List files are denominated in. </p>
-            next_token: <p>The pagination token that indicates the next set of results that you want to retrieve. </p>
-            max_results: <p>The maximum number of results to return in the response. </p>
+            service_code (str): <p>The service code or the Savings Plans service code for the attributes that you want to retrieve. For example, to get the list of applicable Amazon EC2 price lists, use <code>AmazonEC2</code>. For a full list of service codes containing On-Demand and Reserved Instance (RI) pricing, use the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_DescribeServices.html#awscostmanagement-pricing_DescribeServices-request-FormatVersion">DescribeServices</a> API.</p> <p>To retrieve the Reserved Instance and Compute Savings Plans price lists, use <code>ComputeSavingsPlans</code>. </p> <p>To retrieve Machine Learning Savings Plans price lists, use <code>MachineLearningSavingsPlans</code>. </p>
+            effective_date (datetime.datetime): <p>The date that the Price List file prices are effective from. </p>
+            region_code (str, optional): <p>This is used to filter the Price List by Amazon Web Services Region. For example, to get the price list only for the <code>US East (N. Virginia)</code> Region, use <code>us-east-1</code>. If nothing is specified, you retrieve price lists for all applicable Regions. The available <code>RegionCode</code> list can be retrieved from <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetAttributeValues.html">GetAttributeValues</a> API.</p>
+            currency_code (str): <p>The three alphabetical character ISO-4217 currency code that the Price List files are denominated in. </p>
+            next_token (str, optional): <p>The pagination token that indicates the next set of results that you want to retrieve. </p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. </p>
 
         Raises:
             capo_pricing.errors.access_denied_exception.AccessDeniedException: <p>General authentication failure. The request wasn't signed correctly.</p>

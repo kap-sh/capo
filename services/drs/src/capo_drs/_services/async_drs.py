@@ -416,7 +416,7 @@ class AsyncdrsClient:
         """<p>Cancels an in-progress Recovery Plan execution. Remaining steps are skipped.</p>
 
         Args:
-            recovery_plan_execution_arn: <p>The ARN of the Recovery Plan execution to cancel.</p>
+            recovery_plan_execution_arn (str): <p>The ARN of the Recovery Plan execution to cancel.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -483,8 +483,8 @@ class AsyncdrsClient:
         """<p>Create an extended source server in the target Account based on the source server in staging account.</p>
 
         Args:
-            source_server_arn: <p>This defines the ARN of the source server in staging Account based on which you want to create an extended source server.</p>
-            tags: <p>A list of tags associated with the extended source server.</p>
+            source_server_arn (str): <p>This defines the ARN of the source server in staging Account based on which you want to create an extended source server.</p>
+            tags (dict[str, str], optional): <p>A list of tags associated with the extended source server.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -573,8 +573,8 @@ class AsyncdrsClient:
         """<p>Creates a step in a Recovery Plan. A step is either <code>SERVER</code> type (servers to recover in parallel) or <code>WAIT</code> type (timed pause between steps).</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to add the step to.</p>
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to add the step to.</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -683,7 +683,7 @@ class AsyncdrsClient:
         """<p>Deletes a Recovery Plan. Cannot delete a plan that has an execution in a non-terminal status (<code>CREATED</code>, <code>IN_PROGRESS</code>).</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to delete.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to delete.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -735,7 +735,7 @@ class AsyncdrsClient:
         """<p>Deletes a Recovery Plan execution record. Must be in a terminal status.</p>
 
         Args:
-            recovery_plan_execution_arn: <p>The ARN of the Recovery Plan execution to delete.</p>
+            recovery_plan_execution_arn (str): <p>The ARN of the Recovery Plan execution to delete.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -787,7 +787,7 @@ class AsyncdrsClient:
         """<p>Deletes a step from a Recovery Plan.</p>
 
         Args:
-            recovery_plan_step_arn: <p>The ARN of the Recovery Plan step to delete.</p>
+            recovery_plan_step_arn (str): <p>The ARN of the Recovery Plan step to delete.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -839,7 +839,7 @@ class AsyncdrsClient:
         """<p>Gets a Recovery Plan by ARN.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to retrieve.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -898,7 +898,7 @@ class AsyncdrsClient:
         """<p>Gets the details of a Recovery Plan execution.</p>
 
         Args:
-            recovery_plan_execution_arn: <p>The ARN of the Recovery Plan execution.</p>
+            recovery_plan_execution_arn (str): <p>The ARN of the Recovery Plan execution.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -959,7 +959,7 @@ class AsyncdrsClient:
         """<p>Gets the details of a step within a Recovery Plan execution.</p>
 
         Args:
-            recovery_plan_execution_step_arn: <p>The ARN of the execution step.</p>
+            recovery_plan_execution_step_arn (str): <p>The ARN of the execution step.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1010,7 +1010,7 @@ class AsyncdrsClient:
         """<p>Gets a Recovery Plan step by ARN.</p>
 
         Args:
-            recovery_plan_step_arn: <p>The ARN of the Recovery Plan step to retrieve.</p>
+            recovery_plan_step_arn (str): <p>The ARN of the Recovery Plan step to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1106,9 +1106,9 @@ class AsyncdrsClient:
         """<p>Returns a list of source servers on a staging account that are extensible, which means that: a. The source server is not already extended into this Account. b. The source server on the Account we’re reading from is not an extension of another source server. </p>
 
         Args:
-            staging_account_id: <p>The Id of the staging Account to retrieve extensible source servers from.</p>
-            max_results: <p>The maximum number of extensible source servers to retrieve.</p>
-            next_token: <p>The token of the next extensible source server to retrieve.</p>
+            staging_account_id (str): <p>The Id of the staging Account to retrieve extensible source servers from.</p>
+            max_results (int, optional): <p>The maximum number of extensible source servers to retrieve.</p>
+            next_token (str, optional): <p>The token of the next extensible source server to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1207,9 +1207,9 @@ class AsyncdrsClient:
         """<p>Lists resource launch actions.</p>
 
         Args:
-            filters: <p>Filters to apply when listing resource launch actions.</p>
-            max_results: <p>Maximum amount of items to return when listing resource launch actions.</p>
-            next_token: <p>Next token to use when listing resource launch actions.</p>
+            filters (capo_drs.types.launch_actions_request_filters.LaunchActionsRequestFilters, optional): <p>Filters to apply when listing resource launch actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing resource launch actions.</p>
+            next_token (str, optional): <p>Next token to use when listing resource launch actions.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -1298,10 +1298,10 @@ class AsyncdrsClient:
         """<p>Lists executions of Recovery Plans, optionally filtered by plan or status.</p>
 
         Args:
-            recovery_plan_arn: <p>Filter executions by Recovery Plan ARN.</p>
-            status: <p>Filter executions by status.</p>
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            recovery_plan_arn (str, optional): <p>Filter executions by Recovery Plan ARN.</p>
+            status (str, optional): <p>Filter executions by status.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1390,10 +1390,10 @@ class AsyncdrsClient:
         """<p>Lists all steps within a Recovery Plan execution.</p>
 
         Args:
-            recovery_plan_execution_arn: <p>The ARN of the Recovery Plan execution.</p>
-            filter: <p>Filters for listing execution steps.</p>
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            recovery_plan_execution_arn (str): <p>The ARN of the Recovery Plan execution.</p>
+            filter (capo_drs.types.list_recovery_plan_execution_steps_filter.ListRecoveryPlanExecutionStepsFilter, optional): <p>Filters for listing execution steps.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1479,8 +1479,8 @@ class AsyncdrsClient:
         """<p>Lists all Recovery Plans in the account.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1558,9 +1558,9 @@ class AsyncdrsClient:
         """<p>Lists all steps in a Recovery Plan.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan.</p>
-            max_results: <p>Maximum number of results to return.</p>
-            next_token: <p>The token for the next page of results.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1640,8 +1640,8 @@ class AsyncdrsClient:
         """<p>Returns an array of staging accounts for existing extended source servers.</p>
 
         Args:
-            max_results: <p>The maximum number of staging Accounts to retrieve.</p>
-            next_token: <p>The token of the next staging Account to retrieve.</p>
+            max_results (int, optional): <p>The maximum number of staging Accounts to retrieve.</p>
+            next_token (str, optional): <p>The token of the next staging Account to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1715,7 +1715,7 @@ class AsyncdrsClient:
         """<p>List all tags for your Elastic Disaster Recovery resources.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource whose tags should be returned.</p>
+            resource_arn (str): <p>The ARN of the resource whose tags should be returned.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1787,9 +1787,9 @@ class AsyncdrsClient:
         """<p>Puts a resource launch action.</p>
 
         Args:
-            action_code: <p>Launch action code.</p>
-            optional: <p>Whether the launch will not be marked as failed if this action fails.</p>
-            active: <p>Whether the launch action is active.</p>
+            action_code (str): <p>Launch action code.</p>
+            optional (bool): <p>Whether the launch will not be marked as failed if this action fails.</p>
+            active (bool): <p>Whether the launch action is active.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1852,8 +1852,8 @@ class AsyncdrsClient:
         """<p>Reorders steps in a Recovery Plan. Accepts a complete ordered list of step ARNs.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan.</p>
-            ordered_step_arns: <p>Ordered list of all step ARNs representing the desired sequence.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan.</p>
+            ordered_step_arns (list[str]): <p>Ordered list of all step ARNs representing the desired sequence.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1906,7 +1906,7 @@ class AsyncdrsClient:
         """<p>Retries a failed <code>SERVER</code> type execution step.</p>
 
         Args:
-            recovery_plan_execution_step_arn: <p>The ARN of the execution step to retry.</p>
+            recovery_plan_execution_step_arn (str): <p>The ARN of the execution step to retry.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1959,8 +1959,8 @@ class AsyncdrsClient:
         """<p>Adds or overwrites only the specified tags for the specified Elastic Disaster Recovery resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.</p>
 
         Args:
-            resource_arn: <p>ARN of the resource for which tags are to be added or updated.</p>
-            tags: <p>Array of tags to be added or updated.</p>
+            resource_arn (str): <p>ARN of the resource for which tags are to be added or updated.</p>
+            tags (dict[str, str]): <p>Array of tags to be added or updated.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2018,8 +2018,8 @@ class AsyncdrsClient:
         """<p>Deletes the specified set of tags from the specified set of Elastic Disaster Recovery resources.</p>
 
         Args:
-            resource_arn: <p>ARN of the resource for which tags are to be removed.</p>
-            tag_keys: <p>Array of tags to be removed.</p>
+            resource_arn (str): <p>ARN of the resource for which tags are to be removed.</p>
+            tag_keys (list[str]): <p>Array of tags to be removed.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2080,7 +2080,7 @@ class AsyncdrsClient:
         """<p>Updates a Recovery Plan's name or description.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to update.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to update.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2153,10 +2153,10 @@ class AsyncdrsClient:
         """<p>Updates an execution step. Supports two actions: (1) skip a step that is in <code>NOT_STARTED</code> or <code>FAILED</code> status; (2) update the wait duration of a <code>WAIT</code> type step that is in <code>NOT_STARTED</code> status.</p>
 
         Args:
-            recovery_plan_execution_step_arn: <p>The ARN of the execution step to update.</p>
-            status: Only SKIPPED is accepted. Step must be in NOT_STARTED or FAILED status.
-            servers: Full replacement of the server list. Only allowed when the step is in NOT_STARTED status (Server type steps only).
-            wait_duration_minutes: Updated wait duration. Only allowed when the step is in NOT_STARTED status (Wait type steps only).
+            recovery_plan_execution_step_arn (str): <p>The ARN of the execution step to update.</p>
+            status (str, optional): Only SKIPPED is accepted. Step must be in NOT_STARTED or FAILED status.
+            servers (list[capo_drs.types.recovery_plan_server.RecoveryPlanServer], optional): Full replacement of the server list. Only allowed when the step is in NOT_STARTED status (Server type steps only).
+            wait_duration_minutes (int, optional): Updated wait duration. Only allowed when the step is in NOT_STARTED status (Wait type steps only).
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2220,7 +2220,7 @@ class AsyncdrsClient:
         """<p>Updates a Recovery Plan step's name or configuration. Step type is immutable.</p>
 
         Args:
-            recovery_plan_step_arn: <p>The ARN of the Recovery Plan step to update.</p>
+            recovery_plan_step_arn (str): <p>The ARN of the Recovery Plan step to update.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2276,7 +2276,7 @@ class AsyncdrsClient:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>The ID of the Job to be deleted.</p>
+            job_id (str): <p>The ID of the Job to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2330,9 +2330,9 @@ class AsyncdrsClient:
         """<p>Returns a list of Jobs. Use the JobsID and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDataTime - latest date first. Jobs are created by the StartRecovery, TerminateRecoveryInstances and StartFailbackLaunch APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Jobs.</p>
-            max_results: <p>Maximum number of Jobs to retrieve.</p>
-            next_token: <p>The token of the next Job to retrieve.</p>
+            filters (capo_drs.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>A set of filters by which to return Jobs.</p>
+            max_results (int, optional): <p>Maximum number of Jobs to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2425,9 +2425,9 @@ class AsyncdrsClient:
         """<p>Retrieves a detailed Job log with pagination.</p>
 
         Args:
-            job_id: <p>The ID of the Job for which Job log items will be retrieved.</p>
-            max_results: <p>Maximum number of Job log items to retrieve.</p>
-            next_token: <p>The token of the next Job log items to retrieve.</p>
+            job_id (str): <p>The ID of the Job for which Job log items will be retrieved.</p>
+            max_results (int, optional): <p>Maximum number of Job log items to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Job log items to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2519,16 +2519,16 @@ class AsyncdrsClient:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2635,16 +2635,16 @@ class AsyncdrsClient:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private IP.</p>
-            copy_tags: <p>Copy tags.</p>
-            licensing: <p>Licensing.</p>
-            export_bucket_arn: <p>S3 bucket ARN to export Source Network templates.</p>
-            post_launch_enabled: <p>Whether we want to activate post-launch actions.</p>
-            launch_into_source_instance: <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private IP.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>Licensing.</p>
+            export_bucket_arn (str, optional): <p>S3 bucket ARN to export Source Network templates.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to activate post-launch actions.</p>
+            launch_into_source_instance (bool, optional): <p>DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2727,7 +2727,7 @@ class AsyncdrsClient:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>The ID of the Launch Configuration Template to be deleted.</p>
+            launch_configuration_template_id (str): <p>The ID of the Launch Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2781,9 +2781,9 @@ class AsyncdrsClient:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>The token of the next Launch Configuration Template to retrieve.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>The token of the next Launch Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2883,9 +2883,9 @@ class AsyncdrsClient:
         """<p>Lists all Recovery Instances or multiple Recovery Instances by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Recovery Instances.</p>
-            max_results: <p>Maximum number of Recovery Instances to retrieve.</p>
-            next_token: <p>The token of the next Recovery Instance to retrieve.</p>
+            filters (capo_drs.types.describe_recovery_instances_request_filters.DescribeRecoveryInstancesRequestFilters, optional): <p>A set of filters by which to return Recovery Instances.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Instances to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Instance to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2976,7 +2976,7 @@ class AsyncdrsClient:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to be deleted.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to be deleted.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3024,7 +3024,7 @@ class AsyncdrsClient:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance to disconnect.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance to disconnect.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3073,7 +3073,7 @@ class AsyncdrsClient:
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance whose failback replication configuration should be returned.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3122,7 +3122,7 @@ class AsyncdrsClient:
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance that we want to reverse the replication for.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3174,7 +3174,7 @@ class AsyncdrsClient:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance we want to stop failback for.</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance we want to stop failback for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3229,11 +3229,11 @@ class AsyncdrsClient:
         """<p>Allows you to update the failback replication configuration of a Recovery Instance by ID.</p>
 
         Args:
-            recovery_instance_id: <p>The ID of the Recovery Instance.</p>
-            name: <p>The name of the Failback Replication Configuration.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
-            use_private_ip: <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            recovery_instance_id (str): <p>The ID of the Recovery Instance.</p>
+            name (str, optional): <p>The name of the Failback Replication Configuration.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Recovery Instance in Mbps.</p>
+            use_private_ip (bool, optional): <p>Whether to use Private IP for the failback replication of the Recovery Instance.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3290,8 +3290,8 @@ class AsyncdrsClient:
         """<p>Initiates a Job for launching the machine that is being failed back to from the specified Recovery Instance. This will run conversion on the failback client and will reboot your machine, thus completing the failback process.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
-            tags: <p>The tags to be associated with the failback launch Job.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instance whose failback launch we want to request.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the failback launch Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3365,7 +3365,7 @@ class AsyncdrsClient:
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>
 
         Args:
-            recovery_instance_i_ds: <p>The IDs of the Recovery Instances that should be terminated.</p>
+            recovery_instance_i_ds (list[str]): <p>The IDs of the Recovery Instances that should be terminated.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3436,8 +3436,8 @@ class AsyncdrsClient:
         """<p>Creates a Recovery Plan to orchestrate multi-server disaster recovery.</p>
 
         Args:
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            tags: <p>The tags to apply to the Recovery Plan.</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3523,11 +3523,11 @@ class AsyncdrsClient:
         """<p>Starts executing a Recovery Plan in <code>DRILL</code> or <code>RECOVERY</code> mode. A plan cannot have more than one execution in a non-terminal status at a time.</p>
 
         Args:
-            recovery_plan_arn: <p>The ARN of the Recovery Plan to execute.</p>
-            mode: <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
-            client_token: <p>A unique string provided to ensure request idempotency.</p>
-            source_servers: <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
-            tags: <p>The tags to apply to the Recovery Plan execution.</p>
+            recovery_plan_arn (str): <p>The ARN of the Recovery Plan to execute.</p>
+            mode (str): <p>The execution mode (<code>DRILL</code> or <code>RECOVERY</code>).</p>
+            client_token (str, optional): <p>A unique string provided to ensure request idempotency.</p>
+            source_servers (list[capo_drs.types.recovery_plan_execution_source_server.RecoveryPlanExecutionSourceServer], optional): <p>Optional list of source servers with specific recovery snapshots. If not provided, the latest snapshot is used for each server.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Recovery Plan execution.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3638,22 +3638,22 @@ class AsyncdrsClient:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            tags: <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            staging_area_subnet_id (str): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str]): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule]): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Replication Configuration Template resource.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3788,23 +3788,23 @@ class AsyncdrsClient:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>The Replication Configuration Template ID.</p>
-            arn: <p>The Replication Configuration Template ARN.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            replication_configuration_template_id (str): <p>The Replication Configuration Template ID.</p>
+            arn (str, optional): <p>The Replication Configuration Template ARN.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3918,7 +3918,7 @@ class AsyncdrsClient:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>The ID of the Replication Configuration Template to be deleted.</p>
+            replication_configuration_template_id (str): <p>The ID of the Replication Configuration Template to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3974,9 +3974,9 @@ class AsyncdrsClient:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by Source Server IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
-            max_results: <p>Maximum number of Replication Configuration Templates to retrieve.</p>
-            next_token: <p>The token of the next Replication Configuration Template to retrieve.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>The IDs of the Replication Configuration Templates to retrieve. An empty list means all Replication Configuration Templates.</p>
+            max_results (int, optional): <p>Maximum number of Replication Configuration Templates to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Replication Configuration Template to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4076,10 +4076,10 @@ class AsyncdrsClient:
         """<p>Create a new Source Network resource for a provided VPC ID.</p>
 
         Args:
-            vpc_id: <p>Which VPC ID to protect.</p>
-            origin_account_id: <p>Account containing the VPC to protect.</p>
-            origin_region: <p>Region containing the VPC to protect.</p>
-            tags: <p>A set of tags to be associated with the Source Network resource.</p>
+            vpc_id (str): <p>Which VPC ID to protect.</p>
+            origin_account_id (str): <p>Account containing the VPC to protect.</p>
+            origin_region (str): <p>Region containing the VPC to protect.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Source Network resource.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4143,7 +4143,7 @@ class AsyncdrsClient:
         """<p>Delete Source Network resource.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to delete.</p>
+            source_network_id (str): <p>ID of the Source Network to delete.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4199,9 +4199,9 @@ class AsyncdrsClient:
         """<p>Lists all Source Networks or multiple Source Networks filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Networks.</p>
-            max_results: <p>Maximum number of Source Networks to retrieve.</p>
-            next_token: <p>The token of the next Source Networks to retrieve.</p>
+            filters (capo_drs.types.describe_source_networks_request_filters.DescribeSourceNetworksRequestFilters, optional): <p>A set of filters by which to return Source Networks.</p>
+            max_results (int, optional): <p>Maximum number of Source Networks to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Networks to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4293,8 +4293,8 @@ class AsyncdrsClient:
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to associate with CloudFormation template.</p>
-            cfn_stack_name: <p>CloudFormation template to associate with a Source Network.</p>
+            source_network_id (str): <p>The Source Network ID to associate with CloudFormation template.</p>
+            cfn_stack_name (str): <p>CloudFormation template to associate with a Source Network.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4374,7 +4374,7 @@ class AsyncdrsClient:
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
+            source_network_id (str): <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4425,7 +4425,7 @@ class AsyncdrsClient:
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to replicate.</p>
+            source_network_id (str): <p>ID of the Source Network to replicate.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4487,7 +4487,7 @@ class AsyncdrsClient:
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to stop replication.</p>
+            source_network_id (str): <p>ID of the Source Network to stop replication.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4552,9 +4552,9 @@ class AsyncdrsClient:
         """<p>Deploy VPC for the specified Source Network and modify launch templates to use this network. The VPC will be deployed using a dedicated CloudFormation stack.</p>
 
         Args:
-            source_networks: <p>The Source Networks that we want to start a Recovery Job for.</p>
-            deploy_as_new: <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
-            tags: <p>The tags to be associated with the Source Network recovery Job.</p>
+            source_networks (list[capo_drs.types.start_source_network_recovery_request_network_entry.StartSourceNetworkRecoveryRequestNetworkEntry]): <p>The Source Networks that we want to start a Recovery Job for.</p>
+            deploy_as_new (bool, optional): <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Source Network recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4636,7 +4636,7 @@ class AsyncdrsClient:
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to be deleted.</p>
+            source_server_id (str): <p>The ID of the Source Server to be deleted.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4694,9 +4694,9 @@ class AsyncdrsClient:
         """<p>Lists all Source Servers or multiple Source Servers filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Servers.</p>
-            max_results: <p>Maximum number of Source Servers to retrieve.</p>
-            next_token: <p>The token of the next Source Server to retrieve.</p>
+            filters (capo_drs.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>A set of filters by which to return Source Servers.</p>
+            max_results (int, optional): <p>Maximum number of Source Servers to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Server to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4797,11 +4797,11 @@ class AsyncdrsClient:
         """<p>Lists all Recovery Snapshots for a single Source Server.</p>
 
         Args:
-            source_server_id: <p>Filter Recovery Snapshots by Source Server ID.</p>
-            filters: <p>A set of filters by which to return Recovery Snapshots.</p>
-            order: <p>The sorted ordering by which to return Recovery Snapshots.</p>
-            max_results: <p>Maximum number of Recovery Snapshots to retrieve.</p>
-            next_token: <p>The token of the next Recovery Snapshot to retrieve.</p>
+            source_server_id (str): <p>Filter Recovery Snapshots by Source Server ID.</p>
+            filters (capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters, optional): <p>A set of filters by which to return Recovery Snapshots.</p>
+            order (str, optional): <p>The sorted ordering by which to return Recovery Snapshots.</p>
+            max_results (int, optional): <p>Maximum number of Recovery Snapshots to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Recovery Snapshot to retrieve.</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4893,7 +4893,7 @@ class AsyncdrsClient:
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to disconnect.</p>
+            source_server_id (str): <p>The ID of the Source Server to disconnect.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -4949,7 +4949,7 @@ class AsyncdrsClient:
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -4998,7 +4998,7 @@ class AsyncdrsClient:
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Serve for this Replication Configuration.r</p>
+            source_server_id (str): <p>The ID of the Source Serve for this Replication Configuration.r</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5058,7 +5058,7 @@ class AsyncdrsClient:
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server whose data replication should be retried.</p>
+            source_server_id (str): <p>The ID of the Source Server whose data replication should be retried.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -5114,7 +5114,7 @@ class AsyncdrsClient:
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to start replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to start replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5172,7 +5172,7 @@ class AsyncdrsClient:
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server to stop replication for.</p>
+            source_server_id (str): <p>The ID of the Source Server to stop replication for.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5245,16 +5245,16 @@ class AsyncdrsClient:
         """<p>Updates a LaunchConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
-            name: <p>The name of the launch configuration.</p>
-            launch_disposition: <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
-            target_instance_type_right_sizing_method: <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
-            copy_private_ip: <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
-            copy_tags: <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
-            licensing: <p>The licensing configuration to be used for this launch configuration.</p>
-            post_launch_enabled: <p>Whether we want to enable post-launch actions for the Source Server.</p>
-            launch_into_instance_properties: <p>Launch into existing instance properties.</p>
-            recovery_mode: <p>Recovery mode.</p>
+            source_server_id (str): <p>The ID of the Source Server that we want to retrieve a Launch Configuration for.</p>
+            name (str, optional): <p>The name of the launch configuration.</p>
+            launch_disposition (str, optional): <p>The state of the Recovery Instance in EC2 after the recovery operation.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Whether Elastic Disaster Recovery should try to automatically choose the instance type that best matches the OS, CPU, and RAM of your Source Server.</p>
+            copy_private_ip (bool, optional): <p>Whether we should copy the Private IP of the Source Server to the Recovery Instance.</p>
+            copy_tags (bool, optional): <p>Whether we want to copy the tags of the Source Server to the EC2 machine of the Recovery Instance.</p>
+            licensing (capo_drs.types.licensing.Licensing, optional): <p>The licensing configuration to be used for this launch configuration.</p>
+            post_launch_enabled (bool, optional): <p>Whether we want to enable post-launch actions for the Source Server.</p>
+            launch_into_instance_properties (capo_drs.types.launch_into_instance_properties.LaunchIntoInstanceProperties, optional): <p>Launch into existing instance properties.</p>
+            recovery_mode (str, optional): <p>Recovery mode.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5358,24 +5358,24 @@ class AsyncdrsClient:
         """<p>Allows you to update a ReplicationConfiguration by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>The ID of the Source Server for this Replication Configuration.</p>
-            name: <p>The name of the Replication Configuration.</p>
-            staging_area_subnet_id: <p>The subnet to be used by the replication staging area.</p>
-            associate_default_security_group: <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
-            replication_servers_security_groups_i_ds: <p>The security group IDs that will be used by the replication server.</p>
-            replication_server_instance_type: <p>The instance type to be used for the replication server.</p>
-            use_dedicated_replication_server: <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
-            default_large_staging_disk_type: <p>The Staging Disk EBS volume type to be used during replication.</p>
-            replicated_disks: <p>The configuration of the disks of the Source Server to be replicated.</p>
-            ebs_encryption: <p>The type of EBS encryption to be used during replication.</p>
-            ebs_encryption_key_arn: <p>The ARN of the EBS encryption key to be used during replication.</p>
-            bandwidth_throttling: <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
-            data_plane_routing: <p>The data plane routing mechanism that will be used for replication.</p>
-            create_public_ip: <p>Whether to create a Public IP for the Recovery Instance by default.</p>
-            staging_area_tags: <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
-            pit_policy: <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
-            auto_replicate_new_disks: <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
-            internet_protocol: <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
+            source_server_id (str): <p>The ID of the Source Server for this Replication Configuration.</p>
+            name (str, optional): <p>The name of the Replication Configuration.</p>
+            staging_area_subnet_id (str, optional): <p>The subnet to be used by the replication staging area.</p>
+            associate_default_security_group (bool, optional): <p>Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>The security group IDs that will be used by the replication server.</p>
+            replication_server_instance_type (str, optional): <p>The instance type to be used for the replication server.</p>
+            use_dedicated_replication_server (bool, optional): <p>Whether to use a dedicated Replication Server in the replication staging area.</p>
+            default_large_staging_disk_type (str, optional): <p>The Staging Disk EBS volume type to be used during replication.</p>
+            replicated_disks (list[capo_drs.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>The configuration of the disks of the Source Server to be replicated.</p>
+            ebs_encryption (str, optional): <p>The type of EBS encryption to be used during replication.</p>
+            ebs_encryption_key_arn (str, optional): <p>The ARN of the EBS encryption key to be used during replication.</p>
+            bandwidth_throttling (int, optional): <p>Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.</p>
+            data_plane_routing (str, optional): <p>The data plane routing mechanism that will be used for replication.</p>
+            create_public_ip (bool, optional): <p>Whether to create a Public IP for the Recovery Instance by default.</p>
+            staging_area_tags (dict[str, str], optional): <p>A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.</p>
+            pit_policy (list[capo_drs.types.pit_policy_rule.PITPolicyRule], optional): <p>The Point in time (PIT) policy to manage snapshots taken during replication.</p>
+            auto_replicate_new_disks (bool, optional): <p>Whether to allow the AWS replication agent to automatically replicate newly added disks.</p>
+            internet_protocol (str, optional): <p>Which version of the Internet Protocol to use for replication of data. (IPv4 or IPv6)</p>
 
         Raises:
             capo_drs.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5492,9 +5492,9 @@ class AsyncdrsClient:
         """<p>Launches Recovery Instances for the specified Source Servers. For each Source Server you may choose a point in time snapshot to launch from, or use an on demand snapshot.</p>
 
         Args:
-            source_servers: <p>The Source Servers that we want to start a Recovery Job for.</p>
-            is_drill: <p>Whether this Source Server Recovery operation is a drill or not.</p>
-            tags: <p>The tags to be associated with the Recovery Job.</p>
+            source_servers (list[capo_drs.types.start_recovery_request_source_server.StartRecoveryRequestSourceServer]): <p>The Source Servers that we want to start a Recovery Job for.</p>
+            is_drill (bool, optional): <p>Whether this Source Server Recovery operation is a drill or not.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

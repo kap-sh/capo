@@ -74,12 +74,12 @@ class InstanceResource:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain instance by applying KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a CreateInstance request, Amazon Web Services Supply Chain immediately returns the instance resource, instance ID, and the initializing state while simultaneously creating all required Amazon Web Services resources for an instance creation. You can use GetInstance to check the status of the instance. If the instance results in an unhealthy state, you need to check the error message, delete the current instance, and recreate a new one based on the mitigation from the error message.</p>
 
         Args:
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
-            kms_key_arn: <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
-            web_app_dns_domain: <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
-            tags: <p>The Amazon Web Services tags of an instance to be created.</p>
-            client_token: <p>The client token for idempotency.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
+            kms_key_arn (str, optional): <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
+            web_app_dns_domain (str, optional): <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
+            tags (dict[str, str], optional): <p>The Amazon Web Services tags of an instance to be created.</p>
+            client_token (str, optional): <p>The client token for idempotency.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -149,7 +149,7 @@ class InstanceResource:
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -214,9 +214,9 @@ class InstanceResource:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain instance description by providing all the relevant information such as account ID, instance ID and so on without using the AWS console.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -276,7 +276,7 @@ class InstanceResource:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -343,10 +343,10 @@ class InstanceResource:
         """<p>List all Amazon Web Services Supply Chain instances for a specific account. Enables you to programmatically list all Amazon Web Services Supply Chain instances based on their account ID, instance name, and state of the instance (active or delete).</p>
 
         Args:
-            next_token: <p>The pagination token to fetch the next page of instances.</p>
-            max_results: <p>Specify the maximum number of instances to fetch in this paginated request.</p>
-            instance_name_filter: <p>The filter to ListInstances based on their names.</p>
-            instance_state_filter: <p>The filter to ListInstances based on their state.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of instances.</p>
+            max_results (int, optional): <p>Specify the maximum number of instances to fetch in this paginated request.</p>
+            instance_name_filter (list[str], optional): <p>The filter to ListInstances based on their names.</p>
+            instance_state_filter (list[capo_supplychain.types.instance_state.InstanceState], optional): <p>The filter to ListInstances based on their state.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -435,12 +435,12 @@ class AsyncInstanceResource:
         """<p>Enables you to programmatically create an Amazon Web Services Supply Chain instance by applying KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a CreateInstance request, Amazon Web Services Supply Chain immediately returns the instance resource, instance ID, and the initializing state while simultaneously creating all required Amazon Web Services resources for an instance creation. You can use GetInstance to check the status of the instance. If the instance results in an unhealthy state, you need to check the error message, delete the current instance, and recreate a new one based on the mitigation from the error message.</p>
 
         Args:
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
-            kms_key_arn: <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
-            web_app_dns_domain: <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
-            tags: <p>The Amazon Web Services tags of an instance to be created.</p>
-            client_token: <p>The client token for idempotency.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
+            kms_key_arn (str, optional): <p>The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon Web Services owned KMS key. If you don't provide anything here, AWS Supply Chain uses the Amazon Web Services owned KMS key.</p>
+            web_app_dns_domain (str, optional): <p>The DNS subdomain of the web app. This would be "example" in the URL "example.scn.global.on.aws". You can set this to a custom value, as long as the domain isn't already being used by someone else. The name may only include alphanumeric characters and hyphens.</p>
+            tags (dict[str, str], optional): <p>The Amazon Web Services tags of an instance to be created.</p>
+            client_token (str, optional): <p>The client token for idempotency.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -511,7 +511,7 @@ class AsyncInstanceResource:
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -577,9 +577,9 @@ class AsyncInstanceResource:
         """<p>Enables you to programmatically update an Amazon Web Services Supply Chain instance description by providing all the relevant information such as account ID, instance ID and so on without using the AWS console.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            instance_name: <p>The AWS Supply Chain instance name.</p>
-            instance_description: <p>The AWS Supply Chain instance description.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            instance_name (str, optional): <p>The AWS Supply Chain instance name.</p>
+            instance_description (str, optional): <p>The AWS Supply Chain instance description.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -640,7 +640,7 @@ class AsyncInstanceResource:
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -708,10 +708,10 @@ class AsyncInstanceResource:
         """<p>List all Amazon Web Services Supply Chain instances for a specific account. Enables you to programmatically list all Amazon Web Services Supply Chain instances based on their account ID, instance name, and state of the instance (active or delete).</p>
 
         Args:
-            next_token: <p>The pagination token to fetch the next page of instances.</p>
-            max_results: <p>Specify the maximum number of instances to fetch in this paginated request.</p>
-            instance_name_filter: <p>The filter to ListInstances based on their names.</p>
-            instance_state_filter: <p>The filter to ListInstances based on their state.</p>
+            next_token (str, optional): <p>The pagination token to fetch the next page of instances.</p>
+            max_results (int, optional): <p>Specify the maximum number of instances to fetch in this paginated request.</p>
+            instance_name_filter (list[str], optional): <p>The filter to ListInstances based on their names.</p>
+            instance_state_filter (list[capo_supplychain.types.instance_state.InstanceState], optional): <p>The filter to ListInstances based on their state.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>

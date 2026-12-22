@@ -210,7 +210,7 @@ class AsyncTrustedAdvisorClient:
         """<p>Update one or more exclusion statuses for a list of recommendation resources. This API supports up to 25 unique recommendation resource ARNs per request. This API currently doesn't support prioritized recommendation resources. This API updates global recommendations, eliminating the need to call the API in each AWS Region. After submitting an exclusion update, note that it might take a few minutes for the changes to be reflected in the system.</p>
 
         Args:
-            recommendation_resource_exclusions: <p>A list of recommendation resource ARNs and exclusion status to update</p>
+            recommendation_resource_exclusions (list[capo_trustedadvisor.types.recommendation_resource_exclusion.RecommendationResourceExclusion]): <p>A list of recommendation resource ARNs and exclusion status to update</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -266,7 +266,7 @@ class AsyncTrustedAdvisorClient:
         """<p>Get a specific recommendation within an AWS Organizations organization. This API supports only prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
 
         Args:
-            organization_recommendation_identifier: <p>The Recommendation identifier</p>
+            organization_recommendation_identifier (str): <p>The Recommendation identifier</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -336,8 +336,8 @@ class AsyncTrustedAdvisorClient:
         """<p>Get a specific Recommendation. This API provides global recommendations, eliminating the need to call the API in each AWS Region.</p>
 
         Args:
-            recommendation_identifier: <p>The Recommendation identifier</p>
-            language: <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
+            recommendation_identifier (str): <p>The Recommendation identifier</p>
+            language (capo_trustedadvisor.types.recommendation_language.RecommendationLanguage, optional): <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -419,12 +419,12 @@ class AsyncTrustedAdvisorClient:
         """<p>List a filterable set of Checks. This API provides global recommendations, eliminating the need to call the API in each AWS Region.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            pillar: <p>The pillar of the check</p>
-            aws_service: <p>The aws service associated with the check</p>
-            source: <p>The source of the check</p>
-            language: <p>The ISO 639-1 code for the language that you want your checks to appear in.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            pillar (capo_trustedadvisor.types.recommendation_pillar.RecommendationPillar, optional): <p>The pillar of the check</p>
+            aws_service (str, optional): <p>The aws service associated with the check</p>
+            source (capo_trustedadvisor.types.recommendation_source.RecommendationSource, optional): <p>The source of the check</p>
+            language (capo_trustedadvisor.types.recommendation_language.RecommendationLanguage, optional): <p>The ISO 639-1 code for the language that you want your checks to appear in.</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -531,10 +531,10 @@ class AsyncTrustedAdvisorClient:
         """<p>Lists the accounts that own the resources for an organization aggregate recommendation. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            organization_recommendation_identifier: <p>The Recommendation identifier</p>
-            affected_account_id: <p>An account affected by this organization recommendation</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            organization_recommendation_identifier (str): <p>The Recommendation identifier</p>
+            affected_account_id (str, optional): <p>An account affected by this organization recommendation</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -649,13 +649,13 @@ class AsyncTrustedAdvisorClient:
         """<p>List Resources of a Recommendation within an Organization. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            status: <p>The status of the resource</p>
-            exclusion_status: <p>The exclusion status of the resource</p>
-            region_code: <p>The AWS Region code of the resource</p>
-            organization_recommendation_identifier: <p>The AWS Organization organization's Recommendation identifier</p>
-            affected_account_id: <p>An account affected by this organization recommendation</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            status (capo_trustedadvisor.types.resource_status.ResourceStatus, optional): <p>The status of the resource</p>
+            exclusion_status (capo_trustedadvisor.types.exclusion_status.ExclusionStatus, optional): <p>The exclusion status of the resource</p>
+            region_code (str, optional): <p>The AWS Region code of the resource</p>
+            organization_recommendation_identifier (str): <p>The AWS Organization organization's Recommendation identifier</p>
+            affected_account_id (str, optional): <p>An account affected by this organization recommendation</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -784,16 +784,16 @@ class AsyncTrustedAdvisorClient:
         """<p>List a filterable set of Recommendations within an Organization. This API only supports prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            type: <p>The type of the Recommendation</p>
-            status: <p>The status of the Recommendation</p>
-            pillar: <p>The pillar of the Recommendation</p>
-            aws_service: <p>The aws service associated with the Recommendation</p>
-            source: <p>The source of the Recommendation</p>
-            check_identifier: <p>The check identifier of the Recommendation</p>
-            after_last_updated_at: <p>After the last update of the Recommendation</p>
-            before_last_updated_at: <p>Before the last update of the Recommendation</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            type (capo_trustedadvisor.types.recommendation_type.RecommendationType, optional): <p>The type of the Recommendation</p>
+            status (capo_trustedadvisor.types.recommendation_status.RecommendationStatus, optional): <p>The status of the Recommendation</p>
+            pillar (capo_trustedadvisor.types.recommendation_pillar.RecommendationPillar, optional): <p>The pillar of the Recommendation</p>
+            aws_service (str, optional): <p>The aws service associated with the Recommendation</p>
+            source (capo_trustedadvisor.types.recommendation_source.RecommendationSource, optional): <p>The source of the Recommendation</p>
+            check_identifier (str, optional): <p>The check identifier of the Recommendation</p>
+            after_last_updated_at (datetime.datetime, optional): <p>After the last update of the Recommendation</p>
+            before_last_updated_at (datetime.datetime, optional): <p>Before the last update of the Recommendation</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -933,13 +933,13 @@ class AsyncTrustedAdvisorClient:
         """<p>List Resources of a Recommendation. This API provides global recommendations, eliminating the need to call the API in each AWS Region.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            status: <p>The status of the resource</p>
-            exclusion_status: <p>The exclusion status of the resource</p>
-            region_code: <p>The AWS Region code of the resource</p>
-            recommendation_identifier: <p>The Recommendation identifier</p>
-            language: <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            status (capo_trustedadvisor.types.resource_status.ResourceStatus, optional): <p>The status of the resource</p>
+            exclusion_status (capo_trustedadvisor.types.exclusion_status.ExclusionStatus, optional): <p>The exclusion status of the resource</p>
+            region_code (str, optional): <p>The AWS Region code of the resource</p>
+            recommendation_identifier (str): <p>The Recommendation identifier</p>
+            language (capo_trustedadvisor.types.recommendation_language.RecommendationLanguage, optional): <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -1068,17 +1068,17 @@ class AsyncTrustedAdvisorClient:
         """<p>List a filterable set of Recommendations. This API provides global recommendations, eliminating the need to call the API in each AWS Region.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            type: <p>The type of the Recommendation</p>
-            status: <p>The status of the Recommendation</p>
-            pillar: <p>The pillar of the Recommendation</p>
-            aws_service: <p>The aws service associated with the Recommendation</p>
-            source: <p>The source of the Recommendation</p>
-            check_identifier: <p>The check identifier of the Recommendation</p>
-            after_last_updated_at: <p>After the last update of the Recommendation</p>
-            before_last_updated_at: <p>Before the last update of the Recommendation</p>
-            language: <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            type (capo_trustedadvisor.types.recommendation_type.RecommendationType, optional): <p>The type of the Recommendation</p>
+            status (capo_trustedadvisor.types.recommendation_status.RecommendationStatus, optional): <p>The status of the Recommendation</p>
+            pillar (capo_trustedadvisor.types.recommendation_pillar.RecommendationPillar, optional): <p>The pillar of the Recommendation</p>
+            aws_service (str, optional): <p>The aws service associated with the Recommendation</p>
+            source (capo_trustedadvisor.types.recommendation_source.RecommendationSource, optional): <p>The source of the Recommendation</p>
+            check_identifier (str, optional): <p>The check identifier of the Recommendation</p>
+            after_last_updated_at (datetime.datetime, optional): <p>After the last update of the Recommendation</p>
+            before_last_updated_at (datetime.datetime, optional): <p>Before the last update of the Recommendation</p>
+            language (capo_trustedadvisor.types.recommendation_language.RecommendationLanguage, optional): <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -1224,13 +1224,13 @@ class AsyncTrustedAdvisorClient:
         """<p>List all Trusted Advisor recommendations for a given AWS resource ARN.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
-            max_results: <p>The maximum number of results to return per page</p>
-            aws_resource_arn: <p>The ARN of the AWS resource to query recommendations for</p>
-            pillar: <p>The pillar that the recommendation belongs to</p>
-            status: <p>The current status of the Recommendation Resource</p>
-            check_arn: <p>The AWS Trusted Advisor Check ARN that relates to the Recommendation</p>
-            language: <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return per page</p>
+            aws_resource_arn (str): <p>The ARN of the AWS resource to query recommendations for</p>
+            pillar (capo_trustedadvisor.types.recommendation_pillar.RecommendationPillar, optional): <p>The pillar that the recommendation belongs to</p>
+            status (capo_trustedadvisor.types.resource_status.ResourceStatus, optional): <p>The current status of the Recommendation Resource</p>
+            check_arn (str, optional): <p>The AWS Trusted Advisor Check ARN that relates to the Recommendation</p>
+            language (capo_trustedadvisor.types.recommendation_language.RecommendationLanguage, optional): <p>The ISO 639-1 code for the language that you want your recommendations to appear in.</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -1341,10 +1341,10 @@ class AsyncTrustedAdvisorClient:
         """<p>Update the lifecycle of a Recommendation within an Organization. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
 
         Args:
-            lifecycle_stage: <p>The new lifecycle stage</p>
-            update_reason: <p>Reason for the lifecycle stage change</p>
-            update_reason_code: <p>Reason code for the lifecycle state change</p>
-            organization_recommendation_identifier: <p>The Recommendation identifier for AWS Trusted Advisor Priority recommendations</p>
+            lifecycle_stage (capo_trustedadvisor.types.update_recommendation_lifecycle_stage.UpdateRecommendationLifecycleStage): <p>The new lifecycle stage</p>
+            update_reason (str, optional): <p>Reason for the lifecycle stage change</p>
+            update_reason_code (capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.UpdateRecommendationLifecycleStageReasonCode, optional): <p>Reason code for the lifecycle state change</p>
+            organization_recommendation_identifier (str): <p>The Recommendation identifier for AWS Trusted Advisor Priority recommendations</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>
@@ -1422,10 +1422,10 @@ class AsyncTrustedAdvisorClient:
         """<p>Update the lifecyle of a Recommendation. This API only supports prioritized recommendations and updates global priority recommendations, eliminating the need to call the API in each AWS Region.</p>
 
         Args:
-            lifecycle_stage: <p>The new lifecycle stage</p>
-            update_reason: <p>Reason for the lifecycle stage change</p>
-            update_reason_code: <p>Reason code for the lifecycle state change</p>
-            recommendation_identifier: <p>The Recommendation identifier for AWS Trusted Advisor Priority recommendations</p>
+            lifecycle_stage (capo_trustedadvisor.types.update_recommendation_lifecycle_stage.UpdateRecommendationLifecycleStage): <p>The new lifecycle stage</p>
+            update_reason (str, optional): <p>Reason for the lifecycle stage change</p>
+            update_reason_code (capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.UpdateRecommendationLifecycleStageReasonCode, optional): <p>Reason code for the lifecycle state change</p>
+            recommendation_identifier (str): <p>The Recommendation identifier for AWS Trusted Advisor Priority recommendations</p>
 
         Raises:
             capo_trustedadvisor.errors.access_denied_exception.AccessDeniedException: <p>Exception that access has been denied due to insufficient access</p>

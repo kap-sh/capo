@@ -64,11 +64,11 @@ class PrivacyBudgetTemplateResource:
         """<p>Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the <a>UpdatePrivacyBudgetTemplate</a> operation.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            auto_refresh: <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies your parameters for the privacy budget template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            auto_refresh (capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh, optional): <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput): <p>Specifies your parameters for the privacy budget template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -126,8 +126,8 @@ class PrivacyBudgetTemplateResource:
         """<p>Returns details for a specified privacy budget template.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -182,10 +182,10 @@ class PrivacyBudgetTemplateResource:
         """<p>Updates the privacy budget template for the specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template that you want to update.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template that you want to update.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters, optional): <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -240,8 +240,8 @@ class PrivacyBudgetTemplateResource:
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template. </p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -295,9 +295,9 @@ class PrivacyBudgetTemplateResource:
         """<p>Returns detailed information about the privacy budget templates in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -361,11 +361,11 @@ class AsyncPrivacyBudgetTemplateResource:
         """<p>Creates a privacy budget template for a specified collaboration. Each collaboration can have only one privacy budget template. If you need to change the privacy budget template, use the <a>UpdatePrivacyBudgetTemplate</a> operation.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            auto_refresh: <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies your parameters for the privacy budget template.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is created in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            auto_refresh (capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh, optional): <p>How often the privacy budget refreshes.</p> <important> <p>If you plan to regularly bring new data into the collaboration, you can use <code>CALENDAR_MONTH</code> to automatically get a new privacy budget for the collaboration every calendar month. Choosing this option allows arbitrary amounts of information to be revealed about rows of the data when repeatedly queries across refreshes. Avoid choosing this if the same rows will be repeatedly queried between privacy budget refreshes.</p> </important>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput): <p>Specifies your parameters for the privacy budget template.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -424,8 +424,8 @@ class AsyncPrivacyBudgetTemplateResource:
         """<p>Returns details for a specified privacy budget template.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -481,10 +481,10 @@ class AsyncPrivacyBudgetTemplateResource:
         """<p>Updates the privacy budget template for the specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template that you want to update.</p>
-            privacy_budget_type: <p>Specifies the type of the privacy budget template.</p>
-            parameters: <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is updated in the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template that you want to update.</p>
+            privacy_budget_type (capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType): <p>Specifies the type of the privacy budget template.</p>
+            parameters (capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters, optional): <p>Specifies the epsilon and noise parameters for the privacy budget template.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -540,8 +540,8 @@ class AsyncPrivacyBudgetTemplateResource:
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            privacy_budget_template_identifier: <p>A unique identifier for your privacy budget template. </p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget template is deleted from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            privacy_budget_template_identifier (str): <p>A unique identifier for your privacy budget template. </p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -596,9 +596,9 @@ class AsyncPrivacyBudgetTemplateResource:
         """<p>Returns detailed information about the privacy budget templates in a specified membership.</p>
 
         Args:
-            membership_identifier: <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            membership_identifier (str): <p>A unique identifier for one of your memberships for a collaboration. The privacy budget templates are retrieved from the collaboration that this membership belongs to. Accepts a membership ID.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

@@ -94,18 +94,18 @@ class JobRunResource:
         """<p>Starts a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which to run the job.</p>
-            client_token: <p>The client idempotency token of the job run to start. Its value must be unique for each request.</p>
-            execution_role_arn: <p>The execution role ARN for the job run.</p>
-            execution_iam_policy: <p>You can pass an optional IAM policy. The resulting job IAM role permissions will be an intersection of this policy and the policy associated with your job execution role.</p>
-            job_driver: <p>The job driver for the job run.</p>
-            configuration_overrides: <p>The configuration overrides for the job run.</p>
-            tags: <p>The tags assigned to the job run.</p>
-            execution_timeout_minutes: <p>The maximum duration, in minutes, for the job run. If the job run exceeds this duration, Amazon EMR Serverless cancels it automatically.</p> <p>For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11. Setting a value of 0 to disable the timeout is no longer supported for BATCH mode job runs.</p>
-            name: <p>The optional job run name. This doesn't have to be unique.</p>
-            mode: <p>The mode of the job run when it starts.</p>
-            retry_policy: <p>The retry policy when job run starts.</p>
-            flex_execution: <p>The Amazon EMR Serverless Flex settings for the job run. If you don't specify these settings, the job run doesn't use Flex capacity.</p>
+            application_id (str): <p>The ID of the application on which to run the job.</p>
+            client_token (str, optional): <p>The client idempotency token of the job run to start. Its value must be unique for each request.</p>
+            execution_role_arn (str): <p>The execution role ARN for the job run.</p>
+            execution_iam_policy (capo_emr_serverless.types.job_run_execution_iam_policy.JobRunExecutionIamPolicy, optional): <p>You can pass an optional IAM policy. The resulting job IAM role permissions will be an intersection of this policy and the policy associated with your job execution role.</p>
+            job_driver (capo_emr_serverless.types.job_driver.JobDriver, optional): <p>The job driver for the job run.</p>
+            configuration_overrides (capo_emr_serverless.types.configuration_overrides.ConfigurationOverrides, optional): <p>The configuration overrides for the job run.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the job run.</p>
+            execution_timeout_minutes (int, optional): <p>The maximum duration, in minutes, for the job run. If the job run exceeds this duration, Amazon EMR Serverless cancels it automatically.</p> <p>For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11. Setting a value of 0 to disable the timeout is no longer supported for BATCH mode job runs.</p>
+            name (str, optional): <p>The optional job run name. This doesn't have to be unique.</p>
+            mode (str, optional): <p>The mode of the job run when it starts.</p>
+            retry_policy (capo_emr_serverless.types.retry_policy.RetryPolicy, optional): <p>The retry policy when job run starts.</p>
+            flex_execution (capo_emr_serverless.types.flex_execution.FlexExecution, optional): <p>The Amazon EMR Serverless Flex settings for the job run. If you don't specify these settings, the job run doesn't use Flex capacity.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -189,9 +189,9 @@ class JobRunResource:
         """<p>Displays detailed information about a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which the job run is submitted.</p>
-            job_run_id: <p>The ID of the job run.</p>
-            attempt: <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
+            application_id (str): <p>The ID of the application on which the job run is submitted.</p>
+            job_run_id (str): <p>The ID of the job run.</p>
+            attempt (int, optional): <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -255,9 +255,9 @@ class JobRunResource:
         """<p>Cancels a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which the job run will be canceled.</p>
-            job_run_id: <p>The ID of the job run to cancel.</p>
-            shutdown_grace_period_in_seconds: <p>The duration in seconds to wait before forcefully terminating the job after cancellation is requested.</p>
+            application_id (str): <p>The ID of the application on which the job run will be canceled.</p>
+            job_run_id (str): <p>The ID of the job run to cancel.</p>
+            shutdown_grace_period_in_seconds (int, optional): <p>The duration in seconds to wait before forcefully terminating the job after cancellation is requested.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -317,13 +317,13 @@ class JobRunResource:
         """<p>Lists job runs based on a set of parameters.</p>
 
         Args:
-            application_id: <p>The ID of the application for which to list the job run.</p>
-            next_token: <p>The token for the next set of job run results.</p>
-            max_results: <p>The maximum number of job runs that can be listed.</p>
-            created_at_after: <p>The lower bound of the option to filter by creation date and time.</p>
-            created_at_before: <p>The upper bound of the option to filter by creation date and time.</p>
-            states: <p>An optional filter for job run states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
-            mode: <p>The mode of the job runs to list.</p>
+            application_id (str): <p>The ID of the application for which to list the job run.</p>
+            next_token (str, optional): <p>The token for the next set of job run results.</p>
+            max_results (int, optional): <p>The maximum number of job runs that can be listed.</p>
+            created_at_after (datetime.datetime, optional): <p>The lower bound of the option to filter by creation date and time.</p>
+            created_at_before (datetime.datetime, optional): <p>The upper bound of the option to filter by creation date and time.</p>
+            states (list[str], optional): <p>An optional filter for job run states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            mode (str, optional): <p>The mode of the job runs to list.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -386,10 +386,10 @@ class JobRunResource:
         """<p>Creates and returns a URL that you can use to access the application UIs for a job run.</p> <p>For jobs in a running state, the application UI is a live user interface such as the Spark or Tez web UI. For completed jobs, the application UI is a persistent application user interface such as the Spark History Server or persistent Tez UI.</p> <note> <p>The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.</p> </note>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            job_run_id: <p>The ID of the job run.</p>
-            attempt: <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
-            access_system_profile_logs: <p>Allows access to system profile logs for Lake Formation-enabled jobs. Default is false.</p>
+            application_id (str): <p>The ID of the application.</p>
+            job_run_id (str): <p>The ID of the job run.</p>
+            attempt (int, optional): <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
+            access_system_profile_logs (bool, optional): <p>Allows access to system profile logs for Lake Formation-enabled jobs. Default is false.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -444,10 +444,10 @@ class JobRunResource:
         """<p>Lists all attempt of a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application for which to list job runs.</p>
-            job_run_id: <p>The ID of the job run to list.</p>
-            next_token: <p>The token for the next set of job run attempt results.</p>
-            max_results: <p>The maximum number of job run attempts to list.</p>
+            application_id (str): <p>The ID of the application for which to list job runs.</p>
+            job_run_id (str): <p>The ID of the job run to list.</p>
+            next_token (str, optional): <p>The token for the next set of job run attempt results.</p>
+            max_results (int, optional): <p>The maximum number of job run attempts to list.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -527,18 +527,18 @@ class AsyncJobRunResource:
         """<p>Starts a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which to run the job.</p>
-            client_token: <p>The client idempotency token of the job run to start. Its value must be unique for each request.</p>
-            execution_role_arn: <p>The execution role ARN for the job run.</p>
-            execution_iam_policy: <p>You can pass an optional IAM policy. The resulting job IAM role permissions will be an intersection of this policy and the policy associated with your job execution role.</p>
-            job_driver: <p>The job driver for the job run.</p>
-            configuration_overrides: <p>The configuration overrides for the job run.</p>
-            tags: <p>The tags assigned to the job run.</p>
-            execution_timeout_minutes: <p>The maximum duration, in minutes, for the job run. If the job run exceeds this duration, Amazon EMR Serverless cancels it automatically.</p> <p>For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11. Setting a value of 0 to disable the timeout is no longer supported for BATCH mode job runs.</p>
-            name: <p>The optional job run name. This doesn't have to be unique.</p>
-            mode: <p>The mode of the job run when it starts.</p>
-            retry_policy: <p>The retry policy when job run starts.</p>
-            flex_execution: <p>The Amazon EMR Serverless Flex settings for the job run. If you don't specify these settings, the job run doesn't use Flex capacity.</p>
+            application_id (str): <p>The ID of the application on which to run the job.</p>
+            client_token (str, optional): <p>The client idempotency token of the job run to start. Its value must be unique for each request.</p>
+            execution_role_arn (str): <p>The execution role ARN for the job run.</p>
+            execution_iam_policy (capo_emr_serverless.types.job_run_execution_iam_policy.JobRunExecutionIamPolicy, optional): <p>You can pass an optional IAM policy. The resulting job IAM role permissions will be an intersection of this policy and the policy associated with your job execution role.</p>
+            job_driver (capo_emr_serverless.types.job_driver.JobDriver, optional): <p>The job driver for the job run.</p>
+            configuration_overrides (capo_emr_serverless.types.configuration_overrides.ConfigurationOverrides, optional): <p>The configuration overrides for the job run.</p>
+            tags (dict[str, str], optional): <p>The tags assigned to the job run.</p>
+            execution_timeout_minutes (int, optional): <p>The maximum duration, in minutes, for the job run. If the job run exceeds this duration, Amazon EMR Serverless cancels it automatically.</p> <p>For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11. Setting a value of 0 to disable the timeout is no longer supported for BATCH mode job runs.</p>
+            name (str, optional): <p>The optional job run name. This doesn't have to be unique.</p>
+            mode (str, optional): <p>The mode of the job run when it starts.</p>
+            retry_policy (capo_emr_serverless.types.retry_policy.RetryPolicy, optional): <p>The retry policy when job run starts.</p>
+            flex_execution (capo_emr_serverless.types.flex_execution.FlexExecution, optional): <p>The Amazon EMR Serverless Flex settings for the job run. If you don't specify these settings, the job run doesn't use Flex capacity.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -623,9 +623,9 @@ class AsyncJobRunResource:
         """<p>Displays detailed information about a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which the job run is submitted.</p>
-            job_run_id: <p>The ID of the job run.</p>
-            attempt: <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
+            application_id (str): <p>The ID of the application on which the job run is submitted.</p>
+            job_run_id (str): <p>The ID of the job run.</p>
+            attempt (int, optional): <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -690,9 +690,9 @@ class AsyncJobRunResource:
         """<p>Cancels a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application on which the job run will be canceled.</p>
-            job_run_id: <p>The ID of the job run to cancel.</p>
-            shutdown_grace_period_in_seconds: <p>The duration in seconds to wait before forcefully terminating the job after cancellation is requested.</p>
+            application_id (str): <p>The ID of the application on which the job run will be canceled.</p>
+            job_run_id (str): <p>The ID of the job run to cancel.</p>
+            shutdown_grace_period_in_seconds (int, optional): <p>The duration in seconds to wait before forcefully terminating the job after cancellation is requested.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -753,13 +753,13 @@ class AsyncJobRunResource:
         """<p>Lists job runs based on a set of parameters.</p>
 
         Args:
-            application_id: <p>The ID of the application for which to list the job run.</p>
-            next_token: <p>The token for the next set of job run results.</p>
-            max_results: <p>The maximum number of job runs that can be listed.</p>
-            created_at_after: <p>The lower bound of the option to filter by creation date and time.</p>
-            created_at_before: <p>The upper bound of the option to filter by creation date and time.</p>
-            states: <p>An optional filter for job run states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
-            mode: <p>The mode of the job runs to list.</p>
+            application_id (str): <p>The ID of the application for which to list the job run.</p>
+            next_token (str, optional): <p>The token for the next set of job run results.</p>
+            max_results (int, optional): <p>The maximum number of job runs that can be listed.</p>
+            created_at_after (datetime.datetime, optional): <p>The lower bound of the option to filter by creation date and time.</p>
+            created_at_before (datetime.datetime, optional): <p>The upper bound of the option to filter by creation date and time.</p>
+            states (list[str], optional): <p>An optional filter for job run states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            mode (str, optional): <p>The mode of the job runs to list.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -823,10 +823,10 @@ class AsyncJobRunResource:
         """<p>Creates and returns a URL that you can use to access the application UIs for a job run.</p> <p>For jobs in a running state, the application UI is a live user interface such as the Spark or Tez web UI. For completed jobs, the application UI is a persistent application user interface such as the Spark History Server or persistent Tez UI.</p> <note> <p>The URL is valid for one hour after you generate it. To access the application UI after that hour elapses, you must invoke the API again to generate a new URL.</p> </note>
 
         Args:
-            application_id: <p>The ID of the application.</p>
-            job_run_id: <p>The ID of the job run.</p>
-            attempt: <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
-            access_system_profile_logs: <p>Allows access to system profile logs for Lake Formation-enabled jobs. Default is false.</p>
+            application_id (str): <p>The ID of the application.</p>
+            job_run_id (str): <p>The ID of the job run.</p>
+            attempt (int, optional): <p>An optimal parameter that indicates the amount of attempts for the job. If not specified, this value defaults to the attempt of the latest job.</p>
+            access_system_profile_logs (bool, optional): <p>Allows access to system profile logs for Lake Formation-enabled jobs. Default is false.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -882,10 +882,10 @@ class AsyncJobRunResource:
         """<p>Lists all attempt of a job run.</p>
 
         Args:
-            application_id: <p>The ID of the application for which to list job runs.</p>
-            job_run_id: <p>The ID of the job run to list.</p>
-            next_token: <p>The token for the next set of job run attempt results.</p>
-            max_results: <p>The maximum number of job run attempts to list.</p>
+            application_id (str): <p>The ID of the application for which to list job runs.</p>
+            job_run_id (str): <p>The ID of the job run to list.</p>
+            next_token (str, optional): <p>The token for the next set of job run attempt results.</p>
+            max_results (int, optional): <p>The maximum number of job run attempts to list.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>

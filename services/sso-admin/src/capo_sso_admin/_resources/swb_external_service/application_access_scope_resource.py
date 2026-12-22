@@ -49,9 +49,9 @@ class ApplicationAccessScopeResource:
         """<p>Adds or updates the list of authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            scope: <p>Specifies the name of the access scope to be associated with the specified targets.</p>
-            authorized_targets: <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
-            application_arn: <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
+            scope (str): <p>Specifies the name of the access scope to be associated with the specified targets.</p>
+            authorized_targets (list[str], optional): <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -103,8 +103,8 @@ class ApplicationAccessScopeResource:
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
-            scope: <p>Specifies the name of the access scope for which you want the authorized targets.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
+            scope (str): <p>Specifies the name of the access scope for which you want the authorized targets.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -155,8 +155,8 @@ class ApplicationAccessScopeResource:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope to delete.</p>
-            scope: <p>Specifies the name of the access scope to remove from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope to delete.</p>
+            scope (str): <p>Specifies the name of the access scope to remove from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -207,9 +207,9 @@ class ApplicationAccessScopeResource:
         """<p>Lists the access scopes and authorized targets associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -271,9 +271,9 @@ class AsyncApplicationAccessScopeResource:
         """<p>Adds or updates the list of authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            scope: <p>Specifies the name of the access scope to be associated with the specified targets.</p>
-            authorized_targets: <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
-            application_arn: <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
+            scope (str): <p>Specifies the name of the access scope to be associated with the specified targets.</p>
+            authorized_targets (list[str], optional): <p>Specifies an array list of ARNs that represent the authorized targets for this access scope.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope with the targets to add or update.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -326,8 +326,8 @@ class AsyncApplicationAccessScopeResource:
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
-            scope: <p>Specifies the name of the access scope for which you want the authorized targets.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope that you want to retrieve.</p>
+            scope (str): <p>Specifies the name of the access scope for which you want the authorized targets.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -379,8 +379,8 @@ class AsyncApplicationAccessScopeResource:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application with the access scope to delete.</p>
-            scope: <p>Specifies the name of the access scope to remove from the application.</p>
+            application_arn (str): <p>Specifies the ARN of the application with the access scope to delete.</p>
+            scope (str): <p>Specifies the name of the access scope to remove from the application.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -432,9 +432,9 @@ class AsyncApplicationAccessScopeResource:
         """<p>Lists the access scopes and authorized targets associated with an application.</p>
 
         Args:
-            application_arn: <p>Specifies the ARN of the application.</p>
-            max_results: <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
+            application_arn (str): <p>Specifies the ARN of the application.</p>
+            max_results (int, optional): <p>Specifies the total number of results that you want included in each response. If additional items exist beyond the number you specify, the <code>NextToken</code> response element is returned with a value (not null). Include the specified value as the <code>NextToken</code> request parameter in the next call to the operation to get the next set of results. Note that the service might return fewer results than the maximum even when there are more results available. You should check <code>NextToken</code> after every operation to ensure that you receive all of the results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>NextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>NextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_sso_admin.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

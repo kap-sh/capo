@@ -62,12 +62,12 @@ class DataSubscription:
         """Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
 
         Args:
-            dataset_identifier: The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
-            delivery_method: How the dataset is delivered.
-            s3_arn: The ARN of the S3 bucket in the caller's account that receives deliveries.
-            kms_key_arn: The ARN of the caller-owned KMS key used to encrypt delivered objects.
-            client_token: A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
-            tags: Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+            dataset_identifier (str): The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
+            delivery_method (capo_marketplace_reporting.types.delivery_method.DeliveryMethod): How the dataset is delivered.
+            s3_arn (str): The ARN of the S3 bucket in the caller's account that receives deliveries.
+            kms_key_arn (str): The ARN of the caller-owned KMS key used to encrypt delivered objects.
+            client_token (str, optional): A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+            tags (dict[str, str], optional): Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -138,7 +138,7 @@ class DataSubscription:
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription.
+            data_subscription_identifier (str): The ARN of the data subscription.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -194,7 +194,7 @@ class DataSubscription:
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription to delete.
+            data_subscription_identifier (str): The ARN of the data subscription to delete.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -253,8 +253,8 @@ class DataSubscription:
         """Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
 
         Args:
-            max_results: The maximum number of subscriptions to return per page.
-            next_token: Opaque pagination token from a previous response.
+            max_results (int, optional): The maximum number of subscriptions to return per page.
+            next_token (str, optional): Opaque pagination token from a previous response.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -323,12 +323,12 @@ class AsyncDataSubscription:
         """Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
 
         Args:
-            dataset_identifier: The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
-            delivery_method: How the dataset is delivered.
-            s3_arn: The ARN of the S3 bucket in the caller's account that receives deliveries.
-            kms_key_arn: The ARN of the caller-owned KMS key used to encrypt delivered objects.
-            client_token: A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
-            tags: Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+            dataset_identifier (str): The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
+            delivery_method (capo_marketplace_reporting.types.delivery_method.DeliveryMethod): How the dataset is delivered.
+            s3_arn (str): The ARN of the S3 bucket in the caller's account that receives deliveries.
+            kms_key_arn (str): The ARN of the caller-owned KMS key used to encrypt delivered objects.
+            client_token (str, optional): A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+            tags (dict[str, str], optional): Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -400,7 +400,7 @@ class AsyncDataSubscription:
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription.
+            data_subscription_identifier (str): The ARN of the data subscription.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -457,7 +457,7 @@ class AsyncDataSubscription:
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription to delete.
+            data_subscription_identifier (str): The ARN of the data subscription to delete.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -517,8 +517,8 @@ class AsyncDataSubscription:
         """Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
 
         Args:
-            max_results: The maximum number of subscriptions to return per page.
-            next_token: Opaque pagination token from a previous response.
+            max_results (int, optional): The maximum number of subscriptions to return per page.
+            next_token (str, optional): Opaque pagination token from a previous response.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

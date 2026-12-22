@@ -63,12 +63,12 @@ class RelayResource:
         """<p>Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. </p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            relay_name: <p>The unique name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            relay_name (str): <p>The unique name of the relay resource.</p>
+            server_name (str): <p>The destination relay server address.</p>
+            server_port (int): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -134,7 +134,7 @@ class RelayResource:
         """<p>Fetch the relay resource and it's attributes.</p>
 
         Args:
-            relay_id: <p>A unique relay identifier.</p>
+            relay_id (str): <p>A unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -201,11 +201,11 @@ class RelayResource:
         """<p>Updates the attributes of an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
-            relay_name: <p>The name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
+            relay_name (str, optional): <p>The name of the relay resource.</p>
+            server_name (str, optional): <p>The destination relay server address.</p>
+            server_port (int, optional): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication, optional): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -271,7 +271,7 @@ class RelayResource:
         """<p>Deletes an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -332,8 +332,8 @@ class RelayResource:
         """<p>Lists all the existing relay resources.</p>
 
         Args:
-            page_size: <p>The number of relays to be returned in one request.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The number of relays to be returned in one request.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>
@@ -403,12 +403,12 @@ class AsyncRelayResource:
         """<p>Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. </p>
 
         Args:
-            client_token: <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
-            relay_name: <p>The unique name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
-            tags: <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            client_token (str, optional): <p>A unique token that Amazon SES uses to recognize subsequent retries of the same request.</p>
+            relay_name (str): <p>The unique name of the relay resource.</p>
+            server_name (str): <p>The destination relay server address.</p>
+            server_port (int): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            tags (list[capo_mailmanager.types.tag.Tag], optional): <p>The tags used to organize, track, or control access for the resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -476,7 +476,7 @@ class AsyncRelayResource:
         """<p>Fetch the relay resource and it's attributes.</p>
 
         Args:
-            relay_id: <p>A unique relay identifier.</p>
+            relay_id (str): <p>A unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>Occurs when a requested resource is not found.</p>
@@ -545,11 +545,11 @@ class AsyncRelayResource:
         """<p>Updates the attributes of an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
-            relay_name: <p>The name of the relay resource.</p>
-            server_name: <p>The destination relay server address.</p>
-            server_port: <p>The destination relay server port.</p>
-            authentication: <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
+            relay_name (str, optional): <p>The name of the relay resource.</p>
+            server_name (str, optional): <p>The destination relay server address.</p>
+            server_port (int, optional): <p>The destination relay server port.</p>
+            authentication (capo_mailmanager.types.relay_authentication.RelayAuthentication, optional): <p>Authentication for the relay destination server—specify the secretARN where the SMTP credentials are stored.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -617,7 +617,7 @@ class AsyncRelayResource:
         """<p>Deletes an existing relay resource.</p>
 
         Args:
-            relay_id: <p>The unique relay identifier.</p>
+            relay_id (str): <p>The unique relay identifier.</p>
 
         Raises:
             capo_mailmanager.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -680,8 +680,8 @@ class AsyncRelayResource:
         """<p>Lists all the existing relay resources.</p>
 
         Args:
-            page_size: <p>The number of relays to be returned in one request.</p>
-            next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
+            page_size (int, optional): <p>The number of relays to be returned in one request.</p>
+            next_token (str, optional): <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
 
         Raises:
             capo_mailmanager.errors.validation_exception.ValidationException: <p>The request validation has failed. For details, see the accompanying error message.</p>

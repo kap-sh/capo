@@ -66,12 +66,12 @@ class PaymentSessionResource:
         """<p>Create a new payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment session.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this session.</p>
-            limits: <p>The spending limits for this payment session.</p>
-            expiry_time_in_minutes: <p>The session expiry time in minutes. Must be between 15 and 480 minutes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment session.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this session.</p>
+            limits (capo_bedrock_agentcore.types.session_limits.SessionLimits, optional): <p>The spending limits for this payment session.</p>
+            expiry_time_in_minutes (int): <p>The session expiry time in minutes. Must be between 15 and 480 minutes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -137,10 +137,10 @@ class PaymentSessionResource:
         """<p>Get a payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment session.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this session.</p>
-            payment_session_id: <p>The ID of the payment session to retrieve.</p>
+            user_id (str, optional): <p>The user ID associated with this payment session.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this session.</p>
+            payment_session_id (str): <p>The ID of the payment session to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -196,9 +196,9 @@ class PaymentSessionResource:
         """<p>Deletes a payment session. This permanently removes the payment session record.</p>
 
         Args:
-            user_id: <p>The user ID making the delete request. Must match the session's userId.</p>
-            payment_manager_arn: <p>The payment manager ARN. Must match the session's paymentManagerArn.</p>
-            payment_session_id: <p>The payment session ID to delete.</p>
+            user_id (str, optional): <p>The user ID making the delete request. Must match the session's userId.</p>
+            payment_manager_arn (str): <p>The payment manager ARN. Must match the session's paymentManagerArn.</p>
+            payment_session_id (str): <p>The payment session ID to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -258,11 +258,11 @@ class PaymentSessionResource:
         """<p>List payment sessions.</p>
 
         Args:
-            user_id: <p>The user ID associated with the payment sessions.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns the sessions.</p>
-            next_token: <p>Token for pagination to retrieve the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single response.</p>
+            user_id (str, optional): <p>The user ID associated with the payment sessions.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns the sessions.</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -334,12 +334,12 @@ class AsyncPaymentSessionResource:
         """<p>Create a new payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment session.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this session.</p>
-            limits: <p>The spending limits for this payment session.</p>
-            expiry_time_in_minutes: <p>The session expiry time in minutes. Must be between 15 and 480 minutes.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            user_id (str, optional): <p>The user ID associated with this payment session.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this session.</p>
+            limits (capo_bedrock_agentcore.types.session_limits.SessionLimits, optional): <p>The spending limits for this payment session.</p>
+            expiry_time_in_minutes (int): <p>The session expiry time in minutes. Must be between 15 and 480 minutes.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -406,10 +406,10 @@ class AsyncPaymentSessionResource:
         """<p>Get a payment session.</p>
 
         Args:
-            user_id: <p>The user ID associated with this payment session.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns this session.</p>
-            payment_session_id: <p>The ID of the payment session to retrieve.</p>
+            user_id (str, optional): <p>The user ID associated with this payment session.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns this session.</p>
+            payment_session_id (str): <p>The ID of the payment session to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -466,9 +466,9 @@ class AsyncPaymentSessionResource:
         """<p>Deletes a payment session. This permanently removes the payment session record.</p>
 
         Args:
-            user_id: <p>The user ID making the delete request. Must match the session's userId.</p>
-            payment_manager_arn: <p>The payment manager ARN. Must match the session's paymentManagerArn.</p>
-            payment_session_id: <p>The payment session ID to delete.</p>
+            user_id (str, optional): <p>The user ID making the delete request. Must match the session's userId.</p>
+            payment_manager_arn (str): <p>The payment manager ARN. Must match the session's paymentManagerArn.</p>
+            payment_session_id (str): <p>The payment session ID to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -529,11 +529,11 @@ class AsyncPaymentSessionResource:
         """<p>List payment sessions.</p>
 
         Args:
-            user_id: <p>The user ID associated with the payment sessions.</p>
-            agent_name: <p>The agent name associated with this request, used for observability.</p>
-            payment_manager_arn: <p>The ARN of the payment manager that owns the sessions.</p>
-            next_token: <p>Token for pagination to retrieve the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single response.</p>
+            user_id (str, optional): <p>The user ID associated with the payment sessions.</p>
+            agent_name (str, optional): <p>The agent name associated with this request, used for observability.</p>
+            payment_manager_arn (str): <p>The ARN of the payment manager that owns the sessions.</p>
+            next_token (str, optional): <p>Token for pagination to retrieve the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single response.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

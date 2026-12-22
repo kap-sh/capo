@@ -193,10 +193,10 @@ class SSMQuickSetupClient:
         """<p>Creates a Quick Setup configuration manager resource. This object is a collection of desired state configurations for multiple configuration definitions and summaries describing the deployments of those definitions.</p>
 
         Args:
-            name: <p>A name for the configuration manager.</p>
-            description: <p>A description of the configuration manager.</p>
-            configuration_definitions: <p>The definition of the Quick Setup configuration that the configuration manager deploys.</p>
-            tags: <p>Key-value pairs of metadata to assign to the configuration manager.</p>
+            name (str, optional): <p>A name for the configuration manager.</p>
+            description (str, optional): <p>A description of the configuration manager.</p>
+            configuration_definitions (list[capo_ssm_quicksetup.types.configuration_definition_input.ConfigurationDefinitionInput]): <p>The definition of the Quick Setup configuration that the configuration manager deploys.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs of metadata to assign to the configuration manager.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -261,7 +261,7 @@ class SSMQuickSetupClient:
         """<p>Deletes a configuration manager.</p>
 
         Args:
-            manager_arn: <p>The ID of the configuration manager.</p>
+            manager_arn (str): <p>The ID of the configuration manager.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -309,7 +309,7 @@ class SSMQuickSetupClient:
         """<p>Returns details about the specified configuration.</p>
 
         Args:
-            configuration_id: <p>A service generated identifier for the configuration.</p>
+            configuration_id (str): <p>A service generated identifier for the configuration.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -359,7 +359,7 @@ class SSMQuickSetupClient:
         """<p>Returns a configuration manager.</p>
 
         Args:
-            manager_arn: <p>The ARN of the configuration manager.</p>
+            manager_arn (str): <p>The ARN of the configuration manager.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -462,9 +462,9 @@ class SSMQuickSetupClient:
         """<p>Returns Quick Setup configuration managers.</p>
 
         Args:
-            starting_token: <p>The token to use when requesting a specific set of items from a list.</p>
-            max_items: <p>Specifies the maximum number of configuration managers that are returned by the request.</p>
-            filters: <p>Filters the results returned by the request.</p>
+            starting_token (str, optional): <p>The token to use when requesting a specific set of items from a list.</p>
+            max_items (int, optional): <p>Specifies the maximum number of configuration managers that are returned by the request.</p>
+            filters (list[capo_ssm_quicksetup.types.filter.Filter], optional): <p>Filters the results returned by the request.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -547,11 +547,11 @@ class SSMQuickSetupClient:
         """<p>Returns configurations deployed by Quick Setup in the requesting Amazon Web Services account and Amazon Web Services Region.</p>
 
         Args:
-            starting_token: <p>The token to use when requesting a specific set of items from a list.</p>
-            max_items: <p>Specifies the maximum number of configurations that are returned by the request.</p>
-            filters: <p>Filters the results returned by the request.</p>
-            manager_arn: <p>The ARN of the configuration manager.</p>
-            configuration_definition_id: <p>The ID of the configuration definition.</p>
+            starting_token (str, optional): <p>The token to use when requesting a specific set of items from a list.</p>
+            max_items (int, optional): <p>Specifies the maximum number of configurations that are returned by the request.</p>
+            filters (list[capo_ssm_quicksetup.types.filter.Filter], optional): <p>Filters the results returned by the request.</p>
+            manager_arn (str, optional): <p>The ARN of the configuration manager.</p>
+            configuration_definition_id (str, optional): <p>The ID of the configuration definition.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -677,7 +677,7 @@ class SSMQuickSetupClient:
         """<p>Returns tags assigned to the resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource the tag is assigned to.</p>
+            resource_arn (str): <p>The ARN of the resource the tag is assigned to.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -738,8 +738,8 @@ class SSMQuickSetupClient:
         """<p>Assigns key-value pairs of metadata to Amazon Web Services resources.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to tag.</p>
-            tags: <p>Key-value pairs of metadata to assign to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to tag.</p>
+            tags (dict[str, str]): <p>Key-value pairs of metadata to assign to the resource.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -797,8 +797,8 @@ class SSMQuickSetupClient:
         """<p>Removes tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to remove tags from.</p>
-            tag_keys: <p>The keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -856,12 +856,12 @@ class SSMQuickSetupClient:
         """<p>Updates a Quick Setup configuration definition.</p>
 
         Args:
-            manager_arn: <p>The ARN of the configuration manager associated with the definition to update.</p>
-            id: <p>The ID of the configuration definition you want to update.</p>
-            type_version: <p>The version of the Quick Setup type to use.</p>
-            parameters: <p>The parameters for the configuration definition type.</p>
-            local_deployment_execution_role_name: <p>The name of the IAM role used to deploy local configurations.</p>
-            local_deployment_administration_role_arn: <p>The ARN of the IAM role used to administrate local configuration deployments.</p>
+            manager_arn (str): <p>The ARN of the configuration manager associated with the definition to update.</p>
+            id (str): <p>The ID of the configuration definition you want to update.</p>
+            type_version (str, optional): <p>The version of the Quick Setup type to use.</p>
+            parameters (dict[str, str], optional): <p>The parameters for the configuration definition type.</p>
+            local_deployment_execution_role_name (str, optional): <p>The name of the IAM role used to deploy local configurations.</p>
+            local_deployment_administration_role_arn (str, optional): <p>The ARN of the IAM role used to administrate local configuration deployments.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -924,9 +924,9 @@ class SSMQuickSetupClient:
         """<p>Updates a Quick Setup configuration manager.</p>
 
         Args:
-            manager_arn: <p>The ARN of the configuration manager.</p>
-            name: <p>A name for the configuration manager.</p>
-            description: <p>A description of the configuration manager.</p>
+            manager_arn (str): <p>The ARN of the configuration manager.</p>
+            name (str, optional): <p>A name for the configuration manager.</p>
+            description (str, optional): <p>A description of the configuration manager.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>
@@ -980,7 +980,7 @@ class SSMQuickSetupClient:
         """<p>Updates settings configured for Quick Setup.</p>
 
         Args:
-            explorer_enabling_role_arn: <p>The IAM role used to enable Explorer.</p>
+            explorer_enabling_role_arn (str, optional): <p>The IAM role used to enable Explorer.</p>
 
         Raises:
             capo_ssm_quicksetup.errors.access_denied_exception.AccessDeniedException: <p>The requester has insufficient permissions to perform the operation.</p>

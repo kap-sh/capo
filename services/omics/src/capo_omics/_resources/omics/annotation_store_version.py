@@ -59,11 +59,11 @@ class AnnotationStoreVersion:
         """<p> Creates a new version of an annotation store. </p>
 
         Args:
-            name: <p> The name of an annotation store version from which versions are being created. </p>
-            version_name: <p> The name given to an annotation store version to distinguish it from other versions. </p>
-            description: <p> The description of an annotation store version. </p>
-            version_options: <p> The options for an annotation store version. </p>
-            tags: <p> Any tags added to annotation store version. </p>
+            name (str): <p> The name of an annotation store version from which versions are being created. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from other versions. </p>
+            description (str, optional): <p> The description of an annotation store version. </p>
+            version_options (capo_omics.types.version_options.VersionOptions, optional): <p> The options for an annotation store version. </p>
+            tags (dict[str, str], optional): <p> Any tags added to annotation store version. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -122,8 +122,8 @@ class AnnotationStoreVersion:
         """<p> Retrieves the metadata for an annotation store version. </p>
 
         Args:
-            name: <p> The name given to an annotation store version to distinguish it from others. </p>
-            version_name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -175,9 +175,9 @@ class AnnotationStoreVersion:
         """<p> Updates the description of an annotation store version. </p>
 
         Args:
-            name: <p> The name of an annotation store. </p>
-            version_name: <p> The name of an annotation store version. </p>
-            description: <p> The description of an annotation store. </p>
+            name (str): <p> The name of an annotation store. </p>
+            version_name (str): <p> The name of an annotation store version. </p>
+            description (str, optional): <p> The description of an annotation store. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,10 +234,10 @@ class AnnotationStoreVersion:
         """<p> Lists the versions of an annotation store. </p>
 
         Args:
-            name: <p> The name of an annotation store. </p>
-            max_results: <p> The maximum number of annotation store versions to return in one page of results. </p>
-            next_token: <p> Specifies the pagination token from a previous request to retrieve the next page of results. </p>
-            filter: <p> A filter to apply to the list of annotation store versions. </p>
+            name (str): <p> The name of an annotation store. </p>
+            max_results (int, optional): <p> The maximum number of annotation store versions to return in one page of results. </p>
+            next_token (str, optional): <p> Specifies the pagination token from a previous request to retrieve the next page of results. </p>
+            filter (capo_omics.types.list_annotation_store_versions_filter.ListAnnotationStoreVersionsFilter, optional): <p> A filter to apply to the list of annotation store versions. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -294,9 +294,9 @@ class AnnotationStoreVersion:
         """<p> Deletes one or multiple versions of an annotation store. </p>
 
         Args:
-            name: <p> The name of the annotation store from which versions are being deleted. </p>
-            versions: <p> The versions of an annotation store to be deleted. </p>
-            force: <p> Forces the deletion of an annotation store version when imports are in-progress.. </p>
+            name (str): <p> The name of the annotation store from which versions are being deleted. </p>
+            versions (list[str]): <p> The versions of an annotation store to be deleted. </p>
+            force (bool, optional): <p> Forces the deletion of an annotation store version when imports are in-progress.. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -360,11 +360,11 @@ class AsyncAnnotationStoreVersion:
         """<p> Creates a new version of an annotation store. </p>
 
         Args:
-            name: <p> The name of an annotation store version from which versions are being created. </p>
-            version_name: <p> The name given to an annotation store version to distinguish it from other versions. </p>
-            description: <p> The description of an annotation store version. </p>
-            version_options: <p> The options for an annotation store version. </p>
-            tags: <p> Any tags added to annotation store version. </p>
+            name (str): <p> The name of an annotation store version from which versions are being created. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from other versions. </p>
+            description (str, optional): <p> The description of an annotation store version. </p>
+            version_options (capo_omics.types.version_options.VersionOptions, optional): <p> The options for an annotation store version. </p>
+            tags (dict[str, str], optional): <p> Any tags added to annotation store version. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -424,8 +424,8 @@ class AsyncAnnotationStoreVersion:
         """<p> Retrieves the metadata for an annotation store version. </p>
 
         Args:
-            name: <p> The name given to an annotation store version to distinguish it from others. </p>
-            version_name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -478,9 +478,9 @@ class AsyncAnnotationStoreVersion:
         """<p> Updates the description of an annotation store version. </p>
 
         Args:
-            name: <p> The name of an annotation store. </p>
-            version_name: <p> The name of an annotation store version. </p>
-            description: <p> The description of an annotation store. </p>
+            name (str): <p> The name of an annotation store. </p>
+            version_name (str): <p> The name of an annotation store version. </p>
+            description (str, optional): <p> The description of an annotation store. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -538,10 +538,10 @@ class AsyncAnnotationStoreVersion:
         """<p> Lists the versions of an annotation store. </p>
 
         Args:
-            name: <p> The name of an annotation store. </p>
-            max_results: <p> The maximum number of annotation store versions to return in one page of results. </p>
-            next_token: <p> Specifies the pagination token from a previous request to retrieve the next page of results. </p>
-            filter: <p> A filter to apply to the list of annotation store versions. </p>
+            name (str): <p> The name of an annotation store. </p>
+            max_results (int, optional): <p> The maximum number of annotation store versions to return in one page of results. </p>
+            next_token (str, optional): <p> Specifies the pagination token from a previous request to retrieve the next page of results. </p>
+            filter (capo_omics.types.list_annotation_store_versions_filter.ListAnnotationStoreVersionsFilter, optional): <p> A filter to apply to the list of annotation store versions. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -599,9 +599,9 @@ class AsyncAnnotationStoreVersion:
         """<p> Deletes one or multiple versions of an annotation store. </p>
 
         Args:
-            name: <p> The name of the annotation store from which versions are being deleted. </p>
-            versions: <p> The versions of an annotation store to be deleted. </p>
-            force: <p> Forces the deletion of an annotation store version when imports are in-progress.. </p>
+            name (str): <p> The name of the annotation store from which versions are being deleted. </p>
+            versions (list[str]): <p> The versions of an annotation store to be deleted. </p>
+            force (bool, optional): <p> Forces the deletion of an annotation store version when imports are in-progress.. </p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -134,12 +134,12 @@ class SourceServerResource:
         """<p>Update Source Server.</p>
 
         Args:
-            account_id: <p>Update Source Server request account ID.</p>
-            source_server_id: <p>Update Source Server request source server ID.</p>
-            connector_action: <p>Update Source Server request connector action.</p>
-            user_provided_id: <p>Update Source Server request user provided ID.</p>
-            fqdn_for_action_framework: <p>Update Source Server request FQDN for action framework.</p>
-            platform: <p>Update Source Server request platform operating system.</p>
+            account_id (str, optional): <p>Update Source Server request account ID.</p>
+            source_server_id (str): <p>Update Source Server request source server ID.</p>
+            connector_action (capo_mgn.types.source_server_connector_action.SourceServerConnectorAction, optional): <p>Update Source Server request connector action.</p>
+            user_provided_id (str, optional): <p>Update Source Server request user provided ID.</p>
+            fqdn_for_action_framework (str, optional): <p>Update Source Server request FQDN for action framework.</p>
+            platform (str, optional): <p>Update Source Server request platform operating system.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -203,8 +203,8 @@ class SourceServerResource:
         """<p>Deletes a single source server by ID.</p>
 
         Args:
-            source_server_id: <p>Request to delete Source Server from service by Server ID.</p>
-            account_id: <p>Request to delete Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to delete Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to delete Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -260,10 +260,10 @@ class SourceServerResource:
         """<p>Retrieves all SourceServers or multiple SourceServers by ID.</p>
 
         Args:
-            filters: <p>Request to filter Source Servers list.</p>
-            max_results: <p>Request to filter Source Servers list by maximum results.</p>
-            next_token: <p>Request to filter Source Servers list by next token.</p>
-            account_id: <p>Request to filter Source Servers list by Account ID.</p>
+            filters (capo_mgn.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>Request to filter Source Servers list.</p>
+            max_results (int, optional): <p>Request to filter Source Servers list by maximum results.</p>
+            next_token (str, optional): <p>Request to filter Source Servers list by next token.</p>
+            account_id (str, optional): <p>Request to filter Source Servers list by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -327,9 +327,9 @@ class SourceServerResource:
         """<p>Allows the user to set the SourceServer.LifeCycle.state property for specific Source Server IDs to one of the following: READY_FOR_TEST or READY_FOR_CUTOVER. This command only works if the Source Server is already launchable (dataReplicationInfo.lagDuration is not null.)</p>
 
         Args:
-            source_server_id: <p>The request to change the source server migration lifecycle state by source server ID.</p>
-            life_cycle: <p>The request to change the source server migration lifecycle state.</p>
-            account_id: <p>The request to change the source server migration account ID.</p>
+            source_server_id (str): <p>The request to change the source server migration lifecycle state by source server ID.</p>
+            life_cycle (capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle): <p>The request to change the source server migration lifecycle state.</p>
+            account_id (str, optional): <p>The request to change the source server migration account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -389,8 +389,8 @@ class SourceServerResource:
         """<p>Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to disconnect Source Server from service by Server ID.</p>
-            account_id: <p>Request to disconnect Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to disconnect Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to disconnect Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -446,8 +446,8 @@ class SourceServerResource:
         """<p>Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to finalize Cutover by Source Server ID.</p>
-            account_id: <p>Request to finalize Cutover by Source Account ID.</p>
+            source_server_id (str): <p>Request to finalize Cutover by Source Server ID.</p>
+            account_id (str, optional): <p>Request to finalize Cutover by Source Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -504,8 +504,8 @@ class SourceServerResource:
         """<p>Lists all LaunchConfigurations available, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>Request to get Launch Configuration information by Source Server ID.</p>
-            account_id: <p>Request to get Launch Configuration information by Account ID.</p>
+            source_server_id (str): <p>Request to get Launch Configuration information by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Launch Configuration information by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -554,8 +554,8 @@ class SourceServerResource:
         """<p>Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template.</p>
 
         Args:
-            source_server_id: <p>Request to get the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to get the launch configuration defaults by Account ID.</p>
+            source_server_id (str): <p>Request to get the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get the launch configuration defaults by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -605,8 +605,8 @@ class SourceServerResource:
         """<p>Lists all ReplicationConfigurations, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Request to get Replication Configuration by Source Server ID.</p>
-            account_id: <p>Request to get Replication Configuration by Account ID.</p>
+            source_server_id (str): <p>Request to get Replication Configuration by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Replication Configuration by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -667,10 +667,10 @@ class SourceServerResource:
         """<p>Lists the latest invocation result of each source action that ran on a source server.</p>
 
         Args:
-            source_server_id: <p>The unique identifier of the source server to list invocation results for.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            source_server_id (str): <p>The unique identifier of the source server to list invocation results for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -730,11 +730,11 @@ class SourceServerResource:
         """<p>List source server post migration custom actions.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            filters: <p>Filters to apply when listing source server post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
-            next_token: <p>Next token to use when listing source server post migration custom actions.</p>
-            account_id: <p>Account ID to return when listing source server post migration custom actions.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            filters (capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters, optional): <p>Filters to apply when listing source server post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing source server post migration custom actions.</p>
+            account_id (str, optional): <p>Account ID to return when listing source server post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -789,8 +789,8 @@ class SourceServerResource:
         """<p>Archives specific Source Servers by setting the SourceServer.isArchived property to true for specified SourceServers by ID. This command only works for SourceServers with a lifecycle state that equals DISCONNECTED or CUTOVER.</p>
 
         Args:
-            source_server_id: <p>Mark as archived by Source Server ID.</p>
-            account_id: <p>Mark as archived by Account ID.</p>
+            source_server_id (str): <p>Mark as archived by Source Server ID.</p>
+            account_id (str, optional): <p>Mark as archived by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -846,8 +846,8 @@ class SourceServerResource:
         """<p>Pause Replication.</p>
 
         Args:
-            source_server_id: <p>Pause Replication Request source server ID.</p>
-            account_id: <p>Pause Replication Request account ID.</p>
+            source_server_id (str): <p>Pause Replication Request source server ID.</p>
+            account_id (str, optional): <p>Pause Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -927,20 +927,20 @@ class SourceServerResource:
         """<p>Put source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            action_name: <p>Source server post migration custom action name.</p>
-            document_identifier: <p>Source server post migration custom action document identifier.</p>
-            order: <p>Source server post migration custom action order.</p>
-            action_id: <p>Source server post migration custom action ID.</p>
-            document_version: <p>Source server post migration custom action document version.</p>
-            active: <p>Source server post migration custom action active status.</p>
-            timeout_seconds: <p>Source server post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Source server post migration custom action must succeed for cutover.</p>
-            parameters: <p>Source server post migration custom action parameters.</p>
-            external_parameters: <p>Source server post migration custom action external parameters.</p>
-            description: <p>Source server post migration custom action description.</p>
-            category: <p>Source server post migration custom action category.</p>
-            account_id: <p>Source server post migration custom account ID.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            action_name (str): <p>Source server post migration custom action name.</p>
+            document_identifier (str): <p>Source server post migration custom action document identifier.</p>
+            order (int): <p>Source server post migration custom action order.</p>
+            action_id (str): <p>Source server post migration custom action ID.</p>
+            document_version (str, optional): <p>Source server post migration custom action document version.</p>
+            active (bool, optional): <p>Source server post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Source server post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Source server post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Source server post migration custom action parameters.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Source server post migration custom action external parameters.</p>
+            description (str, optional): <p>Source server post migration custom action description.</p>
+            category (str, optional): <p>Source server post migration custom action category.</p>
+            account_id (str, optional): <p>Source server post migration custom account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1012,9 +1012,9 @@ class SourceServerResource:
         """<p>Remove source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID of the post migration custom action to remove.</p>
-            action_id: <p>Source server post migration custom action ID to remove.</p>
-            account_id: <p>Source server post migration account ID.</p>
+            source_server_id (str): <p>Source server ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Source server post migration custom action ID to remove.</p>
+            account_id (str, optional): <p>Source server post migration account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1065,8 +1065,8 @@ class SourceServerResource:
         """<p>Resume Replication.</p>
 
         Args:
-            source_server_id: <p>Resume Replication Request source server ID.</p>
-            account_id: <p>Resume Replication Request account ID.</p>
+            source_server_id (str): <p>Resume Replication Request source server ID.</p>
+            account_id (str, optional): <p>Resume Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1124,8 +1124,8 @@ class SourceServerResource:
         """<p>Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state.</p>
 
         Args:
-            source_server_id: <p>Retry data replication for Source Server ID.</p>
-            account_id: <p>Retry data replication for Account ID.</p>
+            source_server_id (str): <p>Retry data replication for Source Server ID.</p>
+            account_id (str, optional): <p>Retry data replication for Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1181,8 +1181,8 @@ class SourceServerResource:
         """<p>Start replication for source server irrespective of its replication type.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to start replication.</p>
-            account_id: <p>Account ID on which to start replication.</p>
+            source_server_id (str): <p>ID of source server on which to start replication.</p>
+            account_id (str, optional): <p>Account ID on which to start replication.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1240,8 +1240,8 @@ class SourceServerResource:
         """<p>Stop Replication.</p>
 
         Args:
-            source_server_id: <p>Stop Replication Request source server ID.</p>
-            account_id: <p>Stop Replication Request account ID.</p>
+            source_server_id (str): <p>Stop Replication Request source server ID.</p>
+            account_id (str, optional): <p>Stop Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1316,18 +1316,18 @@ class SourceServerResource:
         """<p>Updates multiple LaunchConfigurations by Source Server ID.</p> <note> <p>bootMode valid values are <code>LEGACY_BIOS | UEFI | USE_SOURCE</code> </p> </note>
 
         Args:
-            source_server_id: <p>Update Launch configuration by Source Server ID request.</p>
-            name: <p>Update Launch configuration name request.</p>
-            launch_disposition: <p>Update Launch configuration launch disposition request.</p>
-            target_instance_type_right_sizing_method: <p>Update Launch configuration Target instance right sizing request.</p>
-            copy_private_ip: <p>Update Launch configuration copy Private IP request.</p>
-            copy_tags: <p>Update Launch configuration copy Tags request.</p>
-            licensing: <p>Update Launch configuration licensing request.</p>
-            boot_mode: <p>Update Launch configuration boot mode request.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration map auto tagging key.</p>
-            account_id: <p>Update Launch configuration Account ID.</p>
+            source_server_id (str): <p>Update Launch configuration by Source Server ID request.</p>
+            name (str, optional): <p>Update Launch configuration name request.</p>
+            launch_disposition (str, optional): <p>Update Launch configuration launch disposition request.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Update Launch configuration Target instance right sizing request.</p>
+            copy_private_ip (bool, optional): <p>Update Launch configuration copy Private IP request.</p>
+            copy_tags (bool, optional): <p>Update Launch configuration copy Tags request.</p>
+            licensing (capo_mgn.types.licensing.Licensing, optional): <p>Update Launch configuration licensing request.</p>
+            boot_mode (str, optional): <p>Update Launch configuration boot mode request.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration map auto tagging key.</p>
+            account_id (str, optional): <p>Update Launch configuration Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1411,11 +1411,11 @@ class SourceServerResource:
         """<p>Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.</p>
 
         Args:
-            source_server_id: <p>Request to update the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to update the launch configuration defaults by Account ID.</p>
-            small_volume_max_size: <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
-            small_volume_configuration: <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
-            large_volume_configuration: <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            source_server_id (str): <p>Request to update the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to update the launch configuration defaults by Account ID.</p>
+            small_volume_max_size (int, optional): <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
+            small_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            large_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1510,27 +1510,27 @@ class SourceServerResource:
         """<p>Allows you to update multiple ReplicationConfigurations by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Update replication configuration Source Server ID request.</p>
-            name: <p>Update replication configuration name request.</p>
-            staging_area_subnet_id: <p>Update replication configuration Staging Area subnet request.</p>
-            associate_default_security_group: <p>Update replication configuration associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration Replication Server Security Groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration use default large Staging Disk type request.</p>
-            replicated_disks: <p>Update replication configuration replicated disks request.</p>
-            ebs_encryption: <p>Update replication configuration EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration use Fips Endpoint.</p>
-            account_id: <p>Update replication configuration Account ID request.</p>
-            internet_protocol: <p>Update replication configuration internet protocol.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration store snapshot on local zone.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration storage configuration.</p>
+            source_server_id (str): <p>Update replication configuration Source Server ID request.</p>
+            name (str, optional): <p>Update replication configuration name request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration Staging Area subnet request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration Replication Server Security Groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration use default large Staging Disk type request.</p>
+            replicated_disks (list[capo_mgn.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>Update replication configuration replicated disks request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration use Fips Endpoint.</p>
+            account_id (str, optional): <p>Update replication configuration Account ID request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration internet protocol.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration store snapshot on local zone.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration storage configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1650,9 +1650,9 @@ class SourceServerResource:
         """<p>Allows you to change between the AGENT_BASED replication type and the SNAPSHOT_SHIPPING replication type. </p> <p>SNAPSHOT_SHIPPING should be used for agentless replication.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to update replication type.</p>
-            replication_type: <p>Replication type to which to update source server.</p>
-            account_id: <p>Account ID on which to update replication type.</p>
+            source_server_id (str): <p>ID of source server on which to update replication type.</p>
+            replication_type (str): <p>Replication type to which to update source server.</p>
+            account_id (str, optional): <p>Account ID on which to update replication type.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1713,9 +1713,9 @@ class SourceServerResource:
         """<p>Launches a Cutover Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartCutover and changes the SourceServer.lifeCycle.state property to CUTTING_OVER.</p>
 
         Args:
-            source_server_i_ds: <p>Start Cutover by Source Server IDs.</p>
-            tags: <p>Start Cutover by Tags.</p>
-            account_id: <p>Start Cutover by Account IDs</p>
+            source_server_i_ds (list[str]): <p>Start Cutover by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Cutover by Tags.</p>
+            account_id (str, optional): <p>Start Cutover by Account IDs</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1785,9 +1785,9 @@ class SourceServerResource:
         """<p>Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING.</p>
 
         Args:
-            source_server_i_ds: <p>Start Test for Source Server IDs.</p>
-            tags: <p>Start Test by Tags.</p>
-            account_id: <p>Start Test for Account ID.</p>
+            source_server_i_ds (list[str]): <p>Start Test for Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Test by Tags.</p>
+            account_id (str, optional): <p>Start Test for Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1855,9 +1855,9 @@ class SourceServerResource:
         """<p>Starts a job that terminates specific launched EC2 Test and Cutover instances. This command will not work for any Source Server with a lifecycle.state of TESTING, CUTTING_OVER, or CUTOVER.</p>
 
         Args:
-            source_server_i_ds: <p>Terminate Target instance by Source Server IDs.</p>
-            tags: <p>Terminate Target instance by Tags.</p>
-            account_id: <p>Terminate Target instance by Account ID</p>
+            source_server_i_ds (list[str]): <p>Terminate Target instance by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Terminate Target instance by Tags.</p>
+            account_id (str, optional): <p>Terminate Target instance by Account ID</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1949,12 +1949,12 @@ class AsyncSourceServerResource:
         """<p>Update Source Server.</p>
 
         Args:
-            account_id: <p>Update Source Server request account ID.</p>
-            source_server_id: <p>Update Source Server request source server ID.</p>
-            connector_action: <p>Update Source Server request connector action.</p>
-            user_provided_id: <p>Update Source Server request user provided ID.</p>
-            fqdn_for_action_framework: <p>Update Source Server request FQDN for action framework.</p>
-            platform: <p>Update Source Server request platform operating system.</p>
+            account_id (str, optional): <p>Update Source Server request account ID.</p>
+            source_server_id (str): <p>Update Source Server request source server ID.</p>
+            connector_action (capo_mgn.types.source_server_connector_action.SourceServerConnectorAction, optional): <p>Update Source Server request connector action.</p>
+            user_provided_id (str, optional): <p>Update Source Server request user provided ID.</p>
+            fqdn_for_action_framework (str, optional): <p>Update Source Server request FQDN for action framework.</p>
+            platform (str, optional): <p>Update Source Server request platform operating system.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2019,8 +2019,8 @@ class AsyncSourceServerResource:
         """<p>Deletes a single source server by ID.</p>
 
         Args:
-            source_server_id: <p>Request to delete Source Server from service by Server ID.</p>
-            account_id: <p>Request to delete Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to delete Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to delete Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2077,10 +2077,10 @@ class AsyncSourceServerResource:
         """<p>Retrieves all SourceServers or multiple SourceServers by ID.</p>
 
         Args:
-            filters: <p>Request to filter Source Servers list.</p>
-            max_results: <p>Request to filter Source Servers list by maximum results.</p>
-            next_token: <p>Request to filter Source Servers list by next token.</p>
-            account_id: <p>Request to filter Source Servers list by Account ID.</p>
+            filters (capo_mgn.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>Request to filter Source Servers list.</p>
+            max_results (int, optional): <p>Request to filter Source Servers list by maximum results.</p>
+            next_token (str, optional): <p>Request to filter Source Servers list by next token.</p>
+            account_id (str, optional): <p>Request to filter Source Servers list by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2145,9 +2145,9 @@ class AsyncSourceServerResource:
         """<p>Allows the user to set the SourceServer.LifeCycle.state property for specific Source Server IDs to one of the following: READY_FOR_TEST or READY_FOR_CUTOVER. This command only works if the Source Server is already launchable (dataReplicationInfo.lagDuration is not null.)</p>
 
         Args:
-            source_server_id: <p>The request to change the source server migration lifecycle state by source server ID.</p>
-            life_cycle: <p>The request to change the source server migration lifecycle state.</p>
-            account_id: <p>The request to change the source server migration account ID.</p>
+            source_server_id (str): <p>The request to change the source server migration lifecycle state by source server ID.</p>
+            life_cycle (capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle): <p>The request to change the source server migration lifecycle state.</p>
+            account_id (str, optional): <p>The request to change the source server migration account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2208,8 +2208,8 @@ class AsyncSourceServerResource:
         """<p>Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to disconnect Source Server from service by Server ID.</p>
-            account_id: <p>Request to disconnect Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to disconnect Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to disconnect Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2266,8 +2266,8 @@ class AsyncSourceServerResource:
         """<p>Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to finalize Cutover by Source Server ID.</p>
-            account_id: <p>Request to finalize Cutover by Source Account ID.</p>
+            source_server_id (str): <p>Request to finalize Cutover by Source Server ID.</p>
+            account_id (str, optional): <p>Request to finalize Cutover by Source Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2325,8 +2325,8 @@ class AsyncSourceServerResource:
         """<p>Lists all LaunchConfigurations available, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>Request to get Launch Configuration information by Source Server ID.</p>
-            account_id: <p>Request to get Launch Configuration information by Account ID.</p>
+            source_server_id (str): <p>Request to get Launch Configuration information by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Launch Configuration information by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2376,8 +2376,8 @@ class AsyncSourceServerResource:
         """<p>Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template.</p>
 
         Args:
-            source_server_id: <p>Request to get the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to get the launch configuration defaults by Account ID.</p>
+            source_server_id (str): <p>Request to get the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get the launch configuration defaults by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2428,8 +2428,8 @@ class AsyncSourceServerResource:
         """<p>Lists all ReplicationConfigurations, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Request to get Replication Configuration by Source Server ID.</p>
-            account_id: <p>Request to get Replication Configuration by Account ID.</p>
+            source_server_id (str): <p>Request to get Replication Configuration by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Replication Configuration by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2491,10 +2491,10 @@ class AsyncSourceServerResource:
         """<p>Lists the latest invocation result of each source action that ran on a source server.</p>
 
         Args:
-            source_server_id: <p>The unique identifier of the source server to list invocation results for.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            source_server_id (str): <p>The unique identifier of the source server to list invocation results for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2555,11 +2555,11 @@ class AsyncSourceServerResource:
         """<p>List source server post migration custom actions.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            filters: <p>Filters to apply when listing source server post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
-            next_token: <p>Next token to use when listing source server post migration custom actions.</p>
-            account_id: <p>Account ID to return when listing source server post migration custom actions.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            filters (capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters, optional): <p>Filters to apply when listing source server post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing source server post migration custom actions.</p>
+            account_id (str, optional): <p>Account ID to return when listing source server post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2615,8 +2615,8 @@ class AsyncSourceServerResource:
         """<p>Archives specific Source Servers by setting the SourceServer.isArchived property to true for specified SourceServers by ID. This command only works for SourceServers with a lifecycle state that equals DISCONNECTED or CUTOVER.</p>
 
         Args:
-            source_server_id: <p>Mark as archived by Source Server ID.</p>
-            account_id: <p>Mark as archived by Account ID.</p>
+            source_server_id (str): <p>Mark as archived by Source Server ID.</p>
+            account_id (str, optional): <p>Mark as archived by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2673,8 +2673,8 @@ class AsyncSourceServerResource:
         """<p>Pause Replication.</p>
 
         Args:
-            source_server_id: <p>Pause Replication Request source server ID.</p>
-            account_id: <p>Pause Replication Request account ID.</p>
+            source_server_id (str): <p>Pause Replication Request source server ID.</p>
+            account_id (str, optional): <p>Pause Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2755,20 +2755,20 @@ class AsyncSourceServerResource:
         """<p>Put source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            action_name: <p>Source server post migration custom action name.</p>
-            document_identifier: <p>Source server post migration custom action document identifier.</p>
-            order: <p>Source server post migration custom action order.</p>
-            action_id: <p>Source server post migration custom action ID.</p>
-            document_version: <p>Source server post migration custom action document version.</p>
-            active: <p>Source server post migration custom action active status.</p>
-            timeout_seconds: <p>Source server post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Source server post migration custom action must succeed for cutover.</p>
-            parameters: <p>Source server post migration custom action parameters.</p>
-            external_parameters: <p>Source server post migration custom action external parameters.</p>
-            description: <p>Source server post migration custom action description.</p>
-            category: <p>Source server post migration custom action category.</p>
-            account_id: <p>Source server post migration custom account ID.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            action_name (str): <p>Source server post migration custom action name.</p>
+            document_identifier (str): <p>Source server post migration custom action document identifier.</p>
+            order (int): <p>Source server post migration custom action order.</p>
+            action_id (str): <p>Source server post migration custom action ID.</p>
+            document_version (str, optional): <p>Source server post migration custom action document version.</p>
+            active (bool, optional): <p>Source server post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Source server post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Source server post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Source server post migration custom action parameters.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Source server post migration custom action external parameters.</p>
+            description (str, optional): <p>Source server post migration custom action description.</p>
+            category (str, optional): <p>Source server post migration custom action category.</p>
+            account_id (str, optional): <p>Source server post migration custom account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2841,9 +2841,9 @@ class AsyncSourceServerResource:
         """<p>Remove source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID of the post migration custom action to remove.</p>
-            action_id: <p>Source server post migration custom action ID to remove.</p>
-            account_id: <p>Source server post migration account ID.</p>
+            source_server_id (str): <p>Source server ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Source server post migration custom action ID to remove.</p>
+            account_id (str, optional): <p>Source server post migration account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2895,8 +2895,8 @@ class AsyncSourceServerResource:
         """<p>Resume Replication.</p>
 
         Args:
-            source_server_id: <p>Resume Replication Request source server ID.</p>
-            account_id: <p>Resume Replication Request account ID.</p>
+            source_server_id (str): <p>Resume Replication Request source server ID.</p>
+            account_id (str, optional): <p>Resume Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2955,8 +2955,8 @@ class AsyncSourceServerResource:
         """<p>Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state.</p>
 
         Args:
-            source_server_id: <p>Retry data replication for Source Server ID.</p>
-            account_id: <p>Retry data replication for Account ID.</p>
+            source_server_id (str): <p>Retry data replication for Source Server ID.</p>
+            account_id (str, optional): <p>Retry data replication for Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -3013,8 +3013,8 @@ class AsyncSourceServerResource:
         """<p>Start replication for source server irrespective of its replication type.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to start replication.</p>
-            account_id: <p>Account ID on which to start replication.</p>
+            source_server_id (str): <p>ID of source server on which to start replication.</p>
+            account_id (str, optional): <p>Account ID on which to start replication.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3073,8 +3073,8 @@ class AsyncSourceServerResource:
         """<p>Stop Replication.</p>
 
         Args:
-            source_server_id: <p>Stop Replication Request source server ID.</p>
-            account_id: <p>Stop Replication Request account ID.</p>
+            source_server_id (str): <p>Stop Replication Request source server ID.</p>
+            account_id (str, optional): <p>Stop Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3150,18 +3150,18 @@ class AsyncSourceServerResource:
         """<p>Updates multiple LaunchConfigurations by Source Server ID.</p> <note> <p>bootMode valid values are <code>LEGACY_BIOS | UEFI | USE_SOURCE</code> </p> </note>
 
         Args:
-            source_server_id: <p>Update Launch configuration by Source Server ID request.</p>
-            name: <p>Update Launch configuration name request.</p>
-            launch_disposition: <p>Update Launch configuration launch disposition request.</p>
-            target_instance_type_right_sizing_method: <p>Update Launch configuration Target instance right sizing request.</p>
-            copy_private_ip: <p>Update Launch configuration copy Private IP request.</p>
-            copy_tags: <p>Update Launch configuration copy Tags request.</p>
-            licensing: <p>Update Launch configuration licensing request.</p>
-            boot_mode: <p>Update Launch configuration boot mode request.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration map auto tagging key.</p>
-            account_id: <p>Update Launch configuration Account ID.</p>
+            source_server_id (str): <p>Update Launch configuration by Source Server ID request.</p>
+            name (str, optional): <p>Update Launch configuration name request.</p>
+            launch_disposition (str, optional): <p>Update Launch configuration launch disposition request.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Update Launch configuration Target instance right sizing request.</p>
+            copy_private_ip (bool, optional): <p>Update Launch configuration copy Private IP request.</p>
+            copy_tags (bool, optional): <p>Update Launch configuration copy Tags request.</p>
+            licensing (capo_mgn.types.licensing.Licensing, optional): <p>Update Launch configuration licensing request.</p>
+            boot_mode (str, optional): <p>Update Launch configuration boot mode request.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration map auto tagging key.</p>
+            account_id (str, optional): <p>Update Launch configuration Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3246,11 +3246,11 @@ class AsyncSourceServerResource:
         """<p>Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.</p>
 
         Args:
-            source_server_id: <p>Request to update the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to update the launch configuration defaults by Account ID.</p>
-            small_volume_max_size: <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
-            small_volume_configuration: <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
-            large_volume_configuration: <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            source_server_id (str): <p>Request to update the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to update the launch configuration defaults by Account ID.</p>
+            small_volume_max_size (int, optional): <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
+            small_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            large_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -3346,27 +3346,27 @@ class AsyncSourceServerResource:
         """<p>Allows you to update multiple ReplicationConfigurations by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Update replication configuration Source Server ID request.</p>
-            name: <p>Update replication configuration name request.</p>
-            staging_area_subnet_id: <p>Update replication configuration Staging Area subnet request.</p>
-            associate_default_security_group: <p>Update replication configuration associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration Replication Server Security Groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration use default large Staging Disk type request.</p>
-            replicated_disks: <p>Update replication configuration replicated disks request.</p>
-            ebs_encryption: <p>Update replication configuration EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration use Fips Endpoint.</p>
-            account_id: <p>Update replication configuration Account ID request.</p>
-            internet_protocol: <p>Update replication configuration internet protocol.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration store snapshot on local zone.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration storage configuration.</p>
+            source_server_id (str): <p>Update replication configuration Source Server ID request.</p>
+            name (str, optional): <p>Update replication configuration name request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration Staging Area subnet request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration Replication Server Security Groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration use default large Staging Disk type request.</p>
+            replicated_disks (list[capo_mgn.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>Update replication configuration replicated disks request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration use Fips Endpoint.</p>
+            account_id (str, optional): <p>Update replication configuration Account ID request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration internet protocol.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration store snapshot on local zone.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration storage configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3487,9 +3487,9 @@ class AsyncSourceServerResource:
         """<p>Allows you to change between the AGENT_BASED replication type and the SNAPSHOT_SHIPPING replication type. </p> <p>SNAPSHOT_SHIPPING should be used for agentless replication.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to update replication type.</p>
-            replication_type: <p>Replication type to which to update source server.</p>
-            account_id: <p>Account ID on which to update replication type.</p>
+            source_server_id (str): <p>ID of source server on which to update replication type.</p>
+            replication_type (str): <p>Replication type to which to update source server.</p>
+            account_id (str, optional): <p>Account ID on which to update replication type.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3551,9 +3551,9 @@ class AsyncSourceServerResource:
         """<p>Launches a Cutover Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartCutover and changes the SourceServer.lifeCycle.state property to CUTTING_OVER.</p>
 
         Args:
-            source_server_i_ds: <p>Start Cutover by Source Server IDs.</p>
-            tags: <p>Start Cutover by Tags.</p>
-            account_id: <p>Start Cutover by Account IDs</p>
+            source_server_i_ds (list[str]): <p>Start Cutover by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Cutover by Tags.</p>
+            account_id (str, optional): <p>Start Cutover by Account IDs</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3624,9 +3624,9 @@ class AsyncSourceServerResource:
         """<p>Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING.</p>
 
         Args:
-            source_server_i_ds: <p>Start Test for Source Server IDs.</p>
-            tags: <p>Start Test by Tags.</p>
-            account_id: <p>Start Test for Account ID.</p>
+            source_server_i_ds (list[str]): <p>Start Test for Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Test by Tags.</p>
+            account_id (str, optional): <p>Start Test for Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3697,9 +3697,9 @@ class AsyncSourceServerResource:
         """<p>Starts a job that terminates specific launched EC2 Test and Cutover instances. This command will not work for any Source Server with a lifecycle.state of TESTING, CUTTING_OVER, or CUTOVER.</p>
 
         Args:
-            source_server_i_ds: <p>Terminate Target instance by Source Server IDs.</p>
-            tags: <p>Terminate Target instance by Tags.</p>
-            account_id: <p>Terminate Target instance by Account ID</p>
+            source_server_i_ds (list[str]): <p>Terminate Target instance by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Terminate Target instance by Tags.</p>
+            account_id (str, optional): <p>Terminate Target instance by Account ID</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

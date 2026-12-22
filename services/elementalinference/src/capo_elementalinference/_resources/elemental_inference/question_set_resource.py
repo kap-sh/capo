@@ -76,11 +76,11 @@ class QuestionSetResource:
         """<p>Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output. </p> <p>CreateQuestionSet creates the question set with a DRAFT version that contains the questions in the request. To change DRAFT, use UpdateQuestionSet. To publish DRAFT as a numbered version, use CreateQuestionSetVersion. You can't change a published version. </p> <p>A question set can contain the following types of questions. You must specify at least one question. </p> <ul> <li> <p>yesNo – Elemental Inference answers yes or no.</p> </li> <li> <p>yesNoPerOption – Elemental Inference answers yes or no for each option.</p> </li> <li> <p>chooseOne – Elemental Inference chooses one of the options.</p> </li> </ul> <p>A version can contain up to 100 scored items, where each yesNo question, each option of a yesNoPerOption question, and each chooseOne question counts as one item. The name of each question must be unique across all three types. </p>
 
         Args:
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
-            name: <p>A user-friendly name for this question set.</p>
-            tags: <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
+            name (str): <p>A user-friendly name for this question set.</p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -143,8 +143,8 @@ class QuestionSetResource:
         """<p>Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set to retrieve.</p>
-            question_set_version: <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
+            id (str): <p>The ID of the question set to retrieve.</p>
+            question_set_version (str, optional): <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -207,11 +207,11 @@ class QuestionSetResource:
         """<p>Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion. </p> <p>UpdateQuestionSet replaces questions one type at a time. For each of yesNo, yesNoPerOption, and chooseOne: if you omit the array, DRAFT keeps its questions of that type. If you include the array, it replaces all the questions of that type in DRAFT. If you include an empty array, DRAFT no longer has questions of that type. The updated DRAFT must follow the same rules as in CreateQuestionSet, and Elemental Inference applies those rules to the questions that DRAFT keeps as well as to the questions in the request. </p> <p>Feeds that reference the DRAFT version use the updated questions. To make sure that the questions for a feed don't change, reference a published version instead. </p>
 
         Args:
-            id: <p>The ID of the question set to update.</p>
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
-            name: <p>A new name for the question set. If not specified, the name is not changed.</p>
+            id (str): <p>The ID of the question set to update.</p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
+            name (str, optional): <p>A new name for the question set. If not specified, the name is not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -269,7 +269,7 @@ class QuestionSetResource:
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
 
         Args:
-            id: <p>The ID of the question set to delete.</p>
+            id (str): <p>The ID of the question set to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -320,8 +320,8 @@ class QuestionSetResource:
         """<p>Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet. </p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -377,9 +377,9 @@ class QuestionSetResource:
         """<p>Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. </p> <p>Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version. </p> <p>If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT. </p> <p>A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set. </p>
 
         Args:
-            id: <p>The ID of the question set whose DRAFT version you want to publish.</p>
-            sha256: <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
-            description: <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
+            id (str): <p>The ID of the question set whose DRAFT version you want to publish.</p>
+            sha256 (str, optional): <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
+            description (str, optional): <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -435,8 +435,8 @@ class QuestionSetResource:
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
 
         Args:
-            id: <p>The ID of the question set that contains the version.</p>
-            question_set_version: <p>The number of the published version to delete. You can't specify DRAFT.</p>
+            id (str): <p>The ID of the question set that contains the version.</p>
+            question_set_version (str): <p>The number of the published version to delete. You can't specify DRAFT.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -489,9 +489,9 @@ class QuestionSetResource:
         """<p>Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions. </p> <p>The response doesn't include the questions in each version. To retrieve them, use GetQuestionSet and specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set whose versions you want to list.</p>
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            id (str): <p>The ID of the question set whose versions you want to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -559,11 +559,11 @@ class AsyncQuestionSetResource:
         """<p>Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output. </p> <p>CreateQuestionSet creates the question set with a DRAFT version that contains the questions in the request. To change DRAFT, use UpdateQuestionSet. To publish DRAFT as a numbered version, use CreateQuestionSetVersion. You can't change a published version. </p> <p>A question set can contain the following types of questions. You must specify at least one question. </p> <ul> <li> <p>yesNo – Elemental Inference answers yes or no.</p> </li> <li> <p>yesNoPerOption – Elemental Inference answers yes or no for each option.</p> </li> <li> <p>chooseOne – Elemental Inference chooses one of the options.</p> </li> </ul> <p>A version can contain up to 100 scored items, where each yesNo question, each option of a yesNoPerOption question, and each chooseOne question counts as one item. The name of each question must be unique across all three types. </p>
 
         Args:
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
-            name: <p>A user-friendly name for this question set.</p>
-            tags: <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property. </p>
+            name (str): <p>A user-friendly name for this question set.</p>
+            tags (dict[str, str], optional): <p>Optional tags to associate with the question set. You can also add tags later, using TagResource. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -627,8 +627,8 @@ class AsyncQuestionSetResource:
         """<p>Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set to retrieve.</p>
-            question_set_version: <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
+            id (str): <p>The ID of the question set to retrieve.</p>
+            question_set_version (str, optional): <p>The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -692,11 +692,11 @@ class AsyncQuestionSetResource:
         """<p>Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion. </p> <p>UpdateQuestionSet replaces questions one type at a time. For each of yesNo, yesNoPerOption, and chooseOne: if you omit the array, DRAFT keeps its questions of that type. If you include the array, it replaces all the questions of that type in DRAFT. If you include an empty array, DRAFT no longer has questions of that type. The updated DRAFT must follow the same rules as in CreateQuestionSet, and Elemental Inference applies those rules to the questions that DRAFT keeps as well as to the questions in the request. </p> <p>Feeds that reference the DRAFT version use the updated questions. To make sure that the questions for a feed don't change, reference a published version instead. </p>
 
         Args:
-            id: <p>The ID of the question set to update.</p>
-            yes_no: <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
-            yes_no_per_option: <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
-            choose_one: <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
-            name: <p>A new name for the question set. If not specified, the name is not changed.</p>
+            id (str): <p>The ID of the question set to update.</p>
+            yes_no (list[capo_elementalinference.types.yes_no_question.YesNoQuestion], optional): <p>An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array. </p>
+            yes_no_per_option (list[capo_elementalinference.types.yes_no_per_option_question.YesNoPerOptionQuestion], optional): <p>An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array. </p>
+            choose_one (list[capo_elementalinference.types.choose_one_question.ChooseOneQuestion], optional): <p>An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array. </p>
+            name (str, optional): <p>A new name for the question set. If not specified, the name is not changed.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -755,7 +755,7 @@ class AsyncQuestionSetResource:
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
 
         Args:
-            id: <p>The ID of the question set to delete.</p>
+            id (str): <p>The ID of the question set to delete.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -807,8 +807,8 @@ class AsyncQuestionSetResource:
         """<p>Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet. </p>
 
         Args:
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -865,9 +865,9 @@ class AsyncQuestionSetResource:
         """<p>Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. </p> <p>Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version. </p> <p>If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT. </p> <p>A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set. </p>
 
         Args:
-            id: <p>The ID of the question set whose DRAFT version you want to publish.</p>
-            sha256: <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
-            description: <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
+            id (str): <p>The ID of the question set whose DRAFT version you want to publish.</p>
+            sha256 (str, optional): <p>The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException. </p> <p>If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request. </p>
+            description (str, optional): <p>A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description. </p> <p>The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: <code>- . ' , @ : ;</code>. </p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -924,8 +924,8 @@ class AsyncQuestionSetResource:
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
 
         Args:
-            id: <p>The ID of the question set that contains the version.</p>
-            question_set_version: <p>The number of the published version to delete. You can't specify DRAFT.</p>
+            id (str): <p>The ID of the question set that contains the version.</p>
+            question_set_version (str): <p>The number of the published version to delete. You can't specify DRAFT.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -979,9 +979,9 @@ class AsyncQuestionSetResource:
         """<p>Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions. </p> <p>The response doesn't include the questions in each version. To retrieve them, use GetQuestionSet and specify questionSetVersion. </p>
 
         Args:
-            id: <p>The ID of the question set whose versions you want to list.</p>
-            max_results: <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
-            next_token: <p>The token that identifies the next batch of results to return.</p>
+            id (str): <p>The ID of the question set whose versions you want to list.</p>
+            max_results (int, optional): <p>The maximum number of results to return per API request. Valid range: 1 to 100.</p>
+            next_token (str, optional): <p>The token that identifies the next batch of results to return.</p>
 
         Raises:
             capo_elementalinference.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

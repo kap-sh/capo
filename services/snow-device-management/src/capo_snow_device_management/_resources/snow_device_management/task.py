@@ -65,11 +65,11 @@ class Task:
         """<p>Instructs one or more devices to start a task, such as unlocking or rebooting.</p>
 
         Args:
-            targets: <p>A list of managed device IDs.</p>
-            command: <p>The task to be performed. Only one task is executed on a device at a time.</p>
-            description: <p>A description of the task and its targets.</p>
-            tags: <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
-            client_token: <p>A token ensuring that the action is called only once with the specified details.</p>
+            targets (list[str]): <p>A list of managed device IDs.</p>
+            command (capo_snow_device_management.types.command.Command): <p>The task to be performed. Only one task is executed on a device at a time.</p>
+            description (str, optional): <p>A description of the task and its targets.</p>
+            tags (dict[str, str], optional): <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
+            client_token (str, optional): <p>A token ensuring that the action is called only once with the specified details.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -127,7 +127,7 @@ class Task:
         """<p>Checks the metadata for a given task on a device. </p>
 
         Args:
-            task_id: <p>The ID of the task to be described.</p>
+            task_id (str): <p>The ID of the task to be described.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -184,9 +184,9 @@ class Task:
         """<p>Returns a list of tasks that can be filtered by state.</p>
 
         Args:
-            state: <p>A structure used to filter the list of tasks.</p>
-            max_results: <p>The maximum number of tasks per page.</p>
-            next_token: <p>A pagination token to continue to the next page of tasks.</p>
+            state (str, optional): <p>A structure used to filter the list of tasks.</p>
+            max_results (int, optional): <p>The maximum number of tasks per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of tasks.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -238,7 +238,7 @@ class Task:
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>
 
         Args:
-            task_id: <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
+            task_id (str): <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -300,11 +300,11 @@ class AsyncTask:
         """<p>Instructs one or more devices to start a task, such as unlocking or rebooting.</p>
 
         Args:
-            targets: <p>A list of managed device IDs.</p>
-            command: <p>The task to be performed. Only one task is executed on a device at a time.</p>
-            description: <p>A description of the task and its targets.</p>
-            tags: <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
-            client_token: <p>A token ensuring that the action is called only once with the specified details.</p>
+            targets (list[str]): <p>A list of managed device IDs.</p>
+            command (capo_snow_device_management.types.command.Command): <p>The task to be performed. Only one task is executed on a device at a time.</p>
+            description (str, optional): <p>A description of the task and its targets.</p>
+            tags (dict[str, str], optional): <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
+            client_token (str, optional): <p>A token ensuring that the action is called only once with the specified details.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -363,7 +363,7 @@ class AsyncTask:
         """<p>Checks the metadata for a given task on a device. </p>
 
         Args:
-            task_id: <p>The ID of the task to be described.</p>
+            task_id (str): <p>The ID of the task to be described.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -421,9 +421,9 @@ class AsyncTask:
         """<p>Returns a list of tasks that can be filtered by state.</p>
 
         Args:
-            state: <p>A structure used to filter the list of tasks.</p>
-            max_results: <p>The maximum number of tasks per page.</p>
-            next_token: <p>A pagination token to continue to the next page of tasks.</p>
+            state (str, optional): <p>A structure used to filter the list of tasks.</p>
+            max_results (int, optional): <p>The maximum number of tasks per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of tasks.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -476,7 +476,7 @@ class AsyncTask:
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>
 
         Args:
-            task_id: <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
+            task_id (str): <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

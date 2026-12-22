@@ -471,7 +471,7 @@ class Inspector2Client:
         """<p>Associates an Amazon Web Services account with an Amazon Inspector delegated administrator. An HTTP 200 response indicates the association was successfully started, but doesn’t indicate whether it was completed. You can check if the association completed by using <a href="https://docs.aws.amazon.com/inspector/v2/APIReference/API_ListMembers.html">ListMembers</a> for multiple accounts or <a href="https://docs.aws.amazon.com/inspector/v2/APIReference/API_GetMember.html">GetMembers</a> for a single account.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID of the member account to be associated.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the member account to be associated.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -520,7 +520,7 @@ class Inspector2Client:
         """<p>Associates multiple code repositories with an Amazon Inspector code security scan configuration.</p>
 
         Args:
-            associate_configuration_requests: <p>A list of code repositories to associate with the specified scan configuration.</p>
+            associate_configuration_requests (list[capo_inspector2.types.associate_configuration_request.AssociateConfigurationRequest]): <p>A list of code repositories to associate with the specified scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -571,7 +571,7 @@ class Inspector2Client:
         """<p>Disassociates multiple code repositories from an Amazon Inspector code security scan configuration.</p>
 
         Args:
-            disassociate_configuration_requests: <p>A list of code repositories to disassociate from the specified scan configuration.</p>
+            disassociate_configuration_requests (list[capo_inspector2.types.disassociate_configuration_request.DisassociateConfigurationRequest]): <p>A list of code repositories to disassociate from the specified scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -624,7 +624,7 @@ class Inspector2Client:
         """<p>Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment.</p>
 
         Args:
-            account_ids: <p>The 12-digit Amazon Web Services account IDs of the accounts to retrieve Amazon Inspector status for.</p>
+            account_ids (list[str], optional): <p>The 12-digit Amazon Web Services account IDs of the accounts to retrieve Amazon Inspector status for.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -673,7 +673,7 @@ class Inspector2Client:
         """<p>Retrieves code snippets from findings that Amazon Inspector detected code vulnerabilities in.</p>
 
         Args:
-            finding_arns: <p>An array of finding ARNs for the findings you want to retrieve code snippets from.</p>
+            finding_arns (list[str]): <p>An array of finding ARNs for the findings you want to retrieve code snippets from.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -721,7 +721,7 @@ class Inspector2Client:
         """<p>Gets vulnerability details for findings.</p>
 
         Args:
-            finding_arns: <p>A list of finding ARNs.</p>
+            finding_arns (list[str]): <p>A list of finding ARNs.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -774,7 +774,7 @@ class Inspector2Client:
         """<p>Gets free trial status for multiple Amazon Web Services accounts.</p>
 
         Args:
-            account_ids: <p>The account IDs to get free trial status for.</p>
+            account_ids (list[str]): <p>The account IDs to get free trial status for.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -824,7 +824,7 @@ class Inspector2Client:
         """<p>Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.</p>
 
         Args:
-            account_ids: <p>The unique identifiers for the Amazon Web Services accounts to retrieve Amazon Inspector deep inspection activation status for. </p>
+            account_ids (list[str], optional): <p>The unique identifiers for the Amazon Web Services accounts to retrieve Amazon Inspector deep inspection activation status for. </p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -872,7 +872,7 @@ class Inspector2Client:
         """<p>Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.</p>
 
         Args:
-            account_ids: <p>The unique identifiers for the Amazon Web Services accounts to change Amazon Inspector deep inspection status for.</p>
+            account_ids (list[capo_inspector2.types.member_account_ec2_deep_inspection_status.MemberAccountEc2DeepInspectionStatus]): <p>The unique identifiers for the Amazon Web Services accounts to change Amazon Inspector deep inspection status for.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -921,7 +921,7 @@ class Inspector2Client:
         """<p>Cancels the given findings report.</p>
 
         Args:
-            report_id: <p>The ID of the report to be canceled.</p>
+            report_id (str): <p>The ID of the report to be canceled.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -970,7 +970,7 @@ class Inspector2Client:
         """<p>Cancels a software bill of materials (SBOM) report.</p>
 
         Args:
-            report_id: <p>The report ID of the SBOM export to cancel.</p>
+            report_id (str): <p>The report ID of the SBOM export to cancel.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1023,11 +1023,11 @@ class Inspector2Client:
         """<p>Creates a CIS scan configuration.</p>
 
         Args:
-            scan_name: <p>The scan name for the CIS scan configuration.</p>
-            security_level: <p> The security level for the CIS scan configuration. Security level refers to the Benchmark levels that CIS assigns to a profile. </p>
-            schedule: <p>The schedule for the CIS scan configuration.</p>
-            targets: <p>The targets for the CIS scan configuration.</p>
-            tags: <p>The tags for the CIS scan configuration.</p>
+            scan_name (str): <p>The scan name for the CIS scan configuration.</p>
+            security_level (capo_inspector2.types.cis_security_level.CisSecurityLevel): <p> The security level for the CIS scan configuration. Security level refers to the Benchmark levels that CIS assigns to a profile. </p>
+            schedule (capo_inspector2.types.schedule.Schedule): <p>The schedule for the CIS scan configuration.</p>
+            targets (capo_inspector2.types.create_cis_targets.CreateCisTargets): <p>The targets for the CIS scan configuration.</p>
+            tags (dict[str, str], optional): <p>The tags for the CIS scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1090,10 +1090,10 @@ class Inspector2Client:
         """<p>Creates a code security integration with a source code repository provider.</p> <p>After calling the <code>CreateCodeSecurityIntegration</code> operation, you complete authentication and authorization with your provider. Next you call the <code>UpdateCodeSecurityIntegration</code> operation to provide the <code>details</code> to complete the integration setup</p>
 
         Args:
-            name: <p>The name of the code security integration.</p>
-            type: <p>The type of repository provider for the integration.</p>
-            details: <p>The integration details specific to the repository provider type.</p>
-            tags: <p>The tags to apply to the code security integration.</p>
+            name (str): <p>The name of the code security integration.</p>
+            type (capo_inspector2.types.integration_type.IntegrationType): <p>The type of repository provider for the integration.</p>
+            details (capo_inspector2.types.create_integration_detail.CreateIntegrationDetail, optional): <p>The integration details specific to the repository provider type.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the code security integration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1177,11 +1177,11 @@ class Inspector2Client:
         """<p>Creates a scan configuration for code security scanning.</p>
 
         Args:
-            name: <p>The name of the scan configuration.</p>
-            level: <p>The security level for the scan configuration.</p>
-            configuration: <p>The configuration settings for the code security scan.</p>
-            scope_settings: <p>The scope settings that define which repositories will be scanned. Include this parameter to create a default scan configuration. Otherwise Amazon Inspector creates a general scan configuration. </p> <p>A default scan configuration automatically applies to all existing and future projects imported into Amazon Inspector. Use the <code>BatchAssociateCodeSecurityScanConfiguration</code> operation to associate a general scan configuration with projects.</p>
-            tags: <p>The tags to apply to the scan configuration.</p>
+            name (str): <p>The name of the scan configuration.</p>
+            level (capo_inspector2.types.configuration_level.ConfigurationLevel): <p>The security level for the scan configuration.</p>
+            configuration (capo_inspector2.types.code_security_scan_configuration.CodeSecurityScanConfiguration): <p>The configuration settings for the code security scan.</p>
+            scope_settings (capo_inspector2.types.scope_settings.ScopeSettings, optional): <p>The scope settings that define which repositories will be scanned. Include this parameter to create a default scan configuration. Otherwise Amazon Inspector creates a general scan configuration. </p> <p>A default scan configuration automatically applies to all existing and future projects imported into Amazon Inspector. Use the <code>BatchAssociateCodeSecurityScanConfiguration</code> operation to associate a general scan configuration with projects.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1246,12 +1246,12 @@ class Inspector2Client:
         """<p>Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
-            name: <p>The name of the connector.</p>
-            provider: <p>The cloud provider for the connector.</p>
-            description: <p>A description of the connector.</p>
-            provider_detail: <p>The provider-specific configuration details for the connector.</p>
-            tags: <p>The tags to apply to the connector.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            name (str): <p>The name of the connector.</p>
+            provider (capo_inspector2.types.connector_cloud_provider.ConnectorCloudProvider): <p>The cloud provider for the connector.</p>
+            description (str, optional): <p>A description of the connector.</p>
+            provider_detail (capo_inspector2.types.provider_detail_create.ProviderDetailCreate): <p>The provider-specific configuration details for the connector.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the connector.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1322,12 +1322,12 @@ class Inspector2Client:
         """<p>Creates a filter resource using specified filter criteria. When the filter action is set to <code>SUPPRESS</code> this action creates a suppression rule.</p>
 
         Args:
-            action: <p>Defines the action that is to be applied to the findings that match the filter.</p>
-            description: <p>A description of the filter.</p>
-            filter_criteria: <p>Defines the criteria to be used in the filter for querying findings.</p>
-            name: <p>The name of the filter. Minimum length of 3. Maximum length of 64. Valid characters include alphanumeric characters, dot (.), underscore (_), and dash (-). Spaces are not allowed.</p>
-            tags: <p>A list of tags for the filter.</p>
-            reason: <p>The reason for creating the filter.</p>
+            action (str): <p>Defines the action that is to be applied to the findings that match the filter.</p>
+            description (str, optional): <p>A description of the filter.</p>
+            filter_criteria (capo_inspector2.types.filter_criteria.FilterCriteria): <p>Defines the criteria to be used in the filter for querying findings.</p>
+            name (str): <p>The name of the filter. Minimum length of 3. Maximum length of 64. Valid characters include alphanumeric characters, dot (.), underscore (_), and dash (-). Spaces are not allowed.</p>
+            tags (dict[str, str], optional): <p>A list of tags for the filter.</p>
+            reason (str, optional): <p>The reason for creating the filter.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1389,9 +1389,9 @@ class Inspector2Client:
         """<p>Creates a finding report. By default only <code>ACTIVE</code> findings are returned in the report. To see <code>SUPRESSED</code> or <code>CLOSED</code> findings you must specify a value for the <code>findingStatus</code> filter criteria. </p>
 
         Args:
-            filter_criteria: <p>The filter criteria to apply to the results of the finding report.</p>
-            report_format: <p>The format to generate the report in.</p>
-            s3_destination: <p>The Amazon S3 export destination for the report.</p>
+            filter_criteria (capo_inspector2.types.filter_criteria.FilterCriteria, optional): <p>The filter criteria to apply to the results of the finding report.</p>
+            report_format (str): <p>The format to generate the report in.</p>
+            s3_destination (capo_inspector2.types.destination.Destination): <p>The Amazon S3 export destination for the report.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1447,9 +1447,9 @@ class Inspector2Client:
         """<p>Creates a software bill of materials (SBOM) report.</p>
 
         Args:
-            resource_filter_criteria: <p>The resource filter criteria for the software bill of materials (SBOM) report.</p>
-            report_format: <p>The output format for the software bill of materials (SBOM) report.</p>
-            s3_destination: <p>Contains details of the Amazon S3 bucket and KMS key used to export findings.</p>
+            resource_filter_criteria (capo_inspector2.types.resource_filter_criteria.ResourceFilterCriteria, optional): <p>The resource filter criteria for the software bill of materials (SBOM) report.</p>
+            report_format (str): <p>The output format for the software bill of materials (SBOM) report.</p>
+            s3_destination (capo_inspector2.types.destination.Destination): <p>Contains details of the Amazon S3 bucket and KMS key used to export findings.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1501,7 +1501,7 @@ class Inspector2Client:
         """<p>Deletes a CIS scan configuration.</p>
 
         Args:
-            scan_configuration_arn: <p>The ARN of the CIS scan configuration.</p>
+            scan_configuration_arn (str): <p>The ARN of the CIS scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1555,7 +1555,7 @@ class Inspector2Client:
         """<p>Deletes a code security integration.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the code security integration to delete.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the code security integration to delete.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1604,7 +1604,7 @@ class Inspector2Client:
         """<p>Deletes a code security scan configuration.</p>
 
         Args:
-            scan_configuration_arn: <p>The Amazon Resource Name (ARN) of the scan configuration to delete.</p>
+            scan_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the scan configuration to delete.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1653,7 +1653,7 @@ class Inspector2Client:
         """<p>Deletes a connector from your account.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector to delete.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector to delete.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1708,7 +1708,7 @@ class Inspector2Client:
         """<p>Deletes a filter resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Number (ARN) of the filter to be deleted.</p>
+            arn (str): <p>The Amazon Resource Number (ARN) of the filter to be deleted.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1802,8 +1802,8 @@ class Inspector2Client:
         """<p>Disables Amazon Inspector scans for one or more Amazon Web Services accounts. Disabling all scan types in an account disables the Amazon Inspector service.</p>
 
         Args:
-            account_ids: <p>An array of account IDs you want to disable Amazon Inspector scans for.</p>
-            resource_types: <p>The resource scan types you want to disable.</p>
+            account_ids (list[str], optional): <p>An array of account IDs you want to disable Amazon Inspector scans for.</p>
+            resource_types (list[str], optional): <p>The resource scan types you want to disable.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1854,7 +1854,7 @@ class Inspector2Client:
         """<p>Disables the Amazon Inspector delegated administrator for your organization.</p>
 
         Args:
-            delegated_admin_account_id: <p>The Amazon Web Services account ID of the current Amazon Inspector delegated administrator.</p>
+            delegated_admin_account_id (str): <p>The Amazon Web Services account ID of the current Amazon Inspector delegated administrator.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1906,7 +1906,7 @@ class Inspector2Client:
         """<p>Disassociates a member account from an Amazon Inspector delegated administrator.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID of the member account to disassociate.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the member account to disassociate.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -1958,9 +1958,9 @@ class Inspector2Client:
         """<p>Enables Amazon Inspector scans for one or more Amazon Web Services accounts.</p>
 
         Args:
-            account_ids: <p>A list of account IDs you want to enable Amazon Inspector scans for.</p>
-            resource_types: <p>The resource scan types you want to enable.</p>
-            client_token: <p>The idempotency token for the request.</p>
+            account_ids (list[str], optional): <p>A list of account IDs you want to enable Amazon Inspector scans for.</p>
+            resource_types (list[str]): <p>The resource scan types you want to enable.</p>
+            client_token (str, optional): <p>The idempotency token for the request.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2013,8 +2013,8 @@ class Inspector2Client:
         """<p>Enables the Amazon Inspector delegated administrator for your Organizations organization.</p>
 
         Args:
-            delegated_admin_account_id: <p>The Amazon Web Services account ID of the Amazon Inspector delegated administrator.</p>
-            client_token: <p>The idempotency token for the request.</p>
+            delegated_admin_account_id (str): <p>The Amazon Web Services account ID of the Amazon Inspector delegated administrator.</p>
+            client_token (str, optional): <p>The idempotency token for the request.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2073,9 +2073,9 @@ class Inspector2Client:
         """<p>Retrieves a CIS scan report.</p>
 
         Args:
-            scan_arn: <p>The scan ARN.</p>
-            target_accounts: <p>The target accounts.</p>
-            report_format: <p> The format of the report. Valid values are <code>PDF</code> and <code>CSV</code>. If no value is specified, the report format defaults to <code>PDF</code>. </p>
+            scan_arn (str): <p>The scan ARN.</p>
+            target_accounts (list[str], optional): <p>The target accounts.</p>
+            report_format (capo_inspector2.types.cis_report_format.CisReportFormat, optional): <p> The format of the report. Valid values are <code>PDF</code> and <code>CSV</code>. If no value is specified, the report format defaults to <code>PDF</code>. </p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2148,14 +2148,14 @@ class Inspector2Client:
         """<p>Retrieves CIS scan result details.</p>
 
         Args:
-            scan_arn: <p>The scan ARN.</p>
-            target_resource_id: <p>The target resource ID.</p>
-            account_id: <p>The account ID.</p>
-            filter_criteria: <p>The filter criteria.</p>
-            sort_by: <p>The sort by order.</p>
-            sort_order: <p>The sort order.</p>
-            next_token: <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of CIS scan result details to be returned in a single page of results.</p>
+            scan_arn (str): <p>The scan ARN.</p>
+            target_resource_id (str): <p>The target resource ID.</p>
+            account_id (str): <p>The account ID.</p>
+            filter_criteria (capo_inspector2.types.cis_scan_result_details_filter_criteria.CisScanResultDetailsFilterCriteria, optional): <p>The filter criteria.</p>
+            sort_by (capo_inspector2.types.cis_scan_result_details_sort_by.CisScanResultDetailsSortBy, optional): <p>The sort by order.</p>
+            sort_order (capo_inspector2.types.cis_sort_order.CisSortOrder, optional): <p>The sort order.</p>
+            next_token (str, optional): <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of CIS scan result details to be returned in a single page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2266,9 +2266,9 @@ class Inspector2Client:
         """<p>Returns a list of clusters and metadata associated with an image.</p>
 
         Args:
-            filter: <p>The resource Id for the Amazon ECR image.</p>
-            max_results: <p>The maximum number of results to be returned in a single page of results.</p>
-            next_token: <p>The pagination token from a previous request used to retrieve the next page of results.</p>
+            filter (capo_inspector2.types.cluster_for_image_filter_criteria.ClusterForImageFilterCriteria): <p>The resource Id for the Amazon ECR image.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in a single page of results.</p>
+            next_token (str, optional): <p>The pagination token from a previous request used to retrieve the next page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2347,8 +2347,8 @@ class Inspector2Client:
         """<p>Retrieves information about a code security integration.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the code security integration to retrieve.</p>
-            tags: <p>The tags associated with the code security integration.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the code security integration to retrieve.</p>
+            tags (dict[str, str], optional): <p>The tags associated with the code security integration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2412,8 +2412,8 @@ class Inspector2Client:
         """<p>Retrieves information about a specific code security scan.</p>
 
         Args:
-            resource: <p>The resource identifier for the code repository that was scanned.</p>
-            scan_id: <p>The unique identifier of the scan to retrieve.</p>
+            resource (capo_inspector2.types.code_security_resource.CodeSecurityResource): <p>The resource identifier for the code repository that was scanned.</p>
+            scan_id (str): <p>The unique identifier of the scan to retrieve.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2464,7 +2464,7 @@ class Inspector2Client:
         """<p>Retrieves information about a code security scan configuration.</p>
 
         Args:
-            scan_configuration_arn: <p>The Amazon Resource Name (ARN) of the scan configuration to retrieve.</p>
+            scan_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the scan configuration to retrieve.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2513,7 +2513,7 @@ class Inspector2Client:
         """<p>Retrieves setting configurations for Amazon Inspector scans. If you specify an <code>accountId</code>, this operation returns the scan configuration for that member account. You must be the delegated administrator for the specified member account. If you do not specify an <code>accountId</code>, this operation returns your own scan configuration.</p>
 
         Args:
-            account_id: <p>The 12-digit Amazon Web Services account ID of the member account whose scan configuration you want to retrieve. When specified, you must be the delegated administrator for this member account. If not specified, the operation returns your own configuration.</p>
+            account_id (str, optional): <p>The 12-digit Amazon Web Services account ID of the member account whose scan configuration you want to retrieve. When specified, you must be the delegated administrator for this member account. If not specified, the operation returns your own configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2644,8 +2644,8 @@ class Inspector2Client:
         """<p>Gets an encryption key.</p>
 
         Args:
-            scan_type: <p>The scan type the key encrypts.</p>
-            resource_type: <p>The resource type the key encrypts.</p>
+            scan_type (str): <p>The scan type the key encrypts.</p>
+            resource_type (str): <p>The resource type the key encrypts.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2695,7 +2695,7 @@ class Inspector2Client:
         """<p>Gets the status of a findings report.</p>
 
         Args:
-            report_id: <p>The ID of the report to retrieve the status of.</p>
+            report_id (str, optional): <p>The ID of the report to retrieve the status of.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2744,7 +2744,7 @@ class Inspector2Client:
         """<p>Gets member information for your organization.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account ID of the member account to retrieve information on.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the member account to retrieve information on.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2795,9 +2795,9 @@ class Inspector2Client:
         """<p>Retrieves the status of a specific on-demand scan for a resource.</p>
 
         Args:
-            resource_id: <p>The ID of the resource whose on-demand scan status is being requested.</p>
-            scan_id: <p>The unique identifier of the on-demand scan whose status is being requested.</p>
-            resource_type: <p>The type of the resource whose on-demand scan status is being requested.</p>
+            resource_id (str): <p>The ID of the resource whose on-demand scan status is being requested.</p>
+            scan_id (str): <p>The unique identifier of the on-demand scan whose status is being requested.</p>
+            resource_type (capo_inspector2.types.on_demand_resource_type.OnDemandResourceType): <p>The type of the resource whose on-demand scan status is being requested.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2848,7 +2848,7 @@ class Inspector2Client:
         """<p>Gets details of a software bill of materials (SBOM) report.</p>
 
         Args:
-            report_id: <p>The report ID of the SBOM export to get details for.</p>
+            report_id (str): <p>The report ID of the SBOM export to get details for.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2901,9 +2901,9 @@ class Inspector2Client:
         """<p> Lists the permissions an account has to configure Amazon Inspector. If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions. </p>
 
         Args:
-            service: <p>The service scan type to check permissions for.</p>
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
+            service (str, optional): <p>The service scan type to check permissions for.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -2993,11 +2993,11 @@ class Inspector2Client:
         """<p>Lists CIS scan configurations.</p>
 
         Args:
-            filter_criteria: <p>The CIS scan configuration filter criteria.</p>
-            sort_by: <p>The CIS scan configuration sort by order.</p>
-            sort_order: <p>The CIS scan configuration sort order order.</p>
-            next_token: <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of CIS scan configurations to be returned in a single page of results.</p>
+            filter_criteria (capo_inspector2.types.list_cis_scan_configurations_filter_criteria.ListCisScanConfigurationsFilterCriteria, optional): <p>The CIS scan configuration filter criteria.</p>
+            sort_by (capo_inspector2.types.cis_scan_configurations_sort_by.CisScanConfigurationsSortBy, optional): <p>The CIS scan configuration sort by order.</p>
+            sort_order (capo_inspector2.types.cis_sort_order.CisSortOrder, optional): <p>The CIS scan configuration sort order order.</p>
+            next_token (str, optional): <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of CIS scan configurations to be returned in a single page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3107,12 +3107,12 @@ class Inspector2Client:
         """<p>Lists scan results aggregated by checks.</p>
 
         Args:
-            scan_arn: <p>The scan ARN.</p>
-            filter_criteria: <p>The filter criteria.</p>
-            sort_by: <p>The sort by order.</p>
-            sort_order: <p>The sort order.</p>
-            next_token: <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of scan results aggregated by checks to be returned in a single page of results.</p>
+            scan_arn (str): <p>The scan ARN.</p>
+            filter_criteria (capo_inspector2.types.cis_scan_results_aggregated_by_checks_filter_criteria.CisScanResultsAggregatedByChecksFilterCriteria, optional): <p>The filter criteria.</p>
+            sort_by (capo_inspector2.types.cis_scan_results_aggregated_by_checks_sort_by.CisScanResultsAggregatedByChecksSortBy, optional): <p>The sort by order.</p>
+            sort_order (capo_inspector2.types.cis_sort_order.CisSortOrder, optional): <p>The sort order.</p>
+            next_token (str, optional): <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of scan results aggregated by checks to be returned in a single page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3226,12 +3226,12 @@ class Inspector2Client:
         """<p>Lists scan results aggregated by a target resource.</p>
 
         Args:
-            scan_arn: <p>The scan ARN.</p>
-            filter_criteria: <p>The filter criteria.</p>
-            sort_by: <p>The sort by order.</p>
-            sort_order: <p>The sort order.</p>
-            next_token: <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of scan results aggregated by a target resource to be returned in a single page of results.</p>
+            scan_arn (str): <p>The scan ARN.</p>
+            filter_criteria (capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_filter_criteria.CisScanResultsAggregatedByTargetResourceFilterCriteria, optional): <p>The filter criteria.</p>
+            sort_by (capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_sort_by.CisScanResultsAggregatedByTargetResourceSortBy, optional): <p>The sort by order.</p>
+            sort_order (capo_inspector2.types.cis_sort_order.CisSortOrder, optional): <p>The sort order.</p>
+            next_token (str, optional): <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of scan results aggregated by a target resource to be returned in a single page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3348,12 +3348,12 @@ class Inspector2Client:
         """<p>Returns a CIS scan list.</p>
 
         Args:
-            filter_criteria: <p>The CIS scan filter criteria.</p>
-            detail_level: <p>The detail applied to the CIS scan.</p>
-            sort_by: <p>The CIS scans sort by order.</p>
-            sort_order: <p>The CIS scans sort order.</p>
-            next_token: <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to be returned.</p>
+            filter_criteria (capo_inspector2.types.list_cis_scans_filter_criteria.ListCisScansFilterCriteria, optional): <p>The CIS scan filter criteria.</p>
+            detail_level (capo_inspector2.types.list_cis_scans_detail_level.ListCisScansDetailLevel, optional): <p>The detail applied to the CIS scan.</p>
+            sort_by (capo_inspector2.types.list_cis_scans_sort_by.ListCisScansSortBy, optional): <p>The CIS scans sort by order.</p>
+            sort_order (capo_inspector2.types.cis_sort_order.CisSortOrder, optional): <p>The CIS scans sort order.</p>
+            next_token (str, optional): <p>The pagination token from a previous request that's used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3457,8 +3457,8 @@ class Inspector2Client:
         """<p>Lists all code security integrations in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3510,9 +3510,9 @@ class Inspector2Client:
         """<p>Lists the associations between code repositories and Amazon Inspector code security scan configurations.</p>
 
         Args:
-            scan_configuration_arn: <p>The Amazon Resource Name (ARN) of the scan configuration to list associations for.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            max_results: <p>The maximum number of results to return in the response. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            scan_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the scan configuration to list associations for.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3567,8 +3567,8 @@ class Inspector2Client:
         """<p>Lists all code security scan configurations in your account.</p>
 
         Args:
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3625,9 +3625,9 @@ class Inspector2Client:
         """<p>Lists connectors in your account. Results are paginated. Use the <code>nextToken</code> parameter to retrieve the next page of results.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
-            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
-            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token (str, optional): <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria (capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria, optional): <p>The filter criteria to apply to the list of connectors.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -3744,12 +3744,12 @@ class Inspector2Client:
         """Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
-            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
-            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token (str, optional): <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria (capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria, optional): <p>The filter criteria to apply to the list of connectors.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3820,12 +3820,12 @@ class Inspector2Client:
         """Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN; success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
-            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
-            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token (str, optional): <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria (capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria, optional): <p>The filter criteria to apply to the list of connectors.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3887,12 +3887,12 @@ class Inspector2Client:
         """Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or enablementStatus == FAILED_TO_ENABLE.
 
         Args:
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
-            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
-            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token (str, optional): <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria (capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria, optional): <p>The filter criteria to apply to the list of connectors.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3962,9 +3962,9 @@ class Inspector2Client:
         """<p>Lists scan configurations for Amazon Web Services Config connectors. Results are paginated. Use the <code>nextToken</code> parameter to retrieve the next page of results.</p>
 
         Args:
-            aws_config_connector_arns: <p>The list of Amazon Web Services Config connector ARNs to filter results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid range is 1 to 50. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
-            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            aws_config_connector_arns (list[str], optional): <p>The list of Amazon Web Services Config connector ARNs to filter results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid range is 1 to 50. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token (str, optional): <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4080,9 +4080,9 @@ class Inspector2Client:
         """<p>Lists coverage details for your environment.</p>
 
         Args:
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            filter_criteria: <p>An object that contains details on the filters to apply to the coverage data for your environment.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            filter_criteria (capo_inspector2.types.coverage_filter_criteria.CoverageFilterCriteria, optional): <p>An object that contains details on the filters to apply to the coverage data for your environment.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -4165,9 +4165,9 @@ class Inspector2Client:
         """<p>Lists Amazon Inspector coverage statistics for your environment.</p>
 
         Args:
-            filter_criteria: <p>An object that contains details on the filters to apply to the coverage data for your environment.</p>
-            group_by: <p>The value to group the results by. For multi-cloud resources, use <code>PROVIDER</code>, <code>PROVIDER_ACCOUNT_ID</code> (Azure subscription ID or Google Cloud Platform (GCP) project ID), <code>PROVIDER_ORG_ID</code> (Azure tenant ID or Google Cloud Platform (GCP) organization ID), or <code>PROVIDER_REGION</code>.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            filter_criteria (capo_inspector2.types.coverage_filter_criteria.CoverageFilterCriteria, optional): <p>An object that contains details on the filters to apply to the coverage data for your environment.</p>
+            group_by (str, optional): <p>The value to group the results by. For multi-cloud resources, use <code>PROVIDER</code>, <code>PROVIDER_ACCOUNT_ID</code> (Azure subscription ID or Google Cloud Platform (GCP) project ID), <code>PROVIDER_ORG_ID</code> (Azure tenant ID or Google Cloud Platform (GCP) organization ID), or <code>PROVIDER_REGION</code>.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -4247,8 +4247,8 @@ class Inspector2Client:
         """<p>Lists information about the Amazon Inspector delegated administrator of your organization.</p>
 
         Args:
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4329,10 +4329,10 @@ class Inspector2Client:
         """<p>Lists the filters associated with your account.</p>
 
         Args:
-            arns: <p>The Amazon resource number (ARN) of the filter.</p>
-            action: <p>The action the filter applies to matched findings.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            arns (list[str], optional): <p>The Amazon resource number (ARN) of the filter.</p>
+            action (str, optional): <p>The action the filter applies to matched findings.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4424,11 +4424,11 @@ class Inspector2Client:
         """<p>Lists aggregated finding data for your environment based on specific criteria.</p>
 
         Args:
-            aggregation_type: <p>The type of the aggregation request.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            account_ids: <p>The Amazon Web Services account IDs to retrieve finding aggregation data for.</p>
-            aggregation_request: <p>Details of the aggregation request that is used to filter your aggregation results.</p>
+            aggregation_type (str): <p>The type of the aggregation request.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            account_ids (list[capo_inspector2.types.string_filter.StringFilter], optional): <p>The Amazon Web Services account IDs to retrieve finding aggregation data for.</p>
+            aggregation_request (capo_inspector2.types.aggregation_request.AggregationRequest, optional): <p>Details of the aggregation request that is used to filter your aggregation results.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -4526,10 +4526,10 @@ class Inspector2Client:
         """<p>Lists findings for your environment.</p>
 
         Args:
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            filter_criteria: <p>Details on the filters to apply to your finding results.</p>
-            sort_criteria: <p>Details on the sort criteria to apply to your finding results.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            filter_criteria (capo_inspector2.types.filter_criteria.FilterCriteria, optional): <p>Details on the filters to apply to your finding results.</p>
+            sort_criteria (capo_inspector2.types.sort_criteria.SortCriteria, optional): <p>Details on the sort criteria to apply to your finding results.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -4618,9 +4618,9 @@ class Inspector2Client:
         """<p>List members associated with the Amazon Inspector delegated administrator for your organization.</p>
 
         Args:
-            only_associated: <p>Specifies whether to list only currently associated members if <code>True</code> or to list all members within the organization if <code>False</code>.</p>
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            only_associated (bool, optional): <p>Specifies whether to list only currently associated members if <code>True</code> or to list all members within the organization if <code>False</code>.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4705,10 +4705,10 @@ class Inspector2Client:
         """<p>Lists the on-demand scans for a resource.</p>
 
         Args:
-            resource_id: <p>The ID of the resource whose on-demand scans are being listed.</p>
-            resource_type: <p>The type of the resource whose on-demand scans are being listed.</p>
-            max_results: <p>The maximum number of results to return in a single page of the response.</p>
-            next_token: <p>A pagination token from a previous response used to retrieve the next page of results.</p>
+            resource_id (str): <p>The ID of the resource whose on-demand scans are being listed.</p>
+            resource_type (capo_inspector2.types.on_demand_resource_type.OnDemandResourceType): <p>The type of the resource whose on-demand scans are being listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page of the response.</p>
+            next_token (str, optional): <p>A pagination token from a previous response used to retrieve the next page of results.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4789,7 +4789,7 @@ class Inspector2Client:
         """<p>Lists all tags attached to a given resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon resource number (ARN) of the resource to list tags of.</p>
+            resource_arn (str): <p>The Amazon resource number (ARN) of the resource to list tags of.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -4845,9 +4845,9 @@ class Inspector2Client:
         """<p>Lists the Amazon Inspector usage totals over the last 30 days.</p>
 
         Args:
-            max_results: <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
-            account_ids: <p>The Amazon Web Services account IDs to retrieve usage totals for.</p>
+            max_results (int, optional): <p>The maximum number of results the response can return. If your request would return more than the maximum the response will return a <code>nextToken</code> value, use this value when you call the action again to get the remaining results.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. If your response returns more than the <code>maxResults</code> maximum value it will also return a <code>nextToken</code> value. For subsequent calls, use the <code>nextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            account_ids (list[str], optional): <p>The Amazon Web Services account IDs to retrieve usage totals for.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4932,8 +4932,8 @@ class Inspector2Client:
         """<p>Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key.</p>
 
         Args:
-            scan_type: <p>The scan type the key encrypts.</p>
-            resource_type: <p>The resource type the key encrypts.</p>
+            scan_type (str): <p>The scan type the key encrypts.</p>
+            resource_type (str): <p>The resource type the key encrypts.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -4984,8 +4984,8 @@ class Inspector2Client:
         """<p>Lists Amazon Inspector coverage details for a specific vulnerability.</p>
 
         Args:
-            filter_criteria: <p>The criteria used to filter the results of a vulnerability search.</p>
-            next_token: <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+            filter_criteria (capo_inspector2.types.search_vulnerabilities_filter_criteria.SearchVulnerabilitiesFilterCriteria): <p>The criteria used to filter the results of a vulnerability search.</p>
+            next_token (str, optional): <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5058,8 +5058,8 @@ class Inspector2Client:
         """<p> Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
 
         Args:
-            scan_job_id: <p>A unique identifier for the scan job.</p>
-            session_token: <p>The unique token that identifies the CIS session.</p>
+            scan_job_id (str): <p>A unique identifier for the scan job.</p>
+            session_token (str): <p>The unique token that identifies the CIS session.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5116,9 +5116,9 @@ class Inspector2Client:
         """<p> Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
 
         Args:
-            scan_job_id: <p>A unique identifier for the scan job.</p>
-            session_token: <p>The unique token that identifies the CIS session.</p>
-            messages: <p>The CIS session telemetry messages.</p>
+            scan_job_id (str): <p>A unique identifier for the scan job.</p>
+            session_token (str): <p>The unique token that identifies the CIS session.</p>
+            messages (list[capo_inspector2.types.cis_session_message.CisSessionMessage]): <p>The CIS session telemetry messages.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5175,8 +5175,8 @@ class Inspector2Client:
         """<p> Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
 
         Args:
-            scan_job_id: <p>A unique identifier for the scan job.</p>
-            message: <p>The start CIS session message.</p>
+            scan_job_id (str): <p>A unique identifier for the scan job.</p>
+            message (capo_inspector2.types.start_cis_session_message.StartCisSessionMessage): <p>The start CIS session message.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5234,8 +5234,8 @@ class Inspector2Client:
         """<p>Initiates a code security scan on a specified repository.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            resource: <p>The resource identifier for the code repository to scan.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            resource (capo_inspector2.types.code_security_resource.CodeSecurityResource): <p>The resource identifier for the code repository to scan.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5292,9 +5292,9 @@ class Inspector2Client:
         """<p>Starts an on-demand scan of the specified resource, such as an Amazon Machine Image (AMI).</p>
 
         Args:
-            resource_id: <p>The ID of the resource to scan on demand.</p>
-            resource_type: <p>The type of the resource to scan on demand.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            resource_id (str): <p>The ID of the resource to scan on demand.</p>
+            resource_type (capo_inspector2.types.on_demand_resource_type.OnDemandResourceType): <p>The type of the resource to scan on demand.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5349,9 +5349,9 @@ class Inspector2Client:
         """<p> Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service. </p>
 
         Args:
-            scan_job_id: <p>A unique identifier for the scan job.</p>
-            session_token: <p>The unique token that identifies the CIS session.</p>
-            message: <p>The stop CIS session message.</p>
+            scan_job_id (str): <p>A unique identifier for the scan job.</p>
+            session_token (str): <p>The unique token that identifies the CIS session.</p>
+            message (capo_inspector2.types.stop_cis_session_message.StopCisSessionMessage): <p>The stop CIS session message.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5408,8 +5408,8 @@ class Inspector2Client:
         """<p>Adds tags to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to apply a tag to.</p>
-            tags: <p>The tags to be added to a resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to apply a tag to.</p>
+            tags (dict[str, str]): <p>The tags to be added to a resource.</p>
 
         Raises:
             capo_inspector2.errors.bad_request_exception.BadRequestException: <p>One or more tags submitted as part of the request is not valid.</p>
@@ -5460,8 +5460,8 @@ class Inspector2Client:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the resource to remove tags from.</p>
-            tag_keys: <p>The tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The tag keys to remove from the resource.</p>
 
         Raises:
             capo_inspector2.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
@@ -5518,11 +5518,11 @@ class Inspector2Client:
         """<p>Updates a CIS scan configuration.</p>
 
         Args:
-            scan_configuration_arn: <p>The CIS scan configuration ARN.</p>
-            scan_name: <p>The scan name for the CIS scan configuration.</p>
-            security_level: <p> The security level for the CIS scan configuration. Security level refers to the Benchmark levels that CIS assigns to a profile. </p>
-            schedule: <p>The schedule for the CIS scan configuration.</p>
-            targets: <p>The targets for the CIS scan configuration.</p>
+            scan_configuration_arn (str): <p>The CIS scan configuration ARN.</p>
+            scan_name (str, optional): <p>The scan name for the CIS scan configuration.</p>
+            security_level (capo_inspector2.types.cis_security_level.CisSecurityLevel, optional): <p> The security level for the CIS scan configuration. Security level refers to the Benchmark levels that CIS assigns to a profile. </p>
+            schedule (capo_inspector2.types.schedule.Schedule, optional): <p>The schedule for the CIS scan configuration.</p>
+            targets (capo_inspector2.types.update_cis_targets.UpdateCisTargets, optional): <p>The targets for the CIS scan configuration.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5585,8 +5585,8 @@ class Inspector2Client:
         """<p>Updates an existing code security integration.</p> <p>After calling the <code>CreateCodeSecurityIntegration</code> operation, you complete authentication and authorization with your provider. Next you call the <code>UpdateCodeSecurityIntegration</code> operation to provide the <code>details</code> to complete the integration setup</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the code security integration to update.</p>
-            details: <p>The updated integration details specific to the repository provider type.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the code security integration to update.</p>
+            details (capo_inspector2.types.update_integration_details.UpdateIntegrationDetails): <p>The updated integration details specific to the repository provider type.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5650,8 +5650,8 @@ class Inspector2Client:
         """<p>Updates an existing code security scan configuration.</p>
 
         Args:
-            scan_configuration_arn: <p>The Amazon Resource Name (ARN) of the scan configuration to update.</p>
-            configuration: <p>The updated configuration settings for the code security scan.</p>
+            scan_configuration_arn (str): <p>The Amazon Resource Name (ARN) of the scan configuration to update.</p>
+            configuration (capo_inspector2.types.code_security_scan_configuration.CodeSecurityScanConfiguration): <p>The updated configuration settings for the code security scan.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5714,11 +5714,11 @@ class Inspector2Client:
         """<p>Updates the scan configuration for your Amazon Inspector account. If you don't specify an <code>accountId</code>, this operation updates the delegated administrator's configuration and propagates it to member accounts that have not been individually configured. If you specify an <code>accountId</code>, this operation updates that member account's configuration. Only the delegated administrator can specify an <code>accountId</code>; member accounts cannot call this operation.</p>
 
         Args:
-            account_id: <p>The 12-digit Amazon Web Services account ID of the member account whose scan configuration you want to update. When specified, you must be the delegated administrator for this member account. If not specified, the operation updates your own configuration and propagates changes to any member accounts that have not been individually configured.</p>
-            ecr_configuration: <p>Specifies how the ECR automated re-scan will be updated for your environment.</p>
-            ec2_configuration: <p>Specifies how the Amazon EC2 automated scan will be updated for your environment.</p>
-            ami_configuration: <p>The Amazon Machine Image (AMI) scan configuration to apply to the account.</p>
-            update_configuration_inheritance: <p>Specifies which scan-type configurations to reset to the delegated administrator's inherited values for the targeted member account. Each member of this structure is independently optional. When specified, <code>ec2Configuration</code> and <code>ecrConfiguration</code> must be absent, and <code>accountId</code> must also be present. Only <code>INHERIT_FROM_ADMIN</code> is valid for each member. If not specified, the operation uses the <code>ec2Configuration</code> and <code>ecrConfiguration</code> parameters instead.</p>
+            account_id (str, optional): <p>The 12-digit Amazon Web Services account ID of the member account whose scan configuration you want to update. When specified, you must be the delegated administrator for this member account. If not specified, the operation updates your own configuration and propagates changes to any member accounts that have not been individually configured.</p>
+            ecr_configuration (capo_inspector2.types.ecr_configuration.EcrConfiguration, optional): <p>Specifies how the ECR automated re-scan will be updated for your environment.</p>
+            ec2_configuration (capo_inspector2.types.ec2_configuration.Ec2Configuration, optional): <p>Specifies how the Amazon EC2 automated scan will be updated for your environment.</p>
+            ami_configuration (capo_inspector2.types.ami_configuration.AmiConfiguration, optional): <p>The Amazon Machine Image (AMI) scan configuration to apply to the account.</p>
+            update_configuration_inheritance (capo_inspector2.types.update_configuration_inheritance.UpdateConfigurationInheritance, optional): <p>Specifies which scan-type configurations to reset to the delegated administrator's inherited values for the targeted member account. Each member of this structure is independently optional. When specified, <code>ec2Configuration</code> and <code>ecrConfiguration</code> must be absent, and <code>accountId</code> must also be present. Only <code>INHERIT_FROM_ADMIN</code> is valid for each member. If not specified, the operation uses the <code>ec2Configuration</code> and <code>ecrConfiguration</code> parameters instead.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5783,9 +5783,9 @@ class Inspector2Client:
         """<p>Updates the description or provider-specific configuration details of an existing connector.</p>
 
         Args:
-            connector_arn: <p>The Amazon Resource Name (ARN) of the connector to update.</p>
-            description: <p>The updated description of the connector.</p>
-            provider_detail: <p>The updated provider-specific configuration details for the connector.</p>
+            connector_arn (str): <p>The Amazon Resource Name (ARN) of the connector to update.</p>
+            description (str, optional): <p>The updated description of the connector.</p>
+            provider_detail (capo_inspector2.types.provider_detail_update.ProviderDetailUpdate, optional): <p>The updated provider-specific configuration details for the connector.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5845,8 +5845,8 @@ class Inspector2Client:
         """<p>Updates scan configuration settings for resources associated with an Amazon Web Services Config connector.</p>
 
         Args:
-            aws_config_connector_arn: <p>The ARN of the Amazon Web Services Config connector.</p>
-            scan_configuration: <p>The scan configuration settings to apply.</p>
+            aws_config_connector_arn (str): <p>The ARN of the Amazon Web Services Config connector.</p>
+            scan_configuration (capo_inspector2.types.connector_scan_configuration.ConnectorScanConfiguration): <p>The scan configuration settings to apply.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5903,8 +5903,8 @@ class Inspector2Client:
         """<p>Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account. </p>
 
         Args:
-            activate_deep_inspection: <p>Specify <code>TRUE</code> to activate Amazon Inspector deep inspection in your account, or <code>FALSE</code> to deactivate. Member accounts in an organization cannot deactivate deep inspection, instead the delegated administrator for the organization can deactivate a member account using <a href="https://docs.aws.amazon.com/inspector/v2/APIReference/API_BatchUpdateMemberEc2DeepInspectionStatus.html">BatchUpdateMemberEc2DeepInspectionStatus</a>.</p>
-            package_paths: <p>The Amazon Inspector deep inspection custom paths you are adding for your account.</p>
+            activate_deep_inspection (bool, optional): <p>Specify <code>TRUE</code> to activate Amazon Inspector deep inspection in your account, or <code>FALSE</code> to deactivate. Member accounts in an organization cannot deactivate deep inspection, instead the delegated administrator for the organization can deactivate a member account using <a href="https://docs.aws.amazon.com/inspector/v2/APIReference/API_BatchUpdateMemberEc2DeepInspectionStatus.html">BatchUpdateMemberEc2DeepInspectionStatus</a>.</p>
+            package_paths (list[str], optional): <p>The Amazon Inspector deep inspection custom paths you are adding for your account.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -5956,9 +5956,9 @@ class Inspector2Client:
         """<p>Updates an encryption key. A <code>ResourceNotFoundException</code> means that an Amazon Web Services owned key is being used for encryption.</p>
 
         Args:
-            kms_key_id: <p>A KMS key ID for the encryption key.</p>
-            scan_type: <p>The scan type for the encryption key.</p>
-            resource_type: <p>The resource type for the encryption key.</p>
+            kms_key_id (str): <p>A KMS key ID for the encryption key.</p>
+            scan_type (str): <p>The scan type for the encryption key.</p>
+            resource_type (str): <p>The resource type for the encryption key.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -6018,12 +6018,12 @@ class Inspector2Client:
         """<p>Specifies the action that is to be applied to the findings that match the filter.</p>
 
         Args:
-            action: <p>Specifies the action that is to be applied to the findings that match the filter.</p>
-            description: <p>A description of the filter.</p>
-            filter_criteria: <p>Defines the criteria to be update in the filter.</p>
-            name: <p>The name of the filter.</p>
-            filter_arn: <p>The Amazon Resource Number (ARN) of the filter to update.</p>
-            reason: <p>The reason the filter was updated.</p>
+            action (str, optional): <p>Specifies the action that is to be applied to the findings that match the filter.</p>
+            description (str, optional): <p>A description of the filter.</p>
+            filter_criteria (capo_inspector2.types.filter_criteria.FilterCriteria, optional): <p>Defines the criteria to be update in the filter.</p>
+            name (str, optional): <p>The name of the filter.</p>
+            filter_arn (str): <p>The Amazon Resource Number (ARN) of the filter to update.</p>
+            reason (str, optional): <p>The reason the filter was updated.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -6082,7 +6082,7 @@ class Inspector2Client:
         """<p>Updates the configurations for your Amazon Inspector organization.</p>
 
         Args:
-            auto_enable: <p>Defines which scan types are enabled automatically for new members of your Amazon Inspector organization.</p>
+            auto_enable (capo_inspector2.types.auto_enable.AutoEnable): <p>Defines which scan types are enabled automatically for new members of your Amazon Inspector organization.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
@@ -6130,7 +6130,7 @@ class Inspector2Client:
         """<p>Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API.</p>
 
         Args:
-            org_package_paths: <p>The Amazon Inspector deep inspection custom paths you are adding for your organization.</p>
+            org_package_paths (list[str]): <p>The Amazon Inspector deep inspection custom paths you are adding for your organization.</p>
 
         Raises:
             capo_inspector2.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>

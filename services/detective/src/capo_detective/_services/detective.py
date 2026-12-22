@@ -231,7 +231,7 @@ class DetectiveClient:
         """<p>Accepts an invitation for the member account to contribute data to a behavior graph. This operation can only be called by an invited member account. </p> <p>The request provides the ARN of behavior graph.</p> <p>The member account status in the graph must be <code>INVITED</code>.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph that the member account is accepting the invitation for.</p> <p>The member account status in the behavior graph must be <code>INVITED</code>.</p>
+            graph_arn (str): <p>The ARN of the behavior graph that the member account is accepting the invitation for.</p> <p>The member account status in the behavior graph must be <code>INVITED</code>.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -279,8 +279,8 @@ class DetectiveClient:
         """<p>Gets data source package information for the behavior graph.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph.</p>
-            account_ids: <p>The list of Amazon Web Services accounts to get data source package information on.</p>
+            graph_arn (str): <p>The ARN of the behavior graph.</p>
+            account_ids (list[str]): <p>The list of Amazon Web Services accounts to get data source package information on.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -329,7 +329,7 @@ class DetectiveClient:
         """<p>Gets information on the data source package history for an account.</p>
 
         Args:
-            graph_arns: <p>The ARN of the behavior graph.</p>
+            graph_arns (list[str]): <p>The ARN of the behavior graph.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -377,7 +377,7 @@ class DetectiveClient:
         """<p>Creates a new behavior graph for the calling account, and sets that account as the administrator account. This operation is called by the account that is enabling Detective.</p> <p>The operation also enables Detective for the calling account in the currently selected Region. It returns the ARN of the new behavior graph.</p> <p> <code>CreateGraph</code> triggers a process to create the corresponding data tables for the new behavior graph.</p> <p>An account can only be the administrator account for one behavior graph within a Region. If the same account calls <code>CreateGraph</code> with the same administrator account, it always returns the same behavior graph ARN. It does not create a new behavior graph.</p>
 
         Args:
-            tags: <p>The tags to assign to the new behavior graph. You can add up to 50 tags. For each tag, you provide the tag key and the tag value. Each tag key can contain up to 128 characters. Each tag value can contain up to 256 characters.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the new behavior graph. You can add up to 50 tags. For each tag, you provide the tag key and the tag value. Each tag key can contain up to 128 characters. Each tag value can contain up to 256 characters.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -430,10 +430,10 @@ class DetectiveClient:
         """<p> <code>CreateMembers</code> is used to send invitations to accounts. For the organization behavior graph, the Detective administrator account uses <code>CreateMembers</code> to enable organization accounts as member accounts.</p> <p>For invited accounts, <code>CreateMembers</code> sends a request to invite the specified Amazon Web Services accounts to be member accounts in the behavior graph. This operation can only be called by the administrator account for a behavior graph. </p> <p> <code>CreateMembers</code> verifies the accounts and then invites the verified accounts. The administrator can optionally specify to not send invitation emails to the member accounts. This would be used when the administrator manages their member accounts centrally.</p> <p>For organization accounts in the organization behavior graph, <code>CreateMembers</code> attempts to enable the accounts. The organization accounts do not receive invitations.</p> <p>The request provides the behavior graph ARN and the list of accounts to invite or to enable.</p> <p>The response separates the requested accounts into two lists:</p> <ul> <li> <p>The accounts that <code>CreateMembers</code> was able to process. For invited accounts, includes member accounts that are being verified, that have passed verification and are to be invited, and that have failed verification. For organization accounts in the organization behavior graph, includes accounts that can be enabled and that cannot be enabled.</p> </li> <li> <p>The accounts that <code>CreateMembers</code> was unable to process. This list includes accounts that were already invited to be member accounts in the behavior graph.</p> </li> </ul>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph.</p>
-            message: <p>Customized message text to include in the invitation email message to the invited member accounts.</p>
-            disable_email_notification: <p>if set to <code>true</code>, then the invited accounts do not receive email notifications. By default, this is set to <code>false</code>, and the invited accounts receive email notifications.</p> <p>Organization accounts in the organization behavior graph do not receive email notifications.</p>
-            accounts: <p>The list of Amazon Web Services accounts to invite or to enable. You can invite or enable up to 50 accounts at a time. For each invited account, the account list contains the account identifier and the Amazon Web Services account root user email address. For organization accounts in the organization behavior graph, the email address is not required.</p>
+            graph_arn (str): <p>The ARN of the behavior graph.</p>
+            message (str, optional): <p>Customized message text to include in the invitation email message to the invited member accounts.</p>
+            disable_email_notification (bool, optional): <p>if set to <code>true</code>, then the invited accounts do not receive email notifications. By default, this is set to <code>false</code>, and the invited accounts receive email notifications.</p> <p>Organization accounts in the organization behavior graph do not receive email notifications.</p>
+            accounts (list[capo_detective.types.account.Account]): <p>The list of Amazon Web Services accounts to invite or to enable. You can invite or enable up to 50 accounts at a time. For each invited account, the account list contains the account identifier and the Amazon Web Services account root user email address. For organization accounts in the organization behavior graph, the email address is not required.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -506,7 +506,7 @@ class DetectiveClient:
         """<p>Disables the specified behavior graph and queues it to be deleted. This operation removes the behavior graph from each member account's list of behavior graphs.</p> <p> <code>DeleteGraph</code> can only be called by the administrator account for a behavior graph.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph to disable.</p>
+            graph_arn (str): <p>The ARN of the behavior graph to disable.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -553,8 +553,8 @@ class DetectiveClient:
         """<p>Removes the specified member accounts from the behavior graph. The removed accounts no longer contribute data to the behavior graph. This operation can only be called by the administrator account for the behavior graph.</p> <p>For invited accounts, the removed accounts are deleted from the list of accounts in the behavior graph. To restore the account, the administrator account must send another invitation.</p> <p>For organization accounts in the organization behavior graph, the Detective administrator account can always enable the organization account again. Organization accounts that are not enabled as member accounts are not included in the <code>ListMembers</code> results for the organization behavior graph.</p> <p>An administrator account cannot use <code>DeleteMembers</code> to remove their own account from the behavior graph. To disable a behavior graph, the administrator account uses the <code>DeleteGraph</code> API method.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph to remove members from.</p>
-            account_ids: <p>The list of Amazon Web Services account identifiers for the member accounts to remove from the behavior graph. You can remove up to 50 member accounts at a time.</p>
+            graph_arn (str): <p>The ARN of the behavior graph to remove members from.</p>
+            account_ids (list[str]): <p>The list of Amazon Web Services account identifiers for the member accounts to remove from the behavior graph. You can remove up to 50 member accounts at a time.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -604,7 +604,7 @@ class DetectiveClient:
         """<p>Returns information about the configuration for the organization behavior graph. Currently indicates whether to automatically enable new organization accounts as member accounts.</p> <p>Can only be called by the Detective administrator account for the organization. </p>
 
         Args:
-            graph_arn: <p>The ARN of the organization behavior graph.</p>
+            graph_arn (str): <p>The ARN of the organization behavior graph.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -687,7 +687,7 @@ class DetectiveClient:
         """<p>Removes the member account from the specified behavior graph. This operation can only be called by an invited member account that has the <code>ENABLED</code> status.</p> <p> <code>DisassociateMembership</code> cannot be called by an organization account in the organization behavior graph. For the organization behavior graph, the Detective administrator account determines which organization accounts to enable or disable as member accounts.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph to remove the member account from.</p> <p>The member account's member status in the behavior graph must be <code>ENABLED</code>.</p>
+            graph_arn (str): <p>The ARN of the behavior graph to remove the member account from.</p> <p>The member account's member status in the behavior graph must be <code>ENABLED</code>.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -734,7 +734,7 @@ class DetectiveClient:
         """<p>Designates the Detective administrator account for the organization in the current Region.</p> <p>If the account does not have Detective enabled, then enables Detective for that account and creates a new behavior graph.</p> <p>Can only be called by the organization management account.</p> <p>If the organization has a delegated administrator account in Organizations, then the Detective administrator account must be either the delegated administrator account or the organization management account.</p> <p>If the organization does not have a delegated administrator account in Organizations, then you can choose any account in the organization. If you choose an account other than the organization management account, Detective calls Organizations to make that account the delegated administrator account for Detective. The organization management account cannot be the delegated administrator account.</p>
 
         Args:
-            account_id: <p>The Amazon Web Services account identifier of the account to designate as the Detective administrator account for the organization.</p>
+            account_id (str): <p>The Amazon Web Services account identifier of the account to designate as the Detective administrator account for the organization.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -781,8 +781,8 @@ class DetectiveClient:
         """<p> Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. <code>GetInvestigation</code> returns the investigation results of an investigation for a behavior graph. </p>
 
         Args:
-            graph_arn: <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
-            investigation_id: <p>The investigation ID of the investigation report.</p>
+            graph_arn (str): <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
+            investigation_id (str): <p>The investigation ID of the investigation report.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -833,8 +833,8 @@ class DetectiveClient:
         """<p>Returns the membership details for specified member accounts for a behavior graph.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph for which to request the member details.</p>
-            account_ids: <p>The list of Amazon Web Services account identifiers for the member account for which to return member details. You can request details for up to 50 member accounts at a time.</p> <p>You cannot use <code>GetMembers</code> to retrieve information about member accounts that were removed from the behavior graph.</p>
+            graph_arn (str): <p>The ARN of the behavior graph for which to request the member details.</p>
+            account_ids (list[str]): <p>The list of Amazon Web Services account identifiers for the member account for which to return member details. You can request details for up to 50 member accounts at a time.</p> <p>You cannot use <code>GetMembers</code> to retrieve information about member accounts that were removed from the behavior graph.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -897,9 +897,9 @@ class DetectiveClient:
         """<p>Lists data source packages in the behavior graph.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph.</p>
-            next_token: <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            graph_arn (str): <p>The ARN of the behavior graph.</p>
+            next_token (str, optional): <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -982,8 +982,8 @@ class DetectiveClient:
         """<p>Returns the list of behavior graphs that the calling account is an administrator account of. This operation can only be called by an administrator account.</p> <p>Because an account can currently only be the administrator of one behavior graph within a Region, the results always contain a single behavior graph.</p>
 
         Args:
-            next_token: <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
-            max_results: <p>The maximum number of graphs to return at a time. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
+            next_token (str, optional): <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
+            max_results (int, optional): <p>The maximum number of graphs to return at a time. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1064,11 +1064,11 @@ class DetectiveClient:
         """<p>Gets the indicators from an investigation. You can use the information from the indicators to determine if an IAM user and/or IAM role is involved in an unusual activity that could indicate malicious behavior and its impact.</p>
 
         Args:
-            graph_arn: <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
-            investigation_id: <p>The investigation ID of the investigation report.</p>
-            indicator_type: <p>For the list of indicators of compromise that are generated by Detective investigations, see <a href="https://docs.aws.amazon.com/detective/latest/userguide/detective-investigation-about.html"> Detective investigations</a>.</p>
-            next_token: <p>Lists if there are more results available. The value of nextToken is a unique pagination token for each page. Repeat the call using the returned token to retrieve the next page. Keep all other arguments unchanged.</p> <p>Each pagination token expires after 24 hours. Using an expired pagination token will return a Validation Exception error.</p>
-            max_results: <p>Lists the maximum number of indicators in a page.</p>
+            graph_arn (str): <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
+            investigation_id (str): <p>The investigation ID of the investigation report.</p>
+            indicator_type (capo_detective.types.indicator_type.IndicatorType, optional): <p>For the list of indicators of compromise that are generated by Detective investigations, see <a href="https://docs.aws.amazon.com/detective/latest/userguide/detective-investigation-about.html"> Detective investigations</a>.</p>
+            next_token (str, optional): <p>Lists if there are more results available. The value of nextToken is a unique pagination token for each page. Repeat the call using the returned token to retrieve the next page. Keep all other arguments unchanged.</p> <p>Each pagination token expires after 24 hours. Using an expired pagination token will return a Validation Exception error.</p>
+            max_results (int, optional): <p>Lists the maximum number of indicators in a page.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1134,11 +1134,11 @@ class DetectiveClient:
         """<p> Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. <code>ListInvestigations</code> lists all active Detective investigations.</p>
 
         Args:
-            graph_arn: <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
-            next_token: <p>Lists if there are more results available. The value of nextToken is a unique pagination token for each page. Repeat the call using the returned token to retrieve the next page. Keep all other arguments unchanged.</p> <p>Each pagination token expires after 24 hours. Using an expired pagination token will return a Validation Exception error.</p>
-            max_results: <p>Lists the maximum number of investigations in a page.</p>
-            filter_criteria: <p>Filters the investigation results based on a criteria.</p>
-            sort_criteria: <p>Sorts the investigation results based on a criteria.</p>
+            graph_arn (str): <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
+            next_token (str, optional): <p>Lists if there are more results available. The value of nextToken is a unique pagination token for each page. Repeat the call using the returned token to retrieve the next page. Keep all other arguments unchanged.</p> <p>Each pagination token expires after 24 hours. Using an expired pagination token will return a Validation Exception error.</p>
+            max_results (int, optional): <p>Lists the maximum number of investigations in a page.</p>
+            filter_criteria (capo_detective.types.filter_criteria.FilterCriteria, optional): <p>Filters the investigation results based on a criteria.</p>
+            sort_criteria (capo_detective.types.sort_criteria.SortCriteria, optional): <p>Sorts the investigation results based on a criteria.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1200,8 +1200,8 @@ class DetectiveClient:
         """<p>Retrieves the list of open and accepted behavior graph invitations for the member account. This operation can only be called by an invited member account.</p> <p>Open invitations are invitations that the member account has not responded to.</p> <p>The results do not include behavior graphs for which the member account declined the invitation. The results also do not include behavior graphs that the member account resigned from or was removed from.</p>
 
         Args:
-            next_token: <p>For requests to retrieve the next page of results, the pagination token that was returned with the previous page of results. The initial request does not include a pagination token.</p>
-            max_results: <p>The maximum number of behavior graph invitations to return in the response. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
+            next_token (str, optional): <p>For requests to retrieve the next page of results, the pagination token that was returned with the previous page of results. The initial request does not include a pagination token.</p>
+            max_results (int, optional): <p>The maximum number of behavior graph invitations to return in the response. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1290,9 +1290,9 @@ class DetectiveClient:
         """<p>Retrieves the list of member accounts for a behavior graph.</p> <p>For invited accounts, the results do not include member accounts that were removed from the behavior graph.</p> <p>For the organization behavior graph, the results do not include organization accounts that the Detective administrator account has not enabled as member accounts.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph for which to retrieve the list of member accounts.</p>
-            next_token: <p>For requests to retrieve the next page of member account results, the pagination token that was returned with the previous page of results. The initial request does not include a pagination token.</p>
-            max_results: <p>The maximum number of member accounts to include in the response. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
+            graph_arn (str): <p>The ARN of the behavior graph for which to retrieve the list of member accounts.</p>
+            next_token (str, optional): <p>For requests to retrieve the next page of member account results, the pagination token that was returned with the previous page of results. The initial request does not include a pagination token.</p>
+            max_results (int, optional): <p>The maximum number of member accounts to include in the response. The total must be less than the overall limit on the number of results to return, which is currently 200.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1383,8 +1383,8 @@ class DetectiveClient:
         """<p>Returns information about the Detective administrator account for an organization. Can only be called by the organization management account.</p> <p>ListOrganizationAdminAccounts is authorized on the <code>detective:ListOrganizationAdminAccount</code> identity-based action.</p>
 
         Args:
-            next_token: <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>For requests to get the next page of results, the pagination token that was returned with the previous set of results. The initial request does not include a pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1458,7 +1458,7 @@ class DetectiveClient:
         """<p>Returns the tag values that are assigned to a behavior graph.</p>
 
         Args:
-            resource_arn: <p>The ARN of the behavior graph for which to retrieve the tag values.</p>
+            resource_arn (str): <p>The ARN of the behavior graph for which to retrieve the tag values.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1506,7 +1506,7 @@ class DetectiveClient:
         """<p>Rejects an invitation to contribute the account data to a behavior graph. This operation must be called by an invited member account that has the <code>INVITED</code> status.</p> <p> <code>RejectInvitation</code> cannot be called by an organization account in the organization behavior graph. In the organization behavior graph, organization accounts do not receive an invitation.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph to reject the invitation to.</p> <p>The member account's current member status in the behavior graph must be <code>INVITED</code>.</p>
+            graph_arn (str): <p>The ARN of the behavior graph to reject the invitation to.</p> <p>The member account's current member status in the behavior graph must be <code>INVITED</code>.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1556,10 +1556,10 @@ class DetectiveClient:
         """<p> Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. <code>StartInvestigation</code> initiates an investigation on an entity in a behavior graph. </p>
 
         Args:
-            graph_arn: <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
-            entity_arn: <p>The unique Amazon Resource Name (ARN) of the IAM user and IAM role.</p>
-            scope_start_time: <p>The data and time when the investigation began. The value is an UTC ISO8601 formatted string. For example, <code>2021-08-18T16:35:56.284Z</code>.</p>
-            scope_end_time: <p>The data and time when the investigation ended. The value is an UTC ISO8601 formatted string. For example, <code>2021-08-18T16:35:56.284Z</code>.</p>
+            graph_arn (str): <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
+            entity_arn (str): <p>The unique Amazon Resource Name (ARN) of the IAM user and IAM role.</p>
+            scope_start_time (datetime.datetime): <p>The data and time when the investigation began. The value is an UTC ISO8601 formatted string. For example, <code>2021-08-18T16:35:56.284Z</code>.</p>
+            scope_end_time (datetime.datetime): <p>The data and time when the investigation ended. The value is an UTC ISO8601 formatted string. For example, <code>2021-08-18T16:35:56.284Z</code>.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1612,8 +1612,8 @@ class DetectiveClient:
         """<p>Sends a request to enable data ingest for a member account that has a status of <code>ACCEPTED_BUT_DISABLED</code>.</p> <p>For valid member accounts, the status is updated as follows.</p> <ul> <li> <p>If Detective enabled the member account, then the new status is <code>ENABLED</code>.</p> </li> <li> <p>If Detective cannot enable the member account, the status remains <code>ACCEPTED_BUT_DISABLED</code>. </p> </li> </ul>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph.</p>
-            account_id: <p>The account ID of the member account to try to enable.</p> <p>The account must be an invited member account with a status of <code>ACCEPTED_BUT_DISABLED</code>. </p>
+            graph_arn (str): <p>The ARN of the behavior graph.</p>
+            account_id (str): <p>The account ID of the member account to try to enable.</p> <p>The account must be an invited member account with a status of <code>ACCEPTED_BUT_DISABLED</code>. </p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1663,8 +1663,8 @@ class DetectiveClient:
         """<p>Applies tag values to a behavior graph.</p>
 
         Args:
-            resource_arn: <p>The ARN of the behavior graph to assign the tags to.</p>
-            tags: <p>The tags to assign to the behavior graph. You can add up to 50 tags. For each tag, you provide the tag key and the tag value. Each tag key can contain up to 128 characters. Each tag value can contain up to 256 characters.</p>
+            resource_arn (str): <p>The ARN of the behavior graph to assign the tags to.</p>
+            tags (dict[str, str]): <p>The tags to assign to the behavior graph. You can add up to 50 tags. For each tag, you provide the tag key and the tag value. Each tag key can contain up to 128 characters. Each tag value can contain up to 256 characters.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1714,8 +1714,8 @@ class DetectiveClient:
         """<p>Removes tags from a behavior graph.</p>
 
         Args:
-            resource_arn: <p>The ARN of the behavior graph to remove the tags from.</p>
-            tag_keys: <p>The tag keys of the tags to remove from the behavior graph. You can remove up to 50 tags at a time.</p>
+            resource_arn (str): <p>The ARN of the behavior graph to remove the tags from.</p>
+            tag_keys (list[str]): <p>The tag keys of the tags to remove from the behavior graph. You can remove up to 50 tags at a time.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1765,8 +1765,8 @@ class DetectiveClient:
         """<p>Starts a data source package for the Detective behavior graph.</p>
 
         Args:
-            graph_arn: <p>The ARN of the behavior graph.</p>
-            datasource_packages: <p>The data source package to start for the behavior graph.</p>
+            graph_arn (str): <p>The ARN of the behavior graph.</p>
+            datasource_packages (list[capo_detective.types.datasource_package.DatasourcePackage]): <p>The data source package to start for the behavior graph.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1816,9 +1816,9 @@ class DetectiveClient:
         """<p>Updates the state of an investigation.</p>
 
         Args:
-            graph_arn: <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
-            investigation_id: <p>The investigation ID of the investigation report.</p>
-            state: <p>The current state of the investigation. An archived investigation indicates you have completed reviewing the investigation.</p>
+            graph_arn (str): <p>The Amazon Resource Name (ARN) of the behavior graph.</p>
+            investigation_id (str): <p>The investigation ID of the investigation report.</p>
+            state (capo_detective.types.state.State): <p>The current state of the investigation. An archived investigation indicates you have completed reviewing the investigation.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>
@@ -1868,8 +1868,8 @@ class DetectiveClient:
         """<p>Updates the configuration for the Organizations integration in the current Region. Can only be called by the Detective administrator account for the organization.</p>
 
         Args:
-            graph_arn: <p>The ARN of the organization behavior graph.</p>
-            auto_enable: <p>Indicates whether to automatically enable new organization accounts as member accounts in the organization behavior graph.</p>
+            graph_arn (str): <p>The ARN of the organization behavior graph.</p>
+            auto_enable (bool, optional): <p>Indicates whether to automatically enable new organization accounts as member accounts in the organization behavior graph.</p>
 
         Raises:
             capo_detective.errors.access_denied_exception.AccessDeniedException: <p>The request issuer does not have permission to access this resource or perform this operation.</p>

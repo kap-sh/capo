@@ -181,7 +181,7 @@ class AsyncSageMakerA2IRuntimeClient:
         """<p>Deletes the specified human loop for a flow definition.</p> <p>If the human loop was deleted, this operation will return a <code>ResourceNotFoundException</code>. </p>
 
         Args:
-            human_loop_name: <p>The name of the human loop that you want to delete.</p>
+            human_loop_name (str): <p>The name of the human loop that you want to delete.</p>
 
         Raises:
             capo_sagemaker_a2i_runtime.errors.internal_server_exception.InternalServerException: <p>We couldn't process your request because of an issue with the server. Try again later.</p>
@@ -230,7 +230,7 @@ class AsyncSageMakerA2IRuntimeClient:
         """<p>Returns information about the specified human loop. If the human loop was deleted, this operation will return a <code>ResourceNotFoundException</code> error. </p>
 
         Args:
-            human_loop_name: <p>The name of the human loop that you want information about.</p>
+            human_loop_name (str): <p>The name of the human loop that you want information about.</p>
 
         Raises:
             capo_sagemaker_a2i_runtime.errors.internal_server_exception.InternalServerException: <p>We couldn't process your request because of an issue with the server. Try again later.</p>
@@ -296,12 +296,12 @@ class AsyncSageMakerA2IRuntimeClient:
         """<p>Returns information about human loops, given the specified parameters. If a human loop was deleted, it will not be included.</p>
 
         Args:
-            creation_time_after: <p>(Optional) The timestamp of the date when you want the human loops to begin in ISO 8601 format. For example, <code>2020-02-24</code>.</p>
-            creation_time_before: <p>(Optional) The timestamp of the date before which you want the human loops to begin in ISO 8601 format. For example, <code>2020-02-24</code>.</p>
-            flow_definition_arn: <p>The Amazon Resource Name (ARN) of a flow definition.</p>
-            sort_order: <p>Optional. The order for displaying results. Valid values: <code>Ascending</code> and <code>Descending</code>.</p>
-            next_token: <p>A token to display the next page of results.</p>
-            max_results: <p>The total number of items to return. If the total number of available items is more than the value specified in <code>MaxResults</code>, then a <code>NextToken</code> is returned in the output. You can use this token to display the next page of results. </p>
+            creation_time_after (datetime.datetime, optional): <p>(Optional) The timestamp of the date when you want the human loops to begin in ISO 8601 format. For example, <code>2020-02-24</code>.</p>
+            creation_time_before (datetime.datetime, optional): <p>(Optional) The timestamp of the date before which you want the human loops to begin in ISO 8601 format. For example, <code>2020-02-24</code>.</p>
+            flow_definition_arn (str, optional): <p>The Amazon Resource Name (ARN) of a flow definition.</p>
+            sort_order (capo_sagemaker_a2i_runtime.types.sort_order.SortOrder, optional): <p>Optional. The order for displaying results. Valid values: <code>Ascending</code> and <code>Descending</code>.</p>
+            next_token (str, optional): <p>A token to display the next page of results.</p>
+            max_results (int, optional): <p>The total number of items to return. If the total number of available items is more than the value specified in <code>MaxResults</code>, then a <code>NextToken</code> is returned in the output. You can use this token to display the next page of results. </p>
 
         Raises:
             capo_sagemaker_a2i_runtime.errors.internal_server_exception.InternalServerException: <p>We couldn't process your request because of an issue with the server. Try again later.</p>
@@ -413,10 +413,10 @@ class AsyncSageMakerA2IRuntimeClient:
         """<p>Starts a human loop, provided that at least one activation condition is met.</p>
 
         Args:
-            human_loop_name: <p>The name of the human loop.</p>
-            flow_definition_arn: <p>The Amazon Resource Name (ARN) of the flow definition associated with this human loop.</p>
-            human_loop_input: <p>An object that contains information about the human loop.</p>
-            data_attributes: <p>Attributes of the specified data. Use <code>DataAttributes</code> to specify if your data is free of personally identifiable information and/or free of adult content.</p>
+            human_loop_name (str, optional): <p>The name of the human loop.</p>
+            flow_definition_arn (str, optional): <p>The Amazon Resource Name (ARN) of the flow definition associated with this human loop.</p>
+            human_loop_input (capo_sagemaker_a2i_runtime.types.human_loop_input.HumanLoopInput, optional): <p>An object that contains information about the human loop.</p>
+            data_attributes (capo_sagemaker_a2i_runtime.types.human_loop_data_attributes.HumanLoopDataAttributes, optional): <p>Attributes of the specified data. Use <code>DataAttributes</code> to specify if your data is free of personally identifiable information and/or free of adult content.</p>
 
         Raises:
             capo_sagemaker_a2i_runtime.errors.conflict_exception.ConflictException: <p>Your request has the same name as another active human loop but has different input data. You cannot start two human loops with the same name and different input data.</p>
@@ -474,7 +474,7 @@ class AsyncSageMakerA2IRuntimeClient:
         """<p>Stops the specified human loop.</p>
 
         Args:
-            human_loop_name: <p>The name of the human loop that you want to stop.</p>
+            human_loop_name (str, optional): <p>The name of the human loop that you want to stop.</p>
 
         Raises:
             capo_sagemaker_a2i_runtime.errors.internal_server_exception.InternalServerException: <p>We couldn't process your request because of an issue with the server. Try again later.</p>

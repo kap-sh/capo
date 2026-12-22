@@ -73,12 +73,12 @@ class AliasResource:
         """<p>Creates an alias of an agent that can be used to deploy the agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_name: <p>The name of the alias.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the alias of the agent.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            tags: <p>Any tags that you want to attach to the alias of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_name (str): <p>The name of the alias.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the alias of the agent.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the alias of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -142,8 +142,8 @@ class AliasResource:
         """<p>Deletes an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the alias belongs to.</p>
-            agent_alias_id: <p>The unique identifier of the alias to delete.</p>
+            agent_id (str): <p>The unique identifier of the agent that the alias belongs to.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -194,8 +194,8 @@ class AliasResource:
         """<p>Gets information about an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to which the alias to get information belongs.</p>
-            agent_alias_id: <p>The unique identifier of the alias for which to get information.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias to get information belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias for which to get information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -249,9 +249,9 @@ class AliasResource:
         """<p>Lists the aliases of an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -317,12 +317,12 @@ class AliasResource:
         """<p>Updates configurations for an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_id: <p>The unique identifier of the alias.</p>
-            agent_alias_name: <p>Specifies a new name for the alias.</p>
-            description: <p>Specifies a new description for the alias.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            alias_invocation_state: <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias.</p>
+            agent_alias_name (str): <p>Specifies a new name for the alias.</p>
+            description (str, optional): <p>Specifies a new description for the alias.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            alias_invocation_state (capo_bedrock_agent.types.alias_invocation_state.AliasInvocationState, optional): <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -399,12 +399,12 @@ class AsyncAliasResource:
         """<p>Creates an alias of an agent that can be used to deploy the agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_name: <p>The name of the alias.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the alias of the agent.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            tags: <p>Any tags that you want to attach to the alias of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_name (str): <p>The name of the alias.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the alias of the agent.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the alias of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -469,8 +469,8 @@ class AsyncAliasResource:
         """<p>Deletes an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the alias belongs to.</p>
-            agent_alias_id: <p>The unique identifier of the alias to delete.</p>
+            agent_id (str): <p>The unique identifier of the agent that the alias belongs to.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -522,8 +522,8 @@ class AsyncAliasResource:
         """<p>Gets information about an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to which the alias to get information belongs.</p>
-            agent_alias_id: <p>The unique identifier of the alias for which to get information.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias to get information belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias for which to get information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -578,9 +578,9 @@ class AsyncAliasResource:
         """<p>Lists the aliases of an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -647,12 +647,12 @@ class AsyncAliasResource:
         """<p>Updates configurations for an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_id: <p>The unique identifier of the alias.</p>
-            agent_alias_name: <p>Specifies a new name for the alias.</p>
-            description: <p>Specifies a new description for the alias.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            alias_invocation_state: <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias.</p>
+            agent_alias_name (str): <p>Specifies a new name for the alias.</p>
+            description (str, optional): <p>Specifies a new description for the alias.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            alias_invocation_state (capo_bedrock_agent.types.alias_invocation_state.AliasInvocationState, optional): <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

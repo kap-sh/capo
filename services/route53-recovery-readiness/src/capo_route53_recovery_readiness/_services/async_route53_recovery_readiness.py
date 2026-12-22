@@ -244,8 +244,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Creates a cell in an account.</p>
 
         Args:
-            cell_name: <p>The name of the cell to create.</p>
-            cells: <p>A list of cell Amazon Resource Names (ARNs) contained within this cell, for use in nested cells. For example, Availability Zones within specific Amazon Web Services Regions.</p>
+            cell_name (str, optional): <p>The name of the cell to create.</p>
+            cells (list[str], optional): <p>A list of cell Amazon Resource Names (ARNs) contained within this cell, for use in nested cells. For example, Availability Zones within specific Amazon Web Services Regions.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -301,7 +301,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Creates a cross-account readiness authorization. This lets you authorize another account to work with Route 53 Application Recovery Controller, for example, to check the readiness status of resources in a separate account.</p>
 
         Args:
-            cross_account_authorization: <p>The cross-account authorization.</p>
+            cross_account_authorization (str, optional): <p>The cross-account authorization.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -357,8 +357,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Creates a readiness check in an account. A readiness check monitors a resource set in your application, such as a set of Amazon Aurora instances, that Application Recovery Controller is auditing recovery readiness for. The audits run once every minute on every resource that's associated with a readiness check.</p>
 
         Args:
-            readiness_check_name: <p>The name of the readiness check to create.</p>
-            resource_set_name: <p>The name of the resource set to check.</p>
+            readiness_check_name (str, optional): <p>The name of the readiness check to create.</p>
+            resource_set_name (str, optional): <p>The name of the resource set to check.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -418,8 +418,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Creates a recovery group in an account. A recovery group corresponds to an application and includes a list of the cells that make up the application.</p>
 
         Args:
-            cells: <p>A list of the cell Amazon Resource Names (ARNs) in the recovery group.</p>
-            recovery_group_name: <p>The name of the recovery group to create.</p>
+            cells (list[str], optional): <p>A list of the cell Amazon Resource Names (ARNs) in the recovery group.</p>
+            recovery_group_name (str, optional): <p>The name of the recovery group to create.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -482,10 +482,10 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Creates a resource set. A resource set is a set of resources of one type that span multiple cells. You can associate a resource set with a readiness check to monitor the resources for failover readiness.</p>
 
         Args:
-            resource_set_name: <p>The name of the resource set to create.</p>
-            resource_set_type: <p>The resource type of the resources in the resource set. Enter one of the following values for resource type:</p> <p>AWS::ApiGateway::Stage, AWS::ApiGatewayV2::Stage, AWS::AutoScaling::AutoScalingGroup, AWS::CloudWatch::Alarm, AWS::EC2::CustomerGateway, AWS::DynamoDB::Table, AWS::EC2::Volume, AWS::ElasticLoadBalancing::LoadBalancer, AWS::ElasticLoadBalancingV2::LoadBalancer, AWS::Lambda::Function, AWS::MSK::Cluster, AWS::RDS::DBCluster, AWS::Route53::HealthCheck, AWS::SQS::Queue, AWS::SNS::Topic, AWS::SNS::Subscription, AWS::EC2::VPC, AWS::EC2::VPNConnection, AWS::EC2::VPNGateway, AWS::Route53RecoveryReadiness::DNSTargetResource</p>
-            resources: <p>A list of resource objects in the resource set.</p>
-            tags: <p>A tag to associate with the parameters for a resource set.</p>
+            resource_set_name (str, optional): <p>The name of the resource set to create.</p>
+            resource_set_type (str, optional): <p>The resource type of the resources in the resource set. Enter one of the following values for resource type:</p> <p>AWS::ApiGateway::Stage, AWS::ApiGatewayV2::Stage, AWS::AutoScaling::AutoScalingGroup, AWS::CloudWatch::Alarm, AWS::EC2::CustomerGateway, AWS::DynamoDB::Table, AWS::EC2::Volume, AWS::ElasticLoadBalancing::LoadBalancer, AWS::ElasticLoadBalancingV2::LoadBalancer, AWS::Lambda::Function, AWS::MSK::Cluster, AWS::RDS::DBCluster, AWS::Route53::HealthCheck, AWS::SQS::Queue, AWS::SNS::Topic, AWS::SNS::Subscription, AWS::EC2::VPC, AWS::EC2::VPNConnection, AWS::EC2::VPNGateway, AWS::Route53RecoveryReadiness::DNSTargetResource</p>
+            resources (list[capo_route53_recovery_readiness.types.resource.Resource], optional): <p>A list of resource objects in the resource set.</p>
+            tags (dict[str, str], optional): <p>A tag to associate with the parameters for a resource set.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -541,7 +541,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Delete a cell. When successful, the response code is 204, with no response body.</p>
 
         Args:
-            cell_name: <p>The name of the cell.</p>
+            cell_name (str): <p>The name of the cell.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -589,7 +589,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Deletes cross account readiness authorization.</p>
 
         Args:
-            cross_account_authorization: <p>The cross-account authorization.</p>
+            cross_account_authorization (str): <p>The cross-account authorization.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -638,7 +638,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Deletes a readiness check.</p>
 
         Args:
-            readiness_check_name: <p>Name of a readiness check.</p>
+            readiness_check_name (str): <p>Name of a readiness check.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -686,7 +686,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Deletes a recovery group.</p>
 
         Args:
-            recovery_group_name: <p>The name of a recovery group.</p>
+            recovery_group_name (str): <p>The name of a recovery group.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -734,7 +734,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Deletes a resource set.</p>
 
         Args:
-            resource_set_name: <p>Name of a resource set.</p>
+            resource_set_name (str): <p>Name of a resource set.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -788,9 +788,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets recommendations about architecture designs for improving resiliency for an application, based on a recovery group.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            recovery_group_name: <p>The name of a recovery group.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            recovery_group_name (str): <p>The name of a recovery group.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -844,7 +844,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets information about a cell including cell name, cell Amazon Resource Name (ARN), ARNs of nested cells for this cell, and a list of those cell ARNs with their associated recovery group ARNs.</p>
 
         Args:
-            cell_name: <p>The name of the cell.</p>
+            cell_name (str): <p>The name of the cell.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -900,9 +900,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets readiness for a cell. Aggregates the readiness of all the resources that are associated with the cell into a single value.</p>
 
         Args:
-            cell_name: <p>The name of the cell.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            cell_name (str): <p>The name of the cell.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -984,7 +984,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets details about a readiness check.</p>
 
         Args:
-            readiness_check_name: <p>Name of a readiness check.</p>
+            readiness_check_name (str): <p>Name of a readiness check.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1041,10 +1041,10 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets individual readiness status for a readiness check. To see the overall readiness status for a recovery group, that considers the readiness status for all the readiness checks in the recovery group, use GetRecoveryGroupReadinessSummary.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            readiness_check_name: <p>Name of a readiness check.</p>
-            resource_identifier: <p>The resource identifier, which is the Amazon Resource Name (ARN) or the identifier generated for the resource by Application Recovery Controller (for example, for a DNS target resource).</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            readiness_check_name (str): <p>Name of a readiness check.</p>
+            resource_identifier (str): <p>The resource identifier, which is the Amazon Resource Name (ARN) or the identifier generated for the resource by Application Recovery Controller (for example, for a DNS target resource).</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1135,9 +1135,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets the readiness status for an individual readiness check. To see the overall readiness status for a recovery group, that considers the readiness status for all the readiness checks in a recovery group, use GetRecoveryGroupReadinessSummary.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            readiness_check_name: <p>Name of a readiness check.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            readiness_check_name (str): <p>Name of a readiness check.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1219,7 +1219,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Gets details about a recovery group, including a list of the cells that are included in it.</p>
 
         Args:
-            recovery_group_name: <p>The name of a recovery group.</p>
+            recovery_group_name (str): <p>The name of a recovery group.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1275,9 +1275,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Displays a summary of information about a recovery group's readiness status. Includes the readiness checks for resources in the recovery group and the readiness status of each one.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            recovery_group_name: <p>The name of a recovery group.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            recovery_group_name (str): <p>The name of a recovery group.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1359,7 +1359,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Displays the details about a resource set, including a list of the resources in the set.</p>
 
         Args:
-            resource_set_name: <p>Name of a resource set.</p>
+            resource_set_name (str): <p>Name of a resource set.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1414,8 +1414,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the cells for an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1497,8 +1497,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the cross-account readiness authorizations that are in place for an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1580,8 +1580,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the readiness checks for an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1663,8 +1663,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the recovery groups in an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1746,8 +1746,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the resource sets in an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1832,9 +1832,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists all readiness rules, or lists the readiness rules for a specific resource type.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            resource_type: <p>The resource type that a readiness rule applies to.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            resource_type (str, optional): <p>The resource type that a readiness rule applies to.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -1917,7 +1917,7 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Lists the tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for a resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for a resource.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.internal_server_exception.InternalServerException: An unexpected error occurred.
@@ -1966,8 +1966,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Adds a tag to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for a resource.</p>
-            tags: <p></p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for a resource.</p>
+            tags (dict[str, str], optional): <p></p>
 
         Raises:
             capo_route53_recovery_readiness.errors.internal_server_exception.InternalServerException: An unexpected error occurred.
@@ -2020,8 +2020,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Removes a tag from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for a resource.</p>
-            tag_keys: <p>The keys for tags you add to resources.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for a resource.</p>
+            tag_keys (list[str], optional): <p>The keys for tags you add to resources.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.internal_server_exception.InternalServerException: An unexpected error occurred.
@@ -2074,8 +2074,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Updates a cell to replace the list of nested cells with a new list of nested cells.</p>
 
         Args:
-            cell_name: <p>The name of the cell.</p>
-            cells: <p>A list of cell Amazon Resource Names (ARNs), which completely replaces the previous list.</p>
+            cell_name (str): <p>The name of the cell.</p>
+            cells (list[str], optional): <p>A list of cell Amazon Resource Names (ARNs), which completely replaces the previous list.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -2130,8 +2130,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Updates a readiness check.</p>
 
         Args:
-            readiness_check_name: <p>Name of a readiness check.</p>
-            resource_set_name: <p>The name of the resource set to be checked.</p>
+            readiness_check_name (str): <p>Name of a readiness check.</p>
+            resource_set_name (str, optional): <p>The name of the resource set to be checked.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -2186,8 +2186,8 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Updates a recovery group.</p>
 
         Args:
-            cells: <p>A list of cell Amazon Resource Names (ARNs). This list completely replaces the previous list.</p>
-            recovery_group_name: <p>The name of a recovery group.</p>
+            cells (list[str], optional): <p>A list of cell Amazon Resource Names (ARNs). This list completely replaces the previous list.</p>
+            recovery_group_name (str): <p>The name of a recovery group.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.
@@ -2245,9 +2245,9 @@ class AsyncRoute53RecoveryReadinessClient:
         """<p>Updates a resource set.</p>
 
         Args:
-            resource_set_name: <p>Name of a resource set.</p>
-            resource_set_type: <p>The resource type of the resources in the resource set. Enter one of the following values for resource type:</p> <p>AWS::ApiGateway::Stage, AWS::ApiGatewayV2::Stage, AWS::AutoScaling::AutoScalingGroup, AWS::CloudWatch::Alarm, AWS::EC2::CustomerGateway, AWS::DynamoDB::Table, AWS::EC2::Volume, AWS::ElasticLoadBalancing::LoadBalancer, AWS::ElasticLoadBalancingV2::LoadBalancer, AWS::Lambda::Function, AWS::MSK::Cluster, AWS::RDS::DBCluster, AWS::Route53::HealthCheck, AWS::SQS::Queue, AWS::SNS::Topic, AWS::SNS::Subscription, AWS::EC2::VPC, AWS::EC2::VPNConnection, AWS::EC2::VPNGateway, AWS::Route53RecoveryReadiness::DNSTargetResource</p>
-            resources: <p>A list of resource objects.</p>
+            resource_set_name (str): <p>Name of a resource set.</p>
+            resource_set_type (str, optional): <p>The resource type of the resources in the resource set. Enter one of the following values for resource type:</p> <p>AWS::ApiGateway::Stage, AWS::ApiGatewayV2::Stage, AWS::AutoScaling::AutoScalingGroup, AWS::CloudWatch::Alarm, AWS::EC2::CustomerGateway, AWS::DynamoDB::Table, AWS::EC2::Volume, AWS::ElasticLoadBalancing::LoadBalancer, AWS::ElasticLoadBalancingV2::LoadBalancer, AWS::Lambda::Function, AWS::MSK::Cluster, AWS::RDS::DBCluster, AWS::Route53::HealthCheck, AWS::SQS::Queue, AWS::SNS::Topic, AWS::SNS::Subscription, AWS::EC2::VPC, AWS::EC2::VPNConnection, AWS::EC2::VPNGateway, AWS::Route53RecoveryReadiness::DNSTargetResource</p>
+            resources (list[capo_route53_recovery_readiness.types.resource.Resource], optional): <p>A list of resource objects.</p>
 
         Raises:
             capo_route53_recovery_readiness.errors.access_denied_exception.AccessDeniedException: User does not have sufficient access to perform this action.

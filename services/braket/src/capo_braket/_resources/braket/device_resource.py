@@ -42,7 +42,7 @@ class DeviceResource:
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
 
         Args:
-            device_arn: <p>The ARN of the device to retrieve.</p>
+            device_arn (str): <p>The ARN of the device to retrieve.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -93,9 +93,9 @@ class DeviceResource:
         """<p>Searches for devices using the specified filters.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_devices_filter.SearchDevicesFilter]): <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -152,7 +152,7 @@ class AsyncDeviceResource:
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
 
         Args:
-            device_arn: <p>The ARN of the device to retrieve.</p>
+            device_arn (str): <p>The ARN of the device to retrieve.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -204,9 +204,9 @@ class AsyncDeviceResource:
         """<p>Searches for devices using the specified filters.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_devices_filter.SearchDevicesFilter]): <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

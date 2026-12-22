@@ -512,18 +512,18 @@ class AsyncBedrockAgentClient:
         """<p>Creates a VPC configuration that lets a knowledge base connect to a resource in your private VPC. This operation is asynchronous: it returns a <code>vpcConfigurationId</code> with status <code>CREATING</code>. Poll <code>GetVpcConfiguration</code> until the status becomes <code>CREATED</code> or <code>CREATE_FAILED</code>.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to associate this VPC configuration with.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
-            vpc_id: <p>The identifier of the VPC that the knowledge base connects through to reach the resource.</p>
-            subnet_ids: <p>The subnets, in the VPC identified by <code>vpcId</code>, that the knowledge base uses to connect to the resource.</p>
-            resource_target: <p>The private IPv4 address or DNS name of the resource you want the knowledge base to reach. The target must be privately reachable from inside your VPC, such as an internal load balancer or a private IP. The following are not supported:</p> <ul> <li> <p>Internet-facing endpoints</p> </li> <li> <p>Loopback addresses</p> </li> <li> <p>Link-local addresses</p> </li> <li> <p>Wildcard addresses</p> </li> <li> <p>Multicast addresses</p> </li> <li> <p>IPv6 literals</p> </li> </ul>
-            port: <p>The port on which to reach the resource.</p>
-            protocol: <p>The protocol used to connect to the resource. Specify <code>HTTP</code> for plaintext or <code>HTTPS</code> for TLS. When you specify <code>HTTPS</code>, you must also provide <code>tlsServerName</code>.</p>
-            resolution_mode: <p>Controls how a domain-name <code>resourceTarget</code> is resolved. This applies only when the target is a domain name; it has no effect for IP-address targets, which have no name to resolve. In all cases the resolved address must be reachable from inside your VPC. Valid values:</p> <ul> <li> <p> <code>IN_VPC</code> (default, recommended) – The target domain name is resolved privately, using the DNS resolvers of the VPC, such as private Route 53 hosted zones or on-premises DNS reachable from the VPC. Use this for targets that are private to your VPC, such as internal load balancers, private hosted-zone names, or on-premises hosts.</p> </li> <li> <p> <code>PUBLIC</code> – The target domain name is resolved against public DNS resolvers. Select this only when the target's domain name must be resolved through public DNS and the resulting address is still reachable from the VPC, an uncommon split-horizon configuration. If you are unsure, use <code>IN_VPC</code>.</p> </li> </ul>
-            host_header: <p>An optional HTTP <code>Host</code> header value to send when invoking the resource. Set this only if your resource (or an upstream router or ingress) routes by the <code>Host</code> header and that host differs from the target. This setting is independent of <code>tlsServerName</code>.</p>
-            tls_server_name: <p>The expected TLS server name. The service matches this value against the Subject Alternative Names on your resource's TLS certificate during invocation. This field is required when <code>protocol</code> is <code>HTTPS</code>. Set it to a hostname on your certificate, such as <code>app.internal.example.com</code>. You can use a single leftmost wildcard, such as <code>*.example.com</code>. The value must be a hostname without a port.</p>
-            name: <p>An optional human-readable name for the VPC configuration. If you don't specify a name, the VPC configuration has no name.</p>
-            description: <p>An optional description of the VPC configuration. If you don't specify a description, the VPC configuration has no description.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to associate this VPC configuration with.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>
+            vpc_id (str): <p>The identifier of the VPC that the knowledge base connects through to reach the resource.</p>
+            subnet_ids (list[str]): <p>The subnets, in the VPC identified by <code>vpcId</code>, that the knowledge base uses to connect to the resource.</p>
+            resource_target (str): <p>The private IPv4 address or DNS name of the resource you want the knowledge base to reach. The target must be privately reachable from inside your VPC, such as an internal load balancer or a private IP. The following are not supported:</p> <ul> <li> <p>Internet-facing endpoints</p> </li> <li> <p>Loopback addresses</p> </li> <li> <p>Link-local addresses</p> </li> <li> <p>Wildcard addresses</p> </li> <li> <p>Multicast addresses</p> </li> <li> <p>IPv6 literals</p> </li> </ul>
+            port (int): <p>The port on which to reach the resource.</p>
+            protocol (capo_bedrock_agent.types.vpc_protocol.VpcProtocol): <p>The protocol used to connect to the resource. Specify <code>HTTP</code> for plaintext or <code>HTTPS</code> for TLS. When you specify <code>HTTPS</code>, you must also provide <code>tlsServerName</code>.</p>
+            resolution_mode (capo_bedrock_agent.types.vpc_resolution_mode.VpcResolutionMode): <p>Controls how a domain-name <code>resourceTarget</code> is resolved. This applies only when the target is a domain name; it has no effect for IP-address targets, which have no name to resolve. In all cases the resolved address must be reachable from inside your VPC. Valid values:</p> <ul> <li> <p> <code>IN_VPC</code> (default, recommended) – The target domain name is resolved privately, using the DNS resolvers of the VPC, such as private Route 53 hosted zones or on-premises DNS reachable from the VPC. Use this for targets that are private to your VPC, such as internal load balancers, private hosted-zone names, or on-premises hosts.</p> </li> <li> <p> <code>PUBLIC</code> – The target domain name is resolved against public DNS resolvers. Select this only when the target's domain name must be resolved through public DNS and the resulting address is still reachable from the VPC, an uncommon split-horizon configuration. If you are unsure, use <code>IN_VPC</code>.</p> </li> </ul>
+            host_header (str, optional): <p>An optional HTTP <code>Host</code> header value to send when invoking the resource. Set this only if your resource (or an upstream router or ingress) routes by the <code>Host</code> header and that host differs from the target. This setting is independent of <code>tlsServerName</code>.</p>
+            tls_server_name (str, optional): <p>The expected TLS server name. The service matches this value against the Subject Alternative Names on your resource's TLS certificate during invocation. This field is required when <code>protocol</code> is <code>HTTPS</code>. Set it to a hostname on your certificate, such as <code>app.internal.example.com</code>. You can use a single leftmost wildcard, such as <code>*.example.com</code>. The value must be a hostname without a port.</p>
+            name (str, optional): <p>An optional human-readable name for the VPC configuration. If you don't specify a name, the VPC configuration has no name.</p>
+            description (str, optional): <p>An optional description of the VPC configuration. If you don't specify a description, the VPC configuration has no description.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -595,8 +595,8 @@ class AsyncBedrockAgentClient:
         """<p>Removes the resource policy associated with a knowledge base. After deletion, other AWS accounts can no longer access the knowledge base using cross-account permissions.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the knowledge base to remove the resource policy from.</p>
-            expected_revision_id: <p>The expected revision identifier of the resource policy. Use this to prevent conflicts when multiple users update the same policy concurrently.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the knowledge base to remove the resource policy from.</p>
+            expected_revision_id (str, optional): <p>The expected revision identifier of the resource policy. Use this to prevent conflicts when multiple users update the same policy concurrently.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -650,8 +650,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a VPC configuration. This operation is asynchronous: it returns status <code>DELETING</code>. Poll <code>GetVpcConfiguration</code> until it returns a <code>ResourceNotFoundException</code>, indicating the configuration is deleted. Delete requests are idempotent and safe to retry.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that owns the VPC configuration.</p>
-            vpc_configuration_id: <p>The unique identifier of the VPC configuration to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that owns the VPC configuration.</p>
+            vpc_configuration_id (str): <p>The unique identifier of the VPC configuration to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -703,7 +703,7 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves the resource policy associated with a knowledge base.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the knowledge base to retrieve the resource policy for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the knowledge base to retrieve the resource policy for.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -754,8 +754,8 @@ class AsyncBedrockAgentClient:
         """<p>Returns the details and current status of a single VPC configuration. Use this operation to poll for the outcome of an asynchronous create or delete.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that owns the VPC configuration.</p>
-            vpc_configuration_id: <p>The unique identifier of the VPC configuration to retrieve.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that owns the VPC configuration.</p>
+            vpc_configuration_id (str): <p>The unique identifier of the VPC configuration to retrieve.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -811,10 +811,10 @@ class AsyncBedrockAgentClient:
         """<p>Returns a paginated list of the VPC configurations for a knowledge base. You can optionally filter by status. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base whose VPC configurations you want to list.</p>
-            status_filter: <p>The status to filter the results by. Only VPC configurations with the specified status are returned.</p>
-            max_results: <p>The maximum number of results to return in the response. If more results are available, the response returns a <code>nextToken</code>.</p>
-            next_token: <p>A pagination token to retrieve the next page of results, returned in a previous response when more results are available.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base whose VPC configurations you want to list.</p>
+            status_filter (capo_bedrock_agent.types.vpc_configuration_status.VpcConfigurationStatus, optional): <p>The status to filter the results by. Only VPC configurations with the specified status are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If more results are available, the response returns a <code>nextToken</code>.</p>
+            next_token (str, optional): <p>A pagination token to retrieve the next page of results, returned in a previous response when more results are available.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -902,9 +902,9 @@ class AsyncBedrockAgentClient:
         """<p>Associates a resource policy with a knowledge base. A resource policy allows other AWS accounts to access the knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html">Cross-account access for knowledge bases</a>.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the knowledge base to attach the resource policy to.</p>
-            policy: <p>The JSON-formatted resource policy to associate with the knowledge base.</p>
-            expected_revision_id: <p>The expected revision identifier of the resource policy. Use this to prevent conflicts when multiple users update the same policy concurrently. Specify the <code>revisionId</code> from the most recent <code>GetResourcePolicy</code> or <code>PutResourcePolicy</code> response.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the knowledge base to attach the resource policy to.</p>
+            policy (str): <p>The JSON-formatted resource policy to associate with the knowledge base.</p>
+            expected_revision_id (str, optional): <p>The expected revision identifier of the resource policy. Use this to prevent conflicts when multiple users update the same policy concurrently. Specify the <code>revisionId</code> from the most recent <code>GetResourcePolicy</code> or <code>PutResourcePolicy</code> response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -958,7 +958,7 @@ class AsyncBedrockAgentClient:
         """<p>Validates the definition of a flow.</p>
 
         Args:
-            definition: <p>The definition of a flow to validate.</p>
+            definition (capo_bedrock_agent.types.flow_definition.FlowDefinition): <p>The definition of a flow to validate.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1054,17 +1054,17 @@ class AsyncBedrockAgentClient:
         """<p>Creates an action group for an agent. An action group represents the actions that an agent can carry out for the customer by defining the APIs that an agent can call and the logic for calling them.</p> <p>To allow your agent to request the user for additional information when trying to complete a task, add an action group with the <code>parentActionGroupSignature</code> field set to <code>AMAZON.UserInput</code>. </p> <p>To allow your agent to generate, run, and troubleshoot code when trying to complete a task, add an action group with the <code>parentActionGroupSignature</code> field set to <code>AMAZON.CodeInterpreter</code>. </p> <p>You must leave the <code>description</code>, <code>apiSchema</code>, and <code>actionGroupExecutor</code> fields blank for this action group. During orchestration, if your agent determines that it needs to invoke an API in an action group, but doesn't have enough information to complete the API request, it will invoke this action group instead and return an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Observation.html">Observation</a> reprompting the user for more information.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to create the action group.</p>
-            agent_version: <p>The version of the agent for which to create the action group.</p>
-            action_group_name: <p>The name to give the action group.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the action group.</p>
-            parent_action_group_signature: <p>Specify a built-in or computer use action for this action group. If you specify a value, you must leave the <code>description</code>, <code>apiSchema</code>, and <code>actionGroupExecutor</code> fields empty for this action group. </p> <ul> <li> <p>To allow your agent to request the user for additional information when trying to complete a task, set this field to <code>AMAZON.UserInput</code>. </p> </li> <li> <p>To allow your agent to generate, run, and troubleshoot code when trying to complete a task, set this field to <code>AMAZON.CodeInterpreter</code>.</p> </li> <li> <p>To allow your agent to use an Anthropic computer use tool, specify one of the following values. </p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. When operating computer use functionality, we recommend taking additional security precautions, such as executing computer actions in virtual environments with restricted data access and limited internet connectivity. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important> <ul> <li> <p> <code>ANTHROPIC.Computer</code> - Gives the agent permission to use the mouse and keyboard and take screenshots.</p> </li> <li> <p> <code>ANTHROPIC.TextEditor</code> - Gives the agent permission to view, create and edit files.</p> </li> <li> <p> <code>ANTHROPIC.Bash</code> - Gives the agent permission to run commands in a bash shell.</p> </li> </ul> </li> </ul>
-            parent_action_group_signature_params: <p>The configuration settings for a computer use action.</p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important>
-            action_group_executor: <p>The Amazon Resource Name (ARN) of the Lambda function containing the business logic that is carried out upon invoking the action or the custom control method for handling the information elicited from the user.</p>
-            api_schema: <p>Contains either details about the S3 object containing the OpenAPI schema for the action group or the JSON or YAML-formatted payload defining the schema. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html">Action group OpenAPI schemas</a>.</p>
-            action_group_state: <p>Specifies whether the action group is available for the agent to invoke or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
-            function_schema: <p>Contains details about the function schema for the action group or the JSON or YAML-formatted payload defining the schema.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to create the action group.</p>
+            agent_version (str): <p>The version of the agent for which to create the action group.</p>
+            action_group_name (str): <p>The name to give the action group.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the action group.</p>
+            parent_action_group_signature (capo_bedrock_agent.types.action_group_signature.ActionGroupSignature, optional): <p>Specify a built-in or computer use action for this action group. If you specify a value, you must leave the <code>description</code>, <code>apiSchema</code>, and <code>actionGroupExecutor</code> fields empty for this action group. </p> <ul> <li> <p>To allow your agent to request the user for additional information when trying to complete a task, set this field to <code>AMAZON.UserInput</code>. </p> </li> <li> <p>To allow your agent to generate, run, and troubleshoot code when trying to complete a task, set this field to <code>AMAZON.CodeInterpreter</code>.</p> </li> <li> <p>To allow your agent to use an Anthropic computer use tool, specify one of the following values. </p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. When operating computer use functionality, we recommend taking additional security precautions, such as executing computer actions in virtual environments with restricted data access and limited internet connectivity. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important> <ul> <li> <p> <code>ANTHROPIC.Computer</code> - Gives the agent permission to use the mouse and keyboard and take screenshots.</p> </li> <li> <p> <code>ANTHROPIC.TextEditor</code> - Gives the agent permission to view, create and edit files.</p> </li> <li> <p> <code>ANTHROPIC.Bash</code> - Gives the agent permission to run commands in a bash shell.</p> </li> </ul> </li> </ul>
+            parent_action_group_signature_params (dict[str, str], optional): <p>The configuration settings for a computer use action.</p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important>
+            action_group_executor (capo_bedrock_agent.types.action_group_executor.ActionGroupExecutor, optional): <p>The Amazon Resource Name (ARN) of the Lambda function containing the business logic that is carried out upon invoking the action or the custom control method for handling the information elicited from the user.</p>
+            api_schema (capo_bedrock_agent.types.api_schema.APISchema, optional): <p>Contains either details about the S3 object containing the OpenAPI schema for the action group or the JSON or YAML-formatted payload defining the schema. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html">Action group OpenAPI schemas</a>.</p>
+            action_group_state (capo_bedrock_agent.types.action_group_state.ActionGroupState, optional): <p>Specifies whether the action group is available for the agent to invoke or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            function_schema (capo_bedrock_agent.types.function_schema.FunctionSchema, optional): <p>Contains details about the function schema for the action group or the JSON or YAML-formatted payload defining the schema.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1163,10 +1163,10 @@ class AsyncBedrockAgentClient:
         """<p>Deletes an action group in an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the action group belongs to.</p>
-            agent_version: <p>The version of the agent that the action group belongs to.</p>
-            action_group_id: <p>The unique identifier of the action group to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            agent_id (str): <p>The unique identifier of the agent that the action group belongs to.</p>
+            agent_version (str): <p>The version of the agent that the action group belongs to.</p>
+            action_group_id (str): <p>The unique identifier of the action group to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1223,9 +1223,9 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about an action group for an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the action group belongs to.</p>
-            agent_version: <p>The version of the agent that the action group belongs to.</p>
-            action_group_id: <p>The unique identifier of the action group for which to get information.</p>
+            agent_id (str): <p>The unique identifier of the agent that the action group belongs to.</p>
+            agent_version (str): <p>The version of the agent that the action group belongs to.</p>
+            action_group_id (str): <p>The unique identifier of the action group for which to get information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1290,10 +1290,10 @@ class AsyncBedrockAgentClient:
         """<p>Lists the action groups for an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_version: <p>The version of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_version (str): <p>The version of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1396,17 +1396,17 @@ class AsyncBedrockAgentClient:
         """<p>Updates the configuration for an action group for an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to update the action group.</p>
-            agent_version: <p>The unique identifier of the agent version for which to update the action group.</p>
-            action_group_id: <p>The unique identifier of the action group.</p>
-            action_group_name: <p>Specifies a new name for the action group.</p>
-            description: <p>Specifies a new name for the action group.</p>
-            parent_action_group_signature: <p>Update the built-in or computer use action for this action group. If you specify a value, you must leave the <code>description</code>, <code>apiSchema</code>, and <code>actionGroupExecutor</code> fields empty for this action group. </p> <ul> <li> <p>To allow your agent to request the user for additional information when trying to complete a task, set this field to <code>AMAZON.UserInput</code>. </p> </li> <li> <p>To allow your agent to generate, run, and troubleshoot code when trying to complete a task, set this field to <code>AMAZON.CodeInterpreter</code>.</p> </li> <li> <p>To allow your agent to use an Anthropic computer use tool, specify one of the following values. </p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. When operating computer use functionality, we recommend taking additional security precautions, such as executing computer actions in virtual environments with restricted data access and limited internet connectivity. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important> <ul> <li> <p> <code>ANTHROPIC.Computer</code> - Gives the agent permission to use the mouse and keyboard and take screenshots.</p> </li> <li> <p> <code>ANTHROPIC.TextEditor</code> - Gives the agent permission to view, create and edit files.</p> </li> <li> <p> <code>ANTHROPIC.Bash</code> - Gives the agent permission to run commands in a bash shell.</p> </li> </ul> </li> </ul> <p>During orchestration, if your agent determines that it needs to invoke an API in an action group, but doesn't have enough information to complete the API request, it will invoke this action group instead and return an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Observation.html">Observation</a> reprompting the user for more information.</p>
-            parent_action_group_signature_params: <p>The configuration settings for a computer use action.</p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important>
-            action_group_executor: <p>The Amazon Resource Name (ARN) of the Lambda function containing the business logic that is carried out upon invoking the action.</p>
-            action_group_state: <p>Specifies whether the action group is available for the agent to invoke or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
-            api_schema: <p>Contains either details about the S3 object containing the OpenAPI schema for the action group or the JSON or YAML-formatted payload defining the schema. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html">Action group OpenAPI schemas</a>.</p>
-            function_schema: <p>Contains details about the function schema for the action group or the JSON or YAML-formatted payload defining the schema.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to update the action group.</p>
+            agent_version (str): <p>The unique identifier of the agent version for which to update the action group.</p>
+            action_group_id (str): <p>The unique identifier of the action group.</p>
+            action_group_name (str): <p>Specifies a new name for the action group.</p>
+            description (str, optional): <p>Specifies a new name for the action group.</p>
+            parent_action_group_signature (capo_bedrock_agent.types.action_group_signature.ActionGroupSignature, optional): <p>Update the built-in or computer use action for this action group. If you specify a value, you must leave the <code>description</code>, <code>apiSchema</code>, and <code>actionGroupExecutor</code> fields empty for this action group. </p> <ul> <li> <p>To allow your agent to request the user for additional information when trying to complete a task, set this field to <code>AMAZON.UserInput</code>. </p> </li> <li> <p>To allow your agent to generate, run, and troubleshoot code when trying to complete a task, set this field to <code>AMAZON.CodeInterpreter</code>.</p> </li> <li> <p>To allow your agent to use an Anthropic computer use tool, specify one of the following values. </p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. When operating computer use functionality, we recommend taking additional security precautions, such as executing computer actions in virtual environments with restricted data access and limited internet connectivity. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important> <ul> <li> <p> <code>ANTHROPIC.Computer</code> - Gives the agent permission to use the mouse and keyboard and take screenshots.</p> </li> <li> <p> <code>ANTHROPIC.TextEditor</code> - Gives the agent permission to view, create and edit files.</p> </li> <li> <p> <code>ANTHROPIC.Bash</code> - Gives the agent permission to run commands in a bash shell.</p> </li> </ul> </li> </ul> <p>During orchestration, if your agent determines that it needs to invoke an API in an action group, but doesn't have enough information to complete the API request, it will invoke this action group instead and return an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Observation.html">Observation</a> reprompting the user for more information.</p>
+            parent_action_group_signature_params (dict[str, str], optional): <p>The configuration settings for a computer use action.</p> <important> <p> Computer use is a new Anthropic Claude model capability (in beta) available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html">Configure an Amazon Bedrock Agent to complete tasks with computer use tools</a>. </p> </important>
+            action_group_executor (capo_bedrock_agent.types.action_group_executor.ActionGroupExecutor, optional): <p>The Amazon Resource Name (ARN) of the Lambda function containing the business logic that is carried out upon invoking the action.</p>
+            action_group_state (capo_bedrock_agent.types.action_group_state.ActionGroupState, optional): <p>Specifies whether the action group is available for the agent to invoke or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            api_schema (capo_bedrock_agent.types.api_schema.APISchema, optional): <p>Contains either details about the S3 object containing the OpenAPI schema for the action group or the JSON or YAML-formatted payload defining the schema. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html">Action group OpenAPI schemas</a>.</p>
+            function_schema (capo_bedrock_agent.types.function_schema.FunctionSchema, optional): <p>Contains details about the function schema for the action group or the JSON or YAML-formatted payload defining the schema.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1510,13 +1510,13 @@ class AsyncBedrockAgentClient:
         """<p>Makes an agent a collaborator for another agent.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>An agent version.</p>
-            agent_descriptor: <p>The alias of the collaborator agent.</p>
-            collaborator_name: <p>A name for the collaborator.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
-            client_token: <p>A client token.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>An agent version.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>The alias of the collaborator agent.</p>
+            collaborator_name (str): <p>A name for the collaborator.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
+            client_token (str, optional): <p>A client token.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1602,9 +1602,9 @@ class AsyncBedrockAgentClient:
         """<p>Disassociates an agent collaborator.</p>
 
         Args:
-            agent_id: <p>An agent ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>An agent ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1659,9 +1659,9 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves information about an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1726,10 +1726,10 @@ class AsyncBedrockAgentClient:
         """<p>Retrieve a list of an agent's collaborators.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            max_results: <p>The maximum number of agent collaborators to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            max_results (int, optional): <p>The maximum number of agent collaborators to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1828,13 +1828,13 @@ class AsyncBedrockAgentClient:
         """<p>Updates an agent's collaborator.</p>
 
         Args:
-            agent_id: <p>The agent's ID.</p>
-            agent_version: <p>The agent's version.</p>
-            collaborator_id: <p>The collaborator's ID.</p>
-            agent_descriptor: <p>An agent descriptor for the agent collaborator.</p>
-            collaborator_name: <p>The collaborator's name.</p>
-            collaboration_instruction: <p>Instruction for the collaborator.</p>
-            relay_conversation_history: <p>A relay conversation history for the collaborator.</p>
+            agent_id (str): <p>The agent's ID.</p>
+            agent_version (str): <p>The agent's version.</p>
+            collaborator_id (str): <p>The collaborator's ID.</p>
+            agent_descriptor (capo_bedrock_agent.types.agent_descriptor.AgentDescriptor): <p>An agent descriptor for the agent collaborator.</p>
+            collaborator_name (str): <p>The collaborator's name.</p>
+            collaboration_instruction (str): <p>Instruction for the collaborator.</p>
+            relay_conversation_history (capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory, optional): <p>A relay conversation history for the collaborator.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1956,21 +1956,21 @@ class AsyncBedrockAgentClient:
         """<note> <p>Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">Amazon Bedrock Agents Classic availability change</a>.</p> </note> <p>Creates an agent that orchestrates interactions between foundation models, data sources, software applications, user conversations, and APIs to carry out tasks to help customers.</p> <ul> <li> <p>Specify the following fields for security purposes.</p> <ul> <li> <p> <code>agentResourceRoleArn</code> – The Amazon Resource Name (ARN) of the role with permissions to invoke API operations on an agent.</p> </li> <li> <p>(Optional) <code>customerEncryptionKeyArn</code> – The Amazon Resource Name (ARN) of a KMS key to encrypt the creation of the agent.</p> </li> <li> <p>(Optional) <code>idleSessionTTLinSeconds</code> – Specify the number of seconds for which the agent should maintain session information. After this time expires, the subsequent <code>InvokeAgent</code> request begins a new session.</p> </li> </ul> </li> <li> <p>To enable your agent to retain conversational context across multiple sessions, include a <code>memoryConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-configure-memory.html">Configure memory</a>.</p> </li> <li> <p>To override the default prompt behavior for agent orchestration and to use advanced prompts, include a <code>promptOverrideConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html">Advanced prompts</a>.</p> </li> <li> <p>If your agent fails to be created, the response returns a list of <code>failureReasons</code> alongside a list of <code>recommendedActions</code> for you to troubleshoot.</p> </li> <li> <p>The agent instructions will not be honored if your agent has only one knowledge base, uses default prompts, has no action group, and user input is disabled.</p> </li> </ul>
 
         Args:
-            agent_name: <p>A name for the agent that you create.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            instruction: <p>Instructions that tell the agent what it should do and how it should interact with users.</p>
-            foundation_model: <p>The identifier for the model that you want to be used for orchestration by the agent you create.</p> <p>The <code>modelId</code> to provide depends on the type of model or throughput that you use:</p> <ul> <li> <p>If you use a base model, specify the model ID or its ARN. For a list of model IDs for base models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns">Amazon Bedrock base model IDs (on-demand throughput)</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an inference profile, specify the inference profile ID or its ARN. For a list of inference profile IDs, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html">Supported Regions and models for cross-region inference</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a provisioned model, specify the ARN of the Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html">Run inference using a Provisioned Throughput</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a custom model, first purchase Provisioned Throughput for it. Then specify the ARN of the resulting provisioned model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html">Use a custom model in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">imported model</a>, specify the ARN of the imported model. You can get the model ARN from a successful call to <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html">CreateModelImportJob</a> or from the Imported models page in the Amazon Bedrock console.</p> </li> </ul>
-            description: <p>A description of the agent.</p>
-            orchestration_type: <p> Specifies the type of orchestration strategy for the agent. This is set to <code>DEFAULT</code> orchestration type, by default. </p>
-            custom_orchestration: <p> Contains details of the custom orchestration configured for the agent. </p>
-            idle_session_ttl_in_seconds: <p>The number of seconds for which Amazon Bedrock keeps information about a user's conversation with the agent.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Bedrock deletes any data provided before the timeout.</p>
-            agent_resource_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the agent.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key with which to encrypt the agent.</p>
-            tags: <p>Any tags that you want to attach to the agent.</p>
-            prompt_override_configuration: <p>Contains configurations to override prompts in different parts of an agent sequence. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html">Advanced prompts</a>.</p>
-            guardrail_configuration: <p>The unique Guardrail configuration assigned to the agent when it is created.</p>
-            memory_configuration: <p> Contains the details of the memory configured for the agent.</p>
-            agent_collaboration: <p>The agent's collaboration role.</p>
+            agent_name (str): <p>A name for the agent that you create.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            instruction (str, optional): <p>Instructions that tell the agent what it should do and how it should interact with users.</p>
+            foundation_model (str, optional): <p>The identifier for the model that you want to be used for orchestration by the agent you create.</p> <p>The <code>modelId</code> to provide depends on the type of model or throughput that you use:</p> <ul> <li> <p>If you use a base model, specify the model ID or its ARN. For a list of model IDs for base models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns">Amazon Bedrock base model IDs (on-demand throughput)</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an inference profile, specify the inference profile ID or its ARN. For a list of inference profile IDs, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html">Supported Regions and models for cross-region inference</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a provisioned model, specify the ARN of the Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html">Run inference using a Provisioned Throughput</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a custom model, first purchase Provisioned Throughput for it. Then specify the ARN of the resulting provisioned model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html">Use a custom model in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">imported model</a>, specify the ARN of the imported model. You can get the model ARN from a successful call to <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html">CreateModelImportJob</a> or from the Imported models page in the Amazon Bedrock console.</p> </li> </ul>
+            description (str, optional): <p>A description of the agent.</p>
+            orchestration_type (capo_bedrock_agent.types.orchestration_type.OrchestrationType, optional): <p> Specifies the type of orchestration strategy for the agent. This is set to <code>DEFAULT</code> orchestration type, by default. </p>
+            custom_orchestration (capo_bedrock_agent.types.custom_orchestration.CustomOrchestration, optional): <p> Contains details of the custom orchestration configured for the agent. </p>
+            idle_session_ttl_in_seconds (int, optional): <p>The number of seconds for which Amazon Bedrock keeps information about a user's conversation with the agent.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Bedrock deletes any data provided before the timeout.</p>
+            agent_resource_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the agent.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key with which to encrypt the agent.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the agent.</p>
+            prompt_override_configuration (capo_bedrock_agent.types.prompt_override_configuration.PromptOverrideConfiguration, optional): <p>Contains configurations to override prompts in different parts of an agent sequence. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html">Advanced prompts</a>.</p>
+            guardrail_configuration (capo_bedrock_agent.types.guardrail_configuration.GuardrailConfiguration, optional): <p>The unique Guardrail configuration assigned to the agent when it is created.</p>
+            memory_configuration (capo_bedrock_agent.types.memory_configuration.MemoryConfiguration, optional): <p> Contains the details of the memory configured for the agent.</p>
+            agent_collaboration (capo_bedrock_agent.types.agent_collaboration.AgentCollaboration, optional): <p>The agent's collaboration role.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2072,8 +2072,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            agent_id (str): <p>The unique identifier of the agent to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2126,7 +2126,7 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2184,8 +2184,8 @@ class AsyncBedrockAgentClient:
         """<p>Lists the agents belonging to an account and information about each agent.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2258,7 +2258,7 @@ class AsyncBedrockAgentClient:
         """<p>Creates a <code>DRAFT</code> version of the agent that can be used for internal testing.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to create a <code>DRAFT</code> version.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to create a <code>DRAFT</code> version.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2345,20 +2345,20 @@ class AsyncBedrockAgentClient:
         """<p>Updates the configuration of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_name: <p>Specifies a new name for the agent.</p>
-            instruction: <p>Specifies new instructions that tell the agent what it should do and how it should interact with users.</p>
-            foundation_model: <p>The identifier for the model that you want to be used for orchestration by the agent you create.</p> <p>The <code>modelId</code> to provide depends on the type of model or throughput that you use:</p> <ul> <li> <p>If you use a base model, specify the model ID or its ARN. For a list of model IDs for base models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns">Amazon Bedrock base model IDs (on-demand throughput)</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an inference profile, specify the inference profile ID or its ARN. For a list of inference profile IDs, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html">Supported Regions and models for cross-region inference</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a provisioned model, specify the ARN of the Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html">Run inference using a Provisioned Throughput</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a custom model, first purchase Provisioned Throughput for it. Then specify the ARN of the resulting provisioned model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html">Use a custom model in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">imported model</a>, specify the ARN of the imported model. You can get the model ARN from a successful call to <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html">CreateModelImportJob</a> or from the Imported models page in the Amazon Bedrock console.</p> </li> </ul>
-            description: <p>Specifies a new description of the agent.</p>
-            orchestration_type: <p> Specifies the type of orchestration strategy for the agent. This is set to <code>DEFAULT</code> orchestration type, by default. </p>
-            custom_orchestration: <p> Contains details of the custom orchestration configured for the agent. </p>
-            idle_session_ttl_in_seconds: <p>The number of seconds for which Amazon Bedrock keeps information about a user's conversation with the agent.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Bedrock deletes any data provided before the timeout.</p>
-            agent_resource_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the agent.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key with which to encrypt the agent.</p>
-            prompt_override_configuration: <p>Contains configurations to override prompts in different parts of an agent sequence. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html">Advanced prompts</a>.</p>
-            guardrail_configuration: <p>The unique Guardrail configuration assigned to the agent when it is updated.</p>
-            memory_configuration: <p>Specifies the new memory configuration for the agent. </p>
-            agent_collaboration: <p>The agent's collaboration role.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_name (str): <p>Specifies a new name for the agent.</p>
+            instruction (str, optional): <p>Specifies new instructions that tell the agent what it should do and how it should interact with users.</p>
+            foundation_model (str, optional): <p>The identifier for the model that you want to be used for orchestration by the agent you create.</p> <p>The <code>modelId</code> to provide depends on the type of model or throughput that you use:</p> <ul> <li> <p>If you use a base model, specify the model ID or its ARN. For a list of model IDs for base models, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns">Amazon Bedrock base model IDs (on-demand throughput)</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an inference profile, specify the inference profile ID or its ARN. For a list of inference profile IDs, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html">Supported Regions and models for cross-region inference</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a provisioned model, specify the ARN of the Provisioned Throughput. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html">Run inference using a Provisioned Throughput</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use a custom model, first purchase Provisioned Throughput for it. Then specify the ARN of the resulting provisioned model. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html">Use a custom model in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p> </li> <li> <p>If you use an <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html">imported model</a>, specify the ARN of the imported model. You can get the model ARN from a successful call to <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html">CreateModelImportJob</a> or from the Imported models page in the Amazon Bedrock console.</p> </li> </ul>
+            description (str, optional): <p>Specifies a new description of the agent.</p>
+            orchestration_type (capo_bedrock_agent.types.orchestration_type.OrchestrationType, optional): <p> Specifies the type of orchestration strategy for the agent. This is set to <code>DEFAULT</code> orchestration type, by default. </p>
+            custom_orchestration (capo_bedrock_agent.types.custom_orchestration.CustomOrchestration, optional): <p> Contains details of the custom orchestration configured for the agent. </p>
+            idle_session_ttl_in_seconds (int, optional): <p>The number of seconds for which Amazon Bedrock keeps information about a user's conversation with the agent.</p> <p>A user interaction remains active for the amount of time specified. If no conversation occurs during this time, the session expires and Amazon Bedrock deletes any data provided before the timeout.</p>
+            agent_resource_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the agent.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key with which to encrypt the agent.</p>
+            prompt_override_configuration (capo_bedrock_agent.types.prompt_override_configuration.PromptOverrideConfiguration, optional): <p>Contains configurations to override prompts in different parts of an agent sequence. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html">Advanced prompts</a>.</p>
+            guardrail_configuration (capo_bedrock_agent.types.guardrail_configuration.GuardrailConfiguration, optional): <p>The unique Guardrail configuration assigned to the agent when it is updated.</p>
+            memory_configuration (capo_bedrock_agent.types.memory_configuration.MemoryConfiguration, optional): <p>Specifies the new memory configuration for the agent. </p>
+            agent_collaboration (capo_bedrock_agent.types.agent_collaboration.AgentCollaboration, optional): <p>The agent's collaboration role.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2468,12 +2468,12 @@ class AsyncBedrockAgentClient:
         """<p>Creates an alias of an agent that can be used to deploy the agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_name: <p>The name of the alias.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the alias of the agent.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            tags: <p>Any tags that you want to attach to the alias of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_name (str): <p>The name of the alias.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the alias of the agent.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the alias of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2538,8 +2538,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the alias belongs to.</p>
-            agent_alias_id: <p>The unique identifier of the alias to delete.</p>
+            agent_id (str): <p>The unique identifier of the agent that the alias belongs to.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2591,8 +2591,8 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent to which the alias to get information belongs.</p>
-            agent_alias_id: <p>The unique identifier of the alias for which to get information.</p>
+            agent_id (str): <p>The unique identifier of the agent to which the alias to get information belongs.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias for which to get information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2647,9 +2647,9 @@ class AsyncBedrockAgentClient:
         """<p>Lists the aliases of an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2742,12 +2742,12 @@ class AsyncBedrockAgentClient:
         """<p>Updates configurations for an alias of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_alias_id: <p>The unique identifier of the alias.</p>
-            agent_alias_name: <p>Specifies a new name for the alias.</p>
-            description: <p>Specifies a new description for the alias.</p>
-            routing_configuration: <p>Contains details about the routing configuration of the alias.</p>
-            alias_invocation_state: <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_alias_id (str): <p>The unique identifier of the alias.</p>
+            agent_alias_name (str): <p>Specifies a new name for the alias.</p>
+            description (str, optional): <p>Specifies a new description for the alias.</p>
+            routing_configuration (list[capo_bedrock_agent.types.agent_alias_routing_configuration_list_item.AgentAliasRoutingConfigurationListItem], optional): <p>Contains details about the routing configuration of the alias.</p>
+            alias_invocation_state (capo_bedrock_agent.types.alias_invocation_state.AliasInvocationState, optional): <p>The invocation state for the agent alias. To pause the agent alias, set the value to <code>REJECT_INVOCATIONS</code>. To start the agent alias running again, set the value to <code>ACCEPT_INVOCATIONS</code>. Use the <code>GetAgentAlias</code>, or <code>ListAgentAliases</code>, operation to get the invocation state of an agent alias.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2826,14 +2826,14 @@ class AsyncBedrockAgentClient:
         """<p>Connects a knowledge base to a data source. You specify the configuration for the specific data source service in the <code>dataSourceConfiguration</code> field.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to which to add the data source.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>The name of the data source.</p>
-            description: <p>A description of the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
-            server_side_encryption_configuration: <p>Contains details about the server-side encryption for the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to which to add the data source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>The name of the data source.</p>
+            description (str, optional): <p>A description of the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about the server-side encryption for the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2928,8 +2928,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a data source from a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base from which to delete the data source.</p>
-            data_source_id: <p>The unique identifier of the data source to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base from which to delete the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2982,8 +2982,8 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about a data source.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3046,9 +3046,9 @@ class AsyncBedrockAgentClient:
         """<p>Lists the data sources in a knowledge base and information about each one.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for which to return a list of information.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for which to return a list of information.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3145,14 +3145,14 @@ class AsyncBedrockAgentClient:
         """<p>Updates the configurations for a data source connector.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector. Specify the existing <code>chunkingConfiguration</code>.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
-            name: <p>Specifies a new name for the data source.</p>
-            description: <p>Specifies a new description for the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source that you want to update.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source that you want to update.</p>
-            server_side_encryption_configuration: <p>Contains details about server-side encryption of the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
+            name (str): <p>Specifies a new name for the data source.</p>
+            description (str, optional): <p>Specifies a new description for the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source that you want to update.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source that you want to update.</p>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about server-side encryption of the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3255,13 +3255,13 @@ class AsyncBedrockAgentClient:
         """<p>Creates a prompt flow that you can use to send an input through various steps to yield an output. Configure nodes, each of which corresponds to a step of the flow, and create connections between the nodes to create paths to different outputs. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-how-it-works.html">How it works</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html">Create a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>A name for the flow.</p>
-            description: <p>A description for the flow.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the service role with permissions to create and manage a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html">Create a service role for flows in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the flow.</p>
-            definition: <p>A definition of the nodes and connections between nodes in the flow.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>Any tags that you want to attach to the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
+            name (str): <p>A name for the flow.</p>
+            description (str, optional): <p>A description for the flow.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the service role with permissions to create and manage a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html">Create a service role for flows in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the flow.</p>
+            definition (capo_bedrock_agent.types.flow_definition.FlowDefinition, optional): <p>A definition of the nodes and connections between nodes in the flow.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3346,8 +3346,8 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves information about a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-manage.html">Manage a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            included_data: <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            included_data (capo_bedrock_agent.types.included_data.IncludedData, optional): <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3417,12 +3417,12 @@ class AsyncBedrockAgentClient:
         """<p>Modifies a flow. Include both fields that you want to keep and fields that you want to change. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-how-it-works.html">How it works</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html">Create a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>A name for the flow.</p>
-            description: <p>A description for the flow.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the service role with permissions to create and manage a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html">Create a service role for flows in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the flow.</p>
-            definition: <p>A definition of the nodes and the connections between the nodes in the flow.</p>
-            flow_identifier: <p>The unique identifier of the flow.</p>
+            name (str): <p>A name for the flow.</p>
+            description (str, optional): <p>A description for the flow.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the service role with permissions to create and manage a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html">Create a service role for flows in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the flow.</p>
+            definition (capo_bedrock_agent.types.flow_definition.FlowDefinition, optional): <p>A definition of the nodes and the connections between the nodes in the flow.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3502,8 +3502,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a flow.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3557,8 +3557,8 @@ class AsyncBedrockAgentClient:
         """<p>Returns a list of flows and information about each flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-manage.html">Manage a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3631,7 +3631,7 @@ class AsyncBedrockAgentClient:
         """<p>Prepares the <code>DRAFT</code> version of a flow so that it can be invoked. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html">Test a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3695,13 +3695,13 @@ class AsyncBedrockAgentClient:
         """<p>Creates an alias of a flow for deployment. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>A name for the alias.</p>
-            description: <p>A description for the alias.</p>
-            routing_configuration: <p>Contains information about the version to which to map the alias.</p>
-            concurrency_configuration: <p>The configuration that specifies how nodes in the flow are executed in parallel.</p>
-            flow_identifier: <p>The unique identifier of the flow for which to create an alias.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>Any tags that you want to attach to the alias of the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
+            name (str): <p>A name for the alias.</p>
+            description (str, optional): <p>A description for the alias.</p>
+            routing_configuration (list[capo_bedrock_agent.types.flow_alias_routing_configuration_list_item.FlowAliasRoutingConfigurationListItem]): <p>Contains information about the version to which to map the alias.</p>
+            concurrency_configuration (capo_bedrock_agent.types.flow_alias_concurrency_configuration.FlowAliasConcurrencyConfiguration, optional): <p>The configuration that specifies how nodes in the flow are executed in parallel.</p>
+            flow_identifier (str): <p>The unique identifier of the flow for which to create an alias.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the alias of the flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3765,8 +3765,8 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves information about a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow that the alias belongs to.</p>
-            alias_identifier: <p>The unique identifier of the alias for which to retrieve information.</p>
+            flow_identifier (str): <p>The unique identifier of the flow that the alias belongs to.</p>
+            alias_identifier (str): <p>The unique identifier of the alias for which to retrieve information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3826,12 +3826,12 @@ class AsyncBedrockAgentClient:
         """<p>Modifies the alias of a flow. Include both fields that you want to keep and ones that you want to change. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>The name of the alias.</p>
-            description: <p>A description for the alias.</p>
-            routing_configuration: <p>Contains information about the version to which to map the alias.</p>
-            concurrency_configuration: <p>The configuration that specifies how nodes in the flow are executed in parallel.</p>
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            alias_identifier: <p>The unique identifier of the alias.</p>
+            name (str): <p>The name of the alias.</p>
+            description (str, optional): <p>A description for the alias.</p>
+            routing_configuration (list[capo_bedrock_agent.types.flow_alias_routing_configuration_list_item.FlowAliasRoutingConfigurationListItem]): <p>Contains information about the version to which to map the alias.</p>
+            concurrency_configuration (capo_bedrock_agent.types.flow_alias_concurrency_configuration.FlowAliasConcurrencyConfiguration, optional): <p>The configuration that specifies how nodes in the flow are executed in parallel.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            alias_identifier (str): <p>The unique identifier of the alias.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3891,8 +3891,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes an alias of a flow.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow that the alias belongs to.</p>
-            alias_identifier: <p>The unique identifier of the alias to be deleted.</p>
+            flow_identifier (str): <p>The unique identifier of the flow that the alias belongs to.</p>
+            alias_identifier (str): <p>The unique identifier of the alias to be deleted.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3946,9 +3946,9 @@ class AsyncBedrockAgentClient:
         """<p>Returns a list of aliases for a flow.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow for which aliases are being returned.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            flow_identifier (str): <p>The unique identifier of the flow for which aliases are being returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4032,9 +4032,9 @@ class AsyncBedrockAgentClient:
         """<p>Creates a version of the flow that you can deploy. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow that you want to create a version of.</p>
-            description: <p>A description of the version of the flow.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            flow_identifier (str): <p>The unique identifier of the flow that you want to create a version of.</p>
+            description (str, optional): <p>A description of the version of the flow.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4107,9 +4107,9 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves information about a version of a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow for which to get information.</p>
-            flow_version: <p>The version of the flow for which to get information.</p>
-            included_data: <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
+            flow_identifier (str): <p>The unique identifier of the flow for which to get information.</p>
+            flow_version (str): <p>The version of the flow for which to get information.</p>
+            included_data (capo_bedrock_agent.types.included_data.IncludedData, optional): <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4174,9 +4174,9 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a version of a flow.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow whose version that you want to delete</p>
-            flow_version: <p>The version of the flow that you want to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            flow_identifier (str): <p>The unique identifier of the flow whose version that you want to delete</p>
+            flow_version (str): <p>The version of the flow that you want to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4234,9 +4234,9 @@ class AsyncBedrockAgentClient:
         """<p>Returns a list of information about each flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html">Deploy a flow in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            flow_identifier: <p>The unique identifier of the flow.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            flow_identifier (str): <p>The unique identifier of the flow.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4316,9 +4316,9 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to get information on.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to get information on.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4379,12 +4379,12 @@ class AsyncBedrockAgentClient:
         """<p>Lists the data ingestion jobs for a data source. The list also includes information about each job.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
-            data_source_id: <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
-            filters: <p>Contains information about the filters for filtering the data.</p>
-            sort_by: <p>Contains details about how to sort the data.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the list of data ingestion jobs.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the list of data ingestion jobs.</p>
+            filters (list[capo_bedrock_agent.types.ingestion_job_filter.IngestionJobFilter], optional): <p>Contains information about the filters for filtering the data.</p>
+            sort_by (capo_bedrock_agent.types.ingestion_job_sort_by.IngestionJobSortBy, optional): <p>Contains details about how to sort the data.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4484,10 +4484,10 @@ class AsyncBedrockAgentClient:
         """<p>Begins a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job.</p>
-            data_source_id: <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            description: <p>A description of the data ingestion job.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job.</p>
+            data_source_id (str): <p>The unique identifier of the data source you want to ingest into your knowledge base.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            description (str, optional): <p>A description of the data ingestion job.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4549,9 +4549,9 @@ class AsyncBedrockAgentClient:
         """<p>Stops a currently running data ingestion job. You can send a <code>StartIngestionJob</code> request again to ingest the rest of your data when you are ready.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
-            data_source_id: <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
-            ingestion_job_id: <p>The unique identifier of the data ingestion job you want to stop.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data ingestion job you want to stop.</p>
+            data_source_id (str): <p>The unique identifier of the data source for the data ingestion job you want to stop.</p>
+            ingestion_job_id (str): <p>The unique identifier of the data ingestion job you want to stop.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4609,10 +4609,10 @@ class AsyncBedrockAgentClient:
         """<p>Deletes documents from a data source and syncs the changes to the knowledge base that is connected to it. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4670,9 +4670,9 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            document_identifiers: <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            document_identifiers (list[capo_bedrock_agent.types.document_identifier.DocumentIdentifier]): <p>A list of objects, each of which contains information to identify a document for which to retrieve information.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4730,10 +4730,10 @@ class AsyncBedrockAgentClient:
         """<p>Ingests documents directly into the knowledge base that is connected to the data source. The <code>dataSourceType</code> specified in the content for each document must match the type of the data source that you specify in the header. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to ingest the documents into.</p>
-            data_source_id: <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            documents: <p>A list of objects, each of which contains information about the documents to add.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to ingest the documents into.</p>
+            data_source_id (str): <p>The unique identifier of the data source connected to the knowledge base that you're adding documents to.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            documents (list[capo_bedrock_agent.types.knowledge_base_document.KnowledgeBaseDocument]): <p>A list of objects, each of which contains information about the documents to add.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4804,10 +4804,10 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves all the documents contained in a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base that is connected to the data source.</p>
-            data_source_id: <p>The unique identifier of the data source that contains the documents.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that is connected to the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source that contains the documents.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4895,11 +4895,11 @@ class AsyncBedrockAgentClient:
         """<p>Associates a knowledge base with an agent. If a knowledge base is associated and its <code>indexState</code> is set to <code>Enabled</code>, the agent queries the knowledge base for information to augment its response to the user.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
-            agent_version: <p>The version of the agent with which you want to associate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to associate with the agent.</p>
-            description: <p>A description of what the agent should use the knowledge base for.</p>
-            knowledge_base_state: <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent with which you want to associate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent with which you want to associate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to associate with the agent.</p>
+            description (str): <p>A description of what the agent should use the knowledge base for.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether to use the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -4974,15 +4974,15 @@ class AsyncBedrockAgentClient:
         """<p>Creates a knowledge base. A knowledge base contains your data sources so that Large Language Models (LLMs) can use your data. To create a knowledge base, you must first set up your data sources and configure a supported vector store. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowlege-base-prereq.html">Set up a knowledge base</a>.</p> <note> <p>To create a managed knowledge base, provide a <code>managedKnowledgeBaseConfiguration</code> during creation. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Build a managed knowledge base</a>.</p> </note> <ul> <li> <p>Provide the <code>name</code> and an optional <code>description</code>.</p> </li> <li> <p>Provide the Amazon Resource Name (ARN) with permissions to create a knowledge base in the <code>roleArn</code> field.</p> </li> <li> <p>For managed knowledge bases, set <code>embeddingModelType</code> to <code>MANAGED</code> to use the service-managed embedding model, or <code>CUSTOM</code> with an <code>embeddingModelArn</code> to use your own. To use your own KMS key for encryption, provide the ARN in <code>serverSideEncryptionConfiguration</code>. No vector store configuration is required for managed knowledge bases.</p> </li> <li> <p>For self-managed knowledge bases, provide the embedding model to use in the <code>embeddingModelArn</code> field in the <code>knowledgeBaseConfiguration</code> object.</p> </li> <li> <p>For self-managed knowledge bases, provide the configuration for your vector store in the <code>storageConfiguration</code> object.</p> <ul> <li> <p>For an Amazon OpenSearch Service database, use the <code>opensearchServerlessConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html">Create a vector store in Amazon OpenSearch Service</a>.</p> </li> <li> <p>For an Amazon Aurora database, use the <code>RdsConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html">Create a vector store in Amazon Aurora</a>.</p> </li> <li> <p>For a Pinecone database, use the <code>pineconeConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html">Create a vector store in Pinecone</a>.</p> </li> <li> <p>For a Redis Enterprise Cloud database, use the <code>redisEnterpriseCloudConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html">Create a vector store in Redis Enterprise Cloud</a>.</p> </li> </ul> </li> </ul>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>A name for the knowledge base.</p>
-            description: <p>A description of the knowledge base.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Contains details about the embeddings model used for the knowledge base.</p>
-            storage_configuration: <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
-            tags: <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>A name for the knowledge base.</p>
+            description (str, optional): <p>A description of the knowledge base.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Contains details about the embeddings model used for the knowledge base.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+            tags (dict[str, str], optional): <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5073,7 +5073,7 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a knowledge base. Before deleting a knowledge base, you should disassociate the knowledge base from any agents that it is associated with by making a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DisassociateAgentKnowledgeBase.html">DisassociateAgentKnowledgeBase</a> request.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5126,9 +5126,9 @@ class AsyncBedrockAgentClient:
         """<p>Disassociates a knowledge base from an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
-            agent_version: <p>The version of the agent from which to disassociate the knowledge base.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base to disassociate.</p>
+            agent_id (str): <p>The unique identifier of the agent from which to disassociate the knowledge base.</p>
+            agent_version (str): <p>The version of the agent from which to disassociate the knowledge base.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to disassociate.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5183,9 +5183,9 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about a knowledge base associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent with which the knowledge base is associated.</p>
-            agent_version: <p>The version of the agent with which the knowledge base is associated.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base associated with the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent with which the knowledge base is associated.</p>
+            agent_version (str): <p>The version of the agent with which the knowledge base is associated.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base associated with the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5239,7 +5239,7 @@ class AsyncBedrockAgentClient:
         """<p>Gets information about a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base you want to get information on.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base you want to get information on.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5304,10 +5304,10 @@ class AsyncBedrockAgentClient:
         """<p>Lists knowledge bases associated with an agent and information about each one.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
-            agent_version: <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent for which to return information about knowledge bases associated with it.</p>
+            agent_version (str): <p>The version of the agent for which to return information about knowledge bases associated with it.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5389,8 +5389,8 @@ class AsyncBedrockAgentClient:
         """<p>Lists the knowledge bases in an account. The list also includesinformation about each knowledge base.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5471,11 +5471,11 @@ class AsyncBedrockAgentClient:
         """<p>Updates the configuration for a knowledge base that has been associated with an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
-            agent_version: <p>The version of the agent associated with the knowledge base that you want to update.</p>
-            knowledge_base_id: <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
-            description: <p>Specifies a new description for the knowledge base associated with an agent.</p>
-            knowledge_base_state: <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
+            agent_id (str): <p>The unique identifier of the agent associated with the knowledge base that you want to update.</p>
+            agent_version (str): <p>The version of the agent associated with the knowledge base that you want to update.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base that has been associated with an agent.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base associated with an agent.</p>
+            knowledge_base_state (capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState, optional): <p>Specifies whether the agent uses the knowledge base or not when sending an <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html">InvokeAgent</a> request.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5550,15 +5550,15 @@ class AsyncBedrockAgentClient:
         """<p>Updates the configuration of a knowledge base with the fields that you specify. Because all fields will be overwritten, you must include the same values for fields that you want to keep the same.</p> <p>You can change the following fields:</p> <ul> <li> <p> <code>name</code> </p> </li> <li> <p> <code>description</code> </p> </li> <li> <p> <code>roleArn</code> </p> </li> </ul> <p>You can't change the <code>knowledgeBaseConfiguration</code> or <code>storageConfiguration</code> fields, so you must specify the same configurations as when you created the knowledge base. You can send a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetKnowledgeBase.html">GetKnowledgeBase</a> request and copy the same configurations.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to update.</p>
-            name: <p>Specifies a new name for the knowledge base.</p>
-            description: <p>Specifies a new description for the knowledge base.</p>
-            role_arn: <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
-            knowledge_base_configuration: <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            storage_configuration: <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
-            metadata_configurations: <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
-            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
-            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to update.</p>
+            name (str): <p>Specifies a new name for the knowledge base.</p>
+            description (str, optional): <p>Specifies a new description for the knowledge base.</p>
+            role_arn (str): <p>Specifies a different Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
+            knowledge_base_configuration (capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration): <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            storage_configuration (capo_bedrock_agent.types.storage_configuration.StorageConfiguration, optional): <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
+            metadata_configurations (list[capo_bedrock_agent.types.metadata_configuration.MetadataConfiguration], optional): <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
+            user_context_mode_for_retrieval (capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval, optional): <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+            trusted_identity_sources (list[capo_bedrock_agent.types.trusted_identity_source.TrustedIdentitySource], optional): <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5663,13 +5663,13 @@ class AsyncBedrockAgentClient:
         """<p>Creates a prompt in your prompt library that you can add to a flow. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html">Prompt management in Amazon Bedrock</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html">Create a prompt using Prompt management</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html">Prompt flows in Amazon Bedrock</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>A name for the prompt.</p>
-            description: <p>A description for the prompt.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the prompt.</p>
-            default_variant: <p>The name of the default variant for the prompt. This value must match the <code>name</code> field in the relevant <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptVariant.html">PromptVariant</a> object.</p>
-            variants: <p>A list of objects, each containing details about a variant of the prompt.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>Any tags that you want to attach to the prompt. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
+            name (str): <p>A name for the prompt.</p>
+            description (str, optional): <p>A description for the prompt.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the prompt.</p>
+            default_variant (str, optional): <p>The name of the default variant for the prompt. This value must match the <code>name</code> field in the relevant <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptVariant.html">PromptVariant</a> object.</p>
+            variants (list[capo_bedrock_agent.types.prompt_variant.PromptVariant], optional): <p>A list of objects, each containing details about a variant of the prompt.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the prompt. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5758,9 +5758,9 @@ class AsyncBedrockAgentClient:
         """<p>Retrieves information about the working draft (<code>DRAFT</code> version) of a prompt or a version of it, depending on whether you include the <code>promptVersion</code> field or not. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-manage.html#prompt-management-view.html">View information about prompts using Prompt management</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html#prompt-management-versions-view.html">View information about a version of your prompt</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            prompt_identifier: <p>The unique identifier of the prompt.</p>
-            prompt_version: <p>The version of the prompt about which you want to retrieve information. Omit this field to return information about the working draft of the prompt.</p>
-            included_data: <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
+            prompt_identifier (str): <p>The unique identifier of the prompt.</p>
+            prompt_version (str, optional): <p>The version of the prompt about which you want to retrieve information. Omit this field to return information about the working draft of the prompt.</p>
+            included_data (capo_bedrock_agent.types.included_data.IncludedData, optional): <p>Controls the scope of data returned. Set to <code>METADATA_ONLY</code> to return only resource metadata. Set to <code>ALL_DATA</code> or omit this field to return the full response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5835,12 +5835,12 @@ class AsyncBedrockAgentClient:
         """<p>Modifies a prompt in your prompt library. Include both fields that you want to keep and fields that you want to replace. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html">Prompt management in Amazon Bedrock</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-manage.html#prompt-management-edit">Edit prompts in your prompt library</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            name: <p>A name for the prompt.</p>
-            description: <p>A description for the prompt.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the prompt.</p>
-            default_variant: <p>The name of the default variant for the prompt. This value must match the <code>name</code> field in the relevant <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptVariant.html">PromptVariant</a> object.</p>
-            variants: <p>A list of objects, each containing details about a variant of the prompt.</p>
-            prompt_identifier: <p>The unique identifier of the prompt.</p>
+            name (str): <p>A name for the prompt.</p>
+            description (str, optional): <p>A description for the prompt.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key to encrypt the prompt.</p>
+            default_variant (str, optional): <p>The name of the default variant for the prompt. This value must match the <code>name</code> field in the relevant <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptVariant.html">PromptVariant</a> object.</p>
+            variants (list[capo_bedrock_agent.types.prompt_variant.PromptVariant], optional): <p>A list of objects, each containing details about a variant of the prompt.</p>
+            prompt_identifier (str): <p>The unique identifier of the prompt.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5925,8 +5925,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a prompt or a version of it, depending on whether you include the <code>promptVersion</code> field or not. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-manage.html#prompt-management-delete.html">Delete prompts from the Prompt management tool</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html#prompt-management-versions-delete.html">Delete a version of a prompt from the Prompt management tool</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            prompt_identifier: <p>The unique identifier of the prompt.</p>
-            prompt_version: <p>The version of the prompt to delete. To delete the prompt, omit this field.</p>
+            prompt_identifier (str): <p>The unique identifier of the prompt.</p>
+            prompt_version (str, optional): <p>The version of the prompt to delete. To delete the prompt, omit this field.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5983,9 +5983,9 @@ class AsyncBedrockAgentClient:
         """<p>Returns either information about the working draft (<code>DRAFT</code> version) of each prompt in an account, or information about of all versions of a prompt, depending on whether you include the <code>promptIdentifier</code> field or not. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-manage.html#prompt-management-view.html">View information about prompts using Prompt management</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            prompt_identifier: <p>The unique identifier of the prompt for whose versions you want to return information. Omit this field to list information about all prompts in an account.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            prompt_identifier (str, optional): <p>The unique identifier of the prompt for whose versions you want to return information. Omit this field to list information about all prompts in an account.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6072,10 +6072,10 @@ class AsyncBedrockAgentClient:
         """<p>Creates a static snapshot of your prompt that can be deployed to production. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html">Deploy prompts using Prompt management by creating versions</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            prompt_identifier: <p>The unique identifier of the prompt that you want to create a version of.</p>
-            description: <p>A description for the version of the prompt.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            tags: <p>Any tags that you want to attach to the version of the prompt. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
+            prompt_identifier (str): <p>The unique identifier of the prompt that you want to create a version of.</p>
+            description (str, optional): <p>A description for the version of the prompt.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            tags (dict[str, str], optional): <p>Any tags that you want to attach to the version of the prompt. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html">Tagging resources in Amazon Bedrock</a>.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6155,12 +6155,12 @@ class AsyncBedrockAgentClient:
         """<p>Creates a new retrieval instruction. The retrieval instruction is usable once its status becomes ACTIVE. Use GetRetrievalInstruction to check whether it is ready.</p>
 
         Args:
-            client_token: <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
-            name: <p>Specifies the name of the retrieval instruction.</p>
-            instruction: <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
-            description: <p>Specifies a description of the retrieval instruction.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
-            tags: <p>Tags for the retrieval instruction.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
+            name (str): <p>Specifies the name of the retrieval instruction.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
+            description (str, optional): <p>Specifies a description of the retrieval instruction.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
+            tags (dict[str, str], optional): <p>Tags for the retrieval instruction.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6247,8 +6247,8 @@ class AsyncBedrockAgentClient:
         """<p>Gets a retrieval instruction. Also used to poll the terminal reporting of an asynchronous create or update.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to get.</p>
-            retrieval_instruction_version: <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to get.</p>
+            retrieval_instruction_version (str, optional): <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6314,9 +6314,9 @@ class AsyncBedrockAgentClient:
         """<p>Updates the content of a retrieval instruction. The update is processed asynchronously; the stored content is a candidate until content review passes, and the served content does not change while the update is in flight. The service rejects the request with ConflictException while lastTransitionStatus is CREATING or UPDATING.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to update.</p>
-            instruction: <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
-            description: <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to update.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
+            description (str, optional): <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6396,8 +6396,8 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a retrieval instruction or a single version of it. Omit retrievalInstructionVersion to delete the retrieval instruction itself; the service rejects that request with ConflictException while the retrieval instruction has versions or while lastTransitionStatus is CREATING or UPDATING. Specify retrievalInstructionVersion to delete only that version; the retrieval instruction and its other versions are unaffected.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to delete.</p>
-            retrieval_instruction_version: <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to delete.</p>
+            retrieval_instruction_version (str, optional): <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6456,9 +6456,9 @@ class AsyncBedrockAgentClient:
         """<p>Lists the retrieval instructions in the caller's account. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            status: <p>Return only instructions with this availability status.</p>
-            max_results: <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructions response.</p>
+            status (capo_bedrock_agent.types.retrieval_instruction_status.RetrievalInstructionStatus, optional): <p>Return only instructions with this availability status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6555,9 +6555,9 @@ class AsyncBedrockAgentClient:
         """<p>Creates an immutable numbered version from the retrieval instruction's current reviewed content. The service creates the version synchronously.</p> <p>The service numbers versions from 1 and assigns them in order, never reusing a number.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to version.</p>
-            description: <p>A description of this version. Independent of the retrieval instruction's own description.</p>
-            client_token: <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to version.</p>
+            description (str, optional): <p>A description of this version. Independent of the retrieval instruction's own description.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6641,9 +6641,9 @@ class AsyncBedrockAgentClient:
         """<p>Lists the numbered versions of a retrieval instruction, newest first. DRAFT is not listed; read it with GetRetrievalInstruction without retrievalInstructionVersion. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction whose versions to list.</p>
-            max_results: <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction whose versions to list.</p>
+            max_results (int, optional): <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6725,7 +6725,7 @@ class AsyncBedrockAgentClient:
         """<p>List all the tags for the resource you specify.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which to list tags.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6776,8 +6776,8 @@ class AsyncBedrockAgentClient:
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>An object containing key-value pairs that define the tags to attach to the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6830,8 +6830,8 @@ class AsyncBedrockAgentClient:
         """<p>Remove tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
-            tag_keys: <p>A list of keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which to remove tags.</p>
+            tag_keys (list[str]): <p>A list of keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6884,9 +6884,9 @@ class AsyncBedrockAgentClient:
         """<p>Deletes a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the version belongs to.</p>
-            agent_version: <p>The version of the agent to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            agent_id (str): <p>The unique identifier of the agent that the version belongs to.</p>
+            agent_version (str): <p>The version of the agent to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6941,8 +6941,8 @@ class AsyncBedrockAgentClient:
         """<p>Gets details about a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_version: <p>The version of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_version (str): <p>The version of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -7005,9 +7005,9 @@ class AsyncBedrockAgentClient:
         """<p>Lists the versions of an agent and information about each version.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

@@ -79,15 +79,15 @@ class CapacityProviderResource:
         """<p>Creates a capacity provider that manages compute resources for Lambda Event Functions</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider. </p>
-            vpc_config: <p>The VPC configuration for the capacity provider, including subnet IDs and security group IDs where compute instances will be launched.</p>
-            permissions_config: <p>The permissions configuration that specifies the IAM role ARN used by the capacity provider to manage compute resources.</p>
-            instance_requirements: <p>The instance requirements that specify the compute instance characteristics, including architectures and allowed or excluded instance types.</p>
-            capacity_provider_scaling_config: <p>The scaling configuration that defines how the capacity provider scales compute instances, including maximum vCPU count and scaling policies.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt data associated with the capacity provider.</p>
-            tags: <p>A list of tags to associate with the capacity provider.</p>
-            propagate_tags: <p>The tag propagation configuration for the capacity provider. Specifies tags to apply to managed resources at launch.</p>
-            telemetry_config: <p>The telemetry configuration for the capacity provider. Specifies logging settings for managed resources.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider. </p>
+            vpc_config (capo_lambda.types.capacity_provider_vpc_config.CapacityProviderVpcConfig): <p>The VPC configuration for the capacity provider, including subnet IDs and security group IDs where compute instances will be launched.</p>
+            permissions_config (capo_lambda.types.capacity_provider_permissions_config.CapacityProviderPermissionsConfig): <p>The permissions configuration that specifies the IAM role ARN used by the capacity provider to manage compute resources.</p>
+            instance_requirements (capo_lambda.types.instance_requirements.InstanceRequirements, optional): <p>The instance requirements that specify the compute instance characteristics, including architectures and allowed or excluded instance types.</p>
+            capacity_provider_scaling_config (capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig, optional): <p>The scaling configuration that defines how the capacity provider scales compute instances, including maximum vCPU count and scaling policies.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt data associated with the capacity provider.</p>
+            tags (dict[str, str], optional): <p>A list of tags to associate with the capacity provider.</p>
+            propagate_tags (capo_lambda.types.propagate_tags.PropagateTags, optional): <p>The tag propagation configuration for the capacity provider. Specifies tags to apply to managed resources at launch.</p>
+            telemetry_config (capo_lambda.types.capacity_provider_telemetry_config.CapacityProviderTelemetryConfig, optional): <p>The telemetry configuration for the capacity provider. Specifies logging settings for managed resources.</p>
 
         Raises:
             capo_lambda.errors.capacity_provider_limit_exceeded_exception.CapacityProviderLimitExceededException: <p>The maximum number of capacity providers for your account has been exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda quotas</a> </p>
@@ -152,7 +152,7 @@ class CapacityProviderResource:
         """<p>Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to retrieve.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to retrieve.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -209,9 +209,9 @@ class CapacityProviderResource:
         """<p>Updates the configuration of an existing capacity provider.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to update.</p>
-            capacity_provider_scaling_config: <p>The updated scaling configuration for the capacity provider.</p>
-            telemetry_config: <p>The updated telemetry configuration for the capacity provider.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to update.</p>
+            capacity_provider_scaling_config (capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig, optional): <p>The updated scaling configuration for the capacity provider.</p>
+            telemetry_config (capo_lambda.types.capacity_provider_telemetry_config.CapacityProviderTelemetryConfig, optional): <p>The updated telemetry configuration for the capacity provider.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -268,7 +268,7 @@ class CapacityProviderResource:
         """<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to delete.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to delete.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -323,9 +323,9 @@ class CapacityProviderResource:
         """<p>Returns a list of capacity providers in your account.</p>
 
         Args:
-            state: <p>Filter capacity providers by their current state.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of capacity providers to return.</p>
+            state (capo_lambda.types.capacity_provider_state.CapacityProviderState, optional): <p>Filter capacity providers by their current state.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of capacity providers to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -380,9 +380,9 @@ class CapacityProviderResource:
         """<p>Returns a list of function versions that are configured to use a specific capacity provider.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to list function versions for.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of function versions to return in the response.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to list function versions for.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of function versions to return in the response.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -457,15 +457,15 @@ class AsyncCapacityProviderResource:
         """<p>Creates a capacity provider that manages compute resources for Lambda Event Functions</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider. </p>
-            vpc_config: <p>The VPC configuration for the capacity provider, including subnet IDs and security group IDs where compute instances will be launched.</p>
-            permissions_config: <p>The permissions configuration that specifies the IAM role ARN used by the capacity provider to manage compute resources.</p>
-            instance_requirements: <p>The instance requirements that specify the compute instance characteristics, including architectures and allowed or excluded instance types.</p>
-            capacity_provider_scaling_config: <p>The scaling configuration that defines how the capacity provider scales compute instances, including maximum vCPU count and scaling policies.</p>
-            kms_key_arn: <p>The ARN of the KMS key used to encrypt data associated with the capacity provider.</p>
-            tags: <p>A list of tags to associate with the capacity provider.</p>
-            propagate_tags: <p>The tag propagation configuration for the capacity provider. Specifies tags to apply to managed resources at launch.</p>
-            telemetry_config: <p>The telemetry configuration for the capacity provider. Specifies logging settings for managed resources.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider. </p>
+            vpc_config (capo_lambda.types.capacity_provider_vpc_config.CapacityProviderVpcConfig): <p>The VPC configuration for the capacity provider, including subnet IDs and security group IDs where compute instances will be launched.</p>
+            permissions_config (capo_lambda.types.capacity_provider_permissions_config.CapacityProviderPermissionsConfig): <p>The permissions configuration that specifies the IAM role ARN used by the capacity provider to manage compute resources.</p>
+            instance_requirements (capo_lambda.types.instance_requirements.InstanceRequirements, optional): <p>The instance requirements that specify the compute instance characteristics, including architectures and allowed or excluded instance types.</p>
+            capacity_provider_scaling_config (capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig, optional): <p>The scaling configuration that defines how the capacity provider scales compute instances, including maximum vCPU count and scaling policies.</p>
+            kms_key_arn (str, optional): <p>The ARN of the KMS key used to encrypt data associated with the capacity provider.</p>
+            tags (dict[str, str], optional): <p>A list of tags to associate with the capacity provider.</p>
+            propagate_tags (capo_lambda.types.propagate_tags.PropagateTags, optional): <p>The tag propagation configuration for the capacity provider. Specifies tags to apply to managed resources at launch.</p>
+            telemetry_config (capo_lambda.types.capacity_provider_telemetry_config.CapacityProviderTelemetryConfig, optional): <p>The telemetry configuration for the capacity provider. Specifies logging settings for managed resources.</p>
 
         Raises:
             capo_lambda.errors.capacity_provider_limit_exceeded_exception.CapacityProviderLimitExceededException: <p>The maximum number of capacity providers for your account has been exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda quotas</a> </p>
@@ -531,7 +531,7 @@ class AsyncCapacityProviderResource:
         """<p>Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to retrieve.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to retrieve.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -589,9 +589,9 @@ class AsyncCapacityProviderResource:
         """<p>Updates the configuration of an existing capacity provider.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to update.</p>
-            capacity_provider_scaling_config: <p>The updated scaling configuration for the capacity provider.</p>
-            telemetry_config: <p>The updated telemetry configuration for the capacity provider.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to update.</p>
+            capacity_provider_scaling_config (capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig, optional): <p>The updated scaling configuration for the capacity provider.</p>
+            telemetry_config (capo_lambda.types.capacity_provider_telemetry_config.CapacityProviderTelemetryConfig, optional): <p>The updated telemetry configuration for the capacity provider.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -649,7 +649,7 @@ class AsyncCapacityProviderResource:
         """<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to delete.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to delete.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -705,9 +705,9 @@ class AsyncCapacityProviderResource:
         """<p>Returns a list of capacity providers in your account.</p>
 
         Args:
-            state: <p>Filter capacity providers by their current state.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of capacity providers to return.</p>
+            state (capo_lambda.types.capacity_provider_state.CapacityProviderState, optional): <p>Filter capacity providers by their current state.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of capacity providers to return.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -763,9 +763,9 @@ class AsyncCapacityProviderResource:
         """<p>Returns a list of function versions that are configured to use a specific capacity provider.</p>
 
         Args:
-            capacity_provider_name: <p>The name of the capacity provider to list function versions for.</p>
-            marker: <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
-            max_items: <p>The maximum number of function versions to return in the response.</p>
+            capacity_provider_name (str): <p>The name of the capacity provider to list function versions for.</p>
+            marker (str, optional): <p>Specify the pagination token that's returned by a previous request to retrieve the next page of results.</p>
+            max_items (int, optional): <p>The maximum number of function versions to return in the response.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>

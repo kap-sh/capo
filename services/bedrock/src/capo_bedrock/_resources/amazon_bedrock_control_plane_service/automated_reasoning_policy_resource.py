@@ -122,12 +122,12 @@ class AutomatedReasoningPolicyResource:
         """<p>Creates an Automated Reasoning policy for Amazon Bedrock Guardrails. Automated Reasoning policies use mathematical techniques to detect hallucinations, suggest corrections, and highlight unstated assumptions in the responses of your GenAI application.</p> <p>To create a policy, you upload a source document that describes the rules that you're encoding. Automated Reasoning extracts important concepts from the source document that will become variables in the policy and infers policy rules.</p>
 
         Args:
-            name: <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
-            description: <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            policy_definition: <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
-            kms_key_id: <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
-            tags: <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
+            name (str): <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
+            description (str, optional): <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition, optional): <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
+            kms_key_id (str, optional): <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -213,7 +213,7 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves details about an Automated Reasoning policy or policy version. Returns information including the policy definition, metadata, and timestamps.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -281,10 +281,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Updates an existing Automated Reasoning policy with new rules, variables, or configuration. This creates a new version of the policy while preserving the previous version.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
-            policy_definition: <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
-            name: <p>The updated name for the Automated Reasoning policy.</p>
-            description: <p>The updated description for the Automated Reasoning policy.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition): <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
+            name (str, optional): <p>The updated name for the Automated Reasoning policy.</p>
+            description (str, optional): <p>The updated description for the Automated Reasoning policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -364,8 +364,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy or policy version. This operation is idempotent. If you delete a policy more than once, each call succeeds. Deleting a policy removes it permanently and cannot be undone.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
-            force: <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
+            force (bool, optional): <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -424,9 +424,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Lists all Automated Reasoning policies in your account, with optional filtering by policy ARN. This helps you manage and discover existing policies.</p>
 
         Args:
-            policy_arn: <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of policies to return in a single call.</p>
+            policy_arn (str, optional): <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of policies to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -492,8 +492,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Cancels a running Automated Reasoning policy build workflow. This stops the policy generation process and prevents further processing of the source documents.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -555,12 +555,12 @@ class AutomatedReasoningPolicyResource:
         """<p>Creates a test for an Automated Reasoning policy. Tests validate that your policy works as expected by providing sample inputs and expected outcomes. Use tests to verify policy behavior before deploying to production.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
-            guard_content: <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
-            query_content: <p>The input query or prompt that generated the content. This provides context for the validation.</p>
-            expected_aggregated_findings_result: <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            confidence_threshold: <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
+            guard_content (str): <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
+            query_content (str, optional): <p>The input query or prompt that generated the content. This provides context for the validation.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            confidence_threshold (float, optional): <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -637,10 +637,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Creates a new version of an existing Automated Reasoning policy. This allows you to iterate on your policy rules while maintaining previous versions for rollback or comparison purposes.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            last_updated_definition_hash: <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
-            tags: <p>A list of tags to associate with the policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            last_updated_definition_hash (str): <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -712,9 +712,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to delete.</p>
-            last_updated_at: <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -770,9 +770,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to delete.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -825,7 +825,7 @@ class AutomatedReasoningPolicyResource:
         """<p>Exports the policy definition for an Automated Reasoning policy version. Returns the complete policy definition including rules, variables, and custom variable types in a structured format.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -887,8 +887,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves the current annotations for an Automated Reasoning policy build workflow. Annotations contain corrections to the rules, variables and types to be applied to the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -951,8 +951,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves detailed information about an Automated Reasoning policy build workflow, including its status, configuration, and metadata.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1019,10 +1019,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves the resulting assets from a completed Automated Reasoning policy build workflow, including build logs, quality reports, and generated policy artifacts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
-            asset_type: <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
-            asset_id: <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
+            asset_type (capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType): <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
+            asset_id (str, optional): <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1089,8 +1089,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves the next test scenario for validating an Automated Reasoning policy. This is used during the interactive policy refinement process to test policy behavior.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow associated with the test scenarios.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow associated with the test scenarios.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1153,8 +1153,8 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves details about a specific Automated Reasoning policy test.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1218,9 +1218,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
-            test_case_id: <p>The unique identifier of the test for which to retrieve results.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
+            test_case_id (str): <p>The unique identifier of the test for which to retrieve results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1287,9 +1287,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Lists all build workflows for an Automated Reasoning policy, showing the history of policy creation and modification attempts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
-            max_results: <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1347,9 +1347,9 @@ class AutomatedReasoningPolicyResource:
         """<p>Lists tests for an Automated Reasoning policy. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of tests to return in a single call.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of tests to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1419,10 +1419,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Lists test results for an Automated Reasoning policy, showing how the policy performed against various test scenarios and validation checks.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose test results you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
-            max_results: <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose test results you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1494,10 +1494,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Starts a new build workflow for an Automated Reasoning policy. This initiates the process of analyzing source documents and generating policy rules, variables, and types.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
-            build_workflow_type: <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            source_content: <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
+            build_workflow_type (capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType): <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            source_content (capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource): <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1573,10 +1573,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Initiates a test workflow to validate Automated Reasoning policy tests. The workflow executes the specified tests against the policy and generates validation results.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
-            test_case_ids: <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
+            test_case_ids (list[str], optional): <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1636,10 +1636,10 @@ class AutomatedReasoningPolicyResource:
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to update.</p>
-            annotations: <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
-            last_updated_annotation_set_hash: <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to update.</p>
+            annotations (list[capo_bedrock.types.automated_reasoning_policy_annotation.AutomatedReasoningPolicyAnnotation]): <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
+            last_updated_annotation_set_hash (str): <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1717,14 +1717,14 @@ class AutomatedReasoningPolicyResource:
         """<p>Updates an existing Automated Reasoning policy test. You can modify the content, query, expected result, and confidence threshold.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to update.</p>
-            guard_content: <p>The updated content to be validated by the Automated Reasoning policy.</p>
-            query_content: <p>The updated input query or prompt that generated the content.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
-            expected_aggregated_findings_result: <p>The updated expected result of the Automated Reasoning check.</p>
-            confidence_threshold: <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to update.</p>
+            guard_content (str): <p>The updated content to be validated by the Automated Reasoning policy.</p>
+            query_content (str, optional): <p>The updated input query or prompt that generated the content.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The updated expected result of the Automated Reasoning check.</p>
+            confidence_threshold (float, optional): <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1814,12 +1814,12 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Creates an Automated Reasoning policy for Amazon Bedrock Guardrails. Automated Reasoning policies use mathematical techniques to detect hallucinations, suggest corrections, and highlight unstated assumptions in the responses of your GenAI application.</p> <p>To create a policy, you upload a source document that describes the rules that you're encoding. Automated Reasoning extracts important concepts from the source document that will become variables in the policy and infers policy rules.</p>
 
         Args:
-            name: <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
-            description: <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            policy_definition: <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
-            kms_key_id: <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
-            tags: <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
+            name (str): <p>A unique name for the Automated Reasoning policy. The name must be between 1 and 63 characters and can contain letters, numbers, hyphens, and underscores.</p>
+            description (str, optional): <p>A description of the Automated Reasoning policy. Use this to provide context about the policy's purpose and the types of validations it performs.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition, optional): <p>The policy definition that contains the formal logic rules, variables, and custom variable types used to validate foundation model responses in your application.</p>
+            kms_key_id (str, optional): <p>The identifier of the KMS key to use for encrypting the automated reasoning policy and its associated artifacts. If you don't specify a KMS key, Amazon Bedrock uses an KMS managed key for encryption. For enhanced security and control, you can specify a customer managed KMS key.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the Automated Reasoning policy. Tags help you organize and manage your policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1906,7 +1906,7 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves details about an Automated Reasoning policy or policy version. Returns information including the policy definition, metadata, and timestamps.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to retrieve. Can be either the unversioned ARN for the draft policy or an ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1975,10 +1975,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Updates an existing Automated Reasoning policy with new rules, variables, or configuration. This creates a new version of the policy while preserving the previous version.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
-            policy_definition: <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
-            name: <p>The updated name for the Automated Reasoning policy.</p>
-            description: <p>The updated description for the Automated Reasoning policy.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to update. This must be the ARN of a draft policy.</p>
+            policy_definition (capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition): <p>The updated policy definition containing the formal logic rules, variables, and types.</p>
+            name (str, optional): <p>The updated name for the Automated Reasoning policy.</p>
+            description (str, optional): <p>The updated description for the Automated Reasoning policy.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2059,8 +2059,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy or policy version. This operation is idempotent. If you delete a policy more than once, each call succeeds. Deleting a policy removes it permanently and cannot be undone.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
-            force: <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to delete.</p>
+            force (bool, optional): <p>Specifies whether to force delete the automated reasoning policy even if it has active resources. When <code>false</code>, Amazon Bedrock validates if all artifacts have been deleted (e.g. policy version, test case, test result) for a policy before deletion. When <code>true</code>, Amazon Bedrock will delete the policy and all its artifacts without validation. Default is <code>false</code>. </p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2120,9 +2120,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Lists all Automated Reasoning policies in your account, with optional filtering by policy ARN. This helps you manage and discover existing policies.</p>
 
         Args:
-            policy_arn: <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of policies to return in a single call.</p>
+            policy_arn (str, optional): <p>Optional filter to list only the policy versions with the specified Amazon Resource Name (ARN). If not provided, the DRAFT versions for all policies are listed.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of policies to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2189,8 +2189,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Cancels a running Automated Reasoning policy build workflow. This stops the policy generation process and prevents further processing of the source documents.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to cancel.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to cancel. You can get this ID from the StartAutomatedReasoningPolicyBuildWorkflow response or by listing build workflows.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2253,12 +2253,12 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Creates a test for an Automated Reasoning policy. Tests validate that your policy works as expected by providing sample inputs and expected outcomes. Use tests to verify policy behavior before deploying to production.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
-            guard_content: <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
-            query_content: <p>The input query or prompt that generated the content. This provides context for the validation.</p>
-            expected_aggregated_findings_result: <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            confidence_threshold: <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create the test.</p>
+            guard_content (str): <p>The output content that's validated by the Automated Reasoning policy. This represents the foundation model response that will be checked for accuracy.</p>
+            query_content (str, optional): <p>The input query or prompt that generated the content. This provides context for the validation.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The expected result of the Automated Reasoning check. Valid values include: , TOO_COMPLEX, and NO_TRANSLATIONS.</p> <ul> <li> <p> <code>VALID</code> - The claims are true. The claims are implied by the premises and the Automated Reasoning policy. Given the Automated Reasoning policy and premises, it is not possible for these claims to be false. In other words, there are no alternative answers that are true that contradict the claims.</p> </li> <li> <p> <code>INVALID</code> - The claims are false. The claims are not implied by the premises and Automated Reasoning policy. Furthermore, there exists different claims that are consistent with the premises and Automated Reasoning policy.</p> </li> <li> <p> <code>SATISFIABLE</code> - The claims can be true or false. It depends on what assumptions are made for the claim to be implied from the premises and Automated Reasoning policy rules. In this situation, different assumptions can make input claims false and alternative claims true.</p> </li> <li> <p> <code>IMPOSSIBLE</code> - Automated Reasoning can’t make a statement about the claims. This can happen if the premises are logically incorrect, or if there is a conflict within the Automated Reasoning policy itself.</p> </li> <li> <p> <code>TRANSLATION_AMBIGUOUS</code> - Detected an ambiguity in the translation meant it would be unsound to continue with validity checking. Additional context or follow-up questions might be needed to get translation to succeed.</p> </li> <li> <p> <code>TOO_COMPLEX</code> - The input contains too much information for Automated Reasoning to process within its latency limits.</p> </li> <li> <p> <code>NO_TRANSLATIONS</code> - Identifies that some or all of the input prompt wasn't translated into logic. This can happen if the input isn't relevant to the Automated Reasoning policy, or if the policy doesn't have variables to model relevant input. If Automated Reasoning can't translate anything, you get a single <code>NO_TRANSLATIONS</code> finding. You might also see a <code>NO_TRANSLATIONS</code> (along with other findings) if some part of the validation isn't translated.</p> </li> </ul>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            confidence_threshold (float, optional): <p>The minimum confidence level for logic validation. Content that meets the threshold is considered a high-confidence finding that can be validated.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2336,10 +2336,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Creates a new version of an existing Automated Reasoning policy. This allows you to iterate on your policy rules while maintaining previous versions for rollback or comparison purposes.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
-            last_updated_definition_hash: <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
-            tags: <p>A list of tags to associate with the policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to create a version.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            last_updated_definition_hash (str): <p>The hash of the current policy definition used as a concurrency token to ensure the policy hasn't been modified since you last retrieved it.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>A list of tags to associate with the policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2412,9 +2412,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to delete.</p>
-            last_updated_at: <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to delete.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the build workflow was last updated. This is used for optimistic concurrency control to prevent accidental deletion of workflows that have been modified.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2471,9 +2471,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to delete.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to delete.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2527,7 +2527,7 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Exports the policy definition for an Automated Reasoning policy version. Returns the complete policy definition including rules, variables, and custom variable types in a structured format.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to export. Can be either the unversioned ARN for the draft policy or a versioned ARN for a specific policy version.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2590,8 +2590,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves the current annotations for an Automated Reasoning policy build workflow. Annotations contain corrections to the rules, variables and types to be applied to the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2655,8 +2655,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves detailed information about an Automated Reasoning policy build workflow, including its status, configuration, and metadata.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2724,10 +2724,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves the resulting assets from a completed Automated Reasoning policy build workflow, including build logs, quality reports, and generated policy artifacts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
-            asset_type: <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
-            asset_id: <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflow assets you want to retrieve.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose result assets you want to retrieve.</p>
+            asset_type (capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType): <p>The type of asset to retrieve (e.g., BUILD_LOG, QUALITY_REPORT, POLICY_DEFINITION, GENERATED_TEST_CASES, POLICY_SCENARIOS, FIDELITY_REPORT, ASSET_MANIFEST, SOURCE_DOCUMENT).</p>
+            asset_id (str, optional): <p>The unique identifier of the specific asset to retrieve when multiple assets of the same type exist. This is required when retrieving SOURCE_DOCUMENT assets, as multiple source documents may have been used in the workflow. The asset ID can be obtained from the asset manifest.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2795,8 +2795,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves the next test scenario for validating an Automated Reasoning policy. This is used during the interactive policy refinement process to test policy behavior.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow associated with the test scenarios.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which you want to get the next test scenario.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow associated with the test scenarios.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2860,8 +2860,8 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves details about a specific Automated Reasoning policy test.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to retrieve.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2926,9 +2926,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
-            test_case_id: <p>The unique identifier of the test for which to retrieve results.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must display a <code>COMPLETED</code> status to get results.</p>
+            test_case_id (str): <p>The unique identifier of the test for which to retrieve results.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -2996,9 +2996,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Lists all build workflows for an Automated Reasoning policy, showing the history of policy creation and modification attempts.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
-            max_results: <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose build workflows you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing build workflows from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of build workflows to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3057,9 +3057,9 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Lists tests for an Automated Reasoning policy. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
-            next_token: <p>The pagination token from a previous request to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of tests to return in a single call.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to list tests.</p>
+            next_token (str, optional): <p>The pagination token from a previous request to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of tests to return in a single call.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3130,10 +3130,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Lists test results for an Automated Reasoning policy, showing how the policy performed against various test scenarios and validation checks.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose test results you want to list.</p>
-            next_token: <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
-            max_results: <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose test results you want to list.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose test results you want to list.</p>
+            next_token (str, optional): <p>A pagination token from a previous request to continue listing test results from where the previous request left off.</p>
+            max_results (int, optional): <p>The maximum number of test results to return in a single response. Valid range is 1-100.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3206,10 +3206,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Starts a new build workflow for an Automated Reasoning policy. This initiates the process of analyzing source documents and generating policy rules, variables, and types.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
-            build_workflow_type: <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
-            source_content: <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy for which to start the build workflow.</p>
+            build_workflow_type (capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType): <p>The type of build workflow to start (e.g., DOCUMENT_INGESTION for processing new documents, POLICY_REPAIR for fixing existing policies).</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than once. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            source_content (capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource): <p>The source content for the build workflow, such as documents to analyze or repair instructions for existing policies.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3286,10 +3286,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Initiates a test workflow to validate Automated Reasoning policy tests. The workflow executes the specified tests against the policy and generates validation results.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
-            build_workflow_id: <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
-            test_case_ids: <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy to test.</p>
+            build_workflow_id (str): <p>The build workflow identifier. The build workflow must show a <code>COMPLETED</code> status before running tests.</p>
+            test_case_ids (list[str], optional): <p>The list of test identifiers to run. If not provided, all tests for the policy are run.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request but doesn't return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3350,10 +3350,10 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
-            build_workflow_id: <p>The unique identifier of the build workflow whose annotations you want to update.</p>
-            annotations: <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
-            last_updated_annotation_set_hash: <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy whose annotations you want to update.</p>
+            build_workflow_id (str): <p>The unique identifier of the build workflow whose annotations you want to update.</p>
+            annotations (list[capo_bedrock.types.automated_reasoning_policy_annotation.AutomatedReasoningPolicyAnnotation]): <p>The updated annotations containing modified rules, variables, and types for the policy.</p>
+            last_updated_annotation_set_hash (str): <p>The hash value of the annotation set that you're updating. This is used for optimistic concurrency control to prevent conflicting updates.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -3432,14 +3432,14 @@ class AsyncAutomatedReasoningPolicyResource:
         """<p>Updates an existing Automated Reasoning policy test. You can modify the content, query, expected result, and confidence threshold.</p>
 
         Args:
-            policy_arn: <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
-            test_case_id: <p>The unique identifier of the test to update.</p>
-            guard_content: <p>The updated content to be validated by the Automated Reasoning policy.</p>
-            query_content: <p>The updated input query or prompt that generated the content.</p>
-            last_updated_at: <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
-            expected_aggregated_findings_result: <p>The updated expected result of the Automated Reasoning check.</p>
-            confidence_threshold: <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the Automated Reasoning policy that contains the test.</p>
+            test_case_id (str): <p>The unique identifier of the test to update.</p>
+            guard_content (str): <p>The updated content to be validated by the Automated Reasoning policy.</p>
+            query_content (str, optional): <p>The updated input query or prompt that generated the content.</p>
+            last_updated_at (datetime.datetime): <p>The timestamp when the test was last updated. This is used as a concurrency token to prevent conflicting modifications.</p>
+            expected_aggregated_findings_result (capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult): <p>The updated expected result of the Automated Reasoning check.</p>
+            confidence_threshold (float, optional): <p>The updated minimum confidence level for logic validation. If null is provided, the threshold will be removed.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

@@ -204,7 +204,7 @@ class AsyncMarketplaceReportingClient:
         """Lists the tags on a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription.
+            resource_arn (str): The ARN of the data subscription.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -262,8 +262,8 @@ class AsyncMarketplaceReportingClient:
         """Adds or overwrites tags on a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription to tag.
-            tags: The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+            resource_arn (str): The ARN of the data subscription to tag.
+            tags (dict[str, str]): The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -322,8 +322,8 @@ class AsyncMarketplaceReportingClient:
         """Removes the named tag keys from a data subscription owned by the calling account.
 
         Args:
-            resource_arn: The ARN of the data subscription to untag.
-            tag_keys: The tag keys to remove.
+            resource_arn (str): The ARN of the data subscription to untag.
+            tag_keys (list[str]): The tag keys to remove.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -382,8 +382,8 @@ class AsyncMarketplaceReportingClient:
         """<p>Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.</p> <note> <p>This API is available only to Amazon Web Services Organization management accounts or delegated administrators registered for the procurement insights (<code>procurement-insights.marketplace.amazonaws.com</code>) feature.</p> </note> <p>The following rules apply to a generated URL:</p> <ul> <li> <p>It contains a temporary bearer token, valid for 5 minutes after it is generated. Once redeemed within that period, it cannot be re-used again.</p> </li> <li> <p>It has a session lifetime of one hour. The 5-minute validity period runs separately from the session lifetime.</p> </li> </ul>
 
         Args:
-            dashboard_identifier: <p>The ARN of the requested dashboard.</p>
-            embedding_domains: <p>Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>
+            dashboard_identifier (str): <p>The ARN of the requested dashboard.</p>
+            embedding_domains (list[str]): <p>Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -450,12 +450,12 @@ class AsyncMarketplaceReportingClient:
         """Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
 
         Args:
-            dataset_identifier: The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
-            delivery_method: How the dataset is delivered.
-            s3_arn: The ARN of the S3 bucket in the caller's account that receives deliveries.
-            kms_key_arn: The ARN of the caller-owned KMS key used to encrypt delivered objects.
-            client_token: A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
-            tags: Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+            dataset_identifier (str): The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
+            delivery_method (capo_marketplace_reporting.types.delivery_method.DeliveryMethod): How the dataset is delivered.
+            s3_arn (str): The ARN of the S3 bucket in the caller's account that receives deliveries.
+            kms_key_arn (str): The ARN of the caller-owned KMS key used to encrypt delivered objects.
+            client_token (str, optional): A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+            tags (dict[str, str], optional): Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -527,7 +527,7 @@ class AsyncMarketplaceReportingClient:
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription.
+            data_subscription_identifier (str): The ARN of the data subscription.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -584,7 +584,7 @@ class AsyncMarketplaceReportingClient:
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
 
         Args:
-            data_subscription_identifier: The ARN of the data subscription to delete.
+            data_subscription_identifier (str): The ARN of the data subscription to delete.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -644,8 +644,8 @@ class AsyncMarketplaceReportingClient:
         """Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
 
         Args:
-            max_results: The maximum number of subscriptions to return per page.
-            next_token: Opaque pagination token from a previous response.
+            max_results (int, optional): The maximum number of subscriptions to return per page.
+            next_token (str, optional): Opaque pagination token from a previous response.
 
         Raises:
             capo_marketplace_reporting.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

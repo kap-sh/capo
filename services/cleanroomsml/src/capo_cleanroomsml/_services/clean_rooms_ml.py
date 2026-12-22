@@ -391,9 +391,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the configured model algorithm associations in a collaboration.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the configured model algorithm associations that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the configured model algorithm associations that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,9 +473,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the ML input channels in a collaboration.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the ML input channels that you want to list.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the ML input channels that you want to list.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -556,11 +556,11 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the export jobs for a trained model in a collaboration.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the trained model export jobs that you are interested in.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that was used to create the export jobs that you are interested in.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to filter export jobs by. When specified, only export jobs for this specific version of the trained model are returned.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the trained model export jobs that you are interested in.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that was used to create the export jobs that you are interested in.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to filter export jobs by. When specified, only export jobs for this specific version of the trained model are returned.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -657,11 +657,11 @@ class CleanRoomsMLClient:
         """<p>Returns a list of trained model inference jobs in a specified collaboration.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the trained model inference jobs that you are interested in.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that was used to create the trained model inference jobs that you are interested in.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the trained model inference jobs that you are interested in.</p>
+            trained_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of the trained model that was used to create the trained model inference jobs that you are interested in.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -755,9 +755,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the trained models in a collaboration.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the trained models you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the trained models you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -832,7 +832,7 @@ class CleanRoomsMLClient:
         """<p>Returns a list of tags for a provided resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you are interested in.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -880,8 +880,8 @@ class CleanRoomsMLClient:
         """<p>Adds metadata tags to a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to assign tags.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to assign tags.</p>
+            tags (dict[str, str]): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -930,8 +930,8 @@ class CleanRoomsMLClient:
         """<p>Removes metadata tags from a specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
-            tag_keys: <p>The key values of tags that you want to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to remove tags from.</p>
+            tag_keys (list[str]): <p>The key values of tags that you want to remove.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -984,9 +984,9 @@ class CleanRoomsMLClient:
         """<p>Export an audience of a specified size after you have generated an audience.</p>
 
         Args:
-            name: <p>The name of the audience export job.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
-            description: <p>The description of the audience export job.</p>
+            name (str): <p>The name of the audience export job.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to export.</p>
+            description (str, optional): <p>The description of the audience export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1042,9 +1042,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the audience export jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            audience_generation_job_arn (str, optional): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1129,13 +1129,13 @@ class CleanRoomsMLClient:
         """<p>Information necessary to start the audience generation job.</p>
 
         Args:
-            name: <p>The name of the audience generation job.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
-            seed_audience: <p>The seed audience that is used to generate the audience.</p>
-            include_seed_in_output: <p>Whether the seed audience is included in the audience generation output.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation job.</p>
-            description: <p>The description of the audience generation job.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            name (str): <p>The name of the audience generation job.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that is used for this audience generation job.</p>
+            seed_audience (capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource): <p>The seed audience that is used to generate the audience.</p>
+            include_seed_in_output (bool, optional): <p>Whether the seed audience is included in the audience generation output.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation job.</p>
+            description (str, optional): <p>The description of the audience generation job.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1205,7 +1205,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about an audience generation job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1263,7 +1263,7 @@ class CleanRoomsMLClient:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>
 
         Args:
-            audience_generation_job_arn: <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
+            audience_generation_job_arn (str): <p>The Amazon Resource Name (ARN) of the audience generation job that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1315,10 +1315,10 @@ class CleanRoomsMLClient:
         """<p>Returns a list of audience generation jobs.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
-            collaboration_id: <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            configured_audience_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured audience model that was used for the audience generation jobs that you are interested in.</p>
+            collaboration_id (str, optional): <p>The identifier of the collaboration that contains the audience generation jobs that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1407,13 +1407,13 @@ class CleanRoomsMLClient:
         """<p>Defines the information necessary to create an audience model. An audience model is a machine learning model that Clean Rooms ML trains to measure similarity between users. Clean Rooms ML manages training and storing the audience model. The audience model can be used in multiple calls to the <a>StartAudienceGenerationJob</a> API.</p>
 
         Args:
-            training_data_start_time: <p>The start date and time of the training window.</p>
-            training_data_end_time: <p>The end date and time of the training window.</p>
-            name: <p>The name of the audience model resource.</p>
-            training_dataset_arn: <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            description: <p>The description of the audience model.</p>
+            training_data_start_time (datetime.datetime, optional): <p>The start date and time of the training window.</p>
+            training_data_end_time (datetime.datetime, optional): <p>The end date and time of the training window.</p>
+            name (str): <p>The name of the audience model resource.</p>
+            training_dataset_arn (str): <p>The Amazon Resource Name (ARN) of the training dataset for this audience model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            description (str, optional): <p>The description of the audience model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1474,7 +1474,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about an audience model</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1522,7 +1522,7 @@ class CleanRoomsMLClient:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>
 
         Args:
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1570,8 +1570,8 @@ class CleanRoomsMLClient:
         """<p>Returns a list of audience models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1660,15 +1660,15 @@ class CleanRoomsMLClient:
         """<p>Defines the information necessary to create a configured audience model.</p>
 
         Args:
-            name: <p>The name of the configured audience model.</p>
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the audience model to use for the configured audience model.</p>
-            output_config: <p>Configure the Amazon S3 location and IAM Role for audiences created using this configured audience model. Each audience will have a unique location. The IAM Role must have <code>s3:PutObject</code> permission on the destination Amazon S3 location. If the destination is protected with Amazon S3 KMS-SSE, then the Role must also have the required KMS permissions.</p>
-            description: <p>The description of the configured audience model.</p>
-            shared_audience_metrics: <p>Whether audience metrics are shared.</p>
-            min_matching_seed_size: <p>The minimum number of users from the seed audience that must match with users in the training data of the audience model. The default value is 500.</p>
-            audience_size_config: <p>Configure the list of output sizes of audiences that can be created using this configured audience model. A request to <a>StartAudienceGenerationJob</a> that uses this configured audience model must have an <code>audienceSize</code> selected from this list. You can use the <code>ABSOLUTE</code> <a>AudienceSize</a> to configure out audience sizes using the count of identifiers in the output. You can use the <code>Percentage</code> <a>AudienceSize</a> to configure sizes in the range 1-100 percent.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            child_resource_tag_on_create_policy: <p>Configure how the service tags audience generation jobs created using this configured audience model. If you specify <code>NONE</code>, the tags from the <a>StartAudienceGenerationJob</a> request determine the tags of the audience generation job. If you specify <code>FROM_PARENT_RESOURCE</code>, the audience generation job inherits the tags from the configured audience model, by default. Tags in the <a>StartAudienceGenerationJob</a> will override the default.</p> <p>When the client is in a different account than the configured audience model, the tags from the client are never applied to a resource in the caller's account.</p>
+            name (str): <p>The name of the configured audience model.</p>
+            audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the audience model to use for the configured audience model.</p>
+            output_config (capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig): <p>Configure the Amazon S3 location and IAM Role for audiences created using this configured audience model. Each audience will have a unique location. The IAM Role must have <code>s3:PutObject</code> permission on the destination Amazon S3 location. If the destination is protected with Amazon S3 KMS-SSE, then the Role must also have the required KMS permissions.</p>
+            description (str, optional): <p>The description of the configured audience model.</p>
+            shared_audience_metrics (list[capo_cleanroomsml.types.shared_audience_metrics.SharedAudienceMetrics]): <p>Whether audience metrics are shared.</p>
+            min_matching_seed_size (int, optional): <p>The minimum number of users from the seed audience that must match with users in the training data of the audience model. The default value is 500.</p>
+            audience_size_config (capo_cleanroomsml.types.audience_size_config.AudienceSizeConfig, optional): <p>Configure the list of output sizes of audiences that can be created using this configured audience model. A request to <a>StartAudienceGenerationJob</a> that uses this configured audience model must have an <code>audienceSize</code> selected from this list. You can use the <code>ABSOLUTE</code> <a>AudienceSize</a> to configure out audience sizes using the count of identifiers in the output. You can use the <code>Percentage</code> <a>AudienceSize</a> to configure sizes in the range 1-100 percent.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            child_resource_tag_on_create_policy (capo_cleanroomsml.types.tag_on_create_policy.TagOnCreatePolicy, optional): <p>Configure how the service tags audience generation jobs created using this configured audience model. If you specify <code>NONE</code>, the tags from the <a>StartAudienceGenerationJob</a> request determine the tags of the audience generation job. If you specify <code>FROM_PARENT_RESOURCE</code>, the audience generation job inherits the tags from the configured audience model, by default. Tags in the <a>StartAudienceGenerationJob</a> will override the default.</p> <p>When the client is in a different account than the configured audience model, the tags from the client are never applied to a resource in the caller's account.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1733,7 +1733,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about a specified configured audience model.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1799,13 +1799,13 @@ class CleanRoomsMLClient:
         """<p>Provides the information necessary to update a configured audience model. Updates that impact audience generation jobs take effect when a new job starts, but do not impact currently running jobs.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you want to update.</p>
-            output_config: <p>The new output configuration.</p>
-            audience_model_arn: <p>The Amazon Resource Name (ARN) of the new audience model that you want to use.</p>
-            shared_audience_metrics: <p>The new value for whether to share audience metrics.</p>
-            min_matching_seed_size: <p>The minimum number of users from the seed audience that must match with users in the training data of the audience model.</p>
-            audience_size_config: <p>The new audience size configuration.</p>
-            description: <p>The new description of the configured audience model.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you want to update.</p>
+            output_config (capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig, optional): <p>The new output configuration.</p>
+            audience_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of the new audience model that you want to use.</p>
+            shared_audience_metrics (list[capo_cleanroomsml.types.shared_audience_metrics.SharedAudienceMetrics], optional): <p>The new value for whether to share audience metrics.</p>
+            min_matching_seed_size (int, optional): <p>The minimum number of users from the seed audience that must match with users in the training data of the audience model.</p>
+            audience_size_config (capo_cleanroomsml.types.audience_size_config.AudienceSizeConfig, optional): <p>The new audience size configuration.</p>
+            description (str, optional): <p>The new description of the configured audience model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1866,7 +1866,7 @@ class CleanRoomsMLClient:
         """<p>Deletes the specified configured audience model. You can't delete a configured audience model if there are any lookalike models that use the configured audience model. If you delete a configured audience model, it will be removed from any collaborations that it is associated to.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you want to delete.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1914,8 +1914,8 @@ class CleanRoomsMLClient:
         """<p>Returns a list of the configured audience models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1991,10 +1991,10 @@ class CleanRoomsMLClient:
         """<p>Create or update the resource policy for a configured audience model.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
-            configured_audience_model_policy: <p>The IAM resource policy.</p>
-            previous_policy_hash: <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
-            policy_existence_condition: <p>Use this to prevent unexpected concurrent modification of the policy.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that the resource policy will govern.</p>
+            configured_audience_model_policy (str): <p>The IAM resource policy.</p>
+            previous_policy_hash (str, optional): <p>A cryptographic hash of the contents of the policy used to prevent unexpected concurrent modification of the policy.</p>
+            policy_existence_condition (capo_cleanroomsml.types.policy_existence_condition.PolicyExistenceCondition, optional): <p>Use this to prevent unexpected concurrent modification of the policy.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2047,7 +2047,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about a configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2095,7 +2095,7 @@ class CleanRoomsMLClient:
         """<p>Deletes the specified configured audience model policy.</p>
 
         Args:
-            configured_audience_model_arn: <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
+            configured_audience_model_arn (str): <p>The Amazon Resource Name (ARN) of the configured audience model policy that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2153,13 +2153,13 @@ class CleanRoomsMLClient:
         """<p>Creates a configured model algorithm using a container image stored in an ECR repository.</p>
 
         Args:
-            name: <p>The name of the configured model algorithm.</p>
-            description: <p>The description of the configured model algorithm.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the role that is used to access the repository.</p>
-            training_container_config: <p>Configuration information for the training container, including entrypoints and arguments.</p>
-            inference_container_config: <p>Configuration information for the inference container that is used when you run an inference job on a configured model algorithm.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the configured ML model algorithm and associated data.</p>
+            name (str): <p>The name of the configured model algorithm.</p>
+            description (str, optional): <p>The description of the configured model algorithm.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the role that is used to access the repository.</p>
+            training_container_config (capo_cleanroomsml.types.container_config.ContainerConfig, optional): <p>Configuration information for the training container, including entrypoints and arguments.</p>
+            inference_container_config (capo_cleanroomsml.types.inference_container_config.InferenceContainerConfig, optional): <p>Configuration information for the inference container that is used when you run an inference job on a configured model algorithm.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the configured ML model algorithm and associated data.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2219,7 +2219,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about a configured model algorithm.</p>
 
         Args:
-            configured_model_algorithm_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to return information about.</p>
+            configured_model_algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2267,7 +2267,7 @@ class CleanRoomsMLClient:
         """<p>Deletes a configured model algorithm.</p>
 
         Args:
-            configured_model_algorithm_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to delete.</p>
+            configured_model_algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2315,8 +2315,8 @@ class CleanRoomsMLClient:
         """<p>Returns a list of configured model algorithms.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2396,12 +2396,12 @@ class CleanRoomsMLClient:
         """<p>Associates a configured model algorithm to a collaboration for use by any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member who is associating this configured model algorithm.</p>
-            configured_model_algorithm_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
-            name: <p>The name of the configured model algorithm association.</p>
-            description: <p>The description of the configured model algorithm association.</p>
-            privacy_configuration: <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            membership_identifier (str): <p>The membership ID of the member who is associating this configured model algorithm.</p>
+            configured_model_algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
+            name (str): <p>The name of the configured model algorithm association.</p>
+            description (str, optional): <p>The description of the configured model algorithm association.</p>
+            privacy_configuration (capo_cleanroomsml.types.privacy_configuration.PrivacyConfiguration, optional): <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2461,8 +2461,8 @@ class CleanRoomsMLClient:
         """<p>Returns information about a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2512,8 +2512,8 @@ class CleanRoomsMLClient:
         """<p>Deletes a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2564,9 +2564,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of configured model algorithm associations.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2645,8 +2645,8 @@ class CleanRoomsMLClient:
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2697,8 +2697,8 @@ class CleanRoomsMLClient:
         """<p>Assigns information about an ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is being configured.</p>
-            default_output_location: <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
+            membership_identifier (str): <p>The membership ID of the member that is being configured.</p>
+            default_output_location (capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration): <p>The default Amazon S3 location where ML output is stored for the specified member.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2744,7 +2744,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about a specific ML configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that owns the ML configuration you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2792,7 +2792,7 @@ class CleanRoomsMLClient:
         """<p>Deletes a ML modeling configuration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
+            membership_identifier (str): <p>The membership ID of the of the member that is deleting the ML modeling configuration.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2850,15 +2850,15 @@ class CleanRoomsMLClient:
         """<p>Provides the information to create an ML input channel. An ML input channel is the result of a query that can be used for ML modeling.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the ML input channel.</p>
-            configured_model_algorithm_associations: <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
-            input_channel: <p>The input data that is used to create this ML input channel.</p>
-            name: <p>The name of the ML input channel.</p>
-            retention_in_days: <p>The number of days that the data in the ML input channel is retained.</p>
-            description: <p>The description of the ML input channel.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            payer_configuration: <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the ML input channel.</p>
+            configured_model_algorithm_associations (list[str]): <p>The associated configured model algorithms that are necessary to create this ML input channel.</p>
+            input_channel (capo_cleanroomsml.types.input_channel.InputChannel): <p>The input data that is used to create this ML input channel.</p>
+            name (str): <p>The name of the ML input channel.</p>
+            retention_in_days (int): <p>The number of days that the data in the ML input channel is retained.</p>
+            description (str, optional): <p>The description of the ML input channel.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key that is used to access the input channel.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            payer_configuration (capo_cleanroomsml.types.payer_configuration.PayerConfiguration, optional): <p>The payer configuration for the ML input channel. Determines which member account pays for compute and synthetic data costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2931,8 +2931,8 @@ class CleanRoomsMLClient:
         """<p>Returns information about an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2994,8 +2994,8 @@ class CleanRoomsMLClient:
         """<p>Provides the information necessary to delete an ML input channel.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channel you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3045,9 +3045,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of ML input channels.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum number of ML input channels to return.</p>
-            membership_identifier: <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of ML input channels to return.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the ML input channels that you want to list.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3123,8 +3123,8 @@ class CleanRoomsMLClient:
         """<p>Returns information about a specific ML input channel in a collaboration.</p>
 
         Args:
-            ml_input_channel_arn: <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
-            collaboration_identifier: <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
+            ml_input_channel_arn (str): <p>The Amazon Resource Name (ARN) of the ML input channel that you want to get.</p>
+            collaboration_identifier (str): <p>The collaboration ID of the collaboration that contains the ML input channel that you want to get.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3198,20 +3198,20 @@ class CleanRoomsMLClient:
         """<p>Creates a trained model from an associated configured model algorithm using data from any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member that is creating the trained model.</p>
-            name: <p>The name of the trained model.</p>
-            configured_model_algorithm_association_arn: <p>The associated configured model algorithm used to train this model.</p>
-            hyperparameters: <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            resource_config: <p>Information about the EC2 resources that are used to train this model.</p>
-            stopping_condition: <p>The criteria that is used to stop model training.</p>
-            incremental_training_data_channels: <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
-            data_channels: <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
-            training_input_mode: <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
-            description: <p>The description of the trained model.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_training_payer_account_id: <p>The account ID of the member that is responsible for paying for model training costs.</p>
+            membership_identifier (str): <p>The membership ID of the member that is creating the trained model.</p>
+            name (str): <p>The name of the trained model.</p>
+            configured_model_algorithm_association_arn (str): <p>The associated configured model algorithm used to train this model.</p>
+            hyperparameters (dict[str, str], optional): <p>Algorithm-specific parameters that influence the quality of the model. You set hyperparameters before you start the learning process.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            resource_config (capo_cleanroomsml.types.resource_config.ResourceConfig): <p>Information about the EC2 resources that are used to train this model.</p>
+            stopping_condition (capo_cleanroomsml.types.stopping_condition.StoppingCondition, optional): <p>The criteria that is used to stop model training.</p>
+            incremental_training_data_channels (list[capo_cleanroomsml.types.incremental_training_data_channel.IncrementalTrainingDataChannel], optional): <p>Specifies the incremental training data channels for the trained model. </p> <p>Incremental training allows you to create a new trained model with updates without retraining from scratch. You can specify up to one incremental training data channel that references a previously trained model and its version.</p> <p>Limit: Maximum of 20 channels total (including both <code>incrementalTrainingDataChannels</code> and <code>dataChannels</code>).</p>
+            data_channels (list[capo_cleanroomsml.types.model_training_data_channel.ModelTrainingDataChannel]): <p>Defines the data channels that are used as input for the trained model request.</p> <p>Limit: Maximum of 20 channels total (including both <code>dataChannels</code> and <code>incrementalTrainingDataChannels</code>).</p>
+            training_input_mode (capo_cleanroomsml.types.training_input_mode.TrainingInputMode, optional): <p>The input mode for accessing the training data. This parameter determines how the training data is made available to the training algorithm. Valid values are:</p> <ul> <li> <p> <code>File</code> - The training data is downloaded to the training instance and made available as files.</p> </li> <li> <p> <code>FastFile</code> - The training data is streamed directly from Amazon S3 to the training algorithm, providing faster access for large datasets.</p> </li> <li> <p> <code>Pipe</code> - The training data is streamed to the training algorithm using named pipes, which can improve performance for certain algorithms.</p> </li> </ul>
+            description (str, optional): <p>The description of the trained model.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the trained ML model and the associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_training_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model training costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3290,9 +3290,9 @@ class CleanRoomsMLClient:
         """<p>Returns information about a trained model.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained model that you are interested in.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you are interested in.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained model that you are interested in.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3345,9 +3345,9 @@ class CleanRoomsMLClient:
         """<p>Deletes the model artifacts stored by the service.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the trained model output.</p>
-            version_identifier: <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model whose output you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the trained model output.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to delete. If not specified, the operation will delete the base version of the trained model. When specified, only the particular version will be deleted.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3401,9 +3401,9 @@ class CleanRoomsMLClient:
         """<p>Returns a list of trained models.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the trained models you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the trained models you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3480,9 +3480,9 @@ class CleanRoomsMLClient:
         """<p>Submits a request to cancel the trained model job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model job that you want to cancel.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
-            version_identifier: <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
+            membership_identifier (str): <p>The membership ID of the trained model job that you want to cancel.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model job that you want to cancel.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to cancel. This parameter allows you to specify which version of the trained model you want to cancel when multiple versions exist.</p> <p>If <code>versionIdentifier</code> is not specified, the base model will be cancelled.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3534,9 +3534,9 @@ class CleanRoomsMLClient:
         """<p>Returns information about a trained model in a collaboration.</p>
 
         Args:
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID that contains the trained model that you want to return information about.</p>
-            version_identifier: <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID that contains the trained model that you want to return information about.</p>
+            version_identifier (str, optional): <p>The version identifier of the trained model to retrieve. If not specified, the operation returns information about the latest version of the trained model.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3593,11 +3593,11 @@ class CleanRoomsMLClient:
         """<p>Returns a list of trained model versions for a specified trained model. This operation allows you to view all versions of a trained model, including information about their status and creation details. You can use this to track the evolution of your trained models and select specific versions for inference or further training.</p>
 
         Args:
-            next_token: <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
-            membership_identifier: <p>The membership identifier for the collaboration that contains the trained model.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
-            status: <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
+            next_token (str, optional): <p>The pagination token from a previous <code>ListTrainedModelVersions</code> request. Use this token to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of trained model versions to return in a single page. The default value is 10, and the maximum value is 100.</p>
+            membership_identifier (str): <p>The membership identifier for the collaboration that contains the trained model.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model for which to list versions.</p>
+            status (capo_cleanroomsml.types.trained_model_status.TrainedModelStatus, optional): <p>Filter the results to only include trained model versions with the specified status. Valid values include <code>CREATE_PENDING</code>, <code>CREATE_IN_PROGRESS</code>, <code>ACTIVE</code>, <code>CREATE_FAILED</code>, and others.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3691,12 +3691,12 @@ class CleanRoomsMLClient:
         """<p>Provides the information necessary to start a trained model export job.</p>
 
         Args:
-            name: <p>The name of the trained model export job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
-            membership_identifier: <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
-            output_configuration: <p>The output configuration information for the trained model export job.</p>
-            description: <p>The description of the trained model export job.</p>
+            name (str): <p>The name of the trained model export job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that you want to export.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to export. This specifies which version of the trained model should be exported to the specified destination.</p>
+            membership_identifier (str): <p>The membership ID of the member that is receiving the exported trained model artifacts.</p>
+            output_configuration (capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration): <p>The output configuration information for the trained model export job.</p>
+            description (str, optional): <p>The description of the trained model export job.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3777,20 +3777,20 @@ class CleanRoomsMLClient:
         """<p>Defines the information necessary to begin a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the membership that contains the trained model inference job.</p>
-            name: <p>The name of the trained model inference job.</p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
-            resource_config: <p>Defines the resource configuration for the trained model inference job.</p>
-            output_configuration: <p>Defines the output configuration information for the trained model inference job.</p>
-            data_source: <p>Defines the data source that is used for the trained model inference job.</p>
-            description: <p>The description of the trained model inference job.</p>
-            container_execution_parameters: <p>The execution parameters for the container.</p>
-            environment: <p>The environment variables to set in the Docker container.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            ml_model_inference_payer_account_id: <p>The account ID of the member that is responsible for paying for model inference costs.</p>
+            membership_identifier (str): <p>The membership ID of the membership that contains the trained model inference job.</p>
+            name (str): <p>The name of the trained model inference job.</p>
+            trained_model_arn (str): <p>The Amazon Resource Name (ARN) of the trained model that is used for this trained model inference job.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to use for inference. This specifies which version of the trained model should be used to generate predictions on the input data.</p>
+            configured_model_algorithm_association_arn (str, optional): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that is used for this trained model inference job.</p>
+            resource_config (capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig): <p>Defines the resource configuration for the trained model inference job.</p>
+            output_configuration (capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration): <p>Defines the output configuration information for the trained model inference job.</p>
+            data_source (capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource): <p>Defines the data source that is used for the trained model inference job.</p>
+            description (str, optional): <p>The description of the trained model inference job.</p>
+            container_execution_parameters (capo_cleanroomsml.types.inference_container_execution_parameters.InferenceContainerExecutionParameters, optional): <p>The execution parameters for the container.</p>
+            environment (dict[str, str], optional): <p>The environment variables to set in the Docker container.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key. This key is used to encrypt and decrypt customer-owned data in the ML inference job and associated data.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            ml_model_inference_payer_account_id (str, optional): <p>The account ID of the member that is responsible for paying for model inference costs.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3868,8 +3868,8 @@ class CleanRoomsMLClient:
         """<p>Returns information about a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
-            trained_model_inference_job_arn: <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
+            membership_identifier (str): <p>Provides the membership ID of the membership that contains the trained model inference job that you are interested in.</p>
+            trained_model_inference_job_arn (str): <p>Provides the Amazon Resource Name (ARN) of the trained model inference job that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3926,11 +3926,11 @@ class CleanRoomsMLClient:
         """<p>Returns a list of trained model inference jobs that match the request parameters.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership </p>
-            trained_model_arn: <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
-            trained_model_version_identifier: <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership </p>
+            trained_model_arn (str, optional): <p>The Amazon Resource Name (ARN) of a trained model that was used to create the trained model inference jobs that you are interested in.</p>
+            trained_model_version_identifier (str, optional): <p>The version identifier of the trained model to filter inference jobs by. When specified, only inference jobs that used this specific version of the trained model are returned.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4020,8 +4020,8 @@ class CleanRoomsMLClient:
         """<p>Submits a request to cancel a trained model inference job.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the trained model inference job that you want to cancel.</p>
-            trained_model_inference_job_arn: <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
+            membership_identifier (str): <p>The membership ID of the trained model inference job that you want to cancel.</p>
+            trained_model_inference_job_arn (str): <p>The Amazon Resource Name (ARN) of the trained model inference job that you want to cancel.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4075,11 +4075,11 @@ class CleanRoomsMLClient:
         """<p>Defines the information necessary to create a training dataset. In Clean Rooms ML, the <code>TrainingDataset</code> is metadata that points to a Glue table, which is read only during <code>AudienceModel</code> creation.</p>
 
         Args:
-            name: <p>The name of the training dataset. This name must be unique in your account and region.</p>
-            role_arn: <p>The ARN of the IAM role that Clean Rooms ML can assume to read the data referred to in the <code>dataSource</code> field of each dataset.</p> <p>Passing a role across AWS accounts is not allowed. If you pass a role that isn't in your account, you get an <code>AccessDeniedException</code> error.</p>
-            training_data: <p>An array of information that lists the Dataset objects, which specifies the dataset type and details on its location and schema. You must provide a role that has read access to these tables.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
-            description: <p>The description of the training dataset.</p>
+            name (str): <p>The name of the training dataset. This name must be unique in your account and region.</p>
+            role_arn (str): <p>The ARN of the IAM role that Clean Rooms ML can assume to read the data referred to in the <code>dataSource</code> field of each dataset.</p> <p>Passing a role across AWS accounts is not allowed. If you pass a role that isn't in your account, you get an <code>AccessDeniedException</code> error.</p>
+            training_data (list[capo_cleanroomsml.types.dataset.Dataset]): <p>An array of information that lists the Dataset objects, which specifies the dataset type and details on its location and schema. You must provide a role that has read access to these tables.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            description (str, optional): <p>The description of the training dataset.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4133,7 +4133,7 @@ class CleanRoomsMLClient:
         """<p>Returns information about a training dataset.</p>
 
         Args:
-            training_dataset_arn: <p>The Amazon Resource Name (ARN) of the training dataset that you are interested in.</p>
+            training_dataset_arn (str): <p>The Amazon Resource Name (ARN) of the training dataset that you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4181,7 +4181,7 @@ class CleanRoomsMLClient:
         """<p>Specifies a training dataset that you want to delete. You can't delete a training dataset if there are any audience models that depend on the training dataset. In Clean Rooms ML, the <code>TrainingDataset</code> is metadata that points to a Glue table, which is read only during <code>AudienceModel</code> creation. This action deletes the metadata.</p>
 
         Args:
-            training_dataset_arn: <p>The Amazon Resource Name (ARN) of the training dataset that you want to delete.</p>
+            training_dataset_arn (str): <p>The Amazon Resource Name (ARN) of the training dataset that you want to delete.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4229,8 +4229,8 @@ class CleanRoomsMLClient:
         """<p>Returns a list of training datasets.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

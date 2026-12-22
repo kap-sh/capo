@@ -62,10 +62,10 @@ class BillEstimate:
         """<p> Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, usage changes, and usage removal. You can also model commitment addition and commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax cost for your consolidated billing family, incorporating all modeled usage and commitments alongside existing usage and commitments from your most recent completed anniversary bill, with any applicable discounts applied. </p>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
-            name: <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
-            tags: <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
+            name (str): <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -122,7 +122,7 @@ class BillEstimate:
         """<p> Retrieves details of a specific bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -176,9 +176,9 @@ class BillEstimate:
         """<p> Updates an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to update. </p>
-            name: <p> The new name for the bill estimate. </p>
-            expires_at: <p> The new expiration date for the bill estimate. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to update. </p>
+            name (str, optional): <p> The new name for the bill estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -233,7 +233,7 @@ class BillEstimate:
         """<p> Deletes an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -297,11 +297,11 @@ class BillEstimate:
         """<p> Lists all bill estimates for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill estimates. </p>
-            created_at_filter: <p> Filter bill estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter bill estimates based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_estimates_filter.ListBillEstimatesFilter], optional): <p> Filters to apply to the list of bill estimates. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -368,10 +368,10 @@ class AsyncBillEstimate:
         """<p> Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, usage changes, and usage removal. You can also model commitment addition and commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax cost for your consolidated billing family, incorporating all modeled usage and commitments alongside existing usage and commitments from your most recent completed anniversary bill, with any applicable discounts applied. </p>
 
         Args:
-            bill_scenario_id: <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
-            name: <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
-            tags: <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
+            bill_scenario_id (str): <p> The ID of the Bill Scenario for which you want to create a Bill estimate. </p>
+            name (str): <p> The name of the Bill estimate that will be created. Names must be unique for an account. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. </p>
+            tags (dict[str, str], optional): <p> An optional list of tags to associate with the specified BillEstimate. You can use resource tags to control access to your BillEstimate using IAM policies. Each tag consists of a key and a value, and each key must be unique for the resource. The following restrictions apply to resource tags: </p> <ul> <li> <p>Although the maximum number of array members is 200, you can assign a maximum of 50 user-tags to one resource. The remaining are reserved for Amazon Web Services. </p> </li> <li> <p>The maximum length of a key is 128 characters.</p> </li> <li> <p>The maximum length of a value is 256 characters.</p> </li> <li> <p>Keys and values can only contain alphanumeric characters, spaces, and any of the following: <code>_.:/=+@-</code>.</p> </li> <li> <p>Keys and values are case sensitive.</p> </li> <li> <p>Keys and values are trimmed for any leading or trailing whitespaces.</p> </li> <li> <p>Don't use <code>aws:</code> as a prefix for your keys. This prefix is reserved for Amazon Web Services.</p> </li> </ul>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -429,7 +429,7 @@ class AsyncBillEstimate:
         """<p> Retrieves details of a specific bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -484,9 +484,9 @@ class AsyncBillEstimate:
         """<p> Updates an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to update. </p>
-            name: <p> The new name for the bill estimate. </p>
-            expires_at: <p> The new expiration date for the bill estimate. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to update. </p>
+            name (str, optional): <p> The new name for the bill estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the bill estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -542,7 +542,7 @@ class AsyncBillEstimate:
         """<p> Deletes an existing bill estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the bill estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the bill estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -607,11 +607,11 @@ class AsyncBillEstimate:
         """<p> Lists all bill estimates for the account. </p>
 
         Args:
-            filters: <p> Filters to apply to the list of bill estimates. </p>
-            created_at_filter: <p> Filter bill estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter bill estimates based on the expiration date. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_bill_estimates_filter.ListBillEstimatesFilter], optional): <p> Filters to apply to the list of bill estimates. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter bill estimates based on the expiration date. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>

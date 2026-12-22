@@ -304,9 +304,9 @@ class AsyncIVSRealTimeClient:
         """<p>Creates an EncoderConfiguration object.</p>
 
         Args:
-            name: <p>Optional name to identify the resource.</p>
-            video: <p>Video configuration. Default: video resolution 1280x720, bitrate 2500 kbps, 30 fps.</p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            name (str, optional): <p>Optional name to identify the resource.</p>
+            video (capo_ivs_realtime.types.video.Video, optional): <p>Video configuration. Default: video resolution 1280x720, bitrate 2500 kbps, 30 fps.</p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -379,14 +379,14 @@ class AsyncIVSRealTimeClient:
         """<p>Creates a new IngestConfiguration resource, used to specify the ingest protocol for a stage.</p>
 
         Args:
-            name: <p>Optional name that can be specified for the IngestConfiguration being created.</p>
-            stage_arn: <p>ARN of the stage with which the IngestConfiguration is associated.</p>
-            user_id: <p>Customer-assigned name to help identify the participant using the IngestConfiguration; this can be used to link a participant to a user in the customer’s own systems. This can be any UTF-8 encoded text. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
-            attributes: <p>Application-provided attributes to store in the IngestConfiguration and attach to a stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
-            ingest_protocol: <p>Type of ingest protocol that the user employs to broadcast. If this is set to <code>RTMP</code>, <code>insecureIngest</code> must be set to <code>true</code>.</p>
-            insecure_ingest: <p>Whether the stage allows insecure RTMP ingest. This must be set to <code>true</code>, if <code>ingestProtocol</code> is set to <code>RTMP</code>. Default: <code>false</code>. </p>
-            redundant_ingest: <p>Indicates whether redundant ingest is enabled for the ingest configuration. Default: <code>false</code>. </p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            name (str, optional): <p>Optional name that can be specified for the IngestConfiguration being created.</p>
+            stage_arn (str, optional): <p>ARN of the stage with which the IngestConfiguration is associated.</p>
+            user_id (str, optional): <p>Customer-assigned name to help identify the participant using the IngestConfiguration; this can be used to link a participant to a user in the customer’s own systems. This can be any UTF-8 encoded text. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
+            attributes (dict[str, str], optional): <p>Application-provided attributes to store in the IngestConfiguration and attach to a stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
+            ingest_protocol (capo_ivs_realtime.types.ingest_protocol.IngestProtocol): <p>Type of ingest protocol that the user employs to broadcast. If this is set to <code>RTMP</code>, <code>insecureIngest</code> must be set to <code>true</code>.</p>
+            insecure_ingest (bool, optional): <p>Whether the stage allows insecure RTMP ingest. This must be set to <code>true</code>, if <code>ingestProtocol</code> is set to <code>RTMP</code>. Default: <code>false</code>. </p>
+            redundant_ingest (bool, optional): <p>Indicates whether redundant ingest is enabled for the ingest configuration. Default: <code>false</code>. </p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -471,11 +471,11 @@ class AsyncIVSRealTimeClient:
         """<p>Creates an additional token for a specified stage. This can be done after stage creation or when tokens expire. Tokens always are scoped to the stage for which they are created.</p> <p>Encryption keys are owned by Amazon IVS and never used directly by your application.</p>
 
         Args:
-            stage_arn: <p>ARN of the stage to which this token is scoped.</p>
-            duration: <p>Duration (in minutes), after which the token expires. Default: 720 (12 hours).</p>
-            user_id: <p>Name that can be specified to help identify the token. This can be any UTF-8 encoded text. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
-            attributes: <p>Application-provided attributes to encode into the token and attach to a stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
-            capabilities: <p>Set of capabilities that the user is allowed to perform in the stage. Default: <code>PUBLISH, SUBSCRIBE</code>.</p>
+            stage_arn (str): <p>ARN of the stage to which this token is scoped.</p>
+            duration (int, optional): <p>Duration (in minutes), after which the token expires. Default: 720 (12 hours).</p>
+            user_id (str, optional): <p>Name that can be specified to help identify the token. This can be any UTF-8 encoded text. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
+            attributes (dict[str, str], optional): <p>Application-provided attributes to encode into the token and attach to a stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p>
+            capabilities (list[str], optional): <p>Set of capabilities that the user is allowed to perform in the stage. Default: <code>PUBLISH, SUBSCRIBE</code>.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -550,10 +550,10 @@ class AsyncIVSRealTimeClient:
         """<p>Creates a new stage (and optionally participant tokens).</p>
 
         Args:
-            name: <p>Optional name that can be specified for the stage being created.</p>
-            participant_token_configurations: <p>Array of participant token configuration objects to attach to the new stage.</p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there. </p>
-            auto_participant_recording_configuration: <p>Configuration object for individual participant recording, to attach to the new stage.</p>
+            name (str, optional): <p>Optional name that can be specified for the stage being created.</p>
+            participant_token_configurations (list[capo_ivs_realtime.types.participant_token_configuration.ParticipantTokenConfiguration], optional): <p>Array of participant token configuration objects to attach to the new stage.</p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there. </p>
+            auto_participant_recording_configuration (capo_ivs_realtime.types.auto_participant_recording_configuration.AutoParticipantRecordingConfiguration, optional): <p>Configuration object for individual participant recording, to attach to the new stage.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -626,9 +626,9 @@ class AsyncIVSRealTimeClient:
         """<p>Creates a new storage configuration, used to enable recording to Amazon S3. When a StorageConfiguration is created, IVS will modify the S3 bucketPolicy of the provided bucket. This will ensure that IVS has sufficient permissions to write content to the provided bucket.</p>
 
         Args:
-            name: <p>Storage configuration name. The value does not need to be unique.</p>
-            s3: <p>A complex type that contains a storage configuration for where recorded video will be stored.</p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            name (str, optional): <p>Storage configuration name. The value does not need to be unique.</p>
+            s3 (capo_ivs_realtime.types.s3_storage_configuration.S3StorageConfiguration): <p>A complex type that contains a storage configuration for where recorded video will be stored.</p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -684,7 +684,7 @@ class AsyncIVSRealTimeClient:
         """<p>Deletes an EncoderConfiguration resource. Ensures that no Compositions are using this template; otherwise, returns an error.</p>
 
         Args:
-            arn: <p>ARN of the EncoderConfiguration.</p>
+            arn (str): <p>ARN of the EncoderConfiguration.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -736,8 +736,8 @@ class AsyncIVSRealTimeClient:
         """<p>Deletes a specified IngestConfiguration, so it can no longer be used to broadcast. An IngestConfiguration cannot be deleted if the publisher is actively streaming to a stage, unless <code>force</code> is set to <code>true</code>.</p>
 
         Args:
-            arn: <p>ARN of the IngestConfiguration.</p>
-            force: <p>Optional field to force deletion of the IngestConfiguration. If this is set to <code>true</code> when a participant is actively publishing, the participant is disconnected from the stage, followed by deletion of the IngestConfiguration. Default: <code>false</code>.</p>
+            arn (str): <p>ARN of the IngestConfiguration.</p>
+            force (bool, optional): <p>Optional field to force deletion of the IngestConfiguration. If this is set to <code>true</code> when a participant is actively publishing, the participant is disconnected from the stage, followed by deletion of the IngestConfiguration. Default: <code>false</code>.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -789,7 +789,7 @@ class AsyncIVSRealTimeClient:
         """<p>Deletes the specified public key used to sign stage participant tokens. This invalidates future participant tokens generated using the key pair’s private key. </p>
 
         Args:
-            arn: <p>ARN of the public key to be deleted.</p>
+            arn (str): <p>ARN of the public key to be deleted.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -839,7 +839,7 @@ class AsyncIVSRealTimeClient:
         """<p>Shuts down and deletes the specified stage (disconnecting all participants). This operation also removes the <code>stageArn</code> from the associated <a>IngestConfiguration</a>, if there are participants using the IngestConfiguration to publish to the stage.</p>
 
         Args:
-            arn: <p>ARN of the stage to be deleted.</p>
+            arn (str): <p>ARN of the stage to be deleted.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -889,7 +889,7 @@ class AsyncIVSRealTimeClient:
         """<p>Deletes the storage configuration for the specified ARN.</p> <p>If you try to delete a storage configuration that is used by a Composition, you will get an error (409 ConflictException). To avoid this, for all Compositions that reference the storage configuration, first use <a>StopComposition</a> and wait for it to complete, then use DeleteStorageConfiguration.</p>
 
         Args:
-            arn: <p>ARN of the storage configuration to be deleted.</p>
+            arn (str): <p>ARN of the storage configuration to be deleted.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -944,9 +944,9 @@ class AsyncIVSRealTimeClient:
         """<p>Disconnects a specified participant from a specified stage. If the participant is publishing using an <a>IngestConfiguration</a>, DisconnectParticipant also updates the <code>stageArn</code> in the IngestConfiguration to be an empty string.</p>
 
         Args:
-            stage_arn: <p>ARN of the stage to which the participant is attached.</p>
-            participant_id: <p>Identifier of the participant to be disconnected. IVS assigns this; it is returned by <a>CreateParticipantToken</a> (for streams using WebRTC ingest) or <a>CreateIngestConfiguration</a> (for streams using RTMP ingest).</p>
-            reason: <p>Description of why this participant is being disconnected.</p>
+            stage_arn (str): <p>ARN of the stage to which the participant is attached.</p>
+            participant_id (str): <p>Identifier of the participant to be disconnected. IVS assigns this; it is returned by <a>CreateParticipantToken</a> (for streams using WebRTC ingest) or <a>CreateIngestConfiguration</a> (for streams using RTMP ingest).</p>
+            reason (str, optional): <p>Description of why this participant is being disconnected.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -998,7 +998,7 @@ class AsyncIVSRealTimeClient:
         """<p>Get information about the specified Composition resource.</p>
 
         Args:
-            arn: <p>ARN of the Composition resource.</p>
+            arn (str): <p>ARN of the Composition resource.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1049,7 +1049,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information about the specified EncoderConfiguration resource. </p>
 
         Args:
-            arn: <p>ARN of the EncoderConfiguration resource.</p>
+            arn (str): <p>ARN of the EncoderConfiguration resource.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1100,7 +1100,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information about the specified IngestConfiguration.</p>
 
         Args:
-            arn: <p>ARN of the ingest for which the information is to be retrieved.</p>
+            arn (str): <p>ARN of the ingest for which the information is to be retrieved.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1160,9 +1160,9 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information about the specified participant token.</p>
 
         Args:
-            stage_arn: <p>Stage ARN.</p>
-            session_id: <p>ID of a session within the stage.</p>
-            participant_id: <p>Unique identifier for the participant. This is assigned by IVS and returned by <a>CreateParticipantToken</a>.</p>
+            stage_arn (str): <p>Stage ARN.</p>
+            session_id (str): <p>ID of a session within the stage.</p>
+            participant_id (str): <p>Unique identifier for the participant. This is assigned by IVS and returned by <a>CreateParticipantToken</a>.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1212,7 +1212,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information for the specified public key.</p>
 
         Args:
-            arn: <p>ARN of the public key for which the information is to be retrieved.</p>
+            arn (str): <p>ARN of the public key for which the information is to be retrieved.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1260,7 +1260,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information for the specified stage.</p>
 
         Args:
-            arn: <p>ARN of the stage for which the information is to be retrieved.</p>
+            arn (str): <p>ARN of the stage for which the information is to be retrieved.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1307,8 +1307,8 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information for the specified stage session.</p>
 
         Args:
-            stage_arn: <p>ARN of the stage for which the information is to be retrieved.</p>
-            session_id: <p>ID of a session within the stage.</p>
+            stage_arn (str): <p>ARN of the stage for which the information is to be retrieved.</p>
+            session_id (str): <p>ID of a session within the stage.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1357,7 +1357,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets the storage configuration for the specified ARN.</p>
 
         Args:
-            arn: <p>ARN of the storage configuration to be retrieved.</p>
+            arn (str): <p>ARN of the storage configuration to be retrieved.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1410,9 +1410,9 @@ class AsyncIVSRealTimeClient:
         """<p>Import a public key to be used for signing stage participant tokens.</p>
 
         Args:
-            public_key_material: <p>The content of the public key to be imported.</p>
-            name: <p>Name of the public key to be imported.</p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            public_key_material (str): <p>The content of the public key to be imported.</p>
+            name (str, optional): <p>Name of the public key to be imported.</p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1477,10 +1477,10 @@ class AsyncIVSRealTimeClient:
         """<p>Gets summary information about all Compositions in your account, in the AWS region where the API request is processed. </p>
 
         Args:
-            filter_by_stage_arn: <p>Filters the Composition list to match the specified Stage ARN.</p>
-            filter_by_encoder_configuration_arn: <p>Filters the Composition list to match the specified EncoderConfiguration attached to at least one of its output.</p>
-            next_token: <p>The first Composition to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 100.</p>
+            filter_by_stage_arn (str, optional): <p>Filters the Composition list to match the specified Stage ARN.</p>
+            filter_by_encoder_configuration_arn (str, optional): <p>Filters the Composition list to match the specified EncoderConfiguration attached to at least one of its output.</p>
+            next_token (str, optional): <p>The first Composition to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 100.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1575,8 +1575,8 @@ class AsyncIVSRealTimeClient:
         """<p>Gets summary information about all EncoderConfigurations in your account, in the AWS region where the API request is processed.</p>
 
         Args:
-            next_token: <p>The first encoder configuration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 100.</p>
+            next_token (str, optional): <p>The first encoder configuration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 100.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1663,10 +1663,10 @@ class AsyncIVSRealTimeClient:
         """<p>Lists all IngestConfigurations in your account, in the AWS region where the API request is processed.</p>
 
         Args:
-            filter_by_stage_arn: <p>Filters the response list to match the specified stage ARN. Only one filter (by stage ARN or by state) can be used at a time.</p>
-            filter_by_state: <p>Filters the response list to match the specified state. Only one filter (by stage ARN or by state) can be used at a time.</p>
-            next_token: <p>The first IngestConfiguration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            filter_by_stage_arn (str, optional): <p>Filters the response list to match the specified stage ARN. Only one filter (by stage ARN or by state) can be used at a time.</p>
+            filter_by_state (str, optional): <p>Filters the response list to match the specified state. Only one filter (by stage ARN or by state) can be used at a time.</p>
+            next_token (str, optional): <p>The first IngestConfiguration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1761,11 +1761,11 @@ class AsyncIVSRealTimeClient:
         """<p>Lists events for a specified participant that occurred during a specified stage session.</p>
 
         Args:
-            stage_arn: <p>Stage ARN.</p>
-            session_id: <p>ID of a session within the stage.</p>
-            participant_id: <p>Unique identifier for this participant. This is assigned by IVS and returned by <a>CreateParticipantToken</a>.</p>
-            next_token: <p>The first participant event to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            stage_arn (str): <p>Stage ARN.</p>
+            session_id (str): <p>ID of a session within the stage.</p>
+            participant_id (str): <p>Unique identifier for this participant. This is assigned by IVS and returned by <a>CreateParticipantToken</a>.</p>
+            next_token (str, optional): <p>The first participant event to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1855,10 +1855,10 @@ class AsyncIVSRealTimeClient:
         """<p>Lists all the replicas for a participant from a source stage.</p>
 
         Args:
-            source_stage_arn: <p>ARN of the stage where the participant is publishing.</p>
-            participant_id: <p>Participant ID of the publisher that has been replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed">create a self signed token</a>.</p>
-            next_token: <p>The first participant to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            source_stage_arn (str): <p>ARN of the stage where the participant is publishing.</p>
+            participant_id (str): <p>Participant ID of the publisher that has been replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed">create a self signed token</a>.</p>
+            next_token (str, optional): <p>The first participant to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -1959,14 +1959,14 @@ class AsyncIVSRealTimeClient:
         """<p>Lists all participants in a specified stage session.</p>
 
         Args:
-            stage_arn: <p>Stage ARN.</p>
-            session_id: <p>ID of the session within the stage.</p>
-            filter_by_user_id: <p>Filters the response list to match the specified user ID. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request. A <code>userId</code> is a customer-assigned name to help identify the token; this can be used to link a participant to a user in the customer’s own systems.</p>
-            filter_by_published: <p>Filters the response list to only show participants who published during the stage session. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
-            filter_by_state: <p>Filters the response list to only show participants in the specified state. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
-            next_token: <p>The first participant to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
-            filter_by_recording_state: <p>Filters the response list to only show participants with the specified recording state. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
+            stage_arn (str): <p>Stage ARN.</p>
+            session_id (str): <p>ID of the session within the stage.</p>
+            filter_by_user_id (str, optional): <p>Filters the response list to match the specified user ID. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request. A <code>userId</code> is a customer-assigned name to help identify the token; this can be used to link a participant to a user in the customer’s own systems.</p>
+            filter_by_published (bool, optional): <p>Filters the response list to only show participants who published during the stage session. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
+            filter_by_state (str, optional): <p>Filters the response list to only show participants in the specified state. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
+            next_token (str, optional): <p>The first participant to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
+            filter_by_recording_state (str, optional): <p>Filters the response list to only show participants with the specified recording state. Only one of <code>filterByUserId</code>, <code>filterByPublished</code>, <code>filterByState</code>, or <code>filterByRecordingState</code> can be provided per request.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2073,8 +2073,8 @@ class AsyncIVSRealTimeClient:
         """<p>Gets summary information about all public keys in your account, in the AWS region where the API request is processed.</p>
 
         Args:
-            next_token: <p>The first public key to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            next_token (str, optional): <p>The first public key to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2154,8 +2154,8 @@ class AsyncIVSRealTimeClient:
         """<p>Gets summary information about all stages in your account, in the AWS region where the API request is processed.</p>
 
         Args:
-            next_token: <p>The first stage to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            next_token (str, optional): <p>The first stage to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2239,9 +2239,9 @@ class AsyncIVSRealTimeClient:
         """<p>Gets all sessions for a specified stage.</p>
 
         Args:
-            stage_arn: <p>Stage ARN.</p>
-            next_token: <p>The first stage session to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of results to return. Default: 50.</p>
+            stage_arn (str): <p>Stage ARN.</p>
+            next_token (str, optional): <p>The first stage session to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of results to return. Default: 50.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2323,8 +2323,8 @@ class AsyncIVSRealTimeClient:
         """<p>Gets summary information about all storage configurations in your account, in the AWS region where the API request is processed.</p>
 
         Args:
-            next_token: <p>The first storage configuration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of storage configurations to return. Default: your service quota or 100, whichever is smaller.</p>
+            next_token (str, optional): <p>The first storage configuration to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of storage configurations to return. Default: your service quota or 100, whichever is smaller.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2400,7 +2400,7 @@ class AsyncIVSRealTimeClient:
         """<p>Gets information about AWS tags for the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be retrieved. The ARN must be URL-encoded.</p>
+            resource_arn (str): <p>The ARN of the resource to be retrieved. The ARN must be URL-encoded.</p>
 
         Raises:
             capo_ivs_realtime.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of request.</p>
@@ -2448,7 +2448,7 @@ class AsyncIVSRealTimeClient:
         """<p>Revokes the specified connection token so that it can no longer connect to a stage. This operation disconnects any participant currently connected with the revoked token.</p>
 
         Args:
-            token_id: <p>The ID of the connection token to revoke.</p>
+            token_id (str): <p>The ID of the connection token to revoke.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2504,11 +2504,11 @@ class AsyncIVSRealTimeClient:
         """<p>Starts a Composition from a stage based on the configuration provided in the request.</p> <p>A Composition is an ephemeral resource that exists after this operation returns successfully. Composition stops and the resource is deleted:</p> <ul> <li> <p>When <a>StopComposition</a> is called.</p> </li> <li> <p>After a 1-minute timeout, when all participants are disconnected from the stage.</p> </li> <li> <p>After a 1-minute timeout, if there are no participants in the stage when StartComposition is called.</p> </li> <li> <p>When broadcasting to the IVS channel fails and all retries are exhausted.</p> </li> <li> <p>When broadcasting is disconnected and all attempts to reconnect are exhausted.</p> </li> </ul>
 
         Args:
-            stage_arn: <p>ARN of the stage to be used for compositing.</p>
-            idempotency_token: <p>Idempotency token.</p>
-            layout: <p>Layout object to configure composition parameters.</p>
-            destinations: <p>Array of destination configuration.</p>
-            tags: <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            stage_arn (str): <p>ARN of the stage to be used for compositing.</p>
+            idempotency_token (str, optional): <p>Idempotency token.</p>
+            layout (capo_ivs_realtime.types.layout_configuration.LayoutConfiguration, optional): <p>Layout object to configure composition parameters.</p>
+            destinations (list[capo_ivs_realtime.types.destination_configuration.DestinationConfiguration]): <p>Array of destination configuration.</p>
+            tags (dict[str, str], optional): <p>Tags attached to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2576,11 +2576,11 @@ class AsyncIVSRealTimeClient:
         """<p>Starts replicating a publishing participant from a source stage to a destination stage.</p>
 
         Args:
-            source_stage_arn: <p>ARN of the stage where the participant is publishing.</p>
-            destination_stage_arn: <p>ARN of the stage to which the participant will be replicated.</p>
-            participant_id: <p>Participant ID of the publisher that will be replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed">create a self signed token</a>. </p>
-            reconnect_window_seconds: <p>If the participant disconnects and then reconnects within the specified interval, replication will continue to be <code>ACTIVE</code>. Default: 0.</p>
-            attributes: <p>Application-provided attributes to set on the replicated participant in the destination stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p> <p>These attributes are merged with any attributes set for this participant when creating the token. If there is overlap in keys, the values in these attributes are replaced.</p>
+            source_stage_arn (str): <p>ARN of the stage where the participant is publishing.</p>
+            destination_stage_arn (str): <p>ARN of the stage to which the participant will be replicated.</p>
+            participant_id (str): <p>Participant ID of the publisher that will be replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed">create a self signed token</a>. </p>
+            reconnect_window_seconds (int, optional): <p>If the participant disconnects and then reconnects within the specified interval, replication will continue to be <code>ACTIVE</code>. Default: 0.</p>
+            attributes (dict[str, str], optional): <p>Application-provided attributes to set on the replicated participant in the destination stage. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total. <i>This field is exposed to all stage participants and should not be used for personally identifying, confidential, or sensitive information.</i> </p> <p>These attributes are merged with any attributes set for this participant when creating the token. If there is overlap in keys, the values in these attributes are replaced.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2638,7 +2638,7 @@ class AsyncIVSRealTimeClient:
         """<p>Stops and deletes a Composition resource. Any broadcast from the Composition resource is stopped.</p>
 
         Args:
-            arn: <p>ARN of the Composition.</p>
+            arn (str): <p>ARN of the Composition.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2691,9 +2691,9 @@ class AsyncIVSRealTimeClient:
         """<p>Stops a replicated participant session.</p>
 
         Args:
-            source_stage_arn: <p>ARN of the stage where the participant is publishing.</p>
-            destination_stage_arn: <p>ARN of the stage where the participant has been replicated.</p>
-            participant_id: <p>Participant ID of the publisher that has been replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed"> create a self signed token</a>.</p>
+            source_stage_arn (str): <p>ARN of the stage where the participant is publishing.</p>
+            destination_stage_arn (str): <p>ARN of the stage where the participant has been replicated.</p>
+            participant_id (str): <p>Participant ID of the publisher that has been replicated. This is assigned by IVS and returned by <a>CreateParticipantToken</a> or the <code>jti</code> (JWT ID) used to <a href="https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-distribute-tokens.html#getting-started-distribute-tokens-self-signed"> create a self signed token</a>.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2745,8 +2745,8 @@ class AsyncIVSRealTimeClient:
         """<p>Adds or updates tags for the AWS resource with the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be tagged. The ARN must be URL-encoded.</p>
-            tags: <p>Array of tags to be added or updated. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            resource_arn (str): <p>The ARN of the resource to be tagged. The ARN must be URL-encoded.</p>
+            tags (dict[str, str]): <p>Array of tags to be added or updated. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of request.</p>
@@ -2796,8 +2796,8 @@ class AsyncIVSRealTimeClient:
         """<p>Removes tags from the resource with the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be untagged. The ARN must be URL-encoded.</p>
-            tag_keys: <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
+            resource_arn (str): <p>The ARN of the resource to be untagged. The ARN must be URL-encoded.</p>
+            tag_keys (list[str]): <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging AWS Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivs_realtime.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of request.</p>
@@ -2852,9 +2852,9 @@ class AsyncIVSRealTimeClient:
         """<p>Updates a specified IngestConfiguration. Only the stage ARN attached to the IngestConfiguration can be updated. An IngestConfiguration that is active cannot be updated.</p>
 
         Args:
-            arn: <p>ARN of the IngestConfiguration, for which the related stage ARN needs to be updated.</p>
-            stage_arn: <p>Stage ARN that needs to be updated.</p>
-            redundant_ingest: <p>Indicates whether redundant ingest is enabled for the ingest configuration. Default: <code>false</code>. </p>
+            arn (str): <p>ARN of the IngestConfiguration, for which the related stage ARN needs to be updated.</p>
+            stage_arn (str, optional): <p>Stage ARN that needs to be updated.</p>
+            redundant_ingest (bool, optional): <p>Indicates whether redundant ingest is enabled for the ingest configuration. Default: <code>false</code>. </p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -2922,9 +2922,9 @@ class AsyncIVSRealTimeClient:
         """<p>Updates a stage’s configuration.</p>
 
         Args:
-            arn: <p>ARN of the stage to be updated.</p>
-            name: <p>Name of the stage to be updated.</p>
-            auto_participant_recording_configuration: <p>Configuration object for individual participant recording, to attach to the stage. Note that this cannot be updated while recording is active.</p>
+            arn (str): <p>ARN of the stage to be updated.</p>
+            name (str, optional): <p>Name of the stage to be updated.</p>
+            auto_participant_recording_configuration (capo_ivs_realtime.types.auto_participant_recording_configuration.AutoParticipantRecordingConfiguration, optional): <p>Configuration object for individual participant recording, to attach to the stage. Note that this cannot be updated while recording is active.</p>
 
         Raises:
             capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

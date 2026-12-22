@@ -78,12 +78,12 @@ class RetrievalInstructionResource:
         """<p>Creates a new retrieval instruction. The retrieval instruction is usable once its status becomes ACTIVE. Use GetRetrievalInstruction to check whether it is ready.</p>
 
         Args:
-            client_token: <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
-            name: <p>Specifies the name of the retrieval instruction.</p>
-            instruction: <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
-            description: <p>Specifies a description of the retrieval instruction.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
-            tags: <p>Tags for the retrieval instruction.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
+            name (str): <p>Specifies the name of the retrieval instruction.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
+            description (str, optional): <p>Specifies a description of the retrieval instruction.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
+            tags (dict[str, str], optional): <p>Tags for the retrieval instruction.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -169,8 +169,8 @@ class RetrievalInstructionResource:
         """<p>Gets a retrieval instruction. Also used to poll the terminal reporting of an asynchronous create or update.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to get.</p>
-            retrieval_instruction_version: <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to get.</p>
+            retrieval_instruction_version (str, optional): <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -235,9 +235,9 @@ class RetrievalInstructionResource:
         """<p>Updates the content of a retrieval instruction. The update is processed asynchronously; the stored content is a candidate until content review passes, and the served content does not change while the update is in flight. The service rejects the request with ConflictException while lastTransitionStatus is CREATING or UPDATING.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to update.</p>
-            instruction: <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
-            description: <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to update.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
+            description (str, optional): <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -316,8 +316,8 @@ class RetrievalInstructionResource:
         """<p>Deletes a retrieval instruction or a single version of it. Omit retrievalInstructionVersion to delete the retrieval instruction itself; the service rejects that request with ConflictException while the retrieval instruction has versions or while lastTransitionStatus is CREATING or UPDATING. Specify retrievalInstructionVersion to delete only that version; the retrieval instruction and its other versions are unaffected.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to delete.</p>
-            retrieval_instruction_version: <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to delete.</p>
+            retrieval_instruction_version (str, optional): <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -375,9 +375,9 @@ class RetrievalInstructionResource:
         """<p>Lists the retrieval instructions in the caller's account. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            status: <p>Return only instructions with this availability status.</p>
-            max_results: <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructions response.</p>
+            status (capo_bedrock_agent.types.retrieval_instruction_status.RetrievalInstructionStatus, optional): <p>Return only instructions with this availability status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -445,9 +445,9 @@ class RetrievalInstructionResource:
         """<p>Creates an immutable numbered version from the retrieval instruction's current reviewed content. The service creates the version synchronously.</p> <p>The service numbers versions from 1 and assigns them in order, never reusing a number.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to version.</p>
-            description: <p>A description of this version. Independent of the retrieval instruction's own description.</p>
-            client_token: <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to version.</p>
+            description (str, optional): <p>A description of this version. Independent of the retrieval instruction's own description.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -530,9 +530,9 @@ class RetrievalInstructionResource:
         """<p>Lists the numbered versions of a retrieval instruction, newest first. DRAFT is not listed; read it with GetRetrievalInstruction without retrievalInstructionVersion. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction whose versions to list.</p>
-            max_results: <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction whose versions to list.</p>
+            max_results (int, optional): <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -601,12 +601,12 @@ class AsyncRetrievalInstructionResource:
         """<p>Creates a new retrieval instruction. The retrieval instruction is usable once its status becomes ACTIVE. Use GetRetrievalInstruction to check whether it is ready.</p>
 
         Args:
-            client_token: <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
-            name: <p>Specifies the name of the retrieval instruction.</p>
-            instruction: <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
-            description: <p>Specifies a description of the retrieval instruction.</p>
-            customer_encryption_key_arn: <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
-            tags: <p>Tags for the retrieval instruction.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried create return the existing resource rather than a second one. The window is 8 hours.</p>
+            name (str): <p>Specifies the name of the retrieval instruction.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The instruction content, as a set of named fields. Get does not return this field until the create review passes.</p>
+            description (str, optional): <p>Specifies a description of the retrieval instruction.</p>
+            customer_encryption_key_arn (str, optional): <p>The Amazon Resource Name (ARN) of a customer managed AWS Key Management Service (AWS KMS) key used to encrypt the instruction content at rest. If you omit it, the service uses an AWS owned key. You fix the key at create and cannot change it later.</p>
+            tags (dict[str, str], optional): <p>Tags for the retrieval instruction.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -693,8 +693,8 @@ class AsyncRetrievalInstructionResource:
         """<p>Gets a retrieval instruction. Also used to poll the terminal reporting of an asynchronous create or update.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to get.</p>
-            retrieval_instruction_version: <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to get.</p>
+            retrieval_instruction_version (str, optional): <p>The version to return: a version number, or DRAFT for the retrieval instruction's current reviewed content. When omitted, DRAFT is used. This default is permanent: omitting retrievalInstructionVersion will never resolve to a numbered version.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -760,9 +760,9 @@ class AsyncRetrievalInstructionResource:
         """<p>Updates the content of a retrieval instruction. The update is processed asynchronously; the stored content is a candidate until content review passes, and the served content does not change while the update is in flight. The service rejects the request with ConflictException while lastTransitionStatus is CREATING or UPDATING.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to update.</p>
-            instruction: <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
-            description: <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to update.</p>
+            instruction (capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent): <p>The replacement instruction content. This is a full replacement of all four fields, not a patch. During UPDATING, Get continues to return the previously-served content until the update review passes.</p>
+            description (str, optional): <p>A replacement description; applied together with the content when the review passes. Omit to clear.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -842,8 +842,8 @@ class AsyncRetrievalInstructionResource:
         """<p>Deletes a retrieval instruction or a single version of it. Omit retrievalInstructionVersion to delete the retrieval instruction itself; the service rejects that request with ConflictException while the retrieval instruction has versions or while lastTransitionStatus is CREATING or UPDATING. Specify retrievalInstructionVersion to delete only that version; the retrieval instruction and its other versions are unaffected.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to delete.</p>
-            retrieval_instruction_version: <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to delete.</p>
+            retrieval_instruction_version (str, optional): <p>The version to delete. Omit this field to delete the retrieval instruction itself, which you can do only when it has no versions; while any version exists the service rejects the request with ConflictException. You cannot delete DRAFT on its own; deleting the retrieval instruction removes it.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -902,9 +902,9 @@ class AsyncRetrievalInstructionResource:
         """<p>Lists the retrieval instructions in the caller's account. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            status: <p>Return only instructions with this availability status.</p>
-            max_results: <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructions response.</p>
+            status (capo_bedrock_agent.types.retrieval_instruction_status.RetrievalInstructionStatus, optional): <p>Return only instructions with this availability status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page. The effective upper bound is enforced service-side.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -973,9 +973,9 @@ class AsyncRetrievalInstructionResource:
         """<p>Creates an immutable numbered version from the retrieval instruction's current reviewed content. The service creates the version synchronously.</p> <p>The service numbers versions from 1 and assigns them in order, never reusing a number.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction to version.</p>
-            description: <p>A description of this version. Independent of the retrieval instruction's own description.</p>
-            client_token: <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction to version.</p>
+            description (str, optional): <p>A description of this version. Independent of the retrieval instruction's own description.</p>
+            client_token (str, optional): <p>A caller-supplied token that makes a retried call return the version created by the first call rather than a second version. The window is 8 hours.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -1059,9 +1059,9 @@ class AsyncRetrievalInstructionResource:
         """<p>Lists the numbered versions of a retrieval instruction, newest first. DRAFT is not listed; read it with GetRetrievalInstruction without retrievalInstructionVersion. Results are paginated. Use the nextToken parameter to retrieve additional results.</p>
 
         Args:
-            retrieval_instruction_id: <p>The identifier of the retrieval instruction whose versions to list.</p>
-            max_results: <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
-            next_token: <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
+            retrieval_instruction_id (str): <p>The identifier of the retrieval instruction whose versions to list.</p>
+            max_results (int, optional): <p>Specifies the maximum number of versions to return in a single page. The service enforces the effective upper bound.</p>
+            next_token (str, optional): <p>The pagination token from a previous ListRetrievalInstructionVersions response.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

@@ -55,8 +55,8 @@ class DataExport:
         """<p>Creates a data export and specifies the data query, the delivery preference, and any optional resource tags.</p> <p>A <code>DataQuery</code> consists of both a <code>QueryStatement</code> and <code>TableConfigurations</code>.</p> <p>The <code>QueryStatement</code> is an SQL statement. Data Exports only supports a limited subset of the SQL syntax. For more information on the SQL syntax that is supported, see <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html">Data query</a>. To view the available tables and columns, see the <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html">Data Exports table dictionary</a>.</p> <p>The <code>TableConfigurations</code> is a collection of specified <code>TableProperties</code> for the table being queried in the <code>QueryStatement</code>. TableProperties are additional configurations you can provide to change the data and schema of a table. Each table can have different TableProperties. However, tables are not required to have any TableProperties. Each table property has a default value that it assumes if not specified. For more information on table configurations, see <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html">Data query</a>. To view the table properties available for each table, see the <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html">Data Exports table dictionary</a> or use the <code>ListTables</code> API to get a response of all tables and their available properties.</p>
 
         Args:
-            export: <p>The details of the export, including data query, name, description, and destination configuration.</p>
-            resource_tags: <p>An optional list of tags to associate with the specified export. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
+            export (capo_bcm_data_exports.types.export.Export): <p>The details of the export, including data query, name, description, and destination configuration.</p>
+            resource_tags (list[capo_bcm_data_exports.types.resource_tag.ResourceTag], optional): <p>An optional list of tags to associate with the specified export. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
 
         Raises:
             capo_bcm_data_exports.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -107,7 +107,7 @@ class DataExport:
         """<p>Views the definition of an existing data export.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -156,8 +156,8 @@ class DataExport:
         """<p>Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
-            export: <p>The name and query details for the export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
+            export (capo_bcm_data_exports.types.export.Export): <p>The name and query details for the export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -206,7 +206,7 @@ class DataExport:
         """<p>Deletes an existing data export.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -259,8 +259,8 @@ class DataExport:
         """<p>Lists all data export definitions.</p>
 
         Args:
-            max_results: <p>The maximum number of objects that are returned for the request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of objects that are returned for the request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -317,8 +317,8 @@ class AsyncDataExport:
         """<p>Creates a data export and specifies the data query, the delivery preference, and any optional resource tags.</p> <p>A <code>DataQuery</code> consists of both a <code>QueryStatement</code> and <code>TableConfigurations</code>.</p> <p>The <code>QueryStatement</code> is an SQL statement. Data Exports only supports a limited subset of the SQL syntax. For more information on the SQL syntax that is supported, see <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html">Data query</a>. To view the available tables and columns, see the <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html">Data Exports table dictionary</a>.</p> <p>The <code>TableConfigurations</code> is a collection of specified <code>TableProperties</code> for the table being queried in the <code>QueryStatement</code>. TableProperties are additional configurations you can provide to change the data and schema of a table. Each table can have different TableProperties. However, tables are not required to have any TableProperties. Each table property has a default value that it assumes if not specified. For more information on table configurations, see <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html">Data query</a>. To view the table properties available for each table, see the <a href="https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html">Data Exports table dictionary</a> or use the <code>ListTables</code> API to get a response of all tables and their available properties.</p>
 
         Args:
-            export: <p>The details of the export, including data query, name, description, and destination configuration.</p>
-            resource_tags: <p>An optional list of tags to associate with the specified export. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
+            export (capo_bcm_data_exports.types.export.Export): <p>The details of the export, including data query, name, description, and destination configuration.</p>
+            resource_tags (list[capo_bcm_data_exports.types.resource_tag.ResourceTag], optional): <p>An optional list of tags to associate with the specified export. Each tag consists of a key and a value, and each key must be unique for the resource.</p>
 
         Raises:
             capo_bcm_data_exports.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -370,7 +370,7 @@ class AsyncDataExport:
         """<p>Views the definition of an existing data export.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -420,8 +420,8 @@ class AsyncDataExport:
         """<p>Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
-            export: <p>The name and query details for the export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
+            export (capo_bcm_data_exports.types.export.Export): <p>The name and query details for the export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -471,7 +471,7 @@ class AsyncDataExport:
         """<p>Deletes an existing data export.</p>
 
         Args:
-            export_arn: <p>The Amazon Resource Name (ARN) for this export.</p>
+            export_arn (str): <p>The Amazon Resource Name (ARN) for this export.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
@@ -525,8 +525,8 @@ class AsyncDataExport:
         """<p>Lists all data export definitions.</p>
 
         Args:
-            max_results: <p>The maximum number of objects that are returned for the request.</p>
-            next_token: <p>The token to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of objects that are returned for the request.</p>
+            next_token (str, optional): <p>The token to retrieve the next set of results.</p>
 
         Raises:
             capo_bcm_data_exports.errors.internal_server_exception.InternalServerException: <p>An error on the server occurred during the processing of your request. Try again later.</p>

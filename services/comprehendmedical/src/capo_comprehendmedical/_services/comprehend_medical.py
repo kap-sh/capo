@@ -233,7 +233,7 @@ class ComprehendMedicalClient:
         """<p>Gets the properties associated with a medical entities detection job. Use this operation to get the status of a detection job.</p>
 
         Args:
-            job_id: <p>The identifier that Amazon Comprehend Medical generated for the job. The <code>StartEntitiesDetectionV2Job</code> operation returns this identifier in its response.</p>
+            job_id (str): <p>The identifier that Amazon Comprehend Medical generated for the job. The <code>StartEntitiesDetectionV2Job</code> operation returns this identifier in its response.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -292,7 +292,7 @@ class ComprehendMedicalClient:
         """<p>Gets the properties associated with an InferICD10CM job. Use this operation to get the status of an inference job.</p>
 
         Args:
-            job_id: <p>The identifier that Amazon Comprehend Medical generated for the job. <code>The StartICD10CMInferenceJob</code> operation returns this identifier in its response.</p>
+            job_id (str): <p>The identifier that Amazon Comprehend Medical generated for the job. <code>The StartICD10CMInferenceJob</code> operation returns this identifier in its response.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -351,7 +351,7 @@ class ComprehendMedicalClient:
         """<p>Gets the properties associated with a protected health information (PHI) detection job. Use this operation to get the status of a detection job.</p>
 
         Args:
-            job_id: <p>The identifier that Amazon Comprehend Medical generated for the job. The <code>StartPHIDetectionJob</code> operation returns this identifier in its response.</p>
+            job_id (str): <p>The identifier that Amazon Comprehend Medical generated for the job. The <code>StartPHIDetectionJob</code> operation returns this identifier in its response.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -410,7 +410,7 @@ class ComprehendMedicalClient:
         """<p>Gets the properties associated with an InferRxNorm job. Use this operation to get the status of an inference job.</p>
 
         Args:
-            job_id: <p>The identifier that Amazon Comprehend Medical generated for the job. The StartRxNormInferenceJob operation returns this identifier in its response.</p>
+            job_id (str): <p>The identifier that Amazon Comprehend Medical generated for the job. The StartRxNormInferenceJob operation returns this identifier in its response.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -469,7 +469,7 @@ class ComprehendMedicalClient:
         """<p> Gets the properties associated with an InferSNOMEDCT job. Use this operation to get the status of an inference job. </p>
 
         Args:
-            job_id: <p> The identifier that Amazon Comprehend Medical generated for the job. The StartSNOMEDCTInferenceJob operation returns this identifier in its response. </p>
+            job_id (str): <p> The identifier that Amazon Comprehend Medical generated for the job. The StartSNOMEDCTInferenceJob operation returns this identifier in its response. </p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -528,7 +528,7 @@ class ComprehendMedicalClient:
         """<p>The <code>DetectEntities</code> operation is deprecated. You should use the <a>DetectEntitiesV2</a> operation instead.</p> <p>Inspects the clinical text for a variety of medical entities and returns specific information about them such as entity category, location, and confidence score on that information.</p>
 
         Args:
-            text: <p> A UTF-8 text string containing the clinical content being examined for entities.</p>
+            text (str): <p> A UTF-8 text string containing the clinical content being examined for entities.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -589,7 +589,7 @@ class ComprehendMedicalClient:
         """<p>Inspects the clinical text for a variety of medical entities and returns specific information about them such as entity category, location, and confidence score on that information. Amazon Comprehend Medical only detects medical entities in English language texts.</p> <p>The <code>DetectEntitiesV2</code> operation replaces the <a>DetectEntities</a> operation. This new action uses a different model for determining the entities in your medical text and changes the way that some entities are returned in the output. You should use the <code>DetectEntitiesV2</code> operation in all new applications.</p> <p>The <code>DetectEntitiesV2</code> operation returns the <code>Acuity</code> and <code>Direction</code> entities as attributes instead of types. </p>
 
         Args:
-            text: <p>A UTF-8 string containing the clinical content being examined for entities.</p>
+            text (str): <p>A UTF-8 string containing the clinical content being examined for entities.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -650,7 +650,7 @@ class ComprehendMedicalClient:
         """<p>Inspects the clinical text for protected health information (PHI) entities and returns the entity category, location, and confidence score for each entity. Amazon Comprehend Medical only detects entities in English language texts.</p>
 
         Args:
-            text: <p>A UTF-8 text string containing the clinical content being examined for PHI entities.</p>
+            text (str): <p>A UTF-8 text string containing the clinical content being examined for PHI entities.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -711,7 +711,7 @@ class ComprehendMedicalClient:
         """<p>InferICD10CM detects medical conditions as entities listed in a patient record and links those entities to normalized concept identifiers in the ICD-10-CM knowledge base from the Centers for Disease Control. Amazon Comprehend Medical only detects medical entities in English language texts. </p>
 
         Args:
-            text: <p>The input text used for analysis.</p>
+            text (str): <p>The input text used for analysis.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -772,7 +772,7 @@ class ComprehendMedicalClient:
         """<p>InferRxNorm detects medications as entities listed in a patient record and links to the normalized concept identifiers in the RxNorm database from the National Library of Medicine. Amazon Comprehend Medical only detects medical entities in English language texts. </p>
 
         Args:
-            text: <p>The input text used for analysis.</p>
+            text (str): <p>The input text used for analysis.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -833,7 +833,7 @@ class ComprehendMedicalClient:
         """<p> InferSNOMEDCT detects possible medical concepts as entities and links them to codes from the Systematized Nomenclature of Medicine, Clinical Terms (SNOMED-CT) ontology</p>
 
         Args:
-            text: <p>The input text to be analyzed using InferSNOMEDCT.</p>
+            text (str): <p>The input text to be analyzed using InferSNOMEDCT.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -900,9 +900,9 @@ class ComprehendMedicalClient:
         """<p>Gets a list of medical entity detection jobs that you have submitted.</p>
 
         Args:
-            filter: <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of results to return in each page. The default is 100.</p>
+            filter (capo_comprehendmedical.types.comprehend_medical_async_job_filter.ComprehendMedicalAsyncJobFilter, optional): <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page. The default is 100.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -971,9 +971,9 @@ class ComprehendMedicalClient:
         """<p>Gets a list of InferICD10CM jobs that you have submitted.</p>
 
         Args:
-            filter: <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of results to return in each page. The default is 100.</p>
+            filter (capo_comprehendmedical.types.comprehend_medical_async_job_filter.ComprehendMedicalAsyncJobFilter, optional): <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page. The default is 100.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1042,9 +1042,9 @@ class ComprehendMedicalClient:
         """<p>Gets a list of protected health information (PHI) detection jobs you have submitted.</p>
 
         Args:
-            filter: <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of results to return in each page. The default is 100.</p>
+            filter (capo_comprehendmedical.types.comprehend_medical_async_job_filter.ComprehendMedicalAsyncJobFilter, optional): <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of results to return in each page. The default is 100.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1113,9 +1113,9 @@ class ComprehendMedicalClient:
         """<p>Gets a list of InferRxNorm jobs that you have submitted.</p>
 
         Args:
-            filter: <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>Identifies the next page of results to return.</p>
+            filter (capo_comprehendmedical.types.comprehend_medical_async_job_filter.ComprehendMedicalAsyncJobFilter, optional): <p>Filters the jobs that are returned. You can filter jobs based on their names, status, or the date and time that they were submitted. You can only set one filter at a time.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>Identifies the next page of results to return.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1184,8 +1184,8 @@ class ComprehendMedicalClient:
         """<p> Gets a list of InferSNOMEDCT jobs a user has submitted. </p>
 
         Args:
-            next_token: <p> Identifies the next page of InferSNOMEDCT results to return. </p>
-            max_results: <p> The maximum number of results to return in each page. The default is 100. </p>
+            next_token (str, optional): <p> Identifies the next page of InferSNOMEDCT results to return. </p>
+            max_results (int, optional): <p> The maximum number of results to return in each page. The default is 100. </p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1256,13 +1256,13 @@ class ComprehendMedicalClient:
         """<p>Starts an asynchronous medical entity detection job for a collection of documents. Use the <code>DescribeEntitiesDetectionV2Job</code> operation to track the status of a job.</p>
 
         Args:
-            input_data_config: <p>The input configuration that specifies the format and location of the input data for the job.</p>
-            output_data_config: <p>The output configuration that specifies where to send the output files.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med">Role-Based Permissions Required for Asynchronous Operations</a>.</p>
-            job_name: <p>The identifier of the job.</p>
-            client_request_token: <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one for you.</p>
-            kms_key: <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
-            language_code: <p>The language of the input documents. All documents must be in the same language. Amazon Comprehend Medical processes files in US English (en).</p>
+            input_data_config (capo_comprehendmedical.types.input_data_config.InputDataConfig): <p>The input configuration that specifies the format and location of the input data for the job.</p>
+            output_data_config (capo_comprehendmedical.types.output_data_config.OutputDataConfig): <p>The output configuration that specifies where to send the output files.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med">Role-Based Permissions Required for Asynchronous Operations</a>.</p>
+            job_name (str, optional): <p>The identifier of the job.</p>
+            client_request_token (str, optional): <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one for you.</p>
+            kms_key (str, optional): <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
+            language_code (capo_comprehendmedical.types.language_code.LanguageCode): <p>The language of the input documents. All documents must be in the same language. Amazon Comprehend Medical processes files in US English (en).</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1339,13 +1339,13 @@ class ComprehendMedicalClient:
         """<p>Starts an asynchronous job to detect medical conditions and link them to the ICD-10-CM ontology. Use the <code>DescribeICD10CMInferenceJob</code> operation to track the status of a job.</p>
 
         Args:
-            input_data_config: <p>Specifies the format and location of the input data for the job.</p>
-            output_data_config: <p>Specifies where to send the output files.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
-            job_name: <p>The identifier of the job.</p>
-            client_request_token: <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
-            kms_key: <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
-            language_code: <p>The language of the input documents. All documents must be in the same language.</p>
+            input_data_config (capo_comprehendmedical.types.input_data_config.InputDataConfig): <p>Specifies the format and location of the input data for the job.</p>
+            output_data_config (capo_comprehendmedical.types.output_data_config.OutputDataConfig): <p>Specifies where to send the output files.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
+            job_name (str, optional): <p>The identifier of the job.</p>
+            client_request_token (str, optional): <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
+            kms_key (str, optional): <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
+            language_code (capo_comprehendmedical.types.language_code.LanguageCode): <p>The language of the input documents. All documents must be in the same language.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1422,13 +1422,13 @@ class ComprehendMedicalClient:
         """<p>Starts an asynchronous job to detect protected health information (PHI). Use the <code>DescribePHIDetectionJob</code> operation to track the status of a job.</p>
 
         Args:
-            input_data_config: <p>Specifies the format and location of the input data for the job.</p>
-            output_data_config: <p>Specifies where to send the output files.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
-            job_name: <p>The identifier of the job.</p>
-            client_request_token: <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
-            kms_key: <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
-            language_code: <p>The language of the input documents. All documents must be in the same language.</p>
+            input_data_config (capo_comprehendmedical.types.input_data_config.InputDataConfig): <p>Specifies the format and location of the input data for the job.</p>
+            output_data_config (capo_comprehendmedical.types.output_data_config.OutputDataConfig): <p>Specifies where to send the output files.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
+            job_name (str, optional): <p>The identifier of the job.</p>
+            client_request_token (str, optional): <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
+            kms_key (str, optional): <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
+            language_code (capo_comprehendmedical.types.language_code.LanguageCode): <p>The language of the input documents. All documents must be in the same language.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1505,13 +1505,13 @@ class ComprehendMedicalClient:
         """<p>Starts an asynchronous job to detect medication entities and link them to the RxNorm ontology. Use the <code>DescribeRxNormInferenceJob</code> operation to track the status of a job.</p>
 
         Args:
-            input_data_config: <p>Specifies the format and location of the input data for the job.</p>
-            output_data_config: <p>Specifies where to send the output files.</p>
-            data_access_role_arn: <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
-            job_name: <p>The identifier of the job.</p>
-            client_request_token: <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
-            kms_key: <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
-            language_code: <p>The language of the input documents. All documents must be in the same language.</p>
+            input_data_config (capo_comprehendmedical.types.input_data_config.InputDataConfig): <p>Specifies the format and location of the input data for the job.</p>
+            output_data_config (capo_comprehendmedical.types.output_data_config.OutputDataConfig): <p>Specifies where to send the output files.</p>
+            data_access_role_arn (str): <p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/access-control-managing-permissions-med.html#auth-role-permissions-med"> Role-Based Permissions Required for Asynchronous Operations</a>.</p>
+            job_name (str, optional): <p>The identifier of the job.</p>
+            client_request_token (str, optional): <p>A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one.</p>
+            kms_key (str, optional): <p>An AWS Key Management Service key to encrypt your output files. If you do not specify a key, the files are written in plain text.</p>
+            language_code (capo_comprehendmedical.types.language_code.LanguageCode): <p>The language of the input documents. All documents must be in the same language.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1588,11 +1588,11 @@ class ComprehendMedicalClient:
         """<p> Starts an asynchronous job to detect medical concepts and link them to the SNOMED-CT ontology. Use the DescribeSNOMEDCTInferenceJob operation to track the status of a job. </p>
 
         Args:
-            data_access_role_arn: <p> The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. </p>
-            job_name: <p> The user generated name the asynchronous InferSNOMEDCT job. </p>
-            client_request_token: <p> A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one. </p>
-            kms_key: <p> An AWS Key Management Service key used to encrypt your output files. If you do not specify a key, the files are written in plain text. </p>
-            language_code: <p> The language of the input documents. All documents must be in the same language. </p>
+            data_access_role_arn (str): <p> The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that grants Amazon Comprehend Medical read access to your input data. </p>
+            job_name (str, optional): <p> The user generated name the asynchronous InferSNOMEDCT job. </p>
+            client_request_token (str, optional): <p> A unique identifier for the request. If you don't set the client request token, Amazon Comprehend Medical generates one. </p>
+            kms_key (str, optional): <p> An AWS Key Management Service key used to encrypt your output files. If you do not specify a key, the files are written in plain text. </p>
+            language_code (capo_comprehendmedical.types.language_code.LanguageCode): <p> The language of the input documents. All documents must be in the same language. </p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1661,7 +1661,7 @@ class ComprehendMedicalClient:
         """<p>Stops a medical entities detection job in progress.</p>
 
         Args:
-            job_id: <p>The identifier of the medical entities job to stop.</p>
+            job_id (str): <p>The identifier of the medical entities job to stop.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1719,7 +1719,7 @@ class ComprehendMedicalClient:
         """<p>Stops an InferICD10CM inference job in progress.</p>
 
         Args:
-            job_id: <p>The identifier of the job.</p>
+            job_id (str): <p>The identifier of the job.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1777,7 +1777,7 @@ class ComprehendMedicalClient:
         """<p>Stops a protected health information (PHI) detection job in progress.</p>
 
         Args:
-            job_id: <p>The identifier of the PHI detection job to stop.</p>
+            job_id (str): <p>The identifier of the PHI detection job to stop.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1835,7 +1835,7 @@ class ComprehendMedicalClient:
         """<p>Stops an InferRxNorm inference job in progress.</p>
 
         Args:
-            job_id: <p>The identifier of the job.</p>
+            job_id (str): <p>The identifier of the job.</p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>
@@ -1893,7 +1893,7 @@ class ComprehendMedicalClient:
         """<p> Stops an InferSNOMEDCT inference job in progress. </p>
 
         Args:
-            job_id: <p> The job id of the asynchronous InferSNOMEDCT job to be stopped. </p>
+            job_id (str): <p> The job id of the asynchronous InferSNOMEDCT job to be stopped. </p>
 
         Raises:
             capo_comprehendmedical.errors.internal_server_exception.InternalServerException: <p> An internal server error occurred. Retry your request. </p>

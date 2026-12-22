@@ -187,9 +187,9 @@ class AutoScalingPlansClient:
         """<p>Creates a scaling plan. </p>
 
         Args:
-            scaling_plan_name: <p>The name of the scaling plan. Names cannot contain vertical bars, colons, or forward slashes.</p>
-            application_source: <p>A CloudFormation stack or set of tags. You can create one scaling plan per application source.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ApplicationSource.html">ApplicationSource</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
-            scaling_instructions: <p>The scaling instructions.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ScalingInstruction.html">ScalingInstruction</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
+            scaling_plan_name (str): <p>The name of the scaling plan. Names cannot contain vertical bars, colons, or forward slashes.</p>
+            application_source (capo_auto_scaling_plans.types.application_source.ApplicationSource): <p>A CloudFormation stack or set of tags. You can create one scaling plan per application source.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ApplicationSource.html">ApplicationSource</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
+            scaling_instructions (list[capo_auto_scaling_plans.types.scaling_instruction.ScalingInstruction]): <p>The scaling instructions.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ScalingInstruction.html">ScalingInstruction</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException: <p>Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.</p>
@@ -240,8 +240,8 @@ class AutoScalingPlansClient:
         """<p>Deletes the specified scaling plan.</p> <p>Deleting a scaling plan deletes the underlying <a>ScalingInstruction</a> for all of the scalable resources that are covered by the plan.</p> <p>If the plan has launched resources or has scaling activities in progress, you must delete those resources separately.</p>
 
         Args:
-            scaling_plan_name: <p>The name of the scaling plan.</p>
-            scaling_plan_version: <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
+            scaling_plan_name (str): <p>The name of the scaling plan.</p>
+            scaling_plan_version (int): <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException: <p>Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.</p>
@@ -297,10 +297,10 @@ class AutoScalingPlansClient:
         """<p>Describes the scalable resources in the specified scaling plan.</p>
 
         Args:
-            scaling_plan_name: <p>The name of the scaling plan.</p>
-            scaling_plan_version: <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
-            max_results: <p>The maximum number of scalable resources to return. The value must be between 1 and 50. The default value is 50.</p>
-            next_token: <p>The token for the next set of results.</p>
+            scaling_plan_name (str): <p>The name of the scaling plan.</p>
+            scaling_plan_version (int): <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
+            max_results (int, optional): <p>The maximum number of scalable resources to return. The value must be between 1 and 50. The default value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException: <p>Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.</p>
@@ -367,11 +367,11 @@ class AutoScalingPlansClient:
         """<p>Describes one or more of your scaling plans.</p>
 
         Args:
-            scaling_plan_names: <p>The names of the scaling plans (up to 10). If you specify application sources, you cannot specify scaling plan names.</p>
-            scaling_plan_version: <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p> <note> <p>If you specify a scaling plan version, you must also specify a scaling plan name.</p> </note>
-            application_sources: <p>The sources for the applications (up to 10). If you specify scaling plan names, you cannot specify application sources.</p>
-            max_results: <p>The maximum number of scalable resources to return. This value can be between 1 and 50. The default value is 50.</p>
-            next_token: <p>The token for the next set of results.</p>
+            scaling_plan_names (list[str], optional): <p>The names of the scaling plans (up to 10). If you specify application sources, you cannot specify scaling plan names.</p>
+            scaling_plan_version (int, optional): <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p> <note> <p>If you specify a scaling plan version, you must also specify a scaling plan name.</p> </note>
+            application_sources (list[capo_auto_scaling_plans.types.application_source.ApplicationSource], optional): <p>The sources for the applications (up to 10). If you specify scaling plan names, you cannot specify application sources.</p>
+            max_results (int, optional): <p>The maximum number of scalable resources to return. This value can be between 1 and 50. The default value is 50.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException: <p>Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.</p>
@@ -434,14 +434,14 @@ class AutoScalingPlansClient:
         """<p>Retrieves the forecast data for a scalable resource.</p> <p>Capacity forecasts are represented as predicted values, or data points, that are calculated using historical data points from a specified CloudWatch load metric. Data points are available for up to 56 days. </p>
 
         Args:
-            scaling_plan_name: <p>The name of the scaling plan.</p>
-            scaling_plan_version: <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
-            service_namespace: <p>The namespace of the AWS service. The only valid value is <code>autoscaling</code>. </p>
-            resource_id: <p>The ID of the resource. This string consists of a prefix (<code>autoScalingGroup</code>) followed by the name of a specified Auto Scaling group (<code>my-asg</code>). Example: <code>autoScalingGroup/my-asg</code>. </p>
-            scalable_dimension: <p>The scalable dimension for the resource. The only valid value is <code>autoscaling:autoScalingGroup:DesiredCapacity</code>. </p>
-            forecast_data_type: <p>The type of forecast data to get.</p> <ul> <li> <p> <code>LoadForecast</code>: The load metric forecast. </p> </li> <li> <p> <code>CapacityForecast</code>: The capacity forecast. </p> </li> <li> <p> <code>ScheduledActionMinCapacity</code>: The minimum capacity for each scheduled scaling action. This data is calculated as the larger of two values: the capacity forecast or the minimum capacity in the scaling instruction.</p> </li> <li> <p> <code>ScheduledActionMaxCapacity</code>: The maximum capacity for each scheduled scaling action. The calculation used is determined by the predictive scaling maximum capacity behavior setting in the scaling instruction.</p> </li> </ul>
-            start_time: <p>The inclusive start time of the time range for the forecast data to get. The date and time can be at most 56 days before the current date and time. </p>
-            end_time: <p>The exclusive end time of the time range for the forecast data to get. The maximum time duration between the start and end time is seven days. </p> <p>Although this parameter can accept a date and time that is more than two days in the future, the availability of forecast data has limits. AWS Auto Scaling only issues forecasts for periods of two days in advance.</p>
+            scaling_plan_name (str): <p>The name of the scaling plan.</p>
+            scaling_plan_version (int): <p>The version number of the scaling plan. Currently, the only valid value is <code>1</code>.</p>
+            service_namespace (capo_auto_scaling_plans.types.service_namespace.ServiceNamespace): <p>The namespace of the AWS service. The only valid value is <code>autoscaling</code>. </p>
+            resource_id (str): <p>The ID of the resource. This string consists of a prefix (<code>autoScalingGroup</code>) followed by the name of a specified Auto Scaling group (<code>my-asg</code>). Example: <code>autoScalingGroup/my-asg</code>. </p>
+            scalable_dimension (capo_auto_scaling_plans.types.scalable_dimension.ScalableDimension): <p>The scalable dimension for the resource. The only valid value is <code>autoscaling:autoScalingGroup:DesiredCapacity</code>. </p>
+            forecast_data_type (capo_auto_scaling_plans.types.forecast_data_type.ForecastDataType): <p>The type of forecast data to get.</p> <ul> <li> <p> <code>LoadForecast</code>: The load metric forecast. </p> </li> <li> <p> <code>CapacityForecast</code>: The capacity forecast. </p> </li> <li> <p> <code>ScheduledActionMinCapacity</code>: The minimum capacity for each scheduled scaling action. This data is calculated as the larger of two values: the capacity forecast or the minimum capacity in the scaling instruction.</p> </li> <li> <p> <code>ScheduledActionMaxCapacity</code>: The maximum capacity for each scheduled scaling action. The calculation used is determined by the predictive scaling maximum capacity behavior setting in the scaling instruction.</p> </li> </ul>
+            start_time (datetime.datetime): <p>The inclusive start time of the time range for the forecast data to get. The date and time can be at most 56 days before the current date and time. </p>
+            end_time (datetime.datetime): <p>The exclusive end time of the time range for the forecast data to get. The maximum time duration between the start and end time is seven days. </p> <p>Although this parameter can accept a date and time that is more than two days in the future, the availability of forecast data has limits. AWS Auto Scaling only issues forecasts for periods of two days in advance.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.internal_service_exception.InternalServiceException: <p>The service encountered an internal error.</p>
@@ -501,10 +501,10 @@ class AutoScalingPlansClient:
         """<p>Updates the specified scaling plan.</p> <p>You cannot update a scaling plan if it is in the process of being created, updated, or deleted.</p>
 
         Args:
-            scaling_plan_name: <p>The name of the scaling plan.</p>
-            scaling_plan_version: <p>The version number of the scaling plan. The only valid value is <code>1</code>. Currently, you cannot have multiple scaling plan versions.</p>
-            application_source: <p>A CloudFormation stack or set of tags.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ApplicationSource.html">ApplicationSource</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
-            scaling_instructions: <p>The scaling instructions.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ScalingInstruction.html">ScalingInstruction</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
+            scaling_plan_name (str): <p>The name of the scaling plan.</p>
+            scaling_plan_version (int): <p>The version number of the scaling plan. The only valid value is <code>1</code>. Currently, you cannot have multiple scaling plan versions.</p>
+            application_source (capo_auto_scaling_plans.types.application_source.ApplicationSource, optional): <p>A CloudFormation stack or set of tags.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ApplicationSource.html">ApplicationSource</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
+            scaling_instructions (list[capo_auto_scaling_plans.types.scaling_instruction.ScalingInstruction], optional): <p>The scaling instructions.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ScalingInstruction.html">ScalingInstruction</a> in the <i>AWS Auto Scaling API Reference</i>.</p>
 
         Raises:
             capo_auto_scaling_plans.errors.concurrent_update_exception.ConcurrentUpdateException: <p>Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.</p>

@@ -41,8 +41,8 @@ class ServiceSyncBlockerResource:
         """<p>Get detailed data for the service sync blocker summary.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
-            service_instance_name: <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
+            service_instance_name (str, optional): <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -94,8 +94,8 @@ class ServiceSyncBlockerResource:
         """<p>Update the service sync blocker by resolving it.</p>
 
         Args:
-            id: <p>The ID of the service sync blocker.</p>
-            resolved_reason: <p>The reason the service sync blocker was resolved.</p>
+            id (str): <p>The ID of the service sync blocker.</p>
+            resolved_reason (str): <p>The reason the service sync blocker was resolved.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -154,8 +154,8 @@ class AsyncServiceSyncBlockerResource:
         """<p>Get detailed data for the service sync blocker summary.</p>
 
         Args:
-            service_name: <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
-            service_instance_name: <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
+            service_name (str): <p>The name of the service that you want to get the service sync blocker summary for. If given only the service name, all instances are blocked.</p>
+            service_instance_name (str, optional): <p>The name of the service instance that you want to get the service sync blocker summary for. If given bothe the instance name and the service name, only the instance is blocked.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -208,8 +208,8 @@ class AsyncServiceSyncBlockerResource:
         """<p>Update the service sync blocker by resolving it.</p>
 
         Args:
-            id: <p>The ID of the service sync blocker.</p>
-            resolved_reason: <p>The reason the service sync blocker was resolved.</p>
+            id (str): <p>The ID of the service sync blocker.</p>
+            resolved_reason (str): <p>The reason the service sync blocker was resolved.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

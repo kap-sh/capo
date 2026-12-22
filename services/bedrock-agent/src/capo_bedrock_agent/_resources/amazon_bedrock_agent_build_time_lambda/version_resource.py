@@ -51,9 +51,9 @@ class VersionResource:
         """<p>Deletes a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the version belongs to.</p>
-            agent_version: <p>The version of the agent to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            agent_id (str): <p>The unique identifier of the agent that the version belongs to.</p>
+            agent_version (str): <p>The version of the agent to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -107,8 +107,8 @@ class VersionResource:
         """<p>Gets details about a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_version: <p>The version of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_version (str): <p>The version of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -170,9 +170,9 @@ class VersionResource:
         """<p>Lists the versions of an agent and information about each version.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -232,9 +232,9 @@ class AsyncVersionResource:
         """<p>Deletes a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent that the version belongs to.</p>
-            agent_version: <p>The version of the agent to delete.</p>
-            skip_resource_in_use_check: <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
+            agent_id (str): <p>The unique identifier of the agent that the version belongs to.</p>
+            agent_version (str): <p>The version of the agent to delete.</p>
+            skip_resource_in_use_check (bool, optional): <p>By default, this value is <code>false</code> and deletion is stopped if the resource is in use. If you set it to <code>true</code>, the resource will be deleted even if the resource is in use.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -289,8 +289,8 @@ class AsyncVersionResource:
         """<p>Gets details about a version of an agent.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            agent_version: <p>The version of the agent.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            agent_version (str): <p>The version of the agent.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -353,9 +353,9 @@ class AsyncVersionResource:
         """<p>Lists the versions of an agent and information about each version.</p>
 
         Args:
-            agent_id: <p>The unique identifier of the agent.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            agent_id (str): <p>The unique identifier of the agent.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

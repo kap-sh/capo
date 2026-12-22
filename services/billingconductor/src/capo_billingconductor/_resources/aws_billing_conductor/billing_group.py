@@ -79,13 +79,13 @@ class BillingGroup:
         """<p> Creates a billing group that resembles a consolidated billing family that Amazon Web Services charges, based off of the predefined pricing plan computation. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The billing group name. The names must be unique. </p>
-            account_grouping: <p> The set of accounts that will be under the billing group. The set of accounts resemble the linked accounts in a consolidated billing family. </p>
-            computation_preference: <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
-            primary_account_id: <p> The account ID that serves as the main account in a billing group. </p>
-            description: <p>The description of the billing group. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a billing group. This feature isn't available during the beta. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The billing group name. The names must be unique. </p>
+            account_grouping (capo_billingconductor.types.account_grouping.AccountGrouping): <p> The set of accounts that will be under the billing group. The set of accounts resemble the linked accounts in a consolidated billing family. </p>
+            computation_preference (capo_billingconductor.types.computation_preference.ComputationPreference): <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
+            primary_account_id (str, optional): <p> The account ID that serves as the main account in a billing group. </p>
+            description (str, optional): <p>The description of the billing group. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a billing group. This feature isn't available during the beta. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -173,12 +173,12 @@ class BillingGroup:
         """<p>This updates an existing billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group being updated. </p>
-            name: <p>The name of the billing group. The names must be unique to each billing group. </p>
-            status: <p>The status of the billing group. Only one of the valid values can be used. </p>
-            computation_preference: <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
-            description: <p>A description of the billing group. </p>
-            account_grouping: <p>Specifies if the billing group has automatic account association (<code>AutoAssociate</code>) enabled.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group being updated. </p>
+            name (str, optional): <p>The name of the billing group. The names must be unique to each billing group. </p>
+            status (capo_billingconductor.types.billing_group_status.BillingGroupStatus, optional): <p>The status of the billing group. Only one of the valid values can be used. </p>
+            computation_preference (capo_billingconductor.types.computation_preference.ComputationPreference, optional): <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
+            description (str, optional): <p>A description of the billing group. </p>
+            account_grouping (capo_billingconductor.types.update_billing_group_account_grouping.UpdateBillingGroupAccountGrouping, optional): <p>Specifies if the billing group has automatic account association (<code>AutoAssociate</code>) enabled.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -263,7 +263,7 @@ class BillingGroup:
         """<p> Deletes a billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group that you're deleting.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group that you're deleting.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -322,10 +322,10 @@ class BillingGroup:
         """<p>A paginated call to retrieve a list of billing groups for the given billing period. If you don't provide a billing group, the current billing period is used.</p>
 
         Args:
-            billing_period: <p>The preferred billing period to get billing groups. </p>
-            max_results: <p>The maximum number of billing groups to retrieve. </p>
-            next_token: <p>The pagination token that's used on subsequent calls to get billing groups. </p>
-            filters: <p>A <code>ListBillingGroupsFilter</code> that specifies the billing group and pricing plan to retrieve billing group information. </p>
+            billing_period (str, optional): <p>The preferred billing period to get billing groups. </p>
+            max_results (int, optional): <p>The maximum number of billing groups to retrieve. </p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent calls to get billing groups. </p>
+            filters (capo_billingconductor.types.list_billing_groups_filter.ListBillingGroupsFilter, optional): <p>A <code>ListBillingGroupsFilter</code> that specifies the billing group and pricing plan to retrieve billing group information. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -395,8 +395,8 @@ class BillingGroup:
         """<p>Connects an array of account IDs in a consolidated billing family to a predefined billing group. The account IDs must be a part of the consolidated billing family during the current month, and not already associated with another billing group. The maximum number of accounts that can be associated in one call is 30. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the billing group that associates the array of account IDs. </p>
-            account_ids: <p> The associating array of account IDs. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the billing group that associates the array of account IDs. </p>
+            account_ids (list[str]): <p> The associating array of account IDs. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -449,8 +449,8 @@ class BillingGroup:
         """<p>Removes the specified list of account IDs from the given billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group that the array of account IDs will disassociate from. </p>
-            account_ids: <p>The array of account IDs to disassociate. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group that the array of account IDs will disassociate from. </p>
+            account_ids (list[str]): <p>The array of account IDs to disassociate. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -518,13 +518,13 @@ class AsyncBillingGroup:
         """<p> Creates a billing group that resembles a consolidated billing family that Amazon Web Services charges, based off of the predefined pricing plan computation. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The billing group name. The names must be unique. </p>
-            account_grouping: <p> The set of accounts that will be under the billing group. The set of accounts resemble the linked accounts in a consolidated billing family. </p>
-            computation_preference: <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
-            primary_account_id: <p> The account ID that serves as the main account in a billing group. </p>
-            description: <p>The description of the billing group. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a billing group. This feature isn't available during the beta. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The billing group name. The names must be unique. </p>
+            account_grouping (capo_billingconductor.types.account_grouping.AccountGrouping): <p> The set of accounts that will be under the billing group. The set of accounts resemble the linked accounts in a consolidated billing family. </p>
+            computation_preference (capo_billingconductor.types.computation_preference.ComputationPreference): <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
+            primary_account_id (str, optional): <p> The account ID that serves as the main account in a billing group. </p>
+            description (str, optional): <p>The description of the billing group. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a billing group. This feature isn't available during the beta. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -613,12 +613,12 @@ class AsyncBillingGroup:
         """<p>This updates an existing billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group being updated. </p>
-            name: <p>The name of the billing group. The names must be unique to each billing group. </p>
-            status: <p>The status of the billing group. Only one of the valid values can be used. </p>
-            computation_preference: <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
-            description: <p>A description of the billing group. </p>
-            account_grouping: <p>Specifies if the billing group has automatic account association (<code>AutoAssociate</code>) enabled.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group being updated. </p>
+            name (str, optional): <p>The name of the billing group. The names must be unique to each billing group. </p>
+            status (capo_billingconductor.types.billing_group_status.BillingGroupStatus, optional): <p>The status of the billing group. Only one of the valid values can be used. </p>
+            computation_preference (capo_billingconductor.types.computation_preference.ComputationPreference, optional): <p> The preferences and settings that will be used to compute the Amazon Web Services charges for a billing group. </p>
+            description (str, optional): <p>A description of the billing group. </p>
+            account_grouping (capo_billingconductor.types.update_billing_group_account_grouping.UpdateBillingGroupAccountGrouping, optional): <p>Specifies if the billing group has automatic account association (<code>AutoAssociate</code>) enabled.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -704,7 +704,7 @@ class AsyncBillingGroup:
         """<p> Deletes a billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group that you're deleting.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group that you're deleting.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -764,10 +764,10 @@ class AsyncBillingGroup:
         """<p>A paginated call to retrieve a list of billing groups for the given billing period. If you don't provide a billing group, the current billing period is used.</p>
 
         Args:
-            billing_period: <p>The preferred billing period to get billing groups. </p>
-            max_results: <p>The maximum number of billing groups to retrieve. </p>
-            next_token: <p>The pagination token that's used on subsequent calls to get billing groups. </p>
-            filters: <p>A <code>ListBillingGroupsFilter</code> that specifies the billing group and pricing plan to retrieve billing group information. </p>
+            billing_period (str, optional): <p>The preferred billing period to get billing groups. </p>
+            max_results (int, optional): <p>The maximum number of billing groups to retrieve. </p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent calls to get billing groups. </p>
+            filters (capo_billingconductor.types.list_billing_groups_filter.ListBillingGroupsFilter, optional): <p>A <code>ListBillingGroupsFilter</code> that specifies the billing group and pricing plan to retrieve billing group information. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -838,8 +838,8 @@ class AsyncBillingGroup:
         """<p>Connects an array of account IDs in a consolidated billing family to a predefined billing group. The account IDs must be a part of the consolidated billing family during the current month, and not already associated with another billing group. The maximum number of accounts that can be associated in one call is 30. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the billing group that associates the array of account IDs. </p>
-            account_ids: <p> The associating array of account IDs. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the billing group that associates the array of account IDs. </p>
+            account_ids (list[str]): <p> The associating array of account IDs. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -893,8 +893,8 @@ class AsyncBillingGroup:
         """<p>Removes the specified list of account IDs from the given billing group. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the billing group that the array of account IDs will disassociate from. </p>
-            account_ids: <p>The array of account IDs to disassociate. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the billing group that the array of account IDs will disassociate from. </p>
+            account_ids (list[str]): <p>The array of account IDs to disassociate. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

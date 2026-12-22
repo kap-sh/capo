@@ -234,7 +234,7 @@ class AsyncMPAClient:
         """<p>Returns details for the version of a policy. Policies define the permissions for team resources.</p>
 
         Args:
-            policy_version_arn: <p>Amazon Resource Name (ARN) for the policy.</p>
+            policy_version_arn (str): <p>Amazon Resource Name (ARN) for the policy.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -294,9 +294,9 @@ class AsyncMPAClient:
         """<p>Returns details about a policy for a resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) for the resource.</p>
-            policy_name: <p>Name of the policy.</p>
-            policy_type: <p>The type of policy.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) for the resource.</p>
+            policy_name (str): <p>Name of the policy.</p>
+            policy_type (capo_mpa.types.policy_type.PolicyType): <p>The type of policy.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -357,8 +357,8 @@ class AsyncMPAClient:
         """<p>Returns a list of policies. Policies define the permissions for team resources.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -433,9 +433,9 @@ class AsyncMPAClient:
         """<p>Returns a list of the versions for policies. Policies define the permissions for team resources.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
-            policy_arn: <p>Amazon Resource Name (ARN) for the policy.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            policy_arn (str): <p>Amazon Resource Name (ARN) for the policy.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -515,9 +515,9 @@ class AsyncMPAClient:
         """<p>Returns a list of policies for a resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) for the resource.</p>
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) for the resource.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -595,7 +595,7 @@ class AsyncMPAClient:
         """<p>Returns a list of the tags for a resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) for the resource.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) for the resource.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -656,8 +656,8 @@ class AsyncMPAClient:
         """<p>Creates or updates a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) for the resource you want to tag.</p>
-            tags: <p>Tags that you have added to the specified resource.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) for the resource you want to tag.</p>
+            tags (dict[str, str]): <p>Tags that you have added to the specified resource.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -718,8 +718,8 @@ class AsyncMPAClient:
         """<p>Removes a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. </p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) for the resource you want to untag.</p>
-            tag_keys: <p>Array of tag key-value pairs that you want to untag.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) for the resource you want to untag.</p>
+            tag_keys (list[str]): <p>Array of tag key-value pairs that you want to untag.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -784,13 +784,13 @@ class AsyncMPAClient:
         """<p>Creates a new approval team. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Approval team</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services populates this field.</p> <note> <p> <b>What is idempotency?</b> </p> <p>When you make a mutating API request, the request typically returns a result before the operation's asynchronous workflows have completed. Operations might also time out or encounter other server issues before they complete, even though the request has already returned a result. This could make it difficult to determine whether the request succeeded or not, and could lead to multiple retries to ensure that the operation completes successfully. However, if the original request and the subsequent retries are successful, the operation is completed multiple times. This means that you might create more resources than you intended.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p> </note>
-            approval_strategy: <p>An <code>ApprovalStrategy</code> object. Contains details for how the team grants approval.</p>
-            approvers: <p>An array of <code>ApprovalTeamRequesterApprovers</code> objects. Contains details for the approvers in the team.</p>
-            description: <p>Description for the team.</p>
-            policies: <p>An array of <code>PolicyReference</code> objects. Contains a list of policies that define the permissions for team resources.</p>
-            name: <p>Name of the team.</p>
-            tags: <p>Tags you want to attach to the team.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services populates this field.</p> <note> <p> <b>What is idempotency?</b> </p> <p>When you make a mutating API request, the request typically returns a result before the operation's asynchronous workflows have completed. Operations might also time out or encounter other server issues before they complete, even though the request has already returned a result. This could make it difficult to determine whether the request succeeded or not, and could lead to multiple retries to ensure that the operation completes successfully. However, if the original request and the subsequent retries are successful, the operation is completed multiple times. This means that you might create more resources than you intended.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p> </note>
+            approval_strategy (capo_mpa.types.approval_strategy.ApprovalStrategy): <p>An <code>ApprovalStrategy</code> object. Contains details for how the team grants approval.</p>
+            approvers (list[capo_mpa.types.approval_team_request_approver.ApprovalTeamRequestApprover]): <p>An array of <code>ApprovalTeamRequesterApprovers</code> objects. Contains details for the approvers in the team.</p>
+            description (str): <p>Description for the team.</p>
+            policies (list[capo_mpa.types.policy_reference.PolicyReference]): <p>An array of <code>PolicyReference</code> objects. Contains a list of policies that define the permissions for team resources.</p>
+            name (str): <p>Name of the team.</p>
+            tags (dict[str, str], optional): <p>Tags you want to attach to the team.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -858,7 +858,7 @@ class AsyncMPAClient:
         """<p>Returns details for an approval team.</p>
 
         Args:
-            arn: <p>Amazon Resource Name (ARN) for the team.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the team.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -924,11 +924,11 @@ class AsyncMPAClient:
         """<p>Updates an approval team. You can request to update the team description, approval threshold, and approvers in the team.</p> <note> <p> <b>Updates require team approval</b> </p> <p>Updates to an active team must be approved by the team.</p> </note>
 
         Args:
-            approval_strategy: <p>An <code>ApprovalStrategy</code> object. Contains details for how the team grants approval.</p>
-            approvers: <p>An array of <code>ApprovalTeamRequestApprover</code> objects. Contains details for the approvers in the team.</p>
-            description: <p>Description for the team.</p>
-            arn: <p>Amazon Resource Name (ARN) for the team.</p>
-            update_actions: <p>A list of <code>UpdateAction</code> to perform when updating the team.</p>
+            approval_strategy (capo_mpa.types.approval_strategy.ApprovalStrategy, optional): <p>An <code>ApprovalStrategy</code> object. Contains details for how the team grants approval.</p>
+            approvers (list[capo_mpa.types.approval_team_request_approver.ApprovalTeamRequestApprover], optional): <p>An array of <code>ApprovalTeamRequestApprover</code> objects. Contains details for the approvers in the team.</p>
+            description (str, optional): <p>Description for the team.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the team.</p>
+            update_actions (list[capo_mpa.types.update_action.UpdateAction], optional): <p>A list of <code>UpdateAction</code> to perform when updating the team.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -997,8 +997,8 @@ class AsyncMPAClient:
         """<p>Deletes an inactive approval team. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-health.html">Team health</a> in the <i>Multi-party approval User Guide</i>.</p> <p>You can also use this operation to delete a team draft. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/update-team.html#update-team-draft-status">Interacting with drafts</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            arn: <p>Amaazon Resource Name (ARN) for the team.</p>
-            version_id: <p>Version ID for the team.</p>
+            arn (str): <p>Amaazon Resource Name (ARN) for the team.</p>
+            version_id (str): <p>Version ID for the team.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1051,8 +1051,8 @@ class AsyncMPAClient:
         """<p>Returns a list of approval teams.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1134,8 +1134,8 @@ class AsyncMPAClient:
         """<p>Starts the deletion process for an active approval team.</p> <note> <p> <b>Deletions require team approval</b> </p> <p>Requests to delete an active team must be approved by the team.</p> </note>
 
         Args:
-            pending_window_days: <p>Number of days between when the team approves the delete request and when the team is deleted.</p>
-            arn: <p>Amazon Resource Name (ARN) for the team.</p>
+            pending_window_days (int, optional): <p>Number of days between when the team approves the delete request and when the team is deleted.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the team.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1191,8 +1191,8 @@ class AsyncMPAClient:
         """<p>Starts a baseline session for specified approvers on an <code>ACTIVE</code> approval team.</p>
 
         Args:
-            arn: <p>Amazon Resource Name (ARN) for the approval team.</p>
-            approver_ids: <p>Array of approver IDs.</p>
+            arn (str): <p>Amazon Resource Name (ARN) for the approval team.</p>
+            approver_ids (list[str], optional): <p>Array of approver IDs.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1246,9 +1246,9 @@ class AsyncMPAClient:
         """<p>Creates a new identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            identity_source_parameters: <p>A <code> IdentitySourceParameters</code> object. Contains details for the resource that provides identities to the identity source. For example, an IAM Identity Center instance.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services populates this field.</p> <note> <p> <b>What is idempotency?</b> </p> <p>When you make a mutating API request, the request typically returns a result before the operation's asynchronous workflows have completed. Operations might also time out or encounter other server issues before they complete, even though the request has already returned a result. This could make it difficult to determine whether the request succeeded or not, and could lead to multiple retries to ensure that the operation completes successfully. However, if the original request and the subsequent retries are successful, the operation is completed multiple times. This means that you might create more resources than you intended.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p> </note>
-            tags: <p>Tag you want to attach to the identity source.</p>
+            identity_source_parameters (capo_mpa.types.identity_source_parameters.IdentitySourceParameters): <p>A <code> IdentitySourceParameters</code> object. Contains details for the resource that provides identities to the identity source. For example, an IAM Identity Center instance.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services populates this field.</p> <note> <p> <b>What is idempotency?</b> </p> <p>When you make a mutating API request, the request typically returns a result before the operation's asynchronous workflows have completed. Operations might also time out or encounter other server issues before they complete, even though the request has already returned a result. This could make it difficult to determine whether the request succeeded or not, and could lead to multiple retries to ensure that the operation completes successfully. However, if the original request and the subsequent retries are successful, the operation is completed multiple times. This means that you might create more resources than you intended.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p> </note>
+            tags (dict[str, str], optional): <p>Tag you want to attach to the identity source.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1313,7 +1313,7 @@ class AsyncMPAClient:
         """<p>Returns details for an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            identity_source_arn: <p>Amazon Resource Name (ARN) for the identity source.</p>
+            identity_source_arn (str): <p>Amazon Resource Name (ARN) for the identity source.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1363,7 +1363,7 @@ class AsyncMPAClient:
         """<p>Deletes an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            identity_source_arn: <p>Amazon Resource Name (ARN) for identity source.</p>
+            identity_source_arn (str): <p>Amazon Resource Name (ARN) for identity source.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1412,8 +1412,8 @@ class AsyncMPAClient:
         """<p>Returns a list of identity sources. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1486,7 +1486,7 @@ class AsyncMPAClient:
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1544,7 +1544,7 @@ class AsyncMPAClient:
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -1598,10 +1598,10 @@ class AsyncMPAClient:
         """<p>Returns a list of approval sessions. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            approval_team_arn: <p>Amazon Resource Name (ARN) for the approval team.</p>
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
-            filters: <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
+            approval_team_arn (str): <p>Amazon Resource Name (ARN) for the approval team.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            filters (list[capo_mpa.types.filter.Filter], optional): <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>

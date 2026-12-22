@@ -342,8 +342,8 @@ class AuditManagerClient:
         """<p> Associates an evidence folder to an assessment report in an Audit Manager assessment. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            evidence_folder_id: <p> The identifier for the folder that the evidence is stored in. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            evidence_folder_id (str): <p> The identifier for the folder that the evidence is stored in. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -395,9 +395,9 @@ class AuditManagerClient:
         """<p> Associates a list of evidence to an assessment report in an Audit Manager assessment. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            evidence_folder_id: <p> The identifier for the folder that the evidence is stored in. </p>
-            evidence_ids: <p> The list of evidence identifiers. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            evidence_folder_id (str): <p> The identifier for the folder that the evidence is stored in. </p>
+            evidence_ids (list[str]): <p> The list of evidence identifiers. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -448,8 +448,8 @@ class AuditManagerClient:
         """<p> Creates a batch of delegations for an assessment in Audit Manager. </p>
 
         Args:
-            create_delegation_requests: <p> The API request to batch create delegations in Audit Manager. </p>
-            assessment_id: <p> The identifier for the assessment. </p>
+            create_delegation_requests (list[capo_auditmanager.types.create_delegation_request.CreateDelegationRequest]): <p> The API request to batch create delegations in Audit Manager. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -522,8 +522,8 @@ class AuditManagerClient:
         """<p> Deletes a batch of delegations for an assessment in Audit Manager. </p>
 
         Args:
-            delegation_ids: <p> The identifiers for the delegations. </p>
-            assessment_id: <p> The identifier for the assessment. </p>
+            delegation_ids (list[str]): <p> The identifiers for the delegations. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -586,9 +586,9 @@ class AuditManagerClient:
         """<p> Disassociates a list of evidence from an assessment report in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            evidence_folder_id: <p> The identifier for the folder that the evidence is stored in. </p>
-            evidence_ids: <p> The list of evidence identifiers. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            evidence_folder_id (str): <p> The identifier for the folder that the evidence is stored in. </p>
+            evidence_ids (list[str]): <p> The list of evidence identifiers. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -642,10 +642,10 @@ class AuditManagerClient:
         """<p>Adds one or more pieces of evidence to a control in an Audit Manager assessment. </p> <p>You can import manual evidence from any S3 bucket by specifying the S3 URI of the object. You can also upload a file from your browser, or enter plain text in response to a risk assessment question. </p> <p>The following restrictions apply to this action:</p> <ul> <li> <p> <code>manualEvidence</code> can be only one of the following: <code>evidenceFileName</code>, <code>s3ResourcePath</code>, or <code>textResponse</code> </p> </li> <li> <p>Maximum size of an individual evidence file: 100 MB</p> </li> <li> <p>Number of daily manual evidence uploads per control: 100</p> </li> <li> <p>Supported file formats: See <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i> </p> </li> </ul> <p>For more information about Audit Manager service restrictions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/service-quotas.html">Quotas and restrictions for Audit Manager</a>.</p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            control_set_id: <p> The identifier for the control set. </p>
-            control_id: <p> The identifier for the control. </p>
-            manual_evidence: <p> The list of manual evidence objects. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            control_set_id (str): <p> The identifier for the control set. </p>
+            control_id (str): <p> The identifier for the control. </p>
+            manual_evidence (list[capo_auditmanager.types.manual_evidence.ManualEvidence]): <p> The list of manual evidence objects. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -728,12 +728,12 @@ class AuditManagerClient:
         """<p> Creates an assessment in Audit Manager. </p>
 
         Args:
-            name: <p> The name of the assessment to be created. </p>
-            description: <p> The optional description of the assessment to be created. </p>
-            assessment_reports_destination: <p> The assessment report storage destination for the assessment that's being created. </p>
-            roles: <p> The list of roles for the assessment. </p>
-            framework_id: <p> The identifier for the framework that the assessment will be created from. </p>
-            tags: <p> The tags that are associated with the assessment. </p>
+            name (str): <p> The name of the assessment to be created. </p>
+            description (str, optional): <p> The optional description of the assessment to be created. </p>
+            assessment_reports_destination (capo_auditmanager.types.assessment_reports_destination.AssessmentReportsDestination): <p> The assessment report storage destination for the assessment that's being created. </p>
+            roles (list[capo_auditmanager.types.role.Role]): <p> The list of roles for the assessment. </p>
+            framework_id (str): <p> The identifier for the framework that the assessment will be created from. </p>
+            tags (dict[str, str], optional): <p> The tags that are associated with the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -822,11 +822,11 @@ class AuditManagerClient:
         """<p> Creates a custom framework in Audit Manager. </p>
 
         Args:
-            name: <p> The name of the new custom framework. </p>
-            description: <p> An optional description for the new custom framework. </p>
-            compliance_type: <p> The compliance type that the new custom framework supports, such as CIS or HIPAA. </p>
-            control_sets: <p> The control sets that are associated with the framework. </p> <note> <p>The <code>Controls</code> object returns a partial response when called through Framework APIs. For a complete <code>Controls</code> object, use <code>GetControl</code>.</p> </note>
-            tags: <p> The tags that are associated with the framework. </p>
+            name (str): <p> The name of the new custom framework. </p>
+            description (str, optional): <p> An optional description for the new custom framework. </p>
+            compliance_type (str, optional): <p> The compliance type that the new custom framework supports, such as CIS or HIPAA. </p>
+            control_sets (list[capo_auditmanager.types.create_assessment_framework_control_set.CreateAssessmentFrameworkControlSet]): <p> The control sets that are associated with the framework. </p> <note> <p>The <code>Controls</code> object returns a partial response when called through Framework APIs. For a complete <code>Controls</code> object, use <code>GetControl</code>.</p> </note>
+            tags (dict[str, str], optional): <p> The tags that are associated with the framework. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -912,10 +912,10 @@ class AuditManagerClient:
         """<p> Creates an assessment report for the specified assessment. </p>
 
         Args:
-            name: <p> The name of the new assessment report. </p>
-            description: <p> The description of the assessment report. </p>
-            assessment_id: <p> The identifier for the assessment. </p>
-            query_statement: <p>A SQL statement that represents an evidence finder query.</p> <p>Provide this parameter when you want to generate an assessment report from the results of an evidence finder search query. When you use this parameter, Audit Manager generates a one-time report using only the evidence from the query output. This report does not include any assessment evidence that was manually <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/generate-assessment-report.html#generate-assessment-report-include-evidence">added to a report using the console</a>, or <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_BatchAssociateAssessmentReportEvidence.html">associated with a report using the API</a>. </p> <p>To use this parameter, the <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_EvidenceFinderEnablement.html#auditmanager-Type-EvidenceFinderEnablement-enablementStatus">enablementStatus</a> of evidence finder must be <code>ENABLED</code>. </p> <p> For examples and help resolving <code>queryStatement</code> validation exceptions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/evidence-finder-issues.html#querystatement-exceptions">Troubleshooting evidence finder issues</a> in the <i>Audit Manager User Guide.</i> </p>
+            name (str): <p> The name of the new assessment report. </p>
+            description (str, optional): <p> The description of the assessment report. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            query_statement (str, optional): <p>A SQL statement that represents an evidence finder query.</p> <p>Provide this parameter when you want to generate an assessment report from the results of an evidence finder search query. When you use this parameter, Audit Manager generates a one-time report using only the evidence from the query output. This report does not include any assessment evidence that was manually <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/generate-assessment-report.html#generate-assessment-report-include-evidence">added to a report using the console</a>, or <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_BatchAssociateAssessmentReportEvidence.html">associated with a report using the API</a>. </p> <p>To use this parameter, the <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_EvidenceFinderEnablement.html#auditmanager-Type-EvidenceFinderEnablement-enablementStatus">enablementStatus</a> of evidence finder must be <code>ENABLED</code>. </p> <p> For examples and help resolving <code>queryStatement</code> validation exceptions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/evidence-finder-issues.html#querystatement-exceptions">Troubleshooting evidence finder issues</a> in the <i>Audit Manager User Guide.</i> </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1005,13 +1005,13 @@ class AuditManagerClient:
         """<p> Creates a new custom control in Audit Manager. </p>
 
         Args:
-            name: <p> The name of the control. </p>
-            description: <p> The description of the control. </p>
-            testing_information: <p> The steps to follow to determine if the control is satisfied. </p>
-            action_plan_title: <p> The title of the action plan for remediating the control. </p>
-            action_plan_instructions: <p> The recommended actions to carry out if the control isn't fulfilled. </p>
-            control_mapping_sources: <p> The data mapping sources for the control. </p>
-            tags: <p> The tags that are associated with the control. </p>
+            name (str): <p> The name of the control. </p>
+            description (str, optional): <p> The description of the control. </p>
+            testing_information (str, optional): <p> The steps to follow to determine if the control is satisfied. </p>
+            action_plan_title (str, optional): <p> The title of the action plan for remediating the control. </p>
+            action_plan_instructions (str, optional): <p> The recommended actions to carry out if the control isn't fulfilled. </p>
+            control_mapping_sources (list[capo_auditmanager.types.create_control_mapping_source.CreateControlMappingSource]): <p> The data mapping sources for the control. </p>
+            tags (dict[str, str], optional): <p> The tags that are associated with the control. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1094,7 +1094,7 @@ class AuditManagerClient:
         """<p> Deletes an assessment in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1142,7 +1142,7 @@ class AuditManagerClient:
         """<p> Deletes a custom framework in Audit Manager. </p>
 
         Args:
-            framework_id: <p> The identifier for the custom framework. </p>
+            framework_id (str): <p> The identifier for the custom framework. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1191,8 +1191,8 @@ class AuditManagerClient:
         """<p> Deletes a share request for a custom framework in Audit Manager. </p>
 
         Args:
-            request_id: <p>The unique identifier for the share request to be deleted.</p>
-            request_type: <p>Specifies whether the share request is a sent request or a received request.</p>
+            request_id (str): <p>The unique identifier for the share request to be deleted.</p>
+            request_type (capo_auditmanager.types.share_request_type.ShareRequestType): <p>Specifies whether the share request is a sent request or a received request.</p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1242,8 +1242,8 @@ class AuditManagerClient:
         """<p>Deletes an assessment report in Audit Manager. </p> <p>When you run the <code>DeleteAssessmentReport</code> operation, Audit Manager attempts to delete the following data:</p> <ol> <li> <p>The specified assessment report that’s stored in your S3 bucket</p> </li> <li> <p>The associated metadata that’s stored in Audit Manager</p> </li> </ol> <p>If Audit Manager can’t access the assessment report in your S3 bucket, the report isn’t deleted. In this event, the <code>DeleteAssessmentReport</code> operation doesn’t fail. Instead, it proceeds to delete the associated metadata only. You must then delete the assessment report from the S3 bucket yourself. </p> <p>This scenario happens when Audit Manager receives a <code>403 (Forbidden)</code> or <code>404 (Not Found)</code> error from Amazon S3. To avoid this, make sure that your S3 bucket is available, and that you configured the correct permissions for Audit Manager to delete resources in your S3 bucket. For an example permissions policy that you can use, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/security_iam_id-based-policy-examples.html#full-administrator-access-assessment-report-destination">Assessment report destination permissions</a> in the <i>Audit Manager User Guide</i>. For information about the issues that could cause a <code>403 (Forbidden)</code> or <code>404 (Not Found</code>) error from Amazon S3, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ErrorCodeList">List of Error Codes</a> in the <i>Amazon Simple Storage Service API Reference</i>. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            assessment_report_id: <p> The unique identifier for the assessment report. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            assessment_report_id (str): <p> The unique identifier for the assessment report. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1292,7 +1292,7 @@ class AuditManagerClient:
         """<p> Deletes a custom control in Audit Manager. </p> <important> <p>When you invoke this operation, the custom control is deleted from any frameworks or assessments that it’s currently part of. As a result, Audit Manager will stop collecting evidence for that custom control in all of your assessments. This includes assessments that you previously created before you deleted the custom control.</p> </important>
 
         Args:
-            control_id: <p> The unique identifier for the control. </p>
+            control_id (str): <p> The unique identifier for the control. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1384,7 +1384,7 @@ class AuditManagerClient:
         """<p>Removes the specified Amazon Web Services account as a delegated administrator for Audit Manager. </p> <p>When you remove a delegated administrator from your Audit Manager settings, you continue to have access to the evidence that you previously collected under that account. This is also the case when you deregister a delegated administrator from Organizations. However, Audit Manager stops collecting and attaching evidence to that delegated administrator account moving forward.</p> <important> <p>Keep in mind the following cleanup task if you use evidence finder:</p> <p>Before you use your management account to remove a delegated administrator, make sure that the current delegated administrator account signs in to Audit Manager and disables evidence finder first. Disabling evidence finder automatically deletes the event data store that was created in their account when they enabled evidence finder. If this task isn’t completed, the event data store remains in their account. In this case, we recommend that the original delegated administrator goes to CloudTrail Lake and manually <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-eds-disable-termination.html">deletes the event data store</a>.</p> <p>This cleanup task is necessary to ensure that you don't end up with multiple event data stores. Audit Manager ignores an unused event data store after you remove or change a delegated administrator account. However, the unused event data store continues to incur storage costs from CloudTrail Lake if you don't delete it.</p> </important> <p>When you deregister a delegated administrator account for Audit Manager, the data for that account isn’t deleted. If you want to delete resource data for a delegated administrator account, you must perform that task separately before you deregister the account. Either, you can do this in the Audit Manager console. Or, you can use one of the delete API operations that are provided by Audit Manager. </p> <p>To delete your Audit Manager resource data, see the following instructions: </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeleteAssessment.html">DeleteAssessment</a> (see also: <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/delete-assessment.html">Deleting an assessment</a> in the <i>Audit Manager User Guide</i>)</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeleteAssessmentFramework.html">DeleteAssessmentFramework</a> (see also: <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/delete-custom-framework.html">Deleting a custom framework</a> in the <i>Audit Manager User Guide</i>)</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeleteAssessmentFrameworkShare.html">DeleteAssessmentFrameworkShare</a> (see also: <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/deleting-shared-framework-requests.html">Deleting a share request</a> in the <i>Audit Manager User Guide</i>)</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeleteAssessmentReport.html">DeleteAssessmentReport</a> (see also: <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/generate-assessment-report.html#delete-assessment-report-steps">Deleting an assessment report</a> in the <i>Audit Manager User Guide</i>)</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeleteControl.html">DeleteControl</a> (see also: <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/delete-controls.html">Deleting a custom control</a> in the <i>Audit Manager User Guide</i>)</p> </li> </ul> <p>At this time, Audit Manager doesn't provide an option to delete evidence for a specific delegated administrator. Instead, when your management account deregisters Audit Manager, we perform a cleanup for the current delegated administrator account at the time of deregistration.</p>
 
         Args:
-            admin_account_id: <p> The identifier for the administrator account. </p>
+            admin_account_id (str, optional): <p> The identifier for the administrator account. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1433,8 +1433,8 @@ class AuditManagerClient:
         """<p> Disassociates an evidence folder from the specified assessment report in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            evidence_folder_id: <p> The unique identifier for the folder that the evidence is stored in. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            evidence_folder_id (str): <p> The unique identifier for the folder that the evidence is stored in. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1521,7 +1521,7 @@ class AuditManagerClient:
         """<p>Gets information about a specified assessment. </p>
 
         Args:
-            assessment_id: <p>The unique identifier for the assessment. </p>
+            assessment_id (str): <p>The unique identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1579,7 +1579,7 @@ class AuditManagerClient:
         """<p>Gets information about a specified framework.</p>
 
         Args:
-            framework_id: <p> The identifier for the framework. </p>
+            framework_id (str): <p> The identifier for the framework. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1638,8 +1638,8 @@ class AuditManagerClient:
         """<p> Gets the URL of an assessment report in Audit Manager. </p>
 
         Args:
-            assessment_report_id: <p> The unique identifier for the assessment report. </p>
-            assessment_id: <p> The unique identifier for the assessment. </p>
+            assessment_report_id (str): <p> The unique identifier for the assessment report. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1694,11 +1694,11 @@ class AuditManagerClient:
         """<p> Gets a list of changelogs from Audit Manager. </p>
 
         Args:
-            assessment_id: <p>The unique identifier for the assessment. </p>
-            control_set_id: <p> The unique identifier for the control set. </p>
-            control_id: <p> The unique identifier for the control. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>Represents the maximum number of results on a page or for an API request call. </p>
+            assessment_id (str): <p>The unique identifier for the assessment. </p>
+            control_set_id (str, optional): <p> The unique identifier for the control set. </p>
+            control_id (str, optional): <p> The unique identifier for the control. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1782,7 +1782,7 @@ class AuditManagerClient:
         """<p> Gets information about a specified control.</p>
 
         Args:
-            control_id: <p> The identifier for the control. </p>
+            control_id (str): <p> The identifier for the control. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1839,8 +1839,8 @@ class AuditManagerClient:
         """<p> Gets a list of delegations from an audit owner to a delegate. </p>
 
         Args:
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1922,10 +1922,10 @@ class AuditManagerClient:
         """<p> Gets information about a specified evidence item.</p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            control_set_id: <p> The unique identifier for the control set. </p>
-            evidence_folder_id: <p> The unique identifier for the folder that the evidence is stored in. </p>
-            evidence_id: <p> The unique identifier for the evidence. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            control_set_id (str): <p> The unique identifier for the control set. </p>
+            evidence_folder_id (str): <p> The unique identifier for the folder that the evidence is stored in. </p>
+            evidence_id (str): <p> The unique identifier for the evidence. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -1980,11 +1980,11 @@ class AuditManagerClient:
         """<p> Gets all evidence from a specified evidence folder in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            control_set_id: <p> The identifier for the control set. </p>
-            evidence_folder_id: <p> The unique identifier for the folder that the evidence is stored in. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            control_set_id (str): <p> The identifier for the control set. </p>
+            evidence_folder_id (str): <p> The unique identifier for the folder that the evidence is stored in. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2064,7 +2064,7 @@ class AuditManagerClient:
         """<p>Creates a presigned Amazon S3 URL that can be used to upload a file as manual evidence. For instructions on how to use this operation, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#how-to-upload-manual-evidence-files">Upload a file from your browser </a> in the <i>Audit Manager User Guide</i>.</p> <p>The following restrictions apply to this operation:</p> <ul> <li> <p>Maximum size of an individual evidence file: 100 MB</p> </li> <li> <p>Number of daily manual evidence uploads per control: 100</p> </li> <li> <p>Supported file formats: See <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i> </p> </li> </ul> <p>For more information about Audit Manager service restrictions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/service-quotas.html">Quotas and restrictions for Audit Manager</a>.</p>
 
         Args:
-            file_name: <p>The file that you want to upload. For a list of supported file formats, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i>.</p>
+            file_name (str): <p>The file that you want to upload. For a list of supported file formats, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i>.</p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2126,9 +2126,9 @@ class AuditManagerClient:
         """<p> Gets an evidence folder from a specified assessment in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            control_set_id: <p> The unique identifier for the control set. </p>
-            evidence_folder_id: <p> The unique identifier for the folder that the evidence is stored in. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            control_set_id (str): <p> The unique identifier for the control set. </p>
+            evidence_folder_id (str): <p> The unique identifier for the folder that the evidence is stored in. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2180,9 +2180,9 @@ class AuditManagerClient:
         """<p> Gets the evidence folders from a specified assessment in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2260,11 +2260,11 @@ class AuditManagerClient:
         """<p> Gets a list of evidence folders that are associated with a specified control in an Audit Manager assessment. </p>
 
         Args:
-            assessment_id: <p> The identifier for the assessment. </p>
-            control_set_id: <p> The identifier for the control set. </p>
-            control_id: <p> The identifier for the control. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            assessment_id (str): <p> The identifier for the assessment. </p>
+            control_set_id (str): <p> The identifier for the control set. </p>
+            control_id (str): <p> The identifier for the control. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2382,7 +2382,7 @@ class AuditManagerClient:
         """<p>Gets the latest analytics data for a specific active assessment. </p>
 
         Args:
-            assessment_id: <p>The unique identifier for the assessment. </p>
+            assessment_id (str): <p>The unique identifier for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2509,7 +2509,7 @@ class AuditManagerClient:
         """<p> Gets the settings for a specified Amazon Web Services account. </p>
 
         Args:
-            attribute: <p> The list of setting attribute enum values. </p>
+            attribute (capo_auditmanager.types.setting_attribute.SettingAttribute): <p> The list of setting attribute enum values. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2568,10 +2568,10 @@ class AuditManagerClient:
         """<p>Lists the latest analytics data for controls within a specific control domain and a specific active assessment.</p> <note> <p>Control insights are listed only if the control belongs to the control domain and assessment that was specified. Moreover, the control must have collected evidence on the <code>lastUpdated</code> date of <code>controlInsightsByAssessment</code>. If neither of these conditions are met, no data is listed for that control. </p> </note>
 
         Args:
-            control_domain_id: <p>The unique identifier for the control domain. </p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p>
-            assessment_id: <p>The unique identifier for the active assessment. </p>
-            next_token: <p>The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>Represents the maximum number of results on a page or for an API request call. </p>
+            control_domain_id (str): <p>The unique identifier for the control domain. </p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p>
+            assessment_id (str): <p>The unique identifier for the active assessment. </p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2651,9 +2651,9 @@ class AuditManagerClient:
         """<p> Returns a list of the frameworks that are available in the Audit Manager framework library. </p>
 
         Args:
-            framework_type: <p> The type of framework, such as a standard framework or a custom framework. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            framework_type (capo_auditmanager.types.framework_type.FrameworkType): <p> The type of framework, such as a standard framework or a custom framework. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2738,9 +2738,9 @@ class AuditManagerClient:
         """<p> Returns a list of sent or received share requests for custom frameworks in Audit Manager. </p>
 
         Args:
-            request_type: <p> Specifies whether the share request is a sent request or a received request.</p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            request_type (capo_auditmanager.types.share_request_type.ShareRequestType): <p> Specifies whether the share request is a sent request or a received request.</p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2826,8 +2826,8 @@ class AuditManagerClient:
         """<p> Returns a list of assessment reports created in Audit Manager. </p>
 
         Args:
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2910,9 +2910,9 @@ class AuditManagerClient:
         """<p> Returns a list of current and past assessments from Audit Manager. </p>
 
         Args:
-            status: <p> The current status of the assessment.</p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            status (capo_auditmanager.types.assessment_status.AssessmentStatus, optional): <p> The current status of the assessment.</p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -2998,8 +2998,8 @@ class AuditManagerClient:
         """<p>Lists the latest analytics data for control domains across all of your active assessments. </p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p> <note> <p>A control domain is listed only if at least one of the controls within that domain collected evidence on the <code>lastUpdated</code> date of <code>controlDomainInsights</code>. If this condition isn’t met, no data is listed for that control domain.</p> </note>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>Represents the maximum number of results on a page or for an API request call. </p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3071,9 +3071,9 @@ class AuditManagerClient:
         """<p>Lists analytics data for control domains within a specified active assessment.</p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p> <note> <p>A control domain is listed only if at least one of the controls within that domain collected evidence on the <code>lastUpdated</code> date of <code>controlDomainInsights</code>. If this condition isn’t met, no data is listed for that domain.</p> </note>
 
         Args:
-            assessment_id: <p>The unique identifier for the active assessment. </p>
-            next_token: <p>The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>Represents the maximum number of results on a page or for an API request call. </p>
+            assessment_id (str): <p>The unique identifier for the active assessment. </p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3149,9 +3149,9 @@ class AuditManagerClient:
         """<p>Lists the latest analytics data for controls within a specific control domain across all active assessments.</p> <note> <p>Control insights are listed only if the control belongs to the control domain that was specified and the control collected evidence on the <code>lastUpdated</code> date of <code>controlInsightsMetadata</code>. If neither of these conditions are met, no data is listed for that control. </p> </note>
 
         Args:
-            control_domain_id: <p>The unique identifier for the control domain. </p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p>
-            next_token: <p>The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>Represents the maximum number of results on a page or for an API request call. </p>
+            control_domain_id (str): <p>The unique identifier for the control domain. </p> <p>Audit Manager supports the control domains that are provided by Amazon Web Services Control Catalog. For information about how to find a list of available control domains, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a> in the Amazon Web Services Control Catalog API Reference.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3230,10 +3230,10 @@ class AuditManagerClient:
         """<p> Returns a list of controls from Audit Manager. </p>
 
         Args:
-            control_type: <p>A filter that narrows the list of controls to a specific type. </p>
-            next_token: <p>The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p>The maximum number of results on a page or for an API request call. </p>
-            control_catalog_id: <p>A filter that narrows the list of controls to a specific resource from the Amazon Web Services Control Catalog. </p> <p>To use this parameter, specify the ARN of the Control Catalog resource. You can specify either a control domain, a control objective, or a common control. For information about how to find the ARNs for these resources, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a>, <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListObjectives.html"> <code>ListObjectives</code> </a>, and <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListCommonControls.html"> <code>ListCommonControls</code> </a>.</p> <note> <p>You can only filter by one Control Catalog resource at a time. Specifying multiple resource ARNs isn’t currently supported. If you want to filter by more than one ARN, we recommend that you run the <code>ListControls</code> operation separately for each ARN. </p> </note> <p>Alternatively, specify <code>UNCATEGORIZED</code> to list controls that aren't mapped to a Control Catalog resource. For example, this operation might return a list of custom controls that don't belong to any control domain or control objective.</p>
+            control_type (capo_auditmanager.types.control_type.ControlType): <p>A filter that narrows the list of controls to a specific type. </p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of results on a page or for an API request call. </p>
+            control_catalog_id (str, optional): <p>A filter that narrows the list of controls to a specific resource from the Amazon Web Services Control Catalog. </p> <p>To use this parameter, specify the ARN of the Control Catalog resource. You can specify either a control domain, a control objective, or a common control. For information about how to find the ARNs for these resources, see <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListDomains.html"> <code>ListDomains</code> </a>, <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListObjectives.html"> <code>ListObjectives</code> </a>, and <a href="https://docs.aws.amazon.com/controlcatalog/latest/APIReference/API_ListCommonControls.html"> <code>ListCommonControls</code> </a>.</p> <note> <p>You can only filter by one Control Catalog resource at a time. Specifying multiple resource ARNs isn’t currently supported. If you want to filter by more than one ARN, we recommend that you run the <code>ListControls</code> operation separately for each ARN. </p> </note> <p>Alternatively, specify <code>UNCATEGORIZED</code> to list controls that aren't mapped to a Control Catalog resource. For example, this operation might return a list of custom controls that don't belong to any control domain or control objective.</p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3316,9 +3316,9 @@ class AuditManagerClient:
         """<p>Returns a list of keywords that are pre-mapped to the specified control data source.</p>
 
         Args:
-            source: <p>The control mapping data source that the keywords apply to. </p>
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            source (capo_auditmanager.types.data_source_type.DataSourceType): <p>The control mapping data source that the keywords apply to. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3394,8 +3394,8 @@ class AuditManagerClient:
         """<p> Returns a list of all Audit Manager notifications. </p>
 
         Args:
-            next_token: <p> The pagination token that's used to fetch the next set of results. </p>
-            max_results: <p> Represents the maximum number of results on a page or for an API request call. </p>
+            next_token (str, optional): <p> The pagination token that's used to fetch the next set of results. </p>
+            max_results (int, optional): <p> Represents the maximum number of results on a page or for an API request call. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3474,7 +3474,7 @@ class AuditManagerClient:
         """<p> Returns a list of tags for the specified resource in Audit Manager. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource. </p>
 
         Raises:
             capo_auditmanager.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -3524,8 +3524,8 @@ class AuditManagerClient:
         """<p> Enables Audit Manager for the specified Amazon Web Services account. </p>
 
         Args:
-            kms_key: <p> The KMS key details. </p>
-            delegated_admin_account: <p> The delegated administrator account for Audit Manager. </p>
+            kms_key (str, optional): <p> The KMS key details. </p>
+            delegated_admin_account (str, optional): <p> The delegated administrator account for Audit Manager. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3576,7 +3576,7 @@ class AuditManagerClient:
         """<p> Enables an Amazon Web Services account within the organization as the delegated administrator for Audit Manager. </p>
 
         Args:
-            admin_account_id: <p> The identifier for the delegated administrator account. </p>
+            admin_account_id (str): <p> The identifier for the delegated administrator account. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3630,10 +3630,10 @@ class AuditManagerClient:
         """<p> Creates a share request for a custom framework in Audit Manager. </p> <p>The share request specifies a recipient and notifies them that a custom framework is available. Recipients have 120 days to accept or decline the request. If no action is taken, the share request expires.</p> <p>When you create a share request, Audit Manager stores a snapshot of your custom framework in the US East (N. Virginia) Amazon Web Services Region. Audit Manager also stores a backup of the same snapshot in the US West (Oregon) Amazon Web Services Region.</p> <p>Audit Manager deletes the snapshot and the backup snapshot when one of the following events occurs:</p> <ul> <li> <p>The sender revokes the share request.</p> </li> <li> <p>The recipient declines the share request.</p> </li> <li> <p>The recipient encounters an error and doesn't successfully accept the share request.</p> </li> <li> <p>The share request expires before the recipient responds to the request.</p> </li> </ul> <p>When a sender <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/framework-sharing.html#framework-sharing-resend">resends a share request</a>, the snapshot is replaced with an updated version that corresponds with the latest version of the custom framework. </p> <p>When a recipient accepts a share request, the snapshot is replicated into their Amazon Web Services account under the Amazon Web Services Region that was specified in the share request. </p> <important> <p>When you invoke the <code>StartAssessmentFrameworkShare</code> API, you are about to share a custom framework with another Amazon Web Services account. You may not share a custom framework that is derived from a standard framework if the standard framework is designated as not eligible for sharing by Amazon Web Services, unless you have obtained permission to do so from the owner of the standard framework. To learn more about which standard frameworks are eligible for sharing, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/share-custom-framework-concepts-and-terminology.html#eligibility">Framework sharing eligibility</a> in the <i>Audit Manager User Guide</i>.</p> </important>
 
         Args:
-            framework_id: <p> The unique identifier for the custom framework to be shared. </p>
-            destination_account: <p> The Amazon Web Services account of the recipient. </p>
-            destination_region: <p> The Amazon Web Services Region of the recipient. </p>
-            comment: <p> An optional comment from the sender about the share request. </p>
+            framework_id (str): <p> The unique identifier for the custom framework to be shared. </p>
+            destination_account (str): <p> The Amazon Web Services account of the recipient. </p>
+            destination_region (str): <p> The Amazon Web Services Region of the recipient. </p>
+            comment (str, optional): <p> An optional comment from the sender about the share request. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3698,8 +3698,8 @@ class AuditManagerClient:
         """<p> Tags the specified resource in Audit Manager. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the resource. </p>
-            tags: <p> The tags that are associated with the resource. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the resource. </p>
+            tags (dict[str, str]): <p> The tags that are associated with the resource. </p>
 
         Raises:
             capo_auditmanager.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -3748,8 +3748,8 @@ class AuditManagerClient:
         """<p> Removes a tag from a resource in Audit Manager. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) of the specified resource. </p>
-            tag_keys: <p> The name or key of the tag. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) of the specified resource. </p>
+            tag_keys (list[str]): <p> The name or key of the tag. </p>
 
         Raises:
             capo_auditmanager.errors.internal_server_exception.InternalServerException: <p> An internal service error occurred during the processing of your request. Try again later. </p>
@@ -3808,12 +3808,12 @@ class AuditManagerClient:
         """<p> Edits an Audit Manager assessment. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            assessment_name: <p> The name of the assessment to be updated. </p>
-            assessment_description: <p> The description of the assessment. </p>
-            scope: <p> The scope of the assessment. </p>
-            assessment_reports_destination: <p> The assessment report storage destination for the assessment that's being updated. </p>
-            roles: <p> The list of roles for the assessment. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            assessment_name (str, optional): <p> The name of the assessment to be updated. </p>
+            assessment_description (str, optional): <p> The description of the assessment. </p>
+            scope (capo_auditmanager.types.scope.Scope): <p> The scope of the assessment. </p>
+            assessment_reports_destination (capo_auditmanager.types.assessment_reports_destination.AssessmentReportsDestination, optional): <p> The assessment report storage destination for the assessment that's being updated. </p>
+            roles (list[capo_auditmanager.types.role.Role], optional): <p> The list of roles for the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3903,11 +3903,11 @@ class AuditManagerClient:
         """<p> Updates a control within an assessment in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            control_set_id: <p> The unique identifier for the control set. </p>
-            control_id: <p> The unique identifier for the control. </p>
-            control_status: <p> The status of the control. </p>
-            comment_body: <p> The comment body text for the control. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            control_set_id (str): <p> The unique identifier for the control set. </p>
+            control_id (str): <p> The unique identifier for the control. </p>
+            control_status (capo_auditmanager.types.control_status.ControlStatus, optional): <p> The status of the control. </p>
+            comment_body (str, optional): <p> The comment body text for the control. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -3987,10 +3987,10 @@ class AuditManagerClient:
         """<p> Updates the status of a control set in an Audit Manager assessment. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            control_set_id: <p> The unique identifier for the control set. </p>
-            status: <p> The status of the control set that's being updated. </p>
-            comment: <p> The comment that's related to the status update. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            control_set_id (str): <p> The unique identifier for the control set. </p>
+            status (capo_auditmanager.types.control_set_status.ControlSetStatus): <p> The status of the control set that's being updated. </p>
+            comment (str): <p> The comment that's related to the status update. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4072,11 +4072,11 @@ class AuditManagerClient:
         """<p> Updates a custom framework in Audit Manager. </p>
 
         Args:
-            framework_id: <p> The unique identifier for the framework. </p>
-            name: <p> The name of the framework to be updated. </p>
-            description: <p> The description of the updated framework. </p>
-            compliance_type: <p> The compliance type that the new custom framework supports, such as CIS or HIPAA. </p>
-            control_sets: <p> The control sets that are associated with the framework. </p> <note> <p>The <code>Controls</code> object returns a partial response when called through Framework APIs. For a complete <code>Controls</code> object, use <code>GetControl</code>.</p> </note>
+            framework_id (str): <p> The unique identifier for the framework. </p>
+            name (str): <p> The name of the framework to be updated. </p>
+            description (str, optional): <p> The description of the updated framework. </p>
+            compliance_type (str, optional): <p> The compliance type that the new custom framework supports, such as CIS or HIPAA. </p>
+            control_sets (list[capo_auditmanager.types.update_assessment_framework_control_set.UpdateAssessmentFrameworkControlSet]): <p> The control sets that are associated with the framework. </p> <note> <p>The <code>Controls</code> object returns a partial response when called through Framework APIs. For a complete <code>Controls</code> object, use <code>GetControl</code>.</p> </note>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4156,9 +4156,9 @@ class AuditManagerClient:
         """<p> Updates a share request for a custom framework in Audit Manager. </p>
 
         Args:
-            request_id: <p> The unique identifier for the share request. </p>
-            request_type: <p>Specifies whether the share request is a sent request or a received request.</p>
-            action: <p>Specifies the update action for the share request.</p>
+            request_id (str): <p> The unique identifier for the share request. </p>
+            request_type (capo_auditmanager.types.share_request_type.ShareRequestType): <p>Specifies whether the share request is a sent request or a received request.</p>
+            action (capo_auditmanager.types.share_request_action.ShareRequestAction): <p>Specifies the update action for the share request.</p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4222,8 +4222,8 @@ class AuditManagerClient:
         """<p> Updates the status of an assessment in Audit Manager. </p>
 
         Args:
-            assessment_id: <p> The unique identifier for the assessment. </p>
-            status: <p> The current status of the assessment. </p>
+            assessment_id (str): <p> The unique identifier for the assessment. </p>
+            status (capo_auditmanager.types.assessment_status.AssessmentStatus): <p> The current status of the assessment. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4297,13 +4297,13 @@ class AuditManagerClient:
         """<p> Updates a custom control in Audit Manager. </p>
 
         Args:
-            control_id: <p> The identifier for the control. </p>
-            name: <p> The name of the updated control. </p>
-            description: <p> The optional description of the control. </p>
-            testing_information: <p> The steps that you should follow to determine if the control is met. </p>
-            action_plan_title: <p> The title of the action plan for remediating the control. </p>
-            action_plan_instructions: <p> The recommended actions to carry out if the control isn't fulfilled. </p>
-            control_mapping_sources: <p> The data mapping sources for the control. </p>
+            control_id (str): <p> The identifier for the control. </p>
+            name (str): <p> The name of the updated control. </p>
+            description (str, optional): <p> The optional description of the control. </p>
+            testing_information (str, optional): <p> The steps that you should follow to determine if the control is met. </p>
+            action_plan_title (str, optional): <p> The title of the action plan for remediating the control. </p>
+            action_plan_instructions (str, optional): <p> The recommended actions to carry out if the control isn't fulfilled. </p>
+            control_mapping_sources (list[capo_auditmanager.types.control_mapping_source.ControlMappingSource]): <p> The data mapping sources for the control. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4398,13 +4398,13 @@ class AuditManagerClient:
         """<p> Updates Audit Manager settings for the current account. </p>
 
         Args:
-            sns_topic: <p> The Amazon Simple Notification Service (Amazon SNS) topic that Audit Manager sends notifications to. </p>
-            default_assessment_reports_destination: <p> The default S3 destination bucket for storing assessment reports. </p>
-            default_process_owners: <p> A list of the default audit owners. </p>
-            kms_key: <p> The KMS key details. </p>
-            evidence_finder_enabled: <p>Specifies whether the evidence finder feature is enabled. Change this attribute to enable or disable evidence finder.</p> <important> <p>When you use this attribute to disable evidence finder, Audit Manager deletes the event data store that’s used to query your evidence data. As a result, you can’t re-enable evidence finder and use the feature again. Your only alternative is to <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeregisterAccount.html">deregister</a> and then <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_RegisterAccount.html">re-register</a> Audit Manager. </p> </important>
-            deregistration_policy: <p>The deregistration policy for your Audit Manager data. You can use this attribute to determine how your data is handled when you deregister Audit Manager.</p>
-            default_export_destination: <p> The default S3 destination bucket for storing evidence finder exports. </p>
+            sns_topic (str, optional): <p> The Amazon Simple Notification Service (Amazon SNS) topic that Audit Manager sends notifications to. </p>
+            default_assessment_reports_destination (capo_auditmanager.types.assessment_reports_destination.AssessmentReportsDestination, optional): <p> The default S3 destination bucket for storing assessment reports. </p>
+            default_process_owners (list[capo_auditmanager.types.role.Role], optional): <p> A list of the default audit owners. </p>
+            kms_key (str, optional): <p> The KMS key details. </p>
+            evidence_finder_enabled (bool, optional): <p>Specifies whether the evidence finder feature is enabled. Change this attribute to enable or disable evidence finder.</p> <important> <p>When you use this attribute to disable evidence finder, Audit Manager deletes the event data store that’s used to query your evidence data. As a result, you can’t re-enable evidence finder and use the feature again. Your only alternative is to <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_DeregisterAccount.html">deregister</a> and then <a href="https://docs.aws.amazon.com/audit-manager/latest/APIReference/API_RegisterAccount.html">re-register</a> Audit Manager. </p> </important>
+            deregistration_policy (capo_auditmanager.types.deregistration_policy.DeregistrationPolicy, optional): <p>The deregistration policy for your Audit Manager data. You can use this attribute to determine how your data is handled when you deregister Audit Manager.</p>
+            default_export_destination (capo_auditmanager.types.default_export_destination.DefaultExportDestination, optional): <p> The default S3 destination bucket for storing evidence finder exports. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>
@@ -4488,7 +4488,7 @@ class AuditManagerClient:
         """<p> Validates the integrity of an assessment report in Audit Manager. </p>
 
         Args:
-            s3_relative_path: <p> The relative path of the Amazon S3 bucket that the assessment report is stored in. </p>
+            s3_relative_path (str): <p> The relative path of the Amazon S3 bucket that the assessment report is stored in. </p>
 
         Raises:
             capo_auditmanager.errors.access_denied_exception.AccessDeniedException: <p> Your account isn't registered with Audit Manager. Check the delegated administrator setup on the Audit Manager settings page, and try again. </p>

@@ -270,9 +270,9 @@ class finspacedataClient:
         """<p>Adds a user to a permission group to grant permissions for actions a user can perform in FinSpace.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group.</p>
-            user_id: <p>The unique identifier for the user.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group.</p>
+            user_id (str): <p>The unique identifier for the user.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -332,11 +332,11 @@ class finspacedataClient:
         """<p>Creates a new Changeset in a FinSpace Dataset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_id: <p>The unique identifier for the FinSpace Dataset where the Changeset will be created. </p>
-            change_type: <p>The option to indicate how a Changeset will be applied to a Dataset.</p> <ul> <li> <p> <code>REPLACE</code> – Changeset will be considered as a replacement to all prior loaded Changesets.</p> </li> <li> <p> <code>APPEND</code> – Changeset will be considered as an addition to the end of all prior loaded Changesets.</p> </li> <li> <p> <code>MODIFY</code> – Changeset is considered as a replacement to a specific prior ingested Changeset.</p> </li> </ul>
-            source_params: <p>Options that define the location of the data being ingested (<code>s3SourcePath</code>) and the source of the changeset (<code>sourceType</code>).</p> <p>Both <code>s3SourcePath</code> and <code>sourceType</code> are required attributes.</p> <p>Here is an example of how you could specify the <code>sourceParams</code>:</p> <p> <code> "sourceParams": { "s3SourcePath": "s3://finspace-landing-us-east-2-bk7gcfvitndqa6ebnvys4d/scratch/wr5hh8pwkpqqkxa4sxrmcw/ingestion/equity.csv", "sourceType": "S3" } </code> </p> <p>The S3 path that you specify must allow the FinSpace role access. To do that, you first need to configure the IAM policy on S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/finspace/latest/data-api/fs-using-the-finspace-api.html#access-s3-buckets">Loading data from an Amazon S3 Bucket using the FinSpace API</a> section.</p>
-            format_params: <p>Options that define the structure of the source file(s) including the format type (<code>formatType</code>), header row (<code>withHeader</code>), data separation character (<code>separator</code>) and the type of compression (<code>compression</code>). </p> <p> <code>formatType</code> is a required attribute and can have the following values: </p> <ul> <li> <p> <code>PARQUET</code> – Parquet source file format.</p> </li> <li> <p> <code>CSV</code> – CSV source file format.</p> </li> <li> <p> <code>JSON</code> – JSON source file format.</p> </li> <li> <p> <code>XML</code> – XML source file format.</p> </li> </ul> <p>Here is an example of how you could specify the <code>formatParams</code>:</p> <p> <code> "formatParams": { "formatType": "CSV", "withHeader": "true", "separator": ",", "compression":"None" } </code> </p> <p>Note that if you only provide <code>formatType</code> as <code>CSV</code>, the rest of the attributes will automatically default to CSV values as following:</p> <p> <code> { "withHeader": "true", "separator": "," } </code> </p> <p> For more information about supported file formats, see <a href="https://docs.aws.amazon.com/finspace/latest/userguide/supported-data-types.html">Supported Data Types and File Formats</a> in the FinSpace User Guide.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_id (str): <p>The unique identifier for the FinSpace Dataset where the Changeset will be created. </p>
+            change_type (capo_finspace_data.types.change_type.ChangeType): <p>The option to indicate how a Changeset will be applied to a Dataset.</p> <ul> <li> <p> <code>REPLACE</code> – Changeset will be considered as a replacement to all prior loaded Changesets.</p> </li> <li> <p> <code>APPEND</code> – Changeset will be considered as an addition to the end of all prior loaded Changesets.</p> </li> <li> <p> <code>MODIFY</code> – Changeset is considered as a replacement to a specific prior ingested Changeset.</p> </li> </ul>
+            source_params (dict[str, str]): <p>Options that define the location of the data being ingested (<code>s3SourcePath</code>) and the source of the changeset (<code>sourceType</code>).</p> <p>Both <code>s3SourcePath</code> and <code>sourceType</code> are required attributes.</p> <p>Here is an example of how you could specify the <code>sourceParams</code>:</p> <p> <code> "sourceParams": { "s3SourcePath": "s3://finspace-landing-us-east-2-bk7gcfvitndqa6ebnvys4d/scratch/wr5hh8pwkpqqkxa4sxrmcw/ingestion/equity.csv", "sourceType": "S3" } </code> </p> <p>The S3 path that you specify must allow the FinSpace role access. To do that, you first need to configure the IAM policy on S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/finspace/latest/data-api/fs-using-the-finspace-api.html#access-s3-buckets">Loading data from an Amazon S3 Bucket using the FinSpace API</a> section.</p>
+            format_params (dict[str, str]): <p>Options that define the structure of the source file(s) including the format type (<code>formatType</code>), header row (<code>withHeader</code>), data separation character (<code>separator</code>) and the type of compression (<code>compression</code>). </p> <p> <code>formatType</code> is a required attribute and can have the following values: </p> <ul> <li> <p> <code>PARQUET</code> – Parquet source file format.</p> </li> <li> <p> <code>CSV</code> – CSV source file format.</p> </li> <li> <p> <code>JSON</code> – JSON source file format.</p> </li> <li> <p> <code>XML</code> – XML source file format.</p> </li> </ul> <p>Here is an example of how you could specify the <code>formatParams</code>:</p> <p> <code> "formatParams": { "formatType": "CSV", "withHeader": "true", "separator": ",", "compression":"None" } </code> </p> <p>Note that if you only provide <code>formatType</code> as <code>CSV</code>, the rest of the attributes will automatically default to CSV values as following:</p> <p> <code> { "withHeader": "true", "separator": "," } </code> </p> <p> For more information about supported file formats, see <a href="https://docs.aws.amazon.com/finspace/latest/userguide/supported-data-types.html">Supported Data Types and File Formats</a> in the FinSpace User Guide.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -408,14 +408,14 @@ class finspacedataClient:
         """<p>Creates a new FinSpace Dataset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_title: <p>Display title for a FinSpace Dataset.</p>
-            kind: <p>The format in which Dataset data is structured.</p> <ul> <li> <p> <code>TABULAR</code> – Data is structured in a tabular format.</p> </li> <li> <p> <code>NON_TABULAR</code> – Data is structured in a non-tabular format.</p> </li> </ul>
-            dataset_description: <p>Description of a Dataset.</p>
-            owner_info: <p>Contact information for a Dataset owner.</p>
-            permission_group_params: <p>Permission group parameters for Dataset permissions.</p>
-            alias: <p>The unique resource identifier for a Dataset.</p>
-            schema_definition: <p>Definition for a schema on a tabular Dataset.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_title (str): <p>Display title for a FinSpace Dataset.</p>
+            kind (capo_finspace_data.types.dataset_kind.DatasetKind): <p>The format in which Dataset data is structured.</p> <ul> <li> <p> <code>TABULAR</code> – Data is structured in a tabular format.</p> </li> <li> <p> <code>NON_TABULAR</code> – Data is structured in a non-tabular format.</p> </li> </ul>
+            dataset_description (str, optional): <p>Description of a Dataset.</p>
+            owner_info (capo_finspace_data.types.dataset_owner_info.DatasetOwnerInfo, optional): <p>Contact information for a Dataset owner.</p>
+            permission_group_params (capo_finspace_data.types.permission_group_params.PermissionGroupParams): <p>Permission group parameters for Dataset permissions.</p>
+            alias (str, optional): <p>The unique resource identifier for a Dataset.</p>
+            schema_definition (capo_finspace_data.types.schema_union.SchemaUnion, optional): <p>Definition for a schema on a tabular Dataset.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -503,13 +503,13 @@ class finspacedataClient:
         """<p>Creates a Dataview for a Dataset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_id: <p>The unique Dataset identifier that is used to create a Dataview.</p>
-            auto_update: <p>Flag to indicate Dataview should be updated automatically.</p>
-            sort_columns: <p>Columns to be used for sorting the data.</p>
-            partition_columns: <p>Ordered set of column names used to partition data.</p>
-            as_of_timestamp: <p>Beginning time to use for the Dataview. The value is determined as epoch time in milliseconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000000.</p>
-            destination_type_params: <p>Options that define the destination type for the Dataview.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_id (str): <p>The unique Dataset identifier that is used to create a Dataview.</p>
+            auto_update (bool, optional): <p>Flag to indicate Dataview should be updated automatically.</p>
+            sort_columns (list[str], optional): <p>Columns to be used for sorting the data.</p>
+            partition_columns (list[str], optional): <p>Ordered set of column names used to partition data.</p>
+            as_of_timestamp (int, optional): <p>Beginning time to use for the Dataview. The value is determined as epoch time in milliseconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000000.</p>
+            destination_type_params (capo_finspace_data.types.data_view_destination_type_params.DataViewDestinationTypeParams): <p>Options that define the destination type for the Dataview.</p>
 
         Raises:
             capo_finspace_data.errors.conflict_exception.ConflictException: <p>The request conflicts with an existing resource.</p>
@@ -578,10 +578,10 @@ class finspacedataClient:
         """<p>Creates a group of permissions for various actions that a user can perform in FinSpace.</p>
 
         Args:
-            name: <p>The name of the permission group.</p>
-            description: <p>A brief description for the permission group.</p>
-            application_permissions: <p>The option to indicate FinSpace application permissions that are granted to a specific group.</p> <important> <p>When assigning application permissions, be aware that the permission <code>ManageUsersAndGroups</code> allows users to grant themselves or others access to any functionality in their FinSpace environment's application. It should only be granted to trusted users.</p> </important> <ul> <li> <p> <code>CreateDataset</code> – Group members can create new datasets.</p> </li> <li> <p> <code>ManageClusters</code> – Group members can manage Apache Spark clusters from FinSpace notebooks.</p> </li> <li> <p> <code>ManageUsersAndGroups</code> – Group members can manage users and permission groups. This is a privileged permission that allows users to grant themselves or others access to any functionality in the application. It should only be granted to trusted users.</p> </li> <li> <p> <code>ManageAttributeSets</code> – Group members can manage attribute sets.</p> </li> <li> <p> <code>ViewAuditData</code> – Group members can view audit data.</p> </li> <li> <p> <code>AccessNotebooks</code> – Group members will have access to FinSpace notebooks.</p> </li> <li> <p> <code>GetTemporaryCredentials</code> – Group members can get temporary API credentials.</p> </li> </ul>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            name (str): <p>The name of the permission group.</p>
+            description (str, optional): <p>A brief description for the permission group.</p>
+            application_permissions (list[capo_finspace_data.types.application_permission.ApplicationPermission]): <p>The option to indicate FinSpace application permissions that are granted to a specific group.</p> <important> <p>When assigning application permissions, be aware that the permission <code>ManageUsersAndGroups</code> allows users to grant themselves or others access to any functionality in their FinSpace environment's application. It should only be granted to trusted users.</p> </important> <ul> <li> <p> <code>CreateDataset</code> – Group members can create new datasets.</p> </li> <li> <p> <code>ManageClusters</code> – Group members can manage Apache Spark clusters from FinSpace notebooks.</p> </li> <li> <p> <code>ManageUsersAndGroups</code> – Group members can manage users and permission groups. This is a privileged permission that allows users to grant themselves or others access to any functionality in the application. It should only be granted to trusted users.</p> </li> <li> <p> <code>ManageAttributeSets</code> – Group members can manage attribute sets.</p> </li> <li> <p> <code>ViewAuditData</code> – Group members can view audit data.</p> </li> <li> <p> <code>AccessNotebooks</code> – Group members will have access to FinSpace notebooks.</p> </li> <li> <p> <code>GetTemporaryCredentials</code> – Group members can get temporary API credentials.</p> </li> </ul>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -657,13 +657,13 @@ class finspacedataClient:
         """<p>Creates a new user in FinSpace.</p>
 
         Args:
-            email_address: <p>The email address of the user that you want to register. The email address serves as a uniquer identifier for each user and cannot be changed after it's created.</p>
-            type: <p>The option to indicate the type of user. Use one of the following options to specify this parameter:</p> <ul> <li> <p> <code>SUPER_USER</code> – A user with permission to all the functionality and data in FinSpace.</p> </li> <li> <p> <code>APP_USER</code> – A user with specific permissions in FinSpace. The users are assigned permissions by adding them to a permission group.</p> </li> </ul>
-            first_name: <p>The first name of the user that you want to register.</p>
-            last_name: <p>The last name of the user that you want to register.</p>
-            api_access: <p>The option to indicate whether the user can use the <code>GetProgrammaticAccessCredentials</code> API to obtain credentials that can then be used to access other FinSpace Data API operations.</p> <ul> <li> <p> <code>ENABLED</code> – The user has permissions to use the APIs.</p> </li> <li> <p> <code>DISABLED</code> – The user does not have permissions to use any APIs.</p> </li> </ul>
-            api_access_principal_arn: <p>The ARN identifier of an AWS user or role that is allowed to call the <code>GetProgrammaticAccessCredentials</code> API to obtain a credentials token for a specific FinSpace user. This must be an IAM role within your FinSpace account.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            email_address (str): <p>The email address of the user that you want to register. The email address serves as a uniquer identifier for each user and cannot be changed after it's created.</p>
+            type (capo_finspace_data.types.user_type.UserType): <p>The option to indicate the type of user. Use one of the following options to specify this parameter:</p> <ul> <li> <p> <code>SUPER_USER</code> – A user with permission to all the functionality and data in FinSpace.</p> </li> <li> <p> <code>APP_USER</code> – A user with specific permissions in FinSpace. The users are assigned permissions by adding them to a permission group.</p> </li> </ul>
+            first_name (str, optional): <p>The first name of the user that you want to register.</p>
+            last_name (str, optional): <p>The last name of the user that you want to register.</p>
+            api_access (capo_finspace_data.types.api_access.ApiAccess, optional): <p>The option to indicate whether the user can use the <code>GetProgrammaticAccessCredentials</code> API to obtain credentials that can then be used to access other FinSpace Data API operations.</p> <ul> <li> <p> <code>ENABLED</code> – The user has permissions to use the APIs.</p> </li> <li> <p> <code>DISABLED</code> – The user does not have permissions to use any APIs.</p> </li> </ul>
+            api_access_principal_arn (str, optional): <p>The ARN identifier of an AWS user or role that is allowed to call the <code>GetProgrammaticAccessCredentials</code> API to obtain a credentials token for a specific FinSpace user. This must be an IAM role within your FinSpace account.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -735,8 +735,8 @@ class finspacedataClient:
         """<p>Deletes a FinSpace Dataset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_id: <p>The unique identifier of the Dataset to be deleted.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_id (str): <p>The unique identifier of the Dataset to be deleted.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -793,8 +793,8 @@ class finspacedataClient:
         """<p>Deletes a permission group. This action is irreversible.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group that you want to delete.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group that you want to delete.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -851,8 +851,8 @@ class finspacedataClient:
         """<p>Denies access to the FinSpace web application and API for the specified user.</p>
 
         Args:
-            user_id: <p>The unique identifier for the user that you want to deactivate.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            user_id (str): <p>The unique identifier for the user that you want to deactivate.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -909,9 +909,9 @@ class finspacedataClient:
         """<p>Removes a user from a permission group.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group.</p>
-            user_id: <p>The unique identifier for the user.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group.</p>
+            user_id (str): <p>The unique identifier for the user.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -968,8 +968,8 @@ class finspacedataClient:
         """<p> Allows the specified user to access the FinSpace web application and API.</p>
 
         Args:
-            user_id: <p>The unique identifier for the user that you want to activate.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            user_id (str): <p>The unique identifier for the user that you want to activate.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1024,8 +1024,8 @@ class finspacedataClient:
         """<p>Get information about a Changeset.</p>
 
         Args:
-            dataset_id: <p>The unique identifier for the FinSpace Dataset where the Changeset is created.</p>
-            changeset_id: <p>The unique identifier of the Changeset for which to get data.</p>
+            dataset_id (str): <p>The unique identifier for the FinSpace Dataset where the Changeset is created.</p>
+            changeset_id (str): <p>The unique identifier of the Changeset for which to get data.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1076,7 +1076,7 @@ class finspacedataClient:
         """<p>Returns information about a Dataset.</p>
 
         Args:
-            dataset_id: <p>The unique identifier for a Dataset.</p>
+            dataset_id (str): <p>The unique identifier for a Dataset.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1127,8 +1127,8 @@ class finspacedataClient:
         """<p>Gets information about a Dataview.</p>
 
         Args:
-            data_view_id: <p>The unique identifier for the Dataview.</p>
-            dataset_id: <p>The unique identifier for the Dataset used in the Dataview.</p>
+            data_view_id (str): <p>The unique identifier for the Dataview.</p>
+            dataset_id (str): <p>The unique identifier for the Dataset used in the Dataview.</p>
 
         Raises:
             capo_finspace_data.errors.conflict_exception.ConflictException: <p>The request conflicts with an existing resource.</p>
@@ -1179,8 +1179,8 @@ class finspacedataClient:
         """<p>Returns the credentials to access the external Dataview from an S3 location. To call this API:</p> <ul> <li> <p>You must retrieve the programmatic credentials.</p> </li> <li> <p>You must be a member of a FinSpace user group, where the dataset that you want to access has <code>Read Dataset Data</code> permissions.</p> </li> </ul>
 
         Args:
-            data_view_id: <p>The unique identifier for the Dataview that you want to access.</p>
-            dataset_id: <p>The unique identifier for the Dataset.</p>
+            data_view_id (str): <p>The unique identifier for the Dataview that you want to access.</p>
+            dataset_id (str): <p>The unique identifier for the Dataset.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1242,7 +1242,7 @@ class finspacedataClient:
         """<p>Retrieves the details of a specific permission group.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1306,8 +1306,8 @@ class finspacedataClient:
         """<p>Request programmatic credentials to use with FinSpace SDK. For more information, see <a href="https://docs.aws.amazon.com/finspace/latest/data-api/fs-using-the-finspace-api.html#accessing-credentials">Step 2. Access credentials programmatically using IAM access key id and secret access key</a>.</p>
 
         Args:
-            duration_in_minutes: <p>The time duration in which the credentials remain valid. </p>
-            environment_id: <p>The FinSpace environment identifier.</p>
+            duration_in_minutes (int, optional): <p>The time duration in which the credentials remain valid. </p>
+            environment_id (str): <p>The FinSpace environment identifier.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1369,7 +1369,7 @@ class finspacedataClient:
         """<p>Retrieves details for a specific user.</p>
 
         Args:
-            user_id: <p>The unique identifier of the user to get data for.</p>
+            user_id (str): <p>The unique identifier of the user to get data for.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1427,7 +1427,7 @@ class finspacedataClient:
         """<p>A temporary Amazon S3 location, where you can copy your files from a source location to stage or use as a scratch space in FinSpace notebook.</p>
 
         Args:
-            location_type: <p>Specify the type of the working location.</p> <ul> <li> <p> <code>SAGEMAKER</code> – Use the Amazon S3 location as a temporary location to store data content when working with FinSpace Notebooks that run on SageMaker studio.</p> </li> <li> <p> <code>INGESTION</code> – Use the Amazon S3 location as a staging location to copy your data content and then use the location with the Changeset creation operation.</p> </li> </ul>
+            location_type (capo_finspace_data.types.location_type.locationType, optional): <p>Specify the type of the working location.</p> <ul> <li> <p> <code>SAGEMAKER</code> – Use the Amazon S3 location as a temporary location to store data content when working with FinSpace Notebooks that run on SageMaker studio.</p> </li> <li> <p> <code>INGESTION</code> – Use the Amazon S3 location as a staging location to copy your data content and then use the location with the Changeset creation operation.</p> </li> </ul>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1481,9 +1481,9 @@ class finspacedataClient:
         """<p>Lists the FinSpace Changesets for a Dataset.</p>
 
         Args:
-            dataset_id: <p>The unique identifier for the FinSpace Dataset to which the Changeset belongs.</p>
-            max_results: <p>The maximum number of results per page.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
+            dataset_id (str): <p>The unique identifier for the FinSpace Dataset to which the Changeset belongs.</p>
+            max_results (int, optional): <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1570,8 +1570,8 @@ class finspacedataClient:
         """<p>Lists all of the active Datasets that a user has access to.</p>
 
         Args:
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.conflict_exception.ConflictException: <p>The request conflicts with an existing resource.</p>
@@ -1664,9 +1664,9 @@ class finspacedataClient:
         """<p>Lists all available Dataviews for a Dataset.</p>
 
         Args:
-            dataset_id: <p>The unique identifier of the Dataset for which to retrieve Dataviews.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            dataset_id (str): <p>The unique identifier of the Dataset for which to retrieve Dataviews.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.conflict_exception.ConflictException: <p>The request conflicts with an existing resource.</p>
@@ -1750,8 +1750,8 @@ class finspacedataClient:
         """<p>Lists all available permission groups in FinSpace.</p>
 
         Args:
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1839,9 +1839,9 @@ class finspacedataClient:
         """<p>Lists all the permission groups that are associated with a specific user.</p>
 
         Args:
-            user_id: <p>The unique identifier for the user.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            user_id (str): <p>The unique identifier for the user.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1908,8 +1908,8 @@ class finspacedataClient:
         """<p>Lists all available users in FinSpace.</p>
 
         Args:
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1995,9 +1995,9 @@ class finspacedataClient:
         """<p>Lists details of all the users in a specific permission group.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results per page.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int): <p>The maximum number of results per page.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2064,8 +2064,8 @@ class finspacedataClient:
         """<p>Resets the password for a specified user ID and generates a temporary one. Only a superuser can reset password for other users. Resetting the password immediately invalidates the previous password associated with the user.</p>
 
         Args:
-            user_id: <p>The unique identifier of the user that a temporary password is requested for.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            user_id (str): <p>The unique identifier of the user that a temporary password is requested for.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2136,11 +2136,11 @@ class finspacedataClient:
         """<p>Updates a FinSpace Changeset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_id: <p>The unique identifier for the FinSpace Dataset in which the Changeset is created.</p>
-            changeset_id: <p>The unique identifier for the Changeset to update.</p>
-            source_params: <p>Options that define the location of the data being ingested (<code>s3SourcePath</code>) and the source of the changeset (<code>sourceType</code>).</p> <p>Both <code>s3SourcePath</code> and <code>sourceType</code> are required attributes.</p> <p>Here is an example of how you could specify the <code>sourceParams</code>:</p> <p> <code> "sourceParams": { "s3SourcePath": "s3://finspace-landing-us-east-2-bk7gcfvitndqa6ebnvys4d/scratch/wr5hh8pwkpqqkxa4sxrmcw/ingestion/equity.csv", "sourceType": "S3" } </code> </p> <p>The S3 path that you specify must allow the FinSpace role access. To do that, you first need to configure the IAM policy on S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/finspace/latest/data-api/fs-using-the-finspace-api.html#access-s3-buckets">Loading data from an Amazon S3 Bucket using the FinSpace API</a>section.</p>
-            format_params: <p>Options that define the structure of the source file(s) including the format type (<code>formatType</code>), header row (<code>withHeader</code>), data separation character (<code>separator</code>) and the type of compression (<code>compression</code>). </p> <p> <code>formatType</code> is a required attribute and can have the following values: </p> <ul> <li> <p> <code>PARQUET</code> – Parquet source file format.</p> </li> <li> <p> <code>CSV</code> – CSV source file format.</p> </li> <li> <p> <code>JSON</code> – JSON source file format.</p> </li> <li> <p> <code>XML</code> – XML source file format.</p> </li> </ul> <p>Here is an example of how you could specify the <code>formatParams</code>:</p> <p> <code> "formatParams": { "formatType": "CSV", "withHeader": "true", "separator": ",", "compression":"None" } </code> </p> <p>Note that if you only provide <code>formatType</code> as <code>CSV</code>, the rest of the attributes will automatically default to CSV values as following:</p> <p> <code> { "withHeader": "true", "separator": "," } </code> </p> <p> For more information about supported file formats, see <a href="https://docs.aws.amazon.com/finspace/latest/userguide/supported-data-types.html">Supported Data Types and File Formats</a> in the FinSpace User Guide.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_id (str): <p>The unique identifier for the FinSpace Dataset in which the Changeset is created.</p>
+            changeset_id (str): <p>The unique identifier for the Changeset to update.</p>
+            source_params (dict[str, str]): <p>Options that define the location of the data being ingested (<code>s3SourcePath</code>) and the source of the changeset (<code>sourceType</code>).</p> <p>Both <code>s3SourcePath</code> and <code>sourceType</code> are required attributes.</p> <p>Here is an example of how you could specify the <code>sourceParams</code>:</p> <p> <code> "sourceParams": { "s3SourcePath": "s3://finspace-landing-us-east-2-bk7gcfvitndqa6ebnvys4d/scratch/wr5hh8pwkpqqkxa4sxrmcw/ingestion/equity.csv", "sourceType": "S3" } </code> </p> <p>The S3 path that you specify must allow the FinSpace role access. To do that, you first need to configure the IAM policy on S3 bucket. For more information, see <a href="https://docs.aws.amazon.com/finspace/latest/data-api/fs-using-the-finspace-api.html#access-s3-buckets">Loading data from an Amazon S3 Bucket using the FinSpace API</a>section.</p>
+            format_params (dict[str, str]): <p>Options that define the structure of the source file(s) including the format type (<code>formatType</code>), header row (<code>withHeader</code>), data separation character (<code>separator</code>) and the type of compression (<code>compression</code>). </p> <p> <code>formatType</code> is a required attribute and can have the following values: </p> <ul> <li> <p> <code>PARQUET</code> – Parquet source file format.</p> </li> <li> <p> <code>CSV</code> – CSV source file format.</p> </li> <li> <p> <code>JSON</code> – JSON source file format.</p> </li> <li> <p> <code>XML</code> – XML source file format.</p> </li> </ul> <p>Here is an example of how you could specify the <code>formatParams</code>:</p> <p> <code> "formatParams": { "formatType": "CSV", "withHeader": "true", "separator": ",", "compression":"None" } </code> </p> <p>Note that if you only provide <code>formatType</code> as <code>CSV</code>, the rest of the attributes will automatically default to CSV values as following:</p> <p> <code> { "withHeader": "true", "separator": "," } </code> </p> <p> For more information about supported file formats, see <a href="https://docs.aws.amazon.com/finspace/latest/userguide/supported-data-types.html">Supported Data Types and File Formats</a> in the FinSpace User Guide.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2208,13 +2208,13 @@ class finspacedataClient:
         """<p>Updates a FinSpace Dataset.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            dataset_id: <p>The unique identifier for the Dataset to update.</p>
-            dataset_title: <p>A display title for the Dataset.</p>
-            kind: <p>The format in which the Dataset data is structured.</p> <ul> <li> <p> <code>TABULAR</code> – Data is structured in a tabular format.</p> </li> <li> <p> <code>NON_TABULAR</code> – Data is structured in a non-tabular format.</p> </li> </ul>
-            dataset_description: <p>A description for the Dataset.</p>
-            alias: <p>The unique resource identifier for a Dataset.</p>
-            schema_definition: <p>Definition for a schema on a tabular Dataset.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            dataset_id (str): <p>The unique identifier for the Dataset to update.</p>
+            dataset_title (str): <p>A display title for the Dataset.</p>
+            kind (capo_finspace_data.types.dataset_kind.DatasetKind): <p>The format in which the Dataset data is structured.</p> <ul> <li> <p> <code>TABULAR</code> – Data is structured in a tabular format.</p> </li> <li> <p> <code>NON_TABULAR</code> – Data is structured in a non-tabular format.</p> </li> </ul>
+            dataset_description (str, optional): <p>A description for the Dataset.</p>
+            alias (str, optional): <p>The unique resource identifier for a Dataset.</p>
+            schema_definition (capo_finspace_data.types.schema_union.SchemaUnion, optional): <p>Definition for a schema on a tabular Dataset.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2287,11 +2287,11 @@ class finspacedataClient:
         """<p>Modifies the details of a permission group. You cannot modify a <code>permissionGroupID</code>.</p>
 
         Args:
-            permission_group_id: <p>The unique identifier for the permission group to update.</p>
-            name: <p>The name of the permission group.</p>
-            description: <p>A brief description for the permission group.</p>
-            application_permissions: <p>The permissions that are granted to a specific group for accessing the FinSpace application.</p> <important> <p>When assigning application permissions, be aware that the permission <code>ManageUsersAndGroups</code> allows users to grant themselves or others access to any functionality in their FinSpace environment's application. It should only be granted to trusted users.</p> </important> <ul> <li> <p> <code>CreateDataset</code> – Group members can create new datasets.</p> </li> <li> <p> <code>ManageClusters</code> – Group members can manage Apache Spark clusters from FinSpace notebooks.</p> </li> <li> <p> <code>ManageUsersAndGroups</code> – Group members can manage users and permission groups. This is a privileged permission that allows users to grant themselves or others access to any functionality in the application. It should only be granted to trusted users.</p> </li> <li> <p> <code>ManageAttributeSets</code> – Group members can manage attribute sets.</p> </li> <li> <p> <code>ViewAuditData</code> – Group members can view audit data.</p> </li> <li> <p> <code>AccessNotebooks</code> – Group members will have access to FinSpace notebooks.</p> </li> <li> <p> <code>GetTemporaryCredentials</code> – Group members can get temporary API credentials.</p> </li> </ul>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            permission_group_id (str): <p>The unique identifier for the permission group to update.</p>
+            name (str, optional): <p>The name of the permission group.</p>
+            description (str, optional): <p>A brief description for the permission group.</p>
+            application_permissions (list[capo_finspace_data.types.application_permission.ApplicationPermission], optional): <p>The permissions that are granted to a specific group for accessing the FinSpace application.</p> <important> <p>When assigning application permissions, be aware that the permission <code>ManageUsersAndGroups</code> allows users to grant themselves or others access to any functionality in their FinSpace environment's application. It should only be granted to trusted users.</p> </important> <ul> <li> <p> <code>CreateDataset</code> – Group members can create new datasets.</p> </li> <li> <p> <code>ManageClusters</code> – Group members can manage Apache Spark clusters from FinSpace notebooks.</p> </li> <li> <p> <code>ManageUsersAndGroups</code> – Group members can manage users and permission groups. This is a privileged permission that allows users to grant themselves or others access to any functionality in the application. It should only be granted to trusted users.</p> </li> <li> <p> <code>ManageAttributeSets</code> – Group members can manage attribute sets.</p> </li> <li> <p> <code>ViewAuditData</code> – Group members can view audit data.</p> </li> <li> <p> <code>AccessNotebooks</code> – Group members will have access to FinSpace notebooks.</p> </li> <li> <p> <code>GetTemporaryCredentials</code> – Group members can get temporary API credentials.</p> </li> </ul>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2370,13 +2370,13 @@ class finspacedataClient:
         """<p>Modifies the details of the specified user. You cannot update the <code>userId</code> for a user.</p>
 
         Args:
-            user_id: <p>The unique identifier for the user that you want to update.</p>
-            type: <p>The option to indicate the type of user.</p> <ul> <li> <p> <code>SUPER_USER</code>– A user with permission to all the functionality and data in FinSpace.</p> </li> <li> <p> <code>APP_USER</code> – A user with specific permissions in FinSpace. The users are assigned permissions by adding them to a permission group.</p> </li> </ul>
-            first_name: <p>The first name of the user.</p>
-            last_name: <p>The last name of the user.</p>
-            api_access: <p>The option to indicate whether the user can use the <code>GetProgrammaticAccessCredentials</code> API to obtain credentials that can then be used to access other FinSpace Data API operations.</p> <ul> <li> <p> <code>ENABLED</code> – The user has permissions to use the APIs.</p> </li> <li> <p> <code>DISABLED</code> – The user does not have permissions to use any APIs.</p> </li> </ul>
-            api_access_principal_arn: <p>The ARN identifier of an AWS user or role that is allowed to call the <code>GetProgrammaticAccessCredentials</code> API to obtain a credentials token for a specific FinSpace user. This must be an IAM role within your FinSpace account.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            user_id (str): <p>The unique identifier for the user that you want to update.</p>
+            type (capo_finspace_data.types.user_type.UserType, optional): <p>The option to indicate the type of user.</p> <ul> <li> <p> <code>SUPER_USER</code>– A user with permission to all the functionality and data in FinSpace.</p> </li> <li> <p> <code>APP_USER</code> – A user with specific permissions in FinSpace. The users are assigned permissions by adding them to a permission group.</p> </li> </ul>
+            first_name (str, optional): <p>The first name of the user.</p>
+            last_name (str, optional): <p>The last name of the user.</p>
+            api_access (capo_finspace_data.types.api_access.ApiAccess, optional): <p>The option to indicate whether the user can use the <code>GetProgrammaticAccessCredentials</code> API to obtain credentials that can then be used to access other FinSpace Data API operations.</p> <ul> <li> <p> <code>ENABLED</code> – The user has permissions to use the APIs.</p> </li> <li> <p> <code>DISABLED</code> – The user does not have permissions to use any APIs.</p> </li> </ul>
+            api_access_principal_arn (str, optional): <p>The ARN identifier of an AWS user or role that is allowed to call the <code>GetProgrammaticAccessCredentials</code> API to obtain a credentials token for a specific FinSpace user. This must be an IAM role within your FinSpace account.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace_data.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

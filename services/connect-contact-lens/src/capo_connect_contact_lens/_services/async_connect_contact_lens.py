@@ -183,11 +183,11 @@ class AsyncConnectContactLensClient:
         """<p>Provides a list of analysis segments for a real-time analysis session for voice.</p> <note> <p>Voice data is retained for 24 hours. You must invoke this API during that time.</p> </note>
 
         Args:
-            instance_id: <p>The identifier of the Amazon Connect instance.</p>
-            contact_id: <p>The identifier of the contact.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            list_filter: <p>A filter that limits the category segments returned by the operation. When provided, use <code>CategoriesAttributeFilter</code> to return only the category segments whose rules have tags that match the filter. This enforces tag-based access control on the categories that the caller can view.</p>
+            instance_id (str, optional): <p>The identifier of the Amazon Connect instance.</p>
+            contact_id (str, optional): <p>The identifier of the contact.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            list_filter (capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter.RealTimeContactAnalysisSegmentsFilter, optional): <p>A filter that limits the category segments returned by the operation. When provided, use <code>CategoriesAttributeFilter</code> to return only the category segments whose rules have tags that match the filter. This enforces tag-based access control on the categories that the caller can view.</p>
 
         Raises:
             capo_connect_contact_lens.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

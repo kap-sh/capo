@@ -67,14 +67,14 @@ class GlossaryTerm:
         """<p>Creates a business glossary term.</p> <p>A glossary term represents an individual entry within the Amazon DataZone glossary, serving as a standardized definition for a specific business concept or data element. Each term can include rich metadata such as detailed definitions, synonyms, related terms, and usage examples. Glossary terms can be linked directly to data assets, providing business context to technical data elements. This linking capability helps users understand the business meaning of data fields and ensures consistent interpretation across different systems and teams. Terms can also have relationships with other terms, creating a semantic network that reflects the complexity of business concepts.</p> <p>Prerequisites:</p> <ul> <li> <p>Domain must exist. </p> </li> <li> <p>Glossary must exist.</p> </li> <li> <p>The term name must be unique within the glossary.</p> </li> <li> <p>Ensure term does not conflict with existing terms in hierarchy.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which this business glossary term is created.</p>
-            glossary_identifier: <p>The ID of the business glossary in which this term is created.</p>
-            name: <p>The name of this business glossary term.</p>
-            status: <p>The status of this business glossary term.</p>
-            short_description: <p>The short description of this business glossary term.</p>
-            long_description: <p>The long description of this business glossary term.</p>
-            term_relations: <p>The term relations of this business glossary term.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which this business glossary term is created.</p>
+            glossary_identifier (str): <p>The ID of the business glossary in which this term is created.</p>
+            name (str): <p>The name of this business glossary term.</p>
+            status (capo_datazone.types.glossary_term_status.GlossaryTermStatus, optional): <p>The status of this business glossary term.</p>
+            short_description (str, optional): <p>The short description of this business glossary term.</p>
+            long_description (str, optional): <p>The long description of this business glossary term.</p>
+            term_relations (capo_datazone.types.term_relations.TermRelations, optional): <p>The term relations of this business glossary term.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -163,8 +163,8 @@ class GlossaryTerm:
         """<p>Gets a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term with identifier must exist in the domain. </p> </li> <li> <p>User must have permission on the glossary term.</p> </li> <li> <p>Domain must be accessible and active.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which this business glossary term exists.</p>
-            identifier: <p>The ID of the business glossary term.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which this business glossary term exists.</p>
+            identifier (str): <p>The ID of the business glossary term.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -242,14 +242,14 @@ class GlossaryTerm:
         """<p>Updates a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist in the specified domain. </p> </li> <li> <p>New name must not conflict with existing terms in the same glossary.</p> </li> <li> <p>User must have permissions on the term.</p> </li> <li> <p>The term must not be in DELETED status.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which a business glossary term is to be updated.</p>
-            glossary_identifier: <p>The identifier of the business glossary in which a term is to be updated.</p>
-            identifier: <p>The identifier of the business glossary term that is to be updated.</p>
-            name: <p>The name to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            short_description: <p>The short description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            long_description: <p>The long description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            term_relations: <p>The term relations to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            status: <p>The status to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which a business glossary term is to be updated.</p>
+            glossary_identifier (str, optional): <p>The identifier of the business glossary in which a term is to be updated.</p>
+            identifier (str): <p>The identifier of the business glossary term that is to be updated.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            short_description (str, optional): <p>The short description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            long_description (str, optional): <p>The long description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            term_relations (capo_datazone.types.term_relations.TermRelations, optional): <p>The term relations to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            status (capo_datazone.types.glossary_term_status.GlossaryTermStatus, optional): <p>The status to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -337,8 +337,8 @@ class GlossaryTerm:
         """<p>Deletes a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist and be active. </p> </li> <li> <p>The term must not be linked to other assets or child terms.</p> </li> <li> <p>Caller must have delete permissions in the domain/glossary.</p> </li> <li> <p>Ensure all associations (such as to assets or parent terms) are removed before deletion.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the business glossary term is deleted.</p>
-            identifier: <p>The ID of the business glossary term that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the business glossary term is deleted.</p>
+            identifier (str): <p>The ID of the business glossary term that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -410,14 +410,14 @@ class AsyncGlossaryTerm:
         """<p>Creates a business glossary term.</p> <p>A glossary term represents an individual entry within the Amazon DataZone glossary, serving as a standardized definition for a specific business concept or data element. Each term can include rich metadata such as detailed definitions, synonyms, related terms, and usage examples. Glossary terms can be linked directly to data assets, providing business context to technical data elements. This linking capability helps users understand the business meaning of data fields and ensures consistent interpretation across different systems and teams. Terms can also have relationships with other terms, creating a semantic network that reflects the complexity of business concepts.</p> <p>Prerequisites:</p> <ul> <li> <p>Domain must exist. </p> </li> <li> <p>Glossary must exist.</p> </li> <li> <p>The term name must be unique within the glossary.</p> </li> <li> <p>Ensure term does not conflict with existing terms in hierarchy.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which this business glossary term is created.</p>
-            glossary_identifier: <p>The ID of the business glossary in which this term is created.</p>
-            name: <p>The name of this business glossary term.</p>
-            status: <p>The status of this business glossary term.</p>
-            short_description: <p>The short description of this business glossary term.</p>
-            long_description: <p>The long description of this business glossary term.</p>
-            term_relations: <p>The term relations of this business glossary term.</p>
-            client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which this business glossary term is created.</p>
+            glossary_identifier (str): <p>The ID of the business glossary in which this term is created.</p>
+            name (str): <p>The name of this business glossary term.</p>
+            status (capo_datazone.types.glossary_term_status.GlossaryTermStatus, optional): <p>The status of this business glossary term.</p>
+            short_description (str, optional): <p>The short description of this business glossary term.</p>
+            long_description (str, optional): <p>The long description of this business glossary term.</p>
+            term_relations (capo_datazone.types.term_relations.TermRelations, optional): <p>The term relations of this business glossary term.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -507,8 +507,8 @@ class AsyncGlossaryTerm:
         """<p>Gets a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term with identifier must exist in the domain. </p> </li> <li> <p>User must have permission on the glossary term.</p> </li> <li> <p>Domain must be accessible and active.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which this business glossary term exists.</p>
-            identifier: <p>The ID of the business glossary term.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which this business glossary term exists.</p>
+            identifier (str): <p>The ID of the business glossary term.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -587,14 +587,14 @@ class AsyncGlossaryTerm:
         """<p>Updates a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist in the specified domain. </p> </li> <li> <p>New name must not conflict with existing terms in the same glossary.</p> </li> <li> <p>User must have permissions on the term.</p> </li> <li> <p>The term must not be in DELETED status.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon DataZone domain in which a business glossary term is to be updated.</p>
-            glossary_identifier: <p>The identifier of the business glossary in which a term is to be updated.</p>
-            identifier: <p>The identifier of the business glossary term that is to be updated.</p>
-            name: <p>The name to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            short_description: <p>The short description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            long_description: <p>The long description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            term_relations: <p>The term relations to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
-            status: <p>The status to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            domain_identifier (str): <p>The identifier of the Amazon DataZone domain in which a business glossary term is to be updated.</p>
+            glossary_identifier (str, optional): <p>The identifier of the business glossary in which a term is to be updated.</p>
+            identifier (str): <p>The identifier of the business glossary term that is to be updated.</p>
+            name (str, optional): <p>The name to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            short_description (str, optional): <p>The short description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            long_description (str, optional): <p>The long description to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            term_relations (capo_datazone.types.term_relations.TermRelations, optional): <p>The term relations to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
+            status (capo_datazone.types.glossary_term_status.GlossaryTermStatus, optional): <p>The status to be updated as part of the <code>UpdateGlossaryTerm</code> action.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -683,8 +683,8 @@ class AsyncGlossaryTerm:
         """<p>Deletes a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist and be active. </p> </li> <li> <p>The term must not be linked to other assets or child terms.</p> </li> <li> <p>Caller must have delete permissions in the domain/glossary.</p> </li> <li> <p>Ensure all associations (such as to assets or parent terms) are removed before deletion.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the business glossary term is deleted.</p>
-            identifier: <p>The ID of the business glossary term that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the business glossary term is deleted.</p>
+            identifier (str): <p>The ID of the business glossary term that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

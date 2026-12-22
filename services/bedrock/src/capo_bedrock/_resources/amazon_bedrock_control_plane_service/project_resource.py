@@ -53,7 +53,7 @@ class ProjectResource:
         """<p>Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to archive.</p>
+            project_identifier (str): <p>The id or ARN of the project to archive.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -115,9 +115,9 @@ class ProjectResource:
         """<p>Creates a project: a workload boundary within the account that inference requests can be associated with.</p>
 
         Args:
-            name: <p>The display name for the project. Project names do not have to be unique.</p>
-            tags: <p>The tags to associate with the project.</p>
-            data_retention: <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
+            name (str): <p>The display name for the project. Project names do not have to be unique.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>The tags to associate with the project.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -191,7 +191,7 @@ class ProjectResource:
         """<p>Retrieves a project.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to retrieve.</p>
+            project_identifier (str): <p>The id or ARN of the project to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -256,9 +256,9 @@ class ProjectResource:
         """<p>Lists the account's projects. Results are paginated: when the response includes <code>nextToken</code>, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set <code>statusFilter</code> to list only active or only archived projects.</p>
 
         Args:
-            next_token: <p>Continuation token from a previous ListProjects response.</p>
-            max_results: <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
-            status_filter: <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
+            next_token (str, optional): <p>Continuation token from a previous ListProjects response.</p>
+            max_results (int, optional): <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
+            status_filter (capo_bedrock.types.project_status.ProjectStatus, optional): <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -322,9 +322,9 @@ class ProjectResource:
         """<p>Updates one mutable project field per call: exactly one of <code>name</code> or <code>dataRetention</code> must be set. The default project and archived projects cannot be updated.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to update.</p>
-            name: <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
-            data_retention: <p>The project's new data-retention mode. Must be set on its own.</p>
+            project_identifier (str): <p>The id or ARN of the project to update.</p>
+            name (str, optional): <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's new data-retention mode. Must be set on its own.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -402,7 +402,7 @@ class AsyncProjectResource:
         """<p>Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to archive.</p>
+            project_identifier (str): <p>The id or ARN of the project to archive.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -465,9 +465,9 @@ class AsyncProjectResource:
         """<p>Creates a project: a workload boundary within the account that inference requests can be associated with.</p>
 
         Args:
-            name: <p>The display name for the project. Project names do not have to be unique.</p>
-            tags: <p>The tags to associate with the project.</p>
-            data_retention: <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
+            name (str): <p>The display name for the project. Project names do not have to be unique.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>The tags to associate with the project.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -542,7 +542,7 @@ class AsyncProjectResource:
         """<p>Retrieves a project.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to retrieve.</p>
+            project_identifier (str): <p>The id or ARN of the project to retrieve.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -608,9 +608,9 @@ class AsyncProjectResource:
         """<p>Lists the account's projects. Results are paginated: when the response includes <code>nextToken</code>, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set <code>statusFilter</code> to list only active or only archived projects.</p>
 
         Args:
-            next_token: <p>Continuation token from a previous ListProjects response.</p>
-            max_results: <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
-            status_filter: <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
+            next_token (str, optional): <p>Continuation token from a previous ListProjects response.</p>
+            max_results (int, optional): <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
+            status_filter (capo_bedrock.types.project_status.ProjectStatus, optional): <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -675,9 +675,9 @@ class AsyncProjectResource:
         """<p>Updates one mutable project field per call: exactly one of <code>name</code> or <code>dataRetention</code> must be set. The default project and archived projects cannot be updated.</p>
 
         Args:
-            project_identifier: <p>The id or ARN of the project to update.</p>
-            name: <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
-            data_retention: <p>The project's new data-retention mode. Must be set on its own.</p>
+            project_identifier (str): <p>The id or ARN of the project to update.</p>
+            name (str, optional): <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
+            data_retention (capo_bedrock.types.project_data_retention.ProjectDataRetention, optional): <p>The project's new data-retention mode. Must be set on its own.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

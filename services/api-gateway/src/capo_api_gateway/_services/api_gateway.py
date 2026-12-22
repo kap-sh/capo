@@ -390,14 +390,14 @@ class APIGatewayClient:
         """<p>Create an ApiKey resource. </p>
 
         Args:
-            name: <p>The name of the ApiKey.</p>
-            description: <p>The description of the ApiKey.</p>
-            enabled: <p>Specifies whether the ApiKey can be used by callers.</p>
-            generate_distinct_id: <p>Specifies whether (<code>true</code>) or not (<code>false</code>) the key identifier is distinct from the created API key value. This parameter is deprecated and should not be used.</p>
-            value: <p>Specifies a value of the API key.</p>
-            stage_keys: <p>DEPRECATED FOR USAGE PLANS - Specifies stages associated with the API key.</p>
-            customer_id: <p>An Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            name (str, optional): <p>The name of the ApiKey.</p>
+            description (str, optional): <p>The description of the ApiKey.</p>
+            enabled (bool, optional): <p>Specifies whether the ApiKey can be used by callers.</p>
+            generate_distinct_id (bool, optional): <p>Specifies whether (<code>true</code>) or not (<code>false</code>) the key identifier is distinct from the created API key value. This parameter is deprecated and should not be used.</p>
+            value (str, optional): <p>Specifies a value of the API key.</p>
+            stage_keys (list[capo_api_gateway.types.stage_key.StageKey], optional): <p>DEPRECATED FOR USAGE PLANS - Specifies stages associated with the API key.</p>
+            customer_id (str, optional): <p>An Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -477,17 +477,17 @@ class APIGatewayClient:
         """<p>Adds a new Authorizer resource to an existing RestApi resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            name: <p>The name of the authorizer.</p>
-            type: <p>The authorizer type. Valid values are <code>TOKEN</code> for a Lambda function using a single authorization token submitted in a custom header, <code>REQUEST</code> for a Lambda function using incoming request parameters, <code>COGNITO_USER_POOLS</code> for using an Amazon Cognito user pool, and <code>JWT</code> for using a native JWT authorizer with the trusted issuers, audiences, and signing algorithms that you declare.</p>
-            provider_ar_ns: <p>A list of the Amazon Cognito user pool ARNs for the <code>COGNITO_USER_POOLS</code> authorizer. Each element is of this format: <code>arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}</code>. For a <code>TOKEN</code> or <code>REQUEST</code> authorizer, this is not defined. This property is not supported for <code>JWT</code> authorizers. </p>
-            auth_type: <p>Optional customer-defined field, used in OpenAPI imports and exports without functional impact.</p>
-            authorizer_uri: <p>Specifies the authorizer's Uniform Resource Identifier (URI). For <code>TOKEN</code> or <code>REQUEST</code> authorizers, this must be a well-formed Lambda function URI, for example, <code>arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations</code>. In general, the URI has this form <code>arn:aws:apigateway:{region}:lambda:path/{service_api}</code>, where <code>{region}</code> is the same as the region hosting the Lambda function, <code>path</code> indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial <code>/</code>. For Lambda functions, this is usually of the form <code>/2015-03-31/functions/[FunctionARN]/invocations</code>. This property is not supported for <code>JWT</code> authorizers.</p>
-            authorizer_credentials: <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null. This property is not supported for <code>JWT</code> authorizers.</p>
-            identity_source: <p>The identity source for which authorization is requested. For a <code>TOKEN</code> or <code>COGNITO_USER_POOLS</code> authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is <code>Auth</code>, the header mapping expression is <code>method.request.header.Auth</code>. For the <code>REQUEST</code> authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an <code>Auth</code> header, a <code>Name</code> query string parameter are defined as identity sources, this value is <code>method.request.header.Auth, method.request.querystring.Name</code>. These parameters will be used to derive the authorization caching key and to perform runtime validation of the <code>REQUEST</code> authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional. For a <code>JWT</code> authorizer, this is required and must be a single request-header mapping expression, <code>method.request.header.<name></code>, for example, <code>method.request.header.Authorization</code>. Query string parameters are not supported, and there is no default.</p>
-            identity_validation_expression: <p>A validation expression for the incoming identity token. For <code>TOKEN</code> authorizers, this value is a regular expression. For <code>COGNITO_USER_POOLS</code> authorizers, API Gateway will match the <code>aud</code> field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the <code>REQUEST</code> or <code>JWT</code> authorizer.</p>
-            authorizer_result_ttl_in_seconds: <p>The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour. This property is not supported for <code>JWT</code> authorizers.</p>
-            jwt_configuration: <p>The configuration for a JWT authorizer. Required for JWT authorizers.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            name (str): <p>The name of the authorizer.</p>
+            type (capo_api_gateway.types.authorizer_type.AuthorizerType): <p>The authorizer type. Valid values are <code>TOKEN</code> for a Lambda function using a single authorization token submitted in a custom header, <code>REQUEST</code> for a Lambda function using incoming request parameters, <code>COGNITO_USER_POOLS</code> for using an Amazon Cognito user pool, and <code>JWT</code> for using a native JWT authorizer with the trusted issuers, audiences, and signing algorithms that you declare.</p>
+            provider_ar_ns (list[str], optional): <p>A list of the Amazon Cognito user pool ARNs for the <code>COGNITO_USER_POOLS</code> authorizer. Each element is of this format: <code>arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}</code>. For a <code>TOKEN</code> or <code>REQUEST</code> authorizer, this is not defined. This property is not supported for <code>JWT</code> authorizers. </p>
+            auth_type (str, optional): <p>Optional customer-defined field, used in OpenAPI imports and exports without functional impact.</p>
+            authorizer_uri (str, optional): <p>Specifies the authorizer's Uniform Resource Identifier (URI). For <code>TOKEN</code> or <code>REQUEST</code> authorizers, this must be a well-formed Lambda function URI, for example, <code>arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations</code>. In general, the URI has this form <code>arn:aws:apigateway:{region}:lambda:path/{service_api}</code>, where <code>{region}</code> is the same as the region hosting the Lambda function, <code>path</code> indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial <code>/</code>. For Lambda functions, this is usually of the form <code>/2015-03-31/functions/[FunctionARN]/invocations</code>. This property is not supported for <code>JWT</code> authorizers.</p>
+            authorizer_credentials (str, optional): <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null. This property is not supported for <code>JWT</code> authorizers.</p>
+            identity_source (str, optional): <p>The identity source for which authorization is requested. For a <code>TOKEN</code> or <code>COGNITO_USER_POOLS</code> authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is <code>Auth</code>, the header mapping expression is <code>method.request.header.Auth</code>. For the <code>REQUEST</code> authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an <code>Auth</code> header, a <code>Name</code> query string parameter are defined as identity sources, this value is <code>method.request.header.Auth, method.request.querystring.Name</code>. These parameters will be used to derive the authorization caching key and to perform runtime validation of the <code>REQUEST</code> authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional. For a <code>JWT</code> authorizer, this is required and must be a single request-header mapping expression, <code>method.request.header.<name></code>, for example, <code>method.request.header.Authorization</code>. Query string parameters are not supported, and there is no default.</p>
+            identity_validation_expression (str, optional): <p>A validation expression for the incoming identity token. For <code>TOKEN</code> authorizers, this value is a regular expression. For <code>COGNITO_USER_POOLS</code> authorizers, API Gateway will match the <code>aud</code> field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the <code>REQUEST</code> or <code>JWT</code> authorizer.</p>
+            authorizer_result_ttl_in_seconds (int, optional): <p>The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour. This property is not supported for <code>JWT</code> authorizers.</p>
+            jwt_configuration (capo_api_gateway.types.jwt_configuration_input.JwtConfigurationInput, optional): <p>The configuration for a JWT authorizer. Required for JWT authorizers.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -559,11 +559,11 @@ class APIGatewayClient:
         """<p>Creates a new BasePathMapping resource.</p>
 
         Args:
-            domain_name: <p>The domain name of the BasePathMapping resource to create.</p>
-            domain_name_id: <p>The identifier for the domain name resource. Required for private custom domain names.</p>
-            base_path: <p>The base path name that callers of the API must provide as part of the URL after the domain name. This value must be unique for all of the mappings across a single API. Specify '(none)' if you do not want callers to specify a base path name after the domain name.</p>
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage: <p>The name of the API's stage that you want to use for this mapping. Specify '(none)' if you want callers to explicitly specify the stage name after any base path name.</p>
+            domain_name (str): <p>The domain name of the BasePathMapping resource to create.</p>
+            domain_name_id (str, optional): <p>The identifier for the domain name resource. Required for private custom domain names.</p>
+            base_path (str, optional): <p>The base path name that callers of the API must provide as part of the URL after the domain name. This value must be unique for all of the mappings across a single API. Specify '(none)' if you do not want callers to specify a base path name after the domain name.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage (str, optional): <p>The name of the API's stage that you want to use for this mapping. Specify '(none)' if you want callers to explicitly specify the stage name after any base path name.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -638,15 +638,15 @@ class APIGatewayClient:
         """<p>Creates a Deployment resource, which makes a specified RestApi callable over the internet.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage resource for the Deployment resource to create.</p>
-            stage_description: <p>The description of the Stage resource for the Deployment resource to create.</p>
-            description: <p>The description for the Deployment resource to create.</p>
-            cache_cluster_enabled: <p>Enables a cache cluster for the Stage resource specified in the input.</p>
-            cache_cluster_size: <p>The stage's cache capacity in GB. For more information about choosing a cache size, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html">Enabling API caching to enhance responsiveness</a>.</p>
-            variables: <p>A map that defines the stage variables for the Stage resource that is associated with the new deployment. Variable names can have alphanumeric and underscore characters, and the values must match <code>[A-Za-z0-9-._~:/?#&=,]+</code>.</p>
-            canary_settings: <p>The input configuration for the canary deployment when the deployment is a canary release deployment. </p>
-            tracing_enabled: <p>Specifies whether active tracing with X-ray is enabled for the Stage.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str, optional): <p>The name of the Stage resource for the Deployment resource to create.</p>
+            stage_description (str, optional): <p>The description of the Stage resource for the Deployment resource to create.</p>
+            description (str, optional): <p>The description for the Deployment resource to create.</p>
+            cache_cluster_enabled (bool, optional): <p>Enables a cache cluster for the Stage resource specified in the input.</p>
+            cache_cluster_size (capo_api_gateway.types.cache_cluster_size.CacheClusterSize, optional): <p>The stage's cache capacity in GB. For more information about choosing a cache size, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html">Enabling API caching to enhance responsiveness</a>.</p>
+            variables (dict[str, str], optional): <p>A map that defines the stage variables for the Stage resource that is associated with the new deployment. Variable names can have alphanumeric and underscore characters, and the values must match <code>[A-Za-z0-9-._~:/?#&=,]+</code>.</p>
+            canary_settings (capo_api_gateway.types.deployment_canary_settings.DeploymentCanarySettings, optional): <p>The input configuration for the canary deployment when the deployment is a canary release deployment. </p>
+            tracing_enabled (bool, optional): <p>Specifies whether active tracing with X-ray is enabled for the Stage.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -713,9 +713,9 @@ class APIGatewayClient:
         """<p>Creates a documentation part.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            location: <p>The location of the targeted API entity of the to-be-created documentation part.</p>
-            properties: <p>The new documentation content map of the targeted API entity. Enclosed key-value pairs are API-specific, but only OpenAPI-compliant key-value pairs can be exported and, hence, published.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            location (capo_api_gateway.types.documentation_part_location.DocumentationPartLocation): <p>The location of the targeted API entity of the to-be-created documentation part.</p>
+            properties (str): <p>The new documentation content map of the targeted API entity. Enclosed key-value pairs are API-specific, but only OpenAPI-compliant key-value pairs can be exported and, hence, published.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -770,10 +770,10 @@ class APIGatewayClient:
         """<p>Creates a documentation version</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_version: <p>The version identifier of the new snapshot.</p>
-            stage_name: <p>The stage name to be associated with the new documentation snapshot.</p>
-            description: <p>A description about the new documentation snapshot.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_version (str): <p>The version identifier of the new snapshot.</p>
+            stage_name (str, optional): <p>The stage name to be associated with the new documentation snapshot.</p>
+            description (str, optional): <p>A description about the new documentation snapshot.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -863,21 +863,21 @@ class APIGatewayClient:
         """<p>Creates a new domain name.</p>
 
         Args:
-            domain_name: <p>The name of the DomainName resource.</p>
-            certificate_name: <p>The user-friendly name of the certificate that will be used by edge-optimized endpoint or private endpoint for this domain name.</p>
-            certificate_body: <p>[Deprecated] The body of the server certificate that will be used by edge-optimized endpoint or private endpoint for this domain name provided by your certificate authority.</p>
-            certificate_private_key: <p>[Deprecated] Your edge-optimized endpoint's domain name certificate's private key.</p>
-            certificate_chain: <p>[Deprecated] The intermediate certificates and optionally the root certificate, one after the other without any blank lines, used by an edge-optimized endpoint for this domain name. If you include the root certificate, your certificate chain must start with intermediate certificates and end with the root certificate. Use the intermediate certificates that were provided by your certificate authority. Do not include any intermediaries that are not in the chain of trust path.</p>
-            certificate_arn: <p>The reference to an Amazon Web Services-managed certificate that will be used by edge-optimized endpoint or private endpoint for this domain name. Certificate Manager is the only supported source.</p>
-            regional_certificate_name: <p>The user-friendly name of the certificate that will be used by regional endpoint for this domain name.</p>
-            regional_certificate_arn: <p>The reference to an Amazon Web Services-managed certificate that will be used by regional endpoint for this domain name. Certificate Manager is the only supported source.</p>
-            endpoint_configuration: <p>The endpoint configuration of this DomainName showing the endpoint types and IP address types of the domain name. </p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
-            security_policy: <p>The Transport Layer Security (TLS) version + cipher suite for this DomainName.</p>
-            endpoint_access_mode: <p> The endpoint access mode of the DomainName. Only available for DomainNames that use security policies that start with <code>SecurityPolicy_</code>. </p>
-            ownership_verification_certificate_arn: <p>The ARN of the public certificate issued by ACM to validate ownership of your custom domain. Only required when configuring mutual TLS and using an ACM imported or private CA certificate ARN as the regionalCertificateArn.</p>
-            policy: <p>A stringified JSON policy document that applies to the <code>execute-api</code> service for this DomainName regardless of the caller and Method configuration. Supported only for private custom domain names.</p>
-            routing_mode: <p> The routing mode for this domain name. The routing mode determines how API Gateway sends traffic from your custom domain name to your private APIs. </p>
+            domain_name (str): <p>The name of the DomainName resource.</p>
+            certificate_name (str, optional): <p>The user-friendly name of the certificate that will be used by edge-optimized endpoint or private endpoint for this domain name.</p>
+            certificate_body (str, optional): <p>[Deprecated] The body of the server certificate that will be used by edge-optimized endpoint or private endpoint for this domain name provided by your certificate authority.</p>
+            certificate_private_key (str, optional): <p>[Deprecated] Your edge-optimized endpoint's domain name certificate's private key.</p>
+            certificate_chain (str, optional): <p>[Deprecated] The intermediate certificates and optionally the root certificate, one after the other without any blank lines, used by an edge-optimized endpoint for this domain name. If you include the root certificate, your certificate chain must start with intermediate certificates and end with the root certificate. Use the intermediate certificates that were provided by your certificate authority. Do not include any intermediaries that are not in the chain of trust path.</p>
+            certificate_arn (str, optional): <p>The reference to an Amazon Web Services-managed certificate that will be used by edge-optimized endpoint or private endpoint for this domain name. Certificate Manager is the only supported source.</p>
+            regional_certificate_name (str, optional): <p>The user-friendly name of the certificate that will be used by regional endpoint for this domain name.</p>
+            regional_certificate_arn (str, optional): <p>The reference to an Amazon Web Services-managed certificate that will be used by regional endpoint for this domain name. Certificate Manager is the only supported source.</p>
+            endpoint_configuration (capo_api_gateway.types.endpoint_configuration.EndpointConfiguration, optional): <p>The endpoint configuration of this DomainName showing the endpoint types and IP address types of the domain name. </p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            security_policy (capo_api_gateway.types.security_policy.SecurityPolicy, optional): <p>The Transport Layer Security (TLS) version + cipher suite for this DomainName.</p>
+            endpoint_access_mode (capo_api_gateway.types.endpoint_access_mode.EndpointAccessMode, optional): <p> The endpoint access mode of the DomainName. Only available for DomainNames that use security policies that start with <code>SecurityPolicy_</code>. </p>
+            ownership_verification_certificate_arn (str, optional): <p>The ARN of the public certificate issued by ACM to validate ownership of your custom domain. Only required when configuring mutual TLS and using an ACM imported or private CA certificate ARN as the regionalCertificateArn.</p>
+            policy (str, optional): <p>A stringified JSON policy document that applies to the <code>execute-api</code> service for this DomainName regardless of the caller and Method configuration. Supported only for private custom domain names.</p>
+            routing_mode (capo_api_gateway.types.routing_mode.RoutingMode, optional): <p> The routing mode for this domain name. The routing mode determines how API Gateway sends traffic from your custom domain name to your private APIs. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -961,10 +961,10 @@ class APIGatewayClient:
         """<p> Creates a domain name access association resource between an access association source and a private custom domain name.</p>
 
         Args:
-            domain_name_arn: <p> The ARN of the domain name. </p>
-            access_association_source_type: <p> The type of the domain name access association source. </p>
-            access_association_source: <p> The identifier of the domain name access association source. For a VPCE, the value is the VPC endpoint ID. </p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            domain_name_arn (str): <p> The ARN of the domain name. </p>
+            access_association_source_type (capo_api_gateway.types.access_association_source_type.AccessAssociationSourceType): <p> The type of the domain name access association source. </p>
+            access_association_source (str): <p> The identifier of the domain name access association source. For a VPCE, the value is the VPC endpoint ID. </p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1021,11 +1021,11 @@ class APIGatewayClient:
         """<p>Adds a new Model resource to an existing RestApi resource.</p>
 
         Args:
-            rest_api_id: <p>The RestApi identifier under which the Model will be created.</p>
-            name: <p>The name of the model. Must be alphanumeric.</p>
-            description: <p>The description of the model.</p>
-            schema: <p>The schema for the model. For <code>application/json</code> models, this should be JSON schema draft 4 model. The maximum size of the model is 400 KB.</p>
-            content_type: <p>The content-type for the model.</p>
+            rest_api_id (str): <p>The RestApi identifier under which the Model will be created.</p>
+            name (str): <p>The name of the model. Must be alphanumeric.</p>
+            description (str, optional): <p>The description of the model.</p>
+            schema (str, optional): <p>The schema for the model. For <code>application/json</code> models, this should be JSON schema draft 4 model. The maximum size of the model is 400 KB.</p>
+            content_type (str): <p>The content-type for the model.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1086,10 +1086,10 @@ class APIGatewayClient:
         """<p>Creates a RequestValidator of a given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            name: <p>The name of the to-be-created RequestValidator.</p>
-            validate_request_body: <p>A Boolean flag to indicate whether to validate request body according to the configured model schema for the method (<code>true</code>) or not (<code>false</code>).</p>
-            validate_request_parameters: <p>A Boolean flag to indicate whether to validate request parameters, <code>true</code>, or not <code>false</code>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            name (str, optional): <p>The name of the to-be-created RequestValidator.</p>
+            validate_request_body (bool, optional): <p>A Boolean flag to indicate whether to validate request body according to the configured model schema for the method (<code>true</code>) or not (<code>false</code>).</p>
+            validate_request_parameters (bool, optional): <p>A Boolean flag to indicate whether to validate request parameters, <code>true</code>, or not <code>false</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1147,9 +1147,9 @@ class APIGatewayClient:
         """<p>Creates a Resource resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            parent_id: <p>The parent resource's identifier.</p>
-            path_part: <p>The last path segment for this resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            parent_id (str): <p>The parent resource's identifier.</p>
+            path_part (str): <p>The last path segment for this resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1227,19 +1227,19 @@ class APIGatewayClient:
         """<p>Creates a new RestApi resource.</p>
 
         Args:
-            name: <p>The name of the RestApi.</p>
-            description: <p>The description of the RestApi.</p>
-            version: <p>A version identifier for the API.</p>
-            clone_from: <p>The ID of the RestApi that you want to clone from.</p>
-            binary_media_types: <p>The list of binary media types supported by the RestApi. By default, the RestApi supports only UTF-8-encoded text payloads.</p>
-            minimum_compression_size: <p>A nullable integer that is used to enable compression (with non-negative between 0 and 10485760 (10M) bytes, inclusive) or disable compression (with a null value) on an API. When compression is enabled, compression or decompression is not applied on the payload if the payload size is smaller than this value. Setting it to zero allows compression for any payload size.</p>
-            api_key_source: <p>The source of the API key for metering requests according to a usage plan. Valid values are: <code>HEADER</code> to read the API key from the <code>X-API-Key</code> header of a request. <code>AUTHORIZER</code> to read the API key from the <code>UsageIdentifierKey</code> from a custom authorizer.</p>
-            endpoint_configuration: <p>The endpoint configuration of this RestApi showing the endpoint types and IP address types of the API. </p>
-            policy: <p>A stringified JSON policy document that applies to this RestApi regardless of the caller and Method configuration.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
-            disable_execute_api_endpoint: <p>Specifies whether clients can invoke your API by using the default <code>execute-api</code> endpoint. By default, clients can invoke your API with the default <code>https://{api_id}.execute-api.{region}.amazonaws.com</code> endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint</p>
-            security_policy: <p> The Transport Layer Security (TLS) version + cipher suite for this RestApi. </p>
-            endpoint_access_mode: <p> The endpoint access mode of the RestApi. Only available for RestApis that use security policies that start with <code>SecurityPolicy_</code>.</p>
+            name (str): <p>The name of the RestApi.</p>
+            description (str, optional): <p>The description of the RestApi.</p>
+            version (str, optional): <p>A version identifier for the API.</p>
+            clone_from (str, optional): <p>The ID of the RestApi that you want to clone from.</p>
+            binary_media_types (list[str], optional): <p>The list of binary media types supported by the RestApi. By default, the RestApi supports only UTF-8-encoded text payloads.</p>
+            minimum_compression_size (int, optional): <p>A nullable integer that is used to enable compression (with non-negative between 0 and 10485760 (10M) bytes, inclusive) or disable compression (with a null value) on an API. When compression is enabled, compression or decompression is not applied on the payload if the payload size is smaller than this value. Setting it to zero allows compression for any payload size.</p>
+            api_key_source (capo_api_gateway.types.api_key_source_type.ApiKeySourceType, optional): <p>The source of the API key for metering requests according to a usage plan. Valid values are: <code>HEADER</code> to read the API key from the <code>X-API-Key</code> header of a request. <code>AUTHORIZER</code> to read the API key from the <code>UsageIdentifierKey</code> from a custom authorizer.</p>
+            endpoint_configuration (capo_api_gateway.types.endpoint_configuration.EndpointConfiguration, optional): <p>The endpoint configuration of this RestApi showing the endpoint types and IP address types of the API. </p>
+            policy (str, optional): <p>A stringified JSON policy document that applies to this RestApi regardless of the caller and Method configuration.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            disable_execute_api_endpoint (bool, optional): <p>Specifies whether clients can invoke your API by using the default <code>execute-api</code> endpoint. By default, clients can invoke your API with the default <code>https://{api_id}.execute-api.{region}.amazonaws.com</code> endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint</p>
+            security_policy (capo_api_gateway.types.security_policy.SecurityPolicy, optional): <p> The Transport Layer Security (TLS) version + cipher suite for this RestApi. </p>
+            endpoint_access_mode (capo_api_gateway.types.endpoint_access_mode.EndpointAccessMode, optional): <p> The endpoint access mode of the RestApi. Only available for RestApis that use security policies that start with <code>SecurityPolicy_</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1330,17 +1330,17 @@ class APIGatewayClient:
         """<p>Creates a new Stage resource that references a pre-existing Deployment for the API. </p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name for the Stage resource. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
-            deployment_id: <p>The identifier of the Deployment resource for the Stage resource.</p>
-            description: <p>The description of the Stage resource.</p>
-            cache_cluster_enabled: <p>Whether cache clustering is enabled for the stage.</p>
-            cache_cluster_size: <p>The stage's cache capacity in GB. For more information about choosing a cache size, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html">Enabling API caching to enhance responsiveness</a>.</p>
-            variables: <p>A map that defines the stage variables for the new Stage resource. Variable names can have alphanumeric and underscore characters, and the values must match <code>[A-Za-z0-9-._~:/?#&=,]+</code>.</p>
-            documentation_version: <p>The version of the associated API documentation.</p>
-            canary_settings: <p>The canary deployment settings of this stage.</p>
-            tracing_enabled: <p>Specifies whether active tracing with X-ray is enabled for the Stage.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name for the Stage resource. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
+            deployment_id (str): <p>The identifier of the Deployment resource for the Stage resource.</p>
+            description (str, optional): <p>The description of the Stage resource.</p>
+            cache_cluster_enabled (bool, optional): <p>Whether cache clustering is enabled for the stage.</p>
+            cache_cluster_size (capo_api_gateway.types.cache_cluster_size.CacheClusterSize, optional): <p>The stage's cache capacity in GB. For more information about choosing a cache size, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html">Enabling API caching to enhance responsiveness</a>.</p>
+            variables (dict[str, str], optional): <p>A map that defines the stage variables for the new Stage resource. Variable names can have alphanumeric and underscore characters, and the values must match <code>[A-Za-z0-9-._~:/?#&=,]+</code>.</p>
+            documentation_version (str, optional): <p>The version of the associated API documentation.</p>
+            canary_settings (capo_api_gateway.types.canary_settings.CanarySettings, optional): <p>The canary deployment settings of this stage.</p>
+            tracing_enabled (bool, optional): <p>Specifies whether active tracing with X-ray is enabled for the Stage.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1417,12 +1417,12 @@ class APIGatewayClient:
         """<p>Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload. </p>
 
         Args:
-            name: <p>The name of the usage plan.</p>
-            description: <p>The description of the usage plan.</p>
-            api_stages: <p>The associated API stages of the usage plan.</p>
-            throttle: <p>The throttling limits of the usage plan.</p>
-            quota: <p>The quota of the usage plan.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            name (str): <p>The name of the usage plan.</p>
+            description (str, optional): <p>The description of the usage plan.</p>
+            api_stages (list[capo_api_gateway.types.api_stage.ApiStage], optional): <p>The associated API stages of the usage plan.</p>
+            throttle (capo_api_gateway.types.throttle_settings.ThrottleSettings, optional): <p>The throttling limits of the usage plan.</p>
+            quota (capo_api_gateway.types.quota_settings.QuotaSettings, optional): <p>The quota of the usage plan.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1482,9 +1482,9 @@ class APIGatewayClient:
         """<p>Creates a usage plan key for adding an existing API key to a usage plan.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-created UsagePlanKey resource representing a plan customer.</p>
-            key_id: <p>The identifier of a UsagePlanKey resource for a plan customer.</p>
-            key_type: <p>The type of a UsagePlanKey resource for a plan customer.</p>
+            usage_plan_id (str): <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-created UsagePlanKey resource representing a plan customer.</p>
+            key_id (str): <p>The identifier of a UsagePlanKey resource for a plan customer.</p>
+            key_type (str): <p>The type of a UsagePlanKey resource for a plan customer.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1539,10 +1539,10 @@ class APIGatewayClient:
         """<p>Creates a VPC link, under the caller's account in a selected region, in an asynchronous operation that typically takes 2-4 minutes to complete and become operational. The caller must have permissions to create and update VPC Endpoint services.</p>
 
         Args:
-            name: <p>The name used to label and identify the VPC link.</p>
-            description: <p>The description of the VPC link.</p>
-            target_arns: <p>The ARN of the network load balancer of the VPC targeted by the VPC link. The network load balancer must be owned by the same Amazon Web Services account of the API owner.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            name (str): <p>The name used to label and identify the VPC link.</p>
+            description (str, optional): <p>The description of the VPC link.</p>
+            target_arns (list[str]): <p>The ARN of the network load balancer of the VPC targeted by the VPC link. The network load balancer must be owned by the same Amazon Web Services account of the API owner.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1594,7 +1594,7 @@ class APIGatewayClient:
         """<p>Deletes the ApiKey resource.</p>
 
         Args:
-            api_key: <p>The identifier of the ApiKey resource to be deleted.</p>
+            api_key (str): <p>The identifier of the ApiKey resource to be deleted.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1642,8 +1642,8 @@ class APIGatewayClient:
         """<p>Deletes an existing Authorizer resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            authorizer_id: <p>The identifier of the Authorizer resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            authorizer_id (str): <p>The identifier of the Authorizer resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1693,9 +1693,9 @@ class APIGatewayClient:
         """<p>Deletes the BasePathMapping resource.</p>
 
         Args:
-            domain_name: <p>The domain name of the BasePathMapping resource to delete.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
-            base_path: <p>The base path name of the BasePathMapping resource to delete.</p> <p>To specify an empty base path, set this parameter to <code>'(none)'</code>.</p>
+            domain_name (str): <p>The domain name of the BasePathMapping resource to delete.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            base_path (str): <p>The base path name of the BasePathMapping resource to delete.</p> <p>To specify an empty base path, set this parameter to <code>'(none)'</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1745,7 +1745,7 @@ class APIGatewayClient:
         """<p>Deletes the ClientCertificate resource.</p>
 
         Args:
-            client_certificate_id: <p>The identifier of the ClientCertificate resource to be deleted.</p>
+            client_certificate_id (str): <p>The identifier of the ClientCertificate resource to be deleted.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1793,8 +1793,8 @@ class APIGatewayClient:
         """<p>Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            deployment_id: <p>The identifier of the Deployment resource to delete.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            deployment_id (str): <p>The identifier of the Deployment resource to delete.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1844,8 +1844,8 @@ class APIGatewayClient:
         """<p>Deletes a documentation part</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_part_id: <p>The identifier of the to-be-deleted documentation part.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_part_id (str): <p>The identifier of the to-be-deleted documentation part.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1894,8 +1894,8 @@ class APIGatewayClient:
         """<p>Deletes a documentation version.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_version: <p>The version identifier of a to-be-deleted documentation snapshot.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_version (str): <p>The version identifier of a to-be-deleted documentation snapshot.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1944,8 +1944,8 @@ class APIGatewayClient:
         """<p>Deletes the DomainName resource.</p>
 
         Args:
-            domain_name: <p>The name of the DomainName resource to be deleted.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            domain_name (str): <p>The name of the DomainName resource to be deleted.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1994,7 +1994,7 @@ class APIGatewayClient:
         """<p> Deletes the DomainNameAccessAssociation resource.</p> <p>Only the Amazon Web Services account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another Amazon Web Services account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.</p>
 
         Args:
-            domain_name_access_association_arn: <p> The ARN of the domain name access association resource.</p>
+            domain_name_access_association_arn (str): <p> The ARN of the domain name access association resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2042,8 +2042,8 @@ class APIGatewayClient:
         """<p>Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            response_type: <p>The response type of the associated GatewayResponse.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            response_type (capo_api_gateway.types.gateway_response_type.GatewayResponseType): <p>The response type of the associated GatewayResponse.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2093,9 +2093,9 @@ class APIGatewayClient:
         """<p>Represents a delete integration.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a delete integration request's resource identifier.</p>
-            http_method: <p>Specifies a delete integration request's HTTP method.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a delete integration request's resource identifier.</p>
+            http_method (str): <p>Specifies a delete integration request's HTTP method.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2147,10 +2147,10 @@ class APIGatewayClient:
         """<p>Represents a delete integration response.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a delete integration response request's resource identifier.</p>
-            http_method: <p>Specifies a delete integration response request's HTTP method.</p>
-            status_code: <p>Specifies a delete integration response request's status code.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a delete integration response request's resource identifier.</p>
+            http_method (str): <p>Specifies a delete integration response request's HTTP method.</p>
+            status_code (str): <p>Specifies a delete integration response request's status code.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2202,9 +2202,9 @@ class APIGatewayClient:
         """<p>Deletes an existing Method resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the Method resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the Method resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
 
         Raises:
             capo_api_gateway.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
@@ -2255,10 +2255,10 @@ class APIGatewayClient:
         """<p>Deletes an existing MethodResponse resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the MethodResponse resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
-            status_code: <p>The status code identifier for the MethodResponse resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the MethodResponse resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
+            status_code (str): <p>The status code identifier for the MethodResponse resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2309,8 +2309,8 @@ class APIGatewayClient:
         """<p>Deletes a model.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            model_name: <p>The name of the model to delete.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            model_name (str): <p>The name of the model to delete.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2359,8 +2359,8 @@ class APIGatewayClient:
         """<p>Deletes a RequestValidator of a given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            request_validator_id: <p>The identifier of the RequestValidator to be deleted.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            request_validator_id (str): <p>The identifier of the RequestValidator to be deleted.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2409,8 +2409,8 @@ class APIGatewayClient:
         """<p>Deletes a Resource resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The identifier of the Resource resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The identifier of the Resource resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2458,7 +2458,7 @@ class APIGatewayClient:
         """<p>Deletes the specified API.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2506,8 +2506,8 @@ class APIGatewayClient:
         """<p>Deletes a Stage resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage resource to delete.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the Stage resource to delete.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2556,7 +2556,7 @@ class APIGatewayClient:
         """<p>Deletes a usage plan of a given plan Id.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the to-be-deleted usage plan.</p>
+            usage_plan_id (str): <p>The Id of the to-be-deleted usage plan.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2604,8 +2604,8 @@ class APIGatewayClient:
         """<p>Deletes a usage plan key and remove the underlying API key from the associated usage plan.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-deleted UsagePlanKey resource representing a plan customer.</p>
-            key_id: <p>The Id of the UsagePlanKey resource to be deleted.</p>
+            usage_plan_id (str): <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-deleted UsagePlanKey resource representing a plan customer.</p>
+            key_id (str): <p>The Id of the UsagePlanKey resource to be deleted.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2653,7 +2653,7 @@ class APIGatewayClient:
         """<p>Deletes an existing VpcLink of a specified identifier.</p>
 
         Args:
-            vpc_link_id: <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
+            vpc_link_id (str): <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2701,8 +2701,8 @@ class APIGatewayClient:
         """<p>Flushes all authorizer cache entries on a stage.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the stage to flush.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the stage to flush.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2752,8 +2752,8 @@ class APIGatewayClient:
         """<p>Flushes a stage's cache.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the stage to flush its cache.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the stage to flush its cache.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2805,8 +2805,8 @@ class APIGatewayClient:
         """<p>Generates a ClientCertificate resource.</p>
 
         Args:
-            description: <p>The description of the ClientCertificate.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            description (str, optional): <p>The description of the ClientCertificate.</p>
+            tags (dict[str, str], optional): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2898,8 +2898,8 @@ class APIGatewayClient:
         """<p>Gets information about the current ApiKey resource.</p>
 
         Args:
-            api_key: <p>The identifier of the ApiKey resource.</p>
-            include_value: <p>A boolean flag to specify whether (<code>true</code>) or not (<code>false</code>) the result contains the key value.</p>
+            api_key (str): <p>The identifier of the ApiKey resource.</p>
+            include_value (bool, optional): <p>A boolean flag to specify whether (<code>true</code>) or not (<code>false</code>) the result contains the key value.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2955,11 +2955,11 @@ class APIGatewayClient:
         """<p>Gets information about the current ApiKeys resource.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
-            name_query: <p>The name of queried API keys.</p>
-            customer_id: <p>The identifier of a customer in Amazon Web Services Marketplace or an external system, such as a developer portal.</p>
-            include_values: <p>A boolean flag to specify whether (<code>true</code>) or not (<code>false</code>) the result contains key values.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            name_query (str, optional): <p>The name of queried API keys.</p>
+            customer_id (str, optional): <p>The identifier of a customer in Amazon Web Services Marketplace or an external system, such as a developer portal.</p>
+            include_values (bool, optional): <p>A boolean flag to specify whether (<code>true</code>) or not (<code>false</code>) the result contains key values.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3046,8 +3046,8 @@ class APIGatewayClient:
         """<p>Describe an existing Authorizer resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            authorizer_id: <p>The identifier of the Authorizer resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            authorizer_id (str): <p>The identifier of the Authorizer resource.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3098,9 +3098,9 @@ class APIGatewayClient:
         """<p>Describe an existing Authorizers resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3152,9 +3152,9 @@ class APIGatewayClient:
         """<p>Describe a BasePathMapping resource.</p>
 
         Args:
-            domain_name: <p>The domain name of the BasePathMapping resource to be described.</p>
-            domain_name_id: <p>The identifier for the domain name resource. Supported only for private custom domain names. </p>
-            base_path: <p>The base path name that callers of the API must provide as part of the URL after the domain name. This value must be unique for all of the mappings across a single API. Specify '(none)' if you do not want callers to specify any base path name after the domain name.</p>
+            domain_name (str): <p>The domain name of the BasePathMapping resource to be described.</p>
+            domain_name_id (str, optional): <p>The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            base_path (str): <p>The base path name that callers of the API must provide as part of the URL after the domain name. This value must be unique for all of the mappings across a single API. Specify '(none)' if you do not want callers to specify any base path name after the domain name.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3210,10 +3210,10 @@ class APIGatewayClient:
         """<p>Represents a collection of BasePathMapping resources.</p>
 
         Args:
-            domain_name: <p>The domain name of a BasePathMapping resource.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            domain_name (str): <p>The domain name of a BasePathMapping resource.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3295,7 +3295,7 @@ class APIGatewayClient:
         """<p>Gets information about the current ClientCertificate resource.</p>
 
         Args:
-            client_certificate_id: <p>The identifier of the ClientCertificate resource to be described.</p>
+            client_certificate_id (str): <p>The identifier of the ClientCertificate resource to be described.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3346,8 +3346,8 @@ class APIGatewayClient:
         """<p>Gets a collection of ClientCertificate resources.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3423,9 +3423,9 @@ class APIGatewayClient:
         """<p>Gets information about a Deployment resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            deployment_id: <p>The identifier of the Deployment resource to get information about.</p>
-            embed: <p>A query parameter to retrieve the specified embedded resources of the returned Deployment resource in the response. In a REST API call, this <code>embed</code> parameter value is a list of comma-separated strings, as in <code>GET /restapis/{restapi_id}/deployments/{deployment_id}?embed=var1,var2</code>. The SDK and other platform-dependent libraries might use a different format for the list. Currently, this request supports only retrieval of the embedded API summary this way. Hence, the parameter value must be a single-valued list containing only the <code>"apisummary"</code> string. For example, <code>GET /restapis/{restapi_id}/deployments/{deployment_id}?embed=apisummary</code>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            deployment_id (str): <p>The identifier of the Deployment resource to get information about.</p>
+            embed (list[str], optional): <p>A query parameter to retrieve the specified embedded resources of the returned Deployment resource in the response. In a REST API call, this <code>embed</code> parameter value is a list of comma-separated strings, as in <code>GET /restapis/{restapi_id}/deployments/{deployment_id}?embed=var1,var2</code>. The SDK and other platform-dependent libraries might use a different format for the list. Currently, this request supports only retrieval of the embedded API summary this way. Hence, the parameter value must be a single-valued list containing only the <code>"apisummary"</code> string. For example, <code>GET /restapis/{restapi_id}/deployments/{deployment_id}?embed=apisummary</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3479,9 +3479,9 @@ class APIGatewayClient:
         """<p>Gets information about a Deployments collection.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3559,8 +3559,8 @@ class APIGatewayClient:
         """<p>Gets a documentation part.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_part_id: <p>The string identifier of the associated RestApi.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_part_id (str): <p>The string identifier of the associated RestApi.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3621,13 +3621,13 @@ class APIGatewayClient:
         """<p>Gets documentation parts.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            type: <p>The type of API entities of the to-be-retrieved documentation parts. </p>
-            name_query: <p>The name of API entities of the to-be-retrieved documentation parts.</p>
-            path: <p>The path of API entities of the to-be-retrieved documentation parts.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
-            location_status: <p>The status of the API documentation parts to retrieve. Valid values are <code>DOCUMENTED</code> for retrieving DocumentationPart resources with content and <code>UNDOCUMENTED</code> for DocumentationPart resources without content.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            type (capo_api_gateway.types.documentation_part_type.DocumentationPartType, optional): <p>The type of API entities of the to-be-retrieved documentation parts. </p>
+            name_query (str, optional): <p>The name of API entities of the to-be-retrieved documentation parts.</p>
+            path (str, optional): <p>The path of API entities of the to-be-retrieved documentation parts.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            location_status (capo_api_gateway.types.location_status_type.LocationStatusType, optional): <p>The status of the API documentation parts to retrieve. Valid values are <code>DOCUMENTED</code> for retrieving DocumentationPart resources with content and <code>UNDOCUMENTED</code> for DocumentationPart resources without content.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3688,8 +3688,8 @@ class APIGatewayClient:
         """<p>Gets a documentation version.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_version: <p>The version identifier of the to-be-retrieved documentation snapshot.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_version (str): <p>The version identifier of the to-be-retrieved documentation snapshot.</p>
 
         Raises:
             capo_api_gateway.errors.not_found_exception.NotFoundException: <p>The requested resource is not found. Make sure that the request URI is correct.</p>
@@ -3741,9 +3741,9 @@ class APIGatewayClient:
         """<p>Gets documentation versions.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3796,8 +3796,8 @@ class APIGatewayClient:
         """<p>Represents a domain name that is contained in a simpler, more intuitive URL that can be called.</p>
 
         Args:
-            domain_name: <p>The name of the DomainName resource.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Required for private custom domain names. </p>
+            domain_name (str): <p>The name of the DomainName resource.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Required for private custom domain names. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3851,9 +3851,9 @@ class APIGatewayClient:
         """<p>Represents a collection on DomainNameAccessAssociations resources.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set. </p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500. </p>
-            resource_owner: <p> The owner of the domain name access association. Use <code>SELF</code> to only list the domain name access associations owned by your own account. Use <code>OTHER_ACCOUNTS</code> to list the domain name access associations with your private custom domain names that are owned by other Amazon Web Services accounts.</p>
+            position (str, optional): <p>The current pagination position in the paged result set. </p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500. </p>
+            resource_owner (capo_api_gateway.types.resource_owner.ResourceOwner, optional): <p> The owner of the domain name access association. Use <code>SELF</code> to only list the domain name access associations owned by your own account. Use <code>OTHER_ACCOUNTS</code> to list the domain name access associations with your private custom domain names that are owned by other Amazon Web Services accounts.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3911,9 +3911,9 @@ class APIGatewayClient:
         """<p>Represents a collection of DomainName resources.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
-            resource_owner: <p>The owner of the domain name access association. </p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            resource_owner (capo_api_gateway.types.resource_owner.ResourceOwner, optional): <p>The owner of the domain name access association. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3997,11 +3997,11 @@ class APIGatewayClient:
         """<p>Exports a deployed version of a RestApi in a specified format.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage that will be exported.</p>
-            export_type: <p>The type of export. Acceptable values are 'oas30' for OpenAPI 3.0.x and 'swagger' for Swagger/OpenAPI 2.0.</p>
-            parameters: <p>A key-value map of query string parameters that specify properties of the export, depending on the requested <code>exportType</code>. For <code>exportType</code> <code>oas30</code> and <code>swagger</code>, any combination of the following parameters are supported: <code>extensions='integrations'</code> or <code>extensions='apigateway'</code> will export the API with x-amazon-apigateway-integration extensions. <code>extensions='authorizers'</code> will export the API with x-amazon-apigateway-authorizer extensions. <code>postman</code> will export the API with Postman extensions, allowing for import to the Postman tool</p>
-            accepts: <p>The content-type of the export, for example <code>application/json</code>. Currently <code>application/json</code> and <code>application/yaml</code> are supported for <code>exportType</code> of<code>oas30</code> and <code>swagger</code>. This should be specified in the <code>Accept</code> header for direct API requests.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the Stage that will be exported.</p>
+            export_type (str): <p>The type of export. Acceptable values are 'oas30' for OpenAPI 3.0.x and 'swagger' for Swagger/OpenAPI 2.0.</p>
+            parameters (dict[str, str], optional): <p>A key-value map of query string parameters that specify properties of the export, depending on the requested <code>exportType</code>. For <code>exportType</code> <code>oas30</code> and <code>swagger</code>, any combination of the following parameters are supported: <code>extensions='integrations'</code> or <code>extensions='apigateway'</code> will export the API with x-amazon-apigateway-integration extensions. <code>extensions='authorizers'</code> will export the API with x-amazon-apigateway-authorizer extensions. <code>postman</code> will export the API with Postman extensions, allowing for import to the Postman tool</p>
+            accepts (str, optional): <p>The content-type of the export, for example <code>application/json</code>. Currently <code>application/json</code> and <code>application/yaml</code> are supported for <code>exportType</code> of<code>oas30</code> and <code>swagger</code>. This should be specified in the <code>Accept</code> header for direct API requests.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4056,8 +4056,8 @@ class APIGatewayClient:
         """<p>Gets a GatewayResponse of a specified response type on the given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            response_type: <p>The response type of the associated GatewayResponse.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            response_type (capo_api_gateway.types.gateway_response_type.GatewayResponseType): <p>The response type of the associated GatewayResponse.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4110,9 +4110,9 @@ class APIGatewayClient:
         """<p>Gets the GatewayResponses collection on the given RestApi. If an API developer has not added any definitions for gateway responses, the result will be the API Gateway-generated default GatewayResponses collection for the supported response types.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set. The GatewayResponse collection does not support pagination and the position does not apply here.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500. The GatewayResponses collection does not support pagination and the limit does not apply here.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set. The GatewayResponse collection does not support pagination and the position does not apply here.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500. The GatewayResponses collection does not support pagination and the limit does not apply here.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4166,9 +4166,9 @@ class APIGatewayClient:
         """<p>Get the integration settings.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a get integration request's resource identifier</p>
-            http_method: <p>Specifies a get integration request's HTTP method.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a get integration request's resource identifier</p>
+            http_method (str): <p>Specifies a get integration request's HTTP method.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4219,10 +4219,10 @@ class APIGatewayClient:
         """<p>Represents a get integration response.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a get integration response request's resource identifier.</p>
-            http_method: <p>Specifies a get integration response request's HTTP method.</p>
-            status_code: <p>Specifies a get integration response request's status code.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a get integration response request's resource identifier.</p>
+            http_method (str): <p>Specifies a get integration response request's HTTP method.</p>
+            status_code (str): <p>Specifies a get integration response request's status code.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4275,9 +4275,9 @@ class APIGatewayClient:
         """<p>Describe an existing Method resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the Method resource.</p>
-            http_method: <p>Specifies the method request's HTTP method type.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the Method resource.</p>
+            http_method (str): <p>Specifies the method request's HTTP method type.</p>
 
         Raises:
             capo_api_gateway.errors.not_found_exception.NotFoundException: <p>The requested resource is not found. Make sure that the request URI is correct.</p>
@@ -4327,10 +4327,10 @@ class APIGatewayClient:
         """<p>Describes a MethodResponse resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the MethodResponse resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
-            status_code: <p>The status code for the MethodResponse resource.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the MethodResponse resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
+            status_code (str): <p>The status code for the MethodResponse resource.</p>
 
         Raises:
             capo_api_gateway.errors.not_found_exception.NotFoundException: <p>The requested resource is not found. Make sure that the request URI is correct.</p>
@@ -4380,9 +4380,9 @@ class APIGatewayClient:
         """<p>Describes an existing model defined for a RestApi resource.</p>
 
         Args:
-            rest_api_id: <p>The RestApi identifier under which the Model exists.</p>
-            model_name: <p>The name of the model as an identifier.</p>
-            flatten: <p>A query parameter of a Boolean value to resolve (<code>true</code>) all external model references and returns a flattened model schema or not (<code>false</code>) The default is <code>false</code>.</p>
+            rest_api_id (str): <p>The RestApi identifier under which the Model exists.</p>
+            model_name (str): <p>The name of the model as an identifier.</p>
+            flatten (bool, optional): <p>A query parameter of a Boolean value to resolve (<code>true</code>) all external model references and returns a flattened model schema or not (<code>false</code>) The default is <code>false</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4435,9 +4435,9 @@ class APIGatewayClient:
         """<p>Describes existing Models defined for a RestApi resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4514,8 +4514,8 @@ class APIGatewayClient:
         """<p>Generates a sample mapping template that can be used to transform a payload into the structure of a model.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            model_name: <p>The name of the model for which to generate a template.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            model_name (str): <p>The name of the model for which to generate a template.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4563,8 +4563,8 @@ class APIGatewayClient:
         """<p>Gets a RequestValidator of a given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            request_validator_id: <p>The identifier of the RequestValidator to be retrieved.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            request_validator_id (str): <p>The identifier of the RequestValidator to be retrieved.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4617,9 +4617,9 @@ class APIGatewayClient:
         """<p>Gets the RequestValidators collection of a given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4673,9 +4673,9 @@ class APIGatewayClient:
         """<p>Lists information about a resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The identifier for the Resource resource.</p>
-            embed: <p>A query parameter to retrieve the specified resources embedded in the returned Resource representation in the response. This <code>embed</code> parameter value is a list of comma-separated strings. Currently, the request supports only retrieval of the embedded Method resources this way. The query parameter value must be a single-valued list and contain the <code>"methods"</code> string. For example, <code>GET /restapis/{restapi_id}/resources/{resource_id}?embed=methods</code>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The identifier for the Resource resource.</p>
+            embed (list[str], optional): <p>A query parameter to retrieve the specified resources embedded in the returned Resource representation in the response. This <code>embed</code> parameter value is a list of comma-separated strings. Currently, the request supports only retrieval of the embedded Method resources this way. The query parameter value must be a single-valued list and contain the <code>"methods"</code> string. For example, <code>GET /restapis/{restapi_id}/resources/{resource_id}?embed=methods</code>.</p>
 
         Raises:
             capo_api_gateway.errors.not_found_exception.NotFoundException: <p>The requested resource is not found. Make sure that the request URI is correct.</p>
@@ -4728,10 +4728,10 @@ class APIGatewayClient:
         """<p>Lists information about a collection of Resource resources.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
-            embed: <p>A query parameter used to retrieve the specified resources embedded in the returned Resources resource in the response. This <code>embed</code> parameter value is a list of comma-separated strings. Currently, the request supports only retrieval of the embedded Method resources this way. The query parameter value must be a single-valued list and contain the <code>"methods"</code> string. For example, <code>GET /restapis/{restapi_id}/resources?embed=methods</code>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            embed (list[str], optional): <p>A query parameter used to retrieve the specified resources embedded in the returned Resources resource in the response. This <code>embed</code> parameter value is a list of comma-separated strings. Currently, the request supports only retrieval of the embedded Method resources this way. The query parameter value must be a single-valued list and contain the <code>"methods"</code> string. For example, <code>GET /restapis/{restapi_id}/resources?embed=methods</code>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4811,7 +4811,7 @@ class APIGatewayClient:
         """<p>Lists the RestApi resource in the collection.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4860,8 +4860,8 @@ class APIGatewayClient:
         """<p>Lists the RestApis resources for your collection.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4938,10 +4938,10 @@ class APIGatewayClient:
         """<p>Generates a client SDK for a RestApi and Stage.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage that the SDK will use.</p>
-            sdk_type: <p>The language for the generated SDK. Currently <code>java</code>, <code>javascript</code>, <code>android</code>, <code>objectivec</code> (for iOS), <code>swift</code> (for iOS), and <code>ruby</code> are supported.</p>
-            parameters: <p>A string-to-string key-value map of query parameters <code>sdkType</code>-dependent properties of the SDK. For <code>sdkType</code> of <code>objectivec</code> or <code>swift</code>, a parameter named <code>classPrefix</code> is required. For <code>sdkType</code> of <code>android</code>, parameters named <code>groupId</code>, <code>artifactId</code>, <code>artifactVersion</code>, and <code>invokerPackage</code> are required. For <code>sdkType</code> of <code>java</code>, parameters named <code>serviceName</code> and <code>javaPackageName</code> are required. </p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the Stage that the SDK will use.</p>
+            sdk_type (str): <p>The language for the generated SDK. Currently <code>java</code>, <code>javascript</code>, <code>android</code>, <code>objectivec</code> (for iOS), <code>swift</code> (for iOS), and <code>ruby</code> are supported.</p>
+            parameters (dict[str, str], optional): <p>A string-to-string key-value map of query parameters <code>sdkType</code>-dependent properties of the SDK. For <code>sdkType</code> of <code>objectivec</code> or <code>swift</code>, a parameter named <code>classPrefix</code> is required. For <code>sdkType</code> of <code>android</code>, parameters named <code>groupId</code>, <code>artifactId</code>, <code>artifactVersion</code>, and <code>invokerPackage</code> are required. For <code>sdkType</code> of <code>java</code>, parameters named <code>serviceName</code> and <code>javaPackageName</code> are required. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4993,7 +4993,7 @@ class APIGatewayClient:
         """<p>Gets an SDK type.</p>
 
         Args:
-            id: <p>The identifier of the queried SdkType instance.</p>
+            id (str): <p>The identifier of the queried SdkType instance.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5042,8 +5042,8 @@ class APIGatewayClient:
         """<p>Gets SDK types</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5092,8 +5092,8 @@ class APIGatewayClient:
         """<p>Gets information about a Stage resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage resource to get information about.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the Stage resource to get information about.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5143,8 +5143,8 @@ class APIGatewayClient:
         """<p>Gets information about one or more Stage resources.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            deployment_id: <p>The stages' deployment identifiers.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            deployment_id (str, optional): <p>The stages' deployment identifiers.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5198,9 +5198,9 @@ class APIGatewayClient:
         """<p>Gets the Tags collection for a given resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of a resource that can be tagged.</p>
-            position: <p>(Not currently supported) The current pagination position in the paged result set.</p>
-            limit: <p>(Not currently supported) The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            resource_arn (str): <p>The ARN of a resource that can be tagged.</p>
+            position (str, optional): <p>(Not currently supported) The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>(Not currently supported) The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5257,12 +5257,12 @@ class APIGatewayClient:
         """<p>Gets the usage data of a usage plan in a specified time interval.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the usage plan associated with the usage data.</p>
-            key_id: <p>The Id of the API key associated with the resultant usage data.</p>
-            start_date: <p>The starting date (e.g., 2016-01-01) of the usage data.</p>
-            end_date: <p>The ending date (e.g., 2016-12-31) of the usage data.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            usage_plan_id (str): <p>The Id of the usage plan associated with the usage data.</p>
+            key_id (str, optional): <p>The Id of the API key associated with the resultant usage data.</p>
+            start_date (str): <p>The starting date (e.g., 2016-01-01) of the usage data.</p>
+            end_date (str): <p>The ending date (e.g., 2016-12-31) of the usage data.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5348,7 +5348,7 @@ class APIGatewayClient:
         """<p>Gets a usage plan of a given plan identifier.</p>
 
         Args:
-            usage_plan_id: <p>The identifier of the UsagePlan resource to be retrieved.</p>
+            usage_plan_id (str): <p>The identifier of the UsagePlan resource to be retrieved.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5395,8 +5395,8 @@ class APIGatewayClient:
         """<p>Gets a usage plan key of a given key identifier.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
-            key_id: <p>The key Id of the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
+            usage_plan_id (str): <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
+            key_id (str): <p>The key Id of the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5448,10 +5448,10 @@ class APIGatewayClient:
         """<p>Gets all the usage plan keys representing the API keys added to a specified usage plan.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
-            name_query: <p>A query parameter specifying the name of the to-be-returned usage plan keys.</p>
+            usage_plan_id (str): <p>The Id of the UsagePlan resource representing the usage plan containing the to-be-retrieved UsagePlanKey resource representing a plan customer.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            name_query (str, optional): <p>A query parameter specifying the name of the to-be-returned usage plan keys.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5535,9 +5535,9 @@ class APIGatewayClient:
         """<p>Gets all the usage plans of the caller's account.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            key_id: <p>The identifier of the API key associated with the usage plans.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            key_id (str, optional): <p>The identifier of the API key associated with the usage plans.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5613,7 +5613,7 @@ class APIGatewayClient:
         """<p>Gets a specified VPC link under the caller's account in a region.</p>
 
         Args:
-            vpc_link_id: <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
+            vpc_link_id (str): <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5662,8 +5662,8 @@ class APIGatewayClient:
         """<p>Gets the VpcLinks collection under the caller's account in a selected region.</p>
 
         Args:
-            position: <p>The current pagination position in the paged result set.</p>
-            limit: <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
+            position (str, optional): <p>The current pagination position in the paged result set.</p>
+            limit (int, optional): <p>The maximum number of returned results per page. The default value is 25 and the maximum value is 500.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5737,9 +5737,9 @@ class APIGatewayClient:
         """<p>Import API keys from an external source, such as a CSV-formatted file.</p>
 
         Args:
-            body: <p>The payload of the POST request to import API keys. For the payload format, see API Key File Format.</p>
-            format: <p>A query parameter to specify the input format to imported API keys. Currently, only the <code>csv</code> format is supported.</p>
-            fail_on_warnings: <p>A query parameter to indicate whether to rollback ApiKey importation (<code>true</code>) or not (<code>false</code>) when error is encountered.</p>
+            body (bytes): <p>The payload of the POST request to import API keys. For the payload format, see API Key File Format.</p>
+            format (capo_api_gateway.types.api_keys_format.ApiKeysFormat): <p>A query parameter to specify the input format to imported API keys. Currently, only the <code>csv</code> format is supported.</p>
+            fail_on_warnings (bool, optional): <p>A query parameter to indicate whether to rollback ApiKey importation (<code>true</code>) or not (<code>false</code>) when error is encountered.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5793,10 +5793,10 @@ class APIGatewayClient:
         """<p>Imports documentation parts</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            mode: <p>A query parameter to indicate whether to overwrite (<code>overwrite</code>) any existing DocumentationParts definition or to merge (<code>merge</code>) the new definition into the existing one. The default value is <code>merge</code>.</p>
-            fail_on_warnings: <p>A query parameter to specify whether to rollback the documentation importation (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
-            body: <p>Raw byte array representing the to-be-imported documentation parts. To import from an OpenAPI file, this is a JSON object.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            mode (capo_api_gateway.types.put_mode.PutMode, optional): <p>A query parameter to indicate whether to overwrite (<code>overwrite</code>) any existing DocumentationParts definition or to merge (<code>merge</code>) the new definition into the existing one. The default value is <code>merge</code>.</p>
+            fail_on_warnings (bool, optional): <p>A query parameter to specify whether to rollback the documentation importation (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
+            body (bytes): <p>Raw byte array representing the to-be-imported documentation parts. To import from an OpenAPI file, this is a JSON object.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5855,9 +5855,9 @@ class APIGatewayClient:
         """<p>A feature of the API Gateway control service for creating a new API from an external API definition file.</p>
 
         Args:
-            fail_on_warnings: <p>A query parameter to indicate whether to rollback the API creation (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
-            parameters: <p>A key-value map of context-specific query string parameters specifying the behavior of different API importing operations. The following shows operation-specific parameters and their supported values.</p> <p> To exclude DocumentationParts from the import, set <code>parameters</code> as <code>ignore=documentation</code>.</p> <p> To configure the endpoint type, set <code>parameters</code> as <code>endpointConfigurationTypes=EDGE</code>, <code>endpointConfigurationTypes=REGIONAL</code>, or <code>endpointConfigurationTypes=PRIVATE</code>. The default endpoint type is <code>EDGE</code>.</p> <p> To handle imported <code>basepath</code>, set <code>parameters</code> as <code>basepath=ignore</code>, <code>basepath=prepend</code> or <code>basepath=split</code>.</p>
-            body: <p>The POST request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.</p>
+            fail_on_warnings (bool, optional): <p>A query parameter to indicate whether to rollback the API creation (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
+            parameters (dict[str, str], optional): <p>A key-value map of context-specific query string parameters specifying the behavior of different API importing operations. The following shows operation-specific parameters and their supported values.</p> <p> To exclude DocumentationParts from the import, set <code>parameters</code> as <code>ignore=documentation</code>.</p> <p> To configure the endpoint type, set <code>parameters</code> as <code>endpointConfigurationTypes=EDGE</code>, <code>endpointConfigurationTypes=REGIONAL</code>, or <code>endpointConfigurationTypes=PRIVATE</code>. The default endpoint type is <code>EDGE</code>.</p> <p> To handle imported <code>basepath</code>, set <code>parameters</code> as <code>basepath=ignore</code>, <code>basepath=prepend</code> or <code>basepath=split</code>.</p>
+            body (bytes): <p>The POST request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5917,11 +5917,11 @@ class APIGatewayClient:
         """<p>Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            response_type: <p>The response type of the associated GatewayResponse</p>
-            status_code: <p>The HTTP status code of the GatewayResponse.</p>
-            response_parameters: <p>Response parameters (paths, query strings and headers) of the GatewayResponse as a string-to-string map of key-value pairs.</p>
-            response_templates: <p>Response templates of the GatewayResponse as a string-to-string map of key-value pairs.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            response_type (capo_api_gateway.types.gateway_response_type.GatewayResponseType): <p>The response type of the associated GatewayResponse</p>
+            status_code (str, optional): <p>The HTTP status code of the GatewayResponse.</p>
+            response_parameters (dict[str, str], optional): <p>Response parameters (paths, query strings and headers) of the GatewayResponse as a string-to-string map of key-value pairs.</p>
+            response_templates (dict[str, str], optional): <p>Response templates of the GatewayResponse as a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6012,24 +6012,24 @@ class APIGatewayClient:
         """<p>Sets up a method's integration.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a put integration request's resource ID.</p>
-            http_method: <p>Specifies the HTTP method for the integration.</p>
-            type: <p>Specifies a put integration input's type.</p>
-            integration_http_method: <p>The HTTP method for the integration.</p>
-            uri: <p>Specifies Uniform Resource Identifier (URI) of the integration endpoint. For HTTP or <code>HTTP_PROXY</code> integrations, the URI must be a fully formed, encoded HTTP(S) URL according to the RFC-3986 specification, for either standard integration, where <code>connectionType</code> is not <code>VPC_LINK</code>, or private integration, where <code>connectionType</code> is <code>VPC_LINK</code>. For a private HTTP integration, the URI is not used for routing. For <code>AWS</code> or <code>AWS_PROXY</code> integrations, the URI is of the form <code>arn:aws:apigateway:{region}:{subdomain.service|service}:path|action/{service_api</code>}. Here, {Region} is the API Gateway region (e.g., us-east-1); {service} is the name of the integrated Amazon Web Services service (e.g., s3); and {subdomain} is a designated subdomain supported by certain Amazon Web Services service for fast host-name lookup. action can be used for an Amazon Web Services service action-based API, using an Action={name}&{p1}={v1}&p2={v2}... query string. The ensuing {service_api} refers to a supported action {name} plus any required input parameters. Alternatively, path can be used for an Amazon Web Services service path-based API. The ensuing service_api refers to the path to an Amazon Web Services service resource, including the region of the integrated Amazon Web Services service, if applicable. For example, for integration with the S3 API of <code>GetObject</code>, the <code>uri</code> can be either <code>arn:aws:apigateway:us-west-2:s3:action/GetObject&Bucket={bucket}&Key={key}</code> or <code>arn:aws:apigateway:us-west-2:s3:path/{bucket}/{key}</code>.</p>
-            connection_type: <p>The type of the network connection to the integration endpoint. The valid value is <code>INTERNET</code> for connections through the public routable internet or <code>VPC_LINK</code> for private connections between API Gateway and a network load balancer in a VPC. The default value is <code>INTERNET</code>.</p>
-            connection_id: <p>The ID of the VpcLink used for the integration. Specify this value only if you specify <code>VPC_LINK</code> as the connection type.</p>
-            credentials: <p>Specifies whether credentials are required for a put integration.</p>
-            request_parameters: <p>A key-value map specifying request parameters that are passed from the method request to the back end. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the back end. The method request parameter value must match the pattern of <code>method.request.{location}.{name}</code>, where <code>location</code> is <code>querystring</code>, <code>path</code>, or <code>header</code> and <code>name</code> must be a valid and unique method request parameter name.</p>
-            request_templates: <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value.</p>
-            passthrough_behavior: <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the <code>requestTemplates</code> property on the Integration resource. There are three valid values: <code>WHEN_NO_MATCH</code>, <code>WHEN_NO_TEMPLATES</code>, and <code>NEVER</code>. </p>
-            cache_namespace: <p>Specifies a group of related cached parameters. By default, API Gateway uses the resource ID as the <code>cacheNamespace</code>. You can specify the same <code>cacheNamespace</code> across resources to return the same cached data for requests to different resources.</p>
-            cache_key_parameters: <p>A list of request parameters whose values API Gateway caches. To be valid values for <code>cacheKeyParameters</code>, these parameters must also be specified for Method <code>requestParameters</code>.</p>
-            content_handling: <p>Specifies how to handle request payload content type conversions. Supported values are <code>CONVERT_TO_BINARY</code> and <code>CONVERT_TO_TEXT</code>, with the following behaviors:</p> <p>If this property is not defined, the request payload will be passed through from the method request to integration request without modification, provided that the <code>passthroughBehavior</code> is configured to support payload pass-through.</p>
-            timeout_in_millis: <p>Custom timeout between 50 and 29,000 milliseconds. The default value is 29,000 milliseconds or 29 seconds. You can increase the default value to longer than 29 seconds for Regional or private APIs only.</p>
-            response_transfer_mode: <p> The response transfer mode of the integration. </p>
-            integration_target: <p> The ALB or NLB ARN to send the request to. </p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a put integration request's resource ID.</p>
+            http_method (str): <p>Specifies the HTTP method for the integration.</p>
+            type (capo_api_gateway.types.integration_type.IntegrationType): <p>Specifies a put integration input's type.</p>
+            integration_http_method (str, optional): <p>The HTTP method for the integration.</p>
+            uri (str, optional): <p>Specifies Uniform Resource Identifier (URI) of the integration endpoint. For HTTP or <code>HTTP_PROXY</code> integrations, the URI must be a fully formed, encoded HTTP(S) URL according to the RFC-3986 specification, for either standard integration, where <code>connectionType</code> is not <code>VPC_LINK</code>, or private integration, where <code>connectionType</code> is <code>VPC_LINK</code>. For a private HTTP integration, the URI is not used for routing. For <code>AWS</code> or <code>AWS_PROXY</code> integrations, the URI is of the form <code>arn:aws:apigateway:{region}:{subdomain.service|service}:path|action/{service_api</code>}. Here, {Region} is the API Gateway region (e.g., us-east-1); {service} is the name of the integrated Amazon Web Services service (e.g., s3); and {subdomain} is a designated subdomain supported by certain Amazon Web Services service for fast host-name lookup. action can be used for an Amazon Web Services service action-based API, using an Action={name}&{p1}={v1}&p2={v2}... query string. The ensuing {service_api} refers to a supported action {name} plus any required input parameters. Alternatively, path can be used for an Amazon Web Services service path-based API. The ensuing service_api refers to the path to an Amazon Web Services service resource, including the region of the integrated Amazon Web Services service, if applicable. For example, for integration with the S3 API of <code>GetObject</code>, the <code>uri</code> can be either <code>arn:aws:apigateway:us-west-2:s3:action/GetObject&Bucket={bucket}&Key={key}</code> or <code>arn:aws:apigateway:us-west-2:s3:path/{bucket}/{key}</code>.</p>
+            connection_type (capo_api_gateway.types.connection_type.ConnectionType, optional): <p>The type of the network connection to the integration endpoint. The valid value is <code>INTERNET</code> for connections through the public routable internet or <code>VPC_LINK</code> for private connections between API Gateway and a network load balancer in a VPC. The default value is <code>INTERNET</code>.</p>
+            connection_id (str, optional): <p>The ID of the VpcLink used for the integration. Specify this value only if you specify <code>VPC_LINK</code> as the connection type.</p>
+            credentials (str, optional): <p>Specifies whether credentials are required for a put integration.</p>
+            request_parameters (dict[str, str], optional): <p>A key-value map specifying request parameters that are passed from the method request to the back end. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the back end. The method request parameter value must match the pattern of <code>method.request.{location}.{name}</code>, where <code>location</code> is <code>querystring</code>, <code>path</code>, or <code>header</code> and <code>name</code> must be a valid and unique method request parameter name.</p>
+            request_templates (dict[str, str], optional): <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value.</p>
+            passthrough_behavior (str, optional): <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the <code>requestTemplates</code> property on the Integration resource. There are three valid values: <code>WHEN_NO_MATCH</code>, <code>WHEN_NO_TEMPLATES</code>, and <code>NEVER</code>. </p>
+            cache_namespace (str, optional): <p>Specifies a group of related cached parameters. By default, API Gateway uses the resource ID as the <code>cacheNamespace</code>. You can specify the same <code>cacheNamespace</code> across resources to return the same cached data for requests to different resources.</p>
+            cache_key_parameters (list[str], optional): <p>A list of request parameters whose values API Gateway caches. To be valid values for <code>cacheKeyParameters</code>, these parameters must also be specified for Method <code>requestParameters</code>.</p>
+            content_handling (capo_api_gateway.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Specifies how to handle request payload content type conversions. Supported values are <code>CONVERT_TO_BINARY</code> and <code>CONVERT_TO_TEXT</code>, with the following behaviors:</p> <p>If this property is not defined, the request payload will be passed through from the method request to integration request without modification, provided that the <code>passthroughBehavior</code> is configured to support payload pass-through.</p>
+            timeout_in_millis (int, optional): <p>Custom timeout between 50 and 29,000 milliseconds. The default value is 29,000 milliseconds or 29 seconds. You can increase the default value to longer than 29 seconds for Regional or private APIs only.</p>
+            response_transfer_mode (capo_api_gateway.types.response_transfer_mode.ResponseTransferMode, optional): <p> The response transfer mode of the integration. </p>
+            integration_target (str, optional): <p> The ALB or NLB ARN to send the request to. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6123,14 +6123,14 @@ class APIGatewayClient:
         """<p>Represents a put integration.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a put integration response request's resource identifier.</p>
-            http_method: <p>Specifies a put integration response request's HTTP method.</p>
-            status_code: <p>Specifies the status code that is used to map the integration response to an existing MethodResponse.</p>
-            selection_pattern: <p>Specifies the selection pattern of a put integration response.</p>
-            response_parameters: <p>A key-value map specifying response parameters that are passed to the method response from the back end. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of <code>method.response.header.{name}</code>, where <code>name</code> is a valid and unique header name. The mapped non-static value must match the pattern of <code>integration.response.header.{name}</code> or <code>integration.response.body.{JSON-expression}</code>, where <code>name</code> must be a valid and unique response header name and <code>JSON-expression</code> a valid JSON expression without the <code>$</code> prefix.</p>
-            response_templates: <p>Specifies a put integration response's templates.</p>
-            content_handling: <p>Specifies how to handle response payload content type conversions. Supported values are <code>CONVERT_TO_BINARY</code> and <code>CONVERT_TO_TEXT</code>, with the following behaviors:</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the method response without modification.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a put integration response request's resource identifier.</p>
+            http_method (str): <p>Specifies a put integration response request's HTTP method.</p>
+            status_code (str): <p>Specifies the status code that is used to map the integration response to an existing MethodResponse.</p>
+            selection_pattern (str, optional): <p>Specifies the selection pattern of a put integration response.</p>
+            response_parameters (dict[str, str], optional): <p>A key-value map specifying response parameters that are passed to the method response from the back end. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of <code>method.response.header.{name}</code>, where <code>name</code> is a valid and unique header name. The mapped non-static value must match the pattern of <code>integration.response.header.{name}</code> or <code>integration.response.body.{JSON-expression}</code>, where <code>name</code> must be a valid and unique response header name and <code>JSON-expression</code> a valid JSON expression without the <code>$</code> prefix.</p>
+            response_templates (dict[str, str], optional): <p>Specifies a put integration response's templates.</p>
+            content_handling (capo_api_gateway.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Specifies how to handle response payload content type conversions. Supported values are <code>CONVERT_TO_BINARY</code> and <code>CONVERT_TO_TEXT</code>, with the following behaviors:</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the method response without modification.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6207,17 +6207,17 @@ class APIGatewayClient:
         """<p>Add a method to an existing Resource resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the new Method resource.</p>
-            http_method: <p>Specifies the method request's HTTP method type.</p>
-            authorization_type: <p>The method's authorization type. Valid values are <code>NONE</code> for open access, <code>AWS_IAM</code> for using Amazon Web Services IAM permissions, <code>CUSTOM</code> for using a custom authorizer, <code>COGNITO_USER_POOLS</code> for using a Cognito user pool, or <code>JWT</code> for using a JWT authorizer.</p>
-            authorizer_id: <p>Specifies the identifier of an Authorizer to use on this Method, if the type is CUSTOM or COGNITO_USER_POOLS. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
-            api_key_required: <p>Specifies whether the method required a valid ApiKey.</p>
-            operation_name: <p>A human-friendly operation identifier for the method. For example, you can assign the <code>operationName</code> of <code>ListPets</code> for the <code>GET /pets</code> method in the <code>PetStore</code> example.</p>
-            request_parameters: <p>A key-value map defining required or optional method request parameters that can be accepted by API Gateway. A key defines a method request parameter name matching the pattern of <code>method.request.{location}.{name}</code>, where <code>location</code> is <code>querystring</code>, <code>path</code>, or <code>header</code> and <code>name</code> is a valid and unique parameter name. The value associated with the key is a Boolean flag indicating whether the parameter is required (<code>true</code>) or optional (<code>false</code>). The method request parameter names defined here are available in Integration to be mapped to integration request parameters or body-mapping templates.</p>
-            request_models: <p>Specifies the Model resources used for the request's content type. Request models are represented as a key/value map, with a content type as the key and a Model name as the value.</p>
-            request_validator_id: <p>The identifier of a RequestValidator for validating the method request.</p>
-            authorization_scopes: <p>A list of authorization scopes configured on the method. The scopes are used with a <code>COGNITO_USER_POOLS</code> authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes. The scopes are also used with a <code>JWT</code> authorizer. When scopes are configured, the <code>scope</code> (or <code>scp</code>) claim of the token must contain at least one of the configured scopes.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the new Method resource.</p>
+            http_method (str): <p>Specifies the method request's HTTP method type.</p>
+            authorization_type (str): <p>The method's authorization type. Valid values are <code>NONE</code> for open access, <code>AWS_IAM</code> for using Amazon Web Services IAM permissions, <code>CUSTOM</code> for using a custom authorizer, <code>COGNITO_USER_POOLS</code> for using a Cognito user pool, or <code>JWT</code> for using a JWT authorizer.</p>
+            authorizer_id (str, optional): <p>Specifies the identifier of an Authorizer to use on this Method, if the type is CUSTOM or COGNITO_USER_POOLS. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
+            api_key_required (bool, optional): <p>Specifies whether the method required a valid ApiKey.</p>
+            operation_name (str, optional): <p>A human-friendly operation identifier for the method. For example, you can assign the <code>operationName</code> of <code>ListPets</code> for the <code>GET /pets</code> method in the <code>PetStore</code> example.</p>
+            request_parameters (dict[str, bool], optional): <p>A key-value map defining required or optional method request parameters that can be accepted by API Gateway. A key defines a method request parameter name matching the pattern of <code>method.request.{location}.{name}</code>, where <code>location</code> is <code>querystring</code>, <code>path</code>, or <code>header</code> and <code>name</code> is a valid and unique parameter name. The value associated with the key is a Boolean flag indicating whether the parameter is required (<code>true</code>) or optional (<code>false</code>). The method request parameter names defined here are available in Integration to be mapped to integration request parameters or body-mapping templates.</p>
+            request_models (dict[str, str], optional): <p>Specifies the Model resources used for the request's content type. Request models are represented as a key/value map, with a content type as the key and a Model name as the value.</p>
+            request_validator_id (str, optional): <p>The identifier of a RequestValidator for validating the method request.</p>
+            authorization_scopes (list[str], optional): <p>A list of authorization scopes configured on the method. The scopes are used with a <code>COGNITO_USER_POOLS</code> authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes. The scopes are also used with a <code>JWT</code> authorizer. When scopes are configured, the <code>scope</code> (or <code>scp</code>) claim of the token must contain at least one of the configured scopes.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6291,12 +6291,12 @@ class APIGatewayClient:
         """<p>Adds a MethodResponse to an existing Method resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the Method resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
-            status_code: <p>The method response's status code.</p>
-            response_parameters: <p>A key-value map specifying required or optional response parameters that API Gateway can send back to the caller. A key defines a method response header name and the associated value is a Boolean flag indicating whether the method response parameter is required or not. The method response header names must match the pattern of <code>method.response.header.{name}</code>, where <code>name</code> is a valid and unique header name. The response parameter names defined here are available in the integration response to be mapped from an integration response header expressed in <code>integration.response.header.{name}</code>, a static value enclosed within a pair of single quotes (e.g., <code>'application/json'</code>), or a JSON expression from the back-end response payload in the form of <code>integration.response.body.{JSON-expression}</code>, where <code>JSON-expression</code> is a valid JSON expression without the <code>$</code> prefix.)</p>
-            response_models: <p>Specifies the Model resources used for the response's content type. Response models are represented as a key/value map, with a content type as the key and a Model name as the value.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the Method resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
+            status_code (str): <p>The method response's status code.</p>
+            response_parameters (dict[str, bool], optional): <p>A key-value map specifying required or optional response parameters that API Gateway can send back to the caller. A key defines a method response header name and the associated value is a Boolean flag indicating whether the method response parameter is required or not. The method response header names must match the pattern of <code>method.response.header.{name}</code>, where <code>name</code> is a valid and unique header name. The response parameter names defined here are available in the integration response to be mapped from an integration response header expressed in <code>integration.response.header.{name}</code>, a static value enclosed within a pair of single quotes (e.g., <code>'application/json'</code>), or a JSON expression from the back-end response payload in the form of <code>integration.response.body.{JSON-expression}</code>, where <code>JSON-expression</code> is a valid JSON expression without the <code>$</code> prefix.)</p>
+            response_models (dict[str, str], optional): <p>Specifies the Model resources used for the response's content type. Response models are represented as a key/value map, with a content type as the key and a Model name as the value.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6357,11 +6357,11 @@ class APIGatewayClient:
         """<p>A feature of the API Gateway control service for updating an existing API with an input of external API definitions. The update can take the form of merging the supplied definition into the existing API or overwriting the existing API.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            mode: <p>The <code>mode</code> query parameter to specify the update mode. Valid values are "merge" and "overwrite". By default, the update mode is "merge".</p>
-            fail_on_warnings: <p>A query parameter to indicate whether to rollback the API update (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
-            parameters: <p>Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set <code>ignore=documentation</code> as a <code>parameters</code> value, as in the CLI command of <code>aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'</code>.</p>
-            body: <p>The PUT request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            mode (capo_api_gateway.types.put_mode.PutMode, optional): <p>The <code>mode</code> query parameter to specify the update mode. Valid values are "merge" and "overwrite". By default, the update mode is "merge".</p>
+            fail_on_warnings (bool, optional): <p>A query parameter to indicate whether to rollback the API update (<code>true</code>) or not (<code>false</code>) when a warning is encountered. The default value is <code>false</code>.</p>
+            parameters (dict[str, str], optional): <p>Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set <code>ignore=documentation</code> as a <code>parameters</code> value, as in the CLI command of <code>aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'</code>.</p>
+            body (bytes): <p>The PUT request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6417,8 +6417,8 @@ class APIGatewayClient:
         """<p>Rejects a domain name access association with a private custom domain name.</p> <p>To reject a domain name access association with an access association source in another Amazon Web Services account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.</p>
 
         Args:
-            domain_name_access_association_arn: <p>The ARN of the domain name access association resource. </p>
-            domain_name_arn: <p> The ARN of the domain name. </p>
+            domain_name_access_association_arn (str): <p>The ARN of the domain name access association resource. </p>
+            domain_name_arn (str): <p> The ARN of the domain name. </p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6467,8 +6467,8 @@ class APIGatewayClient:
         """<p>Adds or updates a tag on a given resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of a resource that can be tagged.</p>
-            tags: <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            resource_arn (str): <p>The ARN of a resource that can be tagged.</p>
+            tags (dict[str, str]): <p>The key-value map of strings. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6532,14 +6532,14 @@ class APIGatewayClient:
         """<p>Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            authorizer_id: <p>Specifies a test invoke authorizer request's Authorizer ID.</p>
-            headers: <p>A key-value map of headers to simulate an incoming invocation request. This is where the incoming authorization token, or identity source, should be specified.</p>
-            multi_value_headers: <p>The headers as a map from string to list of values to simulate an incoming invocation request. This is where the incoming authorization token, or identity source, may be specified.</p>
-            path_with_query_string: <p>The URI path, including query string, of the simulated invocation request. Use this to specify path parameters and query string parameters.</p>
-            body: <p>The simulated request body of an incoming invocation request.</p>
-            stage_variables: <p>A key-value map of stage variables to simulate an invocation on a deployed Stage.</p>
-            additional_context: <p>A key-value map of additional context variables.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            authorizer_id (str): <p>Specifies a test invoke authorizer request's Authorizer ID.</p>
+            headers (dict[str, str], optional): <p>A key-value map of headers to simulate an incoming invocation request. This is where the incoming authorization token, or identity source, should be specified.</p>
+            multi_value_headers (dict[str, list[str]], optional): <p>The headers as a map from string to list of values to simulate an incoming invocation request. This is where the incoming authorization token, or identity source, may be specified.</p>
+            path_with_query_string (str, optional): <p>The URI path, including query string, of the simulated invocation request. Use this to specify path parameters and query string parameters.</p>
+            body (str, optional): <p>The simulated request body of an incoming invocation request.</p>
+            stage_variables (dict[str, str], optional): <p>A key-value map of stage variables to simulate an invocation on a deployed Stage.</p>
+            additional_context (dict[str, str], optional): <p>A key-value map of additional context variables.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6614,15 +6614,15 @@ class APIGatewayClient:
         """<p>Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies a test invoke method request's resource ID.</p>
-            http_method: <p>Specifies a test invoke method request's HTTP method.</p>
-            path_with_query_string: <p>The URI path, including query string, of the simulated invocation request. Use this to specify path parameters and query string parameters.</p>
-            body: <p>The simulated request body of an incoming invocation request.</p>
-            headers: <p>A key-value map of headers to simulate an incoming invocation request.</p>
-            multi_value_headers: <p>The headers as a map from string to list of values to simulate an incoming invocation request.</p>
-            client_certificate_id: <p>A ClientCertificate identifier to use in the test invocation. API Gateway will use the certificate when making the HTTPS request to the defined back-end endpoint.</p>
-            stage_variables: <p>A key-value map of stage variables to simulate an invocation on a deployed Stage.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies a test invoke method request's resource ID.</p>
+            http_method (str): <p>Specifies a test invoke method request's HTTP method.</p>
+            path_with_query_string (str, optional): <p>The URI path, including query string, of the simulated invocation request. Use this to specify path parameters and query string parameters.</p>
+            body (str, optional): <p>The simulated request body of an incoming invocation request.</p>
+            headers (dict[str, str], optional): <p>A key-value map of headers to simulate an incoming invocation request.</p>
+            multi_value_headers (dict[str, list[str]], optional): <p>The headers as a map from string to list of values to simulate an incoming invocation request.</p>
+            client_certificate_id (str, optional): <p>A ClientCertificate identifier to use in the test invocation. API Gateway will use the certificate when making the HTTPS request to the defined back-end endpoint.</p>
+            stage_variables (dict[str, str], optional): <p>A key-value map of stage variables to simulate an invocation on a deployed Stage.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6685,8 +6685,8 @@ class APIGatewayClient:
         """<p>Removes a tag from a given resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of a resource that can be tagged.</p>
-            tag_keys: <p>The Tag keys to delete.</p>
+            resource_arn (str): <p>The ARN of a resource that can be tagged.</p>
+            tag_keys (list[str]): <p>The Tag keys to delete.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6737,7 +6737,7 @@ class APIGatewayClient:
         """<p>Changes information about the current Account resource.</p>
 
         Args:
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6788,8 +6788,8 @@ class APIGatewayClient:
         """<p>Changes information about an ApiKey resource.</p>
 
         Args:
-            api_key: <p>The identifier of the ApiKey resource to be updated.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            api_key (str): <p>The identifier of the ApiKey resource to be updated.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6843,9 +6843,9 @@ class APIGatewayClient:
         """<p>Updates an existing Authorizer resource. For a <code>JWT</code> authorizer, the only JWT patch operation is <code>replace</code> on the path <code>/jwtConfiguration</code>. Its value is the complete configuration as a JSON string in the <code>JwtConfigurationInput</code> shape. This replaces the entire configuration; nothing from the previous configuration is retained. A <code>replace</code> operation on the path <code>/type</code> is supported in both directions.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            authorizer_id: <p>The identifier of the Authorizer resource.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            authorizer_id (str): <p>The identifier of the Authorizer resource.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6901,10 +6901,10 @@ class APIGatewayClient:
         """<p>Changes information about the BasePathMapping resource.</p>
 
         Args:
-            domain_name: <p>The domain name of the BasePathMapping resource to change.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
-            base_path: <p>The base path of the BasePathMapping resource to change.</p> <p>To specify an empty base path, set this parameter to <code>'(none)'</code>.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            domain_name (str): <p>The domain name of the BasePathMapping resource to change.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            base_path (str): <p>The base path of the BasePathMapping resource to change.</p> <p>To specify an empty base path, set this parameter to <code>'(none)'</code>.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6962,8 +6962,8 @@ class APIGatewayClient:
         """<p>Changes information about an ClientCertificate resource.</p>
 
         Args:
-            client_certificate_id: <p>The identifier of the ClientCertificate resource to be updated.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            client_certificate_id (str): <p>The identifier of the ClientCertificate resource to be updated.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7019,9 +7019,9 @@ class APIGatewayClient:
         """<p>Changes information about a Deployment resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            deployment_id: <p>The replacement identifier for the Deployment resource to change information about.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            deployment_id (str): <p>The replacement identifier for the Deployment resource to change information about.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7077,9 +7077,9 @@ class APIGatewayClient:
         """<p>Updates a documentation part.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_part_id: <p>The identifier of the to-be-updated documentation part.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_part_id (str): <p>The identifier of the to-be-updated documentation part.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7136,9 +7136,9 @@ class APIGatewayClient:
         """<p>Updates a documentation version.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            documentation_version: <p>The version identifier of the to-be-updated documentation version.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            documentation_version (str): <p>The version identifier of the to-be-updated documentation version.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7195,9 +7195,9 @@ class APIGatewayClient:
         """<p>Changes information about the DomainName resource.</p>
 
         Args:
-            domain_name: <p>The name of the DomainName resource to be changed.</p>
-            domain_name_id: <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            domain_name (str): <p>The name of the DomainName resource to be changed.</p>
+            domain_name_id (str, optional): <p> The identifier for the domain name resource. Supported only for private custom domain names. </p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7253,9 +7253,9 @@ class APIGatewayClient:
         """<p>Updates a GatewayResponse of a specified response type on the given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            response_type: <p>The response type of the associated GatewayResponse.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            response_type (capo_api_gateway.types.gateway_response_type.GatewayResponseType): <p>The response type of the associated GatewayResponse.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7313,10 +7313,10 @@ class APIGatewayClient:
         """<p>Represents an update integration.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Represents an update integration request's resource identifier.</p>
-            http_method: <p>Represents an update integration request's HTTP method.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Represents an update integration request's resource identifier.</p>
+            http_method (str): <p>Represents an update integration request's HTTP method.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7374,11 +7374,11 @@ class APIGatewayClient:
         """<p>Represents an update integration response.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>Specifies an update integration response request's resource identifier.</p>
-            http_method: <p>Specifies an update integration response request's HTTP method.</p>
-            status_code: <p>Specifies an update integration response request's status code.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>Specifies an update integration response request's resource identifier.</p>
+            http_method (str): <p>Specifies an update integration response request's HTTP method.</p>
+            status_code (str): <p>Specifies an update integration response request's status code.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7438,10 +7438,10 @@ class APIGatewayClient:
         """<p>Updates an existing Method resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the Method resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the Method resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7498,11 +7498,11 @@ class APIGatewayClient:
         """<p>Updates an existing MethodResponse resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The Resource identifier for the MethodResponse resource.</p>
-            http_method: <p>The HTTP verb of the Method resource.</p>
-            status_code: <p>The status code for the MethodResponse resource.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The Resource identifier for the MethodResponse resource.</p>
+            http_method (str): <p>The HTTP verb of the Method resource.</p>
+            status_code (str): <p>The status code for the MethodResponse resource.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7559,9 +7559,9 @@ class APIGatewayClient:
         """<p>Changes information about a model. The maximum size of the model is 400 KB.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            model_name: <p>The name of the model to update.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            model_name (str): <p>The name of the model to update.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7616,9 +7616,9 @@ class APIGatewayClient:
         """<p>Updates a RequestValidator of a given RestApi.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            request_validator_id: <p>The identifier of RequestValidator to be updated.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            request_validator_id (str): <p>The identifier of RequestValidator to be updated.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7675,9 +7675,9 @@ class APIGatewayClient:
         """<p>Changes information about a Resource resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            resource_id: <p>The identifier of the Resource resource.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            resource_id (str): <p>The identifier of the Resource resource.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7730,8 +7730,8 @@ class APIGatewayClient:
         """<p>Changes information about the specified API.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7785,9 +7785,9 @@ class APIGatewayClient:
         """<p>Changes information about a Stage resource.</p>
 
         Args:
-            rest_api_id: <p>The string identifier of the associated RestApi.</p>
-            stage_name: <p>The name of the Stage resource to change information about.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            rest_api_id (str): <p>The string identifier of the associated RestApi.</p>
+            stage_name (str): <p>The name of the Stage resource to change information about.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7842,9 +7842,9 @@ class APIGatewayClient:
         """<p>Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the usage plan associated with the usage data.</p>
-            key_id: <p>The identifier of the API key associated with the usage plan in which a temporary extension is granted to the remaining quota.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            usage_plan_id (str): <p>The Id of the usage plan associated with the usage data.</p>
+            key_id (str): <p>The identifier of the API key associated with the usage plan in which a temporary extension is granted to the remaining quota.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7898,8 +7898,8 @@ class APIGatewayClient:
         """<p>Updates a usage plan of a given plan Id.</p>
 
         Args:
-            usage_plan_id: <p>The Id of the to-be-updated usage plan.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            usage_plan_id (str): <p>The Id of the to-be-updated usage plan.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -7952,8 +7952,8 @@ class APIGatewayClient:
         """<p>Updates an existing VpcLink of a specified identifier.</p>
 
         Args:
-            vpc_link_id: <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
-            patch_operations: <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
+            vpc_link_id (str): <p>The identifier of the VpcLink. It is used in an Integration to reference this VpcLink.</p>
+            patch_operations (list[capo_api_gateway.types.patch_operation.PatchOperation], optional): <p>For more information about supported patch operations, see <a href="https://docs.aws.amazon.com/apigateway/latest/api/patch-operations.html">Patch Operations</a>.</p>
 
         Raises:
             capo_api_gateway.errors.bad_request_exception.BadRequestException: <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>

@@ -60,12 +60,12 @@ class RetrieveResource:
         """<p>Queries a knowledge base and retrieves information from it.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to query.</p>
-            retrieval_query: <p>Contains the query to send the knowledge base.</p>
-            retrieval_configuration: <p>Contains configurations for the knowledge base query and retrieval process. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html">Query configurations</a>.</p>
-            guardrail_configuration: <p>Guardrail settings.</p>
-            next_token: <p>If there are more results than can fit in the response, the response returns a <code>nextToken</code>. Use this token in the <code>nextToken</code> field of another request to retrieve the next batch of results.</p>
-            user_context: <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to query.</p>
+            retrieval_query (capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery): <p>Contains the query to send the knowledge base.</p>
+            retrieval_configuration (capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration, optional): <p>Contains configurations for the knowledge base query and retrieval process. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html">Query configurations</a>.</p>
+            guardrail_configuration (capo_bedrock_agent_runtime.types.guardrail_configuration.GuardrailConfiguration, optional): <p>Guardrail settings.</p>
+            next_token (str, optional): <p>If there are more results than can fit in the response, the response returns a <code>nextToken</code>. Use this token in the <code>nextToken</code> field of another request to retrieve the next batch of results.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext, optional): <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -166,12 +166,12 @@ class AsyncRetrieveResource:
         """<p>Queries a knowledge base and retrieves information from it.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to query.</p>
-            retrieval_query: <p>Contains the query to send the knowledge base.</p>
-            retrieval_configuration: <p>Contains configurations for the knowledge base query and retrieval process. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html">Query configurations</a>.</p>
-            guardrail_configuration: <p>Guardrail settings.</p>
-            next_token: <p>If there are more results than can fit in the response, the response returns a <code>nextToken</code>. Use this token in the <code>nextToken</code> field of another request to retrieve the next batch of results.</p>
-            user_context: <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to query.</p>
+            retrieval_query (capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery): <p>Contains the query to send the knowledge base.</p>
+            retrieval_configuration (capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration, optional): <p>Contains configurations for the knowledge base query and retrieval process. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html">Query configurations</a>.</p>
+            guardrail_configuration (capo_bedrock_agent_runtime.types.guardrail_configuration.GuardrailConfiguration, optional): <p>Guardrail settings.</p>
+            next_token (str, optional): <p>If there are more results than can fit in the response, the response returns a <code>nextToken</code>. Use this token in the <code>nextToken</code> field of another request to retrieve the next batch of results.</p>
+            user_context (capo_bedrock_agent_runtime.types.user_context.UserContext, optional): <p>Contains information about the user making the request. This is used for access control filtering to ensure that retrieval results only include documents the user is authorized to access.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

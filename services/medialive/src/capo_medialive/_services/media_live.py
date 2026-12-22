@@ -509,7 +509,7 @@ class MediaLiveClient:
         """Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account.
 
         Args:
-            input_device_id: The unique ID of the input device to accept. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to accept. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -573,10 +573,10 @@ class MediaLiveClient:
         """Starts delete of resources.
 
         Args:
-            channel_ids: List of channel IDs
-            input_ids: List of input IDs
-            input_security_group_ids: List of input security group IDs
-            multiplex_ids: List of multiplex IDs
+            channel_ids (list[str], optional): List of channel IDs
+            input_ids (list[str], optional): List of input IDs
+            input_security_group_ids (list[str], optional): List of input security group IDs
+            multiplex_ids (list[str], optional): List of multiplex IDs
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -639,8 +639,8 @@ class MediaLiveClient:
         """Starts existing resources
 
         Args:
-            channel_ids: List of channel IDs
-            multiplex_ids: List of multiplex IDs
+            channel_ids (list[str], optional): List of channel IDs
+            multiplex_ids (list[str], optional): List of multiplex IDs
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -699,8 +699,8 @@ class MediaLiveClient:
         """Stops running resources
 
         Args:
-            channel_ids: List of channel IDs
-            multiplex_ids: List of multiplex IDs
+            channel_ids (list[str], optional): List of channel IDs
+            multiplex_ids (list[str], optional): List of multiplex IDs
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -760,9 +760,9 @@ class MediaLiveClient:
         """Update a channel schedule
 
         Args:
-            channel_id: Id of the channel whose schedule is being updated.
-            creates: Schedule actions to create in the schedule.
-            deletes: Schedule actions to delete from the schedule.
+            channel_id (str): Id of the channel whose schedule is being updated.
+            creates (capo_medialive.types.batch_schedule_action_create_request.BatchScheduleActionCreateRequest, optional): Schedule actions to create in the schedule.
+            deletes (capo_medialive.types.batch_schedule_action_delete_request.BatchScheduleActionDeleteRequest, optional): Schedule actions to delete from the schedule.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -818,7 +818,7 @@ class MediaLiveClient:
         """Cancel an input device transfer that you have requested.
 
         Args:
-            input_device_id: The unique ID of the input device to cancel. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to cancel. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -871,7 +871,7 @@ class MediaLiveClient:
         """Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device.
 
         Args:
-            id: The id of the device you want to claim.
+            id (str, optional): The id of the device you want to claim.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -971,24 +971,24 @@ class MediaLiveClient:
         """Creates a new channel
 
         Args:
-            cdi_input_specification: Specification of CDI inputs for this channel
-            channel_class: The class for this channel. STANDARD for a channel with two pipelines or SINGLE_PIPELINE for a channel with one pipeline.
-            input_attachments: List of input attachments for channel.
-            input_specification: Specification of network and file inputs for this channel
-            log_level: The log level to write to CloudWatch Logs.
-            maintenance: Maintenance settings for this channel.
-            name: Name of channel.
-            request_id: Unique request ID to be specified. This is needed to prevent retries from creating multiple resources.
-            reserved: Deprecated field that's only usable by whitelisted customers.
-            role_arn: An optional Amazon Resource Name (ARN) of the role to assume when running the Channel.
-            tags: A collection of key-value pairs.
-            vpc: Settings for the VPC outputs
-            anywhere_settings: The Elemental Anywhere settings for this channel.
-            channel_engine_version: The desired engine version for this channel.
-            linked_channel_settings: The linked channel settings for the channel.
-            channel_security_groups: A list of IDs for all the Input Security Groups attached to the channel.
-            inference_settings: Include this setting to include Elemental Inference features in this channel.
-            jpeg_xs_input_specification: Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
+            cdi_input_specification (capo_medialive.types.cdi_input_specification.CdiInputSpecification, optional): Specification of CDI inputs for this channel
+            channel_class (capo_medialive.types.channel_class.ChannelClass, optional): The class for this channel. STANDARD for a channel with two pipelines or SINGLE_PIPELINE for a channel with one pipeline.
+            input_attachments (list[capo_medialive.types.input_attachment.InputAttachment], optional): List of input attachments for channel.
+            input_specification (capo_medialive.types.input_specification.InputSpecification, optional): Specification of network and file inputs for this channel
+            log_level (capo_medialive.types.log_level.LogLevel, optional): The log level to write to CloudWatch Logs.
+            maintenance (capo_medialive.types.maintenance_create_settings.MaintenanceCreateSettings, optional): Maintenance settings for this channel.
+            name (str, optional): Name of channel.
+            request_id (str, optional): Unique request ID to be specified. This is needed to prevent retries from creating multiple resources.
+            reserved (str, optional): Deprecated field that's only usable by whitelisted customers.
+            role_arn (str, optional): An optional Amazon Resource Name (ARN) of the role to assume when running the Channel.
+            tags (dict[str, str], optional): A collection of key-value pairs.
+            vpc (capo_medialive.types.vpc_output_settings.VpcOutputSettings, optional): Settings for the VPC outputs
+            anywhere_settings (capo_medialive.types.anywhere_settings.AnywhereSettings, optional): The Elemental Anywhere settings for this channel.
+            channel_engine_version (capo_medialive.types.channel_engine_version_request.ChannelEngineVersionRequest, optional): The desired engine version for this channel.
+            linked_channel_settings (capo_medialive.types.linked_channel_settings.LinkedChannelSettings, optional): The linked channel settings for the channel.
+            channel_security_groups (list[str], optional): A list of IDs for all the Input Security Groups attached to the channel.
+            inference_settings (capo_medialive.types.inference_settings.InferenceSettings, optional): Include this setting to include Elemental Inference features in this channel.
+            jpeg_xs_input_specification (capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification, optional): Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1087,11 +1087,11 @@ class MediaLiveClient:
         """Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group.
 
         Args:
-            cluster_id: The ID of the cluster.
-            name: Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
-            nodes: An array of one ID for the Node that you want to associate with the ChannelPlacementGroup. (You can't associate more than one Node with the ChannelPlacementGroup.) The Node and the ChannelPlacementGroup must be in the same Cluster.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources. the request.
-            tags: A collection of key-value pairs.
+            cluster_id (str): The ID of the cluster.
+            name (str, optional): Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
+            nodes (list[str], optional): An array of one ID for the Node that you want to associate with the ChannelPlacementGroup. (You can't associate more than one Node with the ChannelPlacementGroup.) The Node and the ChannelPlacementGroup must be in the same Cluster.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources. the request.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1188,15 +1188,15 @@ class MediaLiveClient:
         """Creates a cloudwatch alarm template to dynamically generate cloudwatch metric alarms on targeted resource types.
 
         Args:
-            datapoints_to_alarm: The number of datapoints within the evaluation period that must be breaching to trigger the alarm.
-            description: A resource's optional description.
-            evaluation_periods: The number of periods over which data is compared to the specified threshold.
-            group_identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
-            metric_name: The name of the metric associated with the alarm. Must be compatible with targetResourceType.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            period: The period, in seconds, over which the specified statistic is applied.
-            threshold: The threshold value to compare with the specified statistic.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            datapoints_to_alarm (int, optional): The number of datapoints within the evaluation period that must be breaching to trigger the alarm.
+            description (str, optional): A resource's optional description.
+            evaluation_periods (int, optional): The number of periods over which data is compared to the specified threshold.
+            group_identifier (str, optional): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            metric_name (str, optional): The name of the metric associated with the alarm. Must be compatible with targetResourceType.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            period (int, optional): The period, in seconds, over which the specified statistic is applied.
+            threshold (float, optional): The threshold value to compare with the specified statistic.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -1282,9 +1282,9 @@ class MediaLiveClient:
         """Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms.
 
         Args:
-            description: A resource's optional description.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            description (str, optional): A resource's optional description.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -1348,12 +1348,12 @@ class MediaLiveClient:
         """Create a new Cluster.
 
         Args:
-            cluster_type: Specify a type. All the Nodes that you later add to this Cluster must be this type of hardware. One Cluster instance can't contain different hardware types. You won't be able to change this parameter after you create the Cluster.
-            instance_role_arn: The ARN of the IAM role for the Node in this Cluster. The role must include all the operations that you expect these Node to perform. If necessary, create a role in IAM, then attach it here.
-            name: Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the types of Nodes in the Cluster. Names are case-sensitive.
-            network_settings: Network settings that connect the Nodes in the Cluster to one or more of the Networks that the Cluster is associated with.
-            request_id: The unique ID of the request.
-            tags: A collection of key-value pairs.
+            cluster_type (capo_medialive.types.cluster_type.ClusterType, optional): Specify a type. All the Nodes that you later add to this Cluster must be this type of hardware. One Cluster instance can't contain different hardware types. You won't be able to change this parameter after you create the Cluster.
+            instance_role_arn (str, optional): The ARN of the IAM role for the Node in this Cluster. The role must include all the operations that you expect these Node to perform. If necessary, create a role in IAM, then attach it here.
+            name (str, optional): Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the types of Nodes in the Cluster. Names are case-sensitive.
+            network_settings (capo_medialive.types.cluster_network_settings_create_request.ClusterNetworkSettingsCreateRequest, optional): Network settings that connect the Nodes in the Cluster to one or more of the Networks that the Cluster is associated with.
+            request_id (str, optional): The unique ID of the request.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1433,10 +1433,10 @@ class MediaLiveClient:
         """Creates an eventbridge rule template to monitor events and send notifications to your targeted resources.
 
         Args:
-            description: A resource's optional description.
-            group_identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            description (str, optional): A resource's optional description.
+            group_identifier (str, optional): An eventbridge rule template group's identifier. Can be either be its id or current name.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -1508,9 +1508,9 @@ class MediaLiveClient:
         """Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules.
 
         Args:
-            description: A resource's optional description.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            description (str, optional): A resource's optional description.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -1605,19 +1605,19 @@ class MediaLiveClient:
         """Create an input
 
         Args:
-            destinations: Destination settings for PUSH type inputs.
-            input_devices: Settings for the devices.
-            input_security_groups: A list of security groups referenced by IDs to attach to the input.
-            media_connect_flows: A list of the MediaConnect Flows that you want to use in this input. You can specify as few as one Flow and presently, as many as two. The only requirement is when you have more than one is that each Flow is in a separate Availability Zone as this ensures your EML input is redundant to AZ issues.
-            name: Name of the input.
-            request_id: Unique identifier of the request to ensure the request is handled exactly once in case of retries.
-            role_arn: The Amazon Resource Name (ARN) of the role this input assumes during and after creation.
-            sources: The source URLs for a PULL-type input. Every PULL type input needs exactly two source URLs for redundancy. Only specify sources for PULL type Inputs. Leave Destinations empty.
-            tags: A collection of key-value pairs.
-            srt_settings: The settings associated with an SRT input.
-            input_network_location: The location of this input. AWS, for an input existing in the AWS Cloud, On-Prem for an input in a customer network.
-            multicast_settings: Multicast Input settings.
-            smpte2110_receiver_group_settings: Include this parameter if the input is a SMPTE 2110 input, to identify the stream sources for this input.
+            destinations (list[capo_medialive.types.input_destination_request.InputDestinationRequest], optional): Destination settings for PUSH type inputs.
+            input_devices (list[capo_medialive.types.input_device_settings.InputDeviceSettings], optional): Settings for the devices.
+            input_security_groups (list[str], optional): A list of security groups referenced by IDs to attach to the input.
+            media_connect_flows (list[capo_medialive.types.media_connect_flow_request.MediaConnectFlowRequest], optional): A list of the MediaConnect Flows that you want to use in this input. You can specify as few as one Flow and presently, as many as two. The only requirement is when you have more than one is that each Flow is in a separate Availability Zone as this ensures your EML input is redundant to AZ issues.
+            name (str, optional): Name of the input.
+            request_id (str, optional): Unique identifier of the request to ensure the request is handled exactly once in case of retries.
+            role_arn (str, optional): The Amazon Resource Name (ARN) of the role this input assumes during and after creation.
+            sources (list[capo_medialive.types.input_source_request.InputSourceRequest], optional): The source URLs for a PULL-type input. Every PULL type input needs exactly two source URLs for redundancy. Only specify sources for PULL type Inputs. Leave Destinations empty.
+            tags (dict[str, str], optional): A collection of key-value pairs.
+            srt_settings (capo_medialive.types.srt_settings_request.SrtSettingsRequest, optional): The settings associated with an SRT input.
+            input_network_location (capo_medialive.types.input_network_location.InputNetworkLocation, optional): The location of this input. AWS, for an input existing in the AWS Cloud, On-Prem for an input in a customer network.
+            multicast_settings (capo_medialive.types.multicast_settings_create_request.MulticastSettingsCreateRequest, optional): Multicast Input settings.
+            smpte2110_receiver_group_settings (capo_medialive.types.smpte2110_receiver_group_settings.Smpte2110ReceiverGroupSettings, optional): Include this parameter if the input is a SMPTE 2110 input, to identify the stream sources for this input.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1705,8 +1705,8 @@ class MediaLiveClient:
         """Creates a Input Security Group
 
         Args:
-            tags: A collection of key-value pairs.
-            whitelist_rules: List of IPv4 CIDR addresses to whitelist
+            tags (dict[str, str], optional): A collection of key-value pairs.
+            whitelist_rules (list[capo_medialive.types.input_whitelist_rule_cidr.InputWhitelistRuleCidr], optional): List of IPv4 CIDR addresses to whitelist
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1766,11 +1766,11 @@ class MediaLiveClient:
         """Create a new multiplex.
 
         Args:
-            availability_zones: A list of availability zones for the multiplex. You must specify exactly two.
-            multiplex_settings: Configuration for a multiplex event.
-            name: Name of multiplex.
-            request_id: Unique request ID. This prevents retries from creating multiple resources.
-            tags: A collection of key-value pairs.
+            availability_zones (list[str], optional): A list of availability zones for the multiplex. You must specify exactly two.
+            multiplex_settings (capo_medialive.types.multiplex_settings.MultiplexSettings, optional): Configuration for a multiplex event.
+            name (str, optional): Name of multiplex.
+            request_id (str, optional): Unique request ID. This prevents retries from creating multiple resources.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1836,10 +1836,10 @@ class MediaLiveClient:
         """Create a new program in the multiplex.
 
         Args:
-            multiplex_id: ID of the multiplex where the program is to be created.
-            multiplex_program_settings: The settings for this multiplex program.
-            program_name: Name of multiplex program.
-            request_id: Unique request ID. This prevents retries from creating multiple resources.
+            multiplex_id (str): ID of the multiplex where the program is to be created.
+            multiplex_program_settings (capo_medialive.types.multiplex_program_settings.MultiplexProgramSettings, optional): The settings for this multiplex program.
+            program_name (str, optional): Name of multiplex program.
+            request_id (str, optional): Unique request ID. This prevents retries from creating multiple resources.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1906,11 +1906,11 @@ class MediaLiveClient:
         """Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive.
 
         Args:
-            ip_pools: An array of IpPoolCreateRequests that identify a collection of IP addresses in your network that you want to reserve for use in MediaLive Anywhere. MediaLiveAnywhere uses these IP addresses for Push inputs (in both Bridge and NATnetworks) and for output destinations (only in Bridge networks). EachIpPoolUpdateRequest specifies one CIDR block.
-            name: Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the type of traffic on the network. Names are case-sensitive.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
-            routes: An array of routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
-            tags: A collection of key-value pairs.
+            ip_pools (list[capo_medialive.types.ip_pool_create_request.IpPoolCreateRequest], optional): An array of IpPoolCreateRequests that identify a collection of IP addresses in your network that you want to reserve for use in MediaLive Anywhere. MediaLiveAnywhere uses these IP addresses for Push inputs (in both Bridge and NATnetworks) and for output destinations (only in Bridge networks). EachIpPoolUpdateRequest specifies one CIDR block.
+            name (str, optional): Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the type of traffic on the network. Names are case-sensitive.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            routes (list[capo_medialive.types.route_create_request.RouteCreateRequest], optional): An array of routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1977,12 +1977,12 @@ class MediaLiveClient:
         """Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster.
 
         Args:
-            cluster_id: The ID of the cluster.
-            name: The user-specified name of the Node to be created.
-            node_interface_mappings: Documentation update needed
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
-            role: The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
-            tags: A collection of key-value pairs.
+            cluster_id (str): The ID of the cluster.
+            name (str, optional): The user-specified name of the Node to be created.
+            node_interface_mappings (list[capo_medialive.types.node_interface_mapping_create_request.NodeInterfaceMappingCreateRequest], optional): Documentation update needed
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            role (capo_medialive.types.node_role.NodeRole, optional): The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2051,12 +2051,12 @@ class MediaLiveClient:
         """Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere.
 
         Args:
-            cluster_id: The ID of the cluster
-            id: If you're generating a re-registration script for an already existing node, this is where you provide the id.
-            name: Specify a pattern for MediaLive Anywhere to use to assign a name to each Node in the Cluster. The pattern can include the variables $hn (hostname of the node hardware) and $ts for the date and time that the Node is created, in UTC (for example, 2024-08-20T23:35:12Z).
-            node_interface_mappings: Documentation update needed
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
-            role: The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+            cluster_id (str): The ID of the cluster
+            id (str, optional): If you're generating a re-registration script for an already existing node, this is where you provide the id.
+            name (str, optional): Specify a pattern for MediaLive Anywhere to use to assign a name to each Node in the Cluster. The pattern can include the variables $hn (hostname of the node hardware) and $ts for the date and time that the Node is created, in UTC (for example, 2024-08-20T23:35:12Z).
+            node_interface_mappings (list[capo_medialive.types.node_interface_mapping.NodeInterfaceMapping], optional): Documentation update needed
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            role (capo_medialive.types.node_role.NodeRole, optional): The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2122,9 +2122,9 @@ class MediaLiveClient:
         """Create a partner input
 
         Args:
-            input_id: Unique ID of the input.
-            request_id: Unique identifier of the request to ensure the request is handled exactly once in case of retries.
-            tags: A collection of key-value pairs.
+            input_id (str): Unique ID of the input.
+            request_id (str, optional): Unique identifier of the request to ensure the request is handled exactly once in case of retries.
+            tags (dict[str, str], optional): A collection of key-value pairs.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2183,11 +2183,11 @@ class MediaLiveClient:
         """Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses.
 
         Args:
-            mode: Applies only if the type is QUAD. Specify the mode for handling the quad-link signal: QUADRANT or INTERLEAVE.
-            name: Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
-            tags: A collection of key-value pairs.
-            type: Specify the type of the SDI source: SINGLE: The source is a single-link source. QUAD: The source is one part of a quad-link source.
+            mode (capo_medialive.types.sdi_source_mode.SdiSourceMode, optional): Applies only if the type is QUAD. Specify the mode for handling the quad-link signal: QUADRANT or INTERLEAVE.
+            name (str, optional): Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            tags (dict[str, str], optional): A collection of key-value pairs.
+            type (capo_medialive.types.sdi_source_type.SdiSourceType, optional): Specify the type of the SDI source: SINGLE: The source is a single-link source. QUAD: The source is one part of a quad-link source.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2265,10 +2265,10 @@ class MediaLiveClient:
         """Initiates the creation of a new signal map. Will discover a new mediaResourceMap based on the provided discoveryEntryPointArn.
 
         Args:
-            description: A resource's optional description.
-            discovery_entry_point_arn: A top-level supported AWS resource ARN to discovery a signal map from.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            request_id: An ID that you assign to a create request. This ID ensures idempotency when creating resources.
+            description (str, optional): A resource's optional description.
+            discovery_entry_point_arn (str, optional): A top-level supported AWS resource ARN to discovery a signal map from.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            request_id (str, optional): An ID that you assign to a create request. This ID ensures idempotency when creating resources.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -2381,7 +2381,7 @@ class MediaLiveClient:
         """Starts deletion of channel. The associated outputs are also deleted.
 
         Args:
-            channel_id: Unique ID of the channel.
+            channel_id (str): Unique ID of the channel.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2434,8 +2434,8 @@ class MediaLiveClient:
         """Delete the specified ChannelPlacementGroup that exists in the specified Cluster.
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2488,7 +2488,7 @@ class MediaLiveClient:
         """Deletes a cloudwatch alarm template.
 
         Args:
-            identifier: A cloudwatch alarm template's identifier. Can be either be its id or current name.
+            identifier (str): A cloudwatch alarm template's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -2536,7 +2536,7 @@ class MediaLiveClient:
         """Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
 
         Args:
-            identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            identifier (str): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -2584,7 +2584,7 @@ class MediaLiveClient:
         """Delete a Cluster. The Cluster must be idle.
 
         Args:
-            cluster_id: The ID of the cluster.
+            cluster_id (str): The ID of the cluster.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2636,7 +2636,7 @@ class MediaLiveClient:
         """Deletes an eventbridge rule template.
 
         Args:
-            identifier: An eventbridge rule template's identifier. Can be either be its id or current name.
+            identifier (str): An eventbridge rule template's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -2684,7 +2684,7 @@ class MediaLiveClient:
         """Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
 
         Args:
-            identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
+            identifier (str): An eventbridge rule template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -2732,7 +2732,7 @@ class MediaLiveClient:
         """Deletes the input end point
 
         Args:
-            input_id: Unique ID of the input
+            input_id (str): Unique ID of the input
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2784,7 +2784,7 @@ class MediaLiveClient:
         """Deletes an Input Security Group
 
         Args:
-            input_security_group_id: The Input Security Group to delete
+            input_security_group_id (str): The Input Security Group to delete
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2835,7 +2835,7 @@ class MediaLiveClient:
         """Delete a multiplex. The multiplex must be idle.
 
         Args:
-            multiplex_id: The ID of the multiplex.
+            multiplex_id (str): The ID of the multiplex.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2888,8 +2888,8 @@ class MediaLiveClient:
         """Delete a program from a multiplex.
 
         Args:
-            multiplex_id: The ID of the multiplex that the program belongs to.
-            program_name: The multiplex program name.
+            multiplex_id (str): The ID of the multiplex that the program belongs to.
+            program_name (str): The multiplex program name.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2942,7 +2942,7 @@ class MediaLiveClient:
         """Delete a Network. The Network must have no resources associated with it.
 
         Args:
-            network_id: The ID of the network.
+            network_id (str): The ID of the network.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -2995,8 +2995,8 @@ class MediaLiveClient:
         """Delete a Node. The Node must be IDLE.
 
         Args:
-            cluster_id: The ID of the cluster
-            node_id: The ID of the node.
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3049,7 +3049,7 @@ class MediaLiveClient:
         """Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
 
         Args:
-            reservation_id: Unique reservation ID, e.g. '1234567'
+            reservation_id (str): Unique reservation ID, e.g. '1234567'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3101,7 +3101,7 @@ class MediaLiveClient:
         """Delete all schedule actions on a channel.
 
         Args:
-            channel_id: Id of the channel whose schedule is being deleted.
+            channel_id (str): Id of the channel whose schedule is being deleted.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3152,7 +3152,7 @@ class MediaLiveClient:
         """Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input.
 
         Args:
-            sdi_source_id: The ID of the SdiSource.
+            sdi_source_id (str): The ID of the SdiSource.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3204,7 +3204,7 @@ class MediaLiveClient:
         """Deletes the specified signal map.
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -3255,7 +3255,7 @@ class MediaLiveClient:
         """Removes tags for a resource
 
         Args:
-            tag_keys: An array of tag keys to delete
+            tag_keys (list[str], optional): An array of tag keys to delete
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -3345,7 +3345,7 @@ class MediaLiveClient:
         """Gets details about a channel
 
         Args:
-            channel_id: channel ID
+            channel_id (str): channel ID
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3399,10 +3399,10 @@ class MediaLiveClient:
         """Wait until a channel has been created
 
         Args:
-            channel_id: channel ID
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3459,10 +3459,10 @@ class MediaLiveClient:
         """Wait until a channel has been deleted
 
         Args:
-            channel_id: channel ID
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3512,10 +3512,10 @@ class MediaLiveClient:
         """Wait until a channel is running
 
         Args:
-            channel_id: channel ID
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3565,10 +3565,10 @@ class MediaLiveClient:
         """Wait until a channel is not running
 
         Args:
-            channel_id: channel ID
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3628,8 +3628,8 @@ class MediaLiveClient:
         """Get details about a ChannelPlacementGroup.
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3685,11 +3685,11 @@ class MediaLiveClient:
         """Wait until the channel placement group has been assigned
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3744,11 +3744,11 @@ class MediaLiveClient:
         """Wait until the channel placement group has been deleted
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3803,11 +3803,11 @@ class MediaLiveClient:
         """Wait until the channel placement group has been unassigned
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3858,7 +3858,7 @@ class MediaLiveClient:
         """Get details about a Cluster.
 
         Args:
-            cluster_id: The ID of the cluster.
+            cluster_id (str): The ID of the cluster.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -3912,10 +3912,10 @@ class MediaLiveClient:
         """Wait until a cluster has been created
 
         Args:
-            cluster_id: The ID of the cluster.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -3972,10 +3972,10 @@ class MediaLiveClient:
         """Wait until a cluster has been deleted
 
         Args:
-            cluster_id: The ID of the cluster.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4022,7 +4022,7 @@ class MediaLiveClient:
         """Produces details about an input
 
         Args:
-            input_id: Unique ID of the input
+            input_id (str): Unique ID of the input
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4076,10 +4076,10 @@ class MediaLiveClient:
         """Wait until an input has been attached
 
         Args:
-            input_id: Unique ID of the input
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4129,10 +4129,10 @@ class MediaLiveClient:
         """Wait until an input has been deleted
 
         Args:
-            input_id: Unique ID of the input
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4182,10 +4182,10 @@ class MediaLiveClient:
         """Wait until an input has been detached
 
         Args:
-            input_id: Unique ID of the input
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4236,7 +4236,7 @@ class MediaLiveClient:
         """Gets the details for the input device
 
         Args:
-            input_device_id: The unique ID of this input device. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of this input device. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4289,8 +4289,8 @@ class MediaLiveClient:
         """Get the latest thumbnail data for the input device.
 
         Args:
-            input_device_id: The unique ID of this input device. For example, hd-123456789abcdef.
-            accept: The HTTP Accept header. Indicates the requested type for the thumbnail.
+            input_device_id (str): The unique ID of this input device. For example, hd-123456789abcdef.
+            accept (capo_medialive.types.accept_header.AcceptHeader, optional): The HTTP Accept header. Indicates the requested type for the thumbnail.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4357,7 +4357,7 @@ class MediaLiveClient:
         """Produces a summary of an Input Security Group
 
         Args:
-            input_security_group_id: The id of the Input Security Group to describe
+            input_security_group_id (str): The id of the Input Security Group to describe
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4408,7 +4408,7 @@ class MediaLiveClient:
         """Gets details about a multiplex.
 
         Args:
-            multiplex_id: The ID of the multiplex.
+            multiplex_id (str): The ID of the multiplex.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4462,10 +4462,10 @@ class MediaLiveClient:
         """Wait until a multiplex has been created
 
         Args:
-            multiplex_id: The ID of the multiplex.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4522,10 +4522,10 @@ class MediaLiveClient:
         """Wait until a multiplex has been deleted
 
         Args:
-            multiplex_id: The ID of the multiplex.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4575,10 +4575,10 @@ class MediaLiveClient:
         """Wait until a multiplex is running
 
         Args:
-            multiplex_id: The ID of the multiplex.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4628,10 +4628,10 @@ class MediaLiveClient:
         """Wait until a multiplex has is stopped
 
         Args:
-            multiplex_id: The ID of the multiplex.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4679,8 +4679,8 @@ class MediaLiveClient:
         """Get the details for a program in a multiplex.
 
         Args:
-            multiplex_id: The ID of the multiplex that the program belongs to.
-            program_name: The name of the program.
+            multiplex_id (str): The ID of the multiplex that the program belongs to.
+            program_name (str): The name of the program.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4732,7 +4732,7 @@ class MediaLiveClient:
         """Get details about a Network.
 
         Args:
-            network_id: The ID of the network.
+            network_id (str): The ID of the network.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4784,8 +4784,8 @@ class MediaLiveClient:
         """Get details about a Node in the specified Cluster.
 
         Args:
-            cluster_id: The ID of the cluster
-            node_id: The ID of the node.
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -4841,11 +4841,11 @@ class MediaLiveClient:
         """Wait until a node has been deregistered
 
         Args:
-            cluster_id: The ID of the cluster
-            node_id: The ID of the node.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4902,11 +4902,11 @@ class MediaLiveClient:
         """Wait until a node has been registered
 
         Args:
-            cluster_id: The ID of the cluster
-            node_id: The ID of the node.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -4966,7 +4966,7 @@ class MediaLiveClient:
         """Get details for an offering.
 
         Args:
-            offering_id: Unique offering ID, e.g. '87654321'
+            offering_id (str): Unique offering ID, e.g. '87654321'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5019,7 +5019,7 @@ class MediaLiveClient:
         """Get details for a reservation.
 
         Args:
-            reservation_id: Unique reservation ID, e.g. '1234567'
+            reservation_id (str): Unique reservation ID, e.g. '1234567'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5072,7 +5072,7 @@ class MediaLiveClient:
         """Get a channel schedule
 
         Args:
-            channel_id: Id of the channel whose schedule is being updated.
+            channel_id (str): Id of the channel whose schedule is being updated.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5151,7 +5151,7 @@ class MediaLiveClient:
         """Gets details about a SdiSource.
 
         Args:
-            sdi_source_id: Get details about an SdiSource.
+            sdi_source_id (str): Get details about an SdiSource.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5204,9 +5204,9 @@ class MediaLiveClient:
         """Describe the latest thumbnails data.
 
         Args:
-            channel_id: Unique ID of the channel
-            pipeline_id: Pipeline ID ("0" or "1")
-            thumbnail_type: thumbnail type
+            channel_id (str): Unique ID of the channel
+            pipeline_id (str, optional): Pipeline ID ("0" or "1")
+            thumbnail_type (str, optional): thumbnail type
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5262,7 +5262,7 @@ class MediaLiveClient:
         """Retrieves the specified cloudwatch alarm template.
 
         Args:
-            identifier: A cloudwatch alarm template's identifier. Can be either be its id or current name.
+            identifier (str): A cloudwatch alarm template's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -5311,7 +5311,7 @@ class MediaLiveClient:
         """Retrieves the specified cloudwatch alarm template group.
 
         Args:
-            identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            identifier (str): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -5360,7 +5360,7 @@ class MediaLiveClient:
         """Retrieves the specified eventbridge rule template.
 
         Args:
-            identifier: An eventbridge rule template's identifier. Can be either be its id or current name.
+            identifier (str): An eventbridge rule template's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -5409,7 +5409,7 @@ class MediaLiveClient:
         """Retrieves the specified eventbridge rule template group.
 
         Args:
-            identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
+            identifier (str): An eventbridge rule template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -5458,7 +5458,7 @@ class MediaLiveClient:
         """Retrieves the specified signal map.
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -5510,10 +5510,10 @@ class MediaLiveClient:
         """Wait until a signal map has been created
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5568,10 +5568,10 @@ class MediaLiveClient:
         """Wait until a signal map's monitor has been deleted
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5630,10 +5630,10 @@ class MediaLiveClient:
         """Wait until a signal map's monitor has been deployed
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5713,10 +5713,10 @@ class MediaLiveClient:
         """Wait until a signal map has been updated
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5778,10 +5778,10 @@ class MediaLiveClient:
         """List the alerts for a channel with optional filtering based on alert state.
 
         Args:
-            channel_id: The unique ID of the channel
-            max_results: The maximum number of items to return
-            next_token: The next pagination token
-            state_filter: Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+            channel_id (str): The unique ID of the channel
+            max_results (int, optional): The maximum number of items to return
+            next_token (str, optional): The next pagination token
+            state_filter (str, optional): Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -5866,9 +5866,9 @@ class MediaLiveClient:
         """Retrieve the list of ChannelPlacementGroups in the specified Cluster.
 
         Args:
-            cluster_id: The ID of the cluster
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            cluster_id (str): The ID of the cluster
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -6023,9 +6023,9 @@ class MediaLiveClient:
         """Lists cloudwatch alarm template groups.
 
         Args:
-            next_token: A token used to retrieve the next set of results in paginated list responses.
-            scope: Represents the scope of a resource, with options for all scopes, AWS provided resources, or local resources.
-            signal_map_identifier: A signal map's identifier. Can be either be its id or current name.
+            next_token (str, optional): A token used to retrieve the next set of results in paginated list responses.
+            scope (str, optional): Represents the scope of a resource, with options for all scopes, AWS provided resources, or local resources.
+            signal_map_identifier (str, optional): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -6114,10 +6114,10 @@ class MediaLiveClient:
         """Lists cloudwatch alarm templates.
 
         Args:
-            group_identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
-            next_token: A token used to retrieve the next set of results in paginated list responses.
-            scope: Represents the scope of a resource, with options for all scopes, AWS provided resources, or local resources.
-            signal_map_identifier: A signal map's identifier. Can be either be its id or current name.
+            group_identifier (str, optional): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            next_token (str, optional): A token used to retrieve the next set of results in paginated list responses.
+            scope (str, optional): Represents the scope of a resource, with options for all scopes, AWS provided resources, or local resources.
+            signal_map_identifier (str, optional): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -6207,10 +6207,10 @@ class MediaLiveClient:
         """List the alerts for a cluster with optional filtering based on alert state.
 
         Args:
-            cluster_id: The unique ID of the cluster
-            max_results: The maximum number of items to return
-            next_token: The next pagination token
-            state_filter: Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+            cluster_id (str): The unique ID of the cluster
+            max_results (int, optional): The maximum number of items to return
+            next_token (str, optional): The next pagination token
+            state_filter (str, optional): Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -6294,8 +6294,8 @@ class MediaLiveClient:
         """Retrieve the list of Clusters.
 
         Args:
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -6375,8 +6375,8 @@ class MediaLiveClient:
         """Lists eventbridge rule template groups.
 
         Args:
-            next_token: A token used to retrieve the next set of results in paginated list responses.
-            signal_map_identifier: A signal map's identifier. Can be either be its id or current name.
+            next_token (str, optional): A token used to retrieve the next set of results in paginated list responses.
+            signal_map_identifier (str, optional): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -6460,9 +6460,9 @@ class MediaLiveClient:
         """Lists eventbridge rule templates.
 
         Args:
-            group_identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
-            next_token: A token used to retrieve the next set of results in paginated list responses.
-            signal_map_identifier: A signal map's identifier. Can be either be its id or current name.
+            group_identifier (str, optional): An eventbridge rule template group's identifier. Can be either be its id or current name.
+            next_token (str, optional): A token used to retrieve the next set of results in paginated list responses.
+            signal_map_identifier (str, optional): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -6842,10 +6842,10 @@ class MediaLiveClient:
         """List the alerts for a multiplex with optional filtering based on alert state.
 
         Args:
-            max_results: The maximum number of items to return
-            multiplex_id: The unique ID of the multiplex
-            next_token: The next pagination token
-            state_filter: Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+            max_results (int, optional): The maximum number of items to return
+            multiplex_id (str): The unique ID of the multiplex
+            next_token (str, optional): The next pagination token
+            state_filter (str, optional): Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -6929,8 +6929,8 @@ class MediaLiveClient:
         """Retrieve a list of the existing multiplexes.
 
         Args:
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7006,9 +7006,9 @@ class MediaLiveClient:
         """List the programs that currently exist for a specific multiplex.
 
         Args:
-            max_results: The maximum number of items to return.
-            multiplex_id: The ID of the multiplex that the programs belong to.
-            next_token: The token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of items to return.
+            multiplex_id (str): The ID of the multiplex that the programs belong to.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7088,8 +7088,8 @@ class MediaLiveClient:
         """Retrieve the list of Networks.
 
         Args:
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7167,9 +7167,9 @@ class MediaLiveClient:
         """Retrieve the list of Nodes.
 
         Args:
-            cluster_id: The ID of the cluster
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            cluster_id (str): The ID of the cluster
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7260,16 +7260,16 @@ class MediaLiveClient:
         """List offerings available for purchase.
 
         Args:
-            channel_class: Filter by channel class, 'STANDARD' or 'SINGLE_PIPELINE'
-            channel_configuration: Filter to offerings that match the configuration of an existing channel, e.g. '2345678' (a channel ID)
-            codec: Filter by codec, 'AVC', 'HEVC', 'MPEG2', 'AUDIO', 'LINK', or 'AV1'
-            duration: Filter by offering duration, e.g. '12'
-            maximum_bitrate: Filter by bitrate, 'MAX_10_MBPS', 'MAX_20_MBPS', or 'MAX_50_MBPS'
-            maximum_framerate: Filter by framerate, 'MAX_30_FPS' or 'MAX_60_FPS'
-            resolution: Filter by resolution, 'SD', 'HD', 'FHD', or 'UHD'
-            resource_type: Filter by resource type, 'INPUT', 'OUTPUT', 'MULTIPLEX', or 'CHANNEL'
-            special_feature: Filter by special feature, 'ADVANCED_AUDIO' or 'AUDIO_NORMALIZATION'
-            video_quality: Filter by video quality, 'STANDARD', 'ENHANCED', or 'PREMIUM'
+            channel_class (str, optional): Filter by channel class, 'STANDARD' or 'SINGLE_PIPELINE'
+            channel_configuration (str, optional): Filter to offerings that match the configuration of an existing channel, e.g. '2345678' (a channel ID)
+            codec (str, optional): Filter by codec, 'AVC', 'HEVC', 'MPEG2', 'AUDIO', 'LINK', or 'AV1'
+            duration (str, optional): Filter by offering duration, e.g. '12'
+            maximum_bitrate (str, optional): Filter by bitrate, 'MAX_10_MBPS', 'MAX_20_MBPS', or 'MAX_50_MBPS'
+            maximum_framerate (str, optional): Filter by framerate, 'MAX_30_FPS' or 'MAX_60_FPS'
+            resolution (str, optional): Filter by resolution, 'SD', 'HD', 'FHD', or 'UHD'
+            resource_type (str, optional): Filter by resource type, 'INPUT', 'OUTPUT', 'MULTIPLEX', or 'CHANNEL'
+            special_feature (str, optional): Filter by special feature, 'ADVANCED_AUDIO' or 'AUDIO_NORMALIZATION'
+            video_quality (str, optional): Filter by video quality, 'STANDARD', 'ENHANCED', or 'PREMIUM'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7394,14 +7394,14 @@ class MediaLiveClient:
         """List purchased reservations.
 
         Args:
-            channel_class: Filter by channel class, 'STANDARD' or 'SINGLE_PIPELINE'
-            codec: Filter by codec, 'AVC', 'HEVC', 'MPEG2', 'AUDIO', 'LINK', or 'AV1'
-            maximum_bitrate: Filter by bitrate, 'MAX_10_MBPS', 'MAX_20_MBPS', or 'MAX_50_MBPS'
-            maximum_framerate: Filter by framerate, 'MAX_30_FPS' or 'MAX_60_FPS'
-            resolution: Filter by resolution, 'SD', 'HD', 'FHD', or 'UHD'
-            resource_type: Filter by resource type, 'INPUT', 'OUTPUT', 'MULTIPLEX', or 'CHANNEL'
-            special_feature: Filter by special feature, 'ADVANCED_AUDIO' or 'AUDIO_NORMALIZATION'
-            video_quality: Filter by video quality, 'STANDARD', 'ENHANCED', or 'PREMIUM'
+            channel_class (str, optional): Filter by channel class, 'STANDARD' or 'SINGLE_PIPELINE'
+            codec (str, optional): Filter by codec, 'AVC', 'HEVC', 'MPEG2', 'AUDIO', 'LINK', or 'AV1'
+            maximum_bitrate (str, optional): Filter by bitrate, 'MAX_10_MBPS', 'MAX_20_MBPS', or 'MAX_50_MBPS'
+            maximum_framerate (str, optional): Filter by framerate, 'MAX_30_FPS' or 'MAX_60_FPS'
+            resolution (str, optional): Filter by resolution, 'SD', 'HD', 'FHD', or 'UHD'
+            resource_type (str, optional): Filter by resource type, 'INPUT', 'OUTPUT', 'MULTIPLEX', or 'CHANNEL'
+            special_feature (str, optional): Filter by special feature, 'ADVANCED_AUDIO' or 'AUDIO_NORMALIZATION'
+            video_quality (str, optional): Filter by video quality, 'STANDARD', 'ENHANCED', or 'PREMIUM'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7508,8 +7508,8 @@ class MediaLiveClient:
         """List all the SdiSources in the AWS account.
 
         Args:
-            max_results: The maximum number of items to return.
-            next_token: The token to retrieve the next page of results.
+            max_results (int, optional): The maximum number of items to return.
+            next_token (str, optional): The token to retrieve the next page of results.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7590,9 +7590,9 @@ class MediaLiveClient:
         """Lists signal maps.
 
         Args:
-            cloud_watch_alarm_template_group_identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
-            event_bridge_rule_template_group_identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
-            next_token: A token used to retrieve the next set of results in paginated list responses.
+            cloud_watch_alarm_template_group_identifier (str, optional): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            event_bridge_rule_template_group_identifier (str, optional): An eventbridge rule template group's identifier. Can be either be its id or current name.
+            next_token (str, optional): A token used to retrieve the next set of results in paginated list responses.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -7778,13 +7778,13 @@ class MediaLiveClient:
         """Purchase an offering and create a reservation.
 
         Args:
-            count: Number of resources
-            name: Name for the new reservation
-            offering_id: Offering to purchase, e.g. '87654321'
-            renewal_settings: Renewal settings for the reservation
-            request_id: Unique request ID to be specified. This is needed to prevent retries from creating multiple resources.
-            start: Requested reservation start time (UTC) in ISO-8601 format. The specified time must be between the first day of the current month and one year from now. If no value is given, the default is now.
-            tags: A collection of key-value pairs
+            count (int, optional): Number of resources
+            name (str, optional): Name for the new reservation
+            offering_id (str): Offering to purchase, e.g. '87654321'
+            renewal_settings (capo_medialive.types.renewal_settings.RenewalSettings, optional): Renewal settings for the reservation
+            request_id (str, optional): Unique request ID to be specified. This is needed to prevent retries from creating multiple resources.
+            start (str, optional): Requested reservation start time (UTC) in ISO-8601 format. The specified time must be between the first day of the current month and one year from now. If no value is given, the default is now.
+            tags (dict[str, str], optional): A collection of key-value pairs
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7852,8 +7852,8 @@ class MediaLiveClient:
         """Send a reboot command to the specified input device. The device will begin rebooting within a few seconds of sending the command. When the reboot is complete, the device’s connection status will change to connected.
 
         Args:
-            force: Force a reboot of an input device. If the device is streaming, it will stop streaming and begin rebooting within a few seconds of sending the command. If the device was streaming prior to the reboot, the device will resume streaming when the reboot completes.
-            input_device_id: The unique ID of the input device to reboot. For example, hd-123456789abcdef.
+            force (capo_medialive.types.reboot_input_device_force.RebootInputDeviceForce, optional): Force a reboot of an input device. If the device is streaming, it will stop streaming and begin rebooting within a few seconds of sending the command. If the device was streaming prior to the reboot, the device will resume streaming when the reboot completes.
+            input_device_id (str): The unique ID of the input device to reboot. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7907,7 +7907,7 @@ class MediaLiveClient:
         """Reject the transfer of the specified input device to your AWS account.
 
         Args:
-            input_device_id: The unique ID of the input device to reject. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to reject. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7963,8 +7963,8 @@ class MediaLiveClient:
         """Restart pipelines in one channel that is currently running.
 
         Args:
-            channel_id: ID of channel
-            pipeline_ids: An array of pipelines to restart in this channel. Format PIPELINE_0 or PIPELINE_1.
+            channel_id (str): ID of channel
+            pipeline_ids (list[capo_medialive.types.channel_pipeline_id_to_restart.ChannelPipelineIdToRestart], optional): An array of pipelines to restart in this channel. Format PIPELINE_0 or PIPELINE_1.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8018,7 +8018,7 @@ class MediaLiveClient:
         """Starts an existing channel
 
         Args:
-            channel_id: A request to start a channel
+            channel_id (str): A request to start a channel
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8070,7 +8070,7 @@ class MediaLiveClient:
         """Initiates a deployment to delete the monitor of the specified signal map.
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -8120,7 +8120,7 @@ class MediaLiveClient:
         """Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.)
 
         Args:
-            input_device_id: The unique ID of the input device to start. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to start. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8172,7 +8172,7 @@ class MediaLiveClient:
         """Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance.
 
         Args:
-            input_device_id: The unique ID of the input device to start a maintenance window for. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to start a maintenance window for. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8225,7 +8225,7 @@ class MediaLiveClient:
         """Initiates a deployment to deploy the latest monitor of the specified signal map.
 
         Args:
-            identifier: A signal map's identifier. Can be either be its id or current name.
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -8277,7 +8277,7 @@ class MediaLiveClient:
         """Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel.
 
         Args:
-            multiplex_id: The ID of the multiplex.
+            multiplex_id (str): The ID of the multiplex.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8345,11 +8345,11 @@ class MediaLiveClient:
         """Initiates an update for the specified signal map. Will discover a new signal map if a changed discoveryEntryPointArn is provided.
 
         Args:
-            description: A resource's optional description.
-            discovery_entry_point_arn: A top-level supported AWS resource ARN to discovery a signal map from.
-            force_rediscovery: If true, will force a rediscovery of a signal map if an unchanged discoveryEntryPointArn is provided.
-            identifier: A signal map's identifier. Can be either be its id or current name.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            description (str, optional): A resource's optional description.
+            discovery_entry_point_arn (str, optional): A top-level supported AWS resource ARN to discovery a signal map from.
+            force_rediscovery (bool, optional): If true, will force a rediscovery of a signal map if an unchanged discoveryEntryPointArn is provided.
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -8415,7 +8415,7 @@ class MediaLiveClient:
         """Stops a running channel
 
         Args:
-            channel_id: A request to stop a running channel
+            channel_id (str): A request to stop a running channel
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8467,7 +8467,7 @@ class MediaLiveClient:
         """Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.)
 
         Args:
-            input_device_id: The unique ID of the input device to stop. For example, hd-123456789abcdef.
+            input_device_id (str): The unique ID of the input device to stop. For example, hd-123456789abcdef.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8519,7 +8519,7 @@ class MediaLiveClient:
         """Stops a running multiplex. If the multiplex isn't running, this action has no effect.
 
         Args:
-            multiplex_id: The ID of the multiplex.
+            multiplex_id (str): The ID of the multiplex.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8574,10 +8574,10 @@ class MediaLiveClient:
         """Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer.
 
         Args:
-            input_device_id: The unique ID of this input device. For example, hd-123456789abcdef.
-            target_customer_id: The AWS account ID (12 digits) for the recipient of the device transfer.
-            target_region: The target AWS region to transfer the device.
-            transfer_message: An optional message for the recipient. Maximum 280 characters.
+            input_device_id (str): The unique ID of this input device. For example, hd-123456789abcdef.
+            target_customer_id (str, optional): The AWS account ID (12 digits) for the recipient of the device transfer.
+            target_region (str, optional): The target AWS region to transfer the device.
+            transfer_message (str, optional): An optional message for the recipient. Maximum 280 characters.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8729,22 +8729,22 @@ class MediaLiveClient:
         """Updates a channel.
 
         Args:
-            cdi_input_specification: Specification of CDI inputs for this channel
-            channel_id: channel ID
-            destinations: A list of output destinations for this channel.
-            encoder_settings: The encoder settings for this channel.
-            input_specification: Specification of network and file inputs for this channel
-            log_level: The log level to write to CloudWatch Logs.
-            maintenance: Maintenance settings for this channel.
-            name: The name of the channel.
-            role_arn: An optional Amazon Resource Name (ARN) of the role to assume when running the Channel. If you do not specify this on an update call but the role was previously set that role will be removed.
-            channel_engine_version: Channel engine version for this channel
-            anywhere_settings: The Elemental Anywhere settings for this channel.
-            linked_channel_settings: The linked channel settings for the channel.
-            channel_security_groups: A list of IDs for all the Input Security Groups attached to the channel.
-            inference_settings: Include this setting to include Elemental Inference features in this channel.
-            special_router_settings: When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output is created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This setting object can only by used by that service.
-            jpeg_xs_input_specification: Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
+            cdi_input_specification (capo_medialive.types.cdi_input_specification.CdiInputSpecification, optional): Specification of CDI inputs for this channel
+            channel_id (str): channel ID
+            destinations (list[capo_medialive.types.output_destination.OutputDestination], optional): A list of output destinations for this channel.
+            encoder_settings (capo_medialive.types.encoder_settings.EncoderSettings, optional): The encoder settings for this channel.
+            input_specification (capo_medialive.types.input_specification.InputSpecification, optional): Specification of network and file inputs for this channel
+            log_level (capo_medialive.types.log_level.LogLevel, optional): The log level to write to CloudWatch Logs.
+            maintenance (capo_medialive.types.maintenance_update_settings.MaintenanceUpdateSettings, optional): Maintenance settings for this channel.
+            name (str, optional): The name of the channel.
+            role_arn (str, optional): An optional Amazon Resource Name (ARN) of the role to assume when running the Channel. If you do not specify this on an update call but the role was previously set that role will be removed.
+            channel_engine_version (capo_medialive.types.channel_engine_version_request.ChannelEngineVersionRequest, optional): Channel engine version for this channel
+            anywhere_settings (capo_medialive.types.anywhere_settings.AnywhereSettings, optional): The Elemental Anywhere settings for this channel.
+            linked_channel_settings (capo_medialive.types.linked_channel_settings.LinkedChannelSettings, optional): The linked channel settings for the channel.
+            channel_security_groups (list[str], optional): A list of IDs for all the Input Security Groups attached to the channel.
+            inference_settings (capo_medialive.types.inference_settings.InferenceSettings, optional): Include this setting to include Elemental Inference features in this channel.
+            special_router_settings (capo_medialive.types.special_router_settings.SpecialRouterSettings, optional): When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output is created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This setting object can only by used by that service.
+            jpeg_xs_input_specification (capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification, optional): Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8837,9 +8837,9 @@ class MediaLiveClient:
         """Changes the class of the channel.
 
         Args:
-            channel_class: The channel class that you wish to update this channel to use.
-            channel_id: Channel Id of the channel whose class should be updated.
-            destinations: A list of output destinations for this channel.
+            channel_class (capo_medialive.types.channel_class.ChannelClass, optional): The channel class that you wish to update this channel to use.
+            channel_id (str): Channel Id of the channel whose class should be updated.
+            destinations (list[capo_medialive.types.output_destination.OutputDestination], optional): A list of output destinations for this channel.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8901,10 +8901,10 @@ class MediaLiveClient:
         """Change the settings for a ChannelPlacementGroup.
 
         Args:
-            channel_placement_group_id: The ID of the channel placement group.
-            cluster_id: The ID of the cluster.
-            name: Include this parameter only if you want to change the current name of the ChannelPlacementGroup. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
-            nodes: Include this parameter only if you want to change the list of Nodes that are associated with the ChannelPlacementGroup.
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
+            name (str, optional): Include this parameter only if you want to change the current name of the ChannelPlacementGroup. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
+            nodes (list[str], optional): Include this parameter only if you want to change the list of Nodes that are associated with the ChannelPlacementGroup.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -8995,15 +8995,15 @@ class MediaLiveClient:
         """Updates the specified cloudwatch alarm template.
 
         Args:
-            datapoints_to_alarm: The number of datapoints within the evaluation period that must be breaching to trigger the alarm.
-            description: A resource's optional description.
-            evaluation_periods: The number of periods over which data is compared to the specified threshold.
-            group_identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
-            identifier: A cloudwatch alarm template's identifier. Can be either be its id or current name.
-            metric_name: The name of the metric associated with the alarm. Must be compatible with targetResourceType.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
-            period: The period, in seconds, over which the specified statistic is applied.
-            threshold: The threshold value to compare with the specified statistic.
+            datapoints_to_alarm (int, optional): The number of datapoints within the evaluation period that must be breaching to trigger the alarm.
+            description (str, optional): A resource's optional description.
+            evaluation_periods (int, optional): The number of periods over which data is compared to the specified threshold.
+            group_identifier (str, optional): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            identifier (str): A cloudwatch alarm template's identifier. Can be either be its id or current name.
+            metric_name (str, optional): The name of the metric associated with the alarm. Must be compatible with targetResourceType.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            period (int, optional): The period, in seconds, over which the specified statistic is applied.
+            threshold (float, optional): The threshold value to compare with the specified statistic.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -9080,8 +9080,8 @@ class MediaLiveClient:
         """Updates the specified cloudwatch alarm template group.
 
         Args:
-            description: A resource's optional description.
-            identifier: A cloudwatch alarm template group's identifier. Can be either be its id or current name.
+            description (str, optional): A resource's optional description.
+            identifier (str): A cloudwatch alarm template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -9137,9 +9137,9 @@ class MediaLiveClient:
         """Change the settings for a Cluster.
 
         Args:
-            cluster_id: The ID of the cluster
-            name: Include this parameter only if you want to change the current name of the Cluster. Specify a name that is unique in the AWS account. You can't change the name. Names are case-sensitive.
-            network_settings: Include this property only if you want to change the current connections between the Nodes in the Cluster and the Networks the Cluster is associated with.
+            cluster_id (str): The ID of the cluster
+            name (str, optional): Include this parameter only if you want to change the current name of the Cluster. Specify a name that is unique in the AWS account. You can't change the name. Names are case-sensitive.
+            network_settings (capo_medialive.types.cluster_network_settings_update_request.ClusterNetworkSettingsUpdateRequest, optional): Include this property only if you want to change the current connections between the Nodes in the Cluster and the Networks the Cluster is associated with.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9209,10 +9209,10 @@ class MediaLiveClient:
         """Updates the specified eventbridge rule template.
 
         Args:
-            description: A resource's optional description.
-            group_identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
-            identifier: An eventbridge rule template's identifier. Can be either be its id or current name.
-            name: A resource's name. Names must be unique within the scope of a resource type in a specific region.
+            description (str, optional): A resource's optional description.
+            group_identifier (str, optional): An eventbridge rule template group's identifier. Can be either be its id or current name.
+            identifier (str): An eventbridge rule template's identifier. Can be either be its id or current name.
+            name (str, optional): A resource's name. Names must be unique within the scope of a resource type in a specific region.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -9275,8 +9275,8 @@ class MediaLiveClient:
         """Updates the specified eventbridge rule template group.
 
         Args:
-            description: A resource's optional description.
-            identifier: An eventbridge rule template group's identifier. Can be either be its id or current name.
+            description (str, optional): A resource's optional description.
+            identifier (str): An eventbridge rule template group's identifier. Can be either be its id or current name.
 
         Raises:
             capo_medialive.errors.bad_request_exception.BadRequestException: Placeholder documentation for BadRequestException
@@ -9360,18 +9360,18 @@ class MediaLiveClient:
         """Updates an input.
 
         Args:
-            destinations: Destination settings for PUSH type inputs.
-            input_devices: Settings for the devices.
-            input_id: Unique ID of the input.
-            input_security_groups: A list of security groups referenced by IDs to attach to the input.
-            media_connect_flows: A list of the MediaConnect Flow ARNs that you want to use as the source of the input. You can specify as few as one Flow and presently, as many as two. The only requirement is when you have more than one is that each Flow is in a separate Availability Zone as this ensures your EML input is redundant to AZ issues.
-            name: Name of the input.
-            role_arn: The Amazon Resource Name (ARN) of the role this input assumes during and after creation.
-            sources: The source URLs for a PULL-type input. Every PULL type input needs exactly two source URLs for redundancy. Only specify sources for PULL type Inputs. Leave Destinations empty.
-            srt_settings: The settings associated with an SRT input.
-            multicast_settings: Multicast Input settings.
-            smpte2110_receiver_group_settings: Include this parameter if the input is a SMPTE 2110 input, to identify the stream sources for this input.
-            special_router_settings: When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output is created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This setting object can only by used by that service.
+            destinations (list[capo_medialive.types.input_destination_request.InputDestinationRequest], optional): Destination settings for PUSH type inputs.
+            input_devices (list[capo_medialive.types.input_device_request.InputDeviceRequest], optional): Settings for the devices.
+            input_id (str): Unique ID of the input.
+            input_security_groups (list[str], optional): A list of security groups referenced by IDs to attach to the input.
+            media_connect_flows (list[capo_medialive.types.media_connect_flow_request.MediaConnectFlowRequest], optional): A list of the MediaConnect Flow ARNs that you want to use as the source of the input. You can specify as few as one Flow and presently, as many as two. The only requirement is when you have more than one is that each Flow is in a separate Availability Zone as this ensures your EML input is redundant to AZ issues.
+            name (str, optional): Name of the input.
+            role_arn (str, optional): The Amazon Resource Name (ARN) of the role this input assumes during and after creation.
+            sources (list[capo_medialive.types.input_source_request.InputSourceRequest], optional): The source URLs for a PULL-type input. Every PULL type input needs exactly two source URLs for redundancy. Only specify sources for PULL type Inputs. Leave Destinations empty.
+            srt_settings (capo_medialive.types.srt_settings_request.SrtSettingsRequest, optional): The settings associated with an SRT input.
+            multicast_settings (capo_medialive.types.multicast_settings_update_request.MulticastSettingsUpdateRequest, optional): Multicast Input settings.
+            smpte2110_receiver_group_settings (capo_medialive.types.smpte2110_receiver_group_settings.Smpte2110ReceiverGroupSettings, optional): Include this parameter if the input is a SMPTE 2110 input, to identify the stream sources for this input.
+            special_router_settings (capo_medialive.types.special_router_settings.SpecialRouterSettings, optional): When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output is created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This setting object can only by used by that service.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9456,11 +9456,11 @@ class MediaLiveClient:
         """Updates the parameters for the input device.
 
         Args:
-            hd_device_settings: The settings that you want to apply to the HD input device.
-            input_device_id: The unique ID of the input device. For example, hd-123456789abcdef.
-            name: The name that you assigned to this input device (not the unique ID).
-            uhd_device_settings: The settings that you want to apply to the UHD input device.
-            availability_zone: The Availability Zone you want associated with this input device.
+            hd_device_settings (capo_medialive.types.input_device_configurable_settings.InputDeviceConfigurableSettings, optional): The settings that you want to apply to the HD input device.
+            input_device_id (str): The unique ID of the input device. For example, hd-123456789abcdef.
+            name (str, optional): The name that you assigned to this input device (not the unique ID).
+            uhd_device_settings (capo_medialive.types.input_device_configurable_settings.InputDeviceConfigurableSettings, optional): The settings that you want to apply to the UHD input device.
+            availability_zone (str, optional): The Availability Zone you want associated with this input device.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9524,9 +9524,9 @@ class MediaLiveClient:
         """Update an Input Security Group's Whilelists.
 
         Args:
-            input_security_group_id: The id of the Input Security Group to update.
-            tags: A collection of key-value pairs.
-            whitelist_rules: List of IPv4 CIDR addresses to whitelist
+            input_security_group_id (str): The id of the Input Security Group to update.
+            tags (dict[str, str], optional): A collection of key-value pairs.
+            whitelist_rules (list[capo_medialive.types.input_whitelist_rule_cidr.InputWhitelistRuleCidr], optional): List of IPv4 CIDR addresses to whitelist
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9588,9 +9588,9 @@ class MediaLiveClient:
         """Updates a multiplex.
 
         Args:
-            multiplex_id: ID of the multiplex to update.
-            multiplex_settings: The new settings for a multiplex.
-            name: Name of the multiplex.
+            multiplex_id (str): ID of the multiplex to update.
+            multiplex_settings (capo_medialive.types.multiplex_settings.MultiplexSettings, optional): The new settings for a multiplex.
+            name (str, optional): Name of the multiplex.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9652,9 +9652,9 @@ class MediaLiveClient:
         """Update a program in a multiplex.
 
         Args:
-            multiplex_id: The ID of the multiplex of the program to update.
-            multiplex_program_settings: The new settings for a multiplex program.
-            program_name: The name of the program to update.
+            multiplex_id (str): The ID of the multiplex of the program to update.
+            multiplex_program_settings (capo_medialive.types.multiplex_program_settings.MultiplexProgramSettings, optional): The new settings for a multiplex program.
+            program_name (str): The name of the program to update.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9716,10 +9716,10 @@ class MediaLiveClient:
         """Change the settings for a Network.
 
         Args:
-            ip_pools: Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPoolUpdateRequest specifies one CIDR block.
-            name: Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are case-sensitive.
-            network_id: The ID of the network
-            routes: Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
+            ip_pools (list[capo_medialive.types.ip_pool_update_request.IpPoolUpdateRequest], optional): Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPoolUpdateRequest specifies one CIDR block.
+            name (str, optional): Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are case-sensitive.
+            network_id (str): The ID of the network
+            routes (list[capo_medialive.types.route_update_request.RouteUpdateRequest], optional): Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9782,11 +9782,11 @@ class MediaLiveClient:
         """Change the settings for a Node.
 
         Args:
-            cluster_id: The ID of the cluster
-            name: Include this parameter only if you want to change the current name of the Node. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
-            node_id: The ID of the node.
-            role: The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
-            sdi_source_mappings: The mappings of a SDI capture card port to a logical SDI data stream
+            cluster_id (str): The ID of the cluster
+            name (str, optional): Include this parameter only if you want to change the current name of the Node. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
+            node_id (str): The ID of the node.
+            role (capo_medialive.types.node_role.NodeRole, optional): The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+            sdi_source_mappings (list[capo_medialive.types.sdi_source_mapping_update_request.SdiSourceMappingUpdateRequest], optional): The mappings of a SDI capture card port to a logical SDI data stream
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9848,9 +9848,9 @@ class MediaLiveClient:
         """Update the state of a node.
 
         Args:
-            cluster_id: The ID of the cluster
-            node_id: The ID of the node.
-            state: The state to apply to the Node. Set to ACTIVE (COMMISSIONED) to indicate that the Node is deployable. MediaLive Anywhere will consider this node it needs a Node to run a Channel on, or when it needs a Node to promote from a backup node to an active node. Set to DRAINING to isolate the Node so that MediaLive Anywhere won't use it.
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
+            state (capo_medialive.types.update_node_state_shape.UpdateNodeStateShape, optional): The state to apply to the Node. Set to ACTIVE (COMMISSIONED) to indicate that the Node is deployable. MediaLive Anywhere will consider this node it needs a Node to run a Channel on, or when it needs a Node to promote from a backup node to an active node. Set to DRAINING to isolate the Node so that MediaLive Anywhere won't use it.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9909,9 +9909,9 @@ class MediaLiveClient:
         """Update reservation.
 
         Args:
-            name: Name of the reservation
-            renewal_settings: Renewal settings for the reservation
-            reservation_id: Unique reservation ID, e.g. '1234567'
+            name (str, optional): Name of the reservation
+            renewal_settings (capo_medialive.types.renewal_settings.RenewalSettings, optional): Renewal settings for the reservation
+            reservation_id (str): Unique reservation ID, e.g. '1234567'
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -9970,10 +9970,10 @@ class MediaLiveClient:
         """Change some of the settings in an SdiSource.
 
         Args:
-            mode: Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
-            name: Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
-            sdi_source_id: The ID of the SdiSource
-            type: Include this parameter only if you want to change the mode. Specify the type of the SDI source: SINGLE: The source is a single-link source. QUAD: The source is one part of a quad-link source.
+            mode (capo_medialive.types.sdi_source_mode.SdiSourceMode, optional): Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+            name (str, optional): Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+            sdi_source_id (str): The ID of the SdiSource
+            type (capo_medialive.types.sdi_source_type.SdiSourceType, optional): Include this parameter only if you want to change the mode. Specify the type of the SDI source: SINGLE: The source is a single-link source. QUAD: The source is one part of a quad-link source.
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException

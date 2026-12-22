@@ -169,7 +169,7 @@ class AsyncWorkMailMessageFlowClient:
         """<p>Retrieves the raw content of an in-transit email message, in MIME format.</p>
 
         Args:
-            message_id: <p>The identifier of the email message to retrieve.</p>
+            message_id (str): <p>The identifier of the email message to retrieve.</p>
 
         Raises:
             capo_workmailmessageflow.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested email message is not found.</p>
@@ -228,8 +228,8 @@ class AsyncWorkMailMessageFlowClient:
         """<p>Updates the raw content of an in-transit email message, in MIME format.</p> <p>This example describes how to update in-transit email message. For more information and examples for using this API, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/update-with-lambda.html"> Updating message content with AWS Lambda</a>.</p> <note> <p>Updates to an in-transit message only appear when you call <code>PutRawMessageContent</code> from an AWS Lambda function configured with a synchronous <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/lambda.html#synchronous-rules"> Run Lambda</a> rule. If you call <code>PutRawMessageContent</code> on a delivered or sent message, the message remains unchanged, even though <a href="https://docs.aws.amazon.com/workmail/latest/APIReference/API_messageflow_GetRawMessageContent.html">GetRawMessageContent</a> returns an updated message. </p> </note>
 
         Args:
-            message_id: <p>The identifier of the email message being updated.</p>
-            content: <p>Describes the raw message content of the updated email message.</p>
+            message_id (str): <p>The identifier of the email message being updated.</p>
+            content (capo_workmailmessageflow.types.raw_message_content.RawMessageContent): <p>Describes the raw message content of the updated email message.</p>
 
         Raises:
             capo_workmailmessageflow.errors.invalid_content_location.InvalidContentLocation: <p>WorkMail could not access the updated email content. Possible reasons:</p> <ul> <li> <p>You made the request in a region other than your S3 bucket region.</p> </li> <li> <p>The <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-owner-condition.html">S3 bucket owner</a> is not the same as the calling AWS account.</p> </li> <li> <p>You have an incomplete or missing S3 bucket policy. For more information about policies, see <a href="https://docs.aws.amazon.com/workmail/latest/adminguide/update-with-lambda.html"> Updating message content with AWS Lambda </a> in the <i>WorkMail Administrator Guide</i>.</p> </li> </ul>

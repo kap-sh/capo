@@ -70,12 +70,12 @@ class GatewayRuleResource:
         """<p>Creates a rule for a gateway. Rules define conditions and actions that control how requests are routed and processed through the gateway, including principal-based access control and path-based routing.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a rule for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            priority: <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
-            conditions: <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
-            actions: <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
-            description: <p>The description of the gateway rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a rule for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            priority (int): <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action]): <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
+            description (str, optional): <p>The description of the gateway rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -159,8 +159,8 @@ class GatewayRuleResource:
         """<p>Deletes a gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -212,8 +212,8 @@ class GatewayRuleResource:
         """<p>Retrieves detailed information about a specific gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -279,9 +279,9 @@ class GatewayRuleResource:
         """<p>Lists all rules for a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list rules for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The pagination token from a previous request.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list rules for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The pagination token from a previous request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -357,12 +357,12 @@ class GatewayRuleResource:
         """<p>Updates a gateway rule's priority, conditions, actions, or description.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to update.</p>
-            priority: <p>The updated priority of the rule.</p>
-            conditions: <p>The updated conditions for the rule.</p>
-            actions: <p>The updated actions for the rule.</p>
-            description: <p>The updated description of the rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to update.</p>
+            priority (int, optional): <p>The updated priority of the rule.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The updated conditions for the rule.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action], optional): <p>The updated actions for the rule.</p>
+            description (str, optional): <p>The updated description of the rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -460,12 +460,12 @@ class AsyncGatewayRuleResource:
         """<p>Creates a rule for a gateway. Rules define conditions and actions that control how requests are routed and processed through the gateway, including principal-based access control and path-based routing.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to create a rule for.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            priority: <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
-            conditions: <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
-            actions: <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
-            description: <p>The description of the gateway rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to create a rule for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            priority (int): <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action]): <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
+            description (str, optional): <p>The description of the gateway rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -550,8 +550,8 @@ class AsyncGatewayRuleResource:
         """<p>Deletes a gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to delete.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -604,8 +604,8 @@ class AsyncGatewayRuleResource:
         """<p>Retrieves detailed information about a specific gateway rule.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to retrieve.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -672,9 +672,9 @@ class AsyncGatewayRuleResource:
         """<p>Lists all rules for a gateway.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway to list rules for.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>The pagination token from a previous request.</p>
+            gateway_identifier (str): <p>The identifier of the gateway to list rules for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>The pagination token from a previous request.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -751,12 +751,12 @@ class AsyncGatewayRuleResource:
         """<p>Updates a gateway rule's priority, conditions, actions, or description.</p>
 
         Args:
-            gateway_identifier: <p>The identifier of the gateway containing the rule.</p>
-            rule_id: <p>The unique identifier of the rule to update.</p>
-            priority: <p>The updated priority of the rule.</p>
-            conditions: <p>The updated conditions for the rule.</p>
-            actions: <p>The updated actions for the rule.</p>
-            description: <p>The updated description of the rule.</p>
+            gateway_identifier (str): <p>The identifier of the gateway containing the rule.</p>
+            rule_id (str): <p>The unique identifier of the rule to update.</p>
+            priority (int, optional): <p>The updated priority of the rule.</p>
+            conditions (list[capo_bedrock_agentcore_control.types.condition.Condition], optional): <p>The updated conditions for the rule.</p>
+            actions (list[capo_bedrock_agentcore_control.types.action.Action], optional): <p>The updated actions for the rule.</p>
+            description (str, optional): <p>The updated description of the rule.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

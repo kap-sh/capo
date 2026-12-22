@@ -59,10 +59,10 @@ class WorkflowDefinitionResource:
         """<p>Creates a new workflow definition template that can be used to execute multiple workflow runs.</p>
 
         Args:
-            name: <p>The name of the workflow definition. Must be unique within your account and region.</p>
-            description: <p>An optional description of the workflow definition's purpose and functionality.</p>
-            export_config: <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the workflow definition. Must be unique within your account and region.</p>
+            description (str, optional): <p>An optional description of the workflow definition's purpose and functionality.</p>
+            export_config (capo_nova_act.types.workflow_export_config.WorkflowExportConfig, optional): <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -131,7 +131,7 @@ class WorkflowDefinitionResource:
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -192,7 +192,7 @@ class WorkflowDefinitionResource:
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -244,9 +244,9 @@ class WorkflowDefinitionResource:
         """<p>Lists all workflow definitions in your account with optional filtering and pagination.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow definitions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow definitions (ascending or descending).</p>
+            max_results (int, optional): <p>The maximum number of workflow definitions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow definitions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -310,10 +310,10 @@ class AsyncWorkflowDefinitionResource:
         """<p>Creates a new workflow definition template that can be used to execute multiple workflow runs.</p>
 
         Args:
-            name: <p>The name of the workflow definition. Must be unique within your account and region.</p>
-            description: <p>An optional description of the workflow definition's purpose and functionality.</p>
-            export_config: <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the workflow definition. Must be unique within your account and region.</p>
+            description (str, optional): <p>An optional description of the workflow definition's purpose and functionality.</p>
+            export_config (capo_nova_act.types.workflow_export_config.WorkflowExportConfig, optional): <p>Configuration for exporting workflow execution data to Amazon Simple Storage Service.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -383,7 +383,7 @@ class AsyncWorkflowDefinitionResource:
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to retrieve.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to retrieve.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -445,7 +445,7 @@ class AsyncWorkflowDefinitionResource:
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition to delete.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition to delete.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -498,9 +498,9 @@ class AsyncWorkflowDefinitionResource:
         """<p>Lists all workflow definitions in your account with optional filtering and pagination.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow definitions to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned workflow definitions (ascending or descending).</p>
+            max_results (int, optional): <p>The maximum number of workflow definitions to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned workflow definitions (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

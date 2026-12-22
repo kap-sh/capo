@@ -186,7 +186,7 @@ class NotificationsContactsClient:
         """<p>Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.</p>
 
         Args:
-            arn: <p>The ARN you specified to list the tags of.</p>
+            arn (str): <p>The ARN you specified to list the tags of.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -236,8 +236,8 @@ class NotificationsContactsClient:
         """<p>Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Taggable resources in AWS User Notifications Contacts include email contacts.</p>
 
         Args:
-            arn: <p>The ARN of the configuration.</p>
-            tags: <p>A list of tags to apply to the configuration.</p>
+            arn (str): <p>The ARN of the configuration.</p>
+            tags (dict[str, str]): <p>A list of tags to apply to the configuration.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -290,8 +290,8 @@ class NotificationsContactsClient:
         """<p>Detaches a key-value pair from a resource, as identified by its Amazon Resource Name (ARN). Taggable resources in AWS User Notifications Contacts include email contacts..</p>
 
         Args:
-            arn: <p>The value of the resource that will have the tag removed. An Amazon Resource Name (ARN) is an identifier for a specific AWS resource, such as a server, user, or role.</p>
-            tag_keys: <p>Specifies a list of tag keys that you want to remove from the specified resources.</p>
+            arn (str): <p>The value of the resource that will have the tag removed. An Amazon Resource Name (ARN) is an identifier for a specific AWS resource, such as a server, user, or role.</p>
+            tag_keys (list[str]): <p>Specifies a list of tag keys that you want to remove from the specified resources.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -343,9 +343,9 @@ class NotificationsContactsClient:
         """<p>Creates an email contact for the provided email address.</p>
 
         Args:
-            name: <p>The name of the email contact.</p>
-            email_address: <p>The email address this email contact points to. The activation email and any subscribed emails are sent here.</p> <note> <p>This email address can't receive emails until it's activated.</p> </note>
-            tags: <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
+            name (str): <p>The name of the email contact.</p>
+            email_address (str): <p>The email address this email contact points to. The activation email and any subscribed emails are sent here.</p> <note> <p>This email address can't receive emails until it's activated.</p> </note>
+            tags (dict[str, str], optional): <p>A map of tags assigned to a resource. A tag is a string-to-string map of key-value pairs.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -408,7 +408,7 @@ class NotificationsContactsClient:
         """<p>Returns an email contact.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the email contact to get.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the email contact to get.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -467,7 +467,7 @@ class NotificationsContactsClient:
         """<p>Deletes an email contact.</p> <note> <p>Deleting an email contact removes it from all associated notification configurations.</p> </note>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -518,8 +518,8 @@ class NotificationsContactsClient:
         """<p>Lists all email contacts created under the Account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
-            next_token: <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the specified MaxResults value, a token is included in the response so that the remaining results can be retrieved.</p>
+            next_token (str, optional): <p>An optional token returned from a prior request. Use this token for pagination of results from this action. If this parameter is specified, the response includes only results beyond the token, up to the value specified by MaxResults.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -602,8 +602,8 @@ class NotificationsContactsClient:
         """<p>Activates an email contact using an activation code. This code is in the activation email sent to the email address associated with this email contact.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            code: <p>The activation code for this email contact.</p> <p>An email contact has a maximum of five activation attempts. Activation codes expire after 12 hours and are generated by the <a href="https://docs.aws.amazon.com/notificationscontacts/latest/APIReference/API_SendActivationCode.html">SendActivationCode</a> API action.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            code (str): <p>The activation code for this email contact.</p> <p>An email contact has a maximum of five activation attempts. Activation codes expire after 12 hours and are generated by the <a href="https://docs.aws.amazon.com/notificationscontacts/latest/APIReference/API_SendActivationCode.html">SendActivationCode</a> API action.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -664,7 +664,7 @@ class NotificationsContactsClient:
         """<p>Sends an activation email to the email address associated with the specified email contact.</p> <note> <p>It might take a few minutes for the activation email to arrive. If it doesn't arrive, check in your spam folder or try sending another activation email.</p> </note>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_notificationscontacts.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

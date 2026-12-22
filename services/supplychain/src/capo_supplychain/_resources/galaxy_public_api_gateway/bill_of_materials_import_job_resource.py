@@ -50,9 +50,9 @@ class BillOfMaterialsImportJobResource:
         """<p>CreateBillOfMaterialsImportJob creates an import job for the Product Bill Of Materials (BOM) entity. For information on the product_bom entity, see the AWS Supply Chain User Guide.</p> <p>The CSV file must be located in an Amazon S3 location accessible to AWS Supply Chain. It is recommended to use the same Amazon S3 bucket created during your AWS Supply Chain instance creation.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            s3uri: <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
-            client_token: <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            s3uri (str): <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
+            client_token (str, optional): <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -113,8 +113,8 @@ class BillOfMaterialsImportJobResource:
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            job_id: <p>The BillOfMaterialsImportJob identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            job_id (str): <p>The BillOfMaterialsImportJob identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -183,9 +183,9 @@ class AsyncBillOfMaterialsImportJobResource:
         """<p>CreateBillOfMaterialsImportJob creates an import job for the Product Bill Of Materials (BOM) entity. For information on the product_bom entity, see the AWS Supply Chain User Guide.</p> <p>The CSV file must be located in an Amazon S3 location accessible to AWS Supply Chain. It is recommended to use the same Amazon S3 bucket created during your AWS Supply Chain instance creation.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            s3uri: <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
-            client_token: <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            s3uri (str): <p>The S3 URI of the CSV file to be imported. The bucket must grant permissions for AWS Supply Chain to read the file.</p>
+            client_token (str, optional): <p>An idempotency token ensures the API request is only completed no more than once. This way, retrying the request will not trigger the operation multiple times. A client token is a unique, case-sensitive string of 33 to 128 ASCII characters. To make an idempotent API request, specify a client token in the request. You should not reuse the same client token for other requests. If you retry a successful request with the same client token, the request will succeed with no further actions being taken, and you will receive the same API response as the original successful request.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>
@@ -247,8 +247,8 @@ class AsyncBillOfMaterialsImportJobResource:
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>
 
         Args:
-            instance_id: <p>The AWS Supply Chain instance identifier.</p>
-            job_id: <p>The BillOfMaterialsImportJob identifier.</p>
+            instance_id (str): <p>The AWS Supply Chain instance identifier.</p>
+            job_id (str): <p>The BillOfMaterialsImportJob identifier.</p>
 
         Raises:
             capo_supplychain.errors.access_denied_exception.AccessDeniedException: <p>You do not have the required privileges to perform this action.</p>

@@ -72,11 +72,11 @@ class Portal:
         """Creates a portal that publishes documentation for the products it includes. Use UpdatePortalPublishStatus to publish it.
 
         Args:
-            portal_content: The portal's display name, description, and theme.
-            authorization: How readers sign in to the portal, and whether fine-grained access control is on.
-            included_product_arns: The ARNs of the products the portal includes, up to 200.
-            logo_uri: The S3 location of the portal logo, in the form `s3://bucket/key`.
-            rum_app_monitor_name: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent): The portal's display name, description, and theme.
+            authorization (capo_apiportal.types.authorization.Authorization): How readers sign in to the portal, and whether fine-grained access control is on.
+            included_product_arns (list[str], optional): The ARNs of the products the portal includes, up to 200.
+            logo_uri (str, optional): The S3 location of the portal logo, in the form `s3://bucket/key`.
+            rum_app_monitor_name (str, optional): The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -133,7 +133,7 @@ class Portal:
         """Returns the configuration, publish status, and preview status of a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -197,12 +197,12 @@ class Portal:
         """Updates a portal. Only the fields supplied in the request are changed.
 
         Args:
-            portal_id: The identifier of the portal.
-            portal_content: The new display name, description, and theme. Omit it to keep the current values.
-            authorization: The new authorization settings. Omit it to keep the current settings.
-            rum_app_monitor_name: The new CloudWatch RUM app monitor name. Omit it to keep the current value.
-            included_product_arns: The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
-            logo_uri: The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
+            portal_id (str): The identifier of the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent, optional): The new display name, description, and theme. Omit it to keep the current values.
+            authorization (capo_apiportal.types.authorization.Authorization, optional): The new authorization settings. Omit it to keep the current settings.
+            rum_app_monitor_name (str, optional): The new CloudWatch RUM app monitor name. Omit it to keep the current value.
+            included_product_arns (list[str], optional): The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
+            logo_uri (str, optional): The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -263,7 +263,7 @@ class Portal:
         """Deletes a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -311,8 +311,8 @@ class Portal:
         """Lists the portals in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -361,7 +361,7 @@ class Portal:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -412,8 +412,8 @@ class Portal:
         """Publishes or disables a portal. The change runs asynchronously. Use GetPortal to track `publishStatus`.
 
         Args:
-            portal_id: The identifier of the portal.
-            description: A description of this publish request, up to 1024 characters.
+            portal_id (str): The identifier of the portal.
+            description (str, optional): A description of this publish request, up to 1024 characters.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -478,11 +478,11 @@ class AsyncPortal:
         """Creates a portal that publishes documentation for the products it includes. Use UpdatePortalPublishStatus to publish it.
 
         Args:
-            portal_content: The portal's display name, description, and theme.
-            authorization: How readers sign in to the portal, and whether fine-grained access control is on.
-            included_product_arns: The ARNs of the products the portal includes, up to 200.
-            logo_uri: The S3 location of the portal logo, in the form `s3://bucket/key`.
-            rum_app_monitor_name: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent): The portal's display name, description, and theme.
+            authorization (capo_apiportal.types.authorization.Authorization): How readers sign in to the portal, and whether fine-grained access control is on.
+            included_product_arns (list[str], optional): The ARNs of the products the portal includes, up to 200.
+            logo_uri (str, optional): The S3 location of the portal logo, in the form `s3://bucket/key`.
+            rum_app_monitor_name (str, optional): The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -540,7 +540,7 @@ class AsyncPortal:
         """Returns the configuration, publish status, and preview status of a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -605,12 +605,12 @@ class AsyncPortal:
         """Updates a portal. Only the fields supplied in the request are changed.
 
         Args:
-            portal_id: The identifier of the portal.
-            portal_content: The new display name, description, and theme. Omit it to keep the current values.
-            authorization: The new authorization settings. Omit it to keep the current settings.
-            rum_app_monitor_name: The new CloudWatch RUM app monitor name. Omit it to keep the current value.
-            included_product_arns: The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
-            logo_uri: The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
+            portal_id (str): The identifier of the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent, optional): The new display name, description, and theme. Omit it to keep the current values.
+            authorization (capo_apiportal.types.authorization.Authorization, optional): The new authorization settings. Omit it to keep the current settings.
+            rum_app_monitor_name (str, optional): The new CloudWatch RUM app monitor name. Omit it to keep the current value.
+            included_product_arns (list[str], optional): The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
+            logo_uri (str, optional): The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -672,7 +672,7 @@ class AsyncPortal:
         """Deletes a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -721,8 +721,8 @@ class AsyncPortal:
         """Lists the portals in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -772,7 +772,7 @@ class AsyncPortal:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -824,8 +824,8 @@ class AsyncPortal:
         """Publishes or disables a portal. The change runs asynchronously. Use GetPortal to track `publishStatus`.
 
         Args:
-            portal_id: The identifier of the portal.
-            description: A description of this publish request, up to 1024 characters.
+            portal_id (str): The identifier of the portal.
+            description (str, optional): A description of this publish request, up to 1024 characters.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

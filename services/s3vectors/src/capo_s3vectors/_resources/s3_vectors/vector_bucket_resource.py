@@ -73,9 +73,9 @@ class VectorBucketResource:
         """<p>Creates a vector bucket in the Amazon Web Services Region that you want your bucket to be in. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:CreateVectorBucket</code> permission to use this operation. </p> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to create. </p>
-            encryption_configuration: <p>The encryption configuration for the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically <code>AES256</code>. </p>
-            tags: <p>An array of user-defined tags that you would like to apply to the vector bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </note>
+            vector_bucket_name (str): <p>The name of the vector bucket to create. </p>
+            encryption_configuration (capo_s3vectors.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration for the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically <code>AES256</code>. </p>
+            tags (dict[str, str], optional): <p>An array of user-defined tags that you would like to apply to the vector bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </note>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -136,8 +136,8 @@ class VectorBucketResource:
         """<p>Deletes a vector bucket. All vector indexes in the vector bucket must be deleted before the vector bucket can be deleted. To perform this operation, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:DeleteVectorBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to delete.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to delete.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to delete.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to delete.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -196,8 +196,8 @@ class VectorBucketResource:
         """<p>Deletes a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:DeleteVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to delete the policy from.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to delete the policy from.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to delete the policy from.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to delete the policy from.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -255,8 +255,8 @@ class VectorBucketResource:
         """<p>Returns vector bucket attributes. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to retrieve information about.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to retrieve information about.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to retrieve information about.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to retrieve information about.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -314,8 +314,8 @@ class VectorBucketResource:
         """<p>Gets the server access logging configuration for a vector bucket. To specify the bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -373,8 +373,8 @@ class VectorBucketResource:
         """<p>Gets details about a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -435,9 +435,9 @@ class VectorBucketResource:
         """<p>Returns a list of all the vector buckets that are owned by the authenticated sender of the request.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:ListVectorBuckets</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            max_results: <p>The maximum number of vector buckets to be returned in the response. </p>
-            next_token: <p>The previous pagination token. </p>
-            prefix: <p>Limits the response to vector buckets that begin with the specified prefix.</p>
+            max_results (int, optional): <p>The maximum number of vector buckets to be returned in the response. </p>
+            next_token (str, optional): <p>The previous pagination token. </p>
+            prefix (str, optional): <p>Limits the response to vector buckets that begin with the specified prefix.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -497,9 +497,9 @@ class VectorBucketResource:
         """<p>Updates the default index mode for a vector bucket. The updated default applies to vector indexes that you create after the request succeeds. The operation doesn't change existing vector indexes. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketDefaultIndexMode</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to update.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket to update.</p>
-            default_index_mode: <p>The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to update.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket to update.</p>
+            default_index_mode (capo_s3vectors.types.index_mode.IndexMode): <p>The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -560,9 +560,9 @@ class VectorBucketResource:
         """<p>Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>vectorBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <p>When you enable or update logging, <code>PutVectorBucketLogging</code> checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <code>ValidationException</code> that identifies the failed requirement.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketLogging</code> permission to use this operation.</p> <p>To enable or update logging, you also need the <code>s3:ListBucket</code>, <code>s3:GetBucketLocation</code>, <code>s3:GetEncryptionConfiguration</code>, and <code>s3:GetBucketObjectLockConfiguration</code> permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements.</p> <p>To deliver logs, the target bucket must have a bucket policy that grants <code>s3:PutObject</code> to the logging service principal (<code>logging.s3.amazonaws.com</code>). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_logging_status: <p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_logging_status (capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus): <p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -624,9 +624,9 @@ class VectorBucketResource:
         """<p>Creates a bucket policy for a vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket.</p>
-            policy: <p>The <code>JSON</code> that defines the policy. For more information about bucket policies for S3 Vectors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html">Managing vector bucket policies</a> in the <i>Amazon S3 User Guide</i>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket.</p>
+            policy (str): <p>The <code>JSON</code> that defines the policy. For more information about bucket policies for S3 Vectors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html">Managing vector bucket policies</a> in the <i>Amazon S3 User Guide</i>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -690,9 +690,9 @@ class AsyncVectorBucketResource:
         """<p>Creates a vector bucket in the Amazon Web Services Region that you want your bucket to be in. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:CreateVectorBucket</code> permission to use this operation. </p> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to create. </p>
-            encryption_configuration: <p>The encryption configuration for the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically <code>AES256</code>. </p>
-            tags: <p>An array of user-defined tags that you would like to apply to the vector bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </note>
+            vector_bucket_name (str): <p>The name of the vector bucket to create. </p>
+            encryption_configuration (capo_s3vectors.types.encryption_configuration.EncryptionConfiguration, optional): <p>The encryption configuration for the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically <code>AES256</code>. </p>
+            tags (dict[str, str], optional): <p>An array of user-defined tags that you would like to apply to the vector bucket that you are creating. A tag is a key-value pair that you apply to your resources. Tags can help you organize and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <note> <p>You must have the <code>s3vectors:TagResource</code> permission in addition to <code>s3vectors:CreateVectorBucket</code> permission to create a vector bucket with tags.</p> </note>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -754,8 +754,8 @@ class AsyncVectorBucketResource:
         """<p>Deletes a vector bucket. All vector indexes in the vector bucket must be deleted before the vector bucket can be deleted. To perform this operation, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:DeleteVectorBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to delete.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to delete.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to delete.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to delete.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -815,8 +815,8 @@ class AsyncVectorBucketResource:
         """<p>Deletes a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:DeleteVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to delete the policy from.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to delete the policy from.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to delete the policy from.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to delete the policy from.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -875,8 +875,8 @@ class AsyncVectorBucketResource:
         """<p>Returns vector bucket attributes. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucket</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to retrieve information about.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket to retrieve information about.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to retrieve information about.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket to retrieve information about.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -935,8 +935,8 @@ class AsyncVectorBucketResource:
         """<p>Gets the server access logging configuration for a vector bucket. To specify the bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketLogging</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -995,8 +995,8 @@ class AsyncVectorBucketResource:
         """<p>Gets details about a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket.</p>
-            vector_bucket_arn: <p>The ARN of the vector bucket.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket.</p>
+            vector_bucket_arn (str, optional): <p>The ARN of the vector bucket.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -1058,9 +1058,9 @@ class AsyncVectorBucketResource:
         """<p>Returns a list of all the vector buckets that are owned by the authenticated sender of the request.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:ListVectorBuckets</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            max_results: <p>The maximum number of vector buckets to be returned in the response. </p>
-            next_token: <p>The previous pagination token. </p>
-            prefix: <p>Limits the response to vector buckets that begin with the specified prefix.</p>
+            max_results (int, optional): <p>The maximum number of vector buckets to be returned in the response. </p>
+            next_token (str, optional): <p>The previous pagination token. </p>
+            prefix (str, optional): <p>Limits the response to vector buckets that begin with the specified prefix.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -1121,9 +1121,9 @@ class AsyncVectorBucketResource:
         """<p>Updates the default index mode for a vector bucket. The updated default applies to vector indexes that you create after the request succeeds. The operation doesn't change existing vector indexes. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketDefaultIndexMode</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket to update.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket to update.</p>
-            default_index_mode: <p>The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket to update.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket to update.</p>
+            default_index_mode (capo_s3vectors.types.index_mode.IndexMode): <p>The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -1185,9 +1185,9 @@ class AsyncVectorBucketResource:
         """<p>Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>vectorBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <p>When you enable or update logging, <code>PutVectorBucketLogging</code> checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <code>ValidationException</code> that identifies the failed requirement.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketLogging</code> permission to use this operation.</p> <p>To enable or update logging, you also need the <code>s3:ListBucket</code>, <code>s3:GetBucketLocation</code>, <code>s3:GetEncryptionConfiguration</code>, and <code>s3:GetBucketObjectLockConfiguration</code> permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements.</p> <p>To deliver logs, the target bucket must have a bucket policy that grants <code>s3:PutObject</code> to the logging service principal (<code>logging.s3.amazonaws.com</code>). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
-            vector_bucket_logging_status: <p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+            vector_bucket_logging_status (capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus): <p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>
@@ -1250,9 +1250,9 @@ class AsyncVectorBucketResource:
         """<p>Creates a bucket policy for a vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
 
         Args:
-            vector_bucket_name: <p>The name of the vector bucket.</p>
-            vector_bucket_arn: <p>The Amazon Resource Name (ARN) of the vector bucket.</p>
-            policy: <p>The <code>JSON</code> that defines the policy. For more information about bucket policies for S3 Vectors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html">Managing vector bucket policies</a> in the <i>Amazon S3 User Guide</i>.</p>
+            vector_bucket_name (str, optional): <p>The name of the vector bucket.</p>
+            vector_bucket_arn (str, optional): <p>The Amazon Resource Name (ARN) of the vector bucket.</p>
+            policy (str): <p>The <code>JSON</code> that defines the policy. For more information about bucket policies for S3 Vectors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html">Managing vector bucket policies</a> in the <i>Amazon S3 User Guide</i>.</p>
 
         Raises:
             capo_s3vectors.errors.access_denied_exception.AccessDeniedException: <p>Access denied.</p>

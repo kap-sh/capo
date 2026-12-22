@@ -54,9 +54,9 @@ class PrivateConnectionResource:
         """<p>Creates a Private Connection to a target resource.</p>
 
         Args:
-            name: <p>Unique name for this Private Connection within the account.</p>
-            mode: <p>Private Connection mode configuration.</p>
-            tags: <p>Tags to add to the Private Connection at creation time.</p>
+            name (str): <p>Unique name for this Private Connection within the account.</p>
+            mode (capo_devops_agent.types.private_connection_mode.PrivateConnectionMode): <p>Private Connection mode configuration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Private Connection at creation time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -112,7 +112,7 @@ class PrivateConnectionResource:
         """<p>Retrieves details of an existing Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -165,7 +165,7 @@ class PrivateConnectionResource:
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -264,8 +264,8 @@ class PrivateConnectionResource:
         """<p>Updates the certificate associated with a Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
-            certificate: <p>The new certificate for the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
+            certificate (str): <p>The new certificate for the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -326,9 +326,9 @@ class AsyncPrivateConnectionResource:
         """<p>Creates a Private Connection to a target resource.</p>
 
         Args:
-            name: <p>Unique name for this Private Connection within the account.</p>
-            mode: <p>Private Connection mode configuration.</p>
-            tags: <p>Tags to add to the Private Connection at creation time.</p>
+            name (str): <p>Unique name for this Private Connection within the account.</p>
+            mode (capo_devops_agent.types.private_connection_mode.PrivateConnectionMode): <p>Private Connection mode configuration.</p>
+            tags (dict[str, str], optional): <p>Tags to add to the Private Connection at creation time.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -385,7 +385,7 @@ class AsyncPrivateConnectionResource:
         """<p>Retrieves details of an existing Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -439,7 +439,7 @@ class AsyncPrivateConnectionResource:
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -540,8 +540,8 @@ class AsyncPrivateConnectionResource:
         """<p>Updates the certificate associated with a Private Connection.</p>
 
         Args:
-            name: <p>The name of the Private Connection.</p>
-            certificate: <p>The new certificate for the Private Connection.</p>
+            name (str): <p>The name of the Private Connection.</p>
+            certificate (str): <p>The new certificate for the Private Connection.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>

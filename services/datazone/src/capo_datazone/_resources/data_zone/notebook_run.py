@@ -85,18 +85,18 @@ class NotebookRun:
         """<p>Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">Amazon SageMaker notebook</a> within a project. You can configure compute, network, timeout, and environment settings for the run.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is started.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook run.</p>
-            notebook_identifier: <p>The identifier of the notebook to run.</p>
-            schedule_identifier: <p>The identifier of the schedule associated with the notebook run.</p>
-            compute_configuration: <p>The compute configuration for the notebook run, including instance type and environment version.</p>
-            network_configuration: <p>The network configuration for the notebook run, including network access type and optional VPC settings.</p>
-            timeout_configuration: <p>The timeout configuration for the notebook run. The default timeout is 720 minutes (12 hours) and the maximum is 1440 minutes (24 hours).</p>
-            notification_configuration: <p>The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.</p>
-            trigger_source: <p>The source that triggered the notebook run.</p>
-            metadata: <p>The metadata for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            parameters: <p>The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is started.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook run.</p>
+            notebook_identifier (str): <p>The identifier of the notebook to run.</p>
+            schedule_identifier (str, optional): <p>The identifier of the schedule associated with the notebook run.</p>
+            compute_configuration (capo_datazone.types.compute_config.ComputeConfig, optional): <p>The compute configuration for the notebook run, including instance type and environment version.</p>
+            network_configuration (capo_datazone.types.network_config.NetworkConfig, optional): <p>The network configuration for the notebook run, including network access type and optional VPC settings.</p>
+            timeout_configuration (capo_datazone.types.timeout_config.TimeoutConfig, optional): <p>The timeout configuration for the notebook run. The default timeout is 720 minutes (12 hours) and the maximum is 1440 minutes (24 hours).</p>
+            notification_configuration (capo_datazone.types.notification_config.NotificationConfig, optional): <p>The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.</p>
+            trigger_source (capo_datazone.types.trigger_source.TriggerSource, optional): <p>The source that triggered the notebook run.</p>
+            metadata (dict[str, str], optional): <p>The metadata for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            parameters (dict[str, str], optional): <p>The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -191,8 +191,8 @@ class NotebookRun:
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run exists.</p>
-            identifier: <p>The identifier of the notebook run.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run exists.</p>
+            identifier (str): <p>The identifier of the notebook run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -266,14 +266,14 @@ class NotebookRun:
         """<p>Lists <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook runs</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebook runs.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook runs.</p>
-            notebook_identifier: <p>The identifier of the notebook to filter runs by.</p>
-            status: <p>The status to filter notebook runs by.</p>
-            schedule_identifier: <p>The identifier of the schedule to filter notebook runs by.</p>
-            max_results: <p>The maximum number of notebook runs to return in a single call. When the number of notebook runs exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
-            sort_order: <p>The sort order for the results.</p>
-            next_token: <p>When the number of notebook runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebook runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebookRuns</code> to list the next set of notebook runs.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebook runs.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook runs.</p>
+            notebook_identifier (str, optional): <p>The identifier of the notebook to filter runs by.</p>
+            status (capo_datazone.types.notebook_run_status.NotebookRunStatus, optional): <p>The status to filter notebook runs by.</p>
+            schedule_identifier (str, optional): <p>The identifier of the schedule to filter notebook runs by.</p>
+            max_results (int, optional): <p>The maximum number of notebook runs to return in a single call. When the number of notebook runs exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
+            sort_order (capo_datazone.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
+            next_token (str, optional): <p>When the number of notebook runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebook runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebookRuns</code> to list the next set of notebook runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -337,9 +337,9 @@ class NotebookRun:
         """<p>Stops a running <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is stopped.</p>
-            identifier: <p>The identifier of the notebook run to stop.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is stopped.</p>
+            identifier (str): <p>The identifier of the notebook run to stop.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -422,18 +422,18 @@ class AsyncNotebookRun:
         """<p>Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">Amazon SageMaker notebook</a> within a project. You can configure compute, network, timeout, and environment settings for the run.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is started.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook run.</p>
-            notebook_identifier: <p>The identifier of the notebook to run.</p>
-            schedule_identifier: <p>The identifier of the schedule associated with the notebook run.</p>
-            compute_configuration: <p>The compute configuration for the notebook run, including instance type and environment version.</p>
-            network_configuration: <p>The network configuration for the notebook run, including network access type and optional VPC settings.</p>
-            timeout_configuration: <p>The timeout configuration for the notebook run. The default timeout is 720 minutes (12 hours) and the maximum is 1440 minutes (24 hours).</p>
-            notification_configuration: <p>The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.</p>
-            trigger_source: <p>The source that triggered the notebook run.</p>
-            metadata: <p>The metadata for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            parameters: <p>The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is started.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook run.</p>
+            notebook_identifier (str): <p>The identifier of the notebook to run.</p>
+            schedule_identifier (str, optional): <p>The identifier of the schedule associated with the notebook run.</p>
+            compute_configuration (capo_datazone.types.compute_config.ComputeConfig, optional): <p>The compute configuration for the notebook run, including instance type and environment version.</p>
+            network_configuration (capo_datazone.types.network_config.NetworkConfig, optional): <p>The network configuration for the notebook run, including network access type and optional VPC settings.</p>
+            timeout_configuration (capo_datazone.types.timeout_config.TimeoutConfig, optional): <p>The timeout configuration for the notebook run. The default timeout is 720 minutes (12 hours) and the maximum is 1440 minutes (24 hours).</p>
+            notification_configuration (capo_datazone.types.notification_config.NotificationConfig, optional): <p>The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.</p>
+            trigger_source (capo_datazone.types.trigger_source.TriggerSource, optional): <p>The source that triggered the notebook run.</p>
+            metadata (dict[str, str], optional): <p>The metadata for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            parameters (dict[str, str], optional): <p>The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -529,8 +529,8 @@ class AsyncNotebookRun:
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run exists.</p>
-            identifier: <p>The identifier of the notebook run.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run exists.</p>
+            identifier (str): <p>The identifier of the notebook run.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -605,14 +605,14 @@ class AsyncNotebookRun:
         """<p>Lists <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook runs</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebook runs.</p>
-            owning_project_identifier: <p>The identifier of the project that owns the notebook runs.</p>
-            notebook_identifier: <p>The identifier of the notebook to filter runs by.</p>
-            status: <p>The status to filter notebook runs by.</p>
-            schedule_identifier: <p>The identifier of the schedule to filter notebook runs by.</p>
-            max_results: <p>The maximum number of notebook runs to return in a single call. When the number of notebook runs exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
-            sort_order: <p>The sort order for the results.</p>
-            next_token: <p>When the number of notebook runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebook runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebookRuns</code> to list the next set of notebook runs.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which to list notebook runs.</p>
+            owning_project_identifier (str): <p>The identifier of the project that owns the notebook runs.</p>
+            notebook_identifier (str, optional): <p>The identifier of the notebook to filter runs by.</p>
+            status (capo_datazone.types.notebook_run_status.NotebookRunStatus, optional): <p>The status to filter notebook runs by.</p>
+            schedule_identifier (str, optional): <p>The identifier of the schedule to filter notebook runs by.</p>
+            max_results (int, optional): <p>The maximum number of notebook runs to return in a single call. When the number of notebook runs exceeds the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value.</p>
+            sort_order (capo_datazone.types.sort_order.SortOrder, optional): <p>The sort order for the results.</p>
+            next_token (str, optional): <p>When the number of notebook runs is greater than the default value for the <code>MaxResults</code> parameter, or if you explicitly specify a value for <code>MaxResults</code> that is less than the number of notebook runs, the response includes a pagination token named <code>NextToken</code>. You can specify this <code>NextToken</code> value in a subsequent call to <code>ListNotebookRuns</code> to list the next set of notebook runs.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -677,9 +677,9 @@ class AsyncNotebookRun:
         """<p>Stops a running <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
 
         Args:
-            domain_identifier: <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is stopped.</p>
-            identifier: <p>The identifier of the notebook run to stop.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+            domain_identifier (str): <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook run is stopped.</p>
+            identifier (str): <p>The identifier of the notebook run to stop.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

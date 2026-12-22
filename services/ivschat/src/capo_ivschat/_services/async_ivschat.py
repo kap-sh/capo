@@ -228,11 +228,11 @@ class AsyncivschatClient:
         """<p>Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room. When the token is used to connect to chat, the connection is valid for the session duration specified in the request. The token becomes invalid at the token-expiration timestamp included in the response.</p> <p>Use the <code>capabilities</code> field to permit an end user to send messages or moderate a room.</p> <p>The <code>attributes</code> field securely attaches structured data to the chat session; the data is included within each message sent by the end user and received by other participants in the room. Common use cases for attributes include passing end-user profile data like an icon, display name, colors, badges, and other display features.</p> <p>Encryption keys are owned by Amazon IVS Chat and never used directly by your application.</p>
 
         Args:
-            room_identifier: <p>Identifier of the room that the client is trying to access. Currently this must be an ARN. </p>
-            user_id: <p>Application-provided ID that uniquely identifies the user associated with this token. This can be any UTF-8 encoded text.</p>
-            capabilities: <p>Set of capabilities that the user is allowed to perform in the room. Default: None (the capability to view messages is implicitly included in all requests).</p>
-            session_duration_in_minutes: <p>Session duration (in minutes), after which the session expires. Default: 60 (1 hour).</p>
-            attributes: <p>Application-provided attributes to encode into the token and attach to a chat session. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total.</p>
+            room_identifier (str): <p>Identifier of the room that the client is trying to access. Currently this must be an ARN. </p>
+            user_id (str): <p>Application-provided ID that uniquely identifies the user associated with this token. This can be any UTF-8 encoded text.</p>
+            capabilities (list[str], optional): <p>Set of capabilities that the user is allowed to perform in the room. Default: None (the capability to view messages is implicitly included in all requests).</p>
+            session_duration_in_minutes (int, optional): <p>Session duration (in minutes), after which the session expires. Default: 60 (1 hour).</p>
+            attributes (dict[str, str], optional): <p>Application-provided attributes to encode into the token and attach to a chat session. Map keys and values can contain UTF-8 encoded text. The maximum length of this field is 1 KB total.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -313,9 +313,9 @@ class AsyncivschatClient:
         """<p>Creates a logging configuration that allows clients to store and record sent messages.</p>
 
         Args:
-            name: <p>Logging-configuration name. The value does not need to be unique.</p>
-            destination_configuration: <p>A complex type that contains a destination configuration for where chat content will be logged. There can be only one type of destination (<code>cloudWatchLogs</code>, <code>firehose</code>, or <code>s3</code>) in a <code>destinationConfiguration</code>.</p>
-            tags: <p>Tags to attach to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
+            name (str, optional): <p>Logging-configuration name. The value does not need to be unique.</p>
+            destination_configuration (capo_ivschat.types.destination_configuration.DestinationConfiguration): <p>A complex type that contains a destination configuration for where chat content will be logged. There can be only one type of destination (<code>cloudWatchLogs</code>, <code>firehose</code>, or <code>s3</code>) in a <code>destinationConfiguration</code>.</p>
+            tags (dict[str, str], optional): <p>Tags to attach to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -383,12 +383,12 @@ class AsyncivschatClient:
         """<p>Creates a room that allows clients to connect and pass messages.</p>
 
         Args:
-            name: <p>Room name. The value does not need to be unique.</p>
-            maximum_message_rate_per_second: <p>Maximum number of messages per second that can be sent to the room (by all clients). Default: 10. </p>
-            maximum_message_length: <p>Maximum number of characters in a single message. Messages are expected to be UTF-8 encoded and this limit applies specifically to rune/code-point count, not number of bytes. Default: 500.</p>
-            message_review_handler: <p>Configuration information for optional review of messages.</p>
-            tags: <p>Tags to attach to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</p>
-            logging_configuration_identifiers: <p>Array of logging-configuration identifiers attached to the room.</p>
+            name (str, optional): <p>Room name. The value does not need to be unique.</p>
+            maximum_message_rate_per_second (int, optional): <p>Maximum number of messages per second that can be sent to the room (by all clients). Default: 10. </p>
+            maximum_message_length (int, optional): <p>Maximum number of characters in a single message. Messages are expected to be UTF-8 encoded and this limit applies specifically to rune/code-point count, not number of bytes. Default: 500.</p>
+            message_review_handler (capo_ivschat.types.message_review_handler.MessageReviewHandler, optional): <p>Configuration information for optional review of messages.</p>
+            tags (dict[str, str], optional): <p>Tags to attach to the resource. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</p>
+            logging_configuration_identifiers (list[str], optional): <p>Array of logging-configuration identifiers attached to the room.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -451,7 +451,7 @@ class AsyncivschatClient:
         """<p>Deletes the specified logging configuration.</p>
 
         Args:
-            identifier: <p>Identifier of the logging configuration to be deleted.</p>
+            identifier (str): <p>Identifier of the logging configuration to be deleted.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -501,9 +501,9 @@ class AsyncivschatClient:
         """<p>Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history. This event’s <code>EventName</code> is <code>aws:DELETE_MESSAGE</code>. This replicates the <a href="https://docs.aws.amazon.com/ivs/latest/chatmsgapireference/actions-deletemessage-publish.html"> DeleteMessage</a> WebSocket operation in the Amazon IVS Chat Messaging API.</p>
 
         Args:
-            room_identifier: <p>Identifier of the room where the message should be deleted. Currently this must be an ARN. </p>
-            id: <p>ID of the message to be deleted. This is the <code>Id</code> field in the received message (see <a href="https://docs.aws.amazon.com/ivs/latest/chatmsgapireference/actions-message-subscribe.html"> Message (Subscribe)</a> in the Chat Messaging API).</p>
-            reason: <p>Reason for deleting the message.</p>
+            room_identifier (str): <p>Identifier of the room where the message should be deleted. Currently this must be an ARN. </p>
+            id (str): <p>ID of the message to be deleted. This is the <code>Id</code> field in the received message (see <a href="https://docs.aws.amazon.com/ivs/latest/chatmsgapireference/actions-message-subscribe.html"> Message (Subscribe)</a> in the Chat Messaging API).</p>
+            reason (str, optional): <p>Reason for deleting the message.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -556,7 +556,7 @@ class AsyncivschatClient:
         """<p>Deletes the specified room.</p>
 
         Args:
-            identifier: <p>Identifier of the room to be deleted. Currently this must be an ARN.</p>
+            identifier (str): <p>Identifier of the room to be deleted. Currently this must be an ARN.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -605,9 +605,9 @@ class AsyncivschatClient:
         """<p>Disconnects all connections using a specified user ID from a room. This replicates the <a href="https://docs.aws.amazon.com/ivs/latest/chatmsgapireference/actions-disconnectuser-publish.html"> DisconnectUser</a> WebSocket operation in the Amazon IVS Chat Messaging API.</p>
 
         Args:
-            room_identifier: <p>Identifier of the room from which the user's clients should be disconnected. Currently this must be an ARN.</p>
-            user_id: <p>ID of the user (connection) to disconnect from the room.</p>
-            reason: <p>Reason for disconnecting the user.</p>
+            room_identifier (str): <p>Identifier of the room from which the user's clients should be disconnected. Currently this must be an ARN.</p>
+            user_id (str): <p>ID of the user (connection) to disconnect from the room.</p>
+            reason (str, optional): <p>Reason for disconnecting the user.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -668,7 +668,7 @@ class AsyncivschatClient:
         """<p>Gets the specified logging configuration.</p>
 
         Args:
-            identifier: <p>Identifier of the logging configuration to be retrieved.</p>
+            identifier (str): <p>Identifier of the logging configuration to be retrieved.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -716,7 +716,7 @@ class AsyncivschatClient:
         """<p>Gets the specified room.</p>
 
         Args:
-            identifier: <p>Identifier of the room for which the configuration is to be retrieved. Currently this must be an ARN.</p>
+            identifier (str): <p>Identifier of the room for which the configuration is to be retrieved. Currently this must be an ARN.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -769,8 +769,8 @@ class AsyncivschatClient:
         """<p>Gets summary information about all your logging configurations in the AWS region where the API request is processed.</p>
 
         Args:
-            next_token: <p>The first logging configurations to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of logging configurations to return. Default: 50.</p>
+            next_token (str, optional): <p>The first logging configurations to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of logging configurations to return. Default: 50.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -855,11 +855,11 @@ class AsyncivschatClient:
         """<p>Gets summary information about all your rooms in the AWS region where the API request is processed. Results are sorted in descending order of <code>updateTime</code>.</p>
 
         Args:
-            name: <p>Filters the list to match the specified room name.</p>
-            next_token: <p>The first room to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
-            max_results: <p>Maximum number of rooms to return. Default: 50.</p>
-            message_review_handler_uri: <p>Filters the list to match the specified message review handler URI.</p>
-            logging_configuration_identifier: <p>Logging-configuration identifier.</p>
+            name (str, optional): <p>Filters the list to match the specified room name.</p>
+            next_token (str, optional): <p>The first room to retrieve. This is used for pagination; see the <code>nextToken</code> response field.</p>
+            max_results (int, optional): <p>Maximum number of rooms to return. Default: 50.</p>
+            message_review_handler_uri (str, optional): <p>Filters the list to match the specified message review handler URI.</p>
+            logging_configuration_identifier (str, optional): <p>Logging-configuration identifier.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -953,7 +953,7 @@ class AsyncivschatClient:
         """<p>Gets information about AWS tags for the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be retrieved. The ARN must be URL-encoded.</p>
+            resource_arn (str): <p>The ARN of the resource to be retrieved. The ARN must be URL-encoded.</p>
 
         Raises:
             capo_ivschat.errors.internal_server_exception.InternalServerException: <p/>
@@ -1005,9 +1005,9 @@ class AsyncivschatClient:
         """<p>Sends an event to a room. Use this within your application’s business logic to send events to clients of a room; e.g., to notify clients to change the way the chat UI is rendered.</p>
 
         Args:
-            room_identifier: <p>Identifier of the room to which the event will be sent. Currently this must be an ARN.</p>
-            event_name: <p>Application-defined name of the event to send to clients.</p>
-            attributes: <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
+            room_identifier (str): <p>Identifier of the room to which the event will be sent. Currently this must be an ARN.</p>
+            event_name (str): <p>Application-defined name of the event to send to clients.</p>
+            attributes (dict[str, str], optional): <p>Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1061,8 +1061,8 @@ class AsyncivschatClient:
         """<p>Adds or updates tags for the AWS resource with the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be tagged. The ARN must be URL-encoded.</p>
-            tags: <p>Array of tags to be added or updated. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</p>
+            resource_arn (str): <p>The ARN of the resource to be tagged. The ARN must be URL-encoded.</p>
+            tags (dict[str, str]): <p>Array of tags to be added or updated. Array of maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.</p>
 
         Raises:
             capo_ivschat.errors.internal_server_exception.InternalServerException: <p/>
@@ -1112,8 +1112,8 @@ class AsyncivschatClient:
         """<p>Removes tags from the resource with the specified ARN.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be untagged. The ARN must be URL-encoded.</p>
-            tag_keys: <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
+            resource_arn (str): <p>The ARN of the resource to be untagged. The ARN must be URL-encoded.</p>
+            tag_keys (list[str]): <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
 
         Raises:
             capo_ivschat.errors.internal_server_exception.InternalServerException: <p/>
@@ -1168,9 +1168,9 @@ class AsyncivschatClient:
         """<p>Updates a specified logging configuration.</p>
 
         Args:
-            identifier: <p>Identifier of the logging configuration to be updated.</p>
-            name: <p>Logging-configuration name. The value does not need to be unique.</p>
-            destination_configuration: <p>A complex type that contains a destination configuration for where chat content will be logged. There can be only one type of destination (<code>cloudWatchLogs</code>, <code>firehose</code>, or <code>s3</code>) in a <code>destinationConfiguration</code>.</p>
+            identifier (str): <p>Identifier of the logging configuration to be updated.</p>
+            name (str, optional): <p>Logging-configuration name. The value does not need to be unique.</p>
+            destination_configuration (capo_ivschat.types.destination_configuration.DestinationConfiguration, optional): <p>A complex type that contains a destination configuration for where chat content will be logged. There can be only one type of destination (<code>cloudWatchLogs</code>, <code>firehose</code>, or <code>s3</code>) in a <code>destinationConfiguration</code>.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1237,12 +1237,12 @@ class AsyncivschatClient:
         """<p>Updates a room’s configuration.</p>
 
         Args:
-            identifier: <p>Identifier of the room to be updated. Currently this must be an ARN.</p>
-            name: <p>Room name. The value does not need to be unique.</p>
-            maximum_message_rate_per_second: <p>Maximum number of messages per second that can be sent to the room (by all clients). Default: 10.</p>
-            maximum_message_length: <p>The maximum number of characters in a single message. Messages are expected to be UTF-8 encoded and this limit applies specifically to rune/code-point count, not number of bytes. Default: 500.</p>
-            message_review_handler: <p>Configuration information for optional review of messages. Specify an empty <code>uri</code> string to disassociate a message review handler from the specified room.</p>
-            logging_configuration_identifiers: <p>Array of logging-configuration identifiers attached to the room.</p>
+            identifier (str): <p>Identifier of the room to be updated. Currently this must be an ARN.</p>
+            name (str, optional): <p>Room name. The value does not need to be unique.</p>
+            maximum_message_rate_per_second (int, optional): <p>Maximum number of messages per second that can be sent to the room (by all clients). Default: 10.</p>
+            maximum_message_length (int, optional): <p>The maximum number of characters in a single message. Messages are expected to be UTF-8 encoded and this limit applies specifically to rune/code-point count, not number of bytes. Default: 500.</p>
+            message_review_handler (capo_ivschat.types.message_review_handler.MessageReviewHandler, optional): <p>Configuration information for optional review of messages. Specify an empty <code>uri</code> string to disassociate a message review handler from the specified room.</p>
+            logging_configuration_identifiers (list[str], optional): <p>Array of logging-configuration identifiers attached to the room.</p>
 
         Raises:
             capo_ivschat.errors.access_denied_exception.AccessDeniedException: <p/>

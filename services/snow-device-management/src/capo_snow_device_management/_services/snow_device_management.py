@@ -213,7 +213,7 @@ class SnowDeviceManagementClient:
         """<p>Returns a list of tags for a managed device or task.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the device or task.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the device or task.</p>
 
         Raises:
             capo_snow_device_management.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -261,8 +261,8 @@ class SnowDeviceManagementClient:
         """<p>Adds or replaces tags on a device or task.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the device or task.</p>
-            tags: <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the device or task.</p>
+            tags (dict[str, str]): <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment.</p>
 
         Raises:
             capo_snow_device_management.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -309,8 +309,8 @@ class SnowDeviceManagementClient:
         """<p>Removes a tag from a device or task.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the device or task.</p>
-            tag_keys: <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the device or task.</p>
+            tag_keys (list[str]): <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment.</p>
 
         Raises:
             capo_snow_device_management.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred while processing the request.</p>
@@ -358,7 +358,7 @@ class SnowDeviceManagementClient:
         """<p>Checks device-specific information, such as the device type, software version, IP addresses, and lock status.</p>
 
         Args:
-            managed_device_id: <p>The ID of the device that you are checking the information of.</p>
+            managed_device_id (str): <p>The ID of the device that you are checking the information of.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -413,9 +413,9 @@ class SnowDeviceManagementClient:
         """<p>Returns a list of all devices on your Amazon Web Services account that have Amazon Web Services Snow Device Management enabled in the Amazon Web Services Region where the command is run.</p>
 
         Args:
-            job_id: <p>The ID of the job used to order the device.</p>
-            max_results: <p>The maximum number of devices to list per page.</p>
-            next_token: <p>A pagination token to continue to the next page of results.</p>
+            job_id (str, optional): <p>The ID of the job used to order the device.</p>
+            max_results (int, optional): <p>The maximum number of devices to list per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of results.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -496,8 +496,8 @@ class SnowDeviceManagementClient:
         """<p>Checks the current state of the Amazon EC2 instances. The output is similar to <code>describeDevice</code>, but the results are sourced from the device cache in the Amazon Web Services Cloud and include a subset of the available fields. </p>
 
         Args:
-            managed_device_id: <p>The ID of the managed device.</p>
-            instance_ids: <p>A list of instance IDs associated with the managed device.</p>
+            managed_device_id (str): <p>The ID of the managed device.</p>
+            instance_ids (list[str]): <p>A list of instance IDs associated with the managed device.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -554,10 +554,10 @@ class SnowDeviceManagementClient:
         """<p>Returns a list of the Amazon Web Services resources available for a device. Currently, Amazon EC2 instances are the only supported resource type.</p>
 
         Args:
-            managed_device_id: <p>The ID of the managed device that you are listing the resources of.</p>
-            type: <p>A structure used to filter the results by type of resource.</p>
-            max_results: <p>The maximum number of resources per page.</p>
-            next_token: <p>A pagination token to continue to the next page of results.</p>
+            managed_device_id (str): <p>The ID of the managed device that you are listing the resources of.</p>
+            type (str, optional): <p>A structure used to filter the results by type of resource.</p>
+            max_results (int, optional): <p>The maximum number of resources per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of results.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -650,11 +650,11 @@ class SnowDeviceManagementClient:
         """<p>Instructs one or more devices to start a task, such as unlocking or rebooting.</p>
 
         Args:
-            targets: <p>A list of managed device IDs.</p>
-            command: <p>The task to be performed. Only one task is executed on a device at a time.</p>
-            description: <p>A description of the task and its targets.</p>
-            tags: <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
-            client_token: <p>A token ensuring that the action is called only once with the specified details.</p>
+            targets (list[str]): <p>A list of managed device IDs.</p>
+            command (capo_snow_device_management.types.command.Command): <p>The task to be performed. Only one task is executed on a device at a time.</p>
+            description (str, optional): <p>A description of the task and its targets.</p>
+            tags (dict[str, str], optional): <p>Optional metadata that you assign to a resource. You can use tags to categorize a resource in different ways, such as by purpose, owner, or environment. </p>
+            client_token (str, optional): <p>A token ensuring that the action is called only once with the specified details.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -712,7 +712,7 @@ class SnowDeviceManagementClient:
         """<p>Checks the metadata for a given task on a device. </p>
 
         Args:
-            task_id: <p>The ID of the task to be described.</p>
+            task_id (str): <p>The ID of the task to be described.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -769,9 +769,9 @@ class SnowDeviceManagementClient:
         """<p>Returns a list of tasks that can be filtered by state.</p>
 
         Args:
-            state: <p>A structure used to filter the list of tasks.</p>
-            max_results: <p>The maximum number of tasks per page.</p>
-            next_token: <p>A pagination token to continue to the next page of tasks.</p>
+            state (str, optional): <p>A structure used to filter the list of tasks.</p>
+            max_results (int, optional): <p>The maximum number of tasks per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of tasks.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -853,7 +853,7 @@ class SnowDeviceManagementClient:
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>
 
         Args:
-            task_id: <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
+            task_id (str): <p>The ID of the task that you are attempting to cancel. You can retrieve a task ID by using the <code>ListTasks</code> operation.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -903,8 +903,8 @@ class SnowDeviceManagementClient:
         """<p>Checks the status of a remote task running on one or more target devices.</p>
 
         Args:
-            task_id: <p>The ID of the task that the action is describing.</p>
-            managed_device_id: <p>The ID of the managed device.</p>
+            task_id (str): <p>The ID of the task that the action is describing.</p>
+            managed_device_id (str): <p>The ID of the managed device.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -965,10 +965,10 @@ class SnowDeviceManagementClient:
         """<p>Returns the status of tasks for one or more target devices.</p>
 
         Args:
-            task_id: <p>The ID of the task.</p>
-            state: <p>A structure used to filter the tasks by their current state.</p>
-            max_results: <p>The maximum number of tasks to list per page.</p>
-            next_token: <p>A pagination token to continue to the next page of tasks.</p>
+            task_id (str): <p>The ID of the task.</p>
+            state (str, optional): <p>A structure used to filter the tasks by their current state.</p>
+            max_results (int, optional): <p>The maximum number of tasks to list per page.</p>
+            next_token (str, optional): <p>A pagination token to continue to the next page of tasks.</p>
 
         Raises:
             capo_snow_device_management.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

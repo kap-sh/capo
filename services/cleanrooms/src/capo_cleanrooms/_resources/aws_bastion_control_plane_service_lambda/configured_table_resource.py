@@ -79,13 +79,13 @@ class ConfiguredTableResource:
         """<p>Creates a new configured table resource.</p>
 
         Args:
-            name: <p>The name of the configured table.</p>
-            description: <p>A description for the configured table.</p>
-            table_reference: <p>A reference to the table being configured.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table.</p>
+            description (str, optional): <p>A description for the configured table.</p>
+            table_reference (capo_cleanrooms.types.table_reference.TableReference): <p>A reference to the table being configured.</p>
+            allowed_columns (list[str]): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod): <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -145,7 +145,7 @@ class ConfiguredTableResource:
         """<p>Retrieves a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to retrieve.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -210,12 +210,12 @@ class ConfiguredTableResource:
         """<p>Updates a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
-            name: <p>A new name for the configured table.</p>
-            description: <p>A new description for the configured table.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The selected analysis methods for the table configuration update.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
+            name (str, optional): <p>A new name for the configured table.</p>
+            description (str, optional): <p>A new description for the configured table.</p>
+            allowed_columns (list[str], optional): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod, optional): <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The selected analysis methods for the table configuration update.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -278,7 +278,7 @@ class ConfiguredTableResource:
         """<p>Deletes a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to delete.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -333,8 +333,8 @@ class ConfiguredTableResource:
         """<p>Lists configured tables.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -386,9 +386,9 @@ class ConfiguredTableResource:
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
-            analysis_rule_type: <p>The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -442,8 +442,8 @@ class ConfiguredTableResource:
         """<p>Deletes a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -495,8 +495,8 @@ class ConfiguredTableResource:
         """<p>Retrieves a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -548,9 +548,9 @@ class ConfiguredTableResource:
         """<p>Updates a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
-            analysis_rule_policy: <p>The new analysis rule policy for the configured table analysis rule.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The new analysis rule policy for the configured table analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -618,13 +618,13 @@ class AsyncConfiguredTableResource:
         """<p>Creates a new configured table resource.</p>
 
         Args:
-            name: <p>The name of the configured table.</p>
-            description: <p>A description for the configured table.</p>
-            table_reference: <p>A reference to the table being configured.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
-            tags: <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
+            name (str): <p>The name of the configured table.</p>
+            description (str, optional): <p>A description for the configured table.</p>
+            table_reference (capo_cleanrooms.types.table_reference.TableReference): <p>A reference to the table being configured.</p>
+            allowed_columns (list[str]): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod): <p>The analysis method allowed for the configured tables.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The analysis methods to enable for the configured table. When configured, you must specify at least two analysis methods.</p>
+            tags (dict[str, str], optional): <p>An optional label that you can assign to a resource when you create it. Each tag consists of a key and an optional value, both of which you define. When you use tagging, you can also use tag-based access control in IAM policies to control access to this resource.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -685,7 +685,7 @@ class AsyncConfiguredTableResource:
         """<p>Retrieves a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to retrieve.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to retrieve.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -751,12 +751,12 @@ class AsyncConfiguredTableResource:
         """<p>Updates a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
-            name: <p>A new name for the configured table.</p>
-            description: <p>A new description for the configured table.</p>
-            allowed_columns: <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
-            analysis_method: <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
-            selected_analysis_methods: <p> The selected analysis methods for the table configuration update.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to update. Currently accepts the configured table ID.</p>
+            name (str, optional): <p>A new name for the configured table.</p>
+            description (str, optional): <p>A new description for the configured table.</p>
+            allowed_columns (list[str], optional): <p>The columns of the underlying table that can be used by collaborations or analysis rules.</p>
+            analysis_method (capo_cleanrooms.types.analysis_method.AnalysisMethod, optional): <p> The analysis method for the configured table.</p> <p> <code>DIRECT_QUERY</code> allows SQL queries to be run directly on this table.</p> <p> <code>DIRECT_JOB</code> allows PySpark jobs to be run directly on this table.</p> <p> <code>MULTIPLE</code> allows both SQL queries and PySpark jobs to be run directly on this table.</p>
+            selected_analysis_methods (list[capo_cleanrooms.types.selected_analysis_method.SelectedAnalysisMethod], optional): <p> The selected analysis methods for the table configuration update.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -820,7 +820,7 @@ class AsyncConfiguredTableResource:
         """<p>Deletes a configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The unique ID for the configured table to delete.</p>
+            configured_table_identifier (str): <p>The unique ID for the configured table to delete.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -876,8 +876,8 @@ class AsyncConfiguredTableResource:
         """<p>Lists configured tables.</p>
 
         Args:
-            next_token: <p>The pagination token that's used to fetch the next set of results.</p>
-            max_results: <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
+            next_token (str, optional): <p>The pagination token that's used to fetch the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results that are returned for an API request call. The service chooses a default number if you don't set one. The service might return a `nextToken` even if the `maxResults` value has not been met.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -930,9 +930,9 @@ class AsyncConfiguredTableResource:
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
 
         Args:
-            configured_table_identifier: <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
-            analysis_rule_type: <p>The type of analysis rule.</p>
-            analysis_rule_policy: <p>The analysis rule policy that was created for the configured table.</p>
+            configured_table_identifier (str): <p>The identifier for the configured table to create the analysis rule for. Currently accepts the configured table ID. </p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The type of analysis rule.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The analysis rule policy that was created for the configured table.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -987,8 +987,8 @@ class AsyncConfiguredTableResource:
         """<p>Deletes a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be deleted. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1041,8 +1041,8 @@ class AsyncConfiguredTableResource:
         """<p>Retrieves a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table to retrieve. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule to be retrieved. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>
@@ -1095,9 +1095,9 @@ class AsyncConfiguredTableResource:
         """<p>Updates a configured table analysis rule.</p>
 
         Args:
-            configured_table_identifier: <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
-            analysis_rule_type: <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
-            analysis_rule_policy: <p>The new analysis rule policy for the configured table analysis rule.</p>
+            configured_table_identifier (str): <p>The unique identifier for the configured table that the analysis rule applies to. Currently accepts the configured table ID.</p>
+            analysis_rule_type (capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType): <p>The analysis rule type to be updated. Configured table analysis rules are uniquely identified by their configured table identifier and analysis rule type.</p>
+            analysis_rule_policy (capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy): <p>The new analysis rule policy for the configured table analysis rule.</p>
 
         Raises:
             capo_cleanrooms.errors.access_denied_exception.AccessDeniedException: <p>Caller does not have sufficient access to perform this action.</p>

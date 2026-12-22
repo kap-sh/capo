@@ -217,9 +217,9 @@ class AsyncWorkspacesInstancesClient:
         """<p>Attaches a volume to a WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>WorkSpace Instance to attach volume to.</p>
-            volume_id: <p>Volume to be attached.</p>
-            device: <p>Device path for volume attachment.</p>
+            workspace_instance_id (str): <p>WorkSpace Instance to attach volume to.</p>
+            volume_id (str): <p>Volume to be attached.</p>
+            device (str): <p>Device path for volume attachment.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -309,16 +309,16 @@ class AsyncWorkspacesInstancesClient:
         """<p>Creates a new volume for WorkSpace Instances.</p>
 
         Args:
-            availability_zone: <p>Availability zone for the volume.</p>
-            client_token: <p>Unique token to prevent duplicate volume creation.</p>
-            encrypted: <p>Indicates if the volume should be encrypted.</p>
-            iops: <p>Input/output operations per second for the volume.</p>
-            kms_key_id: <p>KMS key for volume encryption.</p>
-            size_in_gb: <p>Volume size in gigabytes.</p>
-            snapshot_id: <p>Source snapshot for volume creation.</p>
-            tag_specifications: <p>Metadata tags for the volume.</p>
-            throughput: <p>Volume throughput performance.</p>
-            volume_type: <p>Type of EBS volume.</p>
+            availability_zone (str): <p>Availability zone for the volume.</p>
+            client_token (str, optional): <p>Unique token to prevent duplicate volume creation.</p>
+            encrypted (bool, optional): <p>Indicates if the volume should be encrypted.</p>
+            iops (int, optional): <p>Input/output operations per second for the volume.</p>
+            kms_key_id (str, optional): <p>KMS key for volume encryption.</p>
+            size_in_gb (int, optional): <p>Volume size in gigabytes.</p>
+            snapshot_id (str, optional): <p>Source snapshot for volume creation.</p>
+            tag_specifications (list[capo_workspaces_instances.types.tag_specification.TagSpecification], optional): <p>Metadata tags for the volume.</p>
+            throughput (int, optional): <p>Volume throughput performance.</p>
+            volume_type (capo_workspaces_instances.types.volume_type_enum.VolumeTypeEnum, optional): <p>Type of EBS volume.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -419,10 +419,10 @@ class AsyncWorkspacesInstancesClient:
         """<p>Launches a new WorkSpace Instance with specified configuration parameters, enabling programmatic workspace deployment.</p>
 
         Args:
-            client_token: <p>Unique token to ensure idempotent instance creation, preventing duplicate workspace launches.</p>
-            tags: <p>Optional metadata tags for categorizing and managing WorkSpaces Instances.</p>
-            managed_instance: <p>Comprehensive configuration settings for the WorkSpaces Instance, including network, compute, and storage parameters.</p>
-            billing_configuration: <p>Optional billing configuration for the WorkSpace Instance. Allows customers to specify their preferred billing mode when creating a new instance. Defaults to hourly billing if not specified.</p>
+            client_token (str, optional): <p>Unique token to ensure idempotent instance creation, preventing duplicate workspace launches.</p>
+            tags (list[capo_workspaces_instances.types.tag.Tag], optional): <p>Optional metadata tags for categorizing and managing WorkSpaces Instances.</p>
+            managed_instance (capo_workspaces_instances.types.managed_instance_request.ManagedInstanceRequest): <p>Comprehensive configuration settings for the WorkSpaces Instance, including network, compute, and storage parameters.</p>
+            billing_configuration (capo_workspaces_instances.types.billing_configuration.BillingConfiguration, optional): <p>Optional billing configuration for the WorkSpace Instance. Allows customers to specify their preferred billing mode when creating a new instance. Defaults to hourly billing if not specified.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -502,7 +502,7 @@ class AsyncWorkspacesInstancesClient:
         """<p>Deletes a specified volume.</p>
 
         Args:
-            volume_id: <p>Identifier of the volume to delete.</p>
+            volume_id (str): <p>Identifier of the volume to delete.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -565,7 +565,7 @@ class AsyncWorkspacesInstancesClient:
         """<p>Deletes the specified WorkSpace</p> <important> <p>Usage of this API will result in deletion of the resource in question.</p> </important>
 
         Args:
-            workspace_instance_id: <p>Unique identifier of the WorkSpaces Instance targeted for deletion.</p>
+            workspace_instance_id (str): <p>Unique identifier of the WorkSpaces Instance targeted for deletion.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -635,10 +635,10 @@ class AsyncWorkspacesInstancesClient:
         """<p>Detaches a volume from a WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>WorkSpace Instance to detach volume from.</p>
-            volume_id: <p>Volume to be detached.</p>
-            device: <p>Device path of volume to detach.</p>
-            disassociate_mode: <p>Mode for volume detachment.</p>
+            workspace_instance_id (str): <p>WorkSpace Instance to detach volume from.</p>
+            volume_id (str): <p>Volume to be detached.</p>
+            device (str, optional): <p>Device path of volume to detach.</p>
+            disassociate_mode (capo_workspaces_instances.types.disassociate_mode_enum.DisassociateModeEnum, optional): <p>Mode for volume detachment.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -706,7 +706,7 @@ class AsyncWorkspacesInstancesClient:
         """<p>Retrieves detailed information about a specific WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>Unique identifier of the WorkSpace Instance to retrieve.</p>
+            workspace_instance_id (str): <p>Unique identifier of the WorkSpace Instance to retrieve.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -776,9 +776,9 @@ class AsyncWorkspacesInstancesClient:
         """<p>Retrieves a list of instance types supported by Amazon WorkSpaces Instances, enabling precise workspace infrastructure configuration.</p>
 
         Args:
-            max_results: <p>Maximum number of instance types to return in a single API call. Enables pagination of instance type results.</p>
-            next_token: <p>Pagination token for retrieving subsequent pages of instance type results.</p>
-            instance_configuration_filter: <p>Optional filter to narrow instance type results based on configuration requirements. Only returns instance types that support the specified combination of tenancy, platform type, and billing mode.</p>
+            max_results (int, optional): <p>Maximum number of instance types to return in a single API call. Enables pagination of instance type results.</p>
+            next_token (str, optional): <p>Pagination token for retrieving subsequent pages of instance type results.</p>
+            instance_configuration_filter (capo_workspaces_instances.types.instance_configuration_filter.InstanceConfigurationFilter, optional): <p>Optional filter to narrow instance type results based on configuration requirements. Only returns instance types that support the specified combination of tenancy, platform type, and billing mode.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -901,8 +901,8 @@ class AsyncWorkspacesInstancesClient:
         """<p>Retrieves a list of AWS regions supported by Amazon WorkSpaces Instances, enabling region discovery for workspace deployments.</p>
 
         Args:
-            max_results: <p>Maximum number of regions to return in a single API call. Enables pagination of region results.</p>
-            next_token: <p>Pagination token for retrieving subsequent pages of region results.</p>
+            max_results (int, optional): <p>Maximum number of regions to return in a single API call. Enables pagination of region results.</p>
+            next_token (str, optional): <p>Pagination token for retrieving subsequent pages of region results.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -1016,7 +1016,7 @@ class AsyncWorkspacesInstancesClient:
         """<p>Retrieves tags for a WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>Unique identifier of the WorkSpace Instance.</p>
+            workspace_instance_id (str): <p>Unique identifier of the WorkSpace Instance.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -1086,9 +1086,9 @@ class AsyncWorkspacesInstancesClient:
         """<p>Retrieves a collection of WorkSpaces Instances based on specified filters.</p>
 
         Args:
-            provision_states: <p>Filter WorkSpaces Instances by their current provisioning states.</p>
-            max_results: <p>Maximum number of WorkSpaces Instances to return in a single response.</p>
-            next_token: <p>Pagination token for retrieving subsequent pages of WorkSpaces Instances.</p>
+            provision_states (list[capo_workspaces_instances.types.provision_state_enum.ProvisionStateEnum], optional): <p>Filter WorkSpaces Instances by their current provisioning states.</p>
+            max_results (int, optional): <p>Maximum number of WorkSpaces Instances to return in a single response.</p>
+            next_token (str, optional): <p>Pagination token for retrieving subsequent pages of WorkSpaces Instances.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -1221,12 +1221,12 @@ class AsyncWorkspacesInstancesClient:
         """<p>Modifies the size, volume type, IOPS (input/output operations per second), or throughput of a volume. When you modify a volume, you must specify at least one of these parameters. You can modify a volume only after any previous modification for that volume has finished.</p> <p>To track the progress of a modification, use the Amazon EC2 <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVolumesModifications.html">DescribeVolumesModifications</a> operation. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html">Monitor the progress of Amazon EBS volume modifications</a> in the <i>Amazon EBS User Guide</i>.</p> <p>After you increase the size of a volume, you must extend the partition and file system to use the new storage capacity. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html">Extend the file system after resizing an Amazon EBS volume</a> in the <i>Amazon EBS User Guide</i>, which covers both <a href="https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html#extend-linux">Linux</a> and <a href="https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html#extend-windows">Windows</a> instances.</p>
 
         Args:
-            volume_id: <p>Specifies the identifier of the volume to modify.</p>
-            size_in_gb: <p>Specifies the target size of the volume, in GiB. The target size must be greater than or equal to the current size of the volume. If you don't specify a size, the current size is retained.</p>
-            volume_type: <p>Specifies the target Amazon Elastic Block Store (Amazon EBS) volume type. If you don't specify a volume type, the current volume type is retained.</p>
-            iops: <p>Specifies the target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes. If you don't specify IOPS and keep the same volume type, the current IOPS rate is retained.</p>
-            throughput: <p>Specifies the target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. If you don't specify throughput and the volume remains <code>gp3</code>, the current throughput is retained.</p>
-            client_token: <p>Unique token to ensure idempotent volume modification, preventing duplicate volume modifications.</p>
+            volume_id (str): <p>Specifies the identifier of the volume to modify.</p>
+            size_in_gb (int, optional): <p>Specifies the target size of the volume, in GiB. The target size must be greater than or equal to the current size of the volume. If you don't specify a size, the current size is retained.</p>
+            volume_type (capo_workspaces_instances.types.volume_type_enum.VolumeTypeEnum, optional): <p>Specifies the target Amazon Elastic Block Store (Amazon EBS) volume type. If you don't specify a volume type, the current volume type is retained.</p>
+            iops (int, optional): <p>Specifies the target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes. If you don't specify IOPS and keep the same volume type, the current IOPS rate is retained.</p>
+            throughput (int, optional): <p>Specifies the target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. If you don't specify throughput and the volume remains <code>gp3</code>, the current throughput is retained.</p>
+            client_token (str, optional): <p>Unique token to ensure idempotent volume modification, preventing duplicate volume modifications.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -1315,8 +1315,8 @@ class AsyncWorkspacesInstancesClient:
         """<p>Adds tags to a WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>Unique identifier of the WorkSpace Instance to tag.</p>
-            tags: <p>Tags to be added to the WorkSpace Instance.</p>
+            workspace_instance_id (str): <p>Unique identifier of the WorkSpace Instance to tag.</p>
+            tags (list[capo_workspaces_instances.types.tag.Tag]): <p>Tags to be added to the WorkSpace Instance.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>
@@ -1382,8 +1382,8 @@ class AsyncWorkspacesInstancesClient:
         """<p>Removes tags from a WorkSpace Instance.</p>
 
         Args:
-            workspace_instance_id: <p>Unique identifier of the WorkSpace Instance to untag.</p>
-            tag_keys: <p>Keys of tags to be removed.</p>
+            workspace_instance_id (str): <p>Unique identifier of the WorkSpace Instance to untag.</p>
+            tag_keys (list[str]): <p>Keys of tags to be removed.</p>
 
         Raises:
             capo_workspaces_instances.errors.access_denied_exception.AccessDeniedException: <p>Indicates insufficient permissions to perform the requested action.</p>

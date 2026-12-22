@@ -243,11 +243,11 @@ class InterconnectClient:
         """<p>Accepts a connection proposal which was generated at a supported partner's portal.</p> <p>The proposal contains the <a>Environment</a> and bandwidth that were chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected <a>AttachPoint</a> and the network previously selected network on the partner's portal.</p>
 
         Args:
-            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
-            activation_key: <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p> <p>The details of this request can be described using with <a>DescribeConnectionProposal</a>. </p>
-            description: <p>A description to distinguish this <a>Connection</a>.</p>
-            tags: <p>The tags to associate with the resulting <a>Connection</a>.</p>
-            client_token: <p>Idempotency token used for the request.</p>
+            attach_point (capo_interconnect.types.attach_point.AttachPoint): <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
+            activation_key (str): <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p> <p>The details of this request can be described using with <a>DescribeConnectionProposal</a>. </p>
+            description (str, optional): <p>A description to distinguish this <a>Connection</a>.</p>
+            tags (dict[str, str], optional): <p>The tags to associate with the resulting <a>Connection</a>.</p>
+            client_token (str, optional): <p>Idempotency token used for the request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -346,7 +346,7 @@ class InterconnectClient:
         """<p>Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key.</p>
 
         Args:
-            activation_key: <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p>
+            activation_key (str): <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -426,9 +426,9 @@ class InterconnectClient:
         """<p>Lists all <a>AttachPoint</a> options the caller has access to that are valid for the specified <a>Environment</a>.</p>
 
         Args:
-            environment_id: <p>The identifier of the <a>Environment</a> for which to list valid Attach Points.</p>
-            max_results: <p>The max number of list results in a single paginated response.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page.</p>
+            environment_id (str): <p>The identifier of the <a>Environment</a> for which to list valid Attach Points.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -524,7 +524,7 @@ class InterconnectClient:
         """<p>List all current tags on the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The resource ARN for which to list tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
+            arn (str): <p>The resource ARN for which to list tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -596,9 +596,9 @@ class InterconnectClient:
         """<p>Starts a search for Last Mile partners that can provide connectivity at the specified address.</p> <p>The search runs in the background. Use <a>GetPartnerAvailabilitySearch</a> with the returned identifier to get the results.</p> <important> <p>By calling <code>StartPartnerAvailabilitySearch</code>, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region.</p> </important>
 
         Args:
-            address: <p>The <a>Address</a> to search for partner connectivity.</p>
-            bandwidth: <p>Limit results to partners that offer this bandwidth, for example <code>1Gbps</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search.</p>
+            address (capo_interconnect.types.address.Address): <p>The <a>Address</a> to search for partner connectivity.</p>
+            bandwidth (str, optional): <p>Limit results to partners that offer this bandwidth, for example <code>1Gbps</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -690,8 +690,8 @@ class InterconnectClient:
         """<p>Add new tags to the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The ARN of the resource that should receive the new tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
-            tags: <p>A map of tags to apply to the specified resource.</p>
+            arn (str): <p>The ARN of the resource that should receive the new tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
+            tags (dict[str, str]): <p>A map of tags to apply to the specified resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -761,8 +761,8 @@ class InterconnectClient:
         """<p>Removes tags from the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The ARN of the resource from which the specified tags should be removed.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
-            tag_keys: <p>The list of tag keys that should be removed from the resource.</p>
+            arn (str): <p>The ARN of the resource from which the specified tags should be removed.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
+            tag_keys (list[str]): <p>The list of tag keys that should be removed from the resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -841,13 +841,13 @@ class InterconnectClient:
         """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
 
         Args:
-            description: <p>A description to distinguish this <a>Connection</a>.</p>
-            bandwidth: <p>The desired bandwidth of the requested <a>Connection</a> </p>
-            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
-            environment_id: <p>The identifier of the <a>Environment</a> across which this <a>Connection</a> should be created.</p> <p>The available <a>Environment</a> objects can be determined using <a>ListEnvironments</a>.</p>
-            remote_account: <p>Account and/or principal identifying information that can be verified by the partner of this specific Environment.</p>
-            tags: <p>The tag to associate with the resulting <a>Connection</a>.</p>
-            client_token: <p>Idempotency token used for the request.</p>
+            description (str, optional): <p>A description to distinguish this <a>Connection</a>.</p>
+            bandwidth (str): <p>The desired bandwidth of the requested <a>Connection</a> </p>
+            attach_point (capo_interconnect.types.attach_point.AttachPoint): <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
+            environment_id (str): <p>The identifier of the <a>Environment</a> across which this <a>Connection</a> should be created.</p> <p>The available <a>Environment</a> objects can be determined using <a>ListEnvironments</a>.</p>
+            remote_account (capo_interconnect.types.remote_account_identifier.RemoteAccountIdentifier, optional): <p>Account and/or principal identifying information that can be verified by the partner of this specific Environment.</p>
+            tags (dict[str, str], optional): <p>The tag to associate with the resulting <a>Connection</a>.</p>
+            client_token (str, optional): <p>Idempotency token used for the request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -936,7 +936,7 @@ class InterconnectClient:
         """<p>Describes the current state of a Connection resource as specified by the identifier. </p>
 
         Args:
-            identifier: <p>The identifier of the requested <a>Connection</a> </p>
+            identifier (str): <p>The identifier of the requested <a>Connection</a> </p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1017,10 +1017,10 @@ class InterconnectClient:
         """Wait for connection_available.
 
         Args:
-            identifier: <p>The identifier of the requested <a>Connection</a> </p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>The identifier of the requested <a>Connection</a> </p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1080,10 +1080,10 @@ class InterconnectClient:
         """Wait for connection_deleted.
 
         Args:
-            identifier: <p>The identifier of the requested <a>Connection</a> </p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>The identifier of the requested <a>Connection</a> </p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1131,10 +1131,10 @@ class InterconnectClient:
         """<p>Modifies an existing connection. Currently we support modifications to the connection's description and/or bandwidth.</p>
 
         Args:
-            identifier: <p>The identifier of the <a>Connection</a> that should be updated.</p>
-            description: <p>An updated description to apply to the <a>Connection</a> </p>
-            bandwidth: <p>Request a new bandwidth size on the given <a>Connection</a>.</p> <p>Note that changes to the size may be subject to additional policy, and does require the remote partner provider to acknowledge and permit this new bandwidth size.</p>
-            client_token: <p>Idempotency token used for the request.</p>
+            identifier (str): <p>The identifier of the <a>Connection</a> that should be updated.</p>
+            description (str, optional): <p>An updated description to apply to the <a>Connection</a> </p>
+            bandwidth (str, optional): <p>Request a new bandwidth size on the given <a>Connection</a>.</p> <p>Note that changes to the size may be subject to additional policy, and does require the remote partner provider to acknowledge and permit this new bandwidth size.</p>
+            client_token (str, optional): <p>Idempotency token used for the request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1223,8 +1223,8 @@ class InterconnectClient:
         """<p>Deletes an existing <a>Connection</a> with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
 
         Args:
-            identifier: <p>The identifier of the <a>Connection</a> to be deleted. </p>
-            client_token: <p>Idempotency token used for the request.</p>
+            identifier (str): <p>The identifier of the <a>Connection</a> to be deleted. </p>
+            client_token (str, optional): <p>Idempotency token used for the request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1316,12 +1316,12 @@ class InterconnectClient:
         """<p>Lists all connection objects to which the caller has access.</p> <p>Allows for optional filtering by the following properties:</p> <ul> <li> <p> <code>state</code> </p> </li> <li> <p> <code>environmentId</code> </p> </li> <li> <p> <code>provider</code> </p> </li> <li> <p> <code>attach point</code> </p> </li> </ul> <p>Only <a>Connection</a> objects matching all filters will be returned.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
-            state: <p>Filter the results to only include <a>Connection</a> objects in the given <a>Connection$state</a>.</p>
-            environment_id: <p>Filter the results to only include <a>Connection</a> objects on the given <a>Environment</a>.</p>
-            provider: <p>Filter the results to only include <a>Connection</a> objects to the given <a>Provider</a>.</p>
-            attach_point: <p>Filter results to only include <a>Connection</a> objects attached to the given <a>AttachPoint</a>.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            state (capo_interconnect.types.connection_state.ConnectionState, optional): <p>Filter the results to only include <a>Connection</a> objects in the given <a>Connection$state</a>.</p>
+            environment_id (str, optional): <p>Filter the results to only include <a>Connection</a> objects on the given <a>Environment</a>.</p>
+            provider (capo_interconnect.types.provider.Provider, optional): <p>Filter the results to only include <a>Connection</a> objects to the given <a>Provider</a>.</p>
+            attach_point (capo_interconnect.types.attach_point.AttachPoint, optional): <p>Filter results to only include <a>Connection</a> objects attached to the given <a>AttachPoint</a>.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1441,7 +1441,7 @@ class InterconnectClient:
         """<p>Describes a specific <a>Environment</a> </p>
 
         Args:
-            id: <p>The identifier of the specific <a>Environment</a> to describe.</p>
+            id (str): <p>The identifier of the specific <a>Environment</a> to describe.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1512,10 +1512,10 @@ class InterconnectClient:
         """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
-            provider: <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
-            location: <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            provider (capo_interconnect.types.provider.Provider, optional): <p>Filter results to only include <a>Environment</a> objects that connect to the <a>Provider</a>.</p>
+            location (str, optional): <p>Filter results to only include <a>Environment</a> objects that connect to a given location distiguisher.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1615,7 +1615,7 @@ class InterconnectClient:
         """<p>Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they respond. While the search is still running, the response contains the results received so far.</p> <p>The search and its results remain available for 24 hours after the search starts.</p>
 
         Args:
-            search_identifier: <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
+            search_identifier (str): <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
@@ -1691,8 +1691,8 @@ class InterconnectClient:
         """<p>Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            max_results: <p>The max number of list results in a single paginated response. The default is 100.</p>
-            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+            max_results (int, optional): <p>The max number of list results in a single paginated response. The default is 100.</p>
+            next_token (str, optional): <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>

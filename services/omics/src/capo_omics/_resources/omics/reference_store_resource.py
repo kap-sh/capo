@@ -71,11 +71,11 @@ class ReferenceStoreResource:
         """<p>Creates a reference store and returns metadata in JSON format. Reference stores are used to store reference genomes in FASTA format. A reference store is created when the first reference genome is imported. To import additional reference genomes from an Amazon S3 bucket, use the <code>StartReferenceImportJob</code> API operation. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-reference-store.html">Creating a HealthOmics reference store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            tags: <p>Tags for the store.</p>
-            client_token: <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store.</p>
+            client_token (str, optional): <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -133,7 +133,7 @@ class ReferenceStoreResource:
         """<p>Gets information about a reference store.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -185,7 +185,7 @@ class ReferenceStoreResource:
         """<p>Deletes a reference store and returns a response with no body if the operation is successful. You can only delete a reference store when it does not contain any reference genomes. To empty a reference store, use <code>DeleteReference</code>.</p> <p>For more information about your workflow status, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -240,9 +240,9 @@ class ReferenceStoreResource:
         """<p>Retrieves a list of reference stores linked to your account and returns their metadata in JSON format.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-reference-store.html">Creating a reference store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.reference_store_filter.ReferenceStoreFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -296,8 +296,8 @@ class ReferenceStoreResource:
         """<p>Monitors the status of a reference import job. This operation can be called after calling the <code>StartReferenceImportJob</code> operation.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            reference_store_id: <p>The job's reference store ID.</p>
+            id (str): <p>The job's ID.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -353,10 +353,10 @@ class ReferenceStoreResource:
         """<p>Retrieves the metadata of one or more reference import jobs for a reference store.</p>
 
         Args:
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            reference_store_id: <p>The job's reference store ID.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
+            filter (capo_omics.types.import_reference_filter.ImportReferenceFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -415,10 +415,10 @@ class ReferenceStoreResource:
         """<p>Imports a reference genome from Amazon S3 into a specified reference store. You can have multiple reference genomes in a reference store. You can only import reference genomes one at a time into each reference store. Monitor the status of your reference import job by using the <code>GetReferenceImportJob</code> API operation.</p>
 
         Args:
-            reference_store_id: <p>The job's reference store ID.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_reference_import_job_source_item.StartReferenceImportJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -486,11 +486,11 @@ class AsyncReferenceStoreResource:
         """<p>Creates a reference store and returns metadata in JSON format. Reference stores are used to store reference genomes in FASTA format. A reference store is created when the first reference genome is imported. To import additional reference genomes from an Amazon S3 bucket, use the <code>StartReferenceImportJob</code> API operation. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-reference-store.html">Creating a HealthOmics reference store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            name: <p>A name for the store.</p>
-            description: <p>A description for the store.</p>
-            sse_config: <p>Server-side encryption (SSE) settings for the store.</p>
-            tags: <p>Tags for the store.</p>
-            client_token: <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
+            name (str): <p>A name for the store.</p>
+            description (str, optional): <p>A description for the store.</p>
+            sse_config (capo_omics.types.sse_config.SseConfig, optional): <p>Server-side encryption (SSE) settings for the store.</p>
+            tags (dict[str, str], optional): <p>Tags for the store.</p>
+            client_token (str, optional): <p>To ensure that requests don't run multiple times, specify a unique token for each request.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -549,7 +549,7 @@ class AsyncReferenceStoreResource:
         """<p>Gets information about a reference store.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -602,7 +602,7 @@ class AsyncReferenceStoreResource:
         """<p>Deletes a reference store and returns a response with no body if the operation is successful. You can only delete a reference store when it does not contain any reference genomes. To empty a reference store, use <code>DeleteReference</code>.</p> <p>For more information about your workflow status, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            id: <p>The store's ID.</p>
+            id (str): <p>The store's ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -658,9 +658,9 @@ class AsyncReferenceStoreResource:
         """<p>Retrieves a list of reference stores linked to your account and returns their metadata in JSON format.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/create-reference-store.html">Creating a reference store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of stores to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of stores to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            filter (capo_omics.types.reference_store_filter.ReferenceStoreFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -715,8 +715,8 @@ class AsyncReferenceStoreResource:
         """<p>Monitors the status of a reference import job. This operation can be called after calling the <code>StartReferenceImportJob</code> operation.</p>
 
         Args:
-            id: <p>The job's ID.</p>
-            reference_store_id: <p>The job's reference store ID.</p>
+            id (str): <p>The job's ID.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -773,10 +773,10 @@ class AsyncReferenceStoreResource:
         """<p>Retrieves the metadata of one or more reference import jobs for a reference store.</p>
 
         Args:
-            max_results: <p>The maximum number of jobs to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            reference_store_id: <p>The job's reference store ID.</p>
-            filter: <p>A filter to apply to the list.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
+            filter (capo_omics.types.import_reference_filter.ImportReferenceFilter, optional): <p>A filter to apply to the list.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -836,10 +836,10 @@ class AsyncReferenceStoreResource:
         """<p>Imports a reference genome from Amazon S3 into a specified reference store. You can have multiple reference genomes in a reference store. You can only import reference genomes one at a time into each reference store. Monitor the status of your reference import job by using the <code>GetReferenceImportJob</code> API operation.</p>
 
         Args:
-            reference_store_id: <p>The job's reference store ID.</p>
-            role_arn: <p>A service role for the job.</p>
-            client_token: <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
-            sources: <p>The job's source files.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
+            role_arn (str): <p>A service role for the job.</p>
+            client_token (str, optional): <p>To ensure that jobs don't run multiple times, specify a unique token for each job.</p>
+            sources (list[capo_omics.types.start_reference_import_job_source_item.StartReferenceImportJobSourceItem]): <p>The job's source files.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

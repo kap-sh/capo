@@ -63,11 +63,11 @@ class ChannelContractResource:
         """<p>Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.</p>
 
         Args:
-            contract_type: <p>The type of channel contract to create (for example, managed services attestation).</p>
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            payload: <p>The payload containing specific details for the contract type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel contract.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>The type of channel contract to create (for example, managed services attestation).</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            payload (capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload): <p>The payload containing specific details for the contract type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel contract.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -141,8 +141,8 @@ class ChannelContractResource:
         """<p>Retrieves details of a specific channel contract.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -224,13 +224,13 @@ class ChannelContractResource:
         """<p>Lists channel contracts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter channel contracts.</p>
-            contract_type: <p>Filter results by contract type.</p>
-            statuses: <p>Filter results by channel contract status.</p>
-            contract_type_filters: <p>Type-specific filters for channel contracts.</p>
-            contract_type_sort: <p>Type-specific sorting options for channel contracts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter channel contracts.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>Filter results by contract type.</p>
+            statuses (list[capo_partnercentral_channel.types.channel_contract_status.ChannelContractStatus], optional): <p>Filter results by channel contract status.</p>
+            contract_type_filters (capo_partnercentral_channel.types.list_channel_contracts_type_filters.ListChannelContractsTypeFilters, optional): <p>Type-specific filters for channel contracts.</p>
+            contract_type_sort (capo_partnercentral_channel.types.list_channel_contracts_type_sort.ListChannelContractsTypeSort, optional): <p>Type-specific sorting options for channel contracts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -325,10 +325,10 @@ class ChannelContractResource:
         """<p>Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to cancel.</p>
-            reason: <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to cancel.</p>
+            reason (str, optional): <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -400,11 +400,11 @@ class AsyncChannelContractResource:
         """<p>Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.</p>
 
         Args:
-            contract_type: <p>The type of channel contract to create (for example, managed services attestation).</p>
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            payload: <p>The payload containing specific details for the contract type.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            tags: <p>Key-value pairs to associate with the channel contract.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>The type of channel contract to create (for example, managed services attestation).</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            payload (capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload): <p>The payload containing specific details for the contract type.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags (list[capo_partnercentral_channel.types.tag.Tag], optional): <p>Key-value pairs to associate with the channel contract.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -479,8 +479,8 @@ class AsyncChannelContractResource:
         """<p>Retrieves details of a specific channel contract.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to retrieve.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -563,13 +563,13 @@ class AsyncChannelContractResource:
         """<p>Lists channel contracts based on specified criteria.</p>
 
         Args:
-            catalog: <p>The catalog identifier to filter channel contracts.</p>
-            contract_type: <p>Filter results by contract type.</p>
-            statuses: <p>Filter results by channel contract status.</p>
-            contract_type_filters: <p>Type-specific filters for channel contracts.</p>
-            contract_type_sort: <p>Type-specific sorting options for channel contracts.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>Token for retrieving the next page of results.</p>
+            catalog (str): <p>The catalog identifier to filter channel contracts.</p>
+            contract_type (capo_partnercentral_channel.types.channel_contract_type.ChannelContractType): <p>Filter results by contract type.</p>
+            statuses (list[capo_partnercentral_channel.types.channel_contract_status.ChannelContractStatus], optional): <p>Filter results by channel contract status.</p>
+            contract_type_filters (capo_partnercentral_channel.types.list_channel_contracts_type_filters.ListChannelContractsTypeFilters, optional): <p>Type-specific filters for channel contracts.</p>
+            contract_type_sort (capo_partnercentral_channel.types.list_channel_contracts_type_sort.ListChannelContractsTypeSort, optional): <p>Type-specific sorting options for channel contracts.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for retrieving the next page of results.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -665,10 +665,10 @@ class AsyncChannelContractResource:
         """<p>Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the channel contract.</p>
-            identifier: <p>The unique identifier of the channel contract to cancel.</p>
-            reason: <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            catalog (str): <p>The catalog identifier for the channel contract.</p>
+            identifier (str): <p>The unique identifier of the channel contract to cancel.</p>
+            reason (str, optional): <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

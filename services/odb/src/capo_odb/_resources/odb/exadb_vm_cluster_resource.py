@@ -84,27 +84,27 @@ class ExadbVmClusterResource:
         """<p>Creates an Exascale VM cluster.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exascale VM cluster.</p>
-            enabled_ecpu_count: <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault for this Exascale VM cluster.</p>
-            grid_image_id: <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
-            hostname: <p>The host name for the Exascale VM cluster.</p>
-            node_count: <p>The number of nodes in the Exascale VM cluster.</p>
-            odb_network_id: <p>The unique identifier of the ODB network for the Exascale VM cluster.</p>
-            shape: <p>The shape of the Exascale VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
-            total_ecpu_count: <p>The total number of ECPUs for the Exascale VM cluster.</p>
-            vm_file_system_storage_total_size_in_g_bs: <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
-            cluster_name: <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Exascale VM cluster.</p>
-            scan_listener_port_tcp: <p>The port number for TCP connections to the Single Client Access Name (SCAN) listener.</p>
-            scan_listener_port_tcp_ssl: <p>Reserved for future use.</p>
-            shape_attribute: <p>The shape attribute for the Exascale VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the Exascale VM cluster.</p>
-            tags: <p>The list of resource tags to apply to the Exascale VM cluster.</p>
-            time_zone: <p>The time zone for the Exascale VM cluster.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
+            display_name (str): <p>A user-friendly name for the Exascale VM cluster.</p>
+            enabled_ecpu_count (int): <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault for this Exascale VM cluster.</p>
+            grid_image_id (str): <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
+            hostname (str): <p>The host name for the Exascale VM cluster.</p>
+            node_count (int): <p>The number of nodes in the Exascale VM cluster.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network for the Exascale VM cluster.</p>
+            shape (str): <p>The shape of the Exascale VM cluster.</p>
+            ssh_public_keys (list[str]): <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
+            total_ecpu_count (int): <p>The total number of ECPUs for the Exascale VM cluster.</p>
+            vm_file_system_storage_total_size_in_g_bs (int): <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
+            cluster_name (str, optional): <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Exascale VM cluster.</p>
+            scan_listener_port_tcp (int, optional): <p>The port number for TCP connections to the Single Client Access Name (SCAN) listener.</p>
+            scan_listener_port_tcp_ssl (int, optional): <p>Reserved for future use.</p>
+            shape_attribute (capo_odb.types.shape_attribute.ShapeAttribute, optional): <p>The shape attribute for the Exascale VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the Exascale VM cluster.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exascale VM cluster.</p>
+            time_zone (str, optional): <p>The time zone for the Exascale VM cluster.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -186,7 +186,7 @@ class ExadbVmClusterResource:
         """<p>Returns information about the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -249,17 +249,17 @@ class ExadbVmClusterResource:
         """<p>Updates the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to update.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
-            display_name: <p>A new user-friendly name for the Exascale VM cluster.</p>
-            enabled_ecpu_count: <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
-            grid_image_id: <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Exascale VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the Exascale VM cluster.</p>
-            total_ecpu_count: <p>The total number of ECPUs for the Exascale VM cluster.</p>
-            update_action: <p>The update action to perform on the Exascale VM cluster.</p>
-            vm_file_system_storage_total_size_in_g_bs: <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to update.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exascale VM cluster.</p>
+            enabled_ecpu_count (int, optional): <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
+            grid_image_id (str, optional): <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Exascale VM cluster.</p>
+            ssh_public_keys (list[str], optional): <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the Exascale VM cluster.</p>
+            total_ecpu_count (int, optional): <p>The total number of ECPUs for the Exascale VM cluster.</p>
+            update_action (capo_odb.types.update_action.UpdateAction, optional): <p>The update action to perform on the Exascale VM cluster.</p>
+            vm_file_system_storage_total_size_in_g_bs (int, optional): <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -331,7 +331,7 @@ class ExadbVmClusterResource:
         """<p>Deletes the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to delete.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -385,9 +385,9 @@ class ExadbVmClusterResource:
         """<p>Returns information about the Exascale VM clusters owned by your Amazon Web Services account.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to list the associated Exascale VM clusters.</p>
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            exascale_db_storage_vault_id (str, optional): <p>The unique identifier of the Exascale storage vault to list the associated Exascale VM clusters.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -441,8 +441,8 @@ class ExadbVmClusterResource:
         """<p>Adds virtual machines to the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to add virtual machines to.</p>
-            desired_node_count: <p>The desired number of nodes in the Exascale VM cluster after the association.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to add virtual machines to.</p>
+            desired_node_count (int): <p>The desired number of nodes in the Exascale VM cluster after the association.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -496,8 +496,8 @@ class ExadbVmClusterResource:
         """<p>Removes virtual machines from the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to remove virtual machines from.</p>
-            db_node_ids: <p>The list of DB node IDs to remove from the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to remove virtual machines from.</p>
+            db_node_ids (list[str]): <p>The list of DB node IDs to remove from the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -580,27 +580,27 @@ class AsyncExadbVmClusterResource:
         """<p>Creates an Exascale VM cluster.</p>
 
         Args:
-            display_name: <p>A user-friendly name for the Exascale VM cluster.</p>
-            enabled_ecpu_count: <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault for this Exascale VM cluster.</p>
-            grid_image_id: <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
-            hostname: <p>The host name for the Exascale VM cluster.</p>
-            node_count: <p>The number of nodes in the Exascale VM cluster.</p>
-            odb_network_id: <p>The unique identifier of the ODB network for the Exascale VM cluster.</p>
-            shape: <p>The shape of the Exascale VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
-            total_ecpu_count: <p>The total number of ECPUs for the Exascale VM cluster.</p>
-            vm_file_system_storage_total_size_in_g_bs: <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
-            cluster_name: <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Exascale VM cluster.</p>
-            scan_listener_port_tcp: <p>The port number for TCP connections to the Single Client Access Name (SCAN) listener.</p>
-            scan_listener_port_tcp_ssl: <p>Reserved for future use.</p>
-            shape_attribute: <p>The shape attribute for the Exascale VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the Exascale VM cluster.</p>
-            tags: <p>The list of resource tags to apply to the Exascale VM cluster.</p>
-            time_zone: <p>The time zone for the Exascale VM cluster.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
+            display_name (str): <p>A user-friendly name for the Exascale VM cluster.</p>
+            enabled_ecpu_count (int): <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
+            exascale_db_storage_vault_id (str): <p>The unique identifier of the Exascale storage vault for this Exascale VM cluster.</p>
+            grid_image_id (str): <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
+            hostname (str): <p>The host name for the Exascale VM cluster.</p>
+            node_count (int): <p>The number of nodes in the Exascale VM cluster.</p>
+            odb_network_id (str): <p>The unique identifier of the ODB network for the Exascale VM cluster.</p>
+            shape (str): <p>The shape of the Exascale VM cluster.</p>
+            ssh_public_keys (list[str]): <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
+            total_ecpu_count (int): <p>The total number of ECPUs for the Exascale VM cluster.</p>
+            vm_file_system_storage_total_size_in_g_bs (int): <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
+            cluster_name (str, optional): <p>A name for the Grid Infrastructure cluster. The name isn't case sensitive.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Exascale VM cluster.</p>
+            scan_listener_port_tcp (int, optional): <p>The port number for TCP connections to the Single Client Access Name (SCAN) listener.</p>
+            scan_listener_port_tcp_ssl (int, optional): <p>Reserved for future use.</p>
+            shape_attribute (capo_odb.types.shape_attribute.ShapeAttribute, optional): <p>The shape attribute for the Exascale VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the Exascale VM cluster.</p>
+            tags (dict[str, str], optional): <p>The list of resource tags to apply to the Exascale VM cluster.</p>
+            time_zone (str, optional): <p>The time zone for the Exascale VM cluster.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you submit the same request twice with the same client token, the service ignores the second request and returns the result of the first. If you don't specify a client token, the AWS SDK automatically generates one. The client token is valid for up to 24 hours after it's first used.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -683,7 +683,7 @@ class AsyncExadbVmClusterResource:
         """<p>Returns information about the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -747,17 +747,17 @@ class AsyncExadbVmClusterResource:
         """<p>Updates the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to update.</p>
-            data_collection_options: <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
-            display_name: <p>A new user-friendly name for the Exascale VM cluster.</p>
-            enabled_ecpu_count: <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
-            grid_image_id: <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
-            license_model: <p>The Oracle license model to apply to the Exascale VM cluster.</p>
-            ssh_public_keys: <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
-            system_version: <p>The version of the operating system of the image for the Exascale VM cluster.</p>
-            total_ecpu_count: <p>The total number of ECPUs for the Exascale VM cluster.</p>
-            update_action: <p>The update action to perform on the Exascale VM cluster.</p>
-            vm_file_system_storage_total_size_in_g_bs: <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to update.</p>
+            data_collection_options (capo_odb.types.data_collection_options.DataCollectionOptions, optional): <p>The set of preferences for the various diagnostic collection options for the Exascale VM cluster.</p>
+            display_name (str, optional): <p>A new user-friendly name for the Exascale VM cluster.</p>
+            enabled_ecpu_count (int, optional): <p>The number of ECPUs to enable for the Exascale VM cluster.</p>
+            grid_image_id (str, optional): <p>The Grid Infrastructure software image ID for the Exascale VM cluster.</p>
+            license_model (capo_odb.types.license_model.LicenseModel, optional): <p>The Oracle license model to apply to the Exascale VM cluster.</p>
+            ssh_public_keys (list[str], optional): <p>The public key portion of one or more key pairs used for SSH access to the Exascale VM cluster.</p>
+            system_version (str, optional): <p>The version of the operating system of the image for the Exascale VM cluster.</p>
+            total_ecpu_count (int, optional): <p>The total number of ECPUs for the Exascale VM cluster.</p>
+            update_action (capo_odb.types.update_action.UpdateAction, optional): <p>The update action to perform on the Exascale VM cluster.</p>
+            vm_file_system_storage_total_size_in_g_bs (int, optional): <p>The total amount of file system storage, in gigabytes (GB), for the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -830,7 +830,7 @@ class AsyncExadbVmClusterResource:
         """<p>Deletes the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to delete.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to delete.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -885,9 +885,9 @@ class AsyncExadbVmClusterResource:
         """<p>Returns information about the Exascale VM clusters owned by your Amazon Web Services account.</p>
 
         Args:
-            exascale_db_storage_vault_id: <p>The unique identifier of the Exascale storage vault to list the associated Exascale VM clusters.</p>
-            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
-            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            exascale_db_storage_vault_id (str, optional): <p>The unique identifier of the Exascale storage vault to list the associated Exascale VM clusters.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token (str, optional): <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -942,8 +942,8 @@ class AsyncExadbVmClusterResource:
         """<p>Adds virtual machines to the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to add virtual machines to.</p>
-            desired_node_count: <p>The desired number of nodes in the Exascale VM cluster after the association.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to add virtual machines to.</p>
+            desired_node_count (int): <p>The desired number of nodes in the Exascale VM cluster after the association.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
@@ -998,8 +998,8 @@ class AsyncExadbVmClusterResource:
         """<p>Removes virtual machines from the specified Exascale VM cluster.</p>
 
         Args:
-            exadb_vm_cluster_id: <p>The unique identifier of the Exascale VM cluster to remove virtual machines from.</p>
-            db_node_ids: <p>The list of DB node IDs to remove from the Exascale VM cluster.</p>
+            exadb_vm_cluster_id (str): <p>The unique identifier of the Exascale VM cluster to remove virtual machines from.</p>
+            db_node_ids (list[str]): <p>The list of DB node IDs to remove from the Exascale VM cluster.</p>
 
         Raises:
             capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>

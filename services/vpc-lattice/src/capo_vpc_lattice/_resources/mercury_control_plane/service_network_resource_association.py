@@ -63,11 +63,11 @@ class ServiceNetworkResourceAssociation:
         """<p>Associates the specified service network with the specified resource configuration. This allows the resource configuration to receive connections through the service network, including through a service network VPC endpoint.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration to associate with the service network.</p>
-            service_network_identifier: <p>The ID of the service network to associate with the resource configuration.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the service network resource association. </p>
-            tags: <p>A key-value pair to associate with a resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_configuration_identifier (str): <p>The ID of the resource configuration to associate with the service network.</p>
+            service_network_identifier (str): <p>The ID of the service network to associate with the resource configuration.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the service network resource association. </p>
+            tags (dict[str, str], optional): <p>A key-value pair to associate with a resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -127,7 +127,7 @@ class ServiceNetworkResourceAssociation:
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -176,7 +176,7 @@ class ServiceNetworkResourceAssociation:
         """<p>Deletes the association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -235,11 +235,11 @@ class ServiceNetworkResourceAssociation:
         """<p>Lists the associations between a service network and a resource configuration.</p>
 
         Args:
-            service_network_identifier: <p>The ID of the service network.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
-            include_children: <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
+            service_network_identifier (str, optional): <p>The ID of the service network.</p>
+            resource_configuration_identifier (str, optional): <p>The ID of the resource configuration.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
+            include_children (bool, optional): <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -308,11 +308,11 @@ class AsyncServiceNetworkResourceAssociation:
         """<p>Associates the specified service network with the specified resource configuration. This allows the resource configuration to receive connections through the service network, including through a service network VPC endpoint.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration to associate with the service network.</p>
-            service_network_identifier: <p>The ID of the service network to associate with the resource configuration.</p>
-            private_dns_enabled: <p> Indicates if private DNS is enabled for the service network resource association. </p>
-            tags: <p>A key-value pair to associate with a resource.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry succeeds without performing any actions. If the parameters aren't identical, the retry fails.</p>
+            resource_configuration_identifier (str): <p>The ID of the resource configuration to associate with the service network.</p>
+            service_network_identifier (str): <p>The ID of the service network to associate with the resource configuration.</p>
+            private_dns_enabled (bool, optional): <p> Indicates if private DNS is enabled for the service network resource association. </p>
+            tags (dict[str, str], optional): <p>A key-value pair to associate with a resource.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -373,7 +373,7 @@ class AsyncServiceNetworkResourceAssociation:
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -423,7 +423,7 @@ class AsyncServiceNetworkResourceAssociation:
         """<p>Deletes the association between a service network and a resource configuration.</p>
 
         Args:
-            service_network_resource_association_identifier: <p>The ID of the association.</p>
+            service_network_resource_association_identifier (str): <p>The ID of the association.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -483,11 +483,11 @@ class AsyncServiceNetworkResourceAssociation:
         """<p>Lists the associations between a service network and a resource configuration.</p>
 
         Args:
-            service_network_identifier: <p>The ID of the service network.</p>
-            resource_configuration_identifier: <p>The ID of the resource configuration.</p>
-            max_results: <p>The maximum page size.</p>
-            next_token: <p>If there are additional results, a pagination token for the next page of results.</p>
-            include_children: <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
+            service_network_identifier (str, optional): <p>The ID of the service network.</p>
+            resource_configuration_identifier (str, optional): <p>The ID of the resource configuration.</p>
+            max_results (int, optional): <p>The maximum page size.</p>
+            next_token (str, optional): <p>If there are additional results, a pagination token for the next page of results.</p>
+            include_children (bool, optional): <p>Include service network resource associations of the child resource configuration with the grouped resource configuration.</p> <p>The type is boolean and the default value is false.</p>
 
         Raises:
             capo_vpc_lattice.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

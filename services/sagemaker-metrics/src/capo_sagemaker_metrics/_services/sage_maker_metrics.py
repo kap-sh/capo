@@ -169,7 +169,7 @@ class SageMakerMetricsClient:
         """<p>Used to retrieve training metrics from SageMaker.</p>
 
         Args:
-            metric_queries: <p>Queries made to retrieve training metrics from SageMaker.</p>
+            metric_queries (list[capo_sagemaker_metrics.types.metric_query.MetricQuery], optional): <p>Queries made to retrieve training metrics from SageMaker.</p>
 
         Raises:
             capo_sagemaker_metrics.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -218,8 +218,8 @@ class SageMakerMetricsClient:
         """<p>Used to ingest training metrics into SageMaker. These metrics can be visualized in SageMaker Studio. </p>
 
         Args:
-            trial_component_name: <p>The name of the Trial Component to associate with the metrics. The Trial Component name must be entirely lowercase.</p>
-            metric_data: <p>A list of raw metric values to put.</p>
+            trial_component_name (str, optional): <p>The name of the Trial Component to associate with the metrics. The Trial Component name must be entirely lowercase.</p>
+            metric_data (list[capo_sagemaker_metrics.types.raw_metric_data.RawMetricData], optional): <p>A list of raw metric values to put.</p>
 
         Raises:
             capo_sagemaker_metrics.errors.UnknownServiceError: The service returned an error code this client does not model.

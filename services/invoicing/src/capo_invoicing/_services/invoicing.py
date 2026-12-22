@@ -241,7 +241,7 @@ class InvoicingClient:
         """<p>This gets the invoice profile associated with a set of accounts. The accounts must be linked accounts under the requester management account organization.</p>
 
         Args:
-            account_ids: <p>Retrieves the corresponding invoice profile data for these account IDs. </p>
+            account_ids (list[str]): <p>Retrieves the corresponding invoice profile data for these account IDs. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -319,13 +319,13 @@ class InvoicingClient:
         """<p>This creates a new invoice unit with the provided definition.</p>
 
         Args:
-            name: <p> The unique name of the invoice unit that is shown on the generated invoice. This can't be changed once it is set. To change this name, you must delete the invoice unit recreate. </p>
-            invoice_receiver: <p> The Amazon Web Services account ID chosen to be the receiver of an invoice unit. All invoices generated for that invoice unit will be sent to this account ID. </p>
-            description: <p> The invoice unit's description. This can be changed at a later time. </p>
-            tax_inheritance_disabled: <p>Whether the invoice unit based tax inheritance is/ should be enabled or disabled. </p>
-            rule: <p>The <code>InvoiceUnitRule</code> object used to create invoice units. </p>
-            resource_tags: <p> The tag structure that contains a tag key and value. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
+            name (str): <p> The unique name of the invoice unit that is shown on the generated invoice. This can't be changed once it is set. To change this name, you must delete the invoice unit recreate. </p>
+            invoice_receiver (str): <p> The Amazon Web Services account ID chosen to be the receiver of an invoice unit. All invoices generated for that invoice unit will be sent to this account ID. </p>
+            description (str, optional): <p> The invoice unit's description. This can be changed at a later time. </p>
+            tax_inheritance_disabled (bool, optional): <p>Whether the invoice unit based tax inheritance is/ should be enabled or disabled. </p>
+            rule (capo_invoicing.types.invoice_unit_rule.InvoiceUnitRule): <p>The <code>InvoiceUnitRule</code> object used to create invoice units. </p>
+            resource_tags (list[capo_invoicing.types.resource_tag.ResourceTag], optional): <p> The tag structure that contains a tag key and value. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -424,23 +424,23 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p> <p>A <code>CUSTOM</code> preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an <code>Einvoice Issued</code> event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A <code>CUSTOM</code> preference supports e-invoice delivery only. Some required members don't apply to <code>CUSTOM</code> and take placeholder values, as described for each member. A <code>CUSTOM</code> preference doesn't support Marketplace PunchOut. If you set <code>MarketplacePunchOutEnabled</code> to <code>true</code> or specify <code>MarketplacePunchOutPreference</code>, the request fails with a <code>ValidationException</code>.</p>
 
         Args:
-            procurement_portal_name: <p>The name of the procurement portal. Valid values:</p> <ul> <li> <p> <code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p> </li> <li> <p> <code>COUPA</code>: Deliver e-invoices to Coupa.</p> </li> <li> <p> <code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p> </li> </ul>
-            buyer_domain: <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
-            buyer_identifier: <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
-            einvoice_delivery_email: <p>The production email address that receives customer invoices for Zip.</p>
-            supplier_domain: <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
-            supplier_identifier: <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
-            procurement_portal_shared_secret: <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
-            procurement_portal_instance_endpoint: <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
-            test_env_preference: <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
-            einvoice_delivery_enabled: <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
-            einvoice_delivery_preference: <p>Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
-            purchase_order_retrieval_enabled: <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
-            marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
-            marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
-            contacts: <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
-            resource_tags: <p>The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_name (capo_invoicing.types.procurement_portal_name.ProcurementPortalName): <p>The name of the procurement portal. Valid values:</p> <ul> <li> <p> <code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p> </li> <li> <p> <code>COUPA</code>: Deliver e-invoices to Coupa.</p> </li> <li> <p> <code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p> </li> </ul>
+            buyer_domain (capo_invoicing.types.buyer_domain.BuyerDomain): <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
+            buyer_identifier (str): <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
+            einvoice_delivery_email (str, optional): <p>The production email address that receives customer invoices for Zip.</p>
+            supplier_domain (capo_invoicing.types.supplier_domain.SupplierDomain): <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
+            supplier_identifier (str): <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
+            procurement_portal_shared_secret (str, optional): <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
+            procurement_portal_instance_endpoint (str, optional): <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
+            test_env_preference (capo_invoicing.types.test_env_preference_input.TestEnvPreferenceInput, optional): <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
+            einvoice_delivery_enabled (bool): <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
+            einvoice_delivery_preference (capo_invoicing.types.einvoice_delivery_preference.EinvoiceDeliveryPreference, optional): <p>Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
+            purchase_order_retrieval_enabled (bool): <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
+            marketplace_punch_out_enabled (bool, optional): <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
+            marketplace_punch_out_preference (capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference, optional): <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+            contacts (list[capo_invoicing.types.contact.Contact], optional): <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
+            resource_tags (list[capo_invoicing.types.resource_tag.ResourceTag], optional): <p>The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -545,8 +545,8 @@ class InvoicingClient:
         """<p>This deletes an invoice unit with the provided invoice unit ARN. </p>
 
         Args:
-            invoice_unit_arn: <p> The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
+            invoice_unit_arn (str): <p> The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -606,8 +606,8 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Deletes an existing procurement portal preference. This action cannot be undone. Active e-invoice delivery and PO retrieval configurations will be terminated.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -667,8 +667,8 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.</p> <p>You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a <code>ResourceNotFoundException</code>. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a <code>ValidationException</code>.</p>
 
         Args:
-            einvoice_id: <p>The ID of the e-invoice to get the document for.</p>
-            document_format: <p>The standard format to return the e-invoice document in.</p>
+            einvoice_id (str): <p>The ID of the e-invoice to get the document for.</p>
+            document_format (capo_invoicing.types.document_format.DocumentFormat): <p>The standard format to return the e-invoice document in.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -736,7 +736,7 @@ class InvoicingClient:
         """<p>Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the <code>invoicing:GetInvoicePDF</code> policy action.</p>
 
         Args:
-            invoice_id: <p> Your unique invoice ID. </p>
+            invoice_id (str): <p> Your unique invoice ID. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -794,8 +794,8 @@ class InvoicingClient:
         """<p>This retrieves the invoice unit definition.</p>
 
         Args:
-            invoice_unit_arn: <p> The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
-            as_of: <p> The state of an invoice unit at a specified time. You can see legacy invoice units that are currently deleted if the <code>AsOf</code> time is set to before it was deleted. If an <code>AsOf</code> is not provided, the default value is the current time. </p>
+            invoice_unit_arn (str): <p> The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
+            as_of (datetime.datetime, optional): <p> The state of an invoice unit at a specified time. You can see legacy invoice units that are currently deleted if the <code>AsOf</code> time is set to before it was deleted. If an <code>AsOf</code> is not provided, the default value is the current time. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -854,7 +854,7 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Retrieves the details of a specific procurement portal preference configuration.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to retrieve.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to retrieve.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -931,10 +931,10 @@ class InvoicingClient:
         """<p>Retrieves your invoice details programmatically, without line item details.</p>
 
         Args:
-            selector: <p>The option to retrieve details for a specific invoice by providing its unique ID. Alternatively, access information for all invoices linked to the account by providing an account ID.</p>
-            filter: <p>Filters you can use to customize your invoice summary.</p>
-            next_token: <p>The token for the next set of results. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of invoice summaries a paginated response can contain.</p>
+            selector (capo_invoicing.types.invoice_summaries_selector.InvoiceSummariesSelector): <p>The option to retrieve details for a specific invoice by providing its unique ID. Alternatively, access information for all invoices linked to the account by providing an account ID.</p>
+            filter (capo_invoicing.types.invoice_summaries_filter.InvoiceSummariesFilter, optional): <p>Filters you can use to customize your invoice summary.</p>
+            next_token (str, optional): <p>The token for the next set of results. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of invoice summaries a paginated response can contain.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1048,10 +1048,10 @@ class InvoicingClient:
         """<p>This fetches a list of all invoice unit definitions for a given account, as of the provided <code>AsOf</code> date.</p>
 
         Args:
-            filters: <p> An optional input to the list API. If multiple filters are specified, the returned list will be a configuration that match all of the provided filters. Supported filter types are <code>InvoiceReceivers</code>, <code>Names</code>, and <code>Accounts</code>. </p>
-            next_token: <p>The next token used to indicate where the returned list should start from. </p>
-            max_results: <p>The maximum number of invoice units that can be returned. </p>
-            as_of: <p> The state of an invoice unit at a specified time. You can see legacy invoice units that are currently deleted if the <code>AsOf</code> time is set to before it was deleted. If an <code>AsOf</code> is not provided, the default value is the current time. </p>
+            filters (capo_invoicing.types.filters.Filters, optional): <p> An optional input to the list API. If multiple filters are specified, the returned list will be a configuration that match all of the provided filters. Supported filter types are <code>InvoiceReceivers</code>, <code>Names</code>, and <code>Accounts</code>. </p>
+            next_token (str, optional): <p>The next token used to indicate where the returned list should start from. </p>
+            max_results (int, optional): <p>The maximum number of invoice units that can be returned. </p>
+            as_of (datetime.datetime, optional): <p> The state of an invoice unit at a specified time. You can see legacy invoice units that are currently deleted if the <code>AsOf</code> time is set to before it was deleted. If an <code>AsOf</code> is not provided, the default value is the current time. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1152,8 +1152,8 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Retrieves a list of procurement portal preferences associated with the Amazon Web Services account.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. (You received this token from a previous call.)</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value.</p>
+            next_token (str, optional): <p>The token for the next set of results. (You received this token from a previous call.)</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1240,8 +1240,8 @@ class InvoicingClient:
         """<p>Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. You received this token from a previous call.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>
+            next_token (str, optional): <p>The token for the next set of results. You received this token from a previous call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1324,9 +1324,9 @@ class InvoicingClient:
         """<p>Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.</p>
 
         Args:
-            portal_identifier: <p>The unique identifier of the procurement portal for which to list suppliers. Use the <code>PortalIdentifier</code> value returned by <code>ListProcurementPortals</code>.</p>
-            next_token: <p>The token for the next set of results. You received this token from a previous call.</p>
-            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>
+            portal_identifier (str): <p>The unique identifier of the procurement portal for which to list suppliers. Use the <code>PortalIdentifier</code> value returned by <code>ListProcurementPortals</code>.</p>
+            next_token (str, optional): <p>The token for the next set of results. You received this token from a previous call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1410,7 +1410,7 @@ class InvoicingClient:
         """<p>Lists the tags for a resource. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of tags to list. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of tags to list. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1489,17 +1489,17 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Updates an existing procurement portal preference configuration. This operation can modify settings for e-invoice delivery and purchase order retrieval.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to update.</p>
-            procurement_portal_shared_secret: <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
-            procurement_portal_instance_endpoint: <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
-            test_env_preference: <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
-            einvoice_delivery_enabled: <p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>
-            einvoice_delivery_preference: <p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
-            purchase_order_retrieval_enabled: <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
-            marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
-            marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
-            contacts: <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to update.</p>
+            procurement_portal_shared_secret (str, optional): <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
+            procurement_portal_instance_endpoint (str, optional): <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
+            test_env_preference (capo_invoicing.types.test_env_preference_input.TestEnvPreferenceInput, optional): <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
+            einvoice_delivery_enabled (bool): <p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>
+            einvoice_delivery_preference (capo_invoicing.types.einvoice_delivery_preference.EinvoiceDeliveryPreference, optional): <p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
+            purchase_order_retrieval_enabled (bool): <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
+            marketplace_punch_out_enabled (bool, optional): <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
+            marketplace_punch_out_preference (capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference, optional): <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+            contacts (list[capo_invoicing.types.contact.Contact], optional): <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1597,8 +1597,8 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Sends a validation request for a procurement portal preference. This operation initiates the validation process by issuing a validation code that confirms ownership and connectivity of the configured procurement portal endpoint. Use <code>VerifyProcurementPortalValidation</code> to submit the received code and complete validation.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to validate.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to validate.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1656,8 +1656,8 @@ class InvoicingClient:
         """<p>Adds a tag to a resource. </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the tags. </p>
-            resource_tags: <p> Adds a tag to a resource. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the tags. </p>
+            resource_tags (list[capo_invoicing.types.resource_tag.ResourceTag]): <p> Adds a tag to a resource. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1714,8 +1714,8 @@ class InvoicingClient:
         """<p> Removes a tag from a resource. </p>
 
         Args:
-            resource_arn: <p> The Amazon Resource Name (ARN) to untag. </p>
-            resource_tag_keys: <p> Keys for the tags to be removed. </p>
+            resource_arn (str): <p> The Amazon Resource Name (ARN) to untag. </p>
+            resource_tag_keys (list[str]): <p> Keys for the tags to be removed. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1780,11 +1780,11 @@ class InvoicingClient:
         """<p>You can update the invoice unit configuration at any time, and Amazon Web Services will use the latest configuration at the end of the month.</p>
 
         Args:
-            invoice_unit_arn: <p>The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
-            description: <p>The assigned description for an invoice unit. This information can't be modified or deleted. </p>
-            tax_inheritance_disabled: <p>Whether the invoice unit based tax inheritance is/ should be enabled or disabled. </p>
-            rule: <p>The <code>InvoiceUnitRule</code> object used to update invoice units. </p>
-            client_token: <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
+            invoice_unit_arn (str): <p>The ARN to identify an invoice unit. This information can't be modified or deleted. </p>
+            description (str, optional): <p>The assigned description for an invoice unit. This information can't be modified or deleted. </p>
+            tax_inheritance_disabled (bool, optional): <p>Whether the invoice unit based tax inheritance is/ should be enabled or disabled. </p>
+            rule (capo_invoicing.types.invoice_unit_rule.InvoiceUnitRule, optional): <p>The <code>InvoiceUnitRule</code> object used to update invoice units. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1865,12 +1865,12 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Updates the status of a procurement portal preference, including the activation state of e-invoice delivery and purchase order retrieval features.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to update.</p>
-            einvoice_delivery_preference_status: <p>The updated status of the e-invoice delivery preference.</p>
-            einvoice_delivery_preference_status_reason: <p>The reason for the e-invoice delivery preference status update, providing context for the change.</p>
-            purchase_order_retrieval_preference_status: <p>The updated status of the purchase order retrieval preference.</p>
-            purchase_order_retrieval_preference_status_reason: <p>The reason for the purchase order retrieval preference status update, providing context for the change.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to update.</p>
+            einvoice_delivery_preference_status (capo_invoicing.types.procurement_portal_preference_status.ProcurementPortalPreferenceStatus, optional): <p>The updated status of the e-invoice delivery preference.</p>
+            einvoice_delivery_preference_status_reason (str, optional): <p>The reason for the e-invoice delivery preference status update, providing context for the change.</p>
+            purchase_order_retrieval_preference_status (capo_invoicing.types.procurement_portal_preference_status.ProcurementPortalPreferenceStatus, optional): <p>The updated status of the purchase order retrieval preference.</p>
+            purchase_order_retrieval_preference_status_reason (str, optional): <p>The reason for the purchase order retrieval preference status update, providing context for the change.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
@@ -1950,9 +1950,9 @@ class InvoicingClient:
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Submits a validation code to complete the validation of a procurement portal preference. Use this operation after calling <code>SendProcurementPortalValidation</code> to confirm ownership and connectivity of the configured procurement portal endpoint.</p>
 
         Args:
-            procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to validate.</p>
-            code: <p>The validation code received from the procurement portal in response to a previous <code>SendProcurementPortalValidation</code> request.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
+            procurement_portal_preference_arn (str): <p>The Amazon Resource Name (ARN) of the procurement portal preference to validate.</p>
+            code (str): <p>The validation code received from the procurement portal in response to a previous <code>SendProcurementPortalValidation</code> request.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
             capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>

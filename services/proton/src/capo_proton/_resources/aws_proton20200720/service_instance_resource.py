@@ -64,13 +64,13 @@ class ServiceInstanceResource:
         """<p>Create a service instance.</p>
 
         Args:
-            name: <p>The name of the service instance to create.</p>
-            service_name: <p>The name of the service the service instance is added to.</p>
-            spec: <p>The spec for the service instance you want to create.</p>
-            template_major_version: <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            template_minor_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            client_token: <p>The client token of the service instance to create.</p>
+            name (str): <p>The name of the service instance to create.</p>
+            service_name (str): <p>The name of the service the service instance is added to.</p>
+            spec (str): <p>The spec for the service instance you want to create.</p>
+            template_major_version (str, optional): <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            template_minor_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>The client token of the service instance to create.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -155,8 +155,8 @@ class ServiceInstanceResource:
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
 
         Args:
-            name: <p>The name of a service instance that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service that you want the service instance input for.</p>
+            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name (str): <p>The name of the service that you want the service instance input for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -226,13 +226,13 @@ class ServiceInstanceResource:
         """<p>Update a service instance.</p> <p>There are a few modes for updating a service instance. The <code>deploymentType</code> field defines the mode.</p> <note> <p>You can't update a service instance while its deployment status, or the deployment status of a component attached to it, is <code>IN_PROGRESS</code>.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            name: <p>The name of the service instance to update.</p>
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            deployment_type: <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
-            spec: <p>The formatted specification that defines the service instance update.</p>
-            template_major_version: <p>The major version of the service template to update.</p>
-            template_minor_version: <p>The minor version of the service template to update.</p>
-            client_token: <p>The client token of the service instance to update.</p>
+            name (str): <p>The name of the service instance to update.</p>
+            service_name (str): <p>The name of the service that the service instance belongs to.</p>
+            deployment_type (str): <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
+            spec (str, optional): <p>The formatted specification that defines the service instance update.</p>
+            template_major_version (str, optional): <p>The major version of the service template to update.</p>
+            template_minor_version (str, optional): <p>The minor version of the service template to update.</p>
+            client_token (str, optional): <p>The client token of the service instance to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -327,12 +327,12 @@ class ServiceInstanceResource:
         """<p>List service instances with summary data. This action lists service instances of all services in the Amazon Web Services account.</p>
 
         Args:
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            next_token: <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
-            max_results: <p>The maximum number of service instances to list.</p>
-            filters: <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
-            sort_by: <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
-            sort_order: <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
+            service_name (str, optional): <p>The name of the service that the service instance belongs to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service instances to list.</p>
+            filters (list[capo_proton.types.list_service_instances_filter.ListServiceInstancesFilter], optional): <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
+            sort_by (str, optional): <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
+            sort_order (str, optional): <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -416,13 +416,13 @@ class AsyncServiceInstanceResource:
         """<p>Create a service instance.</p>
 
         Args:
-            name: <p>The name of the service instance to create.</p>
-            service_name: <p>The name of the service the service instance is added to.</p>
-            spec: <p>The spec for the service instance you want to create.</p>
-            template_major_version: <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
-            template_minor_version: <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
-            tags: <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
-            client_token: <p>The client token of the service instance to create.</p>
+            name (str): <p>The name of the service instance to create.</p>
+            service_name (str): <p>The name of the service the service instance is added to.</p>
+            spec (str): <p>The spec for the service instance you want to create.</p>
+            template_major_version (str, optional): <p>To create a new major and minor version of the service template, <i>exclude</i> <code>major Version</code>.</p>
+            template_minor_version (str, optional): <p>To create a new minor version of the service template, include a <code>major Version</code>.</p>
+            tags (list[capo_proton.types.tag.Tag], optional): <p>An optional list of metadata items that you can associate with the Proton service instance. A tag is a key-value pair.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
+            client_token (str, optional): <p>The client token of the service instance to create.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -508,8 +508,8 @@ class AsyncServiceInstanceResource:
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
 
         Args:
-            name: <p>The name of a service instance that you want to get the detailed data for.</p>
-            service_name: <p>The name of the service that you want the service instance input for.</p>
+            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name (str): <p>The name of the service that you want the service instance input for.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -580,13 +580,13 @@ class AsyncServiceInstanceResource:
         """<p>Update a service instance.</p> <p>There are a few modes for updating a service instance. The <code>deploymentType</code> field defines the mode.</p> <note> <p>You can't update a service instance while its deployment status, or the deployment status of a component attached to it, is <code>IN_PROGRESS</code>.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
 
         Args:
-            name: <p>The name of the service instance to update.</p>
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            deployment_type: <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
-            spec: <p>The formatted specification that defines the service instance update.</p>
-            template_major_version: <p>The major version of the service template to update.</p>
-            template_minor_version: <p>The minor version of the service template to update.</p>
-            client_token: <p>The client token of the service instance to update.</p>
+            name (str): <p>The name of the service instance to update.</p>
+            service_name (str): <p>The name of the service that the service instance belongs to.</p>
+            deployment_type (str): <p>The deployment type. It defines the mode for updating a service instance, as follows:</p> <dl> <dt/> <dd> <p> <code>NONE</code> </p> <p>In this mode, a deployment <i>doesn't</i> occur. Only the requested metadata parameters are updated.</p> </dd> <dt/> <dd> <p> <code>CURRENT_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the new spec that you provide. Only requested parameters are updated. <i>Don’t</i> include major or minor version parameters when you use this deployment type.</p> </dd> <dt/> <dd> <p> <code>MINOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) minor version of the current major version in use, by default. You can also specify a different minor version of the current major version in use.</p> </dd> <dt/> <dd> <p> <code>MAJOR_VERSION</code> </p> <p>In this mode, the service instance is deployed and updated with the published, recommended (latest) major and minor version of the current template, by default. You can specify a different major version that's higher than the major version in use and a minor version.</p> </dd> </dl>
+            spec (str, optional): <p>The formatted specification that defines the service instance update.</p>
+            template_major_version (str, optional): <p>The major version of the service template to update.</p>
+            template_minor_version (str, optional): <p>The minor version of the service template to update.</p>
+            client_token (str, optional): <p>The client token of the service instance to update.</p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>
@@ -682,12 +682,12 @@ class AsyncServiceInstanceResource:
         """<p>List service instances with summary data. This action lists service instances of all services in the Amazon Web Services account.</p>
 
         Args:
-            service_name: <p>The name of the service that the service instance belongs to.</p>
-            next_token: <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
-            max_results: <p>The maximum number of service instances to list.</p>
-            filters: <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
-            sort_by: <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
-            sort_order: <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
+            service_name (str, optional): <p>The name of the service that the service instance belongs to.</p>
+            next_token (str, optional): <p>A token that indicates the location of the next service in the array of service instances, after the list of service instances that was previously requested.</p>
+            max_results (int, optional): <p>The maximum number of service instances to list.</p>
+            filters (list[capo_proton.types.list_service_instances_filter.ListServiceInstancesFilter], optional): <p>An array of filtering criteria that scope down the result list. By default, all service instances in the Amazon Web Services account are returned.</p>
+            sort_by (str, optional): <p>The field that the result list is sorted by.</p> <p>When you choose to sort by <code>serviceName</code>, service instances within each service are sorted by service instance name.</p> <p>Default: <code>serviceName</code> </p>
+            sort_order (str, optional): <p>Result list sort order.</p> <p>Default: <code>ASCENDING</code> </p>
 
         Raises:
             capo_proton.errors.access_denied_exception.AccessDeniedException: <p>There <i>isn't</i> sufficient access for performing this action.</p>

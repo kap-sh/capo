@@ -395,9 +395,9 @@ class AsyncMacie2Client:
         """<p>Accepts an Amazon Macie membership invitation that was received from a specific account.</p>
 
         Args:
-            administrator_account_id: <p>The Amazon Web Services account ID for the account that sent the invitation.</p>
-            invitation_id: <p>The unique identifier for the invitation to accept.</p>
-            master_account: <p>(Deprecated) The Amazon Web Services account ID for the account that sent the invitation. This property has been replaced by the administratorAccountId property and is retained only for backward compatibility.</p>
+            administrator_account_id (str, optional): <p>The Amazon Web Services account ID for the account that sent the invitation.</p>
+            invitation_id (str, optional): <p>The unique identifier for the invitation to accept.</p>
+            master_account (str, optional): <p>(Deprecated) The Amazon Web Services account ID for the account that sent the invitation. This property has been replaced by the administratorAccountId property and is retained only for backward compatibility.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -453,7 +453,7 @@ class AsyncMacie2Client:
         """<p>Retrieves information about one or more custom data identifiers.</p>
 
         Args:
-            ids: <p>An array of custom data identifier IDs, one for each custom data identifier to retrieve information about.</p>
+            ids (list[str], optional): <p>An array of custom data identifier IDs, one for each custom data identifier to retrieve information about.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -507,7 +507,7 @@ class AsyncMacie2Client:
         """<p>Changes the status of automated sensitive data discovery for one or more accounts.</p>
 
         Args:
-            accounts: <p>An array of objects, one for each account to change the status of automated sensitive data discovery for. Each object specifies the Amazon Web Services account ID for an account and a new status for that account.</p>
+            accounts (list[capo_macie2.types.automated_discovery_account_update.AutomatedDiscoveryAccountUpdate], optional): <p>An array of objects, one for each account to change the status of automated sensitive data discovery for. Each object specifies the Amazon Web Services account ID for an account and a new status for that account.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -567,11 +567,11 @@ class AsyncMacie2Client:
         """<p>Creates and defines the settings for an allow list.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            criteria: <p>The criteria that specify the text or text pattern to ignore. The criteria can be the location and name of an S3 object that lists specific text to ignore (s3WordsList), or a regular expression (regex) that defines a text pattern to ignore.</p>
-            description: <p>A custom description of the allow list. The description can contain as many as 512 characters.</p>
-            name: <p>A custom name for the allow list. The name can contain as many as 128 characters.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the allow list.</p> <p>An allow list can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            criteria (capo_macie2.types.allow_list_criteria.AllowListCriteria, optional): <p>The criteria that specify the text or text pattern to ignore. The criteria can be the location and name of an S3 object that lists specific text to ignore (s3WordsList), or a regular expression (regex) that defines a text pattern to ignore.</p>
+            description (str, optional): <p>A custom description of the allow list. The description can contain as many as 512 characters.</p>
+            name (str, optional): <p>A custom name for the allow list. The name can contain as many as 128 characters.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the allow list.</p> <p>An allow list can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -656,19 +656,19 @@ class AsyncMacie2Client:
         """<p>Creates and defines the settings for a classification job.</p>
 
         Args:
-            allow_list_ids: <p>An array of unique identifiers, one for each allow list for the job to use when it analyzes data.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            custom_data_identifier_ids: <p>An array of unique identifiers, one for each custom data identifier for the job to use when it analyzes data. To use only managed data identifiers, don't specify a value for this property and specify a value other than NONE for the managedDataIdentifierSelector property.</p>
-            description: <p>A custom description of the job. The description can contain as many as 200 characters.</p>
-            initial_run: <p>For a recurring job, specifies whether to analyze all existing, eligible objects immediately after the job is created (true). To analyze only those objects that are created or changed after you create the job and before the job's first scheduled run, set this value to false.</p> <p>If you configure the job to run only once, don't specify a value for this property.</p>
-            job_type: <p>The schedule for running the job. Valid values are:</p> <ul><li><p>ONE_TIME - Run the job only once. If you specify this value, don't specify a value for the scheduleFrequency property.</p></li> <li><p>SCHEDULED - Run the job on a daily, weekly, or monthly basis. If you specify this value, use the scheduleFrequency property to specify the recurrence pattern for the job.</p></li></ul>
-            managed_data_identifier_ids: <p>An array of unique identifiers, one for each managed data identifier for the job to include (use) or exclude (not use) when it analyzes data. Inclusion or exclusion depends on the managed data identifier selection type that you specify for the job (managedDataIdentifierSelector).</p> <p>To retrieve a list of valid values for this property, use the ListManagedDataIdentifiers operation.</p>
-            managed_data_identifier_selector: <p>The selection type to apply when determining which managed data identifiers the job uses to analyze data. Valid values are:</p> <ul><li><p>ALL - Use all managed data identifiers. If you specify this value, don't specify any values for the managedDataIdentifierIds property.</p></li> <li><p>EXCLUDE - Use all managed data identifiers except the ones specified by the managedDataIdentifierIds property.</p></li> <li><p>INCLUDE - Use only the managed data identifiers specified by the managedDataIdentifierIds property.</p></li> <li><p>NONE - Don't use any managed data identifiers. If you specify this value, specify at least one value for the customDataIdentifierIds property and don't specify any values for the managedDataIdentifierIds property.</p></li> <li><p>RECOMMENDED (default) - Use the recommended set of managed data identifiers. If you specify this value, don't specify any values for the managedDataIdentifierIds property.</p></li></ul> <p>If you don't specify a value for this property, the job uses the recommended set of managed data identifiers.</p> <p>If the job is a recurring job and you specify ALL or EXCLUDE, each job run automatically uses new managed data identifiers that are released. If you don't specify a value for this property or you specify RECOMMENDED for a recurring job, each job run automatically uses all the managed data identifiers that are in the recommended set when the run starts.</p> <p>To learn about individual managed data identifiers or determine which ones are in the recommended set, see <a href="https://docs.aws.amazon.com/macie/latest/user/managed-data-identifiers.html">Using managed data identifiers</a> or <a href="https://docs.aws.amazon.com/macie/latest/user/discovery-jobs-mdis-recommended.html">Recommended managed data identifiers</a> in the <i>Amazon Macie User Guide</i>.</p>
-            name: <p>A custom name for the job. The name can contain as many as 500 characters.</p>
-            s3_job_definition: <p>The S3 buckets that contain the objects to analyze, and the scope of that analysis.</p>
-            sampling_percentage: <p>The sampling depth, as a percentage, for the job to apply when processing objects. This value determines the percentage of eligible objects that the job analyzes. If this value is less than 100, Amazon Macie selects the objects to analyze at random, up to the specified percentage, and analyzes all the data in those objects.</p>
-            schedule_frequency: <p>The recurrence pattern for running the job. To run the job only once, don't specify a value for this property and set the value for the jobType property to ONE_TIME.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the job.</p> <p>A job can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            allow_list_ids (list[str], optional): <p>An array of unique identifiers, one for each allow list for the job to use when it analyzes data.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            custom_data_identifier_ids (list[str], optional): <p>An array of unique identifiers, one for each custom data identifier for the job to use when it analyzes data. To use only managed data identifiers, don't specify a value for this property and specify a value other than NONE for the managedDataIdentifierSelector property.</p>
+            description (str, optional): <p>A custom description of the job. The description can contain as many as 200 characters.</p>
+            initial_run (bool, optional): <p>For a recurring job, specifies whether to analyze all existing, eligible objects immediately after the job is created (true). To analyze only those objects that are created or changed after you create the job and before the job's first scheduled run, set this value to false.</p> <p>If you configure the job to run only once, don't specify a value for this property.</p>
+            job_type (capo_macie2.types.job_type.JobType, optional): <p>The schedule for running the job. Valid values are:</p> <ul><li><p>ONE_TIME - Run the job only once. If you specify this value, don't specify a value for the scheduleFrequency property.</p></li> <li><p>SCHEDULED - Run the job on a daily, weekly, or monthly basis. If you specify this value, use the scheduleFrequency property to specify the recurrence pattern for the job.</p></li></ul>
+            managed_data_identifier_ids (list[str], optional): <p>An array of unique identifiers, one for each managed data identifier for the job to include (use) or exclude (not use) when it analyzes data. Inclusion or exclusion depends on the managed data identifier selection type that you specify for the job (managedDataIdentifierSelector).</p> <p>To retrieve a list of valid values for this property, use the ListManagedDataIdentifiers operation.</p>
+            managed_data_identifier_selector (capo_macie2.types.managed_data_identifier_selector.ManagedDataIdentifierSelector, optional): <p>The selection type to apply when determining which managed data identifiers the job uses to analyze data. Valid values are:</p> <ul><li><p>ALL - Use all managed data identifiers. If you specify this value, don't specify any values for the managedDataIdentifierIds property.</p></li> <li><p>EXCLUDE - Use all managed data identifiers except the ones specified by the managedDataIdentifierIds property.</p></li> <li><p>INCLUDE - Use only the managed data identifiers specified by the managedDataIdentifierIds property.</p></li> <li><p>NONE - Don't use any managed data identifiers. If you specify this value, specify at least one value for the customDataIdentifierIds property and don't specify any values for the managedDataIdentifierIds property.</p></li> <li><p>RECOMMENDED (default) - Use the recommended set of managed data identifiers. If you specify this value, don't specify any values for the managedDataIdentifierIds property.</p></li></ul> <p>If you don't specify a value for this property, the job uses the recommended set of managed data identifiers.</p> <p>If the job is a recurring job and you specify ALL or EXCLUDE, each job run automatically uses new managed data identifiers that are released. If you don't specify a value for this property or you specify RECOMMENDED for a recurring job, each job run automatically uses all the managed data identifiers that are in the recommended set when the run starts.</p> <p>To learn about individual managed data identifiers or determine which ones are in the recommended set, see <a href="https://docs.aws.amazon.com/macie/latest/user/managed-data-identifiers.html">Using managed data identifiers</a> or <a href="https://docs.aws.amazon.com/macie/latest/user/discovery-jobs-mdis-recommended.html">Recommended managed data identifiers</a> in the <i>Amazon Macie User Guide</i>.</p>
+            name (str, optional): <p>A custom name for the job. The name can contain as many as 500 characters.</p>
+            s3_job_definition (capo_macie2.types.s3_job_definition.S3JobDefinition, optional): <p>The S3 buckets that contain the objects to analyze, and the scope of that analysis.</p>
+            sampling_percentage (int, optional): <p>The sampling depth, as a percentage, for the job to apply when processing objects. This value determines the percentage of eligible objects that the job analyzes. If this value is less than 100, Amazon Macie selects the objects to analyze at random, up to the specified percentage, and analyzes all the data in those objects.</p>
+            schedule_frequency (capo_macie2.types.job_schedule_frequency.JobScheduleFrequency, optional): <p>The recurrence pattern for running the job. To run the job only once, don't specify a value for this property and set the value for the jobType property to ONE_TIME.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the job.</p> <p>A job can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -763,15 +763,15 @@ class AsyncMacie2Client:
         """<p>Creates and defines the criteria and other settings for a custom data identifier.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            description: <p>A custom description of the custom data identifier. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a custom data identifier. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            ignore_words: <p>An array that lists specific character sequences (<i>ignore words</i>) to exclude from the results. If the text matched by the regular expression contains any string in this array, Amazon Macie ignores it. The array can contain as many as 10 ignore words. Each ignore word can contain 4-90 UTF-8 characters. Ignore words are case sensitive.</p>
-            keywords: <p>An array that lists specific character sequences (<i>keywords</i>), one of which must precede and be within proximity (maximumMatchDistance) of the regular expression to match. The array can contain as many as 50 keywords. Each keyword can contain 3-90 UTF-8 characters. Keywords aren't case sensitive.</p>
-            maximum_match_distance: <p>The maximum number of characters that can exist between the end of at least one complete character sequence specified by the keywords array and the end of the text that matches the regex pattern. If a complete keyword precedes all the text that matches the pattern and the keyword is within the specified distance, Amazon Macie includes the result. The distance can be 1-300 characters. The default value is 50.</p>
-            name: <p>A custom name for the custom data identifier. The name can contain as many as 128 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a custom data identifier. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            regex: <p>The regular expression (<i>regex</i>) that defines the pattern to match. The expression can contain as many as 512 characters.</p>
-            severity_levels: <p>The severity to assign to findings that the custom data identifier produces, based on the number of occurrences of text that match the custom data identifier's detection criteria. You can specify as many as three SeverityLevel objects in this array, one for each severity: LOW, MEDIUM, or HIGH. If you specify more than one, the occurrences thresholds must be in ascending order by severity, moving from LOW to HIGH. For example, 1 for LOW, 50 for MEDIUM, and 100 for HIGH. If an S3 object contains fewer occurrences than the lowest specified threshold, Amazon Macie doesn't create a finding.</p> <p>If you don't specify any values for this array, Macie creates findings for S3 objects that contain at least one occurrence of text that matches the detection criteria, and Macie assigns the MEDIUM severity to those findings.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the custom data identifier.</p> <p>A custom data identifier can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>A custom description of the custom data identifier. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a custom data identifier. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            ignore_words (list[str], optional): <p>An array that lists specific character sequences (<i>ignore words</i>) to exclude from the results. If the text matched by the regular expression contains any string in this array, Amazon Macie ignores it. The array can contain as many as 10 ignore words. Each ignore word can contain 4-90 UTF-8 characters. Ignore words are case sensitive.</p>
+            keywords (list[str], optional): <p>An array that lists specific character sequences (<i>keywords</i>), one of which must precede and be within proximity (maximumMatchDistance) of the regular expression to match. The array can contain as many as 50 keywords. Each keyword can contain 3-90 UTF-8 characters. Keywords aren't case sensitive.</p>
+            maximum_match_distance (int, optional): <p>The maximum number of characters that can exist between the end of at least one complete character sequence specified by the keywords array and the end of the text that matches the regex pattern. If a complete keyword precedes all the text that matches the pattern and the keyword is within the specified distance, Amazon Macie includes the result. The distance can be 1-300 characters. The default value is 50.</p>
+            name (str, optional): <p>A custom name for the custom data identifier. The name can contain as many as 128 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a custom data identifier. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            regex (str, optional): <p>The regular expression (<i>regex</i>) that defines the pattern to match. The expression can contain as many as 512 characters.</p>
+            severity_levels (list[capo_macie2.types.severity_level.SeverityLevel], optional): <p>The severity to assign to findings that the custom data identifier produces, based on the number of occurrences of text that match the custom data identifier's detection criteria. You can specify as many as three SeverityLevel objects in this array, one for each severity: LOW, MEDIUM, or HIGH. If you specify more than one, the occurrences thresholds must be in ascending order by severity, moving from LOW to HIGH. For example, 1 for LOW, 50 for MEDIUM, and 100 for HIGH. If an S3 object contains fewer occurrences than the lowest specified threshold, Amazon Macie doesn't create a finding.</p> <p>If you don't specify any values for this array, Macie creates findings for S3 objects that contain at least one occurrence of text that matches the detection criteria, and Macie assigns the MEDIUM severity to those findings.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the custom data identifier.</p> <p>A custom data identifier can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -852,13 +852,13 @@ class AsyncMacie2Client:
         """<p>Creates and defines the criteria and other settings for a findings filter.</p>
 
         Args:
-            action: <p>The action to perform on findings that match the filter criteria (findingCriteria). Valid values are: ARCHIVE, suppress (automatically archive) the findings; and, NOOP, don't perform any action on the findings.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            description: <p>A custom description of the filter. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a filter. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            finding_criteria: <p>The criteria to use to filter findings.</p>
-            name: <p>A custom name for the filter. The name must contain at least 3 characters and can contain as many as 64 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a filter. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            position: <p>The position of the filter in the list of saved filters on the Amazon Macie console. This value also determines the order in which the filter is applied to findings, relative to other filters that are also applied to the findings.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the filter.</p> <p>A findings filter can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            action (capo_macie2.types.findings_filter_action.FindingsFilterAction, optional): <p>The action to perform on findings that match the filter criteria (findingCriteria). Valid values are: ARCHIVE, suppress (automatically archive) the findings; and, NOOP, don't perform any action on the findings.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>A custom description of the filter. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a filter. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            finding_criteria (capo_macie2.types.finding_criteria.FindingCriteria, optional): <p>The criteria to use to filter findings.</p>
+            name (str, optional): <p>A custom name for the filter. The name must contain at least 3 characters and can contain as many as 64 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a filter. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            position (int, optional): <p>The position of the filter in the list of saved filters on the Amazon Macie console. This value also determines the order in which the filter is applied to findings, relative to other filters that are also applied to the findings.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the filter.</p> <p>A findings filter can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -929,9 +929,9 @@ class AsyncMacie2Client:
         """<p>Sends an Amazon Macie membership invitation to one or more accounts.</p>
 
         Args:
-            account_ids: <p>An array that lists Amazon Web Services account IDs, one for each account to send the invitation to.</p>
-            disable_email_notification: <p>Specifies whether to send the invitation as an email message. If this value is false, Amazon Macie sends the invitation (as an email message) to the email address that you specified for the recipient's account when you associated the account with your account. The default value is false.</p>
-            message: <p>Custom text to include in the email message that contains the invitation. The text can contain as many as 80 alphanumeric characters.</p>
+            account_ids (list[str], optional): <p>An array that lists Amazon Web Services account IDs, one for each account to send the invitation to.</p>
+            disable_email_notification (bool, optional): <p>Specifies whether to send the invitation as an email message. If this value is false, Amazon Macie sends the invitation (as an email message) to the email address that you specified for the recipient's account when you associated the account with your account. The default value is false.</p>
+            message (str, optional): <p>Custom text to include in the email message that contains the invitation. The text can contain as many as 80 alphanumeric characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -988,8 +988,8 @@ class AsyncMacie2Client:
         """<p>Associates an account with an Amazon Macie administrator account.</p>
 
         Args:
-            account: <p>The details of the account to associate with the administrator account.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the account in Amazon Macie.</p> <p>An account can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            account (capo_macie2.types.account_detail.AccountDetail, optional): <p>The details of the account to associate with the administrator account.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the account in Amazon Macie.</p> <p>An account can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1047,7 +1047,7 @@ class AsyncMacie2Client:
         """<p>Creates sample findings.</p>
 
         Args:
-            finding_types: <p>An array of finding types, one for each type of sample finding to create. To create a sample of every type of finding that Amazon Macie supports, don't include this array in your request.</p>
+            finding_types (list[capo_macie2.types.finding_type.FindingType], optional): <p>An array of finding types, one for each type of sample finding to create. To create a sample of every type of finding that Amazon Macie supports, don't include this array in your request.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1101,7 +1101,7 @@ class AsyncMacie2Client:
         """<p>Declines Amazon Macie membership invitations that were received from specific accounts.</p>
 
         Args:
-            account_ids: <p>An array that lists Amazon Web Services account IDs, one for each account that sent an invitation to decline.</p>
+            account_ids (list[str], optional): <p>An array that lists Amazon Web Services account IDs, one for each account that sent an invitation to decline.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1154,8 +1154,8 @@ class AsyncMacie2Client:
         """<p>Deletes an allow list.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            ignore_job_checks: <p>Specifies whether to force deletion of the allow list, even if active classification jobs are configured to use the list.</p> <p>When you try to delete an allow list, Amazon Macie checks for classification jobs that use the list and have a status other than COMPLETE or CANCELLED. By default, Macie rejects your request if any jobs meet these criteria. To skip these checks and delete the list, set this value to true. To delete the list only if no active jobs are configured to use it, set this value to false.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            ignore_job_checks (str, optional): <p>Specifies whether to force deletion of the allow list, even if active classification jobs are configured to use the list.</p> <p>When you try to delete an allow list, Amazon Macie checks for classification jobs that use the list and have a status other than COMPLETE or CANCELLED. By default, Macie rejects your request if any jobs meet these criteria. To skip these checks and delete the list, set this value to true. To delete the list only if no active jobs are configured to use it, set this value to false.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1207,7 +1207,7 @@ class AsyncMacie2Client:
         """<p>Soft deletes a custom data identifier.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1261,7 +1261,7 @@ class AsyncMacie2Client:
         """<p>Deletes a findings filter.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1315,7 +1315,7 @@ class AsyncMacie2Client:
         """<p>Deletes Amazon Macie membership invitations that were received from specific accounts.</p>
 
         Args:
-            account_ids: <p>An array that lists Amazon Web Services account IDs, one for each account that sent an invitation to delete.</p>
+            account_ids (list[str], optional): <p>An array that lists Amazon Web Services account IDs, one for each account that sent an invitation to delete.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1367,7 +1367,7 @@ class AsyncMacie2Client:
         """<p>Deletes the association between an Amazon Macie administrator account and an account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1422,10 +1422,10 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) statistical data and other information about one or more S3 buckets that Amazon Macie monitors and analyzes for an account.</p>
 
         Args:
-            criteria: <p>The criteria to use to filter the query results.</p>
-            max_results: <p>The maximum number of items to include in each page of the response. The default value is 50.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            sort_criteria: <p>The criteria to use to sort the query results.</p>
+            criteria (dict[str, capo_macie2.types.bucket_criteria_additional_properties.BucketCriteriaAdditionalProperties], optional): <p>The criteria to use to filter the query results.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response. The default value is 50.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            sort_criteria (capo_macie2.types.bucket_sort_criteria.BucketSortCriteria, optional): <p>The criteria to use to sort the query results.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1511,7 +1511,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the status and settings for a classification job.</p>
 
         Args:
-            job_id: <p>The unique identifier for the classification job.</p>
+            job_id (str): <p>The unique identifier for the classification job.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1651,7 +1651,7 @@ class AsyncMacie2Client:
         """<p>Disables an account as the delegated Amazon Macie administrator account for an organization in Organizations.</p>
 
         Args:
-            admin_account_id: <p>The Amazon Web Services account ID of the delegated Amazon Macie administrator account.</p>
+            admin_account_id (str, optional): <p>The Amazon Web Services account ID of the delegated Amazon Macie administrator account.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1791,7 +1791,7 @@ class AsyncMacie2Client:
         """<p>Disassociates an Amazon Macie administrator account from a member account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1847,9 +1847,9 @@ class AsyncMacie2Client:
         """<p>Enables Amazon Macie and specifies the configuration settings for a Macie account.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            finding_publishing_frequency: <p>Specifies how often to publish updates to policy findings for the account. This includes publishing updates to Security Hub and Amazon EventBridge (formerly Amazon CloudWatch Events).</p>
-            status: <p>Specifies the new status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to ENABLED.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            finding_publishing_frequency (capo_macie2.types.finding_publishing_frequency.FindingPublishingFrequency, optional): <p>Specifies how often to publish updates to policy findings for the account. This includes publishing updates to Security Hub and Amazon EventBridge (formerly Amazon CloudWatch Events).</p>
+            status (capo_macie2.types.macie_status.MacieStatus, optional): <p>Specifies the new status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to ENABLED.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -1907,8 +1907,8 @@ class AsyncMacie2Client:
         """<p>Designates an account as the delegated Amazon Macie administrator account for an organization in Organizations.</p>
 
         Args:
-            admin_account_id: <p>The Amazon Web Services account ID for the account to designate as the delegated Amazon Macie administrator account for the organization.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            admin_account_id (str, optional): <p>The Amazon Web Services account ID for the account to designate as the delegated Amazon Macie administrator account for the organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2007,7 +2007,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the settings and status of an allow list.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2098,7 +2098,7 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) aggregated statistical data about all the S3 buckets that Amazon Macie monitors and analyzes for an account.</p>
 
         Args:
-            account_id: <p>The unique identifier for the Amazon Web Services account.</p>
+            account_id (str, optional): <p>The unique identifier for the Amazon Web Services account.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2194,7 +2194,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the classification scope settings for an account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2244,7 +2244,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the criteria and other settings for a custom data identifier.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2299,8 +2299,8 @@ class AsyncMacie2Client:
         """<p>Retrieves the details of one or more findings.</p>
 
         Args:
-            finding_ids: <p>An array of strings that lists the unique identifiers for the findings to retrieve. You can specify as many as 50 unique identifiers in this array.</p>
-            sort_criteria: <p>The criteria for sorting the results of the request.</p>
+            finding_ids (list[str], optional): <p>An array of strings that lists the unique identifiers for the findings to retrieve. You can specify as many as 50 unique identifiers in this array.</p>
+            sort_criteria (capo_macie2.types.sort_criteria.SortCriteria, optional): <p>The criteria for sorting the results of the request.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2354,7 +2354,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the criteria and other settings for a findings filter.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2459,10 +2459,10 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) aggregated statistical data about findings.</p>
 
         Args:
-            finding_criteria: <p>The criteria to use to filter the query results.</p>
-            group_by: <p>The finding property to use to group the query results. Valid values are:</p> <ul><li><p>classificationDetails.jobId - The unique identifier for the classification job that produced the finding.</p></li> <li><p>resourcesAffected.s3Bucket.name - The name of the S3 bucket that the finding applies to.</p></li> <li><p>severity.description - The severity level of the finding, such as High or Medium.</p></li> <li><p>type - The type of finding, such as Policy:IAMUser/S3BucketPublic and SensitiveData:S3Object/Personal.</p></li></ul>
-            size: <p>The maximum number of items to include in each page of the response.</p>
-            sort_criteria: <p>The criteria to use to sort the query results.</p>
+            finding_criteria (capo_macie2.types.finding_criteria.FindingCriteria, optional): <p>The criteria to use to filter the query results.</p>
+            group_by (capo_macie2.types.group_by.GroupBy, optional): <p>The finding property to use to group the query results. Valid values are:</p> <ul><li><p>classificationDetails.jobId - The unique identifier for the classification job that produced the finding.</p></li> <li><p>resourcesAffected.s3Bucket.name - The name of the S3 bucket that the finding applies to.</p></li> <li><p>severity.description - The severity level of the finding, such as High or Medium.</p></li> <li><p>type - The type of finding, such as Policy:IAMUser/S3BucketPublic and SensitiveData:S3Object/Personal.</p></li></ul>
+            size (int, optional): <p>The maximum number of items to include in each page of the response.</p>
+            sort_criteria (capo_macie2.types.finding_statistics_sort_criteria.FindingStatisticsSortCriteria, optional): <p>The criteria to use to sort the query results.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2652,7 +2652,7 @@ class AsyncMacie2Client:
         """<p>Retrieves information about an account that's associated with an Amazon Macie administrator account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2702,7 +2702,7 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) sensitive data discovery statistics and the sensitivity score for an S3 bucket.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2794,7 +2794,7 @@ class AsyncMacie2Client:
         """<p>Retrieves occurrences of sensitive data reported by a finding.</p>
 
         Args:
-            finding_id: <p>The unique identifier for the finding.</p>
+            finding_id (str): <p>The unique identifier for the finding.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2848,10 +2848,10 @@ class AsyncMacie2Client:
         """Wait until the sensitive data occurrences are ready.
 
         Args:
-            finding_id: <p>The unique identifier for the finding.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            finding_id (str): <p>The unique identifier for the finding.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2894,7 +2894,7 @@ class AsyncMacie2Client:
         """<p>Checks whether occurrences of sensitive data can be retrieved for a finding.</p>
 
         Args:
-            finding_id: <p>The unique identifier for the finding.</p>
+            finding_id (str): <p>The unique identifier for the finding.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -2944,7 +2944,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the settings for the sensitivity inspection template for an account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3002,11 +3002,11 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) quotas and aggregated usage data for one or more accounts.</p>
 
         Args:
-            filter_by: <p>An array of objects, one for each condition to use to filter the query results. If you specify more than one condition, Amazon Macie uses an AND operator to join the conditions.</p>
-            max_results: <p>The maximum number of items to include in each page of the response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            sort_by: <p>The criteria to use to sort the query results.</p>
-            time_range: <p>The inclusive time period to query usage data for. Valid values are: MONTH_TO_DATE, for the current calendar month to date; and, PAST_30_DAYS, for the preceding 30 days. If you don't specify a value, Amazon Macie provides usage data for the preceding 30 days.</p>
+            filter_by (list[capo_macie2.types.usage_statistics_filter.UsageStatisticsFilter], optional): <p>An array of objects, one for each condition to use to filter the query results. If you specify more than one condition, Amazon Macie uses an AND operator to join the conditions.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            sort_by (capo_macie2.types.usage_statistics_sort_by.UsageStatisticsSortBy, optional): <p>The criteria to use to sort the query results.</p>
+            time_range (capo_macie2.types.time_range.TimeRange, optional): <p>The inclusive time period to query usage data for. Valid values are: MONTH_TO_DATE, for the current calendar month to date; and, PAST_30_DAYS, for the preceding 30 days. If you don't specify a value, Amazon Macie provides usage data for the preceding 30 days.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3098,7 +3098,7 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) aggregated usage data for an account.</p>
 
         Args:
-            time_range: <p>The inclusive time period to retrieve the data for. Valid values are: MONTH_TO_DATE, for the current calendar month to date; and, PAST_30_DAYS, for the preceding 30 days. If you don't specify a value for this parameter, Amazon Macie provides aggregated usage data for the preceding 30 days.</p>
+            time_range (str, optional): <p>The inclusive time period to retrieve the data for. Valid values are: MONTH_TO_DATE, for the current calendar month to date; and, PAST_30_DAYS, for the preceding 30 days. If you don't specify a value for this parameter, Amazon Macie provides aggregated usage data for the preceding 30 days.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3151,8 +3151,8 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about all the allow lists for an account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3229,9 +3229,9 @@ class AsyncMacie2Client:
         """<p>Retrieves the status of automated sensitive data discovery for one or more accounts.</p>
 
         Args:
-            account_ids: <p>The Amazon Web Services account ID for each account, for as many as 50 accounts. To retrieve the status for multiple accounts, append the accountIds parameter and argument for each account, separated by an ampersand (&amp;). To retrieve the status for all the accounts in an organization, omit this parameter.</p>
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            account_ids (list[str], optional): <p>The Amazon Web Services account ID for each account, for as many as 50 accounts. To retrieve the status for multiple accounts, append the accountIds parameter and argument for each account, separated by an ampersand (&amp;). To retrieve the status for all the accounts in an organization, omit this parameter.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3318,10 +3318,10 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about one or more classification jobs.</p>
 
         Args:
-            filter_criteria: <p>The criteria to use to filter the results.</p>
-            max_results: <p>The maximum number of items to include in each page of the response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            sort_criteria: <p>The criteria to use to sort the results.</p>
+            filter_criteria (capo_macie2.types.list_jobs_filter_criteria.ListJobsFilterCriteria, optional): <p>The criteria to use to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            sort_criteria (capo_macie2.types.list_jobs_sort_criteria.ListJobsSortCriteria, optional): <p>The criteria to use to sort the results.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3410,8 +3410,8 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about the classification scope for an account.</p>
 
         Args:
-            name: <p>The name of the classification scope to retrieve the unique identifier for.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            name (str, optional): <p>The name of the classification scope to retrieve the unique identifier for.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3485,8 +3485,8 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about the custom data identifiers for an account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of the response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3567,10 +3567,10 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about one or more findings.</p>
 
         Args:
-            finding_criteria: <p>The criteria to use to filter the results.</p>
-            max_results: <p>The maximum number of items to include in each page of the response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            sort_criteria: <p>The criteria to use to sort the results.</p>
+            finding_criteria (capo_macie2.types.finding_criteria.FindingCriteria, optional): <p>The criteria to use to filter the results.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            sort_criteria (capo_macie2.types.sort_criteria.SortCriteria, optional): <p>The criteria to use to sort the results.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3657,8 +3657,8 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about all the findings filters for an account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3735,8 +3735,8 @@ class AsyncMacie2Client:
         """<p>Retrieves information about Amazon Macie membership invitations that were received by an account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3812,7 +3812,7 @@ class AsyncMacie2Client:
         """<p>Retrieves information about all the managed data identifiers that Amazon Macie currently provides.</p>
 
         Args:
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3879,9 +3879,9 @@ class AsyncMacie2Client:
         """<p>Retrieves information about the accounts that are associated with an Amazon Macie administrator account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            only_associated: <p>Specifies which accounts to include in the response, based on the status of an account's relationship with the administrator account. By default, the response includes only current member accounts. To include all accounts, set this value to false.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            only_associated (str, optional): <p>Specifies which accounts to include in the response, based on the status of an account's relationship with the administrator account. By default, the response includes only current member accounts. To include all accounts, set this value to false.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -3962,8 +3962,8 @@ class AsyncMacie2Client:
         """<p>Retrieves information about the delegated Amazon Macie administrator account for an organization in Organizations.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4040,8 +4040,8 @@ class AsyncMacie2Client:
         """<p>Retrieves information about objects that Amazon Macie selected from an S3 bucket for automated sensitive data discovery.</p>
 
         Args:
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4117,9 +4117,9 @@ class AsyncMacie2Client:
         """<p>Retrieves information about the types and amount of sensitive data that Amazon Macie found in an S3 bucket.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4199,8 +4199,8 @@ class AsyncMacie2Client:
         """<p>Retrieves a subset of information about the sensitivity inspection template for an account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to include in each page of a paginated response.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of a paginated response.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4276,7 +4276,7 @@ class AsyncMacie2Client:
         """<p>Retrieves the tags (keys and values) that are associated with an Amazon Macie resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_macie2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4323,7 +4323,7 @@ class AsyncMacie2Client:
         """<p>Adds or updates the configuration settings for storing data classification results.</p>
 
         Args:
-            configuration: <p>The location to store data classification results in, and the encryption settings to use when storing results in that location.</p>
+            configuration (capo_macie2.types.classification_export_configuration.ClassificationExportConfiguration, optional): <p>The location to store data classification results in, and the encryption settings to use when storing results in that location.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4378,8 +4378,8 @@ class AsyncMacie2Client:
         """<p>Updates the configuration settings for publishing findings to Security Hub.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            security_hub_configuration: <p>The configuration settings that determine which findings to publish to Security Hub.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            security_hub_configuration (capo_macie2.types.security_hub_configuration.SecurityHubConfiguration, optional): <p>The configuration settings that determine which findings to publish to Security Hub.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4441,10 +4441,10 @@ class AsyncMacie2Client:
         """<p>Retrieves (queries) statistical data and other information about Amazon Web Services resources that Amazon Macie monitors and analyzes for an account.</p>
 
         Args:
-            bucket_criteria: <p>The filter conditions that determine which S3 buckets to include or exclude from the query results.</p>
-            max_results: <p>The maximum number of items to include in each page of the response. The default value is 50.</p>
-            next_token: <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
-            sort_criteria: <p>The criteria to use to sort the results.</p>
+            bucket_criteria (capo_macie2.types.search_resources_bucket_criteria.SearchResourcesBucketCriteria, optional): <p>The filter conditions that determine which S3 buckets to include or exclude from the query results.</p>
+            max_results (int, optional): <p>The maximum number of items to include in each page of the response. The default value is 50.</p>
+            next_token (str, optional): <p>The nextToken string that specifies which page of results to return in a paginated response.</p>
+            sort_criteria (capo_macie2.types.search_resources_sort_criteria.SearchResourcesSortCriteria, optional): <p>The criteria to use to sort the results.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4533,8 +4533,8 @@ class AsyncMacie2Client:
         """<p>Adds or updates one or more tags (keys and values) that are associated with an Amazon Macie resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>A map of key-value pairs that specifies the tags to associate with the resource.</p> <p>A resource can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs that specifies the tags to associate with the resource.</p> <p>A resource can have a maximum of 50 tags. Each tag consists of a tag key and an associated tag value. The maximum length of a tag key is 128 characters. The maximum length of a tag value is 256 characters.</p>
 
         Raises:
             capo_macie2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4591,11 +4591,11 @@ class AsyncMacie2Client:
         """<p>Tests criteria for a custom data identifier.</p>
 
         Args:
-            ignore_words: <p>An array that lists specific character sequences (<i>ignore words</i>) to exclude from the results. If the text matched by the regular expression contains any string in this array, Amazon Macie ignores it. The array can contain as many as 10 ignore words. Each ignore word can contain 4-90 UTF-8 characters. Ignore words are case sensitive.</p>
-            keywords: <p>An array that lists specific character sequences (<i>keywords</i>), one of which must precede and be within proximity (maximumMatchDistance) of the regular expression to match. The array can contain as many as 50 keywords. Each keyword can contain 3-90 UTF-8 characters. Keywords aren't case sensitive.</p>
-            maximum_match_distance: <p>The maximum number of characters that can exist between the end of at least one complete character sequence specified by the keywords array and the end of the text that matches the regex pattern. If a complete keyword precedes all the text that matches the pattern and the keyword is within the specified distance, Amazon Macie includes the result. The distance can be 1-300 characters. The default value is 50.</p>
-            regex: <p>The regular expression (<i>regex</i>) that defines the pattern to match. The expression can contain as many as 512 characters.</p>
-            sample_text: <p>The sample text to inspect by using the custom data identifier. The text can contain as many as 1,000 characters.</p>
+            ignore_words (list[str], optional): <p>An array that lists specific character sequences (<i>ignore words</i>) to exclude from the results. If the text matched by the regular expression contains any string in this array, Amazon Macie ignores it. The array can contain as many as 10 ignore words. Each ignore word can contain 4-90 UTF-8 characters. Ignore words are case sensitive.</p>
+            keywords (list[str], optional): <p>An array that lists specific character sequences (<i>keywords</i>), one of which must precede and be within proximity (maximumMatchDistance) of the regular expression to match. The array can contain as many as 50 keywords. Each keyword can contain 3-90 UTF-8 characters. Keywords aren't case sensitive.</p>
+            maximum_match_distance (int, optional): <p>The maximum number of characters that can exist between the end of at least one complete character sequence specified by the keywords array and the end of the text that matches the regex pattern. If a complete keyword precedes all the text that matches the pattern and the keyword is within the specified distance, Amazon Macie includes the result. The distance can be 1-300 characters. The default value is 50.</p>
+            regex (str, optional): <p>The regular expression (<i>regex</i>) that defines the pattern to match. The expression can contain as many as 512 characters.</p>
+            sample_text (str, optional): <p>The sample text to inspect by using the custom data identifier. The text can contain as many as 1,000 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4658,8 +4658,8 @@ class AsyncMacie2Client:
         """<p>Removes one or more tags (keys and values) from an Amazon Macie resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>One or more tags (keys) to remove from the resource. In an HTTP request to remove multiple tags, append the tagKeys parameter and argument for each tag to remove, separated by an ampersand (&amp;).</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str], optional): <p>One or more tags (keys) to remove from the resource. In an HTTP request to remove multiple tags, append the tagKeys parameter and argument for each tag to remove, separated by an ampersand (&amp;).</p>
 
         Raises:
             capo_macie2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4715,10 +4715,10 @@ class AsyncMacie2Client:
         """<p>Updates the settings for an allow list.</p>
 
         Args:
-            criteria: <p>The criteria that specify the text or text pattern to ignore. The criteria can be the location and name of an S3 object that lists specific text to ignore (s3WordsList), or a regular expression that defines a text pattern to ignore (regex).</p> <p>You can change a list's underlying criteria, such as the name of the S3 object or the regular expression to use. However, you can't change the type from s3WordsList to regex or the other way around.</p>
-            description: <p>A custom description of the allow list. The description can contain as many as 512 characters.</p>
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            name: <p>A custom name for the allow list. The name can contain as many as 128 characters.</p>
+            criteria (capo_macie2.types.allow_list_criteria.AllowListCriteria, optional): <p>The criteria that specify the text or text pattern to ignore. The criteria can be the location and name of an S3 object that lists specific text to ignore (s3WordsList), or a regular expression that defines a text pattern to ignore (regex).</p> <p>You can change a list's underlying criteria, such as the name of the S3 object or the regular expression to use. However, you can't change the type from s3WordsList to regex or the other way around.</p>
+            description (str, optional): <p>A custom description of the allow list. The description can contain as many as 512 characters.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            name (str, optional): <p>A custom name for the allow list. The name can contain as many as 128 characters.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4779,8 +4779,8 @@ class AsyncMacie2Client:
         """<p>Changes the configuration settings and status of automated sensitive data discovery for an organization or standalone account.</p>
 
         Args:
-            auto_enable_organization_members: <p>Specifies whether to automatically enable automated sensitive data discovery for accounts in the organization. Valid values are: ALL (default), enable it for all existing accounts and new member accounts; NEW, enable it only for new member accounts; and, NONE, don't enable it for any accounts.</p> <p>If you specify NEW or NONE, automated sensitive data discovery continues to be enabled for any existing accounts that it's currently enabled for. To enable or disable it for individual member accounts, specify NEW or NONE, and then enable or disable it for each account by using the BatchUpdateAutomatedDiscoveryAccounts operation.</p>
-            status: <p>The new status of automated sensitive data discovery for the organization or account. Valid values are: ENABLED, start or resume all automated sensitive data discovery activities; and, DISABLED, stop performing all automated sensitive data discovery activities.</p> <p>If you specify DISABLED for an administrator account, you also disable automated sensitive data discovery for all member accounts in the organization.</p>
+            auto_enable_organization_members (capo_macie2.types.auto_enable_mode.AutoEnableMode, optional): <p>Specifies whether to automatically enable automated sensitive data discovery for accounts in the organization. Valid values are: ALL (default), enable it for all existing accounts and new member accounts; NEW, enable it only for new member accounts; and, NONE, don't enable it for any accounts.</p> <p>If you specify NEW or NONE, automated sensitive data discovery continues to be enabled for any existing accounts that it's currently enabled for. To enable or disable it for individual member accounts, specify NEW or NONE, and then enable or disable it for each account by using the BatchUpdateAutomatedDiscoveryAccounts operation.</p>
+            status (capo_macie2.types.automated_discovery_status.AutomatedDiscoveryStatus, optional): <p>The new status of automated sensitive data discovery for the organization or account. Valid values are: ENABLED, start or resume all automated sensitive data discovery activities; and, DISABLED, stop performing all automated sensitive data discovery activities.</p> <p>If you specify DISABLED for an administrator account, you also disable automated sensitive data discovery for all member accounts in the organization.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4834,8 +4834,8 @@ class AsyncMacie2Client:
         """<p>Changes the status of a classification job.</p>
 
         Args:
-            job_id: <p>The unique identifier for the classification job.</p>
-            job_status: <p>The new status for the job. Valid values are:</p> <ul><li><p>CANCELLED - Stops the job permanently and cancels it. This value is valid only if the job's current status is IDLE, PAUSED, RUNNING, or USER_PAUSED.</p> <p>If you specify this value and the job's current status is RUNNING, Amazon Macie immediately begins to stop all processing tasks for the job. You can't resume or restart a job after you cancel it.</p></li> <li><p>RUNNING - Resumes the job. This value is valid only if the job's current status is USER_PAUSED.</p> <p>If you paused the job while it was actively running and you specify this value less than 30 days after you paused the job, Macie immediately resumes processing from the point where you paused the job. Otherwise, Macie resumes the job according to the schedule and other settings for the job.</p></li> <li><p>USER_PAUSED - Pauses the job temporarily. This value is valid only if the job's current status is IDLE, PAUSED, or RUNNING. If you specify this value and the job's current status is RUNNING, Macie immediately begins to pause all processing tasks for the job.</p> <p>If you pause a one-time job and you don't resume it within 30 days, the job expires and Macie cancels the job. If you pause a recurring job when its status is RUNNING and you don't resume it within 30 days, the job run expires and Macie cancels the run. To check the expiration date, refer to the UserPausedDetails.jobExpiresAt property.</p></li></ul>
+            job_id (str): <p>The unique identifier for the classification job.</p>
+            job_status (capo_macie2.types.job_status.JobStatus, optional): <p>The new status for the job. Valid values are:</p> <ul><li><p>CANCELLED - Stops the job permanently and cancels it. This value is valid only if the job's current status is IDLE, PAUSED, RUNNING, or USER_PAUSED.</p> <p>If you specify this value and the job's current status is RUNNING, Amazon Macie immediately begins to stop all processing tasks for the job. You can't resume or restart a job after you cancel it.</p></li> <li><p>RUNNING - Resumes the job. This value is valid only if the job's current status is USER_PAUSED.</p> <p>If you paused the job while it was actively running and you specify this value less than 30 days after you paused the job, Macie immediately resumes processing from the point where you paused the job. Otherwise, Macie resumes the job according to the schedule and other settings for the job.</p></li> <li><p>USER_PAUSED - Pauses the job temporarily. This value is valid only if the job's current status is IDLE, PAUSED, or RUNNING. If you specify this value and the job's current status is RUNNING, Macie immediately begins to pause all processing tasks for the job.</p> <p>If you pause a one-time job and you don't resume it within 30 days, the job expires and Macie cancels the job. If you pause a recurring job when its status is RUNNING and you don't resume it within 30 days, the job run expires and Macie cancels the run. To check the expiration date, refer to the UserPausedDetails.jobExpiresAt property.</p></li></ul>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4892,8 +4892,8 @@ class AsyncMacie2Client:
         """<p>Updates the classification scope settings for an account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            s3: <p>The S3 buckets to add or remove from the exclusion list defined by the classification scope.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            s3 (capo_macie2.types.s3_classification_scope_update.S3ClassificationScopeUpdate, optional): <p>The S3 buckets to add or remove from the exclusion list defined by the classification scope.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -4957,13 +4957,13 @@ class AsyncMacie2Client:
         """<p>Updates the criteria and other settings for a findings filter.</p>
 
         Args:
-            action: <p>The action to perform on findings that match the filter criteria (findingCriteria). Valid values are: ARCHIVE, suppress (automatically archive) the findings; and, NOOP, don't perform any action on the findings.</p>
-            client_token: <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
-            description: <p>A custom description of the filter. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a filter. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            finding_criteria: <p>The criteria to use to filter findings.</p>
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            name: <p>A custom name for the filter. The name must contain at least 3 characters and can contain as many as 64 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a filter. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
-            position: <p>The position of the filter in the list of saved filters on the Amazon Macie console. This value also determines the order in which the filter is applied to findings, relative to other filters that are also applied to the findings.</p>
+            action (capo_macie2.types.findings_filter_action.FindingsFilterAction, optional): <p>The action to perform on findings that match the filter criteria (findingCriteria). Valid values are: ARCHIVE, suppress (automatically archive) the findings; and, NOOP, don't perform any action on the findings.</p>
+            client_token (str, optional): <p>A unique, case-sensitive token that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>A custom description of the filter. The description can contain as many as 512 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the description of a filter. Other users of your account might be able to see this description, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            finding_criteria (capo_macie2.types.finding_criteria.FindingCriteria, optional): <p>The criteria to use to filter findings.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            name (str, optional): <p>A custom name for the filter. The name must contain at least 3 characters and can contain as many as 64 characters.</p> <p>We strongly recommend that you avoid including any sensitive data in the name of a filter. Other users of your account might be able to see this name, depending on the actions that they're allowed to perform in Amazon Macie.</p>
+            position (int, optional): <p>The position of the filter in the list of saved filters on the Amazon Macie console. This value also determines the order in which the filter is applied to findings, relative to other filters that are also applied to the findings.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5031,8 +5031,8 @@ class AsyncMacie2Client:
         """<p>Suspends or re-enables Amazon Macie, or updates the configuration settings for a Macie account.</p>
 
         Args:
-            finding_publishing_frequency: <p>Specifies how often to publish updates to policy findings for the account. This includes publishing updates to Security Hub and Amazon EventBridge (formerly Amazon CloudWatch Events).</p>
-            status: <p>Specifies a new status for the account. Valid values are: ENABLED, resume all Amazon Macie activities for the account; and, PAUSED, suspend all Macie activities for the account.</p>
+            finding_publishing_frequency (capo_macie2.types.finding_publishing_frequency.FindingPublishingFrequency, optional): <p>Specifies how often to publish updates to policy findings for the account. This includes publishing updates to Security Hub and Amazon EventBridge (formerly Amazon CloudWatch Events).</p>
+            status (capo_macie2.types.macie_status.MacieStatus, optional): <p>Specifies a new status for the account. Valid values are: ENABLED, resume all Amazon Macie activities for the account; and, PAUSED, suspend all Macie activities for the account.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5087,8 +5087,8 @@ class AsyncMacie2Client:
         """<p>Enables an Amazon Macie administrator to suspend or re-enable Macie for a member account.</p>
 
         Args:
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            status: <p>Specifies the new status for the account. Valid values are: ENABLED, resume all Amazon Macie activities for the account; and, PAUSED, suspend all Macie activities for the account.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            status (capo_macie2.types.macie_status.MacieStatus, optional): <p>Specifies the new status for the account. Valid values are: ENABLED, resume all Amazon Macie activities for the account; and, PAUSED, suspend all Macie activities for the account.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5142,7 +5142,7 @@ class AsyncMacie2Client:
         """<p>Updates the Amazon Macie configuration settings for an organization in Organizations.</p>
 
         Args:
-            auto_enable: <p>Specifies whether to enable Amazon Macie automatically for accounts that are added to the organization in Organizations.</p>
+            auto_enable (bool, optional): <p>Specifies whether to enable Amazon Macie automatically for accounts that are added to the organization in Organizations.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5197,8 +5197,8 @@ class AsyncMacie2Client:
         """<p>Updates the sensitivity score for an S3 bucket.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
-            sensitivity_score_override: <p>The new sensitivity score for the bucket. Valid values are: 100, assign the maximum score and apply the <i>Sensitive</i> label to the bucket; and, null (empty), assign a score that Amazon Macie calculates automatically after you submit the request.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
+            sensitivity_score_override (int, optional): <p>The new sensitivity score for the bucket. Valid values are: 100, assign the maximum score and apply the <i>Sensitive</i> label to the bucket; and, null (empty), assign a score that Amazon Macie calculates automatically after you submit the request.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5254,8 +5254,8 @@ class AsyncMacie2Client:
         """<p>Updates the sensitivity scoring settings for an S3 bucket.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
-            suppress_data_identifiers: <p>An array of objects, one for each custom data identifier or managed data identifier that detected a type of sensitive data to exclude from the bucket's score. To include all sensitive data types in the score, don't specify any values for this array.</p>
+            resource_arn (str, optional): <p>The Amazon Resource Name (ARN) of the S3 bucket that the request applies to.</p>
+            suppress_data_identifiers (list[capo_macie2.types.suppress_data_identifier.SuppressDataIdentifier], optional): <p>An array of objects, one for each custom data identifier or managed data identifier that detected a type of sensitive data to exclude from the bucket's score. To include all sensitive data types in the score, don't specify any values for this array.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5313,8 +5313,8 @@ class AsyncMacie2Client:
         """<p>Updates the status and configuration settings for retrieving occurrences of sensitive data reported by findings.</p>
 
         Args:
-            configuration: <p>The KMS key to use to encrypt the sensitive data, and the status of the configuration for the Amazon Macie account.</p>
-            retrieval_configuration: <p>The access method and settings to use when retrieving the sensitive data.</p>
+            configuration (capo_macie2.types.reveal_configuration.RevealConfiguration, optional): <p>The KMS key to use to encrypt the sensitive data, and the status of the configuration for the Amazon Macie account.</p>
+            retrieval_configuration (capo_macie2.types.update_retrieval_configuration.UpdateRetrievalConfiguration, optional): <p>The access method and settings to use when retrieving the sensitive data.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>
@@ -5372,10 +5372,10 @@ class AsyncMacie2Client:
         """<p>Updates the settings for the sensitivity inspection template for an account.</p>
 
         Args:
-            description: <p>A custom description of the template. The description can contain as many as 200 characters.</p>
-            excludes: <p>The managed data identifiers to explicitly exclude (not use) when performing automated sensitive data discovery.</p> <p>To exclude an allow list or custom data identifier that's currently included by the template, update the values for the SensitivityInspectionTemplateIncludes.allowListIds and SensitivityInspectionTemplateIncludes.customDataIdentifierIds properties, respectively.</p>
-            id: <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
-            includes: <p>The allow lists, custom data identifiers, and managed data identifiers to explicitly include (use) when performing automated sensitive data discovery.</p>
+            description (str, optional): <p>A custom description of the template. The description can contain as many as 200 characters.</p>
+            excludes (capo_macie2.types.sensitivity_inspection_template_excludes.SensitivityInspectionTemplateExcludes, optional): <p>The managed data identifiers to explicitly exclude (not use) when performing automated sensitive data discovery.</p> <p>To exclude an allow list or custom data identifier that's currently included by the template, update the values for the SensitivityInspectionTemplateIncludes.allowListIds and SensitivityInspectionTemplateIncludes.customDataIdentifierIds properties, respectively.</p>
+            id (str): <p>The unique identifier for the Amazon Macie resource that the request applies to.</p>
+            includes (capo_macie2.types.sensitivity_inspection_template_includes.SensitivityInspectionTemplateIncludes, optional): <p>The allow lists, custom data identifiers, and managed data identifiers to explicitly include (use) when performing automated sensitive data discovery.</p>
 
         Raises:
             capo_macie2.errors.access_denied_exception.AccessDeniedException: <p>Provides information about an error that occurred due to insufficient access to a specified resource.</p>

@@ -48,7 +48,7 @@ class RasterDataCollection:
         """<p>Use this operation to get details of a specific raster data collection.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -100,8 +100,8 @@ class RasterDataCollection:
         """<p>Use this operation to get raster data collections.</p>
 
         Args:
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The total number of items to return.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The total number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -179,9 +179,9 @@ class RasterDataCollection:
         """<p>Allows you run image query on a specific raster data collection to get a list of the satellite imagery matching the selected filters.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
-            raster_data_collection_query: <p>RasterDataCollectionQuery consisting of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_AreaOfInterest.html">AreaOfInterest(AOI)</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_PropertyFilter.html">PropertyFilters</a> and <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_TimeRangeFilterInput.html">TimeRangeFilterInput</a> used in <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_SearchRasterDataCollection.html">SearchRasterDataCollection</a>.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
+            raster_data_collection_query (capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput): <p>RasterDataCollectionQuery consisting of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_AreaOfInterest.html">AreaOfInterest(AOI)</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_PropertyFilter.html">PropertyFilters</a> and <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_TimeRangeFilterInput.html">TimeRangeFilterInput</a> used in <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_SearchRasterDataCollection.html">SearchRasterDataCollection</a>.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -261,7 +261,7 @@ class AsyncRasterDataCollection:
         """<p>Use this operation to get details of a specific raster data collection.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -314,8 +314,8 @@ class AsyncRasterDataCollection:
         """<p>Use this operation to get raster data collections.</p>
 
         Args:
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
-            max_results: <p>The total number of items to return.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            max_results (int, optional): <p>The total number of items to return.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -394,9 +394,9 @@ class AsyncRasterDataCollection:
         """<p>Allows you run image query on a specific raster data collection to get a list of the satellite imagery matching the selected filters.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
-            raster_data_collection_query: <p>RasterDataCollectionQuery consisting of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_AreaOfInterest.html">AreaOfInterest(AOI)</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_PropertyFilter.html">PropertyFilters</a> and <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_TimeRangeFilterInput.html">TimeRangeFilterInput</a> used in <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_SearchRasterDataCollection.html">SearchRasterDataCollection</a>.</p>
-            next_token: <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the raster data collection.</p>
+            raster_data_collection_query (capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput): <p>RasterDataCollectionQuery consisting of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_AreaOfInterest.html">AreaOfInterest(AOI)</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_PropertyFilter.html">PropertyFilters</a> and <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_TimeRangeFilterInput.html">TimeRangeFilterInput</a> used in <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_geospatial_SearchRasterDataCollection.html">SearchRasterDataCollection</a>.</p>
+            next_token (str, optional): <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
 
         Raises:
             capo_sagemaker_geospatial.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

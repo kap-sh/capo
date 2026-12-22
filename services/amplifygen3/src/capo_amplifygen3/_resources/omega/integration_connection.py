@@ -53,8 +53,8 @@ class IntegrationConnection:
         """<p>Creates a connection between an integration configuration and an environment.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
+            environment_arn (str): <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -105,7 +105,7 @@ class IntegrationConnection:
         """<p>Retrieves an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -154,7 +154,7 @@ class IntegrationConnection:
         """<p>Deletes an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -210,10 +210,10 @@ class IntegrationConnection:
         """<p>Returns a list of the integration connections.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            integration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the integration.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -273,8 +273,8 @@ class AsyncIntegrationConnection:
         """<p>Creates a connection between an integration configuration and an environment.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
+            environment_arn (str): <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -326,7 +326,7 @@ class AsyncIntegrationConnection:
         """<p>Retrieves an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -376,7 +376,7 @@ class AsyncIntegrationConnection:
         """<p>Deletes an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -433,10 +433,10 @@ class AsyncIntegrationConnection:
         """<p>Returns a list of the integration connections.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            integration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the integration.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

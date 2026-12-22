@@ -73,13 +73,13 @@ class SessionResource:
         """<p>Creates and starts a new session on the specified application. The application must be in the <code>STARTED</code> state or have <code>AutoStart</code> enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later.</p>
 
         Args:
-            application_id: <p>The ID of the application on which to start the session.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the successful response without performing the operation again.</p>
-            execution_role_arn: <p>The execution role ARN for the session. Amazon EMR Serverless uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
-            configuration_overrides: <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
-            tags: <p>The tags to assign to the session.</p>
-            idle_timeout_minutes: <p>The idle timeout in minutes for the session. After the session remains idle for this duration, Amazon EMR Serverless automatically terminates it.</p>
-            name: <p>The optional name for the session.</p>
+            application_id (str): <p>The ID of the application on which to start the session.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the successful response without performing the operation again.</p>
+            execution_role_arn (str): <p>The execution role ARN for the session. Amazon EMR Serverless uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
+            configuration_overrides (capo_emr_serverless.types.session_configuration_overrides.SessionConfigurationOverrides, optional): <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the session.</p>
+            idle_timeout_minutes (int, optional): <p>The idle timeout in minutes for the session. After the session remains idle for this duration, Amazon EMR Serverless automatically terminates it.</p>
+            name (str, optional): <p>The optional name for the session.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -151,8 +151,8 @@ class SessionResource:
         """<p>Displays detailed information about a session.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -213,8 +213,8 @@ class SessionResource:
         """<p>Terminates the specified session. After you terminate a session, it enters the <code>TERMINATING</code> state and then the <code>TERMINATED</code> state. You can still access the Spark History Server for a terminated session through the <code>GetResourceDashboard</code> operation.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session to terminate.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session to terminate.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -269,12 +269,12 @@ class SessionResource:
         """<p>Lists sessions for the specified application. You can filter sessions by state and creation time.</p>
 
         Args:
-            application_id: <p>The ID of the application to list sessions for.</p>
-            next_token: <p>The token for the next set of session results.</p>
-            max_results: <p>The maximum number of sessions to return in each page of results.</p>
-            states: <p>An optional filter for session states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
-            created_at_after: <p>The lower bound of the option to filter by creation date and time.</p>
-            created_at_before: <p>The upper bound of the option to filter by creation date and time.</p>
+            application_id (str): <p>The ID of the application to list sessions for.</p>
+            next_token (str, optional): <p>The token for the next set of session results.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in each page of results.</p>
+            states (list[str], optional): <p>An optional filter for session states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            created_at_after (datetime.datetime, optional): <p>The lower bound of the option to filter by creation date and time.</p>
+            created_at_before (datetime.datetime, optional): <p>The upper bound of the option to filter by creation date and time.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -332,8 +332,8 @@ class SessionResource:
         """<p>Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -408,13 +408,13 @@ class AsyncSessionResource:
         """<p>Creates and starts a new session on the specified application. The application must be in the <code>STARTED</code> state or have <code>AutoStart</code> enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later.</p>
 
         Args:
-            application_id: <p>The ID of the application on which to start the session.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the successful response without performing the operation again.</p>
-            execution_role_arn: <p>The execution role ARN for the session. Amazon EMR Serverless uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
-            configuration_overrides: <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
-            tags: <p>The tags to assign to the session.</p>
-            idle_timeout_minutes: <p>The idle timeout in minutes for the session. After the session remains idle for this duration, Amazon EMR Serverless automatically terminates it.</p>
-            name: <p>The optional name for the session.</p>
+            application_id (str): <p>The ID of the application on which to start the session.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the successful response without performing the operation again.</p>
+            execution_role_arn (str): <p>The execution role ARN for the session. Amazon EMR Serverless uses this role to access Amazon Web Services resources on your behalf during session execution.</p>
+            configuration_overrides (capo_emr_serverless.types.session_configuration_overrides.SessionConfigurationOverrides, optional): <p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the session.</p>
+            idle_timeout_minutes (int, optional): <p>The idle timeout in minutes for the session. After the session remains idle for this duration, Amazon EMR Serverless automatically terminates it.</p>
+            name (str, optional): <p>The optional name for the session.</p>
 
         Raises:
             capo_emr_serverless.errors.conflict_exception.ConflictException: <p>The request could not be processed because of conflict in the current state of the resource.</p>
@@ -487,8 +487,8 @@ class AsyncSessionResource:
         """<p>Displays detailed information about a session.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -550,8 +550,8 @@ class AsyncSessionResource:
         """<p>Terminates the specified session. After you terminate a session, it enters the <code>TERMINATING</code> state and then the <code>TERMINATED</code> state. You can still access the Spark History Server for a terminated session through the <code>GetResourceDashboard</code> operation.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session to terminate.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session to terminate.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -607,12 +607,12 @@ class AsyncSessionResource:
         """<p>Lists sessions for the specified application. You can filter sessions by state and creation time.</p>
 
         Args:
-            application_id: <p>The ID of the application to list sessions for.</p>
-            next_token: <p>The token for the next set of session results.</p>
-            max_results: <p>The maximum number of sessions to return in each page of results.</p>
-            states: <p>An optional filter for session states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
-            created_at_after: <p>The lower bound of the option to filter by creation date and time.</p>
-            created_at_before: <p>The upper bound of the option to filter by creation date and time.</p>
+            application_id (str): <p>The ID of the application to list sessions for.</p>
+            next_token (str, optional): <p>The token for the next set of session results.</p>
+            max_results (int, optional): <p>The maximum number of sessions to return in each page of results.</p>
+            states (list[str], optional): <p>An optional filter for session states. Note that if this filter contains multiple states, the resulting list will be grouped by the state.</p>
+            created_at_after (datetime.datetime, optional): <p>The lower bound of the option to filter by creation date and time.</p>
+            created_at_before (datetime.datetime, optional): <p>The upper bound of the option to filter by creation date and time.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>
@@ -671,8 +671,8 @@ class AsyncSessionResource:
         """<p>Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.</p>
 
         Args:
-            application_id: <p>The ID of the application that the session belongs to.</p>
-            session_id: <p>The ID of the session.</p>
+            application_id (str): <p>The ID of the application that the session belongs to.</p>
+            session_id (str): <p>The ID of the session.</p>
 
         Raises:
             capo_emr_serverless.errors.internal_server_exception.InternalServerException: <p>Request processing failed because of an error or failure with the service.</p>

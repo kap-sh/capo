@@ -680,10 +680,10 @@ class IoTSiteWiseClient:
         """<p>Associates a child asset with the given parent asset through a hierarchy defined in the parent asset's model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/add-associated-assets.html">Associating assets</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_id: <p>The ID of the parent asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            hierarchy_id: <p>The ID of a hierarchy in the parent asset's model. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.) Hierarchies allow different groupings of assets to be formed that all come from the same asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            child_asset_id: <p>The ID of the child asset to be associated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_id (str): <p>The ID of the parent asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            hierarchy_id (str): <p>The ID of a hierarchy in the parent asset's model. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.) Hierarchies allow different groupings of assets to be formed that all come from the same asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            child_asset_id (str): <p>The ID of the child asset to be associated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -742,10 +742,10 @@ class IoTSiteWiseClient:
         """<p>Associates a time series (data stream) with an asset property.</p>
 
         Args:
-            alias: <p>The alias that identifies the time series.</p>
-            asset_id: <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            alias (str): <p>The alias that identifies the time series.</p>
+            asset_id (str): <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str): <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -802,10 +802,10 @@ class IoTSiteWiseClient:
         """<p>Associates a batch of data segments with a curated dataset. Data segments are time-bounded slices of time series data selected from source session datasets. Data segments that belong to the same time series can't overlap in time, regardless of which dataset they belong to.</p>
 
         Args:
-            dataset_id: <p>The ID of the curated dataset to associate data segments with.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            associate_data_segment_entries: <p>The list of data segment entries to associate with the dataset.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            dataset_id (str): <p>The ID of the curated dataset to associate data segments with.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset.</p>
+            associate_data_segment_entries (list[capo_iotsitewise.types.associate_data_segment_entry.AssociateDataSegmentEntry]): <p>The list of data segment entries to associate with the dataset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -864,9 +864,9 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Associates a group (batch) of assets with an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project to which to associate the assets.</p>
-            asset_ids: <p>The IDs of the assets to be associated to the project.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            project_id (str): <p>The ID of the project to which to associate the assets.</p>
+            asset_ids (list[str]): <p>The IDs of the assets to be associated to the project.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -924,10 +924,10 @@ class IoTSiteWiseClient:
         """<p>Deletes a batch of data segments from a session dataset. Deleting a data segment deletes the underlying time series data for the segment's time range.</p>
 
         Args:
-            dataset_id: <p>The ID of the session dataset from which to delete data segments.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            delete_data_segment_entries: <p>The list of data segment entries to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            dataset_id (str): <p>The ID of the session dataset from which to delete data segments.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset.</p>
+            delete_data_segment_entries (list[capo_iotsitewise.types.delete_data_segment_entry.DeleteDataSegmentEntry]): <p>The list of data segment entries to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -986,10 +986,10 @@ class IoTSiteWiseClient:
         """<p>Disassociates a batch of data segments from a curated dataset. Disassociating a data segment doesn't delete the underlying data in the source session dataset.</p>
 
         Args:
-            dataset_id: <p>The ID of the curated dataset to disassociate data segments from.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            disassociate_data_segment_entries: <p>The list of data segment entries to disassociate from the dataset.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            dataset_id (str): <p>The ID of the curated dataset to disassociate data segments from.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset.</p>
+            disassociate_data_segment_entries (list[capo_iotsitewise.types.disassociate_data_segment_entry.DisassociateDataSegmentEntry]): <p>The list of data segment entries to disassociate from the dataset.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -1048,9 +1048,9 @@ class IoTSiteWiseClient:
         """<p>Disassociates a group (batch) of assets from an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project from which to disassociate the assets.</p>
-            asset_ids: <p>The IDs of the assets to be disassociated from the project.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            project_id (str): <p>The ID of the project from which to disassociate the assets.</p>
+            asset_ids (list[str]): <p>The IDs of the assets to be disassociated from the project.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -1106,9 +1106,9 @@ class IoTSiteWiseClient:
         """<p>Gets aggregated values (for example, average, minimum, and maximum) for one or more asset properties. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#aggregates">Querying aggregates</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            entries: <p>The list of asset property aggregate entries for the batch get request. You can specify up to 16 entries per request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 1 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 4000.</p> </li> </ul>
+            entries (list[capo_iotsitewise.types.batch_get_asset_property_aggregates_entry.BatchGetAssetPropertyAggregatesEntry]): <p>The list of asset property aggregate entries for the batch get request. You can specify up to 16 entries per request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 1 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 4000.</p> </li> </ul>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -1185,8 +1185,8 @@ class IoTSiteWiseClient:
         """<p>Gets the current value for one or more asset properties. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#current-values">Querying current values</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            entries: <p>The list of asset property value entries for the batch get request. You can specify up to 128 entries per request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            entries (list[capo_iotsitewise.types.batch_get_asset_property_value_entry.BatchGetAssetPropertyValueEntry]): <p>The list of asset property value entries for the batch get request. You can specify up to 128 entries per request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -1260,9 +1260,9 @@ class IoTSiteWiseClient:
         """<p>Gets the historical values for one or more asset properties. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#historical-values">Querying historical values</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            entries: <p>The list of asset property historical value entries for the batch get request. You can specify up to 16 entries per request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 4 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 20000.</p> </li> </ul>
+            entries (list[capo_iotsitewise.types.batch_get_asset_property_value_history_entry.BatchGetAssetPropertyValueHistoryEntry]): <p>The list of asset property historical value entries for the batch get request. You can specify up to 16 entries per request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 4 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 20000.</p> </li> </ul>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -1341,8 +1341,8 @@ class IoTSiteWiseClient:
         """<p>Sends a list of asset property values to IoT SiteWise. Each value is a timestamp-quality-value (TQV) data point. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/ingest-api.html">Ingesting data using the API</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>To identify an asset property, you must specify one of the following:</p> <ul> <li> <p>The <code>assetId</code> and <code>propertyId</code> of an asset property.</p> </li> <li> <p>A <code>propertyAlias</code>, which is a data stream alias (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). To define an asset property's alias, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html">UpdateAssetProperty</a>.</p> </li> </ul> <important> <p>With respect to Unix epoch time, IoT SiteWise accepts only TQVs that have a timestamp of no more than 7 days in the past and no more than 10 minutes in the future. IoT SiteWise rejects timestamps outside of the inclusive range of [-7 days, +10 minutes] and returns a <code>TimestampOutOfRangeException</code> error.</p> <p>For each asset property, IoT SiteWise overwrites TQVs with duplicate timestamps unless the newer TQV has a different quality. For example, if you store a TQV <code>{T1, GOOD, V1}</code>, then storing <code>{T1, GOOD, V2}</code> replaces the existing TQV.</p> </important> <p>IoT SiteWise authorizes access to each <code>BatchPutAssetPropertyValue</code> entry individually. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-batchputassetpropertyvalue-action">BatchPutAssetPropertyValue authorization</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            enable_partial_entry_processing: <p>This setting enables partial ingestion at entry-level. If set to <code>true</code>, we ingest all TQVs not resulting in an error. If set to <code>false</code>, an invalid TQV fails ingestion of the entire entry that contains it.</p>
-            entries: <p>The list of asset property value entries for the batch put request. You can specify up to 10 entries per request.</p>
+            enable_partial_entry_processing (bool, optional): <p>This setting enables partial ingestion at entry-level. If set to <code>true</code>, we ingest all TQVs not resulting in an error. If set to <code>false</code>, an invalid TQV fails ingestion of the entire entry that contains it.</p>
+            entries (list[capo_iotsitewise.types.put_asset_property_value_entry.PutAssetPropertyValueEntry]): <p>The list of asset property value entries for the batch put request. You can specify up to 10 entries per request.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -1396,8 +1396,8 @@ class IoTSiteWiseClient:
         """<p>Cancels a running or pending enrichment job. This is an idempotent operation—calling it multiple times with the same jobId is safe and returns the current status.</p> <h2>Behavior</h2> <ul> <li>Jobs in PENDING or RUNNING status transition to CANCELLED</li> <li>Jobs in RUNNING state may not be cancellable once they have progressed to certain processing stages</li> <li>Jobs already in terminal states (COMPLETED, FAILED, TIMED_OUT) cannot be cancelled; the operation returns a ConflictingOperationException</li> <li>Cancelling an already-CANCELLED job is a no-op and returns the current status (idempotent behavior)</li> <li>The API responds immediately after recording the cancellation</li> <li>Cleanup of job resources happens asynchronously in the background</li> </ul> <h2>When to Cancel</h2> <p>Cancel a job when:</p> <ul> <li>The job is taking longer than expected</li> <li>The job was created with incorrect parameters</li> <li>You no longer need the results</li> </ul> <h2>Idempotency</h2> <p>You can safely retry cancellation requests. Calling CancelEnrichmentJob multiple times for the same job returns the current status without error as long as the job is not in a terminal state other than CANCELLED.</p>
 
         Args:
-            workspace_name: <p>The name of the IoT SiteWise workspace containing the enrichment job to cancel.</p>
-            job_id: <p>The unique identifier of the enrichment job to cancel. This is the jobId returned by CreateEnrichmentJob.</p>
+            workspace_name (str): <p>The name of the IoT SiteWise workspace containing the enrichment job to cancel.</p>
+            job_id (str): <p>The unique identifier of the enrichment job to cancel. This is the jobId returned by CreateEnrichmentJob.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1454,10 +1454,10 @@ class IoTSiteWiseClient:
         """<p>Cancels a pipeline execution in the specified workspace. If the execution is not in a terminal state (such as NOT_STARTED or RUNNING), it transitions to CANCELLING and asynchronously to CANCELLED. This operation is idempotent: calling it on an execution that is already CANCELLING or CANCELLED returns success with the current state. Calling it on a terminal execution (SUCCEEDED or FAILED) returns a conflict error. You can optionally provide a reason; it is returned in the stateDetails field when you describe the execution.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            pipeline_execution_id: <p>The unique identifier of the pipeline execution.</p>
-            reason: <p>A message describing why the pipeline execution is being cancelled.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            pipeline_execution_id (str): <p>The unique identifier of the pipeline execution.</p>
+            reason (str, optional): <p>A message describing why the pipeline execution is being cancelled.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1512,8 +1512,8 @@ class IoTSiteWiseClient:
         """<p>Cancels a running query.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace associated with the query.</p>
-            query_id: <p>The unique identifier for the query execution to cancel.</p>
+            workspace_name (str): <p>The name of the workspace associated with the query.</p>
+            query_id (str): <p>The unique identifier for the query execution to cancel.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1570,11 +1570,11 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Creates an access policy that grants the specified identity (IAM Identity Center user, IAM Identity Center group, or IAM user) access to the specified IoT SiteWise Monitor portal or project resource.</p> <note> <p>Support for access policies that use an SSO Group as the identity is not supported at this time.</p> </note>
 
         Args:
-            access_policy_identity: <p>The identity for this access policy. Choose an IAM Identity Center user, an IAM Identity Center group, or an IAM user.</p>
-            access_policy_resource: <p>The IoT SiteWise Monitor resource for this access policy. Choose either a portal or a project.</p>
-            access_policy_permission: <p>The permission level for this access policy. Note that a project <code>ADMINISTRATOR</code> is also known as a project owner.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the access policy. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            access_policy_identity (capo_iotsitewise.types.identity.Identity): <p>The identity for this access policy. Choose an IAM Identity Center user, an IAM Identity Center group, or an IAM user.</p>
+            access_policy_resource (capo_iotsitewise.types.resource.Resource): <p>The IoT SiteWise Monitor resource for this access policy. Choose either a portal or a project.</p>
+            access_policy_permission (capo_iotsitewise.types.permission.Permission): <p>The permission level for this access policy. Note that a project <code>ADMINISTRATOR</code> is also known as a project owner.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the access policy. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -1637,12 +1637,12 @@ class IoTSiteWiseClient:
         """<p>Creates a new application for the workspace and IdC application provided</p>
 
         Args:
-            client_token: <p>Unique client token for idempotent request handling</p>
-            idc_instance_arn: <p>Identity Center Instance ARN to create the application in</p>
-            workspace_name: <p>Name of the workspace to associate with the underlying Application</p>
-            name: <p>Name of the application</p>
-            description: <p>Description of the application</p>
-            tags: <p>A list of key-value pairs that contain metadata for the application.</p>
+            client_token (str, optional): <p>Unique client token for idempotent request handling</p>
+            idc_instance_arn (str): <p>Identity Center Instance ARN to create the application in</p>
+            workspace_name (str): <p>Name of the workspace to associate with the underlying Application</p>
+            name (str): <p>Name of the application</p>
+            description (str, optional): <p>Description of the application</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the application.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -1714,13 +1714,13 @@ class IoTSiteWiseClient:
         """<p>Creates an asset from an existing asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-assets.html">Creating assets</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_name: <p>A friendly name for the asset.</p>
-            asset_model_id: <p>The ID of the asset model from which to create the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_id: <p>The ID to assign to the asset, if desired. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
-            asset_external_id: <p>An external ID to assign to the asset. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the asset. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_description: <p>A description for the asset.</p>
+            asset_name (str): <p>A friendly name for the asset.</p>
+            asset_model_id (str): <p>The ID of the asset model from which to create the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_id (str, optional): <p>The ID to assign to the asset, if desired. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
+            asset_external_id (str, optional): <p>An external ID to assign to the asset. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the asset. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_description (str, optional): <p>A description for the asset.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -1806,16 +1806,16 @@ class IoTSiteWiseClient:
         """<p>Creates an asset model from specified property and hierarchy definitions. You create assets from asset models. With asset models, you can easily create assets of the same type that have standardized definitions. Each asset created from a model inherits the asset model's property and hierarchy definitions. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/define-models.html">Defining asset models</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can create three types of asset models, <code>ASSET_MODEL</code>, <code>COMPONENT_MODEL</code>, or an <code>INTERFACE</code>.</p> <ul> <li> <p> <b>ASSET_MODEL</b> – (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.</p> </li> <li> <p> <b>COMPONENT_MODEL</b> – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model. </p> </li> <li> <p> <b>INTERFACE</b> – An interface is a type of model that defines a standard structure that can be applied to different asset models.</p> </li> </ul>
 
         Args:
-            asset_model_name: <p>A unique name for the asset model.</p>
-            asset_model_type: <p>The type of asset model.</p> <ul> <li> <p> <b>ASSET_MODEL</b> – (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.</p> </li> <li> <p> <b>COMPONENT_MODEL</b> – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model. </p> </li> </ul>
-            asset_model_id: <p>The ID to assign to the asset model, if desired. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
-            asset_model_external_id: <p>An external ID to assign to the asset model. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_description: <p>A description for the asset model.</p>
-            asset_model_properties: <p>The property definitions of the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html">Asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_hierarchies: <p>The hierarchy definitions of the asset model. Each hierarchy specifies an asset model whose assets can be children of any other assets created from this asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 10 hierarchies per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_composite_models: <p>The composite models that are part of this asset model. It groups properties (such as attributes, measurements, transforms, and metrics) and child composite models that model parts of your industrial equipment. Each composite model has a type that defines the properties that the composite model supports. Use composite models to define alarms on this asset model.</p> <note> <p>When creating custom composite models, you need to use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html">CreateAssetModelCompositeModel</a>. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html">Creating custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p> </note>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_name (str): <p>A unique name for the asset model.</p>
+            asset_model_type (capo_iotsitewise.types.asset_model_type.AssetModelType, optional): <p>The type of asset model.</p> <ul> <li> <p> <b>ASSET_MODEL</b> – (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.</p> </li> <li> <p> <b>COMPONENT_MODEL</b> – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model. </p> </li> </ul>
+            asset_model_id (str, optional): <p>The ID to assign to the asset model, if desired. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
+            asset_model_external_id (str, optional): <p>An external ID to assign to the asset model. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_description (str, optional): <p>A description for the asset model.</p>
+            asset_model_properties (list[capo_iotsitewise.types.asset_model_property_definition.AssetModelPropertyDefinition], optional): <p>The property definitions of the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html">Asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_hierarchies (list[capo_iotsitewise.types.asset_model_hierarchy_definition.AssetModelHierarchyDefinition], optional): <p>The hierarchy definitions of the asset model. Each hierarchy specifies an asset model whose assets can be children of any other assets created from this asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 10 hierarchies per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_composite_models (list[capo_iotsitewise.types.asset_model_composite_model_definition.AssetModelCompositeModelDefinition], optional): <p>The composite models that are part of this asset model. It groups properties (such as attributes, measurements, transforms, and metrics) and child composite models that model parts of your industrial equipment. Each composite model has a type that defines the properties that the composite model supports. Use composite models to define alarms on this asset model.</p> <note> <p>When creating custom composite models, you need to use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html">CreateAssetModelCompositeModel</a>. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html">Creating custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p> </note>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -1911,19 +1911,19 @@ class IoTSiteWiseClient:
         """<p>Creates a custom composite model from specified property and hierarchy definitions. There are two types of custom composite models, <code>inline</code> and <code>component-model-based</code>. </p> <p>Use component-model-based custom composite models to define standard, reusable components. A component-model-based custom composite model consists of a name, a description, and the ID of the component model it references. A component-model-based custom composite model has no properties of its own; its referenced component model provides its associated properties to any created assets. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html">Custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>Use inline custom composite models to organize the properties of an asset model. The properties of inline custom composite models are local to the asset model where they are included and can't be used to create multiple assets.</p> <p>To create a component-model-based model, specify the <code>composedAssetModelId</code> of an existing asset model with <code>assetModelType</code> of <code>COMPONENT_MODEL</code>.</p> <p>To create an inline model, specify the <code>assetModelCompositeModelProperties</code> and don't include an <code>composedAssetModelId</code>.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model this composite model is a part of.</p>
-            asset_model_composite_model_external_id: <p>An external ID to assign to the composite model.</p> <p>If the composite model is a derived composite model, or one nested inside a component model, you can only set the external ID using <code>UpdateAssetModelCompositeModel</code> and specifying the derived ID of the model or property from the created model it's a part of.</p>
-            parent_asset_model_composite_model_id: <p>The ID of the parent composite model in this asset model relationship.</p>
-            asset_model_composite_model_id: <p>The ID of the composite model. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
-            asset_model_composite_model_description: <p>A description for the composite model.</p>
-            asset_model_composite_model_name: <p>A unique name for the composite model.</p>
-            asset_model_composite_model_type: <p>The composite model type. Valid values are <code>AWS/ALARM</code>, <code>CUSTOM</code>, or <code> AWS/L4E_ANOMALY</code>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            composed_asset_model_id: <p>The ID of a component model which is reused to create this composite model.</p>
-            asset_model_composite_model_properties: <p>The property definitions of the composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html#inline-composite-models"> Inline custom composite models</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_match: <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The create request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_none_match: <p>Accepts <b>*</b> to reject the create request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
-            match_for_version_type: <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the create operation.</p>
+            asset_model_id (str): <p>The ID of the asset model this composite model is a part of.</p>
+            asset_model_composite_model_external_id (str, optional): <p>An external ID to assign to the composite model.</p> <p>If the composite model is a derived composite model, or one nested inside a component model, you can only set the external ID using <code>UpdateAssetModelCompositeModel</code> and specifying the derived ID of the model or property from the created model it's a part of.</p>
+            parent_asset_model_composite_model_id (str, optional): <p>The ID of the parent composite model in this asset model relationship.</p>
+            asset_model_composite_model_id (str, optional): <p>The ID of the composite model. IoT SiteWise automatically generates a unique ID for you, so this parameter is never required. However, if you prefer to supply your own ID instead, you can specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
+            asset_model_composite_model_description (str, optional): <p>A description for the composite model.</p>
+            asset_model_composite_model_name (str): <p>A unique name for the composite model.</p>
+            asset_model_composite_model_type (str): <p>The composite model type. Valid values are <code>AWS/ALARM</code>, <code>CUSTOM</code>, or <code> AWS/L4E_ANOMALY</code>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            composed_asset_model_id (str, optional): <p>The ID of a component model which is reused to create this composite model.</p>
+            asset_model_composite_model_properties (list[capo_iotsitewise.types.asset_model_property_definition.AssetModelPropertyDefinition], optional): <p>The property definitions of the composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html#inline-composite-models"> Inline custom composite models</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_match (str, optional): <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The create request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_none_match (str, optional): <p>Accepts <b>*</b> to reject the create request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
+            match_for_version_type (capo_iotsitewise.types.asset_model_version_type.AssetModelVersionType, optional): <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the create operation.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -2022,15 +2022,15 @@ class IoTSiteWiseClient:
         """<p>Defines a job to ingest data to IoT SiteWise from Amazon S3. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/CreateBulkImportJob.html">Create a bulk import job (CLI)</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <important> <p>Before you create a bulk import job that ingests data into time series outside of a workspace, you must enable IoT SiteWise warm tier or IoT SiteWise cold tier. For more information about how to configure storage settings, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_PutStorageConfiguration.html">PutStorageConfiguration</a>. This requirement doesn't apply to bulk import jobs that ingest data into a session dataset in a workspace (jobs that specify a <code>workspaceName</code> and <code>datasetId</code>). Those jobs don't use IoT SiteWise warm or cold tier storage.</p> <p>Bulk import is designed to store historical data to IoT SiteWise.</p> <ul> <li> <p>Newly ingested data in the hot tier triggers notifications and computations.</p> </li> <li> <p>After data moves from the hot tier to the warm or cold tier based on retention settings, it does not trigger computations or notifications.</p> </li> <li> <p>Data older than 7 days does not trigger computations or notifications.</p> </li> </ul> </important>
 
         Args:
-            job_name: <p>The unique name that helps identify the job request.</p>
-            job_role_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the IAM role that allows IoT SiteWise to read Amazon S3 data.</p>
-            files: <p>The files in the specified Amazon S3 bucket that contain your data. You can specify up to 100 files for each bulk import job. Each file supports the following size limits:</p> <ul> <li> <p>Parquet files – Up to 256 MiB.</p> </li> <li> <p>Other file formats – Up to 5 GiB.</p> </li> </ul>
-            error_report_location: <p>The Amazon S3 destination where errors associated with the job creation request are saved.</p>
-            job_configuration: <p>Contains the configuration information of a job, such as the file format used to save data in Amazon S3.</p>
-            adaptive_ingestion: <p>If set to true, ingest new data into IoT SiteWise storage. Measurements with notifications, metrics and transforms are computed. If set to false, historical data is ingested into IoT SiteWise as is.</p>
-            delete_files_after_import: <p>If set to true, your data files is deleted from S3, after ingestion into IoT SiteWise storage.</p>
-            dataset_id: <p>The ID of the session dataset to ingest data into. Specify this field, together with <code>workspaceName</code>, to ingest data into a session dataset in a workspace.</p>
-            workspace_name: <p>The name of the workspace that contains the session dataset. Specify this field together with <code>datasetId</code>.</p>
+            job_name (str): <p>The unique name that helps identify the job request.</p>
+            job_role_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the IAM role that allows IoT SiteWise to read Amazon S3 data.</p>
+            files (list[capo_iotsitewise.types.file.File]): <p>The files in the specified Amazon S3 bucket that contain your data. You can specify up to 100 files for each bulk import job. Each file supports the following size limits:</p> <ul> <li> <p>Parquet files – Up to 256 MiB.</p> </li> <li> <p>Other file formats – Up to 5 GiB.</p> </li> </ul>
+            error_report_location (capo_iotsitewise.types.error_report_location.ErrorReportLocation): <p>The Amazon S3 destination where errors associated with the job creation request are saved.</p>
+            job_configuration (capo_iotsitewise.types.job_configuration.JobConfiguration, optional): <p>Contains the configuration information of a job, such as the file format used to save data in Amazon S3.</p>
+            adaptive_ingestion (bool, optional): <p>If set to true, ingest new data into IoT SiteWise storage. Measurements with notifications, metrics and transforms are computed. If set to false, historical data is ingested into IoT SiteWise as is.</p>
+            delete_files_after_import (bool, optional): <p>If set to true, your data files is deleted from S3, after ingestion into IoT SiteWise storage.</p>
+            dataset_id (str, optional): <p>The ID of the session dataset to ingest data into. Specify this field, together with <code>workspaceName</code>, to ingest data into a session dataset in a workspace.</p>
+            workspace_name (str, optional): <p>The name of the workspace that contains the session dataset. Specify this field together with <code>datasetId</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -2103,12 +2103,12 @@ class IoTSiteWiseClient:
         """<p>Create a computation model with a configuration and data binding.</p>
 
         Args:
-            computation_model_name: <p>The name of the computation model.</p>
-            computation_model_description: <p>The description of the computation model.</p>
-            computation_model_configuration: <p>The configuration for the computation model.</p>
-            computation_model_data_binding: <p>The data binding for the computation model. Key is a variable name defined in configuration. Value is a <code>ComputationModelDataBindingValue</code> referenced by the variable.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the asset. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            computation_model_name (str): <p>The name of the computation model.</p>
+            computation_model_description (str, optional): <p>The description of the computation model.</p>
+            computation_model_configuration (capo_iotsitewise.types.computation_model_configuration.ComputationModelConfiguration): <p>The configuration for the computation model.</p>
+            computation_model_data_binding (dict[str, capo_iotsitewise.types.computation_model_data_binding_value.ComputationModelDataBindingValue]): <p>The data binding for the computation model. Key is a variable name defined in configuration. Value is a <code>ComputationModelDataBindingValue</code> referenced by the variable.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the asset. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -2177,12 +2177,12 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Creates a dashboard in an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project in which to create the dashboard.</p>
-            dashboard_name: <p>A friendly name for the dashboard.</p>
-            dashboard_description: <p>A description for the dashboard.</p>
-            dashboard_definition: <p>The dashboard definition specified in a JSON literal.</p> <ul> <li> <p>IoT SiteWise Monitor (Classic) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html">Create dashboards (CLI)</a> </p> </li> <li> <p>IoT SiteWise Monitor (AI-aware) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html">Create dashboards (CLI)</a> </p> </li> </ul> <p>in the <i>IoT SiteWise User Guide</i> </p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the dashboard. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            project_id (str): <p>The ID of the project in which to create the dashboard.</p>
+            dashboard_name (str): <p>A friendly name for the dashboard.</p>
+            dashboard_description (str, optional): <p>A description for the dashboard.</p>
+            dashboard_definition (str): <p>The dashboard definition specified in a JSON literal.</p> <ul> <li> <p>IoT SiteWise Monitor (Classic) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html">Create dashboards (CLI)</a> </p> </li> <li> <p>IoT SiteWise Monitor (AI-aware) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html">Create dashboards (CLI)</a> </p> </li> </ul> <p>in the <i>IoT SiteWise User Guide</i> </p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the dashboard. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -2259,16 +2259,16 @@ class IoTSiteWiseClient:
         """<p>Creates a dataset. Session and curated datasets are created in a workspace. A session dataset contains data segments of time series data, and a curated dataset curates data segments selected from source session datasets. A dataset that connects to an external datasource is created outside of a workspace.</p>
 
         Args:
-            dataset_id: <p>The ID of the dataset.</p>
-            dataset_name: <p>The name of the dataset.</p>
-            dataset_description: <p>A description about the dataset, and its functionality.</p>
-            dataset_type: <p>The type of dataset: a session dataset, a curated dataset, or a connection to an external datasource.</p>
-            dataset_config: <p>The configuration for the dataset.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset. Required for session and curated datasets. Omit this field for datasets that connect to an external datasource.</p>
-            metadata: <p>The metadata for the dataset, provided as key-value pairs.</p>
-            dataset_source: <p>The data source for the dataset.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the access policy. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            dataset_id (str, optional): <p>The ID of the dataset.</p>
+            dataset_name (str): <p>The name of the dataset.</p>
+            dataset_description (str, optional): <p>A description about the dataset, and its functionality.</p>
+            dataset_type (capo_iotsitewise.types.dataset_type_enum.DatasetTypeEnum, optional): <p>The type of dataset: a session dataset, a curated dataset, or a connection to an external datasource.</p>
+            dataset_config (capo_iotsitewise.types.dataset_config.DatasetConfig, optional): <p>The configuration for the dataset.</p>
+            workspace_name (str, optional): <p>The name of the workspace that contains the dataset. Required for session and curated datasets. Omit this field for datasets that connect to an external datasource.</p>
+            metadata (dict[str, str], optional): <p>The metadata for the dataset, provided as key-value pairs.</p>
+            dataset_source (capo_iotsitewise.types.dataset_source.DatasetSource): <p>The data source for the dataset.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the access policy. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -2346,12 +2346,12 @@ class IoTSiteWiseClient:
         """<p>Starts an asynchronous job that exports dataset and time-series data from a workspace to Amazon S3. The operation returns a jobId immediately; poll DescribeDatasetExportJob to track progress and ListDatasetExportJobs to enumerate a workspace's jobs.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace in which to create the dataset export job.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. The AWS SDKs and CLI populate this automatically.</p>
-            destination_s3_uri: <p>The S3 URI where output clips will be written.</p>
-            input: <p>The processing input source.</p>
-            job_name: <p>An optional name for the export job. When omitted, one will be created based on type of job and start time.</p>
-            error_report_location: <p>The location where the error report will be written on failure.</p>
+            workspace_name (str): <p>The name of the workspace in which to create the dataset export job.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. The AWS SDKs and CLI populate this automatically.</p>
+            destination_s3_uri (str): <p>The S3 URI where output clips will be written.</p>
+            input (capo_iotsitewise.types.processing_input.ProcessingInput): <p>The processing input source.</p>
+            job_name (str, optional): <p>An optional name for the export job. When omitted, one will be created based on type of job and start time.</p>
+            error_report_location (capo_iotsitewise.types.export_error_report_location.ExportErrorReportLocation): <p>The location where the error report will be written on failure.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2413,9 +2413,9 @@ class IoTSiteWiseClient:
         """<p>Creates an asynchronous enrichment job to analyze time-series sensor data. The operation returns immediately with job details while processing continues in the background.</p> <h2>Idempotency</h2> <p>Include a clientToken to make the operation idempotent. If you submit the same request with the same token within the idempotency window, you receive the original job details without creating a duplicate.</p> <h2>Prerequisites</h2> <p>Before creating a job, ensure:</p> <ul> <li>The workspace is in ACTIVE state (not being deleted)</li> <li>You have IAM permissions for the workspace, dataset, and time-series resources</li> <li>You have KMS Decrypt permission on the workspace's customer-managed encryption key</li> <li>No duplicate job (same workspace, dataset, property, and job type) is currently running</li> </ul> <h2>Workflow</h2> <ol> <li>Submit the job with configuration specifying which video data to analyze and the time range</li> <li>Capture the jobId from the response</li> <li>Use DescribeEnrichmentJob to monitor progress and check job status</li> <li>When status reaches a terminal state (COMPLETED, FAILED, TIMED_OUT, CANCELLED), check results</li> <li>For COMPLETED jobs, query IoT SiteWise for semantic search on video events</li> </ol> <h2>Error Handling</h2> <ul> <li>ConflictingOperationException: A duplicate job is already running for the same configuration</li> <li>InvalidRequestException: Invalid parameters (e.g., both timeSeriesId and propertyAlias specified)</li> <li>AccessDeniedException: Insufficient IAM or KMS permissions</li> <li>LimitExceededException: Too many concurrent jobs or requests</li> </ul>
 
         Args:
-            workspace_name: <p>The name of the IoT SiteWise workspace containing the video data to analyze.</p>
-            job_configuration: <p>Configuration defining the type of enrichment analysis to perform and which video data to analyze. Currently supports eventDetection for generating embeddings from video data for semantic search.</p>
-            client_token: <p>Optional unique token that makes the operation idempotent. If you submit the same request with the same token within the idempotency window, the service returns the original job without creating a duplicate. Use a UUID or timestamp-based token for each unique request.</p>
+            workspace_name (str): <p>The name of the IoT SiteWise workspace containing the video data to analyze.</p>
+            job_configuration (capo_iotsitewise.types.enrichment_job_configuration.EnrichmentJobConfiguration): <p>Configuration defining the type of enrichment analysis to perform and which video data to analyze. Currently supports eventDetection for generating embeddings from video data for semantic search.</p>
+            client_token (str, optional): <p>Optional unique token that makes the operation idempotent. If you submit the same request with the same token within the idempotency window, the service returns the original job without creating a duplicate. Use a UUID or timestamp-based token for each unique request.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2475,10 +2475,10 @@ class IoTSiteWiseClient:
         """<p>Creates a gateway, which is a virtual or edge device that delivers industrial data streams from local servers to IoT SiteWise. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/gateway-connector.html">Ingesting data using a gateway</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            gateway_name: <p>A unique name for the gateway.</p>
-            gateway_platform: <p>The gateway's platform. You can only specify one platform in a gateway.</p>
-            gateway_version: <p>The version of the gateway to create. Specify <code>3</code> to create an MQTT-enabled, V3 gateway and <code>2</code> to create a Classic streams, V2 gateway. If not specified, the default is <code>2</code> (Classic streams, V2 gateway).</p> <note> <p>When creating a V3 gateway (<code>gatewayVersion=3</code>) with the <code>GreengrassV2</code> platform, you must also specify the <code>coreDeviceOperatingSystem</code> parameter.</p> </note> <p> We recommend creating an MQTT-enabled gateway for self-hosted gateways and Siemens Industrial Edge gateways. For more information on gateway versions, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/gateways.html">Use Amazon Web Services IoT SiteWise Edge Edge gateways</a>.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the gateway. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            gateway_name (str): <p>A unique name for the gateway.</p>
+            gateway_platform (capo_iotsitewise.types.gateway_platform.GatewayPlatform): <p>The gateway's platform. You can only specify one platform in a gateway.</p>
+            gateway_version (str, optional): <p>The version of the gateway to create. Specify <code>3</code> to create an MQTT-enabled, V3 gateway and <code>2</code> to create a Classic streams, V2 gateway. If not specified, the default is <code>2</code> (Classic streams, V2 gateway).</p> <note> <p>When creating a V3 gateway (<code>gatewayVersion=3</code>) with the <code>GreengrassV2</code> platform, you must also specify the <code>coreDeviceOperatingSystem</code> parameter.</p> </note> <p> We recommend creating an MQTT-enabled gateway for self-hosted gateways and Siemens Industrial Edge gateways. For more information on gateway versions, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/gateways.html">Use Amazon Web Services IoT SiteWise Edge Edge gateways</a>.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the gateway. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -2545,14 +2545,14 @@ class IoTSiteWiseClient:
         """<p>Creates a new pipeline in the specified workspace. A pipeline defines a directed acyclic graph (DAG) of compute nodes, where each node references a task and can declare dependencies on other nodes. Cyclic dependencies are not allowed. Nodes without dependencies run in parallel, while nodes with dependencies wait for all upstream nodes to complete successfully before starting.</p> <p>You can set environment variables at the pipeline level that are shared across all compute nodes, and override them at the individual compute node level.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline to create. Must be unique within the workspace.</p>
-            description: <p>A description of the pipeline.</p>
-            environment_variables: <p>Environment variables shared across all compute nodes in the pipeline. Individual compute nodes can override these values with their own environment variables.</p>
-            artifacts_persistence_configuration: <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
-            computations: <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the pipeline. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline to create. Must be unique within the workspace.</p>
+            description (str, optional): <p>A description of the pipeline.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables shared across all compute nodes in the pipeline. Individual compute nodes can override these values with their own environment variables.</p>
+            artifacts_persistence_configuration (capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration, optional): <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+            computations (list[capo_iotsitewise.types.compute_node.ComputeNode]): <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the pipeline. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2649,18 +2649,18 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Creates a portal, which can contain projects and dashboards. IoT SiteWise Monitor uses IAM Identity Center or IAM to authenticate portal users and manage user permissions.</p> <note> <p>Before you can sign in to a new portal, you must add at least one identity to that portal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/administer-portals.html#portal-change-admins">Adding or removing portal administrators</a> in the <i>IoT SiteWise User Guide</i>.</p> </note>
 
         Args:
-            portal_name: <p>A friendly name for the portal.</p>
-            portal_description: <p>A description for the portal.</p>
-            portal_contact_email: <p>The Amazon Web Services administrator's contact email address.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            portal_logo_image_file: <p>A logo image to display in the portal. Upload a square, high-resolution image. The image is displayed on a dark background.</p>
-            role_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of a service role that allows the portal's users to access your IoT SiteWise resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the portal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            portal_auth_mode: <p>The service to use to authenticate users to the portal. Choose from the following options:</p> <ul> <li> <p> <code>SSO</code> – The portal uses IAM Identity Center to authenticate users and manage user permissions. Before you can create a portal that uses IAM Identity Center, you must enable IAM Identity Center. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso">Enabling IAM Identity Center</a> in the <i>IoT SiteWise User Guide</i>. This option is only available in Amazon Web Services Regions other than the China Regions.</p> </li> <li> <p> <code>IAM</code> – The portal uses Identity and Access Management to authenticate users and manage user permissions.</p> </li> </ul> <p>You can't change this value after you create a portal.</p> <p>Default: <code>SSO</code> </p>
-            notification_sender_email: <p>The email address that sends alarm notifications.</p> <important> <p>If you use the <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html">IoT Events managed Lambda function</a> to manage your emails, you must <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html">verify the sender email address in Amazon SES</a>.</p> </important>
-            alarms: <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal. You can use the alarm to monitor an asset property and get notified when the asset property value is outside a specified range. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/monitor-alarms.html">Monitoring with alarms</a> in the <i>IoT SiteWise Application Guide</i>.</p>
-            portal_type: <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
-            portal_type_configuration: <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+            portal_name (str): <p>A friendly name for the portal.</p>
+            portal_description (str, optional): <p>A description for the portal.</p>
+            portal_contact_email (str): <p>The Amazon Web Services administrator's contact email address.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            portal_logo_image_file (capo_iotsitewise.types.image_file.ImageFile, optional): <p>A logo image to display in the portal. Upload a square, high-resolution image. The image is displayed on a dark background.</p>
+            role_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of a service role that allows the portal's users to access your IoT SiteWise resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the portal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            portal_auth_mode (capo_iotsitewise.types.auth_mode.AuthMode, optional): <p>The service to use to authenticate users to the portal. Choose from the following options:</p> <ul> <li> <p> <code>SSO</code> – The portal uses IAM Identity Center to authenticate users and manage user permissions. Before you can create a portal that uses IAM Identity Center, you must enable IAM Identity Center. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso">Enabling IAM Identity Center</a> in the <i>IoT SiteWise User Guide</i>. This option is only available in Amazon Web Services Regions other than the China Regions.</p> </li> <li> <p> <code>IAM</code> – The portal uses Identity and Access Management to authenticate users and manage user permissions.</p> </li> </ul> <p>You can't change this value after you create a portal.</p> <p>Default: <code>SSO</code> </p>
+            notification_sender_email (str, optional): <p>The email address that sends alarm notifications.</p> <important> <p>If you use the <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html">IoT Events managed Lambda function</a> to manage your emails, you must <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html">verify the sender email address in Amazon SES</a>.</p> </important>
+            alarms (capo_iotsitewise.types.alarms.Alarms, optional): <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal. You can use the alarm to monitor an asset property and get notified when the asset property value is outside a specified range. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/monitor-alarms.html">Monitoring with alarms</a> in the <i>IoT SiteWise Application Guide</i>.</p>
+            portal_type (capo_iotsitewise.types.portal_type.PortalType, optional): <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+            portal_type_configuration (dict[str, capo_iotsitewise.types.portal_type_entry.PortalTypeEntry], optional): <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -2746,11 +2746,11 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Creates a project in the specified portal.</p> <note> <p>Make sure that the project name and description don't contain confidential information.</p> </note>
 
         Args:
-            portal_id: <p>The ID of the portal in which to create the project.</p>
-            project_name: <p>A friendly name for the project.</p>
-            project_description: <p>A description for the project.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the project. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            portal_id (str): <p>The ID of the portal in which to create the project.</p>
+            project_name (str): <p>A friendly name for the project.</p>
+            project_description (str, optional): <p>A description for the project.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the project. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -2814,12 +2814,12 @@ class IoTSiteWiseClient:
         """<p>Creates a new task in the specified workspace. A task defines a reusable containerized compute workload that can be referenced by one or more pipeline compute nodes.</p> <p>Specify a <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_ContainerTaskConfiguration.html"><code>containerTaskConfiguration</code></a> for custom container workloads with configurable ECR image, processing type, processing unit, and environment variables.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            task_name: <p>The name of the task to create. Must be unique within the workspace.</p>
-            description: <p>A description of the task.</p>
-            task_configuration: <p>The task execution configuration. Specify a <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_ContainerTaskConfiguration.html">containerTaskConfiguration</a> for custom container workloads.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the task. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            task_name (str): <p>The name of the task to create. Must be unique within the workspace.</p>
+            description (str, optional): <p>A description of the task.</p>
+            task_configuration (capo_iotsitewise.types.task_configuration.TaskConfiguration): <p>The task execution configuration. Specify a <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_ContainerTaskConfiguration.html">containerTaskConfiguration</a> for custom container workloads.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the task. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2894,11 +2894,11 @@ class IoTSiteWiseClient:
         """<p>Creates a workspace in IoT SiteWise. A workspace isolates its resources, such as datasets, time series, pipelines, and tasks, and their data from other workspaces, and has its own quotas and throttling limits. You must specify an encryption configuration when you create a workspace. The operation returns immediately with the workspace in the <code>CREATING</code> state. Provisioning completes asynchronously, after which the workspace state is <code>ACTIVE</code>, or <code>FAILED</code> if provisioning doesn't complete.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace to create.</p>
-            workspace_description: <p>A description for the workspace.</p>
-            encryption_configuration: <p>The encryption configuration for the workspace.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the workspace. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            workspace_name (str): <p>The name of the workspace to create.</p>
+            workspace_description (str, optional): <p>A description for the workspace.</p>
+            encryption_configuration (capo_iotsitewise.types.workspace_encryption_configuration.WorkspaceEncryptionConfiguration): <p>The encryption configuration for the workspace.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs that contain metadata for the workspace. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -2959,8 +2959,8 @@ class IoTSiteWiseClient:
         """<p>Deletes an access policy that grants the specified identity access to the specified IoT SiteWise Monitor resource. You can use this operation to revoke access to an IoT SiteWise Monitor resource.</p>
 
         Args:
-            access_policy_id: <p>The ID of the access policy to be deleted.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            access_policy_id (str): <p>The ID of the access policy to be deleted.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -3012,8 +3012,8 @@ class IoTSiteWiseClient:
         """<p>Deletes an application by ID</p>
 
         Args:
-            workspace_name: <p>Name of the workspace to associate with the underlying Application</p>
-            id: <p>ID of the Application to delete</p>
+            workspace_name (str): <p>Name of the workspace to associate with the underlying Application</p>
+            id (str): <p>ID of the Application to delete</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3067,8 +3067,8 @@ class IoTSiteWiseClient:
         """<p>Deletes an asset. This action can't be undone. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/delete-assets-and-models.html">Deleting assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p> <note> <p>You can't delete an asset that's associated to another asset. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DisassociateAssets.html">DisassociateAssets</a>.</p> </note>
 
         Args:
-            asset_id: <p>The ID of the asset to delete. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_id (str): <p>The ID of the asset to delete. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3128,11 +3128,11 @@ class IoTSiteWiseClient:
         """<p>Deletes an asset model. This action can't be undone. You must delete all assets created from an asset model before you can delete the model. Also, you can't delete an asset model if a parent asset model exists that contains a property formula expression that depends on the asset model that you want to delete. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/delete-assets-and-models.html">Deleting assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model to delete. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            if_match: <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The delete request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_none_match: <p>Accepts <b>*</b> to reject the delete request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
-            match_for_version_type: <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the delete operation.</p>
+            asset_model_id (str): <p>The ID of the asset model to delete. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            if_match (str, optional): <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The delete request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_none_match (str, optional): <p>Accepts <b>*</b> to reject the delete request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
+            match_for_version_type (capo_iotsitewise.types.asset_model_version_type.AssetModelVersionType, optional): <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the delete operation.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3200,12 +3200,12 @@ class IoTSiteWiseClient:
         """<p>Deletes a composite model. This action can't be undone. You must delete all assets created from a composite model before you can delete the model. Also, you can't delete a composite model if a parent asset model exists that contains a property formula expression that depends on the asset model that you want to delete. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/delete-assets-and-models.html">Deleting assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model, in UUID format.</p>
-            asset_model_composite_model_id: <p>The ID of a composite model on this asset model.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            if_match: <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The delete request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_none_match: <p>Accepts <b>*</b> to reject the delete request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
-            match_for_version_type: <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the delete operation.</p>
+            asset_model_id (str): <p>The ID of the asset model, in UUID format.</p>
+            asset_model_composite_model_id (str): <p>The ID of a composite model on this asset model.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            if_match (str, optional): <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The delete request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_none_match (str, optional): <p>Accepts <b>*</b> to reject the delete request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
+            match_for_version_type (capo_iotsitewise.types.asset_model_version_type.AssetModelVersionType, optional): <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the delete operation.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3269,9 +3269,9 @@ class IoTSiteWiseClient:
         """<p>Deletes an interface relationship between an asset model and an interface asset model.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            interface_asset_model_id: <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            interface_asset_model_id (str): <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3327,8 +3327,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a computation model. This action can't be undone.</p>
 
         Args:
-            computation_model_id: <p>The ID of the computation model.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            computation_model_id (str): <p>The ID of the computation model.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3383,8 +3383,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a dashboard from IoT SiteWise Monitor.</p>
 
         Args:
-            dashboard_id: <p>The ID of the dashboard to delete.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            dashboard_id (str): <p>The ID of the dashboard to delete.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -3441,9 +3441,9 @@ class IoTSiteWiseClient:
         """<p>Deletes a dataset. This can't be undone. Deleting a session dataset also deletes the underlying time series data in the session. You can't delete a session dataset while a curated dataset references its data segments. First delete the curated dataset or disassociate the data segments. Deleting a curated dataset doesn't delete the underlying data in the source session datasets.</p>
 
         Args:
-            dataset_id: <p>The ID of the dataset.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
+            workspace_name (str, optional): <p>The name of the workspace that contains the dataset.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3497,7 +3497,7 @@ class IoTSiteWiseClient:
         """<p>Deletes a gateway from IoT SiteWise. When you delete a gateway, some of the gateway's files remain in your gateway's file system.</p>
 
         Args:
-            gateway_id: <p>The ID of the gateway to delete.</p>
+            gateway_id (str): <p>The ID of the gateway to delete.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3545,8 +3545,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a pipeline from the specified workspace. A pipeline cannot be deleted if it has any active executions. Wait for all executions to complete before attempting to delete the pipeline, or use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CancelPipelineExecution.html">CancelPipelineExecution</a> to stop a running execution.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline to delete.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline to delete.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3599,9 +3599,9 @@ class IoTSiteWiseClient:
         """<p>Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends, including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns success with the current status. Calling it on an execution that is not FAILED returns a conflict error. Use DescribePipelineExecution to check the deletion status.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            pipeline_execution_id: <p>The unique identifier of the failed pipeline execution whose retained artifacts to delete.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            pipeline_execution_id (str): <p>The unique identifier of the failed pipeline execution whose retained artifacts to delete.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3663,8 +3663,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a portal from IoT SiteWise Monitor.</p>
 
         Args:
-            portal_id: <p>The ID of the portal to delete.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            portal_id (str): <p>The ID of the portal to delete.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3719,8 +3719,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a project from IoT SiteWise Monitor.</p>
 
         Args:
-            project_id: <p>The ID of the project.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            project_id (str): <p>The ID of the project.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -3772,8 +3772,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a task from the specified workspace. A task cannot be deleted if it is currently referenced by any existing pipeline. Remove the task from all pipelines before attempting to delete it.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            task_name: <p>The name of the task to delete.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            task_name (str): <p>The name of the task to delete.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3832,11 +3832,11 @@ class IoTSiteWiseClient:
         """<p>Deletes a time series (data stream). If you delete a time series that's associated with an asset property, the asset property still exists, but the time series will no longer be associated with this asset property. You can't delete a time series until all of its data segments have been deleted from session datasets.</p> <p>To identify a time series, do one of the following:</p> <ul> <li> <p>If the time series isn't associated with an asset property, specify the <code>alias</code> of the time series.</p> </li> <li> <p>If the time series is associated with an asset property, specify one of the following: </p> <ul> <li> <p>The <code>alias</code> of the time series.</p> </li> <li> <p>The <code>assetId</code> and <code>propertyId</code> that identifies the asset property.</p> </li> </ul> </li> </ul>
 
         Args:
-            alias: <p>The alias that identifies the time series.</p>
-            asset_id: <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            workspace_name: <p>The name of the workspace.</p>
+            alias (str, optional): <p>The alias that identifies the time series.</p>
+            asset_id (str, optional): <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str, optional): <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -3895,8 +3895,8 @@ class IoTSiteWiseClient:
         """<p>Deletes a workspace. Before you delete a workspace, you must delete all resources contained in or associated with the workspace, such as datasets, time series, pipelines, and tasks.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            workspace_name (str): <p>The name of the workspace to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -3949,7 +3949,7 @@ class IoTSiteWiseClient:
         """<p>Describes an access policy, which specifies an identity's access to an IoT SiteWise Monitor portal or project.</p>
 
         Args:
-            access_policy_id: <p>The ID of the access policy.</p>
+            access_policy_id (str): <p>The ID of the access policy.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -3997,7 +3997,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an action.</p>
 
         Args:
-            action_id: <p>The ID of the action.</p>
+            action_id (str): <p>The ID of the action.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4046,8 +4046,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves Application details based on the ID</p>
 
         Args:
-            workspace_name: <p>Name of the workspace to associate with the underlying Application</p>
-            id: <p>ID of the Application</p>
+            workspace_name (str): <p>Name of the workspace to associate with the underlying Application</p>
+            id (str): <p>ID of the Application</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -4100,8 +4100,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an asset.</p>
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            exclude_properties: <p> Whether or not to exclude asset properties from the response. </p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset properties from the response. </p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4157,11 +4157,11 @@ class IoTSiteWiseClient:
         """Wait for asset_active.
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            exclude_properties: <p> Whether or not to exclude asset properties from the response. </p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset properties from the response. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4219,11 +4219,11 @@ class IoTSiteWiseClient:
         """Wait for asset_not_exists.
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            exclude_properties: <p> Whether or not to exclude asset properties from the response. </p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset properties from the response. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4263,8 +4263,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an asset composite model (also known as an asset component). An <code>AssetCompositeModel</code> is an instance of an <code>AssetModelCompositeModel</code>. If you want to see information about the model this is based on, call <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeAssetModelCompositeModel.html">DescribeAssetModelCompositeModel</a>.</p>
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_composite_model_id: <p>The ID of a composite model on this asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_composite_model_id (str): <p>The ID of a composite model on this asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4319,9 +4319,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an asset model. This includes details about the asset model's properties, hierarchies, composite models, and any interface relationships if the asset model implements interfaces.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            exclude_properties: <p> Whether or not to exclude asset model properties from the response. </p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset model properties from the response. </p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4382,12 +4382,12 @@ class IoTSiteWiseClient:
         """Wait for asset_model_active.
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            exclude_properties: <p> Whether or not to exclude asset model properties from the response. </p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset model properties from the response. </p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4449,12 +4449,12 @@ class IoTSiteWiseClient:
         """Wait for asset_model_not_exists.
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            exclude_properties: <p> Whether or not to exclude asset model properties from the response. </p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            exclude_properties (bool, optional): <p> Whether or not to exclude asset model properties from the response. </p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4498,9 +4498,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an asset model composite model (also known as an asset model component). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html">Custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_composite_model_id: <p>The ID of a composite model on this asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_composite_model_id (str): <p>The ID of a composite model on this asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4552,8 +4552,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an interface relationship between an asset model and an interface asset model.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            interface_asset_model_id: <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            interface_asset_model_id (str): <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4604,8 +4604,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about an asset property.</p> <note> <p>When you call this operation for an attribute property, this response includes the default attribute value that you define in the asset model. If you update the default value in the model, this operation's response includes the new default value.</p> </note> <p>This operation doesn't return the value of the asset property. To get the value of an asset property, use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_GetAssetPropertyValue.html">GetAssetPropertyValue</a>.</p>
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str): <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4657,8 +4657,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a bulk import job request. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/DescribeBulkImportJob.html">Describe a bulk import job (CLI)</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p>
 
         Args:
-            job_id: <p>The ID of the job.</p>
-            workspace_name: <p>The name of the workspace.</p>
+            job_id (str): <p>The ID of the job.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4711,8 +4711,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a computation model.</p>
 
         Args:
-            computation_model_id: <p>The ID of the computation model.</p>
-            computation_model_version: <p>The version of the computation model.</p>
+            computation_model_id (str): <p>The ID of the computation model.</p>
+            computation_model_version (str, optional): <p>The version of the computation model.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4766,9 +4766,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about the execution summary of a computation model.</p>
 
         Args:
-            computation_model_id: <p>The ID of the computation model.</p>
-            resolve_to_resource_type: <p>The type of the resolved resource.</p>
-            resolve_to_resource_id: <p>The ID of the resolved resource.</p>
+            computation_model_id (str): <p>The ID of the computation model.</p>
+            resolve_to_resource_type (capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType, optional): <p>The type of the resolved resource.</p>
+            resolve_to_resource_id (str, optional): <p>The ID of the resolved resource.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4821,7 +4821,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a dashboard.</p>
 
         Args:
-            dashboard_id: <p>The ID of the dashboard.</p>
+            dashboard_id (str): <p>The ID of the dashboard.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4873,9 +4873,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a dataset.</p>
 
         Args:
-            dataset_id: <p>The ID of the dataset.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            dataset_version: <p>The version of the dataset.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
+            workspace_name (str, optional): <p>The name of the workspace that contains the dataset.</p>
+            dataset_version (str, optional): <p>The version of the dataset.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -4928,8 +4928,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a dataset export job.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace that contains the dataset export job.</p>
-            job_id: <p>The unique identifier for the dataset export job.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset export job.</p>
+            job_id (str): <p>The unique identifier for the dataset export job.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5020,8 +5020,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves detailed information about a specific enrichment job, including its current status, configuration, and timestamps.</p> <h2>Use Cases</h2> <ul> <li>Monitor job progress by checking status updates with DescribeEnrichmentJob</li> <li>Retrieve the complete job configuration submitted during creation</li> <li>Debug failed jobs by examining the failureMessage field</li> <li>Track job lifecycle with creation, update, completion, and cancellation timestamps</li> </ul> <h2>Status Monitoring</h2> <p>Jobs progress through statuses: PENDING → RUNNING → terminal state</p> <p>Terminal states:</p> <ul> <li>COMPLETED: Job finished successfully; query IoT SiteWise for semantic search results</li> <li>FAILED: Job encountered an error; check failureMessage for details</li> <li>TIMED_OUT: Job exceeded maximum processing time</li> <li>CANCELLED: Job was cancelled via CancelEnrichmentJob</li> </ul> <h2>Response Fields</h2> <p>The response includes:</p> <ul> <li>Current job status and type</li> <li>Full job configuration as originally submitted</li> <li>Lifecycle timestamps (created, updated, completed, cancelled)</li> <li>Failure details if status is FAILED</li> </ul>
 
         Args:
-            workspace_name: <p>The name of the IoT SiteWise workspace containing the enrichment job.</p>
-            job_id: <p>The unique identifier of the enrichment job to retrieve. This is the jobId returned by CreateEnrichmentJob.</p>
+            workspace_name (str): <p>The name of the IoT SiteWise workspace containing the enrichment job.</p>
+            job_id (str): <p>The unique identifier of the enrichment job to retrieve. This is the jobId returned by CreateEnrichmentJob.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5073,7 +5073,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about the execution.</p>
 
         Args:
-            execution_id: <p>The ID of the execution.</p>
+            execution_id (str): <p>The ID of the execution.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5121,7 +5121,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a gateway.</p>
 
         Args:
-            gateway_id: <p>The ID of the gateway device.</p>
+            gateway_id (str): <p>The ID of the gateway device.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5170,8 +5170,8 @@ class IoTSiteWiseClient:
         """<p>Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability.</p> <p>. The namespace follows the format <code>service:capability:version</code>, where:</p> <ul> <li> <p> <code>service</code> - The service providing the capability, or <code>iotsitewise</code>.</p> </li> <li> <p> <code>capability</code> - The specific capability type. Options include: <code>opcuacollector</code> for the OPC UA data source collector, or <code>publisher</code> for data publisher capability.</p> </li> <li> <p> <code>version</code> - The version number of the capability. Option include <code>2</code> for Classic streams, V2 gateways, and <code>3</code> for MQTT-enabled, V3 gateways.</p> </li> </ul> <p>After updating a capability configuration, the sync status becomes <code>OUT_OF_SYNC</code> until the gateway processes the configuration.Use <code>DescribeGatewayCapabilityConfiguration</code> to check the sync status and verify the configuration was applied.</p> <p>A gateway can have multiple capability configurations with different namespaces.</p>
 
         Args:
-            gateway_id: <p>The ID of the gateway that defines the capability configuration.</p>
-            capability_namespace: <p>The namespace of the capability configuration. For example, if you configure OPC UA sources for an MQTT-enabled gateway, your OPC-UA capability configuration has the namespace <code>iotsitewise:opcuacollector:3</code>.</p>
+            gateway_id (str): <p>The ID of the gateway that defines the capability configuration.</p>
+            capability_namespace (str): <p>The namespace of the capability configuration. For example, if you configure OPC UA sources for an MQTT-enabled gateway, your OPC-UA capability configuration has the namespace <code>iotsitewise:opcuacollector:3</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5222,7 +5222,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves the current IoT SiteWise logging options.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5272,9 +5272,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves detailed information about a specific pipeline in a workspace.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            pipeline_version: <p>The version number of the pipeline to retrieve. If not specified, returns the latest version.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            pipeline_version (str, optional): <p>The version number of the pipeline to retrieve. If not specified, returns the latest version.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5344,11 +5344,11 @@ class IoTSiteWiseClient:
         """<p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, error details, and the lifecycle of retained execution artifacts.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            pipeline_execution_id: <p>The unique identifier of the pipeline execution.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of compute nodes to return per request. This is an upper bound; the actual number of results may be less. Default: 50.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            pipeline_execution_id (str): <p>The unique identifier of the pipeline execution.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of compute nodes to return per request. This is an upper bound; the actual number of results may be less. Default: 50.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5445,7 +5445,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a portal.</p>
 
         Args:
-            portal_id: <p>The ID of the portal.</p>
+            portal_id (str): <p>The ID of the portal.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5506,10 +5506,10 @@ class IoTSiteWiseClient:
         """Wait for portal_active.
 
         Args:
-            portal_id: <p>The ID of the portal.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            portal_id (str): <p>The ID of the portal.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5553,10 +5553,10 @@ class IoTSiteWiseClient:
         """Wait for portal_not_exists.
 
         Args:
-            portal_id: <p>The ID of the portal.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            portal_id (str): <p>The ID of the portal.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -5593,7 +5593,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a project.</p>
 
         Args:
-            project_id: <p>The ID of the project.</p>
+            project_id (str): <p>The ID of the project.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5642,8 +5642,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a query, including its status.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace associated with the query.</p>
-            query_id: <p>The unique identifier for the query execution.</p>
+            workspace_name (str): <p>The name of the workspace associated with the query.</p>
+            query_id (str): <p>The unique identifier for the query execution.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5694,8 +5694,8 @@ class IoTSiteWiseClient:
         """<p>Returns the current status and metadata of a single search, including the query that was submitted, the search type, and — when the search has failed — the reason. Use this to poll a search started with <code>StartSearch</code> until it reaches a terminal status (<code>SUCCEEDED</code> or <code>FAILED</code>).</p>
 
         Args:
-            workspace_name: <p>The name of the workspace the search belongs to.</p>
-            search_id: <p>The identifier of the search to describe.</p>
+            workspace_name (str): <p>The name of the workspace the search belongs to.</p>
+            search_id (str): <p>The identifier of the search to describe.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5799,9 +5799,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves detailed information about a specific task in a workspace.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            task_name: <p>The name of the task.</p>
-            task_version: <p>The version number of the task to retrieve. If not specified, returns the latest version.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            task_name (str): <p>The name of the task.</p>
+            task_version (str, optional): <p>The version number of the task to retrieve. If not specified, returns the latest version.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5868,10 +5868,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a time series (data stream).</p> <p>To identify a time series, do one of the following:</p> <ul> <li> <p>If the time series isn't associated with an asset property, specify the <code>alias</code> of the time series.</p> </li> <li> <p>If the time series is associated with an asset property, specify one of the following: </p> <ul> <li> <p>The <code>alias</code> of the time series.</p> </li> <li> <p>The <code>assetId</code> and <code>propertyId</code> that identifies the asset property.</p> </li> </ul> </li> </ul>
 
         Args:
-            alias: <p>The alias that identifies the time series.</p>
-            asset_id: <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            workspace_name: <p>The name of the workspace.</p>
+            alias (str, optional): <p>The alias that identifies the time series.</p>
+            asset_id (str, optional): <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str, optional): <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -5925,7 +5925,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves information about a workspace.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -5979,10 +5979,10 @@ class IoTSiteWiseClient:
         """<p>Disassociates a child asset from the given parent asset through a hierarchy defined in the parent asset's model.</p>
 
         Args:
-            asset_id: <p>The ID of the parent asset from which to disassociate the child asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            hierarchy_id: <p>The ID of a hierarchy in the parent asset's model. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.) Hierarchies allow different groupings of assets to be formed that all come from the same asset model. You can use the hierarchy ID to identify the correct asset to disassociate. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            child_asset_id: <p>The ID of the child asset to disassociate. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_id (str): <p>The ID of the parent asset from which to disassociate the child asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            hierarchy_id (str): <p>The ID of a hierarchy in the parent asset's model. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.) Hierarchies allow different groupings of assets to be formed that all come from the same asset model. You can use the hierarchy ID to identify the correct asset to disassociate. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            child_asset_id (str): <p>The ID of the child asset to disassociate. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -6039,10 +6039,10 @@ class IoTSiteWiseClient:
         """<p>Disassociates a time series (data stream) from an asset property.</p>
 
         Args:
-            alias: <p>The alias that identifies the time series.</p>
-            asset_id: <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            alias (str): <p>The alias that identifies the time series.</p>
+            asset_id (str): <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str): <p>The ID of the asset property. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -6101,11 +6101,11 @@ class IoTSiteWiseClient:
         """<p>Executes an action on a target resource.</p>
 
         Args:
-            target_resource: <p>The resource the action will be taken on.</p>
-            action_definition_id: <p>The ID of the action definition.</p>
-            action_payload: <p>The JSON payload of the action.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            resolve_to: <p>The detailed resource this action resolves to.</p>
+            target_resource (capo_iotsitewise.types.target_resource.TargetResource): <p>The resource the action will be taken on.</p>
+            action_definition_id (str): <p>The ID of the action definition.</p>
+            action_payload (capo_iotsitewise.types.action_payload.ActionPayload): <p>The JSON payload of the action.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            resolve_to (capo_iotsitewise.types.resolve_to.ResolveTo, optional): <p>The detailed resource this action resolves to.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -6170,10 +6170,10 @@ class IoTSiteWiseClient:
         """<p>Run SQL queries to retrieve metadata and time-series data from asset models, assets, measurements, metrics, transforms, and aggregates.</p>
 
         Args:
-            query_statement: <p>The IoT SiteWise query statement.</p>
-            next_token: <p>The string that specifies the next page of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p> <ul> <li> <p>Minimum is 1</p> </li> <li> <p>Maximum is 20000</p> </li> <li> <p>Default is 20000</p> </li> </ul>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            query_statement (str): <p>The IoT SiteWise query statement.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p> <ul> <li> <p>Minimum is 1</p> </li> <li> <p>Maximum is 20000</p> </li> <li> <p>Default is 20000</p> </li> </ul>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -6287,17 +6287,17 @@ class IoTSiteWiseClient:
         """<p>Gets aggregated values for an asset property. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#aggregates">Querying aggregates</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>To identify an asset property, you must specify one of the following:</p> <ul> <li> <p>The <code>assetId</code> and <code>propertyId</code> of an asset property.</p> </li> <li> <p>A <code>propertyAlias</code>, which is a data stream alias (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). To define an asset property's alias, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html">UpdateAssetProperty</a>.</p> </li> </ul>
 
         Args:
-            asset_id: <p>The ID of the asset, in UUID format.</p>
-            property_id: <p>The ID of the asset property, in UUID format.</p>
-            property_alias: <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            aggregate_types: <p>The data aggregating function.</p>
-            resolution: <p>The time interval over which to aggregate data.</p>
-            qualities: <p>The quality by which to filter asset data.</p>
-            start_date: <p>The exclusive start of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
-            end_date: <p>The inclusive end of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
-            time_ordering: <p>The chronological sorting order of the requested information.</p> <p>Default: <code>ASCENDING</code> </p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 1 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 2500.</p> </li> </ul>
+            asset_id (str, optional): <p>The ID of the asset, in UUID format.</p>
+            property_id (str, optional): <p>The ID of the asset property, in UUID format.</p>
+            property_alias (str, optional): <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            aggregate_types (list[capo_iotsitewise.types.aggregate_type.AggregateType]): <p>The data aggregating function.</p>
+            resolution (str): <p>The time interval over which to aggregate data.</p>
+            qualities (list[capo_iotsitewise.types.quality.Quality], optional): <p>The quality by which to filter asset data.</p>
+            start_date (datetime.datetime): <p>The exclusive start of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
+            end_date (datetime.datetime): <p>The inclusive end of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
+            time_ordering (capo_iotsitewise.types.time_ordering.TimeOrdering, optional): <p>The chronological sorting order of the requested information.</p> <p>Default: <code>ASCENDING</code> </p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 1 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 2500.</p> </li> </ul>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -6413,9 +6413,9 @@ class IoTSiteWiseClient:
         """<p>Gets an asset property's current value. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#current-values">Querying current values</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>To identify an asset property, you must specify one of the following:</p> <ul> <li> <p>The <code>assetId</code> and <code>propertyId</code> of an asset property.</p> </li> <li> <p>A <code>propertyAlias</code>, which is a data stream alias (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). To define an asset property's alias, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html">UpdateAssetProperty</a>.</p> </li> </ul>
 
         Args:
-            asset_id: <p>The ID of the asset, in UUID format.</p>
-            property_id: <p>The ID of the asset property, in UUID format.</p>
-            property_alias: <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_id (str, optional): <p>The ID of the asset, in UUID format.</p>
+            property_id (str, optional): <p>The ID of the asset property, in UUID format.</p>
+            property_alias (str, optional): <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -6482,15 +6482,15 @@ class IoTSiteWiseClient:
         """<p>Gets the history of an asset property's values. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html#historical-values">Querying historical values</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>To identify an asset property, you must specify one of the following:</p> <ul> <li> <p>The <code>assetId</code> and <code>propertyId</code> of an asset property.</p> </li> <li> <p>A <code>propertyAlias</code>, which is a data stream alias (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). To define an asset property's alias, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html">UpdateAssetProperty</a>.</p> </li> </ul>
 
         Args:
-            asset_id: <p>The ID of the asset, in UUID format.</p>
-            property_id: <p>The ID of the asset property, in UUID format.</p>
-            property_alias: <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            start_date: <p>The exclusive start of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
-            end_date: <p>The inclusive end of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
-            qualities: <p>The quality by which to filter asset data.</p>
-            time_ordering: <p>The chronological sorting order of the requested information.</p> <p>Default: <code>ASCENDING</code> </p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 4 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 20000.</p> </li> </ul>
+            asset_id (str, optional): <p>The ID of the asset, in UUID format.</p>
+            property_id (str, optional): <p>The ID of the asset property, in UUID format.</p>
+            property_alias (str, optional): <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            start_date (datetime.datetime, optional): <p>The exclusive start of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
+            end_date (datetime.datetime, optional): <p>The inclusive end of the range from which to query historical data, expressed in seconds in Unix epoch time.</p>
+            qualities (list[capo_iotsitewise.types.quality.Quality], optional): <p>The quality by which to filter asset data.</p>
+            time_ordering (capo_iotsitewise.types.time_ordering.TimeOrdering, optional): <p>The chronological sorting order of the requested information.</p> <p>Default: <code>ASCENDING</code> </p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. A result set is returned in the two cases, whichever occurs first.</p> <ul> <li> <p>The size of the result set is equal to 4 MB.</p> </li> <li> <p>The number of data points in the result set is equal to the value of <code>maxResults</code>. The maximum value of <code>maxResults</code> is 20000.</p> </li> </ul>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -6611,13 +6611,13 @@ class IoTSiteWiseClient:
         """<p>Retrieves video data for a specific time range.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace that contains the capture source.</p>
-            start_time: <p>The start time for the video data range.</p>
-            end_time: <p>The end time for the video data range. Must be greater than startTime.</p>
-            time_series_id: <p>The time series ID that identifies the capture source. Mutually exclusive with propertyAlias.</p>
-            property_alias: <p>The property alias that identifies the capture source. Mutually exclusive with timeSeriesId.</p>
-            format_settings: <p>The optional format settings for the output.</p>
-            next_token: <p>The token from a previous response used to continue retrieving data.</p>
+            workspace_name (str): <p>The name of the workspace that contains the capture source.</p>
+            start_time (capo_iotsitewise.types.time_in_nanos.TimeInNanos): <p>The start time for the video data range.</p>
+            end_time (capo_iotsitewise.types.time_in_nanos.TimeInNanos): <p>The end time for the video data range. Must be greater than startTime.</p>
+            time_series_id (str, optional): <p>The time series ID that identifies the capture source. Mutually exclusive with propertyAlias.</p>
+            property_alias (str, optional): <p>The property alias that identifies the capture source. Mutually exclusive with timeSeriesId.</p>
+            format_settings (capo_iotsitewise.types.format_settings.FormatSettings, optional): <p>The optional format settings for the output.</p>
+            next_token (str, optional): <p>The token from a previous response used to continue retrieving data.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -6698,19 +6698,19 @@ class IoTSiteWiseClient:
         """<p>Get interpolated values for an asset property for a specified time interval, during a period of time. If your time series is missing data points during the specified time interval, you can use interpolation to estimate the missing data.</p> <p>For example, you can use this operation to return the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days.</p> <p>To identify an asset property, you must specify one of the following:</p> <ul> <li> <p>The <code>assetId</code> and <code>propertyId</code> of an asset property.</p> </li> <li> <p>A <code>propertyAlias</code>, which is a data stream alias (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). To define an asset property's alias, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html">UpdateAssetProperty</a>.</p> </li> </ul>
 
         Args:
-            asset_id: <p>The ID of the asset, in UUID format.</p>
-            property_id: <p>The ID of the asset property, in UUID format.</p>
-            property_alias: <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            start_time_in_seconds: <p>The exclusive start of the range from which to interpolate data, expressed in seconds in Unix epoch time.</p>
-            start_time_offset_in_nanos: <p>The nanosecond offset converted from <code>startTimeInSeconds</code>.</p>
-            end_time_in_seconds: <p>The inclusive end of the range from which to interpolate data, expressed in seconds in Unix epoch time.</p>
-            end_time_offset_in_nanos: <p>The nanosecond offset converted from <code>endTimeInSeconds</code>.</p>
-            quality: <p>The quality of the asset property value. You can use this parameter as a filter to choose only the asset property values that have a specific quality.</p>
-            interval_in_seconds: <p>The time interval in seconds over which to interpolate data. Each interval starts when the previous one ends.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. If not specified, the default value is 10.</p>
-            type: <p>The interpolation type.</p> <p>Valid values: <code>LINEAR_INTERPOLATION | LOCF_INTERPOLATION</code> </p> <ul> <li> <p> <code>LINEAR_INTERPOLATION</code> – Estimates missing data using <a href="https://en.wikipedia.org/wiki/Linear_interpolation">linear interpolation</a>.</p> <p>For example, you can use this operation to return the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days. If the interpolation starts July 1, 2021, at 9 AM, IoT SiteWise returns the first interpolated value on July 2, 2021, at 9 AM, the second interpolated value on July 3, 2021, at 9 AM, and so on.</p> </li> <li> <p> <code>LOCF_INTERPOLATION</code> – Estimates missing data using last observation carried forward interpolation</p> <p>If no data point is found for an interval, IoT SiteWise returns the last observed data point for the previous interval and carries forward this interpolated value until a new data point is found.</p> <p>For example, you can get the state of an on-off valve every 24 hours over a duration of 7 days. If the interpolation starts July 1, 2021, at 9 AM, IoT SiteWise returns the last observed data point between July 1, 2021, at 9 AM and July 2, 2021, at 9 AM as the first interpolated value. If a data point isn't found after 9 AM on July 2, 2021, IoT SiteWise uses the same interpolated value for the rest of the days.</p> </li> </ul>
-            interval_window_in_seconds: <p>The query interval for the window, in seconds. IoT SiteWise computes each interpolated value by using data points from the timestamp of each interval, minus the window to the timestamp of each interval plus the window. If not specified, the window ranges between the start time minus the interval and the end time plus the interval.</p> <note> <ul> <li> <p>If you specify a value for the <code>intervalWindowInSeconds</code> parameter, the value for the <code>type</code> parameter must be <code>LINEAR_INTERPOLATION</code>.</p> </li> <li> <p>If a data point isn't found during the specified query window, IoT SiteWise won't return an interpolated value for the interval. This indicates that there's a gap in the ingested data points.</p> </li> </ul> </note> <p>For example, you can get the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days. If the interpolation starts on July 1, 2021, at 9 AM with a window of 2 hours, IoT SiteWise uses the data points from 7 AM (9 AM minus 2 hours) to 11 AM (9 AM plus 2 hours) on July 2, 2021 to compute the first interpolated value. Next, IoT SiteWise uses the data points from 7 AM (9 AM minus 2 hours) to 11 AM (9 AM plus 2 hours) on July 3, 2021 to compute the second interpolated value, and so on. </p>
+            asset_id (str, optional): <p>The ID of the asset, in UUID format.</p>
+            property_id (str, optional): <p>The ID of the asset property, in UUID format.</p>
+            property_alias (str, optional): <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            start_time_in_seconds (int): <p>The exclusive start of the range from which to interpolate data, expressed in seconds in Unix epoch time.</p>
+            start_time_offset_in_nanos (int, optional): <p>The nanosecond offset converted from <code>startTimeInSeconds</code>.</p>
+            end_time_in_seconds (int): <p>The inclusive end of the range from which to interpolate data, expressed in seconds in Unix epoch time.</p>
+            end_time_offset_in_nanos (int, optional): <p>The nanosecond offset converted from <code>endTimeInSeconds</code>.</p>
+            quality (capo_iotsitewise.types.quality.Quality): <p>The quality of the asset property value. You can use this parameter as a filter to choose only the asset property values that have a specific quality.</p>
+            interval_in_seconds (int): <p>The time interval in seconds over which to interpolate data. Each interval starts when the previous one ends.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. If not specified, the default value is 10.</p>
+            type (str): <p>The interpolation type.</p> <p>Valid values: <code>LINEAR_INTERPOLATION | LOCF_INTERPOLATION</code> </p> <ul> <li> <p> <code>LINEAR_INTERPOLATION</code> – Estimates missing data using <a href="https://en.wikipedia.org/wiki/Linear_interpolation">linear interpolation</a>.</p> <p>For example, you can use this operation to return the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days. If the interpolation starts July 1, 2021, at 9 AM, IoT SiteWise returns the first interpolated value on July 2, 2021, at 9 AM, the second interpolated value on July 3, 2021, at 9 AM, and so on.</p> </li> <li> <p> <code>LOCF_INTERPOLATION</code> – Estimates missing data using last observation carried forward interpolation</p> <p>If no data point is found for an interval, IoT SiteWise returns the last observed data point for the previous interval and carries forward this interpolated value until a new data point is found.</p> <p>For example, you can get the state of an on-off valve every 24 hours over a duration of 7 days. If the interpolation starts July 1, 2021, at 9 AM, IoT SiteWise returns the last observed data point between July 1, 2021, at 9 AM and July 2, 2021, at 9 AM as the first interpolated value. If a data point isn't found after 9 AM on July 2, 2021, IoT SiteWise uses the same interpolated value for the rest of the days.</p> </li> </ul>
+            interval_window_in_seconds (int, optional): <p>The query interval for the window, in seconds. IoT SiteWise computes each interpolated value by using data points from the timestamp of each interval, minus the window to the timestamp of each interval plus the window. If not specified, the window ranges between the start time minus the interval and the end time plus the interval.</p> <note> <ul> <li> <p>If you specify a value for the <code>intervalWindowInSeconds</code> parameter, the value for the <code>type</code> parameter must be <code>LINEAR_INTERPOLATION</code>.</p> </li> <li> <p>If a data point isn't found during the specified query window, IoT SiteWise won't return an interpolated value for the interval. This indicates that there's a gap in the ingested data points.</p> </li> </ul> </note> <p>For example, you can get the interpolated temperature values for a wind turbine every 24 hours over a duration of 7 days. If the interpolation starts on July 1, 2021, at 9 AM with a window of 2 hours, IoT SiteWise uses the data points from 7 AM (9 AM minus 2 hours) to 11 AM (9 AM plus 2 hours) on July 2, 2021 to compute the first interpolated value. Next, IoT SiteWise uses the data points from 7 AM (9 AM minus 2 hours) to 11 AM (9 AM plus 2 hours) on July 3, 2021 to compute the second interpolated value, and so on. </p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -6840,10 +6840,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves the paginated results of a query. Returns empty rows if the query is not yet complete.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace associated with the query.</p>
-            query_id: <p>The unique identifier for the query execution.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            workspace_name (str): <p>The name of the workspace associated with the query.</p>
+            query_id (str): <p>The unique identifier for the query execution.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -6932,10 +6932,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves the ranked results of a search, ordered by descending relevance score. Results are available only after the search has reached the <code>SUCCEEDED</code> status. Calling this on a search that exists but has not yet completed returns <code>InvalidRequestException</code>, while calling it on a search that does not exist returns <code>ResourceNotFoundException</code>. The response is paginated: when <code>nextToken</code> is present, pass it on a subsequent call to retrieve the next page.</p>
 
         Args:
-            search_id: <p>The identifier of the search whose results are retrieved.</p>
-            workspace_name: <p>The name of the workspace the search belongs to.</p>
-            max_results: <p>The maximum number of results to return in a single page. Valid range is 1 to 10,000; if omitted, a service-defined default is used.</p>
-            next_token: <p>The pagination token returned by a previous GetSearchResults call. Provide it to retrieve the next page of results; omit it to retrieve the first page.</p>
+            search_id (str): <p>The identifier of the search whose results are retrieved.</p>
+            workspace_name (str): <p>The name of the workspace the search belongs to.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single page. Valid range is 1 to 10,000; if omitted, a service-defined default is used.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous GetSearchResults call. Provide it to retrieve the next page of results; omit it to retrieve the first page.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -7022,9 +7022,9 @@ class IoTSiteWiseClient:
         """<p>Invokes SiteWise Assistant to start or continue a conversation.</p>
 
         Args:
-            conversation_id: <p>The ID assigned to a conversation. IoT SiteWise automatically generates a unique ID for you, and this parameter is never required. However, if you prefer to have your own ID, you must specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
-            message: <p>A text message sent to the SiteWise Assistant by the user.</p>
-            enable_trace: <p>Specifies if to turn trace on or not. It is used to track the SiteWise Assistant's reasoning, and data access process.</p>
+            conversation_id (str, optional): <p>The ID assigned to a conversation. IoT SiteWise automatically generates a unique ID for you, and this parameter is never required. However, if you prefer to have your own ID, you must specify it here in UUID format. If you specify your own ID, it must be globally unique.</p>
+            message (str): <p>A text message sent to the SiteWise Assistant by the user.</p>
+            enable_trace (bool, optional): <p>Specifies if to turn trace on or not. It is used to track the SiteWise Assistant's reasoning, and data access process.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -7115,13 +7115,13 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of access policies for an identity (an IAM Identity Center user, an IAM Identity Center group, or an IAM user) or an IoT SiteWise Monitor resource (a portal or project).</p>
 
         Args:
-            identity_type: <p>The type of identity (IAM Identity Center user, IAM Identity Center group, or IAM user). This parameter is required if you specify <code>identityId</code>.</p>
-            identity_id: <p>The ID of the identity. This parameter is required if you specify <code>USER</code> or <code>GROUP</code> for <code>identityType</code>.</p>
-            resource_type: <p>The type of resource (portal or project). This parameter is required if you specify <code>resourceId</code>.</p>
-            resource_id: <p>The ID of the resource. This parameter is required if you specify <code>resourceType</code>.</p>
-            iam_arn: <p>The ARN of the IAM user. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM ARNs</a> in the <i>IAM User Guide</i>. This parameter is required if you specify <code>IAM</code> for <code>identityType</code>.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            identity_type (capo_iotsitewise.types.identity_type.IdentityType, optional): <p>The type of identity (IAM Identity Center user, IAM Identity Center group, or IAM user). This parameter is required if you specify <code>identityId</code>.</p>
+            identity_id (str, optional): <p>The ID of the identity. This parameter is required if you specify <code>USER</code> or <code>GROUP</code> for <code>identityType</code>.</p>
+            resource_type (capo_iotsitewise.types.resource_type.ResourceType, optional): <p>The type of resource (portal or project). This parameter is required if you specify <code>resourceId</code>.</p>
+            resource_id (str, optional): <p>The ID of the resource. This parameter is required if you specify <code>resourceType</code>.</p>
+            iam_arn (str, optional): <p>The ARN of the IAM user. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM ARNs</a> in the <i>IAM User Guide</i>. This parameter is required if you specify <code>IAM</code> for <code>identityType</code>.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7223,12 +7223,12 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of actions for a specific target resource.</p>
 
         Args:
-            target_resource_type: <p>The type of resource.</p>
-            target_resource_id: <p>The ID of the target resource.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            resolve_to_resource_type: <p>The type of the resolved resource.</p>
-            resolve_to_resource_id: <p>The ID of the resolved resource.</p>
+            target_resource_type (capo_iotsitewise.types.target_resource_type.TargetResourceType): <p>The type of resource.</p>
+            target_resource_id (str): <p>The ID of the target resource.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            resolve_to_resource_type (capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType, optional): <p>The type of the resolved resource.</p>
+            resolve_to_resource_id (str, optional): <p>The ID of the resolved resource.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7318,8 +7318,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of existing applications</p>
 
         Args:
-            max_results: <p>Maximum number of results to return</p>
-            next_token: <p>Next Page Token</p>
+            max_results (int, optional): <p>Maximum number of results to return</p>
+            next_token (str, optional): <p>Next Page Token</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -7397,10 +7397,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of composite models associated with the asset model</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7490,11 +7490,11 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of properties associated with an asset model. If you update properties associated with the model before you finish listing all the properties, you need to start all over again.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. If not specified, the default value is 50.</p>
-            filter: <p> Filters the requested list of asset model properties. You can choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all asset model properties for a given asset model ID. </p> </li> <li> <p> <code>BASE</code> – The list includes only base asset model properties for a given asset model ID. </p> </li> </ul> <p>Default: <code>BASE</code> </p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. If not specified, the default value is 50.</p>
+            filter (capo_iotsitewise.types.list_asset_model_properties_filter.ListAssetModelPropertiesFilter, optional): <p> Filters the requested list of asset model properties. You can choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all asset model properties for a given asset model ID. </p> </li> <li> <p> <code>BASE</code> – The list includes only base asset model properties for a given asset model ID. </p> </li> </ul> <p>Default: <code>BASE</code> </p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7589,10 +7589,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of summaries of all asset models.</p>
 
         Args:
-            asset_model_types: <p>The type of asset model. If you don't provide an <code>assetModelTypes</code>, all types of asset models are returned.</p> <ul> <li> <p> <b>ASSET_MODEL</b> – An asset model that you can use to create assets. Can't be included as a component in another asset model.</p> </li> <li> <p> <b>COMPONENT_MODEL</b> – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model. </p> </li> <li> <p> <b>INTERFACE</b> – An interface is a type of model that defines a standard structure that can be applied to different asset models.</p> </li> </ul>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
-            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_types (list[capo_iotsitewise.types.asset_model_type.AssetModelType], optional): <p>The type of asset model. If you don't provide an <code>assetModelTypes</code>, all types of asset models are returned.</p> <ul> <li> <p> <b>ASSET_MODEL</b> – An asset model that you can use to create assets. Can't be included as a component in another asset model.</p> </li> <li> <p> <b>COMPONENT_MODEL</b> – A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model. </p> </li> <li> <p> <b>INTERFACE</b> – An interface is a type of model that defines a standard structure that can be applied to different asset models.</p> </li> </ul>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7681,10 +7681,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of properties associated with an asset. If you update properties associated with the model before you finish listing all the properties, you need to start all over again.</p>
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. If not specified, the default value is 50.</p>
-            filter: <p> Filters the requested list of asset properties. You can choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all asset properties for a given asset model ID. </p> </li> <li> <p> <code>BASE</code> – The list includes only base asset properties for a given asset model ID. </p> </li> </ul> <p>Default: <code>BASE</code> </p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. If not specified, the default value is 50.</p>
+            filter (capo_iotsitewise.types.list_asset_properties_filter.ListAssetPropertiesFilter, optional): <p> Filters the requested list of asset properties. You can choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all asset properties for a given asset model ID. </p> </li> <li> <p> <code>BASE</code> – The list includes only base asset properties for a given asset model ID. </p> </li> </ul> <p>Default: <code>BASE</code> </p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7769,10 +7769,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of asset relationships for an asset. You can use this operation to identify an asset's root asset and all associated assets between that asset and its root.</p>
 
         Args:
-            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            traversal_type: <p>The type of traversal to use to identify asset relationships. Choose the following option:</p> <ul> <li> <p> <code>PATH_TO_ROOT</code> – Identify the asset's parent assets up to the root asset. The asset that you specify in <code>assetId</code> is the first result in the list of <code>assetRelationshipSummaries</code>, and the root asset is the last result.</p> </li> </ul>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            traversal_type (capo_iotsitewise.types.traversal_type.TraversalType): <p>The type of traversal to use to identify asset relationships. Choose the following option:</p> <ul> <li> <p> <code>PATH_TO_ROOT</code> – Identify the asset's parent assets up to the root asset. The asset that you specify in <code>assetId</code> is the first result in the list of <code>assetRelationshipSummaries</code>, and the root asset is the last result.</p> </li> </ul>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7856,10 +7856,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of asset summaries.</p> <p>You can use this operation to do the following:</p> <ul> <li> <p>List assets based on a specific asset model.</p> </li> <li> <p>List top-level assets.</p> </li> </ul> <p>You can't use this operation to list all assets. To retrieve summaries for all of your assets, use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_ListAssetModels.html">ListAssetModels</a> to get all of your asset model IDs. Then, use ListAssets to get all assets for each asset model.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
-            asset_model_id: <p>The ID of the asset model by which to filter the list of assets. This parameter is required if you choose <code>ALL</code> for <code>filter</code>. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            filter: <p>The filter for the requested list of assets. Choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all assets for a given asset model ID. The <code>assetModelId</code> parameter is required if you filter by <code>ALL</code>.</p> </li> <li> <p> <code>TOP_LEVEL</code> – The list includes only top-level assets in the asset hierarchy tree.</p> </li> </ul> <p>Default: <code>ALL</code> </p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            asset_model_id (str, optional): <p>The ID of the asset model by which to filter the list of assets. This parameter is required if you choose <code>ALL</code> for <code>filter</code>. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            filter (capo_iotsitewise.types.list_assets_filter.ListAssetsFilter, optional): <p>The filter for the requested list of assets. Choose one of the following options:</p> <ul> <li> <p> <code>ALL</code> – The list includes all assets for a given asset model ID. The <code>assetModelId</code> parameter is required if you filter by <code>ALL</code>.</p> </li> <li> <p> <code>TOP_LEVEL</code> – The list includes only top-level assets in the asset hierarchy tree.</p> </li> </ul> <p>Default: <code>ALL</code> </p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -7947,11 +7947,11 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of associated assets.</p> <p>You can use this operation to do the following:</p> <ul> <li> <p> <code>CHILD</code> - List all child assets associated to the asset.</p> </li> <li> <p> <code>PARENT</code> - List the asset's parent asset.</p> </li> </ul>
 
         Args:
-            asset_id: <p>The ID of the asset to query. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            hierarchy_id: <p>(Optional) If you don't provide a <code>hierarchyId</code>, all the immediate assets in the <code>traversalDirection</code> will be returned. </p> <p> The ID of the hierarchy by which child assets are associated to the asset. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.)</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            traversal_direction: <p>The direction to list associated assets. Choose one of the following options:</p> <ul> <li> <p> <code>CHILD</code> – The list includes all child assets associated to the asset.</p> </li> <li> <p> <code>PARENT</code> – The list includes the asset's parent asset.</p> </li> </ul> <p>Default: <code>CHILD</code> </p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            asset_id (str): <p>The ID of the asset to query. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            hierarchy_id (str, optional): <p>(Optional) If you don't provide a <code>hierarchyId</code>, all the immediate assets in the <code>traversalDirection</code> will be returned. </p> <p> The ID of the hierarchy by which child assets are associated to the asset. (This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.)</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            traversal_direction (capo_iotsitewise.types.traversal_direction.TraversalDirection, optional): <p>The direction to list associated assets. Choose one of the following options:</p> <ul> <li> <p> <code>CHILD</code> – The list includes all child assets associated to the asset.</p> </li> <li> <p> <code>PARENT</code> – The list includes the asset's parent asset.</p> </li> </ul> <p>Default: <code>CHILD</code> </p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8044,10 +8044,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of bulk import job requests. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/ListBulkImportJobs.html">List bulk import jobs (CLI)</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            filter: <p>You can use a filter to select the bulk import jobs that you want to retrieve.</p>
-            workspace_name: <p>The name of the workspace.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            filter (capo_iotsitewise.types.list_bulk_import_jobs_filter.ListBulkImportJobsFilter, optional): <p>You can use a filter to select the bulk import jobs that you want to retrieve.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8133,9 +8133,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of composition relationships for an asset model of type <code>COMPONENT_MODEL</code>.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8213,9 +8213,9 @@ class IoTSiteWiseClient:
         """<p> Lists all data binding usages for computation models. This allows to identify where specific data bindings are being utilized across the computation models. This track dependencies between data sources and computation models. </p>
 
         Args:
-            data_binding_value_filter: <p>A filter used to limit the returned data binding usages based on specific data binding values. You can filter by asset, asset model, asset property, or asset model property to find all computation models using these specific data sources.</p>
-            next_token: <p>The token used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results returned for each paginated request.</p>
+            data_binding_value_filter (capo_iotsitewise.types.data_binding_value_filter.DataBindingValueFilter): <p>A filter used to limit the returned data binding usages based on specific data binding values. You can filter by asset, asset model, asset property, or asset model property to find all computation models using these specific data sources.</p>
+            next_token (str, optional): <p>The token used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results returned for each paginated request.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8292,9 +8292,9 @@ class IoTSiteWiseClient:
         """<p>Lists all distinct resources that are resolved from the executed actions of the computation model.</p>
 
         Args:
-            computation_model_id: <p>The ID of the computation model for which to list resolved resources.</p>
-            next_token: <p>The token used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results returned for each paginated request.</p>
+            computation_model_id (str): <p>The ID of the computation model for which to list resolved resources.</p>
+            next_token (str, optional): <p>The token used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results returned for each paginated request.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8376,9 +8376,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of summaries of all computation models.</p>
 
         Args:
-            computation_model_type: <p>The type of computation model. If a <code>computationModelType</code> is not provided, all types of computation models are returned.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
+            computation_model_type (capo_iotsitewise.types.computation_model_type.ComputationModelType, optional): <p>The type of computation model. If a <code>computationModelType</code> is not provided, all types of computation models are returned.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8457,9 +8457,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of dashboards for an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            project_id (str): <p>The ID of the project.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8537,10 +8537,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of data segment relationships for a session dataset. Use this operation to find the curated datasets that reference data segments of the specified session dataset. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            dataset_id: <p>The ID of the session dataset to list data segment relationships for.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            dataset_id (str): <p>The ID of the session dataset to list data segment relationships for.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8623,11 +8623,11 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of data segments associated with a dataset. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            dataset_id: <p>The ID of the dataset.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            dataset_version: <p>The version of the dataset to list data segments for.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
+            workspace_name (str): <p>The name of the workspace that contains the dataset.</p>
+            dataset_version (str, optional): <p>The version of the dataset to list data segments for.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8719,10 +8719,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of dataset export jobs for a workspace.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace whose dataset export jobs should be listed.</p>
-            filter: <p>The optional filter that returns only jobs matching the given filter value. Defaults to ALL.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            workspace_name (str): <p>The name of the workspace whose dataset export jobs should be listed.</p>
+            filter (capo_iotsitewise.types.dataset_export_job_filter.DatasetExportJobFilter, optional): <p>The optional filter that returns only jobs matching the given filter value. Defaults to ALL.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -8817,11 +8817,11 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of datasets for a specific target resource.</p>
 
         Args:
-            source_type: <p>The type of data source for the dataset.</p>
-            workspace_name: <p>The name of the workspace to filter datasets by.</p>
-            dataset_type: <p>The type of dataset to filter by: a session dataset, a curated dataset, or a connection to an external datasource.</p>
-            next_token: <p>The token for the next set of results, or null if there are no additional results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
+            source_type (capo_iotsitewise.types.dataset_source_type.DatasetSourceType): <p>The type of data source for the dataset.</p>
+            workspace_name (str, optional): <p>The name of the workspace to filter datasets by.</p>
+            dataset_type (capo_iotsitewise.types.dataset_type_enum.DatasetTypeEnum, optional): <p>The type of dataset to filter by: a session dataset, a curated dataset, or a connection to an external datasource.</p>
+            next_token (str, optional): <p>The token for the next set of results, or null if there are no additional results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -8924,16 +8924,16 @@ class IoTSiteWiseClient:
         """<p>Lists enrichment jobs within a workspace with optional filtering and pagination. Results are ordered by createdAt timestamp descending (newest first).</p> <h2>Filtering</h2> <p>Combine filters to narrow results:</p> <ul> <li><strong>datasetId</strong>: Filter by dataset</li> <li><strong>propertyAlias</strong> OR <strong>timeSeriesId</strong>: Filter by time series (specify one, not both)</li> <li><strong>status</strong>: Filter by job status (e.g., RUNNING to find active jobs)</li> <li><strong>jobType</strong>: Filter by enrichment type (currently only EVENT_DETECTION)</li> <li><strong>startDate</strong> and <strong>endDate</strong>: Filter by job creation time range</li> </ul> <h2>Important Constraints</h2> <ul> <li>You must specify either propertyAlias OR timeSeriesId, but not both</li> <li>Attempting to specify both results in an InvalidRequestException</li> <li>Date filters use ISO 8601 format</li> <li>startDate is exclusive, endDate is inclusive</li> </ul> <h2>Pagination</h2> <p>The operation returns up to maxResults jobs per page (default 50). If more results exist, the response includes a nextToken. Submit this token in a subsequent request to retrieve the next page.</p> <h2>Common Use Cases</h2> <ul> <li>Find all running jobs: Filter by status=RUNNING</li> <li>List recent jobs for a dataset: Filter by datasetId with optional date range</li> <li>Monitor jobs for a specific sensor: Filter by propertyAlias or timeSeriesId</li> <li>Track all event detection jobs: Filter by jobType=EVENT_DETECTION</li> </ul> <h2>Performance</h2> <p>Performance is optimal when filtering by supported fields (datasetId, propertyAlias, timeSeriesId, status, jobType).</p>
 
         Args:
-            workspace_name: <p>The name of the IoT SiteWise workspace to list enrichment jobs from.</p>
-            dataset_id: <p>Filter jobs by dataset ID. Returns only jobs analyzing data from the specified dataset.</p>
-            property_alias: <p>Filter by property alias (human-readable sensor name). Specify either propertyAlias or timeSeriesId, but not both. Returns only jobs analyzing the specified property alias.</p>
-            time_series_id: <p>Filter by time series ID (system identifier). Specify either timeSeriesId or propertyAlias, but not both. Returns only jobs analyzing the specified time series.</p>
-            status: <p>Filter by job status. Returns only jobs in the specified status. Use RUNNING to find active jobs, or FAILED to identify jobs requiring attention.</p>
-            job_type: <p>Filter by enrichment job type. Currently only EVENT_DETECTION is supported. Use this filter to future-proof queries when additional job types are added.</p>
-            start_date: <p>The exclusive start of the date range for filtering jobs by creation time. Jobs created after this timestamp are included. Use ISO 8601 format (e.g., 2024-01-01T00:00:00Z).</p>
-            end_date: <p>The inclusive end of the date range for filtering jobs by creation time. Jobs created on or before this timestamp are included. Use ISO 8601 format (e.g., 2024-01-31T23:59:59Z).</p>
-            max_results: <p>Maximum number of jobs to return per page. Defaults to 50 if not specified. Use smaller values for faster responses, larger values to reduce API calls.</p>
-            next_token: <p>Pagination token from a previous ListEnrichmentJobs response. Include this token to retrieve the next page of results. Omit for the first request.</p>
+            workspace_name (str): <p>The name of the IoT SiteWise workspace to list enrichment jobs from.</p>
+            dataset_id (str, optional): <p>Filter jobs by dataset ID. Returns only jobs analyzing data from the specified dataset.</p>
+            property_alias (str, optional): <p>Filter by property alias (human-readable sensor name). Specify either propertyAlias or timeSeriesId, but not both. Returns only jobs analyzing the specified property alias.</p>
+            time_series_id (str, optional): <p>Filter by time series ID (system identifier). Specify either timeSeriesId or propertyAlias, but not both. Returns only jobs analyzing the specified time series.</p>
+            status (capo_iotsitewise.types.enrichment_job_status.EnrichmentJobStatus, optional): <p>Filter by job status. Returns only jobs in the specified status. Use RUNNING to find active jobs, or FAILED to identify jobs requiring attention.</p>
+            job_type (capo_iotsitewise.types.job_type.JobType, optional): <p>Filter by enrichment job type. Currently only EVENT_DETECTION is supported. Use this filter to future-proof queries when additional job types are added.</p>
+            start_date (datetime.datetime, optional): <p>The exclusive start of the date range for filtering jobs by creation time. Jobs created after this timestamp are included. Use ISO 8601 format (e.g., 2024-01-01T00:00:00Z).</p>
+            end_date (datetime.datetime, optional): <p>The inclusive end of the date range for filtering jobs by creation time. Jobs created on or before this timestamp are included. Use ISO 8601 format (e.g., 2024-01-31T23:59:59Z).</p>
+            max_results (int, optional): <p>Maximum number of jobs to return per page. Defaults to 50 if not specified. Use smaller values for faster responses, larger values to reduce API calls.</p>
+            next_token (str, optional): <p>Pagination token from a previous ListEnrichmentJobs response. Include this token to retrieve the next page of results. Omit for the first request.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -9054,13 +9054,13 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of summaries of all executions.</p>
 
         Args:
-            target_resource_type: <p>The type of the target resource.</p>
-            target_resource_id: <p>The ID of the target resource.</p>
-            resolve_to_resource_type: <p>The type of the resolved resource.</p>
-            resolve_to_resource_id: <p>The ID of the resolved resource.</p>
-            next_token: <p>The token used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results returned for each paginated request.</p>
-            action_type: <p>The type of action exectued.</p>
+            target_resource_type (capo_iotsitewise.types.target_resource_type.TargetResourceType): <p>The type of the target resource.</p>
+            target_resource_id (str): <p>The ID of the target resource.</p>
+            resolve_to_resource_type (capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType, optional): <p>The type of the resolved resource.</p>
+            resolve_to_resource_id (str, optional): <p>The ID of the resolved resource.</p>
+            next_token (str, optional): <p>The token used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results returned for each paginated request.</p>
+            action_type (str, optional): <p>The type of action exectued.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9154,8 +9154,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of gateways.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9228,9 +9228,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of asset models that have a specific interface asset model applied to them.</p>
 
         Args:
-            interface_asset_model_id: <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50</p>
+            interface_asset_model_id (str): <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9322,15 +9322,15 @@ class IoTSiteWiseClient:
         """<p>Lists pipeline executions for a specific pipeline in a workspace. Supports filtering by state and time range. State can be combined with either startTime or endTime filters. Time range filters are grouped: use startTime filters (startTimeAfter, startTimeBefore) or endTime filters (endTimeAfter, endTimeBefore), but not both. Combining startTime and endTime filters returns an InvalidRequestException. Note: endTime filters only return executions in terminal states, as in-progress executions have no endTime.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return per request. This is an upper bound; the actual number of results may be less. Default: 50.</p>
-            state: <p>Filter by execution state. If not specified, executions in all states are returned.</p>
-            start_time_after: <p>Inclusive lower bound on execution start time (ISO-8601). Only executions with startTime &gt;= startTimeAfter are returned. Cannot be combined with endTimeAfter or endTimeBefore.</p>
-            start_time_before: <p>Exclusive upper bound on execution start time (ISO-8601). Only executions with startTime &lt; startTimeBefore are returned. Cannot be combined with endTimeAfter or endTimeBefore.</p>
-            end_time_after: <p>Inclusive lower bound on execution end time (ISO-8601). Only executions with endTime &gt;= endTimeAfter are returned. Cannot be combined with startTimeAfter or startTimeBefore. Only matches executions in terminal states.</p>
-            end_time_before: <p>Exclusive upper bound on execution end time (ISO-8601). Only executions with endTime &lt; endTimeBefore are returned. Cannot be combined with startTimeAfter or startTimeBefore. Only matches executions in terminal states.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per request. This is an upper bound; the actual number of results may be less. Default: 50.</p>
+            state (capo_iotsitewise.types.pipeline_execution_state.PipelineExecutionState, optional): <p>Filter by execution state. If not specified, executions in all states are returned.</p>
+            start_time_after (datetime.datetime, optional): <p>Inclusive lower bound on execution start time (ISO-8601). Only executions with startTime &gt;= startTimeAfter are returned. Cannot be combined with endTimeAfter or endTimeBefore.</p>
+            start_time_before (datetime.datetime, optional): <p>Exclusive upper bound on execution start time (ISO-8601). Only executions with startTime &lt; startTimeBefore are returned. Cannot be combined with endTimeAfter or endTimeBefore.</p>
+            end_time_after (datetime.datetime, optional): <p>Inclusive lower bound on execution end time (ISO-8601). Only executions with endTime &gt;= endTimeAfter are returned. Cannot be combined with startTimeAfter or startTimeBefore. Only matches executions in terminal states.</p>
+            end_time_before (datetime.datetime, optional): <p>Exclusive upper bound on execution end time (ISO-8601). Only executions with endTime &lt; endTimeBefore are returned. Cannot be combined with startTimeAfter or startTimeBefore. Only matches executions in terminal states.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -9444,9 +9444,9 @@ class IoTSiteWiseClient:
         """<p>Lists pipelines in a workspace. To get complete details about a pipeline, use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribePipeline.html">DescribePipeline</a>.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -9528,8 +9528,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of IoT SiteWise Monitor portals.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9604,9 +9604,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of assets associated with an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            project_id (str): <p>The ID of the project.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9683,9 +9683,9 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of projects for an IoT SiteWise Monitor portal.</p>
 
         Args:
-            portal_id: <p>The ID of the portal.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
+            portal_id (str): <p>The ID of the portal.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p> <p>Default: 50</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -9767,10 +9767,10 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of queries for a workspace.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace to list queries for.</p>
-            filter: <p>An optional filter to return only queries with the specified status. The value must be one of the supported query statuses: SUBMITTED, RUNNING, COMPLETED, FAILED, CANCELED, or CANCELING.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
+            workspace_name (str): <p>The name of the workspace to list queries for.</p>
+            filter (str, optional): <p>An optional filter to return only queries with the specified status. The value must be one of the supported query statuses: SUBMITTED, RUNNING, COMPLETED, FAILED, CANCELED, or CANCELING.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -9862,10 +9862,10 @@ class IoTSiteWiseClient:
         """<p>Lists the searches in a workspace, most recently started first. Results can be narrowed with optional filters (status, search type, group, and started-at time range) and are paginated: when <code>nextToken</code> is present, pass it on a subsequent call to retrieve the next page.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace whose searches are listed.</p>
-            max_results: <p>The maximum number of searches to return in a single page. Valid range is 1 to 1,000; if omitted, a service-defined default is used.</p>
-            next_token: <p>The pagination token returned by a previous ListSearches call. Provide it to retrieve the next page; omit it to retrieve the first page.</p>
-            list_searches_filters: <p>Optional filters that restrict which searches are returned.</p>
+            workspace_name (str): <p>The name of the workspace whose searches are listed.</p>
+            max_results (int, optional): <p>The maximum number of searches to return in a single page. Valid range is 1 to 1,000; if omitted, a service-defined default is used.</p>
+            next_token (str, optional): <p>The pagination token returned by a previous ListSearches call. Provide it to retrieve the next page; omit it to retrieve the first page.</p>
+            list_searches_filters (capo_iotsitewise.types.list_searches_filters.ListSearchesFilters, optional): <p>Optional filters that restrict which searches are returned.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -9960,7 +9960,7 @@ class IoTSiteWiseClient:
         """<p>Retrieves the list of tags for an IoT SiteWise resource.</p>
 
         Args:
-            resource_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource.</p>
+            resource_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10017,9 +10017,9 @@ class IoTSiteWiseClient:
         """<p>Lists tasks in a workspace. To get complete details about a task, use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeTask.html">DescribeTask</a>.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10111,12 +10111,12 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of time series (data streams).</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request.</p>
-            asset_id: <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            alias_prefix: <p>The alias prefix of the time series.</p>
-            time_series_type: <p>The type of the time series. The time series type can be one of the following values:</p> <ul> <li> <p> <code>ASSOCIATED</code> – The time series is associated with an asset property.</p> </li> <li> <p> <code>DISASSOCIATED</code> – The time series isn't associated with any asset property.</p> </li> </ul>
-            workspace_name: <p>The name of the workspace.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request.</p>
+            asset_id (str, optional): <p>The ID of the asset in which the asset property was created. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            alias_prefix (str, optional): <p>The alias prefix of the time series.</p>
+            time_series_type (capo_iotsitewise.types.list_time_series_type.ListTimeSeriesType, optional): <p>The type of the time series. The time series type can be one of the following values:</p> <ul> <li> <p> <code>ASSOCIATED</code> – The time series is associated with an asset property.</p> </li> <li> <p> <code>DISASSOCIATED</code> – The time series isn't associated with any asset property.</p> </li> </ul>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -10211,8 +10211,8 @@ class IoTSiteWiseClient:
         """<p>Retrieves a paginated list of workspaces. Use the <code>nextToken</code> parameter to retrieve additional results.</p>
 
         Args:
-            next_token: <p>The token to be used for the next set of paginated results.</p>
-            max_results: <p>The maximum number of results to return for each paginated request. Default: 50.</p>
+            next_token (str, optional): <p>The token to be used for the next set of paginated results.</p>
+            max_results (int, optional): <p>The maximum number of results to return for each paginated request. Default: 50.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10289,10 +10289,10 @@ class IoTSiteWiseClient:
         """<p>Creates or updates an interface relationship between an asset model and an interface asset model. This operation applies an interface to an asset model.</p>
 
         Args:
-            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            interface_asset_model_id: <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
-            property_mapping_configuration: <p>The configuration for mapping properties from the interface asset model to the asset model where the interface is applied. This configuration controls how properties are matched and created during the interface application process.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            interface_asset_model_id (str): <p>The ID of the interface asset model. This can be either the actual ID in UUID format, or else externalId: followed by the external ID.</p>
+            property_mapping_configuration (capo_iotsitewise.types.property_mapping_configuration.PropertyMappingConfiguration): <p>The configuration for mapping properties from the interface asset model to the asset model where the interface is applied. This configuration controls how properties are matched and created during the interface application process.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10348,8 +10348,8 @@ class IoTSiteWiseClient:
         """<p>Sets the default encryption configuration for the Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/key-management.html">Key management</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            encryption_type: <p>The type of encryption used for the encryption configuration.</p>
-            kms_key_id: <p>The Key ID of the customer managed key used for KMS encryption. This is required if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
+            encryption_type (capo_iotsitewise.types.encryption_type.EncryptionType): <p>The type of encryption used for the encryption configuration.</p>
+            kms_key_id (str, optional): <p>The Key ID of the customer managed key used for KMS encryption. This is required if you use <code>KMS_BASED_ENCRYPTION</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10406,8 +10406,8 @@ class IoTSiteWiseClient:
         """<p>Sets logging options for IoT SiteWise.</p>
 
         Args:
-            logging_options: <p>The logging options to set.</p>
-            workspace_name: <p>The name of the workspace.</p>
+            logging_options (capo_iotsitewise.types.logging_options.LoggingOptions): <p>The logging options to set.</p>
+            workspace_name (str, optional): <p>The name of the workspace.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10476,12 +10476,12 @@ class IoTSiteWiseClient:
         """<p>Configures storage settings for IoT SiteWise.</p>
 
         Args:
-            storage_type: <p>The storage tier that you specified for your data. The <code>storageType</code> parameter can be one of the following values:</p> <ul> <li> <p> <code>SITEWISE_DEFAULT_STORAGE</code> – IoT SiteWise saves your data into the hot tier. The hot tier is a service-managed database.</p> </li> <li> <p> <code>MULTI_LAYER_STORAGE</code> – IoT SiteWise saves your data in both the cold tier and the hot tier. The cold tier is a customer-managed Amazon S3 bucket.</p> </li> </ul>
-            multi_layer_storage: <p>Identifies a storage destination. If you specified <code>MULTI_LAYER_STORAGE</code> for the storage type, you must specify a <code>MultiLayerStorage</code> object.</p>
-            disassociated_data_storage: <p>Contains the storage configuration for time series (data streams) that aren't associated with asset properties. The <code>disassociatedDataStorage</code> can be one of the following values:</p> <ul> <li> <p> <code>ENABLED</code> – IoT SiteWise accepts time series that aren't associated with asset properties.</p> <important> <p>After the <code>disassociatedDataStorage</code> is enabled, you can't disable it.</p> </important> </li> <li> <p> <code>DISABLED</code> – IoT SiteWise doesn't accept time series (data streams) that aren't associated with asset properties.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/data-streams.html">Data streams</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            warm_tier: <p>A service managed storage tier optimized for analytical queries. It stores periodically uploaded, buffered and historical data ingested with the CreaeBulkImportJob API.</p>
-            warm_tier_retention_period: <p>Set this period to specify how long your data is stored in the warm tier before it is deleted. You can set this only if cold tier is enabled.</p>
-            disallow_ingest_null_na_n: <p>Describes the configuration for ingesting NULL and NaN data. By default the feature is allowed. The feature is disallowed if the value is <code>true</code>.</p>
+            storage_type (capo_iotsitewise.types.storage_type.StorageType): <p>The storage tier that you specified for your data. The <code>storageType</code> parameter can be one of the following values:</p> <ul> <li> <p> <code>SITEWISE_DEFAULT_STORAGE</code> – IoT SiteWise saves your data into the hot tier. The hot tier is a service-managed database.</p> </li> <li> <p> <code>MULTI_LAYER_STORAGE</code> – IoT SiteWise saves your data in both the cold tier and the hot tier. The cold tier is a customer-managed Amazon S3 bucket.</p> </li> </ul>
+            multi_layer_storage (capo_iotsitewise.types.multi_layer_storage.MultiLayerStorage, optional): <p>Identifies a storage destination. If you specified <code>MULTI_LAYER_STORAGE</code> for the storage type, you must specify a <code>MultiLayerStorage</code> object.</p>
+            disassociated_data_storage (capo_iotsitewise.types.disassociated_data_storage_state.DisassociatedDataStorageState, optional): <p>Contains the storage configuration for time series (data streams) that aren't associated with asset properties. The <code>disassociatedDataStorage</code> can be one of the following values:</p> <ul> <li> <p> <code>ENABLED</code> – IoT SiteWise accepts time series that aren't associated with asset properties.</p> <important> <p>After the <code>disassociatedDataStorage</code> is enabled, you can't disable it.</p> </important> </li> <li> <p> <code>DISABLED</code> – IoT SiteWise doesn't accept time series (data streams) that aren't associated with asset properties.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/data-streams.html">Data streams</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            warm_tier (capo_iotsitewise.types.warm_tier_state.WarmTierState, optional): <p>A service managed storage tier optimized for analytical queries. It stores periodically uploaded, buffered and historical data ingested with the CreaeBulkImportJob API.</p>
+            warm_tier_retention_period (capo_iotsitewise.types.warm_tier_retention_period.WarmTierRetentionPeriod, optional): <p>Set this period to specify how long your data is stored in the warm tier before it is deleted. You can set this only if cold tier is enabled.</p>
+            disallow_ingest_null_na_n (bool, optional): <p>Describes the configuration for ingesting NULL and NaN data. By default the feature is allowed. The feature is disallowed if the value is <code>true</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10552,11 +10552,11 @@ class IoTSiteWiseClient:
         """<p>Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked by a failure run after their parents succeed. The execution keeps its inputs.</p> <p>When computeNodeNames is omitted, every compute node that is FAILED at the time of the call is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both cases the pipeline execution can be FAILED or RUNNING.</p> <p>A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained artifacts have expired, are being deleted or have been deleted returns a conflict error. Calling it when no compute node is FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run), returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the execution status.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline.</p>
-            pipeline_execution_id: <p>The unique identifier of the pipeline execution to re-drive.</p>
-            compute_node_names: <p>The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline.</p>
+            pipeline_execution_id (str): <p>The unique identifier of the pipeline execution to re-drive.</p>
+            compute_node_names (list[str], optional): <p>The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10636,13 +10636,13 @@ class IoTSiteWiseClient:
         """<p>Starts execution of a pipeline in the specified workspace. Each compute node runs according to the DAG dependency order defined in the pipeline. Nodes without dependencies start immediately, while dependent nodes wait for all upstream nodes to complete successfully.</p> <p>You can provide runtime environment variable overrides that take the highest priority in the environment variable hierarchy, without modifying the pipeline definition.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace containing the pipeline.</p>
-            pipeline_name: <p>The name of the pipeline to execute.</p>
-            execution_environment_variable_overrides: <p>Runtime environment variable overrides for the execution. Includes global variables that apply to all compute nodes and computeNodes for per-node overrides. These take the highest priority in the environment variable hierarchy.</p>
-            execution_mount_overrides: <p>Runtime mount overrides for the execution. Overrides are merged by mount name into each listed compute node's task-defined mounts: a matching name replaces the task-defined mount, a new name adds a mount, and task-defined mounts not referenced remain unchanged. Compute nodes not listed use their task-defined mounts as-is.</p>
-            execution_priority: <p>Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.</p>
-            execution_artifacts_persistence_configuration_overrides: <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
+            workspace_name (str): <p>The name of the workspace containing the pipeline.</p>
+            pipeline_name (str): <p>The name of the pipeline to execute.</p>
+            execution_environment_variable_overrides (capo_iotsitewise.types.execution_environment_variables.ExecutionEnvironmentVariables, optional): <p>Runtime environment variable overrides for the execution. Includes global variables that apply to all compute nodes and computeNodes for per-node overrides. These take the highest priority in the environment variable hierarchy.</p>
+            execution_mount_overrides (capo_iotsitewise.types.mount_overrides.MountOverrides, optional): <p>Runtime mount overrides for the execution. Overrides are merged by mount name into each listed compute node's task-defined mounts: a matching name replaces the task-defined mount, a new name adds a mount, and task-defined mounts not referenced remain unchanged. Compute nodes not listed use their task-defined mounts as-is.</p>
+            execution_priority (int, optional): <p>Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.</p>
+            execution_artifacts_persistence_configuration_overrides (capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration, optional): <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10723,9 +10723,9 @@ class IoTSiteWiseClient:
         """<p>Starts an asynchronous SQL query against workspace telemetry, annotations, data segment, and dataset data.</p>
 
         Args:
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            workspace_name: <p>The name of the workspace to query.</p>
-            query_statement: <p>The SQL query to execute against the workspace telemetry, annotations, data segment, and dataset data.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            workspace_name (str): <p>The name of the workspace to query.</p>
+            query_statement (str): <p>The SQL query to execute against the workspace telemetry, annotations, data segment, and dataset data.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10795,12 +10795,12 @@ class IoTSiteWiseClient:
         """<p>Starts an asynchronous search over the data in a workspace. The search runs in the background; the response returns immediately with a <code>searchId</code> and an initial status of <code>QUEUED</code>. Use <code>DescribeSearch</code> to poll for completion and <code>GetSearchResults</code> to retrieve the results once the search reaches <code>SUCCEEDED</code>. The request is idempotent on <code>clientToken</code>: repeating a call with the same token returns the original search instead of starting a new one.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace whose data is searched.</p>
-            query_statement: <p>The natural-language query describing the data to search for.</p>
-            client_token: <p>A unique, case-sensitive identifier you provide to ensure the request is idempotent. Repeating a StartSearch call with the same <code>clientToken</code> returns the original search rather than starting a new one. If omitted, the SDK autogenerates one.</p>
-            search_type: <p>The search strategy to use. Defaults to <code>QUICK</code> when omitted.</p>
-            search_filters: <p>Optional filters that restrict the search to a subset of the workspace's data.</p>
-            group_id: <p>An optional caller-supplied identifier used to group related searches together.</p>
+            workspace_name (str): <p>The name of the workspace whose data is searched.</p>
+            query_statement (str): <p>The natural-language query describing the data to search for.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier you provide to ensure the request is idempotent. Repeating a StartSearch call with the same <code>clientToken</code> returns the original search rather than starting a new one. If omitted, the SDK autogenerates one.</p>
+            search_type (capo_iotsitewise.types.search_type.SearchType, optional): <p>The search strategy to use. Defaults to <code>QUICK</code> when omitted.</p>
+            search_filters (capo_iotsitewise.types.search_filters.SearchFilters, optional): <p>Optional filters that restrict the search to a subset of the workspace's data.</p>
+            group_id (str, optional): <p>An optional caller-supplied identifier used to group related searches together.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -10870,8 +10870,8 @@ class IoTSiteWiseClient:
         """<p>Adds tags to an IoT SiteWise resource. If a tag already exists for the resource, this operation updates the tag's value.</p>
 
         Args:
-            resource_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource to tag.</p>
-            tags: <p>A list of key-value pairs that contain metadata for the resource. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            resource_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource to tag.</p>
+            tags (dict[str, str]): <p>A list of key-value pairs that contain metadata for the resource. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your IoT SiteWise resources</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10925,8 +10925,8 @@ class IoTSiteWiseClient:
         """<p>Removes a tag from an IoT SiteWise resource.</p>
 
         Args:
-            resource_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource to untag.</p>
-            tag_keys: <p>A list of keys for tags to remove from the resource.</p>
+            resource_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the resource to untag.</p>
+            tag_keys (list[str]): <p>A list of keys for tags to remove from the resource.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -10984,11 +10984,11 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Updates an existing access policy that specifies an identity's access to an IoT SiteWise Monitor portal or project resource.</p>
 
         Args:
-            access_policy_id: <p>The ID of the access policy.</p>
-            access_policy_identity: <p>The identity for this access policy. Choose an IAM Identity Center user, an IAM Identity Center group, or an IAM user.</p>
-            access_policy_resource: <p>The IoT SiteWise Monitor resource for this access policy. Choose either a portal or a project.</p>
-            access_policy_permission: <p>The permission level for this access policy. Note that a project <code>ADMINISTRATOR</code> is also known as a project owner.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            access_policy_id (str): <p>The ID of the access policy.</p>
+            access_policy_identity (capo_iotsitewise.types.identity.Identity): <p>The identity for this access policy. Choose an IAM Identity Center user, an IAM Identity Center group, or an IAM user.</p>
+            access_policy_resource (capo_iotsitewise.types.resource.Resource): <p>The IoT SiteWise Monitor resource for this access policy. Choose either a portal or a project.</p>
+            access_policy_permission (capo_iotsitewise.types.permission.Permission): <p>The permission level for this access policy. Note that a project <code>ADMINISTRATOR</code> is also known as a project owner.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -11052,11 +11052,11 @@ class IoTSiteWiseClient:
         """<p>Updates an asset's name. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/update-assets-and-models.html">Updating assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Args:
-            asset_id: <p>The ID of the asset to update. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_external_id: <p>An external ID to assign to the asset. The asset must not already have an external ID. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_name: <p>A friendly name for the asset.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            asset_description: <p>A description for the asset.</p>
+            asset_id (str): <p>The ID of the asset to update. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_external_id (str, optional): <p>An external ID to assign to the asset. The asset must not already have an external ID. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_name (str): <p>A friendly name for the asset.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_description (str, optional): <p>A description for the asset.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11138,17 +11138,17 @@ class IoTSiteWiseClient:
         """<p>Updates an asset model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/update-assets-and-models.html">Updating assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p> <important> <p>If you remove a property from an asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property.</p> <p>To replace an existing asset model property with a new one with the same <code>name</code>, do the following:</p> <ol> <li> <p>Submit an <code>UpdateAssetModel</code> request with the entire existing property removed.</p> </li> <li> <p>Submit a second <code>UpdateAssetModel</code> request that includes the new property. The new asset property will have the same <code>name</code> as the previous one and IoT SiteWise will generate a new unique <code>id</code>.</p> </li> </ol> </important>
 
         Args:
-            asset_model_id: <p>The ID of the asset model to update. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_external_id: <p>An external ID to assign to the asset model. The asset model must not already have an external ID. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_name: <p>A unique name for the asset model.</p>
-            asset_model_description: <p>A description for the asset model.</p>
-            asset_model_properties: <p>The updated property definitions of the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html">Asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_hierarchies: <p>The updated hierarchy definitions of the asset model. Each hierarchy specifies an asset model whose assets can be children of any other assets created from this asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 10 hierarchies per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            asset_model_composite_models: <p>The composite models that are part of this asset model. It groups properties (such as attributes, measurements, transforms, and metrics) and child composite models that model parts of your industrial equipment. Each composite model has a type that defines the properties that the composite model supports. Use composite models to define alarms on this asset model.</p> <note> <p>When creating custom composite models, you need to use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html">CreateAssetModelCompositeModel</a>. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html">Creating custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p> </note>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            if_match: <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The update request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_none_match: <p>Accepts <b>*</b> to reject the update request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
-            match_for_version_type: <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the update operation.</p>
+            asset_model_id (str): <p>The ID of the asset model to update. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_external_id (str, optional): <p>An external ID to assign to the asset model. The asset model must not already have an external ID. The external ID must be unique within your Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids">Using external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_name (str): <p>A unique name for the asset model.</p>
+            asset_model_description (str, optional): <p>A description for the asset model.</p>
+            asset_model_properties (list[capo_iotsitewise.types.asset_model_property.AssetModelProperty], optional): <p>The updated property definitions of the asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html">Asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_hierarchies (list[capo_iotsitewise.types.asset_model_hierarchy.AssetModelHierarchy], optional): <p>The updated hierarchy definitions of the asset model. Each hierarchy specifies an asset model whose assets can be children of any other assets created from this asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html">Asset hierarchies</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 10 hierarchies per asset model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            asset_model_composite_models (list[capo_iotsitewise.types.asset_model_composite_model.AssetModelCompositeModel], optional): <p>The composite models that are part of this asset model. It groups properties (such as attributes, measurements, transforms, and metrics) and child composite models that model parts of your industrial equipment. Each composite model has a type that defines the properties that the composite model supports. Use composite models to define alarms on this asset model.</p> <note> <p>When creating custom composite models, you need to use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html">CreateAssetModelCompositeModel</a>. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html">Creating custom composite models (Components)</a> in the <i>IoT SiteWise User Guide</i>.</p> </note>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            if_match (str, optional): <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The update request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_none_match (str, optional): <p>Accepts <b>*</b> to reject the update request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
+            match_for_version_type (capo_iotsitewise.types.asset_model_version_type.AssetModelVersionType, optional): <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the update operation.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11239,16 +11239,16 @@ class IoTSiteWiseClient:
         """<p>Updates a composite model and all of the assets that were created from the model. Each asset created from the model inherits the updated asset model's property and hierarchy definitions. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/update-assets-and-models.html">Updating assets and models</a> in the <i>IoT SiteWise User Guide</i>.</p> <important> <p>If you remove a property from a composite asset model, IoT SiteWise deletes all previous data for that property. You can’t change the type or data type of an existing property.</p> <p>To replace an existing composite asset model property with a new one with the same <code>name</code>, do the following:</p> <ol> <li> <p>Submit an <code>UpdateAssetModelCompositeModel</code> request with the entire existing property removed.</p> </li> <li> <p>Submit a second <code>UpdateAssetModelCompositeModel</code> request that includes the new property. The new asset property will have the same <code>name</code> as the previous one and IoT SiteWise will generate a new unique <code>id</code>.</p> </li> </ol> </important>
 
         Args:
-            asset_model_id: <p>The ID of the asset model, in UUID format.</p>
-            asset_model_composite_model_id: <p>The ID of a composite model on this asset model.</p>
-            asset_model_composite_model_external_id: <p>An external ID to assign to the asset model. You can only set the external ID of the asset model if it wasn't set when it was created, or you're setting it to the exact same thing as when it was created.</p>
-            asset_model_composite_model_description: <p>A description for the composite model.</p>
-            asset_model_composite_model_name: <p>A unique name for the composite model.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            asset_model_composite_model_properties: <p>The property definitions of the composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html#inline-composite-models"> Inline custom composite models</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_match: <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The update request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            if_none_match: <p>Accepts <b>*</b> to reject the update request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
-            match_for_version_type: <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the update operation.</p>
+            asset_model_id (str): <p>The ID of the asset model, in UUID format.</p>
+            asset_model_composite_model_id (str): <p>The ID of a composite model on this asset model.</p>
+            asset_model_composite_model_external_id (str, optional): <p>An external ID to assign to the asset model. You can only set the external ID of the asset model if it wasn't set when it was created, or you're setting it to the exact same thing as when it was created.</p>
+            asset_model_composite_model_description (str, optional): <p>A description for the composite model.</p>
+            asset_model_composite_model_name (str): <p>A unique name for the composite model.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            asset_model_composite_model_properties (list[capo_iotsitewise.types.asset_model_property.AssetModelProperty], optional): <p>The property definitions of the composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/custom-composite-models.html#inline-composite-models"> Inline custom composite models</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>You can specify up to 200 properties per composite model. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_match (str, optional): <p>The expected current entity tag (ETag) for the asset model’s latest or active version (specified using <code>matchForVersionType</code>). The update request is rejected if the tag does not match the latest or active version's current entity tag. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/opt-locking-for-model.html">Optimistic locking for asset model writes</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            if_none_match (str, optional): <p>Accepts <b>*</b> to reject the update request if an active version (specified using <code>matchForVersionType</code> as <code>ACTIVE</code>) already exists for the asset model.</p>
+            match_for_version_type (capo_iotsitewise.types.asset_model_version_type.AssetModelVersionType, optional): <p>Specifies the asset model version type (<code>LATEST</code> or <code>ACTIVE</code>) used in conjunction with <code>If-Match</code> or <code>If-None-Match</code> headers to determine the target ETag for the update operation.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11336,12 +11336,12 @@ class IoTSiteWiseClient:
         """<p>Updates an asset property's alias and notification state.</p> <important> <p>This operation overwrites the property's existing alias and notification state. To keep your existing property's alias or notification state, you must include the existing values in the UpdateAssetProperty request. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeAssetProperty.html">DescribeAssetProperty</a>.</p> </important>
 
         Args:
-            asset_id: <p>The ID of the asset to be updated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_id: <p>The ID of the asset property to be updated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            property_alias: <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>If you omit this parameter, the alias is removed from the property.</p>
-            property_notification_state: <p>The MQTT notification state (enabled or disabled) for this asset property. When the notification state is enabled, IoT SiteWise publishes property value updates to a unique MQTT topic. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/interact-with-other-services.html">Interacting with other services</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>If you omit this parameter, the notification state is set to <code>DISABLED</code>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            property_unit: <p>The unit of measure (such as Newtons or RPM) of the asset property. If you don't specify a value for this parameter, the service uses the value of the <code>assetModelProperty</code> in the asset model.</p>
+            asset_id (str): <p>The ID of the asset to be updated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_id (str): <p>The ID of the asset property to be updated. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            property_alias (str, optional): <p>The alias that identifies the property, such as an OPC-UA server data stream path (for example, <code>/company/windfarm/3/turbine/7/temperature</code>). For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/connect-data-streams.html">Mapping industrial data streams to asset properties</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>If you omit this parameter, the alias is removed from the property.</p>
+            property_notification_state (capo_iotsitewise.types.property_notification_state.PropertyNotificationState, optional): <p>The MQTT notification state (enabled or disabled) for this asset property. When the notification state is enabled, IoT SiteWise publishes property value updates to a unique MQTT topic. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/interact-with-other-services.html">Interacting with other services</a> in the <i>IoT SiteWise User Guide</i>.</p> <p>If you omit this parameter, the notification state is set to <code>DISABLED</code>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            property_unit (str, optional): <p>The unit of measure (such as Newtons or RPM) of the asset property. If you don't specify a value for this parameter, the service uses the value of the <code>assetModelProperty</code> in the asset model.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11407,12 +11407,12 @@ class IoTSiteWiseClient:
         """<p>Updates the computation model.</p>
 
         Args:
-            computation_model_id: <p>The ID of the computation model.</p>
-            computation_model_name: <p>The name of the computation model.</p>
-            computation_model_description: <p>The description of the computation model.</p>
-            computation_model_configuration: <p>The configuration for the computation model.</p>
-            computation_model_data_binding: <p>The data binding for the computation model. Key is a variable name defined in configuration. Value is a <code>ComputationModelDataBindingValue</code> referenced by the variable.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            computation_model_id (str): <p>The ID of the computation model.</p>
+            computation_model_name (str): <p>The name of the computation model.</p>
+            computation_model_description (str, optional): <p>The description of the computation model.</p>
+            computation_model_configuration (capo_iotsitewise.types.computation_model_configuration.ComputationModelConfiguration): <p>The configuration for the computation model.</p>
+            computation_model_data_binding (dict[str, capo_iotsitewise.types.computation_model_data_binding_value.ComputationModelDataBindingValue]): <p>The data binding for the computation model. Key is a variable name defined in configuration. Value is a <code>ComputationModelDataBindingValue</code> referenced by the variable.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11479,11 +11479,11 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Updates an IoT SiteWise Monitor dashboard.</p>
 
         Args:
-            dashboard_id: <p>The ID of the dashboard to update.</p>
-            dashboard_name: <p>A new friendly name for the dashboard.</p>
-            dashboard_description: <p>A new description for the dashboard.</p>
-            dashboard_definition: <p>The new dashboard definition, as specified in a JSON literal.</p> <ul> <li> <p>IoT SiteWise Monitor (Classic) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html">Create dashboards (CLI)</a> </p> </li> <li> <p>IoT SiteWise Monitor (AI-aware) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html">Create dashboards (CLI)</a> </p> </li> </ul> <p>in the <i>IoT SiteWise User Guide</i> </p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            dashboard_id (str): <p>The ID of the dashboard to update.</p>
+            dashboard_name (str): <p>A new friendly name for the dashboard.</p>
+            dashboard_description (str, optional): <p>A new description for the dashboard.</p>
+            dashboard_definition (str): <p>The new dashboard definition, as specified in a JSON literal.</p> <ul> <li> <p>IoT SiteWise Monitor (Classic) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html">Create dashboards (CLI)</a> </p> </li> <li> <p>IoT SiteWise Monitor (AI-aware) see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html">Create dashboards (CLI)</a> </p> </li> </ul> <p>in the <i>IoT SiteWise User Guide</i> </p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -11553,14 +11553,14 @@ class IoTSiteWiseClient:
         """<p>Updates a dataset.</p>
 
         Args:
-            dataset_id: <p>The ID of the dataset.</p>
-            workspace_name: <p>The name of the workspace that contains the dataset.</p>
-            dataset_name: <p>The name of the dataset.</p>
-            dataset_description: <p>A description about the dataset, and its functionality.</p>
-            dataset_config: <p>The updated configuration for the dataset.</p>
-            metadata: <p>The updated metadata for the dataset.</p>
-            dataset_source: <p>The data source for the dataset.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            dataset_id (str): <p>The ID of the dataset.</p>
+            workspace_name (str, optional): <p>The name of the workspace that contains the dataset.</p>
+            dataset_name (str): <p>The name of the dataset.</p>
+            dataset_description (str, optional): <p>A description about the dataset, and its functionality.</p>
+            dataset_config (capo_iotsitewise.types.dataset_config.DatasetConfig, optional): <p>The updated configuration for the dataset.</p>
+            metadata (dict[str, str], optional): <p>The updated metadata for the dataset.</p>
+            dataset_source (capo_iotsitewise.types.dataset_source.DatasetSource): <p>The data source for the dataset.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11625,8 +11625,8 @@ class IoTSiteWiseClient:
         """<p>Updates a gateway's name.</p>
 
         Args:
-            gateway_id: <p>The ID of the gateway to update.</p>
-            gateway_name: <p>A unique name for the gateway.</p>
+            gateway_id (str): <p>The ID of the gateway to update.</p>
+            gateway_name (str): <p>A unique name for the gateway.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11676,9 +11676,9 @@ class IoTSiteWiseClient:
         """<p>Updates a gateway capability configuration or defines a new capability configuration. Each gateway capability defines data sources for a gateway.</p> <p>Important workflow notes:</p> <p>Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability.</p> <p>. The namespace follows the format <code>service:capability:version</code>, where:</p> <ul> <li> <p> <code>service</code> - The service providing the capability, or <code>iotsitewise</code>.</p> </li> <li> <p> <code>capability</code> - The specific capability type. Options include: <code>opcuacollector</code> for the OPC UA data source collector, or <code>publisher</code> for data publisher capability.</p> </li> <li> <p> <code>version</code> - The version number of the capability. Option include <code>2</code> for Classic streams, V2 gateways, and <code>3</code> for MQTT-enabled, V3 gateways.</p> </li> </ul> <p>After updating a capability configuration, the sync status becomes <code>OUT_OF_SYNC</code> until the gateway processes the configuration.Use <code>DescribeGatewayCapabilityConfiguration</code> to check the sync status and verify the configuration was applied.</p> <p>A gateway can have multiple capability configurations with different namespaces.</p>
 
         Args:
-            gateway_id: <p>The ID of the gateway to be updated.</p>
-            capability_namespace: <p>The namespace of the gateway capability configuration to be updated. For example, if you configure OPC UA sources for an MQTT-enabled gateway, your OPC-UA capability configuration has the namespace <code>iotsitewise:opcuacollector:3</code>.</p>
-            capability_configuration: <p>The JSON document that defines the configuration for the gateway capability. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/configure-sources.html#configure-source-cli">Configuring data sources (CLI)</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            gateway_id (str): <p>The ID of the gateway to be updated.</p>
+            capability_namespace (str): <p>The namespace of the gateway capability configuration to be updated. For example, if you configure OPC UA sources for an MQTT-enabled gateway, your OPC-UA capability configuration has the namespace <code>iotsitewise:opcuacollector:3</code>.</p>
+            capability_configuration (str): <p>The JSON document that defines the configuration for the gateway capability. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/configure-sources.html#configure-source-cli">Configuring data sources (CLI)</a> in the <i>IoT SiteWise User Guide</i>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11741,12 +11741,12 @@ class IoTSiteWiseClient:
         """<p>Updates an existing pipeline in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged. You can update the pipeline description, environment variables, and the list of compute nodes independently.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            pipeline_name: <p>The name of the pipeline to update.</p>
-            description: <p>A new description for the pipeline.</p>
-            environment_variables: <p>Updated environment variables shared across all compute nodes.</p>
-            artifacts_persistence_configuration: <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
-            computations: <p>Updated list of compute nodes forming the pipeline DAG.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            pipeline_name (str): <p>The name of the pipeline to update.</p>
+            description (str, optional): <p>A new description for the pipeline.</p>
+            environment_variables (dict[str, str], optional): <p>Updated environment variables shared across all compute nodes.</p>
+            artifacts_persistence_configuration (capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration, optional): <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+            computations (list[capo_iotsitewise.types.compute_node.ComputeNode], optional): <p>Updated list of compute nodes forming the pipeline DAG.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -11836,16 +11836,16 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Updates an IoT SiteWise Monitor portal.</p>
 
         Args:
-            portal_id: <p>The ID of the portal to update.</p>
-            portal_name: <p>A new friendly name for the portal.</p>
-            portal_description: <p>A new description for the portal.</p>
-            portal_contact_email: <p>The Amazon Web Services administrator's contact email address.</p>
-            role_arn: <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of a service role that allows the portal's users to access your IoT SiteWise resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the <i>IoT SiteWise User Guide</i>.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
-            notification_sender_email: <p>The email address that sends alarm notifications.</p>
-            alarms: <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal. You can use the alarm to monitor an asset property and get notified when the asset property value is outside a specified range. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/monitor-alarms.html">Monitoring with alarms</a> in the <i>IoT SiteWise Application Guide</i>.</p>
-            portal_type: <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
-            portal_type_configuration: <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+            portal_id (str): <p>The ID of the portal to update.</p>
+            portal_name (str): <p>A new friendly name for the portal.</p>
+            portal_description (str, optional): <p>A new description for the portal.</p>
+            portal_contact_email (str): <p>The Amazon Web Services administrator's contact email address.</p>
+            role_arn (str): <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of a service role that allows the portal's users to access your IoT SiteWise resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            notification_sender_email (str, optional): <p>The email address that sends alarm notifications.</p>
+            alarms (capo_iotsitewise.types.alarms.Alarms, optional): <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal. You can use the alarm to monitor an asset property and get notified when the asset property value is outside a specified range. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/monitor-alarms.html">Monitoring with alarms</a> in the <i>IoT SiteWise Application Guide</i>.</p>
+            portal_type (capo_iotsitewise.types.portal_type.PortalType, optional): <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+            portal_type_configuration (dict[str, capo_iotsitewise.types.portal_type_entry.PortalTypeEntry], optional): <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
 
         Raises:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
@@ -11927,10 +11927,10 @@ class IoTSiteWiseClient:
         """<important> <p>The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html">IoT SiteWise Monitor availability change</a>.</p> </important> <p>Updates an IoT SiteWise Monitor project.</p>
 
         Args:
-            project_id: <p>The ID of the project to update.</p>
-            project_name: <p>A new friendly name for the project.</p>
-            project_description: <p>A new description for the project.</p>
-            client_token: <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
+            project_id (str): <p>The ID of the project to update.</p>
+            project_name (str): <p>A new friendly name for the project.</p>
+            project_description (str, optional): <p>A new description for the project.</p>
+            client_token (str, optional): <p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>
 
         Raises:
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
@@ -11989,10 +11989,10 @@ class IoTSiteWiseClient:
         """<p>Updates an existing task in the specified workspace. Only the fields provided in the request are updated; fields not included in the request are preserved unchanged.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace.</p>
-            task_name: <p>The name of the task to update.</p>
-            description: <p>A new description for the task.</p>
-            task_configuration: <p>The updated task execution configuration.</p>
+            workspace_name (str): <p>The name of the workspace.</p>
+            task_name (str): <p>The name of the task to update.</p>
+            description (str, optional): <p>A new description for the task.</p>
+            task_configuration (capo_iotsitewise.types.task_configuration.TaskConfiguration, optional): <p>The updated task execution configuration.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
@@ -12064,10 +12064,10 @@ class IoTSiteWiseClient:
         """<p>Updates a workspace. You can update only workspaces in the <code>ACTIVE</code> or <code>FAILED</code> state. Fields that you omit from the request are left unchanged. To recover a workspace in the <code>FAILED</code> state, call this operation and supply its encryption configuration again.</p>
 
         Args:
-            workspace_name: <p>The name of the workspace to update.</p>
-            workspace_description: <p>A new description for the workspace.</p>
-            encryption_configuration: <p>The encryption configuration for the workspace. Omit this field to leave encryption unchanged. After a customer managed key configuration becomes active, the key can't be changed; supplying the same key is accepted.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
+            workspace_name (str): <p>The name of the workspace to update.</p>
+            workspace_description (str, optional): <p>A new description for the workspace.</p>
+            encryption_configuration (capo_iotsitewise.types.workspace_encryption_configuration.WorkspaceEncryptionConfiguration, optional): <p>The encryption configuration for the workspace. Omit this field to leave encryption unchanged. After a customer managed key configuration becomes active, the key can't be changed; supplying the same key is accepted.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent. If you retry a request that completed successfully using the same client token, the retry succeeds without performing any further actions.</p>
 
         Raises:
             capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>

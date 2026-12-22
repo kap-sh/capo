@@ -65,10 +65,10 @@ class WorkloadEstimate:
         """<p> Creates a new workload estimate to model costs for a specific workload. </p>
 
         Args:
-            name: <p> A descriptive name for the workload estimate. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            rate_type: <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
-            tags: <p> The tags to apply to the workload estimate. </p>
+            name (str): <p> A descriptive name for the workload estimate. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            rate_type (capo_bcm_pricing_calculator.types.workload_estimate_rate_type.WorkloadEstimateRateType, optional): <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -126,7 +126,7 @@ class WorkloadEstimate:
         """<p> Retrieves details of a specific workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -180,9 +180,9 @@ class WorkloadEstimate:
         """<p> Updates an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to update. </p>
-            name: <p> The new name for the workload estimate. </p>
-            expires_at: <p> The new expiration date for the workload estimate. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to update. </p>
+            name (str, optional): <p> The new name for the workload estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -237,7 +237,7 @@ class WorkloadEstimate:
         """<p> Deletes an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -300,11 +300,11 @@ class WorkloadEstimate:
         """<p> Lists all workload estimates for the account. </p>
 
         Args:
-            created_at_filter: <p> Filter workload estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter workload estimates based on the expiration date. </p>
-            filters: <p> Filters to apply to the list of workload estimates. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the expiration date. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_workload_estimates_filter.ListWorkloadEstimatesFilter], optional): <p> Filters to apply to the list of workload estimates. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -373,10 +373,10 @@ class AsyncWorkloadEstimate:
         """<p> Creates a new workload estimate to model costs for a specific workload. </p>
 
         Args:
-            name: <p> A descriptive name for the workload estimate. </p>
-            client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
-            rate_type: <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
-            tags: <p> The tags to apply to the workload estimate. </p>
+            name (str): <p> A descriptive name for the workload estimate. </p>
+            client_token (str, optional): <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
+            rate_type (capo_bcm_pricing_calculator.types.workload_estimate_rate_type.WorkloadEstimateRateType, optional): <p> The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS. </p>
+            tags (dict[str, str], optional): <p> The tags to apply to the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -435,7 +435,7 @@ class AsyncWorkloadEstimate:
         """<p> Retrieves details of a specific workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to retrieve. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to retrieve. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -490,9 +490,9 @@ class AsyncWorkloadEstimate:
         """<p> Updates an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to update. </p>
-            name: <p> The new name for the workload estimate. </p>
-            expires_at: <p> The new expiration date for the workload estimate. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to update. </p>
+            name (str, optional): <p> The new name for the workload estimate. </p>
+            expires_at (datetime.datetime, optional): <p> The new expiration date for the workload estimate. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -548,7 +548,7 @@ class AsyncWorkloadEstimate:
         """<p> Deletes an existing workload estimate. </p>
 
         Args:
-            identifier: <p> The unique identifier of the workload estimate to delete. </p>
+            identifier (str): <p> The unique identifier of the workload estimate to delete. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
@@ -612,11 +612,11 @@ class AsyncWorkloadEstimate:
         """<p> Lists all workload estimates for the account. </p>
 
         Args:
-            created_at_filter: <p> Filter workload estimates based on the creation date. </p>
-            expires_at_filter: <p> Filter workload estimates based on the expiration date. </p>
-            filters: <p> Filters to apply to the list of workload estimates. </p>
-            next_token: <p> A token to retrieve the next page of results. </p>
-            max_results: <p> The maximum number of results to return per page. </p>
+            created_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the creation date. </p>
+            expires_at_filter (capo_bcm_pricing_calculator.types.filter_timestamp.FilterTimestamp, optional): <p> Filter workload estimates based on the expiration date. </p>
+            filters (list[capo_bcm_pricing_calculator.types.list_workload_estimates_filter.ListWorkloadEstimatesFilter], optional): <p> Filters to apply to the list of workload estimates. </p>
+            next_token (str, optional): <p> A token to retrieve the next page of results. </p>
+            max_results (int, optional): <p> The maximum number of results to return per page. </p>
 
         Raises:
             capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>

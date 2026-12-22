@@ -61,10 +61,10 @@ class ComponentResource:
         """<p>Creates a new component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the component.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            component_to_create: <p>Represents the configuration of the component to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the component.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            component_to_create (capo_amplifyuibuilder.types.create_component_data.CreateComponentData): <p>Represents the configuration of the component to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -119,9 +119,9 @@ class ComponentResource:
         """<p>Returns an existing component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the component.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -176,11 +176,11 @@ class ComponentResource:
         """<p>Updates an existing component.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the component.</p>
-            client_token: <p>The unique client token.</p>
-            updated_component: <p>The configuration of the updated component.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the component.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_component (capo_amplifyuibuilder.types.update_component_data.UpdateComponentData): <p>The configuration of the updated component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -235,9 +235,9 @@ class ComponentResource:
         """<p>Deletes a component from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the component to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the component to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the component to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -289,10 +289,10 @@ class ComponentResource:
         """<p>Retrieves a list of components for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of components to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of components to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -345,9 +345,9 @@ class ComponentResource:
         """<p>Exports component configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export components to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export components to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -406,10 +406,10 @@ class AsyncComponentResource:
         """<p>Creates a new component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the component.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            component_to_create: <p>Represents the configuration of the component to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the component.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            component_to_create (capo_amplifyuibuilder.types.create_component_data.CreateComponentData): <p>Represents the configuration of the component to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -465,9 +465,9 @@ class AsyncComponentResource:
         """<p>Returns an existing component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the component.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -523,11 +523,11 @@ class AsyncComponentResource:
         """<p>Updates an existing component.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the component.</p>
-            client_token: <p>The unique client token.</p>
-            updated_component: <p>The configuration of the updated component.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the component.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_component (capo_amplifyuibuilder.types.update_component_data.UpdateComponentData): <p>The configuration of the updated component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -583,9 +583,9 @@ class AsyncComponentResource:
         """<p>Deletes a component from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the component to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the component to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the component to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -638,10 +638,10 @@ class AsyncComponentResource:
         """<p>Retrieves a list of components for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of components to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of components to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -695,9 +695,9 @@ class AsyncComponentResource:
         """<p>Exports component configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export components to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export components to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>

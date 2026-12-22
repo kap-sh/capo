@@ -404,9 +404,9 @@ class ChimeSDKVoiceClient:
         """<p>Associates phone numbers with the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            e164_phone_numbers: <p>List of phone numbers, in E.164 format.</p>
-            force_associate: <p>If true, associates the provided phone numbers with the provided Amazon Chime SDK Voice Connector and removes any previously existing associations. If false, does not associate any phone numbers that have previously existing associations.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            e164_phone_numbers (list[str]): <p>List of phone numbers, in E.164 format.</p>
+            force_associate (bool, optional): <p>If true, associates the provided phone numbers with the provided Amazon Chime SDK Voice Connector and removes any previously existing associations. If false, does not associate any phone numbers that have previously existing associations.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -489,9 +489,9 @@ class ChimeSDKVoiceClient:
         """<p>Associates phone numbers with the specified Amazon Chime SDK Voice Connector group.</p>
 
         Args:
-            voice_connector_group_id: <p>The Amazon Chime SDK Voice Connector group ID.</p>
-            e164_phone_numbers: <p>List of phone numbers, in E.164 format.</p>
-            force_associate: <p>If true, associates the provided phone numbers with the provided Amazon Chime SDK Voice Connector Group and removes any previously existing associations. If false, does not associate any phone numbers that have previously existing associations.</p>
+            voice_connector_group_id (str): <p>The Amazon Chime SDK Voice Connector group ID.</p>
+            e164_phone_numbers (list[str]): <p>List of phone numbers, in E.164 format.</p>
+            force_associate (bool, optional): <p>If true, associates the provided phone numbers with the provided Amazon Chime SDK Voice Connector Group and removes any previously existing associations. If false, does not associate any phone numbers that have previously existing associations.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -569,7 +569,7 @@ class ChimeSDKVoiceClient:
         """<p> Moves phone numbers into the <b>Deletion queue</b>. Phone numbers must be disassociated from any users or Amazon Chime SDK Voice Connectors before they can be deleted. </p> <p> Phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently. </p>
 
         Args:
-            phone_number_ids: <p>List of phone number IDs.</p>
+            phone_number_ids (list[str]): <p>List of phone number IDs.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -630,7 +630,7 @@ class ChimeSDKVoiceClient:
         """<p>Updates phone number product types, calling names, or phone number names. You can update one attribute at a time for each <code>UpdatePhoneNumberRequestItem</code>. For example, you can update the product type, the calling name, or phone name. </p> <note> <p>You cannot have a duplicate <code>phoneNumberId</code> in a request.</p> </note>
 
         Args:
-            update_phone_number_request_items: <p>Lists the phone numbers in the update request.</p>
+            update_phone_number_request_items (list[capo_chime_sdk_voice.types.update_phone_number_request_item.UpdatePhoneNumberRequestItem]): <p>Lists the phone numbers in the update request.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -708,9 +708,9 @@ class ChimeSDKVoiceClient:
         """<p>Creates an order for phone numbers to be provisioned. For numbers outside the U.S., you must use the Amazon Chime SDK SIP media application dial-in product type.</p>
 
         Args:
-            product_type: <p>The phone number product type.</p>
-            e164_phone_numbers: <p>List of phone numbers, in E.164 format.</p>
-            name: <p>Specifies the name assigned to one or more phone numbers.</p>
+            product_type (capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType): <p>The phone number product type.</p>
+            e164_phone_numbers (list[str]): <p>List of phone numbers, in E.164 format.</p>
+            name (str, optional): <p>Specifies the name assigned to one or more phone numbers.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -805,14 +805,14 @@ class ChimeSDKVoiceClient:
         """<p>Creates a proxy session for the specified Amazon Chime SDK Voice Connector for the specified participant phone numbers.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            participant_phone_numbers: <p>The participant phone numbers.</p>
-            name: <p>The name of the proxy session.</p>
-            expiry_minutes: <p>The number of minutes allowed for the proxy session.</p>
-            capabilities: <p>The proxy session's capabilities.</p>
-            number_selection_behavior: <p>The preference for proxy phone number reuse, or stickiness, between the same participants across sessions.</p>
-            geo_match_level: <p>The preference for matching the country or area code of the proxy phone number with that of the first participant.</p>
-            geo_match_params: <p>The country and area code for the proxy phone number.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            participant_phone_numbers (list[str]): <p>The participant phone numbers.</p>
+            name (str, optional): <p>The name of the proxy session.</p>
+            expiry_minutes (int, optional): <p>The number of minutes allowed for the proxy session.</p>
+            capabilities (list[capo_chime_sdk_voice.types.capability.Capability]): <p>The proxy session's capabilities.</p>
+            number_selection_behavior (capo_chime_sdk_voice.types.number_selection_behavior.NumberSelectionBehavior, optional): <p>The preference for proxy phone number reuse, or stickiness, between the same participants across sessions.</p>
+            geo_match_level (capo_chime_sdk_voice.types.geo_match_level.GeoMatchLevel, optional): <p>The preference for matching the country or area code of the proxy phone number with that of the first participant.</p>
+            geo_match_params (capo_chime_sdk_voice.types.geo_match_params.GeoMatchParams, optional): <p>The country and area code for the proxy phone number.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -901,10 +901,10 @@ class ChimeSDKVoiceClient:
         """<p>Creates a SIP media application. For more information about SIP media applications, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/ag/manage-sip-applications.html">Managing SIP media applications and rules</a> in the <i>Amazon Chime SDK Administrator Guide</i>.</p>
 
         Args:
-            aws_region: <p>The AWS Region assigned to the SIP media application.</p>
-            name: <p>The SIP media application's name.</p>
-            endpoints: <p>List of endpoints (Lambda ARNs) specified for the SIP media application.</p>
-            tags: <p>The tags assigned to the SIP media application.</p>
+            aws_region (str): <p>The AWS Region assigned to the SIP media application.</p>
+            name (str): <p>The SIP media application's name.</p>
+            endpoints (list[capo_chime_sdk_voice.types.sip_media_application_endpoint.SipMediaApplicationEndpoint]): <p>List of endpoints (Lambda ARNs) specified for the SIP media application.</p>
+            tags (list[capo_chime_sdk_voice.types.tag.Tag], optional): <p>The tags assigned to the SIP media application.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -992,11 +992,11 @@ class ChimeSDKVoiceClient:
         """<p>Creates an outbound call to a phone number from the phone number specified in the request, and it invokes the endpoint of the specified <code>sipMediaApplicationId</code>.</p>
 
         Args:
-            from_phone_number: <p>The phone number that a user calls from. This is a phone number in your Amazon Chime SDK phone number inventory.</p>
-            to_phone_number: <p>The phone number that the service should call.</p>
-            sip_media_application_id: <p>The ID of the SIP media application.</p>
-            sip_headers: <p>The SIP headers added to an outbound call leg.</p>
-            arguments_map: <p>Context passed to a CreateSipMediaApplication API call. For example, you could pass key-value pairs such as: <code>"FirstName": "John", "LastName": "Doe"</code> </p>
+            from_phone_number (str): <p>The phone number that a user calls from. This is a phone number in your Amazon Chime SDK phone number inventory.</p>
+            to_phone_number (str): <p>The phone number that the service should call.</p>
+            sip_media_application_id (str): <p>The ID of the SIP media application.</p>
+            sip_headers (dict[str, str], optional): <p>The SIP headers added to an outbound call leg.</p>
+            arguments_map (dict[str, str], optional): <p>Context passed to a CreateSipMediaApplication API call. For example, you could pass key-value pairs such as: <code>"FirstName": "John", "LastName": "Doe"</code> </p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1072,11 +1072,11 @@ class ChimeSDKVoiceClient:
         """<p>Creates a SIP rule, which can be used to run a SIP media application as a target for a specific trigger type. For more information about SIP rules, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/ag/manage-sip-applications.html">Managing SIP media applications and rules</a> in the <i>Amazon Chime SDK Administrator Guide</i>.</p>
 
         Args:
-            name: <p>The name of the SIP rule.</p>
-            trigger_type: <p>The type of trigger assigned to the SIP rule in <code>TriggerValue</code>, currently <code>RequestUriHostname</code> or <code>ToPhoneNumber</code>.</p>
-            trigger_value: <p>If <code>TriggerType</code> is <code>RequestUriHostname</code>, the value can be the outbound host name of a Voice Connector. If <code>TriggerType</code> is <code>ToPhoneNumber</code>, the value can be a customer-owned phone number in the E164 format. The <code>SipMediaApplication</code> specified in the <code>SipRule</code> is triggered if the request URI in an incoming SIP request matches the <code>RequestUriHostname</code>, or if the <code>To</code> header in the incoming SIP request matches the <code>ToPhoneNumber</code> value.</p>
-            disabled: <p>Disables or enables a SIP rule. You must disable SIP rules before you can delete them.</p>
-            target_applications: <p>List of SIP media applications, with priority and AWS Region. Only one SIP application per AWS Region can be used.</p>
+            name (str): <p>The name of the SIP rule.</p>
+            trigger_type (capo_chime_sdk_voice.types.sip_rule_trigger_type.SipRuleTriggerType): <p>The type of trigger assigned to the SIP rule in <code>TriggerValue</code>, currently <code>RequestUriHostname</code> or <code>ToPhoneNumber</code>.</p>
+            trigger_value (str): <p>If <code>TriggerType</code> is <code>RequestUriHostname</code>, the value can be the outbound host name of a Voice Connector. If <code>TriggerType</code> is <code>ToPhoneNumber</code>, the value can be a customer-owned phone number in the E164 format. The <code>SipMediaApplication</code> specified in the <code>SipRule</code> is triggered if the request URI in an incoming SIP request matches the <code>RequestUriHostname</code>, or if the <code>To</code> header in the incoming SIP request matches the <code>ToPhoneNumber</code> value.</p>
+            disabled (bool, optional): <p>Disables or enables a SIP rule. You must disable SIP rules before you can delete them.</p>
+            target_applications (list[capo_chime_sdk_voice.types.sip_rule_target_application.SipRuleTargetApplication]): <p>List of SIP media applications, with priority and AWS Region. Only one SIP application per AWS Region can be used.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1145,12 +1145,12 @@ class ChimeSDKVoiceClient:
         """<p>Creates an Amazon Chime SDK Voice Connector. For more information about Voice Connectors, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/ag/voice-connector-groups.html">Managing Amazon Chime SDK Voice Connector groups</a> in the <i>Amazon Chime SDK Administrator Guide</i>.</p>
 
         Args:
-            name: <p>The name of the Voice Connector.</p>
-            aws_region: <p>The AWS Region in which the Amazon Chime SDK Voice Connector is created. Default value: <code>us-east-1</code> .</p>
-            require_encryption: <p>Enables or disables encryption for the Voice Connector.</p>
-            tags: <p>The tags assigned to the Voice Connector.</p>
-            integration_type: <p>The connectors for use with Connect Customer.</p> <p>The following options are available:</p> <ul> <li> <p> <code>CONNECT_CALL_TRANSFER_CONNECTOR</code> - Enables enterprises to integrate Connect Customer with other voice systems to directly transfer voice calls and metadata without using the public telephone network. They can use Connect Customer telephony and Interactive Voice Response (IVR) with their existing voice systems to modernize the IVR experience of their existing contact center and their enterprise and branch voice systems. Additionally, enterprises migrating their contact center to Connect Customer can start with Connect telephony and IVR for immediate modernization ahead of agent migration.</p> <note> <p>This integration is a gated feature. Please reach out to your account team to discuss this feature with a Connect Specialist.</p> </note> </li> <li> <p> <code>CONNECT_ANALYTICS_CONNECTOR</code> - Enables enterprises to integrate Connect Customer with other voice systems for real-time and post-call analytics. They can use Connect Customer Contact Lens with their existing voice systems to provides call recordings, conversational analytics (including contact transcript, sensitive data redaction, content categorization, theme detection, sentiment analysis, real-time alerts, and post-contact summary), and agent performance evaluations (including evaluation forms, automated evaluation, supervisor review) with a rich user experience to display, search and filter customer interactions, and programmatic access to data streams and the data lake. Additionally, enterprises migrating their contact center to Connect Customer can start with Contact Lens analytics and performance insights ahead of agent migration.</p> </li> </ul>
-            network_type: <p>The type of network for the Voice Connector.</p>
+            name (str): <p>The name of the Voice Connector.</p>
+            aws_region (capo_chime_sdk_voice.types.voice_connector_aws_region.VoiceConnectorAwsRegion, optional): <p>The AWS Region in which the Amazon Chime SDK Voice Connector is created. Default value: <code>us-east-1</code> .</p>
+            require_encryption (bool): <p>Enables or disables encryption for the Voice Connector.</p>
+            tags (list[capo_chime_sdk_voice.types.tag.Tag], optional): <p>The tags assigned to the Voice Connector.</p>
+            integration_type (capo_chime_sdk_voice.types.voice_connector_integration_type.VoiceConnectorIntegrationType, optional): <p>The connectors for use with Connect Customer.</p> <p>The following options are available:</p> <ul> <li> <p> <code>CONNECT_CALL_TRANSFER_CONNECTOR</code> - Enables enterprises to integrate Connect Customer with other voice systems to directly transfer voice calls and metadata without using the public telephone network. They can use Connect Customer telephony and Interactive Voice Response (IVR) with their existing voice systems to modernize the IVR experience of their existing contact center and their enterprise and branch voice systems. Additionally, enterprises migrating their contact center to Connect Customer can start with Connect telephony and IVR for immediate modernization ahead of agent migration.</p> <note> <p>This integration is a gated feature. Please reach out to your account team to discuss this feature with a Connect Specialist.</p> </note> </li> <li> <p> <code>CONNECT_ANALYTICS_CONNECTOR</code> - Enables enterprises to integrate Connect Customer with other voice systems for real-time and post-call analytics. They can use Connect Customer Contact Lens with their existing voice systems to provides call recordings, conversational analytics (including contact transcript, sensitive data redaction, content categorization, theme detection, sentiment analysis, real-time alerts, and post-contact summary), and agent performance evaluations (including evaluation forms, automated evaluation, supervisor review) with a rich user experience to display, search and filter customer interactions, and programmatic access to data streams and the data lake. Additionally, enterprises migrating their contact center to Connect Customer can start with Contact Lens analytics and performance insights ahead of agent migration.</p> </li> </ul>
+            network_type (capo_chime_sdk_voice.types.network_type.NetworkType, optional): <p>The type of network for the Voice Connector.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1227,8 +1227,8 @@ class ChimeSDKVoiceClient:
         """<p>Creates an Amazon Chime SDK Voice Connector group under the administrator's AWS account. You can associate Amazon Chime SDK Voice Connectors with the Voice Connector group by including <code>VoiceConnectorItems</code> in the request. </p> <p>You can include Voice Connectors from different AWS Regions in your group. This creates a fault tolerant mechanism for fallback in case of availability events.</p>
 
         Args:
-            name: <p>The name of the Voice Connector group.</p>
-            voice_connector_items: <p>Lists the Voice Connectors that inbound calls are routed to.</p>
+            name (str): <p>The name of the Voice Connector group.</p>
+            voice_connector_items (list[capo_chime_sdk_voice.types.voice_connector_item.VoiceConnectorItem], optional): <p>Lists the Voice Connectors that inbound calls are routed to.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1285,7 +1285,7 @@ class ChimeSDKVoiceClient:
         """<p>Creates a voice profile, which consists of an enrolled user and their latest voice print.</p> <important> <p>Before creating any voice profiles, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important> <p>For more information about voice profiles and voice analytics, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/pstn-voice-analytics.html">Using Amazon Chime SDK Voice Analytics</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
 
         Args:
-            speaker_search_task_id: <p>The ID of the speaker search task.</p>
+            speaker_search_task_id (str): <p>The ID of the speaker search task.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1358,11 +1358,11 @@ class ChimeSDKVoiceClient:
         """<p>Creates a voice profile domain, a collection of voice profiles, their voice prints, and encrypted enrollment audio.</p> <important> <p>Before creating any voice profiles, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important> <p>For more information about voice profile domains, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/pstn-voice-analytics.html">Using Amazon Chime SDK Voice Analytics</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
 
         Args:
-            name: <p>The name of the voice profile domain.</p>
-            description: <p>A description of the voice profile domain.</p>
-            server_side_encryption_configuration: <p>The server-side encryption configuration for the request.</p>
-            client_request_token: <p>The unique identifier for the client request. Use a different token for different domain creation requests.</p>
-            tags: <p>The tags assigned to the domain.</p>
+            name (str): <p>The name of the voice profile domain.</p>
+            description (str, optional): <p>A description of the voice profile domain.</p>
+            server_side_encryption_configuration (capo_chime_sdk_voice.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration): <p>The server-side encryption configuration for the request.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. Use a different token for different domain creation requests.</p>
+            tags (list[capo_chime_sdk_voice.types.tag.Tag], optional): <p>The tags assigned to the domain.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -1445,7 +1445,7 @@ class ChimeSDKVoiceClient:
         """<p>Moves the specified phone number into the <b>Deletion queue</b>. A phone number must be disassociated from any users or Amazon Chime SDK Voice Connectors before it can be deleted.</p> <p>Deleted phone numbers remain in the <b>Deletion queue</b> queue for 7 days before they are deleted permanently.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1507,8 +1507,8 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the specified proxy session from the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            proxy_session_id: <p>The proxy session ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            proxy_session_id (str): <p>The proxy session ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1558,7 +1558,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes a SIP media application.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1608,7 +1608,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes a SIP rule.</p>
 
         Args:
-            sip_rule_id: <p>The SIP rule ID.</p>
+            sip_rule_id (str): <p>The SIP rule ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1658,7 +1658,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes an Amazon Chime SDK Voice Connector. Any phone numbers associated with the Amazon Chime SDK Voice Connector must be disassociated from it before it can be deleted.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1708,7 +1708,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the emergency calling details from the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1759,7 +1759,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the external systems configuration for a Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The ID of the Voice Connector for which to delete the external system configuration.</p>
+            voice_connector_id (str): <p>The ID of the Voice Connector for which to delete the external system configuration.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1810,7 +1810,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes an Amazon Chime SDK Voice Connector group. Any <code>VoiceConnectorItems</code> and phone numbers associated with the group must be removed before it can be deleted.</p>
 
         Args:
-            voice_connector_group_id: <p>The Voice Connector Group ID.</p>
+            voice_connector_group_id (str): <p>The Voice Connector Group ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1860,7 +1860,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the origination settings for the specified Amazon Chime SDK Voice Connector. </p> <note> <p>If emergency calling is configured for the Voice Connector, it must be deleted prior to deleting the origination settings.</p> </note>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1910,7 +1910,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the proxy configuration from the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1959,7 +1959,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes a Voice Connector's streaming configuration.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2010,7 +2010,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the termination settings for the specified Amazon Chime SDK Voice Connector.</p> <note> <p>If emergency calling is configured for the Voice Connector, it must be deleted prior to deleting the termination settings.</p> </note>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2061,8 +2061,8 @@ class ChimeSDKVoiceClient:
         """<p>Deletes the specified SIP credentials used by your equipment to authenticate during call termination.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            usernames: <p>The RFC2617 compliant username associated with the SIP credentials, in US-ASCII format.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            usernames (list[str]): <p>The RFC2617 compliant username associated with the SIP credentials, in US-ASCII format.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2125,7 +2125,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes a voice profile, including its voice print and enrollment data. WARNING: This action is not reversible.</p>
 
         Args:
-            voice_profile_id: <p>The voice profile ID.</p>
+            voice_profile_id (str): <p>The voice profile ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -2176,7 +2176,7 @@ class ChimeSDKVoiceClient:
         """<p>Deletes all voice profiles in the domain. WARNING: This action is not reversible.</p>
 
         Args:
-            voice_profile_domain_id: <p>The voice profile domain ID.</p>
+            voice_profile_domain_id (str): <p>The voice profile domain ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -2228,8 +2228,8 @@ class ChimeSDKVoiceClient:
         """<p>Disassociates the specified phone numbers from the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            e164_phone_numbers: <p>List of phone numbers, in E.164 format.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            e164_phone_numbers (list[str]): <p>List of phone numbers, in E.164 format.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2306,8 +2306,8 @@ class ChimeSDKVoiceClient:
         """<p>Disassociates the specified phone numbers from the specified Amazon Chime SDK Voice Connector group.</p>
 
         Args:
-            voice_connector_group_id: <p>The Voice Connector group ID.</p>
-            e164_phone_numbers: <p>The list of phone numbers, in E.164 format.</p>
+            voice_connector_group_id (str): <p>The Voice Connector group ID.</p>
+            e164_phone_numbers (list[str]): <p>The list of phone numbers, in E.164 format.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2423,7 +2423,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves details for the specified phone number ID, such as associations, capabilities, and product type.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2499,7 +2499,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves details for the specified phone number order, such as the order creation timestamp, phone numbers in E.164 format, product type, and order status.</p>
 
         Args:
-            phone_number_order_id: <p>The ID of the phone number order .</p>
+            phone_number_order_id (str): <p>The ID of the phone number order .</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2614,8 +2614,8 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the specified proxy session details for the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            proxy_session_id: <p>The proxy session ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            proxy_session_id (str): <p>The proxy session ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2679,7 +2679,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the information for a SIP media application, including name, AWS Region, and endpoints.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID .</p>
+            sip_media_application_id (str): <p>The SIP media application ID .</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2740,7 +2740,7 @@ class ChimeSDKVoiceClient:
         """<p>Gets the Alexa Skill configuration for the SIP media application.</p> <important> <p>Due to changes made by the Amazon Alexa service, this API is no longer available for use. For more information, refer to the <a href="https://developer.amazon.com/en-US/alexa/alexasmartproperties">Alexa Smart Properties</a> page.</p> </important>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2805,7 +2805,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the logging configuration for the specified SIP media application.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2857,7 +2857,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the details of a SIP rule, such as the rule ID, name, triggers, and target endpoints.</p>
 
         Args:
-            sip_rule_id: <p>The SIP rule ID.</p>
+            sip_rule_id (str): <p>The SIP rule ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2909,8 +2909,8 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the details of the specified speaker search task.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            speaker_search_task_id: <p>The ID of the speaker search task.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            speaker_search_task_id (str): <p>The ID of the speaker search task.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -2964,7 +2964,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves details for the specified Amazon Chime SDK Voice Connector, such as timestamps,name, outbound host, and encryption requirements.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3015,7 +3015,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the emergency calling configuration details for the specified Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3079,7 +3079,7 @@ class ChimeSDKVoiceClient:
         """<p>Gets information about an external systems configuration for a Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The ID of the Voice Connector for which to return information about the external system configuration.</p>
+            voice_connector_id (str): <p>The ID of the Voice Connector for which to return information about the external system configuration.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3131,7 +3131,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves details for the specified Amazon Chime SDK Voice Connector group, such as timestamps,name, and associated <code>VoiceConnectorItems</code>.</p>
 
         Args:
-            voice_connector_group_id: <p>The Voice Connector group ID.</p>
+            voice_connector_group_id (str): <p>The Voice Connector group ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3182,7 +3182,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the logging configuration settings for the specified Voice Connector. Shows whether SIP message logs are enabled for sending to Amazon CloudWatch Logs.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3233,7 +3233,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the origination settings for the specified Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3284,7 +3284,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the proxy configuration details for the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3345,7 +3345,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the streaming configuration details for the specified Amazon Chime SDK Voice Connector. Shows whether media streaming is enabled for sending to Amazon Kinesis. It also shows the retention period, in hours, for the Amazon Kinesis data.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3408,7 +3408,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the termination setting details for the specified Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3471,7 +3471,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves information about the last time a <code>SIP OPTIONS</code> ping was received from your SIP infrastructure for the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3524,7 +3524,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the details of the specified voice profile.</p>
 
         Args:
-            voice_profile_id: <p>The voice profile ID.</p>
+            voice_profile_id (str): <p>The voice profile ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -3588,7 +3588,7 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the details of the specified voice profile domain.</p>
 
         Args:
-            voice_profile_domain_id: <p>The voice profile domain ID.</p>
+            voice_profile_domain_id (str): <p>The voice profile domain ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -3652,9 +3652,9 @@ class ChimeSDKVoiceClient:
         """<p>Retrieves the details of a voice tone analysis task.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            voice_tone_analysis_task_id: <p>The ID of the voice tone analysis task.</p>
-            is_caller: <p>Specifies whether the voice being analyzed is the caller (originator) or the callee (responder).</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            voice_tone_analysis_task_id (str): <p>The ID of the voice tone analysis task.</p>
+            is_caller (bool): <p>Specifies whether the voice being analyzed is the caller (originator) or the callee (responder).</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -3753,8 +3753,8 @@ class ChimeSDKVoiceClient:
         """<p>Lists the phone numbers for an administrator's Amazon Chime SDK account.</p>
 
         Args:
-            next_token: <p>The token used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3847,12 +3847,12 @@ class ChimeSDKVoiceClient:
         """<p>Lists the phone numbers for the specified Amazon Chime SDK account, Amazon Chime SDK user, Amazon Chime SDK Voice Connector, or Amazon Chime SDK Voice Connector group.</p>
 
         Args:
-            status: <p>The status of your organization's phone numbers.</p>
-            product_type: <p>The phone number product types.</p>
-            filter_name: <p>The filter to limit the number of results.</p>
-            filter_value: <p>The filter value.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token used to return the next page of results.</p>
+            status (str, optional): <p>The status of your organization's phone numbers.</p>
+            product_type (capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType, optional): <p>The phone number product types.</p>
+            filter_name (capo_chime_sdk_voice.types.phone_number_association_name.PhoneNumberAssociationName, optional): <p>The filter to limit the number of results.</p>
+            filter_value (str, optional): <p>The filter value.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3964,10 +3964,10 @@ class ChimeSDKVoiceClient:
         """<p>Lists the proxy sessions for the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            status: <p>The proxy session status.</p>
-            next_token: <p>The token used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            status (capo_chime_sdk_voice.types.proxy_session_status.ProxySessionStatus, optional): <p>The proxy session status.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4065,8 +4065,8 @@ class ChimeSDKVoiceClient:
         """<p>Lists the SIP media applications under the administrator's AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. Defaults to 100.</p>
-            next_token: <p>The token used to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Defaults to 100.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4160,9 +4160,9 @@ class ChimeSDKVoiceClient:
         """<p>Lists the SIP rules under the administrator's AWS account.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
-            max_results: <p>The maximum number of results to return in a single call. Defaults to 100.</p>
-            next_token: <p>The token used to return the next page of results.</p>
+            sip_media_application_id (str, optional): <p>The SIP media application ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Defaults to 100.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4245,7 +4245,7 @@ class ChimeSDKVoiceClient:
         """<p>Lists the countries that you can order phone numbers from.</p>
 
         Args:
-            product_type: <p>The phone number product type.</p>
+            product_type (capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType): <p>The phone number product type.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -4296,7 +4296,7 @@ class ChimeSDKVoiceClient:
         """<p>Returns a list of the tags in a given resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
+            resource_arn (str): <p>The resource ARN.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4370,8 +4370,8 @@ class ChimeSDKVoiceClient:
         """<p>Lists the Amazon Chime SDK Voice Connector groups in the administrator's AWS account.</p>
 
         Args:
-            next_token: <p>The token used to return the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. </p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. </p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4444,8 +4444,8 @@ class ChimeSDKVoiceClient:
         """<p>Lists the Amazon Chime SDK Voice Connectors in the administrators AWS account.</p>
 
         Args:
-            next_token: <p>The token used to return the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4517,7 +4517,7 @@ class ChimeSDKVoiceClient:
         """<p>Lists the SIP credentials for the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4581,8 +4581,8 @@ class ChimeSDKVoiceClient:
         """<p>Lists the specified voice profile domains in the administrator's AWS account. </p>
 
         Args:
-            next_token: <p>The token used to return the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4667,9 +4667,9 @@ class ChimeSDKVoiceClient:
         """<p>Lists the voice profiles in a voice profile domain.</p>
 
         Args:
-            voice_profile_domain_id: <p>The ID of the voice profile domain.</p>
-            next_token: <p>The token used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results in the request.</p>
+            voice_profile_domain_id (str): <p>The ID of the voice profile domain.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results in the request.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4759,8 +4759,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates the Alexa Skill configuration for the SIP media application.</p> <important> <p>Due to changes made by the Amazon Alexa service, this API is no longer available for use. For more information, refer to the <a href="https://developer.amazon.com/en-US/alexa/alexasmartproperties">Alexa Smart Properties</a> page.</p> </important>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
-            sip_media_application_alexa_skill_configuration: <p>The Alexa Skill configuration.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
+            sip_media_application_alexa_skill_configuration (capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.SipMediaApplicationAlexaSkillConfiguration, optional): <p>The Alexa Skill configuration.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4842,8 +4842,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates the logging configuration for the specified SIP media application.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
-            sip_media_application_logging_configuration: <p>The logging configuration for the specified SIP media application.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
+            sip_media_application_logging_configuration (capo_chime_sdk_voice.types.sip_media_application_logging_configuration.SipMediaApplicationLoggingConfiguration, optional): <p>The logging configuration for the specified SIP media application.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4900,8 +4900,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's emergency calling configuration.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            emergency_calling_configuration: <p>The configuration being updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            emergency_calling_configuration (capo_chime_sdk_voice.types.emergency_calling_configuration.EmergencyCallingConfiguration): <p>The configuration being updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4983,9 +4983,9 @@ class ChimeSDKVoiceClient:
         """<p>Adds an external systems configuration to a Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The ID of the Voice Connector for which to add the external system configuration.</p>
-            session_border_controller_types: <p>The session border controllers to use.</p>
-            contact_center_system_types: <p>The contact center system to use.</p>
+            voice_connector_id (str): <p>The ID of the Voice Connector for which to add the external system configuration.</p>
+            session_border_controller_types (list[capo_chime_sdk_voice.types.session_border_controller_type.SessionBorderControllerType], optional): <p>The session border controllers to use.</p>
+            contact_center_system_types (list[capo_chime_sdk_voice.types.contact_center_system_type.ContactCenterSystemType], optional): <p>The contact center system to use.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5043,8 +5043,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's logging configuration.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            logging_configuration: <p>The logging configuration being updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            logging_configuration (capo_chime_sdk_voice.types.logging_configuration.LoggingConfiguration): <p>The logging configuration being updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5098,8 +5098,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's origination settings.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            origination: <p>The origination settings being updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            origination (capo_chime_sdk_voice.types.origination.Origination): <p>The origination settings being updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5159,11 +5159,11 @@ class ChimeSDKVoiceClient:
         """<p>Puts the specified proxy configuration to the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            default_session_expiry_minutes: <p>The default number of minutes allowed for proxy session.</p>
-            phone_number_pool_countries: <p>The countries for proxy phone numbers to be selected from.</p>
-            fall_back_phone_number: <p>The phone number to route calls to after a proxy session expires.</p>
-            disabled: <p>When true, stops proxy sessions from being created on the specified Amazon Chime SDK Voice Connector.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            default_session_expiry_minutes (int): <p>The default number of minutes allowed for proxy session.</p>
+            phone_number_pool_countries (list[str]): <p>The countries for proxy phone numbers to be selected from.</p>
+            fall_back_phone_number (str, optional): <p>The phone number to route calls to after a proxy session expires.</p>
+            disabled (bool, optional): <p>When true, stops proxy sessions from being created on the specified Amazon Chime SDK Voice Connector.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5245,8 +5245,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's streaming configuration settings.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            streaming_configuration: <p>The streaming settings being updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            streaming_configuration (capo_chime_sdk_voice.types.streaming_configuration.StreamingConfiguration): <p>The streaming settings being updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5323,8 +5323,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's termination settings.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            termination: <p>The termination settings to be updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            termination (capo_chime_sdk_voice.types.termination.Termination): <p>The termination settings to be updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5404,8 +5404,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates a Voice Connector's termination credentials.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            credentials: <p>The termination credentials being updated.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            credentials (list[capo_chime_sdk_voice.types.credential.Credential], optional): <p>The termination credentials being updated.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5469,7 +5469,7 @@ class ChimeSDKVoiceClient:
         """<p>Restores a deleted phone number.</p>
 
         Args:
-            phone_number_id: <p>The ID of the phone number being restored.</p>
+            phone_number_id (str): <p>The ID of the phone number being restored.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5559,14 +5559,14 @@ class ChimeSDKVoiceClient:
         """<p>Searches the provisioned phone numbers in an organization.</p>
 
         Args:
-            area_code: <p>Confines a search to just the phone numbers associated with the specified area code.</p>
-            city: <p>Confines a search to just the phone numbers associated with the specified city.</p>
-            country: <p>Confines a search to just the phone numbers associated with the specified country.</p>
-            state: <p>Confines a search to just the phone numbers associated with the specified state.</p>
-            toll_free_prefix: <p>Confines a search to just the phone numbers associated with the specified toll-free prefix.</p>
-            phone_number_type: <p>Confines a search to just the phone numbers associated with the specified phone number type, either <b>local</b> or <b>toll-free</b>.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>The token used to return the next page of results.</p>
+            area_code (str, optional): <p>Confines a search to just the phone numbers associated with the specified area code.</p>
+            city (str, optional): <p>Confines a search to just the phone numbers associated with the specified city.</p>
+            country (str, optional): <p>Confines a search to just the phone numbers associated with the specified country.</p>
+            state (str, optional): <p>Confines a search to just the phone numbers associated with the specified state.</p>
+            toll_free_prefix (str, optional): <p>Confines a search to just the phone numbers associated with the specified toll-free prefix.</p>
+            phone_number_type (capo_chime_sdk_voice.types.phone_number_type.PhoneNumberType, optional): <p>Confines a search to just the phone numbers associated with the specified phone number type, either <b>local</b> or <b>toll-free</b>.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5691,11 +5691,11 @@ class ChimeSDKVoiceClient:
         """<p>Starts a speaker search task.</p> <important> <p>Before starting any speaker search tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            transaction_id: <p>The transaction ID of the call being analyzed.</p>
-            voice_profile_domain_id: <p>The ID of the voice profile domain that will store the voice profile.</p>
-            client_request_token: <p>The unique identifier for the client request. Use a different token for different speaker search tasks.</p>
-            call_leg: <p>Specifies which call leg to stream for speaker search.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            transaction_id (str): <p>The transaction ID of the call being analyzed.</p>
+            voice_profile_domain_id (str): <p>The ID of the voice profile domain that will store the voice profile.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. Use a different token for different speaker search tasks.</p>
+            call_leg (capo_chime_sdk_voice.types.call_leg_type.CallLegType, optional): <p>Specifies which call leg to stream for speaker search.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5762,10 +5762,10 @@ class ChimeSDKVoiceClient:
         """<p>Starts a voice tone analysis task. For more information about voice tone analysis, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/pstn-voice-analytics.html">Using Amazon Chime SDK voice analytics</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p> <important> <p>Before starting any voice tone analysis tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            transaction_id: <p>The transaction ID.</p>
-            language_code: <p>The language code.</p>
-            client_request_token: <p>The unique identifier for the client request. Use a different token for different voice tone analysis tasks.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            transaction_id (str): <p>The transaction ID.</p>
+            language_code (capo_chime_sdk_voice.types.language_code.LanguageCode): <p>The language code.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. Use a different token for different voice tone analysis tasks.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5826,8 +5826,8 @@ class ChimeSDKVoiceClient:
         """<p>Stops a speaker search task.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            speaker_search_task_id: <p>The speaker search task ID.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            speaker_search_task_id (str): <p>The speaker search task ID.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5881,8 +5881,8 @@ class ChimeSDKVoiceClient:
         """<p>Stops a voice tone analysis task.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            voice_tone_analysis_task_id: <p>The ID of the voice tone analysis task.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            voice_tone_analysis_task_id (str): <p>The ID of the voice tone analysis task.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -5936,8 +5936,8 @@ class ChimeSDKVoiceClient:
         """<p>Adds a tag to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource being tagged. </p>
-            tags: <p>A list of the tags being added to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource being tagged. </p>
+            tags (list[capo_chime_sdk_voice.types.tag.Tag]): <p>A list of the tags being added to the resource.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -5998,8 +5998,8 @@ class ChimeSDKVoiceClient:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource having its tags removed.</p>
-            tag_keys: <p>The keys of the tags being removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource having its tags removed.</p>
+            tag_keys (list[str]): <p>The keys of the tags being removed from the resource.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6058,7 +6058,7 @@ class ChimeSDKVoiceClient:
         """<p>Updates global settings for the Amazon Chime SDK Voice Connectors in an AWS account.</p>
 
         Args:
-            voice_connector: <p>The Voice Connector settings.</p>
+            voice_connector (capo_chime_sdk_voice.types.voice_connector_settings.VoiceConnectorSettings): <p>The Voice Connector settings.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6115,10 +6115,10 @@ class ChimeSDKVoiceClient:
         """<p>Updates phone number details, such as product type, calling name, or phone number name for the specified phone number ID. You can update one phone number detail at a time. For example, you can update either the product type, calling name, or phone number name in one action.</p> <p>For numbers outside the U.S., you must use the Amazon Chime SDK SIP Media Application Dial-In product type.</p> <p>Updates to outbound calling names can take 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.</p>
 
         Args:
-            phone_number_id: <p>The phone number ID.</p>
-            product_type: <p>The product type.</p>
-            calling_name: <p>The outbound calling name associated with the phone number.</p>
-            name: <p>Specifies the updated name assigned to one or more phone numbers.</p>
+            phone_number_id (str): <p>The phone number ID.</p>
+            product_type (capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType, optional): <p>The product type.</p>
+            calling_name (str, optional): <p>The outbound calling name associated with the phone number.</p>
+            name (str, optional): <p>Specifies the updated name assigned to one or more phone numbers.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6201,7 +6201,7 @@ class ChimeSDKVoiceClient:
         """<p>Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.</p>
 
         Args:
-            calling_name: <p>The default outbound calling name for the account.</p>
+            calling_name (str): <p>The default outbound calling name for the account.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6264,10 +6264,10 @@ class ChimeSDKVoiceClient:
         """<p>Updates the specified proxy session details, such as voice or SMS capabilities.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            proxy_session_id: <p>The proxy session ID.</p>
-            capabilities: <p>The proxy session capabilities.</p>
-            expiry_minutes: <p>The number of minutes allowed for the proxy session.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            proxy_session_id (str): <p>The proxy session ID.</p>
+            capabilities (list[capo_chime_sdk_voice.types.capability.Capability]): <p>The proxy session capabilities.</p>
+            expiry_minutes (int, optional): <p>The number of minutes allowed for the proxy session.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6338,9 +6338,9 @@ class ChimeSDKVoiceClient:
         """<p>Updates the details of the specified SIP media application.</p>
 
         Args:
-            sip_media_application_id: <p>The SIP media application ID.</p>
-            name: <p>The new name for the specified SIP media application.</p>
-            endpoints: <p>The new set of endpoints for the specified SIP media application.</p>
+            sip_media_application_id (str): <p>The SIP media application ID.</p>
+            name (str, optional): <p>The new name for the specified SIP media application.</p>
+            endpoints (list[capo_chime_sdk_voice.types.sip_media_application_endpoint.SipMediaApplicationEndpoint], optional): <p>The new set of endpoints for the specified SIP media application.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6421,9 +6421,9 @@ class ChimeSDKVoiceClient:
         """<p>Invokes the AWS Lambda function associated with the SIP media application and transaction ID in an update request. The Lambda function can then return a new set of actions.</p>
 
         Args:
-            sip_media_application_id: <p>The ID of the SIP media application handling the call.</p>
-            transaction_id: <p>The ID of the call transaction.</p>
-            arguments: <p>Arguments made available to the Lambda function as part of the <code>CALL_UPDATE_REQUESTED</code> event. Can contain 0-20 key-value pairs.</p>
+            sip_media_application_id (str): <p>The ID of the SIP media application handling the call.</p>
+            transaction_id (str): <p>The ID of the call transaction.</p>
+            arguments (dict[str, str]): <p>Arguments made available to the Lambda function as part of the <code>CALL_UPDATE_REQUESTED</code> event. Can contain 0-20 key-value pairs.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6496,10 +6496,10 @@ class ChimeSDKVoiceClient:
         """<p>Updates the details of the specified SIP rule.</p>
 
         Args:
-            sip_rule_id: <p>The SIP rule ID.</p>
-            name: <p>The new name for the specified SIP rule.</p>
-            disabled: <p>The new value that indicates whether the rule is disabled.</p>
-            target_applications: <p>The new list of target applications.</p>
+            sip_rule_id (str): <p>The SIP rule ID.</p>
+            name (str): <p>The new name for the specified SIP rule.</p>
+            disabled (bool, optional): <p>The new value that indicates whether the rule is disabled.</p>
+            target_applications (list[capo_chime_sdk_voice.types.sip_rule_target_application.SipRuleTargetApplication], optional): <p>The new list of target applications.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6559,9 +6559,9 @@ class ChimeSDKVoiceClient:
         """<p>Updates the details for the specified Amazon Chime SDK Voice Connector.</p>
 
         Args:
-            voice_connector_id: <p>The Voice Connector ID.</p>
-            name: <p>The name of the Voice Connector.</p>
-            require_encryption: <p>When enabled, requires encryption for the Voice Connector.</p>
+            voice_connector_id (str): <p>The Voice Connector ID.</p>
+            name (str): <p>The name of the Voice Connector.</p>
+            require_encryption (bool): <p>When enabled, requires encryption for the Voice Connector.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6620,9 +6620,9 @@ class ChimeSDKVoiceClient:
         """<p>Updates the settings for the specified Amazon Chime SDK Voice Connector group.</p>
 
         Args:
-            voice_connector_group_id: <p>The Voice Connector ID.</p>
-            name: <p>The name of the Voice Connector group.</p>
-            voice_connector_items: <p>The <code>VoiceConnectorItems</code> to associate with the Voice Connector group.</p>
+            voice_connector_group_id (str): <p>The Voice Connector ID.</p>
+            name (str): <p>The name of the Voice Connector group.</p>
+            voice_connector_items (list[capo_chime_sdk_voice.types.voice_connector_item.VoiceConnectorItem]): <p>The <code>VoiceConnectorItems</code> to associate with the Voice Connector group.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -6679,8 +6679,8 @@ class ChimeSDKVoiceClient:
         """<p>Updates the specified voice profile’s voice print and refreshes its expiration timestamp.</p> <important> <p>As a condition of using this feature, you acknowledge that the collection, use, storage, and retention of your caller’s biometric identifiers and biometric information (“biometric data”) in the form of a digital voiceprint requires the caller’s informed consent via a written release. Such consent is required under various state laws, including biometrics laws in Illinois, Texas, Washington and other state privacy laws.</p> <p>You must provide a written release to each caller through a process that clearly reflects each caller’s informed consent before using Amazon Chime SDK Voice Insights service, as required under the terms of your agreement with AWS governing your use of the service.</p> </important>
 
         Args:
-            voice_profile_id: <p>The profile ID.</p>
-            speaker_search_task_id: <p>The ID of the speaker search task.</p>
+            voice_profile_id (str): <p>The profile ID.</p>
+            speaker_search_task_id (str): <p>The ID of the speaker search task.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -6751,9 +6751,9 @@ class ChimeSDKVoiceClient:
         """<p>Updates the settings for the specified voice profile domain.</p>
 
         Args:
-            voice_profile_domain_id: <p>The domain ID.</p>
-            name: <p>The name of the voice profile domain.</p>
-            description: <p>The description of the voice profile domain.</p>
+            voice_profile_domain_id (str): <p>The domain ID.</p>
+            name (str, optional): <p>The name of the voice profile domain.</p>
+            description (str, optional): <p>The description of the voice profile domain.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>
@@ -6825,13 +6825,13 @@ class ChimeSDKVoiceClient:
         """<p>Validates an address to be used for 911 calls made with Amazon Chime SDK Voice Connectors. You can use validated addresses in a Presence Information Data Format Location Object file that you include in SIP requests. That helps ensure that addresses are routed to the appropriate Public Safety Answering Point.</p>
 
         Args:
-            aws_account_id: <p>The AWS account ID.</p>
-            street_number: <p>The address street number, such as <code>200</code> or <code>2121</code>.</p>
-            street_info: <p>The address street information, such as <code>8th Avenue</code>.</p>
-            city: <p>The address city, such as <code>Portland</code>.</p>
-            state: <p>The address state, such as <code>ME</code>.</p>
-            country: <p>The country in the address being validated as two-letter country code in ISO 3166-1 alpha-2 format, such as <code>US</code>. For more information, see <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a> in Wikipedia.</p>
-            postal_code: <p>The dress postal code, such <code>04352</code>.</p>
+            aws_account_id (str): <p>The AWS account ID.</p>
+            street_number (str): <p>The address street number, such as <code>200</code> or <code>2121</code>.</p>
+            street_info (str): <p>The address street information, such as <code>8th Avenue</code>.</p>
+            city (str): <p>The address city, such as <code>Portland</code>.</p>
+            state (str): <p>The address state, such as <code>ME</code>.</p>
+            country (str): <p>The country in the address being validated as two-letter country code in ISO 3166-1 alpha-2 format, such as <code>US</code>. For more information, see <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a> in Wikipedia.</p>
+            postal_code (str): <p>The dress postal code, such <code>04352</code>.</p>
 
         Raises:
             capo_chime_sdk_voice.errors.access_denied_exception.AccessDeniedException: <p>You don't have the permissions needed to run this action.</p>

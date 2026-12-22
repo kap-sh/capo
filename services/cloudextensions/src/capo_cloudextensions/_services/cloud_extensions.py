@@ -216,7 +216,7 @@ class CloudExtensionsClient:
         """Lists the tags on a profile or profile entry.
 
         Args:
-            resource_arn: The ARN of the profile or profile entry whose tags to list.
+            resource_arn (str): The ARN of the profile or profile entry whose tags to list.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -266,8 +266,8 @@ class CloudExtensionsClient:
         """Adds tags to a profile or profile entry. A tag whose key the resource already has replaces that tag's value.
 
         Args:
-            resource_arn: The ARN of the profile or profile entry to tag.
-            tags: The tags to add or replace.
+            resource_arn (str): The ARN of the profile or profile entry to tag.
+            tags (dict[str, str]): The tags to add or replace.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -318,8 +318,8 @@ class CloudExtensionsClient:
         """Removes tags from a profile or profile entry.
 
         Args:
-            resource_arn: The ARN of the profile or profile entry to remove tags from.
-            tag_keys: The keys of the tags to remove.
+            resource_arn (str): The ARN of the profile or profile entry to remove tags from.
+            tag_keys (list[str]): The keys of the tags to remove.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -372,8 +372,8 @@ class CloudExtensionsClient:
         """Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.
 
         Args:
-            identifier: The id of the extension, such as aws:secretsmanager.
-            extension_version: The version to retrieve. Omit it to retrieve the latest release.
+            identifier (str): The id of the extension, such as aws:secretsmanager.
+            extension_version (str, optional): The version to retrieve. Omit it to retrieve the latest release.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -427,8 +427,8 @@ class CloudExtensionsClient:
         """Lists released extensions. Returns the latest version of each extension.
 
         Args:
-            max_results: The maximum number of extensions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            max_results (int, optional): The maximum number of extensions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -509,10 +509,10 @@ class CloudExtensionsClient:
         """Lists the released versions of an extension, newest first, optionally filtered by a version selector.
 
         Args:
-            identifier: The id of the extension whose versions to list.
-            version_selector: Optional selector that limits the results to matching versions, such as `1.x.x`.
-            max_results: The maximum number of versions to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            identifier (str): The id of the extension whose versions to list.
+            version_selector (str, optional): Optional selector that limits the results to matching versions, such as `1.x.x`.
+            max_results (int, optional): The maximum number of versions to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -607,10 +607,10 @@ class CloudExtensionsClient:
         """Creates a new profile. The profile name must be unique within the account.
 
         Args:
-            name: The name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
-            tags: Tags to assign to the profile.
+            name (str): The name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            tags (dict[str, str], optional): Tags to assign to the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -692,7 +692,7 @@ class CloudExtensionsClient:
         """Retrieves a profile by its identifier (id or name).
 
         Args:
-            identifier: The identifier (id or name) of the profile.
+            identifier (str): The identifier (id or name) of the profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -758,10 +758,10 @@ class CloudExtensionsClient:
         """Updates a profile's mutable properties. Only provided fields are changed; omitted fields remain unchanged.
 
         Args:
-            identifier: The identifier (id or name) of the profile to update.
-            name: The new name of the profile. Must be unique within the account.
-            description: A human-readable description of the profile's purpose or target environment. An empty string removes the description.
-            extension_defaults: Default values used by the extensions in this profile. These can be overridden at the profile entry level.
+            identifier (str): The identifier (id or name) of the profile to update.
+            name (str, optional): The new name of the profile. Must be unique within the account.
+            description (str, optional): A human-readable description of the profile's purpose or target environment. An empty string removes the description.
+            extension_defaults (capo_cloudextensions.types.extension_defaults.ExtensionDefaults, optional): Default values used by the extensions in this profile. These can be overridden at the profile entry level.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -840,7 +840,7 @@ class CloudExtensionsClient:
         """Deletes a profile and its profile entries.
 
         Args:
-            identifier: The identifier (id or name) of the profile to delete.
+            identifier (str): The identifier (id or name) of the profile to delete.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -892,9 +892,9 @@ class CloudExtensionsClient:
         """Lists profiles in the account, optionally filtered by name.
 
         Args:
-            name: Optional filter to match profiles by name.
-            max_results: The maximum number of profiles to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            name (str, optional): Optional filter to match profiles by name.
+            max_results (int, optional): The maximum number of profiles to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -992,16 +992,16 @@ class CloudExtensionsClient:
         """Creates a profile entry that binds an extension to a profile. The extension must exist and the profile must not already have an entry for that extension.
 
         Args:
-            profile_identifier: The identifier (id or name) of the profile to bind the extension to.
-            extension_identifier: The id of the extension to bind, such as aws:secretsmanager.
-            name: The entry's name, unique within the profile. Defaults to the name in the extension's id.
-            description: A description of the entry's purpose.
-            interfaces: Per-interface options, keyed by the id of an interface the extension declares.
-            execution_role: The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.
-            version_policy: Controls which extension version this entry tracks and how it adopts new releases.
-            settings: The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an array is rejected.
-            approve: A list of capability paths to approve. Each path must correspond to a capability instance declared by the extension.
-            tags: Tags to assign to the profile entry.
+            profile_identifier (str): The identifier (id or name) of the profile to bind the extension to.
+            extension_identifier (str): The id of the extension to bind, such as aws:secretsmanager.
+            name (str, optional): The entry's name, unique within the profile. Defaults to the name in the extension's id.
+            description (str, optional): A description of the entry's purpose.
+            interfaces (dict[str, capo_cloudextensions.types.interface_options.InterfaceOptions], optional): Per-interface options, keyed by the id of an interface the extension declares.
+            execution_role (str, optional): The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.
+            version_policy (capo_cloudextensions.types.version_policy.VersionPolicy, optional): Controls which extension version this entry tracks and how it adopts new releases.
+            settings (object, optional): The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an array is rejected.
+            approve (list[str], optional): A list of capability paths to approve. Each path must correspond to a capability instance declared by the extension.
+            tags (dict[str, str], optional): Tags to assign to the profile entry.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -1100,8 +1100,8 @@ class CloudExtensionsClient:
         """Retrieves a profile entry by its profile identifier and entry identifier.
 
         Args:
-            identifier: The identifier (id or name) of the profile entry.
-            profile_identifier: The identifier of the owning profile.
+            identifier (str): The identifier (id or name) of the profile entry.
+            profile_identifier (str): The identifier of the owning profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -1179,15 +1179,15 @@ class CloudExtensionsClient:
         """Updates a profile entry's configuration. Only provided fields are changed; omitted fields remain unchanged.
 
         Args:
-            identifier: The identifier of the profile entry
-            profile_identifier: The identifier of the owning profile.
-            name: A new name for the entry, unique within the profile.
-            description: A new description of the entry's purpose. An empty string removes the description.
-            interfaces: Per-interface options, keyed by the id of an interface the extension declares.
-            execution_role: The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An empty string removes the entry's role, so the profile's default applies.
-            version_policy: Controls which extension version this entry tracks and how it adopts new releases.
-            settings: Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the merged values are validated against the extension's settings definitions.
-            approve: The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals.
+            identifier (str): The identifier of the profile entry
+            profile_identifier (str): The identifier of the owning profile.
+            name (str, optional): A new name for the entry, unique within the profile.
+            description (str, optional): A new description of the entry's purpose. An empty string removes the description.
+            interfaces (dict[str, capo_cloudextensions.types.interface_options.InterfaceOptions], optional): Per-interface options, keyed by the id of an interface the extension declares.
+            execution_role (str, optional): The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An empty string removes the entry's role, so the profile's default applies.
+            version_policy (capo_cloudextensions.types.version_policy.VersionPolicy, optional): Controls which extension version this entry tracks and how it adopts new releases.
+            settings (object, optional): Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the merged values are validated against the extension's settings definitions.
+            approve (list[str], optional): The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -1280,8 +1280,8 @@ class CloudExtensionsClient:
         """Removes a profile entry, unbinding the extension from the profile.
 
         Args:
-            identifier: The identifier of the profile entry.
-            profile_identifier: The identifier of the owning profile.
+            identifier (str): The identifier of the profile entry.
+            profile_identifier (str): The identifier of the owning profile.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.
@@ -1334,9 +1334,9 @@ class CloudExtensionsClient:
         """Lists profile entries for a given profile.
 
         Args:
-            profile_identifier: The identifier of the profile whose entries to list.
-            max_results: The maximum number of profile entries to return in one page.
-            next_token: The token returned by a previous call, to retrieve the next page of results.
+            profile_identifier (str): The identifier of the profile whose entries to list.
+            max_results (int, optional): The maximum number of profile entries to return in one page.
+            next_token (str, optional): The token returned by a previous call, to retrieve the next page of results.
 
         Raises:
             capo_cloudextensions.errors.access_denied_exception.AccessDeniedException: The caller does not have permission to perform the operation.

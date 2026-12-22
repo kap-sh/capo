@@ -43,8 +43,8 @@ class CapacityProviderResource:
         """<p>Deletes a session associated with a capacity provider in Amazon Bedrock AgentCore and makes the session unavailable for further use. To delete a capacity provider session, specify both the capacity provider identifier and the session ID. After you delete a session, you cannot restart it.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider associated with the session.</p>
-            session_id: <p>The unique identifier of the capacity provider session to delete.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider associated with the session.</p>
+            session_id (str): <p>The unique identifier of the capacity provider session to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -100,8 +100,8 @@ class AsyncCapacityProviderResource:
         """<p>Deletes a session associated with a capacity provider in Amazon Bedrock AgentCore and makes the session unavailable for further use. To delete a capacity provider session, specify both the capacity provider identifier and the session ID. After you delete a session, you cannot restart it.</p>
 
         Args:
-            capacity_provider_id: <p>The unique identifier of the capacity provider associated with the session.</p>
-            session_id: <p>The unique identifier of the capacity provider session to delete.</p>
+            capacity_provider_id (str): <p>The unique identifier of the capacity provider associated with the session.</p>
+            session_id (str): <p>The unique identifier of the capacity provider session to delete.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>

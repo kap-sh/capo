@@ -250,10 +250,10 @@ class Route53RecoveryControlConfigClient:
         """<p>Create a new cluster. A cluster is a set of redundant Regional endpoints against which you can run API calls to update or get the state of one or more routing controls. Each cluster has a name, status, Amazon Resource Name (ARN), and an array of the five cluster endpoints (one for each supported Amazon Web Services Region) that you can use with API calls to the cluster data plane.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
-            cluster_name: <p>The name of the cluster.</p>
-            tags: <p>The tags associated with the cluster.</p>
-            network_type: <p>The network type of the cluster. NetworkType can be one of the following: IPV4, DUALSTACK.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
+            cluster_name (str, optional): <p>The name of the cluster.</p>
+            tags (dict[str, str], optional): <p>The tags associated with the cluster.</p>
+            network_type (capo_route53_recovery_control_config.types.network_type.NetworkType, optional): <p>The network type of the cluster. NetworkType can be one of the following: IPV4, DUALSTACK.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -322,10 +322,10 @@ class Route53RecoveryControlConfigClient:
         """<p>Creates a new control panel. A control panel represents a group of routing controls that can be changed together in a single transaction. You can use a control panel to centrally view the operational status of applications across your organization, and trigger multi-app failovers in a single transaction, for example, to fail over an Availability Zone or Amazon Web Services Region.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster for the control panel.</p>
-            control_panel_name: <p>The name of the control panel.</p>
-            tags: <p>The tags associated with the control panel.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
+            cluster_arn (str, optional): <p>The Amazon Resource Name (ARN) of the cluster for the control panel.</p>
+            control_panel_name (str, optional): <p>The name of the control panel.</p>
+            tags (dict[str, str], optional): <p>The tags associated with the control panel.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -394,10 +394,10 @@ class Route53RecoveryControlConfigClient:
         """<p>Creates a new routing control.</p> <p>A routing control has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control traffic routing.</p> <p>To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster that includes the routing control.</p>
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel that includes the routing control.</p>
-            routing_control_name: <p>The name of the routing control.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
+            cluster_arn (str, optional): <p>The Amazon Resource Name (ARN) of the cluster that includes the routing control.</p>
+            control_panel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the control panel that includes the routing control.</p>
+            routing_control_name (str, optional): <p>The name of the routing control.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -466,10 +466,10 @@ class Route53RecoveryControlConfigClient:
         """<p>Creates a safety rule in a control panel. Safety rules let you add safeguards around changing routing control states, and for enabling and disabling routing controls, to help prevent unexpected outcomes.</p> <p>There are two types of safety rules: assertion rules and gating rules.</p> <p>Assertion rule: An assertion rule enforces that, when you change a routing control state, that a certain criteria is met. For example, the criteria might be that at least one routing control state is On after the transaction so that traffic continues to flow to at least one cell for the application. This ensures that you avoid a fail-open scenario.</p> <p>Gating rule: A gating rule lets you configure a gating routing control as an overall "on/off" switch for a group of routing controls. Or, you can configure more complex gating scenarios, for example by configuring multiple gating routing controls.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.safety-rules.html">Safety rules</a> in the Amazon Route 53 Application Recovery Controller Developer Guide.</p>
 
         Args:
-            assertion_rule: <p>The assertion rule requested.</p>
-            client_token: <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
-            gating_rule: <p>The gating rule requested.</p>
-            tags: <p>The tags associated with the safety rule.</p>
+            assertion_rule (capo_route53_recovery_control_config.types.new_assertion_rule.NewAssertionRule, optional): <p>The assertion rule requested.</p>
+            client_token (str, optional): <p>A unique, case-sensitive string of up to 64 ASCII characters. To make an idempotent API request with an action, specify a client token in the request.</p>
+            gating_rule (capo_route53_recovery_control_config.types.new_gating_rule.NewGatingRule, optional): <p>The gating rule requested.</p>
+            tags (dict[str, str], optional): <p>The tags associated with the safety rule.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -522,7 +522,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Delete a cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster that you're deleting.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster that you're deleting.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -572,7 +572,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Deletes a control panel.</p>
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -622,7 +622,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Deletes a routing control.</p>
 
         Args:
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control that you're deleting.</p>
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control that you're deleting.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -672,7 +672,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Deletes a safety rule.</p>/&gt;
 
         Args:
-            safety_rule_arn: <p>The ARN of the safety rule.</p>
+            safety_rule_arn (str): <p>The ARN of the safety rule.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -719,7 +719,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Display the details about a cluster. The response includes the cluster name, endpoints, status, and Amazon Resource Name (ARN).</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -772,10 +772,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a cluster is created
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -823,10 +823,10 @@ class Route53RecoveryControlConfigClient:
         """Wait for a cluster to be deleted
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -871,7 +871,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Displays details about a control panel.</p>
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -924,10 +924,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a control panel is created
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -980,10 +980,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a control panel is deleted
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1029,7 +1029,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Displays details about a routing control. A routing control has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control routing.</p> <p>To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.</p>
 
         Args:
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1082,10 +1082,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a routing control is created
 
         Args:
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1138,10 +1138,10 @@ class Route53RecoveryControlConfigClient:
         """Wait for a routing control to be deleted
 
         Args:
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1187,7 +1187,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Returns information about a safety rule.</p>
 
         Args:
-            safety_rule_arn: <p>The ARN of the safety rule.</p>
+            safety_rule_arn (str): <p>The ARN of the safety rule.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.resource_not_found_exception.ResourceNotFoundException: <p>404 response - MalformedQueryString. The query string contains a syntax error or resource not found.</p>
@@ -1233,7 +1233,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Get information about the resource policy for a cluster.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -1285,9 +1285,9 @@ class Route53RecoveryControlConfigClient:
         """<p>Returns an array of all Amazon Route 53 health checks associated with a specific routing control.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -1371,8 +1371,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Returns an array of all the clusters in an account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1457,9 +1457,9 @@ class Route53RecoveryControlConfigClient:
         """<p>Returns an array of control panels in an account or in a cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of a cluster.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            cluster_arn (str, optional): <p>The Amazon Resource Name (ARN) of a cluster.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1548,9 +1548,9 @@ class Route53RecoveryControlConfigClient:
         """<p>Returns an array of routing controls for a control panel. A routing control is an Amazon Route 53 Application Recovery Controller construct that has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control routing.</p>
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1637,9 +1637,9 @@ class Route53RecoveryControlConfigClient:
         """<p>List the safety rules (the assertion rules and gating rules) that you've defined for the routing controls in a control panel.</p>
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>The token that identifies which batch of results you want to see.</p>
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>The token that identifies which batch of results you want to see.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1720,7 +1720,7 @@ class Route53RecoveryControlConfigClient:
         """<p>Lists the tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -1770,8 +1770,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Adds a tag to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
-            tags: <p>The tags associated with the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
+            tags (dict[str, str], optional): <p>The tags associated with the resource.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -1823,8 +1823,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Removes a tag from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
-            tag_keys: <p>Keys for the tags to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the resource that's tagged.</p>
+            tag_keys (list[str], optional): <p>Keys for the tags to be removed.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>
@@ -1878,8 +1878,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Updates an existing cluster. You can only update the network type of a cluster.</p>
 
         Args:
-            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
-            network_type: <p>The network type of the cluster. NetworkType can be one of the following: IPV4, DUALSTACK.</p>
+            cluster_arn (str, optional): <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            network_type (capo_route53_recovery_control_config.types.network_type.NetworkType, optional): <p>The network type of the cluster. NetworkType can be one of the following: IPV4, DUALSTACK.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1936,8 +1936,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Updates a control panel. The only update you can make to a control panel is to change the name of the control panel.</p>
 
         Args:
-            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
-            control_panel_name: <p>The name of the control panel.</p>
+            control_panel_arn (str, optional): <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            control_panel_name (str, optional): <p>The name of the control panel.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -1994,8 +1994,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Updates a routing control. You can only update the name of the routing control. To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.</p>
 
         Args:
-            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
-            routing_control_name: <p>The name of the routing control.</p>
+            routing_control_arn (str, optional): <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            routing_control_name (str, optional): <p>The name of the routing control.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.access_denied_exception.AccessDeniedException: <p>403 response - You do not have sufficient access to perform this action.</p>
@@ -2052,8 +2052,8 @@ class Route53RecoveryControlConfigClient:
         """<p>Update a safety rule (an assertion rule or gating rule). You can only update the name and the waiting period for a safety rule. To make other updates, delete the safety rule and create a new one.</p>
 
         Args:
-            assertion_rule_update: <p>The assertion rule to update.</p>
-            gating_rule_update: <p>The gating rule to update.</p>
+            assertion_rule_update (capo_route53_recovery_control_config.types.assertion_rule_update.AssertionRuleUpdate, optional): <p>The assertion rule to update.</p>
+            gating_rule_update (capo_route53_recovery_control_config.types.gating_rule_update.GatingRuleUpdate, optional): <p>The gating rule to update.</p>
 
         Raises:
             capo_route53_recovery_control_config.errors.internal_server_exception.InternalServerException: <p>500 response - InternalServiceError. Temporary service error. Retry the request.</p>

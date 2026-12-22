@@ -51,8 +51,8 @@ class ManagedNotificationEventResource:
         """<p>Returns a specified <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -127,15 +127,15 @@ class ManagedNotificationEventResource:
         """<p>Returns a list of Managed Notification Events according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
-            source: <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
-            organizational_unit_id: <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
-            include_sensitive_events: <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
+            source (str, optional): <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
+            organizational_unit_id (str, optional): <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
+            include_sensitive_events (bool, optional): <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -205,8 +205,8 @@ class AsyncManagedNotificationEventResource:
         """<p>Returns a specified <code>ManagedNotificationEvent</code>.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
-            locale: <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the <code>ManagedNotificationEvent</code> to return.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved <code>ManagedNotificationEvent</code>. The default locale is English <code>(en_US)</code>.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -282,15 +282,15 @@ class AsyncManagedNotificationEventResource:
         """<p>Returns a list of Managed Notification Events according to specified filters, ordered by creation time in reverse chronological order (newest first).</p>
 
         Args:
-            start_time: <p>The earliest time of events to return from this call.</p>
-            end_time: <p>Latest time of events to return from this call.</p>
-            locale: <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
-            source: <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
-            max_results: <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
-            next_token: <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
-            organizational_unit_id: <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
-            related_account: <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
-            include_sensitive_events: <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
+            start_time (datetime.datetime, optional): <p>The earliest time of events to return from this call.</p>
+            end_time (datetime.datetime, optional): <p>Latest time of events to return from this call.</p>
+            locale (str, optional): <p>The locale code of the language used for the retrieved NotificationEvent. The default locale is English (en_US).</p>
+            source (str, optional): <p>The Amazon Web Services service the event originates from. For example aws.cloudwatch.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned in this call. Defaults to 20.</p>
+            next_token (str, optional): <p>The start token for paginated calls. Retrieved from the response of a previous <code>ListManagedNotificationChannelAssociations</code> call. Next token uses Base64 encoding.</p>
+            organizational_unit_id (str, optional): <p>The Organizational Unit Id that an Amazon Web Services account belongs to.</p>
+            related_account (str, optional): <p>The Amazon Web Services account ID associated with the Managed Notification Events.</p>
+            include_sensitive_events (bool, optional): <p>Specifies whether to include sensitive events in the result. By default, only non-sensitive events are returned. The <code>notifications:AccessSensitiveEvents</code> permission controls access to sensitive events.</p>
 
         Raises:
             capo_notifications.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>

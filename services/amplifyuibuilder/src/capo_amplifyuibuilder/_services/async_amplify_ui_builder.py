@@ -258,8 +258,8 @@ class AsyncAmplifyUIBuilderClient:
         """<note> <p>This is for internal use.</p> </note> <p>Amplify uses this action to exchange an access code for a token.</p>
 
         Args:
-            provider: <p>The third-party provider for the token. The only valid value is <code>figma</code>.</p>
-            request: <p>Describes the configuration of the request.</p>
+            provider (str): <p>The third-party provider for the token. The only valid value is <code>figma</code>.</p>
+            request (capo_amplifyuibuilder.types.exchange_code_for_token_request_body.ExchangeCodeForTokenRequestBody): <p>Describes the configuration of the request.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException: <p>An invalid or out-of-range value was supplied for the input parameter.</p>
@@ -330,8 +330,8 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns existing metadata for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException: <p>An invalid or out-of-range value was supplied for the input parameter.</p>
@@ -379,7 +379,7 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns a list of tags for a specified Amazon Resource Name (ARN).</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) to use to list tags.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) to use to list tags.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -432,10 +432,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Stores the metadata information about a feature on a form.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            feature_name: <p>The name of the feature associated with the metadata.</p>
-            body: <p>The metadata information to store.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            feature_name (str): <p>The name of the feature associated with the metadata.</p>
+            body (capo_amplifyuibuilder.types.put_metadata_flag_body.PutMetadataFlagBody): <p>The metadata information to store.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException: <p>An invalid or out-of-range value was supplied for the input parameter.</p>
@@ -484,8 +484,8 @@ class AsyncAmplifyUIBuilderClient:
         """<note> <p>This is for internal use.</p> </note> <p>Amplify uses this action to refresh a previously issued access token that might have expired.</p>
 
         Args:
-            provider: <p>The third-party provider for the token. The only valid value is <code>figma</code>.</p>
-            refresh_token_body: <p>Information about the refresh token request.</p>
+            provider (str): <p>The third-party provider for the token. The only valid value is <code>figma</code>.</p>
+            refresh_token_body (capo_amplifyuibuilder.types.refresh_token_request_body.RefreshTokenRequestBody): <p>Information about the refresh token request.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException: <p>An invalid or out-of-range value was supplied for the input parameter.</p>
@@ -554,8 +554,8 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Tags the resource with a tag key and value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) to use to tag a resource.</p>
-            tags: <p>A list of tag key value pairs for a specified Amazon Resource Name (ARN).</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) to use to tag a resource.</p>
+            tags (dict[str, str]): <p>A list of tag key value pairs for a specified Amazon Resource Name (ARN).</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -607,8 +607,8 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Untags a resource with a specified Amazon Resource Name (ARN).</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) to use to untag a resource.</p>
-            tag_keys: <p>The tag keys to use to untag a resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) to use to untag a resource.</p>
+            tag_keys (list[str]): <p>The tag keys to use to untag a resource.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -664,10 +664,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Starts a code generation job for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
-            codegen_job_to_create: <p>The code generation job resource configuration.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The idempotency token used to ensure that the code generation job request completes only once.</p>
+            codegen_job_to_create (capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData): <p>The code generation job resource configuration.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -722,9 +722,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns an existing code generation job.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the code generation job.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
-            id: <p>The unique ID of the code generation job.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the code generation job.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app associated with the code generation job.</p>
+            id (str): <p>The unique ID of the code generation job.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -782,10 +782,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Retrieves a list of code generation jobs for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of jobs to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of jobs to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -871,10 +871,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Creates a new component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the component.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            component_to_create: <p>Represents the configuration of the component to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the component.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            component_to_create (capo_amplifyuibuilder.types.create_component_data.CreateComponentData): <p>Represents the configuration of the component to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -930,9 +930,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns an existing component for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the component.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -988,11 +988,11 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Updates an existing component.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the component.</p>
-            client_token: <p>The unique client token.</p>
-            updated_component: <p>The configuration of the updated component.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the component.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_component (capo_amplifyuibuilder.types.update_component_data.UpdateComponentData): <p>The configuration of the updated component.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1048,9 +1048,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Deletes a component from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the component to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the component to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the component to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the component to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1103,10 +1103,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Retrieves a list of components for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of components to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of components to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1190,9 +1190,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Exports component configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export components to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export components to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1269,10 +1269,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Creates a new form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to associate with the form.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            form_to_create: <p>Represents the configuration of the form to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app to associate with the form.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            form_to_create (capo_amplifyuibuilder.types.create_form_data.CreateFormData): <p>Represents the configuration of the form to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1328,9 +1328,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns an existing form for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID of the form.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1384,11 +1384,11 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Updates an existing form.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the form.</p>
-            client_token: <p>The unique client token.</p>
-            updated_form: <p>The request accepts the following data in JSON format.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the form.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_form (capo_amplifyuibuilder.types.update_form_data.UpdateFormData): <p>The request accepts the following data in JSON format.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1444,9 +1444,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Deletes a form from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the form to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the form to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the form to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the form to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1499,10 +1499,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Retrieves a list of forms for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of forms to retrieve.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of forms to retrieve.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1584,9 +1584,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Exports form configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export forms to.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export forms to.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1663,10 +1663,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Creates a theme to apply to the components in an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            client_token: <p>The unique client token.</p>
-            theme_to_create: <p>Represents the configuration of the theme to create.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            theme_to_create (capo_amplifyuibuilder.types.create_theme_data.CreateThemeData): <p>Represents the configuration of the theme to create.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1722,9 +1722,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Returns an existing theme for an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
+            app_id (str): <p>The unique ID of the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1778,11 +1778,11 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Updates an existing theme.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            id: <p>The unique ID for the theme.</p>
-            client_token: <p>The unique client token.</p>
-            updated_theme: <p>The configuration of the updated theme.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            id (str): <p>The unique ID for the theme.</p>
+            client_token (str, optional): <p>The unique client token.</p>
+            updated_theme (capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData): <p>The configuration of the updated theme.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1838,9 +1838,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Deletes a theme from an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app associated with the theme to delete.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            id: <p>The unique ID of the theme to delete.</p>
+            app_id (str): <p>The unique ID of the Amplify app associated with the theme to delete.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            id (str): <p>The unique ID of the theme to delete.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1893,10 +1893,10 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Retrieves a list of themes for a specified Amplify app and backend environment.</p>
 
         Args:
-            app_id: <p>The unique ID for the Amplify app.</p>
-            environment_name: <p>The name of the backend environment that is a part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
-            max_results: <p>The maximum number of theme results to return in the response.</p>
+            app_id (str): <p>The unique ID for the Amplify app.</p>
+            environment_name (str): <p>The name of the backend environment that is a part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of theme results to return in the response.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>
@@ -1978,9 +1978,9 @@ class AsyncAmplifyUIBuilderClient:
         """<p>Exports theme configurations to code that is ready to integrate into an Amplify app.</p>
 
         Args:
-            app_id: <p>The unique ID of the Amplify app to export the themes to.</p>
-            environment_name: <p>The name of the backend environment that is part of the Amplify app.</p>
-            next_token: <p>The token to request the next page of results.</p>
+            app_id (str): <p>The unique ID of the Amplify app to export the themes to.</p>
+            environment_name (str): <p>The name of the backend environment that is part of the Amplify app.</p>
+            next_token (str, optional): <p>The token to request the next page of results.</p>
 
         Raises:
             capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException: <p>An internal error has occurred. Please retry your request.</p>

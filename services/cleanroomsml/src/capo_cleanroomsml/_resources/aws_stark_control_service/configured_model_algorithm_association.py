@@ -66,12 +66,12 @@ class ConfiguredModelAlgorithmAssociation:
         """<p>Associates a configured model algorithm to a collaboration for use by any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member who is associating this configured model algorithm.</p>
-            configured_model_algorithm_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
-            name: <p>The name of the configured model algorithm association.</p>
-            description: <p>The description of the configured model algorithm association.</p>
-            privacy_configuration: <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            membership_identifier (str): <p>The membership ID of the member who is associating this configured model algorithm.</p>
+            configured_model_algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
+            name (str): <p>The name of the configured model algorithm association.</p>
+            description (str, optional): <p>The description of the configured model algorithm association.</p>
+            privacy_configuration (capo_cleanroomsml.types.privacy_configuration.PrivacyConfiguration, optional): <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -131,8 +131,8 @@ class ConfiguredModelAlgorithmAssociation:
         """<p>Returns information about a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -182,8 +182,8 @@ class ConfiguredModelAlgorithmAssociation:
         """<p>Deletes a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -234,9 +234,9 @@ class ConfiguredModelAlgorithmAssociation:
         """<p>Returns a list of configured model algorithm associations.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -289,8 +289,8 @@ class ConfiguredModelAlgorithmAssociation:
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -354,12 +354,12 @@ class AsyncConfiguredModelAlgorithmAssociation:
         """<p>Associates a configured model algorithm to a collaboration for use by any member of the collaboration.</p>
 
         Args:
-            membership_identifier: <p>The membership ID of the member who is associating this configured model algorithm.</p>
-            configured_model_algorithm_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
-            name: <p>The name of the configured model algorithm association.</p>
-            description: <p>The description of the configured model algorithm association.</p>
-            privacy_configuration: <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
-            tags: <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
+            membership_identifier (str): <p>The membership ID of the member who is associating this configured model algorithm.</p>
+            configured_model_algorithm_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm that you want to associate.</p>
+            name (str): <p>The name of the configured model algorithm association.</p>
+            description (str, optional): <p>The description of the configured model algorithm association.</p>
+            privacy_configuration (capo_cleanroomsml.types.privacy_configuration.PrivacyConfiguration, optional): <p>Specifies the privacy configuration information for the configured model algorithm association. This information includes the maximum data size that can be exported.</p>
+            tags (dict[str, str], optional): <p>The optional metadata that you apply to the resource to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define.</p> <p>The following basic restrictions apply to tags:</p> <ul> <li> <p>Maximum number of tags per resource - 50.</p> </li> <li> <p>For each resource, each tag key must be unique, and each tag key can have only one value.</p> </li> <li> <p>Maximum key length - 128 Unicode characters in UTF-8.</p> </li> <li> <p>Maximum value length - 256 Unicode characters in UTF-8.</p> </li> <li> <p>If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.</p> </li> <li> <p>Tag keys and values are case sensitive.</p> </li> <li> <p>Do not use aws:, AWS:, or any upper or lowercase combination of such as a prefix for keys as it is reserved for AWS use. You cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value has aws as its prefix but the key does not, then Clean Rooms ML considers it to be a user tag and will count against the limit of 50 tags. Tags with only the key prefix of aws do not count against your tags per resource limit.</p> </li> </ul>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -420,8 +420,8 @@ class AsyncConfiguredModelAlgorithmAssociation:
         """<p>Returns information about a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -472,8 +472,8 @@ class AsyncConfiguredModelAlgorithmAssociation:
         """<p>Deletes a configured model algorithm association.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
-            membership_identifier: <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to delete.</p>
+            membership_identifier (str): <p>The membership ID of the member that is deleting the configured model algorithm association.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -525,9 +525,9 @@ class AsyncConfiguredModelAlgorithmAssociation:
         """<p>Returns a list of configured model algorithm associations.</p>
 
         Args:
-            next_token: <p>The token value retrieved from a previous call to access the next page of results.</p>
-            max_results: <p>The maximum size of the results that is returned per call.</p>
-            membership_identifier: <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
+            next_token (str, optional): <p>The token value retrieved from a previous call to access the next page of results.</p>
+            max_results (int, optional): <p>The maximum size of the results that is returned per call.</p>
+            membership_identifier (str): <p>The membership ID of the member that created the configured model algorithm associations you are interested in.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -581,8 +581,8 @@ class AsyncConfiguredModelAlgorithmAssociation:
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>
 
         Args:
-            configured_model_algorithm_association_arn: <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
-            collaboration_identifier: <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
+            configured_model_algorithm_association_arn (str): <p>The Amazon Resource Name (ARN) of the configured model algorithm association that you want to return information about.</p>
+            collaboration_identifier (str): <p>The collaboration ID for the collaboration that contains the configured model algorithm association that you want to return information about.</p>
 
         Raises:
             capo_cleanroomsml.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

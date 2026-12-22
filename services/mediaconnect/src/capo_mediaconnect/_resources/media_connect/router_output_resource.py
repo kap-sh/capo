@@ -91,18 +91,18 @@ class RouterOutputResource:
         """<p>Creates a new router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router output.</p>
-            configuration: <p>The configuration settings for the router output.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag this router output.</p>
-            fabric_configuration: <p>The fabric configuration settings for the router output.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            processors: <p>The processor settings for the router output.</p>
+            name (str): <p>The name of the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration): <p>The configuration settings for the router output.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier): <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag this router output.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The fabric configuration settings for the router output.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The processor settings for the router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -172,7 +172,7 @@ class RouterOutputResource:
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -243,15 +243,15 @@ class RouterOutputResource:
         """<p>Updates the configuration of an existing router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
-            name: <p>The updated name for the router output.</p>
-            configuration: <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
-            fabric_configuration: <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
-            processors: <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
+            name (str, optional): <p>The updated name for the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration, optional): <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier, optional): <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -318,7 +318,7 @@ class RouterOutputResource:
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -375,9 +375,9 @@ class RouterOutputResource:
         """<p>Retrieves a list of router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router outputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router outputs.</p>
+            max_results (int, optional): <p>The maximum number of router outputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_output_filter.RouterOutputFilter], optional): <p>The filters to apply when retrieving the list of router outputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -430,7 +430,7 @@ class RouterOutputResource:
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -483,7 +483,7 @@ class RouterOutputResource:
         """<p>Starts a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -534,7 +534,7 @@ class RouterOutputResource:
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -588,8 +588,8 @@ class RouterOutputResource:
         """<p>Associates a router input with a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            router_output_arn: <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
-            router_input_arn: <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
+            router_output_arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
+            router_input_arn (str, optional): <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -642,7 +642,7 @@ class RouterOutputResource:
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -715,18 +715,18 @@ class AsyncRouterOutputResource:
         """<p>Creates a new router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            name: <p>The name of the router output.</p>
-            configuration: <p>The configuration settings for the router output.</p>
-            maximum_bitrate: <p>The maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            region_name: <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
-            availability_zone: <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
-            maintenance_configuration: <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
-            tags: <p>Key-value pairs that can be used to tag this router output.</p>
-            fabric_configuration: <p>The fabric configuration settings for the router output.</p>
-            client_token: <p>A unique identifier for the request to ensure idempotency.</p>
-            processors: <p>The processor settings for the router output.</p>
+            name (str): <p>The name of the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration): <p>The configuration settings for the router output.</p>
+            maximum_bitrate (int): <p>The maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier): <p>The tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            region_name (str, optional): <p>The Amazon Web Services Region for the router output. Defaults to the current region if not specified.</p>
+            availability_zone (str, optional): <p>The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by <code>regionName</code>, or the current region if no <code>regionName</code> is provided. </p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The maintenance configuration settings for the router output, including preferred maintenance windows and schedules.</p>
+            tags (dict[str, str], optional): <p>Key-value pairs that can be used to tag this router output.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The fabric configuration settings for the router output.</p>
+            client_token (str, optional): <p>A unique identifier for the request to ensure idempotency.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The processor settings for the router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -797,7 +797,7 @@ class AsyncRouterOutputResource:
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -869,15 +869,15 @@ class AsyncRouterOutputResource:
         """<p>Updates the configuration of an existing router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
-            name: <p>The updated name for the router output.</p>
-            configuration: <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
-            maximum_bitrate: <p>The updated maximum bitrate for the router output.</p>
-            routing_scope: <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
-            tier: <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
-            maintenance_configuration: <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
-            fabric_configuration: <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
-            processors: <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
+            name (str, optional): <p>The updated name for the router output.</p>
+            configuration (capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration, optional): <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
+            maximum_bitrate (int, optional): <p>The updated maximum bitrate for the router output.</p>
+            routing_scope (capo_mediaconnect.types.routing_scope.RoutingScope, optional): <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+            tier (capo_mediaconnect.types.router_output_tier.RouterOutputTier, optional): <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+            maintenance_configuration (capo_mediaconnect.types.maintenance_configuration.MaintenanceConfiguration, optional): <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
+            fabric_configuration (capo_mediaconnect.types.fabric_configuration.FabricConfiguration, optional): <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
+            processors (capo_mediaconnect.types.router_output_processors.RouterOutputProcessors, optional): <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -945,7 +945,7 @@ class AsyncRouterOutputResource:
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to delete.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1003,9 +1003,9 @@ class AsyncRouterOutputResource:
         """<p>Retrieves a list of router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            max_results: <p>The maximum number of router outputs to return in the response.</p>
-            next_token: <p>A token used to retrieve the next page of results.</p>
-            filters: <p>The filters to apply when retrieving the list of router outputs.</p>
+            max_results (int, optional): <p>The maximum number of router outputs to return in the response.</p>
+            next_token (str, optional): <p>A token used to retrieve the next page of results.</p>
+            filters (list[capo_mediaconnect.types.router_output_filter.RouterOutputFilter], optional): <p>The filters to apply when retrieving the list of router outputs.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1059,7 +1059,7 @@ class AsyncRouterOutputResource:
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1113,7 +1113,7 @@ class AsyncRouterOutputResource:
         """<p>Starts a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1165,7 +1165,7 @@ class AsyncRouterOutputResource:
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1220,8 +1220,8 @@ class AsyncRouterOutputResource:
         """<p>Associates a router input with a router output in AWS Elemental MediaConnect.</p>
 
         Args:
-            router_output_arn: <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
-            router_input_arn: <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
+            router_output_arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
+            router_input_arn (str, optional): <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>
@@ -1275,7 +1275,7 @@ class AsyncRouterOutputResource:
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>
 
         Args:
-            arns: <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
+            arns (list[str]): <p>The Amazon Resource Names (ARNs) of the router outputs you want to retrieve information about.</p>
 
         Raises:
             capo_mediaconnect.errors.bad_request_exception.BadRequestException: <p>This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message. </p>

@@ -253,8 +253,8 @@ class ApiGatewayManagementApiClient:
         """<p>Sends the provided data to the specified connection.</p>
 
         Args:
-            data: <p>The data to be sent to the client specified by its connection id.</p>
-            connection_id: <p>The identifier of the connection that a specific client is using.</p>
+            data (bytes, optional): <p>The data to be sent to the client specified by its connection id.</p>
+            connection_id (str): <p>The identifier of the connection that a specific client is using.</p>
 
         Raises:
             capo_apigatewaymanagementapi.errors.forbidden_exception.ForbiddenException: <p>The caller is not authorized to invoke this operation.</p>

@@ -619,9 +619,9 @@ class AsyncmgnClient:
         """<p>Lists import file enrichment jobs with optional filtering by job IDs.</p>
 
         Args:
-            filters: <p>Filters to apply when listing import file enrichment jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            filters (capo_mgn.types.list_import_file_enrichments_filters.ListImportFileEnrichmentsFilters, optional): <p>Filters to apply when listing import file enrichment jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.validation_exception.ValidationException: <p>Validate exception.</p>
@@ -703,8 +703,8 @@ class AsyncmgnClient:
         """<p>List Managed Accounts.</p>
 
         Args:
-            max_results: <p>List managed accounts request max results.</p>
-            next_token: <p>List managed accounts request next token.</p>
+            max_results (int, optional): <p>List managed accounts request max results.</p>
+            next_token (str, optional): <p>List managed accounts request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -775,7 +775,7 @@ class AsyncmgnClient:
         """<p>List all tags for your Application Migration Service resources.</p>
 
         Args:
-            resource_arn: <p>List tags for resource request by ARN.</p>
+            resource_arn (str): <p>List tags for resource request by ARN.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -842,10 +842,10 @@ class AsyncmgnClient:
         """<p>Starts an import file enrichment job to process and enrich network migration import files with additional metadata and IP assignment strategies.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            s3_bucket_source: <p>The S3 configuration specifying the source location of the import file to be enriched.</p>
-            s3_bucket_target: <p>The S3 configuration specifying the target location where the enriched import file will be stored.</p>
-            ip_assignment_strategy: <p>The IP assignment strategy to use when enriching the import file. Can be STATIC or DYNAMIC.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            s3_bucket_source (capo_mgn.types.enrichment_source_s3_configuration.EnrichmentSourceS3Configuration): <p>The S3 configuration specifying the source location of the import file to be enriched.</p>
+            s3_bucket_target (capo_mgn.types.enrichment_target_s3_configuration.EnrichmentTargetS3Configuration): <p>The S3 configuration specifying the target location where the enriched import file will be stored.</p>
+            ip_assignment_strategy (str, optional): <p>The IP assignment strategy to use when enriching the import file. Can be STATIC or DYNAMIC.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -907,8 +907,8 @@ class AsyncmgnClient:
         """<p>Adds or overwrites only the specified tags for the specified Application Migration Service resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.</p>
 
         Args:
-            resource_arn: <p>Tag resource by ARN.</p>
-            tags: <p>Tag resource by Tags.</p>
+            resource_arn (str): <p>Tag resource by ARN.</p>
+            tags (dict[str, str]): <p>Tag resource by Tags.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -966,8 +966,8 @@ class AsyncmgnClient:
         """<p>Deletes the specified set of tags from the specified set of Application Migration Service resources.</p>
 
         Args:
-            resource_arn: <p>Untag resource by ARN.</p>
-            tag_keys: <p>Untag resource by Keys.</p>
+            resource_arn (str): <p>Untag resource by ARN.</p>
+            tag_keys (list[str]): <p>Untag resource by Keys.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -1029,10 +1029,10 @@ class AsyncmgnClient:
         """<p>Create application.</p>
 
         Args:
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            tags: <p>Application tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            tags (dict[str, str], optional): <p>Application tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1104,8 +1104,8 @@ class AsyncmgnClient:
         """<p>Delete application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1160,10 +1160,10 @@ class AsyncmgnClient:
         """<p>Retrieves all applications or multiple applications by ID.</p>
 
         Args:
-            filters: <p>Applications list filters.</p>
-            max_results: <p>Maximum results to return when listing applications.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Applications list Account ID.</p>
+            filters (capo_mgn.types.list_applications_request_filters.ListApplicationsRequestFilters, optional): <p>Applications list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing applications.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Applications list Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -1252,8 +1252,8 @@ class AsyncmgnClient:
         """<p>Archive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1312,9 +1312,9 @@ class AsyncmgnClient:
         """<p>Associate source servers to application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1368,9 +1368,9 @@ class AsyncmgnClient:
         """<p>Disassociate source servers from application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            source_server_i_ds: <p>Source server IDs list.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            source_server_i_ds (list[str]): <p>Source server IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1422,8 +1422,8 @@ class AsyncmgnClient:
         """<p>Unarchive application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1484,10 +1484,10 @@ class AsyncmgnClient:
         """<p>Update application.</p>
 
         Args:
-            application_id: <p>Application ID.</p>
-            name: <p>Application name.</p>
-            description: <p>Application description.</p>
-            account_id: <p>Account ID.</p>
+            application_id (str): <p>Application ID.</p>
+            name (str, optional): <p>Application name.</p>
+            description (str, optional): <p>Application description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1552,10 +1552,10 @@ class AsyncmgnClient:
         """<p>Create Connector.</p>
 
         Args:
-            name: <p>Create Connector request name.</p>
-            ssm_instance_id: <p>Create Connector request SSM instance ID.</p>
-            tags: <p>Create Connector request tags.</p>
-            ssm_command_config: <p>Create Connector request SSM command config.</p>
+            name (str): <p>Create Connector request name.</p>
+            ssm_instance_id (str): <p>Create Connector request SSM instance ID.</p>
+            tags (dict[str, str], optional): <p>Create Connector request tags.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Create Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -1628,9 +1628,9 @@ class AsyncmgnClient:
         """<p>Update Connector.</p>
 
         Args:
-            connector_id: <p>Update Connector request connector ID.</p>
-            name: <p>Update Connector request name.</p>
-            ssm_command_config: <p>Update Connector request SSM command config.</p>
+            connector_id (str): <p>Update Connector request connector ID.</p>
+            name (str, optional): <p>Update Connector request name.</p>
+            ssm_command_config (capo_mgn.types.connector_ssm_command_config.ConnectorSsmCommandConfig, optional): <p>Update Connector request SSM command config.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1688,7 +1688,7 @@ class AsyncmgnClient:
         """<p>Delete Connector.</p>
 
         Args:
-            connector_id: <p>Delete Connector request connector ID.</p>
+            connector_id (str): <p>Delete Connector request connector ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -1738,9 +1738,9 @@ class AsyncmgnClient:
         """<p>List Connectors.</p>
 
         Args:
-            filters: <p>List Connectors Request filters.</p>
-            max_results: <p>List Connectors Request max results.</p>
-            next_token: <p>List Connectors Request next token.</p>
+            filters (capo_mgn.types.list_connectors_request_filters.ListConnectorsRequestFilters, optional): <p>List Connectors Request filters.</p>
+            max_results (int, optional): <p>List Connectors Request max results.</p>
+            next_token (str, optional): <p>List Connectors Request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -1828,10 +1828,10 @@ class AsyncmgnClient:
         """<p>Start export.</p>
 
         Args:
-            s3_bucket: <p>Start export request s3 bucket.</p>
-            s3_key: <p>Start export request s3key.</p>
-            s3_bucket_owner: <p>Start export request s3 bucket owner.</p>
-            tags: <p>Start export request tags.</p>
+            s3_bucket (str): <p>Start export request s3 bucket.</p>
+            s3_key (str): <p>Start export request s3key.</p>
+            s3_bucket_owner (str, optional): <p>Start export request s3 bucket owner.</p>
+            tags (dict[str, str], optional): <p>Start export request tags.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -1905,8 +1905,8 @@ class AsyncmgnClient:
         """<p>List exports.</p>
 
         Args:
-            max_results: <p>List export request max results.</p>
-            next_token: <p>List export request next token.</p>
+            max_results (int, optional): <p>List export request max results.</p>
+            next_token (str, optional): <p>List export request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -1992,9 +1992,9 @@ class AsyncmgnClient:
         """<p>List export errors.</p>
 
         Args:
-            export_id: <p>List export errors request export id.</p>
-            max_results: <p>List export errors request max results.</p>
-            next_token: <p>List export errors request next token.</p>
+            export_id (str): <p>List export errors request export id.</p>
+            max_results (int, optional): <p>List export errors request max results.</p>
+            next_token (str, optional): <p>List export errors request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2073,9 +2073,9 @@ class AsyncmgnClient:
         """<p>Start import.</p>
 
         Args:
-            client_token: <p>Start import request client token.</p>
-            s3_bucket_source: <p>Start import request s3 bucket source.</p>
-            tags: <p>Start import request tags.</p>
+            client_token (str, optional): <p>Start import request client token.</p>
+            s3_bucket_source (capo_mgn.types.s3_bucket_source.S3BucketSource): <p>Start import request s3 bucket source.</p>
+            tags (dict[str, str], optional): <p>Start import request tags.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2151,9 +2151,9 @@ class AsyncmgnClient:
         """<p>List imports.</p>
 
         Args:
-            filters: <p>List imports request filters.</p>
-            max_results: <p>List imports request max results.</p>
-            next_token: <p>List imports request next token.</p>
+            filters (capo_mgn.types.list_imports_request_filters.ListImportsRequestFilters, optional): <p>List imports request filters.</p>
+            max_results (int, optional): <p>List imports request max results.</p>
+            next_token (str, optional): <p>List imports request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2240,9 +2240,9 @@ class AsyncmgnClient:
         """<p>List import errors.</p>
 
         Args:
-            import_id: <p>List import errors request import id.</p>
-            max_results: <p>List import errors request max results.</p>
-            next_token: <p>List import errors request next token.</p>
+            import_id (str): <p>List import errors request import id.</p>
+            max_results (int, optional): <p>List import errors request max results.</p>
+            next_token (str, optional): <p>List import errors request next token.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2318,8 +2318,8 @@ class AsyncmgnClient:
         """<p>Deletes a single Job by ID.</p>
 
         Args:
-            job_id: <p>Request to delete Job from service by Job ID.</p>
-            account_id: <p>Request to delete Job from service by Account ID.</p>
+            job_id (str): <p>Request to delete Job from service by Job ID.</p>
+            account_id (str, optional): <p>Request to delete Job from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2372,10 +2372,10 @@ class AsyncmgnClient:
         """<p>Returns a list of Jobs. Use the jobIDs and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDateTime - latest date first. Jobs are normally created by the StartTest, StartCutover, and TerminateTargetInstances APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.</p>
 
         Args:
-            filters: <p>Request to describe Job log filters.</p>
-            max_results: <p>Request to describe job log items by max results.</p>
-            next_token: <p>Request to describe job log items by next token.</p>
-            account_id: <p>Request to describe job log items by Account ID.</p>
+            filters (capo_mgn.types.describe_jobs_request_filters.DescribeJobsRequestFilters, optional): <p>Request to describe Job log filters.</p>
+            max_results (int, optional): <p>Request to describe job log items by max results.</p>
+            next_token (str, optional): <p>Request to describe job log items by next token.</p>
+            account_id (str, optional): <p>Request to describe job log items by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2467,10 +2467,10 @@ class AsyncmgnClient:
         """<p>Retrieves detailed job log items with paging.</p>
 
         Args:
-            job_id: <p>Request to describe Job log job ID.</p>
-            max_results: <p>Request to describe Job log item maximum results.</p>
-            next_token: <p>Request to describe Job log next token.</p>
-            account_id: <p>Request to describe Job log Account ID.</p>
+            job_id (str): <p>Request to describe Job log job ID.</p>
+            max_results (int, optional): <p>Request to describe Job log item maximum results.</p>
+            next_token (str, optional): <p>Request to describe Job log next token.</p>
+            account_id (str, optional): <p>Request to describe Job log Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -2579,22 +2579,22 @@ class AsyncmgnClient:
         """<p>Creates a new Launch Configuration Template.</p>
 
         Args:
-            post_launch_actions: <p>Launch configuration template post launch actions.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            tags: <p>Request to associate tags during creation of a Launch Configuration Template.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Launch configuration template post launch actions.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            tags (dict[str, str], optional): <p>Request to associate tags during creation of a Launch Configuration Template.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2725,22 +2725,22 @@ class AsyncmgnClient:
         """<p>Updates an existing Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch Configuration Template ID.</p>
-            post_launch_actions: <p>Post Launch Action to execute on the Test or Cutover instance.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration template map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration template map auto tagging key.</p>
-            launch_disposition: <p>Launch disposition.</p>
-            target_instance_type_right_sizing_method: <p>Target instance type right-sizing method.</p>
-            copy_private_ip: <p>Copy private Ip.</p>
-            associate_public_ip_address: <p>Associate public Ip address.</p>
-            copy_tags: <p>Copy tags.</p>
-            boot_mode: <p>Launch configuration template boot mode.</p>
-            small_volume_max_size: <p>Small volume maximum size.</p>
-            small_volume_conf: <p>Small volume config.</p>
-            large_volume_conf: <p>Large volume config.</p>
-            enable_parameters_encryption: <p>Enable parameters encryption.</p>
-            parameters_encryption_key: <p>Parameters encryption key.</p>
+            launch_configuration_template_id (str): <p>Launch Configuration Template ID.</p>
+            post_launch_actions (capo_mgn.types.post_launch_actions.PostLaunchActions, optional): <p>Post Launch Action to execute on the Test or Cutover instance.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration template map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration template map auto tagging key.</p>
+            launch_disposition (str, optional): <p>Launch disposition.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Target instance type right-sizing method.</p>
+            copy_private_ip (bool, optional): <p>Copy private Ip.</p>
+            associate_public_ip_address (bool, optional): <p>Associate public Ip address.</p>
+            copy_tags (bool, optional): <p>Copy tags.</p>
+            boot_mode (str, optional): <p>Launch configuration template boot mode.</p>
+            small_volume_max_size (int, optional): <p>Small volume maximum size.</p>
+            small_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Small volume config.</p>
+            large_volume_conf (capo_mgn.types.launch_template_disk_conf.LaunchTemplateDiskConf, optional): <p>Large volume config.</p>
+            enable_parameters_encryption (bool, optional): <p>Enable parameters encryption.</p>
+            parameters_encryption_key (str, optional): <p>Parameters encryption key.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -2833,7 +2833,7 @@ class AsyncmgnClient:
         """<p>Deletes a single Launch Configuration Template by ID.</p>
 
         Args:
-            launch_configuration_template_id: <p>ID of resource to be deleted.</p>
+            launch_configuration_template_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -2885,9 +2885,9 @@ class AsyncmgnClient:
         """<p>Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs</p>
 
         Args:
-            launch_configuration_template_i_ds: <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
-            max_results: <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
-            next_token: <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
+            launch_configuration_template_i_ds (list[str], optional): <p>Request to filter Launch Configuration Templates list by Launch Configuration Template ID.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeLaunchConfigurationTemplates.</p>
+            next_token (str, optional): <p>Next pagination token returned from DescribeLaunchConfigurationTemplates.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -2984,10 +2984,10 @@ class AsyncmgnClient:
         """<p>List template post migration custom actions.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            filters: <p>Filters to apply when listing template post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing template post migration custom actions.</p>
-            next_token: <p>Next token to use when listing template post migration custom actions.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            filters (capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters, optional): <p>Filters to apply when listing template post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing template post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing template post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -3095,20 +3095,20 @@ class AsyncmgnClient:
         """<p>Put template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID.</p>
-            action_name: <p>Template post migration custom action name.</p>
-            document_identifier: <p>Template post migration custom action document identifier.</p>
-            order: <p>Template post migration custom action order.</p>
-            action_id: <p>Template post migration custom action ID.</p>
-            document_version: <p>Template post migration custom action document version.</p>
-            active: <p>Template post migration custom action active status.</p>
-            timeout_seconds: <p>Template post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Template post migration custom action must succeed for cutover.</p>
-            parameters: <p>Template post migration custom action parameters.</p>
-            operating_system: <p>Operating system eligible for this template post migration custom action.</p>
-            external_parameters: <p>Template post migration custom action external parameters.</p>
-            description: <p>Template post migration custom action description.</p>
-            category: <p>Template post migration custom action category.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID.</p>
+            action_name (str): <p>Template post migration custom action name.</p>
+            document_identifier (str): <p>Template post migration custom action document identifier.</p>
+            order (int): <p>Template post migration custom action order.</p>
+            action_id (str): <p>Template post migration custom action ID.</p>
+            document_version (str, optional): <p>Template post migration custom action document version.</p>
+            active (bool, optional): <p>Template post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Template post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Template post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Template post migration custom action parameters.</p>
+            operating_system (str, optional): <p>Operating system eligible for this template post migration custom action.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Template post migration custom action external parameters.</p>
+            description (str, optional): <p>Template post migration custom action description.</p>
+            category (str, optional): <p>Template post migration custom action category.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -3180,8 +3180,8 @@ class AsyncmgnClient:
         """<p>Remove template post migration custom action.</p>
 
         Args:
-            launch_configuration_template_id: <p>Launch configuration template ID of the post migration custom action to remove.</p>
-            action_id: <p>Template post migration custom action ID to remove.</p>
+            launch_configuration_template_id (str): <p>Launch configuration template ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Template post migration custom action ID to remove.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -3255,18 +3255,18 @@ class AsyncmgnClient:
         """<p>Creates a new network migration definition that specifies the source and target network configuration for a migration.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            name: <p>The name of the network migration definition.</p>
-            description: <p>A description of the network migration definition.</p>
-            source_configurations: <p>A list of source configurations for the network migration.</p>
-            definition_type: <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
-            target_s3_configuration: <p>The S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The target network configuration including topology and CIDR ranges.</p>
-            target_deployment: <p>The target deployment configuration for the migrated network.</p>
-            vpc_provisioning_strategy: <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
-            cidr_mappings: <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            tags: <p>Tags to assign to the network migration definition.</p>
-            scope_tags: <p>Scope tags for the network migration definition to control access and organization.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>The name of the network migration definition.</p>
+            description (str, optional): <p>A description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>A list of source configurations for the network migration.</p>
+            definition_type (str, optional): <p>Specifies the type of the definition. <code>MIGRATION</code> migrates an existing network. <code>NEW_NETWORK</code> designs a new network. If you omit this value, the definition type is <code>MIGRATION</code>.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration.TargetS3Configuration): <p>The S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network.TargetNetwork): <p>The target network configuration including topology and CIDR ranges.</p>
+            target_deployment (str, optional): <p>The target deployment configuration for the migrated network.</p>
+            vpc_provisioning_strategy (str, optional): <p>Specifies whether to create new target VPCs or use existing ones. Set to <code>CREATE_NEW</code> to provision new target VPCs as part of the migration, or <code>USE_EXISTING</code> to migrate into existing VPCs in the target account.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the network migration definition.</p>
+            scope_tags (dict[str, str], optional): <p>Scope tags for the network migration definition to control access and organization.</p>
 
         Raises:
             capo_mgn.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because it exceeded the service quota.</p>
@@ -3388,17 +3388,17 @@ class AsyncmgnClient:
         """<p>Updates an existing network migration definition with new source or target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to update.</p>
-            name: <p>The updated name of the network migration definition.</p>
-            description: <p>The updated description of the network migration definition.</p>
-            source_configurations: <p>The updated list of source configurations.</p>
-            target_s3_configuration: <p>The updated S3 configuration for storing the target network artifacts.</p>
-            target_network: <p>The updated target network configuration.</p>
-            target_deployment: <p>The updated target deployment configuration.</p>
-            vpc_provisioning_strategy: <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
-            cidr_mappings: <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
-            scope_tags: <p>The updated scope tags for the network migration definition.</p>
-            definition_type: <p>The updated type of the network migration definition.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to update.</p>
+            name (str, optional): <p>The updated name of the network migration definition.</p>
+            description (str, optional): <p>The updated description of the network migration definition.</p>
+            source_configurations (list[capo_mgn.types.source_configuration.SourceConfiguration], optional): <p>The updated list of source configurations.</p>
+            target_s3_configuration (capo_mgn.types.target_s3_configuration_update.TargetS3ConfigurationUpdate, optional): <p>The updated S3 configuration for storing the target network artifacts.</p>
+            target_network (capo_mgn.types.target_network_update.TargetNetworkUpdate, optional): <p>The updated target network configuration.</p>
+            target_deployment (str, optional): <p>The updated target deployment configuration.</p>
+            vpc_provisioning_strategy (str, optional): <p>Updates whether the migration creates new target VPCs or uses existing ones. Set to <code>USE_EXISTING</code> to migrate into existing VPCs in the target account, or to <code>CREATE_NEW</code> to provision new target VPCs.</p>
+            cidr_mappings (list[capo_mgn.types.cidr_mapping.CidrMapping], optional): <p>The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when <code>vpcProvisioningStrategy</code> is set to <code>USE_EXISTING</code>.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the network migration definition.</p>
+            definition_type (str, optional): <p>The updated type of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3492,7 +3492,7 @@ class AsyncmgnClient:
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to delete.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to delete.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3549,9 +3549,9 @@ class AsyncmgnClient:
         """<p>Lists all network migration definitions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing network migration definitions.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            filters (capo_mgn.types.list_network_migration_definitions_request_filters.ListNetworkMigrationDefinitionsRequestFilters, optional): <p>Filters to apply when listing network migration definitions.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3644,7 +3644,7 @@ class AsyncmgnClient:
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to retrieve.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to retrieve.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3709,10 +3709,10 @@ class AsyncmgnClient:
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the mapper segment.</p>
-            construct_id: <p>The unique identifier of the construct within the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the mapper segment.</p>
+            construct_id (str): <p>The unique identifier of the construct within the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3775,11 +3775,11 @@ class AsyncmgnClient:
         """<p>Lists network migration analysis jobs for a specified execution. Returns information about analysis job status and results.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to list analyses for.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to list analyses for.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters, optional): <p>Filters to apply when listing analysis jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3876,11 +3876,11 @@ class AsyncmgnClient:
         """<p>Lists the results of network migration analyses, showing connectivity and compatibility findings for migrated resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters, optional): <p>Filters to apply when listing analysis results, such as VPC IDs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -3977,11 +3977,11 @@ class AsyncmgnClient:
         """<p>Lists network migration code generation jobs, which convert network mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters, optional): <p>Filters to apply when listing code generation jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4078,11 +4078,11 @@ class AsyncmgnClient:
         """<p>Lists code generation segments, which represent individual infrastructure components generated as code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing code generation segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters, optional): <p>Filters to apply when listing code generation segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4177,10 +4177,10 @@ class AsyncmgnClient:
         """<p>Lists CloudFormation stacks that have been deployed as part of the network migration.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4271,11 +4271,11 @@ class AsyncmgnClient:
         """<p>Lists network migration deployment jobs and their current status.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing deployment jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters, optional): <p>Filters to apply when listing deployment jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4371,10 +4371,10 @@ class AsyncmgnClient:
         """<p>Lists network migration execution instances for a given definition, showing the status and progress of each execution.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition to list executions for.</p>
-            filters: <p>Filters to apply when listing executions, such as status or execution ID.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition to list executions for.</p>
+            filters (capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters, optional): <p>Filters to apply when listing executions, such as status or execution ID.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4485,14 +4485,14 @@ class AsyncmgnClient:
         """<p>Lists network migration insights for a network migration definition.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to narrow the results to.</p>
-            producer_id: <p>The identifier of the job or API request to narrow the results to.</p>
-            segment_id: <p>The unique identifier of the segment to narrow the results to.</p>
-            construct_id: <p>The unique identifier of the construct to narrow the results to.</p>
-            filters: <p>Filters to apply when listing insights.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str, optional): <p>The unique identifier of the network migration execution to narrow the results to.</p>
+            producer_id (str, optional): <p>The identifier of the job or API request to narrow the results to.</p>
+            segment_id (str, optional): <p>The unique identifier of the segment to narrow the results to.</p>
+            construct_id (str, optional): <p>The unique identifier of the construct to narrow the results to.</p>
+            filters (capo_mgn.types.list_network_migration_insights_filters.ListNetworkMigrationInsightsFilters, optional): <p>Filters to apply when listing insights.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4609,14 +4609,14 @@ class AsyncmgnClient:
         """<p>Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            segment_id: <p>The unique identifier of the segment to list constructs for.</p>
-            filters: <p>Filters to apply when listing constructs, such as construct type or ID.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            include_enriched_properties: <p>Whether to return construct properties using their native value types.</p>
-            include_configuration: <p>Whether to return construct-type-specific behavioral configuration.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            segment_id (str): <p>The unique identifier of the segment to list constructs for.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters, optional): <p>Filters to apply when listing constructs, such as construct type or ID.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            include_enriched_properties (bool, optional): <p>Whether to return construct properties using their native value types.</p>
+            include_configuration (bool, optional): <p>Whether to return construct-type-specific behavioral configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4728,11 +4728,11 @@ class AsyncmgnClient:
         """<p>Lists mapper segments, which represent logical groupings of network resources to be migrated together.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing segments.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters, optional): <p>Filters to apply when listing segments.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4841,11 +4841,11 @@ class AsyncmgnClient:
         """<p>Lists network migration mapping jobs, which analyze and create relationships between source and target network resources.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters, optional): <p>Filters to apply when listing mapping jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -4942,11 +4942,11 @@ class AsyncmgnClient:
         """<p>Lists mapping update jobs, which apply customer modifications to the generated network mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            filters: <p>Filters to apply when listing mapping update jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            filters (capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters, optional): <p>Filters to apply when listing mapping update jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5038,8 +5038,8 @@ class AsyncmgnClient:
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution to analyze.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution to analyze.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5100,9 +5100,9 @@ class AsyncmgnClient:
         """<p>Starts a code generation job to convert network migration mappings into infrastructure-as-code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            code_generation_output_format_types: <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            code_generation_output_format_types (list[str], optional): <p>The output format types for code generation, such as CloudFormation or Terraform.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5164,8 +5164,8 @@ class AsyncmgnClient:
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5226,9 +5226,9 @@ class AsyncmgnClient:
         """<p>Starts the network migration mapping process for a given network migration execution.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            security_group_mapping_strategy: <p>The security group mapping strategy to use.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            security_group_mapping_strategy (str, optional): <p>The security group mapping strategy to use.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5294,10 +5294,10 @@ class AsyncmgnClient:
         """<p>Starts a job to apply customer modifications to network migration mappings, such as changing properties.</p>
 
         Args:
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            constructs: <p>A list of construct updates to apply.</p>
-            segments: <p>A list of segment updates to apply.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            constructs (list[capo_mgn.types.start_network_migration_mapping_update_construct.StartNetworkMigrationMappingUpdateConstruct], optional): <p>A list of construct updates to apply.</p>
+            segments (list[capo_mgn.types.start_network_migration_mapping_update_segment.StartNetworkMigrationMappingUpdateSegment], optional): <p>A list of segment updates to apply.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5375,10 +5375,10 @@ class AsyncmgnClient:
         """<p>Updates a mapper segment's configuration, such as changing its scope tags.</p>
 
         Args:
-            network_migration_definition_id: <p>The unique identifier of the network migration definition.</p>
-            network_migration_execution_id: <p>The unique identifier of the network migration execution.</p>
-            segment_id: <p>The unique identifier of the segment to update.</p>
-            scope_tags: <p>The updated scope tags for the segment.</p>
+            network_migration_definition_id (str): <p>The unique identifier of the network migration definition.</p>
+            network_migration_execution_id (str): <p>The unique identifier of the network migration execution.</p>
+            segment_id (str): <p>The unique identifier of the segment to update.</p>
+            scope_tags (dict[str, str], optional): <p>The updated scope tags for the segment.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -5465,12 +5465,12 @@ class AsyncmgnClient:
         """<p>Starts a job that runs a source action on source servers through a connector.</p>
 
         Args:
-            remote_source_action_arns: <p>The ARNs of the source actions to run.</p>
-            connector_arn: <p>The ARN of the connector that runs the source actions.</p>
-            source_server_arns: <p>The ARNs of the source servers to run the source actions on.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>Tags to assign to the job.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_arns (list[str]): <p>The ARNs of the source actions to run.</p>
+            connector_arn (str): <p>The ARN of the connector that runs the source actions.</p>
+            source_server_arns (list[str]): <p>The ARNs of the source servers to run the source actions on.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the job.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5561,10 +5561,10 @@ class AsyncmgnClient:
         """<p>Lists the source action jobs in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source action jobs.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_action_jobs_request_filters.ListRemoteSourceActionJobsRequestFilters, optional): <p>Filters to apply when listing source action jobs.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -5665,11 +5665,11 @@ class AsyncmgnClient:
         """<p>Lists the invocations of a source action job, one for each source server and source action, with optional filtering.</p>
 
         Args:
-            remote_source_action_job_id: <p>The unique identifier of the job to list invocations for.</p>
-            filters: <p>Filters to apply when listing invocations, such as source server or status.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_job_id (str): <p>The unique identifier of the job to list invocations for.</p>
+            filters (capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters, optional): <p>Filters to apply when listing invocations, such as source server or status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -5767,13 +5767,13 @@ class AsyncmgnClient:
         """<p>Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment.</p>
 
         Args:
-            name: <p>The name of the source action.</p>
-            description: <p>A description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            tags: <p>Tags to assign to the source action.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>The name of the source action.</p>
+            description (str, optional): <p>A description of the source action.</p>
+            ssm_parameter_name (str): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            tags (dict[str, str], optional): <p>Tags to assign to the source action.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5872,13 +5872,13 @@ class AsyncmgnClient:
         """<p>Updates a source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to update.</p>
-            name: <p>The updated name of the source action.</p>
-            description: <p>The updated description of the source action.</p>
-            ssm_parameter_name: <p>AWS Systems Manager Parameter Store parameter name.</p>
-            timeout_seconds: <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
-            operating_system: <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to update.</p>
+            name (str, optional): <p>The updated name of the source action.</p>
+            description (str, optional): <p>The updated description of the source action.</p>
+            ssm_parameter_name (str, optional): <p>AWS Systems Manager Parameter Store parameter name.</p>
+            timeout_seconds (int, optional): <p>The updated maximum time, in seconds, that the script can run on each source server.</p>
+            operating_system (str, optional): <p>The updated operating system of the source servers that the script runs on. Set to <code>linux</code> or <code>windows</code> to run the script only on source servers with that operating system, or <code>all</code> to run it on both.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -5950,8 +5950,8 @@ class AsyncmgnClient:
         """<p>Deletes a source action. This operation also deletes the invocation results of the source action.</p>
 
         Args:
-            remote_source_action_id: <p>The unique identifier of the source action to delete.</p>
-            account_id: <p>Account ID.</p>
+            remote_source_action_id (str): <p>The unique identifier of the source action to delete.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6007,10 +6007,10 @@ class AsyncmgnClient:
         """<p>Lists the source actions in the account, with optional filtering.</p>
 
         Args:
-            filters: <p>Filters to apply when listing source actions.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            filters (capo_mgn.types.list_remote_source_actions_request_filters.ListRemoteSourceActionsRequestFilters, optional): <p>Filters to apply when listing source actions.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -6124,24 +6124,24 @@ class AsyncmgnClient:
         """<p>Creates a new ReplicationConfigurationTemplate.</p>
 
         Args:
-            staging_area_subnet_id: <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
-            associate_default_security_group: <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
-            replication_servers_security_groups_i_ds: <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
-            replication_server_instance_type: <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
-            use_dedicated_replication_server: <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
-            default_large_staging_disk_type: <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
-            ebs_encryption: <p>Request to configure EBS encryption during Replication Settings template creation.</p>
-            ebs_encryption_key_arn: <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
-            bandwidth_throttling: <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
-            data_plane_routing: <p>Request to configure data plane routing during Replication Settings template creation.</p>
-            create_public_ip: <p>Request to create Public IP during Replication Settings template creation.</p>
-            staging_area_tags: <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
-            use_fips_endpoint: <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
-            tags: <p>Request to configure tags during Replication Settings template creation.</p>
-            internet_protocol: <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
-            store_snapshot_on_local_zone: <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
-            outpost_snapshot_location: <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Request to configure storage during Replication Settings template creation.</p>
+            staging_area_subnet_id (str): <p>Request to configure the Staging Area subnet ID during Replication Settings template creation.</p>
+            associate_default_security_group (bool): <p>Request to associate the default Application Migration Service Security group with the Replication Settings template.</p>
+            replication_servers_security_groups_i_ds (list[str]): <p>Request to configure the Replication Server Security group ID during Replication Settings template creation.</p>
+            replication_server_instance_type (str): <p>Request to configure the Replication Server instance type during Replication Settings template creation.</p>
+            use_dedicated_replication_server (bool): <p>Request to use Dedicated Replication Servers during Replication Settings template creation.</p>
+            default_large_staging_disk_type (str): <p>Request to configure the default large staging disk EBS volume type during Replication Settings template creation.</p>
+            ebs_encryption (str): <p>Request to configure EBS encryption during Replication Settings template creation.</p>
+            ebs_encryption_key_arn (str, optional): <p>Request to configure an EBS encryption key during Replication Settings template creation.</p>
+            bandwidth_throttling (int): <p>Request to configure bandwidth throttling during Replication Settings template creation.</p>
+            data_plane_routing (str): <p>Request to configure data plane routing during Replication Settings template creation.</p>
+            create_public_ip (bool): <p>Request to create Public IP during Replication Settings template creation.</p>
+            staging_area_tags (dict[str, str]): <p>Request to configure Staging Area tags during Replication Settings template creation.</p>
+            use_fips_endpoint (bool, optional): <p>Request to use Fips Endpoint during Replication Settings template creation.</p>
+            tags (dict[str, str], optional): <p>Request to configure tags during Replication Settings template creation.</p>
+            internet_protocol (str, optional): <p>Request to configure the internet protocol to IPv4 or IPv6.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Request to store snapshot on local zone during Replication Settings template creation.</p>
+            outpost_snapshot_location (str, optional): <p>Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Request to configure storage during Replication Settings template creation.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -6272,25 +6272,25 @@ class AsyncmgnClient:
         """<p>Updates a ReplicationConfigurationTemplate by ID.</p>
 
         Args:
-            replication_configuration_template_id: <p>Update replication configuration template template ID request.</p>
-            arn: <p>Update replication configuration template ARN request.</p>
-            staging_area_subnet_id: <p>Update replication configuration template Staging Area subnet ID request.</p>
-            associate_default_security_group: <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration template Replication Server Security groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration template Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration template use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration template use default large Staging Disk type request.</p>
-            ebs_encryption: <p>Update replication configuration template EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration template EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration template bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration template data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration template create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration template Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration template use Fips Endpoint request.</p>
-            internet_protocol: <p>Update replication configuration template internet protocol request.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration template store snapshot on local zone request.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration template storage configuration request.</p>
+            replication_configuration_template_id (str): <p>Update replication configuration template template ID request.</p>
+            arn (str, optional): <p>Update replication configuration template ARN request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration template Staging Area subnet ID request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration template associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration template Replication Server Security groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration template Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration template use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration template use default large Staging Disk type request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration template EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration template EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration template bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration template data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration template create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration template Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration template use Fips Endpoint request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration template internet protocol request.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration template store snapshot on local zone request.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration template storage configuration request.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -6406,7 +6406,7 @@ class AsyncmgnClient:
         """<p>Deletes a single Replication Configuration Template by ID</p>
 
         Args:
-            replication_configuration_template_id: <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
+            replication_configuration_template_id (str): <p>Request to delete Replication Configuration Template from service by Replication Configuration Template ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6458,9 +6458,9 @@ class AsyncmgnClient:
         """<p>Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs.</p>
 
         Args:
-            replication_configuration_template_i_ds: <p>Request to describe Replication Configuration template by template IDs.</p>
-            max_results: <p>Request to describe Replication Configuration template by max results.</p>
-            next_token: <p>Request to describe Replication Configuration template by next token.</p>
+            replication_configuration_template_i_ds (list[str], optional): <p>Request to describe Replication Configuration template by template IDs.</p>
+            max_results (int, optional): <p>Request to describe Replication Configuration template by max results.</p>
+            next_token (str, optional): <p>Request to describe Replication Configuration template by next token.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -6566,12 +6566,12 @@ class AsyncmgnClient:
         """<p>Update Source Server.</p>
 
         Args:
-            account_id: <p>Update Source Server request account ID.</p>
-            source_server_id: <p>Update Source Server request source server ID.</p>
-            connector_action: <p>Update Source Server request connector action.</p>
-            user_provided_id: <p>Update Source Server request user provided ID.</p>
-            fqdn_for_action_framework: <p>Update Source Server request FQDN for action framework.</p>
-            platform: <p>Update Source Server request platform operating system.</p>
+            account_id (str, optional): <p>Update Source Server request account ID.</p>
+            source_server_id (str): <p>Update Source Server request source server ID.</p>
+            connector_action (capo_mgn.types.source_server_connector_action.SourceServerConnectorAction, optional): <p>Update Source Server request connector action.</p>
+            user_provided_id (str, optional): <p>Update Source Server request user provided ID.</p>
+            fqdn_for_action_framework (str, optional): <p>Update Source Server request FQDN for action framework.</p>
+            platform (str, optional): <p>Update Source Server request platform operating system.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6636,8 +6636,8 @@ class AsyncmgnClient:
         """<p>Deletes a single source server by ID.</p>
 
         Args:
-            source_server_id: <p>Request to delete Source Server from service by Server ID.</p>
-            account_id: <p>Request to delete Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to delete Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to delete Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6694,10 +6694,10 @@ class AsyncmgnClient:
         """<p>Retrieves all SourceServers or multiple SourceServers by ID.</p>
 
         Args:
-            filters: <p>Request to filter Source Servers list.</p>
-            max_results: <p>Request to filter Source Servers list by maximum results.</p>
-            next_token: <p>Request to filter Source Servers list by next token.</p>
-            account_id: <p>Request to filter Source Servers list by Account ID.</p>
+            filters (capo_mgn.types.describe_source_servers_request_filters.DescribeSourceServersRequestFilters, optional): <p>Request to filter Source Servers list.</p>
+            max_results (int, optional): <p>Request to filter Source Servers list by maximum results.</p>
+            next_token (str, optional): <p>Request to filter Source Servers list by next token.</p>
+            account_id (str, optional): <p>Request to filter Source Servers list by Account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -6790,9 +6790,9 @@ class AsyncmgnClient:
         """<p>Allows the user to set the SourceServer.LifeCycle.state property for specific Source Server IDs to one of the following: READY_FOR_TEST or READY_FOR_CUTOVER. This command only works if the Source Server is already launchable (dataReplicationInfo.lagDuration is not null.)</p>
 
         Args:
-            source_server_id: <p>The request to change the source server migration lifecycle state by source server ID.</p>
-            life_cycle: <p>The request to change the source server migration lifecycle state.</p>
-            account_id: <p>The request to change the source server migration account ID.</p>
+            source_server_id (str): <p>The request to change the source server migration lifecycle state by source server ID.</p>
+            life_cycle (capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle): <p>The request to change the source server migration lifecycle state.</p>
+            account_id (str, optional): <p>The request to change the source server migration account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6853,8 +6853,8 @@ class AsyncmgnClient:
         """<p>Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to disconnect Source Server from service by Server ID.</p>
-            account_id: <p>Request to disconnect Source Server from service by Account ID.</p>
+            source_server_id (str): <p>Request to disconnect Source Server from service by Server ID.</p>
+            account_id (str, optional): <p>Request to disconnect Source Server from service by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6911,8 +6911,8 @@ class AsyncmgnClient:
         """<p>Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.</p>
 
         Args:
-            source_server_id: <p>Request to finalize Cutover by Source Server ID.</p>
-            account_id: <p>Request to finalize Cutover by Source Account ID.</p>
+            source_server_id (str): <p>Request to finalize Cutover by Source Server ID.</p>
+            account_id (str, optional): <p>Request to finalize Cutover by Source Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -6970,8 +6970,8 @@ class AsyncmgnClient:
         """<p>Lists all LaunchConfigurations available, filtered by Source Server IDs.</p>
 
         Args:
-            source_server_id: <p>Request to get Launch Configuration information by Source Server ID.</p>
-            account_id: <p>Request to get Launch Configuration information by Account ID.</p>
+            source_server_id (str): <p>Request to get Launch Configuration information by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Launch Configuration information by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7021,8 +7021,8 @@ class AsyncmgnClient:
         """<p>Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template.</p>
 
         Args:
-            source_server_id: <p>Request to get the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to get the launch configuration defaults by Account ID.</p>
+            source_server_id (str): <p>Request to get the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get the launch configuration defaults by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7073,8 +7073,8 @@ class AsyncmgnClient:
         """<p>Lists all ReplicationConfigurations, filtered by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Request to get Replication Configuration by Source Server ID.</p>
-            account_id: <p>Request to get Replication Configuration by Account ID.</p>
+            source_server_id (str): <p>Request to get Replication Configuration by Source Server ID.</p>
+            account_id (str, optional): <p>Request to get Replication Configuration by Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7136,10 +7136,10 @@ class AsyncmgnClient:
         """<p>Lists the latest invocation result of each source action that ran on a source server.</p>
 
         Args:
-            source_server_id: <p>The unique identifier of the source server to list invocation results for.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next page of results.</p>
-            account_id: <p>Account ID.</p>
+            source_server_id (str): <p>The unique identifier of the source server to list invocation results for.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7226,11 +7226,11 @@ class AsyncmgnClient:
         """<p>List source server post migration custom actions.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            filters: <p>Filters to apply when listing source server post migration custom actions.</p>
-            max_results: <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
-            next_token: <p>Next token to use when listing source server post migration custom actions.</p>
-            account_id: <p>Account ID to return when listing source server post migration custom actions.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            filters (capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters, optional): <p>Filters to apply when listing source server post migration custom actions.</p>
+            max_results (int, optional): <p>Maximum amount of items to return when listing source server post migration custom actions.</p>
+            next_token (str, optional): <p>Next token to use when listing source server post migration custom actions.</p>
+            account_id (str, optional): <p>Account ID to return when listing source server post migration custom actions.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7316,8 +7316,8 @@ class AsyncmgnClient:
         """<p>Archives specific Source Servers by setting the SourceServer.isArchived property to true for specified SourceServers by ID. This command only works for SourceServers with a lifecycle state that equals DISCONNECTED or CUTOVER.</p>
 
         Args:
-            source_server_id: <p>Mark as archived by Source Server ID.</p>
-            account_id: <p>Mark as archived by Account ID.</p>
+            source_server_id (str): <p>Mark as archived by Source Server ID.</p>
+            account_id (str, optional): <p>Mark as archived by Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7374,8 +7374,8 @@ class AsyncmgnClient:
         """<p>Pause Replication.</p>
 
         Args:
-            source_server_id: <p>Pause Replication Request source server ID.</p>
-            account_id: <p>Pause Replication Request account ID.</p>
+            source_server_id (str): <p>Pause Replication Request source server ID.</p>
+            account_id (str, optional): <p>Pause Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7456,20 +7456,20 @@ class AsyncmgnClient:
         """<p>Put source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID.</p>
-            action_name: <p>Source server post migration custom action name.</p>
-            document_identifier: <p>Source server post migration custom action document identifier.</p>
-            order: <p>Source server post migration custom action order.</p>
-            action_id: <p>Source server post migration custom action ID.</p>
-            document_version: <p>Source server post migration custom action document version.</p>
-            active: <p>Source server post migration custom action active status.</p>
-            timeout_seconds: <p>Source server post migration custom action timeout in seconds.</p>
-            must_succeed_for_cutover: <p>Source server post migration custom action must succeed for cutover.</p>
-            parameters: <p>Source server post migration custom action parameters.</p>
-            external_parameters: <p>Source server post migration custom action external parameters.</p>
-            description: <p>Source server post migration custom action description.</p>
-            category: <p>Source server post migration custom action category.</p>
-            account_id: <p>Source server post migration custom account ID.</p>
+            source_server_id (str): <p>Source server ID.</p>
+            action_name (str): <p>Source server post migration custom action name.</p>
+            document_identifier (str): <p>Source server post migration custom action document identifier.</p>
+            order (int): <p>Source server post migration custom action order.</p>
+            action_id (str): <p>Source server post migration custom action ID.</p>
+            document_version (str, optional): <p>Source server post migration custom action document version.</p>
+            active (bool, optional): <p>Source server post migration custom action active status.</p>
+            timeout_seconds (int, optional): <p>Source server post migration custom action timeout in seconds.</p>
+            must_succeed_for_cutover (bool, optional): <p>Source server post migration custom action must succeed for cutover.</p>
+            parameters (dict[str, list[capo_mgn.types.ssm_parameter_store_parameter.SsmParameterStoreParameter]], optional): <p>Source server post migration custom action parameters.</p>
+            external_parameters (dict[str, capo_mgn.types.ssm_external_parameter.SsmExternalParameter], optional): <p>Source server post migration custom action external parameters.</p>
+            description (str, optional): <p>Source server post migration custom action description.</p>
+            category (str, optional): <p>Source server post migration custom action category.</p>
+            account_id (str, optional): <p>Source server post migration custom account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7542,9 +7542,9 @@ class AsyncmgnClient:
         """<p>Remove source server post migration custom action.</p>
 
         Args:
-            source_server_id: <p>Source server ID of the post migration custom action to remove.</p>
-            action_id: <p>Source server post migration custom action ID to remove.</p>
-            account_id: <p>Source server post migration account ID.</p>
+            source_server_id (str): <p>Source server ID of the post migration custom action to remove.</p>
+            action_id (str): <p>Source server post migration custom action ID to remove.</p>
+            account_id (str, optional): <p>Source server post migration account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7596,8 +7596,8 @@ class AsyncmgnClient:
         """<p>Resume Replication.</p>
 
         Args:
-            source_server_id: <p>Resume Replication Request source server ID.</p>
-            account_id: <p>Resume Replication Request account ID.</p>
+            source_server_id (str): <p>Resume Replication Request source server ID.</p>
+            account_id (str, optional): <p>Resume Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7656,8 +7656,8 @@ class AsyncmgnClient:
         """<p>Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state.</p>
 
         Args:
-            source_server_id: <p>Retry data replication for Source Server ID.</p>
-            account_id: <p>Retry data replication for Account ID.</p>
+            source_server_id (str): <p>Retry data replication for Source Server ID.</p>
+            account_id (str, optional): <p>Retry data replication for Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -7714,8 +7714,8 @@ class AsyncmgnClient:
         """<p>Start replication for source server irrespective of its replication type.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to start replication.</p>
-            account_id: <p>Account ID on which to start replication.</p>
+            source_server_id (str): <p>ID of source server on which to start replication.</p>
+            account_id (str, optional): <p>Account ID on which to start replication.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7774,8 +7774,8 @@ class AsyncmgnClient:
         """<p>Stop Replication.</p>
 
         Args:
-            source_server_id: <p>Stop Replication Request source server ID.</p>
-            account_id: <p>Stop Replication Request account ID.</p>
+            source_server_id (str): <p>Stop Replication Request source server ID.</p>
+            account_id (str, optional): <p>Stop Replication Request account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7851,18 +7851,18 @@ class AsyncmgnClient:
         """<p>Updates multiple LaunchConfigurations by Source Server ID.</p> <note> <p>bootMode valid values are <code>LEGACY_BIOS | UEFI | USE_SOURCE</code> </p> </note>
 
         Args:
-            source_server_id: <p>Update Launch configuration by Source Server ID request.</p>
-            name: <p>Update Launch configuration name request.</p>
-            launch_disposition: <p>Update Launch configuration launch disposition request.</p>
-            target_instance_type_right_sizing_method: <p>Update Launch configuration Target instance right sizing request.</p>
-            copy_private_ip: <p>Update Launch configuration copy Private IP request.</p>
-            copy_tags: <p>Update Launch configuration copy Tags request.</p>
-            licensing: <p>Update Launch configuration licensing request.</p>
-            boot_mode: <p>Update Launch configuration boot mode request.</p>
-            enable_map_auto_tagging: <p>Enable map auto tagging.</p>
-            map_auto_tagging_mpe_id: <p>Launch configuration map auto tagging MPE ID.</p>
-            map_auto_tagging_key: <p>Launch configuration map auto tagging key.</p>
-            account_id: <p>Update Launch configuration Account ID.</p>
+            source_server_id (str): <p>Update Launch configuration by Source Server ID request.</p>
+            name (str, optional): <p>Update Launch configuration name request.</p>
+            launch_disposition (str, optional): <p>Update Launch configuration launch disposition request.</p>
+            target_instance_type_right_sizing_method (str, optional): <p>Update Launch configuration Target instance right sizing request.</p>
+            copy_private_ip (bool, optional): <p>Update Launch configuration copy Private IP request.</p>
+            copy_tags (bool, optional): <p>Update Launch configuration copy Tags request.</p>
+            licensing (capo_mgn.types.licensing.Licensing, optional): <p>Update Launch configuration licensing request.</p>
+            boot_mode (str, optional): <p>Update Launch configuration boot mode request.</p>
+            enable_map_auto_tagging (bool, optional): <p>Enable map auto tagging.</p>
+            map_auto_tagging_mpe_id (str, optional): <p>Launch configuration map auto tagging MPE ID.</p>
+            map_auto_tagging_key (str, optional): <p>Launch configuration map auto tagging key.</p>
+            account_id (str, optional): <p>Update Launch configuration Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -7947,11 +7947,11 @@ class AsyncmgnClient:
         """<p>Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.</p>
 
         Args:
-            source_server_id: <p>Request to update the launch configuration defaults by Source Server ID.</p>
-            account_id: <p>Request to update the launch configuration defaults by Account ID.</p>
-            small_volume_max_size: <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
-            small_volume_configuration: <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
-            large_volume_configuration: <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            source_server_id (str): <p>Request to update the launch configuration defaults by Source Server ID.</p>
+            account_id (str, optional): <p>Request to update the launch configuration defaults by Account ID.</p>
+            small_volume_max_size (int, optional): <p>Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. <code>0</code> means every disk uses the large one. If you omit it, the current value is kept.</p>
+            small_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks up to <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
+            large_volume_configuration (capo_mgn.types.source_server_volume_configuration.SourceServerVolumeConfiguration, optional): <p>Volume configuration for disks larger than <code>smallVolumeMaxSize</code>. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, <code>{}</code>, clears all of them.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -8047,27 +8047,27 @@ class AsyncmgnClient:
         """<p>Allows you to update multiple ReplicationConfigurations by Source Server ID.</p>
 
         Args:
-            source_server_id: <p>Update replication configuration Source Server ID request.</p>
-            name: <p>Update replication configuration name request.</p>
-            staging_area_subnet_id: <p>Update replication configuration Staging Area subnet request.</p>
-            associate_default_security_group: <p>Update replication configuration associate default Application Migration Service Security group request.</p>
-            replication_servers_security_groups_i_ds: <p>Update replication configuration Replication Server Security Groups IDs request.</p>
-            replication_server_instance_type: <p>Update replication configuration Replication Server instance type request.</p>
-            use_dedicated_replication_server: <p>Update replication configuration use dedicated Replication Server request.</p>
-            default_large_staging_disk_type: <p>Update replication configuration use default large Staging Disk type request.</p>
-            replicated_disks: <p>Update replication configuration replicated disks request.</p>
-            ebs_encryption: <p>Update replication configuration EBS encryption request.</p>
-            ebs_encryption_key_arn: <p>Update replication configuration EBS encryption key ARN request.</p>
-            bandwidth_throttling: <p>Update replication configuration bandwidth throttling request.</p>
-            data_plane_routing: <p>Update replication configuration data plane routing request.</p>
-            create_public_ip: <p>Update replication configuration create Public IP request.</p>
-            staging_area_tags: <p>Update replication configuration Staging Area Tags request.</p>
-            use_fips_endpoint: <p>Update replication configuration use Fips Endpoint.</p>
-            account_id: <p>Update replication configuration Account ID request.</p>
-            internet_protocol: <p>Update replication configuration internet protocol.</p>
-            store_snapshot_on_local_zone: <p>Update replication configuration store snapshot on local zone.</p>
-            outpost_snapshot_location: <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
-            storage_configuration: <p>Update replication configuration storage configuration.</p>
+            source_server_id (str): <p>Update replication configuration Source Server ID request.</p>
+            name (str, optional): <p>Update replication configuration name request.</p>
+            staging_area_subnet_id (str, optional): <p>Update replication configuration Staging Area subnet request.</p>
+            associate_default_security_group (bool, optional): <p>Update replication configuration associate default Application Migration Service Security group request.</p>
+            replication_servers_security_groups_i_ds (list[str], optional): <p>Update replication configuration Replication Server Security Groups IDs request.</p>
+            replication_server_instance_type (str, optional): <p>Update replication configuration Replication Server instance type request.</p>
+            use_dedicated_replication_server (bool, optional): <p>Update replication configuration use dedicated Replication Server request.</p>
+            default_large_staging_disk_type (str, optional): <p>Update replication configuration use default large Staging Disk type request.</p>
+            replicated_disks (list[capo_mgn.types.replication_configuration_replicated_disk.ReplicationConfigurationReplicatedDisk], optional): <p>Update replication configuration replicated disks request.</p>
+            ebs_encryption (str, optional): <p>Update replication configuration EBS encryption request.</p>
+            ebs_encryption_key_arn (str, optional): <p>Update replication configuration EBS encryption key ARN request.</p>
+            bandwidth_throttling (int, optional): <p>Update replication configuration bandwidth throttling request.</p>
+            data_plane_routing (str, optional): <p>Update replication configuration data plane routing request.</p>
+            create_public_ip (bool, optional): <p>Update replication configuration create Public IP request.</p>
+            staging_area_tags (dict[str, str], optional): <p>Update replication configuration Staging Area Tags request.</p>
+            use_fips_endpoint (bool, optional): <p>Update replication configuration use Fips Endpoint.</p>
+            account_id (str, optional): <p>Update replication configuration Account ID request.</p>
+            internet_protocol (str, optional): <p>Update replication configuration internet protocol.</p>
+            store_snapshot_on_local_zone (bool, optional): <p>Update replication configuration store snapshot on local zone.</p>
+            outpost_snapshot_location (str, optional): <p>Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to <code>OUTPOST</code> to keep replication snapshots on the Outpost, or <code>REGION</code> to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.</p>
+            storage_configuration (capo_mgn.types.storage_configuration.StorageConfiguration, optional): <p>Update replication configuration storage configuration.</p>
 
         Raises:
             capo_mgn.errors.access_denied_exception.AccessDeniedException: <p>Operation denied due to a file permission or access check error.</p>
@@ -8188,9 +8188,9 @@ class AsyncmgnClient:
         """<p>Allows you to change between the AGENT_BASED replication type and the SNAPSHOT_SHIPPING replication type. </p> <p>SNAPSHOT_SHIPPING should be used for agentless replication.</p>
 
         Args:
-            source_server_id: <p>ID of source server on which to update replication type.</p>
-            replication_type: <p>Replication type to which to update source server.</p>
-            account_id: <p>Account ID on which to update replication type.</p>
+            source_server_id (str): <p>ID of source server on which to update replication type.</p>
+            replication_type (str): <p>Replication type to which to update source server.</p>
+            account_id (str, optional): <p>Account ID on which to update replication type.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8252,9 +8252,9 @@ class AsyncmgnClient:
         """<p>Launches a Cutover Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartCutover and changes the SourceServer.lifeCycle.state property to CUTTING_OVER.</p>
 
         Args:
-            source_server_i_ds: <p>Start Cutover by Source Server IDs.</p>
-            tags: <p>Start Cutover by Tags.</p>
-            account_id: <p>Start Cutover by Account IDs</p>
+            source_server_i_ds (list[str]): <p>Start Cutover by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Cutover by Tags.</p>
+            account_id (str, optional): <p>Start Cutover by Account IDs</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8325,9 +8325,9 @@ class AsyncmgnClient:
         """<p>Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING.</p>
 
         Args:
-            source_server_i_ds: <p>Start Test for Source Server IDs.</p>
-            tags: <p>Start Test by Tags.</p>
-            account_id: <p>Start Test for Account ID.</p>
+            source_server_i_ds (list[str]): <p>Start Test for Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Start Test by Tags.</p>
+            account_id (str, optional): <p>Start Test for Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8398,9 +8398,9 @@ class AsyncmgnClient:
         """<p>Starts a job that terminates specific launched EC2 Test and Cutover instances. This command will not work for any Source Server with a lifecycle.state of TESTING, CUTTING_OVER, or CUTOVER.</p>
 
         Args:
-            source_server_i_ds: <p>Terminate Target instance by Source Server IDs.</p>
-            tags: <p>Terminate Target instance by Tags.</p>
-            account_id: <p>Terminate Target instance by Account ID</p>
+            source_server_i_ds (list[str]): <p>Terminate Target instance by Source Server IDs.</p>
+            tags (dict[str, str], optional): <p>Terminate Target instance by Tags.</p>
+            account_id (str, optional): <p>Terminate Target instance by Account ID</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8475,7 +8475,7 @@ class AsyncmgnClient:
         """<p>Deletes a given vCenter client by ID.</p>
 
         Args:
-            vcenter_client_id: <p>ID of resource to be deleted.</p>
+            vcenter_client_id (str): <p>ID of resource to be deleted.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -8522,8 +8522,8 @@ class AsyncmgnClient:
         """<p>Returns a list of the installed vCenter clients.</p>
 
         Args:
-            max_results: <p>Maximum results to be returned in DescribeVcenterClients.</p>
-            next_token: <p>Next pagination token to be provided for DescribeVcenterClients.</p>
+            max_results (int, optional): <p>Maximum results to be returned in DescribeVcenterClients.</p>
+            next_token (str, optional): <p>Next pagination token to be provided for DescribeVcenterClients.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -8608,10 +8608,10 @@ class AsyncmgnClient:
         """<p>Create wave.</p>
 
         Args:
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            tags: <p>Wave tags.</p>
-            account_id: <p>Account ID.</p>
+            name (str): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            tags (dict[str, str], optional): <p>Wave tags.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8677,8 +8677,8 @@ class AsyncmgnClient:
         """<p>Delete wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8733,10 +8733,10 @@ class AsyncmgnClient:
         """<p>Retrieves all waves or multiple waves by ID.</p>
 
         Args:
-            filters: <p>Waves list filters.</p>
-            max_results: <p>Maximum results to return when listing waves.</p>
-            next_token: <p>Request next token.</p>
-            account_id: <p>Request account ID.</p>
+            filters (capo_mgn.types.list_waves_request_filters.ListWavesRequestFilters, optional): <p>Waves list filters.</p>
+            max_results (int, optional): <p>Maximum results to return when listing waves.</p>
+            next_token (str, optional): <p>Request next token.</p>
+            account_id (str, optional): <p>Request account ID.</p>
 
         Raises:
             capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException: <p>Uninitialized account exception.</p>
@@ -8825,8 +8825,8 @@ class AsyncmgnClient:
         """<p>Archive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8883,9 +8883,9 @@ class AsyncmgnClient:
         """<p>Associate applications to wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8939,9 +8939,9 @@ class AsyncmgnClient:
         """<p>Disassociate applications from wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            application_i_ds: <p>Application IDs list.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            application_i_ds (list[str]): <p>Application IDs list.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -8993,8 +8993,8 @@ class AsyncmgnClient:
         """<p>Unarchive wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found exception.</p>
@@ -9051,10 +9051,10 @@ class AsyncmgnClient:
         """<p>Update wave.</p>
 
         Args:
-            wave_id: <p>Wave ID.</p>
-            name: <p>Wave name.</p>
-            description: <p>Wave description.</p>
-            account_id: <p>Account ID.</p>
+            wave_id (str): <p>Wave ID.</p>
+            name (str, optional): <p>Wave name.</p>
+            description (str, optional): <p>Wave description.</p>
+            account_id (str, optional): <p>Account ID.</p>
 
         Raises:
             capo_mgn.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

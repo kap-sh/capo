@@ -85,18 +85,18 @@ class RegionSwitchPlan:
         """<p>Creates a new Region switch plan. A plan defines the steps required to shift traffic from one Amazon Web Services Region to another.</p> <p>You must specify a name for the plan, the primary Region, and at least one additional Region. You can also provide a description, execution role, recovery time objective, associated alarms, triggers, and workflows that define the steps to execute during a Region switch.</p>
 
         Args:
-            description: <p>The description of a Region switch plan.</p>
-            workflows: <p>An array of workflows included in a Region switch plan.</p>
-            execution_role: <p>An execution role is a way to categorize a Region switch plan.</p>
-            recovery_time_objective_minutes: <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
-            associated_alarms: <p>The alarms associated with a Region switch plan.</p>
-            triggers: <p>The triggers associated with a Region switch plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
-            name: <p>The name of a Region switch plan.</p>
-            regions: <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
-            recovery_approach: <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
-            primary_region: <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
-            tags: <p>The tags to apply to the Region switch plan.</p>
+            description (str, optional): <p>The description of a Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>An array of workflows included in a Region switch plan.</p>
+            execution_role (str): <p>An execution role is a way to categorize a Region switch plan.</p>
+            recovery_time_objective_minutes (int, optional): <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The alarms associated with a Region switch plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The triggers associated with a Region switch plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
+            name (str): <p>The name of a Region switch plan.</p>
+            regions (list[str]): <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
+            recovery_approach (capo_arc_region_switch.types.recovery_approach.RecoveryApproach): <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
+            primary_region (str, optional): <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -192,7 +192,7 @@ class RegionSwitchPlan:
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -271,15 +271,15 @@ class RegionSwitchPlan:
         """<p>Updates an existing Region switch plan. You can modify the plan's description, workflows, execution role, recovery time objective, associated alarms, and triggers.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            description: <p>The updated description for the Region switch plan.</p>
-            workflows: <p>The updated workflows for the Region switch plan.</p>
-            execution_role: <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
-            recovery_time_objective_minutes: <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
-            associated_alarms: <p>The updated CloudWatch alarms associated with the plan.</p>
-            triggers: <p>The updated conditions that can automatically trigger the execution of the plan.</p>
-            report_configuration: <p>The updated report configuration for the plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            description (str, optional): <p>The updated description for the Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>The updated workflows for the Region switch plan.</p>
+            execution_role (str): <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
+            recovery_time_objective_minutes (int, optional): <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The updated CloudWatch alarms associated with the plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The updated conditions that can automatically trigger the execution of the plan.</p>
+            report_configuration (capo_arc_region_switch.types.report_configuration.ReportConfiguration, optional): <p>The updated report configuration for the plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -371,7 +371,7 @@ class RegionSwitchPlan:
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.illegal_state_exception.IllegalStateException: <p>The operation failed because the current state of the resource doesn't allow the operation to proceed.</p> <p>HTTP Status Code: 400</p>
@@ -433,8 +433,8 @@ class RegionSwitchPlan:
         """<p>Lists all Region switch plans in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -491,7 +491,7 @@ class RegionSwitchPlan:
         """<p>Lists the tags attached to a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -549,8 +549,8 @@ class RegionSwitchPlan:
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
-            tags: <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
+            tags (dict[str, str]): <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -609,8 +609,8 @@ class RegionSwitchPlan:
         """<p>Removes tags from a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
-            resource_tag_keys: <p>Tag keys that you remove from a resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
+            resource_tag_keys (list[str]): <p>Tag keys that you remove from a resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -691,18 +691,18 @@ class AsyncRegionSwitchPlan:
         """<p>Creates a new Region switch plan. A plan defines the steps required to shift traffic from one Amazon Web Services Region to another.</p> <p>You must specify a name for the plan, the primary Region, and at least one additional Region. You can also provide a description, execution role, recovery time objective, associated alarms, triggers, and workflows that define the steps to execute during a Region switch.</p>
 
         Args:
-            description: <p>The description of a Region switch plan.</p>
-            workflows: <p>An array of workflows included in a Region switch plan.</p>
-            execution_role: <p>An execution role is a way to categorize a Region switch plan.</p>
-            recovery_time_objective_minutes: <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
-            associated_alarms: <p>The alarms associated with a Region switch plan.</p>
-            triggers: <p>The triggers associated with a Region switch plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
-            name: <p>The name of a Region switch plan.</p>
-            regions: <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
-            recovery_approach: <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
-            primary_region: <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
-            tags: <p>The tags to apply to the Region switch plan.</p>
+            description (str, optional): <p>The description of a Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>An array of workflows included in a Region switch plan.</p>
+            execution_role (str): <p>An execution role is a way to categorize a Region switch plan.</p>
+            recovery_time_objective_minutes (int, optional): <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The alarms associated with a Region switch plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The triggers associated with a Region switch plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
+            name (str): <p>The name of a Region switch plan.</p>
+            regions (list[str]): <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
+            recovery_approach (capo_arc_region_switch.types.recovery_approach.RecoveryApproach): <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
+            primary_region (str, optional): <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -800,7 +800,7 @@ class AsyncRegionSwitchPlan:
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -881,15 +881,15 @@ class AsyncRegionSwitchPlan:
         """<p>Updates an existing Region switch plan. You can modify the plan's description, workflows, execution role, recovery time objective, associated alarms, and triggers.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            description: <p>The updated description for the Region switch plan.</p>
-            workflows: <p>The updated workflows for the Region switch plan.</p>
-            execution_role: <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
-            recovery_time_objective_minutes: <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
-            associated_alarms: <p>The updated CloudWatch alarms associated with the plan.</p>
-            triggers: <p>The updated conditions that can automatically trigger the execution of the plan.</p>
-            report_configuration: <p>The updated report configuration for the plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            description (str, optional): <p>The updated description for the Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>The updated workflows for the Region switch plan.</p>
+            execution_role (str): <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
+            recovery_time_objective_minutes (int, optional): <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The updated CloudWatch alarms associated with the plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The updated conditions that can automatically trigger the execution of the plan.</p>
+            report_configuration (capo_arc_region_switch.types.report_configuration.ReportConfiguration, optional): <p>The updated report configuration for the plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -983,7 +983,7 @@ class AsyncRegionSwitchPlan:
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.illegal_state_exception.IllegalStateException: <p>The operation failed because the current state of the resource doesn't allow the operation to proceed.</p> <p>HTTP Status Code: 400</p>
@@ -1047,8 +1047,8 @@ class AsyncRegionSwitchPlan:
         """<p>Lists all Region switch plans in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1107,7 +1107,7 @@ class AsyncRegionSwitchPlan:
         """<p>Lists the tags attached to a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -1167,8 +1167,8 @@ class AsyncRegionSwitchPlan:
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
-            tags: <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
+            tags (dict[str, str]): <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -1229,8 +1229,8 @@ class AsyncRegionSwitchPlan:
         """<p>Removes tags from a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
-            resource_tag_keys: <p>Tag keys that you remove from a resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
+            resource_tag_keys (list[str]): <p>Tag keys that you remove from a resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>

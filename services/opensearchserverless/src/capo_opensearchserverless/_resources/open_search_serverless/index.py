@@ -51,9 +51,9 @@ class Index:
         """<p>Creates an index within an OpenSearch Serverless collection. Unlike other OpenSearch indexes, indexes created by this API are automatically configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a> in the <i>OpenSearch User Guide</i>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection in which to create the index.</p>
-            index_name: <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
-            index_schema: <p>The JSON schema definition for the index, including field mappings and settings.</p>
+            id (str): <p>The unique identifier of the collection in which to create the index.</p>
+            index_name (str): <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
+            index_schema (object, optional): <p>The JSON schema definition for the index, including field mappings and settings.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -105,8 +105,8 @@ class Index:
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index.</p>
-            index_name: <p>The name of the index to retrieve information about.</p>
+            id (str): <p>The unique identifier of the collection containing the index.</p>
+            index_name (str): <p>The name of the index to retrieve information about.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -158,9 +158,9 @@ class Index:
         """<p>Updates an existing index in an OpenSearch Serverless collection. This operation allows you to modify the index schema, including adding new fields or changing field mappings. You can also enable automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to update.</p>
-            index_name: <p>The name of the index to update.</p>
-            index_schema: <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
+            id (str): <p>The unique identifier of the collection containing the index to update.</p>
+            index_name (str): <p>The name of the index to update.</p>
+            index_schema (object, optional): <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -211,8 +211,8 @@ class Index:
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to delete.</p>
-            index_name: <p>The name of the index to delete.</p>
+            id (str): <p>The unique identifier of the collection containing the index to delete.</p>
+            index_name (str): <p>The name of the index to delete.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -269,9 +269,9 @@ class AsyncIndex:
         """<p>Creates an index within an OpenSearch Serverless collection. Unlike other OpenSearch indexes, indexes created by this API are automatically configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a> in the <i>OpenSearch User Guide</i>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection in which to create the index.</p>
-            index_name: <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
-            index_schema: <p>The JSON schema definition for the index, including field mappings and settings.</p>
+            id (str): <p>The unique identifier of the collection in which to create the index.</p>
+            index_name (str): <p>The name of the index to create. Index names must be lowercase and can't begin with underscores (_) or hyphens (-).</p>
+            index_schema (object, optional): <p>The JSON schema definition for the index, including field mappings and settings.</p>
 
         Raises:
             capo_opensearchserverless.errors.conflict_exception.ConflictException: <p>When creating a resource, thrown when a resource with the same name already exists or is being created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or UPDATE_FAILED state.</p>
@@ -324,8 +324,8 @@ class AsyncIndex:
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index.</p>
-            index_name: <p>The name of the index to retrieve information about.</p>
+            id (str): <p>The unique identifier of the collection containing the index.</p>
+            index_name (str): <p>The name of the index to retrieve information about.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -378,9 +378,9 @@ class AsyncIndex:
         """<p>Updates an existing index in an OpenSearch Serverless collection. This operation allows you to modify the index schema, including adding new fields or changing field mappings. You can also enable automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to update.</p>
-            index_name: <p>The name of the index to update.</p>
-            index_schema: <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
+            id (str): <p>The unique identifier of the collection containing the index to update.</p>
+            index_name (str): <p>The name of the index to update.</p>
+            index_schema (object, optional): <p>The updated JSON schema definition for the index, including field mappings and settings. </p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>
@@ -432,8 +432,8 @@ class AsyncIndex:
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
 
         Args:
-            id: <p>The unique identifier of the collection containing the index to delete.</p>
-            index_name: <p>The name of the index to delete.</p>
+            id (str): <p>The unique identifier of the collection containing the index to delete.</p>
+            index_name (str): <p>The name of the index to delete.</p>
 
         Raises:
             capo_opensearchserverless.errors.internal_server_exception.InternalServerException: <p>Thrown when an error internal to the service occurs while processing a request.</p>

@@ -206,10 +206,10 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Returns the details of a deployment configuration job. Only the seller that started the job can call this operation.</p> <p>If the job doesn't belong to the product and delivery option in the request path, the operation returns a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
-            job_id: <p>The unique identifier of the deployment configuration job.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
+            job_id (str): <p>The unique identifier of the deployment configuration job.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -292,11 +292,11 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p> <p>If you haven't started any jobs for the product and delivery option, the operation returns an empty <code>jobs</code> list.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
-            max_results: <p>The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.</p>
-            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
+            max_results (int, optional): <p>The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.</p>
+            next_token (str, optional): <p>The token for the next page of results. Use the value returned in the previous response.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -397,7 +397,7 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Lists all tags that have been added to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource you want to list tags on.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource you want to list tags on.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -460,12 +460,12 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use <code>GetDeploymentConfigurationJob</code> to track its status. When the job reaches the <code>SUCCEEDED</code> status, its configuration becomes the active deployment configuration for the product and delivery option.</p> <p>The populated member of <code>configuration</code> must match the <code>deliveryOptionType</code> in the request path.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
-            configuration: <p>The deployment configuration to publish.</p>
-            tags: <p>A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a <code>ValidationException</code>. To change tags on an existing deployment configuration, use <code>TagResource</code> and <code>UntagResource</code>.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a <code>ConflictException</code>.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
+            configuration (capo_marketplace_deployment.types.deployment_configuration_detail.DeploymentConfigurationDetail): <p>The deployment configuration to publish.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a <code>ValidationException</code>. To change tags on an existing deployment configuration, use <code>TagResource</code> and <code>UntagResource</code>.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a <code>ConflictException</code>.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -539,8 +539,8 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Tags a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
-            tags: <p>A map of key-value pairs, where each pair represents a tag present on the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs, where each pair represents a tag present on the resource.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -600,8 +600,8 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Removes a tag or list of tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
-            tag_keys: <p>A list of key names of tags to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
+            tag_keys (list[str]): <p>A list of key names of tags to be removed.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -661,9 +661,9 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
-            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type (capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType): <p>The delivery option type of the deployment configuration.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -737,13 +737,13 @@ class AsyncMarketplaceDeploymentClient:
         """<p>Creates or updates a deployment parameter and is targeted by <code>catalog</code> and <code>agreementId</code>.</p>
 
         Args:
-            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
-            agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
-            tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
-            expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
-            client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+            catalog (str): <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id (str): <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
+            agreement_id (str): <p>The unique identifier of the agreement.</p>
+            deployment_parameter (capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput): <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
+            tags (dict[str, str], optional): <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
+            expiration_date (datetime.datetime, optional): <p>The date when deployment parameters expire and are scheduled for deletion.</p>
+            client_token (str, optional): <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

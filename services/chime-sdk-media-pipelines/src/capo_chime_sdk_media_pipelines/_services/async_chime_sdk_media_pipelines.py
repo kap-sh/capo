@@ -266,15 +266,15 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates a media pipeline.</p>
 
         Args:
-            source_type: <p>Source type from which the media artifacts are captured. A Chime SDK Meeting is the only supported source.</p>
-            source_arn: <p>ARN of the source from which the media artifacts are captured.</p>
-            sink_type: <p>Destination type to which the media artifacts are saved. You must use an S3 bucket.</p>
-            sink_arn: <p>The ARN of the sink type.</p>
-            client_request_token: <p>The unique identifier for the client request. The token makes the API request idempotent. Use a unique token for each media pipeline request.</p>
-            chime_sdk_meeting_configuration: <p>The configuration for a specified media pipeline. <code>SourceType</code> must be <code>ChimeSdkMeeting</code>.</p>
-            sse_aws_key_management_params: <p>An object that contains server side encryption parameters to be used by media capture pipeline. The parameters can also be used by media concatenation pipeline taking media capture pipeline as a media source.</p>
-            sink_iam_role_arn: <p>The Amazon Resource Name (ARN) of the sink role to be used with <code>AwsKmsKeyId</code> in <code>SseAwsKeyManagementParams</code>. Can only interact with <code>S3Bucket</code> sink type. The role must belong to the caller’s account and be able to act on behalf of the caller during the API call. All minimum policy permissions requirements for the caller to perform sink-related actions are the same for <code>SinkIamRoleArn</code>.</p> <p>Additionally, the role must have permission to <code>kms:GenerateDataKey</code> using KMS key supplied as <code>AwsKmsKeyId</code> in <code>SseAwsKeyManagementParams</code>. If media concatenation will be required later, the role must also have permission to <code>kms:Decrypt</code> for the same KMS key.</p>
-            tags: <p>The tag key-value pairs.</p>
+            source_type (capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.MediaPipelineSourceType): <p>Source type from which the media artifacts are captured. A Chime SDK Meeting is the only supported source.</p>
+            source_arn (str): <p>ARN of the source from which the media artifacts are captured.</p>
+            sink_type (capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type.MediaPipelineSinkType): <p>Destination type to which the media artifacts are saved. You must use an S3 bucket.</p>
+            sink_arn (str): <p>The ARN of the sink type.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. The token makes the API request idempotent. Use a unique token for each media pipeline request.</p>
+            chime_sdk_meeting_configuration (capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration.ChimeSdkMeetingConfiguration, optional): <p>The configuration for a specified media pipeline. <code>SourceType</code> must be <code>ChimeSdkMeeting</code>.</p>
+            sse_aws_key_management_params (capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params.SseAwsKeyManagementParams, optional): <p>An object that contains server side encryption parameters to be used by media capture pipeline. The parameters can also be used by media concatenation pipeline taking media capture pipeline as a media source.</p>
+            sink_iam_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the sink role to be used with <code>AwsKmsKeyId</code> in <code>SseAwsKeyManagementParams</code>. Can only interact with <code>S3Bucket</code> sink type. The role must belong to the caller’s account and be able to act on behalf of the caller during the API call. All minimum policy permissions requirements for the caller to perform sink-related actions are the same for <code>SinkIamRoleArn</code>.</p> <p>Additionally, the role must have permission to <code>kms:GenerateDataKey</code> using KMS key supplied as <code>AwsKmsKeyId</code> in <code>SseAwsKeyManagementParams</code>. If media concatenation will be required later, the role must also have permission to <code>kms:Decrypt</code> for the same KMS key.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tag key-value pairs.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -368,10 +368,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates a media concatenation pipeline.</p>
 
         Args:
-            sources: <p>An object that specifies the sources for the media concatenation pipeline.</p>
-            sinks: <p>An object that specifies the data sinks for the media concatenation pipeline.</p>
-            client_request_token: <p>The unique identifier for the client request. The token makes the API request idempotent. Use a unique token for each media concatenation pipeline request.</p>
-            tags: <p>The tags associated with the media concatenation pipeline.</p>
+            sources (list[capo_chime_sdk_media_pipelines.types.concatenation_source.ConcatenationSource]): <p>An object that specifies the sources for the media concatenation pipeline.</p>
+            sinks (list[capo_chime_sdk_media_pipelines.types.concatenation_sink.ConcatenationSink]): <p>An object that specifies the data sinks for the media concatenation pipeline.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. The token makes the API request idempotent. Use a unique token for each media concatenation pipeline request.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags associated with the media concatenation pipeline.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -468,13 +468,13 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates a media insights pipeline.</p>
 
         Args:
-            media_insights_pipeline_configuration_arn: <p>The ARN of the pipeline's configuration.</p>
-            kinesis_video_stream_source_runtime_configuration: <p>The runtime configuration for the Kinesis video stream source of the media insights pipeline.</p>
-            media_insights_runtime_metadata: <p>The runtime metadata for the media insights pipeline. Consists of a key-value map of strings.</p>
-            kinesis_video_stream_recording_source_runtime_configuration: <p>The runtime configuration for the Kinesis video recording stream source.</p>
-            s3_recording_sink_runtime_configuration: <p>The runtime configuration for the S3 recording sink. If specified, the settings in this structure override any settings in <code>S3RecordingSinkConfiguration</code>.</p>
-            tags: <p>The tags assigned to the media insights pipeline.</p>
-            client_request_token: <p>The unique identifier for the media insights pipeline request.</p>
+            media_insights_pipeline_configuration_arn (str): <p>The ARN of the pipeline's configuration.</p>
+            kinesis_video_stream_source_runtime_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration.KinesisVideoStreamSourceRuntimeConfiguration, optional): <p>The runtime configuration for the Kinesis video stream source of the media insights pipeline.</p>
+            media_insights_runtime_metadata (dict[str, str], optional): <p>The runtime metadata for the media insights pipeline. Consists of a key-value map of strings.</p>
+            kinesis_video_stream_recording_source_runtime_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_recording_source_runtime_configuration.KinesisVideoStreamRecordingSourceRuntimeConfiguration, optional): <p>The runtime configuration for the Kinesis video recording stream source.</p>
+            s3_recording_sink_runtime_configuration (capo_chime_sdk_media_pipelines.types.s3_recording_sink_runtime_configuration.S3RecordingSinkRuntimeConfiguration, optional): <p>The runtime configuration for the S3 recording sink. If specified, the settings in this structure override any settings in <code>S3RecordingSinkConfiguration</code>.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags assigned to the media insights pipeline.</p>
+            client_request_token (str, optional): <p>The unique identifier for the media insights pipeline request.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -578,12 +578,12 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>A structure that contains the static configurations for a media insights pipeline.</p>
 
         Args:
-            media_insights_pipeline_configuration_name: <p>The name of the media insights pipeline configuration.</p>
-            resource_access_role_arn: <p>The ARN of the role used by the service to access Amazon Web Services resources, including <code>Transcribe</code> and <code>Transcribe Call Analytics</code>, on the caller’s behalf.</p>
-            real_time_alert_configuration: <p>The configuration settings for the real-time alerts in a media insights pipeline configuration.</p>
-            elements: <p>The elements in the request, such as a processor for Amazon Transcribe or a sink for a Kinesis Data Stream.</p>
-            tags: <p>The tags assigned to the media insights pipeline configuration.</p>
-            client_request_token: <p>The unique identifier for the media insights pipeline configuration request.</p>
+            media_insights_pipeline_configuration_name (str): <p>The name of the media insights pipeline configuration.</p>
+            resource_access_role_arn (str): <p>The ARN of the role used by the service to access Amazon Web Services resources, including <code>Transcribe</code> and <code>Transcribe Call Analytics</code>, on the caller’s behalf.</p>
+            real_time_alert_configuration (capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.RealTimeAlertConfiguration, optional): <p>The configuration settings for the real-time alerts in a media insights pipeline configuration.</p>
+            elements (list[capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element.MediaInsightsPipelineConfigurationElement]): <p>The elements in the request, such as a processor for Amazon Transcribe or a sink for a Kinesis Data Stream.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags assigned to the media insights pipeline configuration.</p>
+            client_request_token (str, optional): <p>The unique identifier for the media insights pipeline configuration request.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -673,10 +673,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates a media live connector pipeline in an Amazon Chime SDK meeting.</p>
 
         Args:
-            sources: <p>The media live connector pipeline's data sources.</p>
-            sinks: <p>The media live connector pipeline's data sinks.</p>
-            client_request_token: <p>The token assigned to the client making the request.</p>
-            tags: <p>The tags associated with the media live connector pipeline.</p>
+            sources (list[capo_chime_sdk_media_pipelines.types.live_connector_source_configuration.LiveConnectorSourceConfiguration]): <p>The media live connector pipeline's data sources.</p>
+            sinks (list[capo_chime_sdk_media_pipelines.types.live_connector_sink_configuration.LiveConnectorSinkConfiguration]): <p>The media live connector pipeline's data sinks.</p>
+            client_request_token (str, optional): <p>The token assigned to the client making the request.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags associated with the media live connector pipeline.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -762,10 +762,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates an Amazon Kinesis Video Stream pool for use with media stream pipelines.</p> <note> <p>If a meeting uses an opt-in Region as its <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_meeting-chime_CreateMeeting.html#chimesdk-meeting-chime_CreateMeeting-request-MediaRegion">MediaRegion</a>, the KVS stream must be in that same Region. For example, if a meeting uses the <code>af-south-1</code> Region, the KVS stream must also be in <code>af-south-1</code>. However, if the meeting uses a Region that AWS turns on by default, the KVS stream can be in any available Region, including an opt-in Region. For example, if the meeting uses <code>ca-central-1</code>, the KVS stream can be in <code>eu-west-2</code>, <code>us-east-1</code>, <code>af-south-1</code>, or any other Region that the Amazon Chime SDK supports.</p> <p>To learn which AWS Region a meeting uses, call the <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_meeting-chime_GetMeeting.html">GetMeeting</a> API and use the <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_meeting-chime_CreateMeeting.html#chimesdk-meeting-chime_CreateMeeting-request-MediaRegion">MediaRegion</a> parameter from the response.</p> <p>For more information about opt-in Regions, refer to <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/sdk-available-regions.html">Available Regions</a> in the <i>Amazon Chime SDK Developer Guide</i>, and <a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html#rande-manage-enable.html">Specify which AWS Regions your account can use</a>, in the <i>AWS Account Management Reference Guide</i>.</p> </note>
 
         Args:
-            stream_configuration: <p>The configuration settings for the stream.</p>
-            pool_name: <p>The name of the pool.</p>
-            client_request_token: <p>The token assigned to the client making the request.</p>
-            tags: <p>The tags assigned to the stream pool.</p>
+            stream_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration.KinesisVideoStreamConfiguration): <p>The configuration settings for the stream.</p>
+            pool_name (str): <p>The name of the pool.</p>
+            client_request_token (str, optional): <p>The token assigned to the client making the request.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags assigned to the stream pool.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -852,10 +852,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Creates a streaming media pipeline.</p>
 
         Args:
-            sources: <p>The data sources for the media pipeline.</p>
-            sinks: <p>The data sink for the media pipeline.</p>
-            client_request_token: <p>The token assigned to the client making the request.</p>
-            tags: <p>The tags assigned to the media pipeline.</p>
+            sources (list[capo_chime_sdk_media_pipelines.types.media_stream_source.MediaStreamSource]): <p>The data sources for the media pipeline.</p>
+            sinks (list[capo_chime_sdk_media_pipelines.types.media_stream_sink.MediaStreamSink]): <p>The data sink for the media pipeline.</p>
+            client_request_token (str, optional): <p>The token assigned to the client making the request.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag], optional): <p>The tags assigned to the media pipeline.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -937,7 +937,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Deletes the media pipeline.</p>
 
         Args:
-            media_pipeline_id: <p>The ID of the media pipeline being deleted. </p>
+            media_pipeline_id (str): <p>The ID of the media pipeline being deleted. </p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -987,7 +987,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Deletes the specified configuration settings.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be deleted. Valid values include the name and ARN of the media insights pipeline configuration.</p>
+            identifier (str): <p>The unique identifier of the resource to be deleted. Valid values include the name and ARN of the media insights pipeline configuration.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1039,7 +1039,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Deletes the media pipeline.</p>
 
         Args:
-            media_pipeline_id: <p>The ID of the media pipeline to delete.</p>
+            media_pipeline_id (str): <p>The ID of the media pipeline to delete.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1090,7 +1090,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Deletes an Amazon Kinesis Video Stream pool.</p>
 
         Args:
-            identifier: <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
+            identifier (str): <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1142,7 +1142,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Gets an existing media pipeline.</p>
 
         Args:
-            media_pipeline_id: <p>The ID of the pipeline that you want to get.</p>
+            media_pipeline_id (str): <p>The ID of the pipeline that you want to get.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1204,7 +1204,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Gets the configuration settings for a media insights pipeline.</p>
 
         Args:
-            identifier: <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media insights pipeline configuration.</p>
+            identifier (str): <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media insights pipeline configuration.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1268,7 +1268,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Gets an existing media pipeline.</p>
 
         Args:
-            media_pipeline_id: <p>The ID of the pipeline that you want to get.</p>
+            media_pipeline_id (str): <p>The ID of the pipeline that you want to get.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1330,7 +1330,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Gets an Kinesis video stream pool.</p>
 
         Args:
-            identifier: <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
+            identifier (str): <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1395,8 +1395,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Retrieves the details of the specified speaker search task.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            speaker_search_task_id: <p>The ID of the speaker search task.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            speaker_search_task_id (str): <p>The ID of the speaker search task.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1450,8 +1450,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Retrieves the details of a voice tone analysis task.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            voice_tone_analysis_task_id: <p>The ID of the voice tone analysis task.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            voice_tone_analysis_task_id (str): <p>The ID of the voice tone analysis task.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1509,8 +1509,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Returns a list of media pipelines.</p>
 
         Args:
-            next_token: <p>The token used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid Range: 1 - 99.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid Range: 1 - 99.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1593,8 +1593,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Lists the available media insights pipeline configurations.</p>
 
         Args:
-            next_token: <p>The token used to return the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to return the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1689,8 +1689,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Lists the video stream pools in the media pipeline.</p>
 
         Args:
-            next_token: <p>The token used to return the next page of results. </p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token used to return the next page of results. </p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1785,8 +1785,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Returns a list of media pipelines.</p>
 
         Args:
-            next_token: <p>The token used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single call. Valid Range: 1 - 99.</p>
+            next_token (str, optional): <p>The token used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Valid Range: 1 - 99.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1864,7 +1864,7 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Lists the tags available for a media pipeline.</p>
 
         Args:
-            resource_arn: <p>The ARN of the media pipeline associated with any tags. The ARN consists of the pipeline's region, resource ID, and pipeline ID.</p>
+            resource_arn (str): <p>The ARN of the media pipeline associated with any tags. The ARN consists of the pipeline's region, resource ID, and pipeline ID.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1923,10 +1923,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Starts a speaker search task.</p> <important> <p>Before starting any speaker search tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            voice_profile_domain_arn: <p>The ARN of the voice profile domain that will store the voice profile.</p>
-            kinesis_video_stream_source_task_configuration: <p>The task configuration for the Kinesis video stream source of the media insights pipeline.</p>
-            client_request_token: <p>The unique identifier for the client request. Use a different token for different speaker search tasks.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            voice_profile_domain_arn (str): <p>The ARN of the voice profile domain that will store the voice profile.</p>
+            kinesis_video_stream_source_task_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.KinesisVideoStreamSourceTaskConfiguration, optional): <p>The task configuration for the Kinesis video stream source of the media insights pipeline.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. Use a different token for different speaker search tasks.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2004,10 +2004,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Starts a voice tone analysis task. For more information about voice tone analysis, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/voice-analytics.html">Using Amazon Chime SDK voice analytics</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p> <important> <p>Before starting any voice tone analysis tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            language_code: <p>The language code.</p>
-            kinesis_video_stream_source_task_configuration: <p>The task configuration for the Kinesis video stream source of the media insights pipeline.</p>
-            client_request_token: <p>The unique identifier for the client request. Use a different token for different voice tone analysis tasks.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            language_code (capo_chime_sdk_media_pipelines.types.voice_analytics_language_code.VoiceAnalyticsLanguageCode): <p>The language code.</p>
+            kinesis_video_stream_source_task_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.KinesisVideoStreamSourceTaskConfiguration, optional): <p>The task configuration for the Kinesis video stream source of the media insights pipeline.</p>
+            client_request_token (str, optional): <p>The unique identifier for the client request. Use a different token for different voice tone analysis tasks.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2079,8 +2079,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Stops a speaker search task.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            speaker_search_task_id: <p>The speaker search task ID.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            speaker_search_task_id (str): <p>The speaker search task ID.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2133,8 +2133,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Stops a voice tone analysis task.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            voice_tone_analysis_task_id: <p>The ID of the voice tone analysis task.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            voice_tone_analysis_task_id (str): <p>The ID of the voice tone analysis task.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2189,8 +2189,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>The ARN of the media pipeline that you want to tag. Consists of the pipeline's endpoint region, resource ID, and pipeline ID.</p>
 
         Args:
-            resource_arn: <p>The ARN of the media pipeline associated with any tags. The ARN consists of the pipeline's endpoint region, resource ID, and pipeline ID.</p>
-            tags: <p>The tags associated with the specified media pipeline.</p>
+            resource_arn (str): <p>The ARN of the media pipeline associated with any tags. The ARN consists of the pipeline's endpoint region, resource ID, and pipeline ID.</p>
+            tags (list[capo_chime_sdk_media_pipelines.types.tag.Tag]): <p>The tags associated with the specified media pipeline.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2244,8 +2244,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Removes any tags from a media pipeline.</p>
 
         Args:
-            resource_arn: <p>The ARN of the pipeline that you want to untag.</p>
-            tag_keys: <p>The key/value pairs in the tag that you want to remove.</p>
+            resource_arn (str): <p>The ARN of the pipeline that you want to untag.</p>
+            tag_keys (list[str]): <p>The key/value pairs in the tag that you want to remove.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2303,10 +2303,10 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Updates the media insights pipeline's configuration settings.</p>
 
         Args:
-            identifier: <p>The unique identifier for the resource to be updated. Valid values include the name and ARN of the media insights pipeline configuration.</p>
-            resource_access_role_arn: <p>The ARN of the role used by the service to access Amazon Web Services resources.</p>
-            real_time_alert_configuration: <p>The configuration settings for real-time alerts for the media insights pipeline.</p>
-            elements: <p>The elements in the request, such as a processor for Amazon Transcribe or a sink for a Kinesis Data Stream..</p>
+            identifier (str): <p>The unique identifier for the resource to be updated. Valid values include the name and ARN of the media insights pipeline configuration.</p>
+            resource_access_role_arn (str): <p>The ARN of the role used by the service to access Amazon Web Services resources.</p>
+            real_time_alert_configuration (capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.RealTimeAlertConfiguration, optional): <p>The configuration settings for real-time alerts for the media insights pipeline.</p>
+            elements (list[capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element.MediaInsightsPipelineConfigurationElement]): <p>The elements in the request, such as a processor for Amazon Transcribe or a sink for a Kinesis Data Stream..</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2387,8 +2387,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Updates the status of a media insights pipeline.</p>
 
         Args:
-            identifier: <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
-            update_status: <p>The requested status of the media insights pipeline.</p>
+            identifier (str): <p>The unique identifier of the resource to be updated. Valid values include the ID and ARN of the media insights pipeline.</p>
+            update_status (capo_chime_sdk_media_pipelines.types.media_pipeline_status_update.MediaPipelineStatusUpdate): <p>The requested status of the media insights pipeline.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2443,8 +2443,8 @@ class AsyncChimeSDKMediaPipelinesClient:
         """<p>Updates an Amazon Kinesis Video Stream pool in a media pipeline.</p>
 
         Args:
-            identifier: <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
-            stream_configuration: <p>The configuration settings for the video stream.</p>
+            identifier (str): <p>The unique identifier of the requested resource. Valid values include the name and ARN of the media pipeline Kinesis Video Stream pool.</p>
+            stream_configuration (capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update.KinesisVideoStreamConfigurationUpdate, optional): <p>The configuration settings for the video stream.</p>
 
         Raises:
             capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>

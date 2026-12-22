@@ -50,9 +50,9 @@ class TemplateStep:
         """<p>Get a specific step in a template.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -110,10 +110,10 @@ class TemplateStep:
         """<p>List the steps in a template.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -174,9 +174,9 @@ class AsyncTemplateStep:
         """<p>Get a specific step in a template.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -235,10 +235,10 @@ class AsyncTemplateStep:
         """<p>List the steps in a template.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

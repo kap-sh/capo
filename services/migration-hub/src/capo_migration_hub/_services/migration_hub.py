@@ -233,10 +233,10 @@ class MigrationHubClient:
         """<p>Associates a created artifact of an AWS cloud resource, the target receiving the migration, with the migration task performed by a migration tool. This API has the following traits:</p> <ul> <li> <p>Migration tools can call the <code>AssociateCreatedArtifact</code> operation to indicate which AWS artifact is associated with a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or DMS endpoint, etc.</p> </li> </ul>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
-            created_artifact: <p>An ARN of the AWS resource related to the migration (e.g., AMI, EC2 instance, RDS instance, etc.) </p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
+            created_artifact (capo_migration_hub.types.created_artifact.CreatedArtifact): <p>An ARN of the AWS resource related to the migration (e.g., AMI, EC2 instance, RDS instance, etc.) </p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -296,10 +296,10 @@ class MigrationHubClient:
         """<p>Associates a discovered resource ID from Application Discovery Service with a migration task.</p>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream.</p>
-            migration_task_name: <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
-            discovered_resource: <p>Object representing a Resource.</p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream.</p>
+            migration_task_name (str): <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
+            discovered_resource (capo_migration_hub.types.discovered_resource.DiscoveredResource): <p>Object representing a Resource.</p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -360,10 +360,10 @@ class MigrationHubClient:
         """<p>Associates a source resource with a migration task. For example, the source resource can be a source server, an application, or a migration wave.</p>
 
         Args:
-            progress_update_stream: <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
-            migration_task_name: <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
-            source_resource: <p>The source resource that you want to associate.</p>
-            dry_run: <p>This is an optional parameter that you can use to test whether the call will succeed. Set this parameter to <code>true</code> to verify that you have the permissions that are required to make the call, and that you have specified the other parameters in the call correctly.</p>
+            progress_update_stream (str): <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
+            migration_task_name (str): <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
+            source_resource (capo_migration_hub.types.source_resource.SourceResource): <p>The source resource that you want to associate.</p>
+            dry_run (bool, optional): <p>This is an optional parameter that you can use to test whether the call will succeed. Set this parameter to <code>true</code> to verify that you have the permissions that are required to make the call, and that you have specified the other parameters in the call correctly.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -420,8 +420,8 @@ class MigrationHubClient:
         """<p>Creates a progress update stream which is an AWS resource used for access control as well as a namespace for migration task names that is implicitly linked to your AWS account. It must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
 
         Args:
-            progress_update_stream_name: <p>The name of the ProgressUpdateStream. <i>Do not store personal data in this field.</i> </p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream_name (str): <p>The name of the ProgressUpdateStream. <i>Do not store personal data in this field.</i> </p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -476,8 +476,8 @@ class MigrationHubClient:
         """<p>Deletes a progress update stream, including all of its tasks, which was previously created as an AWS resource used for access control. This API has the following traits:</p> <ul> <li> <p>The only parameter needed for <code>DeleteProgressUpdateStream</code> is the stream name (same as a <code>CreateProgressUpdateStream</code> call).</p> </li> <li> <p>The call will return, and a background process will asynchronously delete the stream and all of its resources (tasks, associated resources, resource attributes, created artifacts).</p> </li> <li> <p>If the stream takes time to be deleted, it might still show up on a <code>ListProgressUpdateStreams</code> call.</p> </li> <li> <p> <code>CreateProgressUpdateStream</code>, <code>ImportMigrationTask</code>, <code>NotifyMigrationTaskState</code>, and all Associate[*] APIs related to the tasks belonging to the stream will throw "InvalidInputException" if the stream of the same name is in the process of being deleted.</p> </li> <li> <p>Once the stream and all of its resources are deleted, <code>CreateProgressUpdateStream</code> for a stream of the same name will succeed, and that stream will be an entirely new logical resource (without any resources associated with the old stream).</p> </li> </ul>
 
         Args:
-            progress_update_stream_name: <p>The name of the ProgressUpdateStream. <i>Do not store personal data in this field.</i> </p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream_name (str): <p>The name of the ProgressUpdateStream. <i>Do not store personal data in this field.</i> </p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -532,7 +532,7 @@ class MigrationHubClient:
         """<p>Gets the migration status of an application.</p>
 
         Args:
-            application_id: <p>The configurationId in Application Discovery Service that uniquely identifies the grouped application.</p>
+            application_id (str): <p>The configurationId in Application Discovery Service that uniquely identifies the grouped application.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -585,8 +585,8 @@ class MigrationHubClient:
         """<p>Retrieves a list of all attributes associated with a specific migration task.</p>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -641,10 +641,10 @@ class MigrationHubClient:
         """<p>Disassociates a created artifact of an AWS resource with a migration task performed by a migration tool that was previously associated. This API has the following traits:</p> <ul> <li> <p>A migration user can call the <code>DisassociateCreatedArtifacts</code> operation to disassociate a created AWS Artifact from a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or RDS instance, etc.</p> </li> </ul>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>Unique identifier that references the migration task to be disassociated with the artifact. <i>Do not store personal data in this field.</i> </p>
-            created_artifact_name: <p>An ARN of the AWS resource related to the migration (e.g., AMI, EC2 instance, RDS instance, etc.)</p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>Unique identifier that references the migration task to be disassociated with the artifact. <i>Do not store personal data in this field.</i> </p>
+            created_artifact_name (str): <p>An ARN of the AWS resource related to the migration (e.g., AMI, EC2 instance, RDS instance, etc.)</p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -704,10 +704,10 @@ class MigrationHubClient:
         """<p>Disassociate an Application Discovery Service discovered resource from a migration task.</p>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream.</p>
-            migration_task_name: <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
-            configuration_id: <p>ConfigurationId of the Application Discovery Service resource to be disassociated.</p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream.</p>
+            migration_task_name (str): <p>The identifier given to the MigrationTask. <i>Do not store personal data in this field.</i> </p>
+            configuration_id (str): <p>ConfigurationId of the Application Discovery Service resource to be disassociated.</p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -767,10 +767,10 @@ class MigrationHubClient:
         """<p>Removes the association between a source resource and a migration task.</p>
 
         Args:
-            progress_update_stream: <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
-            migration_task_name: <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
-            source_resource_name: <p>The name that was specified for the source resource.</p>
-            dry_run: <p>This is an optional parameter that you can use to test whether the call will succeed. Set this parameter to <code>true</code> to verify that you have the permissions that are required to make the call, and that you have specified the other parameters in the call correctly.</p>
+            progress_update_stream (str): <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
+            migration_task_name (str): <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
+            source_resource_name (str): <p>The name that was specified for the source resource.</p>
+            dry_run (bool, optional): <p>This is an optional parameter that you can use to test whether the call will succeed. Set this parameter to <code>true</code> to verify that you have the permissions that are required to make the call, and that you have specified the other parameters in the call correctly.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -828,9 +828,9 @@ class MigrationHubClient:
         """<p>Registers a new migration task which represents a server, database, etc., being migrated to AWS by a migration tool.</p> <p>This API is a prerequisite to calling the <code>NotifyMigrationTaskState</code> API as the migration tool must first register the migration task with Migration Hub.</p>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. ></p>
-            migration_task_name: <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. ></p>
+            migration_task_name (str): <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -890,9 +890,9 @@ class MigrationHubClient:
         """<p>Lists all the migration statuses for your applications. If you use the optional <code>ApplicationIds</code> parameter, only the migration statuses for those applications will be returned.</p>
 
         Args:
-            application_ids: <p>The configurationIds from the Application Discovery Service that uniquely identifies your applications.</p>
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
-            max_results: <p>Maximum number of results to be returned per page.</p>
+            application_ids (list[str], optional): <p>The configurationIds from the Application Discovery Service that uniquely identifies your applications.</p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            max_results (int, optional): <p>Maximum number of results to be returned per page.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -977,10 +977,10 @@ class MigrationHubClient:
         """<p>Lists the created artifacts attached to a given migration task in an update stream. This API has the following traits:</p> <ul> <li> <p>Gets the list of the created artifacts while migration is taking place.</p> </li> <li> <p>Shows the artifacts created by the migration tool that was associated by the <code>AssociateCreatedArtifact</code> API. </p> </li> <li> <p>Lists created artifacts in a paginated interface. </p> </li> </ul>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
-            max_results: <p>Maximum number of results to be returned per page.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            max_results (int, optional): <p>Maximum number of results to be returned per page.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1069,10 +1069,10 @@ class MigrationHubClient:
         """<p>Lists discovered resources associated with the given <code>MigrationTask</code>.</p>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream.</p>
-            migration_task_name: <p>The name of the MigrationTask. <i>Do not store personal data in this field.</i> </p>
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
-            max_results: <p>The maximum number of results returned per page.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream.</p>
+            migration_task_name (str): <p>The name of the MigrationTask. <i>Do not store personal data in this field.</i> </p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            max_results (int, optional): <p>The maximum number of results returned per page.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1162,9 +1162,9 @@ class MigrationHubClient:
         """<p>Lists all, or filtered by resource name, migration tasks associated with the user account making this call. This API has the following traits:</p> <ul> <li> <p>Can show a summary list of the most recent migration tasks.</p> </li> <li> <p>Can show a summary list of migration tasks associated with a given discovered resource.</p> </li> <li> <p>Lists migration tasks in a paginated interface.</p> </li> </ul>
 
         Args:
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
-            max_results: <p>Value to specify how many results are returned per page.</p>
-            resource_name: <p>Filter migration tasks by discovered resource name.</p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            max_results (int, optional): <p>Value to specify how many results are returned per page.</p>
+            resource_name (str, optional): <p>Filter migration tasks by discovered resource name.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1251,10 +1251,10 @@ class MigrationHubClient:
         """<p>This is a paginated API that returns all the migration-task states for the specified <code>MigrationTaskName</code> and <code>ProgressUpdateStream</code>.</p>
 
         Args:
-            progress_update_stream: <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
-            migration_task_name: <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
-            next_token: <p>If <code>NextToken</code> was returned by a previous call, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. To retrieve the next page of results, specify the <code>NextToken</code> value that the previous call returned. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the value that you specify here for <code>MaxResults</code>, the response will include a token that you can use to retrieve the next set of results.</p>
+            progress_update_stream (str): <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
+            migration_task_name (str): <p>A unique identifier that references the migration task. <i>Do not include sensitive data in this field.</i> </p>
+            next_token (str, optional): <p>If <code>NextToken</code> was returned by a previous call, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. To retrieve the next page of results, specify the <code>NextToken</code> value that the previous call returned. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the value that you specify here for <code>MaxResults</code>, the response will include a token that you can use to retrieve the next set of results.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1336,8 +1336,8 @@ class MigrationHubClient:
         """<p>Lists progress update streams associated with the user account making this call.</p>
 
         Args:
-            next_token: <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
-            max_results: <p>Filter to limit the maximum number of results to list per page.</p>
+            next_token (str, optional): <p>If a <code>NextToken</code> was returned by a previous call, there are more results available. To retrieve the next page of results, make the call again using the returned token in <code>NextToken</code>.</p>
+            max_results (int, optional): <p>Filter to limit the maximum number of results to list per page.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1416,10 +1416,10 @@ class MigrationHubClient:
         """<p>Lists all the source resource that are associated with the specified <code>MigrationTaskName</code> and <code>ProgressUpdateStream</code>.</p>
 
         Args:
-            progress_update_stream: <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
-            migration_task_name: <p>A unique identifier that references the migration task. <i>Do not store confidential data in this field.</i> </p>
-            next_token: <p>If <code>NextToken</code> was returned by a previous call, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. To retrieve the next page of results, specify the <code>NextToken</code> value that the previous call returned. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
-            max_results: <p>The maximum number of results to include in the response. If more results exist than the value that you specify here for <code>MaxResults</code>, the response will include a token that you can use to retrieve the next set of results.</p>
+            progress_update_stream (str): <p>The name of the progress-update stream, which is used for access control as well as a namespace for migration-task names that is implicitly linked to your AWS account. The progress-update stream must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.</p>
+            migration_task_name (str): <p>A unique identifier that references the migration task. <i>Do not store confidential data in this field.</i> </p>
+            next_token (str, optional): <p>If <code>NextToken</code> was returned by a previous call, there are more results available. The value of <code>NextToken</code> is a unique pagination token for each page. To retrieve the next page of results, specify the <code>NextToken</code> value that the previous call returned. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an HTTP 400 InvalidToken error.</p>
+            max_results (int, optional): <p>The maximum number of results to include in the response. If more results exist than the value that you specify here for <code>MaxResults</code>, the response will include a token that you can use to retrieve the next set of results.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1507,10 +1507,10 @@ class MigrationHubClient:
         """<p>Sets the migration state of an application. For a given application identified by the value passed to <code>ApplicationId</code>, its status is set or updated by passing one of three values to <code>Status</code>: <code>NOT_STARTED | IN_PROGRESS | COMPLETED</code>.</p>
 
         Args:
-            application_id: <p>The configurationId in Application Discovery Service that uniquely identifies the grouped application.</p>
-            status: <p>Status of the application - Not Started, In-Progress, Complete.</p>
-            update_date_time: <p>The timestamp when the application state changed.</p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            application_id (str): <p>The configurationId in Application Discovery Service that uniquely identifies the grouped application.</p>
+            status (capo_migration_hub.types.application_status.ApplicationStatus): <p>Status of the application - Not Started, In-Progress, Complete.</p>
+            update_date_time (datetime.datetime, optional): <p>The timestamp when the application state changed.</p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1574,12 +1574,12 @@ class MigrationHubClient:
         """<p>Notifies Migration Hub of the current status, progress, or other detail regarding a migration task. This API has the following traits:</p> <ul> <li> <p>Migration tools will call the <code>NotifyMigrationTaskState</code> API to share the latest progress and status.</p> </li> <li> <p> <code>MigrationTaskName</code> is used for addressing updates to the correct target.</p> </li> <li> <p> <code>ProgressUpdateStream</code> is used for access control and to provide a namespace for each migration tool.</p> </li> </ul>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
-            task: <p>Information about the task's progress and status.</p>
-            update_date_time: <p>The timestamp when the task was gathered.</p>
-            next_update_seconds: <p>Number of seconds after the UpdateDateTime within which the Migration Hub can expect an update. If Migration Hub does not receive an update within the specified interval, then the migration task will be considered stale.</p>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
+            task (capo_migration_hub.types.task.Task): <p>Information about the task's progress and status.</p>
+            update_date_time (datetime.datetime): <p>The timestamp when the task was gathered.</p>
+            next_update_seconds (int): <p>Number of seconds after the UpdateDateTime within which the Migration Hub can expect an update. If Migration Hub does not receive an update within the specified interval, then the migration task will be considered stale.</p>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1641,10 +1641,10 @@ class MigrationHubClient:
         """<p>Provides identifying details of the resource being migrated so that it can be associated in the Application Discovery Service repository. This association occurs asynchronously after <code>PutResourceAttributes</code> returns.</p> <important> <ul> <li> <p>Keep in mind that subsequent calls to PutResourceAttributes will override previously stored attributes. For example, if it is first called with a MAC address, but later, it is desired to <i>add</i> an IP address, it will then be required to call it with <i>both</i> the IP and MAC addresses to prevent overriding the MAC address.</p> </li> <li> <p>Note the instructions regarding the special use case of the <a href="https://docs.aws.amazon.com/migrationhub/latest/ug/API_PutResourceAttributes.html#migrationhub-PutResourceAttributes-request-ResourceAttributeList"> <code>ResourceAttributeList</code> </a> parameter when specifying any "VM" related value.</p> </li> </ul> </important> <note> <p>Because this is an asynchronous call, it will always return 200, whether an association occurs or not. To confirm if an association was found based on the provided details, call <code>ListDiscoveredResources</code>.</p> </note>
 
         Args:
-            progress_update_stream: <p>The name of the ProgressUpdateStream. </p>
-            migration_task_name: <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
-            resource_attribute_list: <p>Information about the resource that is being migrated. This data will be used to map the task to a resource in the Application Discovery Service repository.</p> <note> <p>Takes the object array of <code>ResourceAttribute</code> where the <code>Type</code> field is reserved for the following values: <code>IPV4_ADDRESS | IPV6_ADDRESS | MAC_ADDRESS | FQDN | VM_MANAGER_ID | VM_MANAGED_OBJECT_REFERENCE | VM_NAME | VM_PATH | BIOS_ID | MOTHERBOARD_SERIAL_NUMBER</code> where the identifying value can be a string up to 256 characters.</p> </note> <important> <ul> <li> <p>If any "VM" related value is set for a <code>ResourceAttribute</code> object, it is required that <code>VM_MANAGER_ID</code>, as a minimum, is always set. If <code>VM_MANAGER_ID</code> is not set, then all "VM" fields will be discarded and "VM" fields will not be used for matching the migration task to a server in Application Discovery Service repository. See the <a href="https://docs.aws.amazon.com/migrationhub/latest/ug/API_PutResourceAttributes.html#API_PutResourceAttributes_Examples">Example</a> section below for a use case of specifying "VM" related values.</p> </li> <li> <p> If a server you are trying to match has multiple IP or MAC addresses, you should provide as many as you know in separate type/value pairs passed to the <code>ResourceAttributeList</code> parameter to maximize the chances of matching.</p> </li> </ul> </important>
-            dry_run: <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
+            progress_update_stream (str): <p>The name of the ProgressUpdateStream. </p>
+            migration_task_name (str): <p>Unique identifier that references the migration task. <i>Do not store personal data in this field.</i> </p>
+            resource_attribute_list (list[capo_migration_hub.types.resource_attribute.ResourceAttribute]): <p>Information about the resource that is being migrated. This data will be used to map the task to a resource in the Application Discovery Service repository.</p> <note> <p>Takes the object array of <code>ResourceAttribute</code> where the <code>Type</code> field is reserved for the following values: <code>IPV4_ADDRESS | IPV6_ADDRESS | MAC_ADDRESS | FQDN | VM_MANAGER_ID | VM_MANAGED_OBJECT_REFERENCE | VM_NAME | VM_PATH | BIOS_ID | MOTHERBOARD_SERIAL_NUMBER</code> where the identifying value can be a string up to 256 characters.</p> </note> <important> <ul> <li> <p>If any "VM" related value is set for a <code>ResourceAttribute</code> object, it is required that <code>VM_MANAGER_ID</code>, as a minimum, is always set. If <code>VM_MANAGER_ID</code> is not set, then all "VM" fields will be discarded and "VM" fields will not be used for matching the migration task to a server in Application Discovery Service repository. See the <a href="https://docs.aws.amazon.com/migrationhub/latest/ug/API_PutResourceAttributes.html#API_PutResourceAttributes_Examples">Example</a> section below for a use case of specifying "VM" related values.</p> </li> <li> <p> If a server you are trying to match has multiple IP or MAC addresses, you should provide as many as you know in separate type/value pairs passed to the <code>ResourceAttributeList</code> parameter to maximize the chances of matching.</p> </li> </ul> </important>
+            dry_run (bool, optional): <p>Optional boolean flag to indicate whether any effect should take place. Used to test if the caller has permission to make the call.</p>
 
         Raises:
             capo_migration_hub.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

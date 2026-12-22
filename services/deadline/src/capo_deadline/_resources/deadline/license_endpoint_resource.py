@@ -65,11 +65,11 @@ class LicenseEndpointResource:
         """Creates a license endpoint to integrate your various licensed software used for rendering on Deadline Cloud.
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            vpc_id: The VPC (virtual private cloud) ID to use with the license endpoint.
-            subnet_ids: The subnet IDs.
-            security_group_ids: The security group IDs.
-            tags: Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            vpc_id (str): The VPC (virtual private cloud) ID to use with the license endpoint.
+            subnet_ids (list[str]): The subnet IDs.
+            security_group_ids (list[str]): The security group IDs.
+            tags (dict[str, str], optional): Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -126,7 +126,7 @@ class LicenseEndpointResource:
         """Gets a licence endpoint.
 
         Args:
-            license_endpoint_id: The license endpoint ID.
+            license_endpoint_id (str): The license endpoint ID.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -175,7 +175,7 @@ class LicenseEndpointResource:
         """Deletes a license endpoint.
 
         Args:
-            license_endpoint_id: The license endpoint ID of the license endpoint to delete.
+            license_endpoint_id (str): The license endpoint ID of the license endpoint to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -226,8 +226,8 @@ class LicenseEndpointResource:
         """Lists license endpoints.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -279,8 +279,8 @@ class LicenseEndpointResource:
         """Deletes a metered product.
 
         Args:
-            license_endpoint_id: The ID of the license endpoint from which to remove the metered product.
-            product_id: The product ID to remove from the license endpoint.
+            license_endpoint_id (str): The ID of the license endpoint from which to remove the metered product.
+            product_id (str): The product ID to remove from the license endpoint.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -334,9 +334,9 @@ class LicenseEndpointResource:
         """Lists metered products.
 
         Args:
-            license_endpoint_id: The license endpoint ID to include on the list of metered products.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            license_endpoint_id (str): The license endpoint ID to include on the list of metered products.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -390,8 +390,8 @@ class LicenseEndpointResource:
         """Adds a metered product.
 
         Args:
-            license_endpoint_id: The license endpoint ID to add to the metered product.
-            product_id: The product ID to add to the metered product.
+            license_endpoint_id (str): The license endpoint ID to add to the metered product.
+            product_id (str): The product ID to add to the metered product.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -450,11 +450,11 @@ class AsyncLicenseEndpointResource:
         """Creates a license endpoint to integrate your various licensed software used for rendering on Deadline Cloud.
 
         Args:
-            client_token: The unique token which the server uses to recognize retries of the same request.
-            vpc_id: The VPC (virtual private cloud) ID to use with the license endpoint.
-            subnet_ids: The subnet IDs.
-            security_group_ids: The security group IDs.
-            tags: Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
+            client_token (str, optional): The unique token which the server uses to recognize retries of the same request.
+            vpc_id (str): The VPC (virtual private cloud) ID to use with the license endpoint.
+            subnet_ids (list[str]): The subnet IDs.
+            security_group_ids (list[str]): The security group IDs.
+            tags (dict[str, str], optional): Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -512,7 +512,7 @@ class AsyncLicenseEndpointResource:
         """Gets a licence endpoint.
 
         Args:
-            license_endpoint_id: The license endpoint ID.
+            license_endpoint_id (str): The license endpoint ID.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -562,7 +562,7 @@ class AsyncLicenseEndpointResource:
         """Deletes a license endpoint.
 
         Args:
-            license_endpoint_id: The license endpoint ID of the license endpoint to delete.
+            license_endpoint_id (str): The license endpoint ID of the license endpoint to delete.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -614,8 +614,8 @@ class AsyncLicenseEndpointResource:
         """Lists license endpoints.
 
         Args:
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -668,8 +668,8 @@ class AsyncLicenseEndpointResource:
         """Deletes a metered product.
 
         Args:
-            license_endpoint_id: The ID of the license endpoint from which to remove the metered product.
-            product_id: The product ID to remove from the license endpoint.
+            license_endpoint_id (str): The ID of the license endpoint from which to remove the metered product.
+            product_id (str): The product ID to remove from the license endpoint.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -724,9 +724,9 @@ class AsyncLicenseEndpointResource:
         """Lists metered products.
 
         Args:
-            license_endpoint_id: The license endpoint ID to include on the list of metered products.
-            next_token: The token for the next set of results, or <code>null</code> to start from the beginning.
-            max_results: The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+            license_endpoint_id (str): The license endpoint ID to include on the list of metered products.
+            next_token (str, optional): The token for the next set of results, or <code>null</code> to start from the beginning.
+            max_results (int, optional): The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.
@@ -781,8 +781,8 @@ class AsyncLicenseEndpointResource:
         """Adds a metered product.
 
         Args:
-            license_endpoint_id: The license endpoint ID to add to the metered product.
-            product_id: The product ID to add to the metered product.
+            license_endpoint_id (str): The license endpoint ID to add to the metered product.
+            product_id (str): The product ID to add to the metered product.
 
         Raises:
             capo_deadline.errors.access_denied_exception.AccessDeniedException: You don't have permission to perform the action.

@@ -265,11 +265,11 @@ class ARCRegionswitchClient:
         """<p>Approves a step in a plan execution that requires manual approval. When you create a plan, you can include approval steps that require manual intervention before the execution can proceed. This operation allows you to provide that approval.</p> <p>You must specify the plan ARN, execution ID, step name, and approval status. You can also provide an optional comment explaining the approval decision.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            step_name: <p>The name of a step in a plan execution.</p>
-            approval: <p>The status of approval for a plan execution step. </p>
-            comment: <p>A comment that you can enter about a plan execution.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            step_name (str): <p>The name of a step in a plan execution.</p>
+            approval (capo_arc_region_switch.types.approval.Approval): <p>The status of approval for a plan execution step. </p>
+            comment (str, optional): <p>A comment that you can enter about a plan execution.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -335,9 +335,9 @@ class ARCRegionswitchClient:
         """<p>Cancels an in-progress plan execution. This operation stops the execution of the plan and prevents any further steps from being processed.</p> <p>You must specify the plan ARN and execution ID. You can also provide an optional comment explaining why the execution was canceled.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            comment: <p>A comment that you can enter about canceling a plan execution step.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            comment (str, optional): <p>A comment that you can enter about canceling a plan execution step.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -403,9 +403,9 @@ class ARCRegionswitchClient:
         """<p>Retrieves the evaluation status of a Region switch plan. The evaluation status provides information about the last time the plan was evaluated and any warnings or issues detected.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -503,12 +503,12 @@ class ARCRegionswitchClient:
         """Wait for plan_evaluation_status_passed.
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -570,10 +570,10 @@ class ARCRegionswitchClient:
         """<p>Retrieves detailed information about a specific plan execution. You must specify the plan ARN and execution ID.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -681,13 +681,13 @@ class ARCRegionswitchClient:
         """Wait for plan_execution_completed.
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -763,7 +763,7 @@ class ARCRegionswitchClient:
         """<p>Retrieves information about a Region switch plan in a specific Amazon Web Services Region. This operation is useful for getting Region-specific information about a plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan in Region.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan in Region.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -836,11 +836,11 @@ class ARCRegionswitchClient:
         """<p>Lists the events that occurred during a plan execution. These events provide a detailed timeline of the execution process.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
-            name: <p>The name of the plan execution event.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            name (str, optional): <p>The name of the plan execution event.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -941,10 +941,10 @@ class ARCRegionswitchClient:
         """<p>Lists the executions of a Region switch plan. This operation returns information about both current and historical executions.</p>
 
         Args:
-            plan_arn: <p>The ARN for the plan.</p>
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
-            state: <p>The state of the plan execution. For example, the plan execution might be In Progress.</p>
+            plan_arn (str): <p>The ARN for the plan.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            state (capo_arc_region_switch.types.execution_state.ExecutionState, optional): <p>The state of the plan execution. For example, the plan execution might be In Progress.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1042,8 +1042,8 @@ class ARCRegionswitchClient:
         """<p>Lists all Region switch plans in your Amazon Web Services account that are available in the current Amazon Web Services Region.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1139,11 +1139,11 @@ class ARCRegionswitchClient:
         """<p>List the Amazon Route 53 health checks.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Amazon Route 53 health check request.</p>
-            hosted_zone_id: <p>The hosted zone ID for the health checks.</p>
-            record_name: <p>The record name for the health checks.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Route 53 health check request.</p>
+            hosted_zone_id (str, optional): <p>The hosted zone ID for the health checks.</p>
+            record_name (str, optional): <p>The record name for the health checks.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1260,11 +1260,11 @@ class ARCRegionswitchClient:
         """<p>List the Amazon Route 53 health checks in a specific Amazon Web Services Region.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Arc Region Switch Plan.</p>
-            hosted_zone_id: <p>The hosted zone ID for the health checks.</p>
-            record_name: <p>The record name for the health checks.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Arc Region Switch Plan.</p>
+            hosted_zone_id (str, optional): <p>The hosted zone ID for the health checks.</p>
+            record_name (str, optional): <p>The record name for the health checks.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1382,9 +1382,9 @@ class ARCRegionswitchClient:
         """<p>Lists the service quota warnings for the plans that you can access. Region switch creates a warning when the applied quota value in one Region of a plan is lower than the value required for the matching resource in another Region or account in the plan.</p> <p>Returns the warnings for the plans that you own and for plans that are shared with your account through Resource Access Manager (RAM). To return warnings for specific plans, provide a list of plan Amazon Resource Names (ARNs). Region switch ignores any plan ARN that you can't access. If you don't provide any plan ARNs, Region switch returns the warnings for all of your accessible plans.</p>
 
         Args:
-            plan_arns: <p>The Amazon Resource Names (ARNs) of the plans to return service quota warnings for. You can specify up to 100 plan ARNs. Region switch ignores any plan ARN that you can't access. If you omit this parameter, Region switch returns the warnings for all of your accessible plans.</p>
-            max_results: <p>The maximum number of results to return with this call. Valid values are <code>1</code> to <code>100</code>. If you don't specify a value, the operation returns up to the maximum number of results.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            plan_arns (list[str], optional): <p>The Amazon Resource Names (ARNs) of the plans to return service quota warnings for. You can specify up to 100 plan ARNs. Region switch ignores any plan ARN that you can't access. If you omit this parameter, Region switch returns the warnings for all of your accessible plans.</p>
+            max_results (int, optional): <p>The maximum number of results to return with this call. Valid values are <code>1</code> to <code>100</code>. If you don't specify a value, the operation returns up to the maximum number of results.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1488,14 +1488,14 @@ class ARCRegionswitchClient:
         """<p>Starts the execution of a Region switch plan. You can execute a plan in either <code>graceful</code> or <code>ungraceful</code> mode.</p> <p>Specifing <code>ungraceful</code> mode either changes the behavior of the execution blocks in a workflow or skips specific execution blocks.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan to execute.</p>
-            target_region: <p>The Amazon Web Services Region to target with this execution. This is the Region that traffic will be shifted to or from, depending on the action.</p>
-            action: <p>The action to perform. Valid values are <code>activate</code> (to shift traffic to the target Region) or <code>deactivate</code> (to shift traffic away from the target Region).</p>
-            mode: <p>The plan execution mode. Valid values are <code>graceful</code>, for starting the execution in graceful mode, or <code>ungraceful</code>, for starting the execution in ungraceful mode.</p>
-            comment: <p>An optional comment explaining why the plan execution is being started.</p>
-            latest_version: <p>A boolean value indicating whether to use the latest version of the plan. If set to false, you must specify a specific version.</p>
-            recovery_execution_id: <p>The execution identifier of the recovery execution that ran in the opposite region post-recovery is ran in. Required when starting a post-recovery execution.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request and returns the result of the original successful request. If you don't provide a client token, the service automatically generates one. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan to execute.</p>
+            target_region (str): <p>The Amazon Web Services Region to target with this execution. This is the Region that traffic will be shifted to or from, depending on the action.</p>
+            action (capo_arc_region_switch.types.execution_action.ExecutionAction): <p>The action to perform. Valid values are <code>activate</code> (to shift traffic to the target Region) or <code>deactivate</code> (to shift traffic away from the target Region).</p>
+            mode (capo_arc_region_switch.types.execution_mode.ExecutionMode, optional): <p>The plan execution mode. Valid values are <code>graceful</code>, for starting the execution in graceful mode, or <code>ungraceful</code>, for starting the execution in ungraceful mode.</p>
+            comment (str, optional): <p>An optional comment explaining why the plan execution is being started.</p>
+            latest_version (str, optional): <p>A boolean value indicating whether to use the latest version of the plan. If set to false, you must specify a specific version.</p>
+            recovery_execution_id (str, optional): <p>The execution identifier of the recovery execution that ran in the opposite region post-recovery is ran in. Required when starting a post-recovery execution.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request and returns the result of the original successful request. If you don't provide a client token, the service automatically generates one. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1573,10 +1573,10 @@ class ARCRegionswitchClient:
         """<p>Updates an in-progress plan execution. This operation allows you to modify certain aspects of the execution, such as adding a comment or changing the action.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan with the execution to update.</p>
-            execution_id: <p>The execution identifier of a plan execution.</p>
-            action: <p>The action specified for a plan execution, for example, Switch to Graceful or Pause.</p>
-            comment: <p>An optional comment about the plan execution.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan with the execution to update.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
+            action (capo_arc_region_switch.types.update_plan_execution_action.UpdatePlanExecutionAction): <p>The action specified for a plan execution, for example, Switch to Graceful or Pause.</p>
+            comment (str, optional): <p>An optional comment about the plan execution.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1642,11 +1642,11 @@ class ARCRegionswitchClient:
         """<p>Updates a specific step in an in-progress plan execution. This operation allows you to modify the step's comment or action.</p>
 
         Args:
-            plan_arn: <p>The Amazon Resource Name (ARN) of the plan containing the execution step to update.</p>
-            execution_id: <p>The unique identifier of the plan execution containing the step to update.</p>
-            comment: <p>An optional comment about the plan execution.</p>
-            step_name: <p>The name of the execution step to update.</p>
-            action_to_take: <p>The updated action to take for the step. This can be used to skip or retry a step.</p>
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan containing the execution step to update.</p>
+            execution_id (str): <p>The unique identifier of the plan execution containing the step to update.</p>
+            comment (str): <p>An optional comment about the plan execution.</p>
+            step_name (str): <p>The name of the execution step to update.</p>
+            action_to_take (capo_arc_region_switch.types.update_plan_execution_step_action.UpdatePlanExecutionStepAction): <p>The updated action to take for the step. This can be used to skip or retry a step.</p>
 
         Raises:
             capo_arc_region_switch.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p> <p>HTTP Status Code: 403</p>
@@ -1725,18 +1725,18 @@ class ARCRegionswitchClient:
         """<p>Creates a new Region switch plan. A plan defines the steps required to shift traffic from one Amazon Web Services Region to another.</p> <p>You must specify a name for the plan, the primary Region, and at least one additional Region. You can also provide a description, execution role, recovery time objective, associated alarms, triggers, and workflows that define the steps to execute during a Region switch.</p>
 
         Args:
-            description: <p>The description of a Region switch plan.</p>
-            workflows: <p>An array of workflows included in a Region switch plan.</p>
-            execution_role: <p>An execution role is a way to categorize a Region switch plan.</p>
-            recovery_time_objective_minutes: <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
-            associated_alarms: <p>The alarms associated with a Region switch plan.</p>
-            triggers: <p>The triggers associated with a Region switch plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
-            name: <p>The name of a Region switch plan.</p>
-            regions: <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
-            recovery_approach: <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
-            primary_region: <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
-            tags: <p>The tags to apply to the Region switch plan.</p>
+            description (str, optional): <p>The description of a Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>An array of workflows included in a Region switch plan.</p>
+            execution_role (str): <p>An execution role is a way to categorize a Region switch plan.</p>
+            recovery_time_objective_minutes (int, optional): <p>Optionally, you can specify an recovery time objective for a Region switch plan, in minutes.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The alarms associated with a Region switch plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The triggers associated with a Region switch plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether to enable service quota checks for the Region switch plan.</p>
+            name (str): <p>The name of a Region switch plan.</p>
+            regions (list[str]): <p>An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify two Regions.</p>
+            recovery_approach (capo_arc_region_switch.types.recovery_approach.RecoveryApproach): <p>The recovery approach for a Region switch plan, which can be active/active (activeActive) or active/passive (activePassive).</p>
+            primary_region (str, optional): <p>The primary Amazon Web Services Region for the application. This is the Region where the application normally runs before any Region switch occurs.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1832,7 +1832,7 @@ class ARCRegionswitchClient:
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -1911,15 +1911,15 @@ class ARCRegionswitchClient:
         """<p>Updates an existing Region switch plan. You can modify the plan's description, workflows, execution role, recovery time objective, associated alarms, and triggers.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
-            description: <p>The updated description for the Region switch plan.</p>
-            workflows: <p>The updated workflows for the Region switch plan.</p>
-            execution_role: <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
-            recovery_time_objective_minutes: <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
-            associated_alarms: <p>The updated CloudWatch alarms associated with the plan.</p>
-            triggers: <p>The updated conditions that can automatically trigger the execution of the plan.</p>
-            report_configuration: <p>The updated report configuration for the plan.</p>
-            service_quota_checks_enabled: <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
+            description (str, optional): <p>The updated description for the Region switch plan.</p>
+            workflows (list[capo_arc_region_switch.types.workflow.Workflow]): <p>The updated workflows for the Region switch plan.</p>
+            execution_role (str): <p>The updated IAM role ARN that grants Region switch the permissions needed to execute the plan steps.</p>
+            recovery_time_objective_minutes (int, optional): <p>The updated target recovery time objective (RTO) in minutes for the plan.</p>
+            associated_alarms (dict[str, capo_arc_region_switch.types.associated_alarm.AssociatedAlarm], optional): <p>The updated CloudWatch alarms associated with the plan.</p>
+            triggers (list[capo_arc_region_switch.types.trigger.Trigger], optional): <p>The updated conditions that can automatically trigger the execution of the plan.</p>
+            report_configuration (capo_arc_region_switch.types.report_configuration.ReportConfiguration, optional): <p>The updated report configuration for the plan.</p>
+            service_quota_checks_enabled (bool, optional): <p>Specifies whether service quota checks are enabled for the Region switch plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p> <p>HTTP Status Code: 404</p>
@@ -2011,7 +2011,7 @@ class ARCRegionswitchClient:
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the plan.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the plan.</p>
 
         Raises:
             capo_arc_region_switch.errors.illegal_state_exception.IllegalStateException: <p>The operation failed because the current state of the resource doesn't allow the operation to proceed.</p> <p>HTTP Status Code: 400</p>
@@ -2073,8 +2073,8 @@ class ARCRegionswitchClient:
         """<p>Lists all Region switch plans in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The number of objects that you want to return with this call.</p>
-            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+            max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
+            next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
 
         Raises:
             capo_arc_region_switch.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2157,7 +2157,7 @@ class ARCRegionswitchClient:
         """<p>Lists the tags attached to a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -2215,8 +2215,8 @@ class ARCRegionswitchClient:
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
-            tags: <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag that you add to a resource.</p>
+            tags (dict[str, str]): <p>Tags that you add to a resource. You can add a maximum of 50 tags in Region switch.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>
@@ -2275,8 +2275,8 @@ class ARCRegionswitchClient:
         """<p>Removes tags from a Region switch resource.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
-            resource_tag_keys: <p>Tag keys that you remove from a resource.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for a tag you remove a resource from.</p>
+            resource_tag_keys (list[str]): <p>Tag keys that you remove from a resource.</p>
 
         Raises:
             capo_arc_region_switch.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p> <p>HTTP Status Code: 500</p>

@@ -173,9 +173,9 @@ class AsyncEC2InstanceConnectClient:
         """<p>Pushes an SSH public key to the specified EC2 instance. The key remains for 60 seconds, which gives you 60 seconds to establish a serial console connection to the instance using SSH. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html">EC2 Serial Console</a> in the <i>Amazon EC2 User Guide</i>.</p>
 
         Args:
-            instance_id: <p>The ID of the EC2 instance.</p>
-            serial_port: <p>The serial port of the EC2 instance. Currently only port 0 is supported.</p> <p>Default: 0</p>
-            ssh_public_key: <p>The public key material. To use the public key, you must have the matching private key. For information about the supported key formats and lengths, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws">Requirements for key pairs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+            instance_id (str): <p>The ID of the EC2 instance.</p>
+            serial_port (int, optional): <p>The serial port of the EC2 instance. Currently only port 0 is supported.</p> <p>Default: 0</p>
+            ssh_public_key (str): <p>The public key material. To use the public key, you must have the matching private key. For information about the supported key formats and lengths, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#how-to-generate-your-own-key-and-import-it-to-aws">Requirements for key pairs</a> in the <i>Amazon EC2 User Guide</i>.</p>
 
         Raises:
             capo_ec2_instance_connect.errors.auth_exception.AuthException: <p>Either your AWS credentials are not valid or you do not have access to the EC2 instance.</p>
@@ -240,10 +240,10 @@ class AsyncEC2InstanceConnectClient:
         """<p>Pushes an SSH public key to the specified EC2 instance for use by the specified user. The key remains for 60 seconds. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html">Connect to your Linux instance using EC2 Instance Connect</a> in the <i>Amazon EC2 User Guide</i>.</p>
 
         Args:
-            instance_id: <p>The ID of the EC2 instance.</p>
-            instance_os_user: <p>The OS user on the EC2 instance for whom the key can be used to authenticate.</p>
-            ssh_public_key: <p>The public key material. To use the public key, you must have the matching private key.</p>
-            availability_zone: <p>The Availability Zone in which the EC2 instance was launched.</p>
+            instance_id (str): <p>The ID of the EC2 instance.</p>
+            instance_os_user (str): <p>The OS user on the EC2 instance for whom the key can be used to authenticate.</p>
+            ssh_public_key (str): <p>The public key material. To use the public key, you must have the matching private key.</p>
+            availability_zone (str, optional): <p>The Availability Zone in which the EC2 instance was launched.</p>
 
         Raises:
             capo_ec2_instance_connect.errors.auth_exception.AuthException: <p>Either your AWS credentials are not valid or you do not have access to the EC2 instance.</p>

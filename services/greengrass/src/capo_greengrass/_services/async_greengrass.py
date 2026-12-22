@@ -372,8 +372,8 @@ class AsyncGreengrassClient:
         """Associates a role with a group. Your Greengrass core will use the role to access AWS cloud services. The role's permissions should allow Greengrass core Lambda functions to perform actions against the cloud.
 
         Args:
-            group_id: The ID of the Greengrass group.
-            role_arn: The ARN of the role you wish to associate with this group. The existence of the role is not validated.
+            group_id (str): The ID of the Greengrass group.
+            role_arn (str, optional): The ARN of the role you wish to associate with this group. The existence of the role is not validated.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -422,7 +422,7 @@ class AsyncGreengrassClient:
         """Associates a role with your account. AWS IoT Greengrass will use the role to access your Lambda functions and AWS IoT resources. This is necessary for deployments to succeed. The role must have at least minimum permissions in the policy ''AWSGreengrassResourceAccessRolePolicy''.
 
         Args:
-            role_arn: The ARN of the service role you wish to associate with your account.
+            role_arn (str, optional): The ARN of the service role you wish to associate with your account.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -474,10 +474,10 @@ class AsyncGreengrassClient:
         """Creates a connector definition. You may provide the initial version of the connector definition now or use ''CreateConnectorDefinitionVersion'' at a later time.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the connector definition.
-            name: The name of the connector definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.connector_definition_version.ConnectorDefinitionVersion, optional): Information about the initial version of the connector definition.
+            name (str, optional): The name of the connector definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -533,9 +533,9 @@ class AsyncGreengrassClient:
         """Creates a version of a connector definition which has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            connector_definition_id: The ID of the connector definition.
-            connectors: A list of references to connectors in this version, with their corresponding configuration settings.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            connector_definition_id (str): The ID of the connector definition.
+            connectors (list[capo_greengrass.types.connector.Connector], optional): A list of references to connectors in this version, with their corresponding configuration settings.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -590,10 +590,10 @@ class AsyncGreengrassClient:
         """Creates a core definition. You may provide the initial version of the core definition now or use ''CreateCoreDefinitionVersion'' at a later time. Greengrass groups must each contain exactly one Greengrass core.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the core definition.
-            name: The name of the core definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.core_definition_version.CoreDefinitionVersion, optional): Information about the initial version of the core definition.
+            name (str, optional): The name of the core definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -647,9 +647,9 @@ class AsyncGreengrassClient:
         """Creates a version of a core definition that has already been defined. Greengrass groups must each contain exactly one Greengrass core.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            core_definition_id: The ID of the core definition.
-            cores: A list of cores in the core definition version.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            core_definition_id (str): The ID of the core definition.
+            cores (list[capo_greengrass.types.core.Core], optional): A list of cores in the core definition version.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -705,11 +705,11 @@ class AsyncGreengrassClient:
         """Creates a deployment. ''CreateDeployment'' requests are idempotent with respect to the ''X-Amzn-Client-Token'' token and the request parameters.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            deployment_id: The ID of the deployment if you wish to redeploy a previous deployment.
-            deployment_type: The type of deployment. When used for ''CreateDeployment'', only ''NewDeployment'' and ''Redeployment'' are valid.
-            group_id: The ID of the Greengrass group.
-            group_version_id: The ID of the group version to be deployed.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            deployment_id (str, optional): The ID of the deployment if you wish to redeploy a previous deployment.
+            deployment_type (capo_greengrass.types.deployment_type.DeploymentType, optional): The type of deployment. When used for ''CreateDeployment'', only ''NewDeployment'' and ''Redeployment'' are valid.
+            group_id (str): The ID of the Greengrass group.
+            group_version_id (str, optional): The ID of the group version to be deployed.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -768,10 +768,10 @@ class AsyncGreengrassClient:
         """Creates a device definition. You may provide the initial version of the device definition now or use ''CreateDeviceDefinitionVersion'' at a later time.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the device definition.
-            name: The name of the device definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.device_definition_version.DeviceDefinitionVersion, optional): Information about the initial version of the device definition.
+            name (str, optional): The name of the device definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -827,9 +827,9 @@ class AsyncGreengrassClient:
         """Creates a version of a device definition that has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            device_definition_id: The ID of the device definition.
-            devices: A list of devices in the definition version.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            device_definition_id (str): The ID of the device definition.
+            devices (list[capo_greengrass.types.device.Device], optional): A list of devices in the definition version.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -884,10 +884,10 @@ class AsyncGreengrassClient:
         """Creates a Lambda function definition which contains a list of Lambda functions and their configurations to be used in a group. You can create an initial version of the definition by providing a list of Lambda functions and their configurations now, or use ''CreateFunctionDefinitionVersion'' later.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the function definition.
-            name: The name of the function definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.function_definition_version.FunctionDefinitionVersion, optional): Information about the initial version of the function definition.
+            name (str, optional): The name of the function definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -946,10 +946,10 @@ class AsyncGreengrassClient:
         """Creates a version of a Lambda function definition that has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            default_config: The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can override these settings.
-            function_definition_id: The ID of the Lambda function definition.
-            functions: A list of Lambda functions in this function definition version.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            default_config (capo_greengrass.types.function_default_config.FunctionDefaultConfig, optional): The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can override these settings.
+            function_definition_id (str): The ID of the Lambda function definition.
+            functions (list[capo_greengrass.types.function.Function], optional): A list of Lambda functions in this function definition version.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1006,10 +1006,10 @@ class AsyncGreengrassClient:
         """Creates a group. You may provide the initial version of the group or use ''CreateGroupVersion'' at a later time. Tip: You can use the ''gg_group_setup'' package (https://github.com/awslabs/aws-greengrass-group-setup) as a library or command-line application to create and deploy Greengrass groups.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the group.
-            name: The name of the group.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.group_version.GroupVersion, optional): Information about the initial version of the group.
+            name (str, optional): The name of the group.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1062,8 +1062,8 @@ class AsyncGreengrassClient:
         """Creates a CA for the group. If a CA already exists, it will rotate the existing CA.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            group_id: The ID of the Greengrass group.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1136,15 +1136,15 @@ class AsyncGreengrassClient:
         """Creates a version of a group which has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            connector_definition_version_arn: The ARN of the connector definition version for this group.
-            core_definition_version_arn: The ARN of the core definition version for this group.
-            device_definition_version_arn: The ARN of the device definition version for this group.
-            function_definition_version_arn: The ARN of the function definition version for this group.
-            group_id: The ID of the Greengrass group.
-            logger_definition_version_arn: The ARN of the logger definition version for this group.
-            resource_definition_version_arn: The ARN of the resource definition version for this group.
-            subscription_definition_version_arn: The ARN of the subscription definition version for this group.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            connector_definition_version_arn (str, optional): The ARN of the connector definition version for this group.
+            core_definition_version_arn (str, optional): The ARN of the core definition version for this group.
+            device_definition_version_arn (str, optional): The ARN of the device definition version for this group.
+            function_definition_version_arn (str, optional): The ARN of the function definition version for this group.
+            group_id (str): The ID of the Greengrass group.
+            logger_definition_version_arn (str, optional): The ARN of the logger definition version for this group.
+            resource_definition_version_arn (str, optional): The ARN of the resource definition version for this group.
+            subscription_definition_version_arn (str, optional): The ARN of the subscription definition version for this group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1215,10 +1215,10 @@ class AsyncGreengrassClient:
         """Creates a logger definition. You may provide the initial version of the logger definition now or use ''CreateLoggerDefinitionVersion'' at a later time.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the logger definition.
-            name: The name of the logger definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.logger_definition_version.LoggerDefinitionVersion, optional): Information about the initial version of the logger definition.
+            name (str, optional): The name of the logger definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1274,9 +1274,9 @@ class AsyncGreengrassClient:
         """Creates a version of a logger definition that has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            logger_definition_id: The ID of the logger definition.
-            loggers: A list of loggers.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            logger_definition_id (str): The ID of the logger definition.
+            loggers (list[capo_greengrass.types.logger.Logger], optional): A list of loggers.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1331,10 +1331,10 @@ class AsyncGreengrassClient:
         """Creates a resource definition which contains a list of resources to be used in a group. You can create an initial version of the definition by providing a list of resources now, or use ''CreateResourceDefinitionVersion'' later.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the resource definition.
-            name: The name of the resource definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.resource_definition_version.ResourceDefinitionVersion, optional): Information about the initial version of the resource definition.
+            name (str, optional): The name of the resource definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1390,9 +1390,9 @@ class AsyncGreengrassClient:
         """Creates a version of a resource definition that has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            resource_definition_id: The ID of the resource definition.
-            resources: A list of resources.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            resource_definition_id (str): The ID of the resource definition.
+            resources (list[capo_greengrass.types.resource.Resource], optional): A list of resources.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1460,7 +1460,7 @@ class AsyncGreengrassClient:
         """Creates a software update for a core or group of cores (specified as an IoT thing group.) Use this to update the OTA Agent as well as the Greengrass core software. It makes use of the IoT Jobs feature which provides additional commands to manage a Greengrass core software update job.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1524,10 +1524,10 @@ class AsyncGreengrassClient:
         """Creates a subscription definition. You may provide the initial version of the subscription definition now or use ''CreateSubscriptionDefinitionVersion'' at a later time.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            initial_version: Information about the initial version of the subscription definition.
-            name: The name of the subscription definition.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            initial_version (capo_greengrass.types.subscription_definition_version.SubscriptionDefinitionVersion, optional): Information about the initial version of the subscription definition.
+            name (str, optional): The name of the subscription definition.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1583,9 +1583,9 @@ class AsyncGreengrassClient:
         """Creates a version of a subscription definition which has already been defined.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            subscription_definition_id: The ID of the subscription definition.
-            subscriptions: A list of subscriptions.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            subscription_definition_id (str): The ID of the subscription definition.
+            subscriptions (list[capo_greengrass.types.subscription.Subscription], optional): A list of subscriptions.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1635,7 +1635,7 @@ class AsyncGreengrassClient:
         """Deletes a connector definition.
 
         Args:
-            connector_definition_id: The ID of the connector definition.
+            connector_definition_id (str): The ID of the connector definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1681,7 +1681,7 @@ class AsyncGreengrassClient:
         """Deletes a core definition.
 
         Args:
-            core_definition_id: The ID of the core definition.
+            core_definition_id (str): The ID of the core definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1727,7 +1727,7 @@ class AsyncGreengrassClient:
         """Deletes a device definition.
 
         Args:
-            device_definition_id: The ID of the device definition.
+            device_definition_id (str): The ID of the device definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1773,7 +1773,7 @@ class AsyncGreengrassClient:
         """Deletes a Lambda function definition.
 
         Args:
-            function_definition_id: The ID of the Lambda function definition.
+            function_definition_id (str): The ID of the Lambda function definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1819,7 +1819,7 @@ class AsyncGreengrassClient:
         """Deletes a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1865,7 +1865,7 @@ class AsyncGreengrassClient:
         """Deletes a logger definition.
 
         Args:
-            logger_definition_id: The ID of the logger definition.
+            logger_definition_id (str): The ID of the logger definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1911,7 +1911,7 @@ class AsyncGreengrassClient:
         """Deletes a resource definition.
 
         Args:
-            resource_definition_id: The ID of the resource definition.
+            resource_definition_id (str): The ID of the resource definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -1957,7 +1957,7 @@ class AsyncGreengrassClient:
         """Deletes a subscription definition.
 
         Args:
-            subscription_definition_id: The ID of the subscription definition.
+            subscription_definition_id (str): The ID of the subscription definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2003,7 +2003,7 @@ class AsyncGreengrassClient:
         """Disassociates the role from a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2088,7 +2088,7 @@ class AsyncGreengrassClient:
         """Retrieves the role associated with a particular group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2135,7 +2135,7 @@ class AsyncGreengrassClient:
         """Returns the status of a bulk deployment.
 
         Args:
-            bulk_deployment_id: The ID of the bulk deployment.
+            bulk_deployment_id (str): The ID of the bulk deployment.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2181,7 +2181,7 @@ class AsyncGreengrassClient:
         """Retrieves the connectivity information for a core.
 
         Args:
-            thing_name: The thing name.
+            thing_name (str): The thing name.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2228,7 +2228,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a connector definition.
 
         Args:
-            connector_definition_id: The ID of the connector definition.
+            connector_definition_id (str): The ID of the connector definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2276,9 +2276,9 @@ class AsyncGreengrassClient:
         """Retrieves information about a connector definition version, including the connectors that the version contains. Connectors are prebuilt modules that interact with local infrastructure, device protocols, AWS, and other cloud services.
 
         Args:
-            connector_definition_id: The ID of the connector definition.
-            connector_definition_version_id: The ID of the connector definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListConnectorDefinitionVersions'' requests. If the version is the last one that was associated with a connector definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            connector_definition_id (str): The ID of the connector definition.
+            connector_definition_version_id (str): The ID of the connector definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListConnectorDefinitionVersions'' requests. If the version is the last one that was associated with a connector definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2327,7 +2327,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a core definition version.
 
         Args:
-            core_definition_id: The ID of the core definition.
+            core_definition_id (str): The ID of the core definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2374,8 +2374,8 @@ class AsyncGreengrassClient:
         """Retrieves information about a core definition version.
 
         Args:
-            core_definition_id: The ID of the core definition.
-            core_definition_version_id: The ID of the core definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListCoreDefinitionVersions'' requests. If the version is the last one that was associated with a core definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            core_definition_id (str): The ID of the core definition.
+            core_definition_version_id (str): The ID of the core definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListCoreDefinitionVersions'' requests. If the version is the last one that was associated with a core definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2423,8 +2423,8 @@ class AsyncGreengrassClient:
         """Returns the status of a deployment.
 
         Args:
-            deployment_id: The ID of the deployment.
-            group_id: The ID of the Greengrass group.
+            deployment_id (str): The ID of the deployment.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2471,7 +2471,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a device definition.
 
         Args:
-            device_definition_id: The ID of the device definition.
+            device_definition_id (str): The ID of the device definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2519,9 +2519,9 @@ class AsyncGreengrassClient:
         """Retrieves information about a device definition version.
 
         Args:
-            device_definition_id: The ID of the device definition.
-            device_definition_version_id: The ID of the device definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListDeviceDefinitionVersions'' requests. If the version is the last one that was associated with a device definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            device_definition_id (str): The ID of the device definition.
+            device_definition_version_id (str): The ID of the device definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListDeviceDefinitionVersions'' requests. If the version is the last one that was associated with a device definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2570,7 +2570,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a Lambda function definition, including its creation time and latest version.
 
         Args:
-            function_definition_id: The ID of the Lambda function definition.
+            function_definition_id (str): The ID of the Lambda function definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2618,9 +2618,9 @@ class AsyncGreengrassClient:
         """Retrieves information about a Lambda function definition version, including which Lambda functions are included in the version and their configurations.
 
         Args:
-            function_definition_id: The ID of the Lambda function definition.
-            function_definition_version_id: The ID of the function definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListFunctionDefinitionVersions'' requests. If the version is the last one that was associated with a function definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            function_definition_id (str): The ID of the Lambda function definition.
+            function_definition_version_id (str): The ID of the function definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListFunctionDefinitionVersions'' requests. If the version is the last one that was associated with a function definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2669,7 +2669,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2716,8 +2716,8 @@ class AsyncGreengrassClient:
         """Retreives the CA associated with a group. Returns the public key of the CA.
 
         Args:
-            certificate_authority_id: The ID of the certificate authority.
-            group_id: The ID of the Greengrass group.
+            certificate_authority_id (str): The ID of the certificate authority.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2765,7 +2765,7 @@ class AsyncGreengrassClient:
         """Retrieves the current configuration for the CA used by the group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2813,8 +2813,8 @@ class AsyncGreengrassClient:
         """Retrieves information about a group version.
 
         Args:
-            group_id: The ID of the Greengrass group.
-            group_version_id: The ID of the group version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListGroupVersions'' requests. If the version is the last one that was associated with a group, the value also maps to the ''LatestVersion'' property of the corresponding ''GroupInformation'' object.
+            group_id (str): The ID of the Greengrass group.
+            group_version_id (str): The ID of the group version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListGroupVersions'' requests. If the version is the last one that was associated with a group, the value also maps to the ''LatestVersion'' property of the corresponding ''GroupInformation'' object.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2861,7 +2861,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a logger definition.
 
         Args:
-            logger_definition_id: The ID of the logger definition.
+            logger_definition_id (str): The ID of the logger definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2909,9 +2909,9 @@ class AsyncGreengrassClient:
         """Retrieves information about a logger definition version.
 
         Args:
-            logger_definition_id: The ID of the logger definition.
-            logger_definition_version_id: The ID of the logger definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListLoggerDefinitionVersions'' requests. If the version is the last one that was associated with a logger definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            logger_definition_id (str): The ID of the logger definition.
+            logger_definition_version_id (str): The ID of the logger definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListLoggerDefinitionVersions'' requests. If the version is the last one that was associated with a logger definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -2960,7 +2960,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a resource definition, including its creation time and latest version.
 
         Args:
-            resource_definition_id: The ID of the resource definition.
+            resource_definition_id (str): The ID of the resource definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3007,8 +3007,8 @@ class AsyncGreengrassClient:
         """Retrieves information about a resource definition version, including which resources are included in the version.
 
         Args:
-            resource_definition_id: The ID of the resource definition.
-            resource_definition_version_id: The ID of the resource definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListResourceDefinitionVersions'' requests. If the version is the last one that was associated with a resource definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            resource_definition_id (str): The ID of the resource definition.
+            resource_definition_version_id (str): The ID of the resource definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListResourceDefinitionVersions'' requests. If the version is the last one that was associated with a resource definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3093,7 +3093,7 @@ class AsyncGreengrassClient:
         """Retrieves information about a subscription definition.
 
         Args:
-            subscription_definition_id: The ID of the subscription definition.
+            subscription_definition_id (str): The ID of the subscription definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3141,9 +3141,9 @@ class AsyncGreengrassClient:
         """Retrieves information about a subscription definition version.
 
         Args:
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
-            subscription_definition_id: The ID of the subscription definition.
-            subscription_definition_version_id: The ID of the subscription definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListSubscriptionDefinitionVersions'' requests. If the version is the last one that was associated with a subscription definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
+            subscription_definition_id (str): The ID of the subscription definition.
+            subscription_definition_version_id (str): The ID of the subscription definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListSubscriptionDefinitionVersions'' requests. If the version is the last one that was associated with a subscription definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3192,7 +3192,7 @@ class AsyncGreengrassClient:
         """Get the runtime configuration of a thing.
 
         Args:
-            thing_name: The thing name.
+            thing_name (str): The thing name.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3241,9 +3241,9 @@ class AsyncGreengrassClient:
         """Gets a paginated list of the deployments that have been started in a bulk deployment operation, and their current deployment status.
 
         Args:
-            bulk_deployment_id: The ID of the bulk deployment.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            bulk_deployment_id (str): The ID of the bulk deployment.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3294,8 +3294,8 @@ class AsyncGreengrassClient:
         """Returns a list of bulk deployments.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3344,8 +3344,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of connector definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3394,9 +3394,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a connector definition, which are containers for connectors. Connectors run on the Greengrass core and contain built-in integration with local infrastructure, device protocols, AWS, and other cloud services.
 
         Args:
-            connector_definition_id: The ID of the connector definition.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            connector_definition_id (str): The ID of the connector definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3447,8 +3447,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of core definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3497,9 +3497,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a core definition.
 
         Args:
-            core_definition_id: The ID of the core definition.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            core_definition_id (str): The ID of the core definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3551,9 +3551,9 @@ class AsyncGreengrassClient:
         """Returns a history of deployments for the group.
 
         Args:
-            group_id: The ID of the Greengrass group.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            group_id (str): The ID of the Greengrass group.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3604,8 +3604,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of device definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3654,9 +3654,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a device definition.
 
         Args:
-            device_definition_id: The ID of the device definition.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            device_definition_id (str): The ID of the device definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3707,8 +3707,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of Lambda function definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3757,9 +3757,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a Lambda function definition.
 
         Args:
-            function_definition_id: The ID of the Lambda function definition.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            function_definition_id (str): The ID of the Lambda function definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3809,7 +3809,7 @@ class AsyncGreengrassClient:
         """Retrieves the current CAs for a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3857,8 +3857,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of groups.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3907,9 +3907,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            group_id (str): The ID of the Greengrass group.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -3960,8 +3960,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of logger definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4010,9 +4010,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a logger definition.
 
         Args:
-            logger_definition_id: The ID of the logger definition.
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            logger_definition_id (str): The ID of the logger definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4063,8 +4063,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of resource definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4113,9 +4113,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a resource definition.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
-            resource_definition_id: The ID of the resource definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
+            resource_definition_id (str): The ID of the resource definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4166,8 +4166,8 @@ class AsyncGreengrassClient:
         """Retrieves a list of subscription definitions.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
 
         Raises:
             capo_greengrass.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -4216,9 +4216,9 @@ class AsyncGreengrassClient:
         """Lists the versions of a subscription definition.
 
         Args:
-            max_results: The maximum number of results to be returned per request.
-            next_token: The token for the next set of results, or ''null'' if there are no additional results.
-            subscription_definition_id: The ID of the subscription definition.
+            max_results (str, optional): The maximum number of results to be returned per request.
+            next_token (str, optional): The token for the next set of results, or ''null'' if there are no additional results.
+            subscription_definition_id (str): The ID of the subscription definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4268,7 +4268,7 @@ class AsyncGreengrassClient:
         """Retrieves a list of resource tags for a resource arn.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4316,9 +4316,9 @@ class AsyncGreengrassClient:
         """Resets a group's deployments.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            force: If true, performs a best-effort only core reset.
-            group_id: The ID of the Greengrass group.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            force (bool, optional): If true, performs a best-effort only core reset.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4371,10 +4371,10 @@ class AsyncGreengrassClient:
         """Deploys multiple groups in one operation. This action starts the bulk deployment of a specified set of group versions. Each group version deployment will be triggered with an adaptive rate that has a fixed upper limit. We recommend that you include an ''X-Amzn-Client-Token'' token in every ''StartBulkDeployment'' request. These requests are idempotent with respect to the token and the request parameters.
 
         Args:
-            amzn_client_token: A client token used to correlate requests and responses.
-            execution_role_arn: The ARN of the execution role to associate with the bulk deployment operation. This IAM role must allow the ''greengrass:CreateDeployment'' action for all group versions that are listed in the input file. This IAM role must have access to the S3 bucket containing the input file.
-            input_file_uri: The URI of the input file contained in the S3 bucket. The execution role must have ''getObject'' permissions on this bucket to access the input file. The input file is a JSON-serialized, line delimited file with UTF-8 encoding that provides a list of group and version IDs and the deployment type. This file must be less than 100 MB. Currently, AWS IoT Greengrass supports only ''NewDeployment'' deployment types.
-            tags: Tag(s) to add to the new resource.
+            amzn_client_token (str, optional): A client token used to correlate requests and responses.
+            execution_role_arn (str, optional): The ARN of the execution role to associate with the bulk deployment operation. This IAM role must allow the ''greengrass:CreateDeployment'' action for all group versions that are listed in the input file. This IAM role must have access to the S3 bucket containing the input file.
+            input_file_uri (str, optional): The URI of the input file contained in the S3 bucket. The execution role must have ''getObject'' permissions on this bucket to access the input file. The input file is a JSON-serialized, line delimited file with UTF-8 encoding that provides a list of group and version IDs and the deployment type. This file must be less than 100 MB. Currently, AWS IoT Greengrass supports only ''NewDeployment'' deployment types.
+            tags (dict[str, str], optional): Tag(s) to add to the new resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4428,7 +4428,7 @@ class AsyncGreengrassClient:
         """Stops the execution of a bulk deployment. This action returns a status of ''Stopping'' until the deployment is stopped. You cannot start a new bulk deployment while a previous deployment is in the ''Stopping'' state. This action doesn't rollback completed deployments or cancel pending deployments.
 
         Args:
-            bulk_deployment_id: The ID of the bulk deployment.
+            bulk_deployment_id (str): The ID of the bulk deployment.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4475,7 +4475,7 @@ class AsyncGreengrassClient:
         """Adds tags to a Greengrass resource. Valid resources are 'Group', 'ConnectorDefinition', 'CoreDefinition', 'DeviceDefinition', 'FunctionDefinition', 'LoggerDefinition', 'SubscriptionDefinition', 'ResourceDefinition', and 'BulkDeployment'.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4524,8 +4524,8 @@ class AsyncGreengrassClient:
         """Remove resource tags from a Greengrass Resource.
 
         Args:
-            resource_arn: The Amazon Resource Name (ARN) of the resource.
-            tag_keys: An array of tag keys to delete
+            resource_arn (str): The Amazon Resource Name (ARN) of the resource.
+            tag_keys (list[str], optional): An array of tag keys to delete
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4574,8 +4574,8 @@ class AsyncGreengrassClient:
         """Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this information in order to find the location of the core and connect to it.
 
         Args:
-            connectivity_info: A list of connectivity info.
-            thing_name: The thing name.
+            connectivity_info (list[capo_greengrass.types.connectivity_info.ConnectivityInfo], optional): A list of connectivity info.
+            thing_name (str): The thing name.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4625,8 +4625,8 @@ class AsyncGreengrassClient:
         """Updates a connector definition.
 
         Args:
-            connector_definition_id: The ID of the connector definition.
-            name: The name of the definition.
+            connector_definition_id (str): The ID of the connector definition.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4675,8 +4675,8 @@ class AsyncGreengrassClient:
         """Updates a core definition.
 
         Args:
-            core_definition_id: The ID of the core definition.
-            name: The name of the definition.
+            core_definition_id (str): The ID of the core definition.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4725,8 +4725,8 @@ class AsyncGreengrassClient:
         """Updates a device definition.
 
         Args:
-            device_definition_id: The ID of the device definition.
-            name: The name of the definition.
+            device_definition_id (str): The ID of the device definition.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4775,8 +4775,8 @@ class AsyncGreengrassClient:
         """Updates a Lambda function definition.
 
         Args:
-            function_definition_id: The ID of the Lambda function definition.
-            name: The name of the definition.
+            function_definition_id (str): The ID of the Lambda function definition.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4825,8 +4825,8 @@ class AsyncGreengrassClient:
         """Updates a group.
 
         Args:
-            group_id: The ID of the Greengrass group.
-            name: The name of the definition.
+            group_id (str): The ID of the Greengrass group.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4877,8 +4877,8 @@ class AsyncGreengrassClient:
         """Updates the Certificate expiry time for a group.
 
         Args:
-            certificate_expiry_in_milliseconds: The amount of time remaining before the certificate expires, in milliseconds.
-            group_id: The ID of the Greengrass group.
+            certificate_expiry_in_milliseconds (str, optional): The amount of time remaining before the certificate expires, in milliseconds.
+            group_id (str): The ID of the Greengrass group.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4930,8 +4930,8 @@ class AsyncGreengrassClient:
         """Updates a logger definition.
 
         Args:
-            logger_definition_id: The ID of the logger definition.
-            name: The name of the definition.
+            logger_definition_id (str): The ID of the logger definition.
+            name (str, optional): The name of the definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -4980,8 +4980,8 @@ class AsyncGreengrassClient:
         """Updates a resource definition.
 
         Args:
-            name: The name of the definition.
-            resource_definition_id: The ID of the resource definition.
+            name (str, optional): The name of the definition.
+            resource_definition_id (str): The ID of the resource definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -5030,8 +5030,8 @@ class AsyncGreengrassClient:
         """Updates a subscription definition.
 
         Args:
-            name: The name of the definition.
-            subscription_definition_id: The ID of the subscription definition.
+            name (str, optional): The name of the definition.
+            subscription_definition_id (str): The ID of the subscription definition.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.
@@ -5082,8 +5082,8 @@ class AsyncGreengrassClient:
         """Updates the runtime configuration of a thing.
 
         Args:
-            telemetry_configuration: Configuration for telemetry service.
-            thing_name: The thing name.
+            telemetry_configuration (capo_greengrass.types.telemetry_configuration_update.TelemetryConfigurationUpdate, optional): Configuration for telemetry service.
+            thing_name (str): The thing name.
 
         Raises:
             capo_greengrass.errors.bad_request_exception.BadRequestException: General error information.

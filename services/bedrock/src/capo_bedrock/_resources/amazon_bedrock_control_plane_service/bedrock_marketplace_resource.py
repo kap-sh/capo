@@ -67,12 +67,12 @@ class BedrockMarketplaceResource:
         """<p>Creates an endpoint for a model from Amazon Bedrock Marketplace. The endpoint is hosted by Amazon SageMaker.</p>
 
         Args:
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
-            endpoint_config: <p>The configuration for the endpoint, including the number and type of instances to use.</p>
-            accept_eula: <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
-            endpoint_name: <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
-            tags: <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The configuration for the endpoint, including the number and type of instances to use.</p>
+            accept_eula (bool, optional): <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
+            endpoint_name (str): <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -132,7 +132,7 @@ class BedrockMarketplaceResource:
         """<p>Deletes an endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -181,7 +181,7 @@ class BedrockMarketplaceResource:
         """<p>Deregisters an endpoint for a model from Amazon Bedrock Marketplace. This operation removes the endpoint's association with Amazon Bedrock but does not delete the underlying Amazon SageMaker endpoint.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -231,7 +231,7 @@ class BedrockMarketplaceResource:
         """<p>Retrieves details about a specific endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -286,9 +286,9 @@ class BedrockMarketplaceResource:
         """<p>Lists the endpoints for models from Amazon Bedrock Marketplace in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
-            model_source_equals: <p>If specified, only endpoints for the given model source identifier are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
+            model_source_equals (str, optional): <p>If specified, only endpoints for the given model source identifier are returned.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -342,8 +342,8 @@ class BedrockMarketplaceResource:
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
 
         Args:
-            endpoint_identifier: <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
+            endpoint_identifier (str): <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -398,9 +398,9 @@ class BedrockMarketplaceResource:
         """<p>Updates the configuration of an existing endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
-            endpoint_config: <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -467,12 +467,12 @@ class AsyncBedrockMarketplaceResource:
         """<p>Creates an endpoint for a model from Amazon Bedrock Marketplace. The endpoint is hosted by Amazon SageMaker.</p>
 
         Args:
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
-            endpoint_config: <p>The configuration for the endpoint, including the number and type of instances to use.</p>
-            accept_eula: <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
-            endpoint_name: <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
-            tags: <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that you want to deploy to the endpoint.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The configuration for the endpoint, including the number and type of instances to use.</p>
+            accept_eula (bool, optional): <p>Indicates whether you accept the end-user license agreement (EULA) for the model. Set to <code>true</code> to accept the EULA.</p>
+            endpoint_name (str): <p>The name of the endpoint. This name must be unique within your Amazon Web Services account and region.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to the underlying Amazon SageMaker endpoint. You can use these tags to organize and identify your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -533,7 +533,7 @@ class AsyncBedrockMarketplaceResource:
         """<p>Deletes an endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -583,7 +583,7 @@ class AsyncBedrockMarketplaceResource:
         """<p>Deregisters an endpoint for a model from Amazon Bedrock Marketplace. This operation removes the endpoint's association with Amazon Bedrock but does not delete the underlying Amazon SageMaker endpoint.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to deregister.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -634,7 +634,7 @@ class AsyncBedrockMarketplaceResource:
         """<p>Retrieves details about a specific endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to get information about.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -690,9 +690,9 @@ class AsyncBedrockMarketplaceResource:
         """<p>Lists the endpoints for models from Amazon Bedrock Marketplace in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
-            next_token: <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
-            model_source_equals: <p>If specified, only endpoints for the given model source identifier are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. If more results are available, the operation returns a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next set of results. You receive this token from a previous <code>ListMarketplaceModelEndpoints</code> call.</p>
+            model_source_equals (str, optional): <p>If specified, only endpoints for the given model source identifier are returned.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -747,8 +747,8 @@ class AsyncBedrockMarketplaceResource:
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
 
         Args:
-            endpoint_identifier: <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
-            model_source_identifier: <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
+            endpoint_identifier (str): <p>The ARN of the Amazon SageMaker endpoint you want to register with Amazon Bedrock Marketplace.</p>
+            model_source_identifier (str): <p>The ARN of the model from Amazon Bedrock Marketplace that is deployed on the endpoint.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -804,9 +804,9 @@ class AsyncBedrockMarketplaceResource:
         """<p>Updates the configuration of an existing endpoint for a model from Amazon Bedrock Marketplace.</p>
 
         Args:
-            endpoint_arn: <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
-            endpoint_config: <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
+            endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the endpoint you want to update.</p>
+            endpoint_config (capo_bedrock.types.endpoint_config.EndpointConfig): <p>The new configuration for the endpoint, including the number and type of instances to use.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token is listed as not required because Amazon Web Services SDKs automatically generate it for you and set this parameter. If you're not using the Amazon Web Services SDK or the CLI, you must provide this token or the action will fail.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

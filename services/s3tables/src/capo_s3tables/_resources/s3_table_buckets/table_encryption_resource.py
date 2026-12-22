@@ -42,9 +42,9 @@ class TableEncryptionResource:
         """<p>Gets the encryption configuration for a table.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableEncryption</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket containing the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket containing the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>
@@ -103,9 +103,9 @@ class AsyncTableEncryptionResource:
         """<p>Gets the encryption configuration for a table.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableEncryption</code> permission to use this operation.</p> </dd> </dl>
 
         Args:
-            table_bucket_arn: <p>The Amazon Resource Name (ARN) of the table bucket containing the table.</p>
-            namespace: <p>The namespace associated with the table.</p>
-            name: <p>The name of the table.</p>
+            table_bucket_arn (str): <p>The Amazon Resource Name (ARN) of the table bucket containing the table.</p>
+            namespace (str): <p>The namespace associated with the table.</p>
+            name (str): <p>The name of the table.</p>
 
         Raises:
             capo_s3tables.errors.access_denied_exception.AccessDeniedException: <p>The action cannot be performed because you do not have the required permission.</p>

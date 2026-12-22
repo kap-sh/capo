@@ -292,9 +292,9 @@ class ChimeSDKMessagingClient:
         """<p>Associates a channel flow with a channel. Once associated, all messages to that channel go through channel flow processors. To stop processing, use the <code>DisassociateChannelFlow</code> API.</p> <note> <p>Only administrators or channel moderators can associate a channel flow. The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
-            chime_bearer: <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
+            chime_bearer (str): <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -354,11 +354,11 @@ class ChimeSDKMessagingClient:
         """<p>Adds a specified number of users and bots to a channel. </p>
 
         Args:
-            channel_arn: <p>The ARN of the channel to which you're adding users or bots.</p>
-            type: <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are always returned as part of <code>ListChannelMemberships</code>. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>. Otherwise hidden members are not returned. This is only supported by moderators.</p>
-            member_arns: <p>The ARNs of the members you want to add to the channel. Only <code>AppInstanceUsers</code> and <code>AppInstanceBots</code> can be added as a channel member.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request. </p> <note> <p>Only required when creating membership in a SubChannel for a moderator in an elastic channel.</p> </note>
+            channel_arn (str): <p>The ARN of the channel to which you're adding users or bots.</p>
+            type (capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType, optional): <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are always returned as part of <code>ListChannelMemberships</code>. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>. Otherwise hidden members are not returned. This is only supported by moderators.</p>
+            member_arns (list[str]): <p>The ARNs of the members you want to add to the channel. Only <code>AppInstanceUsers</code> and <code>AppInstanceBots</code> can be added as a channel member.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request. </p> <note> <p>Only required when creating membership in a SubChannel for a moderator in an elastic channel.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -435,10 +435,10 @@ class ChimeSDKMessagingClient:
         """<p>Calls back Amazon Chime SDK messaging with a processing response message. This should be invoked from the processor Lambda. This is a developer API.</p> <p>You can return one of the following processing responses:</p> <ul> <li> <p>Update message content or metadata</p> </li> <li> <p>Deny a message</p> </li> <li> <p>Make no changes to the message</p> </li> </ul>
 
         Args:
-            callback_id: <p>The identifier passed to the processor by the service when invoked. Use the identifier to call back the service.</p>
-            channel_arn: <p>The ARN of the channel.</p>
-            delete_resource: <p>When a processor determines that a message needs to be <code>DENIED</code>, pass this parameter with a value of true.</p>
-            channel_message: <p>Stores information about the processed message.</p>
+            callback_id (str, optional): <p>The identifier passed to the processor by the service when invoked. Use the identifier to call back the service.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            delete_resource (bool, optional): <p>When a processor determines that a message needs to be <code>DENIED</code>, pass this parameter with a value of true.</p>
+            channel_message (capo_chime_sdk_messaging.types.channel_message_callback.ChannelMessageCallback): <p>Stores information about the processed message.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -533,19 +533,19 @@ class ChimeSDKMessagingClient:
         """<p>Creates a channel to which you can add users and send messages.</p> <p> <b>Restriction</b>: You can't change a channel's privacy.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            app_instance_arn: <p>The ARN of the channel request.</p>
-            name: <p>The name of the channel.</p>
-            mode: <p>The channel mode: <code>UNRESTRICTED</code> or <code>RESTRICTED</code>. Administrators, moderators, and channel members can add themselves and other members to unrestricted channels. Only administrators and moderators can add members to restricted channels.</p>
-            privacy: <p>The channel's privacy level: <code>PUBLIC</code> or <code>PRIVATE</code>. Private channels aren't discoverable by users outside the channel. Public channels are discoverable by anyone in the <code>AppInstance</code>.</p>
-            metadata: <p>The metadata of the creation request. Limited to 1KB and UTF-8.</p>
-            client_request_token: <p>The client token for the request. An <code>Idempotency</code> token.</p>
-            tags: <p>The tags for the creation request.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            channel_id: <p>An ID for the channel being created. If you do not specify an ID, a UUID will be created for the channel.</p>
-            member_arns: <p>The ARNs of the channel members in the request.</p>
-            moderator_arns: <p>The ARNs of the channel moderators in the request.</p>
-            elastic_channel_configuration: <p>The attributes required to configure and create an elastic channel. An elastic channel can support a maximum of 1-million users, excluding moderators.</p>
-            expiration_settings: <p>Settings that control the interval after which the channel is automatically deleted.</p>
+            app_instance_arn (str): <p>The ARN of the channel request.</p>
+            name (str): <p>The name of the channel.</p>
+            mode (capo_chime_sdk_messaging.types.channel_mode.ChannelMode, optional): <p>The channel mode: <code>UNRESTRICTED</code> or <code>RESTRICTED</code>. Administrators, moderators, and channel members can add themselves and other members to unrestricted channels. Only administrators and moderators can add members to restricted channels.</p>
+            privacy (capo_chime_sdk_messaging.types.channel_privacy.ChannelPrivacy, optional): <p>The channel's privacy level: <code>PUBLIC</code> or <code>PRIVATE</code>. Private channels aren't discoverable by users outside the channel. Public channels are discoverable by anyone in the <code>AppInstance</code>.</p>
+            metadata (str, optional): <p>The metadata of the creation request. Limited to 1KB and UTF-8.</p>
+            client_request_token (str, optional): <p>The client token for the request. An <code>Idempotency</code> token.</p>
+            tags (list[capo_chime_sdk_messaging.types.tag.Tag], optional): <p>The tags for the creation request.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_id (str, optional): <p>An ID for the channel being created. If you do not specify an ID, a UUID will be created for the channel.</p>
+            member_arns (list[str], optional): <p>The ARNs of the channel members in the request.</p>
+            moderator_arns (list[str], optional): <p>The ARNs of the channel moderators in the request.</p>
+            elastic_channel_configuration (capo_chime_sdk_messaging.types.elastic_channel_configuration.ElasticChannelConfiguration, optional): <p>The attributes required to configure and create an elastic channel. An elastic channel can support a maximum of 1-million users, excluding moderators.</p>
+            expiration_settings (capo_chime_sdk_messaging.types.expiration_settings.ExpirationSettings, optional): <p>Settings that control the interval after which the channel is automatically deleted.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -634,9 +634,9 @@ class ChimeSDKMessagingClient:
         """<p>Permanently bans a member from a channel. Moderators can't add banned members to a channel. To undo a ban, you first have to <code>DeleteChannelBan</code>, and then <code>CreateChannelMembership</code>. Bans are cleaned up when you delete users or channels.</p> <p>If you ban a user who is already part of a channel, that user is automatically kicked from the channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the ban request.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member being banned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the ban request.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member being banned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -706,11 +706,11 @@ class ChimeSDKMessagingClient:
         """<p>Creates a channel flow, a container for processors. Processors are AWS Lambda functions that perform actions on chat messages, such as stripping out profanity. You can associate channel flows with channels, and the processors in the channel flow then take action on all messages sent to that channel. This is a developer API.</p> <p>Channel flows process the following items:</p> <ol> <li> <p>New and updated messages</p> </li> <li> <p>Persistent and non-persistent messages</p> </li> <li> <p>The Standard message type</p> </li> </ol> <note> <p>Channel flows don't process Control or System messages. For more information about the message types provided by Chime SDK messaging, refer to <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/using-the-messaging-sdk.html#msg-types">Message types</a> in the <i>Amazon Chime developer guide</i>.</p> </note>
 
         Args:
-            app_instance_arn: <p>The ARN of the channel flow request.</p>
-            processors: <p>Information about the processor Lambda functions.</p>
-            name: <p>The name of the channel flow.</p>
-            tags: <p>The tags for the creation request.</p>
-            client_request_token: <p>The client token for the request. An Idempotency token.</p>
+            app_instance_arn (str): <p>The ARN of the channel flow request.</p>
+            processors (list[capo_chime_sdk_messaging.types.processor.Processor]): <p>Information about the processor Lambda functions.</p>
+            name (str): <p>The name of the channel flow.</p>
+            tags (list[capo_chime_sdk_messaging.types.tag.Tag], optional): <p>The tags for the creation request.</p>
+            client_request_token (str, optional): <p>The client token for the request. An Idempotency token.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -785,11 +785,11 @@ class ChimeSDKMessagingClient:
         """<p>Adds a member to a channel. The <code>InvitedBy</code> field in <code>ChannelMembership</code> is derived from the request header. A channel member can:</p> <ul> <li> <p>List messages</p> </li> <li> <p>Send messages</p> </li> <li> <p>Receive messages</p> </li> <li> <p>Edit their own messages</p> </li> <li> <p>Leave the channel</p> </li> </ul> <p>Privacy settings impact this action as follows:</p> <ul> <li> <p>Public Channels: You do not need to be a member to list messages, but you must be a member to send messages.</p> </li> <li> <p>Private Channels: You must be a member to list or send messages.</p> </li> </ul> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUserArn</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel to which you're adding users.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member you want to add to the channel.</p>
-            type: <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are always returned as part of <code>ListChannelMemberships</code>. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>. Otherwise hidden members are not returned. This is only supported by moderators.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when creating membership in a SubChannel for a moderator in an elastic channel.</p> </note>
+            channel_arn (str): <p>The ARN of the channel to which you're adding users.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member you want to add to the channel.</p>
+            type (capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType): <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are always returned as part of <code>ListChannelMemberships</code>. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>. Otherwise hidden members are not returned. This is only supported by moderators.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when creating membership in a SubChannel for a moderator in an elastic channel.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -859,9 +859,9 @@ class ChimeSDKMessagingClient:
         """<p>Creates a new <code>ChannelModerator</code>. A channel moderator can:</p> <ul> <li> <p>Add and remove other members of the channel.</p> </li> <li> <p>Add and remove other moderators of the channel.</p> </li> <li> <p>Add and remove user bans for the channel.</p> </li> <li> <p>Redact messages in the channel.</p> </li> <li> <p>List messages in the channel.</p> </li> </ul> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code>of the user that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            channel_moderator_arn: <p>The <code>AppInstanceUserArn</code> of the moderator.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            channel_moderator_arn (str): <p>The <code>AppInstanceUserArn</code> of the moderator.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -926,8 +926,8 @@ class ChimeSDKMessagingClient:
         """<p>Immediately makes a channel and its memberships inaccessible and marks them for deletion. This is an irreversible process.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUserArn</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel being deleted.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel being deleted.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -979,9 +979,9 @@ class ChimeSDKMessagingClient:
         """<p>Removes a member from a channel's ban list.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel from which the <code>AppInstanceUser</code> was banned.</p>
-            member_arn: <p>The ARN of the <code>AppInstanceUser</code> that you want to reinstate.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel from which the <code>AppInstanceUser</code> was banned.</p>
+            member_arn (str): <p>The ARN of the <code>AppInstanceUser</code> that you want to reinstate.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1031,7 +1031,7 @@ class ChimeSDKMessagingClient:
         """<p>Deletes a channel flow, an irreversible process. This is a developer API.</p> <note> <p> This API works only when the channel flow is not associated with any channel. To get a list of all channels that a channel flow is associated with, use the <code>ListChannelsAssociatedWithChannelFlow</code> API. Use the <code>DisassociateChannelFlow</code> API to disassociate a channel flow from all channels. </p> </note>
 
         Args:
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1085,10 +1085,10 @@ class ChimeSDKMessagingClient:
         """<p>Removes a member from a channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the <code>AppInstanceUserArn</code> of the user that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel from which you want to remove the user.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member that you're removing from the channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only for use by moderators.</p> </note>
+            channel_arn (str): <p>The ARN of the channel from which you want to remove the user.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member that you're removing from the channel.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only for use by moderators.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1146,10 +1146,10 @@ class ChimeSDKMessagingClient:
         """<p>Deletes a channel message. Only admins can perform this action. Deletion makes messages inaccessible immediately. A background process deletes any revisions created by <code>UpdateChannelMessage</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            message_id: <p>The ID of the message being deleted.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when deleting messages in a SubChannel that the user belongs to.</p> </note>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            message_id (str): <p>The ID of the message being deleted.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when deleting messages in a SubChannel that the user belongs to.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1203,9 +1203,9 @@ class ChimeSDKMessagingClient:
         """<p>Deletes a channel moderator.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            channel_moderator_arn: <p>The <code>AppInstanceUserArn</code> of the moderator being deleted.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            channel_moderator_arn (str): <p>The <code>AppInstanceUserArn</code> of the moderator being deleted.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1255,7 +1255,7 @@ class ChimeSDKMessagingClient:
         """<p>Deletes the streaming configurations for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
 
         Args:
-            app_instance_arn: <p>The ARN of the streaming configurations being deleted.</p>
+            app_instance_arn (str): <p>The ARN of the streaming configurations being deleted.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1304,8 +1304,8 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a channel in an Amazon Chime <code>AppInstance</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1368,9 +1368,9 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a channel ban.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel from which the user is banned.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member being banned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel from which the user is banned.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member being banned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1433,7 +1433,7 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a channel flow in an Amazon Chime <code>AppInstance</code>. This is a developer API.</p>
 
         Args:
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1498,10 +1498,10 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a user's channel membership.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request. The response contains an <code>ElasticChannelConfiguration</code> object.</p> <note> <p>Only required to get a user’s SubChannel membership details.</p> </note>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request. The response contains an <code>ElasticChannelConfiguration</code> object.</p> <note> <p>Only required to get a user’s SubChannel membership details.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1568,9 +1568,9 @@ class ChimeSDKMessagingClient:
         """<p> Returns the details of a channel based on the membership of the specified <code>AppInstanceUser</code> or <code>AppInstanceBot</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel to which the user belongs.</p>
-            app_instance_user_arn: <p>The ARN of the user or bot in a channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel to which the user belongs.</p>
+            app_instance_user_arn (str): <p>The ARN of the user or bot in a channel.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1637,9 +1637,9 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a channel moderated by the specified <code>AppInstanceUser</code> or <code>AppInstanceBot</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the moderated channel.</p>
-            app_instance_user_arn: <p>The ARN of the user or bot in the moderated channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the moderated channel.</p>
+            app_instance_user_arn (str): <p>The ARN of the user or bot in the moderated channel.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1706,9 +1706,9 @@ class ChimeSDKMessagingClient:
         """<p>Returns the full details of a single ChannelModerator.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the <code>AppInstanceUserArn</code> of the user that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            channel_moderator_arn: <p>The <code>AppInstanceUserArn</code> of the channel moderator.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            channel_moderator_arn (str): <p>The <code>AppInstanceUserArn</code> of the channel moderator.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1773,9 +1773,9 @@ class ChimeSDKMessagingClient:
         """<p>Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor.</p> <note> <p>Only administrators or channel moderators can disassociate a channel flow.</p> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
-            chime_bearer: <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
+            chime_bearer (str): <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1829,9 +1829,9 @@ class ChimeSDKMessagingClient:
         """<p>Gets the membership preferences of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> for the specified channel. A user or a bot must be a member of the channel and own the membership in order to retrieve membership preferences. Users or bots in the <code>AppInstanceAdmin</code> and channel moderator roles can't retrieve preferences for other users or bots. Banned users or bots can't retrieve membership preferences for the channel from which they are banned.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            member_arn: <p>The <code>AppInstanceUserArn</code> of the member retrieving the preferences.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            member_arn (str): <p>The <code>AppInstanceUserArn</code> of the member retrieving the preferences.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1900,10 +1900,10 @@ class ChimeSDKMessagingClient:
         """<p>Gets the full details of a channel message.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            message_id: <p>The ID of the message.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when getting messages in a SubChannel that the user belongs to.</p> </note>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            message_id (str): <p>The ID of the message.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when getting messages in a SubChannel that the user belongs to.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -1973,10 +1973,10 @@ class ChimeSDKMessagingClient:
         """<p>Gets message status for a specified <code>messageId</code>. Use this API to determine the intermediate status of messages going through channel flow processing. The API provides an alternative to retrieving message status if the event was not received because a client wasn't connected to a websocket. </p> <p>Messages can have any one of these statuses.</p> <dl> <dt>SENT</dt> <dd> <p>Message processed successfully</p> </dd> <dt>PENDING</dt> <dd> <p>Ongoing processing</p> </dd> <dt>FAILED</dt> <dd> <p>Processing failed</p> </dd> <dt>DENIED</dt> <dd> <p>Message denied by the processor</p> </dd> </dl> <note> <ul> <li> <p>This API does not return statuses for denied messages, because we don't store them once the processor denies them. </p> </li> <li> <p>Only the message sender can invoke this API.</p> </li> <li> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </li> </ul> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel</p>
-            message_id: <p>The ID of the message.</p>
-            chime_bearer: <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when getting message status in a SubChannel that the user belongs to.</p> </note>
+            channel_arn (str): <p>The ARN of the channel</p>
+            message_id (str): <p>The ID of the message.</p>
+            chime_bearer (str): <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when getting message status in a SubChannel that the user belongs to.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2032,7 +2032,7 @@ class ChimeSDKMessagingClient:
         """<p>The details of the endpoint for the messaging session.</p>
 
         Args:
-            network_type: <p>The type of network for the messaging session endpoint. Either IPv4 only or dual-stack (IPv4 and IPv6).</p>
+            network_type (capo_chime_sdk_messaging.types.network_type.NetworkType, optional): <p>The type of network for the messaging session endpoint. Either IPv4 only or dual-stack (IPv4 and IPv6).</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.forbidden_exception.ForbiddenException: <p>The client is permanently forbidden from making the request.</p>
@@ -2081,7 +2081,7 @@ class ChimeSDKMessagingClient:
         """<p>Retrieves the data streaming configuration for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
 
         Args:
-            app_instance_arn: <p>The ARN of the streaming configurations.</p>
+            app_instance_arn (str): <p>The ARN of the streaming configurations.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2139,10 +2139,10 @@ class ChimeSDKMessagingClient:
         """<p>Lists all the users and bots banned from a particular channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            max_results: <p>The maximum number of bans that you want returned.</p>
-            next_token: <p>The token passed by previous API calls until all requested bans are returned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            max_results (int, optional): <p>The maximum number of bans that you want returned.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested bans are returned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2254,9 +2254,9 @@ class ChimeSDKMessagingClient:
         """<p>Returns a paginated lists of all the channel flows created under a single Chime. This is a developer API.</p>
 
         Args:
-            app_instance_arn: <p>The ARN of the app instance.</p>
-            max_results: <p>The maximum number of channel flows that you want to return.</p>
-            next_token: <p>The token passed by previous API calls until all requested channel flows are returned.</p>
+            app_instance_arn (str): <p>The ARN of the app instance.</p>
+            max_results (int, optional): <p>The maximum number of channel flows that you want to return.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested channel flows are returned.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2372,12 +2372,12 @@ class ChimeSDKMessagingClient:
         """<p>Lists all channel memberships in a channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note> <p>If you want to list the channels to which a specific app instance user belongs, see the <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ListChannelMembershipsForAppInstanceUser.html">ListChannelMembershipsForAppInstanceUser</a> API.</p>
 
         Args:
-            channel_arn: <p>The maximum number of channel memberships that you want returned.</p>
-            type: <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are returned as part of <code>ListChannelMemberships</code> if no type is specified. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>.</p>
-            max_results: <p>The maximum number of channel memberships that you want returned.</p>
-            next_token: <p>The token passed by previous API calls until all requested channel memberships are returned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when listing a user's memberships in a particular sub-channel of an elastic channel.</p> </note>
+            channel_arn (str): <p>The maximum number of channel memberships that you want returned.</p>
+            type (capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType, optional): <p>The membership type of a user, <code>DEFAULT</code> or <code>HIDDEN</code>. Default members are returned as part of <code>ListChannelMemberships</code> if no type is specified. Hidden members are only returned if the type filter in <code>ListChannelMemberships</code> equals <code>HIDDEN</code>.</p>
+            max_results (int, optional): <p>The maximum number of channel memberships that you want returned.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested channel memberships are returned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when listing a user's memberships in a particular sub-channel of an elastic channel.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2504,10 +2504,10 @@ class ChimeSDKMessagingClient:
         """<p> Lists all channels that an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> is a part of. Only an <code>AppInstanceAdmin</code> can call the API with a user ARN that is not their own. </p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            app_instance_user_arn: <p>The ARN of the user or bot.</p>
-            max_results: <p>The maximum number of users that you want returned.</p>
-            next_token: <p>The token returned from previous API requests until the number of channel memberships is reached.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            app_instance_user_arn (str, optional): <p>The ARN of the user or bot.</p>
+            max_results (int, optional): <p>The maximum number of users that you want returned.</p>
+            next_token (str, optional): <p>The token returned from previous API requests until the number of channel memberships is reached.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2635,14 +2635,14 @@ class ChimeSDKMessagingClient:
         """<p>List all the messages in a channel. Returns a paginated list of <code>ChannelMessages</code>. By default, sorted by creation timestamp in descending order.</p> <note> <p>Redacted messages appear in the results as empty, since they are only redacted, not deleted. Deleted messages do not appear in the results. This action always returns the latest version of an edited message.</p> <p>Also, the <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            sort_order: <p>The order in which you want messages sorted. Default is Descending, based on time created.</p>
-            not_before: <p>The initial or starting time stamp for your requested messages.</p>
-            not_after: <p>The final or ending time stamp for your requested messages.</p>
-            max_results: <p>The maximum number of messages that you want returned.</p>
-            next_token: <p>The token passed by previous API calls until all requested messages are returned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when listing the messages in a SubChannel that the user belongs to.</p> </note>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            sort_order (capo_chime_sdk_messaging.types.sort_order.SortOrder, optional): <p>The order in which you want messages sorted. Default is Descending, based on time created.</p>
+            not_before (datetime.datetime, optional): <p>The initial or starting time stamp for your requested messages.</p>
+            not_after (datetime.datetime, optional): <p>The final or ending time stamp for your requested messages.</p>
+            max_results (int, optional): <p>The maximum number of messages that you want returned.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested messages are returned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when listing the messages in a SubChannel that the user belongs to.</p> </note>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2779,10 +2779,10 @@ class ChimeSDKMessagingClient:
         """<p>Lists all the moderators for a channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            max_results: <p>The maximum number of moderators that you want returned.</p>
-            next_token: <p>The token passed by previous API calls until all requested moderators are returned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            max_results (int, optional): <p>The maximum number of moderators that you want returned.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested moderators are returned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -2898,11 +2898,11 @@ class ChimeSDKMessagingClient:
         """<p>Lists all Channels created under a single Chime App as a paginated list. You can specify filters to narrow results.</p> <p class="title"> <b>Functionality & restrictions</b> </p> <ul> <li> <p>Use privacy = <code>PUBLIC</code> to retrieve all public channels in the account.</p> </li> <li> <p>Only an <code>AppInstanceAdmin</code> can set privacy = <code>PRIVATE</code> to list the private channels in an account.</p> </li> </ul> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            app_instance_arn: <p>The ARN of the <code>AppInstance</code>.</p>
-            privacy: <p>The privacy setting. <code>PUBLIC</code> retrieves all the public channels. <code>PRIVATE</code> retrieves private channels. Only an <code>AppInstanceAdmin</code> can retrieve private channels. </p>
-            max_results: <p>The maximum number of channels that you want to return.</p>
-            next_token: <p>The token passed by previous API calls until all requested channels are returned.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            app_instance_arn (str): <p>The ARN of the <code>AppInstance</code>.</p>
+            privacy (capo_chime_sdk_messaging.types.channel_privacy.ChannelPrivacy, optional): <p>The privacy setting. <code>PUBLIC</code> retrieves all the public channels. <code>PRIVATE</code> retrieves private channels. Only an <code>AppInstanceAdmin</code> can retrieve private channels. </p>
+            max_results (int, optional): <p>The maximum number of channels that you want to return.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested channels are returned.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3022,9 +3022,9 @@ class ChimeSDKMessagingClient:
         """<p>Lists all channels associated with a specified channel flow. You can associate a channel flow with multiple channels, but you can only associate a channel with one channel flow. This is a developer API.</p>
 
         Args:
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
-            max_results: <p>The maximum number of channels that you want to return.</p>
-            next_token: <p>The token passed by previous API calls until all requested channels are returned.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
+            max_results (int, optional): <p>The maximum number of channels that you want to return.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested channels are returned.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3136,10 +3136,10 @@ class ChimeSDKMessagingClient:
         """<p>A list of the channels moderated by an <code>AppInstanceUser</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            app_instance_user_arn: <p>The ARN of the user or bot in the moderated channel.</p>
-            max_results: <p>The maximum number of channels in the request.</p>
-            next_token: <p>The token returned from previous API requests until the number of channels moderated by the user is reached.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            app_instance_user_arn (str, optional): <p>The ARN of the user or bot in the moderated channel.</p>
+            max_results (int, optional): <p>The maximum number of channels in the request.</p>
+            next_token (str, optional): <p>The token returned from previous API requests until the number of channels moderated by the user is reached.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3255,10 +3255,10 @@ class ChimeSDKMessagingClient:
         """<p>Lists all the SubChannels in an elastic channel when given a channel ID. Available only to the app instance admins and channel moderators of elastic channels.</p>
 
         Args:
-            channel_arn: <p>The ARN of elastic channel.</p>
-            chime_bearer: <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
-            max_results: <p>The maximum number of sub-channels that you want to return.</p>
-            next_token: <p>The token passed by previous API calls until all requested sub-channels are returned.</p>
+            channel_arn (str): <p>The ARN of elastic channel.</p>
+            chime_bearer (str): <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
+            max_results (int, optional): <p>The maximum number of sub-channels that you want to return.</p>
+            next_token (str, optional): <p>The token passed by previous API calls until all requested sub-channels are returned.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3364,7 +3364,7 @@ class ChimeSDKMessagingClient:
         """<p>Lists the tags applied to an Amazon Chime SDK messaging resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3430,9 +3430,9 @@ class ChimeSDKMessagingClient:
         """<p>Sets the number of days before the channel is automatically deleted.</p> <note> <ul> <li> <p>A background process deletes expired channels within 6 hours of expiration. Actual deletion times may vary.</p> </li> <li> <p>Expired channels that have not yet been deleted appear as active, and you can update their expiration settings. The system honors the new settings.</p> </li> <li> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </li> </ul> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            expiration_settings: <p>Settings that control the interval after which a channel is deleted.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            chime_bearer (str, optional): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            expiration_settings (capo_chime_sdk_messaging.types.expiration_settings.ExpirationSettings, optional): <p>Settings that control the interval after which a channel is deleted.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3490,10 +3490,10 @@ class ChimeSDKMessagingClient:
         """<p>Sets the membership preferences of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> for the specified channel. The user or bot must be a member of the channel. Only the user or bot who owns the membership can set preferences. Users or bots in the <code>AppInstanceAdmin</code> and channel moderator roles can't set preferences for other users. Banned users or bots can't set membership preferences for the channel from which they are banned.</p> <note> <p>The x-amz-chime-bearer request header is mandatory. Use the ARN of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            member_arn: <p>The ARN of the member setting the preferences.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            preferences: <p>The channel membership preferences of an <code>AppInstanceUser</code> .</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            member_arn (str): <p>The ARN of the member setting the preferences.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            preferences (capo_chime_sdk_messaging.types.channel_membership_preferences.ChannelMembershipPreferences): <p>The channel membership preferences of an <code>AppInstanceUser</code> .</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3571,8 +3571,8 @@ class ChimeSDKMessagingClient:
         """<p>Sets the data streaming configuration for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
 
         Args:
-            app_instance_arn: <p>The ARN of the streaming configuration.</p>
-            streaming_configurations: <p>The streaming configurations.</p>
+            app_instance_arn (str): <p>The ARN of the streaming configuration.</p>
+            streaming_configurations (list[capo_chime_sdk_messaging.types.streaming_configuration.StreamingConfiguration]): <p>The streaming configurations.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3630,10 +3630,10 @@ class ChimeSDKMessagingClient:
         """<p>Redacts message content and metadata. The message exists in the back end, but the action returns null content, and the state shows as redacted.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel containing the messages that you want to redact.</p>
-            message_id: <p>The ID of the message being redacted.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p>
+            channel_arn (str): <p>The ARN of the channel containing the messages that you want to redact.</p>
+            message_id (str): <p>The ID of the message being redacted.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3699,10 +3699,10 @@ class ChimeSDKMessagingClient:
         """<p>Allows the <code>ChimeBearer</code> to search channels by channel members. Users or bots can search across the channels that they belong to. Users in the <code>AppInstanceAdmin</code> role can search across all channels.</p> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> <note> <p>This operation isn't supported for <code>AppInstanceUsers</code> with a large number of memberships.</p> </note>
 
         Args:
-            chime_bearer: <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
-            fields: <p>A list of the <code>Field</code> objects in the channel being searched.</p>
-            max_results: <p>The maximum number of channels that you want returned.</p>
-            next_token: <p>The token returned from previous API requests until the number of channels is reached.</p>
+            chime_bearer (str, optional): <p>The <code>AppInstanceUserArn</code> of the user making the API call.</p>
+            fields (list[capo_chime_sdk_messaging.types.search_field.SearchField]): <p>A list of the <code>Field</code> objects in the channel being searched.</p>
+            max_results (int, optional): <p>The maximum number of channels that you want returned.</p>
+            next_token (str, optional): <p>The token returned from previous API requests until the number of channels is reached.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3836,18 +3836,18 @@ class ChimeSDKMessagingClient:
         """<p>Sends a message to a particular channel that the member is a part of.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> <p>Also, <code>STANDARD</code> messages can be up to 4KB in size and contain metadata. Metadata is arbitrary, and you can use it in a variety of ways, such as containing a link to an attachment.</p> <p> <code>CONTROL</code> messages are limited to 30 bytes and do not contain metadata.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            content: <p>The content of the channel message.</p>
-            type: <p>The type of message, <code>STANDARD</code> or <code>CONTROL</code>.</p> <p> <code>STANDARD</code> messages can be up to 4KB in size and contain metadata. Metadata is arbitrary, and you can use it in a variety of ways, such as containing a link to an attachment.</p> <p> <code>CONTROL</code> messages are limited to 30 bytes and do not contain metadata.</p>
-            persistence: <p>Boolean that controls whether the message is persisted on the back end. Required.</p>
-            metadata: <p>The optional metadata for each message.</p>
-            client_request_token: <p>The <code>Idempotency</code> token for each client request.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            push_notification: <p>The push notification configuration of the message.</p>
-            message_attributes: <p>The attributes for the message, used for message filtering along with a <code>FilterRule</code> defined in the <code>PushNotificationPreferences</code>.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p>
-            content_type: <p>The content type of the channel message.</p>
-            target: <p>The target of a message. Must be a member of the channel, such as another user, a bot, or the sender. Only the target and the sender can view targeted messages. Only users who can see targeted messages can take actions on them. However, administrators can delete targeted messages that they can’t see. </p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            content (str): <p>The content of the channel message.</p>
+            type (capo_chime_sdk_messaging.types.channel_message_type.ChannelMessageType): <p>The type of message, <code>STANDARD</code> or <code>CONTROL</code>.</p> <p> <code>STANDARD</code> messages can be up to 4KB in size and contain metadata. Metadata is arbitrary, and you can use it in a variety of ways, such as containing a link to an attachment.</p> <p> <code>CONTROL</code> messages are limited to 30 bytes and do not contain metadata.</p>
+            persistence (capo_chime_sdk_messaging.types.channel_message_persistence_type.ChannelMessagePersistenceType): <p>Boolean that controls whether the message is persisted on the back end. Required.</p>
+            metadata (str, optional): <p>The optional metadata for each message.</p>
+            client_request_token (str, optional): <p>The <code>Idempotency</code> token for each client request.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            push_notification (capo_chime_sdk_messaging.types.push_notification_configuration.PushNotificationConfiguration, optional): <p>The push notification configuration of the message.</p>
+            message_attributes (dict[str, capo_chime_sdk_messaging.types.message_attribute_value.MessageAttributeValue], optional): <p>The attributes for the message, used for message filtering along with a <code>FilterRule</code> defined in the <code>PushNotificationPreferences</code>.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p>
+            content_type (str, optional): <p>The content type of the channel message.</p>
+            target (list[capo_chime_sdk_messaging.types.target.Target], optional): <p>The target of a message. Must be a member of the channel, such as another user, a bot, or the sender. Only the target and the sender can view targeted messages. Only users who can see targeted messages can take actions on them. However, administrators can delete targeted messages that they can’t see. </p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3928,8 +3928,8 @@ class ChimeSDKMessagingClient:
         """<p>Applies the specified tags to the specified Amazon Chime SDK messaging resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tags: <p>The tag key-value pairs.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tags (list[capo_chime_sdk_messaging.types.tag.Tag]): <p>The tag key-value pairs.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -3990,8 +3990,8 @@ class ChimeSDKMessagingClient:
         """<p>Removes the specified tags from the specified Amazon Chime SDK messaging resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4060,11 +4060,11 @@ class ChimeSDKMessagingClient:
         """<p>Update a channel's attributes.</p> <p> <b>Restriction</b>: You can't change a channel's privacy. </p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            name: <p>The name of the channel.</p>
-            mode: <p>The mode of the update request.</p>
-            metadata: <p>The metadata for the update request.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            name (str, optional): <p>The name of the channel.</p>
+            mode (capo_chime_sdk_messaging.types.channel_mode.ChannelMode, optional): <p>The mode of the update request.</p>
+            metadata (str, optional): <p>The metadata for the update request.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4136,9 +4136,9 @@ class ChimeSDKMessagingClient:
         """<p>Updates channel flow attributes. This is a developer API.</p>
 
         Args:
-            channel_flow_arn: <p>The ARN of the channel flow.</p>
-            processors: <p>Information about the processor Lambda functions </p>
-            name: <p>The name of the channel flow.</p>
+            channel_flow_arn (str): <p>The ARN of the channel flow.</p>
+            processors (list[capo_chime_sdk_messaging.types.processor.Processor]): <p>Information about the processor Lambda functions </p>
+            name (str): <p>The name of the channel flow.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4211,13 +4211,13 @@ class ChimeSDKMessagingClient:
         """<p>Updates the content of a message.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            message_id: <p>The ID string of the message being updated.</p>
-            content: <p>The content of the channel message. </p>
-            metadata: <p>The metadata of the message being updated.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
-            sub_channel_id: <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when updating messages in a SubChannel that the user belongs to.</p> </note>
-            content_type: <p>The content type of the channel message.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            message_id (str): <p>The ID string of the message being updated.</p>
+            content (str): <p>The content of the channel message. </p>
+            metadata (str, optional): <p>The metadata of the message being updated.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            sub_channel_id (str, optional): <p>The ID of the SubChannel in the request.</p> <note> <p>Only required when updating messages in a SubChannel that the user belongs to.</p> </note>
+            content_type (str, optional): <p>The content type of the channel message.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>
@@ -4288,8 +4288,8 @@ class ChimeSDKMessagingClient:
         """<p>The details of the time when a user last read messages in a channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
 
         Args:
-            channel_arn: <p>The ARN of the channel.</p>
-            chime_bearer: <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
+            channel_arn (str): <p>The ARN of the channel.</p>
+            chime_bearer (str): <p>The ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call.</p>
 
         Raises:
             capo_chime_sdk_messaging.errors.bad_request_exception.BadRequestException: <p>The input parameters don't match the service's restrictions.</p>

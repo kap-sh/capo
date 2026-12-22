@@ -93,18 +93,18 @@ class PricingRule:
         """<p> Creates a pricing rule can be associated to a pricing plan, or a set of pricing plans. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The pricing rule name. The names must be unique to each pricing rule. </p>
-            description: <p> The pricing rule description. </p>
-            scope: <p> The scope of pricing rule that indicates if it's globally applicable, or it's service-specific. </p>
-            type: <p> The type of pricing rule. </p>
-            modifier_percentage: <p>A percentage modifier that's applied on the public pricing rates. Your entry will be rounded to the nearest 2 decimal places.</p>
-            service: <p> If the <code>Scope</code> attribute is set to <code>SERVICE</code> or <code>SKU</code>, the attribute indicates which service the <code>PricingRule</code> is applicable for. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a pricing rule. </p>
-            billing_entity: <p> The seller of services provided by Amazon Web Services, their affiliates, or third-party providers selling services via Amazon Web Services Marketplace. </p>
-            tiering: <p> The set of tiering configurations for the pricing rule. </p>
-            usage_type: <p> Usage type is the unit that each service uses to measure the usage of a specific type of resource.</p> <p>If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which usage type the <code>PricingRule</code> is modifying. For example, <code>USW2-BoxUsage:m2.2xlarge</code> describes an<code> M2 High Memory Double Extra Large</code> instance in the US West (Oregon) Region. </p>
-            operation: <p> Operation is the specific Amazon Web Services action covered by this line item. This describes the specific usage of the line item.</p> <p> If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which operation the <code>PricingRule</code> is modifying. For example, a value of <code>RunInstances:0202</code> indicates the operation of running an Amazon EC2 instance.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The pricing rule name. The names must be unique to each pricing rule. </p>
+            description (str, optional): <p> The pricing rule description. </p>
+            scope (capo_billingconductor.types.pricing_rule_scope.PricingRuleScope): <p> The scope of pricing rule that indicates if it's globally applicable, or it's service-specific. </p>
+            type (capo_billingconductor.types.pricing_rule_type.PricingRuleType): <p> The type of pricing rule. </p>
+            modifier_percentage (float, optional): <p>A percentage modifier that's applied on the public pricing rates. Your entry will be rounded to the nearest 2 decimal places.</p>
+            service (str, optional): <p> If the <code>Scope</code> attribute is set to <code>SERVICE</code> or <code>SKU</code>, the attribute indicates which service the <code>PricingRule</code> is applicable for. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a pricing rule. </p>
+            billing_entity (str, optional): <p> The seller of services provided by Amazon Web Services, their affiliates, or third-party providers selling services via Amazon Web Services Marketplace. </p>
+            tiering (capo_billingconductor.types.create_tiering_input.CreateTieringInput, optional): <p> The set of tiering configurations for the pricing rule. </p>
+            usage_type (str, optional): <p> Usage type is the unit that each service uses to measure the usage of a specific type of resource.</p> <p>If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which usage type the <code>PricingRule</code> is modifying. For example, <code>USW2-BoxUsage:m2.2xlarge</code> describes an<code> M2 High Memory Double Extra Large</code> instance in the US West (Oregon) Region. </p>
+            operation (str, optional): <p> Operation is the specific Amazon Web Services action covered by this line item. This describes the specific usage of the line item.</p> <p> If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which operation the <code>PricingRule</code> is modifying. For example, a value of <code>RunInstances:0202</code> indicates the operation of running an Amazon EC2 instance.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -204,12 +204,12 @@ class PricingRule:
         """<p> Updates an existing pricing rule. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the pricing rule to update. </p>
-            name: <p> The new name of the pricing rule. The name must be unique to each pricing rule. </p>
-            description: <p> The new description for the pricing rule. </p>
-            type: <p> The new pricing rule type. </p>
-            modifier_percentage: <p> The new modifier to show pricing plan rates as a percentage. Your entry will be rounded to the nearest 2 decimal places. </p>
-            tiering: <p> The set of tiering configurations for the pricing rule. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the pricing rule to update. </p>
+            name (str, optional): <p> The new name of the pricing rule. The name must be unique to each pricing rule. </p>
+            description (str, optional): <p> The new description for the pricing rule. </p>
+            type (capo_billingconductor.types.pricing_rule_type.PricingRuleType, optional): <p> The new pricing rule type. </p>
+            modifier_percentage (float, optional): <p> The new modifier to show pricing plan rates as a percentage. Your entry will be rounded to the nearest 2 decimal places. </p>
+            tiering (capo_billingconductor.types.update_tiering_input.UpdateTieringInput, optional): <p> The set of tiering configurations for the pricing rule. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -298,7 +298,7 @@ class PricingRule:
         """<p> Deletes the pricing rule that's identified by the input Amazon Resource Name (ARN). </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the pricing rule that you are deleting. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the pricing rule that you are deleting. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -356,10 +356,10 @@ class PricingRule:
         """<p> Describes a pricing rule that can be associated to a pricing plan, or set of pricing plans. </p>
 
         Args:
-            billing_period: <p> The preferred billing period to get the pricing plan. </p>
-            filters: <p> A <code>DescribePricingRuleFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing rules to retrieve pricing rules information. </p>
-            max_results: <p> The maximum number of pricing rules to retrieve. </p>
-            next_token: <p> The pagination token that's used on subsequent call to get pricing rules. </p>
+            billing_period (str, optional): <p> The preferred billing period to get the pricing plan. </p>
+            filters (capo_billingconductor.types.list_pricing_rules_filter.ListPricingRulesFilter, optional): <p> A <code>DescribePricingRuleFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing rules to retrieve pricing rules information. </p>
+            max_results (int, optional): <p> The maximum number of pricing rules to retrieve. </p>
+            next_token (str, optional): <p> The pagination token that's used on subsequent call to get pricing rules. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -432,10 +432,10 @@ class PricingRule:
         """<p> Lists the pricing rules that are associated with a pricing plan. </p>
 
         Args:
-            billing_period: <p> The billing period for which the pricing rule associations are to be listed. </p>
-            pricing_plan_arn: <p> The Amazon Resource Name (ARN) of the pricing plan for which associations are to be listed.</p>
-            max_results: <p>The optional maximum number of pricing rule associations to retrieve.</p>
-            next_token: <p> The optional pagination token returned by a previous call. </p>
+            billing_period (str, optional): <p> The billing period for which the pricing rule associations are to be listed. </p>
+            pricing_plan_arn (str): <p> The Amazon Resource Name (ARN) of the pricing plan for which associations are to be listed.</p>
+            max_results (int, optional): <p>The optional maximum number of pricing rule associations to retrieve.</p>
+            next_token (str, optional): <p> The optional pagination token returned by a previous call. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -519,18 +519,18 @@ class AsyncPricingRule:
         """<p> Creates a pricing rule can be associated to a pricing plan, or a set of pricing plans. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The pricing rule name. The names must be unique to each pricing rule. </p>
-            description: <p> The pricing rule description. </p>
-            scope: <p> The scope of pricing rule that indicates if it's globally applicable, or it's service-specific. </p>
-            type: <p> The type of pricing rule. </p>
-            modifier_percentage: <p>A percentage modifier that's applied on the public pricing rates. Your entry will be rounded to the nearest 2 decimal places.</p>
-            service: <p> If the <code>Scope</code> attribute is set to <code>SERVICE</code> or <code>SKU</code>, the attribute indicates which service the <code>PricingRule</code> is applicable for. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a pricing rule. </p>
-            billing_entity: <p> The seller of services provided by Amazon Web Services, their affiliates, or third-party providers selling services via Amazon Web Services Marketplace. </p>
-            tiering: <p> The set of tiering configurations for the pricing rule. </p>
-            usage_type: <p> Usage type is the unit that each service uses to measure the usage of a specific type of resource.</p> <p>If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which usage type the <code>PricingRule</code> is modifying. For example, <code>USW2-BoxUsage:m2.2xlarge</code> describes an<code> M2 High Memory Double Extra Large</code> instance in the US West (Oregon) Region. </p>
-            operation: <p> Operation is the specific Amazon Web Services action covered by this line item. This describes the specific usage of the line item.</p> <p> If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which operation the <code>PricingRule</code> is modifying. For example, a value of <code>RunInstances:0202</code> indicates the operation of running an Amazon EC2 instance.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The pricing rule name. The names must be unique to each pricing rule. </p>
+            description (str, optional): <p> The pricing rule description. </p>
+            scope (capo_billingconductor.types.pricing_rule_scope.PricingRuleScope): <p> The scope of pricing rule that indicates if it's globally applicable, or it's service-specific. </p>
+            type (capo_billingconductor.types.pricing_rule_type.PricingRuleType): <p> The type of pricing rule. </p>
+            modifier_percentage (float, optional): <p>A percentage modifier that's applied on the public pricing rates. Your entry will be rounded to the nearest 2 decimal places.</p>
+            service (str, optional): <p> If the <code>Scope</code> attribute is set to <code>SERVICE</code> or <code>SKU</code>, the attribute indicates which service the <code>PricingRule</code> is applicable for. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a pricing rule. </p>
+            billing_entity (str, optional): <p> The seller of services provided by Amazon Web Services, their affiliates, or third-party providers selling services via Amazon Web Services Marketplace. </p>
+            tiering (capo_billingconductor.types.create_tiering_input.CreateTieringInput, optional): <p> The set of tiering configurations for the pricing rule. </p>
+            usage_type (str, optional): <p> Usage type is the unit that each service uses to measure the usage of a specific type of resource.</p> <p>If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which usage type the <code>PricingRule</code> is modifying. For example, <code>USW2-BoxUsage:m2.2xlarge</code> describes an<code> M2 High Memory Double Extra Large</code> instance in the US West (Oregon) Region. </p>
+            operation (str, optional): <p> Operation is the specific Amazon Web Services action covered by this line item. This describes the specific usage of the line item.</p> <p> If the <code>Scope</code> attribute is set to <code>SKU</code>, this attribute indicates which operation the <code>PricingRule</code> is modifying. For example, a value of <code>RunInstances:0202</code> indicates the operation of running an Amazon EC2 instance.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -631,12 +631,12 @@ class AsyncPricingRule:
         """<p> Updates an existing pricing rule. </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the pricing rule to update. </p>
-            name: <p> The new name of the pricing rule. The name must be unique to each pricing rule. </p>
-            description: <p> The new description for the pricing rule. </p>
-            type: <p> The new pricing rule type. </p>
-            modifier_percentage: <p> The new modifier to show pricing plan rates as a percentage. Your entry will be rounded to the nearest 2 decimal places. </p>
-            tiering: <p> The set of tiering configurations for the pricing rule. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the pricing rule to update. </p>
+            name (str, optional): <p> The new name of the pricing rule. The name must be unique to each pricing rule. </p>
+            description (str, optional): <p> The new description for the pricing rule. </p>
+            type (capo_billingconductor.types.pricing_rule_type.PricingRuleType, optional): <p> The new pricing rule type. </p>
+            modifier_percentage (float, optional): <p> The new modifier to show pricing plan rates as a percentage. Your entry will be rounded to the nearest 2 decimal places. </p>
+            tiering (capo_billingconductor.types.update_tiering_input.UpdateTieringInput, optional): <p> The set of tiering configurations for the pricing rule. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -726,7 +726,7 @@ class AsyncPricingRule:
         """<p> Deletes the pricing rule that's identified by the input Amazon Resource Name (ARN). </p>
 
         Args:
-            arn: <p> The Amazon Resource Name (ARN) of the pricing rule that you are deleting. </p>
+            arn (str): <p> The Amazon Resource Name (ARN) of the pricing rule that you are deleting. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -785,10 +785,10 @@ class AsyncPricingRule:
         """<p> Describes a pricing rule that can be associated to a pricing plan, or set of pricing plans. </p>
 
         Args:
-            billing_period: <p> The preferred billing period to get the pricing plan. </p>
-            filters: <p> A <code>DescribePricingRuleFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing rules to retrieve pricing rules information. </p>
-            max_results: <p> The maximum number of pricing rules to retrieve. </p>
-            next_token: <p> The pagination token that's used on subsequent call to get pricing rules. </p>
+            billing_period (str, optional): <p> The preferred billing period to get the pricing plan. </p>
+            filters (capo_billingconductor.types.list_pricing_rules_filter.ListPricingRulesFilter, optional): <p> A <code>DescribePricingRuleFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing rules to retrieve pricing rules information. </p>
+            max_results (int, optional): <p> The maximum number of pricing rules to retrieve. </p>
+            next_token (str, optional): <p> The pagination token that's used on subsequent call to get pricing rules. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -862,10 +862,10 @@ class AsyncPricingRule:
         """<p> Lists the pricing rules that are associated with a pricing plan. </p>
 
         Args:
-            billing_period: <p> The billing period for which the pricing rule associations are to be listed. </p>
-            pricing_plan_arn: <p> The Amazon Resource Name (ARN) of the pricing plan for which associations are to be listed.</p>
-            max_results: <p>The optional maximum number of pricing rule associations to retrieve.</p>
-            next_token: <p> The optional pagination token returned by a previous call. </p>
+            billing_period (str, optional): <p> The billing period for which the pricing rule associations are to be listed. </p>
+            pricing_plan_arn (str): <p> The Amazon Resource Name (ARN) of the pricing plan for which associations are to be listed.</p>
+            max_results (int, optional): <p>The optional maximum number of pricing rule associations to retrieve.</p>
+            next_token (str, optional): <p> The optional pagination token returned by a previous call. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

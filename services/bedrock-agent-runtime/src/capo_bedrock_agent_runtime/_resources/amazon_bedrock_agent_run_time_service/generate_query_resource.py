@@ -45,8 +45,8 @@ class GenerateQueryResource:
         """<p>Generates an SQL query from a natural language query. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html">Generate a query for structured data</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            query_generation_input: <p>Specifies information about a natural language query to transform into SQL.</p>
-            transformation_configuration: <p>Specifies configurations for transforming the natural language query into SQL.</p>
+            query_generation_input (capo_bedrock_agent_runtime.types.query_generation_input.QueryGenerationInput): <p>Specifies information about a natural language query to transform into SQL.</p>
+            transformation_configuration (capo_bedrock_agent_runtime.types.transformation_configuration.TransformationConfiguration): <p>Specifies configurations for transforming the natural language query into SQL.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -131,8 +131,8 @@ class AsyncGenerateQueryResource:
         """<p>Generates an SQL query from a natural language query. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html">Generate a query for structured data</a> in the Amazon Bedrock User Guide.</p>
 
         Args:
-            query_generation_input: <p>Specifies information about a natural language query to transform into SQL.</p>
-            transformation_configuration: <p>Specifies configurations for transforming the natural language query into SQL.</p>
+            query_generation_input (capo_bedrock_agent_runtime.types.query_generation_input.QueryGenerationInput): <p>Specifies information about a natural language query to transform into SQL.</p>
+            transformation_configuration (capo_bedrock_agent_runtime.types.transformation_configuration.TransformationConfiguration): <p>Specifies configurations for transforming the natural language query into SQL.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

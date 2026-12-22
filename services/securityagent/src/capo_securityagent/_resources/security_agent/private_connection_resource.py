@@ -55,7 +55,7 @@ class PrivateConnectionResource:
         """<p>Retrieves the details of a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to describe.</p>
+            private_connection_name (str): <p>The name of the private connection to describe.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -104,7 +104,7 @@ class PrivateConnectionResource:
         """<p>Deletes a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to delete.</p>
+            private_connection_name (str): <p>The name of the private connection to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -155,8 +155,8 @@ class PrivateConnectionResource:
         """<p>Lists the private connections in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of private connections to return in a single response.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of private connections to return in a single response.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -208,9 +208,9 @@ class PrivateConnectionResource:
         """<p>Creates a private connection for reaching a self-hosted provider instance over private networking using Amazon VPC Lattice.</p>
 
         Args:
-            private_connection_name: <p>A unique name for the private connection within your account.</p>
-            mode: <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
-            tags: <p>The tags to attach to the private connection.</p>
+            private_connection_name (str): <p>A unique name for the private connection within your account.</p>
+            mode (capo_securityagent.types.private_connection_mode.PrivateConnectionMode): <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -274,8 +274,8 @@ class PrivateConnectionResource:
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to update.</p>
-            certificate: <p>The PEM-encoded certificate chain for the private connection.</p>
+            private_connection_name (str): <p>The name of the private connection to update.</p>
+            certificate (str): <p>The PEM-encoded certificate chain for the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -343,7 +343,7 @@ class AsyncPrivateConnectionResource:
         """<p>Retrieves the details of a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to describe.</p>
+            private_connection_name (str): <p>The name of the private connection to describe.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -393,7 +393,7 @@ class AsyncPrivateConnectionResource:
         """<p>Deletes a private connection.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to delete.</p>
+            private_connection_name (str): <p>The name of the private connection to delete.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -445,8 +445,8 @@ class AsyncPrivateConnectionResource:
         """<p>Lists the private connections in your account.</p>
 
         Args:
-            max_results: <p>The maximum number of private connections to return in a single response.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of private connections to return in a single response.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -499,9 +499,9 @@ class AsyncPrivateConnectionResource:
         """<p>Creates a private connection for reaching a self-hosted provider instance over private networking using Amazon VPC Lattice.</p>
 
         Args:
-            private_connection_name: <p>A unique name for the private connection within your account.</p>
-            mode: <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
-            tags: <p>The tags to attach to the private connection.</p>
+            private_connection_name (str): <p>A unique name for the private connection within your account.</p>
+            mode (capo_securityagent.types.private_connection_mode.PrivateConnectionMode): <p>The configuration for the private connection. Specify either a service-managed or a self-managed mode.</p>
+            tags (dict[str, str], optional): <p>The tags to attach to the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -566,8 +566,8 @@ class AsyncPrivateConnectionResource:
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>
 
         Args:
-            private_connection_name: <p>The name of the private connection to update.</p>
-            certificate: <p>The PEM-encoded certificate chain for the private connection.</p>
+            private_connection_name (str): <p>The name of the private connection to update.</p>
+            certificate (str): <p>The PEM-encoded certificate chain for the private connection.</p>
 
         Raises:
             capo_securityagent.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

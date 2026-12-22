@@ -79,14 +79,14 @@ class DataSourceResource:
         """<p>Connects a knowledge base to a data source. You specify the configuration for the specific data source service in the <code>dataSourceConfiguration</code> field.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to which to add the data source.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>The name of the data source.</p>
-            description: <p>A description of the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
-            server_side_encryption_configuration: <p>Contains details about the server-side encryption for the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to which to add the data source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>The name of the data source.</p>
+            description (str, optional): <p>A description of the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about the server-side encryption for the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -180,8 +180,8 @@ class DataSourceResource:
         """<p>Deletes a data source from a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base from which to delete the data source.</p>
-            data_source_id: <p>The unique identifier of the data source to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base from which to delete the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -233,8 +233,8 @@ class DataSourceResource:
         """<p>Gets information about a data source.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -296,9 +296,9 @@ class DataSourceResource:
         """<p>Lists the data sources in a knowledge base and information about each one.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for which to return a list of information.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for which to return a list of information.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -368,14 +368,14 @@ class DataSourceResource:
         """<p>Updates the configurations for a data source connector.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector. Specify the existing <code>chunkingConfiguration</code>.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
-            name: <p>Specifies a new name for the data source.</p>
-            description: <p>Specifies a new description for the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source that you want to update.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source that you want to update.</p>
-            server_side_encryption_configuration: <p>Contains details about server-side encryption of the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
+            name (str): <p>Specifies a new name for the data source.</p>
+            description (str, optional): <p>Specifies a new description for the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source that you want to update.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source that you want to update.</p>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about server-side encryption of the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -487,14 +487,14 @@ class AsyncDataSourceResource:
         """<p>Connects a knowledge base to a data source. You specify the configuration for the specific data source service in the <code>dataSourceConfiguration</code> field.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base to which to add the data source.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            name: <p>The name of the data source.</p>
-            description: <p>A description of the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
-            server_side_encryption_configuration: <p>Contains details about the server-side encryption for the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base to which to add the data source.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            name (str): <p>The name of the data source.</p>
+            description (str, optional): <p>A description of the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source.</p> <p>You can set the data deletion policy to:</p> <ul> <li> <p>DELETE: Deletes all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b>, only the data. This flag is ignored if an Amazon Web Services account is deleted.</p> </li> <li> <p>RETAIN: Retains all data from your data source that’s converted into vector embeddings upon deletion of a knowledge base or data source resource. Note that the <b>vector store itself is not deleted</b> if you delete a knowledge base or data source resource.</p> </li> </ul> <note> <p>For managed knowledge bases, the only supported option is <code>DELETE</code>, which is also the default.</p> </note>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about the server-side encryption for the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -589,8 +589,8 @@ class AsyncDataSourceResource:
         """<p>Deletes a data source from a knowledge base.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base from which to delete the data source.</p>
-            data_source_id: <p>The unique identifier of the data source to delete.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base from which to delete the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source to delete.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -643,8 +643,8 @@ class AsyncDataSourceResource:
         """<p>Gets information about a data source.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -707,9 +707,9 @@ class AsyncDataSourceResource:
         """<p>Lists the data sources in a knowledge base and information about each one.</p>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for which to return a list of information.</p>
-            max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-            next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for which to return a list of information.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+            next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -780,14 +780,14 @@ class AsyncDataSourceResource:
         """<p>Updates the configurations for a data source connector.</p> <important> <p>You can't change the <code>chunkingConfiguration</code> after you create the data source connector. Specify the existing <code>chunkingConfiguration</code>.</p> </important>
 
         Args:
-            knowledge_base_id: <p>The unique identifier of the knowledge base for the data source.</p>
-            data_source_id: <p>The unique identifier of the data source.</p>
-            name: <p>Specifies a new name for the data source.</p>
-            description: <p>Specifies a new description for the data source.</p>
-            data_source_configuration: <p>The connection configuration for the data source that you want to update.</p>
-            data_deletion_policy: <p>The data deletion policy for the data source that you want to update.</p>
-            server_side_encryption_configuration: <p>Contains details about server-side encryption of the data source.</p>
-            vector_ingestion_configuration: <p>Contains details about how to ingest the documents in the data source.</p>
+            knowledge_base_id (str): <p>The unique identifier of the knowledge base for the data source.</p>
+            data_source_id (str): <p>The unique identifier of the data source.</p>
+            name (str): <p>Specifies a new name for the data source.</p>
+            description (str, optional): <p>Specifies a new description for the data source.</p>
+            data_source_configuration (capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration): <p>The connection configuration for the data source that you want to update.</p>
+            data_deletion_policy (capo_bedrock_agent.types.data_deletion_policy.DataDeletionPolicy, optional): <p>The data deletion policy for the data source that you want to update.</p>
+            server_side_encryption_configuration (capo_bedrock_agent.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration, optional): <p>Contains details about server-side encryption of the data source.</p>
+            vector_ingestion_configuration (capo_bedrock_agent.types.vector_ingestion_configuration.VectorIngestionConfiguration, optional): <p>Contains details about how to ingest the documents in the data source.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

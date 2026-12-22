@@ -242,7 +242,7 @@ class AsyncBraketClient:
         """<p>Shows the tags associated with this resource.</p>
 
         Args:
-            resource_arn: <p>Specify the <code>resourceArn</code> for the resource whose tags to display.</p>
+            resource_arn (str): <p>Specify the <code>resourceArn</code> for the resource whose tags to display.</p>
 
         Raises:
             capo_braket.errors.internal_service_exception.InternalServiceException: <p>The request failed because of an unknown error.</p>
@@ -291,8 +291,8 @@ class AsyncBraketClient:
         """<p>Add a tag to the specified resource.</p>
 
         Args:
-            resource_arn: <p>Specify the <code>resourceArn</code> of the resource to which a tag will be added.</p>
-            tags: <p>Specify the tags to add to the resource. Tags can be specified as a key-value map.</p>
+            resource_arn (str): <p>Specify the <code>resourceArn</code> of the resource to which a tag will be added.</p>
+            tags (dict[str, str]): <p>Specify the tags to add to the resource. Tags can be specified as a key-value map.</p>
 
         Raises:
             capo_braket.errors.internal_service_exception.InternalServiceException: <p>The request failed because of an unknown error.</p>
@@ -342,8 +342,8 @@ class AsyncBraketClient:
         """<p>Remove tags from a resource.</p>
 
         Args:
-            resource_arn: <p>Specify the <code>resourceArn</code> for the resource from which to remove the tags.</p>
-            tag_keys: <p>Specify the keys for the tags to remove from the resource.</p>
+            resource_arn (str): <p>Specify the <code>resourceArn</code> for the resource from which to remove the tags.</p>
+            tag_keys (list[str]): <p>Specify the keys for the tags to remove from the resource.</p>
 
         Raises:
             capo_braket.errors.internal_service_exception.InternalServiceException: <p>The request failed because of an unknown error.</p>
@@ -392,7 +392,7 @@ class AsyncBraketClient:
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
 
         Args:
-            device_arn: <p>The ARN of the device to retrieve.</p>
+            device_arn (str): <p>The ARN of the device to retrieve.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -444,9 +444,9 @@ class AsyncBraketClient:
         """<p>Searches for devices using the specified filters.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_devices_filter.SearchDevicesFilter]): <p>Array of SearchDevicesFilter objects to use when searching for devices.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -543,19 +543,19 @@ class AsyncBraketClient:
         """<p>Creates an Amazon Braket hybrid job.</p>
 
         Args:
-            client_token: <p>The client token associated with this request that guarantees that the request is idempotent.</p>
-            algorithm_specification: <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
-            input_data_config: <p>A list of parameters that specify the name and type of input data and where it is located.</p>
-            output_data_config: <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
-            checkpoint_config: <p>Information about the output locations for hybrid job checkpoint data.</p>
-            job_name: <p>The name of the Amazon Braket hybrid job.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
-            stopping_condition: <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
-            instance_config: <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
-            hyper_parameters: <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
-            device_config: <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
-            tags: <p>Tags to be added to the hybrid job you're creating.</p>
-            associations: <p>The list of Amazon Braket resources associated with the hybrid job.</p>
+            client_token (str, optional): <p>The client token associated with this request that guarantees that the request is idempotent.</p>
+            algorithm_specification (capo_braket.types.algorithm_specification.AlgorithmSpecification): <p>Definition of the Amazon Braket job to be created. Specifies the container image the job uses and information about the Python scripts used for entry and training.</p>
+            input_data_config (list[capo_braket.types.input_file_config.InputFileConfig], optional): <p>A list of parameters that specify the name and type of input data and where it is located.</p>
+            output_data_config (capo_braket.types.job_output_data_config.JobOutputDataConfig): <p>The path to the S3 location where you want to store hybrid job artifacts and the encryption key used to store them.</p>
+            checkpoint_config (capo_braket.types.job_checkpoint_config.JobCheckpointConfig, optional): <p>Information about the output locations for hybrid job checkpoint data.</p>
+            job_name (str): <p>The name of the Amazon Braket hybrid job.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that Amazon Braket can assume to perform tasks on behalf of a user. It can access user resources, run an Amazon Braket job container on behalf of user, and output results and hybrid job details to the users' s3 buckets.</p>
+            stopping_condition (capo_braket.types.job_stopping_condition.JobStoppingCondition, optional): <p> The user-defined criteria that specifies when a hybrid job stops running.</p>
+            instance_config (capo_braket.types.instance_config.InstanceConfig): <p>Configuration of the resource instances to use while running the hybrid job on Amazon Braket.</p>
+            hyper_parameters (dict[str, str], optional): <p>Algorithm-specific parameters used by an Amazon Braket hybrid job that influence the quality of the training job. The values are set with a map of JSON key:value pairs, where the key is the name of the hyperparameter and the value is the value of the hyperparameter.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important>
+            device_config (capo_braket.types.device_config.DeviceConfig): <p>The quantum processing unit (QPU) or simulator used to create an Amazon Braket hybrid job.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the hybrid job you're creating.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the hybrid job.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -631,8 +631,8 @@ class AsyncBraketClient:
         """<p>Retrieves the specified Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the hybrid job to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
+            job_arn (str): <p>The ARN of the hybrid job to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported. </p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -682,7 +682,7 @@ class AsyncBraketClient:
         """<p>Cancels an Amazon Braket hybrid job.</p>
 
         Args:
-            job_arn: <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
+            job_arn (str): <p>The ARN of the Amazon Braket hybrid job to cancel.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -735,9 +735,9 @@ class AsyncBraketClient:
         """<p>Searches for Amazon Braket hybrid jobs that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            filters: <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_jobs_filter.SearchJobsFilter]): <p>Array of SearchJobsFilter objects to use when searching for hybrid jobs.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -826,17 +826,17 @@ class AsyncBraketClient:
         r"""<p>Creates a quantum task.</p>
 
         Args:
-            client_token: <p>The client token associated with the request.</p>
-            device_arn: <p>The ARN of the device to run the quantum task on.</p>
-            device_parameters: <p>The parameters for the device to run the quantum task on.</p>
-            shots: <p>The number of shots to use for the quantum task.</p>
-            output_s3_bucket: <p>The S3 bucket to store quantum task result files in.</p>
-            output_s3_key_prefix: <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
-            action: <p>The action associated with the quantum task.</p>
-            tags: <p>Tags to be added to the quantum task you're creating.</p>
-            job_token: <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
-            associations: <p>The list of Amazon Braket resources associated with the quantum task.</p>
-            experimental_capabilities: <p>Enable experimental capabilities for the quantum task.</p>
+            client_token (str, optional): <p>The client token associated with the request.</p>
+            device_arn (str): <p>The ARN of the device to run the quantum task on.</p>
+            device_parameters (str, optional): <p>The parameters for the device to run the quantum task on.</p>
+            shots (int): <p>The number of shots to use for the quantum task.</p>
+            output_s3_bucket (str): <p>The S3 bucket to store quantum task result files in.</p>
+            output_s3_key_prefix (str): <p>The key prefix for the location in the S3 bucket to store quantum task results in. For example, <code>results/</code>. Must not contain path traversal sequences such as <code>../</code> or <code>./</code>. The following characters are not valid in the key prefix:</p> <ul> <li> <p>Braces (<code>{</code> or <code>}</code>)</p> </li> <li> <p>Brackets (<code>[</code> or <code>]</code>)</p> </li> <li> <p>Less than or greater than sign (<code>&lt;</code> or <code>&gt;</code>)</p> </li> <li> <p>Backslash (<code>\</code>)</p> </li> <li> <p>Vertical bar or pipe (<code>|</code>)</p> </li> <li> <p>Caret or circumflex (<code>^</code>)</p> </li> <li> <p>Tilde (<code>~</code>)</p> </li> <li> <p>Grave accent or backtick (<code>`</code>)</p> </li> <li> <p>Percent character (<code>%</code>)</p> </li> <li> <p>Pound sign (<code>#</code>)</p> </li> <li> <p>Quotation mark (<code>"</code>)</p> </li> <li> <p>Non-printable ASCII characters (128–255 decimal characters)</p> </li> </ul>
+            action (str): <p>The action associated with the quantum task.</p>
+            tags (dict[str, str], optional): <p>Tags to be added to the quantum task you're creating.</p>
+            job_token (str, optional): <p>The token for an Amazon Braket hybrid job that associates it with the quantum task.</p>
+            associations (list[capo_braket.types.association.Association], optional): <p>The list of Amazon Braket resources associated with the quantum task.</p>
+            experimental_capabilities (capo_braket.types.experimental_capabilities.ExperimentalCapabilities, optional): <p>Enable experimental capabilities for the quantum task.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -908,8 +908,8 @@ class AsyncBraketClient:
         """<p>Retrieves the specified quantum task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to retrieve.</p>
-            additional_attribute_names: <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to retrieve.</p>
+            additional_attribute_names (list[str], optional): <p>A list of attributes to return additional information for. Only the QueueInfo additional attribute name is currently supported.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -962,8 +962,8 @@ class AsyncBraketClient:
         """<p>Cancels the specified task.</p>
 
         Args:
-            quantum_task_arn: <p>The ARN of the quantum task to cancel.</p>
-            client_token: <p>The client token associated with the cancellation request.</p>
+            quantum_task_arn (str): <p>The ARN of the quantum task to cancel.</p>
+            client_token (str, optional): <p>The client token associated with the cancellation request.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1019,9 +1019,9 @@ class AsyncBraketClient:
         """<p>Searches for tasks that match the specified filter values.</p>
 
         Args:
-            next_token: <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
-            max_results: <p>Maximum number of results to return in the response.</p>
-            filters: <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
+            next_token (str, optional): <p>A token used for pagination of results returned in the response. Use the token returned from the previous request to continue search where the previous request ended.</p>
+            max_results (int, optional): <p>Maximum number of results to return in the response.</p>
+            filters (list[capo_braket.types.search_quantum_tasks_filter.SearchQuantumTasksFilter]): <p>Array of <code>SearchQuantumTasksFilter</code> objects to use when searching for quantum tasks.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1102,11 +1102,11 @@ class AsyncBraketClient:
         """<p>Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits.</p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            device_arn: <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
-            spending_limit: <p>The maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The time period during which the spending limit is active, including start and end dates.</p>
-            tags: <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            device_arn (str): <p>The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.</p>
+            spending_limit (str): <p>The maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The time period during which the spending limit is active, including start and end dates.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the spending limit. Each tag consists of a key and an optional value.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1167,10 +1167,10 @@ class AsyncBraketClient:
         """<p>Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
-            spending_limit: <p>The new maximum amount that can be spent on the specified device, in USD.</p>
-            time_period: <p>The new time period during which the spending limit is active, including start and end dates.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, Amazon Braket ignores the request, but does not return an error.</p>
+            spending_limit (str, optional): <p>The new maximum amount that can be spent on the specified device, in USD.</p>
+            time_period (capo_braket.types.time_period.TimePeriod, optional): <p>The new time period during which the spending limit is active, including start and end dates.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1227,7 +1227,7 @@ class AsyncBraketClient:
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>
 
         Args:
-            spending_limit_arn: <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
+            spending_limit_arn (str): <p>The Amazon Resource Name (ARN) of the spending limit to delete.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1283,9 +1283,9 @@ class AsyncBraketClient:
         """<p>Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
 
         Args:
-            next_token: <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
-            max_results: <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
-            filters: <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
+            next_token (str, optional): <p>The token to retrieve the next page of results. This value is returned from a previous call to SearchSpendingLimits when there are more results available.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call. Minimum value of 1, maximum value of 100. Default is 20.</p>
+            filters (list[capo_braket.types.search_spending_limits_filter.SearchSpendingLimitsFilter], optional): <p>The filters to apply when searching for spending limits. Use filters to narrow down the results based on specific criteria.</p>
 
         Raises:
             capo_braket.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

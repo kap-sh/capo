@@ -315,10 +315,10 @@ class APIPortalClient:
         """Gets full details of a single API inventory item.
 
         Args:
-            method: The HTTP method of the API.
-            port: The port the API listens on, from 0 to 65535.
-            path: The request path of the API.
-            resource_arn: The ARN of the resource that serves the API, such as an API Gateway stage or a load balancer.
+            method (capo_apiportal.types.http_method.HttpMethod): The HTTP method of the API.
+            port (int): The port the API listens on, from 0 to 65535.
+            path (str): The request path of the API.
+            resource_arn (str): The ARN of the resource that serves the API, such as an API Gateway stage or a load balancer.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -374,9 +374,9 @@ class APIPortalClient:
         """Lists discovered API inventory items with filtering and pagination.
 
         Args:
-            filters: Filters that limit the results. Omit it to list every discovered API.
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            filters (capo_apiportal.types.api_inventory_filters.ApiInventoryFilters, optional): Filters that limit the results. Omit it to list every discovered API.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -457,8 +457,8 @@ class APIPortalClient:
         """Lists discovery statuses for services.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -536,7 +536,7 @@ class APIPortalClient:
         """Lists the tags for an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource).
 
         Args:
-            resource_arn: The ARN of the resource.
+            resource_arn (str): The ARN of the resource.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -584,7 +584,7 @@ class APIPortalClient:
         """Starts the API discovery process.
 
         Args:
-            id: Identifier of the discovery configuration to start. Required. Today this is the configuration ARN, which carries the owner account id so a delegated admin or org admin can start an org-scoped configuration that lives in a different account.
+            id (str): Identifier of the discovery configuration to start. Required. Today this is the configuration ARN, which carries the owner account id so a delegated admin or org admin can start an org-scoped configuration that lives in a different account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -631,7 +631,7 @@ class APIPortalClient:
         """Stops the running API discovery process.
 
         Args:
-            id: Identifier of the discovery configuration to stop. Required. Today this is the configuration ARN, which carries the owner account id so a delegated admin or org admin can stop an org-scoped configuration that lives in a different account.
+            id (str): Identifier of the discovery configuration to stop. Required. Today this is the configuration ARN, which carries the owner account id so a delegated admin or org admin can stop an org-scoped configuration that lives in a different account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -679,7 +679,7 @@ class APIPortalClient:
         """Adds or updates tags on an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource).
 
         Args:
-            resource_arn: The ARN of the resource.
+            resource_arn (str): The ARN of the resource.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -729,8 +729,8 @@ class APIPortalClient:
         """Removes tags from an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource). tagKeys is a query string parameter: for tag-based access control (TBAC/ABAC) to work correctly, API Gateway requires the keys to be removed to be passed as a query string parameter.
 
         Args:
-            resource_arn: The ARN of the resource.
-            tag_keys: The keys of the tags to remove, up to 50.
+            resource_arn (str): The ARN of the resource.
+            tag_keys (list[str]): The keys of the tags to remove, up to 50.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -788,9 +788,9 @@ class APIPortalClient:
         """Creates or updates the discovery configuration
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            excluded_resources: The ARNs of resources to leave out of discovery, up to 50.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            excluded_resources (list[str], optional): The ARNs of resources to leave out of discovery, up to 50.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -922,7 +922,7 @@ class APIPortalClient:
         """Promote a discovered API in the API inventory into the managed API list.
 
         Args:
-            api_signature: The resource, method, host, port, and path that identify the API.
+            api_signature (capo_apiportal.types.api_signature.ApiSignature): The resource, method, host, port, and path that identify the API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -972,7 +972,7 @@ class APIPortalClient:
         """Returns a Managed API, including its security posture findings.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1020,7 +1020,7 @@ class APIPortalClient:
         """Deletes a Managed API.
 
         Args:
-            managed_api_id: The identifier of the Managed API.
+            managed_api_id (str): The identifier of the Managed API.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1071,9 +1071,9 @@ class APIPortalClient:
         """Lists the Managed APIs in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            product_id: Optional filter: when supplied, only Managed APIs associated with this product are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            product_id (str, optional): Optional filter: when supplied, only Managed APIs associated with this product are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1154,11 +1154,11 @@ class APIPortalClient:
         """Lists API-security events for a single managed API, most recent first. Returns up to 20 of the most recent events (not paginated).
 
         Args:
-            managed_api_id: The identifier of the Managed API.
-            started_after: Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
-            started_before: Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
-            max_results: The maximum number of results to return in one page, from 1 to 20.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            managed_api_id (str): The identifier of the Managed API.
+            started_after (datetime.datetime, optional): Inclusive lower bound on each event's start time; only events that started at or after this time are returned. Optional; defaults to 30 days before the current time.
+            started_before (datetime.datetime, optional): Exclusive upper bound on each event's start time; only events that started before this time are returned. Optional; defaults to the current time.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 20.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1257,10 +1257,10 @@ class APIPortalClient:
         """Creates or updates the organization-wide discovery configuration. This is a singleton per organization. Only the organization management account and registered delegated administrators may call this operation.
 
         Args:
-            discovery_sources: The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
-            exclusion_filters: Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
-            discovery_filters: The accounts or organizational units to include in or exclude from discovery.
-            features: Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
+            discovery_sources (list[capo_apiportal.types.discovery_source.DiscoverySource], optional): The sources to discover APIs from. Omitting it removes all sources, which stops discovery for this configuration.
+            exclusion_filters (capo_apiportal.types.discovery_exclusion_filters.DiscoveryExclusionFilters, optional): Exclusion filters for organization-scoped discovery. @deprecated. Remove this once client (Console) moves to discoveryFilters
+            discovery_filters (capo_apiportal.types.organization_discovery_filters.OrganizationDiscoveryFilters, optional): The accounts or organizational units to include in or exclude from discovery.
+            features (list[capo_apiportal.types.discovery_feature.DiscoveryFeature], optional): Optional capabilities to enable. Omitting it disables all of them, as with the other fields.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1405,11 +1405,11 @@ class APIPortalClient:
         """Creates a portal that publishes documentation for the products it includes. Use UpdatePortalPublishStatus to publish it.
 
         Args:
-            portal_content: The portal's display name, description, and theme.
-            authorization: How readers sign in to the portal, and whether fine-grained access control is on.
-            included_product_arns: The ARNs of the products the portal includes, up to 200.
-            logo_uri: The S3 location of the portal logo, in the form `s3://bucket/key`.
-            rum_app_monitor_name: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent): The portal's display name, description, and theme.
+            authorization (capo_apiportal.types.authorization.Authorization): How readers sign in to the portal, and whether fine-grained access control is on.
+            included_product_arns (list[str], optional): The ARNs of the products the portal includes, up to 200.
+            logo_uri (str, optional): The S3 location of the portal logo, in the form `s3://bucket/key`.
+            rum_app_monitor_name (str, optional): The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1466,7 +1466,7 @@ class APIPortalClient:
         """Returns the configuration, publish status, and preview status of a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1530,12 +1530,12 @@ class APIPortalClient:
         """Updates a portal. Only the fields supplied in the request are changed.
 
         Args:
-            portal_id: The identifier of the portal.
-            portal_content: The new display name, description, and theme. Omit it to keep the current values.
-            authorization: The new authorization settings. Omit it to keep the current settings.
-            rum_app_monitor_name: The new CloudWatch RUM app monitor name. Omit it to keep the current value.
-            included_product_arns: The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
-            logo_uri: The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
+            portal_id (str): The identifier of the portal.
+            portal_content (capo_apiportal.types.portal_content.PortalContent, optional): The new display name, description, and theme. Omit it to keep the current values.
+            authorization (capo_apiportal.types.authorization.Authorization, optional): The new authorization settings. Omit it to keep the current settings.
+            rum_app_monitor_name (str, optional): The new CloudWatch RUM app monitor name. Omit it to keep the current value.
+            included_product_arns (list[str], optional): The new list of product ARNs, up to 200. It replaces the current list. Omit it to keep the current list.
+            logo_uri (str, optional): The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1596,7 +1596,7 @@ class APIPortalClient:
         """Deletes a portal.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1644,8 +1644,8 @@ class APIPortalClient:
         """Lists the portals in your account.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1716,7 +1716,7 @@ class APIPortalClient:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
 
         Args:
-            portal_id: The identifier of the portal.
+            portal_id (str): The identifier of the portal.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1767,8 +1767,8 @@ class APIPortalClient:
         """Publishes or disables a portal. The change runs asynchronously. Use GetPortal to track `publishStatus`.
 
         Args:
-            portal_id: The identifier of the portal.
-            description: A description of this publish request, up to 1024 characters.
+            portal_id (str): The identifier of the portal.
+            description (str, optional): A description of this publish request, up to 1024 characters.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1825,9 +1825,9 @@ class APIPortalClient:
         """Creates a product. A product groups Managed APIs with their API pages and product pages so a portal can publish them together.
 
         Args:
-            display_name: The name of the product, from 1 to 255 characters.
-            description: A description of the product, up to 1024 characters.
-            api_selection_configuration: How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
+            display_name (str): The name of the product, from 1 to 255 characters.
+            description (str, optional): A description of the product, up to 1024 characters.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): How Managed APIs are selected for the product. The selection mode can't be changed after the product is created.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1883,8 +1883,8 @@ class APIPortalClient:
         """Returns a product. To read a product shared with you by another account, supply `resourceOwnerAccountId`.
 
         Args:
-            product_id: The identifier of the product.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -1944,11 +1944,11 @@ class APIPortalClient:
         """Updates a product. Only the fields supplied in the request are changed.
 
         Args:
-            product_id: The identifier of the product.
-            display_name: The new name of the product. Omit it to keep the current name.
-            description: The new description of the product. Omit it to keep the current description.
-            display_order: The new page order. Omit it to keep the current order.
-            api_selection_configuration: The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
+            product_id (str): The identifier of the product.
+            display_name (str, optional): The new name of the product. Omit it to keep the current name.
+            description (str, optional): The new description of the product. Omit it to keep the current description.
+            display_order (capo_apiportal.types.display_order.DisplayOrder, optional): The new page order. Omit it to keep the current order.
+            api_selection_configuration (capo_apiportal.types.api_selection_configuration.ApiSelectionConfiguration, optional): The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2004,7 +2004,7 @@ class APIPortalClient:
         """Deletes a product.
 
         Args:
-            product_id: The identifier of the product.
+            product_id (str): The identifier of the product.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2057,10 +2057,10 @@ class APIPortalClient:
         """Lists products you own, products shared with you, or both.
 
         Args:
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            resource_owner: Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
-            managed_api_id: Optional filter: when supplied, only Products this Managed API is associated with are returned.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            resource_owner (capo_apiportal.types.resource_owner.ResourceOwner, optional): Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
+            managed_api_id (str, optional): Optional filter: when supplied, only Products this Managed API is associated with are returned.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2144,7 +2144,7 @@ class APIPortalClient:
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to associate the Managed APIs with.
+            product_id (str): The identifier of the product to associate the Managed APIs with.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2194,7 +2194,7 @@ class APIPortalClient:
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).
 
         Args:
-            product_id: The identifier of the product to disassociate the Managed APIs from.
+            product_id (str): The identifier of the product to disassociate the Managed APIs from.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2249,9 +2249,9 @@ class APIPortalClient:
         """Creates an API page that documents a Managed API in a product. The page content is generated asynchronously. Use `status` to track it.
 
         Args:
-            product_id: The identifier of the product.
-            managed_api_id: The Managed API this page documents. It must already be associated with the product, and the page's API identifier is taken from the Managed API rather than supplied by the caller.
-            try_it_state: Whether readers can call the API from the page with Try-It. Defaults to `DISABLED`. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
+            product_id (str): The identifier of the product.
+            managed_api_id (str): The Managed API this page documents. It must already be associated with the product, and the page's API identifier is taken from the Managed API rather than supplied by the caller.
+            try_it_state (capo_apiportal.types.try_it_state.TryItState, optional): Whether readers can call the API from the page with Try-It. Defaults to `DISABLED`. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2311,10 +2311,10 @@ class APIPortalClient:
         """Returns an API page, including its body.
 
         Args:
-            product_id: The identifier of the product.
-            product_api_page_id: The identifier of the API page.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
-            include_raw_display_content: Set to `true` to also return the page body in `rawDisplayContent`.
+            product_id (str): The identifier of the product.
+            product_api_page_id (str): The identifier of the API page.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            include_raw_display_content (bool, optional): Set to `true` to also return the page body in `rawDisplayContent`.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2372,9 +2372,9 @@ class APIPortalClient:
         """Updates an API page. Only the fields supplied in the request are changed.
 
         Args:
-            product_id: The identifier of the product.
-            product_api_page_id: The identifier of the API page.
-            try_it_state: The new Try-It setting. Omit it to keep the current setting. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
+            product_id (str): The identifier of the product.
+            product_api_page_id (str): The identifier of the API page.
+            try_it_state (capo_apiportal.types.try_it_state.TryItState, optional): The new Try-It setting. Omit it to keep the current setting. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2428,8 +2428,8 @@ class APIPortalClient:
         """Deletes an API page.
 
         Args:
-            product_id: The identifier of the product.
-            product_api_page_id: The identifier of the API page.
+            product_id (str): The identifier of the product.
+            product_api_page_id (str): The identifier of the API page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2481,10 +2481,10 @@ class APIPortalClient:
         """Lists the API pages in a product. The results do not include page bodies.
 
         Args:
-            product_id: The identifier of the product.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2568,8 +2568,8 @@ class APIPortalClient:
         """Creates a product page with free-form documentation. A product can have up to 40 pages.
 
         Args:
-            product_id: The identifier of the product.
-            display_content: The title and body of the page.
+            product_id (str): The identifier of the product.
+            display_content (capo_apiportal.types.display_content.DisplayContent): The title and body of the page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2624,9 +2624,9 @@ class APIPortalClient:
         """Returns a product page, including its body.
 
         Args:
-            product_id: The identifier of the product.
-            product_page_id: The identifier of the product page.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            product_page_id (str): The identifier of the product page.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2681,9 +2681,9 @@ class APIPortalClient:
         """Updates a product page.
 
         Args:
-            product_id: The identifier of the product.
-            product_page_id: The identifier of the product page.
-            display_content: The new title and body of the page. Omit it to keep the current content.
+            product_id (str): The identifier of the product.
+            product_page_id (str): The identifier of the product page.
+            display_content (capo_apiportal.types.display_content.DisplayContent, optional): The new title and body of the page. Omit it to keep the current content.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2735,8 +2735,8 @@ class APIPortalClient:
         """Deletes a product page.
 
         Args:
-            product_id: The identifier of the product.
-            product_page_id: The identifier of the product page.
+            product_id (str): The identifier of the product.
+            product_page_id (str): The identifier of the product page.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2788,10 +2788,10 @@ class APIPortalClient:
         """Lists the product pages in a product. The results do not include page bodies.
 
         Args:
-            product_id: The identifier of the product.
-            next_token: The pagination token returned by a previous call. Omit it to get the first page.
-            max_results: The maximum number of results to return in one page, from 1 to 100.
-            resource_owner_account_id: The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+            product_id (str): The identifier of the product.
+            next_token (str, optional): The pagination token returned by a previous call. Omit it to get the first page.
+            max_results (int, optional): The maximum number of results to return in one page, from 1 to 100.
+            resource_owner_account_id (str, optional): The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2875,8 +2875,8 @@ class APIPortalClient:
         """Creates or replaces the sharing policy of a product. The policy controls which other accounts can read the product.
 
         Args:
-            product_id: The identifier of the product.
-            policy_document: The sharing policy as a JSON resource policy document.
+            product_id (str): The identifier of the product.
+            policy_document (str): The sharing policy as a JSON resource policy document.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2925,7 +2925,7 @@ class APIPortalClient:
         """Returns the sharing policy of a product.
 
         Args:
-            product_id: The identifier of the product.
+            product_id (str): The identifier of the product.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.
@@ -2973,7 +2973,7 @@ class APIPortalClient:
         """Deletes the sharing policy of a product. The product is no longer shared.
 
         Args:
-            product_id: The identifier of the product.
+            product_id (str): The identifier of the product.
 
         Raises:
             capo_apiportal.errors.access_denied_exception.AccessDeniedException: You do not have permission to perform this operation.

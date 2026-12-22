@@ -338,14 +338,14 @@ class finspaceClient:
         """<p>Create a new FinSpace environment.</p>
 
         Args:
-            name: <p>The name of the FinSpace environment to be created.</p>
-            description: <p>The description of the FinSpace environment to be created.</p>
-            kms_key_id: <p>The KMS key id to encrypt your data in the FinSpace environment.</p>
-            tags: <p>Add tags to your FinSpace environment.</p>
-            federation_mode: <p>Authentication mode for the environment.</p> <ul> <li> <p> <code>FEDERATED</code> - Users access FinSpace through Single Sign On (SSO) via your Identity provider.</p> </li> <li> <p> <code>LOCAL</code> - Users access FinSpace via email and password managed within the FinSpace environment.</p> </li> </ul>
-            federation_parameters: <p>Configuration information when authentication mode is FEDERATED.</p>
-            superuser_parameters: <p>Configuration information for the superuser.</p>
-            data_bundles: <p>The list of Amazon Resource Names (ARN) of the data bundles to install. Currently supported data bundle ARNs:</p> <ul> <li> <p> <code>arn:aws:finspace:${Region}::data-bundle/capital-markets-sample</code> - Contains sample Capital Markets datasets, categories and controlled vocabularies.</p> </li> <li> <p> <code>arn:aws:finspace:${Region}::data-bundle/taq</code> (default) - Contains trades and quotes data in addition to sample Capital Markets data.</p> </li> </ul>
+            name (str): <p>The name of the FinSpace environment to be created.</p>
+            description (str, optional): <p>The description of the FinSpace environment to be created.</p>
+            kms_key_id (str, optional): <p>The KMS key id to encrypt your data in the FinSpace environment.</p>
+            tags (dict[str, str], optional): <p>Add tags to your FinSpace environment.</p>
+            federation_mode (capo_finspace.types.federation_mode.FederationMode, optional): <p>Authentication mode for the environment.</p> <ul> <li> <p> <code>FEDERATED</code> - Users access FinSpace through Single Sign On (SSO) via your Identity provider.</p> </li> <li> <p> <code>LOCAL</code> - Users access FinSpace via email and password managed within the FinSpace environment.</p> </li> </ul>
+            federation_parameters (capo_finspace.types.federation_parameters.FederationParameters, optional): <p>Configuration information when authentication mode is FEDERATED.</p>
+            superuser_parameters (capo_finspace.types.superuser_parameters.SuperuserParameters, optional): <p>Configuration information for the superuser.</p>
+            data_bundles (list[str], optional): <p>The list of Amazon Resource Names (ARN) of the data bundles to install. Currently supported data bundle ARNs:</p> <ul> <li> <p> <code>arn:aws:finspace:${Region}::data-bundle/capital-markets-sample</code> - Contains sample Capital Markets datasets, categories and controlled vocabularies.</p> </li> <li> <p> <code>arn:aws:finspace:${Region}::data-bundle/taq</code> (default) - Contains trades and quotes data in addition to sample Capital Markets data.</p> </li> </ul>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -424,10 +424,10 @@ class finspaceClient:
         """<p> Creates a changeset for a kdb database. A changeset allows you to add and delete existing files by using an ordered list of change requests. </p>
 
         Args:
-            environment_id: <p>A unique identifier of the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
-            change_requests: <p>A list of change request objects that are run in order. A change request object consists of <code>changeType</code> , <code>s3Path</code>, and <code>dbPath</code>. A changeType can have the following values: </p> <ul> <li> <p>PUT – Adds or updates files in a database.</p> </li> <li> <p>DELETE – Deletes files in a database.</p> </li> </ul> <p>All the change requests require a mandatory <code>dbPath</code> attribute that defines the path within the database directory. All database paths must start with a leading / and end with a trailing /. The <code>s3Path</code> attribute defines the s3 source file path and is required for a PUT change type. The <code>s3path</code> must end with a trailing / if it is a directory and must end without a trailing / if it is a file. </p> <p>Here are few examples of how you can use the change request object:</p> <ol> <li> <p>This request adds a single sym file at database root location. </p> <p> <code>{ "changeType": "PUT", "s3Path":"s3://bucket/db/sym", "dbPath":"/"}</code> </p> </li> <li> <p>This request adds files in the given <code>s3Path</code> under the 2020.01.02 partition of the database.</p> <p> <code>{ "changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/", "dbPath":"/2020.01.02/"}</code> </p> </li> <li> <p>This request adds files in the given <code>s3Path</code> under the <i>taq</i> table partition of the database.</p> <p> <code>[ { "changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/taq/", "dbPath":"/2020.01.02/taq/"}]</code> </p> </li> <li> <p>This request deletes the 2020.01.02 partition of the database.</p> <p> <code>[{ "changeType": "DELETE", "dbPath": "/2020.01.02/"} ]</code> </p> </li> <li> <p>The <i>DELETE</i> request allows you to delete the existing files under the 2020.01.02 partition of the database, and the <i>PUT</i> request adds a new taq table under it.</p> <p> <code>[ {"changeType": "DELETE", "dbPath":"/2020.01.02/"}, {"changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/taq/", "dbPath":"/2020.01.02/taq/"}]</code> </p> </li> </ol>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier of the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
+            change_requests (list[capo_finspace.types.change_request.ChangeRequest]): <p>A list of change request objects that are run in order. A change request object consists of <code>changeType</code> , <code>s3Path</code>, and <code>dbPath</code>. A changeType can have the following values: </p> <ul> <li> <p>PUT – Adds or updates files in a database.</p> </li> <li> <p>DELETE – Deletes files in a database.</p> </li> </ul> <p>All the change requests require a mandatory <code>dbPath</code> attribute that defines the path within the database directory. All database paths must start with a leading / and end with a trailing /. The <code>s3Path</code> attribute defines the s3 source file path and is required for a PUT change type. The <code>s3path</code> must end with a trailing / if it is a directory and must end without a trailing / if it is a file. </p> <p>Here are few examples of how you can use the change request object:</p> <ol> <li> <p>This request adds a single sym file at database root location. </p> <p> <code>{ "changeType": "PUT", "s3Path":"s3://bucket/db/sym", "dbPath":"/"}</code> </p> </li> <li> <p>This request adds files in the given <code>s3Path</code> under the 2020.01.02 partition of the database.</p> <p> <code>{ "changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/", "dbPath":"/2020.01.02/"}</code> </p> </li> <li> <p>This request adds files in the given <code>s3Path</code> under the <i>taq</i> table partition of the database.</p> <p> <code>[ { "changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/taq/", "dbPath":"/2020.01.02/taq/"}]</code> </p> </li> <li> <p>This request deletes the 2020.01.02 partition of the database.</p> <p> <code>[{ "changeType": "DELETE", "dbPath": "/2020.01.02/"} ]</code> </p> </li> <li> <p>The <i>DELETE</i> request allows you to delete the existing files under the 2020.01.02 partition of the database, and the <i>PUT</i> request adds a new taq table under it.</p> <p> <code>[ {"changeType": "DELETE", "dbPath":"/2020.01.02/"}, {"changeType": "PUT", "s3Path":"s3://bucket/db/2020.01.02/taq/", "dbPath":"/2020.01.02/taq/"}]</code> </p> </li> </ol>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -529,27 +529,27 @@ class finspaceClient:
         """<p>Creates a new kdb cluster.</p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>A unique name for the cluster that you want to create.</p>
-            cluster_type: <p>Specifies the type of KDB database that is being created. The following types are available: </p> <ul> <li> <p>HDB – A Historical Database. The data is only accessible with read-only permissions from one of the FinSpace managed kdb databases mounted to the cluster.</p> </li> <li> <p>RDB – A Realtime Database. This type of database captures all the data from a ticker plant and stores it in memory until the end of day, after which it writes all of its data to a disk and reloads the HDB. This cluster type requires local storage for temporary storage of data during the savedown process. If you specify this field in your request, you must provide the <code>savedownStorageConfiguration</code> parameter.</p> </li> <li> <p>GATEWAY – A gateway cluster allows you to access data across processes in kdb systems. It allows you to create your own routing logic using the initialization scripts and custom code. This type of cluster does not require a writable local storage.</p> </li> <li> <p>GP – A general purpose cluster allows you to quickly iterate on code during development by granting greater access to system commands and enabling a fast reload of custom code. This cluster type can optionally mount databases including cache and savedown storage. For this cluster type, the node count is fixed at 1. It does not support autoscaling and supports only <code>SINGLE</code> AZ mode.</p> </li> <li> <p>Tickerplant – A tickerplant cluster allows you to subscribe to feed handlers based on IAM permissions. It can publish to RDBs, other Tickerplants, and real-time subscribers (RTS). Tickerplants can persist messages to log, which is readable by any RDB environment. It supports only single-node that is only one kdb process.</p> </li> </ul>
-            tickerplant_log_configuration: <p> A configuration to store Tickerplant logs. It consists of a list of volumes that will be mounted to your cluster. For the cluster type <code>Tickerplant</code>, the location of the TP volume on the cluster will be available by using the global variable <code>.aws.tp_log_path</code>. </p>
-            databases: <p>A list of databases that will be available for querying.</p>
-            cache_storage_configurations: <p>The configurations for a read only cache storage associated with a cluster. This cache will be stored as an FSx Lustre that reads from the S3 store. </p>
-            auto_scaling_configuration: <p>The configuration based on which FinSpace will scale in or scale out nodes in your cluster.</p>
-            cluster_description: <p>A description of the cluster.</p>
-            capacity_configuration: <p>A structure for the metadata of a cluster. It includes information like the CPUs needed, memory of instances, and number of instances.</p>
-            release_label: <p>The version of FinSpace managed kdb to run.</p>
-            vpc_configuration: <p>Configuration details about the network where the Privatelink endpoint of the cluster resides.</p>
-            initialization_script: <p>Specifies a Q program that will be run at launch of a cluster. It is a relative path within <i>.zip</i> file that contains the custom code, which will be loaded on the cluster. It must include the file name itself. For example, <code>somedir/init.q</code>.</p>
-            command_line_arguments: <p>Defines the key-value pairs to make them available inside the cluster.</p>
-            code: <p>The details of the custom code that you want to use inside a cluster when analyzing a data. It consists of the S3 source bucket, location, S3 object version, and the relative path from where the custom code is loaded into the cluster. </p>
-            execution_role: <p>An IAM role that defines a set of permissions associated with a cluster. These permissions are assumed when a cluster attempts to access another cluster.</p>
-            savedown_storage_configuration: <p>The size and type of the temporary storage that is used to hold data during the savedown process. This parameter is required when you choose <code>clusterType</code> as RDB. All the data written to this storage space is lost when the cluster node is restarted.</p>
-            az_mode: <p>The number of availability zones you want to assign per cluster. This can be one of the following </p> <ul> <li> <p> <code>SINGLE</code> – Assigns one availability zone per cluster.</p> </li> <li> <p> <code>MULTI</code> – Assigns all the availability zones per cluster.</p> </li> </ul>
-            availability_zone_id: <p>The availability zone identifiers for the requested regions.</p>
-            tags: <p>A list of key-value pairs to label the cluster. You can add up to 50 tags to a cluster.</p>
-            scaling_group_configuration: <p>The structure that stores the configuration details of a scaling group.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>A unique name for the cluster that you want to create.</p>
+            cluster_type (capo_finspace.types.kx_cluster_type.KxClusterType): <p>Specifies the type of KDB database that is being created. The following types are available: </p> <ul> <li> <p>HDB – A Historical Database. The data is only accessible with read-only permissions from one of the FinSpace managed kdb databases mounted to the cluster.</p> </li> <li> <p>RDB – A Realtime Database. This type of database captures all the data from a ticker plant and stores it in memory until the end of day, after which it writes all of its data to a disk and reloads the HDB. This cluster type requires local storage for temporary storage of data during the savedown process. If you specify this field in your request, you must provide the <code>savedownStorageConfiguration</code> parameter.</p> </li> <li> <p>GATEWAY – A gateway cluster allows you to access data across processes in kdb systems. It allows you to create your own routing logic using the initialization scripts and custom code. This type of cluster does not require a writable local storage.</p> </li> <li> <p>GP – A general purpose cluster allows you to quickly iterate on code during development by granting greater access to system commands and enabling a fast reload of custom code. This cluster type can optionally mount databases including cache and savedown storage. For this cluster type, the node count is fixed at 1. It does not support autoscaling and supports only <code>SINGLE</code> AZ mode.</p> </li> <li> <p>Tickerplant – A tickerplant cluster allows you to subscribe to feed handlers based on IAM permissions. It can publish to RDBs, other Tickerplants, and real-time subscribers (RTS). Tickerplants can persist messages to log, which is readable by any RDB environment. It supports only single-node that is only one kdb process.</p> </li> </ul>
+            tickerplant_log_configuration (capo_finspace.types.tickerplant_log_configuration.TickerplantLogConfiguration, optional): <p> A configuration to store Tickerplant logs. It consists of a list of volumes that will be mounted to your cluster. For the cluster type <code>Tickerplant</code>, the location of the TP volume on the cluster will be available by using the global variable <code>.aws.tp_log_path</code>. </p>
+            databases (list[capo_finspace.types.kx_database_configuration.KxDatabaseConfiguration], optional): <p>A list of databases that will be available for querying.</p>
+            cache_storage_configurations (list[capo_finspace.types.kx_cache_storage_configuration.KxCacheStorageConfiguration], optional): <p>The configurations for a read only cache storage associated with a cluster. This cache will be stored as an FSx Lustre that reads from the S3 store. </p>
+            auto_scaling_configuration (capo_finspace.types.auto_scaling_configuration.AutoScalingConfiguration, optional): <p>The configuration based on which FinSpace will scale in or scale out nodes in your cluster.</p>
+            cluster_description (str, optional): <p>A description of the cluster.</p>
+            capacity_configuration (capo_finspace.types.capacity_configuration.CapacityConfiguration, optional): <p>A structure for the metadata of a cluster. It includes information like the CPUs needed, memory of instances, and number of instances.</p>
+            release_label (str): <p>The version of FinSpace managed kdb to run.</p>
+            vpc_configuration (capo_finspace.types.vpc_configuration.VpcConfiguration): <p>Configuration details about the network where the Privatelink endpoint of the cluster resides.</p>
+            initialization_script (str, optional): <p>Specifies a Q program that will be run at launch of a cluster. It is a relative path within <i>.zip</i> file that contains the custom code, which will be loaded on the cluster. It must include the file name itself. For example, <code>somedir/init.q</code>.</p>
+            command_line_arguments (list[capo_finspace.types.kx_command_line_argument.KxCommandLineArgument], optional): <p>Defines the key-value pairs to make them available inside the cluster.</p>
+            code (capo_finspace.types.code_configuration.CodeConfiguration, optional): <p>The details of the custom code that you want to use inside a cluster when analyzing a data. It consists of the S3 source bucket, location, S3 object version, and the relative path from where the custom code is loaded into the cluster. </p>
+            execution_role (str, optional): <p>An IAM role that defines a set of permissions associated with a cluster. These permissions are assumed when a cluster attempts to access another cluster.</p>
+            savedown_storage_configuration (capo_finspace.types.kx_savedown_storage_configuration.KxSavedownStorageConfiguration, optional): <p>The size and type of the temporary storage that is used to hold data during the savedown process. This parameter is required when you choose <code>clusterType</code> as RDB. All the data written to this storage space is lost when the cluster node is restarted.</p>
+            az_mode (capo_finspace.types.kx_az_mode.KxAzMode): <p>The number of availability zones you want to assign per cluster. This can be one of the following </p> <ul> <li> <p> <code>SINGLE</code> – Assigns one availability zone per cluster.</p> </li> <li> <p> <code>MULTI</code> – Assigns all the availability zones per cluster.</p> </li> </ul>
+            availability_zone_id (str, optional): <p>The availability zone identifiers for the requested regions.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to label the cluster. You can add up to 50 tags to a cluster.</p>
+            scaling_group_configuration (capo_finspace.types.kx_scaling_group_configuration.KxScalingGroupConfiguration, optional): <p>The structure that stores the configuration details of a scaling group.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -642,11 +642,11 @@ class finspaceClient:
         """<p>Creates a new kdb database in the environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
-            description: <p>A description of the database.</p>
-            tags: <p>A list of key-value pairs to label the kdb database. You can add up to 50 tags to your kdb database</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
+            description (str, optional): <p>A description of the database.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to label the kdb database. You can add up to 50 tags to your kdb database</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -723,18 +723,18 @@ class finspaceClient:
         """<p> Creates a snapshot of kdb database with tiered storage capabilities and a pre-warmed cache, ready for mounting on kdb clusters. Dataviews are only available for clusters running on a scaling group. They are not supported on dedicated clusters. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, where you want to create the dataview. </p>
-            database_name: <p> The name of the database where you want to create a dataview. </p>
-            dataview_name: <p>A unique identifier for the dataview.</p>
-            az_mode: <p>The number of availability zones you want to assign per volume. Currently, FinSpace only supports <code>SINGLE</code> for volumes. This places dataview in a single AZ.</p>
-            availability_zone_id: <p> The identifier of the availability zones. </p>
-            changeset_id: <p> A unique identifier of the changeset that you want to use to ingest data. </p>
-            segment_configurations: <p> The configuration that contains the database path of the data that you want to place on each selected volume. Each segment must have a unique database path for each volume. If you do not explicitly specify any database path for a volume, they are accessible from the cluster through the default S3/object store segment. </p>
-            auto_update: <p>The option to specify whether you want to apply all the future additions and corrections automatically to the dataview, when you ingest new changesets. The default value is false.</p>
-            read_write: <p> The option to specify whether you want to make the dataview writable to perform database maintenance. The following are some considerations related to writable dataviews. </p> <ul> <li> <p>You cannot create partial writable dataviews. When you create writeable dataviews you must provide the entire database path.</p> </li> <li> <p>You cannot perform updates on a writeable dataview. Hence, <code>autoUpdate</code> must be set as <b>False</b> if <code>readWrite</code> is <b>True</b> for a dataview.</p> </li> <li> <p>You must also use a unique volume for creating a writeable dataview. So, if you choose a volume that is already in use by another dataview, the dataview creation fails.</p> </li> <li> <p>Once you create a dataview as writeable, you cannot change it to read-only. So, you cannot update the <code>readWrite</code> parameter later.</p> </li> </ul>
-            description: <p>A description of the dataview.</p>
-            tags: <p> A list of key-value pairs to label the dataview. You can add up to 50 tags to a dataview. </p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, where you want to create the dataview. </p>
+            database_name (str): <p> The name of the database where you want to create a dataview. </p>
+            dataview_name (str): <p>A unique identifier for the dataview.</p>
+            az_mode (capo_finspace.types.kx_az_mode.KxAzMode): <p>The number of availability zones you want to assign per volume. Currently, FinSpace only supports <code>SINGLE</code> for volumes. This places dataview in a single AZ.</p>
+            availability_zone_id (str, optional): <p> The identifier of the availability zones. </p>
+            changeset_id (str, optional): <p> A unique identifier of the changeset that you want to use to ingest data. </p>
+            segment_configurations (list[capo_finspace.types.kx_dataview_segment_configuration.KxDataviewSegmentConfiguration], optional): <p> The configuration that contains the database path of the data that you want to place on each selected volume. Each segment must have a unique database path for each volume. If you do not explicitly specify any database path for a volume, they are accessible from the cluster through the default S3/object store segment. </p>
+            auto_update (bool, optional): <p>The option to specify whether you want to apply all the future additions and corrections automatically to the dataview, when you ingest new changesets. The default value is false.</p>
+            read_write (bool, optional): <p> The option to specify whether you want to make the dataview writable to perform database maintenance. The following are some considerations related to writable dataviews. </p> <ul> <li> <p>You cannot create partial writable dataviews. When you create writeable dataviews you must provide the entire database path.</p> </li> <li> <p>You cannot perform updates on a writeable dataview. Hence, <code>autoUpdate</code> must be set as <b>False</b> if <code>readWrite</code> is <b>True</b> for a dataview.</p> </li> <li> <p>You must also use a unique volume for creating a writeable dataview. So, if you choose a volume that is already in use by another dataview, the dataview creation fails.</p> </li> <li> <p>Once you create a dataview as writeable, you cannot change it to read-only. So, you cannot update the <code>readWrite</code> parameter later.</p> </li> </ul>
+            description (str, optional): <p>A description of the dataview.</p>
+            tags (dict[str, str], optional): <p> A list of key-value pairs to label the dataview. You can add up to 50 tags to a dataview. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -812,11 +812,11 @@ class finspaceClient:
         """<p>Creates a managed kdb environment for the account.</p>
 
         Args:
-            name: <p>The name of the kdb environment that you want to create.</p>
-            description: <p>A description for the kdb environment.</p>
-            kms_key_id: <p>The KMS key ID to encrypt your data in the FinSpace environment.</p>
-            tags: <p>A list of key-value pairs to label the kdb environment. You can add up to 50 tags to your kdb environment.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            name (str): <p>The name of the kdb environment that you want to create.</p>
+            description (str, optional): <p>A description for the kdb environment.</p>
+            kms_key_id (str): <p>The KMS key ID to encrypt your data in the FinSpace environment.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to label the kdb environment. You can add up to 50 tags to your kdb environment.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -880,12 +880,12 @@ class finspaceClient:
         """<p>Creates a new scaling group. </p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            environment_id: <p>A unique identifier for the kdb environment, where you want to create the scaling group. </p>
-            scaling_group_name: <p>A unique identifier for the kdb scaling group. </p>
-            host_type: <p> The memory and CPU capabilities of the scaling group host on which FinSpace Managed kdb clusters will be placed.</p> <p>You can add one of the following values:</p> <ul> <li> <p> <code>kx.sg.large</code> – The host type with a configuration of 16 GiB memory and 2 vCPUs.</p> </li> <li> <p> <code>kx.sg.xlarge</code> – The host type with a configuration of 32 GiB memory and 4 vCPUs.</p> </li> <li> <p> <code>kx.sg.2xlarge</code> – The host type with a configuration of 64 GiB memory and 8 vCPUs.</p> </li> <li> <p> <code>kx.sg.4xlarge</code> – The host type with a configuration of 108 GiB memory and 16 vCPUs.</p> </li> <li> <p> <code>kx.sg.8xlarge</code> – The host type with a configuration of 216 GiB memory and 32 vCPUs.</p> </li> <li> <p> <code>kx.sg.16xlarge</code> – The host type with a configuration of 432 GiB memory and 64 vCPUs.</p> </li> <li> <p> <code>kx.sg.32xlarge</code> – The host type with a configuration of 864 GiB memory and 128 vCPUs.</p> </li> <li> <p> <code>kx.sg1.16xlarge</code> – The host type with a configuration of 1949 GiB memory and 64 vCPUs.</p> </li> <li> <p> <code>kx.sg1.24xlarge</code> – The host type with a configuration of 2948 GiB memory and 96 vCPUs.</p> </li> </ul>
-            availability_zone_id: <p>The identifier of the availability zones.</p>
-            tags: <p> A list of key-value pairs to label the scaling group. You can add up to 50 tags to a scaling group. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, where you want to create the scaling group. </p>
+            scaling_group_name (str): <p>A unique identifier for the kdb scaling group. </p>
+            host_type (str): <p> The memory and CPU capabilities of the scaling group host on which FinSpace Managed kdb clusters will be placed.</p> <p>You can add one of the following values:</p> <ul> <li> <p> <code>kx.sg.large</code> – The host type with a configuration of 16 GiB memory and 2 vCPUs.</p> </li> <li> <p> <code>kx.sg.xlarge</code> – The host type with a configuration of 32 GiB memory and 4 vCPUs.</p> </li> <li> <p> <code>kx.sg.2xlarge</code> – The host type with a configuration of 64 GiB memory and 8 vCPUs.</p> </li> <li> <p> <code>kx.sg.4xlarge</code> – The host type with a configuration of 108 GiB memory and 16 vCPUs.</p> </li> <li> <p> <code>kx.sg.8xlarge</code> – The host type with a configuration of 216 GiB memory and 32 vCPUs.</p> </li> <li> <p> <code>kx.sg.16xlarge</code> – The host type with a configuration of 432 GiB memory and 64 vCPUs.</p> </li> <li> <p> <code>kx.sg.32xlarge</code> – The host type with a configuration of 864 GiB memory and 128 vCPUs.</p> </li> <li> <p> <code>kx.sg1.16xlarge</code> – The host type with a configuration of 1949 GiB memory and 64 vCPUs.</p> </li> <li> <p> <code>kx.sg1.24xlarge</code> – The host type with a configuration of 2948 GiB memory and 96 vCPUs.</p> </li> </ul>
+            availability_zone_id (str): <p>The identifier of the availability zones.</p>
+            tags (dict[str, str], optional): <p> A list of key-value pairs to label the scaling group. You can add up to 50 tags to a scaling group. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -948,11 +948,11 @@ class finspaceClient:
         """<p>Creates a user in FinSpace kdb environment with an associated IAM role.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment where you want to create a user.</p>
-            user_name: <p>A unique identifier for the user.</p>
-            iam_role: <p>The IAM role ARN that will be associated with the user.</p>
-            tags: <p>A list of key-value pairs to label the user. You can add up to 50 tags to a user.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment where you want to create a user.</p>
+            user_name (str): <p>A unique identifier for the user.</p>
+            iam_role (str): <p>The IAM role ARN that will be associated with the user.</p>
+            tags (dict[str, str], optional): <p>A list of key-value pairs to label the user. You can add up to 50 tags to a user.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1021,15 +1021,15 @@ class finspaceClient:
         """<p> Creates a new volume with a specific amount of throughput and storage capacity. </p>
 
         Args:
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            environment_id: <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
-            volume_type: <p> The type of file system volume. Currently, FinSpace only supports <code>NAS_1</code> volume type. When you select <code>NAS_1</code> volume type, you must also provide <code>nas1Configuration</code>. </p>
-            volume_name: <p>A unique identifier for the volume.</p>
-            description: <p> A description of the volume. </p>
-            nas1_configuration: <p> Specifies the configuration for the Network attached storage (NAS_1) file system volume. This parameter is required when you choose <code>volumeType</code> as <i>NAS_1</i>.</p>
-            az_mode: <p>The number of availability zones you want to assign per volume. Currently, FinSpace only supports <code>SINGLE</code> for volumes. This places dataview in a single AZ.</p>
-            availability_zone_ids: <p>The identifier of the availability zones.</p>
-            tags: <p> A list of key-value pairs to label the volume. You can add up to 50 tags to a volume. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
+            volume_type (capo_finspace.types.kx_volume_type.KxVolumeType): <p> The type of file system volume. Currently, FinSpace only supports <code>NAS_1</code> volume type. When you select <code>NAS_1</code> volume type, you must also provide <code>nas1Configuration</code>. </p>
+            volume_name (str): <p>A unique identifier for the volume.</p>
+            description (str, optional): <p> A description of the volume. </p>
+            nas1_configuration (capo_finspace.types.kx_nas1_configuration.KxNAS1Configuration, optional): <p> Specifies the configuration for the Network attached storage (NAS_1) file system volume. This parameter is required when you choose <code>volumeType</code> as <i>NAS_1</i>.</p>
+            az_mode (capo_finspace.types.kx_az_mode.KxAzMode): <p>The number of availability zones you want to assign per volume. Currently, FinSpace only supports <code>SINGLE</code> for volumes. This places dataview in a single AZ.</p>
+            availability_zone_ids (list[str]): <p>The identifier of the availability zones.</p>
+            tags (dict[str, str], optional): <p> A list of key-value pairs to label the volume. You can add up to 50 tags to a volume. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1094,7 +1094,7 @@ class finspaceClient:
         """<p>Delete an FinSpace environment.</p>
 
         Args:
-            environment_id: <p>The identifier for the FinSpace environment.</p>
+            environment_id (str): <p>The identifier for the FinSpace environment.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1147,9 +1147,9 @@ class finspaceClient:
         """<p>Deletes a kdb cluster.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>The name of the cluster that you want to delete.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>The name of the cluster that you want to delete.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1206,9 +1206,9 @@ class finspaceClient:
         """<p>Deletes the specified nodes from a cluster. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>The name of the cluster, for which you want to delete the nodes.</p>
-            node_id: <p>A unique identifier for the node that you want to delete.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>The name of the cluster, for which you want to delete the nodes.</p>
+            node_id (str): <p>A unique identifier for the node that you want to delete.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1263,9 +1263,9 @@ class finspaceClient:
         """<p>Deletes the specified database and all of its associated data. This action is irreversible. You must copy any data out of the database before deleting it if the data is to be retained.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database that you want to delete.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database that you want to delete.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1324,10 +1324,10 @@ class finspaceClient:
         """<p> Deletes the specified dataview. Before deleting a dataview, make sure that it is not in use by any cluster. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, from where you want to delete the dataview. </p>
-            database_name: <p>The name of the database whose dataview you want to delete.</p>
-            dataview_name: <p>The name of the dataview that you want to delete.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, from where you want to delete the dataview. </p>
+            database_name (str): <p>The name of the database whose dataview you want to delete.</p>
+            dataview_name (str): <p>The name of the dataview that you want to delete.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1385,8 +1385,8 @@ class finspaceClient:
         """<p>Deletes the kdb environment. This action is irreversible. Deleting a kdb environment will remove all the associated data and any services running in it. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1443,9 +1443,9 @@ class finspaceClient:
         """<p> Deletes the specified scaling group. This action is irreversible. You cannot delete a scaling group until all the clusters running on it have been deleted.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, from where you want to delete the dataview. </p>
-            scaling_group_name: <p>A unique identifier for the kdb scaling group. </p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, from where you want to delete the dataview. </p>
+            scaling_group_name (str): <p>A unique identifier for the kdb scaling group. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1502,9 +1502,9 @@ class finspaceClient:
         """<p>Deletes a user in the specified kdb environment.</p>
 
         Args:
-            user_name: <p>A unique identifier for the user that you want to delete.</p>
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            user_name (str): <p>A unique identifier for the user that you want to delete.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1562,9 +1562,9 @@ class finspaceClient:
         """<p> Deletes a volume. You can only delete a volume if it's not attached to a cluster or a dataview. When a volume is deleted, any data on the volume is lost. This action is irreversible. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
-            volume_name: <p> The name of the volume that you want to delete. </p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
+            volume_name (str): <p> The name of the volume that you want to delete. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1619,7 +1619,7 @@ class finspaceClient:
         """<p>Returns the FinSpace environment object.</p>
 
         Args:
-            environment_id: <p>The identifier of the FinSpace environment.</p>
+            environment_id (str): <p>The identifier of the FinSpace environment.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1669,9 +1669,9 @@ class finspaceClient:
         """<p>Returns information about a kdb changeset.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
-            changeset_id: <p>A unique identifier of the changeset for which you want to retrieve data.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
+            changeset_id (str): <p>A unique identifier of the changeset for which you want to retrieve data.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1723,8 +1723,8 @@ class finspaceClient:
         """<p>Retrieves information about a kdb cluster.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>The name of the cluster that you want to retrieve.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>The name of the cluster that you want to retrieve.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1778,9 +1778,9 @@ class finspaceClient:
         """<p>Retrieves a connection string for a user to connect to a kdb cluster. You must call this API using the same role that you have defined while creating a user. </p>
 
         Args:
-            user_arn: <p> The Amazon Resource Name (ARN) that identifies the user. For more information about ARNs and how to use ARNs in policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>. </p>
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>A name of the kdb cluster.</p>
+            user_arn (str): <p> The Amazon Resource Name (ARN) that identifies the user. For more information about ARNs and how to use ARNs in policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM Identifiers</a> in the <i>IAM User Guide</i>. </p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>A name of the kdb cluster.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1844,8 +1844,8 @@ class finspaceClient:
         """<p>Returns database information for the specified environment ID.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1897,9 +1897,9 @@ class finspaceClient:
         """<p> Retrieves details of the dataview. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, from where you want to retrieve the dataview details.</p>
-            database_name: <p> The name of the database where you created the dataview.</p>
-            dataview_name: <p>A unique identifier for the dataview.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, from where you want to retrieve the dataview details.</p>
+            database_name (str): <p> The name of the database where you created the dataview.</p>
+            dataview_name (str): <p>A unique identifier for the dataview.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1950,7 +1950,7 @@ class finspaceClient:
         """<p>Retrieves all the information for the specified kdb environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2000,8 +2000,8 @@ class finspaceClient:
         """<p> Retrieves details of a scaling group.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment. </p>
-            scaling_group_name: <p>A unique identifier for the kdb scaling group. </p>
+            environment_id (str): <p>A unique identifier for the kdb environment. </p>
+            scaling_group_name (str): <p>A unique identifier for the kdb scaling group. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2054,8 +2054,8 @@ class finspaceClient:
         """<p>Retrieves information about the specified kdb user.</p>
 
         Args:
-            user_name: <p>A unique identifier for the user.</p>
-            environment_id: <p>A unique identifier for the kdb environment.</p>
+            user_name (str): <p>A unique identifier for the user.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2106,8 +2106,8 @@ class finspaceClient:
         """<p> Retrieves the information about the volume. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
-            volume_name: <p>A unique identifier for the volume.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
+            volume_name (str): <p>A unique identifier for the volume.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2162,8 +2162,8 @@ class finspaceClient:
         """<p>A list of all of your FinSpace environments.</p>
 
         Args:
-            next_token: <p>A token generated by FinSpace that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the <code>nextToken</code>nextToken value from the response object of the previous page call.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A token generated by FinSpace that specifies where to continue pagination if a previous request was truncated. To get the next set of pages, pass in the <code>nextToken</code>nextToken value from the response object of the previous page call.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2217,10 +2217,10 @@ class finspaceClient:
         """<p>Returns a list of all the changesets for a database.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2307,10 +2307,10 @@ class finspaceClient:
         """<p>Lists all the nodes in a kdb cluster.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_name: <p>A unique name for the cluster.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_name (str): <p>A unique name for the cluster.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2398,10 +2398,10 @@ class finspaceClient:
         """<p>Returns a list of clusters.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            cluster_type: <p>Specifies the type of KDB database that is being created. The following types are available: </p> <ul> <li> <p>HDB – A Historical Database. The data is only accessible with read-only permissions from one of the FinSpace managed kdb databases mounted to the cluster.</p> </li> <li> <p>RDB – A Realtime Database. This type of database captures all the data from a ticker plant and stores it in memory until the end of day, after which it writes all of its data to a disk and reloads the HDB. This cluster type requires local storage for temporary storage of data during the savedown process. If you specify this field in your request, you must provide the <code>savedownStorageConfiguration</code> parameter.</p> </li> <li> <p>GATEWAY – A gateway cluster allows you to access data across processes in kdb systems. It allows you to create your own routing logic using the initialization scripts and custom code. This type of cluster does not require a writable local storage.</p> </li> <li> <p>GP – A general purpose cluster allows you to quickly iterate on code during development by granting greater access to system commands and enabling a fast reload of custom code. This cluster type can optionally mount databases including cache and savedown storage. For this cluster type, the node count is fixed at 1. It does not support autoscaling and supports only <code>SINGLE</code> AZ mode.</p> </li> <li> <p>Tickerplant – A tickerplant cluster allows you to subscribe to feed handlers based on IAM permissions. It can publish to RDBs, other Tickerplants, and real-time subscribers (RTS). Tickerplants can persist messages to log, which is readable by any RDB environment. It supports only single-node that is only one kdb process.</p> </li> </ul>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            cluster_type (capo_finspace.types.kx_cluster_type.KxClusterType, optional): <p>Specifies the type of KDB database that is being created. The following types are available: </p> <ul> <li> <p>HDB – A Historical Database. The data is only accessible with read-only permissions from one of the FinSpace managed kdb databases mounted to the cluster.</p> </li> <li> <p>RDB – A Realtime Database. This type of database captures all the data from a ticker plant and stores it in memory until the end of day, after which it writes all of its data to a disk and reloads the HDB. This cluster type requires local storage for temporary storage of data during the savedown process. If you specify this field in your request, you must provide the <code>savedownStorageConfiguration</code> parameter.</p> </li> <li> <p>GATEWAY – A gateway cluster allows you to access data across processes in kdb systems. It allows you to create your own routing logic using the initialization scripts and custom code. This type of cluster does not require a writable local storage.</p> </li> <li> <p>GP – A general purpose cluster allows you to quickly iterate on code during development by granting greater access to system commands and enabling a fast reload of custom code. This cluster type can optionally mount databases including cache and savedown storage. For this cluster type, the node count is fixed at 1. It does not support autoscaling and supports only <code>SINGLE</code> AZ mode.</p> </li> <li> <p>Tickerplant – A tickerplant cluster allows you to subscribe to feed handlers based on IAM permissions. It can publish to RDBs, other Tickerplants, and real-time subscribers (RTS). Tickerplants can persist messages to log, which is readable by any RDB environment. It supports only single-node that is only one kdb process.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2462,9 +2462,9 @@ class finspaceClient:
         """<p>Returns a list of all the databases in the kdb environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2546,10 +2546,10 @@ class finspaceClient:
         """<p> Returns a list of all the dataviews in the database.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, for which you want to retrieve a list of dataviews.</p>
-            database_name: <p> The name of the database where the dataviews were created.</p>
-            next_token: <p> A token that indicates where a results page should begin. </p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, for which you want to retrieve a list of dataviews.</p>
+            database_name (str): <p> The name of the database where the dataviews were created.</p>
+            next_token (str, optional): <p> A token that indicates where a results page should begin. </p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2632,8 +2632,8 @@ class finspaceClient:
         """<p>Returns a list of kdb environments created in an account.</p>
 
         Args:
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2710,9 +2710,9 @@ class finspaceClient:
         """<p> Returns a list of scaling groups in a kdb environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, for which you want to retrieve a list of scaling groups.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p> A token that indicates where a results page should begin. </p>
+            environment_id (str): <p>A unique identifier for the kdb environment, for which you want to retrieve a list of scaling groups.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p> A token that indicates where a results page should begin. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2795,9 +2795,9 @@ class finspaceClient:
         """<p>Lists all the users in a kdb environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            max_results: <p>The maximum number of results to return in this request.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2855,10 +2855,10 @@ class finspaceClient:
         """<p> Lists all the volumes in a kdb environment. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
-            max_results: <p>The maximum number of results to return in this request.</p>
-            next_token: <p>A token that indicates where a results page should begin.</p>
-            volume_type: <p> The type of file system volume. Currently, FinSpace only supports <code>NAS_1</code> volume type. </p>
+            environment_id (str): <p>A unique identifier for the kdb environment, whose clusters can attach to the volume. </p>
+            max_results (int, optional): <p>The maximum number of results to return in this request.</p>
+            next_token (str, optional): <p>A token that indicates where a results page should begin.</p>
+            volume_type (capo_finspace.types.kx_volume_type.KxVolumeType, optional): <p> The type of file system volume. Currently, FinSpace only supports <code>NAS_1</code> volume type. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2915,7 +2915,7 @@ class finspaceClient:
         """<p>A list of all tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name of the resource.</p>
 
         Raises:
             capo_finspace.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2963,8 +2963,8 @@ class finspaceClient:
         """<p>Adds metadata tags to a FinSpace resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the resource.</p>
-            tags: <p>One or more tags to be assigned to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the resource.</p>
+            tags (dict[str, str]): <p>One or more tags to be assigned to the resource.</p>
 
         Raises:
             capo_finspace.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3013,8 +3013,8 @@ class finspaceClient:
         """<p>Removes metadata tags from a FinSpace resource.</p>
 
         Args:
-            resource_arn: <p>A FinSpace resource from which you want to remove a tag or tags. The value for this parameter is an Amazon Resource Name (ARN).</p>
-            tag_keys: <p>The tag keys (names) of one or more tags to be removed.</p>
+            resource_arn (str): <p>A FinSpace resource from which you want to remove a tag or tags. The value for this parameter is an Amazon Resource Name (ARN).</p>
+            tag_keys (list[str]): <p>The tag keys (names) of one or more tags to be removed.</p>
 
         Raises:
             capo_finspace.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -3070,10 +3070,10 @@ class finspaceClient:
         """<p>Update your FinSpace environment.</p>
 
         Args:
-            environment_id: <p>The identifier of the FinSpace environment.</p>
-            name: <p>The name of the environment.</p>
-            description: <p>The description of the environment.</p>
-            federation_mode: <p>Authentication mode for the environment.</p> <ul> <li> <p> <code>FEDERATED</code> - Users access FinSpace through Single Sign On (SSO) via your Identity provider.</p> </li> <li> <p> <code>LOCAL</code> - Users access FinSpace via email and password managed within the FinSpace environment.</p> </li> </ul>
+            environment_id (str): <p>The identifier of the FinSpace environment.</p>
+            name (str, optional): <p>The name of the environment.</p>
+            description (str, optional): <p>The description of the environment.</p>
+            federation_mode (capo_finspace.types.federation_mode.FederationMode, optional): <p>Authentication mode for the environment.</p> <ul> <li> <p> <code>FEDERATED</code> - Users access FinSpace through Single Sign On (SSO) via your Identity provider.</p> </li> <li> <p> <code>LOCAL</code> - Users access FinSpace via email and password managed within the FinSpace environment.</p> </li> </ul>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3144,12 +3144,12 @@ class finspaceClient:
         """<p> Allows you to update code configuration on a running cluster. By using this API you can update the code, the initialization script path, and the command line arguments for a specific cluster. The configuration that you want to update will override any existing configurations on the cluster. </p>
 
         Args:
-            environment_id: <p> A unique identifier of the kdb environment. </p>
-            cluster_name: <p>The name of the cluster.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            initialization_script: <p>Specifies a Q program that will be run at launch of a cluster. It is a relative path within <i>.zip</i> file that contains the custom code, which will be loaded on the cluster. It must include the file name itself. For example, <code>somedir/init.q</code>.</p> <p>You cannot update this parameter for a <code>NO_RESTART</code> deployment.</p>
-            command_line_arguments: <p>Specifies the key-value pairs to make them available inside the cluster.</p> <p>You cannot update this parameter for a <code>NO_RESTART</code> deployment.</p>
-            deployment_configuration: <p> The configuration that allows you to choose how you want to update the code on a cluster. </p>
+            environment_id (str): <p> A unique identifier of the kdb environment. </p>
+            cluster_name (str): <p>The name of the cluster.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            initialization_script (str, optional): <p>Specifies a Q program that will be run at launch of a cluster. It is a relative path within <i>.zip</i> file that contains the custom code, which will be loaded on the cluster. It must include the file name itself. For example, <code>somedir/init.q</code>.</p> <p>You cannot update this parameter for a <code>NO_RESTART</code> deployment.</p>
+            command_line_arguments (list[capo_finspace.types.kx_command_line_argument.KxCommandLineArgument], optional): <p>Specifies the key-value pairs to make them available inside the cluster.</p> <p>You cannot update this parameter for a <code>NO_RESTART</code> deployment.</p>
+            deployment_configuration (capo_finspace.types.kx_cluster_code_deployment_configuration.KxClusterCodeDeploymentConfiguration, optional): <p> The configuration that allows you to choose how you want to update the code on a cluster. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3219,11 +3219,11 @@ class finspaceClient:
         """<p>Updates the databases mounted on a kdb cluster, which includes the <code>changesetId</code> and all the dbPaths to be cached. This API does not allow you to change a database name or add a database if you created a cluster without one. </p> <p>Using this API you can point a cluster to a different changeset and modify a list of partitions being cached.</p>
 
         Args:
-            environment_id: <p>The unique identifier of a kdb environment.</p>
-            cluster_name: <p>A unique name for the cluster that you want to modify.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            databases: <p> The structure of databases mounted on the cluster.</p>
-            deployment_configuration: <p> The configuration that allows you to choose how you want to update the databases on a cluster. </p>
+            environment_id (str): <p>The unique identifier of a kdb environment.</p>
+            cluster_name (str): <p>A unique name for the cluster that you want to modify.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            databases (list[capo_finspace.types.kx_database_configuration.KxDatabaseConfiguration]): <p> The structure of databases mounted on the cluster.</p>
+            deployment_configuration (capo_finspace.types.kx_deployment_configuration.KxDeploymentConfiguration, optional): <p> The configuration that allows you to choose how you want to update the databases on a cluster. </p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3286,10 +3286,10 @@ class finspaceClient:
         """<p>Updates information for the given kdb database.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            database_name: <p>The name of the kdb database.</p>
-            description: <p>A description of the database.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            database_name (str): <p>The name of the kdb database.</p>
+            description (str, optional): <p>A description of the database.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3355,13 +3355,13 @@ class finspaceClient:
         """<p> Updates the specified dataview. The dataviews get automatically updated when any new changesets are ingested. Each update of the dataview creates a new version, including changeset details and cache configurations</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment, where you want to update the dataview.</p>
-            database_name: <p> The name of the database.</p>
-            dataview_name: <p>The name of the dataview that you want to update.</p>
-            description: <p> The description for a dataview. </p>
-            changeset_id: <p>A unique identifier for the changeset.</p>
-            segment_configurations: <p> The configuration that contains the database path of the data that you want to place on each selected volume. Each segment must have a unique database path for each volume. If you do not explicitly specify any database path for a volume, they are accessible from the cluster through the default S3/object store segment. </p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment, where you want to update the dataview.</p>
+            database_name (str): <p> The name of the database.</p>
+            dataview_name (str): <p>The name of the dataview that you want to update.</p>
+            description (str, optional): <p> The description for a dataview. </p>
+            changeset_id (str, optional): <p>A unique identifier for the changeset.</p>
+            segment_configurations (list[capo_finspace.types.kx_dataview_segment_configuration.KxDataviewSegmentConfiguration], optional): <p> The configuration that contains the database path of the data that you want to place on each selected volume. Each segment must have a unique database path for each volume. If you do not explicitly specify any database path for a volume, they are accessible from the cluster through the default S3/object store segment. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3430,10 +3430,10 @@ class finspaceClient:
         """<p>Updates information for the given kdb environment.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            name: <p>The name of the kdb environment.</p>
-            description: <p>A description of the kdb environment.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            name (str, optional): <p>The name of the kdb environment.</p>
+            description (str, optional): <p>A description of the kdb environment.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3497,10 +3497,10 @@ class finspaceClient:
         """<p>Updates environment network to connect to your internal network by using a transit gateway. This API supports request to create a transit gateway attachment from FinSpace VPC to your transit gateway ID and create a custom Route-53 outbound resolvers.</p> <p>Once you send a request to update a network, you cannot change it again. Network update might require termination of any clusters that are running in the existing network.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            transit_gateway_configuration: <p>Specifies the transit gateway and network configuration to connect the kdb environment to an internal network.</p>
-            custom_dns_configuration: <p>A list of DNS server name and server IP. This is used to set up Route-53 outbound resolvers.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            transit_gateway_configuration (capo_finspace.types.transit_gateway_configuration.TransitGatewayConfiguration, optional): <p>Specifies the transit gateway and network configuration to connect the kdb environment to an internal network.</p>
+            custom_dns_configuration (list[capo_finspace.types.custom_dns_server.CustomDNSServer], optional): <p>A list of DNS server name and server IP. This is used to set up Route-53 outbound resolvers.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3560,10 +3560,10 @@ class finspaceClient:
         """<p>Updates the user details. You can only update the IAM role associated with a user.</p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment.</p>
-            user_name: <p>A unique identifier for the user.</p>
-            iam_role: <p>The IAM role ARN that is associated with the user.</p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment.</p>
+            user_name (str): <p>A unique identifier for the user.</p>
+            iam_role (str): <p>The IAM role ARN that is associated with the user.</p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3627,11 +3627,11 @@ class finspaceClient:
         """<p> Updates the throughput or capacity of a volume. During the update process, the filesystem might be unavailable for a few minutes. You can retry any operations after the update is complete. </p>
 
         Args:
-            environment_id: <p>A unique identifier for the kdb environment where you created the storage volume. </p>
-            volume_name: <p> A unique identifier for the volume.</p>
-            description: <p> A description of the volume. </p>
-            client_token: <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
-            nas1_configuration: <p> Specifies the configuration for the Network attached storage (NAS_1) file system volume.</p>
+            environment_id (str): <p>A unique identifier for the kdb environment where you created the storage volume. </p>
+            volume_name (str): <p> A unique identifier for the volume.</p>
+            description (str, optional): <p> A description of the volume. </p>
+            client_token (str, optional): <p>A token that ensures idempotency. This token expires in 10 minutes.</p>
+            nas1_configuration (capo_finspace.types.kx_nas1_configuration.KxNAS1Configuration, optional): <p> Specifies the configuration for the Network attached storage (NAS_1) file system volume.</p>
 
         Raises:
             capo_finspace.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

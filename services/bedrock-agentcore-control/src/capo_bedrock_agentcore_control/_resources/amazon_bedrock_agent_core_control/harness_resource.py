@@ -120,24 +120,24 @@ class HarnessResource:
         """<p>Operation to create a harness.</p>
 
         Args:
-            harness_name: <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
-            environment: <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
-            environment_artifact: <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment.</p>
-            model: <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior and instructions.</p>
-            tools: <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
-            skills: <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
-            memory: <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
-            truncation: <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
-            tags: <p>Tags to apply to the harness resource.</p>
+            harness_name (str): <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str): <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.harness_environment_artifact.HarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior and instructions.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
+            memory (capo_bedrock_agentcore_control.types.harness_memory_configuration.HarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the harness resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -250,9 +250,9 @@ class HarnessResource:
         """<p>Operation to delete a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            delete_managed_memory: <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
+            harness_id (str): <p>The ID of the harness to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            delete_managed_memory (bool, optional): <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -320,8 +320,8 @@ class HarnessResource:
         """<p>Operation to get a single harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to retrieve.</p>
-            harness_version: <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
+            harness_id (str): <p>The ID of the harness to retrieve.</p>
+            harness_version (str, optional): <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -387,8 +387,8 @@ class HarnessResource:
         """<p>Operation to list harnesses.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -444,9 +444,9 @@ class HarnessResource:
         """<p>Operation to list the versions of a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose versions are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose versions are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -544,23 +544,23 @@ class HarnessResource:
         """<p>Operation to update a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
-            environment: <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
-            environment_artifact: <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
-            model: <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
-            tools: <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
-            skills: <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
-            memory: <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            truncation: <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
+            harness_id (str): <p>The ID of the harness to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.updated_harness_environment_artifact.UpdatedHarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
+            memory (capo_bedrock_agentcore_control.types.updated_harness_memory_configuration.UpdatedHarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -718,24 +718,24 @@ class AsyncHarnessResource:
         """<p>Operation to create a harness.</p>
 
         Args:
-            harness_name: <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
-            environment: <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
-            environment_artifact: <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment.</p>
-            model: <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior and instructions.</p>
-            tools: <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
-            skills: <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
-            memory: <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
-            truncation: <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
-            tags: <p>Tags to apply to the harness resource.</p>
+            harness_name (str): <p>The name of the harness. Must start with a letter and contain only alphanumeric characters and underscores.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str): <p>The ARN of the IAM role that the harness assumes when running. This role must have permissions for the services the agent needs to access, such as Amazon Bedrock for model invocation.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness, including network and lifecycle settings.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.harness_environment_artifact.HarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness, such as a custom container image containing additional dependencies.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. Supports Amazon Bedrock, OpenAI, and Google Gemini model providers.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior and instructions.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent, such as remote MCP servers, AgentCore Gateway, AgentCore Browser, Code Interpreter, or inline functions.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. Skills are bundles of files that the agent can pull into its context on demand.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. Supports glob patterns such as * for all tools, @builtin for all built-in tools, or @serverName/toolName for specific MCP server tools.</p>
+            memory (capo_bedrock_agentcore_control.types.harness_memory_configuration.HarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration for persisting conversation context across sessions.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context when it exceeds model limits.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation.</p>
+            tags (dict[str, str], optional): <p>Tags to apply to the harness resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -849,9 +849,9 @@ class AsyncHarnessResource:
         """<p>Operation to delete a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to delete.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            delete_managed_memory: <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
+            harness_id (str): <p>The ID of the harness to delete.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            delete_managed_memory (bool, optional): <p>Whether to delete the managed memory on harness deletion. Default: true. If false, the memory is disassociated and becomes a regular customer-owned resource.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -920,8 +920,8 @@ class AsyncHarnessResource:
         """<p>Operation to get a single harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to retrieve.</p>
-            harness_version: <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
+            harness_id (str): <p>The ID of the harness to retrieve.</p>
+            harness_version (str, optional): <p>Specific version of the harness to retrieve. If omitted, returns the current Harness configuration, including its status.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -988,8 +988,8 @@ class AsyncHarnessResource:
         """<p>Operation to list harnesses.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1046,9 +1046,9 @@ class AsyncHarnessResource:
         """<p>Operation to list the versions of a Harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness whose versions are listed.</p>
-            max_results: <p>The maximum number of results to return in a single call.</p>
-            next_token: <p>The token for the next set of results.</p>
+            harness_id (str): <p>The ID of the harness whose versions are listed.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>The token for the next set of results.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1147,23 +1147,23 @@ class AsyncHarnessResource:
         """<p>Operation to update a harness.</p>
 
         Args:
-            harness_id: <p>The ID of the harness to update.</p>
-            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
-            execution_role_arn: <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
-            environment: <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
-            environment_artifact: <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            environment_variables: <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
-            model: <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
-            system_prompt: <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
-            tools: <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
-            skills: <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
-            allowed_tools: <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
-            memory: <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
-            truncation: <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
-            hooks: <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
-            max_iterations: <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
-            max_tokens: <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
-            timeout_seconds: <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
+            harness_id (str): <p>The ID of the harness to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            execution_role_arn (str, optional): <p>The ARN of the IAM role that the harness assumes when running. If not specified, the existing value is retained.</p>
+            environment (capo_bedrock_agentcore_control.types.harness_environment_provider_request.HarnessEnvironmentProviderRequest, optional): <p>The compute environment configuration for the harness. If not specified, the existing value is retained.</p>
+            environment_artifact (capo_bedrock_agentcore_control.types.updated_harness_environment_artifact.UpdatedHarnessEnvironmentArtifact, optional): <p>The environment artifact for the harness. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            environment_variables (dict[str, str], optional): <p>Environment variables to set in the harness runtime environment. If specified, this replaces all existing environment variables. If not specified, the existing value is retained.</p>
+            model (capo_bedrock_agentcore_control.types.harness_model_configuration.HarnessModelConfiguration, optional): <p>The model configuration for the harness. If not specified, the existing value is retained.</p>
+            system_prompt (list[capo_bedrock_agentcore_control.types.harness_system_content_block.HarnessSystemContentBlock], optional): <p>The system prompt that defines the agent's behavior. If not specified, the existing value is retained.</p>
+            tools (list[capo_bedrock_agentcore_control.types.harness_tool.HarnessTool], optional): <p>The tools available to the agent. If specified, this replaces all existing tools. If not specified, the existing value is retained.</p>
+            skills (list[capo_bedrock_agentcore_control.types.harness_skill.HarnessSkill], optional): <p>The skills available to the agent. If specified, this replaces all existing skills. If not specified, the existing value is retained.</p>
+            allowed_tools (list[str], optional): <p>The tools that the agent is allowed to use. If specified, this replaces all existing allowed tools. If not specified, the existing value is retained.</p>
+            memory (capo_bedrock_agentcore_control.types.updated_harness_memory_configuration.UpdatedHarnessMemoryConfiguration, optional): <p>The AgentCore Memory configuration. Use the optionalValue wrapper to set a new value, or set it to null to clear the existing configuration.</p>
+            truncation (capo_bedrock_agentcore_control.types.harness_truncation_configuration.HarnessTruncationConfiguration, optional): <p>The truncation configuration for managing conversation context. If not specified, the existing value is retained.</p>
+            hooks (list[capo_bedrock_agentcore_control.types.harness_hook.HarnessHook], optional): <p>The lifecycle hooks to run at defined points in the agent loop. If specified, this replaces all existing hooks. If not specified, the existing hooks are retained.</p>
+            max_iterations (int, optional): <p>The maximum number of iterations the agent loop can execute per invocation. If not specified, the existing value is retained.</p>
+            max_tokens (int, optional): <p>The maximum total number of output tokens the agent can generate across all model calls within a single invocation. If not specified, the existing value is retained.</p>
+            timeout_seconds (int, optional): <p>The maximum duration in seconds for the agent loop execution per invocation. If not specified, the existing value is retained.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

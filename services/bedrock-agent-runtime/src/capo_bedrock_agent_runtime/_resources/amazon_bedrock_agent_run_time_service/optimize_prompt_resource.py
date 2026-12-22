@@ -47,8 +47,8 @@ class OptimizePromptResource:
         """<p>Optimizes a prompt for the task that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html">Optimize a prompt</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            input: <p>Contains the prompt to optimize.</p>
-            target_model_id: <p>The unique identifier of the model that you want to optimize the prompt for.</p>
+            input (capo_bedrock_agent_runtime.types.input_prompt.InputPrompt): <p>Contains the prompt to optimize.</p>
+            target_model_id (str): <p>The unique identifier of the model that you want to optimize the prompt for.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>
@@ -132,8 +132,8 @@ class AsyncOptimizePromptResource:
         """<p>Optimizes a prompt for the task that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html">Optimize a prompt</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
         Args:
-            input: <p>Contains the prompt to optimize.</p>
-            target_model_id: <p>The unique identifier of the model that you want to optimize the prompt for.</p>
+            input (capo_bedrock_agent_runtime.types.input_prompt.InputPrompt): <p>Contains the prompt to optimize.</p>
+            target_model_id (str): <p>The unique identifier of the model that you want to optimize the prompt for.</p>
 
         Raises:
             capo_bedrock_agent_runtime.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions. Check your permissions and retry your request.</p>

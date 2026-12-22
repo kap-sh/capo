@@ -302,11 +302,11 @@ class AsyncECRPUBLICClient:
         """<p>Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery shows them side by side. One repository must be <code>FREE</code> and the other must be <code>PREMIUM</code>. Both repositories must already exist, and each repository can have at most one associated repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repositories to associate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the source repository.</p>
-            repository_type: <p>The type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            associated_repository_name: <p>The name of the repository to associate with the source repository.</p>
-            associated_repository_type: <p>The type of the repository to associate with the source repository. This must be different from the type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repositories to associate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the source repository.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            associated_repository_name (str): <p>The name of the repository to associate with the source repository.</p>
+            associated_repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the repository to associate with the source repository. This must be different from the type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
 
         Raises:
             capo_ecr_public.errors.association_already_exists_exception.AssociationAlreadyExistsException: <p>One of the specified repositories is already associated with another repository. A repository can have only one associated repository. Use <code>DisassociateRepositories</code> to remove the existing association, then try again.</p>
@@ -375,10 +375,10 @@ class AsyncECRPUBLICClient:
         """<p>Checks the availability of one or more image layers that are within a repository in a public registry. When an image is pushed to a repository, each image layer is checked to verify if it has been uploaded before. If it has been uploaded, then the image layer is skipped.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, associated with the public registry that contains the image layers to check. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository that's associated with the image layers to check.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            layer_digests: <p>The digests of the image layers to check.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, associated with the public registry that contains the image layers to check. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository that's associated with the image layers to check.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            layer_digests (list[str]): <p>The digests of the image layers to check.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -440,10 +440,10 @@ class AsyncECRPUBLICClient:
         """<p>Deletes a list of specified images that are within a repository in a public registry. Images are specified with either an <code>imageTag</code> or <code>imageDigest</code>.</p> <p>You can remove a tag from an image by specifying the image's tag in your request. When you remove the last tag from an image, the image is deleted from your repository.</p> <p>You can completely delete an image (and all of its tags) by specifying the digest of the image in your request.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry that contains the image to delete. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The repository in a public registry that contains the image to delete.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            image_ids: <p>A list of image ID references that correspond to images to delete. The format of the <code>imageIds</code> reference is <code>imageTag=tag</code> or <code>imageDigest=digest</code>.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry that contains the image to delete. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The repository in a public registry that contains the image to delete.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            image_ids (list[capo_ecr_public.types.image_identifier.ImageIdentifier]): <p>A list of image ID references that correspond to images to delete. The format of the <code>imageIds</code> reference is <code>imageTag=tag</code> or <code>imageDigest=digest</code>.</p>
 
         Raises:
             capo_ecr_public.errors.deletion_not_allowed_exception.DeletionNotAllowedException: <p>You can't delete this image directly because the premium repository is no longer in the <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate it.</p>
@@ -506,11 +506,11 @@ class AsyncECRPUBLICClient:
         """<p>Informs Amazon ECR that the image layer upload is complete for a specified public registry, repository name, and upload ID. You can optionally provide a <code>sha256</code> digest of the image layer for data validation purposes.</p> <p>When an image is pushed, the CompleteLayerUpload API is called once for each new image layer to verify that the upload is complete.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, associated with the registry where layers are uploaded. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository in a public registry to associate with the image layer.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            upload_id: <p>The upload ID from a previous <code>InitiateLayerUpload</code> operation to associate with the image layer.</p>
-            layer_digests: <p>The <code>sha256</code> digest of the image layer.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, associated with the registry where layers are uploaded. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository in a public registry to associate with the image layer.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            upload_id (str): <p>The upload ID from a previous <code>InitiateLayerUpload</code> operation to associate with the image layer.</p>
+            layer_digests (list[str]): <p>The <code>sha256</code> digest of the image layer.</p>
 
         Raises:
             capo_ecr_public.errors.empty_upload_exception.EmptyUploadException: <p>The specified layer upload doesn't contain any layer parts.</p>
@@ -576,10 +576,10 @@ class AsyncECRPUBLICClient:
         """<p>Creates a premium repository in a public registry for paid content that's sold through Amazon Web Services Marketplace. Your registry must be verified and have an approved custom registry alias; otherwise, the request fails with <code>ValidationException</code>. The repository starts in the <code>DRAFT</code> state, and you make it available with <code>SetRepositoryState</code>.</p>
 
         Args:
-            repository_name: <p>The name to use for the premium repository. You can specify the name on its own (for example <code>nginx-web-app</code>) or prepend a namespace to group the repository into a category (for example <code>project-a/nginx-web-app</code>). You can give a premium repository the same name as a free repository in the same registry.</p>
-            catalog_data: <p>The details about the premium repository that are publicly visible in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's <code>AVAILABLE</code> and at least one of its Amazon Web Services Marketplace products is public.</p>
-            marketplace_products: <p>The list of Amazon Web Services Marketplace product IDs for the premium repository. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.</p>
-            tags: <p>The metadata that you apply to the premium repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+            repository_name (str): <p>The name to use for the premium repository. You can specify the name on its own (for example <code>nginx-web-app</code>) or prepend a namespace to group the repository into a category (for example <code>project-a/nginx-web-app</code>). You can give a premium repository the same name as a free repository in the same registry.</p>
+            catalog_data (capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput, optional): <p>The details about the premium repository that are publicly visible in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's <code>AVAILABLE</code> and at least one of its Amazon Web Services Marketplace products is public.</p>
+            marketplace_products (list[str]): <p>The list of Amazon Web Services Marketplace product IDs for the premium repository. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.</p>
+            tags (list[capo_ecr_public.types.tag.Tag], optional): <p>The metadata that you apply to the premium repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -647,9 +647,9 @@ class AsyncECRPUBLICClient:
         """<p>Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
 
         Args:
-            repository_name: <p>The name to use for the repository. This appears publicly in the Amazon ECR Public Gallery. The repository name can be specified on its own (for example <code>nginx-web-app</code>) or prepended with a namespace to group the repository into a category (for example <code>project-a/nginx-web-app</code>).</p>
-            catalog_data: <p>The details about the repository that are publicly visible in the Amazon ECR Public Gallery.</p>
-            tags: <p>The metadata that you apply to each repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+            repository_name (str): <p>The name to use for the repository. This appears publicly in the Amazon ECR Public Gallery. The repository name can be specified on its own (for example <code>nginx-web-app</code>) or prepended with a namespace to group the repository into a category (for example <code>project-a/nginx-web-app</code>).</p>
+            catalog_data (capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput, optional): <p>The details about the repository that are publicly visible in the Amazon ECR Public Gallery.</p>
+            tags (list[capo_ecr_public.types.tag.Tag], optional): <p>The metadata that you apply to each repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -706,8 +706,8 @@ class AsyncECRPUBLICClient:
         """<p>Deletes a premium repository in a public registry. The repository must be empty before you can delete it. While the repository is in the <code>DRAFT</code> state, you can remove images with <code>BatchDeleteImage</code>; after it leaves the <code>DRAFT</code> state, deprecate images with <code>SetImageStatus</code>.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository to delete.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository to delete.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -767,8 +767,8 @@ class AsyncECRPUBLICClient:
         """<p>Deletes the repository policy that's associated with the specified premium repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository policy to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository that's associated with the repository policy to delete.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository policy to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository that's associated with the repository policy to delete.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -829,9 +829,9 @@ class AsyncECRPUBLICClient:
         """<p>Deletes a repository in a public registry. If the repository contains images, you must either manually delete all images in the repository or use the <code>force</code> option. This option deletes all images on your behalf before deleting the repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository to delete. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository to delete.</p>
-            force: <p> The force option can be used to delete a repository that contains images. If the force option is not used, the repository must be empty prior to deletion.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository to delete. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository to delete.</p>
+            force (bool, optional): <p> The force option can be used to delete a repository that contains images. If the force option is not used, the repository must be empty prior to deletion.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -886,8 +886,8 @@ class AsyncECRPUBLICClient:
         """<p>Deletes the repository policy that's associated with the specified repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository policy to delete. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository that's associated with the repository policy to delete.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository policy to delete. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository that's associated with the repository policy to delete.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -945,11 +945,11 @@ class AsyncECRPUBLICClient:
         """<p>Returns metadata about the images in a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.</p>
 
         Args:
-            repository_name: <p>The name of the premium repository that contains the images to describe.</p>
-            registry_alias: <p>The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.</p>
-            image_ids: <p>The list of image IDs for the requested premium repository. If you specify images with <code>imageIds</code>, you can't use <code>maxResults</code> or <code>nextToken</code>.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledImages</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of results that <code>DescribeEntitledImages</code> returns in paginated output. When you use this parameter, <code>DescribeEntitledImages</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeEntitledImages</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledImages</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            repository_name (str): <p>The name of the premium repository that contains the images to describe.</p>
+            registry_alias (str): <p>The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.</p>
+            image_ids (list[capo_ecr_public.types.image_identifier.ImageIdentifier], optional): <p>The list of image IDs for the requested premium repository. If you specify images with <code>imageIds</code>, you can't use <code>maxResults</code> or <code>nextToken</code>.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledImages</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribeEntitledImages</code> returns in paginated output. When you use this parameter, <code>DescribeEntitledImages</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeEntitledImages</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledImages</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
 
         Raises:
             capo_ecr_public.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the repository doesn't exist, or the repository isn't available yet. Check the registry alias and repository name, and use <code>DescribeEntitledRepositories</code> to list the premium repositories that you're entitled to.</p>
@@ -1048,10 +1048,10 @@ class AsyncECRPUBLICClient:
         """<p>Returns the image tag details for a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.</p>
 
         Args:
-            repository_name: <p>The name of the premium repository that contains the image tags to describe.</p>
-            registry_alias: <p>The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledImageTags</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of results that <code>DescribeEntitledImageTags</code> returns in paginated output. When you use this parameter, <code>DescribeEntitledImageTags</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeEntitledImageTags</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledImageTags</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            repository_name (str): <p>The name of the premium repository that contains the image tags to describe.</p>
+            registry_alias (str): <p>The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledImageTags</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribeEntitledImageTags</code> returns in paginated output. When you use this parameter, <code>DescribeEntitledImageTags</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeEntitledImageTags</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledImageTags</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
 
         Raises:
             capo_ecr_public.errors.entitlement_not_found_exception.EntitlementNotFoundException: <p>You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the repository doesn't exist, or the repository isn't available yet. Check the registry alias and repository name, and use <code>DescribeEntitledRepositories</code> to list the premium repositories that you're entitled to.</p>
@@ -1139,8 +1139,8 @@ class AsyncECRPUBLICClient:
         """<p>Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling the Amazon Web Services Marketplace <code>SearchAgreements</code> operation on your behalf, so you need permission for the <code>aws-marketplace:SearchAgreements</code> action in addition to <code>ecr-public:DescribeEntitledRepositories</code>.</p>
 
         Args:
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledRepositories</code> request. Pagination continues from the end of the previous results. A <code>nextToken</code> is valid only for the account that received it. If the request fails with <code>InvalidParameterException</code> because the token no longer matches, start again without a <code>nextToken</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of results that <code>DescribeEntitledRepositories</code> returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledRepositories</code> returns up to 100 results. A page can contain fewer than <code>maxResults</code> results, or none, and still return a <code>nextToken</code>. Keep sending requests until <code>nextToken</code> is <code>null</code>.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeEntitledRepositories</code> request. Pagination continues from the end of the previous results. A <code>nextToken</code> is valid only for the account that received it. If the request fails with <code>InvalidParameterException</code> because the token no longer matches, start again without a <code>nextToken</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribeEntitledRepositories</code> returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribeEntitledRepositories</code> returns up to 100 results. A page can contain fewer than <code>maxResults</code> results, or none, and still return a <code>nextToken</code>. Keep sending requests until <code>nextToken</code> is <code>null</code>.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -1228,12 +1228,12 @@ class AsyncECRPUBLICClient:
         """<p>Returns metadata that's related to the images in a repository in a public registry.</p> <note> <p>Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the <code>docker images</code> command shows the uncompressed image size. Therefore, it might return a larger image size than the image sizes that are returned by <code>DescribeImages</code>.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The repository that contains the images to describe.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            image_ids: <p>The list of image IDs for the requested repository.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImages</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
-            max_results: <p>The maximum number of repository results that's returned by <code>DescribeImages</code> in paginated output. When this parameter is used, <code>DescribeImages</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeImages</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeImages</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify images with <code>imageIds</code>, you can't use this option.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The repository that contains the images to describe.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            image_ids (list[capo_ecr_public.types.image_identifier.ImageIdentifier], optional): <p>The list of image IDs for the requested repository.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImages</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
+            max_results (int, optional): <p>The maximum number of repository results that's returned by <code>DescribeImages</code> in paginated output. When this parameter is used, <code>DescribeImages</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeImages</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeImages</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify images with <code>imageIds</code>, you can't use this option.</p>
 
         Raises:
             capo_ecr_public.errors.image_not_found_exception.ImageNotFoundException: <p>The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use <code>DescribeImages</code> or <code>DescribeImageTags</code>, or for a premium repository that you're entitled to, <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
@@ -1336,12 +1336,12 @@ class AsyncECRPUBLICClient:
         """<p>Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for free repositories.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The repository that contains the image to describe scan findings for.</p>
-            repository_type: <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
-            image_id: <p>The image ID of the image to describe scan findings for.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The repository that contains the image to describe scan findings for.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
+            image_id (capo_ecr_public.types.image_identifier.ImageIdentifier): <p>The image ID of the image to describe scan findings for.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
 
         Raises:
             capo_ecr_public.errors.image_not_found_exception.ImageNotFoundException: <p>The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use <code>DescribeImages</code> or <code>DescribeImageTags</code>, or for a premium repository that you're entitled to, <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
@@ -1453,15 +1453,15 @@ class AsyncECRPUBLICClient:
         """Wait until an image scan is complete and findings can be accessed
 
         Args:
-            repository_name: <p>The repository that contains the image to describe scan findings for.</p>
-            image_id: <p>The image ID of the image to describe scan findings for.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_type: <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            repository_name (str): <p>The repository that contains the image to describe scan findings for.</p>
+            image_id (capo_ecr_public.types.image_identifier.ImageIdentifier): <p>The image ID of the image to describe scan findings for.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1558,11 +1558,11 @@ class AsyncECRPUBLICClient:
         """<p>Returns the image tag details for a repository in a public registry.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository that contains the image tag details to describe.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageTags</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
-            max_results: <p>The maximum number of repository results that's returned by <code>DescribeImageTags</code> in paginated output. When this parameter is used, <code>DescribeImageTags</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeImageTags</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeImageTags</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify images with <code>imageIds</code>, you can't use this option.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository that contains the image tag details to describe.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageTags</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
+            max_results (int, optional): <p>The maximum number of repository results that's returned by <code>DescribeImageTags</code> in paginated output. When this parameter is used, <code>DescribeImageTags</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeImageTags</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeImageTags</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify images with <code>imageIds</code>, you can't use this option.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -1654,10 +1654,10 @@ class AsyncECRPUBLICClient:
         """<p>Describes the premium repositories in a public registry, including their Amazon Web Services Marketplace products, associated repositories, and state. Repositories in the <code>DRAFT</code>, <code>AVAILABLE</code>, and <code>HIDDEN</code> states are returned.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_names: <p>The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use <code>maxResults</code> or <code>nextToken</code>.</p>
-            max_results: <p>The maximum number of results that <code>DescribePremiumRepositories</code> returns in paginated output. When you use this parameter, <code>DescribePremiumRepositories</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribePremiumRepositories</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribePremiumRepositories</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribePremiumRepositories</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_names (list[str], optional): <p>The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use <code>maxResults</code> or <code>nextToken</code>.</p>
+            max_results (int, optional): <p>The maximum number of results that <code>DescribePremiumRepositories</code> returns in paginated output. When you use this parameter, <code>DescribePremiumRepositories</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribePremiumRepositories</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>DescribePremiumRepositories</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribePremiumRepositories</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -1750,8 +1750,8 @@ class AsyncECRPUBLICClient:
         """<p>Returns details for a public registry.</p>
 
         Args:
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeRegistries</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of repository results that's returned by <code>DescribeRegistries</code> in paginated output. When this parameter is used, <code>DescribeRegistries</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>DescribeRegistries</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeRegistries</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeRegistries</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of repository results that's returned by <code>DescribeRegistries</code> in paginated output. When this parameter is used, <code>DescribeRegistries</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>DescribeRegistries</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeRegistries</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -1828,10 +1828,10 @@ class AsyncECRPUBLICClient:
         """<p>Describes repositories that are in a public registry.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the registry that contains the repositories to be described. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_names: <p>A list of repositories to describe. If this parameter is omitted, then all repositories in a registry are described.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeRepositories</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify repositories with <code>repositoryNames</code>, you can't use this option.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
-            max_results: <p>The maximum number of repository results that's returned by <code>DescribeRepositories</code> in paginated output. When this parameter is used, <code>DescribeRepositories</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeRepositories</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeRepositories</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify repositories with <code>repositoryNames</code>, you can't use this option.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the registry that contains the repositories to be described. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_names (list[str], optional): <p>A list of repositories to describe. If this parameter is omitted, then all repositories in a registry are described.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeRepositories</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify repositories with <code>repositoryNames</code>, you can't use this option.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results (int, optional): <p>The maximum number of repository results that's returned by <code>DescribeRepositories</code> in paginated output. When this parameter is used, <code>DescribeRepositories</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. You can see the remaining results of the initial request by sending another <code>DescribeRepositories</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter isn't used, then <code>DescribeRepositories</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. If you specify repositories with <code>repositoryNames</code>, you can't use this option.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -1918,11 +1918,11 @@ class AsyncECRPUBLICClient:
         """<p>Removes the association between two repositories in a public registry. One repository must be <code>FREE</code> and the other must be <code>PREMIUM</code>.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repositories to disassociate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the source repository.</p>
-            repository_type: <p>The type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            associated_repository_name: <p>The name of the repository to disassociate from the source repository.</p>
-            associated_repository_type: <p>The type of the repository to disassociate from the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repositories to disassociate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the source repository.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            associated_repository_name (str): <p>The name of the repository to disassociate from the source repository.</p>
+            associated_repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the repository to disassociate from the source repository. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
 
         Raises:
             capo_ecr_public.errors.association_not_found_exception.AssociationNotFoundException: <p>The specified repositories aren't associated. Check the repository names and types, and use <code>DescribePremiumRepositories</code> or <code>DescribeRepositories</code> to check the current association.</p>
@@ -2024,7 +2024,7 @@ class AsyncECRPUBLICClient:
         """<p>Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own account. Use <code>ListPublisherReports</code> to get the report IDs.</p>
 
         Args:
-            report_id: <p>The ID of the publisher report to download.</p>
+            report_id (str): <p>The ID of the publisher report to download.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2081,8 +2081,8 @@ class AsyncECRPUBLICClient:
         """<p>Retrieves the catalog data that's associated with a premium repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository to retrieve the catalog data for.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository to retrieve the catalog data for.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2142,8 +2142,8 @@ class AsyncECRPUBLICClient:
         """<p>Retrieves the repository policy for the specified premium repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository with the policy to retrieve.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository with the policy to retrieve.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2242,8 +2242,8 @@ class AsyncECRPUBLICClient:
         """<p>Retrieve catalog metadata for a repository in a public registry. This metadata is displayed publicly in the Amazon ECR Public Gallery.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the registry that contains the repositories to be described. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository to retrieve the catalog metadata for.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the registry that contains the repositories to be described. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository to retrieve the catalog metadata for.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2296,8 +2296,8 @@ class AsyncECRPUBLICClient:
         """<p>Retrieves the repository policy for the specified repository.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository with the policy to retrieve.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository with the policy to retrieve.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2355,9 +2355,9 @@ class AsyncECRPUBLICClient:
         """<p>Notifies Amazon ECR that you intend to upload an image layer.</p> <p>When an image is pushed, the InitiateLayerUpload API is called once for each image layer that hasn't already been uploaded. Whether an image layer uploads is determined by the BatchCheckLayerAvailability API action.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository that you want to upload layers to.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository that you want to upload layers to.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2418,10 +2418,10 @@ class AsyncECRPUBLICClient:
         """<p>Lists the publisher reports for your public registry that were created in the last 365 days. Each report is a compressed CSV file. Reports include images in your premium repositories and in free repositories that are associated with a premium repository.</p>
 
         Args:
-            report_type: <p>The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:</p> <ul> <li> <p> <code>SUMMARY</code>: The number of pulls and version checks for each image.</p> </li> <li> <p> <code>TRENDS</code>: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.</p> </li> </ul>
-            granularity: <p>The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:</p> <ul> <li> <p> <code>WEEKLY</code>: Each report covers one week, from Monday to Sunday.</p> </li> <li> <p> <code>MONTHLY</code>: Each report covers one calendar month.</p> </li> </ul>
-            max_results: <p>The maximum number of results that <code>ListPublisherReports</code> returns in paginated output. When you use this parameter, <code>ListPublisherReports</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>ListPublisherReports</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>ListPublisherReports</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. A page can contain fewer than <code>maxResults</code> reports, so use <code>nextToken</code> to check for more.</p>
-            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>ListPublisherReports</code> request. Pagination continues from the end of the previous results. You must specify the same <code>reportType</code> and <code>granularity</code> values as the request that returned the token; otherwise, the request fails with <code>InvalidParameterException</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            report_type (capo_ecr_public.types.publisher_report_type.PublisherReportType, optional): <p>The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:</p> <ul> <li> <p> <code>SUMMARY</code>: The number of pulls and version checks for each image.</p> </li> <li> <p> <code>TRENDS</code>: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.</p> </li> </ul>
+            granularity (capo_ecr_public.types.publisher_report_granularity.PublisherReportGranularity, optional): <p>The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:</p> <ul> <li> <p> <code>WEEKLY</code>: Each report covers one week, from Monday to Sunday.</p> </li> <li> <p> <code>MONTHLY</code>: Each report covers one calendar month.</p> </li> </ul>
+            max_results (int, optional): <p>The maximum number of results that <code>ListPublisherReports</code> returns in paginated output. When you use this parameter, <code>ListPublisherReports</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>ListPublisherReports</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 1000. If you don't use this parameter, <code>ListPublisherReports</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. A page can contain fewer than <code>maxResults</code> reports, so use <code>nextToken</code> to check for more.</p>
+            next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>ListPublisherReports</code> request. Pagination continues from the end of the previous results. You must specify the same <code>reportType</code> and <code>granularity</code> values as the request that returned the token; otherwise, the request fails with <code>InvalidParameterException</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2512,7 +2512,7 @@ class AsyncECRPUBLICClient:
         """<p>List the tags for an Amazon ECR Public resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that identifies the resource to list the tags for. Currently, the supported resource is an Amazon ECR Public repository.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) that identifies the resource to list the tags for. Currently, the supported resource is an Amazon ECR Public repository.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2573,13 +2573,13 @@ class AsyncECRPUBLICClient:
         """<p>Creates or updates the image manifest and tags that are associated with an image.</p> <p>When an image is pushed and all new image layers have been uploaded, the PutImage API is called once to create or update the image manifest and the tags that are associated with the image.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, that's associated with the public registry that contains the repository where the image is put. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository where the image is put.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            image_manifest: <p>The image manifest that corresponds to the image to be uploaded.</p>
-            image_manifest_media_type: <p>The media type of the image manifest. If you push an image manifest that doesn't contain the <code>mediaType</code> field, you must specify the <code>imageManifestMediaType</code> in the request.</p>
-            image_tag: <p>The tag to associate with the image. This parameter is optional.</p>
-            image_digest: <p>The image digest of the image manifest that corresponds to the image.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, that's associated with the public registry that contains the repository where the image is put. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository where the image is put.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            image_manifest (str): <p>The image manifest that corresponds to the image to be uploaded.</p>
+            image_manifest_media_type (str, optional): <p>The media type of the image manifest. If you push an image manifest that doesn't contain the <code>mediaType</code> field, you must specify the <code>imageManifestMediaType</code> in the request.</p>
+            image_tag (str, optional): <p>The tag to associate with the image. This parameter is optional.</p>
+            image_digest (str, optional): <p>The image digest of the image manifest that corresponds to the image.</p>
 
         Raises:
             capo_ecr_public.errors.conflict_exception.ConflictException: <p>Another operation is in progress on the same resource. Wait and then retry the request.</p>
@@ -2650,9 +2650,9 @@ class AsyncECRPUBLICClient:
         """<p>Updates the catalog data for a premium repository. Fields that you include replace the stored values, and fields that you leave out aren't changed. A premium repository is listed in the Amazon ECR Public Gallery when it's <code>AVAILABLE</code> and at least one of its Amazon Web Services Marketplace products is public.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository to create or update the catalog data for.</p>
-            catalog_data: <p>An object that contains the catalog data to update for the premium repository. Fields that you leave out aren't changed. To remove the logo, specify an empty <code>logoImageBlob</code>.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository to create or update the catalog data for.</p>
+            catalog_data (capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput): <p>An object that contains the catalog data to update for the premium repository. Fields that you leave out aren't changed. To remove the logo, specify an empty <code>logoImageBlob</code>.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2713,9 +2713,9 @@ class AsyncECRPUBLICClient:
         """<p>Replaces the list of Amazon Web Services Marketplace products for a premium repository. You must specify the full list of products, from one to five. To add a product, include it with the existing products.</p> <p>You can remove a product only while the repository is in the <code>DRAFT</code> state. After the repository leaves the <code>DRAFT</code> state, you can only add products. A request that leaves out an existing product fails with <code>InvalidParameterException</code>.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository to set the products for.</p>
-            marketplace_products: <p>The full list of Amazon Web Services Marketplace product IDs for the premium repository. This list replaces the existing list. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository to set the products for.</p>
+            marketplace_products (list[str]): <p>The full list of Amazon Web Services Marketplace product IDs for the premium repository. This list replaces the existing list. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2782,9 +2782,9 @@ class AsyncECRPUBLICClient:
         """<p>Create or update the catalog data for a public registry.</p>
 
         Args:
-            display_name: <p>The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.</p> <note> <p>The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.</p> </note>
-            description: <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
-            logo_image_blob: <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+            display_name (str, optional): <p>The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.</p> <note> <p>The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.</p> </note>
+            description (str, optional): <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+            logo_image_blob (bytes, optional): <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2838,9 +2838,9 @@ class AsyncECRPUBLICClient:
         """<p>Creates or updates the catalog data for a repository in a public registry.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry the repository is in. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository to create or update the catalog data for.</p>
-            catalog_data: <p>An object containing the catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry the repository is in. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository to create or update the catalog data for.</p>
+            catalog_data (capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput): <p>An object containing the catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -2899,12 +2899,12 @@ class AsyncECRPUBLICClient:
         """<p>Sets the status of an image in a premium repository to <code>ACTIVE</code> or <code>DEPRECATED</code>. When you deprecate an image, Amazon ECR deletes it after the deprecation period ends. You can't use this operation while the repository is in the <code>DRAFT</code> state.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the image. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the repository that contains the image.</p>
-            repository_type: <p>The type of the repository. You can set the image status only in a <code>PREMIUM</code> repository.</p>
-            image_id: <p>The image ID of the image to set the status for. If you specify a tag, the tag is resolved to the digest of the image that it currently points to, and the status is set on that image.</p>
-            status: <p>The status to set on the image. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code>: Cancels a pending deletion. You can do this only before the scheduled deletion time.</p> </li> <li> <p> <code>DEPRECATED</code>: Schedules the image for deletion after the deprecation period.</p> </li> </ul> <p>After the scheduled deletion time, you can't change the status of the image.</p> <p>If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to <code>ACTIVE</code> while it references deprecated images. Requests that break these rules fail with <code>ValidationException</code>.</p>
-            deprecation_period_days: <p>The number of days that Amazon ECR waits before it deletes the deprecated image. You can specify a value between 90 and 365. This parameter is required when you set <code>status</code> to <code>DEPRECATED</code>. Don't specify it when you set <code>status</code> to <code>ACTIVE</code>.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the image. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the repository that contains the image.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the repository. You can set the image status only in a <code>PREMIUM</code> repository.</p>
+            image_id (capo_ecr_public.types.image_identifier.ImageIdentifier): <p>The image ID of the image to set the status for. If you specify a tag, the tag is resolved to the digest of the image that it currently points to, and the status is set on that image.</p>
+            status (capo_ecr_public.types.image_status.ImageStatus): <p>The status to set on the image. Valid values:</p> <ul> <li> <p> <code>ACTIVE</code>: Cancels a pending deletion. You can do this only before the scheduled deletion time.</p> </li> <li> <p> <code>DEPRECATED</code>: Schedules the image for deletion after the deprecation period.</p> </li> </ul> <p>After the scheduled deletion time, you can't change the status of the image.</p> <p>If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to <code>ACTIVE</code> while it references deprecated images. Requests that break these rules fail with <code>ValidationException</code>.</p>
+            deprecation_period_days (int, optional): <p>The number of days that Amazon ECR waits before it deletes the deprecated image. You can specify a value between 90 and 365. This parameter is required when you set <code>status</code> to <code>DEPRECATED</code>. Don't specify it when you set <code>status</code> to <code>ACTIVE</code>.</p>
 
         Raises:
             capo_ecr_public.errors.conflict_exception.ConflictException: <p>Another operation is in progress on the same resource. Wait and then retry the request.</p>
@@ -2972,10 +2972,10 @@ class AsyncECRPUBLICClient:
         """<p>Applies a repository policy to the specified premium repository to control access permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the premium repository to receive the policy.</p>
-            policy_text: <p>The JSON repository policy text to apply to the premium repository. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
-            force: <p>If the policy that you want to set on a premium repository policy would prevent you from setting another policy in the future, you must force the <code>SetPremiumRepositoryPolicy</code> operation. This prevents accidental premium repository lockouts.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the premium repository to receive the policy.</p>
+            policy_text (str): <p>The JSON repository policy text to apply to the premium repository. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
+            force (bool, optional): <p>If the policy that you want to set on a premium repository policy would prevent you from setting another policy in the future, you must force the <code>SetPremiumRepositoryPolicy</code> operation. This prevents accidental premium repository lockouts.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -3039,10 +3039,10 @@ class AsyncECRPUBLICClient:
         """<p>Applies a repository policy to the specified public repository to control access permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the registry that contains the repository. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository to receive the policy.</p>
-            policy_text: <p>The JSON repository policy text to apply to the repository. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
-            force: <p>If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the <code>SetRepositoryPolicy</code> operation. This prevents accidental repository lockouts.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the registry that contains the repository. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository to receive the policy.</p>
+            policy_text (str): <p>The JSON repository policy text to apply to the repository. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
+            force (bool, optional): <p>If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the <code>SetRepositoryPolicy</code> operation. This prevents accidental repository lockouts.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -3101,10 +3101,10 @@ class AsyncECRPUBLICClient:
         """<p>Sets the state of a premium repository. Use the state to control whether the repository is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's <code>AVAILABLE</code> and at least one of its Amazon Web Services Marketplace products is public.</p>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
-            repository_name: <p>The name of the repository to set the state for.</p>
-            repository_type: <p>The type of the repository. Currently, you can set the state only for a <code>PREMIUM</code> repository. <code>FREE</code> isn't supported, and the request fails with <code>InvalidParameterException</code>.</p>
-            state: <p>The state to set on the repository. Valid values:</p> <ul> <li> <p> <code>AVAILABLE</code>: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.</p> </li> <li> <p> <code>HIDDEN</code>: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.</p> </li> </ul> <p>A repository can move from <code>DRAFT</code> to <code>AVAILABLE</code>, and between <code>AVAILABLE</code> and <code>HIDDEN</code>. It can't return to <code>DRAFT</code>. Other changes fail with <code>InvalidParameterException</code>. If you specify the current state, the request succeeds and nothing changes.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The name of the repository to set the state for.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType): <p>The type of the repository. Currently, you can set the state only for a <code>PREMIUM</code> repository. <code>FREE</code> isn't supported, and the request fails with <code>InvalidParameterException</code>.</p>
+            state (capo_ecr_public.types.repository_state.RepositoryState): <p>The state to set on the repository. Valid values:</p> <ul> <li> <p> <code>AVAILABLE</code>: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.</p> </li> <li> <p> <code>HIDDEN</code>: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.</p> </li> </ul> <p>A repository can move from <code>DRAFT</code> to <code>AVAILABLE</code>, and between <code>AVAILABLE</code> and <code>HIDDEN</code>. It can't return to <code>DRAFT</code>. Other changes fail with <code>InvalidParameterException</code>. If you specify the current state, the request succeeds and nothing changes.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -3165,8 +3165,8 @@ class AsyncECRPUBLICClient:
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to add tags to. Currently, the supported resource is an Amazon ECR Public repository.</p>
-            tags: <p>The tags to add to the resource. A tag is an array of key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to add tags to. Currently, the supported resource is an Amazon ECR Public repository.</p>
+            tags (list[capo_ecr_public.types.tag.Tag]): <p>The tags to add to the resource. A tag is an array of key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -3219,8 +3219,8 @@ class AsyncECRPUBLICClient:
         """<p>Deletes specified tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to delete tags from. Currently, the supported resource is an Amazon ECR Public repository.</p>
-            tag_keys: <p>The keys of the tags to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to delete tags from. Currently, the supported resource is an Amazon ECR Public repository.</p>
+            tag_keys (list[str]): <p>The keys of the tags to be removed.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException: <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
@@ -3282,13 +3282,13 @@ class AsyncECRPUBLICClient:
         """<p>Uploads an image layer part to Amazon ECR.</p> <p>When an image is pushed, each new image layer is uploaded in parts. The maximum size of each image layer part can be 20971520 bytes (about 20MB). The UploadLayerPart API is called once for each new image layer part.</p> <note> <p>This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the <code>docker</code> CLI to pull, tag, and push images.</p> </note>
 
         Args:
-            registry_id: <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry that you're uploading layer parts to. If you do not specify a registry, the default public registry is assumed.</p>
-            repository_name: <p>The name of the repository that you're uploading layer parts to.</p>
-            repository_type: <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
-            upload_id: <p>The upload ID from a previous <code>InitiateLayerUpload</code> operation to associate with the layer part upload.</p>
-            part_first_byte: <p>The position of the first byte of the layer part witin the overall image layer.</p>
-            part_last_byte: <p>The position of the last byte of the layer part within the overall image layer.</p>
-            layer_part_blob: <p>The base64-encoded layer part payload.</p>
+            registry_id (str, optional): <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry that you're uploading layer parts to. If you do not specify a registry, the default public registry is assumed.</p>
+            repository_name (str): <p>The name of the repository that you're uploading layer parts to.</p>
+            repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>
+            upload_id (str): <p>The upload ID from a previous <code>InitiateLayerUpload</code> operation to associate with the layer part upload.</p>
+            part_first_byte (int): <p>The position of the first byte of the layer part witin the overall image layer.</p>
+            part_last_byte (int): <p>The position of the last byte of the layer part within the overall image layer.</p>
+            layer_part_blob (bytes): <p>The base64-encoded layer part payload.</p>
 
         Raises:
             capo_ecr_public.errors.invalid_layer_part_exception.InvalidLayerPartException: <p>The layer part size isn't valid, or the first byte specified isn't consecutive to the last byte of a previous layer part upload.</p>

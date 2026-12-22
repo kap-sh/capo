@@ -256,8 +256,8 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a user. </p>
 
         Args:
-            id: <p>The system-generated unique ID of the user. </p>
-            user_name: <p>The name of the user as displayed in Amazon CodeCatalyst.</p>
+            id (str, optional): <p>The system-generated unique ID of the user. </p>
+            user_name (str, optional): <p>The name of the user as displayed in Amazon CodeCatalyst.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -355,8 +355,8 @@ class AsyncCodeCatalystClient:
         """<p>Creates a personal access token (PAT) for the current user. A personal access token (PAT) is similar to a password. It is associated with your user identity for use across all spaces and projects in Amazon CodeCatalyst. You use PATs to access CodeCatalyst from resources that include integrated development environments (IDEs) and Git-based source repositories. PATs represent you in Amazon CodeCatalyst and you can manage them in your user settings.For more information, see <a href="https://docs.aws.amazon.com/codecatalyst/latest/userguide/ipa-tokens-keys.html">Managing personal access tokens in Amazon CodeCatalyst</a>.</p>
 
         Args:
-            name: <p>The friendly name of the personal access token.</p>
-            expires_time: <p>The date and time the personal access token expires, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
+            name (str): <p>The friendly name of the personal access token.</p>
+            expires_time (datetime.datetime, optional): <p>The date and time the personal access token expires, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -423,7 +423,7 @@ class AsyncCodeCatalystClient:
         """<p>Deletes a specified personal access token (PAT). A personal access token can only be deleted by the user who created it.</p>
 
         Args:
-            id: <p>The ID of the personal access token to delete. You can find the IDs of all PATs associated with your Amazon Web Services Builder ID in a space by calling <a>ListAccessTokens</a>.</p>
+            id (str): <p>The ID of the personal access token to delete. You can find the IDs of all PATs associated with your Amazon Web Services Builder ID in a space by calling <a>ListAccessTokens</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -475,8 +475,8 @@ class AsyncCodeCatalystClient:
         """<p>Lists all personal access tokens (PATs) associated with the user who calls the API. You can only list PATs associated with your Amazon Web Services Builder ID.</p>
 
         Args:
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -553,7 +553,7 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about an space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
+            name (str): <p>The name of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -607,8 +607,8 @@ class AsyncCodeCatalystClient:
         """<p>Changes one or more values for a space.</p>
 
         Args:
-            name: <p>The name of the space.</p>
-            description: <p>The description of the space.</p>
+            name (str): <p>The name of the space.</p>
+            description (str, optional): <p>The description of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -661,7 +661,7 @@ class AsyncCodeCatalystClient:
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
 
         Args:
-            name: <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
+            name (str): <p>The name of the space. To retrieve a list of space names, use <a>ListSpaces</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -712,7 +712,7 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of spaces.</p>
 
         Args:
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -787,11 +787,11 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of Dev Environments in a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            filters: <p>Information about filters to apply to narrow the results returned in the list.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str, optional): <p>The name of the project in the space.</p>
+            filters (list[capo_codecatalyst.types.filter.Filter], optional): <p>Information about filters to apply to narrow the results returned in the list.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -883,12 +883,12 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of events that occurred during a specific time in a space. You can use these events to audit user and system activity in a space. For more information, see <a href="https://docs.aws.amazon.com/codecatalyst/latest/userguide/ipa-monitoring.html">Monitoring</a> in the <i>Amazon CodeCatalyst User Guide</i>.</p> <note> <p>ListEventLogs guarantees events for the last 30 days in a given space. You can also view and retrieve a list of management events over the last 90 days for Amazon CodeCatalyst in the CloudTrail console by viewing Event history, or by creating a trail to create and maintain a record of events that extends past 90 days. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html">Working with CloudTrail Event History</a> and <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-getting-started.html">Working with CloudTrail trails</a>.</p> </note>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            start_time: <p>The date and time when you want to start retrieving events, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
-            end_time: <p>The time after which you do not want any events retrieved, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
-            event_name: <p>The name of the event.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            start_time (datetime.datetime): <p>The date and time when you want to start retrieving events, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
+            end_time (datetime.datetime): <p>The time after which you do not want any events retrieved, in coordinated universal time (UTC) timestamp format as specified in <a href="https://www.rfc-editor.org/rfc/rfc3339#section-5.6">RFC 3339</a>.</p>
+            event_name (str, optional): <p>The name of the event.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -981,9 +981,9 @@ class AsyncCodeCatalystClient:
         """<p>Creates a project in a specified space.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            display_name: <p>The friendly name of the project that will be displayed to users.</p>
-            description: <p>The description of the project. This description will be displayed to all users of the project. We recommend providing a brief description of the project and its intended purpose.</p>
+            space_name (str): <p>The name of the space.</p>
+            display_name (str): <p>The friendly name of the project that will be displayed to users.</p>
+            description (str, optional): <p>The description of the project. This description will be displayed to all users of the project. We recommend providing a brief description of the project and its intended purpose.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1038,8 +1038,8 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            name: <p>The name of the project in the space.</p>
+            space_name (str): <p>The name of the space.</p>
+            name (str): <p>The name of the project in the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1095,9 +1095,9 @@ class AsyncCodeCatalystClient:
         """<p>Changes one or more values for a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            name: <p>The name of the project.</p>
-            description: <p>The description of the project.</p>
+            space_name (str): <p>The name of the space.</p>
+            name (str): <p>The name of the project.</p>
+            description (str, optional): <p>The description of the project.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1152,8 +1152,8 @@ class AsyncCodeCatalystClient:
         """<p>Deletes a project in a space.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            name: <p>The name of the project in the space. To retrieve a list of project names, use <a>ListProjects</a>.</p>
+            space_name (str): <p>The name of the space.</p>
+            name (str): <p>The name of the project in the space. To retrieve a list of project names, use <a>ListProjects</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1210,10 +1210,10 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of projects.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            filters: <p>Information about filters to apply to narrow the results returned in the list.</p>
+            space_name (str): <p>The name of the space.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            filters (list[capo_codecatalyst.types.project_list_filter.ProjectListFilter], optional): <p>Information about filters to apply to narrow the results returned in the list.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1317,16 +1317,16 @@ class AsyncCodeCatalystClient:
         """<p>Creates a Dev Environment in Amazon CodeCatalyst, a cloud-based development environment that you can use to quickly work on the code stored in the source repositories of your project. </p> <note> <p>When created in the Amazon CodeCatalyst console, by default a Dev Environment is configured to have a 2 core processor, 4GB of RAM, and 16GB of persistent storage. None of these defaults apply to a Dev Environment created programmatically.</p> </note>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            repositories: <p>The source repository that contains the branch to clone into the Dev Environment. </p>
-            client_token: <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
-            alias: <p>The user-defined alias for a Dev Environment.</p>
-            ides: <p>Information about the integrated development environment (IDE) configured for a Dev Environment.</p> <note> <p>An IDE is required to create a Dev Environment. For Dev Environment creation, this field contains configuration information and must be provided. </p> </note>
-            instance_type: <p>The Amazon EC2 instace type to use for the Dev Environment. </p>
-            inactivity_timeout_minutes: <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p>
-            persistent_storage: <p>Information about the amount of storage allocated to the Dev Environment. </p> <note> <p>By default, a Dev Environment is configured to have 16GB of persistent storage when created from the Amazon CodeCatalyst console, but there is no default when programmatically creating a Dev Environment. Valid values for persistent storage are based on memory sizes in 16GB increments. Valid values are 16, 32, and 64.</p> </note>
-            vpc_connection_name: <p>The name of the connection that will be used to connect to Amazon VPC, if any.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            repositories (list[capo_codecatalyst.types.repository_input.RepositoryInput], optional): <p>The source repository that contains the branch to clone into the Dev Environment. </p>
+            client_token (str, optional): <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
+            alias (str, optional): <p>The user-defined alias for a Dev Environment.</p>
+            ides (list[capo_codecatalyst.types.ide_configuration.IdeConfiguration], optional): <p>Information about the integrated development environment (IDE) configured for a Dev Environment.</p> <note> <p>An IDE is required to create a Dev Environment. For Dev Environment creation, this field contains configuration information and must be provided. </p> </note>
+            instance_type (str): <p>The Amazon EC2 instace type to use for the Dev Environment. </p>
+            inactivity_timeout_minutes (int, optional): <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p>
+            persistent_storage (capo_codecatalyst.types.persistent_storage_configuration.PersistentStorageConfiguration): <p>Information about the amount of storage allocated to the Dev Environment. </p> <note> <p>By default, a Dev Environment is configured to have 16GB of persistent storage when created from the Amazon CodeCatalyst console, but there is no default when programmatically creating a Dev Environment. Valid values for persistent storage are based on memory sizes in 16GB increments. Valid values are 16, 32, and 64.</p> </note>
+            vpc_connection_name (str, optional): <p>The name of the connection that will be used to connect to Amazon VPC, if any.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1396,9 +1396,9 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a Dev Environment for a source repository in a project. Dev Environments are specific to the user who creates them.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment for which you want to view information. To retrieve a list of Dev Environment IDs, use <a>ListDevEnvironments</a>.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment for which you want to view information. To retrieve a list of Dev Environment IDs, use <a>ListDevEnvironments</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1466,14 +1466,14 @@ class AsyncCodeCatalystClient:
         """<p>Changes one or more values for a Dev Environment. Updating certain values of the Dev Environment will cause a restart.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment. </p>
-            alias: <p>The user-specified alias for the Dev Environment. Changing this value will not cause a restart.</p>
-            ides: <p>Information about the integrated development environment (IDE) configured for a Dev Environment.</p>
-            instance_type: <p>The Amazon EC2 instace type to use for the Dev Environment. </p> <note> <p>Changing this value will cause a restart of the Dev Environment if it is running.</p> </note>
-            inactivity_timeout_minutes: <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p> <note> <p>Changing this value will cause a restart of the Dev Environment if it is running.</p> </note>
-            client_token: <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment. </p>
+            alias (str, optional): <p>The user-specified alias for the Dev Environment. Changing this value will not cause a restart.</p>
+            ides (list[capo_codecatalyst.types.ide_configuration.IdeConfiguration], optional): <p>Information about the integrated development environment (IDE) configured for a Dev Environment.</p>
+            instance_type (str, optional): <p>The Amazon EC2 instace type to use for the Dev Environment. </p> <note> <p>Changing this value will cause a restart of the Dev Environment if it is running.</p> </note>
+            inactivity_timeout_minutes (int, optional): <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p> <note> <p>Changing this value will cause a restart of the Dev Environment if it is running.</p> </note>
+            client_token (str, optional): <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1538,9 +1538,9 @@ class AsyncCodeCatalystClient:
         """<p>Deletes a Dev Environment. </p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment you want to delete. To retrieve a list of Dev Environment IDs, use <a>ListDevEnvironments</a>.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment you want to delete. To retrieve a list of Dev Environment IDs, use <a>ListDevEnvironments</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1597,11 +1597,11 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of active sessions for a Dev Environment in a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            dev_environment_id: <p>The system-generated unique ID of the Dev Environment.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            dev_environment_id (str): <p>The system-generated unique ID of the Dev Environment.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1697,12 +1697,12 @@ class AsyncCodeCatalystClient:
         """<p>Starts a specified Dev Environment and puts it into an active state. </p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment. </p>
-            ides: <p>Information about the integrated development environment (IDE) configured for a Dev Environment. </p>
-            instance_type: <p>The Amazon EC2 instace type to use for the Dev Environment. </p>
-            inactivity_timeout_minutes: <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment. </p>
+            ides (list[capo_codecatalyst.types.ide_configuration.IdeConfiguration], optional): <p>Information about the integrated development environment (IDE) configured for a Dev Environment. </p>
+            instance_type (str, optional): <p>The Amazon EC2 instace type to use for the Dev Environment. </p>
+            inactivity_timeout_minutes (int, optional): <p>The amount of time the Dev Environment will run without any activity detected before stopping, in minutes. Only whole integers are allowed. Dev Environments consume compute minutes when running.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1764,9 +1764,9 @@ class AsyncCodeCatalystClient:
         """<p>Starts a session for a specified Dev Environment.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1834,9 +1834,9 @@ class AsyncCodeCatalystClient:
         """<p>Pauses a specified Dev Environment and places it in a non-running state. Stopped Dev Environments do not consume compute minutes.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment. </p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment. </p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1892,10 +1892,10 @@ class AsyncCodeCatalystClient:
         """<p>Stops a session for a specified Dev Environment.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            id: <p>The system-generated unique ID of the Dev Environment. To obtain this ID, use <a>ListDevEnvironments</a>.</p>
-            session_id: <p>The system-generated unique ID of the Dev Environment session. This ID is returned by <a>StartDevEnvironmentSession</a>.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            id (str): <p>The system-generated unique ID of the Dev Environment. To obtain this ID, use <a>ListDevEnvironments</a>.</p>
+            session_id (str): <p>The system-generated unique ID of the Dev Environment session. This ID is returned by <a>StartDevEnvironmentSession</a>.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -1954,10 +1954,10 @@ class AsyncCodeCatalystClient:
         """<p>Creates an empty Git-based source repository in a specified project. The repository is created with an initial empty commit with a default branch named <code>main</code>.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            name: <p>The name of the source repository. For more information about name requirements, see <a href="https://docs.aws.amazon.com/codecatalyst/latest/userguide/source-quotas.html">Quotas for source repositories</a>.</p>
-            description: <p>The description of the source repository.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            name (str): <p>The name of the source repository. For more information about name requirements, see <a href="https://docs.aws.amazon.com/codecatalyst/latest/userguide/source-quotas.html">Quotas for source repositories</a>.</p>
+            description (str, optional): <p>The description of the source repository.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2014,9 +2014,9 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a source repository.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            name: <p>The name of the source repository.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            name (str): <p>The name of the source repository.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2071,9 +2071,9 @@ class AsyncCodeCatalystClient:
         """<p>Deletes a source repository in Amazon CodeCatalyst. You cannot use this API to delete a linked repository. It can only be used to delete a Amazon CodeCatalyst source repository.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            name: <p>The name of the source repository.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            name (str): <p>The name of the source repository.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2129,10 +2129,10 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of source repositories in a project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2216,9 +2216,9 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about the URLs that can be used with a Git client to clone a source repository.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            source_repository_name: <p>The name of the source repository.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            source_repository_name (str): <p>The name of the source repository.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2275,11 +2275,11 @@ class AsyncCodeCatalystClient:
         """<p>Creates a branch in a specified source repository in Amazon CodeCatalyst. </p> <note> <p>This API only creates a branch in a source repository hosted in Amazon CodeCatalyst. You cannot use this API to create a branch in a linked repository.</p> </note>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            source_repository_name: <p>The name of the repository where you want to create a branch.</p>
-            name: <p>The name for the branch you're creating.</p>
-            head_commit_id: <p>The commit ID in an existing branch from which you want to create the new branch.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            source_repository_name (str): <p>The name of the repository where you want to create a branch.</p>
+            name (str): <p>The name for the branch you're creating.</p>
+            head_commit_id (str, optional): <p>The commit ID in an existing branch from which you want to create the new branch.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2339,11 +2339,11 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of branches in a specified source repository.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            source_repository_name: <p>The name of the source repository.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            source_repository_name (str): <p>The name of the source repository.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2430,9 +2430,9 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a workflow.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            id: <p>The ID of the workflow. To rerieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
-            project_name: <p>The name of the project in the space.</p>
+            space_name (str): <p>The name of the space.</p>
+            id (str): <p>The ID of the workflow. To rerieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
+            project_name (str): <p>The name of the project in the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2491,11 +2491,11 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of workflows in a specified project.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            sort_by: <p>Information used to sort the items in the returned list.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            sort_by (list[capo_codecatalyst.types.workflow_sort_criteria.WorkflowSortCriteria], optional): <p>Information used to sort the items in the returned list.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2586,10 +2586,10 @@ class AsyncCodeCatalystClient:
         """<p>Begins a run of a specified workflow.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            project_name: <p>The name of the project in the space.</p>
-            workflow_id: <p>The system-generated unique ID of the workflow. To retrieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
-            client_token: <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
+            space_name (str): <p>The name of the space.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            workflow_id (str): <p>The system-generated unique ID of the workflow. To retrieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
+            client_token (str, optional): <p>A user-specified idempotency token. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries return the result from the original successful request and have no additional effect.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2647,9 +2647,9 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about a specified run of a workflow.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            id: <p>The ID of the workflow run. To retrieve a list of workflow run IDs, use <a>ListWorkflowRuns</a>.</p>
-            project_name: <p>The name of the project in the space.</p>
+            space_name (str): <p>The name of the space.</p>
+            id (str): <p>The ID of the workflow run. To retrieve a list of workflow run IDs, use <a>ListWorkflowRuns</a>.</p>
+            project_name (str): <p>The name of the project in the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2709,12 +2709,12 @@ class AsyncCodeCatalystClient:
         """<p>Retrieves a list of workflow runs of a specified workflow.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
-            workflow_id: <p>The ID of the workflow. To retrieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
-            project_name: <p>The name of the project in the space.</p>
-            next_token: <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
-            max_results: <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
-            sort_by: <p>Information used to sort the items in the returned list.</p>
+            space_name (str): <p>The name of the space.</p>
+            workflow_id (str, optional): <p>The ID of the workflow. To retrieve a list of workflow IDs, use <a>ListWorkflows</a>.</p>
+            project_name (str): <p>The name of the project in the space.</p>
+            next_token (str, optional): <p>A token returned from a call to this API to indicate the next batch of results to return, if any.</p>
+            max_results (int, optional): <p>The maximum number of results to show in a single call to this API. If the number of results is larger than the number you specified, the response will include a <code>NextToken</code> element, which you can use to obtain additional results.</p>
+            sort_by (list[capo_codecatalyst.types.workflow_run_sort_criteria.WorkflowRunSortCriteria], optional): <p>Information used to sort the items in the returned list.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>
@@ -2808,7 +2808,7 @@ class AsyncCodeCatalystClient:
         """<p>Returns information about the Amazon Web Services account used for billing purposes and the billing plan for the space.</p>
 
         Args:
-            space_name: <p>The name of the space.</p>
+            space_name (str): <p>The name of the space.</p>
 
         Raises:
             capo_codecatalyst.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.</p>

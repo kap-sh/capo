@@ -443,20 +443,20 @@ class ApiGatewayV2Client:
         """<p>Creates an Api resource.</p>
 
         Args:
-            api_key_selection_expression: <p>An API key selection expression. Supported only for WebSocket APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions">API Key Selection Expressions</a>.</p>
-            cors_configuration: <p>A CORS configuration. Supported only for HTTP APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html">Configuring CORS</a> for more information.</p>
-            credentials_arn: <p>This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null. Currently, this property is not used for HTTP integrations. Supported only for HTTP APIs.</p>
-            description: <p>The description of the API.</p>
-            disable_schema_validation: <p>Avoid validating models when creating a deployment. Supported only for WebSocket APIs.</p>
-            disable_execute_api_endpoint: <p>Specifies whether clients can invoke your API by using the default execute-api endpoint. By default, clients can invoke your API with the default https://{api_id}.execute-api.{region}.amazonaws.com endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint.</p>
-            ip_address_type: <p>The IP address types that can invoke the API.</p>
-            name: <p>The name of the API.</p>
-            protocol_type: <p>The API protocol.</p>
-            route_key: <p>This property is part of quick create. If you don't specify a routeKey, a default route of $default is created. The $default route acts as a catch-all for any request made to your API, for a particular stage. The $default route key can't be modified. You can add routes after creating the API, and you can update the route keys of additional routes. Supported only for HTTP APIs.</p>
-            route_selection_expression: <p>The route selection expression for the API. For HTTP APIs, the routeSelectionExpression must be ${request.method} ${request.path}. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.</p>
-            tags: <p>The collection of tags. Each tag element is associated with a given resource.</p>
-            target: <p>This property is part of quick create. Quick create produces an API with an integration, a default catch-all route, and a default stage which is configured to automatically deploy changes. For HTTP integrations, specify a fully qualified URL. For Lambda integrations, specify a function ARN. The type of the integration will be HTTP_PROXY or AWS_PROXY, respectively. Supported only for HTTP APIs.</p>
-            version: <p>A version identifier for the API.</p>
+            api_key_selection_expression (str, optional): <p>An API key selection expression. Supported only for WebSocket APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions">API Key Selection Expressions</a>.</p>
+            cors_configuration (capo_apigatewayv2.types.cors.Cors, optional): <p>A CORS configuration. Supported only for HTTP APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html">Configuring CORS</a> for more information.</p>
+            credentials_arn (str, optional): <p>This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null. Currently, this property is not used for HTTP integrations. Supported only for HTTP APIs.</p>
+            description (str, optional): <p>The description of the API.</p>
+            disable_schema_validation (bool, optional): <p>Avoid validating models when creating a deployment. Supported only for WebSocket APIs.</p>
+            disable_execute_api_endpoint (bool, optional): <p>Specifies whether clients can invoke your API by using the default execute-api endpoint. By default, clients can invoke your API with the default https://{api_id}.execute-api.{region}.amazonaws.com endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint.</p>
+            ip_address_type (capo_apigatewayv2.types.ip_address_type.IpAddressType, optional): <p>The IP address types that can invoke the API.</p>
+            name (str, optional): <p>The name of the API.</p>
+            protocol_type (capo_apigatewayv2.types.protocol_type.ProtocolType, optional): <p>The API protocol.</p>
+            route_key (str, optional): <p>This property is part of quick create. If you don't specify a routeKey, a default route of $default is created. The $default route acts as a catch-all for any request made to your API, for a particular stage. The $default route key can't be modified. You can add routes after creating the API, and you can update the route keys of additional routes. Supported only for HTTP APIs.</p>
+            route_selection_expression (str, optional): <p>The route selection expression for the API. For HTTP APIs, the routeSelectionExpression must be ${request.method} ${request.path}. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.</p>
+            tags (dict[str, str], optional): <p>The collection of tags. Each tag element is associated with a given resource.</p>
+            target (str, optional): <p>This property is part of quick create. Quick create produces an API with an integration, a default catch-all route, and a default stage which is configured to automatically deploy changes. For HTTP integrations, specify a fully qualified URL. For Lambda integrations, specify a function ARN. The type of the integration will be HTTP_PROXY or AWS_PROXY, respectively. Supported only for HTTP APIs.</p>
+            version (str, optional): <p>A version identifier for the API.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -537,10 +537,10 @@ class ApiGatewayV2Client:
         """<p>Creates an API mapping.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            api_mapping_key: The API mapping key.
-            domain_name: <p>The domain name.</p>
-            stage: <p>The API stage.</p>
+            api_id (str, optional): <p>The API identifier.</p>
+            api_mapping_key (str, optional): The API mapping key.
+            domain_name (str): <p>The domain name.</p>
+            stage (str, optional): <p>The API stage.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -622,17 +622,17 @@ class ApiGatewayV2Client:
         """<p>Creates an Authorizer for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            authorizer_credentials_arn: <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, don't specify this parameter. Supported only for REQUEST authorizers.</p>
-            authorizer_payload_format_version: <p>Specifies the format of the payload sent to an HTTP API Lambda authorizer. Required for HTTP API Lambda authorizers. Supported values are 1.0 and 2.0. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p>
-            authorizer_result_ttl_in_seconds: <p>The time to live (TTL) for cached authorizer results, in seconds. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway caches authorizer responses. The maximum value is 3600, or 1 hour. Supported only for HTTP API Lambda authorizers.</p>
-            authorizer_type: <p>The authorizer type. Specify REQUEST for a Lambda function using incoming request parameters. Specify JWT to use JSON Web Tokens (supported only for HTTP APIs).</p>
-            authorizer_uri: <p>The authorizer's Uniform Resource Identifier (URI). For REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:<replaceable>{account_id}</replaceable>:function:<replaceable>{lambda_function_name}</replaceable>/invocations. In general, the URI has this form: arn:aws:apigateway:<replaceable>{region}</replaceable>:lambda:path/<replaceable>{service_api}</replaceable> , where <replaceable></replaceable>{region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for REQUEST authorizers.</p>
-            enable_simple_responses: <p>Specifies whether a Lambda authorizer returns a response in a simple format. By default, a Lambda authorizer must return an IAM policy. If enabled, the Lambda authorizer can return a boolean value instead of an IAM policy. Supported only for HTTP APIs. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a></p>
-            identity_source: <p>The identity source for which authorization is requested.</p> <p>For a REQUEST authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with $, for example, $request.header.Auth, $request.querystring.Name. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p> <p>For JWT, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example $request.header.Authorization.</p>
-            identity_validation_expression: <p>This parameter is not used.</p>
-            jwt_configuration: <p>Represents the configuration of a JWT authorizer. Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
-            name: <p>The name of the authorizer.</p>
+            api_id (str): <p>The API identifier.</p>
+            authorizer_credentials_arn (str, optional): <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, don't specify this parameter. Supported only for REQUEST authorizers.</p>
+            authorizer_payload_format_version (str, optional): <p>Specifies the format of the payload sent to an HTTP API Lambda authorizer. Required for HTTP API Lambda authorizers. Supported values are 1.0 and 2.0. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p>
+            authorizer_result_ttl_in_seconds (int, optional): <p>The time to live (TTL) for cached authorizer results, in seconds. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway caches authorizer responses. The maximum value is 3600, or 1 hour. Supported only for HTTP API Lambda authorizers.</p>
+            authorizer_type (capo_apigatewayv2.types.authorizer_type.AuthorizerType, optional): <p>The authorizer type. Specify REQUEST for a Lambda function using incoming request parameters. Specify JWT to use JSON Web Tokens (supported only for HTTP APIs).</p>
+            authorizer_uri (str, optional): <p>The authorizer's Uniform Resource Identifier (URI). For REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:<replaceable>{account_id}</replaceable>:function:<replaceable>{lambda_function_name}</replaceable>/invocations. In general, the URI has this form: arn:aws:apigateway:<replaceable>{region}</replaceable>:lambda:path/<replaceable>{service_api}</replaceable> , where <replaceable></replaceable>{region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for REQUEST authorizers.</p>
+            enable_simple_responses (bool, optional): <p>Specifies whether a Lambda authorizer returns a response in a simple format. By default, a Lambda authorizer must return an IAM policy. If enabled, the Lambda authorizer can return a boolean value instead of an IAM policy. Supported only for HTTP APIs. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a></p>
+            identity_source (list[str], optional): <p>The identity source for which authorization is requested.</p> <p>For a REQUEST authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with $, for example, $request.header.Auth, $request.querystring.Name. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p> <p>For JWT, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example $request.header.Authorization.</p>
+            identity_validation_expression (str, optional): <p>This parameter is not used.</p>
+            jwt_configuration (capo_apigatewayv2.types.jwt_configuration.JWTConfiguration, optional): <p>Represents the configuration of a JWT authorizer. Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
+            name (str, optional): <p>The name of the authorizer.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -710,9 +710,9 @@ class ApiGatewayV2Client:
         """<p>Creates a Deployment for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            description: <p>The description for the deployment resource.</p>
-            stage_name: <p>The name of the Stage resource for the Deployment resource to create.</p>
+            api_id (str): <p>The API identifier.</p>
+            description (str, optional): <p>The description for the deployment resource.</p>
+            stage_name (str, optional): <p>The name of the Stage resource for the Deployment resource to create.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -776,11 +776,11 @@ class ApiGatewayV2Client:
         """<p>Creates a domain name.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            domain_name_configurations: <p>The domain name configurations.</p>
-            mutual_tls_authentication: <p>The mutual TLS authentication configuration for a custom domain name.</p>
-            routing_mode: <p>The routing mode.</p>
-            tags: <p>The collection of tags associated with a domain name.</p>
+            domain_name (str, optional): <p>The domain name.</p>
+            domain_name_configurations (list[capo_apigatewayv2.types.domain_name_configuration.DomainNameConfiguration], optional): <p>The domain name configurations.</p>
+            mutual_tls_authentication (capo_apigatewayv2.types.mutual_tls_authentication_input.MutualTlsAuthenticationInput, optional): <p>The mutual TLS authentication configuration for a custom domain name.</p>
+            routing_mode (capo_apigatewayv2.types.routing_mode.RoutingMode, optional): <p>The routing mode.</p>
+            tags (dict[str, str], optional): <p>The collection of tags associated with a domain name.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -886,24 +886,24 @@ class ApiGatewayV2Client:
         """<p>Creates an Integration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            connection_id: <p>The ID of the VPC link for a private integration. Supported only for HTTP APIs.</p>
-            connection_type: <p>The type of the network connection to the integration endpoint. Specify INTERNET for connections through the public routable internet or VPC_LINK for private connections between API Gateway and resources in a VPC. The default value is INTERNET.</p>
-            content_handling_strategy: <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
-            credentials_arn: <p>Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null.</p>
-            description: <p>The description of the integration.</p>
-            integration_method: <p>Specifies the integration's HTTP method type.</p>
-            integration_subtype: <p>Supported only for HTTP API AWS_PROXY integrations. Specifies the AWS service action to invoke. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html">Integration subtype reference</a>.</p>
-            integration_type: <p>The integration type of an integration. One of the following:</p> <p>AWS: for integrating the route or method request with an AWS service action, including the Lambda function-invoking action. With the Lambda function-invoking action, this is referred to as the Lambda custom integration. With any other AWS service action, this is known as AWS integration. Supported only for WebSocket APIs.</p> <p>AWS_PROXY: for integrating the route or method request with a Lambda function or other AWS service action. This integration is also referred to as a Lambda proxy integration.</p> <p>HTTP: for integrating the route or method request with an HTTP endpoint. This integration is also referred to as the HTTP custom integration. Supported only for WebSocket APIs.</p> <p>HTTP_PROXY: for integrating the route or method request with an HTTP endpoint, with the client request passed through as-is. This is also referred to as HTTP proxy integration. For HTTP API private integrations, use an HTTP_PROXY integration.</p> <p>MOCK: for integrating the route or method request with API Gateway as a "loopback" endpoint without invoking any backend. Supported only for WebSocket APIs.</p>
-            integration_uri: <p>For a Lambda integration, specify the URI of a Lambda function.</p> <p>For an HTTP integration, specify a fully-qualified URL.</p> <p>For an HTTP API private integration, specify the ARN of an Application Load Balancer listener, Network Load Balancer listener, or AWS Cloud Map service. If you specify the ARN of an AWS Cloud Map service, API Gateway uses DiscoverInstances to identify resources. You can use query parameters to target specific resources. To learn more, see <a href="https://docs.aws.amazon.com/cloud-map/latest/api/API_DiscoverInstances.html">DiscoverInstances</a>. For private integrations, all resources must be owned by the same AWS account.</p>
-            passthrough_behavior: <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values: WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER. Supported only for WebSocket APIs.</p> <p>WHEN_NO_MATCH passes the request body for unmapped content types through to the integration backend without transformation.</p> <p>NEVER rejects unmapped content types with an HTTP 415 Unsupported Media Type response.</p> <p>WHEN_NO_TEMPLATES allows pass-through when the integration has no content types mapped to templates. However, if there is at least one content type defined, unmapped content types will be rejected with the same HTTP 415 Unsupported Media Type response.</p>
-            payload_format_version: <p>Specifies the format of the payload sent to an integration. Required for HTTP APIs. Supported values for Lambda proxy integrations are 1.0 and 2.0. For all other integrations, 1.0 is the only supported value. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html">Working with AWS Lambda proxy integrations for HTTP APIs</a>.</p>
-            request_parameters: <p>For WebSocket APIs, a key-value map specifying request parameters that are passed from the method request to the backend. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the backend. The method request parameter value must match the pattern of method.request.<replaceable>{location}</replaceable>.<replaceable>{name}</replaceable> , where <replaceable>{location}</replaceable> is querystring, path, or header; and <replaceable>{name}</replaceable> must be a valid and unique method request parameter name.</p> <p>For HTTP API integrations with a specified integrationSubtype, request parameters are a key-value map specifying parameters that are passed to AWS_PROXY integrations. You can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html">Working with AWS service integrations for HTTP APIs</a>.</p> <p>For HTTP API integrations without a specified integrationSubtype request parameters are a key-value map specifying how to transform HTTP requests before sending them to the backend. The key should follow the pattern &lt;action&gt;:&lt;header|querystring|path&gt;.&lt;location&gt; where action can be append, overwrite or remove. For values, you can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
-            request_templates: <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value. Supported only for WebSocket APIs.</p>
-            response_parameters: <p>Supported only for HTTP APIs. You use response parameters to transform the HTTP response from a backend integration before returning the response to clients. Specify a key-value map from a selection key to response parameters. The selection key must be a valid HTTP status code within the range of 200-599. Response parameters are a key-value map. The key must match pattern &lt;action&gt;:&lt;header&gt;.&lt;location&gt; or overwrite.statuscode. The action can be append, overwrite or remove. The value can be a static value, or map to response data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
-            template_selection_expression: <p>The template selection expression for the integration.</p>
-            timeout_in_millis: <p>Custom timeout between 50 and 29,000 milliseconds for WebSocket APIs and between 50 and 30,000 milliseconds for HTTP APIs. The default timeout is 29 seconds for WebSocket APIs and 30 seconds for HTTP APIs.</p>
-            tls_config: <p>The TLS configuration for a private integration. If you specify a TLS configuration, private integration traffic uses the HTTPS protocol. Supported only for HTTP APIs.</p>
+            api_id (str): <p>The API identifier.</p>
+            connection_id (str, optional): <p>The ID of the VPC link for a private integration. Supported only for HTTP APIs.</p>
+            connection_type (capo_apigatewayv2.types.connection_type.ConnectionType, optional): <p>The type of the network connection to the integration endpoint. Specify INTERNET for connections through the public routable internet or VPC_LINK for private connections between API Gateway and resources in a VPC. The default value is INTERNET.</p>
+            content_handling_strategy (capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
+            credentials_arn (str, optional): <p>Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null.</p>
+            description (str, optional): <p>The description of the integration.</p>
+            integration_method (str, optional): <p>Specifies the integration's HTTP method type.</p>
+            integration_subtype (str, optional): <p>Supported only for HTTP API AWS_PROXY integrations. Specifies the AWS service action to invoke. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html">Integration subtype reference</a>.</p>
+            integration_type (capo_apigatewayv2.types.integration_type.IntegrationType, optional): <p>The integration type of an integration. One of the following:</p> <p>AWS: for integrating the route or method request with an AWS service action, including the Lambda function-invoking action. With the Lambda function-invoking action, this is referred to as the Lambda custom integration. With any other AWS service action, this is known as AWS integration. Supported only for WebSocket APIs.</p> <p>AWS_PROXY: for integrating the route or method request with a Lambda function or other AWS service action. This integration is also referred to as a Lambda proxy integration.</p> <p>HTTP: for integrating the route or method request with an HTTP endpoint. This integration is also referred to as the HTTP custom integration. Supported only for WebSocket APIs.</p> <p>HTTP_PROXY: for integrating the route or method request with an HTTP endpoint, with the client request passed through as-is. This is also referred to as HTTP proxy integration. For HTTP API private integrations, use an HTTP_PROXY integration.</p> <p>MOCK: for integrating the route or method request with API Gateway as a "loopback" endpoint without invoking any backend. Supported only for WebSocket APIs.</p>
+            integration_uri (str, optional): <p>For a Lambda integration, specify the URI of a Lambda function.</p> <p>For an HTTP integration, specify a fully-qualified URL.</p> <p>For an HTTP API private integration, specify the ARN of an Application Load Balancer listener, Network Load Balancer listener, or AWS Cloud Map service. If you specify the ARN of an AWS Cloud Map service, API Gateway uses DiscoverInstances to identify resources. You can use query parameters to target specific resources. To learn more, see <a href="https://docs.aws.amazon.com/cloud-map/latest/api/API_DiscoverInstances.html">DiscoverInstances</a>. For private integrations, all resources must be owned by the same AWS account.</p>
+            passthrough_behavior (capo_apigatewayv2.types.passthrough_behavior.PassthroughBehavior, optional): <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values: WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER. Supported only for WebSocket APIs.</p> <p>WHEN_NO_MATCH passes the request body for unmapped content types through to the integration backend without transformation.</p> <p>NEVER rejects unmapped content types with an HTTP 415 Unsupported Media Type response.</p> <p>WHEN_NO_TEMPLATES allows pass-through when the integration has no content types mapped to templates. However, if there is at least one content type defined, unmapped content types will be rejected with the same HTTP 415 Unsupported Media Type response.</p>
+            payload_format_version (str, optional): <p>Specifies the format of the payload sent to an integration. Required for HTTP APIs. Supported values for Lambda proxy integrations are 1.0 and 2.0. For all other integrations, 1.0 is the only supported value. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html">Working with AWS Lambda proxy integrations for HTTP APIs</a>.</p>
+            request_parameters (dict[str, str], optional): <p>For WebSocket APIs, a key-value map specifying request parameters that are passed from the method request to the backend. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the backend. The method request parameter value must match the pattern of method.request.<replaceable>{location}</replaceable>.<replaceable>{name}</replaceable> , where <replaceable>{location}</replaceable> is querystring, path, or header; and <replaceable>{name}</replaceable> must be a valid and unique method request parameter name.</p> <p>For HTTP API integrations with a specified integrationSubtype, request parameters are a key-value map specifying parameters that are passed to AWS_PROXY integrations. You can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html">Working with AWS service integrations for HTTP APIs</a>.</p> <p>For HTTP API integrations without a specified integrationSubtype request parameters are a key-value map specifying how to transform HTTP requests before sending them to the backend. The key should follow the pattern &lt;action&gt;:&lt;header|querystring|path&gt;.&lt;location&gt; where action can be append, overwrite or remove. For values, you can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
+            request_templates (dict[str, str], optional): <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value. Supported only for WebSocket APIs.</p>
+            response_parameters (dict[str, dict[str, str]], optional): <p>Supported only for HTTP APIs. You use response parameters to transform the HTTP response from a backend integration before returning the response to clients. Specify a key-value map from a selection key to response parameters. The selection key must be a valid HTTP status code within the range of 200-599. Response parameters are a key-value map. The key must match pattern &lt;action&gt;:&lt;header&gt;.&lt;location&gt; or overwrite.statuscode. The action can be append, overwrite or remove. The value can be a static value, or map to response data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
+            template_selection_expression (str, optional): <p>The template selection expression for the integration.</p>
+            timeout_in_millis (int, optional): <p>Custom timeout between 50 and 29,000 milliseconds for WebSocket APIs and between 50 and 30,000 milliseconds for HTTP APIs. The default timeout is 29 seconds for WebSocket APIs and 30 seconds for HTTP APIs.</p>
+            tls_config (capo_apigatewayv2.types.tls_config_input.TlsConfigInput, optional): <p>The TLS configuration for a private integration. If you specify a TLS configuration, private integration traffic uses the HTTPS protocol. Supported only for HTTP APIs.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1001,13 +1001,13 @@ class ApiGatewayV2Client:
         """<p>Creates an IntegrationResponses.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            content_handling_strategy: <p>Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
-            integration_id: <p>The integration ID.</p>
-            integration_response_key: <p>The integration response key.</p>
-            response_parameters: <p>A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of method.response.header.{name}, where {name} is a valid and unique header name. The mapped non-static value must match the pattern of integration.response.header.{name} or integration.response.body.{JSON-expression}, where {name} is a valid and unique response header name and {JSON-expression} is a valid JSON expression without the $ prefix.</p>
-            response_templates: <p>The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.</p>
-            template_selection_expression: <p>The template selection expression for the integration response. Supported only for WebSocket APIs.</p>
+            api_id (str): <p>The API identifier.</p>
+            content_handling_strategy (capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
+            integration_id (str): <p>The integration ID.</p>
+            integration_response_key (str, optional): <p>The integration response key.</p>
+            response_parameters (dict[str, str], optional): <p>A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of method.response.header.{name}, where {name} is a valid and unique header name. The mapped non-static value must match the pattern of integration.response.header.{name} or integration.response.body.{JSON-expression}, where {name} is a valid and unique response header name and {JSON-expression} is a valid JSON expression without the $ prefix.</p>
+            response_templates (dict[str, str], optional): <p>The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.</p>
+            template_selection_expression (str, optional): <p>The template selection expression for the integration response. Supported only for WebSocket APIs.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1078,11 +1078,11 @@ class ApiGatewayV2Client:
         """<p>Creates a Model for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            content_type: <p>The content-type for the model, for example, "application/json".</p>
-            description: <p>The description of the model.</p>
-            name: <p>The name of the model. Must be alphanumeric.</p>
-            schema: <p>The schema for the model. For application/json models, this should be JSON schema draft 4 model.</p>
+            api_id (str): <p>The API identifier.</p>
+            content_type (str, optional): <p>The content-type for the model, for example, "application/json".</p>
+            description (str, optional): <p>The description of the model.</p>
+            name (str, optional): <p>The name of the model. Must be alphanumeric.</p>
+            schema (str, optional): <p>The schema for the model. For application/json models, this should be JSON schema draft 4 model.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1156,13 +1156,13 @@ class ApiGatewayV2Client:
         """<p>Creates a portal.</p>
 
         Args:
-            authorization: <p>The authentication configuration for the portal.</p>
-            endpoint_configuration: <p>The domain configuration for the portal. Use a default domain provided by API Gateway or provide a fully-qualified domain name that you own.</p>
-            included_portal_product_arns: <p>The ARNs of the portal products included in the portal.</p>
-            logo_uri: <p>The URI for the portal logo image that is displayed in the portal header.</p>
-            portal_content: <p>The content of the portal.</p>
-            rum_app_monitor_name: <p>The name of the Amazon CloudWatch RUM app monitor for the portal.</p>
-            tags: <p>The collection of tags. Each tag element is associated with a given resource.</p>
+            authorization (capo_apigatewayv2.types.authorization.Authorization, optional): <p>The authentication configuration for the portal.</p>
+            endpoint_configuration (capo_apigatewayv2.types.endpoint_configuration_request.EndpointConfigurationRequest, optional): <p>The domain configuration for the portal. Use a default domain provided by API Gateway or provide a fully-qualified domain name that you own.</p>
+            included_portal_product_arns (list[str], optional): <p>The ARNs of the portal products included in the portal.</p>
+            logo_uri (str, optional): <p>The URI for the portal logo image that is displayed in the portal header.</p>
+            portal_content (capo_apigatewayv2.types.portal_content.PortalContent, optional): <p>The content of the portal.</p>
+            rum_app_monitor_name (str, optional): <p>The name of the Amazon CloudWatch RUM app monitor for the portal.</p>
+            tags (dict[str, str], optional): <p>The collection of tags. Each tag element is associated with a given resource.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -1227,9 +1227,9 @@ class ApiGatewayV2Client:
         """<p>Creates a new portal product.</p>
 
         Args:
-            description: <p>A description of the portal product.</p>
-            display_name: <p>The name of the portal product as it appears in a published portal.</p>
-            tags: <p>The collection of tags. Each tag element is associated with a given resource.</p>
+            description (str, optional): <p>A description of the portal product.</p>
+            display_name (str, optional): <p>The name of the portal product as it appears in a published portal.</p>
+            tags (dict[str, str], optional): <p>The collection of tags. Each tag element is associated with a given resource.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -1285,8 +1285,8 @@ class ApiGatewayV2Client:
         """<p>Creates a new product page for a portal product.</p>
 
         Args:
-            display_content: <p>The content of the product page.</p>
-            portal_product_id: <p>The portal product identifier.</p>
+            display_content (capo_apigatewayv2.types.display_content.DisplayContent, optional): <p>The content of the product page.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -1345,10 +1345,10 @@ class ApiGatewayV2Client:
         """<p>Creates a product REST endpoint page for a portal product.</p>
 
         Args:
-            display_content: <p>The content of the product REST endpoint page.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            rest_endpoint_identifier: <p>The REST endpoint identifier.</p>
-            try_it_state: <p>The try it state of the product REST endpoint page.</p>
+            display_content (capo_apigatewayv2.types.endpoint_display_content.EndpointDisplayContent, optional): <p>The content of the product REST endpoint page.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            rest_endpoint_identifier (capo_apigatewayv2.types.rest_endpoint_identifier.RestEndpointIdentifier, optional): <p>The REST endpoint identifier.</p>
+            try_it_state (capo_apigatewayv2.types.try_it_state.TryItState, optional): <p>The try it state of the product REST endpoint page.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -1433,18 +1433,18 @@ class ApiGatewayV2Client:
         """<p>Creates a Route for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            api_key_required: <p>Specifies whether an API key is required for the route. Supported only for WebSocket APIs.</p>
-            authorization_scopes: <p>The authorization scopes supported by this route.</p>
-            authorization_type: <p>The authorization type for the route. For WebSocket APIs, valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer For HTTP APIs, valid values are NONE for open access, JWT for using JSON Web Tokens, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer.</p>
-            authorizer_id: <p>The identifier of the Authorizer resource to be associated with this route. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
-            model_selection_expression: <p>The model selection expression for the route. Supported only for WebSocket APIs.</p>
-            operation_name: <p>The operation name for the route.</p>
-            request_models: <p>The request models for the route. Supported only for WebSocket APIs.</p>
-            request_parameters: <p>The request parameters for the route. Supported only for WebSocket APIs.</p>
-            route_key: <p>The route key for the route.</p>
-            route_response_selection_expression: <p>The route response selection expression for the route. Supported only for WebSocket APIs.</p>
-            target: <p>The target for the route.</p>
+            api_id (str): <p>The API identifier.</p>
+            api_key_required (bool, optional): <p>Specifies whether an API key is required for the route. Supported only for WebSocket APIs.</p>
+            authorization_scopes (list[str], optional): <p>The authorization scopes supported by this route.</p>
+            authorization_type (capo_apigatewayv2.types.authorization_type.AuthorizationType, optional): <p>The authorization type for the route. For WebSocket APIs, valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer For HTTP APIs, valid values are NONE for open access, JWT for using JSON Web Tokens, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer.</p>
+            authorizer_id (str, optional): <p>The identifier of the Authorizer resource to be associated with this route. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
+            model_selection_expression (str, optional): <p>The model selection expression for the route. Supported only for WebSocket APIs.</p>
+            operation_name (str, optional): <p>The operation name for the route.</p>
+            request_models (dict[str, str], optional): <p>The request models for the route. Supported only for WebSocket APIs.</p>
+            request_parameters (dict[str, capo_apigatewayv2.types.parameter_constraints.ParameterConstraints], optional): <p>The request parameters for the route. Supported only for WebSocket APIs.</p>
+            route_key (str, optional): <p>The route key for the route.</p>
+            route_response_selection_expression (str, optional): <p>The route response selection expression for the route. Supported only for WebSocket APIs.</p>
+            target (str, optional): <p>The target for the route.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1529,12 +1529,12 @@ class ApiGatewayV2Client:
         """<p>Creates a RouteResponse for a Route.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            model_selection_expression: <p>The model selection expression for the route response. Supported only for WebSocket APIs.</p>
-            response_models: <p>The response models for the route response.</p>
-            response_parameters: <p>The route response parameters.</p>
-            route_id: <p>The route ID.</p>
-            route_response_key: <p>The route response key.</p>
+            api_id (str): <p>The API identifier.</p>
+            model_selection_expression (str, optional): <p>The model selection expression for the route response. Supported only for WebSocket APIs.</p>
+            response_models (dict[str, str], optional): <p>The response models for the route response.</p>
+            response_parameters (dict[str, capo_apigatewayv2.types.parameter_constraints.ParameterConstraints], optional): <p>The route response parameters.</p>
+            route_id (str): <p>The route ID.</p>
+            route_response_key (str, optional): <p>The route response key.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1603,11 +1603,11 @@ class ApiGatewayV2Client:
         """<p>Creates a RoutingRule.</p>
 
         Args:
-            actions: <p>Represents a routing rule action. The only supported action is invokeApi.</p>
-            conditions: <p>Represents a condition. Conditions can contain up to two matchHeaders conditions and one matchBasePaths conditions. API Gateway evaluates header conditions and base path conditions together. You can only use AND between header and base path conditions.</p>
-            domain_name: <p>The domain name.</p>
-            domain_name_id: <p>The domain name ID.</p>
-            priority: Represents the priority of the routing rule.
+            actions (list[capo_apigatewayv2.types.routing_rule_action.RoutingRuleAction], optional): <p>Represents a routing rule action. The only supported action is invokeApi.</p>
+            conditions (list[capo_apigatewayv2.types.routing_rule_condition.RoutingRuleCondition], optional): <p>Represents a condition. Conditions can contain up to two matchHeaders conditions and one matchBasePaths conditions. API Gateway evaluates header conditions and base path conditions together. You can only use AND between header and base path conditions.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_id (str, optional): <p>The domain name ID.</p>
+            priority (int, optional): Represents the priority of the routing rule.
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1685,17 +1685,17 @@ class ApiGatewayV2Client:
         """<p>Creates a Stage for an API.</p>
 
         Args:
-            access_log_settings: <p>Settings for logging access in this stage.</p>
-            api_id: <p>The API identifier.</p>
-            auto_deploy: <p>Specifies whether updates to an API automatically trigger a new deployment. The default value is false.</p>
-            client_certificate_id: <p>The identifier of a client certificate for a Stage. Supported only for WebSocket APIs.</p>
-            default_route_settings: <p>The default route settings for the stage.</p>
-            deployment_id: <p>The deployment identifier of the API stage.</p>
-            description: <p>The description for the API stage.</p>
-            route_settings: <p>Route settings for the stage, by routeKey.</p>
-            stage_name: <p>The name of the stage.</p>
-            stage_variables: <p>A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&amp;=,]+.</p>
-            tags: <p>The collection of tags. Each tag element is associated with a given resource.</p>
+            access_log_settings (capo_apigatewayv2.types.access_log_settings.AccessLogSettings, optional): <p>Settings for logging access in this stage.</p>
+            api_id (str): <p>The API identifier.</p>
+            auto_deploy (bool, optional): <p>Specifies whether updates to an API automatically trigger a new deployment. The default value is false.</p>
+            client_certificate_id (str, optional): <p>The identifier of a client certificate for a Stage. Supported only for WebSocket APIs.</p>
+            default_route_settings (capo_apigatewayv2.types.route_settings.RouteSettings, optional): <p>The default route settings for the stage.</p>
+            deployment_id (str, optional): <p>The deployment identifier of the API stage.</p>
+            description (str, optional): <p>The description for the API stage.</p>
+            route_settings (dict[str, capo_apigatewayv2.types.route_settings.RouteSettings], optional): <p>Route settings for the stage, by routeKey.</p>
+            stage_name (str, optional): <p>The name of the stage.</p>
+            stage_variables (dict[str, str], optional): <p>A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&amp;=,]+.</p>
+            tags (dict[str, str], optional): <p>The collection of tags. Each tag element is associated with a given resource.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1772,10 +1772,10 @@ class ApiGatewayV2Client:
         """<p>Creates a VPC link.</p>
 
         Args:
-            name: <p>The name of the VPC link.</p>
-            security_group_ids: <p>A list of security group IDs for the VPC link.</p>
-            subnet_ids: <p>A list of subnet IDs to include in the VPC link.</p>
-            tags: <p>A list of tags.</p>
+            name (str, optional): <p>The name of the VPC link.</p>
+            security_group_ids (list[str], optional): <p>A list of security group IDs for the VPC link.</p>
+            subnet_ids (list[str], optional): <p>A list of subnet IDs to include in the VPC link.</p>
+            tags (dict[str, str], optional): <p>A list of tags.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1828,8 +1828,8 @@ class ApiGatewayV2Client:
         """<p>Deletes the AccessLogSettings for a Stage. To disable access logging for a Stage, delete its AccessLogSettings.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            stage_name: <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
+            api_id (str): <p>The API identifier.</p>
+            stage_name (str): <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -1874,7 +1874,7 @@ class ApiGatewayV2Client:
         """<p>Deletes an Api resource.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
+            api_id (str): <p>The API identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -1919,8 +1919,8 @@ class ApiGatewayV2Client:
         """<p>Deletes an API mapping.</p>
 
         Args:
-            api_mapping_id: <p>The API mapping identifier.</p>
-            domain_name: <p>The domain name.</p>
+            api_mapping_id (str): <p>The API mapping identifier.</p>
+            domain_name (str): <p>The domain name.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -1967,8 +1967,8 @@ class ApiGatewayV2Client:
         """<p>Deletes an Authorizer.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            authorizer_id: <p>The authorizer identifier.</p>
+            api_id (str): <p>The API identifier.</p>
+            authorizer_id (str): <p>The authorizer identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2013,7 +2013,7 @@ class ApiGatewayV2Client:
         """<p>Deletes a CORS configuration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
+            api_id (str): <p>The API identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2058,8 +2058,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a Deployment.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            deployment_id: <p>The deployment ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            deployment_id (str): <p>The deployment ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2104,7 +2104,7 @@ class ApiGatewayV2Client:
         """<p>Deletes a domain name.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
+            domain_name (str): <p>The domain name.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2149,8 +2149,8 @@ class ApiGatewayV2Client:
         """<p>Deletes an Integration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            integration_id: <p>The integration ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            integration_id (str): <p>The integration ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2197,9 +2197,9 @@ class ApiGatewayV2Client:
         """<p>Deletes an IntegrationResponses.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            integration_id: <p>The integration ID.</p>
-            integration_response_id: <p>The integration response ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            integration_id (str): <p>The integration ID.</p>
+            integration_response_id (str): <p>The integration response ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2246,8 +2246,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a Model.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            model_id: <p>The model ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            model_id (str): <p>The model ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2292,7 +2292,7 @@ class ApiGatewayV2Client:
         """<p>Deletes a portal.</p>
 
         Args:
-            portal_id: <p>The portal identifier.</p>
+            portal_id (str): <p>The portal identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2337,7 +2337,7 @@ class ApiGatewayV2Client:
         """<p>Deletes a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2383,7 +2383,7 @@ class ApiGatewayV2Client:
         """<p>Deletes the sharing policy for a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2430,8 +2430,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a product page of a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
-            product_page_id: <p>The portal product identifier.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_page_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2479,8 +2479,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a product REST endpoint page.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
-            product_rest_endpoint_page_id: <p>The product REST endpoint identifier.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_rest_endpoint_page_id (str): <p>The product REST endpoint identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2528,8 +2528,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a Route.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            route_id: <p>The route ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            route_id (str): <p>The route ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2576,9 +2576,9 @@ class ApiGatewayV2Client:
         """<p>Deletes a route request parameter. Supported only for WebSocket APIs.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            request_parameter_key: <p>The route request parameter key.</p>
-            route_id: <p>The route ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            request_parameter_key (str): <p>The route request parameter key.</p>
+            route_id (str): <p>The route ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2626,9 +2626,9 @@ class ApiGatewayV2Client:
         """<p>Deletes a RouteResponse.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            route_id: <p>The route ID.</p>
-            route_response_id: <p>The route response ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            route_id (str): <p>The route ID.</p>
+            route_response_id (str): <p>The route response ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2676,9 +2676,9 @@ class ApiGatewayV2Client:
         """<p>Deletes the RouteSettings for a stage.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            route_key: <p>The route key.</p>
-            stage_name: <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
+            api_id (str): <p>The API identifier.</p>
+            route_key (str): <p>The route key.</p>
+            stage_name (str): <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2726,9 +2726,9 @@ class ApiGatewayV2Client:
         """<p>Deletes a routing rule.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            domain_name_id: <p>The domain name ID.</p>
-            routing_rule_id: <p>The routing rule ID.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_id (str, optional): <p>The domain name ID.</p>
+            routing_rule_id (str): <p>The routing rule ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2777,8 +2777,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a Stage.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            stage_name: <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
+            api_id (str): <p>The API identifier.</p>
+            stage_name (str): <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2823,7 +2823,7 @@ class ApiGatewayV2Client:
         """<p>Deletes a VPC link.</p>
 
         Args:
-            vpc_link_id: <p>The ID of the VPC link.</p>
+            vpc_link_id (str): <p>The ID of the VPC link.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -2869,7 +2869,7 @@ class ApiGatewayV2Client:
         """<p>Deletes the publication of a portal portal.</p>
 
         Args:
-            portal_id: <p>The portal identifier.</p>
+            portal_id (str): <p>The portal identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -2923,12 +2923,12 @@ class ApiGatewayV2Client:
         """export_api
 
         Args:
-            api_id: <p>The API identifier.</p>
-            export_version: <p>The version of the API Gateway export algorithm. API Gateway uses the latest version by default. Currently, the only supported version is 1.0.</p>
-            include_extensions: <p>Specifies whether to include <a href="https://docs.aws.amazon.com//apigateway/latest/developerguide/api-gateway-swagger-extensions.html">API Gateway extensions</a> in the exported API definition. API Gateway extensions are included by default.</p>
-            output_type: <p>The output type of the exported definition file. Valid values are JSON and YAML.</p>
-            specification: <p>The version of the API specification to use. OAS30, for OpenAPI 3.0, is the only supported value.</p>
-            stage_name: <p>The name of the API stage to export. If you don't specify this property, a representation of the latest API configuration is exported.</p>
+            api_id (str): <p>The API identifier.</p>
+            export_version (str, optional): <p>The version of the API Gateway export algorithm. API Gateway uses the latest version by default. Currently, the only supported version is 1.0.</p>
+            include_extensions (bool, optional): <p>Specifies whether to include <a href="https://docs.aws.amazon.com//apigateway/latest/developerguide/api-gateway-swagger-extensions.html">API Gateway extensions</a> in the exported API definition. API Gateway extensions are included by default.</p>
+            output_type (str, optional): <p>The output type of the exported definition file. Valid values are JSON and YAML.</p>
+            specification (str): <p>The version of the API specification to use. OAS30, for OpenAPI 3.0, is the only supported value.</p>
+            stage_name (str, optional): <p>The name of the API stage to export. If you don't specify this property, a representation of the latest API configuration is exported.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -2984,7 +2984,7 @@ class ApiGatewayV2Client:
         """<p>Gets an Api resource.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
+            api_id (str): <p>The API identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3031,8 +3031,8 @@ class ApiGatewayV2Client:
         """<p>Gets an API mapping.</p>
 
         Args:
-            api_mapping_id: <p>The API mapping identifier.</p>
-            domain_name: <p>The domain name.</p>
+            api_mapping_id (str): <p>The API mapping identifier.</p>
+            domain_name (str): <p>The domain name.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3082,9 +3082,9 @@ class ApiGatewayV2Client:
         """<p>Gets API mappings.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            domain_name (str): <p>The domain name.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3136,8 +3136,8 @@ class ApiGatewayV2Client:
         """<p>Gets a collection of Api resources.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3187,8 +3187,8 @@ class ApiGatewayV2Client:
         """<p>Gets an Authorizer.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            authorizer_id: <p>The authorizer identifier.</p>
+            api_id (str): <p>The API identifier.</p>
+            authorizer_id (str): <p>The authorizer identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3237,9 +3237,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Authorizers for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3291,8 +3291,8 @@ class ApiGatewayV2Client:
         """<p>Gets a Deployment.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            deployment_id: <p>The deployment ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            deployment_id (str): <p>The deployment ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3341,9 +3341,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Deployments for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3394,7 +3394,7 @@ class ApiGatewayV2Client:
         """<p>Gets a domain name.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
+            domain_name (str): <p>The domain name.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3441,8 +3441,8 @@ class ApiGatewayV2Client:
         """<p>Gets the domain names for an AWS account.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3492,8 +3492,8 @@ class ApiGatewayV2Client:
         """<p>Gets an Integration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            integration_id: <p>The integration ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            integration_id (str): <p>The integration ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3542,9 +3542,9 @@ class ApiGatewayV2Client:
         """<p>Gets an IntegrationResponses.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            integration_id: <p>The integration ID.</p>
-            integration_response_id: <p>The integration response ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            integration_id (str): <p>The integration ID.</p>
+            integration_response_id (str): <p>The integration response ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3595,10 +3595,10 @@ class ApiGatewayV2Client:
         """<p>Gets the IntegrationResponses for an Integration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            integration_id: <p>The integration ID.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            integration_id (str): <p>The integration ID.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3652,9 +3652,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Integrations for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3706,8 +3706,8 @@ class ApiGatewayV2Client:
         """<p>Gets a Model.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            model_id: <p>The model ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            model_id (str): <p>The model ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3756,9 +3756,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Models for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -3810,8 +3810,8 @@ class ApiGatewayV2Client:
         """<p>Gets a model template.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            model_id: <p>The model ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            model_id (str): <p>The model ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -3858,7 +3858,7 @@ class ApiGatewayV2Client:
         """<p>Gets a portal.</p>
 
         Args:
-            portal_id: <p>The portal identifier.</p>
+            portal_id (str): <p>The portal identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -3909,8 +3909,8 @@ class ApiGatewayV2Client:
         """<p>Gets a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
-            resource_owner_account_id: <p>The account ID of the resource owner of the portal product.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            resource_owner_account_id (str, optional): <p>The account ID of the resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -3960,7 +3960,7 @@ class ApiGatewayV2Client:
         """<p>Gets the sharing policy for a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4012,9 +4012,9 @@ class ApiGatewayV2Client:
         """<p>Gets a product page of a portal product.</p>
 
         Args:
-            portal_product_id: <p>The portal product identifier.</p>
-            product_page_id: <p>The portal product identifier.</p>
-            resource_owner_account_id: <p>The account ID of the resource owner of the portal product.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_page_id (str): <p>The portal product identifier.</p>
+            resource_owner_account_id (str, optional): <p>The account ID of the resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4072,10 +4072,10 @@ class ApiGatewayV2Client:
         """<p>Gets a product REST endpoint page.</p>
 
         Args:
-            include_raw_display_content: <p>The query parameter to include raw display content.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            product_rest_endpoint_page_id: <p>The product REST endpoint identifier.</p>
-            resource_owner_account_id: <p>The account ID of the resource owner of the portal product.</p>
+            include_raw_display_content (str, optional): <p>The query parameter to include raw display content.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_rest_endpoint_page_id (str): <p>The product REST endpoint identifier.</p>
+            resource_owner_account_id (str, optional): <p>The account ID of the resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4129,8 +4129,8 @@ class ApiGatewayV2Client:
         """<p>Gets a Route.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            route_id: <p>The route ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            route_id (str): <p>The route ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -4179,9 +4179,9 @@ class ApiGatewayV2Client:
         """<p>Gets a RouteResponse.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            route_id: <p>The route ID.</p>
-            route_response_id: <p>The route response ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            route_id (str): <p>The route ID.</p>
+            route_response_id (str): <p>The route response ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -4234,10 +4234,10 @@ class ApiGatewayV2Client:
         """<p>Gets the RouteResponses for a Route.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
-            route_id: <p>The route ID.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            route_id (str): <p>The route ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4291,9 +4291,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Routes for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4346,9 +4346,9 @@ class ApiGatewayV2Client:
         """<p>Gets a routing rule.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            domain_name_id: <p>The domain name ID.</p>
-            routing_rule_id: <p>The routing rule ID.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_id (str, optional): <p>The domain name ID.</p>
+            routing_rule_id (str): <p>The routing rule ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4399,8 +4399,8 @@ class ApiGatewayV2Client:
         """<p>Gets a Stage.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            stage_name: <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
+            api_id (str): <p>The API identifier.</p>
+            stage_name (str): <p>The stage name. Stage names can only contain alphanumeric characters, hyphens, and underscores. Maximum length is 128 characters.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -4449,9 +4449,9 @@ class ApiGatewayV2Client:
         """<p>Gets the Stages for an API.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            api_id (str): <p>The API identifier.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4502,7 +4502,7 @@ class ApiGatewayV2Client:
         """<p>Gets a collection of Tag resources.</p>
 
         Args:
-            resource_arn: <p>The resource ARN for the tag.</p>
+            resource_arn (str): <p>The resource ARN for the tag.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4550,7 +4550,7 @@ class ApiGatewayV2Client:
         """<p>Gets a VPC link.</p>
 
         Args:
-            vpc_link_id: <p>The ID of the VPC link.</p>
+            vpc_link_id (str): <p>The ID of the VPC link.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -4597,8 +4597,8 @@ class ApiGatewayV2Client:
         """<p>Gets a collection of VPC links.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4650,9 +4650,9 @@ class ApiGatewayV2Client:
         """<p>Imports an API.</p>
 
         Args:
-            basepath: <p>Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</p>
-            body: <p>The OpenAPI definition. Supported only for HTTP APIs.</p>
-            fail_on_warnings: <p>Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</p>
+            basepath (str, optional): <p>Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</p>
+            body (str, optional): <p>The OpenAPI definition. Supported only for HTTP APIs.</p>
+            fail_on_warnings (bool, optional): <p>Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -4706,9 +4706,9 @@ class ApiGatewayV2Client:
         """<p>Lists portal products.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
-            resource_owner: <p>The resource owner of the portal product.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            resource_owner (str, optional): <p>The resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4760,8 +4760,8 @@ class ApiGatewayV2Client:
         """<p>Lists portals.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4815,10 +4815,10 @@ class ApiGatewayV2Client:
         """<p>Lists the product pages for a portal product.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            resource_owner_account_id: <p>The account ID of the resource owner of the portal product.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            resource_owner_account_id (str, optional): <p>The account ID of the resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4877,10 +4877,10 @@ class ApiGatewayV2Client:
         """<p>Lists the product REST endpoint pages of a portal product.</p>
 
         Args:
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            resource_owner_account_id: <p>The account ID of the resource owner of the portal product.</p>
+            max_results (str, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            resource_owner_account_id (str, optional): <p>The account ID of the resource owner of the portal product.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -4937,10 +4937,10 @@ class ApiGatewayV2Client:
         """<p>Lists routing rules.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            domain_name_id: <p>The domain name ID.</p>
-            max_results: <p>The maximum number of elements to be returned for this resource.</p>
-            next_token: <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_id (str, optional): <p>The domain name ID.</p>
+            max_results (int, optional): <p>The maximum number of elements to be returned for this resource.</p>
+            next_token (str, optional): <p>The next page of elements from this collection. Not valid for the last element of the collection.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5019,7 +5019,7 @@ class ApiGatewayV2Client:
         """<p>Creates a portal preview.</p>
 
         Args:
-            portal_id: <p>The portal identifier.</p>
+            portal_id (str): <p>The portal identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -5071,8 +5071,8 @@ class ApiGatewayV2Client:
         """<p>Publishes a portal.</p>
 
         Args:
-            description: <p>The description of the portal. When the portal is published, this description becomes the last published description.</p>
-            portal_id: <p>The portal identifier.</p>
+            description (str, optional): <p>The description of the portal. When the portal is published, this description becomes the last published description.</p>
+            portal_id (str): <p>The portal identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -5126,8 +5126,8 @@ class ApiGatewayV2Client:
         """<p>Updates the sharing policy for a portal product.</p>
 
         Args:
-            policy_document: <p>The product sharing policy.</p>
-            portal_product_id: <p>The portal product identifier.</p>
+            policy_document (str, optional): <p>The product sharing policy.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -5188,12 +5188,12 @@ class ApiGatewayV2Client:
         """<p>Updates a routing rule.</p>
 
         Args:
-            actions: <p>The routing rule action.</p>
-            conditions: <p>The routing rule condition.</p>
-            domain_name: <p>The domain name.</p>
-            domain_name_id: <p>The domain name ID.</p>
-            priority: <p>The routing rule priority.</p>
-            routing_rule_id: <p>The routing rule ID.</p>
+            actions (list[capo_apigatewayv2.types.routing_rule_action.RoutingRuleAction], optional): <p>The routing rule action.</p>
+            conditions (list[capo_apigatewayv2.types.routing_rule_condition.RoutingRuleCondition], optional): <p>The routing rule condition.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_id (str, optional): <p>The domain name ID.</p>
+            priority (int, optional): <p>The routing rule priority.</p>
+            routing_rule_id (str): <p>The routing rule ID.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5255,10 +5255,10 @@ class ApiGatewayV2Client:
         """<p>Puts an Api resource.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            basepath: <p>Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</p>
-            body: <p>The OpenAPI definition. Supported only for HTTP APIs.</p>
-            fail_on_warnings: <p>Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</p>
+            api_id (str): <p>The API identifier.</p>
+            basepath (str, optional): <p>Specifies how to interpret the base path of the API during import. Valid values are ignore, prepend, and split. The default value is ignore. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html">Set the OpenAPI basePath Property</a>. Supported only for HTTP APIs.</p>
+            body (str, optional): <p>The OpenAPI definition. Supported only for HTTP APIs.</p>
+            fail_on_warnings (bool, optional): <p>Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5313,8 +5313,8 @@ class ApiGatewayV2Client:
         """<p>Resets all authorizer cache entries on a stage. Supported only for HTTP APIs.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            stage_name: <p>The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.</p>
+            api_id (str): <p>The API identifier.</p>
+            stage_name (str): <p>The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.</p>
 
         Raises:
             capo_apigatewayv2.errors.not_found_exception.NotFoundException: <p>The resource specified in the request was not found. See the message field for more information.</p>
@@ -5360,8 +5360,8 @@ class ApiGatewayV2Client:
         """<p>Creates a new Tag resource to represent a tag.</p>
 
         Args:
-            resource_arn: <p>The resource ARN for the tag.</p>
-            tags: <p>The collection of tags. Each tag element is associated with a given resource.</p>
+            resource_arn (str): <p>The resource ARN for the tag.</p>
+            tags (dict[str, str], optional): <p>The collection of tags. Each tag element is associated with a given resource.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5414,8 +5414,8 @@ class ApiGatewayV2Client:
         """<p>Deletes a Tag.</p>
 
         Args:
-            resource_arn: <p>The resource ARN for the tag.</p>
-            tag_keys: <p>The Tag keys to delete</p>
+            resource_arn (str): <p>The resource ARN for the tag.</p>
+            tag_keys (list[str], optional): <p>The Tag keys to delete</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5495,19 +5495,19 @@ class ApiGatewayV2Client:
         """<p>Updates an Api resource.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            api_key_selection_expression: <p>An API key selection expression. Supported only for WebSocket APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions">API Key Selection Expressions</a>.</p>
-            cors_configuration: <p>A CORS configuration. Supported only for HTTP APIs.</p>
-            credentials_arn: <p>This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, don't specify this parameter. Currently, this property is not used for HTTP integrations. If provided, this value replaces the credentials associated with the quick create integration. Supported only for HTTP APIs.</p>
-            description: <p>The description of the API.</p>
-            disable_schema_validation: <p>Avoid validating models when creating a deployment. Supported only for WebSocket APIs.</p>
-            disable_execute_api_endpoint: <p>Specifies whether clients can invoke your API by using the default execute-api endpoint. By default, clients can invoke your API with the default https://{api_id}.execute-api.{region}.amazonaws.com endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint.</p>
-            ip_address_type: <p>The IP address types that can invoke your API or domain name.</p>
-            name: <p>The name of the API.</p>
-            route_key: <p>This property is part of quick create. If not specified, the route created using quick create is kept. Otherwise, this value replaces the route key of the quick create route. Additional routes may still be added after the API is updated. Supported only for HTTP APIs.</p>
-            route_selection_expression: <p>The route selection expression for the API. For HTTP APIs, the routeSelectionExpression must be ${request.method} ${request.path}. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.</p>
-            target: <p>This property is part of quick create. For HTTP integrations, specify a fully qualified URL. For Lambda integrations, specify a function ARN. The type of the integration will be HTTP_PROXY or AWS_PROXY, respectively. The value provided updates the integration URI and integration type. You can update a quick-created target, but you can't remove it from an API. Supported only for HTTP APIs.</p>
-            version: <p>A version identifier for the API.</p>
+            api_id (str): <p>The API identifier.</p>
+            api_key_selection_expression (str, optional): <p>An API key selection expression. Supported only for WebSocket APIs. See <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions">API Key Selection Expressions</a>.</p>
+            cors_configuration (capo_apigatewayv2.types.cors.Cors, optional): <p>A CORS configuration. Supported only for HTTP APIs.</p>
+            credentials_arn (str, optional): <p>This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, don't specify this parameter. Currently, this property is not used for HTTP integrations. If provided, this value replaces the credentials associated with the quick create integration. Supported only for HTTP APIs.</p>
+            description (str, optional): <p>The description of the API.</p>
+            disable_schema_validation (bool, optional): <p>Avoid validating models when creating a deployment. Supported only for WebSocket APIs.</p>
+            disable_execute_api_endpoint (bool, optional): <p>Specifies whether clients can invoke your API by using the default execute-api endpoint. By default, clients can invoke your API with the default https://{api_id}.execute-api.{region}.amazonaws.com endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint.</p>
+            ip_address_type (capo_apigatewayv2.types.ip_address_type.IpAddressType, optional): <p>The IP address types that can invoke your API or domain name.</p>
+            name (str, optional): <p>The name of the API.</p>
+            route_key (str, optional): <p>This property is part of quick create. If not specified, the route created using quick create is kept. Otherwise, this value replaces the route key of the quick create route. Additional routes may still be added after the API is updated. Supported only for HTTP APIs.</p>
+            route_selection_expression (str, optional): <p>The route selection expression for the API. For HTTP APIs, the routeSelectionExpression must be ${request.method} ${request.path}. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.</p>
+            target (str, optional): <p>This property is part of quick create. For HTTP integrations, specify a fully qualified URL. For Lambda integrations, specify a function ARN. The type of the integration will be HTTP_PROXY or AWS_PROXY, respectively. The value provided updates the integration URI and integration type. You can update a quick-created target, but you can't remove it from an API. Supported only for HTTP APIs.</p>
+            version (str, optional): <p>A version identifier for the API.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5587,11 +5587,11 @@ class ApiGatewayV2Client:
         """<p>The API mapping.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            api_mapping_id: <p>The API mapping identifier.</p>
-            api_mapping_key: <p>The API mapping key.</p>
-            domain_name: <p>The domain name.</p>
-            stage: <p>The API stage.</p>
+            api_id (str, optional): <p>The API identifier.</p>
+            api_mapping_id (str): <p>The API mapping identifier.</p>
+            api_mapping_key (str, optional): <p>The API mapping key.</p>
+            domain_name (str): <p>The domain name.</p>
+            stage (str, optional): <p>The API stage.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5675,18 +5675,18 @@ class ApiGatewayV2Client:
         """<p>Updates an Authorizer.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            authorizer_credentials_arn: <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, don't specify this parameter.</p>
-            authorizer_id: <p>The authorizer identifier.</p>
-            authorizer_payload_format_version: <p>Specifies the format of the payload sent to an HTTP API Lambda authorizer. Required for HTTP API Lambda authorizers. Supported values are 1.0 and 2.0. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p>
-            authorizer_result_ttl_in_seconds: <p>The time to live (TTL) for cached authorizer results, in seconds. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway caches authorizer responses. The maximum value is 3600, or 1 hour. Supported only for HTTP API Lambda authorizers.</p>
-            authorizer_type: <p>The authorizer type. Specify REQUEST for a Lambda function using incoming request parameters. Specify JWT to use JSON Web Tokens (supported only for HTTP APIs).</p>
-            authorizer_uri: <p>The authorizer's Uniform Resource Identifier (URI). For REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:<replaceable>{account_id}</replaceable>:function:<replaceable>{lambda_function_name}</replaceable>/invocations. In general, the URI has this form: arn:aws:apigateway:<replaceable>{region}</replaceable>:lambda:path/<replaceable>{service_api}</replaceable> , where <replaceable></replaceable>{region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for REQUEST authorizers.</p>
-            enable_simple_responses: <p>Specifies whether a Lambda authorizer returns a response in a simple format. By default, a Lambda authorizer must return an IAM policy. If enabled, the Lambda authorizer can return a boolean value instead of an IAM policy. Supported only for HTTP APIs. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a></p>
-            identity_source: <p>The identity source for which authorization is requested.</p> <p>For a REQUEST authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with $, for example, $request.header.Auth, $request.querystring.Name. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p> <p>For JWT, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example $request.header.Authorization.</p>
-            identity_validation_expression: <p>This parameter is not used.</p>
-            jwt_configuration: <p>Represents the configuration of a JWT authorizer. Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
-            name: <p>The name of the authorizer.</p>
+            api_id (str): <p>The API identifier.</p>
+            authorizer_credentials_arn (str, optional): <p>Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, don't specify this parameter.</p>
+            authorizer_id (str): <p>The authorizer identifier.</p>
+            authorizer_payload_format_version (str, optional): <p>Specifies the format of the payload sent to an HTTP API Lambda authorizer. Required for HTTP API Lambda authorizers. Supported values are 1.0 and 2.0. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p>
+            authorizer_result_ttl_in_seconds (int, optional): <p>The time to live (TTL) for cached authorizer results, in seconds. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway caches authorizer responses. The maximum value is 3600, or 1 hour. Supported only for HTTP API Lambda authorizers.</p>
+            authorizer_type (capo_apigatewayv2.types.authorizer_type.AuthorizerType, optional): <p>The authorizer type. Specify REQUEST for a Lambda function using incoming request parameters. Specify JWT to use JSON Web Tokens (supported only for HTTP APIs).</p>
+            authorizer_uri (str, optional): <p>The authorizer's Uniform Resource Identifier (URI). For REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:<replaceable>{account_id}</replaceable>:function:<replaceable>{lambda_function_name}</replaceable>/invocations. In general, the URI has this form: arn:aws:apigateway:<replaceable>{region}</replaceable>:lambda:path/<replaceable>{service_api}</replaceable> , where <replaceable></replaceable>{region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for REQUEST authorizers.</p>
+            enable_simple_responses (bool, optional): <p>Specifies whether a Lambda authorizer returns a response in a simple format. By default, a Lambda authorizer must return an IAM policy. If enabled, the Lambda authorizer can return a boolean value instead of an IAM policy. Supported only for HTTP APIs. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a></p>
+            identity_source (list[str], optional): <p>The identity source for which authorization is requested.</p> <p>For a REQUEST authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with $, for example, $request.header.Auth, $request.querystring.Name. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html">Working with AWS Lambda authorizers for HTTP APIs</a>.</p> <p>For JWT, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example $request.header.Authorization.</p>
+            identity_validation_expression (str, optional): <p>This parameter is not used.</p>
+            jwt_configuration (capo_apigatewayv2.types.jwt_configuration.JWTConfiguration, optional): <p>Represents the configuration of a JWT authorizer. Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
+            name (str, optional): <p>The name of the authorizer.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5763,9 +5763,9 @@ class ApiGatewayV2Client:
         """<p>Updates a Deployment.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            deployment_id: <p>The deployment ID.</p>
-            description: <p>The description for the deployment resource.</p>
+            api_id (str): <p>The API identifier.</p>
+            deployment_id (str): <p>The deployment ID.</p>
+            description (str, optional): <p>The description for the deployment resource.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5825,10 +5825,10 @@ class ApiGatewayV2Client:
         """<p>Updates a domain name.</p>
 
         Args:
-            domain_name: <p>The domain name.</p>
-            domain_name_configurations: <p>The domain name configurations.</p>
-            mutual_tls_authentication: <p>The mutual TLS authentication configuration for a custom domain name.</p>
-            routing_mode: <p>The routing mode.</p>
+            domain_name (str): <p>The domain name.</p>
+            domain_name_configurations (list[capo_apigatewayv2.types.domain_name_configuration.DomainNameConfiguration], optional): <p>The domain name configurations.</p>
+            mutual_tls_authentication (capo_apigatewayv2.types.mutual_tls_authentication_input.MutualTlsAuthenticationInput, optional): <p>The mutual TLS authentication configuration for a custom domain name.</p>
+            routing_mode (capo_apigatewayv2.types.routing_mode.RoutingMode, optional): <p>The routing mode.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -5932,25 +5932,25 @@ class ApiGatewayV2Client:
         """<p>Updates an Integration.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            connection_id: <p>The ID of the VPC link for a private integration. Supported only for HTTP APIs.</p>
-            connection_type: <p>The type of the network connection to the integration endpoint. Specify INTERNET for connections through the public routable internet or VPC_LINK for private connections between API Gateway and resources in a VPC. The default value is INTERNET.</p>
-            content_handling_strategy: <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
-            credentials_arn: <p>Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null.</p>
-            description: <p>The description of the integration</p>
-            integration_id: <p>The integration ID.</p>
-            integration_method: <p>Specifies the integration's HTTP method type.</p>
-            integration_subtype: <p>Supported only for HTTP API AWS_PROXY integrations. Specifies the AWS service action to invoke. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html">Integration subtype reference</a>.</p>
-            integration_type: <p>The integration type of an integration. One of the following:</p> <p>AWS: for integrating the route or method request with an AWS service action, including the Lambda function-invoking action. With the Lambda function-invoking action, this is referred to as the Lambda custom integration. With any other AWS service action, this is known as AWS integration. Supported only for WebSocket APIs.</p> <p>AWS_PROXY: for integrating the route or method request with a Lambda function or other AWS service action. This integration is also referred to as a Lambda proxy integration.</p> <p>HTTP: for integrating the route or method request with an HTTP endpoint. This integration is also referred to as the HTTP custom integration. Supported only for WebSocket APIs.</p> <p>HTTP_PROXY: for integrating the route or method request with an HTTP endpoint, with the client request passed through as-is. This is also referred to as HTTP proxy integration. For HTTP API private integrations, use an HTTP_PROXY integration.</p> <p>MOCK: for integrating the route or method request with API Gateway as a "loopback" endpoint without invoking any backend. Supported only for WebSocket APIs.</p>
-            integration_uri: <p>For a Lambda integration, specify the URI of a Lambda function.</p> <p>For an HTTP integration, specify a fully-qualified URL.</p> <p>For an HTTP API private integration, specify the ARN of an Application Load Balancer listener, Network Load Balancer listener, or AWS Cloud Map service. If you specify the ARN of an AWS Cloud Map service, API Gateway uses DiscoverInstances to identify resources. You can use query parameters to target specific resources. To learn more, see <a href="https://docs.aws.amazon.com/cloud-map/latest/api/API_DiscoverInstances.html">DiscoverInstances</a>. For private integrations, all resources must be owned by the same AWS account.</p>
-            passthrough_behavior: <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values: WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER. Supported only for WebSocket APIs.</p> <p>WHEN_NO_MATCH passes the request body for unmapped content types through to the integration backend without transformation.</p> <p>NEVER rejects unmapped content types with an HTTP 415 Unsupported Media Type response.</p> <p>WHEN_NO_TEMPLATES allows pass-through when the integration has no content types mapped to templates. However, if there is at least one content type defined, unmapped content types will be rejected with the same HTTP 415 Unsupported Media Type response.</p>
-            payload_format_version: <p>Specifies the format of the payload sent to an integration. Required for HTTP APIs. Supported values for Lambda proxy integrations are 1.0 and 2.0. For all other integrations, 1.0 is the only supported value. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html">Working with AWS Lambda proxy integrations for HTTP APIs</a>.</p>
-            request_parameters: <p>For WebSocket APIs, a key-value map specifying request parameters that are passed from the method request to the backend. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the backend. The method request parameter value must match the pattern of method.request.<replaceable>{location}</replaceable>.<replaceable>{name}</replaceable> , where <replaceable>{location}</replaceable> is querystring, path, or header; and <replaceable>{name}</replaceable> must be a valid and unique method request parameter name.</p> <p>For HTTP API integrations with a specified integrationSubtype, request parameters are a key-value map specifying parameters that are passed to AWS_PROXY integrations. You can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html">Working with AWS service integrations for HTTP APIs</a>.</p> <p>For HTTP API integrations, without a specified integrationSubtype request parameters are a key-value map specifying how to transform HTTP requests before sending them to the backend. The key should follow the pattern &lt;action&gt;:&lt;header|querystring|path&gt;.&lt;location&gt; where action can be append, overwrite or remove. For values, you can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
-            request_templates: <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value. Supported only for WebSocket APIs.</p>
-            response_parameters: <p>Supported only for HTTP APIs. You use response parameters to transform the HTTP response from a backend integration before returning the response to clients. Specify a key-value map from a selection key to response parameters. The selection key must be a valid HTTP status code within the range of 200-599. Response parameters are a key-value map. The key must match pattern &lt;action&gt;:&lt;header&gt;.&lt;location&gt; or overwrite.statuscode. The action can be append, overwrite or remove. The value can be a static value, or map to response data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
-            template_selection_expression: <p>The template selection expression for the integration.</p>
-            timeout_in_millis: <p>Custom timeout between 50 and 29,000 milliseconds for WebSocket APIs and between 50 and 30,000 milliseconds for HTTP APIs. The default timeout is 29 seconds for WebSocket APIs and 30 seconds for HTTP APIs.</p>
-            tls_config: <p>The TLS configuration for a private integration. If you specify a TLS configuration, private integration traffic uses the HTTPS protocol. Supported only for HTTP APIs.</p>
+            api_id (str): <p>The API identifier.</p>
+            connection_id (str, optional): <p>The ID of the VPC link for a private integration. Supported only for HTTP APIs.</p>
+            connection_type (capo_apigatewayv2.types.connection_type.ConnectionType, optional): <p>The type of the network connection to the integration endpoint. Specify INTERNET for connections through the public routable internet or VPC_LINK for private connections between API Gateway and resources in a VPC. The default value is INTERNET.</p>
+            content_handling_strategy (capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
+            credentials_arn (str, optional): <p>Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, specify null.</p>
+            description (str, optional): <p>The description of the integration</p>
+            integration_id (str): <p>The integration ID.</p>
+            integration_method (str, optional): <p>Specifies the integration's HTTP method type.</p>
+            integration_subtype (str, optional): <p>Supported only for HTTP API AWS_PROXY integrations. Specifies the AWS service action to invoke. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html">Integration subtype reference</a>.</p>
+            integration_type (capo_apigatewayv2.types.integration_type.IntegrationType, optional): <p>The integration type of an integration. One of the following:</p> <p>AWS: for integrating the route or method request with an AWS service action, including the Lambda function-invoking action. With the Lambda function-invoking action, this is referred to as the Lambda custom integration. With any other AWS service action, this is known as AWS integration. Supported only for WebSocket APIs.</p> <p>AWS_PROXY: for integrating the route or method request with a Lambda function or other AWS service action. This integration is also referred to as a Lambda proxy integration.</p> <p>HTTP: for integrating the route or method request with an HTTP endpoint. This integration is also referred to as the HTTP custom integration. Supported only for WebSocket APIs.</p> <p>HTTP_PROXY: for integrating the route or method request with an HTTP endpoint, with the client request passed through as-is. This is also referred to as HTTP proxy integration. For HTTP API private integrations, use an HTTP_PROXY integration.</p> <p>MOCK: for integrating the route or method request with API Gateway as a "loopback" endpoint without invoking any backend. Supported only for WebSocket APIs.</p>
+            integration_uri (str, optional): <p>For a Lambda integration, specify the URI of a Lambda function.</p> <p>For an HTTP integration, specify a fully-qualified URL.</p> <p>For an HTTP API private integration, specify the ARN of an Application Load Balancer listener, Network Load Balancer listener, or AWS Cloud Map service. If you specify the ARN of an AWS Cloud Map service, API Gateway uses DiscoverInstances to identify resources. You can use query parameters to target specific resources. To learn more, see <a href="https://docs.aws.amazon.com/cloud-map/latest/api/API_DiscoverInstances.html">DiscoverInstances</a>. For private integrations, all resources must be owned by the same AWS account.</p>
+            passthrough_behavior (capo_apigatewayv2.types.passthrough_behavior.PassthroughBehavior, optional): <p>Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values: WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER. Supported only for WebSocket APIs.</p> <p>WHEN_NO_MATCH passes the request body for unmapped content types through to the integration backend without transformation.</p> <p>NEVER rejects unmapped content types with an HTTP 415 Unsupported Media Type response.</p> <p>WHEN_NO_TEMPLATES allows pass-through when the integration has no content types mapped to templates. However, if there is at least one content type defined, unmapped content types will be rejected with the same HTTP 415 Unsupported Media Type response.</p>
+            payload_format_version (str, optional): <p>Specifies the format of the payload sent to an integration. Required for HTTP APIs. Supported values for Lambda proxy integrations are 1.0 and 2.0. For all other integrations, 1.0 is the only supported value. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html">Working with AWS Lambda proxy integrations for HTTP APIs</a>.</p>
+            request_parameters (dict[str, str], optional): <p>For WebSocket APIs, a key-value map specifying request parameters that are passed from the method request to the backend. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the backend. The method request parameter value must match the pattern of method.request.<replaceable>{location}</replaceable>.<replaceable>{name}</replaceable> , where <replaceable>{location}</replaceable> is querystring, path, or header; and <replaceable>{name}</replaceable> must be a valid and unique method request parameter name.</p> <p>For HTTP API integrations with a specified integrationSubtype, request parameters are a key-value map specifying parameters that are passed to AWS_PROXY integrations. You can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html">Working with AWS service integrations for HTTP APIs</a>.</p> <p>For HTTP API integrations, without a specified integrationSubtype request parameters are a key-value map specifying how to transform HTTP requests before sending them to the backend. The key should follow the pattern &lt;action&gt;:&lt;header|querystring|path&gt;.&lt;location&gt; where action can be append, overwrite or remove. For values, you can provide static values, or map request data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
+            request_templates (dict[str, str], optional): <p>Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value. Supported only for WebSocket APIs.</p>
+            response_parameters (dict[str, dict[str, str]], optional): <p>Supported only for HTTP APIs. You use response parameters to transform the HTTP response from a backend integration before returning the response to clients. Specify a key-value map from a selection key to response parameters. The selection key must be a valid HTTP status code within the range of 200-599. Response parameters are a key-value map. The key must match pattern &lt;action&gt;:&lt;header&gt;.&lt;location&gt; or overwrite.statuscode. The action can be append, overwrite or remove. The value can be a static value, or map to response data, stage variables, or context variables that are evaluated at runtime. To learn more, see <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html">Transforming API requests and responses</a>.</p>
+            template_selection_expression (str, optional): <p>The template selection expression for the integration.</p>
+            timeout_in_millis (int, optional): <p>Custom timeout between 50 and 29,000 milliseconds for WebSocket APIs and between 50 and 30,000 milliseconds for HTTP APIs. The default timeout is 29 seconds for WebSocket APIs and 30 seconds for HTTP APIs.</p>
+            tls_config (capo_apigatewayv2.types.tls_config_input.TlsConfigInput, optional): <p>The TLS configuration for a private integration. If you specify a TLS configuration, private integration traffic uses the HTTPS protocol. Supported only for HTTP APIs.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6050,14 +6050,14 @@ class ApiGatewayV2Client:
         """<p>Updates an IntegrationResponses.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            content_handling_strategy: <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
-            integration_id: <p>The integration ID.</p>
-            integration_response_id: <p>The integration response ID.</p>
-            integration_response_key: <p>The integration response key.</p>
-            response_parameters: <p>A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of method.response.header.<replaceable>{name}</replaceable> , where name is a valid and unique header name. The mapped non-static value must match the pattern of integration.response.header.<replaceable>{name}</replaceable> or integration.response.body.<replaceable>{JSON-expression}</replaceable> , where <replaceable>{name}</replaceable> is a valid and unique response header name and <replaceable>{JSON-expression}</replaceable> is a valid JSON expression without the $ prefix.</p>
-            response_templates: <p>The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.</p>
-            template_selection_expression: <p>The template selection expression for the integration response. Supported only for WebSocket APIs.</p>
+            api_id (str): <p>The API identifier.</p>
+            content_handling_strategy (capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy, optional): <p>Supported only for WebSocket APIs. Specifies how to handle response payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors:</p> <p>CONVERT_TO_BINARY: Converts a response payload from a Base64-encoded string to the corresponding binary blob.</p> <p>CONVERT_TO_TEXT: Converts a response payload from a binary blob to a Base64-encoded string.</p> <p>If this property is not defined, the response payload will be passed through from the integration response to the route response or method response without modification.</p>
+            integration_id (str): <p>The integration ID.</p>
+            integration_response_id (str): <p>The integration response ID.</p>
+            integration_response_key (str, optional): <p>The integration response key.</p>
+            response_parameters (dict[str, str], optional): <p>A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of method.response.header.<replaceable>{name}</replaceable> , where name is a valid and unique header name. The mapped non-static value must match the pattern of integration.response.header.<replaceable>{name}</replaceable> or integration.response.body.<replaceable>{JSON-expression}</replaceable> , where <replaceable>{name}</replaceable> is a valid and unique response header name and <replaceable>{JSON-expression}</replaceable> is a valid JSON expression without the $ prefix.</p>
+            response_templates (dict[str, str], optional): <p>The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.</p>
+            template_selection_expression (str, optional): <p>The template selection expression for the integration response. Supported only for WebSocket APIs.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6130,12 +6130,12 @@ class ApiGatewayV2Client:
         """<p>Updates a Model.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            content_type: <p>The content-type for the model, for example, "application/json".</p>
-            description: <p>The description of the model.</p>
-            model_id: <p>The model ID.</p>
-            name: <p>The name of the model.</p>
-            schema: <p>The schema for the model. For application/json models, this should be JSON schema draft 4 model.</p>
+            api_id (str): <p>The API identifier.</p>
+            content_type (str, optional): <p>The content-type for the model, for example, "application/json".</p>
+            description (str, optional): <p>The description of the model.</p>
+            model_id (str): <p>The model ID.</p>
+            name (str, optional): <p>The name of the model.</p>
+            schema (str, optional): <p>The schema for the model. For application/json models, this should be JSON schema draft 4 model.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6210,13 +6210,13 @@ class ApiGatewayV2Client:
         """<p>Updates a portal.</p>
 
         Args:
-            authorization: <p>The authorization of the portal.</p>
-            endpoint_configuration: <p>Represents an endpoint configuration.</p>
-            included_portal_product_arns: <p>The ARNs of the portal products included in the portal.</p>
-            logo_uri: <p>The logo URI.</p>
-            portal_content: <p>Contains the content that is visible to portal consumers including the themes, display names, and description.</p>
-            portal_id: <p>The portal identifier.</p>
-            rum_app_monitor_name: <p>The CloudWatch RUM app monitor name.</p>
+            authorization (capo_apigatewayv2.types.authorization.Authorization, optional): <p>The authorization of the portal.</p>
+            endpoint_configuration (capo_apigatewayv2.types.endpoint_configuration_request.EndpointConfigurationRequest, optional): <p>Represents an endpoint configuration.</p>
+            included_portal_product_arns (list[str], optional): <p>The ARNs of the portal products included in the portal.</p>
+            logo_uri (str, optional): <p>The logo URI.</p>
+            portal_content (capo_apigatewayv2.types.portal_content.PortalContent, optional): <p>Contains the content that is visible to portal consumers including the themes, display names, and description.</p>
+            portal_id (str): <p>The portal identifier.</p>
+            rum_app_monitor_name (str, optional): <p>The CloudWatch RUM app monitor name.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -6286,10 +6286,10 @@ class ApiGatewayV2Client:
         """<p>Updates the portal product.</p>
 
         Args:
-            description: <p>The description.</p>
-            display_name: <p>The displayName.</p>
-            display_order: <p>The display order.</p>
-            portal_product_id: <p>The portal product identifier.</p>
+            description (str, optional): <p>The description.</p>
+            display_name (str, optional): <p>The displayName.</p>
+            display_order (capo_apigatewayv2.types.display_order.DisplayOrder, optional): <p>The display order.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -6349,9 +6349,9 @@ class ApiGatewayV2Client:
         """<p>Updates a product page of a portal product.</p>
 
         Args:
-            display_content: <p>The content of the product page.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            product_page_id: <p>The portal product identifier.</p>
+            display_content (capo_apigatewayv2.types.display_content.DisplayContent, optional): <p>The content of the product page.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_page_id (str): <p>The portal product identifier.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -6409,10 +6409,10 @@ class ApiGatewayV2Client:
         """<p>Updates a product REST endpoint page.</p>
 
         Args:
-            display_content: <p>The display content.</p>
-            portal_product_id: <p>The portal product identifier.</p>
-            product_rest_endpoint_page_id: <p>The product REST endpoint identifier.</p>
-            try_it_state: <p>The try it state of a product REST endpoint page.</p>
+            display_content (capo_apigatewayv2.types.endpoint_display_content.EndpointDisplayContent, optional): <p>The display content.</p>
+            portal_product_id (str): <p>The portal product identifier.</p>
+            product_rest_endpoint_page_id (str): <p>The product REST endpoint identifier.</p>
+            try_it_state (capo_apigatewayv2.types.try_it_state.TryItState, optional): <p>The try it state of a product REST endpoint page.</p>
 
         Raises:
             capo_apigatewayv2.errors.access_denied_exception.AccessDeniedException
@@ -6497,19 +6497,19 @@ class ApiGatewayV2Client:
         """<p>Updates a Route.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            api_key_required: <p>Specifies whether an API key is required for the route. Supported only for WebSocket APIs.</p>
-            authorization_scopes: <p>The authorization scopes supported by this route.</p>
-            authorization_type: <p>The authorization type for the route. For WebSocket APIs, valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer For HTTP APIs, valid values are NONE for open access, JWT for using JSON Web Tokens, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer.</p>
-            authorizer_id: <p>The identifier of the Authorizer resource to be associated with this route. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
-            model_selection_expression: <p>The model selection expression for the route. Supported only for WebSocket APIs.</p>
-            operation_name: <p>The operation name for the route.</p>
-            request_models: <p>The request models for the route. Supported only for WebSocket APIs.</p>
-            request_parameters: <p>The request parameters for the route. Supported only for WebSocket APIs.</p>
-            route_id: <p>The route ID.</p>
-            route_key: <p>The route key for the route.</p>
-            route_response_selection_expression: <p>The route response selection expression for the route. Supported only for WebSocket APIs.</p>
-            target: <p>The target for the route.</p>
+            api_id (str): <p>The API identifier.</p>
+            api_key_required (bool, optional): <p>Specifies whether an API key is required for the route. Supported only for WebSocket APIs.</p>
+            authorization_scopes (list[str], optional): <p>The authorization scopes supported by this route.</p>
+            authorization_type (capo_apigatewayv2.types.authorization_type.AuthorizationType, optional): <p>The authorization type for the route. For WebSocket APIs, valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer For HTTP APIs, valid values are NONE for open access, JWT for using JSON Web Tokens, AWS_IAM for using AWS IAM permissions, and CUSTOM for using a Lambda authorizer.</p>
+            authorizer_id (str, optional): <p>The identifier of the Authorizer resource to be associated with this route. The authorizer identifier is generated by API Gateway when you created the authorizer.</p>
+            model_selection_expression (str, optional): <p>The model selection expression for the route. Supported only for WebSocket APIs.</p>
+            operation_name (str, optional): <p>The operation name for the route.</p>
+            request_models (dict[str, str], optional): <p>The request models for the route. Supported only for WebSocket APIs.</p>
+            request_parameters (dict[str, capo_apigatewayv2.types.parameter_constraints.ParameterConstraints], optional): <p>The request parameters for the route. Supported only for WebSocket APIs.</p>
+            route_id (str): <p>The route ID.</p>
+            route_key (str, optional): <p>The route key for the route.</p>
+            route_response_selection_expression (str, optional): <p>The route response selection expression for the route. Supported only for WebSocket APIs.</p>
+            target (str, optional): <p>The target for the route.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6596,13 +6596,13 @@ class ApiGatewayV2Client:
         """<p>Updates a RouteResponse.</p>
 
         Args:
-            api_id: <p>The API identifier.</p>
-            model_selection_expression: <p>The model selection expression for the route response. Supported only for WebSocket APIs.</p>
-            response_models: <p>The response models for the route response.</p>
-            response_parameters: <p>The route response parameters.</p>
-            route_id: <p>The route ID.</p>
-            route_response_id: <p>The route response ID.</p>
-            route_response_key: <p>The route response key.</p>
+            api_id (str): <p>The API identifier.</p>
+            model_selection_expression (str, optional): <p>The model selection expression for the route response. Supported only for WebSocket APIs.</p>
+            response_models (dict[str, str], optional): <p>The response models for the route response.</p>
+            response_parameters (dict[str, capo_apigatewayv2.types.parameter_constraints.ParameterConstraints], optional): <p>The route response parameters.</p>
+            route_id (str): <p>The route ID.</p>
+            route_response_id (str): <p>The route response ID.</p>
+            route_response_key (str, optional): <p>The route response key.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6679,16 +6679,16 @@ class ApiGatewayV2Client:
         """<p>Updates a Stage.</p>
 
         Args:
-            access_log_settings: <p>Settings for logging access in this stage.</p>
-            api_id: <p>The API identifier.</p>
-            auto_deploy: <p>Specifies whether updates to an API automatically trigger a new deployment. The default value is false.</p>
-            client_certificate_id: <p>The identifier of a client certificate for a Stage.</p>
-            default_route_settings: <p>The default route settings for the stage.</p>
-            deployment_id: <p>The deployment identifier for the API stage. Can't be updated if autoDeploy is enabled.</p>
-            description: <p>The description for the API stage.</p>
-            route_settings: <p>Route settings for the stage.</p>
-            stage_name: <p>The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.</p>
-            stage_variables: <p>A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&amp;=,]+.</p>
+            access_log_settings (capo_apigatewayv2.types.access_log_settings.AccessLogSettings, optional): <p>Settings for logging access in this stage.</p>
+            api_id (str): <p>The API identifier.</p>
+            auto_deploy (bool, optional): <p>Specifies whether updates to an API automatically trigger a new deployment. The default value is false.</p>
+            client_certificate_id (str, optional): <p>The identifier of a client certificate for a Stage.</p>
+            default_route_settings (capo_apigatewayv2.types.route_settings.RouteSettings, optional): <p>The default route settings for the stage.</p>
+            deployment_id (str, optional): <p>The deployment identifier for the API stage. Can't be updated if autoDeploy is enabled.</p>
+            description (str, optional): <p>The description for the API stage.</p>
+            route_settings (dict[str, capo_apigatewayv2.types.route_settings.RouteSettings], optional): <p>Route settings for the stage.</p>
+            stage_name (str): <p>The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.</p>
+            stage_variables (dict[str, str], optional): <p>A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&amp;=,]+.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
@@ -6756,8 +6756,8 @@ class ApiGatewayV2Client:
         """<p>Updates a VPC link.</p>
 
         Args:
-            name: <p>The name of the VPC link.</p>
-            vpc_link_id: <p>The ID of the VPC link.</p>
+            name (str, optional): <p>The name of the VPC link.</p>
+            vpc_link_id (str): <p>The ID of the VPC link.</p>
 
         Raises:
             capo_apigatewayv2.errors.bad_request_exception.BadRequestException: <p>The request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>

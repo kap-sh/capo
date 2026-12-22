@@ -69,12 +69,12 @@ class Membership:
         """<p>Creates a new membership.</p>
 
         Args:
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            membership_name: <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
-            incident_response_team: <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
-            opt_in_features: <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
-            tags: <p>Optional element for customer configured tags.</p>
-            cover_entire_organization: <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            membership_name (str): <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
+            incident_response_team (list[capo_security_ir.types.incident_responder.IncidentResponder]): <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
+            opt_in_features (list[capo_security_ir.types.opt_in_feature.OptInFeature], optional): <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
+            tags (dict[str, str], optional): <p>Optional element for customer configured tags.</p>
+            cover_entire_organization (bool, optional): <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -152,7 +152,7 @@ class Membership:
         """<p>Returns the attributes of a membership.</p>
 
         Args:
-            membership_id: <p>Required element for GetMembership to identify the membership ID to query.</p>
+            membership_id (str): <p>Required element for GetMembership to identify the membership ID to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -233,12 +233,12 @@ class Membership:
         """<p>Updates membership configuration.</p>
 
         Args:
-            membership_id: <p>Required element for UpdateMembership to identify the membership to update.</p>
-            membership_name: <p>Optional element for UpdateMembership to update the membership name.</p>
-            incident_response_team: <p>Optional element for UpdateMembership to update the membership name.</p>
-            opt_in_features: <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
-            membership_accounts_configurations_update: <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
-            undo_membership_cancellation: <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
+            membership_id (str): <p>Required element for UpdateMembership to identify the membership to update.</p>
+            membership_name (str, optional): <p>Optional element for UpdateMembership to update the membership name.</p>
+            incident_response_team (list[capo_security_ir.types.incident_responder.IncidentResponder], optional): <p>Optional element for UpdateMembership to update the membership name.</p>
+            opt_in_features (list[capo_security_ir.types.opt_in_feature.OptInFeature], optional): <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
+            membership_accounts_configurations_update (capo_security_ir.types.membership_accounts_configurations_update.MembershipAccountsConfigurationsUpdate, optional): <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
+            undo_membership_cancellation (bool, optional): <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -319,8 +319,8 @@ class Membership:
         """<p>Returns the memberships that the calling principal can access.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListMemberships. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Request element for ListMemberships to limit the number of responses.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListMemberships. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Request element for ListMemberships to limit the number of responses.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -381,8 +381,8 @@ class Membership:
         """<p>Provides information on whether the supplied account IDs are associated with a membership.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
 
         Args:
-            membership_id: <p>Required element used in combination with BatchGetMemberAccountDetails to identify the membership ID to query. </p>
-            account_ids: <p>Optional element to query the membership relationship status to a provided list of account IDs.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            membership_id (str): <p>Required element used in combination with BatchGetMemberAccountDetails to identify the membership ID to query. </p>
+            account_ids (list[str]): <p>Optional element to query the membership relationship status to a provided list of account IDs.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -441,7 +441,7 @@ class Membership:
         """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
 
         Args:
-            membership_id: <p>The unique identifier of the membership to cancel.</p>
+            membership_id (str): <p>The unique identifier of the membership to cancel.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -503,9 +503,9 @@ class Membership:
         """<p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
 
         Args:
-            membership_id: <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
-            start_date: <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
-            end_date: <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
+            membership_id (str): <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
+            start_date (datetime.datetime): <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
+            end_date (datetime.datetime): <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -577,12 +577,12 @@ class AsyncMembership:
         """<p>Creates a new membership.</p>
 
         Args:
-            client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
-            membership_name: <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
-            incident_response_team: <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
-            opt_in_features: <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
-            tags: <p>Optional element for customer configured tags.</p>
-            cover_entire_organization: <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
+            client_token (str, optional): <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
+            membership_name (str): <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
+            incident_response_team (list[capo_security_ir.types.incident_responder.IncidentResponder]): <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
+            opt_in_features (list[capo_security_ir.types.opt_in_feature.OptInFeature], optional): <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
+            tags (dict[str, str], optional): <p>Optional element for customer configured tags.</p>
+            cover_entire_organization (bool, optional): <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -661,7 +661,7 @@ class AsyncMembership:
         """<p>Returns the attributes of a membership.</p>
 
         Args:
-            membership_id: <p>Required element for GetMembership to identify the membership ID to query.</p>
+            membership_id (str): <p>Required element for GetMembership to identify the membership ID to query.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -743,12 +743,12 @@ class AsyncMembership:
         """<p>Updates membership configuration.</p>
 
         Args:
-            membership_id: <p>Required element for UpdateMembership to identify the membership to update.</p>
-            membership_name: <p>Optional element for UpdateMembership to update the membership name.</p>
-            incident_response_team: <p>Optional element for UpdateMembership to update the membership name.</p>
-            opt_in_features: <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
-            membership_accounts_configurations_update: <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
-            undo_membership_cancellation: <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
+            membership_id (str): <p>Required element for UpdateMembership to identify the membership to update.</p>
+            membership_name (str, optional): <p>Optional element for UpdateMembership to update the membership name.</p>
+            incident_response_team (list[capo_security_ir.types.incident_responder.IncidentResponder], optional): <p>Optional element for UpdateMembership to update the membership name.</p>
+            opt_in_features (list[capo_security_ir.types.opt_in_feature.OptInFeature], optional): <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
+            membership_accounts_configurations_update (capo_security_ir.types.membership_accounts_configurations_update.MembershipAccountsConfigurationsUpdate, optional): <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
+            undo_membership_cancellation (bool, optional): <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -830,8 +830,8 @@ class AsyncMembership:
         """<p>Returns the memberships that the calling principal can access.</p>
 
         Args:
-            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListMemberships. When provided in this manner, the API fetches the next page of results. </p>
-            max_results: <p>Request element for ListMemberships to limit the number of responses.</p>
+            next_token (str, optional): <p>An optional string that, if supplied, must be copied from the output of a previous call to ListMemberships. When provided in this manner, the API fetches the next page of results. </p>
+            max_results (int, optional): <p>Request element for ListMemberships to limit the number of responses.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -893,8 +893,8 @@ class AsyncMembership:
         """<p>Provides information on whether the supplied account IDs are associated with a membership.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
 
         Args:
-            membership_id: <p>Required element used in combination with BatchGetMemberAccountDetails to identify the membership ID to query. </p>
-            account_ids: <p>Optional element to query the membership relationship status to a provided list of account IDs.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
+            membership_id (str): <p>Required element used in combination with BatchGetMemberAccountDetails to identify the membership ID to query. </p>
+            account_ids (list[str]): <p>Optional element to query the membership relationship status to a provided list of account IDs.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -954,7 +954,7 @@ class AsyncMembership:
         """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
 
         Args:
-            membership_id: <p>The unique identifier of the membership to cancel.</p>
+            membership_id (str): <p>The unique identifier of the membership to cancel.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
@@ -1017,9 +1017,9 @@ class AsyncMembership:
         """<p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
 
         Args:
-            membership_id: <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
-            start_date: <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
-            end_date: <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
+            membership_id (str): <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
+            start_date (datetime.datetime): <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
+            end_date (datetime.datetime): <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>

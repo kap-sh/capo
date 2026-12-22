@@ -60,10 +60,10 @@ class WorkflowRunResource:
         """<p>Starts a new execution of a workflow. This operation creates a workflow run that executes the tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless schedules the workflow execution across its managed Airflow environment, automatically scaling ECS worker tasks based on the workload. The service handles task isolation, dependency resolution, and provides comprehensive monitoring and logging throughout the execution lifecycle.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
-            override_parameters: <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
-            workflow_version: <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
+            override_parameters (dict[str, object], optional): <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -135,8 +135,8 @@ class WorkflowRunResource:
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -202,8 +202,8 @@ class WorkflowRunResource:
         """<p>Stops a running workflow execution. This operation terminates all running tasks and prevents new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully shuts down the workflow execution by stopping task scheduling and terminating active ECS worker containers. The operation transitions the workflow run to a <code>STOPPING</code> state and then to <code>STOPPED</code> once all cleanup is complete. In-flight tasks may complete or be terminated depending on their current execution state.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
-            run_id: <p>The unique identifier of the workflow run to stop.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
+            run_id (str): <p>The unique identifier of the workflow run to stop.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -259,10 +259,10 @@ class WorkflowRunResource:
         """<p>Lists all runs for a specified workflow, with optional pagination and filtering support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
-            workflow_version: <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -331,10 +331,10 @@ class AsyncWorkflowRunResource:
         """<p>Starts a new execution of a workflow. This operation creates a workflow run that executes the tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless schedules the workflow execution across its managed Airflow environment, automatically scaling ECS worker tasks based on the workload. The service handles task isolation, dependency resolution, and provides comprehensive monitoring and logging throughout the execution lifecycle.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
-            override_parameters: <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
-            workflow_version: <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow run requests.</p>
+            override_parameters (dict[str, object], optional): <p>Optional parameters to override default workflow parameters for this specific run. These parameters are passed to the workflow during execution and can be used to customize behavior without modifying the workflow definition. Parameters are made available as environment variables to tasks and you can reference them within the YAML workflow definition using standard parameter substitution syntax.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -407,8 +407,8 @@ class AsyncWorkflowRunResource:
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
-            run_id: <p>The unique identifier of the workflow run to retrieve.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run.</p>
+            run_id (str): <p>The unique identifier of the workflow run to retrieve.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -475,8 +475,8 @@ class AsyncWorkflowRunResource:
         """<p>Stops a running workflow execution. This operation terminates all running tasks and prevents new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully shuts down the workflow execution by stopping task scheduling and terminating active ECS worker containers. The operation transitions the workflow run to a <code>STOPPING</code> state and then to <code>STOPPED</code> once all cleanup is complete. In-flight tasks may complete or be terminated depending on their current execution state.</p>
 
         Args:
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
-            run_id: <p>The unique identifier of the workflow run to stop.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop.</p>
+            run_id (str): <p>The unique identifier of the workflow run to stop.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -533,10 +533,10 @@ class AsyncWorkflowRunResource:
         """<p>Lists all runs for a specified workflow, with optional pagination and filtering support.</p>
 
         Args:
-            max_results: <p>The maximum number of workflow runs to return in a single response.</p>
-            next_token: <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
-            workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
-            workflow_version: <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
+            max_results (int, optional): <p>The maximum number of workflow runs to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token you need to use to retrieve the next set of results. This value is returned from a previous call to <code>ListWorkflowRuns</code>.</p>
+            workflow_arn (str): <p>The Amazon Resource Name (ARN) of the workflow for which you want a list of runs.</p>
+            workflow_version (str, optional): <p>Optional. The specific version of the workflow for which you want a list of runs. If not specified, runs for all versions are returned.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>

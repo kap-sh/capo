@@ -61,12 +61,12 @@ class ActResource:
         """<p>Creates a new AI task (act) within a session that can interact with tools and perform specific actions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to create the act in.</p>
-            task: <p>The task description that defines what the act should accomplish.</p>
-            tool_specs: <p>A list of tool specifications that the act can invoke to complete its task.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str): <p>The unique identifier of the session to create the act in.</p>
+            task (str): <p>The task description that defines what the act should accomplish.</p>
+            tool_specs (list[capo_nova_act.types.tool_spec.ToolSpec], optional): <p>A list of tool specifications that the act can invoke to complete its task.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -137,12 +137,12 @@ class ActResource:
         """<p>Lists all acts within a specific session with their current status and execution details.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to list acts for.</p>
-            max_results: <p>The maximum number of acts to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned acts (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str, optional): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str, optional): <p>The unique identifier of the session to list acts for.</p>
+            max_results (int, optional): <p>The maximum number of acts to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned acts (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -207,12 +207,12 @@ class ActResource:
         """<p>Executes the next step of an act, processing tool call results and returning new tool calls if needed.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to invoke the next step for.</p>
-            call_results: <p>The results from previous tool calls that the act requested.</p>
-            previous_step_id: <p>The identifier of the previous step, used for tracking execution flow.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to invoke the next step for.</p>
+            call_results (list[capo_nova_act.types.call_result.CallResult]): <p>The results from previous tool calls that the act requested.</p>
+            previous_step_id (str, optional): <p>The identifier of the previous step, used for tracking execution flow.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -293,12 +293,12 @@ class ActResource:
         """<p>Updates an existing act's configuration, status, or error information.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to update.</p>
-            status: <p>The new status to set for the act.</p>
-            error: <p>Error information to associate with the act, if applicable.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to update.</p>
+            status (capo_nova_act.types.act_status.ActStatus): <p>The new status to set for the act.</p>
+            error (capo_nova_act.types.act_error.ActError, optional): <p>Error information to associate with the act, if applicable.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -371,12 +371,12 @@ class AsyncActResource:
         """<p>Creates a new AI task (act) within a session that can interact with tools and perform specific actions.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to create the act in.</p>
-            task: <p>The task description that defines what the act should accomplish.</p>
-            tool_specs: <p>A list of tool specifications that the act can invoke to complete its task.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str): <p>The unique identifier of the session to create the act in.</p>
+            task (str): <p>The task description that defines what the act should accomplish.</p>
+            tool_specs (list[capo_nova_act.types.tool_spec.ToolSpec], optional): <p>A list of tool specifications that the act can invoke to complete its task.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -448,12 +448,12 @@ class AsyncActResource:
         """<p>Lists all acts within a specific session with their current status and execution details.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the session.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the session.</p>
-            session_id: <p>The unique identifier of the session to list acts for.</p>
-            max_results: <p>The maximum number of acts to return in a single response.</p>
-            next_token: <p>The token for retrieving the next page of results.</p>
-            sort_order: <p>The sort order for the returned acts (ascending or descending).</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the session.</p>
+            workflow_run_id (str, optional): <p>The unique identifier of the workflow run containing the session.</p>
+            session_id (str, optional): <p>The unique identifier of the session to list acts for.</p>
+            max_results (int, optional): <p>The maximum number of acts to return in a single response.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results.</p>
+            sort_order (capo_nova_act.types.sort_order.SortOrder, optional): <p>The sort order for the returned acts (ascending or descending).</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -519,12 +519,12 @@ class AsyncActResource:
         """<p>Executes the next step of an act, processing tool call results and returning new tool calls if needed.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to invoke the next step for.</p>
-            call_results: <p>The results from previous tool calls that the act requested.</p>
-            previous_step_id: <p>The identifier of the previous step, used for tracking execution flow.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to invoke the next step for.</p>
+            call_results (list[capo_nova_act.types.call_result.CallResult]): <p>The results from previous tool calls that the act requested.</p>
+            previous_step_id (str, optional): <p>The identifier of the previous step, used for tracking execution flow.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>
@@ -606,12 +606,12 @@ class AsyncActResource:
         """<p>Updates an existing act's configuration, status, or error information.</p>
 
         Args:
-            workflow_definition_name: <p>The name of the workflow definition containing the act.</p>
-            workflow_run_id: <p>The unique identifier of the workflow run containing the act.</p>
-            session_id: <p>The unique identifier of the session containing the act.</p>
-            act_id: <p>The unique identifier of the act to update.</p>
-            status: <p>The new status to set for the act.</p>
-            error: <p>Error information to associate with the act, if applicable.</p>
+            workflow_definition_name (str): <p>The name of the workflow definition containing the act.</p>
+            workflow_run_id (str): <p>The unique identifier of the workflow run containing the act.</p>
+            session_id (str): <p>The unique identifier of the session containing the act.</p>
+            act_id (str): <p>The unique identifier of the act to update.</p>
+            status (capo_nova_act.types.act_status.ActStatus): <p>The new status to set for the act.</p>
+            error (capo_nova_act.types.act_error.ActError, optional): <p>Error information to associate with the act, if applicable.</p>
 
         Raises:
             capo_nova_act.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action.</p>

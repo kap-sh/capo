@@ -293,7 +293,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the tags added to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource is not available.</p>
@@ -343,8 +343,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Tag a resource by specifying its Amazon Resource Name (ARN).</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which you want to add tags.</p>
-            tags: <p>A collection of labels, in the form of key:value pairs, that apply to this resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to which you want to add tags.</p>
+            tags (dict[str, str]): <p>A collection of labels, in the form of key:value pairs, that apply to this resource.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource is not available.</p>
@@ -393,8 +393,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Deletes the tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which you want to remove tags.</p>
-            tag_keys: <p>One or more tag keys. Specify only the tag keys, not the tag values.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource from which you want to remove tags.</p>
+            tag_keys (list[str]): <p>One or more tag keys. Specify only the tag keys, not the tag values.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource is not available.</p>
@@ -452,13 +452,13 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Create a workflow to orchestrate your migrations.</p>
 
         Args:
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            template_id: <p>The ID of the template.</p>
-            application_configuration_id: <p>The configuration ID of the application configured in Application Discovery Service.</p>
-            input_parameters: <p>The input parameters required to create a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
-            tags: <p>The tags to add on a migration workflow.</p>
+            name (str): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            template_id (str): <p>The ID of the template.</p>
+            application_configuration_id (str, optional): <p>The configuration ID of the application configured in Application Discovery Service.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput]): <p>The input parameters required to create a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
+            tags (dict[str, str], optional): <p>The tags to add on a migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -540,7 +540,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -608,11 +608,11 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Update a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
-            description: <p>The description of the migration workflow.</p>
-            input_parameters: <p>The input parameters required to update a migration workflow.</p>
-            step_targets: <p>The servers on which a step will be run.</p>
+            id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
+            description (str, optional): <p>The description of the migration workflow.</p>
+            input_parameters (dict[str, capo_migrationhuborchestrator.types.step_input.StepInput], optional): <p>The input parameters required to update a migration workflow.</p>
+            step_targets (list[str], optional): <p>The servers on which a step will be run.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -693,7 +693,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
 
         Args:
-            id: <p>The ID of the migration workflow you want to delete.</p>
+            id (str): <p>The ID of the migration workflow you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -758,12 +758,12 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the migration workflows.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            ads_application_configuration_name: <p>The name of the application configured in Application Discovery Service.</p>
-            status: <p>The status of the migration workflow.</p>
-            name: <p>The name of the migration workflow.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str, optional): <p>The ID of the template.</p>
+            ads_application_configuration_name (str, optional): <p>The name of the application configured in Application Discovery Service.</p>
+            status (str, optional): <p>The status of the migration workflow.</p>
+            name (str, optional): <p>The name of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -865,7 +865,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Start a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -915,7 +915,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Stop an ongoing migration workflow.</p>
 
         Args:
-            id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -971,11 +971,11 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Creates a migration workflow template.</p>
 
         Args:
-            template_name: <p>The name of the migration workflow template.</p>
-            template_description: <p>A description of the migration workflow template.</p>
-            template_source: <p>The source of the migration workflow template.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
-            tags: <p>The tags to add to the migration workflow template.</p>
+            template_name (str): <p>The name of the migration workflow template.</p>
+            template_description (str, optional): <p>A description of the migration workflow template.</p>
+            template_source (capo_migrationhuborchestrator.types.template_source.TemplateSource): <p>The source of the migration workflow template.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://smithy.io/2.0/spec/behavior-traits.html#idempotencytoken-trait">Idempotency</a> in the Smithy documentation.</p>
+            tags (dict[str, str], optional): <p>The tags to add to the migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1033,7 +1033,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get the template you want to use for creating a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the template.</p>
+            id (str): <p>The ID of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1087,10 +1087,10 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Updates a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to update a migration workflow template.</p>
-            template_name: <p>The name of the migration workflow template to update.</p>
-            template_description: <p>The description of the migration workflow template to update.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            id (str): <p>The ID of the request to update a migration workflow template.</p>
+            template_name (str, optional): <p>The name of the migration workflow template to update.</p>
+            template_description (str, optional): <p>The description of the migration workflow template to update.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1147,7 +1147,7 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Deletes a migration workflow template.</p>
 
         Args:
-            id: <p>The ID of the request to delete a migration workflow template.</p>
+            id (str): <p>The ID of the request to delete a migration workflow template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1205,9 +1205,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the templates available in Migration Hub Orchestrator to create a migration workflow.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            name: <p>The name of the template.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            name (str, optional): <p>The name of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1296,8 +1296,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List AWS Migration Hub Orchestrator plugins.</p>
 
         Args:
-            max_results: <p>The maximum number of plugins that can be returned.</p>
-            next_token: <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of plugins that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1375,9 +1375,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get a specific step in a template.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1436,10 +1436,10 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the steps in a template.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str): <p>The ID of the template.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1525,8 +1525,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get a step group in a template.</p>
 
         Args:
-            template_id: <p>The ID of the template.</p>
-            id: <p>The ID of the step group.</p>
+            template_id (str): <p>The ID of the template.</p>
+            id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1583,9 +1583,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the step groups in a template.</p>
 
         Args:
-            max_results: <p>The maximum number of results that can be returned.</p>
-            next_token: <p>The pagination token.</p>
-            template_id: <p>The ID of the template.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            template_id (str): <p>The ID of the template.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1687,16 +1687,16 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Create a step in the migration workflow.</p>
 
         Args:
-            name: <p>The name of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            description: <p>The description of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on source or target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The key value pairs added for the expected output.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
+            name (str): <p>The name of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_action_type (str): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on source or target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The key value pairs added for the expected output.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1764,9 +1764,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get a step in the migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1844,18 +1844,18 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Update a step in a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            name: <p>The name of the step.</p>
-            description: <p>The description of the step.</p>
-            step_action_type: <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
-            workflow_step_automation_configuration: <p>The custom script to run tests on the source and target environments.</p>
-            step_target: <p>The servers on which a step will be run.</p>
-            outputs: <p>The outputs of a step.</p>
-            previous: <p>The previous step.</p>
-            next: <p>The next step.</p>
-            status: <p>The status of the step.</p>
+            id (str): <p>The ID of the step.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            name (str, optional): <p>The name of the step.</p>
+            description (str, optional): <p>The description of the step.</p>
+            step_action_type (str, optional): <p>The action type of the step. You must run and update the status of a manual step for the workflow to continue after the completion of the step.</p>
+            workflow_step_automation_configuration (capo_migrationhuborchestrator.types.workflow_step_automation_configuration.WorkflowStepAutomationConfiguration, optional): <p>The custom script to run tests on the source and target environments.</p>
+            step_target (list[str], optional): <p>The servers on which a step will be run.</p>
+            outputs (list[capo_migrationhuborchestrator.types.workflow_step_output.WorkflowStepOutput], optional): <p>The outputs of a step.</p>
+            previous (list[str], optional): <p>The previous step.</p>
+            next (list[str], optional): <p>The next step.</p>
+            status (str, optional): <p>The status of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1928,9 +1928,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
 
         Args:
-            id: <p>The ID of the step you want to delete.</p>
-            step_group_id: <p>The ID of the step group that contains the step you want to delete.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step you want to delete.</p>
+            step_group_id (str): <p>The ID of the step group that contains the step you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1989,10 +1989,10 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the steps in a workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2078,9 +2078,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Retry a failed step in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            step_group_id: <p>The ID of the step group.</p>
-            id: <p>The ID of the step.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            step_group_id (str): <p>The ID of the step group.</p>
+            id (str): <p>The ID of the step.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2141,11 +2141,11 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Create a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow that will contain the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow that will contain the step group.</p>
+            name (str): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2202,8 +2202,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Get the step group of a migration workflow.</p>
 
         Args:
-            id: <p>The ID of the step group.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2267,12 +2267,12 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Update the step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group.</p>
-            name: <p>The name of the step group.</p>
-            description: <p>The description of the step group.</p>
-            next: <p>The next step group.</p>
-            previous: <p>The previous step group.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group.</p>
+            name (str, optional): <p>The name of the step group.</p>
+            description (str, optional): <p>The description of the step group.</p>
+            next (list[str], optional): <p>The next step group.</p>
+            previous (list[str], optional): <p>The previous step group.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2332,8 +2332,8 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>Delete a step group in a migration workflow.</p>
 
         Args:
-            workflow_id: <p>The ID of the migration workflow.</p>
-            id: <p>The ID of the step group you want to delete.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
+            id (str): <p>The ID of the step group you want to delete.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2390,9 +2390,9 @@ class AsyncMigrationHubOrchestratorClient:
         """<p>List the step groups in a migration workflow.</p>
 
         Args:
-            next_token: <p>The pagination token.</p>
-            max_results: <p>The maximum number of results that can be returned.</p>
-            workflow_id: <p>The ID of the migration workflow.</p>
+            next_token (str, optional): <p>The pagination token.</p>
+            max_results (int, optional): <p>The maximum number of results that can be returned.</p>
+            workflow_id (str): <p>The ID of the migration workflow.</p>
 
         Raises:
             capo_migrationhuborchestrator.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

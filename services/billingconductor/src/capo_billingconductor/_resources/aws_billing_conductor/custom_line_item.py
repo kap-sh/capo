@@ -95,16 +95,16 @@ class CustomLineItem:
         """<p>Creates a custom line item that can be used to create a one-time fixed charge that can be applied to a single billing group for the current or previous billing period. The one-time fixed charge is either a fee or discount. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The name of the custom line item. </p>
-            description: <p> The description of the custom line item. This is shown on the Bills page in association with the charge value. </p>
-            billing_group_arn: <p> The Amazon Resource Name (ARN) that references the billing group where the custom line item applies to. </p>
-            billing_period_range: <p> A time range for which the custom line item is effective. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a custom line item. </p>
-            charge_details: <p> A <code>CustomLineItemChargeDetails</code> that describes the charge details for a custom line item. </p>
-            account_id: <p>The Amazon Web Services account in which this custom line item will be applied to.</p>
-            computation_rule: <p> Specifies how the custom line item charges are computed. </p>
-            presentation_details: <p> Details controlling how the custom line item charges are presented in the bill. Contains specifications for which service the charges will be shown under. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The name of the custom line item. </p>
+            description (str): <p> The description of the custom line item. This is shown on the Bills page in association with the charge value. </p>
+            billing_group_arn (str): <p> The Amazon Resource Name (ARN) that references the billing group where the custom line item applies to. </p>
+            billing_period_range (capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange, optional): <p> A time range for which the custom line item is effective. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a custom line item. </p>
+            charge_details (capo_billingconductor.types.custom_line_item_charge_details.CustomLineItemChargeDetails): <p> A <code>CustomLineItemChargeDetails</code> that describes the charge details for a custom line item. </p>
+            account_id (str, optional): <p>The Amazon Web Services account in which this custom line item will be applied to.</p>
+            computation_rule (capo_billingconductor.types.computation_rule_enum.ComputationRuleEnum, optional): <p> Specifies how the custom line item charges are computed. </p>
+            presentation_details (capo_billingconductor.types.presentation_object.PresentationObject, optional): <p> Details controlling how the custom line item charges are presented in the bill. Contains specifications for which service the charges will be shown under. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -192,10 +192,10 @@ class CustomLineItem:
         """<p> Update an existing custom line item in the current or previous billing period. </p>
 
         Args:
-            arn: <p> The ARN of the custom line item to be updated. </p>
-            name: <p> The new name for the custom line item. </p>
-            description: <p> The new line item description of the custom line item. </p>
-            charge_details: <p> A <code>ListCustomLineItemChargeDetails</code> containing the new charge details for the custom line item. </p>
+            arn (str): <p> The ARN of the custom line item to be updated. </p>
+            name (str, optional): <p> The new name for the custom line item. </p>
+            description (str, optional): <p> The new line item description of the custom line item. </p>
+            charge_details (capo_billingconductor.types.update_custom_line_item_charge_details.UpdateCustomLineItemChargeDetails, optional): <p> A <code>ListCustomLineItemChargeDetails</code> containing the new charge details for the custom line item. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -279,7 +279,7 @@ class CustomLineItem:
         """<p> Deletes the custom line item identified by the given ARN in the current, or previous billing period. </p>
 
         Args:
-            arn: <p> The ARN of the custom line item to be deleted. </p>
+            arn (str): <p> The ARN of the custom line item to be deleted. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -339,10 +339,10 @@ class CustomLineItem:
         """<p> A paginated call to get a list of all custom line items (FFLIs) for the given billing period. If you don't provide a billing period, the current billing period is used. </p>
 
         Args:
-            billing_period: <p> The preferred billing period to get custom line items (FFLIs). </p>
-            max_results: <p> The maximum number of billing groups to retrieve. </p>
-            next_token: <p> The pagination token that's used on subsequent calls to get custom line items (FFLIs). </p>
-            filters: <p>A <code>ListCustomLineItemsFilter</code> that specifies the custom line item names and/or billing group Amazon Resource Names (ARNs) to retrieve FFLI information.</p>
+            billing_period (str, optional): <p> The preferred billing period to get custom line items (FFLIs). </p>
+            max_results (int, optional): <p> The maximum number of billing groups to retrieve. </p>
+            next_token (str, optional): <p> The pagination token that's used on subsequent calls to get custom line items (FFLIs). </p>
+            filters (capo_billingconductor.types.list_custom_line_items_filter.ListCustomLineItemsFilter, optional): <p>A <code>ListCustomLineItemsFilter</code> that specifies the custom line item names and/or billing group Amazon Resource Names (ARNs) to retrieve FFLI information.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -424,8 +424,8 @@ class CustomLineItem:
         """<p> Associates a batch of resources to a percentage custom line item. </p>
 
         Args:
-            target_arn: <p> A percentage custom line item ARN to associate the resources to. </p>
-            resource_arns: <p> A list containing the ARNs of the resources to be associated. </p>
+            target_arn (str): <p> A percentage custom line item ARN to associate the resources to. </p>
+            resource_arns (list[str]): <p> A list containing the ARNs of the resources to be associated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -484,8 +484,8 @@ class CustomLineItem:
         """<p> Disassociates a batch of resources from a percentage custom line item. </p>
 
         Args:
-            target_arn: <p> A percentage custom line item ARN to disassociate the resources from. </p>
-            resource_arns: <p> A list containing the ARNs of resources to be disassociated. </p>
+            target_arn (str): <p> A percentage custom line item ARN to disassociate the resources from. </p>
+            resource_arns (list[str]): <p> A list containing the ARNs of resources to be disassociated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -546,10 +546,10 @@ class CustomLineItem:
         """<p>A paginated call to get a list of all custom line item versions.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for the custom line item.</p>
-            max_results: <p>The maximum number of custom line item versions to retrieve.</p>
-            next_token: <p>The pagination token that's used on subsequent calls to retrieve custom line item versions.</p>
-            filters: <p>A <code>ListCustomLineItemVersionsFilter</code> that specifies the billing period range in which the custom line item versions are applied.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for the custom line item.</p>
+            max_results (int, optional): <p>The maximum number of custom line item versions to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent calls to retrieve custom line item versions.</p>
+            filters (capo_billingconductor.types.list_custom_line_item_versions_filter.ListCustomLineItemVersionsFilter, optional): <p>A <code>ListCustomLineItemVersionsFilter</code> that specifies the billing period range in which the custom line item versions are applied.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -625,11 +625,11 @@ class CustomLineItem:
         """<p> List the resources that are associated to a custom line item. </p>
 
         Args:
-            billing_period: <p> The billing period for which the resource associations will be listed. </p>
-            arn: <p> The ARN of the custom line item for which the resource associations will be listed. </p>
-            max_results: <p> (Optional) The maximum number of resource associations to be retrieved. </p>
-            next_token: <p> (Optional) The pagination token that's returned by a previous request. </p>
-            filters: <p> (Optional) A <code>ListResourcesAssociatedToCustomLineItemFilter</code> that can specify the types of resources that should be retrieved. </p>
+            billing_period (str, optional): <p> The billing period for which the resource associations will be listed. </p>
+            arn (str): <p> The ARN of the custom line item for which the resource associations will be listed. </p>
+            max_results (int, optional): <p> (Optional) The maximum number of resource associations to be retrieved. </p>
+            next_token (str, optional): <p> (Optional) The pagination token that's returned by a previous request. </p>
+            filters (capo_billingconductor.types.list_resources_associated_to_custom_line_item_filter.ListResourcesAssociatedToCustomLineItemFilter, optional): <p> (Optional) A <code>ListResourcesAssociatedToCustomLineItemFilter</code> that can specify the types of resources that should be retrieved. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -709,16 +709,16 @@ class AsyncCustomLineItem:
         """<p>Creates a custom line item that can be used to create a one-time fixed charge that can be applied to a single billing group for the current or previous billing period. The one-time fixed charge is either a fee or discount. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p> The name of the custom line item. </p>
-            description: <p> The description of the custom line item. This is shown on the Bills page in association with the charge value. </p>
-            billing_group_arn: <p> The Amazon Resource Name (ARN) that references the billing group where the custom line item applies to. </p>
-            billing_period_range: <p> A time range for which the custom line item is effective. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a custom line item. </p>
-            charge_details: <p> A <code>CustomLineItemChargeDetails</code> that describes the charge details for a custom line item. </p>
-            account_id: <p>The Amazon Web Services account in which this custom line item will be applied to.</p>
-            computation_rule: <p> Specifies how the custom line item charges are computed. </p>
-            presentation_details: <p> Details controlling how the custom line item charges are presented in the bill. Contains specifications for which service the charges will be shown under. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p> The name of the custom line item. </p>
+            description (str): <p> The description of the custom line item. This is shown on the Bills page in association with the charge value. </p>
+            billing_group_arn (str): <p> The Amazon Resource Name (ARN) that references the billing group where the custom line item applies to. </p>
+            billing_period_range (capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange, optional): <p> A time range for which the custom line item is effective. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a custom line item. </p>
+            charge_details (capo_billingconductor.types.custom_line_item_charge_details.CustomLineItemChargeDetails): <p> A <code>CustomLineItemChargeDetails</code> that describes the charge details for a custom line item. </p>
+            account_id (str, optional): <p>The Amazon Web Services account in which this custom line item will be applied to.</p>
+            computation_rule (capo_billingconductor.types.computation_rule_enum.ComputationRuleEnum, optional): <p> Specifies how the custom line item charges are computed. </p>
+            presentation_details (capo_billingconductor.types.presentation_object.PresentationObject, optional): <p> Details controlling how the custom line item charges are presented in the bill. Contains specifications for which service the charges will be shown under. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -807,10 +807,10 @@ class AsyncCustomLineItem:
         """<p> Update an existing custom line item in the current or previous billing period. </p>
 
         Args:
-            arn: <p> The ARN of the custom line item to be updated. </p>
-            name: <p> The new name for the custom line item. </p>
-            description: <p> The new line item description of the custom line item. </p>
-            charge_details: <p> A <code>ListCustomLineItemChargeDetails</code> containing the new charge details for the custom line item. </p>
+            arn (str): <p> The ARN of the custom line item to be updated. </p>
+            name (str, optional): <p> The new name for the custom line item. </p>
+            description (str, optional): <p> The new line item description of the custom line item. </p>
+            charge_details (capo_billingconductor.types.update_custom_line_item_charge_details.UpdateCustomLineItemChargeDetails, optional): <p> A <code>ListCustomLineItemChargeDetails</code> containing the new charge details for the custom line item. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -895,7 +895,7 @@ class AsyncCustomLineItem:
         """<p> Deletes the custom line item identified by the given ARN in the current, or previous billing period. </p>
 
         Args:
-            arn: <p> The ARN of the custom line item to be deleted. </p>
+            arn (str): <p> The ARN of the custom line item to be deleted. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -956,10 +956,10 @@ class AsyncCustomLineItem:
         """<p> A paginated call to get a list of all custom line items (FFLIs) for the given billing period. If you don't provide a billing period, the current billing period is used. </p>
 
         Args:
-            billing_period: <p> The preferred billing period to get custom line items (FFLIs). </p>
-            max_results: <p> The maximum number of billing groups to retrieve. </p>
-            next_token: <p> The pagination token that's used on subsequent calls to get custom line items (FFLIs). </p>
-            filters: <p>A <code>ListCustomLineItemsFilter</code> that specifies the custom line item names and/or billing group Amazon Resource Names (ARNs) to retrieve FFLI information.</p>
+            billing_period (str, optional): <p> The preferred billing period to get custom line items (FFLIs). </p>
+            max_results (int, optional): <p> The maximum number of billing groups to retrieve. </p>
+            next_token (str, optional): <p> The pagination token that's used on subsequent calls to get custom line items (FFLIs). </p>
+            filters (capo_billingconductor.types.list_custom_line_items_filter.ListCustomLineItemsFilter, optional): <p>A <code>ListCustomLineItemsFilter</code> that specifies the custom line item names and/or billing group Amazon Resource Names (ARNs) to retrieve FFLI information.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1042,8 +1042,8 @@ class AsyncCustomLineItem:
         """<p> Associates a batch of resources to a percentage custom line item. </p>
 
         Args:
-            target_arn: <p> A percentage custom line item ARN to associate the resources to. </p>
-            resource_arns: <p> A list containing the ARNs of the resources to be associated. </p>
+            target_arn (str): <p> A percentage custom line item ARN to associate the resources to. </p>
+            resource_arns (list[str]): <p> A list containing the ARNs of the resources to be associated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1103,8 +1103,8 @@ class AsyncCustomLineItem:
         """<p> Disassociates a batch of resources from a percentage custom line item. </p>
 
         Args:
-            target_arn: <p> A percentage custom line item ARN to disassociate the resources from. </p>
-            resource_arns: <p> A list containing the ARNs of resources to be disassociated. </p>
+            target_arn (str): <p> A percentage custom line item ARN to disassociate the resources from. </p>
+            resource_arns (list[str]): <p> A list containing the ARNs of resources to be disassociated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1166,10 +1166,10 @@ class AsyncCustomLineItem:
         """<p>A paginated call to get a list of all custom line item versions.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for the custom line item.</p>
-            max_results: <p>The maximum number of custom line item versions to retrieve.</p>
-            next_token: <p>The pagination token that's used on subsequent calls to retrieve custom line item versions.</p>
-            filters: <p>A <code>ListCustomLineItemVersionsFilter</code> that specifies the billing period range in which the custom line item versions are applied.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for the custom line item.</p>
+            max_results (int, optional): <p>The maximum number of custom line item versions to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent calls to retrieve custom line item versions.</p>
+            filters (capo_billingconductor.types.list_custom_line_item_versions_filter.ListCustomLineItemVersionsFilter, optional): <p>A <code>ListCustomLineItemVersionsFilter</code> that specifies the billing period range in which the custom line item versions are applied.</p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -1246,11 +1246,11 @@ class AsyncCustomLineItem:
         """<p> List the resources that are associated to a custom line item. </p>
 
         Args:
-            billing_period: <p> The billing period for which the resource associations will be listed. </p>
-            arn: <p> The ARN of the custom line item for which the resource associations will be listed. </p>
-            max_results: <p> (Optional) The maximum number of resource associations to be retrieved. </p>
-            next_token: <p> (Optional) The pagination token that's returned by a previous request. </p>
-            filters: <p> (Optional) A <code>ListResourcesAssociatedToCustomLineItemFilter</code> that can specify the types of resources that should be retrieved. </p>
+            billing_period (str, optional): <p> The billing period for which the resource associations will be listed. </p>
+            arn (str): <p> The ARN of the custom line item for which the resource associations will be listed. </p>
+            max_results (int, optional): <p> (Optional) The maximum number of resource associations to be retrieved. </p>
+            next_token (str, optional): <p> (Optional) The pagination token that's returned by a previous request. </p>
+            filters (capo_billingconductor.types.list_resources_associated_to_custom_line_item_filter.ListResourcesAssociatedToCustomLineItemFilter, optional): <p> (Optional) A <code>ListResourcesAssociatedToCustomLineItemFilter</code> that can specify the types of resources that should be retrieved. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

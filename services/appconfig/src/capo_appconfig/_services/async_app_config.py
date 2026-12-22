@@ -308,9 +308,9 @@ class AsyncAppConfigClient:
         """<p>Creates an application. In AppConfig, an application is simply an organizational construct like a folder. This organizational construct has a relationship with some unit of executable code. For example, you could create an application called MyMobileApp to organize and manage configuration data for a mobile application installed by your users.</p>
 
         Args:
-            name: <p>A name for the application.</p>
-            description: <p>A description of the application.</p>
-            tags: <p>Metadata to assign to the application. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
+            name (str): <p>A name for the application.</p>
+            description (str, optional): <p>A description of the application.</p>
+            tags (dict[str, str], optional): <p>Metadata to assign to the application. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -380,15 +380,15 @@ class AsyncAppConfigClient:
         """<p>Creates a configuration profile, which is information that enables AppConfig to access the configuration source. Valid configuration sources include the following:</p> <ul> <li> <p>Configuration data in YAML, JSON, and other formats stored in the AppConfig hosted configuration store</p> </li> <li> <p>Configuration data stored as objects in an Amazon Simple Storage Service (Amazon S3) bucket</p> </li> <li> <p>Pipelines stored in CodePipeline</p> </li> <li> <p>Secrets stored in Secrets Manager</p> </li> <li> <p>Standard and secure string parameters stored in Amazon Web Services Systems Manager Parameter Store</p> </li> <li> <p>Configuration data in SSM documents stored in the Systems Manager document store</p> </li> </ul> <p>A configuration profile includes the following information:</p> <ul> <li> <p>The URI location of the configuration data.</p> </li> <li> <p>The Identity and Access Management (IAM) role that provides access to the configuration data.</p> </li> <li> <p>A validator for the configuration data. Available validators include either a JSON Schema or an Amazon Web Services Lambda function.</p> </li> </ul> <p>For more information, see <a href="http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile.html">Create a Configuration and a Configuration Profile</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            name: <p>A name for the configuration profile.</p>
-            description: <p>A description of the configuration profile.</p>
-            location_uri: <p>A URI to locate the configuration. You can specify the following:</p> <ul> <li> <p>For the AppConfig hosted configuration store and for feature flags, specify <code>hosted</code>.</p> </li> <li> <p>For an Amazon Web Services Systems Manager Parameter Store parameter, specify either the parameter name in the format <code>ssm-parameter://<parameter name></code> or the ARN.</p> </li> <li> <p>For an Amazon Web Services CodePipeline pipeline, specify the URI in the following format: <code>codepipeline</code>://<pipeline name>.</p> </li> <li> <p>For an Secrets Manager secret, specify the URI in the following format: <code>secretsmanager</code>://<secret name>.</p> </li> <li> <p>For an Amazon S3 object, specify the URI in the following format: <code>s3://<bucket>/<objectKey> </code>. Here is an example: <code>s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json</code> </p> </li> <li> <p>For an SSM document, specify either the document name in the format <code>ssm-document://<document name></code> or the Amazon Resource Name (ARN).</p> </li> </ul>
-            retrieval_role_arn: <p>The ARN of an IAM role with permission to access the configuration at the specified <code>LocationUri</code>.</p> <important> <p>A retrieval role ARN is not required for configurations stored in CodePipeline or the AppConfig hosted configuration store. It is required for all other sources that store your configuration. </p> </important>
-            validators: <p>A list of methods for validating the configuration.</p>
-            tags: <p>Metadata to assign to the configuration profile. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
-            type: <p>The type of configurations contained in the profile. AppConfig supports <code>feature flags</code> and <code>freeform</code> configurations. We recommend you create feature flag configurations to enable or disable new features and freeform configurations to distribute configurations to an application. When calling this API, enter one of the following values for <code>Type</code>:</p> <p> <code>AWS.AppConfig.FeatureFlags</code> </p> <p> <code>AWS.Freeform</code> </p>
-            kms_key_identifier: <p>The identifier for an Key Management Service key to encrypt new configuration data versions in the AppConfig hosted configuration store. This attribute is only used for <code>hosted</code> configuration types. The identifier can be an KMS key ID, alias, or the Amazon Resource Name (ARN) of the key ID or alias. To encrypt data managed in other configuration stores, see the documentation for how to specify an KMS key for that particular service.</p>
+            application_id (str): <p>The application ID.</p>
+            name (str): <p>A name for the configuration profile.</p>
+            description (str, optional): <p>A description of the configuration profile.</p>
+            location_uri (str): <p>A URI to locate the configuration. You can specify the following:</p> <ul> <li> <p>For the AppConfig hosted configuration store and for feature flags, specify <code>hosted</code>.</p> </li> <li> <p>For an Amazon Web Services Systems Manager Parameter Store parameter, specify either the parameter name in the format <code>ssm-parameter://<parameter name></code> or the ARN.</p> </li> <li> <p>For an Amazon Web Services CodePipeline pipeline, specify the URI in the following format: <code>codepipeline</code>://<pipeline name>.</p> </li> <li> <p>For an Secrets Manager secret, specify the URI in the following format: <code>secretsmanager</code>://<secret name>.</p> </li> <li> <p>For an Amazon S3 object, specify the URI in the following format: <code>s3://<bucket>/<objectKey> </code>. Here is an example: <code>s3://amzn-s3-demo-bucket/my-app/us-east-1/my-config.json</code> </p> </li> <li> <p>For an SSM document, specify either the document name in the format <code>ssm-document://<document name></code> or the Amazon Resource Name (ARN).</p> </li> </ul>
+            retrieval_role_arn (str, optional): <p>The ARN of an IAM role with permission to access the configuration at the specified <code>LocationUri</code>.</p> <important> <p>A retrieval role ARN is not required for configurations stored in CodePipeline or the AppConfig hosted configuration store. It is required for all other sources that store your configuration. </p> </important>
+            validators (list[capo_appconfig.types.validator.Validator], optional): <p>A list of methods for validating the configuration.</p>
+            tags (dict[str, str], optional): <p>Metadata to assign to the configuration profile. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
+            type (str, optional): <p>The type of configurations contained in the profile. AppConfig supports <code>feature flags</code> and <code>freeform</code> configurations. We recommend you create feature flag configurations to enable or disable new features and freeform configurations to distribute configurations to an application. When calling this API, enter one of the following values for <code>Type</code>:</p> <p> <code>AWS.AppConfig.FeatureFlags</code> </p> <p> <code>AWS.Freeform</code> </p>
+            kms_key_identifier (str, optional): <p>The identifier for an Key Management Service key to encrypt new configuration data versions in the AppConfig hosted configuration store. This attribute is only used for <code>hosted</code> configuration types. The identifier can be an KMS key ID, alias, or the Amazon Resource Name (ARN) of the key ID or alias. To encrypt data managed in other configuration stores, see the documentation for how to specify an KMS key for that particular service.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -487,14 +487,14 @@ class AsyncAppConfigClient:
         """<p>Creates a deployment strategy that defines important criteria for rolling out your configuration to the designated targets. A deployment strategy includes the overall duration required, a percentage of targets to receive the deployment during each interval, an algorithm that defines how percentage grows, and bake time.</p>
 
         Args:
-            name: <p>A name for the deployment strategy.</p>
-            description: <p>A description of the deployment strategy.</p>
-            deployment_duration_in_minutes: <p>Total amount of time for a deployment to last.</p> <note> <p>AppConfig Agent supports deploying feature flag or free-form configuration data to specific segments or individual users during a gradual rollout. Entity-based gradual deployments ensure that once a user or segment receives a configuration version, they continue to receive that same version throughout the deployment period, regardless of which compute resource serves their requests. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments">Using AppConfig Agent for user-based or entity-based gradual deployments</a> </p> </note>
-            final_bake_time_in_minutes: <p>Specifies the amount of time AppConfig monitors for Amazon CloudWatch alarms after the configuration has been deployed to 100% of its targets, before considering the deployment to be complete. If an alarm is triggered during this time, AppConfig rolls back the deployment. You must configure permissions for AppConfig to roll back based on CloudWatch alarms. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/getting-started-with-appconfig-cloudwatch-alarms-permissions.html">Configuring permissions for rollback based on Amazon CloudWatch alarms</a> in the <i>AppConfig User Guide</i>.</p>
-            growth_factor: <p>The percentage of targets to receive a deployed configuration during each interval.</p>
-            growth_type: <p>The algorithm used to define how percentage grows over time. AppConfig supports the following growth types:</p> <p> <b>Linear</b>: For this type, AppConfig processes the deployment by dividing the total number of targets by the value specified for <code>Step percentage</code>. For example, a linear deployment that uses a <code>Step percentage</code> of 10 deploys the configuration to 10 percent of the hosts. After those deployments are complete, the system deploys the configuration to the next 10 percent. This continues until 100% of the targets have successfully received the configuration.</p> <p> <b>Exponential</b>: For this type, AppConfig processes the deployment exponentially using the following formula: <code>G*(2^N)</code>. In this formula, <code>G</code> is the growth factor specified by the user and <code>N</code> is the number of steps until the configuration is deployed to all targets. For example, if you specify a growth factor of 2, then the system rolls out the configuration as follows:</p> <p> <code>2*(2^0)</code> </p> <p> <code>2*(2^1)</code> </p> <p> <code>2*(2^2)</code> </p> <p>Expressed numerically, the deployment rolls out as follows: 2% of the targets, 4% of the targets, 8% of the targets, and continues until the configuration has been deployed to all targets.</p>
-            replicate_to: <p>Save the deployment strategy to a Systems Manager (SSM) document.</p>
-            tags: <p>Metadata to assign to the deployment strategy. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
+            name (str): <p>A name for the deployment strategy.</p>
+            description (str, optional): <p>A description of the deployment strategy.</p>
+            deployment_duration_in_minutes (int): <p>Total amount of time for a deployment to last.</p> <note> <p>AppConfig Agent supports deploying feature flag or free-form configuration data to specific segments or individual users during a gradual rollout. Entity-based gradual deployments ensure that once a user or segment receives a configuration version, they continue to receive that same version throughout the deployment period, regardless of which compute resource serves their requests. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments">Using AppConfig Agent for user-based or entity-based gradual deployments</a> </p> </note>
+            final_bake_time_in_minutes (int, optional): <p>Specifies the amount of time AppConfig monitors for Amazon CloudWatch alarms after the configuration has been deployed to 100% of its targets, before considering the deployment to be complete. If an alarm is triggered during this time, AppConfig rolls back the deployment. You must configure permissions for AppConfig to roll back based on CloudWatch alarms. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/getting-started-with-appconfig-cloudwatch-alarms-permissions.html">Configuring permissions for rollback based on Amazon CloudWatch alarms</a> in the <i>AppConfig User Guide</i>.</p>
+            growth_factor (float): <p>The percentage of targets to receive a deployed configuration during each interval.</p>
+            growth_type (capo_appconfig.types.growth_type.GrowthType, optional): <p>The algorithm used to define how percentage grows over time. AppConfig supports the following growth types:</p> <p> <b>Linear</b>: For this type, AppConfig processes the deployment by dividing the total number of targets by the value specified for <code>Step percentage</code>. For example, a linear deployment that uses a <code>Step percentage</code> of 10 deploys the configuration to 10 percent of the hosts. After those deployments are complete, the system deploys the configuration to the next 10 percent. This continues until 100% of the targets have successfully received the configuration.</p> <p> <b>Exponential</b>: For this type, AppConfig processes the deployment exponentially using the following formula: <code>G*(2^N)</code>. In this formula, <code>G</code> is the growth factor specified by the user and <code>N</code> is the number of steps until the configuration is deployed to all targets. For example, if you specify a growth factor of 2, then the system rolls out the configuration as follows:</p> <p> <code>2*(2^0)</code> </p> <p> <code>2*(2^1)</code> </p> <p> <code>2*(2^2)</code> </p> <p>Expressed numerically, the deployment rolls out as follows: 2% of the targets, 4% of the targets, 8% of the targets, and continues until the configuration has been deployed to all targets.</p>
+            replicate_to (capo_appconfig.types.replicate_to.ReplicateTo, optional): <p>Save the deployment strategy to a Systems Manager (SSM) document.</p>
+            tags (dict[str, str], optional): <p>Metadata to assign to the deployment strategy. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -564,11 +564,11 @@ class AsyncAppConfigClient:
         """<p>Creates an environment. For each application, you define one or more environments. An environment is a deployment group of AppConfig targets, such as applications in a <code>Beta</code> or <code>Production</code> environment. You can also define environments for application subcomponents such as the <code>Web</code>, <code>Mobile</code> and <code>Back-end</code> components for your application. You can configure Amazon CloudWatch alarms for each environment. The system monitors alarms during a configuration deployment. If an alarm is triggered, the system rolls back the configuration.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            name: <p>A name for the environment.</p>
-            description: <p>A description of the environment.</p>
-            monitors: <p>Amazon CloudWatch alarms to monitor during the deployment process.</p>
-            tags: <p>Metadata to assign to the environment. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
+            application_id (str): <p>The application ID.</p>
+            name (str): <p>A name for the environment.</p>
+            description (str, optional): <p>A description of the environment.</p>
+            monitors (list[capo_appconfig.types.monitor.Monitor], optional): <p>Amazon CloudWatch alarms to monitor during the deployment process.</p>
+            tags (dict[str, str], optional): <p>Metadata to assign to the environment. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -643,18 +643,18 @@ class AsyncAppConfigClient:
         """<p>Creates an experiment definition in AppConfig. An experiment definition describes the purpose, scope, and operational configuration of an experiment, including the target audience, feature flag, and treatment configurations.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            name: <p>A name for the experiment definition.</p>
-            configuration_profile_identifier: <p>The configuration profile ID or name that stores the feature flag.</p>
-            environment_identifier: <p>The environment ID or name where the experiment will run.</p>
-            flag_key: <p>The key of the existing feature flag to use with the experiment.</p>
-            treatments: <p>A list of treatments to evaluate during the experiment. Each treatment defines a distinct variation compared to the control.</p>
-            control: <p>The control treatment that represents the baseline experience for comparison.</p>
-            audience_rule: <p>A rule that defines which users are eligible to be assigned to treatments during the experiment.</p>
-            hypothesis: <p>A description of the goal or hypothesis the experiment is designed to validate.</p>
-            audience_description: <p>A description of the intended audience for the experiment.</p>
-            launch_criteria: <p>Information about the conditions under which you would launch the winning treatment.</p>
-            tags: <p>The tags to assign to the experiment definition. Tags help organize and categorize your AppConfig resources.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            name (str): <p>A name for the experiment definition.</p>
+            configuration_profile_identifier (str): <p>The configuration profile ID or name that stores the feature flag.</p>
+            environment_identifier (str): <p>The environment ID or name where the experiment will run.</p>
+            flag_key (str): <p>The key of the existing feature flag to use with the experiment.</p>
+            treatments (list[capo_appconfig.types.treatment_input.TreatmentInput]): <p>A list of treatments to evaluate during the experiment. Each treatment defines a distinct variation compared to the control.</p>
+            control (capo_appconfig.types.treatment_input.TreatmentInput): <p>The control treatment that represents the baseline experience for comparison.</p>
+            audience_rule (str): <p>A rule that defines which users are eligible to be assigned to treatments during the experiment.</p>
+            hypothesis (str, optional): <p>A description of the goal or hypothesis the experiment is designed to validate.</p>
+            audience_description (str, optional): <p>A description of the intended audience for the experiment.</p>
+            launch_criteria (str, optional): <p>Information about the conditions under which you would launch the winning treatment.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the experiment definition. Tags help organize and categorize your AppConfig resources.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -730,12 +730,12 @@ class AsyncAppConfigClient:
         """<p>Creates an AppConfig extension. An extension augments your ability to inject logic or behavior at different points during the AppConfig workflow of creating or deploying a configuration.</p> <p>You can create your own extensions or use the Amazon Web Services authored extensions provided by AppConfig. For an AppConfig extension that uses Lambda, you must create a Lambda function to perform any computation and processing defined in the extension. If you plan to create custom versions of the Amazon Web Services authored notification extensions, you only need to specify an Amazon Resource Name (ARN) in the <code>Uri</code> field for the new extension version.</p> <ul> <li> <p>For a custom EventBridge notification extension, enter the ARN of the EventBridge default events in the <code>Uri</code> field.</p> </li> <li> <p>For a custom Amazon SNS notification extension, enter the ARN of an Amazon SNS topic in the <code>Uri</code> field.</p> </li> <li> <p>For a custom Amazon SQS notification extension, enter the ARN of an Amazon SQS message queue in the <code>Uri</code> field. </p> </li> </ul> <p>For more information about extensions, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            name: <p>A name for the extension. Each extension name in your account must be unique. Extension versions use the same name.</p>
-            description: <p>Information about the extension.</p>
-            actions: <p>The actions defined in the extension.</p>
-            parameters: <p>The parameters accepted by the extension. You specify parameter values when you associate the extension to an AppConfig resource by using the <code>CreateExtensionAssociation</code> API action. For Lambda extension actions, these parameters are included in the Lambda request object.</p>
-            tags: <p>Adds one or more tags for the specified extension. Tags are metadata that help you categorize resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. </p>
-            latest_version_number: <p>You can omit this field when you create an extension. When you create a new version, specify the most recent current version number. For example, you create version 3, enter 2 for this field.</p>
+            name (str): <p>A name for the extension. Each extension name in your account must be unique. Extension versions use the same name.</p>
+            description (str, optional): <p>Information about the extension.</p>
+            actions (dict[capo_appconfig.types.action_point.ActionPoint, list[capo_appconfig.types.action.Action]]): <p>The actions defined in the extension.</p>
+            parameters (dict[str, capo_appconfig.types.parameter.Parameter], optional): <p>The parameters accepted by the extension. You specify parameter values when you associate the extension to an AppConfig resource by using the <code>CreateExtensionAssociation</code> API action. For Lambda extension actions, these parameters are included in the Lambda request object.</p>
+            tags (dict[str, str], optional): <p>Adds one or more tags for the specified extension. Tags are metadata that help you categorize resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. </p>
+            latest_version_number (int, optional): <p>You can omit this field when you create an extension. When you create a new version, specify the most recent current version number. For example, you create version 3, enter 2 for this field.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -799,11 +799,11 @@ class AsyncAppConfigClient:
         """<p>When you create an extension or configure an Amazon Web Services authored extension, you associate the extension with an AppConfig application, environment, or configuration profile. For example, you can choose to run the <code>AppConfig deployment events to Amazon SNS</code> Amazon Web Services authored extension and receive notifications on an Amazon SNS topic anytime a configuration deployment is started for a specific application. Defining which extension to associate with an AppConfig resource is called an <i>extension association</i>. An extension association is a specified relationship between an extension and an AppConfig resource, such as an application or a configuration profile. For more information about extensions and associations, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            extension_identifier: <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
-            extension_version_number: <p>The version number of the extension. If not specified, AppConfig uses the maximum version of the extension.</p>
-            resource_identifier: <p>The ARN of an application, configuration profile, or environment.</p>
-            parameters: <p>The parameter names and values defined in the extensions. Extension parameters marked <code>Required</code> must be entered for this field.</p>
-            tags: <p>Adds one or more tags for the specified extension association. Tags are metadata that help you categorize resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. </p>
+            extension_identifier (str): <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
+            extension_version_number (int, optional): <p>The version number of the extension. If not specified, AppConfig uses the maximum version of the extension.</p>
+            resource_identifier (str): <p>The ARN of an application, configuration profile, or environment.</p>
+            parameters (dict[str, str], optional): <p>The parameter names and values defined in the extensions. Extension parameters marked <code>Required</code> must be entered for this field.</p>
+            tags (dict[str, str], optional): <p>Adds one or more tags for the specified extension association. Tags are metadata that help you categorize resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. </p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -867,13 +867,13 @@ class AsyncAppConfigClient:
         """<p>Creates a new configuration in the AppConfig hosted configuration store. If you're creating a feature flag, we recommend you familiarize yourself with the JSON schema for feature flag data. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-type-reference-feature-flags.html">Type reference for AWS.AppConfig.FeatureFlags</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            description: <p>A description of the configuration.</p> <note> <p>Due to HTTP limitations, this field only supports ASCII characters.</p> </note>
-            content: <p>The configuration data, as bytes.</p> <note> <p>AppConfig accepts any type of data, including text formats like JSON or TOML, or binary formats like protocol buffers or compressed data.</p> </note>
-            content_type: <p>A standard MIME type describing the format of the configuration content. For more information, see <a href="https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.17">Content-Type</a>.</p>
-            latest_version_number: <p>An optional locking token used to prevent race conditions from overwriting configuration updates when creating a new version. To ensure your data is not overwritten when creating multiple hosted configuration versions in rapid succession, specify the version number of the latest hosted configuration version.</p>
-            version_label: <p>An optional, user-defined label for the AppConfig hosted configuration version. This value must contain at least one non-numeric character. For example, "v2.2.0".</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            description (str, optional): <p>A description of the configuration.</p> <note> <p>Due to HTTP limitations, this field only supports ASCII characters.</p> </note>
+            content (bytes): <p>The configuration data, as bytes.</p> <note> <p>AppConfig accepts any type of data, including text formats like JSON or TOML, or binary formats like protocol buffers or compressed data.</p> </note>
+            content_type (str): <p>A standard MIME type describing the format of the configuration content. For more information, see <a href="https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.17">Content-Type</a>.</p>
+            latest_version_number (int, optional): <p>An optional locking token used to prevent race conditions from overwriting configuration updates when creating a new version. To ensure your data is not overwritten when creating multiple hosted configuration versions in rapid succession, specify the version number of the latest hosted configuration version.</p>
+            version_label (str, optional): <p>An optional, user-defined label for the AppConfig hosted configuration version. This value must contain at least one non-numeric character. For example, "v2.2.0".</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -962,7 +962,7 @@ class AsyncAppConfigClient:
         """<p>Deletes an application.</p>
 
         Args:
-            application_id: <p>The ID of the application to delete.</p>
+            application_id (str): <p>The ID of the application to delete.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1019,9 +1019,9 @@ class AsyncAppConfigClient:
         """<p>Deletes a configuration profile.</p> <p>To prevent users from unintentionally deleting actively-used configuration profiles, enable <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/deletion-protection.html">deletion protection</a>.</p>
 
         Args:
-            application_id: <p>The application ID that includes the configuration profile you want to delete.</p>
-            configuration_profile_id: <p>The ID of the configuration profile you want to delete.</p>
-            deletion_protection_check: <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting a configuration profile if your application has called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or for the configuration profile during the specified interval. </p> <p>This parameter supports the following values:</p> <ul> <li> <p> <code>BYPASS</code>: Instructs AppConfig to bypass the deletion protection check and delete a configuration profile even if deletion protection would have otherwise prevented it.</p> </li> <li> <p> <code>APPLY</code>: Instructs the deletion protection check to run, even if deletion protection is disabled at the account level. <code>APPLY</code> also forces the deletion protection check to run against resources created in the past hour, which are normally excluded from deletion protection checks. </p> </li> <li> <p> <code>ACCOUNT_DEFAULT</code>: The default setting, which instructs AppConfig to implement the deletion protection value specified in the <code>UpdateAccountSettings</code> API.</p> </li> </ul>
+            application_id (str): <p>The application ID that includes the configuration profile you want to delete.</p>
+            configuration_profile_id (str): <p>The ID of the configuration profile you want to delete.</p>
+            deletion_protection_check (capo_appconfig.types.deletion_protection_check.DeletionProtectionCheck, optional): <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting a configuration profile if your application has called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or for the configuration profile during the specified interval. </p> <p>This parameter supports the following values:</p> <ul> <li> <p> <code>BYPASS</code>: Instructs AppConfig to bypass the deletion protection check and delete a configuration profile even if deletion protection would have otherwise prevented it.</p> </li> <li> <p> <code>APPLY</code>: Instructs the deletion protection check to run, even if deletion protection is disabled at the account level. <code>APPLY</code> also forces the deletion protection check to run against resources created in the past hour, which are normally excluded from deletion protection checks. </p> </li> <li> <p> <code>ACCOUNT_DEFAULT</code>: The default setting, which instructs AppConfig to implement the deletion protection value specified in the <code>UpdateAccountSettings</code> API.</p> </li> </ul>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1077,7 +1077,7 @@ class AsyncAppConfigClient:
         """<p>Deletes a deployment strategy.</p>
 
         Args:
-            deployment_strategy_id: <p>The ID of the deployment strategy you want to delete.</p>
+            deployment_strategy_id (str): <p>The ID of the deployment strategy you want to delete.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1133,9 +1133,9 @@ class AsyncAppConfigClient:
         """<p>Deletes an environment.</p> <p>To prevent users from unintentionally deleting actively-used environments, enable <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/deletion-protection.html">deletion protection</a>.</p>
 
         Args:
-            environment_id: <p>The ID of the environment that you want to delete.</p>
-            application_id: <p>The application ID that includes the environment that you want to delete.</p>
-            deletion_protection_check: <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting an environment if your application called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or in the environment during the specified interval. </p> <p>This parameter supports the following values:</p> <ul> <li> <p> <code>BYPASS</code>: Instructs AppConfig to bypass the deletion protection check and delete a configuration profile even if deletion protection would have otherwise prevented it. </p> </li> <li> <p> <code>APPLY</code>: Instructs the deletion protection check to run, even if deletion protection is disabled at the account level. <code>APPLY</code> also forces the deletion protection check to run against resources created in the past hour, which are normally excluded from deletion protection checks.</p> </li> <li> <p> <code>ACCOUNT_DEFAULT</code>: The default setting, which instructs AppConfig to implement the deletion protection value specified in the <code>UpdateAccountSettings</code> API.</p> </li> </ul>
+            environment_id (str): <p>The ID of the environment that you want to delete.</p>
+            application_id (str): <p>The application ID that includes the environment that you want to delete.</p>
+            deletion_protection_check (capo_appconfig.types.deletion_protection_check.DeletionProtectionCheck, optional): <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting an environment if your application called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or in the environment during the specified interval. </p> <p>This parameter supports the following values:</p> <ul> <li> <p> <code>BYPASS</code>: Instructs AppConfig to bypass the deletion protection check and delete a configuration profile even if deletion protection would have otherwise prevented it. </p> </li> <li> <p> <code>APPLY</code>: Instructs the deletion protection check to run, even if deletion protection is disabled at the account level. <code>APPLY</code> also forces the deletion protection check to run against resources created in the past hour, which are normally excluded from deletion protection checks.</p> </li> <li> <p> <code>ACCOUNT_DEFAULT</code>: The default setting, which instructs AppConfig to implement the deletion protection value specified in the <code>UpdateAccountSettings</code> API.</p> </li> </ul>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1193,9 +1193,9 @@ class AsyncAppConfigClient:
         """<p>Deletes an experiment definition. You can archive the definition to hide it from the active list while preserving it for future reference, or permanently delete it along with all associated run history.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            delete_type: <p>The type of deletion to perform. Valid values include archive (hide but preserve) and permanent (delete permanently).</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            delete_type (capo_appconfig.types.delete_type.DeleteType, optional): <p>The type of deletion to perform. Valid values include archive (hide but preserve) and permanent (delete permanently).</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1252,8 +1252,8 @@ class AsyncAppConfigClient:
         """<p>Deletes an AppConfig extension. You must delete all associations to an extension before you delete the extension.</p>
 
         Args:
-            extension_identifier: <p>The name, ID, or Amazon Resource Name (ARN) of the extension you want to delete.</p>
-            version_number: <p>A specific version of an extension to delete. If omitted, the highest version is deleted.</p>
+            extension_identifier (str): <p>The name, ID, or Amazon Resource Name (ARN) of the extension you want to delete.</p>
+            version_number (int, optional): <p>A specific version of an extension to delete. If omitted, the highest version is deleted.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1301,7 +1301,7 @@ class AsyncAppConfigClient:
         """<p>Deletes an extension association. This action doesn't delete extensions defined in the association.</p>
 
         Args:
-            extension_association_id: <p>The ID of the extension association to delete.</p>
+            extension_association_id (str): <p>The ID of the extension association to delete.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1349,9 +1349,9 @@ class AsyncAppConfigClient:
         """<p>Deletes a version of a configuration from the AppConfig hosted configuration store.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            version_number: <p>The versions number to delete.</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            version_number (int): <p>The versions number to delete.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1443,7 +1443,7 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about an application.</p>
 
         Args:
-            application_id: <p>The ID of the application you want to get.</p>
+            application_id (str): <p>The ID of the application you want to get.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1501,11 +1501,11 @@ class AsyncAppConfigClient:
         """<p>(Deprecated) Retrieves the latest deployed configuration.</p> <important> <p>Note the following important information.</p> <ul> <li> <p>This API action is deprecated. Calls to receive configuration data should use the <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_StartConfigurationSession.html">StartConfigurationSession</a> and <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> APIs instead. </p> </li> <li> <p> <a>GetConfiguration</a> is a priced call. For more information, see <a href="https://aws.amazon.com/systems-manager/pricing/">Pricing</a>.</p> </li> </ul> </important>
 
         Args:
-            application: <p>The application to get. Specify either the application name or the application ID.</p>
-            environment: <p>The environment to get. Specify either the environment name or the environment ID.</p>
-            configuration: <p>The configuration to get. Specify either the configuration name or the configuration ID.</p>
-            client_id: <p>The clientId parameter in the following command is a unique, user-specified ID to identify the client for the configuration. This ID enables AppConfig to deploy the configuration in intervals, as defined in the deployment strategy. </p>
-            client_configuration_version: <p>The configuration version returned in the most recent <a>GetConfiguration</a> response.</p> <important> <p>AppConfig uses the value of the <code>ClientConfigurationVersion</code> parameter to identify the configuration version on your clients. If you don’t send <code>ClientConfigurationVersion</code> with each call to <a>GetConfiguration</a>, your clients receive the current configuration. You are charged each time your clients receive a configuration.</p> <p>To avoid excess charges, we recommend you use the <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html">StartConfigurationSession</a> and <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html">GetLatestConfiguration</a> APIs, which track the client configuration version on your behalf. If you choose to continue using <a>GetConfiguration</a>, we recommend that you include the <code>ClientConfigurationVersion</code> value with every call to <a>GetConfiguration</a>. The value to use for <code>ClientConfigurationVersion</code> comes from the <code>ConfigurationVersion</code> attribute returned by <a>GetConfiguration</a> when there is new or updated data, and should be saved for subsequent calls to <a>GetConfiguration</a>.</p> </important> <p>For more information about working with configurations, see <a href="http://docs.aws.amazon.com/appconfig/latest/userguide/retrieving-feature-flags.html">Retrieving feature flags and configuration data in AppConfig</a> in the <i>AppConfig User Guide</i>.</p>
+            application (str): <p>The application to get. Specify either the application name or the application ID.</p>
+            environment (str): <p>The environment to get. Specify either the environment name or the environment ID.</p>
+            configuration (str): <p>The configuration to get. Specify either the configuration name or the configuration ID.</p>
+            client_id (str): <p>The clientId parameter in the following command is a unique, user-specified ID to identify the client for the configuration. This ID enables AppConfig to deploy the configuration in intervals, as defined in the deployment strategy. </p>
+            client_configuration_version (str, optional): <p>The configuration version returned in the most recent <a>GetConfiguration</a> response.</p> <important> <p>AppConfig uses the value of the <code>ClientConfigurationVersion</code> parameter to identify the configuration version on your clients. If you don’t send <code>ClientConfigurationVersion</code> with each call to <a>GetConfiguration</a>, your clients receive the current configuration. You are charged each time your clients receive a configuration.</p> <p>To avoid excess charges, we recommend you use the <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/StartConfigurationSession.html">StartConfigurationSession</a> and <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/GetLatestConfiguration.html">GetLatestConfiguration</a> APIs, which track the client configuration version on your behalf. If you choose to continue using <a>GetConfiguration</a>, we recommend that you include the <code>ClientConfigurationVersion</code> value with every call to <a>GetConfiguration</a>. The value to use for <code>ClientConfigurationVersion</code> comes from the <code>ConfigurationVersion</code> attribute returned by <a>GetConfiguration</a> when there is new or updated data, and should be saved for subsequent calls to <a>GetConfiguration</a>.</p> </important> <p>For more information about working with configurations, see <a href="http://docs.aws.amazon.com/appconfig/latest/userguide/retrieving-feature-flags.html">Retrieving feature flags and configuration data in AppConfig</a> in the <i>AppConfig User Guide</i>.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1571,8 +1571,8 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about a configuration profile.</p>
 
         Args:
-            application_id: <p>The ID of the application that includes the configuration profile you want to get.</p>
-            configuration_profile_id: <p>The ID of the configuration profile that you want to get.</p>
+            application_id (str): <p>The ID of the application that includes the configuration profile you want to get.</p>
+            configuration_profile_id (str): <p>The ID of the configuration profile that you want to get.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1637,9 +1637,9 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about a configuration deployment.</p>
 
         Args:
-            application_id: <p>The ID of the application that includes the deployment you want to get. </p>
-            environment_id: <p>The ID of the environment that includes the deployment you want to get. </p>
-            deployment_number: <p>The sequence number of the deployment.</p>
+            application_id (str): <p>The ID of the application that includes the deployment you want to get. </p>
+            environment_id (str): <p>The ID of the environment that includes the deployment you want to get. </p>
+            deployment_number (int): <p>The sequence number of the deployment.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1692,12 +1692,12 @@ class AsyncAppConfigClient:
         """Wait for deployment_complete.
 
         Args:
-            application_id: <p>The ID of the application that includes the deployment you want to get. </p>
-            environment_id: <p>The ID of the environment that includes the deployment you want to get. </p>
-            deployment_number: <p>The sequence number of the deployment.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            application_id (str): <p>The ID of the application that includes the deployment you want to get. </p>
+            environment_id (str): <p>The ID of the environment that includes the deployment you want to get. </p>
+            deployment_number (int): <p>The sequence number of the deployment.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1753,7 +1753,7 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about a deployment strategy. A deployment strategy defines important criteria for rolling out your configuration to the designated targets. A deployment strategy includes the overall duration required, a percentage of targets to receive the deployment during each interval, an algorithm that defines how percentage grows, and bake time.</p>
 
         Args:
-            deployment_strategy_id: <p>The ID of the deployment strategy to get.</p>
+            deployment_strategy_id (str): <p>The ID of the deployment strategy to get.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1808,8 +1808,8 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about an environment. An environment is a deployment group of AppConfig applications, such as applications in a <code>Production</code> environment or in an <code>EU_Region</code> environment. Each configuration deployment targets an environment. You can enable one or more Amazon CloudWatch alarms for an environment. If an alarm is triggered during a deployment, AppConfig roles back the configuration.</p>
 
         Args:
-            application_id: <p>The ID of the application that includes the environment you want to get.</p>
-            environment_id: <p>The ID of the environment that you want to get.</p>
+            application_id (str): <p>The ID of the application that includes the environment you want to get.</p>
+            environment_id (str): <p>The ID of the environment that you want to get.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1866,11 +1866,11 @@ class AsyncAppConfigClient:
         """Wait for environment_ready_for_deployment.
 
         Args:
-            application_id: <p>The ID of the application that includes the environment you want to get.</p>
-            environment_id: <p>The ID of the environment that you want to get.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            application_id (str): <p>The ID of the application that includes the environment you want to get.</p>
+            environment_id (str): <p>The ID of the environment that you want to get.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1930,8 +1930,8 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about an experiment definition.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -1988,9 +1988,9 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about an experiment run, including its status, start time, and exposure settings.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            run: <p>The run number to retrieve.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            run (int): <p>The run number to retrieve.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2047,8 +2047,8 @@ class AsyncAppConfigClient:
         """<p>Returns information about an AppConfig extension.</p>
 
         Args:
-            extension_identifier: <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
-            version_number: <p>The extension version number. If no version number was defined, AppConfig uses the highest version.</p>
+            extension_identifier (str): <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
+            version_number (int, optional): <p>The extension version number. If no version number was defined, AppConfig uses the highest version.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2096,7 +2096,7 @@ class AsyncAppConfigClient:
         """<p>Returns information about an AppConfig extension association. For more information about extensions and associations, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            extension_association_id: <p>The extension association ID to get.</p>
+            extension_association_id (str): <p>The extension association ID to get.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2146,9 +2146,9 @@ class AsyncAppConfigClient:
         """<p>Retrieves information about a specific configuration version.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            version_number: <p>The version.</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            version_number (int): <p>The version.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2217,8 +2217,8 @@ class AsyncAppConfigClient:
         """<p>Lists all applications in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Next token is a pagination token generated by AppConfig to describe what page the previous List call ended on. For the first List request, the nextToken should not be set. On subsequent calls, the nextToken parameter should be set to the previous responses nextToken value. Use this token to get the next set of results. </p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Next token is a pagination token generated by AppConfig to describe what page the previous List call ended on. For the first List request, the nextToken should not be set. On subsequent calls, the nextToken parameter should be set to the previous responses nextToken value. Use this token to get the next set of results. </p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2298,10 +2298,10 @@ class AsyncAppConfigClient:
         """<p>Lists the configuration profiles for an application.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
-            type: <p>A filter based on the type of configurations that the configuration profile contains. A configuration can be a feature flag or a freeform configuration.</p>
+            application_id (str): <p>The application ID.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
+            type (str, optional): <p>A filter based on the type of configurations that the configuration profile contains. A configuration can be a feature flag or a freeform configuration.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2392,10 +2392,10 @@ class AsyncAppConfigClient:
         """<p>Lists the deployments for an environment in descending deployment number order.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            environment_id: <p>The environment ID.</p>
-            max_results: <p>The maximum number of items that may be returned for this call. If there are items that have not yet been returned, the response will include a non-null <code>NextToken</code> that you can provide in a subsequent call to get the next set of results.</p>
-            next_token: <p>The token returned by a prior call to this operation indicating the next set of results to be returned. If not specified, the operation will return the first set of results.</p>
+            application_id (str): <p>The application ID.</p>
+            environment_id (str): <p>The environment ID.</p>
+            max_results (int, optional): <p>The maximum number of items that may be returned for this call. If there are items that have not yet been returned, the response will include a non-null <code>NextToken</code> that you can provide in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>The token returned by a prior call to this operation indicating the next set of results to be returned. If not specified, the operation will return the first set of results.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2473,8 +2473,8 @@ class AsyncAppConfigClient:
         """<p>Lists deployment strategies.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2553,9 +2553,9 @@ class AsyncAppConfigClient:
         """<p>Lists the environments for an application.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results.</p>
+            application_id (str): <p>The application ID.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2648,12 +2648,12 @@ class AsyncAppConfigClient:
         """<p>Lists the experiment definitions for an account. You can filter results by application, configuration profile, environment, or status.</p>
 
         Args:
-            application_identifier: <p>The application ID or name to filter results.</p>
-            configuration_profile_identifier: <p>The configuration profile ID or name to filter results.</p>
-            environment_identifier: <p>The environment ID or name to filter results.</p>
-            status: <p>A filter for the experiment definition status.</p>
-            max_results: <p>The maximum number of items to return for this call.</p>
-            next_token: <p>A token to start the list from a previously truncated response.</p>
+            application_identifier (str, optional): <p>The application ID or name to filter results.</p>
+            configuration_profile_identifier (str, optional): <p>The configuration profile ID or name to filter results.</p>
+            environment_identifier (str, optional): <p>The environment ID or name to filter results.</p>
+            status (capo_appconfig.types.experiment_definition_status.ExperimentDefinitionStatus, optional): <p>A filter for the experiment definition status.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call.</p>
+            next_token (str, optional): <p>A token to start the list from a previously truncated response.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2761,11 +2761,11 @@ class AsyncAppConfigClient:
         """<p>Lists the events for a specified experiment run. Events provide a timeline of actions and state changes that occurred during the run.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            run: <p>The run number.</p>
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>A token to start the list from a previously truncated response.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            run (int): <p>The run number.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>A token to start the list from a previously truncated response.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2859,11 +2859,11 @@ class AsyncAppConfigClient:
         """<p>Lists the experiment runs for a specified experiment definition. You can filter by status.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            max_results: <p>The maximum number of items to return.</p>
-            next_token: <p>A token to start the list from a previously truncated response.</p>
-            status: <p>A filter for the experiment run status.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            max_results (int, optional): <p>The maximum number of items to return.</p>
+            next_token (str, optional): <p>A token to start the list from a previously truncated response.</p>
+            status (capo_appconfig.types.experiment_run_status.ExperimentRunStatus, optional): <p>A filter for the experiment run status.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -2962,11 +2962,11 @@ class AsyncAppConfigClient:
         """<p>Lists all AppConfig extension associations in the account. For more information about extensions and associations, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            resource_identifier: <p>The ARN of an application, configuration profile, or environment.</p>
-            extension_identifier: <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
-            extension_version_number: <p>The version number for the extension defined in the association.</p>
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results or pass null to get the first set of results. </p>
+            resource_identifier (str, optional): <p>The ARN of an application, configuration profile, or environment.</p>
+            extension_identifier (str, optional): <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
+            extension_version_number (int, optional): <p>The version number for the extension defined in the association.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results or pass null to get the first set of results. </p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3055,9 +3055,9 @@ class AsyncAppConfigClient:
         """<p>Lists all custom and Amazon Web Services authored AppConfig extensions in the account. For more information about extensions, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results. </p>
-            name: <p>The extension name.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results. </p>
+            name (str, optional): <p>The extension name.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3136,11 +3136,11 @@ class AsyncAppConfigClient:
         """<p>Lists configurations stored in the AppConfig hosted configuration store by version. </p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            max_results: <p>The maximum number of items to return for this call. If <code>MaxResults</code> is not provided in the call, AppConfig returns the maximum of 50. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
-            next_token: <p>A token to start the list. Use this token to get the next set of results. </p>
-            version_label: <p>An optional filter that can be used to specify the version label of an AppConfig hosted configuration version. This parameter supports filtering by prefix using a wildcard, for example "v2*". If you don't specify an asterisk at the end of the value, only an exact match is returned.</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            max_results (int, optional): <p>The maximum number of items to return for this call. If <code>MaxResults</code> is not provided in the call, AppConfig returns the maximum of 50. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+            next_token (str, optional): <p>A token to start the list. Use this token to get the next set of results. </p>
+            version_label (str, optional): <p>An optional filter that can be used to specify the version label of an AppConfig hosted configuration version. This parameter supports filtering by prefix using a wildcard, for example "v2*". If you don't specify an asterisk at the end of the value, only an exact match is returned.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3229,7 +3229,7 @@ class AsyncAppConfigClient:
         """<p>Retrieves the list of key-value tags assigned to the resource.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
+            resource_arn (str): <p>The resource ARN.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3296,16 +3296,16 @@ class AsyncAppConfigClient:
         """<p>Starts a deployment.</p> <note> <p>AppConfig Agent supports deploying feature flag or free-form configuration data to specific segments or individual users during a gradual rollout. Entity-based gradual deployments ensure that once a user or segment receives a configuration version, they continue to receive that same version throughout the deployment period, regardless of which compute resource serves their requests. For more information, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent-how-to-use.html#appconfig-entity-based-gradual-deployments">Using AppConfig Agent for user-based or entity-based gradual deployments</a> </p> </note>
 
         Args:
-            application_id: <p>The application ID.</p>
-            environment_id: <p>The environment ID.</p>
-            deployment_strategy_id: <p>The deployment strategy ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            configuration_version: <p>The configuration version to deploy. If deploying an AppConfig hosted configuration version, you can specify either the version number or version label. For all other configurations, you must specify the version number.</p>
-            description: <p>A description of the deployment.</p>
-            tags: <p>Metadata to assign to the deployment. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
-            kms_key_identifier: <p>The KMS key identifier (key ID, key alias, or key ARN). AppConfig uses this ID to encrypt the configuration data using a customer managed key. </p>
-            dynamic_extension_parameters: <p>A map of dynamic extension parameter names to values to pass to associated extensions with <code>PRE_START_DEPLOYMENT</code> actions.</p>
-            latest_deployment_number: <p>The number of the latest deployment. Use this value to ensure that the deployment starts from the expected state and to prevent conflicting updates.</p>
+            application_id (str): <p>The application ID.</p>
+            environment_id (str): <p>The environment ID.</p>
+            deployment_strategy_id (str): <p>The deployment strategy ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            configuration_version (str): <p>The configuration version to deploy. If deploying an AppConfig hosted configuration version, you can specify either the version number or version label. For all other configurations, you must specify the version number.</p>
+            description (str, optional): <p>A description of the deployment.</p>
+            tags (dict[str, str], optional): <p>Metadata to assign to the deployment. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define.</p>
+            kms_key_identifier (str, optional): <p>The KMS key identifier (key ID, key alias, or key ARN). AppConfig uses this ID to encrypt the configuration data using a customer managed key. </p>
+            dynamic_extension_parameters (dict[str, str], optional): <p>A map of dynamic extension parameter names to values to pass to associated extensions with <code>PRE_START_DEPLOYMENT</code> actions.</p>
+            latest_deployment_number (int, optional): <p>The number of the latest deployment. Use this value to ensure that the deployment starts from the expected state and to prevent conflicting updates.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3388,13 +3388,13 @@ class AsyncAppConfigClient:
         """<p>Starts an experiment run for the specified experiment definition. An experiment run delivers treatments to the target audience and collects metrics. You can start multiple experiment runs from the same experiment definition.</p> <note> <p>Billing for this experiment begins when you call this operation and continues until the experiment is stopped. For pricing details, see <a href="https://aws.amazon.com/systems-manager/pricing/">AppConfig pricing</a>.</p> </note>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            description: <p>A description of this experiment run.</p>
-            exposure_percentage: <p>The percentage of the target audience to expose to treatments. Set to 0 to validate the experiment before exposing production users.</p>
-            treatment_overrides: <p>Treatment assignment overrides that assign specific entity IDs to treatments directly, bypassing random assignment.</p>
-            tags: <p>The tags to assign to the experiment run.</p>
-            deployment_parameters: <p>The deployment parameters for the experiment run, including a KMS key identifier for encryption.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            description (str, optional): <p>A description of this experiment run.</p>
+            exposure_percentage (float, optional): <p>The percentage of the target audience to expose to treatments. Set to 0 to validate the experiment before exposing production users.</p>
+            treatment_overrides (capo_appconfig.types.treatment_overrides.TreatmentOverrides, optional): <p>Treatment assignment overrides that assign specific entity IDs to treatments directly, bypassing random assignment.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the experiment run.</p>
+            deployment_parameters (capo_appconfig.types.deployment_parameters.DeploymentParameters, optional): <p>The deployment parameters for the experiment run, including a KMS key identifier for encryption.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3473,10 +3473,10 @@ class AsyncAppConfigClient:
         """<p>Stops a deployment. This API action works only on deployments that have a status of <code>DEPLOYING</code>, unless an <code>AllowRevert</code> parameter is supplied. If the <code>AllowRevert</code> parameter is supplied, the status of an in-progress deployment will be <code>ROLLED_BACK</code>. The status of a completed deployment will be <code>REVERTED</code>. AppConfig only allows a revert within 72 hours of deployment completion.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            environment_id: <p>The environment ID.</p>
-            deployment_number: <p>The sequence number of the deployment.</p>
-            allow_revert: <p>A Boolean that enables AppConfig to rollback a <code>COMPLETED</code> deployment to the previous configuration version. This action moves the deployment to a status of <code>REVERTED</code>.</p>
+            application_id (str): <p>The application ID.</p>
+            environment_id (str): <p>The environment ID.</p>
+            deployment_number (int): <p>The sequence number of the deployment.</p>
+            allow_revert (bool, optional): <p>A Boolean that enables AppConfig to rollback a <code>COMPLETED</code> deployment to the previous configuration version. This action moves the deployment to a status of <code>REVERTED</code>.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3540,11 +3540,11 @@ class AsyncAppConfigClient:
         """<p>Stops a running experiment. Stopping an experiment run ends audience exposure and returns users to the currently deployed feature flag configuration.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            run: <p>The run number to stop.</p>
-            result: <p>The result of the experiment run, including an executive summary and reasons for or against launching.</p>
-            deployment_parameters: <p>The deployment parameters for the stop operation.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            run (int): <p>The run number to stop.</p>
+            result (capo_appconfig.types.experiment_run_result.ExperimentRunResult, optional): <p>The result of the experiment run, including an executive summary and reasons for or against launching.</p>
+            deployment_parameters (capo_appconfig.types.deployment_parameters.DeploymentParameters, optional): <p>The deployment parameters for the stop operation.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3616,8 +3616,8 @@ class AsyncAppConfigClient:
         """<p>Assigns metadata to an AppConfig resource. Tags help organize and categorize your AppConfig resources. Each tag consists of a key and an optional value, both of which you define. You can specify a maximum of 50 tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which to retrieve tags.</p>
-            tags: <p>The key-value string map. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
+            resource_arn (str): <p>The ARN of the resource for which to retrieve tags.</p>
+            tags (dict[str, str]): <p>The key-value string map. The valid character set is [a-zA-Z+-=._:/]. The tag key can be up to 128 characters and must not start with <code>aws:</code>. The tag value can be up to 256 characters.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3671,8 +3671,8 @@ class AsyncAppConfigClient:
         """<p>Deletes a tag key and value from an AppConfig resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which to remove tags.</p>
-            tag_keys: <p>The tag keys to delete.</p>
+            resource_arn (str): <p>The ARN of the resource for which to remove tags.</p>
+            tag_keys (list[str]): <p>The tag keys to delete.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3730,8 +3730,8 @@ class AsyncAppConfigClient:
         """<p>Updates the value of the <code>DeletionProtection</code> parameter.</p>
 
         Args:
-            deletion_protection: <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting a configuration profile or an environment if AppConfig has called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or for the configuration profile or from the environment during the specified interval. The default interval for <code>ProtectionPeriodInMinutes</code> is 60.</p>
-            vended_metrics: <p>The configuration for vended metrics in the account.</p>
+            deletion_protection (capo_appconfig.types.deletion_protection_settings.DeletionProtectionSettings, optional): <p>A parameter to configure deletion protection. Deletion protection prevents a user from deleting a configuration profile or an environment if AppConfig has called either <a href="https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/API_appconfigdata_GetLatestConfiguration.html">GetLatestConfiguration</a> or for the configuration profile or from the environment during the specified interval. The default interval for <code>ProtectionPeriodInMinutes</code> is 60.</p>
+            vended_metrics (capo_appconfig.types.vended_metrics_settings.VendedMetricsSettings, optional): <p>The configuration for vended metrics in the account.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3782,9 +3782,9 @@ class AsyncAppConfigClient:
         """<p>Updates an application.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            name: <p>The name of the application.</p>
-            description: <p>A description of the application.</p>
+            application_id (str): <p>The application ID.</p>
+            name (str, optional): <p>The name of the application.</p>
+            description (str, optional): <p>A description of the application.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3850,13 +3850,13 @@ class AsyncAppConfigClient:
         """<p>Updates a configuration profile.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The ID of the configuration profile.</p>
-            name: <p>The name of the configuration profile.</p>
-            description: <p>A description of the configuration profile.</p>
-            retrieval_role_arn: <p>The ARN of an IAM role with permission to access the configuration at the specified <code>LocationUri</code>.</p> <important> <p>A retrieval role ARN is not required for configurations stored in CodePipeline or the AppConfig hosted configuration store. It is required for all other sources that store your configuration. </p> </important>
-            validators: <p>A list of methods for validating the configuration.</p>
-            kms_key_identifier: <p>The identifier for a Key Management Service key to encrypt new configuration data versions in the AppConfig hosted configuration store. This attribute is only used for <code>hosted</code> configuration types. The identifier can be an KMS key ID, alias, or the Amazon Resource Name (ARN) of the key ID or alias. To encrypt data managed in other configuration stores, see the documentation for how to specify an KMS key for that particular service.</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The ID of the configuration profile.</p>
+            name (str, optional): <p>The name of the configuration profile.</p>
+            description (str, optional): <p>A description of the configuration profile.</p>
+            retrieval_role_arn (str, optional): <p>The ARN of an IAM role with permission to access the configuration at the specified <code>LocationUri</code>.</p> <important> <p>A retrieval role ARN is not required for configurations stored in CodePipeline or the AppConfig hosted configuration store. It is required for all other sources that store your configuration. </p> </important>
+            validators (list[capo_appconfig.types.validator.Validator], optional): <p>A list of methods for validating the configuration.</p>
+            kms_key_identifier (str, optional): <p>The identifier for a Key Management Service key to encrypt new configuration data versions in the AppConfig hosted configuration store. This attribute is only used for <code>hosted</code> configuration types. The identifier can be an KMS key ID, alias, or the Amazon Resource Name (ARN) of the key ID or alias. To encrypt data managed in other configuration stores, see the documentation for how to specify an KMS key for that particular service.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -3953,12 +3953,12 @@ class AsyncAppConfigClient:
         """<p>Updates a deployment strategy.</p>
 
         Args:
-            deployment_strategy_id: <p>The deployment strategy ID.</p>
-            description: <p>A description of the deployment strategy.</p>
-            deployment_duration_in_minutes: <p>Total amount of time for a deployment to last.</p>
-            final_bake_time_in_minutes: <p>The amount of time that AppConfig monitors for alarms before considering the deployment to be complete and no longer eligible for automatic rollback.</p>
-            growth_factor: <p>The percentage of targets to receive a deployed configuration during each interval.</p>
-            growth_type: <p>The algorithm used to define how percentage grows over time. AppConfig supports the following growth types:</p> <p> <b>Linear</b>: For this type, AppConfig processes the deployment by increments of the growth factor evenly distributed over the deployment time. For example, a linear deployment that uses a growth factor of 20 initially makes the configuration available to 20 percent of the targets. After 1/5th of the deployment time has passed, the system updates the percentage to 40 percent. This continues until 100% of the targets are set to receive the deployed configuration.</p> <p> <b>Exponential</b>: For this type, AppConfig processes the deployment exponentially using the following formula: <code>G*(2^N)</code>. In this formula, <code>G</code> is the growth factor specified by the user and <code>N</code> is the number of steps until the configuration is deployed to all targets. For example, if you specify a growth factor of 2, then the system rolls out the configuration as follows:</p> <p> <code>2*(2^0)</code> </p> <p> <code>2*(2^1)</code> </p> <p> <code>2*(2^2)</code> </p> <p>Expressed numerically, the deployment rolls out as follows: 2% of the targets, 4% of the targets, 8% of the targets, and continues until the configuration has been deployed to all targets.</p>
+            deployment_strategy_id (str): <p>The deployment strategy ID.</p>
+            description (str, optional): <p>A description of the deployment strategy.</p>
+            deployment_duration_in_minutes (int, optional): <p>Total amount of time for a deployment to last.</p>
+            final_bake_time_in_minutes (int, optional): <p>The amount of time that AppConfig monitors for alarms before considering the deployment to be complete and no longer eligible for automatic rollback.</p>
+            growth_factor (float, optional): <p>The percentage of targets to receive a deployed configuration during each interval.</p>
+            growth_type (capo_appconfig.types.growth_type.GrowthType, optional): <p>The algorithm used to define how percentage grows over time. AppConfig supports the following growth types:</p> <p> <b>Linear</b>: For this type, AppConfig processes the deployment by increments of the growth factor evenly distributed over the deployment time. For example, a linear deployment that uses a growth factor of 20 initially makes the configuration available to 20 percent of the targets. After 1/5th of the deployment time has passed, the system updates the percentage to 40 percent. This continues until 100% of the targets are set to receive the deployed configuration.</p> <p> <b>Exponential</b>: For this type, AppConfig processes the deployment exponentially using the following formula: <code>G*(2^N)</code>. In this formula, <code>G</code> is the growth factor specified by the user and <code>N</code> is the number of steps until the configuration is deployed to all targets. For example, if you specify a growth factor of 2, then the system rolls out the configuration as follows:</p> <p> <code>2*(2^0)</code> </p> <p> <code>2*(2^1)</code> </p> <p> <code>2*(2^2)</code> </p> <p>Expressed numerically, the deployment rolls out as follows: 2% of the targets, 4% of the targets, 8% of the targets, and continues until the configuration has been deployed to all targets.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4027,11 +4027,11 @@ class AsyncAppConfigClient:
         """<p>Updates an environment.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            environment_id: <p>The environment ID.</p>
-            name: <p>The name of the environment.</p>
-            description: <p>A description of the environment.</p>
-            monitors: <p>Amazon CloudWatch alarms to monitor during the deployment process.</p>
+            application_id (str): <p>The application ID.</p>
+            environment_id (str): <p>The environment ID.</p>
+            name (str, optional): <p>The name of the environment.</p>
+            description (str, optional): <p>A description of the environment.</p>
+            monitors (list[capo_appconfig.types.monitor.Monitor], optional): <p>Amazon CloudWatch alarms to monitor during the deployment process.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4103,14 +4103,14 @@ class AsyncAppConfigClient:
         """<p>Updates an experiment definition. You can update treatments, the control, audience rules, and other properties. You cannot update an experiment definition while an experiment run is active.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            treatments: <p>The updated list of treatments to evaluate during the experiment. Each treatment defines a distinct variation compared to the control.</p>
-            control: <p>An updated control treatment.</p>
-            hypothesis: <p>An updated hypothesis.</p>
-            audience_rule: <p>An updated audience rule.</p>
-            audience_description: <p>An updated audience description.</p>
-            launch_criteria: <p>Updated launch criteria.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            treatments (list[capo_appconfig.types.treatment_input.TreatmentInput], optional): <p>The updated list of treatments to evaluate during the experiment. Each treatment defines a distinct variation compared to the control.</p>
+            control (capo_appconfig.types.treatment_input.TreatmentInput, optional): <p>An updated control treatment.</p>
+            hypothesis (str, optional): <p>An updated hypothesis.</p>
+            audience_rule (str, optional): <p>An updated audience rule.</p>
+            audience_description (str, optional): <p>An updated audience description.</p>
+            launch_criteria (str, optional): <p>Updated launch criteria.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4190,13 +4190,13 @@ class AsyncAppConfigClient:
         """<p>Updates a running experiment. Use this operation to increase audience exposure, modify treatment assignment overrides, or update the description of an active experiment run. Audience exposure can only be increased, not decreased.</p>
 
         Args:
-            application_identifier: <p>The application ID or name.</p>
-            experiment_definition_identifier: <p>The experiment definition ID or name.</p>
-            run: <p>The run number to update.</p>
-            description: <p>An updated description for the experiment run.</p>
-            exposure_percentage: <p>The new exposure percentage. This value can only be increased from the current setting.</p>
-            treatment_overrides: <p>The updated treatment assignment overrides that assign specific entity IDs to treatments, bypassing random assignment.</p>
-            deployment_parameters: <p>The updated deployment parameters for the experiment run.</p>
+            application_identifier (str): <p>The application ID or name.</p>
+            experiment_definition_identifier (str): <p>The experiment definition ID or name.</p>
+            run (int): <p>The run number to update.</p>
+            description (str, optional): <p>An updated description for the experiment run.</p>
+            exposure_percentage (float, optional): <p>The new exposure percentage. This value can only be increased from the current setting.</p>
+            treatment_overrides (capo_appconfig.types.treatment_overrides.TreatmentOverrides, optional): <p>The updated treatment assignment overrides that assign specific entity IDs to treatments, bypassing random assignment.</p>
+            deployment_parameters (capo_appconfig.types.deployment_parameters.DeploymentParameters, optional): <p>The updated deployment parameters for the experiment run.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4275,11 +4275,11 @@ class AsyncAppConfigClient:
         """<p>Updates an AppConfig extension. For more information about extensions, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            extension_identifier: <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
-            description: <p>Information about the extension.</p>
-            actions: <p>The actions defined in the extension.</p>
-            parameters: <p>One or more parameters for the actions called by the extension.</p>
-            version_number: <p>The extension version number.</p>
+            extension_identifier (str): <p>The name, the ID, or the Amazon Resource Name (ARN) of the extension.</p>
+            description (str, optional): <p>Information about the extension.</p>
+            actions (dict[capo_appconfig.types.action_point.ActionPoint, list[capo_appconfig.types.action.Action]], optional): <p>The actions defined in the extension.</p>
+            parameters (dict[str, capo_appconfig.types.parameter.Parameter], optional): <p>One or more parameters for the actions called by the extension.</p>
+            version_number (int, optional): <p>The extension version number.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4337,8 +4337,8 @@ class AsyncAppConfigClient:
         """<p>Updates an association. For more information about extensions and associations, see <a href="https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconfig-extensions.html">Extending workflows</a> in the <i>AppConfig User Guide</i>.</p>
 
         Args:
-            extension_association_id: <p>The system-generated ID for the association.</p>
-            parameters: <p>The parameter names and values defined in the extension.</p>
+            extension_association_id (str): <p>The system-generated ID for the association.</p>
+            parameters (dict[str, str], optional): <p>The parameter names and values defined in the extension.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>
@@ -4390,9 +4390,9 @@ class AsyncAppConfigClient:
         """<p>Uses the validators in a configuration profile to validate a configuration.</p>
 
         Args:
-            application_id: <p>The application ID.</p>
-            configuration_profile_id: <p>The configuration profile ID.</p>
-            configuration_version: <p>The version of the configuration to validate.</p>
+            application_id (str): <p>The application ID.</p>
+            configuration_profile_id (str): <p>The configuration profile ID.</p>
+            configuration_version (str): <p>The version of the configuration to validate.</p>
 
         Raises:
             capo_appconfig.errors.bad_request_exception.BadRequestException: <p>The input fails to satisfy the constraints specified by an Amazon Web Services service.</p>

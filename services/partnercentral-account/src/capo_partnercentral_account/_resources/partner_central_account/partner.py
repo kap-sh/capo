@@ -95,13 +95,13 @@ class Partner:
         """<p>Creates a new partner account in the AWS Partner Network with the specified details and configuration.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the partner account will be created.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            legal_name: <p>The legal name of the organization becoming a partner.</p>
-            primary_solution_type: <p>The primary type of solution or service the partner provides (e.g., consulting, software, managed services).</p>
-            alliance_lead_contact: <p>The primary contact person for alliance and partnership matters.</p>
-            email_verification_code: <p>The verification code sent to the alliance lead contact's email to confirm account creation.</p>
-            tags: <p>A list of tags to associate with the partner account for organization and billing purposes.</p>
+            catalog (str): <p>The catalog identifier where the partner account will be created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            legal_name (str): <p>The legal name of the organization becoming a partner.</p>
+            primary_solution_type (capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType): <p>The primary type of solution or service the partner provides (e.g., consulting, software, managed services).</p>
+            alliance_lead_contact (capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact): <p>The primary contact person for alliance and partnership matters.</p>
+            email_verification_code (str): <p>The verification code sent to the alliance lead contact's email to confirm account creation.</p>
+            tags (list[capo_partnercentral_account.types.tag.Tag], optional): <p>A list of tags to associate with the partner account for organization and billing purposes.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -183,8 +183,8 @@ class Partner:
         """<p>Retrieves detailed information about a specific partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -251,8 +251,8 @@ class Partner:
         """<p>Lists partner accounts in the catalog, providing a summary view of all partners.</p>
 
         Args:
-            catalog: <p>The catalog identifier to list partners from.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
+            catalog (str): <p>The catalog identifier to list partners from.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -318,11 +318,11 @@ class Partner:
         """<p>Associates an email domain with AWS training and certification for the partner account, enabling automatic verification of employee certifications.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            email: <p>The email address used to verify domain ownership for AWS training and certification association.</p>
-            email_verification_code: <p>The verification code sent to the email address to confirm domain ownership.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            email (str): <p>The email address used to verify domain ownership for AWS training and certification association.</p>
+            email_verification_code (str): <p>The verification code sent to the email address to confirm domain ownership.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -396,10 +396,10 @@ class Partner:
         """<p>Cancels an in-progress profile update task, stopping any pending changes to the partner profile.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            task_id: <p>The unique identifier of the profile update task to cancel.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            task_id (str): <p>The unique identifier of the profile update task to cancel.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -459,10 +459,10 @@ class Partner:
         """<p>Removes the association between an email domain and AWS training and certification for the partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            domain_name: <p>The domain name to disassociate from AWS training and certification.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            domain_name (str): <p>The domain name to disassociate from AWS training and certification.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -518,8 +518,8 @@ class Partner:
         """<p>Retrieves the alliance lead contact information for a partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -580,8 +580,8 @@ class Partner:
         """<p>Retrieves information about a specific profile update task.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -632,8 +632,8 @@ class Partner:
         """<p>Retrieves the visibility settings for a partner profile, determining who can see the profile information.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -684,8 +684,8 @@ class Partner:
         """<p>Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -736,8 +736,8 @@ class Partner:
         """<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications association task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications association task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -788,8 +788,8 @@ class Partner:
         """<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -844,10 +844,10 @@ class Partner:
         """<p>Creates or updates the alliance lead contact information for a partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            alliance_lead_contact: <p>The alliance lead contact information to set for the partner account.</p>
-            email_verification_code: <p>The verification code sent to the alliance lead contact's email to confirm the update.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            alliance_lead_contact (capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact): <p>The alliance lead contact information to set for the partner account.</p>
+            email_verification_code (str, optional): <p>The verification code sent to the alliance lead contact's email to confirm the update.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -925,9 +925,9 @@ class Partner:
         """<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            visibility: <p>The visibility setting to apply to the partner profile.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            visibility (capo_partnercentral_account.types.profile_visibility.ProfileVisibility): <p>The visibility setting to apply to the partner profile.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -984,10 +984,10 @@ class Partner:
         """<p>Initiates a profile update task to modify partner profile information asynchronously.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            task_details: <p>The details of the profile updates to be performed.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            task_details (capo_partnercentral_account.types.task_details.TaskDetails): <p>The details of the profile updates to be performed.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1048,10 +1048,10 @@ class Partner:
         """<p>Initiates an asynchronous task to associate your partner qualifications with a primary account. You must be a subsidiary of the primary account with an active subsidiary connection. Use <code>GetQualificationsAssociationTask</code> to monitor task progress.</p>
 
         Args:
-            catalog: <p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            primary_partner: <p>The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. You cannot specify yourself as the primary partner.</p>
+            catalog (str): <p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            primary_partner (capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner): <p>The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. You cannot specify yourself as the primary partner.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1111,10 +1111,10 @@ class Partner:
         """<p>Initiates an asynchronous task to disassociate your partner qualifications from a primary account. You must currently be associated and cannot disassociate if you are the primary partner. Use <code>GetQualificationsDisassociationTask</code> to monitor task progress.</p>
 
         Args:
-            catalog: <p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            associated_partner: <p>The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. The specified partner must match your current primary association.</p>
+            catalog (str): <p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            associated_partner (capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner): <p>The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. The specified partner must match your current primary association.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1182,13 +1182,13 @@ class AsyncPartner:
         """<p>Creates a new partner account in the AWS Partner Network with the specified details and configuration.</p>
 
         Args:
-            catalog: <p>The catalog identifier where the partner account will be created.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            legal_name: <p>The legal name of the organization becoming a partner.</p>
-            primary_solution_type: <p>The primary type of solution or service the partner provides (e.g., consulting, software, managed services).</p>
-            alliance_lead_contact: <p>The primary contact person for alliance and partnership matters.</p>
-            email_verification_code: <p>The verification code sent to the alliance lead contact's email to confirm account creation.</p>
-            tags: <p>A list of tags to associate with the partner account for organization and billing purposes.</p>
+            catalog (str): <p>The catalog identifier where the partner account will be created.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            legal_name (str): <p>The legal name of the organization becoming a partner.</p>
+            primary_solution_type (capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType): <p>The primary type of solution or service the partner provides (e.g., consulting, software, managed services).</p>
+            alliance_lead_contact (capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact): <p>The primary contact person for alliance and partnership matters.</p>
+            email_verification_code (str): <p>The verification code sent to the alliance lead contact's email to confirm account creation.</p>
+            tags (list[capo_partnercentral_account.types.tag.Tag], optional): <p>A list of tags to associate with the partner account for organization and billing purposes.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1271,8 +1271,8 @@ class AsyncPartner:
         """<p>Retrieves detailed information about a specific partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account to retrieve.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account to retrieve.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1340,8 +1340,8 @@ class AsyncPartner:
         """<p>Lists partner accounts in the catalog, providing a summary view of all partners.</p>
 
         Args:
-            catalog: <p>The catalog identifier to list partners from.</p>
-            next_token: <p>The token for retrieving the next page of results in paginated responses.</p>
+            catalog (str): <p>The catalog identifier to list partners from.</p>
+            next_token (str, optional): <p>The token for retrieving the next page of results in paginated responses.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1408,11 +1408,11 @@ class AsyncPartner:
         """<p>Associates an email domain with AWS training and certification for the partner account, enabling automatic verification of employee certifications.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            email: <p>The email address used to verify domain ownership for AWS training and certification association.</p>
-            email_verification_code: <p>The verification code sent to the email address to confirm domain ownership.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            email (str): <p>The email address used to verify domain ownership for AWS training and certification association.</p>
+            email_verification_code (str): <p>The verification code sent to the email address to confirm domain ownership.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1487,10 +1487,10 @@ class AsyncPartner:
         """<p>Cancels an in-progress profile update task, stopping any pending changes to the partner profile.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            task_id: <p>The unique identifier of the profile update task to cancel.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            task_id (str): <p>The unique identifier of the profile update task to cancel.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1551,10 +1551,10 @@ class AsyncPartner:
         """<p>Removes the association between an email domain and AWS training and certification for the partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            domain_name: <p>The domain name to disassociate from AWS training and certification.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            domain_name (str): <p>The domain name to disassociate from AWS training and certification.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1611,8 +1611,8 @@ class AsyncPartner:
         """<p>Retrieves the alliance lead contact information for a partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1674,8 +1674,8 @@ class AsyncPartner:
         """<p>Retrieves information about a specific profile update task.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1727,8 +1727,8 @@ class AsyncPartner:
         """<p>Retrieves the visibility settings for a partner profile, determining who can see the profile information.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1780,8 +1780,8 @@ class AsyncPartner:
         """<p>Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1833,8 +1833,8 @@ class AsyncPartner:
         """<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications association task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications association task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1886,8 +1886,8 @@ class AsyncPartner:
         """<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>
 
         Args:
-            catalog: <p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            catalog (str): <p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -1943,10 +1943,10 @@ class AsyncPartner:
         """<p>Creates or updates the alliance lead contact information for a partner account.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            alliance_lead_contact: <p>The alliance lead contact information to set for the partner account.</p>
-            email_verification_code: <p>The verification code sent to the alliance lead contact's email to confirm the update.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            alliance_lead_contact (capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact): <p>The alliance lead contact information to set for the partner account.</p>
+            email_verification_code (str, optional): <p>The verification code sent to the alliance lead contact's email to confirm the update.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2025,9 +2025,9 @@ class AsyncPartner:
         """<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            visibility: <p>The visibility setting to apply to the partner profile.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            visibility (capo_partnercentral_account.types.profile_visibility.ProfileVisibility): <p>The visibility setting to apply to the partner profile.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2085,10 +2085,10 @@ class AsyncPartner:
         """<p>Initiates a profile update task to modify partner profile information asynchronously.</p>
 
         Args:
-            catalog: <p>The catalog identifier for the partner account.</p>
-            identifier: <p>The unique identifier of the partner account.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            task_details: <p>The details of the profile updates to be performed.</p>
+            catalog (str): <p>The catalog identifier for the partner account.</p>
+            identifier (str): <p>The unique identifier of the partner account.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            task_details (capo_partnercentral_account.types.task_details.TaskDetails): <p>The details of the profile updates to be performed.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2150,10 +2150,10 @@ class AsyncPartner:
         """<p>Initiates an asynchronous task to associate your partner qualifications with a primary account. You must be a subsidiary of the primary account with an active subsidiary connection. Use <code>GetQualificationsAssociationTask</code> to monitor task progress.</p>
 
         Args:
-            catalog: <p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            primary_partner: <p>The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. You cannot specify yourself as the primary partner.</p>
+            catalog (str): <p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            primary_partner (capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner): <p>The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. You cannot specify yourself as the primary partner.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
@@ -2214,10 +2214,10 @@ class AsyncPartner:
         """<p>Initiates an asynchronous task to disassociate your partner qualifications from a primary account. You must currently be associated and cannot disassociate if you are the primary partner. Use <code>GetQualificationsDisassociationTask</code> to monitor task progress.</p>
 
         Args:
-            catalog: <p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
-            identifier: <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            associated_partner: <p>The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. The specified partner must match your current primary association.</p>
+            catalog (str): <p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+            identifier (str): <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            associated_partner (capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner): <p>The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. The specified partner must match your current primary association.</p>
 
         Raises:
             capo_partnercentral_account.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>

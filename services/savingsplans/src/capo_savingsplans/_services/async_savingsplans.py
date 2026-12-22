@@ -224,12 +224,12 @@ class AsyncsavingsplansClient:
         """<p>Creates a Savings Plan.</p>
 
         Args:
-            savings_plan_offering_id: <p>The ID of the offering.</p>
-            commitment: <p>The hourly commitment, in the same currency of the <code>savingsPlanOfferingId</code>. This is a value between 0.001 and 1 million. You cannot specify more than five digits after the decimal point.</p>
-            upfront_payment_amount: <p>The up-front payment amount. This is a whole number between 50 and 99 percent of the total value of the Savings Plan. This parameter is only supported if the payment option is <code>Partial Upfront</code>.</p>
-            purchase_time: <p>The purchase time of the Savings Plan in UTC format (YYYY-MM-DDTHH:MM:SSZ).</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>One or more tags.</p>
+            savings_plan_offering_id (str): <p>The ID of the offering.</p>
+            commitment (str): <p>The hourly commitment, in the same currency of the <code>savingsPlanOfferingId</code>. This is a value between 0.001 and 1 million. You cannot specify more than five digits after the decimal point.</p>
+            upfront_payment_amount (str, optional): <p>The up-front payment amount. This is a whole number between 50 and 99 percent of the total value of the Savings Plan. This parameter is only supported if the payment option is <code>Partial Upfront</code>.</p>
+            purchase_time (datetime.datetime, optional): <p>The purchase time of the Savings Plan in UTC format (YYYY-MM-DDTHH:MM:SSZ).</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (dict[str, str], optional): <p>One or more tags.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -288,7 +288,7 @@ class AsyncsavingsplansClient:
         """<p>Deletes the queued purchase for the specified Savings Plan.</p>
 
         Args:
-            savings_plan_id: <p>The ID of the Savings Plan.</p>
+            savings_plan_id (str): <p>The ID of the Savings Plan.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -344,10 +344,10 @@ class AsyncsavingsplansClient:
         """<p>Describes the rates for a specific, existing Savings Plan.</p>
 
         Args:
-            savings_plan_id: <p>The ID of the Savings Plan.</p>
-            filters: <p>The filters.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
+            savings_plan_id (str): <p>The ID of the Savings Plan.</p>
+            filters (list[capo_savingsplans.types.savings_plan_rate_filter.SavingsPlanRateFilter], optional): <p>The filters.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -416,12 +416,12 @@ class AsyncsavingsplansClient:
         """<p>Describes the specified Savings Plans.</p>
 
         Args:
-            savings_plan_arns: <p>The Amazon Resource Names (ARN) of the Savings Plans.</p>
-            savings_plan_ids: <p>The IDs of the Savings Plans.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
-            states: <p>The current states of the Savings Plans.</p>
-            filters: <p>The filters.</p>
+            savings_plan_arns (list[str], optional): <p>The Amazon Resource Names (ARN) of the Savings Plans.</p>
+            savings_plan_ids (list[str], optional): <p>The IDs of the Savings Plans.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
+            states (list[capo_savingsplans.types.savings_plan_state.SavingsPlanState], optional): <p>The current states of the Savings Plans.</p>
+            filters (list[capo_savingsplans.types.savings_plan_filter.SavingsPlanFilter], optional): <p>The filters.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -505,16 +505,16 @@ class AsyncsavingsplansClient:
         """<p>Describes the offering rates for Savings Plans you might want to purchase.</p>
 
         Args:
-            savings_plan_offering_ids: <p>The IDs of the offerings.</p>
-            savings_plan_payment_options: <p>The payment options.</p>
-            savings_plan_types: <p>The plan types.</p>
-            products: <p>The Amazon Web Services products.</p>
-            service_codes: <p>The services.</p>
-            usage_types: <p>The usage details of the line item in the billing report.</p>
-            operations: <p>The specific Amazon Web Services operation for the line item in the billing report.</p>
-            filters: <p>The filters.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
+            savings_plan_offering_ids (list[str], optional): <p>The IDs of the offerings.</p>
+            savings_plan_payment_options (list[capo_savingsplans.types.savings_plan_payment_option.SavingsPlanPaymentOption], optional): <p>The payment options.</p>
+            savings_plan_types (list[capo_savingsplans.types.savings_plan_type.SavingsPlanType], optional): <p>The plan types.</p>
+            products (list[capo_savingsplans.types.savings_plan_product_type.SavingsPlanProductType], optional): <p>The Amazon Web Services products.</p>
+            service_codes (list[capo_savingsplans.types.savings_plan_rate_service_code.SavingsPlanRateServiceCode], optional): <p>The services.</p>
+            usage_types (list[str], optional): <p>The usage details of the line item in the billing report.</p>
+            operations (list[str], optional): <p>The specific Amazon Web Services operation for the line item in the billing report.</p>
+            filters (list[capo_savingsplans.types.savings_plan_offering_rate_filter_element.SavingsPlanOfferingRateFilterElement], optional): <p>The filters.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -613,19 +613,19 @@ class AsyncsavingsplansClient:
         """<p>Describes the offerings for the specified Savings Plans.</p>
 
         Args:
-            offering_ids: <p>The IDs of the offerings.</p>
-            payment_options: <p>The payment options.</p>
-            product_type: <p>The product type.</p>
-            plan_types: <p>The plan types.</p>
-            durations: <p>The duration, in seconds.</p>
-            currencies: <p>The currencies.</p>
-            descriptions: <p>The descriptions.</p>
-            service_codes: <p>The services.</p>
-            usage_types: <p>The usage details of the line item in the billing report.</p>
-            operations: <p>The specific Amazon Web Services operation for the line item in the billing report.</p>
-            filters: <p>The filters.</p>
-            next_token: <p>The token for the next page of results.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
+            offering_ids (list[str], optional): <p>The IDs of the offerings.</p>
+            payment_options (list[capo_savingsplans.types.savings_plan_payment_option.SavingsPlanPaymentOption], optional): <p>The payment options.</p>
+            product_type (capo_savingsplans.types.savings_plan_product_type.SavingsPlanProductType, optional): <p>The product type.</p>
+            plan_types (list[capo_savingsplans.types.savings_plan_type.SavingsPlanType], optional): <p>The plan types.</p>
+            durations (list[int], optional): <p>The duration, in seconds.</p>
+            currencies (list[capo_savingsplans.types.currency_code.CurrencyCode], optional): <p>The currencies.</p>
+            descriptions (list[str], optional): <p>The descriptions.</p>
+            service_codes (list[str], optional): <p>The services.</p>
+            usage_types (list[str], optional): <p>The usage details of the line item in the billing report.</p>
+            operations (list[str], optional): <p>The specific Amazon Web Services operation for the line item in the billing report.</p>
+            filters (list[capo_savingsplans.types.savings_plan_offering_filter_element.SavingsPlanOfferingFilterElement], optional): <p>The filters.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -696,7 +696,7 @@ class AsyncsavingsplansClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -749,8 +749,8 @@ class AsyncsavingsplansClient:
         """<p>Returns the specified Savings Plan.</p>
 
         Args:
-            savings_plan_id: <p>The ID of the Savings Plan.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            savings_plan_id (str): <p>The ID of the Savings Plan.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -803,8 +803,8 @@ class AsyncsavingsplansClient:
         """<p>Adds the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>One or more tags. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>One or more tags. For example, { "tags": {"key1":"value1", "key2":"value2"} }.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>
@@ -855,8 +855,8 @@ class AsyncsavingsplansClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>The tag keys.</p>
 
         Raises:
             capo_savingsplans.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred.</p>

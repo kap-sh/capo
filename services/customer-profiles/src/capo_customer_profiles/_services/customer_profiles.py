@@ -536,10 +536,10 @@ class CustomerProfilesClient:
         """<p>Associates a new key value with a specific profile, such as a Contact Record ContactId.</p> <p>A profile object can have a single unique key and any number of additional keys that can be used to identify the profile that it belongs to.</p>
 
         Args:
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            key_name: <p>A searchable identifier of a customer profile. The predefined keys you can use include: _account, _profileId, _assetId, _caseId, _orderId, _fullName, _phone, _email, _ctrContactId, _marketoLeadId, _salesforceAccountId, _salesforceContactId, _salesforceAssetId, _zendeskUserId, _zendeskExternalId, _zendeskTicketId, _serviceNowSystemId, _serviceNowIncidentId, _segmentUserId, _shopifyCustomerId, _shopifyOrderId.</p>
-            values: <p>A list of key values.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            key_name (str): <p>A searchable identifier of a customer profile. The predefined keys you can use include: _account, _profileId, _assetId, _caseId, _orderId, _fullName, _phone, _email, _ctrContactId, _marketoLeadId, _salesforceAccountId, _salesforceContactId, _salesforceAssetId, _zendeskUserId, _zendeskExternalId, _zendeskTicketId, _serviceNowSystemId, _serviceNowIncidentId, _segmentUserId, _shopifyCustomerId, _shopifyOrderId.</p>
+            values (list[str]): <p>A list of key values.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -593,9 +593,9 @@ class CustomerProfilesClient:
         """<p>Associates an Amazon Kinesis data stream to receive segment membership events for a given domain. This is a domain-level configuration that applies to all segment subscriptions within the domain. A domain can have only one associated stream at a time. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            destination_arn: <p>The Amazon Resource Name (ARN) of the Amazon Kinesis data stream to deliver segment membership events to. For example, <code>arn:aws:kinesis:region:account-id:stream/stream-name</code>. </p>
-            destination_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that allows Customer Profiles service principal to assume the role for conducting AWS Key Management Service (KMS) and Amazon Kinesis operations. The role must grant the following Amazon Kinesis permissions to deliver segment membership events to the stream: </p> <ul> <li> <p> <code>kinesis:PutRecord</code> </p> </li> <li> <p> <code>kinesis:PutRecords</code> </p> </li> <li> <p> <code>kinesis:DescribeStream</code> </p> </li> </ul>
+            domain_name (str): <p>The unique name of the domain.</p>
+            destination_arn (str): <p>The Amazon Resource Name (ARN) of the Amazon Kinesis data stream to deliver segment membership events to. For example, <code>arn:aws:kinesis:region:account-id:stream/stream-name</code>. </p>
+            destination_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that allows Customer Profiles service principal to assume the role for conducting AWS Key Management Service (KMS) and Amazon Kinesis operations. The role must grant the following Amazon Kinesis permissions to deliver segment membership events to the stream: </p> <ul> <li> <p> <code>kinesis:PutRecord</code> </p> </li> <li> <p> <code>kinesis:PutRecords</code> </p> </li> <li> <p> <code>kinesis:DescribeStream</code> </p> </li> </ul>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -651,10 +651,10 @@ class CustomerProfilesClient:
         """<p>Fetch the possible attribute values given the attribute name.</p>
 
         Args:
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            profile_ids: <p>List of unique identifiers for customer profiles to retrieve.</p>
-            condition_overrides: <p>Overrides the condition block within the original calculated attribute definition.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_ids (list[str]): <p>List of unique identifiers for customer profiles to retrieve.</p>
+            condition_overrides (capo_customer_profiles.types.condition_overrides.ConditionOverrides, optional): <p>Overrides the condition block within the original calculated attribute definition.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -734,11 +734,11 @@ class CustomerProfilesClient:
         """<p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p> <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p> <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>
 
         Args:
-            domain_name: <p>The unique name of the Customer Profiles domain.</p>
-            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
-            intents: <p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>
-            key_name: <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys">Key definitions in Customer Profiles object type mappings</a>.</p>
-            key_values: <p>A list of key values. Provide one value for each field of the search key.</p>
+            domain_name (str): <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain (capo_customer_profiles.types.intent_domain.IntentDomain): <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            intents (list[capo_customer_profiles.types.intent_type.IntentType]): <p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>
+            key_name (str): <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys">Key definitions in Customer Profiles object type mappings</a>.</p>
+            key_values (list[str]): <p>A list of key values. Provide one value for each field of the search key.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -815,8 +815,8 @@ class CustomerProfilesClient:
         """<p>Get a batch of profiles.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            profile_ids: <p>List of unique identifiers for customer profiles to retrieve.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_ids (list[str]): <p>List of unique identifiers for customer profiles to retrieve.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -878,9 +878,9 @@ class CustomerProfilesClient:
         """<p>Adds multiple profile objects to a domain of a given ObjectType in a single API call.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>BatchPutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            items: <p>A list of items to add to the domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            items (list[capo_customer_profiles.types.batch_put_profile_object_request_item.BatchPutProfileObjectRequestItem]): <p>A list of items to add to the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -958,16 +958,16 @@ class CustomerProfilesClient:
         """<p>Creates a new calculated attribute definition. After creation, new object data ingested into Customer Profiles will be included in the calculated attribute, which can be retrieved for a profile using the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetCalculatedAttributeForProfile.html">GetCalculatedAttributeForProfile</a> API. Defining a calculated attribute makes it available for all profiles within a domain. Each calculated attribute can only reference one <code>ObjectType</code> and at most, two fields from that <code>ObjectType</code>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
-            display_name: <p>The display name of the calculated attribute.</p>
-            description: <p>The description of the calculated attribute.</p>
-            attribute_details: <p>Mathematical expression and a list of attribute items specified in that expression.</p>
-            conditions: <p>The conditions including range, object count, and threshold for the calculated attribute.</p>
-            filter: <p>Defines how to filter incoming objects to include part of the Calculated Attribute.</p>
-            statistic: <p>The aggregation operation to perform for the calculated attribute.</p>
-            use_historical_data: <p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
+            display_name (str, optional): <p>The display name of the calculated attribute.</p>
+            description (str, optional): <p>The description of the calculated attribute.</p>
+            attribute_details (capo_customer_profiles.types.attribute_details.AttributeDetails): <p>Mathematical expression and a list of attribute items specified in that expression.</p>
+            conditions (capo_customer_profiles.types.conditions.Conditions, optional): <p>The conditions including range, object count, and threshold for the calculated attribute.</p>
+            filter (capo_customer_profiles.types.filter.Filter, optional): <p>Defines how to filter incoming objects to include part of the Calculated Attribute.</p>
+            statistic (capo_customer_profiles.types.statistic.Statistic): <p>The aggregation operation to perform for the calculated attribute.</p>
+            use_historical_data (bool, optional): <p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1071,14 +1071,14 @@ class CustomerProfilesClient:
         """<p>Creates a domain, which is a container for all customer data, such as customer profile attributes, object types, profile keys, and encryption keys. You can create multiple domains, and each domain can have multiple third-party integrations.</p> <p>Each Connect Customer instance can be associated with only one domain. Multiple Connect Customer instances can be associated with one domain.</p> <p>Use this API or <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomain.html">UpdateDomain</a> to enable <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <note> <p>It is not possible to associate a Customer Profiles domain with an Amazon Connect Instance directly from the API. If you would like to create a domain and associate a Customer Profiles domain, use the Amazon Connect admin website. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-customer-profiles.html#enable-customer-profiles-step1">Enable Customer Profiles</a>.</p> <p>Each Amazon Connect instance can be associated with only one domain. Multiple Amazon Connect instances can be associated with one domain.</p> </note>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            default_expiration_days: <p>The default number of days until the data within the domain expires.</p>
-            default_encryption_key: <p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>
-            dead_letter_queue_url: <p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>
-            matching: <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p>
-            rule_based_matching: <p>The process of matching duplicate profiles using the Rule-Based matching. If <code>RuleBasedMatching</code> = true, Connect Customer Customer Profiles will start to match and merge your profiles according to your configuration in the <code>RuleBasedMatchingRequest</code>. You can use the <code>ListRuleBasedMatches</code> and <code>GetSimilarProfiles</code> API to return and review the results. Also, if you have configured <code>ExportingConfig</code> in the <code>RuleBasedMatchingRequest</code>, you can download the results from S3.</p>
-            data_store: <p>Set to true to enabled data store for this domain.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            default_expiration_days (int): <p>The default number of days until the data within the domain expires.</p>
+            default_encryption_key (str, optional): <p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>
+            dead_letter_queue_url (str, optional): <p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>
+            matching (capo_customer_profiles.types.matching_request.MatchingRequest, optional): <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p>
+            rule_based_matching (capo_customer_profiles.types.rule_based_matching_request.RuleBasedMatchingRequest, optional): <p>The process of matching duplicate profiles using the Rule-Based matching. If <code>RuleBasedMatching</code> = true, Connect Customer Customer Profiles will start to match and merge your profiles according to your configuration in the <code>RuleBasedMatchingRequest</code>. You can use the <code>ListRuleBasedMatches</code> and <code>GetSimilarProfiles</code> API to return and review the results. Also, if you have configured <code>ExportingConfig</code> in the <code>RuleBasedMatchingRequest</code>, you can download the results from S3.</p>
+            data_store (capo_customer_profiles.types.data_store_request.DataStoreRequest, optional): <p>Set to true to enabled data store for this domain.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1147,14 +1147,14 @@ class CustomerProfilesClient:
         """<p>Creates the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            layout_definition_name: <p>The unique name of the layout.</p>
-            description: <p>The description of the layout</p>
-            display_name: <p>The display name of the layout</p>
-            is_default: <p>If set to true for a layout, this layout will be used by default to view data. If set to false, then the layout will not be used by default, but it can be used to view data by explicitly selecting it in the console.</p>
-            layout_type: <p>The type of layout that can be used to view data under a Customer Profiles domain.</p>
-            layout: <p>A customizable layout that can be used to view data under a Customer Profiles domain.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            layout_definition_name (str): <p>The unique name of the layout.</p>
+            description (str): <p>The description of the layout</p>
+            display_name (str): <p>The display name of the layout</p>
+            is_default (bool, optional): <p>If set to true for a layout, this layout will be used by default to view data. If set to false, then the layout will not be used by default, but it can be used to view data by explicitly selecting it in the console.</p>
+            layout_type (capo_customer_profiles.types.layout_type.LayoutType): <p>The type of layout that can be used to view data under a Customer Profiles domain.</p>
+            layout (str): <p>A customizable layout that can be used to view data under a Customer Profiles domain.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1240,10 +1240,10 @@ class CustomerProfilesClient:
         """<p>Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p> <p>A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its <code>KmsKey</code>.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            region: <p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.</p>
-            kms_key: <p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.</p>
-            dead_letter_queue_url: <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            region (str): <p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.</p>
+            kms_key (str): <p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.</p>
+            dead_letter_queue_url (str, optional): <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1300,10 +1300,10 @@ class CustomerProfilesClient:
         """<p>Creates an event stream, which is a subscription to real-time events, such as when profiles are created and updated through Connect Customer Customer Profiles.</p> <p>Each event stream can be associated with only one Kinesis Data Stream destination in the same region and Amazon Web Services account as the customer profiles domain</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            uri: <p>The StreamARN of the destination to deliver profile events to. For example, arn:aws:kinesis:region:account-id:stream/stream-name</p>
-            event_stream_name: <p>The name of the event stream.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            uri (str): <p>The StreamARN of the destination to deliver profile events to. For example, arn:aws:kinesis:region:account-id:stream/stream-name</p>
+            event_stream_name (str): <p>The name of the event stream.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1370,15 +1370,15 @@ class CustomerProfilesClient:
         """<p>Creates an event trigger, which specifies the rules when to perform action based on customer's ingested data.</p> <p>Each event stream can be associated with only one integration in the same region and AWS account as the event stream. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_trigger_name: <p>The unique name of the event trigger.</p>
-            object_type_name: <p>The unique name of the object type.</p>
-            description: <p>The description of the event trigger.</p>
-            event_trigger_conditions: <p>A list of conditions that determine when an event should trigger the destination.</p>
-            segment_filter: <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
-            intent_filter_definition: <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
-            event_trigger_limits: <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
-            tags: <p>An array of key-value pairs to apply to this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_trigger_name (str): <p>The unique name of the event trigger.</p>
+            object_type_name (str): <p>The unique name of the object type.</p>
+            description (str, optional): <p>The description of the event trigger.</p>
+            event_trigger_conditions (list[capo_customer_profiles.types.event_trigger_condition.EventTriggerCondition]): <p>A list of conditions that determine when an event should trigger the destination.</p>
+            segment_filter (str, optional): <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
+            intent_filter_definition (capo_customer_profiles.types.intent_filter_definition.IntentFilterDefinition, optional): <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+            event_trigger_limits (capo_customer_profiles.types.event_trigger_limits.EventTriggerLimits, optional): <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
+            tags (dict[str, str], optional): <p>An array of key-value pairs to apply to this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1468,12 +1468,12 @@ class CustomerProfilesClient:
         """<p> Creates an integration workflow. An integration workflow is an async process which ingests historic data and sets up an integration for ongoing updates. The supported Amazon AppFlow sources are Salesforce, ServiceNow, and Marketo. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            workflow_type: <p>The type of workflow. The only supported value is APPFLOW_INTEGRATION.</p>
-            integration_config: <p>Configuration data for integration workflow.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. Customer Profiles assumes this role to create resources on your behalf as part of workflow execution.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            workflow_type (capo_customer_profiles.types.workflow_type.WorkflowType): <p>The type of workflow. The only supported value is APPFLOW_INTEGRATION.</p>
+            integration_config (capo_customer_profiles.types.integration_config.IntegrationConfig): <p>Configuration data for integration workflow.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role. Customer Profiles assumes this role to create resources on your behalf as part of workflow execution.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1609,32 +1609,32 @@ class CustomerProfilesClient:
         """<p>Creates a standard profile.</p> <p>A standard profile represents the following attributes for a customer profile in a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            account_number: <p>An account number that you have assigned to the customer.</p>
-            additional_information: <p>Any additional information relevant to the customer’s profile.</p>
-            party_type: <p>The type of profile used to describe the customer.</p>
-            business_name: <p>The name of the customer’s business.</p>
-            first_name: <p>The customer’s first name.</p>
-            middle_name: <p>The customer’s middle name.</p>
-            last_name: <p>The customer’s last name.</p>
-            birth_date: <p>The customer’s birth date. </p>
-            gender: <p>The gender with which the customer identifies. </p>
-            phone_number: <p>The customer’s phone number, which has not been specified as a mobile, home, or business number. </p>
-            mobile_phone_number: <p>The customer’s mobile phone number.</p>
-            home_phone_number: <p>The customer’s home phone number.</p>
-            business_phone_number: <p>The customer’s business phone number.</p>
-            email_address: <p>The customer’s email address, which has not been specified as a personal or business address. </p>
-            personal_email_address: <p>The customer’s personal email address.</p>
-            business_email_address: <p>The customer’s business email address.</p>
-            address: <p>A generic address associated with the customer that is not mailing, shipping, or billing.</p>
-            shipping_address: <p>The customer’s shipping address.</p>
-            mailing_address: <p>The customer’s mailing address.</p>
-            billing_address: <p>The customer’s billing address.</p>
-            attributes: <p>A key value pair of attributes of a customer profile.</p>
-            party_type_string: <p>An alternative to <code>PartyType</code> which accepts any string as input.</p>
-            gender_string: <p>An alternative to <code>Gender</code> which accepts any string as input.</p>
-            profile_type: <p>The type of the profile.</p>
-            engagement_preferences: <p>Object that defines the preferred methods of engagement, per channel.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            account_number (str, optional): <p>An account number that you have assigned to the customer.</p>
+            additional_information (str, optional): <p>Any additional information relevant to the customer’s profile.</p>
+            party_type (capo_customer_profiles.types.party_type.PartyType, optional): <p>The type of profile used to describe the customer.</p>
+            business_name (str, optional): <p>The name of the customer’s business.</p>
+            first_name (str, optional): <p>The customer’s first name.</p>
+            middle_name (str, optional): <p>The customer’s middle name.</p>
+            last_name (str, optional): <p>The customer’s last name.</p>
+            birth_date (str, optional): <p>The customer’s birth date. </p>
+            gender (capo_customer_profiles.types.gender.Gender, optional): <p>The gender with which the customer identifies. </p>
+            phone_number (str, optional): <p>The customer’s phone number, which has not been specified as a mobile, home, or business number. </p>
+            mobile_phone_number (str, optional): <p>The customer’s mobile phone number.</p>
+            home_phone_number (str, optional): <p>The customer’s home phone number.</p>
+            business_phone_number (str, optional): <p>The customer’s business phone number.</p>
+            email_address (str, optional): <p>The customer’s email address, which has not been specified as a personal or business address. </p>
+            personal_email_address (str, optional): <p>The customer’s personal email address.</p>
+            business_email_address (str, optional): <p>The customer’s business email address.</p>
+            address (capo_customer_profiles.types.address.Address, optional): <p>A generic address associated with the customer that is not mailing, shipping, or billing.</p>
+            shipping_address (capo_customer_profiles.types.address.Address, optional): <p>The customer’s shipping address.</p>
+            mailing_address (capo_customer_profiles.types.address.Address, optional): <p>The customer’s mailing address.</p>
+            billing_address (capo_customer_profiles.types.address.Address, optional): <p>The customer’s billing address.</p>
+            attributes (dict[str, str], optional): <p>A key value pair of attributes of a customer profile.</p>
+            party_type_string (str, optional): <p>An alternative to <code>PartyType</code> which accepts any string as input.</p>
+            gender_string (str, optional): <p>An alternative to <code>Gender</code> which accepts any string as input.</p>
+            profile_type (capo_customer_profiles.types.profile_type.ProfileType, optional): <p>The type of the profile.</p>
+            engagement_preferences (capo_customer_profiles.types.engagement_preferences.EngagementPreferences, optional): <p>Object that defines the preferred methods of engagement, per channel.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1755,13 +1755,13 @@ class CustomerProfilesClient:
         """<p>Creates a recommender</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The name of the recommender.</p>
-            recommender_recipe_name: <p>The name of the recommeder recipe.</p>
-            recommender_config: <p>The recommender configuration.</p>
-            description: <p>The description of the domain object type.</p>
-            recommender_schema_name: <p>The name of the recommender schema to use for this recommender. If not specified, the default schema is used.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The name of the recommender.</p>
+            recommender_recipe_name (capo_customer_profiles.types.recommender_recipe_name.RecommenderRecipeName): <p>The name of the recommeder recipe.</p>
+            recommender_config (capo_customer_profiles.types.recommender_config.RecommenderConfig, optional): <p>The recommender configuration.</p>
+            description (str, optional): <p>The description of the domain object type.</p>
+            recommender_schema_name (str, optional): <p>The name of the recommender schema to use for this recommender. If not specified, the default schema is used.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1839,12 +1839,12 @@ class CustomerProfilesClient:
         """<p>Creates a recommender filter. A recommender filter specifies which items to include or exclude from recommendations.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_filter_name: <p>The name of the recommender filter. The name must be unique within the domain.</p>
-            recommender_filter_expression: <p>The filter expression that defines which items to include or exclude from recommendations.</p>
-            recommender_schema_name: <p>The name of the recommender schema to use for this recommender filter. If not specified, the default schema is used.</p>
-            description: <p>A description of the recommender filter.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_filter_name (str): <p>The name of the recommender filter. The name must be unique within the domain.</p>
+            recommender_filter_expression (str): <p>The filter expression that defines which items to include or exclude from recommendations.</p>
+            recommender_schema_name (str, optional): <p>The name of the recommender schema to use for this recommender filter. If not specified, the default schema is used.</p>
+            description (str, optional): <p>A description of the recommender filter.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1914,10 +1914,10 @@ class CustomerProfilesClient:
         """<p>Creates a recommender schema. A recommender schema defines the set of data columns available for training recommenders and filters under a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_schema_name: <p>The name of the recommender schema. The name must be unique within the domain.</p>
-            fields: <p>A map of dataset type to column definitions that specifies which data columns to include in the schema. The <code>_webAnalytics</code> and <code>_catalogItem</code> keys are supported.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_schema_name (str): <p>The name of the recommender schema. The name must be unique within the domain.</p>
+            fields (dict[str, list[capo_customer_profiles.types.recommender_schema_field.RecommenderSchemaField]]): <p>A map of dataset type to column definitions that specifies which data columns to include in the schema. The <code>_webAnalytics</code> and <code>_catalogItem</code> keys are supported.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1985,14 +1985,14 @@ class CustomerProfilesClient:
         """<p>Creates a segment definition associated to the given domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition.</p>
-            display_name: <p>The display name of the segment definition.</p>
-            description: <p>The description of the segment definition.</p>
-            segment_groups: <p>Specifies the base segments and dimensions for a segment definition along with their respective relationship.</p>
-            segment_sql_query: <p>The segment SQL query.</p>
-            segment_sort: <p>The segment sort.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition.</p>
+            display_name (str): <p>The display name of the segment definition.</p>
+            description (str, optional): <p>The description of the segment definition.</p>
+            segment_groups (capo_customer_profiles.types.segment_group.SegmentGroup, optional): <p>Specifies the base segments and dimensions for a segment definition along with their respective relationship.</p>
+            segment_sql_query (str, optional): <p>The segment SQL query.</p>
+            segment_sort (capo_customer_profiles.types.segment_sort.SegmentSort, optional): <p>The segment sort.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2082,9 +2082,9 @@ class CustomerProfilesClient:
         """<p>Creates a segment estimate query.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_query: <p>The segment query for calculating a segment estimate.</p>
-            segment_sql_query: <p>The segment SQL query.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_query (capo_customer_profiles.types.segment_group_structure.SegmentGroupStructure, optional): <p>The segment query for calculating a segment estimate.</p>
+            segment_sql_query (str, optional): <p>The segment SQL query.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2156,12 +2156,12 @@ class CustomerProfilesClient:
         """<p>Triggers a job to export a segment to a specified destination.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The name of the segment definition used in this snapshot request.</p>
-            data_format: <p>The format in which the segment will be exported.</p>
-            encryption_key: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the exported segment.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that allows Customer Profiles service principal to assume the role for conducting KMS and S3 operations.</p>
-            destination_uri: <p>The destination to which the segment will be exported. This field must be provided if the request is not submitted from the Connect Customer Admin Website.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The name of the segment definition used in this snapshot request.</p>
+            data_format (capo_customer_profiles.types.data_format.DataFormat): <p>The format in which the segment will be exported.</p>
+            encryption_key (str, optional): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the exported segment.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role that allows Customer Profiles service principal to assume the role for conducting KMS and S3 operations.</p>
+            destination_uri (str, optional): <p>The destination to which the segment will be exported. This field must be provided if the request is not submitted from the Connect Customer Admin Website.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2224,11 +2224,11 @@ class CustomerProfilesClient:
         """<p>Creates an Upload job to ingest data for segment imports. The metadata is created for the job with the provided field mapping and unique key. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain. Domain should be exists for the upload job to be created. </p>
-            display_name: <p>The unique name of the upload job. Could be a file name to identify the upload job.</p>
-            fields: <p>The mapping between CSV Columns and Profile Object attributes. A map of the name and ObjectType field.</p>
-            unique_key: <p>The unique key columns for de-duping the profiles used to map data to the profile. </p>
-            data_expiry: <p>The expiry duration for the profiles ingested with the job. If not provided, the system default of 2 weeks is used. </p>
+            domain_name (str): <p>The unique name of the domain. Domain should be exists for the upload job to be created. </p>
+            display_name (str): <p>The unique name of the upload job. Could be a file name to identify the upload job.</p>
+            fields (dict[str, capo_customer_profiles.types.object_type_field.ObjectTypeField]): <p>The mapping between CSV Columns and Profile Object attributes. A map of the name and ObjectType field.</p>
+            unique_key (str): <p>The unique key columns for de-duping the profiles used to map data to the profile. </p>
+            data_expiry (int, optional): <p>The expiry duration for the profiles ingested with the job. If not provided, the system default of 2 weeks is used. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2295,8 +2295,8 @@ class CustomerProfilesClient:
         """<p>Deletes an existing calculated attribute definition. Note that deleting a default calculated attribute is possible, however once deleted, you will be unable to undo that action and will need to recreate it on your own using the CreateCalculatedAttributeDefinition API if you want it back.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2346,7 +2346,7 @@ class CustomerProfilesClient:
         """<p>Deletes a specific domain and all of its customer data, such as customer profile attributes and their related objects.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2396,8 +2396,8 @@ class CustomerProfilesClient:
         """<p>Deletes the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            layout_definition_name: <p>The unique name of the layout.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            layout_definition_name (str): <p>The unique name of the layout.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2448,8 +2448,8 @@ class CustomerProfilesClient:
         """<p>Delete a DomainObjectType for the given Domain and ObjectType name.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The unique name of the domain object type.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The unique name of the domain object type.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2500,8 +2500,8 @@ class CustomerProfilesClient:
         """<p>Disables and deletes the specified event stream.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_stream_name: <p>The name of the event stream</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_stream_name (str): <p>The name of the event stream</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2552,8 +2552,8 @@ class CustomerProfilesClient:
         """<p>Disable and deletes the Event Trigger.</p> <note> <p>You cannot delete an Event Trigger with an active Integration associated.</p> </note>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_trigger_name: <p>The unique name of the event trigger.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_trigger_name (str): <p>The unique name of the event trigger.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2604,8 +2604,8 @@ class CustomerProfilesClient:
         """<p>Removes an integration from a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            uri: <p>The URI of the S3 bucket or any other type of data source.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            uri (str): <p>The URI of the S3 bucket or any other type of data source.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2656,8 +2656,8 @@ class CustomerProfilesClient:
         """<p>Deletes the intent definition for an intent domain in a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the Customer Profiles domain.</p>
-            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            domain_name (str): <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain (capo_customer_profiles.types.intent_domain.IntentDomain): <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2708,8 +2708,8 @@ class CustomerProfilesClient:
         """<p>Deletes the standard customer profile and all data pertaining to the profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2762,10 +2762,10 @@ class CustomerProfilesClient:
         """<p>Removes a searchable key from a customer profile.</p>
 
         Args:
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            key_name: <p>A searchable identifier of a customer profile.</p>
-            values: <p>A list of key values.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            key_name (str): <p>A searchable identifier of a customer profile.</p>
+            values (list[str]): <p>A list of key values.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2820,10 +2820,10 @@ class CustomerProfilesClient:
         """<p>Removes an object associated with a profile of a given ProfileObjectType.</p>
 
         Args:
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            profile_object_unique_key: <p>The unique identifier of the profile object generated by the service.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            profile_object_unique_key (str): <p>The unique identifier of the profile object generated by the service.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2876,8 +2876,8 @@ class CustomerProfilesClient:
         """<p>Removes a ProfileObjectType from a specific domain as well as removes all the ProfileObjects of that type. It also disables integrations from this specific ProfileObjectType. In addition, it scrubs all of the fields of the standard profile that were populated from this ProfileObjectType.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2928,8 +2928,8 @@ class CustomerProfilesClient:
         """<p>Deletes a recommender.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The recommender name.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The recommender name.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2980,8 +2980,8 @@ class CustomerProfilesClient:
         """<p>Deletes a recommender filter from a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_filter_name: <p>The name of the recommender filter to delete.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_filter_name (str): <p>The name of the recommender filter to delete.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3032,8 +3032,8 @@ class CustomerProfilesClient:
         """<p>Deletes a recommender schema from a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_schema_name: <p>The name of the recommender schema to delete.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_schema_name (str): <p>The name of the recommender schema to delete.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3084,8 +3084,8 @@ class CustomerProfilesClient:
         """<p>Deletes a segment definition from the domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3136,8 +3136,8 @@ class CustomerProfilesClient:
         """<p>Deletes a segment subscription for membership events. All active event notifications for this segment are stopped. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition. </p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3188,8 +3188,8 @@ class CustomerProfilesClient:
         """<p>Deletes the specified workflow and all its corresponding resources. This is an async process.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            workflow_id: <p>Unique identifier for the workflow.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            workflow_id (str): <p>Unique identifier for the workflow.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3240,8 +3240,8 @@ class CustomerProfilesClient:
         """<p>The process of detecting profile object type mapping by using given objects.</p>
 
         Args:
-            objects: <p>A string that is serialized from a JSON object.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            objects (list[str]): <p>A string that is serialized from a JSON object.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3314,7 +3314,7 @@ class CustomerProfilesClient:
         """<p>Disassociates the Amazon Kinesis data stream configured for segment membership events. All active segment subscriptions delivering events to this stream are eventually stopped. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3368,10 +3368,10 @@ class CustomerProfilesClient:
         """<p>Tests the auto-merging settings of your Identity Resolution Job without merging your data. It randomly selects a sample of matching groups from the existing matching results, and applies the automerging settings that you provided. You can then view the number of profiles in the sample, the number of matches, and the number of profiles identified to be merged. This enables you to evaluate the accuracy of the attributes in your matching list. </p> <p>You can't view which profiles are matched and would be merged.</p> <important> <p>We strongly recommend you use this API to do a dry run of the automerging process before running the Identity Resolution Job. Include <b>at least</b> two matching attributes. If your matching list includes too few attributes (such as only <code>FirstName</code> or only <code>LastName</code>), there may be a large number of matches. This increases the chances of erroneous merges.</p> </important>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            consolidation: <p>A list of matching attributes that represent matching criteria.</p>
-            conflict_resolution: <p>How the auto-merging process should resolve conflicts between different profiles.</p>
-            min_allowed_confidence_score_for_merging: <p>Minimum confidence score required for profiles within a matching group to be merged during the auto-merge process.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            consolidation (capo_customer_profiles.types.consolidation.Consolidation): <p>A list of matching attributes that represent matching criteria.</p>
+            conflict_resolution (capo_customer_profiles.types.conflict_resolution.ConflictResolution): <p>How the auto-merging process should resolve conflicts between different profiles.</p>
+            min_allowed_confidence_score_for_merging (float, optional): <p>Minimum confidence score required for profiles within a matching group to be merged during the auto-merge process.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3427,8 +3427,8 @@ class CustomerProfilesClient:
         """<p>Provides more information on a calculated attribute definition for Customer Profiles.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3492,9 +3492,9 @@ class CustomerProfilesClient:
         """<p>Retrieve a calculated attribute for a customer profile.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3545,7 +3545,7 @@ class CustomerProfilesClient:
         """<p>Returns information about a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3595,8 +3595,8 @@ class CustomerProfilesClient:
         """<p>Gets the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            layout_definition_name: <p>The unique name of the layout.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            layout_definition_name (str): <p>The unique name of the layout.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3657,8 +3657,8 @@ class CustomerProfilesClient:
         """<p>Return a DomainObjectType for the input Domain and ObjectType names. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The unique name of the domain object type.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The unique name of the domain object type.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3719,8 +3719,8 @@ class CustomerProfilesClient:
         """<p>Returns the replica definition of a domain for the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            region: <p>The replica Region of the definition to return.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            region (str): <p>The replica Region of the definition to return.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3773,8 +3773,8 @@ class CustomerProfilesClient:
         """<p>Returns information about the specified event stream in a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_stream_name: <p>The name of the event stream provided during create operations.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_stream_name (str): <p>The name of the event stream provided during create operations.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3825,8 +3825,8 @@ class CustomerProfilesClient:
         """<p>Get a specific Event Trigger from the domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_trigger_name: <p>The unique name of the event trigger.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_trigger_name (str): <p>The unique name of the event trigger.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3887,8 +3887,8 @@ class CustomerProfilesClient:
         """<p>Returns information about an Identity Resolution Job in a specific domain. </p> <p>Identity Resolution Jobs are set up using the Amazon Connect admin console. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/use-identity-resolution.html">Use Identity Resolution to consolidate similar profiles</a>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            job_id: <p>The unique identifier of the Identity Resolution Job.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            job_id (str): <p>The unique identifier of the Identity Resolution Job.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3939,8 +3939,8 @@ class CustomerProfilesClient:
         """<p>Returns an integration for a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            uri: <p>The URI of the S3 bucket or any other type of data source.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            uri (str): <p>The URI of the S3 bucket or any other type of data source.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -3991,8 +3991,8 @@ class CustomerProfilesClient:
         """<p>Returns the intent definition for an intent domain in a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the Customer Profiles domain.</p>
-            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            domain_name (str): <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain (capo_customer_profiles.types.intent_domain.IntentDomain): <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4046,9 +4046,9 @@ class CustomerProfilesClient:
         """<p>Before calling this API, use <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html">CreateDomain</a> or <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomain.html">UpdateDomain</a> to enable identity resolution: set <code>Matching</code> to true.</p> <p>GetMatches returns potentially matching profiles, based on the results of the latest run of a machine learning process. </p> <important> <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p> </important> <p>Amazon Connect uses the following profile attributes to identify matches:</p> <ul> <li> <p>PhoneNumber</p> </li> <li> <p>HomePhoneNumber</p> </li> <li> <p>BusinessPhoneNumber</p> </li> <li> <p>MobilePhoneNumber</p> </li> <li> <p>EmailAddress</p> </li> <li> <p>PersonalEmailAddress</p> </li> <li> <p>BusinessEmailAddress</p> </li> <li> <p>FullName</p> </li> </ul> <p>For example, two or more profiles—with spelling mistakes such as <b>John Doe</b> and <b>Jhn Doe</b>, or different casing email addresses such as <b>JOHN_DOE@ANYCOMPANY.COM</b> and <b>johndoe@anycompany.com</b>, or different phone number formats such as <b>555-010-0000</b> and <b>+1-555-010-0000</b>—can be detected as belonging to the same customer <b>John Doe</b> and merged into a unified profile.</p>
 
         Args:
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4103,9 +4103,9 @@ class CustomerProfilesClient:
         """<p>The GetObjectTypeAttributeValues API delivers statistical insights about attributes within a specific object type, but is exclusively available for domains with data store enabled. This API performs daily calculations to provide statistical information about your attribute values, helping you understand patterns and trends in your data. The statistical calculations are performed once per day, providing a consistent snapshot of your attribute data characteristics.</p> <note> <p>You'll receive null values in two scenarios: </p> <p>During the first period after enabling data vault (unless a calculation cycle occurs, which happens once daily).</p> <p>For attributes that don't contain numeric values. </p> </note>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The unique name of the domain object type.</p>
-            attribute_name: <p>The attribute name.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The unique name of the domain object type.</p>
+            attribute_name (str): <p>The attribute name.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4158,9 +4158,9 @@ class CustomerProfilesClient:
         """<p>Returns a history record for a specific profile, for a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain for which to return a profile history record.</p>
-            profile_id: <p>The unique identifier of the profile for which to return a history record.</p>
-            id: <p>The unique identifier of the profile history record to return.</p>
+            domain_name (str): <p>The unique name of the domain for which to return a profile history record.</p>
+            profile_id (str): <p>The unique identifier of the profile for which to return a history record.</p>
+            id (str): <p>The unique identifier of the profile history record to return.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4222,8 +4222,8 @@ class CustomerProfilesClient:
         """<p>Returns the object types for a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4283,7 +4283,7 @@ class CustomerProfilesClient:
         """<p>Returns the template information for a specific object type.</p> <p>A template is a predefined ProfileObjectType, such as “Salesforce-Account” or “Salesforce-Contact.” When a user sends a ProfileObject, using the PutProfileObject API, with an ObjectTypeName that matches one of the TemplateIds, it uses the mappings from the template.</p>
 
         Args:
-            template_id: <p>A unique identifier for the object template.</p>
+            template_id (str): <p>A unique identifier for the object template.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4367,16 +4367,16 @@ class CustomerProfilesClient:
         """<p>Fetches the recommendations for a profile in the input Customer Profiles domain. Fetches all the profile recommendations </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            profile_id: <p>The unique identifier of the profile for which to retrieve recommendations.</p>
-            recommender_name: <p>The unique name of the recommender.</p>
-            context: <p>The contextual metadata used to provide dynamic runtime information to tailor recommendations.</p>
-            recommender_filters: <p>A list of filters to apply to the returned recommendations. Filters define criteria for including or excluding items from the recommendation results.</p>
-            recommender_promotional_filters: <p>A list of promotional filters to apply to the recommendations. Promotional filters allow you to promote specific items within a configurable subset of recommendation results.</p>
-            candidate_ids: <p>A list of item IDs to rank for the user. Use this when you want to re-rank a specific set of items rather than getting recommendations from the full item catalog. Required for personalized-ranking use cases.</p>
-            max_results: <p>The maximum number of recommendations to return. The default value is 10.</p>
-            metadata_config: <p>Configuration for including item metadata in the recommendation response. Use this to specify which metadata columns to return alongside recommended items.</p>
-            diversity_config: <p>Runtime diversity configuration for this request. Enables diversity-aware recommendations and optionally supplies values for placeholder-based diversity caps configured on the recommender.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of the profile for which to retrieve recommendations.</p>
+            recommender_name (str): <p>The unique name of the recommender.</p>
+            context (dict[str, str], optional): <p>The contextual metadata used to provide dynamic runtime information to tailor recommendations.</p>
+            recommender_filters (list[capo_customer_profiles.types.recommender_filter.RecommenderFilter], optional): <p>A list of filters to apply to the returned recommendations. Filters define criteria for including or excluding items from the recommendation results.</p>
+            recommender_promotional_filters (list[capo_customer_profiles.types.recommender_promotional_filter.RecommenderPromotionalFilter], optional): <p>A list of promotional filters to apply to the recommendations. Promotional filters allow you to promote specific items within a configurable subset of recommendation results.</p>
+            candidate_ids (list[str], optional): <p>A list of item IDs to rank for the user. Use this when you want to re-rank a specific set of items rather than getting recommendations from the full item catalog. Required for personalized-ranking use cases.</p>
+            max_results (int, optional): <p>The maximum number of recommendations to return. The default value is 10.</p>
+            metadata_config (capo_customer_profiles.types.metadata_config.MetadataConfig, optional): <p>Configuration for including item metadata in the recommendation response. Use this to specify which metadata columns to return alongside recommended items.</p>
+            diversity_config (capo_customer_profiles.types.recommendation_diversity_config.RecommendationDiversityConfig, optional): <p>Runtime diversity configuration for this request. Enables diversity-aware recommendations and optionally supplies values for placeholder-based diversity caps configured on the recommender.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4468,9 +4468,9 @@ class CustomerProfilesClient:
         """<p>Retrieves a recommender.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The name of the recommender.</p>
-            training_metrics_count: <p>The number of training metrics to retrieve for the recommender.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The name of the recommender.</p>
+            training_metrics_count (int, optional): <p>The number of training metrics to retrieve for the recommender.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4535,8 +4535,8 @@ class CustomerProfilesClient:
         """<p>Retrieves information about a specific recommender filter in a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_filter_name: <p>The name of the recommender filter to retrieve.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_filter_name (str): <p>The name of the recommender filter to retrieve.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4597,8 +4597,8 @@ class CustomerProfilesClient:
         """<p>Retrieves information about a specific recommender schema in a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_schema_name: <p>The name of the recommender schema to retrieve.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_schema_name (str): <p>The name of the recommender schema to retrieve.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4649,8 +4649,8 @@ class CustomerProfilesClient:
         """<p>Gets a segment definition from the domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4711,8 +4711,8 @@ class CustomerProfilesClient:
         """<p>Gets the result of a segment estimate query.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            estimate_id: <p>The query Id passed by a previous <code>CreateSegmentEstimate</code> operation.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            estimate_id (str): <p>The query Id passed by a previous <code>CreateSegmentEstimate</code> operation.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4764,9 +4764,9 @@ class CustomerProfilesClient:
         """<p>Determines if the given profiles are within a segment.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The Id of the wanted segment. Needs to be a valid, and existing segment Id.</p>
-            profile_ids: <p>The list of profile IDs to query for.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The Id of the wanted segment. Needs to be a valid, and existing segment Id.</p>
+            profile_ids (list[str]): <p>The list of profile IDs to query for.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4829,9 +4829,9 @@ class CustomerProfilesClient:
         """<p>Retrieve the latest status of a segment snapshot.</p>
 
         Args:
-            domain_name: <p>The unique identifier of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition.</p>
-            snapshot_id: <p>The unique identifier of the segment snapshot.</p>
+            domain_name (str): <p>The unique identifier of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition.</p>
+            snapshot_id (str): <p>The unique identifier of the segment snapshot.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4883,8 +4883,8 @@ class CustomerProfilesClient:
         """<p>Returns the current subscription configuration, execution schedule, and status for segment membership events. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition. </p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -4941,12 +4941,12 @@ class CustomerProfilesClient:
         """<p>Returns a set of profiles that belong to the same matching group using the <code>matchId</code> or <code>profileId</code>. You can also specify the type of matching that you want for finding similar profiles using either <code>RULE_BASED_MATCHING</code> or <code>ML_BASED_MATCHING</code>.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous <code>GetSimilarProfiles</code> API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            match_type: <p>Specify the type of matching to get similar profiles for.</p>
-            search_key: <p>The string indicating the search key to be used.</p>
-            search_value: <p>The string based on <code>SearchKey</code> to be searched for similar profiles.</p>
+            next_token (str, optional): <p>The pagination token from the previous <code>GetSimilarProfiles</code> API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            match_type (capo_customer_profiles.types.match_type.MatchType): <p>Specify the type of matching to get similar profiles for.</p>
+            search_key (str): <p>The string indicating the search key to be used.</p>
+            search_value (str): <p>The string based on <code>SearchKey</code> to be searched for similar profiles.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5034,7 +5034,7 @@ class CustomerProfilesClient:
         """<p>Returns information about the segment membership event stream configured for a specific domain, including the stream state and associated segments. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5084,8 +5084,8 @@ class CustomerProfilesClient:
         """<p>This API retrieves the details of a specific upload job. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain containing the upload job. </p>
-            job_id: <p>The unique identifier of the upload job to retrieve. </p>
+            domain_name (str): <p>The unique name of the domain containing the upload job. </p>
+            job_id (str): <p>The unique identifier of the upload job to retrieve. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5148,8 +5148,8 @@ class CustomerProfilesClient:
         """<p>This API retrieves the pre-signed URL and client token for uploading the file associated with the upload job. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain containing the upload job. </p>
-            job_id: <p>The unique identifier of the upload job to retrieve the upload path for. This is generated from the CreateUploadJob API. </p>
+            domain_name (str): <p>The unique name of the domain containing the upload job. </p>
+            job_id (str): <p>The unique identifier of the upload job to retrieve the upload path for. This is generated from the CreateUploadJob API. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5200,8 +5200,8 @@ class CustomerProfilesClient:
         """<p>Get details of specified workflow.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            workflow_id: <p>Unique identifier for the workflow.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            workflow_id (str): <p>Unique identifier for the workflow.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5256,10 +5256,10 @@ class CustomerProfilesClient:
         """<p>Get granular list of steps in workflow.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            workflow_id: <p>Unique identifier for the workflow.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            workflow_id (str): <p>Unique identifier for the workflow.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5320,10 +5320,10 @@ class CustomerProfilesClient:
         """<p>Lists all of the integrations associated to a specific URI in the AWS account.</p>
 
         Args:
-            uri: <p>The URI of the S3 bucket or any other type of data source.</p>
-            next_token: <p>The pagination token from the previous ListAccountIntegrations API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            include_hidden: <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
+            uri (str): <p>The URI of the S3 bucket or any other type of data source.</p>
+            next_token (str, optional): <p>The pagination token from the previous ListAccountIntegrations API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            include_hidden (bool, optional): <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5382,9 +5382,9 @@ class CustomerProfilesClient:
         """<p>Lists calculated attribute definitions for Customer Profiles</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>The pagination token from the previous call to ListCalculatedAttributeDefinitions.</p>
-            max_results: <p>The maximum number of calculated attribute definitions returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The pagination token from the previous call to ListCalculatedAttributeDefinitions.</p>
+            max_results (int, optional): <p>The maximum number of calculated attribute definitions returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5454,10 +5454,10 @@ class CustomerProfilesClient:
         """<p>Retrieve a list of calculated attributes for a customer profile.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous call to ListCalculatedAttributesForProfile.</p>
-            max_results: <p>The maximum number of calculated attributes returned per page.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            profile_id: <p>The unique identifier of a customer profile.</p>
+            next_token (str, optional): <p>The pagination token from the previous call to ListCalculatedAttributesForProfile.</p>
+            max_results (int, optional): <p>The maximum number of calculated attributes returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5515,9 +5515,9 @@ class CustomerProfilesClient:
         """<p>Lists the existing layouts that can be used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5610,9 +5610,9 @@ class CustomerProfilesClient:
         """<p>List all DomainObjectType(s) in a Customer Profiles domain. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            max_results: <p>The maximum number of domain object types returned per page.</p>
-            next_token: <p>The pagination token from the previous call to ListDomainObjectTypes.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            max_results (int, optional): <p>The maximum number of domain object types returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous call to ListDomainObjectTypes.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5705,9 +5705,9 @@ class CustomerProfilesClient:
         """<p>Returns the replica definitions of a domain.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5789,8 +5789,8 @@ class CustomerProfilesClient:
         """<p>Returns a list of all the domains for an AWS account that have been created.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous ListDomain API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous ListDomain API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5845,9 +5845,9 @@ class CustomerProfilesClient:
         """<p>Returns a list of all the event streams in a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -5932,9 +5932,9 @@ class CustomerProfilesClient:
         """<p>List all Event Triggers under a domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>The pagination token to use with ListEventTriggers.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The pagination token to use with ListEventTriggers.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6027,9 +6027,9 @@ class CustomerProfilesClient:
         """<p>Lists all of the Identity Resolution Jobs in your domain. The response sorts the list by <code>JobStartTime</code>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6089,10 +6089,10 @@ class CustomerProfilesClient:
         """<p>Lists all of the integrations in your domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>The pagination token from the previous ListIntegrations API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            include_hidden: <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The pagination token from the previous ListIntegrations API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            include_hidden (bool, optional): <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6153,9 +6153,9 @@ class CustomerProfilesClient:
         """<p>Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.</p>
 
         Args:
-            intent_domain: <p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>
-            max_results: <p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            intent_domain (capo_customer_profiles.types.intent_domain.IntentDomain, optional): <p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6240,10 +6240,10 @@ class CustomerProfilesClient:
         """<p>Fetch the possible attribute values given the attribute name.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous call. </p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            domain_name: <p>The unique identifier of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
+            next_token (str, optional): <p>The pagination token from the previous call. </p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique identifier of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6331,11 +6331,11 @@ class CustomerProfilesClient:
         """<p>The ListObjectTypeAttributeValues API provides access to the most recent distinct values for any specified attribute, making it valuable for real-time data validation and consistency checks within your object types. This API works across domain, supporting both custom and standard object types. The API accepts the object type name, attribute name, and domain name as input parameters and returns values up to the storage limit of approximately 350KB.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous call.</p>
-            max_results: <p>The maximum number of objects returned per page. Valid Range: Minimum value of 1. Maximum value of 100. If not provided default as 100.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The unique name of the domain object type.</p>
-            attribute_name: <p>The attribute name.</p>
+            next_token (str, optional): <p>The pagination token from the previous call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page. Valid Range: Minimum value of 1. Maximum value of 100. If not provided default as 100.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The unique name of the domain object type.</p>
+            attribute_name (str): <p>The attribute name.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6403,8 +6403,8 @@ class CustomerProfilesClient:
         """<p>Fetch the possible attribute values given the attribute name.</p>
 
         Args:
-            domain_name: <p>The unique identifier of the domain.</p>
-            attribute_name: <p>The attribute name.</p>
+            domain_name (str): <p>The unique identifier of the domain.</p>
+            attribute_name (str): <p>The attribute name.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6468,13 +6468,13 @@ class CustomerProfilesClient:
         """<p>Returns a list of history records for a specific profile, for a specific domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain for which to return profile history records.</p>
-            profile_id: <p>The identifier of the profile to be taken.</p>
-            object_type_name: <p>Applies a filter to include profile history records only with the specified <code>ObjectTypeName</code> value in the response.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
-            action_type: <p>Applies a filter to include profile history records only with the specified <code>ActionType</code> value in the response.</p>
-            performed_by: <p>Applies a filter to include profile history records only with the specified <code>PerformedBy</code> value in the response. The <code>PerformedBy</code> value can be the Amazon Resource Name (ARN) of the person or service principal who performed the action.</p>
+            domain_name (str): <p>The unique name of the domain for which to return profile history records.</p>
+            profile_id (str): <p>The identifier of the profile to be taken.</p>
+            object_type_name (str, optional): <p>Applies a filter to include profile history records only with the specified <code>ObjectTypeName</code> value in the response.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
+            action_type (capo_customer_profiles.types.action_type.ActionType, optional): <p>Applies a filter to include profile history records only with the specified <code>ActionType</code> value in the response.</p>
+            performed_by (str, optional): <p>Applies a filter to include profile history records only with the specified <code>PerformedBy</code> value in the response. The <code>PerformedBy</code> value can be the Amazon Resource Name (ARN) of the person or service principal who performed the action.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6543,12 +6543,12 @@ class CustomerProfilesClient:
         """<p>Returns a list of objects associated with a profile of a given ProfileObjectType.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous call to ListProfileObjects.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            object_filter: <p>Applies a filter to the response to include profile objects with the specified index values.</p>
+            next_token (str, optional): <p>The pagination token from the previous call to ListProfileObjects.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            object_filter (capo_customer_profiles.types.object_filter.ObjectFilter, optional): <p>Applies a filter to the response to include profile objects with the specified index values.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6619,9 +6619,9 @@ class CustomerProfilesClient:
         """<p>Lists all of the templates available within the service.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            next_token: <p>Identifies the next page of results to return.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>Identifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6687,8 +6687,8 @@ class CustomerProfilesClient:
         """<p>Lists all of the template information for object types.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous ListObjectTypeTemplates API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous ListObjectTypeTemplates API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6743,9 +6743,9 @@ class CustomerProfilesClient:
         """<p>Returns a list of recommender filters in the specified domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            max_results: <p>The maximum number of recommender filters to return in the response. The default value is 100.</p>
-            next_token: <p>A token received from a previous ListRecommenderFilters call to retrieve the next page of results.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            max_results (int, optional): <p>The maximum number of recommender filters to return in the response. The default value is 100.</p>
+            next_token (str, optional): <p>A token received from a previous ListRecommenderFilters call to retrieve the next page of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6837,8 +6837,8 @@ class CustomerProfilesClient:
         """<p>Returns a list of available recommender recipes that can be used to create recommenders.</p>
 
         Args:
-            max_results: <p>The maximum number of recommender recipes to return in the response. The default value is 100.</p>
-            next_token: <p>A token received from a previous ListRecommenderRecipes call to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of recommender recipes to return in the response. The default value is 100.</p>
+            next_token (str, optional): <p>A token received from a previous ListRecommenderRecipes call to retrieve the next page of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -6916,9 +6916,9 @@ class CustomerProfilesClient:
         """<p>Returns a list of recommenders in the specified domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            max_results: <p>The maximum number of recommenders to return in the response. The default value is 100.</p>
-            next_token: <p>A token received from a previous ListRecommenders call to retrieve the next page of results.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            max_results (int, optional): <p>The maximum number of recommenders to return in the response. The default value is 100.</p>
+            next_token (str, optional): <p>A token received from a previous ListRecommenders call to retrieve the next page of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7013,9 +7013,9 @@ class CustomerProfilesClient:
         """<p>Returns a list of recommender schemas in the specified domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            max_results: <p>The maximum number of recommender schemas to return in the response. The default value is 100.</p>
-            next_token: <p>A token received from a previous ListRecommenderSchemas call to retrieve the next page of results.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            max_results (int, optional): <p>The maximum number of recommender schemas to return in the response. The default value is 100.</p>
+            next_token (str, optional): <p>A token received from a previous ListRecommenderSchemas call to retrieve the next page of results.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7098,9 +7098,9 @@ class CustomerProfilesClient:
         """<p>Returns a set of <code>MatchIds</code> that belong to the given domain.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous <code>ListRuleBasedMatches</code> API call.</p>
-            max_results: <p>The maximum number of <code>MatchIds</code> returned per page.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            next_token (str, optional): <p>The pagination token from the previous <code>ListRuleBasedMatches</code> API call.</p>
+            max_results (int, optional): <p>The maximum number of <code>MatchIds</code> returned per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7183,9 +7183,9 @@ class CustomerProfilesClient:
         """<p>Lists all segment definitions under a domain.</p>
 
         Args:
-            domain_name: <p>The unique identifier of the domain.</p>
-            max_results: <p>The maximum number of objects returned per page.</p>
-            next_token: <p>The pagination token from the previous call. </p>
+            domain_name (str): <p>The unique identifier of the domain.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p>
+            next_token (str, optional): <p>The pagination token from the previous call. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7279,10 +7279,10 @@ class CustomerProfilesClient:
         """<p>Returns the most recent membership events for a segment. Each event represents a profile that entered or exited the segment. </p> <p>This operation is paginated. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition. </p>
-            max_results: <p>The maximum number of events to return per page. </p>
-            next_token: <p>The pagination token from the previous call to retrieve the next page of results. </p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition. </p>
+            max_results (int, optional): <p>The maximum number of events to return per page. </p>
+            next_token (str, optional): <p>The pagination token from the previous call to retrieve the next page of results. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7364,7 +7364,7 @@ class CustomerProfilesClient:
         """<p>Displays the tags associated with an Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource for which you want to view tags.</p>
+            resource_arn (str): <p>The ARN of the resource for which you want to view tags.</p>
 
         Raises:
             capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7417,9 +7417,9 @@ class CustomerProfilesClient:
         """<p>This API retrieves a list of upload jobs for the specified domain. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain to list upload jobs for. </p>
-            max_results: <p>The maximum number of upload jobs to return per page. </p>
-            next_token: <p>The pagination token from the previous call to retrieve the next page of results. </p>
+            domain_name (str): <p>The unique name of the domain to list upload jobs for. </p>
+            max_results (int, optional): <p>The maximum number of upload jobs to return per page. </p>
+            next_token (str, optional): <p>The pagination token from the previous call to retrieve the next page of results. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7512,13 +7512,13 @@ class CustomerProfilesClient:
         """<p>Query to list all workflows.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            workflow_type: <p>The type of workflow. The only supported value is APPFLOW_INTEGRATION.</p>
-            status: <p>Status of workflow execution.</p>
-            query_start_date: <p>Retrieve workflows started after timestamp.</p>
-            query_end_date: <p>Retrieve workflows ended after timestamp.</p>
-            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return per page.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            workflow_type (capo_customer_profiles.types.workflow_type.WorkflowType, optional): <p>The type of workflow. The only supported value is APPFLOW_INTEGRATION.</p>
+            status (capo_customer_profiles.types.status.Status, optional): <p>Status of workflow execution.</p>
+            query_start_date (datetime.datetime, optional): <p>Retrieve workflows started after timestamp.</p>
+            query_end_date (datetime.datetime, optional): <p>Retrieve workflows ended after timestamp.</p>
+            next_token (str, optional): <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return per page.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7584,10 +7584,10 @@ class CustomerProfilesClient:
         """<p>Runs an AWS Lambda job that does the following:</p> <ol> <li> <p>All the profileKeys in the <code>ProfileToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>All the objects in the <code>ProfileToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>All the <code>ProfileToBeMerged</code> will be deleted at the end.</p> </li> <li> <p>All the profileKeys in the <code>ProfileIdsToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>Standard fields are merged as follows:</p> <ol> <li> <p>Fields are always "union"-ed if there are no conflicts in standard fields or attributeKeys.</p> </li> <li> <p>When there are conflicting fields:</p> <ol> <li> <p>If no <code>SourceProfileIds</code> entry is specified, the main Profile value is always taken. </p> </li> <li> <p>If a <code>SourceProfileIds</code> entry is specified, the specified profileId is always taken, even if it is a NULL value.</p> </li> </ol> </li> </ol> </li> </ol> <p>You can use MergeProfiles together with <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a>, which returns potentially matching profiles, or use it with the results of another matching system. After profiles have been merged, they cannot be separated (unmerged).</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            main_profile_id: <p>The identifier of the profile to be taken.</p>
-            profile_ids_to_be_merged: <p>The identifier of the profile to be merged into MainProfileId.</p>
-            field_source_profile_ids: <p>The identifiers of the fields in the profile that has the information you want to apply to the merge. For example, say you want to merge EmailAddress from Profile1 into MainProfile. This would be the identifier of the EmailAddress field in Profile1. </p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            main_profile_id (str): <p>The identifier of the profile to be taken.</p>
+            profile_ids_to_be_merged (list[str]): <p>The identifier of the profile to be merged into MainProfileId.</p>
+            field_source_profile_ids (capo_customer_profiles.types.field_source_profile_ids.FieldSourceProfileIds, optional): <p>The identifiers of the fields in the profile that has the information you want to apply to the merge. For example, say you want to merge EmailAddress from Profile1 into MainProfile. This would be the identifier of the EmailAddress field in Profile1. </p>
 
         Raises:
             capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7648,12 +7648,12 @@ class CustomerProfilesClient:
         """<p>Create/Update a DomainObjectType in a Customer Profiles domain. To create a new DomainObjectType, Data Store needs to be enabled on the Domain.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The unique name of the domain object type.</p>
-            description: <p>The description of the domain object type.</p>
-            encryption_key: <p>The customer provided KMS key used to encrypt this type of domain object.</p>
-            fields: <p>A map of field names to their corresponding domain object type field definitions.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The unique name of the domain object type.</p>
+            description (str, optional): <p>The description of the domain object type.</p>
+            encryption_key (str, optional): <p>The customer provided KMS key used to encrypt this type of domain object.</p>
+            fields (dict[str, capo_customer_profiles.types.domain_object_type_field.DomainObjectTypeField]): <p>A map of field names to their corresponding domain object type field definitions.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7749,15 +7749,15 @@ class CustomerProfilesClient:
         """<p>Adds an integration between the service and a third-party service, which includes Amazon AppFlow and Amazon Connect.</p> <p>An integration can belong to only one domain.</p> <p>To add or remove tags on an existing Integration, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html"> TagResource </a>/<a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html"> UntagResource</a>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            uri: <p>The URI of the S3 bucket or any other type of data source.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            object_type_names: <p>A map in which each key is an event type from an external application such as Segment or Shopify, and each value is an <code>ObjectTypeName</code> (template) used to ingest the event. It supports the following event types: <code>SegmentIdentify</code>, <code>ShopifyCreateCustomers</code>, <code>ShopifyUpdateCustomers</code>, <code>ShopifyCreateDraftOrders</code>, <code>ShopifyUpdateDraftOrders</code>, <code>ShopifyCreateOrders</code>, and <code>ShopifyUpdatedOrders</code>.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
-            flow_definition: <p>The configuration that controls how Customer Profiles retrieves data from the source.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role. The Integration uses this role to make Customer Profiles requests on your behalf.</p>
-            event_trigger_names: <p>A list of unique names for active event triggers associated with the integration.</p>
-            scope: <p>Specifies whether the integration applies to profile level data (associated with profiles) or domain level data (not associated with any specific profile). The default value is PROFILE.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            uri (str, optional): <p>The URI of the S3 bucket or any other type of data source.</p>
+            object_type_name (str, optional): <p>The name of the profile object type.</p>
+            object_type_names (dict[str, str], optional): <p>A map in which each key is an event type from an external application such as Segment or Shopify, and each value is an <code>ObjectTypeName</code> (template) used to ingest the event. It supports the following event types: <code>SegmentIdentify</code>, <code>ShopifyCreateCustomers</code>, <code>ShopifyUpdateCustomers</code>, <code>ShopifyCreateDraftOrders</code>, <code>ShopifyUpdateDraftOrders</code>, <code>ShopifyCreateOrders</code>, and <code>ShopifyUpdatedOrders</code>.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
+            flow_definition (capo_customer_profiles.types.flow_definition.FlowDefinition, optional): <p>The configuration that controls how Customer Profiles retrieves data from the source.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role. The Integration uses this role to make Customer Profiles requests on your behalf.</p>
+            event_trigger_names (list[str], optional): <p>A list of unique names for active event triggers associated with the integration.</p>
+            scope (capo_customer_profiles.types.scope.Scope, optional): <p>Specifies whether the integration applies to profile level data (associated with profiles) or domain level data (not associated with any specific profile). The default value is PROFILE.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7837,10 +7837,10 @@ class CustomerProfilesClient:
         """<p>Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep.</p> <p>To add or remove tags on an existing intent definition, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p>
 
         Args:
-            domain_name: <p>The unique name of the Customer Profiles domain.</p>
-            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
-            intents: <p>A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a <code>BadRequestException</code>.</p>
+            domain_name (str): <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain (capo_customer_profiles.types.intent_domain.IntentDomain): <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            intents (list[capo_customer_profiles.types.intent_config.IntentConfig]): <p>A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a <code>BadRequestException</code>.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7895,9 +7895,9 @@ class CustomerProfilesClient:
         """<p>Adds additional objects to customer profiles of a given ObjectType.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>
 
         Args:
-            object_type_name: <p>The name of the profile object type.</p>
-            object: <p>A string that is serialized from a JSON object.</p>
-            domain_name: <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            object (str): <p>A string that is serialized from a JSON object.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -7982,19 +7982,19 @@ class CustomerProfilesClient:
         """<p>Defines a ProfileObjectType.</p> <p>To add or remove tags on an existing ObjectType, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html"> TagResource</a>/<a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            object_type_name: <p>The name of the profile object type.</p>
-            description: <p>Description of the profile object type.</p>
-            template_id: <p>A unique identifier for the object template. For some attributes in the request, the service will use the default value from the object template when TemplateId is present. If these attributes are present in the request, the service may return a <code>BadRequestException</code>. These attributes include: AllowProfileCreation, SourceLastUpdatedTimestampFormat, Fields, and Keys. For example, if AllowProfileCreation is set to true when TemplateId is set, the service may return a <code>BadRequestException</code>.</p>
-            expiration_days: <p>The number of days until the data in the object expires.</p>
-            encryption_key: <p>The customer-provided key to encrypt the profile object that will be created in this profile object type.</p>
-            allow_profile_creation: <p>Indicates whether a profile should be created when data is received if one doesn’t exist for an object of this type. The default is <code>FALSE</code>. If the AllowProfileCreation flag is set to <code>FALSE</code>, then the service tries to fetch a standard profile and associate this object with the profile. If it is set to <code>TRUE</code>, and if no match is found, then the service creates a new standard profile.</p>
-            source_last_updated_timestamp_format: <p>The format of your <code>sourceLastUpdatedTimestamp</code> that was previously set up. </p>
-            max_profile_object_count: <p>The amount of profile object max count assigned to the object type</p>
-            source_priority: <p>An integer that determines the priority of this object type when data from multiple sources is ingested. Lower values take priority. Object types without a specified source priority default to the lowest priority.</p>
-            fields: <p>A map of the name and ObjectType field.</p>
-            keys: <p>A list of unique keys that can be used to map data to the profile.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            object_type_name (str): <p>The name of the profile object type.</p>
+            description (str): <p>Description of the profile object type.</p>
+            template_id (str, optional): <p>A unique identifier for the object template. For some attributes in the request, the service will use the default value from the object template when TemplateId is present. If these attributes are present in the request, the service may return a <code>BadRequestException</code>. These attributes include: AllowProfileCreation, SourceLastUpdatedTimestampFormat, Fields, and Keys. For example, if AllowProfileCreation is set to true when TemplateId is set, the service may return a <code>BadRequestException</code>.</p>
+            expiration_days (int, optional): <p>The number of days until the data in the object expires.</p>
+            encryption_key (str, optional): <p>The customer-provided key to encrypt the profile object that will be created in this profile object type.</p>
+            allow_profile_creation (bool, optional): <p>Indicates whether a profile should be created when data is received if one doesn’t exist for an object of this type. The default is <code>FALSE</code>. If the AllowProfileCreation flag is set to <code>FALSE</code>, then the service tries to fetch a standard profile and associate this object with the profile. If it is set to <code>TRUE</code>, and if no match is found, then the service creates a new standard profile.</p>
+            source_last_updated_timestamp_format (str, optional): <p>The format of your <code>sourceLastUpdatedTimestamp</code> that was previously set up. </p>
+            max_profile_object_count (int, optional): <p>The amount of profile object max count assigned to the object type</p>
+            source_priority (int, optional): <p>An integer that determines the priority of this object type when data from multiple sources is ingested. Lower values take priority. Object types without a specified source priority default to the lowest priority.</p>
+            fields (dict[str, capo_customer_profiles.types.object_type_field.ObjectTypeField], optional): <p>A map of the name and ObjectType field.</p>
+            keys (dict[str, list[capo_customer_profiles.types.object_type_key.ObjectTypeKey]], optional): <p>A list of unique keys that can be used to map data to the profile.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8094,9 +8094,9 @@ class CustomerProfilesClient:
         """<p>Creates or updates a segment subscription for membership events. When a subscription is created, an initial snapshot is taken and the system begins monitoring for membership changes. </p> <p>You can optionally set a schedule configuration interval to control how often membership snapshots are run. The interval can be from 1 to 24 hours. If not set, the interval defaults to 24 hours. Scheduled snapshots run on a best-effort basis. If a scheduled snapshot takes longer than the configured interval, the next scheduled run does not start until the in-progress snapshot completes, so a run might be delayed or skipped and is not guaranteed to occur at exactly the requested time. </p> <p>For Classic segments, membership events are generated from these scheduled snapshots and also in near real-time as profile attribute changes occur. For SQL segments, membership events are generated only from the scheduled snapshots. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            segment_definition_name: <p>The unique name of the segment definition. </p>
-            schedule_configuration: <p>The optional schedule configuration that controls how often membership snapshots are run. If not provided, the subscription defaults to a 24-hour interval. </p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            segment_definition_name (str): <p>The unique name of the segment definition. </p>
+            schedule_configuration (capo_customer_profiles.types.schedule_configuration.ScheduleConfiguration, optional): <p>The optional schedule configuration that controls how often membership snapshots are run. If not provided, the subscription defaults to a 24-hour interval. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8160,13 +8160,13 @@ class CustomerProfilesClient:
         """<p>Searches for profiles within a specific domain using one or more predefined search keys (e.g., _fullName, _phone, _email, _account, etc.) and/or custom-defined search keys. A search key is a data type pair that consists of a <code>KeyName</code> and <code>Values</code> list.</p> <p>This operation supports searching for profiles with a minimum of 1 key-value(s) pair and up to 5 key-value(s) pairs using either <code>AND</code> or <code>OR</code> logic.</p>
 
         Args:
-            next_token: <p>The pagination token from the previous SearchProfiles API call.</p>
-            max_results: <p>The maximum number of objects returned per page.</p> <p>The default is 20 if this parameter is not included in the request.</p>
-            domain_name: <p>The unique name of the domain.</p>
-            key_name: <p>A searchable identifier of a customer profile. The predefined keys you can use to search include: _account, _profileId, _assetId, _caseId, _orderId, _fullName, _phone, _email, _ctrContactId, _marketoLeadId, _salesforceAccountId, _salesforceContactId, _salesforceAssetId, _zendeskUserId, _zendeskExternalId, _zendeskTicketId, _serviceNowSystemId, _serviceNowIncidentId, _segmentUserId, _shopifyCustomerId, _shopifyOrderId.</p>
-            values: <p>A list of key values.</p>
-            additional_search_keys: <p>A list of <code>AdditionalSearchKey</code> objects that are each searchable identifiers of a profile. Each <code>AdditionalSearchKey</code> object contains a <code>KeyName</code> and a list of <code>Values</code> associated with that specific key (i.e., a key-value(s) pair). These additional search keys will be used in conjunction with the <code>LogicalOperator</code> and the required <code>KeyName</code> and <code>Values</code> parameters to search for profiles that satisfy the search criteria. </p>
-            logical_operator: <p>Relationship between all specified search keys that will be used to search for profiles. This includes the required <code>KeyName</code> and <code>Values</code> parameters as well as any key-value(s) pairs specified in the <code>AdditionalSearchKeys</code> list.</p> <p>This parameter influences which profiles will be returned in the response in the following manner:</p> <ul> <li> <p> <code>AND</code> - The response only includes profiles that match all of the search keys.</p> </li> <li> <p> <code>OR</code> - The response includes profiles that match at least one of the search keys.</p> </li> </ul> <p>The <code>OR</code> relationship is the default behavior if this parameter is not included in the request.</p>
+            next_token (str, optional): <p>The pagination token from the previous SearchProfiles API call.</p>
+            max_results (int, optional): <p>The maximum number of objects returned per page.</p> <p>The default is 20 if this parameter is not included in the request.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            key_name (str): <p>A searchable identifier of a customer profile. The predefined keys you can use to search include: _account, _profileId, _assetId, _caseId, _orderId, _fullName, _phone, _email, _ctrContactId, _marketoLeadId, _salesforceAccountId, _salesforceContactId, _salesforceAssetId, _zendeskUserId, _zendeskExternalId, _zendeskTicketId, _serviceNowSystemId, _serviceNowIncidentId, _segmentUserId, _shopifyCustomerId, _shopifyOrderId.</p>
+            values (list[str]): <p>A list of key values.</p>
+            additional_search_keys (list[capo_customer_profiles.types.additional_search_key.AdditionalSearchKey], optional): <p>A list of <code>AdditionalSearchKey</code> objects that are each searchable identifiers of a profile. Each <code>AdditionalSearchKey</code> object contains a <code>KeyName</code> and a list of <code>Values</code> associated with that specific key (i.e., a key-value(s) pair). These additional search keys will be used in conjunction with the <code>LogicalOperator</code> and the required <code>KeyName</code> and <code>Values</code> parameters to search for profiles that satisfy the search criteria. </p>
+            logical_operator (capo_customer_profiles.types.logical_operator.logicalOperator, optional): <p>Relationship between all specified search keys that will be used to search for profiles. This includes the required <code>KeyName</code> and <code>Values</code> parameters as well as any key-value(s) pairs specified in the <code>AdditionalSearchKeys</code> list.</p> <p>This parameter influences which profiles will be returned in the response in the following manner:</p> <ul> <li> <p> <code>AND</code> - The response only includes profiles that match all of the search keys.</p> </li> <li> <p> <code>OR</code> - The response includes profiles that match at least one of the search keys.</p> </li> </ul> <p>The <code>OR</code> relationship is the default behavior if this parameter is not included in the request.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8255,15 +8255,15 @@ class CustomerProfilesClient:
         """<p>Retrieves recommendations for a profile in a specific domain. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list. The <code>KeyName</code> can be a predefined key (for example, <code>_profileId</code>, <code>_phone</code>, <code>_email</code>) or a custom-defined key.</p> <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>. You can use the SearchProfiles API to review the matching profiles.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            key_name: <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key.</p>
-            key_values: <p>A list of key values. Provide one value for each field of the search key.</p>
-            recommender: <p>The recommender used to generate the recommendations.</p>
-            candidate_ids: <p>A list of item IDs to rank for the user. Use this when you want to re-rank a specific set of items rather than getting recommendations from the full item catalog. Required for personalized-ranking use cases.</p>
-            context: <p>The contextual metadata used to provide dynamic runtime information to tailor recommendations.</p>
-            diversity: <p>Runtime diversity configuration for this request. Enables diversity-aware recommendations and optionally supplies values for placeholder-based diversity caps configured on the recommender.</p>
-            metadata: <p>Configuration for metadata to include in recommendation responses.</p>
-            max_recommendations: <p>The maximum number of recommendations to return. The default value is 5.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            key_name (str): <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key.</p>
+            key_values (list[str]): <p>A list of key values. Provide one value for each field of the search key.</p>
+            recommender (capo_customer_profiles.types.recommender.Recommender): <p>The recommender used to generate the recommendations.</p>
+            candidate_ids (list[str], optional): <p>A list of item IDs to rank for the user. Use this when you want to re-rank a specific set of items rather than getting recommendations from the full item catalog. Required for personalized-ranking use cases.</p>
+            context (dict[str, str], optional): <p>The contextual metadata used to provide dynamic runtime information to tailor recommendations.</p>
+            diversity (capo_customer_profiles.types.recommendation_diversity_config.RecommendationDiversityConfig, optional): <p>Runtime diversity configuration for this request. Enables diversity-aware recommendations and optionally supplies values for placeholder-based diversity caps configured on the recommender.</p>
+            metadata (capo_customer_profiles.types.recommendation_metadata.RecommendationMetadata, optional): <p>Configuration for metadata to include in recommendation responses.</p>
+            max_recommendations (int, optional): <p>The maximum number of recommendations to return. The default value is 5.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8349,8 +8349,8 @@ class CustomerProfilesClient:
         """<p>Starts a recommender that was previously stopped. Starting a recommender resumes its ability to generate recommendations.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The name of the recommender to start.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The name of the recommender to start.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8403,8 +8403,8 @@ class CustomerProfilesClient:
         """<p>This API starts the processing of an upload job to ingest profile data. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain containing the upload job to start. </p>
-            job_id: <p>The unique identifier of the upload job to start. </p>
+            domain_name (str): <p>The unique name of the domain containing the upload job to start. </p>
+            job_id (str): <p>The unique identifier of the upload job to start. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8457,8 +8457,8 @@ class CustomerProfilesClient:
         """<p>Stops a recommender, suspending its ability to generate recommendations. The recommender can be restarted later using StartRecommender.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The name of the recommender to stop.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The name of the recommender to stop.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8509,8 +8509,8 @@ class CustomerProfilesClient:
         """<p>This API stops the processing of an upload job. </p>
 
         Args:
-            domain_name: <p>The unique name of the domain containing the upload job to stop. </p>
-            job_id: <p>The unique identifier of the upload job to stop. </p>
+            domain_name (str): <p>The unique name of the domain containing the upload job to stop. </p>
+            job_id (str): <p>The unique identifier of the upload job to stop. </p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8561,8 +8561,8 @@ class CustomerProfilesClient:
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Connect Customer Profiles resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p> <p>Tags don't have any semantic meaning to AWS and are interpreted strictly as strings of characters.</p> <p>You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource that you're adding tags to.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            resource_arn (str): <p>The ARN of the resource that you're adding tags to.</p>
+            tags (dict[str, str]): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -8611,8 +8611,8 @@ class CustomerProfilesClient:
         """<p>Removes one or more tags from the specified Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource from which you are removing tags.</p>
-            tag_keys: <p>The list of tag keys to remove from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource from which you are removing tags.</p>
+            tag_keys (list[str]): <p>The list of tag keys to remove from the resource.</p>
 
         Raises:
             capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -8670,11 +8670,11 @@ class CustomerProfilesClient:
         """<p>Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            calculated_attribute_name: <p>The unique name of the calculated attribute.</p>
-            display_name: <p>The display name of the calculated attribute.</p>
-            description: <p>The description of the calculated attribute.</p>
-            conditions: <p>The conditions including range, object count, and threshold for the calculated attribute.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            calculated_attribute_name (str): <p>The unique name of the calculated attribute.</p>
+            display_name (str, optional): <p>The display name of the calculated attribute.</p>
+            description (str, optional): <p>The description of the calculated attribute.</p>
+            conditions (capo_customer_profiles.types.conditions.Conditions, optional): <p>The conditions including range, object count, and threshold for the calculated attribute.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8772,14 +8772,14 @@ class CustomerProfilesClient:
         """<p>Updates the properties of a domain, including creating or selecting a dead letter queue or an encryption key.</p> <p>After a domain is created, the name can’t be changed.</p> <p>Use this API or <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html">CreateDomain</a> to enable <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <p>To add or remove tags on an existing Domain, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            default_expiration_days: <p>The default number of days until the data within the domain expires.</p>
-            default_encryption_key: <p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage. If specified as an empty string, it will clear any existing value.</p>
-            dead_letter_queue_url: <p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. If specified as an empty string, it will clear any existing value. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>
-            matching: <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p>
-            rule_based_matching: <p>The process of matching duplicate profiles using the rule-Based matching. If <code>RuleBasedMatching</code> = true, Connect Customer Customer Profiles will start to match and merge your profiles according to your configuration in the <code>RuleBasedMatchingRequest</code>. You can use the <code>ListRuleBasedMatches</code> and <code>GetSimilarProfiles</code> API to return and review the results. Also, if you have configured <code>ExportingConfig</code> in the <code>RuleBasedMatchingRequest</code>, you can download the results from S3.</p>
-            data_store: <p>Set to true to enabled data store for this domain.</p>
-            tags: <p>The tags used to organize, track, or control access for this resource.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            default_expiration_days (int, optional): <p>The default number of days until the data within the domain expires.</p>
+            default_encryption_key (str, optional): <p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage. If specified as an empty string, it will clear any existing value.</p>
+            dead_letter_queue_url (str, optional): <p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. If specified as an empty string, it will clear any existing value. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>
+            matching (capo_customer_profiles.types.matching_request.MatchingRequest, optional): <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p>
+            rule_based_matching (capo_customer_profiles.types.rule_based_matching_request.RuleBasedMatchingRequest, optional): <p>The process of matching duplicate profiles using the rule-Based matching. If <code>RuleBasedMatching</code> = true, Connect Customer Customer Profiles will start to match and merge your profiles according to your configuration in the <code>RuleBasedMatchingRequest</code>. You can use the <code>ListRuleBasedMatches</code> and <code>GetSimilarProfiles</code> API to return and review the results. Also, if you have configured <code>ExportingConfig</code> in the <code>RuleBasedMatchingRequest</code>, you can download the results from S3.</p>
+            data_store (capo_customer_profiles.types.data_store_request.DataStoreRequest, optional): <p>Set to true to enabled data store for this domain.</p>
+            tags (dict[str, str], optional): <p>The tags used to organize, track, or control access for this resource.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8856,13 +8856,13 @@ class CustomerProfilesClient:
         """<p>Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            layout_definition_name: <p>The unique name of the layout.</p>
-            description: <p>The description of the layout</p>
-            display_name: <p>The display name of the layout</p>
-            is_default: <p>If set to true for a layout, this layout will be used by default to view data. If set to false, then the layout will not be used by default, but it can be used to view data by explicitly selecting it in the console.</p>
-            layout_type: <p>The type of layout that can be used to view data under a Customer Profiles domain.</p>
-            layout: <p>A customizable layout that can be used to view data under a Customer Profiles domain.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            layout_definition_name (str): <p>The unique name of the layout.</p>
+            description (str, optional): <p>The description of the layout</p>
+            display_name (str, optional): <p>The display name of the layout</p>
+            is_default (bool, optional): <p>If set to true for a layout, this layout will be used by default to view data. If set to false, then the layout will not be used by default, but it can be used to view data by explicitly selecting it in the console.</p>
+            layout_type (capo_customer_profiles.types.layout_type.LayoutType, optional): <p>The type of layout that can be used to view data under a Customer Profiles domain.</p>
+            layout (str, optional): <p>A customizable layout that can be used to view data under a Customer Profiles domain.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -8947,9 +8947,9 @@ class CustomerProfilesClient:
         """<p>Updates the replica definition of a domain for the specified replica Region. Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            region: <p>The replica Region of the definition to update.</p>
-            dead_letter_queue_url: <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            region (str): <p>The replica Region of the definition to update.</p>
+            dead_letter_queue_url (str): <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9017,14 +9017,14 @@ class CustomerProfilesClient:
         """<p>Update the properties of an Event Trigger.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            event_trigger_name: <p>The unique name of the event trigger.</p>
-            object_type_name: <p>The unique name of the object type.</p>
-            description: <p>The description of the event trigger.</p>
-            event_trigger_conditions: <p>A list of conditions that determine when an event should trigger the destination.</p>
-            segment_filter: <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
-            intent_filter_definition: <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
-            event_trigger_limits: <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            event_trigger_name (str): <p>The unique name of the event trigger.</p>
+            object_type_name (str, optional): <p>The unique name of the object type.</p>
+            description (str, optional): <p>The description of the event trigger.</p>
+            event_trigger_conditions (list[capo_customer_profiles.types.event_trigger_condition.EventTriggerCondition], optional): <p>A list of conditions that determine when an event should trigger the destination.</p>
+            segment_filter (str, optional): <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
+            intent_filter_definition (capo_customer_profiles.types.intent_filter_definition.IntentFilterDefinition, optional): <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+            event_trigger_limits (capo_customer_profiles.types.event_trigger_limits.EventTriggerLimits, optional): <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9183,33 +9183,33 @@ class CustomerProfilesClient:
         """<p>Updates the properties of a profile. The ProfileId is required for updating a customer profile.</p> <p>When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            profile_id: <p>The unique identifier of a customer profile.</p>
-            additional_information: <p>Any additional information relevant to the customer’s profile.</p>
-            account_number: <p>An account number that you have assigned to the customer.</p>
-            party_type: <p>The type of profile used to describe the customer.</p>
-            business_name: <p>The name of the customer’s business.</p>
-            first_name: <p>The customer’s first name.</p>
-            middle_name: <p>The customer’s middle name.</p>
-            last_name: <p>The customer’s last name.</p>
-            birth_date: <p>The customer’s birth date. </p>
-            gender: <p>The gender with which the customer identifies. </p>
-            phone_number: <p>The customer’s phone number, which has not been specified as a mobile, home, or business number. </p>
-            mobile_phone_number: <p>The customer’s mobile phone number.</p>
-            home_phone_number: <p>The customer’s home phone number.</p>
-            business_phone_number: <p>The customer’s business phone number.</p>
-            email_address: <p>The customer’s email address, which has not been specified as a personal or business address. </p>
-            personal_email_address: <p>The customer’s personal email address.</p>
-            business_email_address: <p>The customer’s business email address.</p>
-            address: <p>A generic address associated with the customer that is not mailing, shipping, or billing.</p>
-            shipping_address: <p>The customer’s shipping address.</p>
-            mailing_address: <p>The customer’s mailing address.</p>
-            billing_address: <p>The customer’s billing address.</p>
-            attributes: <p>A key value pair of attributes of a customer profile.</p>
-            party_type_string: <p>An alternative to <code>PartyType</code> which accepts any string as input.</p>
-            gender_string: <p>An alternative to <code>Gender</code> which accepts any string as input.</p>
-            profile_type: <p>Determines the type of the profile.</p>
-            engagement_preferences: <p>Object that defines users preferred methods of engagement.</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            profile_id (str): <p>The unique identifier of a customer profile.</p>
+            additional_information (str, optional): <p>Any additional information relevant to the customer’s profile.</p>
+            account_number (str, optional): <p>An account number that you have assigned to the customer.</p>
+            party_type (capo_customer_profiles.types.party_type.PartyType, optional): <p>The type of profile used to describe the customer.</p>
+            business_name (str, optional): <p>The name of the customer’s business.</p>
+            first_name (str, optional): <p>The customer’s first name.</p>
+            middle_name (str, optional): <p>The customer’s middle name.</p>
+            last_name (str, optional): <p>The customer’s last name.</p>
+            birth_date (str, optional): <p>The customer’s birth date. </p>
+            gender (capo_customer_profiles.types.gender.Gender, optional): <p>The gender with which the customer identifies. </p>
+            phone_number (str, optional): <p>The customer’s phone number, which has not been specified as a mobile, home, or business number. </p>
+            mobile_phone_number (str, optional): <p>The customer’s mobile phone number.</p>
+            home_phone_number (str, optional): <p>The customer’s home phone number.</p>
+            business_phone_number (str, optional): <p>The customer’s business phone number.</p>
+            email_address (str, optional): <p>The customer’s email address, which has not been specified as a personal or business address. </p>
+            personal_email_address (str, optional): <p>The customer’s personal email address.</p>
+            business_email_address (str, optional): <p>The customer’s business email address.</p>
+            address (capo_customer_profiles.types.update_address.UpdateAddress, optional): <p>A generic address associated with the customer that is not mailing, shipping, or billing.</p>
+            shipping_address (capo_customer_profiles.types.update_address.UpdateAddress, optional): <p>The customer’s shipping address.</p>
+            mailing_address (capo_customer_profiles.types.update_address.UpdateAddress, optional): <p>The customer’s mailing address.</p>
+            billing_address (capo_customer_profiles.types.update_address.UpdateAddress, optional): <p>The customer’s billing address.</p>
+            attributes (dict[str, str], optional): <p>A key value pair of attributes of a customer profile.</p>
+            party_type_string (str, optional): <p>An alternative to <code>PartyType</code> which accepts any string as input.</p>
+            gender_string (str, optional): <p>An alternative to <code>Gender</code> which accepts any string as input.</p>
+            profile_type (capo_customer_profiles.types.profile_type.ProfileType, optional): <p>Determines the type of the profile.</p>
+            engagement_preferences (capo_customer_profiles.types.engagement_preferences.EngagementPreferences, optional): <p>Object that defines users preferred methods of engagement.</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -9329,11 +9329,11 @@ class CustomerProfilesClient:
         """<p>Updates the properties of an existing recommender, allowing you to modify its configuration and description.</p>
 
         Args:
-            domain_name: <p>The unique name of the domain.</p>
-            recommender_name: <p>The name of the recommender to update.</p>
-            description: <p>The new description to assign to the recommender.</p>
-            recommender_config: <p>The new configuration settings to apply to the recommender, including updated parameters and settings that define its behavior.</p>
-            recommender_version_name: <p>The name of a specific recommender version to activate as part of this update (for example, to roll back to a previously trained version).</p>
+            domain_name (str): <p>The unique name of the domain.</p>
+            recommender_name (str): <p>The name of the recommender to update.</p>
+            description (str, optional): <p>The new description to assign to the recommender.</p>
+            recommender_config (capo_customer_profiles.types.recommender_config.RecommenderConfig, optional): <p>The new configuration settings to apply to the recommender, including updated parameters and settings that define its behavior.</p>
+            recommender_version_name (str, optional): <p>The name of a specific recommender version to activate as part of this update (for example, to roll back to a previously trained version).</p>
 
         Raises:
             capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

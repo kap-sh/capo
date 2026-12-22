@@ -67,13 +67,13 @@ class DestinationResource:
         """<p> Create a notification destination such as Kinesis Data Streams that receive events and notifications from Managed integrations. Managed integrations uses the destination to determine where to deliver notifications.</p>
 
         Args:
-            delivery_destination_arn: <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
-            delivery_destination_type: <p>The destination type for the customer-managed destination.</p>
-            name: <p>The name of the customer-managed destination.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            description: <p>The description of the customer-managed destination.</p>
-            tags: <p>A set of key/value pairs that are used to manage the destination.</p>
+            delivery_destination_arn (str): <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
+            delivery_destination_type (capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType): <p>The destination type for the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            description (str, optional): <p>The description of the customer-managed destination.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -142,7 +142,7 @@ class DestinationResource:
         """<p>Deletes a notification destination specified by name. </p>
 
         Args:
-            name: <p>The id of the customer-managed destination.</p>
+            name (str): <p>The id of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -189,7 +189,7 @@ class DestinationResource:
         """<p>Gets a destination by name. </p>
 
         Args:
-            name: <p>The name of the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -253,8 +253,8 @@ class DestinationResource:
         """<p> List all notification destinations.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -316,11 +316,11 @@ class DestinationResource:
         """<p> Update a destination specified by name. </p>
 
         Args:
-            name: <p>The name of the customer-managed destination.</p>
-            delivery_destination_arn: <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
-            delivery_destination_type: <p>The destination type for the customer-managed destination.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
-            description: <p>The description of the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
+            delivery_destination_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
+            delivery_destination_type (capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType, optional): <p>The destination type for the customer-managed destination.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
+            description (str, optional): <p>The description of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -390,13 +390,13 @@ class AsyncDestinationResource:
         """<p> Create a notification destination such as Kinesis Data Streams that receive events and notifications from Managed integrations. Managed integrations uses the destination to determine where to deliver notifications.</p>
 
         Args:
-            delivery_destination_arn: <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
-            delivery_destination_type: <p>The destination type for the customer-managed destination.</p>
-            name: <p>The name of the customer-managed destination.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
-            description: <p>The description of the customer-managed destination.</p>
-            tags: <p>A set of key/value pairs that are used to manage the destination.</p>
+            delivery_destination_arn (str): <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
+            delivery_destination_type (capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType): <p>The destination type for the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            description (str, optional): <p>The description of the customer-managed destination.</p>
+            tags (dict[str, str], optional): <p>A set of key/value pairs that are used to manage the destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -466,7 +466,7 @@ class AsyncDestinationResource:
         """<p>Deletes a notification destination specified by name. </p>
 
         Args:
-            name: <p>The id of the customer-managed destination.</p>
+            name (str): <p>The id of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -514,7 +514,7 @@ class AsyncDestinationResource:
         """<p>Gets a destination by name. </p>
 
         Args:
-            name: <p>The name of the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -579,8 +579,8 @@ class AsyncDestinationResource:
         """<p> List all notification destinations.</p>
 
         Args:
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -643,11 +643,11 @@ class AsyncDestinationResource:
         """<p> Update a destination specified by name. </p>
 
         Args:
-            name: <p>The name of the customer-managed destination.</p>
-            delivery_destination_arn: <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
-            delivery_destination_type: <p>The destination type for the customer-managed destination.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
-            description: <p>The description of the customer-managed destination.</p>
+            name (str): <p>The name of the customer-managed destination.</p>
+            delivery_destination_arn (str, optional): <p>The Amazon Resource Name (ARN) of the customer-managed destination.</p>
+            delivery_destination_type (capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType, optional): <p>The destination type for the customer-managed destination.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the delivery destination role.</p>
+            description (str, optional): <p>The description of the customer-managed destination.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

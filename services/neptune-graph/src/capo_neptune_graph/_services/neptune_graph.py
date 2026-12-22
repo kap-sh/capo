@@ -295,8 +295,8 @@ class NeptuneGraphClient:
         """<p>Cancels a specified query.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            query_id: <p>The unique identifier of the query to cancel.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            query_id (str): <p>The unique identifier of the query to cancel.</p>
 
         Raises:
             capo_neptune_graph.errors.access_denied_exception.AccessDeniedException: <p>Raised in case of an authentication or authorization failure.</p>
@@ -357,13 +357,13 @@ class NeptuneGraphClient:
         """<p>Execute an openCypher query.</p> <p> When invoking this operation in a Neptune Analytics cluster, the IAM user or role making the request must have a policy attached that allows one of the following IAM actions in that cluster, depending on the query: </p> <ul> <li> <p>neptune-graph:ReadDataViaQuery</p> </li> <li> <p>neptune-graph:WriteDataViaQuery</p> </li> <li> <p>neptune-graph:DeleteDataViaQuery</p> </li> </ul>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            query_string: <p>The query string to be executed.</p>
-            language: <p>The query language the query is written in. Currently only openCypher is supported.</p>
-            parameters: <p>The data parameters the query can use in JSON format. For example: {"name": "john", "age": 20}. (optional) </p>
-            plan_cache: <p>Query plan cache is a feature that saves the query plan and reuses it on successive executions of the same query. This reduces query latency, and works for both <code>READ</code> and <code>UPDATE</code> queries. The plan cache is an LRU cache with a 5 minute TTL and a capacity of 1000.</p>
-            explain_mode: <p>The explain mode parameter returns a query explain instead of the actual query results. A query explain can be used to gather insights about the query execution such as planning decisions, time spent on each operator, solutions flowing etc.</p>
-            query_timeout_milliseconds: <p>Specifies the query timeout duration, in milliseconds. (optional)</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            query_string (str): <p>The query string to be executed.</p>
+            language (capo_neptune_graph.types.query_language.QueryLanguage): <p>The query language the query is written in. Currently only openCypher is supported.</p>
+            parameters (dict[str, object], optional): <p>The data parameters the query can use in JSON format. For example: {"name": "john", "age": 20}. (optional) </p>
+            plan_cache (capo_neptune_graph.types.plan_cache_type.PlanCacheType, optional): <p>Query plan cache is a feature that saves the query plan and reuses it on successive executions of the same query. This reduces query latency, and works for both <code>READ</code> and <code>UPDATE</code> queries. The plan cache is an LRU cache with a 5 minute TTL and a capacity of 1000.</p>
+            explain_mode (capo_neptune_graph.types.explain_mode.ExplainMode, optional): <p>The explain mode parameter returns a query explain instead of the actual query results. A query explain can be used to gather insights about the query execution such as planning decisions, time spent on each operator, solutions flowing etc.</p>
+            query_timeout_milliseconds (int, optional): <p>Specifies the query timeout duration, in milliseconds. (optional)</p>
 
         Raises:
             capo_neptune_graph.errors.access_denied_exception.AccessDeniedException: <p>Raised in case of an authentication or authorization failure.</p>
@@ -438,8 +438,8 @@ class NeptuneGraphClient:
         """<p>Gets a graph summary for a property graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            mode: <p>The summary mode can take one of two values: <code>basic</code> (the default), and <code>detailed</code>.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            mode (capo_neptune_graph.types.graph_summary_mode.GraphSummaryMode, optional): <p>The summary mode can take one of two values: <code>basic</code> (the default), and <code>detailed</code>.</p>
 
         Raises:
             capo_neptune_graph.errors.access_denied_exception.AccessDeniedException: <p>Raised in case of an authentication or authorization failure.</p>
@@ -491,8 +491,8 @@ class NeptuneGraphClient:
         """<p>Retrieves the status of a specified query.</p> <note> <p> When invoking this operation in a Neptune Analytics cluster, the IAM user or role making the request must have the <code>neptune-graph:GetQueryStatus</code> IAM action attached. </p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            query_id: <p>The ID of the query in question.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            query_id (str): <p>The ID of the query in question.</p>
 
         Raises:
             capo_neptune_graph.errors.access_denied_exception.AccessDeniedException: <p>Raised in case of an authentication or authorization failure.</p>
@@ -546,9 +546,9 @@ class NeptuneGraphClient:
         """<p>Lists active openCypher queries.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            max_results: <p>The maximum number of results to be fetched by the API.</p>
-            state: <p>Filtered list of queries based on state.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_results (int): <p>The maximum number of results to be fetched by the API.</p>
+            state (capo_neptune_graph.types.query_state_input.QueryStateInput, optional): <p>Filtered list of queries based on state.</p>
 
         Raises:
             capo_neptune_graph.errors.access_denied_exception.AccessDeniedException: <p>Raised in case of an authentication or authorization failure.</p>
@@ -599,7 +599,7 @@ class NeptuneGraphClient:
         """<p>Lists tags associated with a specified resource.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -648,8 +648,8 @@ class NeptuneGraphClient:
         r"""<p>Adds tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>ARN of the resource for which tags need to be added.</p>
-            tags: <p>The tags to be assigned to the Neptune Analytics resource.</p> <p>The tags are metadata that are specified as a list of key-value pairs:</p> <p> <b>Key</b> (string) – A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length. It can't be prefixed with <code>aws:</code> and can only contain the set of Unicode characters specified by this Java regular expression: <code>"^([\p{L}\p{Z}\p{N}_.:/=+\-]*)$")</code>.</p> <p> <b>Value</b> (string) – A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length. It can't be prefixed with <code>aws:</code> and can only contain the set of Unicode characters specified by this Java regular expression: <code>"^([\p{L}\p{Z}\p{N}_.:/=+\-]*)$")</code>.</p>
+            resource_arn (str): <p>ARN of the resource for which tags need to be added.</p>
+            tags (dict[str, str]): <p>The tags to be assigned to the Neptune Analytics resource.</p> <p>The tags are metadata that are specified as a list of key-value pairs:</p> <p> <b>Key</b> (string) – A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length. It can't be prefixed with <code>aws:</code> and can only contain the set of Unicode characters specified by this Java regular expression: <code>"^([\p{L}\p{Z}\p{N}_.:/=+\-]*)$")</code>.</p> <p> <b>Value</b> (string) – A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length. It can't be prefixed with <code>aws:</code> and can only contain the set of Unicode characters specified by this Java regular expression: <code>"^([\p{L}\p{Z}\p{N}_.:/=+\-]*)$")</code>.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -699,8 +699,8 @@ class NeptuneGraphClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>ARN of the resource whose tag needs to be removed.</p>
-            tag_keys: <p>Tag keys for the tags to be removed.</p>
+            resource_arn (str): <p>ARN of the resource whose tag needs to be removed.</p>
+            tag_keys (list[str]): <p>Tag keys for the tags to be removed.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -767,15 +767,15 @@ class NeptuneGraphClient:
         """<p>Creates a new Neptune Analytics graph.</p> <p>Neptune Analytics supports two types of graphs, selected using <code>computeConfiguration</code>:</p> <ul> <li> <p> <i>Provisioned graphs</i> use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.</p> </li> <li> <p> <i>Graph sessions</i> use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.</p> </li> </ul>
 
         Args:
-            graph_name: <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            tags: <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
-            public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
-            kms_key_identifier: <p>Specifies a KMS key to use to encrypt data in the new graph.</p>
-            vector_search_configuration: <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535</p>
-            replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default = 1.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
-            deletion_protection: <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
-            compute_configuration: <p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>
+            graph_name (str): <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            public_connectivity (bool, optional): <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
+            kms_key_identifier (str, optional): <p>Specifies a KMS key to use to encrypt data in the new graph.</p>
+            vector_search_configuration (capo_neptune_graph.types.vector_search_configuration.VectorSearchConfiguration, optional): <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535</p>
+            replica_count (int, optional): <p>The number of replicas in other AZs. Min =0, Max = 2, Default = 1.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
+            deletion_protection (bool, optional): <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
+            provisioned_memory (int, optional): <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration (capo_neptune_graph.types.compute_configuration.ComputeConfiguration, optional): <p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -841,8 +841,8 @@ class NeptuneGraphClient:
         """<p>Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            skip_snapshot: <p>Determines whether a final graph snapshot is created before the graph is deleted. If <code>true</code> is specified, no graph snapshot is created. If <code>false</code> is specified, a graph snapshot is created before the graph is deleted.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            skip_snapshot (bool): <p>Determines whether a final graph snapshot is created before the graph is deleted. If <code>true</code> is specified, no graph snapshot is created. If <code>false</code> is specified, a graph snapshot is created before the graph is deleted.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -892,7 +892,7 @@ class NeptuneGraphClient:
         """<p>Gets information about a specified graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -943,10 +943,10 @@ class NeptuneGraphClient:
         """Wait until Graph is Available
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1002,10 +1002,10 @@ class NeptuneGraphClient:
         """Wait until Graph is Deleted
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1054,10 +1054,10 @@ class NeptuneGraphClient:
         """Wait until Graph is Stopped
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1108,8 +1108,8 @@ class NeptuneGraphClient:
         """<p>Lists available Neptune Analytics graphs.</p>
 
         Args:
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -1183,8 +1183,8 @@ class NeptuneGraphClient:
         """<p>Empties the data from a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>ID of the graph to reset.</p>
-            skip_snapshot: <p>Determines whether a final graph snapshot is created before the graph data is deleted. If set to <code>true</code>, no graph snapshot is created. If set to <code>false</code>, a graph snapshot is created before the data is deleted.</p>
+            graph_identifier (str): <p>ID of the graph to reset.</p>
+            skip_snapshot (bool): <p>Determines whether a final graph snapshot is created before the graph data is deleted. If set to <code>true</code>, no graph snapshot is created. If set to <code>false</code>, a graph snapshot is created before the data is deleted.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1247,14 +1247,14 @@ class NeptuneGraphClient:
         """<p>Restores a graph from a snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot in question.</p>
-            graph_name: <p>A name for the new Neptune Analytics graph to be created from the snapshot.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
-            compute_configuration: <p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>
-            deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
-            tags: <p>Adds metadata tags to the snapshot. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
-            replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default =1</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
-            public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable).</p>
+            snapshot_identifier (str): <p>The ID of the snapshot in question.</p>
+            graph_name (str): <p>A name for the new Neptune Analytics graph to be created from the snapshot.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            provisioned_memory (int, optional): <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration (capo_neptune_graph.types.compute_configuration.ComputeConfiguration, optional): <p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>
+            deletion_protection (bool, optional): <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the snapshot. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            replica_count (int, optional): <p>The number of replicas in other AZs. Min =0, Max = 2, Default =1</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
+            public_connectivity (bool, optional): <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable).</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1317,7 +1317,7 @@ class NeptuneGraphClient:
         """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1366,7 +1366,7 @@ class NeptuneGraphClient:
         """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1423,11 +1423,11 @@ class NeptuneGraphClient:
         """<p>Updates the configuration of a specified Neptune Analytics graph</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
-            compute_configuration: <p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>
-            deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            public_connectivity (bool, optional): <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
+            provisioned_memory (int, optional): <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration (capo_neptune_graph.types.compute_configuration.ComputeConfiguration, optional): <p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>
+            deletion_protection (bool, optional): <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1489,10 +1489,10 @@ class NeptuneGraphClient:
         """<p>Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.</p> <note> <p>VPC endpoint charges apply.</p> </note>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p> The VPC in which the private graph endpoint needs to be created.</p>
-            subnet_ids: <p>Subnets in which private graph endpoint ENIs are created.</p>
-            vpc_security_group_ids: <p>Security groups to be attached to the private graph endpoint.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str, optional): <p> The VPC in which the private graph endpoint needs to be created.</p>
+            subnet_ids (list[str], optional): <p>Subnets in which private graph endpoint ENIs are created.</p>
+            vpc_security_group_ids (list[str], optional): <p>Security groups to be attached to the private graph endpoint.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1549,8 +1549,8 @@ class NeptuneGraphClient:
         """<p>Deletes a private graph endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1601,8 +1601,8 @@ class NeptuneGraphClient:
         """<p>Retrieves information about a specified private endpoint.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -1655,11 +1655,11 @@ class NeptuneGraphClient:
         """Wait until PrivateGraphEndpoint is Available
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1720,11 +1720,11 @@ class NeptuneGraphClient:
         """Wait until PrivateGraphEndpoint is Deleted
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -1778,9 +1778,9 @@ class NeptuneGraphClient:
         """<p>Lists private endpoints for a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -1860,9 +1860,9 @@ class NeptuneGraphClient:
         """<p>Creates a snapshot of the specific graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            snapshot_name: <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            tags: <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            snapshot_name (str): <p>The snapshot name. For example: <code>my-snapshot-1</code>.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1915,7 +1915,7 @@ class NeptuneGraphClient:
         """<p>Deletes the specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>ID of the graph snapshot to be deleted.</p>
+            snapshot_identifier (str): <p>ID of the graph snapshot to be deleted.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1964,7 +1964,7 @@ class NeptuneGraphClient:
         """<p>Retrieves a specified graph snapshot.</p>
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2015,10 +2015,10 @@ class NeptuneGraphClient:
         """Wait until GraphSnapshot is Available
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2075,10 +2075,10 @@ class NeptuneGraphClient:
         """Wait until GraphSnapshot is Deleted
 
         Args:
-            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2133,9 +2133,9 @@ class NeptuneGraphClient:
         """<p>Lists available snapshots of a specified Neptune Analytics graph.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str, optional): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2217,7 +2217,7 @@ class NeptuneGraphClient:
         """<p>Cancel the specified export task.</p>
 
         Args:
-            task_identifier: <p>The unique identifier of the export task.</p>
+            task_identifier (str): <p>The unique identifier of the export task.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -2266,7 +2266,7 @@ class NeptuneGraphClient:
         """<p>Deletes the specified import task.</p>
 
         Args:
-            task_identifier: <p>The unique identifier of the import task.</p>
+            task_identifier (str): <p>The unique identifier of the import task.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -2346,22 +2346,22 @@ class NeptuneGraphClient:
         """<p>Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot.</p> <p>The data can be loaded from files in S3 that in either the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html">Gremlin CSV format</a> or the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html">openCypher load format</a>.</p> <note> <p>Graph session cannot be created using this API. Create an empty Graph Session using <a href="https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_CreateGraph.html">CreateGraph</a> or restore a snapshot as Graph Session using <a href="https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_RestoreGraphFromSnapshot.html">RestoreGraphFromSnapshot</a> and use <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/batch-load.html">neptune.load CALL procedure</a> to load data into the Graph Session instead.</p> </note>
 
         Args:
-            graph_name: <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            tags: <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
-            public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable).</p>
-            kms_key_identifier: <p>Specifies a KMS key to use to encrypt data imported into the new graph.</p>
-            vector_search_configuration: <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535 </p>
-            replica_count: <p>The number of replicas in other AZs to provision on the new graph after import. Default = 1, Min = 0, Max = 2.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
-            deletion_protection: <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
-            import_options: <p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>
-            max_provisioned_memory: <p>The maximum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 1024, or the approved upper limit for your account.</p> <p> If both the minimum and maximum values are specified, the final <code>provisioned-memory</code> will be chosen per the actual size of your imported data. If neither value is specified, 128 m-NCUs are used.</p>
-            min_provisioned_memory: <p>The minimum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 16</p>
-            fail_on_error: <p>If set to <code>true</code>, the task halts when an import error is encountered. If set to <code>false</code>, the task skips the data that caused the error and continues if possible.</p>
-            source: <p>A URL identifying to the location of the data to be imported. This can be an Amazon S3 path, or can point to a Neptune database endpoint or snapshot.</p>
-            format: <p>Specifies the format of S3 data to be imported. Valid values are <code>CSV</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html">Gremlin CSV format</a>, <code>OPEN_CYPHER</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html">openCypher load format</a>, or <code>ntriples</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html">RDF n-triples</a> format.</p>
-            parquet_type: <p>The parquet type of the import task.</p>
-            blank_node_handling: <p>The method to handle blank nodes in the dataset. Currently, only <code>convertToIri</code> is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is <code>ntriples</code>. For more information, see <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html#rdf-handling">Handling RDF values</a>.</p>
-            role_arn: <p>The ARN of the IAM role that will allow access to the data that is to be imported.</p>
+            graph_name (str): <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
+            tags (dict[str, str], optional): <p>Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
+            public_connectivity (bool, optional): <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable).</p>
+            kms_key_identifier (str, optional): <p>Specifies a KMS key to use to encrypt data imported into the new graph.</p>
+            vector_search_configuration (capo_neptune_graph.types.vector_search_configuration.VectorSearchConfiguration, optional): <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535 </p>
+            replica_count (int, optional): <p>The number of replicas in other AZs to provision on the new graph after import. Default = 1, Min = 0, Max = 2.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
+            deletion_protection (bool, optional): <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
+            import_options (capo_neptune_graph.types.import_options.ImportOptions, optional): <p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>
+            max_provisioned_memory (int, optional): <p>The maximum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 1024, or the approved upper limit for your account.</p> <p> If both the minimum and maximum values are specified, the final <code>provisioned-memory</code> will be chosen per the actual size of your imported data. If neither value is specified, 128 m-NCUs are used.</p>
+            min_provisioned_memory (int, optional): <p>The minimum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 16</p>
+            fail_on_error (bool, optional): <p>If set to <code>true</code>, the task halts when an import error is encountered. If set to <code>false</code>, the task skips the data that caused the error and continues if possible.</p>
+            source (str): <p>A URL identifying to the location of the data to be imported. This can be an Amazon S3 path, or can point to a Neptune database endpoint or snapshot.</p>
+            format (capo_neptune_graph.types.format.Format, optional): <p>Specifies the format of S3 data to be imported. Valid values are <code>CSV</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html">Gremlin CSV format</a>, <code>OPEN_CYPHER</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html">openCypher load format</a>, or <code>ntriples</code>, which identifies the <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html">RDF n-triples</a> format.</p>
+            parquet_type (capo_neptune_graph.types.parquet_type.ParquetType, optional): <p>The parquet type of the import task.</p>
+            blank_node_handling (capo_neptune_graph.types.blank_node_handling.BlankNodeHandling, optional): <p>The method to handle blank nodes in the dataset. Currently, only <code>convertToIri</code> is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is <code>ntriples</code>. For more information, see <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html#rdf-handling">Handling RDF values</a>.</p>
+            role_arn (str): <p>The ARN of the IAM role that will allow access to the data that is to be imported.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -2438,7 +2438,7 @@ class NeptuneGraphClient:
         """<p>Retrieves a specified export task.</p>
 
         Args:
-            task_identifier: <p>The unique identifier of the export task.</p>
+            task_identifier (str): <p>The unique identifier of the export task.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2489,10 +2489,10 @@ class NeptuneGraphClient:
         """Wait until Export Task is Successful
 
         Args:
-            task_identifier: <p>The unique identifier of the export task.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the export task.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2555,10 +2555,10 @@ class NeptuneGraphClient:
         """Wait until Export Task is Cancelled
 
         Args:
-            task_identifier: <p>The unique identifier of the export task.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the export task.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2608,7 +2608,7 @@ class NeptuneGraphClient:
         """<p>Retrieves a specified import task.</p>
 
         Args:
-            task_identifier: <p>The unique identifier of the import task.</p>
+            task_identifier (str): <p>The unique identifier of the import task.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2659,10 +2659,10 @@ class NeptuneGraphClient:
         """Wait until Import Task is Successful
 
         Args:
-            task_identifier: <p>The unique identifier of the import task.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the import task.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2732,10 +2732,10 @@ class NeptuneGraphClient:
         """Wait until Import Task is Cancelled
 
         Args:
-            task_identifier: <p>The unique identifier of the import task.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the import task.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2791,9 +2791,9 @@ class NeptuneGraphClient:
         """<p>Retrieves a list of export tasks.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            next_token: <p>Pagination token used to paginate input.</p>
-            max_results: <p>The maximum number of export tasks to return.</p>
+            graph_identifier (str, optional): <p>The unique identifier of the Neptune Analytics graph.</p>
+            next_token (str, optional): <p>Pagination token used to paginate input.</p>
+            max_results (int, optional): <p>The maximum number of export tasks to return.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2879,9 +2879,9 @@ class NeptuneGraphClient:
         """<p>Lists import tasks.</p>
 
         Args:
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph. When provided, the service returns only import tasks associated with this graph. If not specified, the service returns all import tasks.</p>
-            next_token: <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
-            max_results: <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
+            graph_identifier (str, optional): <p>The unique identifier of the Neptune Analytics graph. When provided, the service returns only import tasks associated with this graph. If not specified, the service returns all import tasks.</p>
+            next_token (str, optional): <p>Pagination token used to paginate output.</p> <p>When this value is provided as input, the service returns results from where the previous response left off. When this value is present in output, it indicates that there are more results to retrieve.</p>
+            max_results (int, optional): <p>The total number of records to return in the command's output.</p> <p>If the total number of records available is more than the value specified, <code>nextToken</code> is provided in the command's output. To resume pagination, provide the <code>nextToken</code> output value in the <code>nextToken</code> argument of a subsequent command. Do not use the <code>nextToken</code> response element directly outside of the Amazon CLI.</p>
 
         Raises:
             capo_neptune_graph.errors.internal_server_exception.InternalServerException: <p>A failure occurred on the server.</p>
@@ -2972,14 +2972,14 @@ class NeptuneGraphClient:
         """<p>Export data from an existing Neptune Analytics graph to Amazon S3. The graph state should be <code>AVAILABLE</code>.</p>
 
         Args:
-            graph_identifier: <p>The source graph identifier of the export task.</p>
-            role_arn: <p>The ARN of the IAM role that will allow data to be exported to the destination.</p>
-            format: <p>The format of the export task.</p>
-            destination: <p>The Amazon S3 URI where data will be exported to.</p>
-            kms_key_identifier: <p>The KMS key identifier of the export task.</p>
-            parquet_type: <p>The parquet type of the export task.</p>
-            export_filter: <p>The export filter of the export task.</p>
-            tags: <p>Tags to be applied to the export task.</p>
+            graph_identifier (str): <p>The source graph identifier of the export task.</p>
+            role_arn (str): <p>The ARN of the IAM role that will allow data to be exported to the destination.</p>
+            format (capo_neptune_graph.types.export_format.ExportFormat): <p>The format of the export task.</p>
+            destination (str): <p>The Amazon S3 URI where data will be exported to.</p>
+            kms_key_identifier (str): <p>The KMS key identifier of the export task.</p>
+            parquet_type (capo_neptune_graph.types.parquet_type.ParquetType, optional): <p>The parquet type of the export task.</p>
+            export_filter (capo_neptune_graph.types.export_filter.ExportFilter, optional): <p>The export filter of the export task.</p>
+            tags (dict[str, str], optional): <p>Tags to be applied to the export task.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -3051,14 +3051,14 @@ class NeptuneGraphClient:
         """<p>Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.</p> <note> <p>Graph sessions don't support this API. Use <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/batch-load.html">neptune.load CALL procedure</a> to load data into the Graph Session instead.</p> </note>
 
         Args:
-            import_options: <p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>
-            fail_on_error: <p>If set to true, the task halts when an import error is encountered. If set to false, the task skips the data that caused the error and continues if possible.</p>
-            source: <p>A URL identifying the location of the data to be imported. This can be an Amazon S3 path, or can point to a Neptune database endpoint or snapshot.</p>
-            format: <p>Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identifies the openCypher load format.</p>
-            parquet_type: <p>The parquet type of the import task.</p>
-            blank_node_handling: <p>The method to handle blank nodes in the dataset. Currently, only <code>convertToIri</code> is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is <code>ntriples</code>. For more information, see <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html#rdf-handling">Handling RDF values</a>.</p>
-            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
-            role_arn: <p>The ARN of the IAM role that will allow access to the data that is to be imported.</p>
+            import_options (capo_neptune_graph.types.import_options.ImportOptions, optional): <p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>
+            fail_on_error (bool, optional): <p>If set to true, the task halts when an import error is encountered. If set to false, the task skips the data that caused the error and continues if possible.</p>
+            source (str): <p>A URL identifying the location of the data to be imported. This can be an Amazon S3 path, or can point to a Neptune database endpoint or snapshot.</p>
+            format (capo_neptune_graph.types.format.Format, optional): <p>Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identifies the openCypher load format.</p>
+            parquet_type (capo_neptune_graph.types.parquet_type.ParquetType, optional): <p>The parquet type of the import task.</p>
+            blank_node_handling (capo_neptune_graph.types.blank_node_handling.BlankNodeHandling, optional): <p>The method to handle blank nodes in the dataset. Currently, only <code>convertToIri</code> is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is <code>ntriples</code>. For more information, see <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/using-rdf-data.html#rdf-handling">Handling RDF values</a>.</p>
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            role_arn (str): <p>The ARN of the IAM role that will allow access to the data that is to be imported.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>

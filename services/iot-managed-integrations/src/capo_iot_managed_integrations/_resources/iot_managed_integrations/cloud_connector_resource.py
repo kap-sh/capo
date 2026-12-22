@@ -68,11 +68,11 @@ class CloudConnectorResource:
         """<p>Creates a C2C (cloud-to-cloud) connector.</p>
 
         Args:
-            name: <p>The display name of the C2C connector.</p>
-            endpoint_config: <p>The configuration details for the cloud connector endpoint, including connection parameters and authentication requirements.</p>
-            description: <p>A description of the C2C connector.</p>
-            endpoint_type: <p>The type of endpoint used for the cloud connector, which defines how the connector communicates with external services.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            name (str): <p>The display name of the C2C connector.</p>
+            endpoint_config (capo_iot_managed_integrations.types.endpoint_config.EndpointConfig): <p>The configuration details for the cloud connector endpoint, including connection parameters and authentication requirements.</p>
+            description (str, optional): <p>A description of the C2C connector.</p>
+            endpoint_type (capo_iot_managed_integrations.types.endpoint_type.EndpointType, optional): <p>The type of endpoint used for the cloud connector, which defines how the connector communicates with external services.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -140,7 +140,7 @@ class CloudConnectorResource:
         """<p>Get configuration details for a cloud connector.</p>
 
         Args:
-            identifier: <p>The identifier of the C2C connector.</p>
+            identifier (str): <p>The identifier of the C2C connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -206,9 +206,9 @@ class CloudConnectorResource:
         """<p>Update an existing cloud connector.</p>
 
         Args:
-            identifier: <p>The unique identifier of the cloud connector to update.</p>
-            name: <p>The new display name to assign to the cloud connector.</p>
-            description: <p>The new description to assign to the cloud connector.</p>
+            identifier (str): <p>The unique identifier of the cloud connector to update.</p>
+            name (str, optional): <p>The new display name to assign to the cloud connector.</p>
+            description (str, optional): <p>The new description to assign to the cloud connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -268,7 +268,7 @@ class CloudConnectorResource:
         """<p>Delete a cloud connector.</p>
 
         Args:
-            identifier: <p>The identifier of the cloud connector.</p>
+            identifier (str): <p>The identifier of the cloud connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -327,10 +327,10 @@ class CloudConnectorResource:
         """<p>Returns a list of connectors filtered by its Lambda Amazon Resource Name (ARN) and <code>type</code>.</p>
 
         Args:
-            type: <p>The type of cloud connectors to filter by when listing available connectors.</p>
-            lambda_arn: <p>The Amazon Resource Name (ARN) of the Lambda function to filter cloud connectors by.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
+            type (capo_iot_managed_integrations.types.cloud_connector_type.CloudConnectorType, optional): <p>The type of cloud connectors to filter by when listing available connectors.</p>
+            lambda_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Lambda function to filter cloud connectors by.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -407,11 +407,11 @@ class AsyncCloudConnectorResource:
         """<p>Creates a C2C (cloud-to-cloud) connector.</p>
 
         Args:
-            name: <p>The display name of the C2C connector.</p>
-            endpoint_config: <p>The configuration details for the cloud connector endpoint, including connection parameters and authentication requirements.</p>
-            description: <p>A description of the C2C connector.</p>
-            endpoint_type: <p>The type of endpoint used for the cloud connector, which defines how the connector communicates with external services.</p>
-            client_token: <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
+            name (str): <p>The display name of the C2C connector.</p>
+            endpoint_config (capo_iot_managed_integrations.types.endpoint_config.EndpointConfig): <p>The configuration details for the cloud connector endpoint, including connection parameters and authentication requirements.</p>
+            description (str, optional): <p>A description of the C2C connector.</p>
+            endpoint_type (capo_iot_managed_integrations.types.endpoint_type.EndpointType, optional): <p>The type of endpoint used for the cloud connector, which defines how the connector communicates with external services.</p>
+            client_token (str, optional): <p>An idempotency token. If you retry a request that completed successfully initially using the same client token and parameters, then the retry attempt will succeed without performing any further actions.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -480,7 +480,7 @@ class AsyncCloudConnectorResource:
         """<p>Get configuration details for a cloud connector.</p>
 
         Args:
-            identifier: <p>The identifier of the C2C connector.</p>
+            identifier (str): <p>The identifier of the C2C connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -547,9 +547,9 @@ class AsyncCloudConnectorResource:
         """<p>Update an existing cloud connector.</p>
 
         Args:
-            identifier: <p>The unique identifier of the cloud connector to update.</p>
-            name: <p>The new display name to assign to the cloud connector.</p>
-            description: <p>The new description to assign to the cloud connector.</p>
+            identifier (str): <p>The unique identifier of the cloud connector to update.</p>
+            name (str, optional): <p>The new display name to assign to the cloud connector.</p>
+            description (str, optional): <p>The new description to assign to the cloud connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -610,7 +610,7 @@ class AsyncCloudConnectorResource:
         """<p>Delete a cloud connector.</p>
 
         Args:
-            identifier: <p>The identifier of the cloud connector.</p>
+            identifier (str): <p>The identifier of the cloud connector.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>
@@ -670,10 +670,10 @@ class AsyncCloudConnectorResource:
         """<p>Returns a list of connectors filtered by its Lambda Amazon Resource Name (ARN) and <code>type</code>.</p>
 
         Args:
-            type: <p>The type of cloud connectors to filter by when listing available connectors.</p>
-            lambda_arn: <p>The Amazon Resource Name (ARN) of the Lambda function to filter cloud connectors by.</p>
-            max_results: <p>The maximum number of results to return at one time.</p>
-            next_token: <p>A token that can be used to retrieve the next set of results.</p>
+            type (capo_iot_managed_integrations.types.cloud_connector_type.CloudConnectorType, optional): <p>The type of cloud connectors to filter by when listing available connectors.</p>
+            lambda_arn (str, optional): <p>The Amazon Resource Name (ARN) of the Lambda function to filter cloud connectors by.</p>
+            max_results (int, optional): <p>The maximum number of results to return at one time.</p>
+            next_token (str, optional): <p>A token that can be used to retrieve the next set of results.</p>
 
         Raises:
             capo_iot_managed_integrations.errors.access_denied_exception.AccessDeniedException: <p>User is not authorized.</p>

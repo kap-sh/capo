@@ -85,12 +85,12 @@ class GeofenceCollectionResource:
         """<p>Creates a geofence collection, which manages and stores geofences.</p>
 
         Args:
-            collection_name: <p>A custom name for the geofence collection.</p> <p>Requirements:</p> <ul> <li> <p>Contain only alphanumeric characters (A–Z, a–z, 0–9), hyphens (-), periods (.), and underscores (_). </p> </li> <li> <p>Must be a unique geofence collection name.</p> </li> <li> <p>No spaces allowed. For example, <code>ExampleGeofenceCollection</code>.</p> </li> </ul>
-            pricing_plan: <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
-            pricing_plan_data_source: <p>This parameter is no longer used.</p>
-            description: <p>An optional description for the geofence collection.</p>
-            tags: <p>Applies one or more tags to the geofence collection. A tag is a key-value pair helps manage, identify, search, and filter your resources by labelling them.</p> <p>Format: <code>"key" : "value"</code> </p> <p>Restrictions:</p> <ul> <li> <p>Maximum 50 tags per resource</p> </li> <li> <p>Each resource tag must be unique with a maximum of one value.</p> </li> <li> <p>Maximum key length: 128 Unicode characters in UTF-8</p> </li> <li> <p>Maximum value length: 256 Unicode characters in UTF-8</p> </li> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9), and the following characters: + - = . _ : / @. </p> </li> <li> <p>Cannot use "aws:" as a prefix for a key.</p> </li> </ul>
-            kms_key_id: <p>A key identifier for an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html">Amazon Web Services KMS customer managed key</a>. Enter a key ID, key ARN, alias name, or alias ARN. </p>
+            collection_name (str): <p>A custom name for the geofence collection.</p> <p>Requirements:</p> <ul> <li> <p>Contain only alphanumeric characters (A–Z, a–z, 0–9), hyphens (-), periods (.), and underscores (_). </p> </li> <li> <p>Must be a unique geofence collection name.</p> </li> <li> <p>No spaces allowed. For example, <code>ExampleGeofenceCollection</code>.</p> </li> </ul>
+            pricing_plan (str, optional): <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
+            pricing_plan_data_source (str, optional): <p>This parameter is no longer used.</p>
+            description (str, optional): <p>An optional description for the geofence collection.</p>
+            tags (dict[str, str], optional): <p>Applies one or more tags to the geofence collection. A tag is a key-value pair helps manage, identify, search, and filter your resources by labelling them.</p> <p>Format: <code>"key" : "value"</code> </p> <p>Restrictions:</p> <ul> <li> <p>Maximum 50 tags per resource</p> </li> <li> <p>Each resource tag must be unique with a maximum of one value.</p> </li> <li> <p>Maximum key length: 128 Unicode characters in UTF-8</p> </li> <li> <p>Maximum value length: 256 Unicode characters in UTF-8</p> </li> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9), and the following characters: + - = . _ : / @. </p> </li> <li> <p>Cannot use "aws:" as a prefix for a key.</p> </li> </ul>
+            kms_key_id (str, optional): <p>A key identifier for an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html">Amazon Web Services KMS customer managed key</a>. Enter a key ID, key ARN, alias name, or alias ARN. </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -160,7 +160,7 @@ class GeofenceCollectionResource:
         """<p>Retrieves the geofence collection details.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection.</p>
+            collection_name (str): <p>The name of the geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -226,10 +226,10 @@ class GeofenceCollectionResource:
         """<p>Updates the specified properties of a given geofence collection.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection to update.</p>
-            pricing_plan: <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
-            pricing_plan_data_source: <p>This parameter is no longer used.</p>
-            description: <p>Updates the description for the geofence collection.</p>
+            collection_name (str): <p>The name of the geofence collection to update.</p>
+            pricing_plan (str, optional): <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
+            pricing_plan_data_source (str, optional): <p>This parameter is no longer used.</p>
+            description (str, optional): <p>Updates the description for the geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -294,7 +294,7 @@ class GeofenceCollectionResource:
         """<p>Deletes a geofence collection from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.</p> </note>
 
         Args:
-            collection_name: <p>The name of the geofence collection to be deleted.</p>
+            collection_name (str): <p>The name of the geofence collection to be deleted.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -344,8 +344,8 @@ class GeofenceCollectionResource:
         """<p>Lists geofence collections in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>An optional limit for the number of resources returned in a single call. </p> <p>Default value: <code>100</code> </p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of resources returned in a single call. </p> <p>Default value: <code>100</code> </p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -410,8 +410,8 @@ class GeofenceCollectionResource:
         """<p>Deletes a batch of geofences from a geofence collection.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection storing the geofences to be deleted.</p>
-            geofence_ids: <p>The batch of geofences to be deleted.</p>
+            collection_name (str): <p>The geofence collection storing the geofences to be deleted.</p>
+            geofence_ids (list[str]): <p>The batch of geofences to be deleted.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -462,8 +462,8 @@ class GeofenceCollectionResource:
         """<p>Evaluates device positions against the geofence geometries from a given geofence collection.</p> <p>This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:</p> <ul> <li> <p> <code>ENTER</code> if Amazon Location determines that the tracked device has entered a geofenced area.</p> </li> <li> <p> <code>EXIT</code> if Amazon Location determines that the tracked device has exited a geofenced area.</p> </li> </ul> <note> <p>The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.</p> </note> <note> <p>Geofence evaluation uses the given device position. It does not account for the optional <code>Accuracy</code> of a <code>DevicePositionUpdate</code>.</p> </note> <note> <p>The <code>DeviceID</code> is used as a string to represent the device. You do not need to have a <code>Tracker</code> associated with the <code>DeviceID</code>.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection used in evaluating the position of devices against its geofences.</p>
-            device_position_updates: <p>Contains device details for each device to be evaluated against the given geofence collection.</p>
+            collection_name (str): <p>The geofence collection used in evaluating the position of devices against its geofences.</p>
+            device_position_updates (list[capo_location.types.device_position_update.DevicePositionUpdate]): <p>Contains device details for each device to be evaluated against the given geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -541,8 +541,8 @@ class GeofenceCollectionResource:
         """<p>A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.</p>
 
         Args:
-            collection_name: <p>The geofence collection storing the geofences.</p>
-            entries: <p>The batch of geofences to be stored in a geofence collection.</p>
+            collection_name (str): <p>The geofence collection storing the geofences.</p>
+            entries (list[capo_location.types.batch_put_geofence_request_entry.BatchPutGeofenceRequestEntry]): <p>The batch of geofences to be stored in a geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -623,13 +623,13 @@ class GeofenceCollectionResource:
         """<p>This action forecasts future geofence events that are likely to occur within a specified time horizon if a device continues moving at its current speed. Each forecasted event is associated with a geofence from a provided geofence collection. A forecast event can have one of the following states:</p> <p> <code>ENTER</code>: The device position is outside the referenced geofence, but the device may cross into the geofence during the forecasting time horizon if it maintains its current speed.</p> <p> <code>EXIT</code>: The device position is inside the referenced geofence, but the device may leave the geofence during the forecasted time horizon if the device maintains it's current speed.</p> <p> <code>IDLE</code>:The device is inside the geofence, and it will remain inside the geofence through the end of the time horizon if the device maintains it's current speed.</p> <note> <p>Heading direction is not considered in the current version. The API takes a conservative approach and includes events that can occur for any heading.</p> </note>
 
         Args:
-            collection_name: <p>The name of the geofence collection.</p>
-            device_state: <p>Represents the device's state, including its current position and speed. When speed is omitted, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
-            time_horizon_minutes: <p>The forward-looking time window for forecasting, specified in minutes. The API only returns events that are predicted to occur within this time horizon. When no value is specified, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
-            distance_unit: <p>The distance unit used for the <code>NearestDistance</code> property returned in a forecasted event. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>. </p> <p>Default Value: <code>Kilometers</code> </p>
-            speed_unit: <p>The speed unit for the device captured by the device state. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>.</p> <p>Default Value: <code>KilometersPerHour</code>.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p> <p>Default value: <code>null</code> </p>
-            max_results: <p>An optional limit for the number of resources returned in a single call.</p> <p>Default value: <code>20</code> </p>
+            collection_name (str): <p>The name of the geofence collection.</p>
+            device_state (capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState): <p>Represents the device's state, including its current position and speed. When speed is omitted, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
+            time_horizon_minutes (float, optional): <p>The forward-looking time window for forecasting, specified in minutes. The API only returns events that are predicted to occur within this time horizon. When no value is specified, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
+            distance_unit (str, optional): <p>The distance unit used for the <code>NearestDistance</code> property returned in a forecasted event. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>. </p> <p>Default Value: <code>Kilometers</code> </p>
+            speed_unit (str, optional): <p>The speed unit for the device captured by the device state. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>.</p> <p>Default Value: <code>KilometersPerHour</code>.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of resources returned in a single call.</p> <p>Default value: <code>20</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -717,8 +717,8 @@ class GeofenceCollectionResource:
         """<p>Retrieves the geofence details from a geofence collection.</p> <note> <p>The returned geometry will always match the geometry format used when the geofence was created.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection storing the target geofence.</p>
-            geofence_id: <p>The geofence you're retrieving details for.</p>
+            collection_name (str): <p>The geofence collection storing the target geofence.</p>
+            geofence_id (str): <p>The geofence you're retrieving details for.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -778,9 +778,9 @@ class GeofenceCollectionResource:
         """<p>Lists geofences stored in a given geofence collection.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection storing the list of geofences.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
-            max_results: <p>An optional limit for the number of geofences returned in a single call. </p> <p>Default value: <code>100</code> </p>
+            collection_name (str): <p>The name of the geofence collection storing the list of geofences.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of geofences returned in a single call. </p> <p>Default value: <code>100</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -846,10 +846,10 @@ class GeofenceCollectionResource:
         """<p>Stores a geofence geometry in a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request. </p>
 
         Args:
-            collection_name: <p>The geofence collection to store the geofence in.</p>
-            geofence_id: <p>An identifier for the geofence. For example, <code>ExampleGeofence-1</code>.</p>
-            geometry: <p>Contains the details to specify the position of the geofence. Can be a circle, a polygon, or a multipolygon. <code>Polygon</code> and <code>MultiPolygon</code> geometries can be defined using their respective parameters, or encoded in Geobuf format using the <code>Geobuf</code> parameter. Including multiple geometry types in the same request will return a validation error.</p> <note> <p>The geofence <code>Polygon</code> and <code>MultiPolygon</code> formats support a maximum of 1,000 total vertices. The <code>Geobuf</code> format supports a maximum of 100,000 vertices.</p> </note>
-            geofence_properties: <p>Associates one of more properties with the geofence. A property is a key-value pair stored with the geofence and added to any geofence event triggered with that geofence.</p> <p>Format: <code>"key" : "value"</code> </p>
+            collection_name (str): <p>The geofence collection to store the geofence in.</p>
+            geofence_id (str): <p>An identifier for the geofence. For example, <code>ExampleGeofence-1</code>.</p>
+            geometry (capo_location.types.geofence_geometry.GeofenceGeometry): <p>Contains the details to specify the position of the geofence. Can be a circle, a polygon, or a multipolygon. <code>Polygon</code> and <code>MultiPolygon</code> geometries can be defined using their respective parameters, or encoded in Geobuf format using the <code>Geobuf</code> parameter. Including multiple geometry types in the same request will return a validation error.</p> <note> <p>The geofence <code>Polygon</code> and <code>MultiPolygon</code> formats support a maximum of 1,000 total vertices. The <code>Geobuf</code> format supports a maximum of 100,000 vertices.</p> </note>
+            geofence_properties (dict[str, str], optional): <p>Associates one of more properties with the geofence. A property is a key-value pair stored with the geofence and added to any geofence event triggered with that geofence.</p> <p>Format: <code>"key" : "value"</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -932,12 +932,12 @@ class AsyncGeofenceCollectionResource:
         """<p>Creates a geofence collection, which manages and stores geofences.</p>
 
         Args:
-            collection_name: <p>A custom name for the geofence collection.</p> <p>Requirements:</p> <ul> <li> <p>Contain only alphanumeric characters (A–Z, a–z, 0–9), hyphens (-), periods (.), and underscores (_). </p> </li> <li> <p>Must be a unique geofence collection name.</p> </li> <li> <p>No spaces allowed. For example, <code>ExampleGeofenceCollection</code>.</p> </li> </ul>
-            pricing_plan: <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
-            pricing_plan_data_source: <p>This parameter is no longer used.</p>
-            description: <p>An optional description for the geofence collection.</p>
-            tags: <p>Applies one or more tags to the geofence collection. A tag is a key-value pair helps manage, identify, search, and filter your resources by labelling them.</p> <p>Format: <code>"key" : "value"</code> </p> <p>Restrictions:</p> <ul> <li> <p>Maximum 50 tags per resource</p> </li> <li> <p>Each resource tag must be unique with a maximum of one value.</p> </li> <li> <p>Maximum key length: 128 Unicode characters in UTF-8</p> </li> <li> <p>Maximum value length: 256 Unicode characters in UTF-8</p> </li> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9), and the following characters: + - = . _ : / @. </p> </li> <li> <p>Cannot use "aws:" as a prefix for a key.</p> </li> </ul>
-            kms_key_id: <p>A key identifier for an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html">Amazon Web Services KMS customer managed key</a>. Enter a key ID, key ARN, alias name, or alias ARN. </p>
+            collection_name (str): <p>A custom name for the geofence collection.</p> <p>Requirements:</p> <ul> <li> <p>Contain only alphanumeric characters (A–Z, a–z, 0–9), hyphens (-), periods (.), and underscores (_). </p> </li> <li> <p>Must be a unique geofence collection name.</p> </li> <li> <p>No spaces allowed. For example, <code>ExampleGeofenceCollection</code>.</p> </li> </ul>
+            pricing_plan (str, optional): <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
+            pricing_plan_data_source (str, optional): <p>This parameter is no longer used.</p>
+            description (str, optional): <p>An optional description for the geofence collection.</p>
+            tags (dict[str, str], optional): <p>Applies one or more tags to the geofence collection. A tag is a key-value pair helps manage, identify, search, and filter your resources by labelling them.</p> <p>Format: <code>"key" : "value"</code> </p> <p>Restrictions:</p> <ul> <li> <p>Maximum 50 tags per resource</p> </li> <li> <p>Each resource tag must be unique with a maximum of one value.</p> </li> <li> <p>Maximum key length: 128 Unicode characters in UTF-8</p> </li> <li> <p>Maximum value length: 256 Unicode characters in UTF-8</p> </li> <li> <p>Can use alphanumeric characters (A–Z, a–z, 0–9), and the following characters: + - = . _ : / @. </p> </li> <li> <p>Cannot use "aws:" as a prefix for a key.</p> </li> </ul>
+            kms_key_id (str, optional): <p>A key identifier for an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html">Amazon Web Services KMS customer managed key</a>. Enter a key ID, key ARN, alias name, or alias ARN. </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1008,7 +1008,7 @@ class AsyncGeofenceCollectionResource:
         """<p>Retrieves the geofence collection details.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection.</p>
+            collection_name (str): <p>The name of the geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1075,10 +1075,10 @@ class AsyncGeofenceCollectionResource:
         """<p>Updates the specified properties of a given geofence collection.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection to update.</p>
-            pricing_plan: <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
-            pricing_plan_data_source: <p>This parameter is no longer used.</p>
-            description: <p>Updates the description for the geofence collection.</p>
+            collection_name (str): <p>The name of the geofence collection to update.</p>
+            pricing_plan (str, optional): <p>No longer used. If included, the only allowed value is <code>RequestBasedUsage</code>.</p>
+            pricing_plan_data_source (str, optional): <p>This parameter is no longer used.</p>
+            description (str, optional): <p>Updates the description for the geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1144,7 +1144,7 @@ class AsyncGeofenceCollectionResource:
         """<p>Deletes a geofence collection from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.</p> </note>
 
         Args:
-            collection_name: <p>The name of the geofence collection to be deleted.</p>
+            collection_name (str): <p>The name of the geofence collection to be deleted.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1195,8 +1195,8 @@ class AsyncGeofenceCollectionResource:
         """<p>Lists geofence collections in your Amazon Web Services account.</p>
 
         Args:
-            max_results: <p>An optional limit for the number of resources returned in a single call. </p> <p>Default value: <code>100</code> </p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of resources returned in a single call. </p> <p>Default value: <code>100</code> </p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1262,8 +1262,8 @@ class AsyncGeofenceCollectionResource:
         """<p>Deletes a batch of geofences from a geofence collection.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection storing the geofences to be deleted.</p>
-            geofence_ids: <p>The batch of geofences to be deleted.</p>
+            collection_name (str): <p>The geofence collection storing the geofences to be deleted.</p>
+            geofence_ids (list[str]): <p>The batch of geofences to be deleted.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1315,8 +1315,8 @@ class AsyncGeofenceCollectionResource:
         """<p>Evaluates device positions against the geofence geometries from a given geofence collection.</p> <p>This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:</p> <ul> <li> <p> <code>ENTER</code> if Amazon Location determines that the tracked device has entered a geofenced area.</p> </li> <li> <p> <code>EXIT</code> if Amazon Location determines that the tracked device has exited a geofenced area.</p> </li> </ul> <note> <p>The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.</p> </note> <note> <p>Geofence evaluation uses the given device position. It does not account for the optional <code>Accuracy</code> of a <code>DevicePositionUpdate</code>.</p> </note> <note> <p>The <code>DeviceID</code> is used as a string to represent the device. You do not need to have a <code>Tracker</code> associated with the <code>DeviceID</code>.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection used in evaluating the position of devices against its geofences.</p>
-            device_position_updates: <p>Contains device details for each device to be evaluated against the given geofence collection.</p>
+            collection_name (str): <p>The geofence collection used in evaluating the position of devices against its geofences.</p>
+            device_position_updates (list[capo_location.types.device_position_update.DevicePositionUpdate]): <p>Contains device details for each device to be evaluated against the given geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1395,8 +1395,8 @@ class AsyncGeofenceCollectionResource:
         """<p>A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.</p>
 
         Args:
-            collection_name: <p>The geofence collection storing the geofences.</p>
-            entries: <p>The batch of geofences to be stored in a geofence collection.</p>
+            collection_name (str): <p>The geofence collection storing the geofences.</p>
+            entries (list[capo_location.types.batch_put_geofence_request_entry.BatchPutGeofenceRequestEntry]): <p>The batch of geofences to be stored in a geofence collection.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1478,13 +1478,13 @@ class AsyncGeofenceCollectionResource:
         """<p>This action forecasts future geofence events that are likely to occur within a specified time horizon if a device continues moving at its current speed. Each forecasted event is associated with a geofence from a provided geofence collection. A forecast event can have one of the following states:</p> <p> <code>ENTER</code>: The device position is outside the referenced geofence, but the device may cross into the geofence during the forecasting time horizon if it maintains its current speed.</p> <p> <code>EXIT</code>: The device position is inside the referenced geofence, but the device may leave the geofence during the forecasted time horizon if the device maintains it's current speed.</p> <p> <code>IDLE</code>:The device is inside the geofence, and it will remain inside the geofence through the end of the time horizon if the device maintains it's current speed.</p> <note> <p>Heading direction is not considered in the current version. The API takes a conservative approach and includes events that can occur for any heading.</p> </note>
 
         Args:
-            collection_name: <p>The name of the geofence collection.</p>
-            device_state: <p>Represents the device's state, including its current position and speed. When speed is omitted, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
-            time_horizon_minutes: <p>The forward-looking time window for forecasting, specified in minutes. The API only returns events that are predicted to occur within this time horizon. When no value is specified, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
-            distance_unit: <p>The distance unit used for the <code>NearestDistance</code> property returned in a forecasted event. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>. </p> <p>Default Value: <code>Kilometers</code> </p>
-            speed_unit: <p>The speed unit for the device captured by the device state. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>.</p> <p>Default Value: <code>KilometersPerHour</code>.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p> <p>Default value: <code>null</code> </p>
-            max_results: <p>An optional limit for the number of resources returned in a single call.</p> <p>Default value: <code>20</code> </p>
+            collection_name (str): <p>The name of the geofence collection.</p>
+            device_state (capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState): <p>Represents the device's state, including its current position and speed. When speed is omitted, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
+            time_horizon_minutes (float, optional): <p>The forward-looking time window for forecasting, specified in minutes. The API only returns events that are predicted to occur within this time horizon. When no value is specified, this API performs a <i>containment check</i>. The <i>containment check</i> operation returns <code>IDLE</code> events for geofences where the device is currently inside of, but no other events.</p>
+            distance_unit (str, optional): <p>The distance unit used for the <code>NearestDistance</code> property returned in a forecasted event. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>. </p> <p>Default Value: <code>Kilometers</code> </p>
+            speed_unit (str, optional): <p>The speed unit for the device captured by the device state. The measurement system must match for <code>DistanceUnit</code> and <code>SpeedUnit</code>; if <code>Kilometers</code> is specified for <code>DistanceUnit</code>, then <code>SpeedUnit</code> must be <code>KilometersPerHour</code>.</p> <p>Default Value: <code>KilometersPerHour</code>.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of resources returned in a single call.</p> <p>Default value: <code>20</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1573,8 +1573,8 @@ class AsyncGeofenceCollectionResource:
         """<p>Retrieves the geofence details from a geofence collection.</p> <note> <p>The returned geometry will always match the geometry format used when the geofence was created.</p> </note>
 
         Args:
-            collection_name: <p>The geofence collection storing the target geofence.</p>
-            geofence_id: <p>The geofence you're retrieving details for.</p>
+            collection_name (str): <p>The geofence collection storing the target geofence.</p>
+            geofence_id (str): <p>The geofence you're retrieving details for.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1635,9 +1635,9 @@ class AsyncGeofenceCollectionResource:
         """<p>Lists geofences stored in a given geofence collection.</p>
 
         Args:
-            collection_name: <p>The name of the geofence collection storing the list of geofences.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
-            max_results: <p>An optional limit for the number of geofences returned in a single call. </p> <p>Default value: <code>100</code> </p>
+            collection_name (str): <p>The name of the geofence collection storing the list of geofences.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page. </p> <p>Default value: <code>null</code> </p>
+            max_results (int, optional): <p>An optional limit for the number of geofences returned in a single call. </p> <p>Default value: <code>100</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -1704,10 +1704,10 @@ class AsyncGeofenceCollectionResource:
         """<p>Stores a geofence geometry in a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request. </p>
 
         Args:
-            collection_name: <p>The geofence collection to store the geofence in.</p>
-            geofence_id: <p>An identifier for the geofence. For example, <code>ExampleGeofence-1</code>.</p>
-            geometry: <p>Contains the details to specify the position of the geofence. Can be a circle, a polygon, or a multipolygon. <code>Polygon</code> and <code>MultiPolygon</code> geometries can be defined using their respective parameters, or encoded in Geobuf format using the <code>Geobuf</code> parameter. Including multiple geometry types in the same request will return a validation error.</p> <note> <p>The geofence <code>Polygon</code> and <code>MultiPolygon</code> formats support a maximum of 1,000 total vertices. The <code>Geobuf</code> format supports a maximum of 100,000 vertices.</p> </note>
-            geofence_properties: <p>Associates one of more properties with the geofence. A property is a key-value pair stored with the geofence and added to any geofence event triggered with that geofence.</p> <p>Format: <code>"key" : "value"</code> </p>
+            collection_name (str): <p>The geofence collection to store the geofence in.</p>
+            geofence_id (str): <p>An identifier for the geofence. For example, <code>ExampleGeofence-1</code>.</p>
+            geometry (capo_location.types.geofence_geometry.GeofenceGeometry): <p>Contains the details to specify the position of the geofence. Can be a circle, a polygon, or a multipolygon. <code>Polygon</code> and <code>MultiPolygon</code> geometries can be defined using their respective parameters, or encoded in Geobuf format using the <code>Geobuf</code> parameter. Including multiple geometry types in the same request will return a validation error.</p> <note> <p>The geofence <code>Polygon</code> and <code>MultiPolygon</code> formats support a maximum of 1,000 total vertices. The <code>Geobuf</code> format supports a maximum of 100,000 vertices.</p> </note>
+            geofence_properties (dict[str, str], optional): <p>Associates one of more properties with the geofence. A property is a key-value pair stored with the geofence and added to any geofence event triggered with that geofence.</p> <p>Format: <code>"key" : "value"</code> </p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>

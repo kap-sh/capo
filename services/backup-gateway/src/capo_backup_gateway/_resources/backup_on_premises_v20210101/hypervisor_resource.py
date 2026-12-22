@@ -64,12 +64,12 @@ class HypervisorResource:
         """<p>Connect to a hypervisor by importing its configuration.</p>
 
         Args:
-            name: <p>The name of the hypervisor.</p>
-            host: <p>The server host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
-            username: <p>The username for the hypervisor.</p>
-            password: <p>The password for the hypervisor.</p>
-            kms_key_arn: <p>The Key Management Service for the hypervisor.</p>
-            tags: <p>The tags of the hypervisor configuration to import.</p>
+            name (str): <p>The name of the hypervisor.</p>
+            host (str): <p>The server host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
+            username (str, optional): <p>The username for the hypervisor.</p>
+            password (str, optional): <p>The password for the hypervisor.</p>
+            kms_key_arn (str, optional): <p>The Key Management Service for the hypervisor.</p>
+            tags (list[capo_backup_gateway.types.tag.Tag], optional): <p>The tags of the hypervisor configuration to import.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -150,7 +150,7 @@ class HypervisorResource:
         """<p>This action requests information about the specified hypervisor to which the gateway will connect. A hypervisor is hardware, software, or firmware that creates and manages virtual machines, and allocates resources to them.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -216,12 +216,12 @@ class HypervisorResource:
         """<p>Updates a hypervisor metadata, including its host, username, and password. Specify which hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor to update.</p>
-            host: <p>The updated host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
-            username: <p>The updated username for the hypervisor.</p>
-            password: <p>The updated password for the hypervisor.</p>
-            name: <p>The updated name for the hypervisor</p>
-            log_group_arn: <p>The Amazon Resource Name (ARN) of the group of gateways within the requested log.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor to update.</p>
+            host (str, optional): <p>The updated host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
+            username (str, optional): <p>The updated username for the hypervisor.</p>
+            password (str, optional): <p>The updated password for the hypervisor.</p>
+            name (str, optional): <p>The updated name for the hypervisor</p>
+            log_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the group of gateways within the requested log.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -302,7 +302,7 @@ class HypervisorResource:
         """<p>Deletes a hypervisor.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor to delete.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor to delete.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -366,8 +366,8 @@ class HypervisorResource:
         """<p>Lists your hypervisors.</p>
 
         Args:
-            max_results: <p>The maximum number of hypervisors to list.</p>
-            next_token: <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of hypervisors to list.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -427,7 +427,7 @@ class HypervisorResource:
         """<p>This action sends a request to sync metadata across the specified virtual machines.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -497,12 +497,12 @@ class AsyncHypervisorResource:
         """<p>Connect to a hypervisor by importing its configuration.</p>
 
         Args:
-            name: <p>The name of the hypervisor.</p>
-            host: <p>The server host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
-            username: <p>The username for the hypervisor.</p>
-            password: <p>The password for the hypervisor.</p>
-            kms_key_arn: <p>The Key Management Service for the hypervisor.</p>
-            tags: <p>The tags of the hypervisor configuration to import.</p>
+            name (str): <p>The name of the hypervisor.</p>
+            host (str): <p>The server host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
+            username (str, optional): <p>The username for the hypervisor.</p>
+            password (str, optional): <p>The password for the hypervisor.</p>
+            kms_key_arn (str, optional): <p>The Key Management Service for the hypervisor.</p>
+            tags (list[capo_backup_gateway.types.tag.Tag], optional): <p>The tags of the hypervisor configuration to import.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -585,7 +585,7 @@ class AsyncHypervisorResource:
         """<p>This action requests information about the specified hypervisor to which the gateway will connect. A hypervisor is hardware, software, or firmware that creates and manages virtual machines, and allocates resources to them.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -653,12 +653,12 @@ class AsyncHypervisorResource:
         """<p>Updates a hypervisor metadata, including its host, username, and password. Specify which hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor to update.</p>
-            host: <p>The updated host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
-            username: <p>The updated username for the hypervisor.</p>
-            password: <p>The updated password for the hypervisor.</p>
-            name: <p>The updated name for the hypervisor</p>
-            log_group_arn: <p>The Amazon Resource Name (ARN) of the group of gateways within the requested log.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor to update.</p>
+            host (str, optional): <p>The updated host of the hypervisor. This can be either an IP address or a fully-qualified domain name (FQDN).</p>
+            username (str, optional): <p>The updated username for the hypervisor.</p>
+            password (str, optional): <p>The updated password for the hypervisor.</p>
+            name (str, optional): <p>The updated name for the hypervisor</p>
+            log_group_arn (str, optional): <p>The Amazon Resource Name (ARN) of the group of gateways within the requested log.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -741,7 +741,7 @@ class AsyncHypervisorResource:
         """<p>Deletes a hypervisor.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor to delete.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor to delete.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -807,8 +807,8 @@ class AsyncHypervisorResource:
         """<p>Lists your hypervisors.</p>
 
         Args:
-            max_results: <p>The maximum number of hypervisors to list.</p>
-            next_token: <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            max_results (int, optional): <p>The maximum number of hypervisors to list.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -870,7 +870,7 @@ class AsyncHypervisorResource:
         """<p>This action sends a request to sync metadata across the specified virtual machines.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
+            hypervisor_arn (str): <p>The Amazon Resource Name (ARN) of the hypervisor.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>

@@ -71,7 +71,7 @@ class App:
         """<p>Retrieves a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -126,10 +126,10 @@ class App:
         """<p>Updates a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest, optional): <p>The source configuration for the app.</p>
+            web (capo_amplifygen3.types.app_update_web_config_request.AppUpdateWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -186,7 +186,7 @@ class App:
         """<p>Deletes a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -236,8 +236,8 @@ class App:
         """<p>Returns a list of the existing Gen 3 apps.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -292,10 +292,10 @@ class App:
         """<p>Accepts a deployment for a specific commit from a forked-repository pull request. Each commit must be accepted before it can be deployed to a preview environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            commit_sha: <p>The full commit SHA in the forked-repository pull request to accept.</p>
-            pull_request_number: <p>The number of the forked-repository pull request.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            commit_sha (str): <p>The full commit SHA in the forked-repository pull request to accept.</p>
+            pull_request_number (str, optional): <p>The number of the forked-repository pull request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -359,12 +359,12 @@ class App:
         """<p>Creates a new Amplify Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source repository configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Omit this for a frontend-only app.</p>
-            default_environments_configuration: <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest, optional): <p>The source repository configuration for the app.</p>
+            web (capo_amplifygen3.types.app_web_config_request.AppWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Omit this for a frontend-only app.</p>
+            default_environments_configuration (list[capo_amplifygen3.types.default_environment_configuration.DefaultEnvironmentConfiguration]): <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -423,7 +423,7 @@ class App:
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -475,9 +475,9 @@ class App:
         """<p>Returns a list of the deployments for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -530,7 +530,7 @@ class App:
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -586,7 +586,7 @@ class AsyncApp:
         """<p>Retrieves a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -644,10 +644,10 @@ class AsyncApp:
         """<p>Updates a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest, optional): <p>The source configuration for the app.</p>
+            web (capo_amplifygen3.types.app_update_web_config_request.AppUpdateWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -705,7 +705,7 @@ class AsyncApp:
         """<p>Deletes a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -756,8 +756,8 @@ class AsyncApp:
         """<p>Returns a list of the existing Gen 3 apps.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -813,10 +813,10 @@ class AsyncApp:
         """<p>Accepts a deployment for a specific commit from a forked-repository pull request. Each commit must be accepted before it can be deployed to a preview environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            commit_sha: <p>The full commit SHA in the forked-repository pull request to accept.</p>
-            pull_request_number: <p>The number of the forked-repository pull request.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            commit_sha (str): <p>The full commit SHA in the forked-repository pull request to accept.</p>
+            pull_request_number (str, optional): <p>The number of the forked-repository pull request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -881,12 +881,12 @@ class AsyncApp:
         """<p>Creates a new Amplify Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source repository configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Omit this for a frontend-only app.</p>
-            default_environments_configuration: <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest, optional): <p>The source repository configuration for the app.</p>
+            web (capo_amplifygen3.types.app_web_config_request.AppWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Omit this for a frontend-only app.</p>
+            default_environments_configuration (list[capo_amplifygen3.types.default_environment_configuration.DefaultEnvironmentConfiguration]): <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -946,7 +946,7 @@ class AsyncApp:
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -999,9 +999,9 @@ class AsyncApp:
         """<p>Returns a list of the deployments for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1055,7 +1055,7 @@ class AsyncApp:
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

@@ -269,9 +269,9 @@ class IoTThingsGraphClient:
         """<p>Associates a device with a concrete thing that is in the user's registry.</p> <p>A thing can be associated with only one device at a time. If you associate a thing with a new device id, its previous association will be removed.</p>
 
         Args:
-            thing_name: <p>The name of the thing to which the entity is to be associated.</p>
-            entity_id: <p>The ID of the device to be associated with the thing.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
-            namespace_version: <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
+            thing_name (str): <p>The name of the thing to which the entity is to be associated.</p>
+            entity_id (str): <p>The ID of the device to be associated with the thing.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
+            namespace_version (int, optional): <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -325,8 +325,8 @@ class IoTThingsGraphClient:
         """<p>Creates a workflow template. Workflows can be created only in the user's namespace. (The public namespace contains only entities.) The workflow can contain only entities in the specified namespace. The workflow is validated against the entities in the latest version of the user's namespace unless another namespace version is specified in the request.</p>
 
         Args:
-            definition: <p>The workflow <code>DefinitionDocument</code>.</p>
-            compatible_namespace_version: <p>The namespace version in which the workflow is to be created.</p> <p>If no value is specified, the latest version is used by default.</p>
+            definition (capo_iotthingsgraph.types.definition_document.DefinitionDocument): <p>The workflow <code>DefinitionDocument</code>.</p>
+            compatible_namespace_version (int, optional): <p>The namespace version in which the workflow is to be created.</p> <p>If no value is specified, the latest version is used by default.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -391,11 +391,11 @@ class IoTThingsGraphClient:
         """<p>Creates a system instance. </p> <p>This action validates the system instance, prepares the deployment-related resources. For Greengrass deployments, it updates the Greengrass group that is specified by the <code>greengrassGroupName</code> parameter. It also adds a file to the S3 bucket specified by the <code>s3BucketName</code> parameter. You need to call <code>DeploySystemInstance</code> after running this action.</p> <p>For Greengrass deployments, since this action modifies and adds resources to a Greengrass group and an S3 bucket on the caller's behalf, the calling identity must have write permissions to both the specified Greengrass group and S3 bucket. Otherwise, the call will fail with an authorization error.</p> <p>For cloud deployments, this action requires a <code>flowActionsRoleArn</code> value. This is an IAM role that has permissions to access AWS services, such as AWS Lambda and AWS IoT, that the flow uses when it executes.</p> <p>If the definition document doesn't specify a version of the user's namespace, the latest version will be used by default.</p>
 
         Args:
-            tags: <p>Metadata, consisting of key-value pairs, that can be used to categorize your system instances.</p>
-            target: <p>The target type of the deployment. Valid values are <code>GREENGRASS</code> and <code>CLOUD</code>.</p>
-            greengrass_group_name: <p>The name of the Greengrass group where the system instance will be deployed. This value is required if the value of the <code>target</code> parameter is <code>GREENGRASS</code>.</p>
-            s3_bucket_name: <p>The name of the Amazon Simple Storage Service bucket that will be used to store and deploy the system instance's resource file. This value is required if the value of the <code>target</code> parameter is <code>GREENGRASS</code>.</p>
-            flow_actions_role_arn: <p>The ARN of the IAM role that AWS IoT Things Graph will assume when it executes the flow. This role must have read and write access to AWS Lambda and AWS IoT and any other AWS services that the flow uses when it executes. This value is required if the value of the <code>target</code> parameter is <code>CLOUD</code>.</p>
+            tags (list[capo_iotthingsgraph.types.tag.Tag], optional): <p>Metadata, consisting of key-value pairs, that can be used to categorize your system instances.</p>
+            target (capo_iotthingsgraph.types.deployment_target.DeploymentTarget): <p>The target type of the deployment. Valid values are <code>GREENGRASS</code> and <code>CLOUD</code>.</p>
+            greengrass_group_name (str, optional): <p>The name of the Greengrass group where the system instance will be deployed. This value is required if the value of the <code>target</code> parameter is <code>GREENGRASS</code>.</p>
+            s3_bucket_name (str, optional): <p>The name of the Amazon Simple Storage Service bucket that will be used to store and deploy the system instance's resource file. This value is required if the value of the <code>target</code> parameter is <code>GREENGRASS</code>.</p>
+            flow_actions_role_arn (str, optional): <p>The ARN of the IAM role that AWS IoT Things Graph will assume when it executes the flow. This role must have read and write access to AWS Lambda and AWS IoT and any other AWS services that the flow uses when it executes. This value is required if the value of the <code>target</code> parameter is <code>CLOUD</code>.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -458,8 +458,8 @@ class IoTThingsGraphClient:
         """<p>Creates a system. The system is validated against the entities in the latest version of the user's namespace unless another namespace version is specified in the request.</p>
 
         Args:
-            definition: <p>The <code>DefinitionDocument</code> used to create the system.</p>
-            compatible_namespace_version: <p>The namespace version in which the system is to be created.</p> <p>If no value is specified, the latest version is used by default.</p>
+            definition (capo_iotthingsgraph.types.definition_document.DefinitionDocument): <p>The <code>DefinitionDocument</code> used to create the system.</p>
+            compatible_namespace_version (int, optional): <p>The namespace version in which the system is to be created.</p> <p>If no value is specified, the latest version is used by default.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -509,7 +509,7 @@ class IoTThingsGraphClient:
         """<p>Deletes a workflow. Any new system or deployment that contains this workflow will fail to update or deploy. Existing deployments that contain the workflow will continue to run (since they use a snapshot of the workflow taken at the time of deployment).</p>
 
         Args:
-            id: <p>The ID of the workflow to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
+            id (str): <p>The ID of the workflow to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -595,7 +595,7 @@ class IoTThingsGraphClient:
         """<p>Deletes a system instance. Only system instances that have never been deployed, or that have been undeployed can be deleted.</p> <p>Users can create a new system instance that has the same ID as a deleted system instance.</p>
 
         Args:
-            id: <p>The ID of the system instance to be deleted.</p>
+            id (str, optional): <p>The ID of the system instance to be deleted.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -643,7 +643,7 @@ class IoTThingsGraphClient:
         """<p>Deletes a system. New deployments can't contain the system after its deletion. Existing deployments that contain the system will continue to work because they use a snapshot of the system that is taken when it is deployed.</p>
 
         Args:
-            id: <p>The ID of the system to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
+            id (str): <p>The ID of the system to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -691,7 +691,7 @@ class IoTThingsGraphClient:
         """<p> <b>Greengrass and Cloud Deployments</b> </p> <p>Deploys the system instance to the target specified in <code>CreateSystemInstance</code>. </p> <p> <b>Greengrass Deployments</b> </p> <p>If the system or any workflows and entities have been updated before this action is called, then the deployment will create a new Amazon Simple Storage Service resource file and then deploy it.</p> <p>Since this action creates a Greengrass deployment on the caller's behalf, the calling identity must have write permissions to the specified Greengrass group. Otherwise, the call will fail with an authorization error.</p> <p>For information about the artifacts that get added to your Greengrass core device when you use this API, see <a href="https://docs.aws.amazon.com/thingsgraph/latest/ug/iot-tg-greengrass.html">AWS IoT Things Graph and AWS IoT Greengrass</a>.</p>
 
         Args:
-            id: <p>The ID of the system instance. This value is returned by the <code>CreateSystemInstance</code> action.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:deployment:DEPLOYMENTNAME</code> </p>
+            id (str, optional): <p>The ID of the system instance. This value is returned by the <code>CreateSystemInstance</code> action.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:deployment:DEPLOYMENTNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -740,7 +740,7 @@ class IoTThingsGraphClient:
         """<p>Deprecates the specified workflow. This action marks the workflow for deletion. Deprecated flows can't be deployed, but existing deployments will continue to run.</p>
 
         Args:
-            id: <p>The ID of the workflow to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
+            id (str): <p>The ID of the workflow to be deleted.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -788,7 +788,7 @@ class IoTThingsGraphClient:
         """<p>Deprecates the specified system.</p>
 
         Args:
-            id: <p>The ID of the system to delete.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
+            id (str): <p>The ID of the system to delete.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -838,7 +838,7 @@ class IoTThingsGraphClient:
         """<p>Gets the latest version of the user's namespace and the public version that it is tracking.</p>
 
         Args:
-            namespace_name: <p>The name of the user's namespace. Set this to <code>aws</code> to get the public namespace.</p>
+            namespace_name (str, optional): <p>The name of the user's namespace. Set this to <code>aws</code> to get the public namespace.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -887,8 +887,8 @@ class IoTThingsGraphClient:
         """<p>Dissociates a device entity from a concrete thing. The action takes only the type of the entity that you need to dissociate because only one entity of a particular type can be associated with a thing.</p>
 
         Args:
-            thing_name: <p>The name of the thing to disassociate.</p>
-            entity_type: <p>The entity type from which to disassociate the thing.</p>
+            thing_name (str): <p>The name of the thing to disassociate.</p>
+            entity_type (capo_iotthingsgraph.types.entity_type.EntityType): <p>The entity type from which to disassociate the thing.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -938,8 +938,8 @@ class IoTThingsGraphClient:
         """<p>Gets definitions of the specified entities. Uses the latest version of the user's namespace by default. This API returns the following TDM entities.</p> <ul> <li> <p>Properties</p> </li> <li> <p>States</p> </li> <li> <p>Events</p> </li> <li> <p>Actions</p> </li> <li> <p>Capabilities</p> </li> <li> <p>Mappings</p> </li> <li> <p>Devices</p> </li> <li> <p>Device Models</p> </li> <li> <p>Services</p> </li> </ul> <p>This action doesn't return definitions for systems, flows, and deployments.</p>
 
         Args:
-            ids: <p>An array of entity IDs.</p> <p>The IDs should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
-            namespace_version: <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
+            ids (list[str]): <p>An array of entity IDs.</p> <p>The IDs should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
+            namespace_version (int, optional): <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -990,8 +990,8 @@ class IoTThingsGraphClient:
         """<p>Gets the latest version of the <code>DefinitionDocument</code> and <code>FlowTemplateSummary</code> for the specified workflow.</p>
 
         Args:
-            id: <p>The ID of the workflow.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
-            revision_number: <p>The number of the workflow revision to retrieve.</p>
+            id (str): <p>The ID of the workflow.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
+            revision_number (int, optional): <p>The number of the workflow revision to retrieve.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1045,9 +1045,9 @@ class IoTThingsGraphClient:
         """<p>Gets revisions of the specified workflow. Only the last 100 revisions are stored. If the workflow has been deprecated, this action will return revisions that occurred before the deprecation. This action won't work for workflows that have been deleted.</p>
 
         Args:
-            id: <p>The ID of the workflow.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            id (str): <p>The ID of the workflow.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1166,7 +1166,7 @@ class IoTThingsGraphClient:
         """<p>Gets a system instance.</p>
 
         Args:
-            id: <p>The ID of the system deployment instance. This value is returned by <code>CreateSystemInstance</code>.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:deployment:DEPLOYMENTNAME</code> </p>
+            id (str): <p>The ID of the system deployment instance. This value is returned by <code>CreateSystemInstance</code>.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:deployment:DEPLOYMENTNAME</code> </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1215,8 +1215,8 @@ class IoTThingsGraphClient:
         """<p>Gets a system.</p>
 
         Args:
-            id: <p>The ID of the system to get. This ID must be in the user's namespace.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
-            revision_number: <p>The number that specifies the revision of the system to get.</p>
+            id (str): <p>The ID of the system to get. This ID must be in the user's namespace.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
+            revision_number (int, optional): <p>The number that specifies the revision of the system to get.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1270,9 +1270,9 @@ class IoTThingsGraphClient:
         """<p>Gets revisions made to the specified system template. Only the previous 100 revisions are stored. If the system has been deprecated, this action will return the revisions that occurred before its deprecation. This action won't work with systems that have been deleted.</p>
 
         Args:
-            id: <p>The ID of the system template.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            id (str): <p>The ID of the system template.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1350,7 +1350,7 @@ class IoTThingsGraphClient:
         """<p>Gets the status of the specified upload.</p>
 
         Args:
-            upload_id: <p>The ID of the upload. This value is returned by the <code>UploadEntityDefinitions</code> action.</p>
+            upload_id (str): <p>The ID of the upload. This value is returned by the <code>UploadEntityDefinitions</code> action.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1402,9 +1402,9 @@ class IoTThingsGraphClient:
         """<p>Returns a list of objects that contain information about events in a flow execution.</p>
 
         Args:
-            flow_execution_id: <p>The ID of the flow execution.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            flow_execution_id (str): <p>The ID of the flow execution.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1486,9 +1486,9 @@ class IoTThingsGraphClient:
         """<p>Lists all tags on an AWS IoT Things Graph resource.</p>
 
         Args:
-            max_results: <p>The maximum number of tags to return.</p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource whose tags are to be returned.</p>
-            next_token: <p>The token that specifies the next page of results to return.</p>
+            max_results (int, optional): <p>The maximum number of tags to return.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource whose tags are to be returned.</p>
+            next_token (str, optional): <p>The token that specifies the next page of results to return.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1574,11 +1574,11 @@ class IoTThingsGraphClient:
         """<p>Searches for entities of the specified type. You can search for entities in your namespace and the public namespace that you're tracking.</p>
 
         Args:
-            entity_types: <p>The entity types for which to search.</p>
-            filters: <p>Optional filter to apply to the search. Valid filters are <code>NAME</code> <code>NAMESPACE</code>, <code>SEMANTIC_TYPE_PATH</code> and <code>REFERENCED_ENTITY_ID</code>. <code>REFERENCED_ENTITY_ID</code> filters on entities that are used by the entity in the result set. For example, you can filter on the ID of a property that is used in a state.</p> <p>Multiple filters function as OR criteria in the query. Multiple values passed inside the filter function as AND criteria.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            namespace_version: <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
+            entity_types (list[capo_iotthingsgraph.types.entity_type.EntityType]): <p>The entity types for which to search.</p>
+            filters (list[capo_iotthingsgraph.types.entity_filter.EntityFilter], optional): <p>Optional filter to apply to the search. Valid filters are <code>NAME</code> <code>NAMESPACE</code>, <code>SEMANTIC_TYPE_PATH</code> and <code>REFERENCED_ENTITY_ID</code>. <code>REFERENCED_ENTITY_ID</code> filters on entities that are used by the entity in the result set. For example, you can filter on the ID of a property that is used in a state.</p> <p>Multiple filters function as OR criteria in the query. Multiple values passed inside the filter function as AND criteria.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            namespace_version (int, optional): <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1674,12 +1674,12 @@ class IoTThingsGraphClient:
         """<p>Searches for AWS IoT Things Graph workflow execution instances.</p>
 
         Args:
-            system_instance_id: <p>The ID of the system instance that contains the flow.</p>
-            flow_execution_id: <p>The ID of a flow execution.</p>
-            start_time: <p>The date and time of the earliest flow execution to return.</p>
-            end_time: <p>The date and time of the latest flow execution to return.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            system_instance_id (str): <p>The ID of the system instance that contains the flow.</p>
+            flow_execution_id (str, optional): <p>The ID of a flow execution.</p>
+            start_time (datetime.datetime, optional): <p>The date and time of the earliest flow execution to return.</p>
+            end_time (datetime.datetime, optional): <p>The date and time of the latest flow execution to return.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1777,9 +1777,9 @@ class IoTThingsGraphClient:
         """<p>Searches for summary information about workflows.</p>
 
         Args:
-            filters: <p>An array of objects that limit the result set. The only valid filter is <code>DEVICE_MODEL_ID</code>.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_iotthingsgraph.types.flow_template_filter.FlowTemplateFilter], optional): <p>An array of objects that limit the result set. The only valid filter is <code>DEVICE_MODEL_ID</code>.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1866,9 +1866,9 @@ class IoTThingsGraphClient:
         """<p>Searches for system instances in the user's account.</p>
 
         Args:
-            filters: <p>Optional filter to apply to the search. Valid filters are <code>SYSTEM_TEMPLATE_ID</code>, <code>STATUS</code>, and <code>GREENGRASS_GROUP_NAME</code>.</p> <p>Multiple filters function as OR criteria in the query. Multiple values passed inside the filter function as AND criteria.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_iotthingsgraph.types.system_instance_filter.SystemInstanceFilter], optional): <p>Optional filter to apply to the search. Valid filters are <code>SYSTEM_TEMPLATE_ID</code>, <code>STATUS</code>, and <code>GREENGRASS_GROUP_NAME</code>.</p> <p>Multiple filters function as OR criteria in the query. Multiple values passed inside the filter function as AND criteria.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -1953,9 +1953,9 @@ class IoTThingsGraphClient:
         """<p>Searches for summary information about systems in the user's account. You can filter by the ID of a workflow to return only systems that use the specified workflow.</p>
 
         Args:
-            filters: <p>An array of filters that limit the result set. The only valid filter is <code>FLOW_TEMPLATE_ID</code>.</p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
+            filters (list[capo_iotthingsgraph.types.system_template_filter.SystemTemplateFilter], optional): <p>An array of filters that limit the result set. The only valid filter is <code>FLOW_TEMPLATE_ID</code>.</p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2039,10 +2039,10 @@ class IoTThingsGraphClient:
         """<p>Searches for things associated with the specified entity. You can search by both device and device model.</p> <p>For example, if two different devices, camera1 and camera2, implement the camera device model, the user can associate thing1 to camera1 and thing2 to camera2. <code>SearchThings(camera2)</code> will return only thing2, but <code>SearchThings(camera)</code> will return both thing1 and thing2.</p> <p>This action searches for exact matches and doesn't perform partial text matching.</p>
 
         Args:
-            entity_id: <p>The ID of the entity to which the things are associated.</p> <p>The IDs should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
-            next_token: <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
-            max_results: <p>The maximum number of results to return in the response.</p>
-            namespace_version: <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
+            entity_id (str): <p>The ID of the entity to which the things are associated.</p> <p>The IDs should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:device:DEVICENAME</code> </p>
+            next_token (str, optional): <p>The string that specifies the next page of results. Use this when you're paginating results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in the response.</p>
+            namespace_version (int, optional): <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2125,8 +2125,8 @@ class IoTThingsGraphClient:
         """<p>Creates a tag for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource whose tags are returned.</p>
-            tags: <p>A list of tags to add to the resource.></p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource whose tags are returned.</p>
+            tags (list[capo_iotthingsgraph.types.tag.Tag]): <p>A list of tags to add to the resource.></p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2175,7 +2175,7 @@ class IoTThingsGraphClient:
         """<p>Removes a system instance from its target (Cloud or Greengrass).</p>
 
         Args:
-            id: <p>The ID of the system instance to remove from its target.</p>
+            id (str, optional): <p>The ID of the system instance to remove from its target.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2225,8 +2225,8 @@ class IoTThingsGraphClient:
         """<p>Removes a tag from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource whose tags are to be removed.</p>
-            tag_keys: <p>A list of tag key names to remove from the resource. You don't specify the value. Both the key and its associated value are removed. </p> <p>This parameter to the API requires a JSON text string argument. For information on how to format a JSON parameter for the various command line tool environments, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.html#cli-using-param-json">Using JSON for Parameters</a> in the <i>AWS CLI User Guide</i>. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource whose tags are to be removed.</p>
+            tag_keys (list[str]): <p>A list of tag key names to remove from the resource. You don't specify the value. Both the key and its associated value are removed. </p> <p>This parameter to the API requires a JSON text string argument. For information on how to format a JSON parameter for the various command line tool environments, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.html#cli-using-param-json">Using JSON for Parameters</a> in the <i>AWS CLI User Guide</i>. </p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2279,9 +2279,9 @@ class IoTThingsGraphClient:
         """<p>Updates the specified workflow. All deployed systems and system instances that use the workflow will see the changes in the flow when it is redeployed. If you don't want this behavior, copy the workflow (creating a new workflow with a different ID), and update the copy. The workflow can contain only entities in the specified namespace. </p>
 
         Args:
-            id: <p>The ID of the workflow to be updated.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
-            definition: <p>The <code>DefinitionDocument</code> that contains the updated workflow definition.</p>
-            compatible_namespace_version: <p>The version of the user's namespace.</p> <p>If no value is specified, the latest version is used by default. Use the <code>GetFlowTemplateRevisions</code> if you want to find earlier revisions of the flow to update.</p>
+            id (str): <p>The ID of the workflow to be updated.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:workflow:WORKFLOWNAME</code> </p>
+            definition (capo_iotthingsgraph.types.definition_document.DefinitionDocument): <p>The <code>DefinitionDocument</code> that contains the updated workflow definition.</p>
+            compatible_namespace_version (int, optional): <p>The version of the user's namespace.</p> <p>If no value is specified, the latest version is used by default. Use the <code>GetFlowTemplateRevisions</code> if you want to find earlier revisions of the flow to update.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2336,9 +2336,9 @@ class IoTThingsGraphClient:
         """<p>Updates the specified system. You don't need to run this action after updating a workflow. Any deployment that uses the system will see the changes in the system when it is redeployed.</p>
 
         Args:
-            id: <p>The ID of the system to be updated.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
-            definition: <p>The <code>DefinitionDocument</code> that contains the updated system definition.</p>
-            compatible_namespace_version: <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p> <p>If no value is specified, the latest version is used by default.</p>
+            id (str): <p>The ID of the system to be updated.</p> <p>The ID should be in the following format.</p> <p> <code>urn:tdm:REGION/ACCOUNT ID/default:system:SYSTEMNAME</code> </p>
+            definition (capo_iotthingsgraph.types.definition_document.DefinitionDocument): <p>The <code>DefinitionDocument</code> that contains the updated system definition.</p>
+            compatible_namespace_version (int, optional): <p>The version of the user's namespace. Defaults to the latest version of the user's namespace.</p> <p>If no value is specified, the latest version is used by default.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>
@@ -2397,9 +2397,9 @@ class IoTThingsGraphClient:
         """<p>Asynchronously uploads one or more entity definitions to the user's namespace. The <code>document</code> parameter is required if <code>syncWithPublicNamespace</code> and <code>deleteExistingEntites</code> are false. If the <code>syncWithPublicNamespace</code> parameter is set to <code>true</code>, the user's namespace will synchronize with the latest version of the public namespace. If <code>deprecateExistingEntities</code> is set to true, all entities in the latest version will be deleted before the new <code>DefinitionDocument</code> is uploaded.</p> <p>When a user uploads entity definitions for the first time, the service creates a new namespace for the user. The new namespace tracks the public namespace. Currently users can have only one namespace. The namespace version increments whenever a user uploads entity definitions that are backwards-incompatible and whenever a user sets the <code>syncWithPublicNamespace</code> parameter or the <code>deprecateExistingEntities</code> parameter to <code>true</code>.</p> <p>The IDs for all of the entities should be in URN format. Each entity must be in the user's namespace. Users can't create entities in the public namespace, but entity definitions can refer to entities in the public namespace.</p> <p>Valid entities are <code>Device</code>, <code>DeviceModel</code>, <code>Service</code>, <code>Capability</code>, <code>State</code>, <code>Action</code>, <code>Event</code>, <code>Property</code>, <code>Mapping</code>, <code>Enum</code>. </p>
 
         Args:
-            document: <p>The <code>DefinitionDocument</code> that defines the updated entities.</p>
-            sync_with_public_namespace: <p>A Boolean that specifies whether to synchronize with the latest version of the public namespace. If set to <code>true</code>, the upload will create a new namespace version.</p>
-            deprecate_existing_entities: <p>A Boolean that specifies whether to deprecate all entities in the latest version before uploading the new <code>DefinitionDocument</code>. If set to <code>true</code>, the upload will create a new namespace version.</p>
+            document (capo_iotthingsgraph.types.definition_document.DefinitionDocument, optional): <p>The <code>DefinitionDocument</code> that defines the updated entities.</p>
+            sync_with_public_namespace (bool, optional): <p>A Boolean that specifies whether to synchronize with the latest version of the public namespace. If set to <code>true</code>, the upload will create a new namespace version.</p>
+            deprecate_existing_entities (bool, optional): <p>A Boolean that specifies whether to deprecate all entities in the latest version before uploading the new <code>DefinitionDocument</code>. If set to <code>true</code>, the upload will create a new namespace version.</p>
 
         Raises:
             capo_iotthingsgraph.errors.internal_failure_exception.InternalFailureException: <p></p>

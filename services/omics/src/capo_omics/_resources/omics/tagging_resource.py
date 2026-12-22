@@ -44,7 +44,7 @@ class TaggingResource:
         """<p>Retrieves a list of tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -97,8 +97,8 @@ class TaggingResource:
         """<p>Tags a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tags: <p>Tags for the resource.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tags (dict[str, str]): <p>Tags for the resource.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -152,8 +152,8 @@ class TaggingResource:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tag_keys: <p>Keys of tags to remove.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tag_keys (list[str]): <p>Keys of tags to remove.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -211,7 +211,7 @@ class AsyncTaggingResource:
         """<p>Retrieves a list of tags for a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -265,8 +265,8 @@ class AsyncTaggingResource:
         """<p>Tags a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tags: <p>Tags for the resource.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tags (dict[str, str]): <p>Tags for the resource.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -321,8 +321,8 @@ class AsyncTaggingResource:
         """<p>Removes tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The resource's ARN.</p>
-            tag_keys: <p>Keys of tags to remove.</p>
+            resource_arn (str): <p>The resource's ARN.</p>
+            tag_keys (list[str]): <p>Keys of tags to remove.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

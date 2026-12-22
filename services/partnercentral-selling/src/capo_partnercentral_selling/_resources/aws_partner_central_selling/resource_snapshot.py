@@ -63,12 +63,12 @@ class ResourceSnapshot:
         """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
         Args:
-            catalog: <p>Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
-            engagement_identifier: <p>The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.</p>
-            resource_type: <p>Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>.</p>
-            resource_identifier: <p>The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID.</p>
-            resource_snapshot_template_identifier: <p>The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
-            client_token: <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.</p>
+            catalog (str): <p>Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            engagement_identifier (str): <p>The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType): <p>Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>.</p>
+            resource_identifier (str): <p>The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID.</p>
+            resource_snapshot_template_identifier (str): <p>The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
+            client_token (str, optional): <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -133,12 +133,12 @@ class ResourceSnapshot:
         """<p>Use this action to retrieve a specific snapshot record.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Retrieves the snapshot from the production AWS environment.</p> </li> <li> <p>Sandbox: Retrieves the snapshot from a sandbox environment used for testing or development purposes.</p> </li> </ul>
-            engagement_identifier: <p>The unique identifier of the engagement associated with the snapshot. This field links the snapshot to a specific engagement context.</p>
-            resource_type: <p>Specifies the type of resource that was snapshotted. This field determines the structure and content of the snapshot payload. Valid value includes:<code>Opportunity</code>: For opportunity-related data. </p>
-            resource_identifier: <p>The unique identifier of the specific resource that was snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For <code>Opportunity</code> type, it will be an <code>opportunity ID</code> </p>
-            resource_snapshot_template_identifier: <p>he name of the template that defines the schema for the snapshot. This template determines which subset of the resource data is included in the snapshot and must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
-            revision: <p>Specifies which revision of the snapshot to retrieve. If omitted returns the latest revision.</p>
+            catalog (str): <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Retrieves the snapshot from the production AWS environment.</p> </li> <li> <p>Sandbox: Retrieves the snapshot from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            engagement_identifier (str): <p>The unique identifier of the engagement associated with the snapshot. This field links the snapshot to a specific engagement context.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType): <p>Specifies the type of resource that was snapshotted. This field determines the structure and content of the snapshot payload. Valid value includes:<code>Opportunity</code>: For opportunity-related data. </p>
+            resource_identifier (str): <p>The unique identifier of the specific resource that was snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For <code>Opportunity</code> type, it will be an <code>opportunity ID</code> </p>
+            resource_snapshot_template_identifier (str): <p>he name of the template that defines the schema for the snapshot. This template determines which subset of the resource data is included in the snapshot and must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
+            revision (int, optional): <p>Specifies which revision of the snapshot to retrieve. If omitted returns the latest revision.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -219,13 +219,13 @@ class ResourceSnapshot:
         """<p>Lists the associations between resources and engagements where the caller is a member and has at least one snapshot in the engagement.</p>
 
         Args:
-            catalog: <p>Specifies the catalog in which to search for engagement-resource associations. Valid Values: "AWS" or "Sandbox"</p> <ul> <li> <p> <code>AWS</code> for production environments.</p> </li> <li> <p> <code>Sandbox</code> for testing and development purposes.</p> </li> </ul>
-            max_results: <p>Limits the number of results returned in a single call. Use this to control the number of results returned, especially useful for pagination.</p>
-            next_token: <p>A token used for pagination of results. Include this token in subsequent requests to retrieve the next set of results.</p>
-            engagement_identifier: <p>Filters the results to include only associations related to the specified engagement. Use this when you want to find all resources associated with a specific engagement.</p>
-            resource_type: <p> Filters the results to include only associations with resources of the specified type. </p>
-            resource_identifier: <p>Filters the results to include only associations with the specified resource. Varies depending on the resource type. Use this when you want to find all engagements associated with a specific resource.</p>
-            created_by: <p>Filters the response to include only snapshots of resources owned by the specified AWS account ID. Use this when you want to find associations related to resources owned by a particular account. </p>
+            catalog (str): <p>Specifies the catalog in which to search for engagement-resource associations. Valid Values: "AWS" or "Sandbox"</p> <ul> <li> <p> <code>AWS</code> for production environments.</p> </li> <li> <p> <code>Sandbox</code> for testing and development purposes.</p> </li> </ul>
+            max_results (int, optional): <p>Limits the number of results returned in a single call. Use this to control the number of results returned, especially useful for pagination.</p>
+            next_token (str, optional): <p>A token used for pagination of results. Include this token in subsequent requests to retrieve the next set of results.</p>
+            engagement_identifier (str, optional): <p>Filters the results to include only associations related to the specified engagement. Use this when you want to find all resources associated with a specific engagement.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType, optional): <p> Filters the results to include only associations with resources of the specified type. </p>
+            resource_identifier (str, optional): <p>Filters the results to include only associations with the specified resource. Varies depending on the resource type. Use this when you want to find all engagements associated with a specific resource.</p>
+            created_by (str, optional): <p>Filters the response to include only snapshots of resources owned by the specified AWS account ID. Use this when you want to find associations related to resources owned by a particular account. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -326,14 +326,14 @@ class ResourceSnapshot:
         """<p>Retrieves a list of resource view snapshots based on specified criteria. This operation supports various use cases, including: </p> <ul> <li> <p>Fetching all snapshots associated with an engagement.</p> </li> <li> <p>Retrieving snapshots of a specific resource type within an engagement.</p> </li> <li> <p>Obtaining snapshots for a particular resource using a specified template.</p> </li> <li> <p>Accessing the latest snapshot of a resource within an engagement.</p> </li> <li> <p>Filtering snapshots by resource owner.</p> </li> </ul>
 
         Args:
-            catalog: <p> Specifies the catalog related to the request. </p>
-            max_results: <p> The maximum number of results to return in a single call. </p>
-            next_token: <p> The token for the next set of results. </p>
-            engagement_identifier: <p> The unique identifier of the engagement associated with the snapshots. </p>
-            resource_type: <p> Filters the response to include only snapshots of the specified resource type. </p>
-            resource_identifier: <p> Filters the response to include only snapshots of the specified resource. </p>
-            resource_snapshot_template_identifier: <p>Filters the response to include only snapshots created using the specified template.</p>
-            created_by: <p>Filters the response to include only snapshots of resources owned by the specified AWS account. </p>
+            catalog (str): <p> Specifies the catalog related to the request. </p>
+            max_results (int, optional): <p> The maximum number of results to return in a single call. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
+            engagement_identifier (str): <p> The unique identifier of the engagement associated with the snapshots. </p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType, optional): <p> Filters the response to include only snapshots of the specified resource type. </p>
+            resource_identifier (str, optional): <p> Filters the response to include only snapshots of the specified resource. </p>
+            resource_snapshot_template_identifier (str, optional): <p>Filters the response to include only snapshots created using the specified template.</p>
+            created_by (str, optional): <p>Filters the response to include only snapshots of resources owned by the specified AWS account. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -432,12 +432,12 @@ class AsyncResourceSnapshot:
         """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
         Args:
-            catalog: <p>Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
-            engagement_identifier: <p>The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.</p>
-            resource_type: <p>Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>.</p>
-            resource_identifier: <p>The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID.</p>
-            resource_snapshot_template_identifier: <p>The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
-            client_token: <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.</p>
+            catalog (str): <p>Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            engagement_identifier (str): <p>The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType): <p>Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>.</p>
+            resource_identifier (str): <p>The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID.</p>
+            resource_snapshot_template_identifier (str): <p>The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
+            client_token (str, optional): <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -503,12 +503,12 @@ class AsyncResourceSnapshot:
         """<p>Use this action to retrieve a specific snapshot record.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Retrieves the snapshot from the production AWS environment.</p> </li> <li> <p>Sandbox: Retrieves the snapshot from a sandbox environment used for testing or development purposes.</p> </li> </ul>
-            engagement_identifier: <p>The unique identifier of the engagement associated with the snapshot. This field links the snapshot to a specific engagement context.</p>
-            resource_type: <p>Specifies the type of resource that was snapshotted. This field determines the structure and content of the snapshot payload. Valid value includes:<code>Opportunity</code>: For opportunity-related data. </p>
-            resource_identifier: <p>The unique identifier of the specific resource that was snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For <code>Opportunity</code> type, it will be an <code>opportunity ID</code> </p>
-            resource_snapshot_template_identifier: <p>he name of the template that defines the schema for the snapshot. This template determines which subset of the resource data is included in the snapshot and must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
-            revision: <p>Specifies which revision of the snapshot to retrieve. If omitted returns the latest revision.</p>
+            catalog (str): <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Retrieves the snapshot from the production AWS environment.</p> </li> <li> <p>Sandbox: Retrieves the snapshot from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            engagement_identifier (str): <p>The unique identifier of the engagement associated with the snapshot. This field links the snapshot to a specific engagement context.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType): <p>Specifies the type of resource that was snapshotted. This field determines the structure and content of the snapshot payload. Valid value includes:<code>Opportunity</code>: For opportunity-related data. </p>
+            resource_identifier (str): <p>The unique identifier of the specific resource that was snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For <code>Opportunity</code> type, it will be an <code>opportunity ID</code> </p>
+            resource_snapshot_template_identifier (str): <p>he name of the template that defines the schema for the snapshot. This template determines which subset of the resource data is included in the snapshot and must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
+            revision (int, optional): <p>Specifies which revision of the snapshot to retrieve. If omitted returns the latest revision.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -590,13 +590,13 @@ class AsyncResourceSnapshot:
         """<p>Lists the associations between resources and engagements where the caller is a member and has at least one snapshot in the engagement.</p>
 
         Args:
-            catalog: <p>Specifies the catalog in which to search for engagement-resource associations. Valid Values: "AWS" or "Sandbox"</p> <ul> <li> <p> <code>AWS</code> for production environments.</p> </li> <li> <p> <code>Sandbox</code> for testing and development purposes.</p> </li> </ul>
-            max_results: <p>Limits the number of results returned in a single call. Use this to control the number of results returned, especially useful for pagination.</p>
-            next_token: <p>A token used for pagination of results. Include this token in subsequent requests to retrieve the next set of results.</p>
-            engagement_identifier: <p>Filters the results to include only associations related to the specified engagement. Use this when you want to find all resources associated with a specific engagement.</p>
-            resource_type: <p> Filters the results to include only associations with resources of the specified type. </p>
-            resource_identifier: <p>Filters the results to include only associations with the specified resource. Varies depending on the resource type. Use this when you want to find all engagements associated with a specific resource.</p>
-            created_by: <p>Filters the response to include only snapshots of resources owned by the specified AWS account ID. Use this when you want to find associations related to resources owned by a particular account. </p>
+            catalog (str): <p>Specifies the catalog in which to search for engagement-resource associations. Valid Values: "AWS" or "Sandbox"</p> <ul> <li> <p> <code>AWS</code> for production environments.</p> </li> <li> <p> <code>Sandbox</code> for testing and development purposes.</p> </li> </ul>
+            max_results (int, optional): <p>Limits the number of results returned in a single call. Use this to control the number of results returned, especially useful for pagination.</p>
+            next_token (str, optional): <p>A token used for pagination of results. Include this token in subsequent requests to retrieve the next set of results.</p>
+            engagement_identifier (str, optional): <p>Filters the results to include only associations related to the specified engagement. Use this when you want to find all resources associated with a specific engagement.</p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType, optional): <p> Filters the results to include only associations with resources of the specified type. </p>
+            resource_identifier (str, optional): <p>Filters the results to include only associations with the specified resource. Varies depending on the resource type. Use this when you want to find all engagements associated with a specific resource.</p>
+            created_by (str, optional): <p>Filters the response to include only snapshots of resources owned by the specified AWS account ID. Use this when you want to find associations related to resources owned by a particular account. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -698,14 +698,14 @@ class AsyncResourceSnapshot:
         """<p>Retrieves a list of resource view snapshots based on specified criteria. This operation supports various use cases, including: </p> <ul> <li> <p>Fetching all snapshots associated with an engagement.</p> </li> <li> <p>Retrieving snapshots of a specific resource type within an engagement.</p> </li> <li> <p>Obtaining snapshots for a particular resource using a specified template.</p> </li> <li> <p>Accessing the latest snapshot of a resource within an engagement.</p> </li> <li> <p>Filtering snapshots by resource owner.</p> </li> </ul>
 
         Args:
-            catalog: <p> Specifies the catalog related to the request. </p>
-            max_results: <p> The maximum number of results to return in a single call. </p>
-            next_token: <p> The token for the next set of results. </p>
-            engagement_identifier: <p> The unique identifier of the engagement associated with the snapshots. </p>
-            resource_type: <p> Filters the response to include only snapshots of the specified resource type. </p>
-            resource_identifier: <p> Filters the response to include only snapshots of the specified resource. </p>
-            resource_snapshot_template_identifier: <p>Filters the response to include only snapshots created using the specified template.</p>
-            created_by: <p>Filters the response to include only snapshots of resources owned by the specified AWS account. </p>
+            catalog (str): <p> Specifies the catalog related to the request. </p>
+            max_results (int, optional): <p> The maximum number of results to return in a single call. </p>
+            next_token (str, optional): <p> The token for the next set of results. </p>
+            engagement_identifier (str): <p> The unique identifier of the engagement associated with the snapshots. </p>
+            resource_type (capo_partnercentral_selling.types.resource_type.ResourceType, optional): <p> Filters the response to include only snapshots of the specified resource type. </p>
+            resource_identifier (str, optional): <p> Filters the response to include only snapshots of the specified resource. </p>
+            resource_snapshot_template_identifier (str, optional): <p>Filters the response to include only snapshots created using the specified template.</p>
+            created_by (str, optional): <p>Filters the response to include only snapshots of resources owned by the specified AWS account. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

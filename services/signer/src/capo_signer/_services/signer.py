@@ -238,12 +238,12 @@ class signerClient:
         """<p>Adds cross-account permissions to a signing profile.</p>
 
         Args:
-            profile_name: <p>The human-readable name of the signing profile.</p>
-            profile_version: <p>The version of the signing profile.</p>
-            action: <p>For cross-account signing. Grant a designated account permission to perform one or more of the following actions. Each action is associated with a specific API's operations. For more information about cross-account signing, see <a href="http://docs.aws.amazon.com/signer/latest/developerguide/signing-profile-cross-account.html">Using cross-account signing with signing profiles</a> in the <i>AWS Signer Developer Guide</i>.</p> <p>You can designate the following actions to an account.</p> <ul> <li> <p> <code>signer:StartSigningJob</code>. This action isn't supported for container image workflows. For details, see <a>StartSigningJob</a>.</p> </li> <li> <p> <code>signer:SignPayload</code>. This action isn't supported for AWS Lambda workflows. For details, see <a>SignPayload</a> </p> </li> <li> <p> <code>signer:GetSigningProfile</code>. For details, see <a>GetSigningProfile</a>.</p> </li> <li> <p> <code>signer:RevokeSignature</code>. For details, see <a>RevokeSignature</a>.</p> </li> </ul>
-            principal: <p>The AWS principal receiving cross-account permissions. This may be an IAM role or another AWS account ID.</p>
-            revision_id: <p>A unique identifier for the current profile revision.</p>
-            statement_id: <p>A unique identifier for the cross-account permission statement.</p>
+            profile_name (str): <p>The human-readable name of the signing profile.</p>
+            profile_version (str, optional): <p>The version of the signing profile.</p>
+            action (str): <p>For cross-account signing. Grant a designated account permission to perform one or more of the following actions. Each action is associated with a specific API's operations. For more information about cross-account signing, see <a href="http://docs.aws.amazon.com/signer/latest/developerguide/signing-profile-cross-account.html">Using cross-account signing with signing profiles</a> in the <i>AWS Signer Developer Guide</i>.</p> <p>You can designate the following actions to an account.</p> <ul> <li> <p> <code>signer:StartSigningJob</code>. This action isn't supported for container image workflows. For details, see <a>StartSigningJob</a>.</p> </li> <li> <p> <code>signer:SignPayload</code>. This action isn't supported for AWS Lambda workflows. For details, see <a>SignPayload</a> </p> </li> <li> <p> <code>signer:GetSigningProfile</code>. For details, see <a>GetSigningProfile</a>.</p> </li> <li> <p> <code>signer:RevokeSignature</code>. For details, see <a>RevokeSignature</a>.</p> </li> </ul>
+            principal (str): <p>The AWS principal receiving cross-account permissions. This may be an IAM role or another AWS account ID.</p>
+            revision_id (str, optional): <p>A unique identifier for the current profile revision.</p>
+            statement_id (str): <p>A unique identifier for the cross-account permission statement.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -301,7 +301,7 @@ class signerClient:
         """<p>Changes the state of an <code>ACTIVE</code> signing profile to <code>CANCELED</code>. A canceled profile is still viewable with the <code>ListSigningProfiles</code> operation, but it cannot perform new signing jobs. See <a href="https://docs.aws.amazon.com/signer/latest/developerguide/retention.html">Data Retention</a> for more information on scheduled deletion of a canceled signing profile.</p>
 
         Args:
-            profile_name: <p>The name of the signing profile to be canceled.</p>
+            profile_name (str): <p>The name of the signing profile to be canceled.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -347,7 +347,7 @@ class signerClient:
         """<p>Returns information about a specific code signing job. You specify the job by using the <code>jobId</code> value that is returned by the <a>StartSigningJob</a> operation. </p>
 
         Args:
-            job_id: <p>The ID of the signing job on input.</p>
+            job_id (str): <p>The ID of the signing job on input.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -398,10 +398,10 @@ class signerClient:
         """Wait for successful_signing_job.
 
         Args:
-            job_id: <p>The ID of the signing job on input.</p>
-            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay: Minimum seconds between operation attempts (spec default 2).
-            max_delay: Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The ID of the signing job on input.</p>
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -456,11 +456,11 @@ class signerClient:
         r"""<p>Retrieves the revocation status of one or more of the signing profile, signing job, and signing certificate.</p>
 
         Args:
-            signature_timestamp: <p>The timestamp of the signature that validates the profile or job.</p>
-            platform_id: <p>The ID of a signing platform. </p>
-            profile_version_arn: <p>The version of a signing profile.</p>
-            job_arn: <p>The ARN of a signing job.</p>
-            certificate_hashes: <p>A list of composite signed hashes that identify certificates.</p> <p>A certificate identifier consists of a subject certificate TBS hash (signed by the parent CA) combined with a parent CA TBS hash (signed by the parent CA’s CA). Root certificates are defined as their own CA.</p> <p>The following example shows how to calculate a hash for this parameter using OpenSSL commands: </p> <p> <code>openssl asn1parse -in childCert.pem -strparse 4 -out childCert.tbs</code> </p> <p> <code>openssl sha384 < childCert.tbs -binary > childCertTbsHash</code> </p> <p> <code>openssl asn1parse -in parentCert.pem -strparse 4 -out parentCert.tbs</code> </p> <p> <code>openssl sha384 < parentCert.tbs -binary > parentCertTbsHash xxd -p childCertTbsHash > certificateHash.hex xxd -p parentCertTbsHash >> certificateHash.hex</code> </p> <p> <code>cat certificateHash.hex | tr -d '\n'</code> </p>
+            signature_timestamp (datetime.datetime): <p>The timestamp of the signature that validates the profile or job.</p>
+            platform_id (str): <p>The ID of a signing platform. </p>
+            profile_version_arn (str): <p>The version of a signing profile.</p>
+            job_arn (str): <p>The ARN of a signing job.</p>
+            certificate_hashes (list[str]): <p>A list of composite signed hashes that identify certificates.</p> <p>A certificate identifier consists of a subject certificate TBS hash (signed by the parent CA) combined with a parent CA TBS hash (signed by the parent CA’s CA). Root certificates are defined as their own CA.</p> <p>The following example shows how to calculate a hash for this parameter using OpenSSL commands: </p> <p> <code>openssl asn1parse -in childCert.pem -strparse 4 -out childCert.tbs</code> </p> <p> <code>openssl sha384 < childCert.tbs -binary > childCertTbsHash</code> </p> <p> <code>openssl asn1parse -in parentCert.pem -strparse 4 -out parentCert.tbs</code> </p> <p> <code>openssl sha384 < parentCert.tbs -binary > parentCertTbsHash xxd -p childCertTbsHash > certificateHash.hex xxd -p parentCertTbsHash >> certificateHash.hex</code> </p> <p> <code>cat certificateHash.hex | tr -d '\n'</code> </p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -512,7 +512,7 @@ class signerClient:
         """<p>Returns information on a specific signing platform.</p>
 
         Args:
-            platform_id: <p>The ID of the target signing platform.</p>
+            platform_id (str): <p>The ID of the target signing platform.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -561,8 +561,8 @@ class signerClient:
         """<p>Returns information on a specific signing profile.</p>
 
         Args:
-            profile_name: <p>The name of the target signing profile.</p>
-            profile_owner: <p>The AWS account ID of the profile owner.</p>
+            profile_name (str): <p>The name of the target signing profile.</p>
+            profile_owner (str, optional): <p>The AWS account ID of the profile owner.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -613,8 +613,8 @@ class signerClient:
         """<p>Lists the cross-account permissions associated with a signing profile.</p>
 
         Args:
-            profile_name: <p>Name of the signing profile containing the cross-account permissions.</p>
-            next_token: <p>String for specifying the next set of paginated results.</p>
+            profile_name (str): <p>Name of the signing profile containing the cross-account permissions.</p>
+            next_token (str, optional): <p>String for specifying the next set of paginated results.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -677,15 +677,15 @@ class signerClient:
         """<p>Lists all your signing jobs. You can use the <code>maxResults</code> parameter to limit the number of signing jobs that are returned in the response. If additional jobs remain to be listed, AWS Signer returns a <code>nextToken</code> value. Use this value in subsequent calls to <code>ListSigningJobs</code> to fetch the remaining values. You can continue calling <code>ListSigningJobs</code> with your <code>maxResults</code> parameter and with new values that Signer returns in the <code>nextToken</code> parameter until all of your signing jobs have been returned. </p>
 
         Args:
-            status: <p>A status value with which to filter your results.</p>
-            platform_id: <p>The ID of microcontroller platform that you specified for the distribution of your code image.</p>
-            requested_by: <p>The IAM principal that requested the signing job.</p>
-            max_results: <p>Specifies the maximum number of items to return in the response. Use this parameter when paginating results. If additional items exist beyond the number you specify, the <code>nextToken</code> element is set in the response. Use the <code>nextToken</code> value in a subsequent request to retrieve additional items. </p>
-            next_token: <p>String for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
-            is_revoked: <p>Filters results to return only signing jobs with revoked signatures.</p>
-            signature_expires_before: <p>Filters results to return only signing jobs with signatures expiring before a specified timestamp.</p>
-            signature_expires_after: <p>Filters results to return only signing jobs with signatures expiring after a specified timestamp.</p>
-            job_invoker: <p>Filters results to return only signing jobs initiated by a specified IAM entity.</p>
+            status (capo_signer.types.signing_status.SigningStatus, optional): <p>A status value with which to filter your results.</p>
+            platform_id (str, optional): <p>The ID of microcontroller platform that you specified for the distribution of your code image.</p>
+            requested_by (str, optional): <p>The IAM principal that requested the signing job.</p>
+            max_results (int, optional): <p>Specifies the maximum number of items to return in the response. Use this parameter when paginating results. If additional items exist beyond the number you specify, the <code>nextToken</code> element is set in the response. Use the <code>nextToken</code> value in a subsequent request to retrieve additional items. </p>
+            next_token (str, optional): <p>String for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
+            is_revoked (bool, optional): <p>Filters results to return only signing jobs with revoked signatures.</p>
+            signature_expires_before (datetime.datetime, optional): <p>Filters results to return only signing jobs with signatures expiring before a specified timestamp.</p>
+            signature_expires_after (datetime.datetime, optional): <p>Filters results to return only signing jobs with signatures expiring after a specified timestamp.</p>
+            job_invoker (str, optional): <p>Filters results to return only signing jobs initiated by a specified IAM entity.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -795,11 +795,11 @@ class signerClient:
         """<p>Lists all signing platforms available in AWS Signer that match the request parameters. If additional jobs remain to be listed, Signer returns a <code>nextToken</code> value. Use this value in subsequent calls to <code>ListSigningJobs</code> to fetch the remaining values. You can continue calling <code>ListSigningJobs</code> with your <code>maxResults</code> parameter and with new values that Signer returns in the <code>nextToken</code> parameter until all of your signing jobs have been returned.</p>
 
         Args:
-            category: <p>The category type of a signing platform.</p>
-            partner: <p>Any partner entities connected to a signing platform.</p>
-            target: <p>The validation template that is used by the target signing platform.</p>
-            max_results: <p>The maximum number of results to be returned by this operation.</p>
-            next_token: <p>Value for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
+            category (str, optional): <p>The category type of a signing platform.</p>
+            partner (str, optional): <p>Any partner entities connected to a signing platform.</p>
+            target (str, optional): <p>The validation template that is used by the target signing platform.</p>
+            max_results (int, optional): <p>The maximum number of results to be returned by this operation.</p>
+            next_token (str, optional): <p>Value for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -885,11 +885,11 @@ class signerClient:
         """<p>Lists all available signing profiles in your AWS account. Returns only profiles with an <code>ACTIVE</code> status unless the <code>includeCanceled</code> request field is set to <code>true</code>. If additional jobs remain to be listed, AWS Signer returns a <code>nextToken</code> value. Use this value in subsequent calls to <code>ListSigningJobs</code> to fetch the remaining values. You can continue calling <code>ListSigningJobs</code> with your <code>maxResults</code> parameter and with new values that Signer returns in the <code>nextToken</code> parameter until all of your signing jobs have been returned.</p>
 
         Args:
-            include_canceled: <p>Designates whether to include profiles with the status of <code>CANCELED</code>.</p>
-            max_results: <p>The maximum number of profiles to be returned.</p>
-            next_token: <p>Value for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
-            platform_id: <p>Filters results to return only signing jobs initiated for a specified signing platform.</p>
-            statuses: <p>Filters results to return only signing jobs with statuses in the specified list.</p>
+            include_canceled (bool, optional): <p>Designates whether to include profiles with the status of <code>CANCELED</code>.</p>
+            max_results (int, optional): <p>The maximum number of profiles to be returned.</p>
+            next_token (str, optional): <p>Value for specifying the next set of paginated results to return. After you receive a response with truncated results, use this parameter in a subsequent request. Set it to the value of <code>nextToken</code> from the response that you just received.</p>
+            platform_id (str, optional): <p>Filters results to return only signing jobs initiated for a specified signing platform.</p>
+            statuses (list[capo_signer.types.signing_profile_status.SigningProfileStatus], optional): <p>Filters results to return only signing jobs with statuses in the specified list.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -972,7 +972,7 @@ class signerClient:
         """<p>Returns a list of the tags associated with a signing profile resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the signing profile.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the signing profile.</p>
 
         Raises:
             capo_signer.errors.bad_request_exception.BadRequestException: <p>The request contains invalid parameters for the ARN or tags. This exception also occurs when you call a tagging API on a cancelled signing profile.</p>
@@ -1034,13 +1034,13 @@ class signerClient:
         """<p>Creates a signing profile. A signing profile is a code-signing template that can be used to carry out a pre-defined signing job. </p>
 
         Args:
-            profile_name: <p>The name of the signing profile to be created.</p>
-            signing_material: <p>The AWS Certificate Manager certificate that will be used to sign code with the new signing profile.</p>
-            signature_validity_period: <p>The default validity period override for any signature generated using this signing profile. If unspecified, the default is 135 months.</p>
-            platform_id: <p>The ID of the signing platform to be created.</p>
-            overrides: <p>A subfield of <code>platform</code>. This specifies any different configuration options that you want to apply to the chosen platform (such as a different <code>hash-algorithm</code> or <code>signing-algorithm</code>).</p>
-            signing_parameters: <p>Map of key-value pairs for signing. These can include any information that you want to use during signing.</p>
-            tags: <p>Tags to be associated with the signing profile that is being created.</p>
+            profile_name (str): <p>The name of the signing profile to be created.</p>
+            signing_material (capo_signer.types.signing_material.SigningMaterial, optional): <p>The AWS Certificate Manager certificate that will be used to sign code with the new signing profile.</p>
+            signature_validity_period (capo_signer.types.signature_validity_period.SignatureValidityPeriod, optional): <p>The default validity period override for any signature generated using this signing profile. If unspecified, the default is 135 months.</p>
+            platform_id (str): <p>The ID of the signing platform to be created.</p>
+            overrides (capo_signer.types.signing_platform_overrides.SigningPlatformOverrides, optional): <p>A subfield of <code>platform</code>. This specifies any different configuration options that you want to apply to the chosen platform (such as a different <code>hash-algorithm</code> or <code>signing-algorithm</code>).</p>
+            signing_parameters (dict[str, str], optional): <p>Map of key-value pairs for signing. These can include any information that you want to use during signing.</p>
+            tags (dict[str, str], optional): <p>Tags to be associated with the signing profile that is being created.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1102,9 +1102,9 @@ class signerClient:
         """<p>Removes cross-account permissions from a signing profile.</p>
 
         Args:
-            profile_name: <p>A human-readable name for the signing profile with permissions to be removed.</p>
-            revision_id: <p>An identifier for the current revision of the signing profile permissions.</p>
-            statement_id: <p>A unique identifier for the cross-account permissions statement.</p>
+            profile_name (str): <p>A human-readable name for the signing profile with permissions to be removed.</p>
+            revision_id (str): <p>An identifier for the current revision of the signing profile permissions.</p>
+            statement_id (str): <p>A unique identifier for the cross-account permissions statement.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1158,9 +1158,9 @@ class signerClient:
         """<p>Changes the state of a signing job to <code>REVOKED</code>. This indicates that the signature is no longer valid.</p>
 
         Args:
-            job_id: <p>ID of the signing job to be revoked.</p>
-            job_owner: <p>AWS account ID of the job owner.</p>
-            reason: <p>The reason for revoking the signing job.</p>
+            job_id (str): <p>ID of the signing job to be revoked.</p>
+            job_owner (str, optional): <p>AWS account ID of the job owner.</p>
+            reason (str): <p>The reason for revoking the signing job.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1213,10 +1213,10 @@ class signerClient:
         """<p>Changes the state of a signing profile to <code>REVOKED</code>. This indicates that signatures generated using the signing profile after an effective start date are no longer valid. A revoked profile is still viewable with the <code>ListSigningProfiles</code> operation, but it cannot perform new signing jobs. See <a href="https://docs.aws.amazon.com/signer/latest/developerguide/retention.html">Data Retention</a> for more information on scheduled deletion of a revoked signing profile. </p>
 
         Args:
-            profile_name: <p>The name of the signing profile to be revoked.</p>
-            profile_version: <p>The version of the signing profile to be revoked.</p>
-            reason: <p>The reason for revoking a signing profile.</p>
-            effective_time: <p>A timestamp for when revocation of a Signing Profile should become effective. Signatures generated using the signing profile after this timestamp are not trusted.</p>
+            profile_name (str): <p>The name of the signing profile to be revoked.</p>
+            profile_version (str): <p>The version of the signing profile to be revoked.</p>
+            reason (str): <p>The reason for revoking a signing profile.</p>
+            effective_time (datetime.datetime): <p>A timestamp for when revocation of a Signing Profile should become effective. Signatures generated using the signing profile after this timestamp are not trusted.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1269,10 +1269,10 @@ class signerClient:
         """<p>Signs a binary payload and returns a signature envelope.</p>
 
         Args:
-            profile_name: <p>The name of the signing profile.</p>
-            profile_owner: <p>The AWS account ID of the profile owner.</p>
-            payload: <p>Specifies the object digest (hash) to sign.</p>
-            payload_format: <p>Payload content type. The single valid type is <code>application/vnd.cncf.notary.payload.v1+json</code>.</p>
+            profile_name (str): <p>The name of the signing profile.</p>
+            profile_owner (str, optional): <p>The AWS account ID of the profile owner.</p>
+            payload (bytes): <p>Specifies the object digest (hash) to sign.</p>
+            payload_format (str): <p>Payload content type. The single valid type is <code>application/vnd.cncf.notary.payload.v1+json</code>.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1331,11 +1331,11 @@ class signerClient:
         """<p>Initiates a signing job to be performed on the code provided. Signing jobs are viewable by the <code>ListSigningJobs</code> operation. Note the following requirements: </p> <ul> <li> <p> You must create an Amazon S3 source bucket. For more information, see <a href="http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html">Creating a Bucket</a> in the <i>Amazon S3 Getting Started Guide</i>. </p> </li> <li> <p>Your S3 source bucket must be version enabled.</p> </li> <li> <p>You must create an S3 destination bucket. AWS Signer uses your S3 destination bucket to write your signed code.</p> </li> <li> <p>You specify the name of the source and destination buckets when calling the <code>StartSigningJob</code> operation.</p> </li> <li> <p>You must ensure the S3 buckets are from the same Region as the signing profile. Cross-Region signing isn't supported.</p> </li> <li> <p>You must also specify a request token that identifies your request to Signer.</p> </li> </ul> <p>You can call the <a>DescribeSigningJob</a> and the <a>ListSigningJobs</a> actions after you call <code>StartSigningJob</code>.</p> <p>For a Java example that shows how to use this action, see <a href="https://docs.aws.amazon.com/signer/latest/developerguide/api-startsigningjob.html">StartSigningJob</a>.</p>
 
         Args:
-            source: <p>The S3 bucket that contains the object to sign or a BLOB that contains your raw code.</p>
-            destination: <p>The S3 bucket in which to save your signed object. The destination contains the name of your bucket and an optional prefix.</p>
-            profile_name: <p>The name of the signing profile.</p>
-            client_request_token: <p>String that identifies the signing request. All calls after the first that use this token return the same response as the first call.</p>
-            profile_owner: <p>The AWS account ID of the signing profile owner.</p>
+            source (capo_signer.types.source.Source): <p>The S3 bucket that contains the object to sign or a BLOB that contains your raw code.</p>
+            destination (capo_signer.types.destination.Destination): <p>The S3 bucket in which to save your signed object. The destination contains the name of your bucket and an optional prefix.</p>
+            profile_name (str): <p>The name of the signing profile.</p>
+            client_request_token (str, optional): <p>String that identifies the signing request. All calls after the first that use this token return the same response as the first call.</p>
+            profile_owner (str, optional): <p>The AWS account ID of the signing profile owner.</p>
 
         Raises:
             capo_signer.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -1393,8 +1393,8 @@ class signerClient:
         """<p>Adds one or more tags to a signing profile. Tags are labels that you can use to identify and organize your AWS resources. Each tag consists of a key and an optional value. To specify the signing profile, use its Amazon Resource Name (ARN). To specify the tag, use a key-value pair.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the signing profile.</p>
-            tags: <p>One or more tags to be associated with the signing profile.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the signing profile.</p>
+            tags (dict[str, str]): <p>One or more tags to be associated with the signing profile.</p>
 
         Raises:
             capo_signer.errors.bad_request_exception.BadRequestException: <p>The request contains invalid parameters for the ARN or tags. This exception also occurs when you call a tagging API on a cancelled signing profile.</p>
@@ -1444,8 +1444,8 @@ class signerClient:
         """<p>Removes one or more tags from a signing profile. To remove the tags, specify a list of tag keys.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) for the signing profile.</p>
-            tag_keys: <p>A list of tag keys to be removed from the signing profile.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) for the signing profile.</p>
+            tag_keys (list[str]): <p>A list of tag keys to be removed from the signing profile.</p>
 
         Raises:
             capo_signer.errors.bad_request_exception.BadRequestException: <p>The request contains invalid parameters for the ARN or tags. This exception also occurs when you call a tagging API on a cancelled signing profile.</p>

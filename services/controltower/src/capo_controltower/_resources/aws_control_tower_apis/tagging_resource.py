@@ -47,7 +47,7 @@ class TaggingResource:
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p> The ARN of the resource.</p>
+            resource_arn (str): <p> The ARN of the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -95,8 +95,8 @@ class TaggingResource:
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be tagged.</p>
-            tags: <p>Tags to be applied to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to be tagged.</p>
+            tags (dict[str, str]): <p>Tags to be applied to the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -145,8 +145,8 @@ class TaggingResource:
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>Tag keys to be removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>Tag keys to be removed from the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -199,7 +199,7 @@ class AsyncTaggingResource:
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p> The ARN of the resource.</p>
+            resource_arn (str): <p> The ARN of the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -248,8 +248,8 @@ class AsyncTaggingResource:
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be tagged.</p>
-            tags: <p>Tags to be applied to the resource.</p>
+            resource_arn (str): <p>The ARN of the resource to be tagged.</p>
+            tags (dict[str, str]): <p>Tags to be applied to the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>
@@ -299,8 +299,8 @@ class AsyncTaggingResource:
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
 
         Args:
-            resource_arn: <p>The ARN of the resource.</p>
-            tag_keys: <p>Tag keys to be removed from the resource.</p>
+            resource_arn (str): <p>The ARN of the resource.</p>
+            tag_keys (list[str]): <p>Tag keys to be removed from the resource.</p>
 
         Raises:
             capo_controltower.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred during processing of a request.</p>

@@ -65,14 +65,14 @@ class JobResource:
         """<p> <code>StartJob</code> starts a new asynchronous bulk processing job. You specify the input data location in Amazon S3, the action to perform, and the output location where results are written.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            action: <p>The action to perform on the input data.</p>
-            action_options: <p>Additional parameters that can be requested for each result.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Location Service assumes during job processing. Amazon Location Service uses this role to access the input and output locations specified for the job.</p> <note> <p>The IAM role must be created in the same Amazon Web Services account where you plan to run your job.</p> </note> <p>For more information about configuring IAM roles for Amazon Location jobs, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/configure-iam-role-policy-credentials.html">Configure IAM permissions</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
-            input_options: <p>Configuration for input data location and format.</p> <note> <p>Input files have a limitation of 10gb per file, and 1gb per Parquet row-group within the file.</p> </note>
-            name: <p>An optional name for the job resource.</p>
-            output_options: <p>Configuration for output data location and format.</p>
-            tags: <p>Tags and corresponding values to be associated with the job.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
+            action (str): <p>The action to perform on the input data.</p>
+            action_options (capo_location.types.job_action_options.JobActionOptions, optional): <p>Additional parameters that can be requested for each result.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Location Service assumes during job processing. Amazon Location Service uses this role to access the input and output locations specified for the job.</p> <note> <p>The IAM role must be created in the same Amazon Web Services account where you plan to run your job.</p> </note> <p>For more information about configuring IAM roles for Amazon Location jobs, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/configure-iam-role-policy-credentials.html">Configure IAM permissions</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
+            input_options (capo_location.types.job_input_options.JobInputOptions): <p>Configuration for input data location and format.</p> <note> <p>Input files have a limitation of 10gb per file, and 1gb per Parquet row-group within the file.</p> </note>
+            name (str, optional): <p>An optional name for the job resource.</p>
+            output_options (capo_location.types.job_output_options.JobOutputOptions): <p>Configuration for output data location and format.</p>
+            tags (dict[str, str], optional): <p>Tags and corresponding values to be associated with the job.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -139,7 +139,7 @@ class JobResource:
         """<p> <code>GetJob</code> retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            job_id: <p>The unique identifier of the job to retrieve.</p>
+            job_id (str): <p>The unique identifier of the job to retrieve.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -193,9 +193,9 @@ class JobResource:
         """<p> <code>ListJobs</code> retrieves a list of jobs with optional filtering and pagination support.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            filter: <p>An optional structure containing criteria by which to filter job results.</p>
-            max_results: <p>Maximum number of jobs to return.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p>
+            filter (capo_location.types.jobs_filter.JobsFilter, optional): <p>An optional structure containing criteria by which to filter job results.</p>
+            max_results (int, optional): <p>Maximum number of jobs to return.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -254,7 +254,7 @@ class JobResource:
         """<p> <code>CancelJob</code> cancels a job that is currently running or pending. If the job is already in a terminal state (<code>Completed</code>, <code>Failed</code>, or <code>Cancelled</code>), the operation returns successfully with the current status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            job_id: <p>The unique identifier of the job to cancel.</p>
+            job_id (str): <p>The unique identifier of the job to cancel.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -316,14 +316,14 @@ class AsyncJobResource:
         """<p> <code>StartJob</code> starts a new asynchronous bulk processing job. You specify the input data location in Amazon S3, the action to perform, and the output location where results are written.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            action: <p>The action to perform on the input data.</p>
-            action_options: <p>Additional parameters that can be requested for each result.</p>
-            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Location Service assumes during job processing. Amazon Location Service uses this role to access the input and output locations specified for the job.</p> <note> <p>The IAM role must be created in the same Amazon Web Services account where you plan to run your job.</p> </note> <p>For more information about configuring IAM roles for Amazon Location jobs, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/configure-iam-role-policy-credentials.html">Configure IAM permissions</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
-            input_options: <p>Configuration for input data location and format.</p> <note> <p>Input files have a limitation of 10gb per file, and 1gb per Parquet row-group within the file.</p> </note>
-            name: <p>An optional name for the job resource.</p>
-            output_options: <p>Configuration for output data location and format.</p>
-            tags: <p>Tags and corresponding values to be associated with the job.</p>
+            client_token (str, optional): <p>A unique identifier for this request to ensure idempotency.</p>
+            action (str): <p>The action to perform on the input data.</p>
+            action_options (capo_location.types.job_action_options.JobActionOptions, optional): <p>Additional parameters that can be requested for each result.</p>
+            execution_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role that Amazon Location Service assumes during job processing. Amazon Location Service uses this role to access the input and output locations specified for the job.</p> <note> <p>The IAM role must be created in the same Amazon Web Services account where you plan to run your job.</p> </note> <p>For more information about configuring IAM roles for Amazon Location jobs, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/configure-iam-role-policy-credentials.html">Configure IAM permissions</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
+            input_options (capo_location.types.job_input_options.JobInputOptions): <p>Configuration for input data location and format.</p> <note> <p>Input files have a limitation of 10gb per file, and 1gb per Parquet row-group within the file.</p> </note>
+            name (str, optional): <p>An optional name for the job resource.</p>
+            output_options (capo_location.types.job_output_options.JobOutputOptions): <p>Configuration for output data location and format.</p>
+            tags (dict[str, str], optional): <p>Tags and corresponding values to be associated with the job.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -391,7 +391,7 @@ class AsyncJobResource:
         """<p> <code>GetJob</code> retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            job_id: <p>The unique identifier of the job to retrieve.</p>
+            job_id (str): <p>The unique identifier of the job to retrieve.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -448,9 +448,9 @@ class AsyncJobResource:
         """<p> <code>ListJobs</code> retrieves a list of jobs with optional filtering and pagination support.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            filter: <p>An optional structure containing criteria by which to filter job results.</p>
-            max_results: <p>Maximum number of jobs to return.</p>
-            next_token: <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p>
+            filter (capo_location.types.jobs_filter.JobsFilter, optional): <p>An optional structure containing criteria by which to filter job results.</p>
+            max_results (int, optional): <p>Maximum number of jobs to return.</p>
+            next_token (str, optional): <p>The pagination token specifying which page of results to return in the response. If no token is provided, the default page is the first page.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>
@@ -510,7 +510,7 @@ class AsyncJobResource:
         """<p> <code>CancelJob</code> cancels a job that is currently running or pending. If the job is already in a terminal state (<code>Completed</code>, <code>Failed</code>, or <code>Cancelled</code>), the operation returns successfully with the current status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
 
         Args:
-            job_id: <p>The unique identifier of the job to cancel.</p>
+            job_id (str): <p>The unique identifier of the job to cancel.</p>
 
         Raises:
             capo_location.errors.access_denied_exception.AccessDeniedException: <p>The request was denied because of insufficient access or permissions. Check with an administrator to verify your permissions.</p>

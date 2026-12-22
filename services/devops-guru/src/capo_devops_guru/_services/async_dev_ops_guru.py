@@ -266,7 +266,7 @@ class AsyncDevOpsGuruClient:
         """<p> Adds a notification channel to DevOps Guru. A notification channel is used to notify you about important DevOps Guru events, such as when an insight is generated. </p> <p>If you use an Amazon SNS topic in another account, you must attach a policy to it that grants DevOps Guru permission to send it notifications. DevOps Guru adds the required policy on your behalf to send notifications using Amazon SNS in your account. DevOps Guru only supports standard SNS topics. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/sns-required-permissions.html">Permissions for Amazon SNS topics</a>.</p> <p>If you use an Amazon SNS topic that is encrypted by an Amazon Web Services Key Management Service customer-managed key (CMK), then you must add permissions to the CMK. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/sns-kms-permissions.html">Permissions for Amazon Web Services KMS–encrypted Amazon SNS topics</a>.</p>
 
         Args:
-            config: <p> A <code>NotificationChannelConfig</code> object that specifies what type of notification channel to add. The one supported notification channel is Amazon Simple Notification Service (Amazon SNS). </p>
+            config (capo_devops_guru.types.notification_channel_config.NotificationChannelConfig): <p> A <code>NotificationChannelConfig</code> object that specifies what type of notification channel to add. The one supported notification channel is Amazon Simple Notification Service (Amazon SNS). </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -318,7 +318,7 @@ class AsyncDevOpsGuruClient:
         """<p>Deletes the insight along with the associated anomalies, events and recommendations.</p>
 
         Args:
-            id: <p>The ID of the insight.</p>
+            id (str): <p>The ID of the insight.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -411,8 +411,8 @@ class AsyncDevOpsGuruClient:
         """<p> For the time range passed in, returns the number of open reactive insight that were created, the number of open proactive insights that were created, and the Mean Time to Recover (MTTR) for all closed reactive insights. </p>
 
         Args:
-            from_time: <p> The start of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred after this day. </p>
-            to_time: <p> The end of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred before this day. If this is not specified, then the current day is used. </p>
+            from_time (datetime.datetime): <p> The start of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred after this day. </p>
+            to_time (datetime.datetime, optional): <p> The end of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred before this day. If this is not specified, then the current day is used. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -466,8 +466,8 @@ class AsyncDevOpsGuruClient:
         """<p> Returns details about an anomaly that you specify using its ID. </p>
 
         Args:
-            id: <p> The ID of the anomaly. </p>
-            account_id: <p>The ID of the member account.</p>
+            id (str): <p> The ID of the anomaly. </p>
+            account_id (str, optional): <p>The ID of the member account.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -560,7 +560,7 @@ class AsyncDevOpsGuruClient:
         """<p> Returns the most recent feedback submitted in the current Amazon Web Services account and Region. </p>
 
         Args:
-            insight_id: <p> The ID of the insight for which the feedback was provided. </p>
+            insight_id (str, optional): <p> The ID of the insight for which the feedback was provided. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -613,8 +613,8 @@ class AsyncDevOpsGuruClient:
         """<p> Returns details about an insight that you specify using its ID. </p>
 
         Args:
-            id: <p> The ID of the insight. </p>
-            account_id: <p>The ID of the member account in the organization.</p>
+            id (str): <p> The ID of the insight. </p>
+            account_id (str, optional): <p>The ID of the member account in the organization.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -671,8 +671,8 @@ class AsyncDevOpsGuruClient:
         """<p>Returns active insights, predictive insights, and resource hours analyzed in last hour.</p>
 
         Args:
-            account_ids: <p>The ID of the Amazon Web Services account.</p>
-            organizational_unit_ids: <p>The ID of the organizational unit.</p>
+            account_ids (list[str], optional): <p>The ID of the Amazon Web Services account.</p>
+            organizational_unit_ids (list[str], optional): <p>The ID of the organizational unit.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -730,10 +730,10 @@ class AsyncDevOpsGuruClient:
         """<p>Returns an overview of your organization's history based on the specified time range. The overview includes the total reactive and proactive insights.</p>
 
         Args:
-            from_time: <p> The start of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred after this day. </p>
-            to_time: <p> The end of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred before this day. If this is not specified, then the current day is used. </p>
-            account_ids: <p>The ID of the Amazon Web Services account.</p>
-            organizational_unit_ids: <p>The ID of the organizational unit.</p>
+            from_time (datetime.datetime): <p> The start of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred after this day. </p>
+            to_time (datetime.datetime, optional): <p> The end of the time range passed in. The start time granularity is at the day level. The floor of the start time is used. Returned information occurred before this day. If this is not specified, then the current day is used. </p>
+            account_ids (list[str], optional): <p>The ID of the Amazon Web Services account.</p>
+            organizational_unit_ids (list[str], optional): <p>The ID of the organizational unit.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -800,11 +800,11 @@ class AsyncDevOpsGuruClient:
         """<p>Provides an overview of your system's health. If additional member accounts are part of your organization, you can filter those accounts using the <code>AccountIds</code> field.</p>
 
         Args:
-            organization_resource_collection_type: <p> An Amazon Web Services resource collection type. This type specifies how analyzed Amazon Web Services resources are defined. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
-            account_ids: <p>The ID of the Amazon Web Services account.</p>
-            organizational_unit_ids: <p>The ID of the organizational unit.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            organization_resource_collection_type (capo_devops_guru.types.organization_resource_collection_type.OrganizationResourceCollectionType): <p> An Amazon Web Services resource collection type. This type specifies how analyzed Amazon Web Services resources are defined. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
+            account_ids (list[str], optional): <p>The ID of the Amazon Web Services account.</p>
+            organizational_unit_ids (list[str], optional): <p>The ID of the organizational unit.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -899,8 +899,8 @@ class AsyncDevOpsGuruClient:
         """<p> Returns the number of open proactive insights, open reactive insights, and the Mean Time to Recover (MTTR) for all closed insights in resource collections in your account. You specify the type of Amazon Web Services resources collection. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
 
         Args:
-            resource_collection_type: <p> An Amazon Web Services resource collection type. This type specifies how analyzed Amazon Web Services resources are defined. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            resource_collection_type (capo_devops_guru.types.resource_collection_type.ResourceCollectionType): <p> An Amazon Web Services resource collection type. This type specifies how analyzed Amazon Web Services resources are defined. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1019,7 +1019,7 @@ class AsyncDevOpsGuruClient:
         """<p>Returns an estimate of the monthly cost for DevOps Guru to analyze your Amazon Web Services resources. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/cost-estimate.html">Estimate your Amazon DevOps Guru costs</a> and <a href="http://aws.amazon.com/devops-guru/pricing/">Amazon DevOps Guru pricing</a>.</p>
 
         Args:
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1092,8 +1092,8 @@ class AsyncDevOpsGuruClient:
         """<p> Returns lists Amazon Web Services resources that are of the specified resource collection type. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. </p>
 
         Args:
-            resource_collection_type: <p> The type of Amazon Web Services resource collections to return. The one valid value is <code>CLOUD_FORMATION</code> for Amazon Web Services CloudFormation stacks. </p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            resource_collection_type (capo_devops_guru.types.resource_collection_type.ResourceCollectionType): <p> The type of Amazon Web Services resource collections to return. The one valid value is <code>CLOUD_FORMATION</code> for Amazon Web Services CloudFormation stacks. </p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1182,12 +1182,12 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of the anomalies that belong to an insight that you specify using its ID. </p>
 
         Args:
-            insight_id: <p> The ID of the insight. The returned anomalies belong to this insight. </p>
-            start_time_range: <p> A time range used to specify when the requested anomalies started. All returned anomalies started during this time range. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            account_id: <p>The ID of the Amazon Web Services account. </p>
-            filters: <p> Specifies one or more service names that are used to list anomalies. </p>
+            insight_id (str): <p> The ID of the insight. The returned anomalies belong to this insight. </p>
+            start_time_range (capo_devops_guru.types.start_time_range.StartTimeRange, optional): <p> A time range used to specify when the requested anomalies started. All returned anomalies started during this time range. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            account_id (str, optional): <p>The ID of the Amazon Web Services account. </p>
+            filters (capo_devops_guru.types.list_anomalies_for_insight_filters.ListAnomaliesForInsightFilters, optional): <p> Specifies one or more service names that are used to list anomalies. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1291,9 +1291,9 @@ class AsyncDevOpsGuruClient:
         """<p> Returns the list of log groups that contain log anomalies. </p>
 
         Args:
-            insight_id: <p> The ID of the insight containing the log groups. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            insight_id (str): <p> The ID of the insight containing the log groups. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1382,10 +1382,10 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of the events emitted by the resources that are evaluated by DevOps Guru. You can use filters to specify which events are returned. </p>
 
         Args:
-            filters: <p> A <code>ListEventsFilters</code> object used to specify which events to return. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            account_id: <p>The ID of the Amazon Web Services account. </p>
+            filters (capo_devops_guru.types.list_events_filters.ListEventsFilters): <p> A <code>ListEventsFilters</code> object used to specify which events to return. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            account_id (str, optional): <p>The ID of the Amazon Web Services account. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1479,9 +1479,9 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of insights in your Amazon Web Services account. You can specify which insights are returned by their start time and status (<code>ONGOING</code>, <code>CLOSED</code>, or <code>ANY</code>). </p>
 
         Args:
-            status_filter: <p> A filter used to filter the returned insights by their status. You can specify one status filter. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            status_filter (capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter): <p> A filter used to filter the returned insights by their status. You can specify one status filter. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1568,9 +1568,9 @@ class AsyncDevOpsGuruClient:
         """<p> Returns the list of all log groups that are being monitored and tagged by DevOps Guru. </p>
 
         Args:
-            filters: <p> Filters to determine which monitored resources you want to retrieve. You can filter by resource type or resource permission status. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            filters (capo_devops_guru.types.list_monitored_resources_filters.ListMonitoredResourcesFilters, optional): <p> Filters to determine which monitored resources you want to retrieve. You can filter by resource type or resource permission status. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.internal_server_exception.InternalServerException: <p>An internal failure in an Amazon service occurred.</p>
@@ -1653,7 +1653,7 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of notification channels configured for DevOps Guru. Each notification channel is used to notify you when DevOps Guru generates an insight that contains information about how to improve your operations. The one supported notification channel is Amazon Simple Notification Service (Amazon SNS). </p>
 
         Args:
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1738,10 +1738,10 @@ class AsyncDevOpsGuruClient:
         """<p>Returns a list of insights associated with the account or OU Id.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            account_ids: <p>The ID of the Amazon Web Services account. </p>
-            organizational_unit_ids: <p>The ID of the organizational unit.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            account_ids (list[str], optional): <p>The ID of the Amazon Web Services account. </p>
+            organizational_unit_ids (list[str], optional): <p>The ID of the organizational unit.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1839,10 +1839,10 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of a specified insight's recommendations. Each recommendation includes a list of related metrics and a list of related events. </p>
 
         Args:
-            insight_id: <p> The ID of the requested insight. </p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            locale: <p>A locale that specifies the language to use for recommendations.</p>
-            account_id: <p>The ID of the Amazon Web Services account. </p>
+            insight_id (str): <p> The ID of the requested insight. </p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            locale (capo_devops_guru.types.locale.Locale, optional): <p>A locale that specifies the language to use for recommendations.</p>
+            account_id (str, optional): <p>The ID of the Amazon Web Services account. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1930,7 +1930,7 @@ class AsyncDevOpsGuruClient:
         """<p> Collects customer feedback about the specified insight. </p>
 
         Args:
-            insight_feedback: <p> The feedback from customers is about the recommendations in this insight. </p>
+            insight_feedback (capo_devops_guru.types.insight_feedback.InsightFeedback, optional): <p> The feedback from customers is about the recommendations in this insight. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -1981,7 +1981,7 @@ class AsyncDevOpsGuruClient:
         """<p> Removes a notification channel from DevOps Guru. A notification channel is used to notify you when DevOps Guru generates an insight that contains information about how to improve your operations. </p>
 
         Args:
-            id: <p> The ID of the notification channel to be removed. </p>
+            id (str): <p> The ID of the notification channel to be removed. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2042,11 +2042,11 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of insights in your Amazon Web Services account. You can specify which insights are returned by their start time, one or more statuses (<code>ONGOING</code> or <code>CLOSED</code>), one or more severities (<code>LOW</code>, <code>MEDIUM</code>, and <code>HIGH</code>), and type (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p> <p> Use the <code>Filters</code> parameter to specify status and severity search parameters. Use the <code>Type</code> parameter to specify <code>REACTIVE</code> or <code>PROACTIVE</code> in your search. </p>
 
         Args:
-            start_time_range: <p> The start of the time range passed in. Returned insights occurred after this time. </p>
-            filters: <p> A <code>SearchInsightsFilters</code> object that is used to set the severity and status filters on your insight search. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            type: <p> The type of insights you are searching for (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p>
+            start_time_range (capo_devops_guru.types.start_time_range.StartTimeRange): <p> The start of the time range passed in. Returned insights occurred after this time. </p>
+            filters (capo_devops_guru.types.search_insights_filters.SearchInsightsFilters, optional): <p> A <code>SearchInsightsFilters</code> object that is used to set the severity and status filters on your insight search. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            type (capo_devops_guru.types.insight_type.InsightType): <p> The type of insights you are searching for (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2145,11 +2145,11 @@ class AsyncDevOpsGuruClient:
         """<p> Returns a list of insights in your organization. You can specify which insights are returned by their start time, one or more statuses (<code>ONGOING</code>, <code>CLOSED</code>, and <code>CLOSED</code>), one or more severities (<code>LOW</code>, <code>MEDIUM</code>, and <code>HIGH</code>), and type (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p> <p> Use the <code>Filters</code> parameter to specify status and severity search parameters. Use the <code>Type</code> parameter to specify <code>REACTIVE</code> or <code>PROACTIVE</code> in your search. </p>
 
         Args:
-            account_ids: <p>The ID of the Amazon Web Services account. </p>
-            filters: <p> A <code>SearchOrganizationInsightsFilters</code> object that is used to set the severity and status filters on your insight search. </p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
-            type: <p> The type of insights you are searching for (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p>
+            account_ids (list[str]): <p>The ID of the Amazon Web Services account. </p>
+            filters (capo_devops_guru.types.search_organization_insights_filters.SearchOrganizationInsightsFilters, optional): <p> A <code>SearchOrganizationInsightsFilters</code> object that is used to set the severity and status filters on your insight search. </p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+            type (capo_devops_guru.types.insight_type.InsightType): <p> The type of insights you are searching for (<code>REACTIVE</code> or <code>PROACTIVE</code>). </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2243,8 +2243,8 @@ class AsyncDevOpsGuruClient:
         """<p>Starts the creation of an estimate of the monthly cost to analyze your Amazon Web Services resources.</p>
 
         Args:
-            resource_collection: <p>The collection of Amazon Web Services resources used to create a monthly DevOps Guru cost estimate.</p>
-            client_token: <p>The idempotency token used to identify each cost estimate request.</p>
+            resource_collection (capo_devops_guru.types.cost_estimation_resource_collection_filter.CostEstimationResourceCollectionFilter): <p>The collection of Amazon Web Services resources used to create a monthly DevOps Guru cost estimate.</p>
+            client_token (str, optional): <p>The idempotency token used to identify each cost estimate request.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2300,7 +2300,7 @@ class AsyncDevOpsGuruClient:
         """<p>Enables or disables integration with a service that can be integrated with DevOps Guru. The one service that can be integrated with DevOps Guru is Amazon CodeGuru Profiler, which can produce proactive recommendations which can be stored and viewed in DevOps Guru.</p>
 
         Args:
-            event_sources: <p>Configuration information about the integration of DevOps Guru as the Consumer via EventBridge with another AWS Service.</p>
+            event_sources (capo_devops_guru.types.event_sources_config.EventSourcesConfig, optional): <p>Configuration information about the integration of DevOps Guru as the Consumer via EventBridge with another AWS Service.</p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2350,7 +2350,7 @@ class AsyncDevOpsGuruClient:
         """<p> Updates the collection of resources that DevOps Guru analyzes. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. This method also creates the IAM role required for you to use DevOps Guru. </p>
 
         Args:
-            action: <p> Specifies if the resource collection in the request is added or deleted to the resource collection. </p>
+            action (capo_devops_guru.types.update_resource_collection_action.UpdateResourceCollectionAction): <p> Specifies if the resource collection in the request is added or deleted to the resource collection. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>
@@ -2401,7 +2401,7 @@ class AsyncDevOpsGuruClient:
         """<p> Enables or disables integration with a service that can be integrated with DevOps Guru. The one service that can be integrated with DevOps Guru is Amazon Web Services Systems Manager, which can be used to create an OpsItem for each generated insight. </p>
 
         Args:
-            service_integration: <p> An <code>IntegratedServiceConfig</code> object used to specify the integrated service you want to update, and whether you want to update it to enabled or disabled. </p>
+            service_integration (capo_devops_guru.types.update_service_integration_config.UpdateServiceIntegrationConfig): <p> An <code>IntegratedServiceConfig</code> object used to specify the integrated service you want to update, and whether you want to update it to enabled or disabled. </p>
 
         Raises:
             capo_devops_guru.errors.access_denied_exception.AccessDeniedException: <p> You don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access Management</a> in the <i>IAM User Guide</i>. </p>

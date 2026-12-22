@@ -273,16 +273,16 @@ class fisClient:
         """<p>Creates an experiment template. </p> <p>An experiment template includes the following components:</p> <ul> <li> <p> <b>Targets</b>: A target can be a specific resource in your Amazon Web Services environment, or one or more resources that match criteria that you specify, for example, resources that have specific tags.</p> </li> <li> <p> <b>Actions</b>: The actions to carry out on the target. You can specify multiple actions, the duration of each action, and when to start each action during an experiment.</p> </li> <li> <p> <b>Stop conditions</b>: If a stop condition is triggered while an experiment is running, the experiment is automatically stopped. You can define a stop condition as a CloudWatch alarm.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/fis/latest/userguide/experiment-templates.html">experiment templates</a> in the <i>Fault Injection Service User Guide</i>.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            description: <p>A description for the experiment template.</p>
-            stop_conditions: <p>The stop conditions.</p>
-            targets: <p>The targets for the experiment.</p>
-            actions: <p>The actions for the experiment.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that grants the FIS service permission to perform service actions on your behalf.</p>
-            tags: <p>The tags to apply to the experiment template.</p>
-            log_configuration: <p>The configuration for experiment logging.</p>
-            experiment_options: <p>The experiment options for the experiment template.</p>
-            experiment_report_configuration: <p>The experiment report configuration for the experiment template.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            description (str): <p>A description for the experiment template.</p>
+            stop_conditions (list[capo_fis.types.create_experiment_template_stop_condition_input.CreateExperimentTemplateStopConditionInput]): <p>The stop conditions.</p>
+            targets (dict[str, capo_fis.types.create_experiment_template_target_input.CreateExperimentTemplateTargetInput], optional): <p>The targets for the experiment.</p>
+            actions (dict[str, capo_fis.types.create_experiment_template_action_input.CreateExperimentTemplateActionInput]): <p>The actions for the experiment.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role that grants the FIS service permission to perform service actions on your behalf.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the experiment template.</p>
+            log_configuration (capo_fis.types.create_experiment_template_log_configuration_input.CreateExperimentTemplateLogConfigurationInput, optional): <p>The configuration for experiment logging.</p>
+            experiment_options (capo_fis.types.create_experiment_template_experiment_options_input.CreateExperimentTemplateExperimentOptionsInput, optional): <p>The experiment options for the experiment template.</p>
+            experiment_report_configuration (capo_fis.types.create_experiment_template_report_configuration_input.CreateExperimentTemplateReportConfigurationInput, optional): <p>The experiment report configuration for the experiment template.</p>
 
         Raises:
             capo_fis.errors.conflict_exception.ConflictException: <p>The request could not be processed because of a conflict.</p>
@@ -352,11 +352,11 @@ class fisClient:
         """<p>Creates a target account configuration for the experiment template. A target account configuration is required when <code>accountTargeting</code> of <code>experimentOptions</code> is set to <code>multi-account</code>. For more information, see <a href="https://docs.aws.amazon.com/fis/latest/userguide/experiment-options.html">experiment options</a> in the <i>Fault Injection Service User Guide</i>. </p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            experiment_template_id: <p>The experiment template ID.</p>
-            account_id: <p>The Amazon Web Services account ID of the target account.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role for the target account.</p>
-            description: <p>The description of the target account.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            experiment_template_id (str): <p>The experiment template ID.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the target account.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM role for the target account.</p>
+            description (str, optional): <p>The description of the target account.</p>
 
         Raises:
             capo_fis.errors.conflict_exception.ConflictException: <p>The request could not be processed because of a conflict.</p>
@@ -411,7 +411,7 @@ class fisClient:
         """<p>Deletes the specified experiment template.</p>
 
         Args:
-            id: <p>The ID of the experiment template.</p>
+            id (str): <p>The ID of the experiment template.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -458,8 +458,8 @@ class fisClient:
         """<p>Deletes the specified target account configuration of the experiment template.</p>
 
         Args:
-            experiment_template_id: <p>The ID of the experiment template.</p>
-            account_id: <p>The Amazon Web Services account ID of the target account.</p>
+            experiment_template_id (str): <p>The ID of the experiment template.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the target account.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -506,7 +506,7 @@ class fisClient:
         """<p>Gets information about the specified FIS action.</p>
 
         Args:
-            id: <p>The ID of the action.</p>
+            id (str): <p>The ID of the action.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -548,7 +548,7 @@ class fisClient:
         """<p>Gets information about the specified experiment.</p>
 
         Args:
-            id: <p>The ID of the experiment.</p>
+            id (str): <p>The ID of the experiment.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -593,8 +593,8 @@ class fisClient:
         """<p>Gets information about the specified target account configuration of the experiment.</p>
 
         Args:
-            experiment_id: <p>The ID of the experiment.</p>
-            account_id: <p>The Amazon Web Services account ID of the target account.</p>
+            experiment_id (str): <p>The ID of the experiment.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the target account.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -644,7 +644,7 @@ class fisClient:
         """<p>Gets information about the specified experiment template.</p>
 
         Args:
-            id: <p>The ID of the experiment template.</p>
+            id (str): <p>The ID of the experiment template.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -690,7 +690,7 @@ class fisClient:
         """<p> Gets information about the specified safety lever. </p>
 
         Args:
-            id: <p> The ID of the safety lever. </p>
+            id (str): <p> The ID of the safety lever. </p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -736,8 +736,8 @@ class fisClient:
         """<p>Gets information about the specified target account configuration of the experiment template.</p>
 
         Args:
-            experiment_template_id: <p>The ID of the experiment template.</p>
-            account_id: <p>The Amazon Web Services account ID of the target account.</p>
+            experiment_template_id (str): <p>The ID of the experiment template.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the target account.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -786,7 +786,7 @@ class fisClient:
         """<p>Gets information about the specified resource type.</p>
 
         Args:
-            resource_type: <p>The resource type.</p>
+            resource_type (str): <p>The resource type.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -835,8 +835,8 @@ class fisClient:
         """<p>Lists the available FIS actions.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_fis.errors.validation_exception.ValidationException: <p>The specified input is not valid, or fails to satisfy the constraints for the request.</p>
@@ -912,10 +912,10 @@ class fisClient:
         """<p>Lists the resolved targets information of the specified experiment.</p>
 
         Args:
-            experiment_id: <p>The ID of the experiment.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
-            target_name: <p>The name of the target.</p>
+            experiment_id (str): <p>The ID of the experiment.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            target_name (str, optional): <p>The name of the target.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -1001,9 +1001,9 @@ class fisClient:
         """<p>Lists your experiments.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token for the next page of results.</p>
-            experiment_template_id: <p>The ID of the experiment template.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
+            experiment_template_id (str, optional): <p>The ID of the experiment template.</p>
 
         Raises:
             capo_fis.errors.validation_exception.ValidationException: <p>The specified input is not valid, or fails to satisfy the constraints for the request.</p>
@@ -1081,8 +1081,8 @@ class fisClient:
         """<p>Lists the target account configurations of the specified experiment.</p>
 
         Args:
-            experiment_id: <p>The ID of the experiment.</p>
-            next_token: <p>The token for the next page of results.</p>
+            experiment_id (str): <p>The ID of the experiment.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -1134,8 +1134,8 @@ class fisClient:
         """<p>Lists your experiment templates.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_fis.errors.validation_exception.ValidationException: <p>The specified input is not valid, or fails to satisfy the constraints for the request.</p>
@@ -1208,7 +1208,7 @@ class fisClient:
         """<p>Lists the tags for the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_fis.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1256,9 +1256,9 @@ class fisClient:
         """<p>Lists the target account configurations of the specified experiment template.</p>
 
         Args:
-            experiment_template_id: <p>The ID of the experiment template.</p>
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            experiment_template_id (str): <p>The ID of the experiment template.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -1337,8 +1337,8 @@ class fisClient:
         """<p>Lists the target resource types.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-            next_token: <p>The token for the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token (str, optional): <p>The token for the next page of results.</p>
 
         Raises:
             capo_fis.errors.validation_exception.ValidationException: <p>The specified input is not valid, or fails to satisfy the constraints for the request.</p>
@@ -1414,10 +1414,10 @@ class fisClient:
         """<p>Starts running an experiment from the specified experiment template.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            experiment_template_id: <p>The ID of the experiment template.</p>
-            experiment_options: <p>The experiment options for running the experiment.</p>
-            tags: <p>The tags to apply to the experiment.</p>
+            client_token (str, optional): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            experiment_template_id (str): <p>The ID of the experiment template.</p>
+            experiment_options (capo_fis.types.start_experiment_experiment_options_input.StartExperimentExperimentOptionsInput, optional): <p>The experiment options for running the experiment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the experiment.</p>
 
         Raises:
             capo_fis.errors.conflict_exception.ConflictException: <p>The request could not be processed because of a conflict.</p>
@@ -1472,7 +1472,7 @@ class fisClient:
         """<p>Stops the specified experiment.</p>
 
         Args:
-            id: <p>The ID of the experiment.</p>
+            id (str): <p>The ID of the experiment.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -1519,8 +1519,8 @@ class fisClient:
         """<p>Applies the specified tags to the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tags: <p>The tags for the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tags (dict[str, str]): <p>The tags for the resource.</p>
 
         Raises:
             capo_fis.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1566,8 +1566,8 @@ class fisClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>The tag keys to remove.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str], optional): <p>The tag keys to remove.</p>
 
         Raises:
             capo_fis.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1635,15 +1635,15 @@ class fisClient:
         """<p>Updates the specified experiment template.</p>
 
         Args:
-            id: <p>The ID of the experiment template.</p>
-            description: <p>A description for the template.</p>
-            stop_conditions: <p>The stop conditions for the experiment.</p>
-            targets: <p>The targets for the experiment.</p>
-            actions: <p>The actions for the experiment.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that grants the FIS service permission to perform service actions on your behalf.</p>
-            log_configuration: <p>The configuration for experiment logging.</p>
-            experiment_options: <p>The experiment options for the experiment template.</p>
-            experiment_report_configuration: <p>The experiment report configuration for the experiment template.</p>
+            id (str): <p>The ID of the experiment template.</p>
+            description (str, optional): <p>A description for the template.</p>
+            stop_conditions (list[capo_fis.types.update_experiment_template_stop_condition_input.UpdateExperimentTemplateStopConditionInput], optional): <p>The stop conditions for the experiment.</p>
+            targets (dict[str, capo_fis.types.update_experiment_template_target_input.UpdateExperimentTemplateTargetInput], optional): <p>The targets for the experiment.</p>
+            actions (dict[str, capo_fis.types.update_experiment_template_action_input_item.UpdateExperimentTemplateActionInputItem], optional): <p>The actions for the experiment.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role that grants the FIS service permission to perform service actions on your behalf.</p>
+            log_configuration (capo_fis.types.update_experiment_template_log_configuration_input.UpdateExperimentTemplateLogConfigurationInput, optional): <p>The configuration for experiment logging.</p>
+            experiment_options (capo_fis.types.update_experiment_template_experiment_options_input.UpdateExperimentTemplateExperimentOptionsInput, optional): <p>The experiment options for the experiment template.</p>
+            experiment_report_configuration (capo_fis.types.update_experiment_template_report_configuration_input.UpdateExperimentTemplateReportConfigurationInput, optional): <p>The experiment report configuration for the experiment template.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>
@@ -1707,8 +1707,8 @@ class fisClient:
         """<p> Updates the specified safety lever state. </p>
 
         Args:
-            id: <p> The ID of the safety lever. </p>
-            state: <p> The state of the safety lever. </p>
+            id (str): <p> The ID of the safety lever. </p>
+            state (capo_fis.types.update_safety_lever_state_input.UpdateSafetyLeverStateInput): <p> The state of the safety lever. </p>
 
         Raises:
             capo_fis.errors.conflict_exception.ConflictException: <p>The request could not be processed because of a conflict.</p>
@@ -1761,10 +1761,10 @@ class fisClient:
         """<p>Updates the target account configuration for the specified experiment template.</p>
 
         Args:
-            experiment_template_id: <p>The ID of the experiment template.</p>
-            account_id: <p>The Amazon Web Services account ID of the target account.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM role for the target account.</p>
-            description: <p>The description of the target account.</p>
+            experiment_template_id (str): <p>The ID of the experiment template.</p>
+            account_id (str): <p>The Amazon Web Services account ID of the target account.</p>
+            role_arn (str, optional): <p>The Amazon Resource Name (ARN) of an IAM role for the target account.</p>
+            description (str, optional): <p>The description of the target account.</p>
 
         Raises:
             capo_fis.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource cannot be found.</p>

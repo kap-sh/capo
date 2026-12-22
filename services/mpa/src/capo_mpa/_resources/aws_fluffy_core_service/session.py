@@ -44,7 +44,7 @@ class Session:
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -101,7 +101,7 @@ class Session:
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -154,10 +154,10 @@ class Session:
         """<p>Returns a list of approval sessions. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            approval_team_arn: <p>Amazon Resource Name (ARN) for the approval team.</p>
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
-            filters: <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
+            approval_team_arn (str): <p>Amazon Resource Name (ARN) for the approval team.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            filters (list[capo_mpa.types.filter.Filter], optional): <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -225,7 +225,7 @@ class AsyncSession:
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -283,7 +283,7 @@ class AsyncSession:
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            session_arn: <p>Amazon Resource Name (ARN) for the session.</p>
+            session_arn (str): <p>Amazon Resource Name (ARN) for the session.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>
@@ -337,10 +337,10 @@ class AsyncSession:
         """<p>Returns a list of approval sessions. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
 
         Args:
-            approval_team_arn: <p>Amazon Resource Name (ARN) for the approval team.</p>
-            max_results: <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
-            next_token: <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
-            filters: <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
+            approval_team_arn (str): <p>Amazon Resource Name (ARN) for the approval team.</p>
+            max_results (int, optional): <p>The maximum number of items to return in the response. If more results exist than the specified <code>MaxResults</code> value, a token is included in the response so that you can retrieve the remaining results.</p>
+            next_token (str, optional): <p>If present, indicates that more output is available than is included in the current response. Use this value in the <code>NextToken</code> request parameter in a next call to the operation to get more output. You can repeat this until the <code>NextToken</code> response element returns <code>null</code>.</p>
+            filters (list[capo_mpa.types.filter.Filter], optional): <p>An array of <code>Filter</code> objects. Contains the filter to apply when listing sessions.</p>
 
         Raises:
             capo_mpa.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. Check your permissions, and try again.</p>

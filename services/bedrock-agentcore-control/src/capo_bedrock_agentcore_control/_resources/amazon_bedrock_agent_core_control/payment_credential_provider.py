@@ -56,10 +56,10 @@ class PaymentCredentialProvider:
         """<p>Creates a new payment credential provider for storing authentication credentials used by payment connectors to communicate with external payment providers.</p>
 
         Args:
-            name: <p>Unique name for the payment credential provider.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
-            tags: <p>Optional tags for resource organization.</p>
+            name (str): <p>Unique name for the payment credential provider.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
+            tags (dict[str, str], optional): <p>Optional tags for resource organization.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -130,7 +130,7 @@ class PaymentCredentialProvider:
         """<p>Retrieves information about a specific payment credential provider.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to retrieve.</p>
+            name (str): <p>The name of the payment credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -183,9 +183,9 @@ class PaymentCredentialProvider:
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
+            name (str): <p>The name of the payment credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -253,7 +253,7 @@ class PaymentCredentialProvider:
         """<p>Deletes a payment credential provider and its associated stored credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to delete.</p>
+            name (str): <p>The name of the payment credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -304,8 +304,8 @@ class PaymentCredentialProvider:
         """<p>Lists all payment credential providers in the account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -365,10 +365,10 @@ class AsyncPaymentCredentialProvider:
         """<p>Creates a new payment credential provider for storing authentication credentials used by payment connectors to communicate with external payment providers.</p>
 
         Args:
-            name: <p>Unique name for the payment credential provider.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
-            tags: <p>Optional tags for resource organization.</p>
+            name (str): <p>Unique name for the payment credential provider.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
+            tags (dict[str, str], optional): <p>Optional tags for resource organization.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -440,7 +440,7 @@ class AsyncPaymentCredentialProvider:
         """<p>Retrieves information about a specific payment credential provider.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to retrieve.</p>
+            name (str): <p>The name of the payment credential provider to retrieve.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -494,9 +494,9 @@ class AsyncPaymentCredentialProvider:
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to update.</p>
-            credential_provider_vendor: <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-            provider_configuration_input: <p>Configuration specific to the vendor, including API credentials.</p>
+            name (str): <p>The name of the payment credential provider to update.</p>
+            credential_provider_vendor (capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType): <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+            provider_configuration_input (capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput): <p>Configuration specific to the vendor, including API credentials.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -565,7 +565,7 @@ class AsyncPaymentCredentialProvider:
         """<p>Deletes a payment credential provider and its associated stored credentials.</p>
 
         Args:
-            name: <p>The name of the payment credential provider to delete.</p>
+            name (str): <p>The name of the payment credential provider to delete.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -617,8 +617,8 @@ class AsyncPaymentCredentialProvider:
         """<p>Lists all payment credential providers in the account.</p>
 
         Args:
-            next_token: <p>Pagination token.</p>
-            max_results: <p>Maximum number of results to return.</p>
+            next_token (str, optional): <p>Pagination token.</p>
+            max_results (int, optional): <p>Maximum number of results to return.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>

@@ -52,11 +52,11 @@ class AssetType:
         """<p>Creates a custom asset type.</p> <p>Prerequisites:</p> <ul> <li> <p>The <code>formsInput</code> field is required, however, can be passed as empty (e.g. <code>-forms-input {})</code>. </p> </li> <li> <p>You must have <code>CreateAssetType</code> permissions.</p> </li> <li> <p>The domain-identifier and owning-project-identifier must be valid and active.</p> </li> <li> <p>The name of the asset type must be unique within the domain — duplicate names will cause failure.</p> </li> <li> <p>JSON input must be valid — incorrect formatting causes Invalid JSON errors.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The unique identifier of the Amazon DataZone domain where the custom asset type is being created.</p>
-            name: <p>The name of the custom asset type.</p>
-            description: <p>The descripton of the custom asset type.</p>
-            forms_input: <p>The metadata forms that are to be attached to the custom asset type.</p>
-            owning_project_identifier: <p>The identifier of the Amazon DataZone project that is to own the custom asset type.</p>
+            domain_identifier (str): <p>The unique identifier of the Amazon DataZone domain where the custom asset type is being created.</p>
+            name (str): <p>The name of the custom asset type.</p>
+            description (str, optional): <p>The descripton of the custom asset type.</p>
+            forms_input (dict[str, capo_datazone.types.form_entry_input.FormEntryInput]): <p>The metadata forms that are to be attached to the custom asset type.</p>
+            owning_project_identifier (str): <p>The identifier of the Amazon DataZone project that is to own the custom asset type.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -132,8 +132,8 @@ class AssetType:
         """<p>Deletes an asset type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type must exist in the domain. </p> </li> <li> <p>You must have DeleteAssetType permission.</p> </li> <li> <p>The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.</p> </li> <li> <p>You should retrieve the asset type using get-asset-type to confirm its presence before deletion.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset type is deleted.</p>
-            identifier: <p>The identifier of the asset type that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset type is deleted.</p>
+            identifier (str): <p>The identifier of the asset type that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -187,9 +187,9 @@ class AssetType:
         """<p>Gets an Amazon DataZone asset type.</p> <p>Asset types define the categories and characteristics of different kinds of data assets within Amazon DataZone.. They determine what metadata fields are required, what operations are possible, and how the asset integrates with other Amazon Web Services services. Asset types can range from built-in types like Amazon S3 buckets and Amazon Web Services Glue tables to custom types defined for specific organizational needs. Understanding asset types is crucial for properly organizing and managing different kinds of data resources.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type with identifier must exist in the domain. ResourceNotFoundException.</p> </li> <li> <p>You must have the GetAssetType permission.</p> </li> <li> <p>Ensure the domain-identifier value is correct and accessible.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset type exists.</p>
-            identifier: <p>The ID of the asset type.</p>
-            revision: <p>The revision of the asset type.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset type exists.</p>
+            identifier (str): <p>The ID of the asset type.</p>
+            revision (str, optional): <p>The revision of the asset type.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -259,11 +259,11 @@ class AsyncAssetType:
         """<p>Creates a custom asset type.</p> <p>Prerequisites:</p> <ul> <li> <p>The <code>formsInput</code> field is required, however, can be passed as empty (e.g. <code>-forms-input {})</code>. </p> </li> <li> <p>You must have <code>CreateAssetType</code> permissions.</p> </li> <li> <p>The domain-identifier and owning-project-identifier must be valid and active.</p> </li> <li> <p>The name of the asset type must be unique within the domain — duplicate names will cause failure.</p> </li> <li> <p>JSON input must be valid — incorrect formatting causes Invalid JSON errors.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The unique identifier of the Amazon DataZone domain where the custom asset type is being created.</p>
-            name: <p>The name of the custom asset type.</p>
-            description: <p>The descripton of the custom asset type.</p>
-            forms_input: <p>The metadata forms that are to be attached to the custom asset type.</p>
-            owning_project_identifier: <p>The identifier of the Amazon DataZone project that is to own the custom asset type.</p>
+            domain_identifier (str): <p>The unique identifier of the Amazon DataZone domain where the custom asset type is being created.</p>
+            name (str): <p>The name of the custom asset type.</p>
+            description (str, optional): <p>The descripton of the custom asset type.</p>
+            forms_input (dict[str, capo_datazone.types.form_entry_input.FormEntryInput]): <p>The metadata forms that are to be attached to the custom asset type.</p>
+            owning_project_identifier (str): <p>The identifier of the Amazon DataZone project that is to own the custom asset type.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -340,8 +340,8 @@ class AsyncAssetType:
         """<p>Deletes an asset type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type must exist in the domain. </p> </li> <li> <p>You must have DeleteAssetType permission.</p> </li> <li> <p>The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.</p> </li> <li> <p>You should retrieve the asset type using get-asset-type to confirm its presence before deletion.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset type is deleted.</p>
-            identifier: <p>The identifier of the asset type that is deleted.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset type is deleted.</p>
+            identifier (str): <p>The identifier of the asset type that is deleted.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -396,9 +396,9 @@ class AsyncAssetType:
         """<p>Gets an Amazon DataZone asset type.</p> <p>Asset types define the categories and characteristics of different kinds of data assets within Amazon DataZone.. They determine what metadata fields are required, what operations are possible, and how the asset integrates with other Amazon Web Services services. Asset types can range from built-in types like Amazon S3 buckets and Amazon Web Services Glue tables to custom types defined for specific organizational needs. Understanding asset types is crucial for properly organizing and managing different kinds of data resources.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type with identifier must exist in the domain. ResourceNotFoundException.</p> </li> <li> <p>You must have the GetAssetType permission.</p> </li> <li> <p>Ensure the domain-identifier value is correct and accessible.</p> </li> </ul>
 
         Args:
-            domain_identifier: <p>The ID of the Amazon DataZone domain in which the asset type exists.</p>
-            identifier: <p>The ID of the asset type.</p>
-            revision: <p>The revision of the asset type.</p>
+            domain_identifier (str): <p>The ID of the Amazon DataZone domain in which the asset type exists.</p>
+            identifier (str): <p>The ID of the asset type.</p>
+            revision (str, optional): <p>The revision of the asset type.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

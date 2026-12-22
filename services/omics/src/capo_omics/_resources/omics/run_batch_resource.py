@@ -65,11 +65,11 @@ class RunBatchResource:
         """<p>Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in <code>defaultRunSetting</code>. Per-run overrides can be provided either inline via <code>inlineSettings</code> (up to 100 runs) or via a JSON file stored in Amazon S3 via <code>s3UriSettings</code> (up to 100,000 runs).</p> <p> <code>StartRunBatch</code> validates common fields synchronously and returns immediately with a batch ID and status <code>CREATING</code>. The batch transitions to <code>PENDING</code> once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your <code>StartRun</code> throughput quota.</p>
 
         Args:
-            batch_name: <p>An optional user-friendly name for the run batch.</p>
-            request_id: <p>A client token used to deduplicate retry requests and prevent duplicate batches from being created.</p>
-            tags: <p>Amazon Web Services tags to associate with the batch resource. These tags are not inherited by individual runs. To tag individual runs, use <code>defaultRunSetting.runTags</code>.</p>
-            default_run_setting: <p>Shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>
-            batch_run_settings: <p>The individual run configurations. Specify exactly one of <code>inlineSettings</code> or <code>s3UriSettings</code>. See <code>BatchRunSettings</code>.</p>
+            batch_name (str, optional): <p>An optional user-friendly name for the run batch.</p>
+            request_id (str, optional): <p>A client token used to deduplicate retry requests and prevent duplicate batches from being created.</p>
+            tags (dict[str, str], optional): <p>Amazon Web Services tags to associate with the batch resource. These tags are not inherited by individual runs. To tag individual runs, use <code>defaultRunSetting.runTags</code>.</p>
+            default_run_setting (capo_omics.types.default_run_setting.DefaultRunSetting): <p>Shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>
+            batch_run_settings (capo_omics.types.batch_run_settings.BatchRunSettings): <p>The individual run configurations. Specify exactly one of <code>inlineSettings</code> or <code>s3UriSettings</code>. See <code>BatchRunSettings</code>.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -127,7 +127,7 @@ class RunBatchResource:
         """<p>Retrieves details and current status for a specific run batch, including submission progress and run execution counts.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -173,7 +173,7 @@ class RunBatchResource:
         """<p>Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call <code>DeleteRunBatch</code> before calling <code>DeleteBatch</code>.</p> <p> <code>DeleteBatch</code> requires the batch to be in a terminal state: <code>PROCESSED</code>, <code>FAILED</code>, <code>CANCELLED</code>, <code>RUNS_DELETE_FAILED</code>, or <code>RUNS_DELETED</code>. After <code>DeleteBatch</code> completes, the batch metadata is no longer accessible. You cannot call <code>GetBatch</code>, <code>ListRunsInBatch</code>, <code>DeleteRunBatch</code>, or <code>CancelRunBatch</code> on a deleted batch.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -227,11 +227,11 @@ class RunBatchResource:
         """<p>Returns a list of run batches in your account, with optional filtering by status, name, or run group. Results are paginated. Only one filter per call is supported.</p>
 
         Args:
-            max_items: <p>The maximum number of batches to return. If not specified, defaults to 100.</p>
-            starting_token: <p>A pagination token returned from a prior <code>ListBatch</code> call.</p>
-            status: <p>Filter batches by status.</p>
-            name: <p>Filter batches by name.</p>
-            run_group_id: <p>Filter batches by run group ID.</p>
+            max_items (int, optional): <p>The maximum number of batches to return. If not specified, defaults to 100.</p>
+            starting_token (str, optional): <p>A pagination token returned from a prior <code>ListBatch</code> call.</p>
+            status (str, optional): <p>Filter batches by status.</p>
+            name (str, optional): <p>Filter batches by name.</p>
+            run_group_id (str, optional): <p>Filter batches by run group ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -286,7 +286,7 @@ class RunBatchResource:
         """<p>Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits <code>CancelRun</code> requests for runs that have already started.</p> <p>Cancel is only allowed on batches in <code>PENDING</code>, <code>SUBMITTING</code>, or <code>INPROGRESS</code> state. Cancel operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulCancelSubmissionCount</code> and <code>failedCancelSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -338,7 +338,7 @@ class RunBatchResource:
         """<p>Deletes the individual workflow runs within a batch. This operation is separate from <code>DeleteBatch</code>, which removes the batch metadata.</p> <p>Delete is only allowed on batches in <code>PROCESSED</code> or <code>CANCELLED</code> state. Delete operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulDeleteSubmissionCount</code> and <code>failedDeleteSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -397,12 +397,12 @@ class RunBatchResource:
         """<p>Returns a paginated list of individual workflow runs within a specific batch. Use this operation to map each <code>runSettingId</code> to its HealthOmics-generated <code>runId</code>, and to check the submission status of each run. Only one filter per call is supported.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
-            max_items: <p>The maximum number of runs to return.</p>
-            starting_token: <p>A pagination token returned from a prior <code>ListRunsInBatch</code> call.</p>
-            submission_status: <p>Filter runs by submission status.</p>
-            run_setting_id: <p>Filter runs by the customer-provided run setting ID.</p>
-            run_id: <p>Filter runs by the HealthOmics-generated run ID.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
+            max_items (int, optional): <p>The maximum number of runs to return.</p>
+            starting_token (str, optional): <p>A pagination token returned from a prior <code>ListRunsInBatch</code> call.</p>
+            submission_status (str, optional): <p>Filter runs by submission status.</p>
+            run_setting_id (str, optional): <p>Filter runs by the customer-provided run setting ID.</p>
+            run_id (str, optional): <p>Filter runs by the HealthOmics-generated run ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -473,11 +473,11 @@ class AsyncRunBatchResource:
         """<p>Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in <code>defaultRunSetting</code>. Per-run overrides can be provided either inline via <code>inlineSettings</code> (up to 100 runs) or via a JSON file stored in Amazon S3 via <code>s3UriSettings</code> (up to 100,000 runs).</p> <p> <code>StartRunBatch</code> validates common fields synchronously and returns immediately with a batch ID and status <code>CREATING</code>. The batch transitions to <code>PENDING</code> once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your <code>StartRun</code> throughput quota.</p>
 
         Args:
-            batch_name: <p>An optional user-friendly name for the run batch.</p>
-            request_id: <p>A client token used to deduplicate retry requests and prevent duplicate batches from being created.</p>
-            tags: <p>Amazon Web Services tags to associate with the batch resource. These tags are not inherited by individual runs. To tag individual runs, use <code>defaultRunSetting.runTags</code>.</p>
-            default_run_setting: <p>Shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>
-            batch_run_settings: <p>The individual run configurations. Specify exactly one of <code>inlineSettings</code> or <code>s3UriSettings</code>. See <code>BatchRunSettings</code>.</p>
+            batch_name (str, optional): <p>An optional user-friendly name for the run batch.</p>
+            request_id (str, optional): <p>A client token used to deduplicate retry requests and prevent duplicate batches from being created.</p>
+            tags (dict[str, str], optional): <p>Amazon Web Services tags to associate with the batch resource. These tags are not inherited by individual runs. To tag individual runs, use <code>defaultRunSetting.runTags</code>.</p>
+            default_run_setting (capo_omics.types.default_run_setting.DefaultRunSetting): <p>Shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>
+            batch_run_settings (capo_omics.types.batch_run_settings.BatchRunSettings): <p>The individual run configurations. Specify exactly one of <code>inlineSettings</code> or <code>s3UriSettings</code>. See <code>BatchRunSettings</code>.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -536,7 +536,7 @@ class AsyncRunBatchResource:
         """<p>Retrieves details and current status for a specific run batch, including submission progress and run execution counts.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -587,7 +587,7 @@ class AsyncRunBatchResource:
         """<p>Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call <code>DeleteRunBatch</code> before calling <code>DeleteBatch</code>.</p> <p> <code>DeleteBatch</code> requires the batch to be in a terminal state: <code>PROCESSED</code>, <code>FAILED</code>, <code>CANCELLED</code>, <code>RUNS_DELETE_FAILED</code>, or <code>RUNS_DELETED</code>. After <code>DeleteBatch</code> completes, the batch metadata is no longer accessible. You cannot call <code>GetBatch</code>, <code>ListRunsInBatch</code>, <code>DeleteRunBatch</code>, or <code>CancelRunBatch</code> on a deleted batch.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -642,11 +642,11 @@ class AsyncRunBatchResource:
         """<p>Returns a list of run batches in your account, with optional filtering by status, name, or run group. Results are paginated. Only one filter per call is supported.</p>
 
         Args:
-            max_items: <p>The maximum number of batches to return. If not specified, defaults to 100.</p>
-            starting_token: <p>A pagination token returned from a prior <code>ListBatch</code> call.</p>
-            status: <p>Filter batches by status.</p>
-            name: <p>Filter batches by name.</p>
-            run_group_id: <p>Filter batches by run group ID.</p>
+            max_items (int, optional): <p>The maximum number of batches to return. If not specified, defaults to 100.</p>
+            starting_token (str, optional): <p>A pagination token returned from a prior <code>ListBatch</code> call.</p>
+            status (str, optional): <p>Filter batches by status.</p>
+            name (str, optional): <p>Filter batches by name.</p>
+            run_group_id (str, optional): <p>Filter batches by run group ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -704,7 +704,7 @@ class AsyncRunBatchResource:
         """<p>Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits <code>CancelRun</code> requests for runs that have already started.</p> <p>Cancel is only allowed on batches in <code>PENDING</code>, <code>SUBMITTING</code>, or <code>INPROGRESS</code> state. Cancel operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulCancelSubmissionCount</code> and <code>failedCancelSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -757,7 +757,7 @@ class AsyncRunBatchResource:
         """<p>Deletes the individual workflow runs within a batch. This operation is separate from <code>DeleteBatch</code>, which removes the batch metadata.</p> <p>Delete is only allowed on batches in <code>PROCESSED</code> or <code>CANCELLED</code> state. Delete operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulDeleteSubmissionCount</code> and <code>failedDeleteSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -817,12 +817,12 @@ class AsyncRunBatchResource:
         """<p>Returns a paginated list of individual workflow runs within a specific batch. Use this operation to map each <code>runSettingId</code> to its HealthOmics-generated <code>runId</code>, and to check the submission status of each run. Only one filter per call is supported.</p>
 
         Args:
-            batch_id: <p>The identifier portion of the run batch ARN.</p>
-            max_items: <p>The maximum number of runs to return.</p>
-            starting_token: <p>A pagination token returned from a prior <code>ListRunsInBatch</code> call.</p>
-            submission_status: <p>Filter runs by submission status.</p>
-            run_setting_id: <p>Filter runs by the customer-provided run setting ID.</p>
-            run_id: <p>Filter runs by the HealthOmics-generated run ID.</p>
+            batch_id (str): <p>The identifier portion of the run batch ARN.</p>
+            max_items (int, optional): <p>The maximum number of runs to return.</p>
+            starting_token (str, optional): <p>A pagination token returned from a prior <code>ListRunsInBatch</code> call.</p>
+            submission_status (str, optional): <p>Filter runs by submission status.</p>
+            run_setting_id (str, optional): <p>Filter runs by the customer-provided run setting ID.</p>
+            run_id (str, optional): <p>Filter runs by the HealthOmics-generated run ID.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

@@ -62,10 +62,10 @@ class SourceNetworkResource:
         """<p>Create a new Source Network resource for a provided VPC ID.</p>
 
         Args:
-            vpc_id: <p>Which VPC ID to protect.</p>
-            origin_account_id: <p>Account containing the VPC to protect.</p>
-            origin_region: <p>Region containing the VPC to protect.</p>
-            tags: <p>A set of tags to be associated with the Source Network resource.</p>
+            vpc_id (str): <p>Which VPC ID to protect.</p>
+            origin_account_id (str): <p>Account containing the VPC to protect.</p>
+            origin_region (str): <p>Region containing the VPC to protect.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Source Network resource.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -128,7 +128,7 @@ class SourceNetworkResource:
         """<p>Delete Source Network resource.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to delete.</p>
+            source_network_id (str): <p>ID of the Source Network to delete.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -183,9 +183,9 @@ class SourceNetworkResource:
         """<p>Lists all Source Networks or multiple Source Networks filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Networks.</p>
-            max_results: <p>Maximum number of Source Networks to retrieve.</p>
-            next_token: <p>The token of the next Source Networks to retrieve.</p>
+            filters (capo_drs.types.describe_source_networks_request_filters.DescribeSourceNetworksRequestFilters, optional): <p>A set of filters by which to return Source Networks.</p>
+            max_results (int, optional): <p>Maximum number of Source Networks to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Networks to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -248,8 +248,8 @@ class SourceNetworkResource:
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to associate with CloudFormation template.</p>
-            cfn_stack_name: <p>CloudFormation template to associate with a Source Network.</p>
+            source_network_id (str): <p>The Source Network ID to associate with CloudFormation template.</p>
+            cfn_stack_name (str): <p>CloudFormation template to associate with a Source Network.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -328,7 +328,7 @@ class SourceNetworkResource:
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
+            source_network_id (str): <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -378,7 +378,7 @@ class SourceNetworkResource:
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to replicate.</p>
+            source_network_id (str): <p>ID of the Source Network to replicate.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -439,7 +439,7 @@ class SourceNetworkResource:
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to stop replication.</p>
+            source_network_id (str): <p>ID of the Source Network to stop replication.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -503,9 +503,9 @@ class SourceNetworkResource:
         """<p>Deploy VPC for the specified Source Network and modify launch templates to use this network. The VPC will be deployed using a dedicated CloudFormation stack.</p>
 
         Args:
-            source_networks: <p>The Source Networks that we want to start a Recovery Job for.</p>
-            deploy_as_new: <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
-            tags: <p>The tags to be associated with the Source Network recovery Job.</p>
+            source_networks (list[capo_drs.types.start_source_network_recovery_request_network_entry.StartSourceNetworkRecoveryRequestNetworkEntry]): <p>The Source Networks that we want to start a Recovery Job for.</p>
+            deploy_as_new (bool, optional): <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Source Network recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -594,10 +594,10 @@ class AsyncSourceNetworkResource:
         """<p>Create a new Source Network resource for a provided VPC ID.</p>
 
         Args:
-            vpc_id: <p>Which VPC ID to protect.</p>
-            origin_account_id: <p>Account containing the VPC to protect.</p>
-            origin_region: <p>Region containing the VPC to protect.</p>
-            tags: <p>A set of tags to be associated with the Source Network resource.</p>
+            vpc_id (str): <p>Which VPC ID to protect.</p>
+            origin_account_id (str): <p>Account containing the VPC to protect.</p>
+            origin_region (str): <p>Region containing the VPC to protect.</p>
+            tags (dict[str, str], optional): <p>A set of tags to be associated with the Source Network resource.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -661,7 +661,7 @@ class AsyncSourceNetworkResource:
         """<p>Delete Source Network resource.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to delete.</p>
+            source_network_id (str): <p>ID of the Source Network to delete.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -717,9 +717,9 @@ class AsyncSourceNetworkResource:
         """<p>Lists all Source Networks or multiple Source Networks filtered by ID.</p>
 
         Args:
-            filters: <p>A set of filters by which to return Source Networks.</p>
-            max_results: <p>Maximum number of Source Networks to retrieve.</p>
-            next_token: <p>The token of the next Source Networks to retrieve.</p>
+            filters (capo_drs.types.describe_source_networks_request_filters.DescribeSourceNetworksRequestFilters, optional): <p>A set of filters by which to return Source Networks.</p>
+            max_results (int, optional): <p>Maximum number of Source Networks to retrieve.</p>
+            next_token (str, optional): <p>The token of the next Source Networks to retrieve.</p>
 
         Raises:
             capo_drs.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -783,8 +783,8 @@ class AsyncSourceNetworkResource:
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to associate with CloudFormation template.</p>
-            cfn_stack_name: <p>CloudFormation template to associate with a Source Network.</p>
+            source_network_id (str): <p>The Source Network ID to associate with CloudFormation template.</p>
+            cfn_stack_name (str): <p>CloudFormation template to associate with a Source Network.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -864,7 +864,7 @@ class AsyncSourceNetworkResource:
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
 
         Args:
-            source_network_id: <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
+            source_network_id (str): <p>The Source Network ID to export its CloudFormation template to an S3 bucket.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -915,7 +915,7 @@ class AsyncSourceNetworkResource:
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to replicate.</p>
+            source_network_id (str): <p>ID of the Source Network to replicate.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -977,7 +977,7 @@ class AsyncSourceNetworkResource:
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
 
         Args:
-            source_network_id: <p>ID of the Source Network to stop replication.</p>
+            source_network_id (str): <p>ID of the Source Network to stop replication.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>
@@ -1042,9 +1042,9 @@ class AsyncSourceNetworkResource:
         """<p>Deploy VPC for the specified Source Network and modify launch templates to use this network. The VPC will be deployed using a dedicated CloudFormation stack.</p>
 
         Args:
-            source_networks: <p>The Source Networks that we want to start a Recovery Job for.</p>
-            deploy_as_new: <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
-            tags: <p>The tags to be associated with the Source Network recovery Job.</p>
+            source_networks (list[capo_drs.types.start_source_network_recovery_request_network_entry.StartSourceNetworkRecoveryRequestNetworkEntry]): <p>The Source Networks that we want to start a Recovery Job for.</p>
+            deploy_as_new (bool, optional): <p>Don't update existing CloudFormation Stack, recover the network using a new stack.</p>
+            tags (dict[str, str], optional): <p>The tags to be associated with the Source Network recovery Job.</p>
 
         Raises:
             capo_drs.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the target resource.</p>

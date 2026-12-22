@@ -51,9 +51,9 @@ class Share:
         """<p>Creates a cross-account shared resource. The resource owner makes an offer to share the resource with the principal subscriber (an Amazon Web Services user with a different account than the resource owner).</p> <p>The following resources support cross-account sharing:</p> <ul> <li> <p>HealthOmics variant stores</p> </li> <li> <p>HealthOmics annotation stores</p> </li> <li> <p>Private workflows</p> </li> </ul>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be shared.</p>
-            principal_subscriber: <p>The principal subscriber is the account being offered shared access to the resource. </p>
-            share_name: <p>A name that the owner defines for the share.</p>
+            resource_arn (str): <p>The ARN of the resource to be shared.</p>
+            principal_subscriber (str): <p>The principal subscriber is the account being offered shared access to the resource. </p>
+            share_name (str, optional): <p>A name that the owner defines for the share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -104,7 +104,7 @@ class Share:
         """<p>Retrieves the metadata for the specified resource share.</p>
 
         Args:
-            share_id: <p>The ID of the share.</p>
+            share_id (str): <p>The ID of the share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -148,7 +148,7 @@ class Share:
         """<p>Accept a resource share request.</p>
 
         Args:
-            share_id: <p>The ID of the resource share.</p>
+            share_id (str): <p>The ID of the resource share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -196,7 +196,7 @@ class Share:
         """<p>Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.</p>
 
         Args:
-            share_id: <p>The ID for the resource share to be deleted.</p>
+            share_id (str): <p>The ID for the resource share to be deleted.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -250,10 +250,10 @@ class Share:
         """<p>Retrieves the resource shares associated with an account. Use the filter parameter to retrieve a specific subset of the shares.</p>
 
         Args:
-            resource_owner: <p>The account that owns the resource shares.</p>
-            filter: <p>Attributes that you use to filter for a specific subset of resource shares.</p>
-            next_token: <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
-            max_results: <p>The maximum number of shares to return in one page of results.</p>
+            resource_owner (str): <p>The account that owns the resource shares.</p>
+            filter (capo_omics.types.filter.Filter, optional): <p>Attributes that you use to filter for a specific subset of resource shares.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of shares to return in one page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -317,9 +317,9 @@ class AsyncShare:
         """<p>Creates a cross-account shared resource. The resource owner makes an offer to share the resource with the principal subscriber (an Amazon Web Services user with a different account than the resource owner).</p> <p>The following resources support cross-account sharing:</p> <ul> <li> <p>HealthOmics variant stores</p> </li> <li> <p>HealthOmics annotation stores</p> </li> <li> <p>Private workflows</p> </li> </ul>
 
         Args:
-            resource_arn: <p>The ARN of the resource to be shared.</p>
-            principal_subscriber: <p>The principal subscriber is the account being offered shared access to the resource. </p>
-            share_name: <p>A name that the owner defines for the share.</p>
+            resource_arn (str): <p>The ARN of the resource to be shared.</p>
+            principal_subscriber (str): <p>The principal subscriber is the account being offered shared access to the resource. </p>
+            share_name (str, optional): <p>A name that the owner defines for the share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -374,7 +374,7 @@ class AsyncShare:
         """<p>Retrieves the metadata for the specified resource share.</p>
 
         Args:
-            share_id: <p>The ID of the share.</p>
+            share_id (str): <p>The ID of the share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -426,7 +426,7 @@ class AsyncShare:
         """<p>Accept a resource share request.</p>
 
         Args:
-            share_id: <p>The ID of the resource share.</p>
+            share_id (str): <p>The ID of the resource share.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -478,7 +478,7 @@ class AsyncShare:
         """<p>Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.</p>
 
         Args:
-            share_id: <p>The ID for the resource share to be deleted.</p>
+            share_id (str): <p>The ID for the resource share to be deleted.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -533,10 +533,10 @@ class AsyncShare:
         """<p>Retrieves the resource shares associated with an account. Use the filter parameter to retrieve a specific subset of the shares.</p>
 
         Args:
-            resource_owner: <p>The account that owns the resource shares.</p>
-            filter: <p>Attributes that you use to filter for a specific subset of resource shares.</p>
-            next_token: <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
-            max_results: <p>The maximum number of shares to return in one page of results.</p>
+            resource_owner (str): <p>The account that owns the resource shares.</p>
+            filter (capo_omics.types.filter.Filter, optional): <p>Attributes that you use to filter for a specific subset of resource shares.</p>
+            next_token (str, optional): <p>Next token returned in the response of a previous ListReadSetUploadPartsRequest call. Used to get the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of shares to return in one page of results.</p>
 
         Raises:
             capo_omics.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>

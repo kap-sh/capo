@@ -380,11 +380,11 @@ class DeviceFarmClient:
         """<p>Creates a device pool.</p>
 
         Args:
-            project_arn: <p>The ARN of the project for the device pool.</p>
-            name: <p>The device pool's name.</p>
-            description: <p>The device pool's description.</p>
-            rules: <p>The device pool's rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>
-            max_devices: <p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p>
+            project_arn (str): <p>The ARN of the project for the device pool.</p>
+            name (str): <p>The device pool's name.</p>
+            description (str, optional): <p>The device pool's description.</p>
+            rules (list[capo_device_farm.types.rule.Rule]): <p>The device pool's rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>
+            max_devices (int, optional): <p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -450,11 +450,11 @@ class DeviceFarmClient:
         """<p>Creates a profile that can be applied to one or more private fleet device instances.</p>
 
         Args:
-            name: <p>The name of your instance profile.</p>
-            description: <p>The description of your instance profile.</p>
-            package_cleanup: <p>When set to <code>true</code>, Device Farm removes app packages after a test run. The default value is <code>false</code> for private devices.</p>
-            exclude_app_packages_from_cleanup: <p>An array of strings that specifies the list of app packages that should not be cleaned up from the device after a test run.</p> <p>The list of packages is considered only if you set <code>packageCleanup</code> to <code>true</code>.</p>
-            reboot_after_use: <p>When set to <code>true</code>, Device Farm reboots the instance after a test run. The default value is <code>true</code>.</p>
+            name (str): <p>The name of your instance profile.</p>
+            description (str, optional): <p>The description of your instance profile.</p>
+            package_cleanup (bool, optional): <p>When set to <code>true</code>, Device Farm removes app packages after a test run. The default value is <code>false</code> for private devices.</p>
+            exclude_app_packages_from_cleanup (list[str], optional): <p>An array of strings that specifies the list of app packages that should not be cleaned up from the device after a test run.</p> <p>The list of packages is considered only if you set <code>packageCleanup</code> to <code>true</code>.</p>
+            reboot_after_use (bool, optional): <p>When set to <code>true</code>, Device Farm reboots the instance after a test run. The default value is <code>true</code>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -529,18 +529,18 @@ class DeviceFarmClient:
         """<p>Creates a network profile.</p>
 
         Args:
-            project_arn: <p>The Amazon Resource Name (ARN) of the project for which you want to create a network profile.</p>
-            name: <p>The name for the new network profile.</p>
-            description: <p>The description of the network profile.</p>
-            type: <p>The type of network profile to create. Valid values are listed here.</p>
-            uplink_bandwidth_bits: <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
-            downlink_bandwidth_bits: <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
-            uplink_delay_ms: <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
-            downlink_delay_ms: <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
-            uplink_jitter_ms: <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
-            downlink_jitter_ms: <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
-            uplink_loss_percent: <p>Proportion of transmitted packets that fail to arrive from 0 to 100 percent.</p>
-            downlink_loss_percent: <p>Proportion of received packets that fail to arrive from 0 to 100 percent.</p>
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to create a network profile.</p>
+            name (str): <p>The name for the new network profile.</p>
+            description (str, optional): <p>The description of the network profile.</p>
+            type (capo_device_farm.types.network_profile_type.NetworkProfileType, optional): <p>The type of network profile to create. Valid values are listed here.</p>
+            uplink_bandwidth_bits (int, optional): <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
+            downlink_bandwidth_bits (int, optional): <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
+            uplink_delay_ms (int, optional): <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
+            downlink_delay_ms (int, optional): <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
+            uplink_jitter_ms (int, optional): <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
+            downlink_jitter_ms (int, optional): <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
+            uplink_loss_percent (int, optional): <p>Proportion of transmitted packets that fail to arrive from 0 to 100 percent.</p>
+            downlink_loss_percent (int, optional): <p>Proportion of received packets that fail to arrive from 0 to 100 percent.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -619,11 +619,11 @@ class DeviceFarmClient:
         """<p>Creates a project.</p>
 
         Args:
-            name: <p>The project's name.</p>
-            default_job_timeout_minutes: <p>Sets the execution timeout value (in minutes) for a project. All test runs in this project use the specified execution timeout value unless overridden when scheduling a run.</p>
-            vpc_config: <p>The VPC security groups and subnets that are attached to a project.</p>
-            environment_variables: <p> A set of environment variables which are used by default for all runs in the project. These environment variables are applied to the test run during the execution of a test spec file. </p> <p> For more information about using test spec files, please see <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html">Custom test environments </a> in <i>AWS Device Farm.</i> </p>
-            execution_role_arn: <p>An IAM role to be assumed by the test host for all runs in the project.</p>
+            name (str): <p>The project's name.</p>
+            default_job_timeout_minutes (int, optional): <p>Sets the execution timeout value (in minutes) for a project. All test runs in this project use the specified execution timeout value unless overridden when scheduling a run.</p>
+            vpc_config (capo_device_farm.types.vpc_config.VpcConfig, optional): <p>The VPC security groups and subnets that are attached to a project.</p>
+            environment_variables (list[capo_device_farm.types.environment_variable.EnvironmentVariable], optional): <p> A set of environment variables which are used by default for all runs in the project. These environment variables are applied to the test run during the execution of a test spec file. </p> <p> For more information about using test spec files, please see <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html">Custom test environments </a> in <i>AWS Device Farm.</i> </p>
+            execution_role_arn (str, optional): <p>An IAM role to be assumed by the test host for all runs in the project.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -695,14 +695,14 @@ class DeviceFarmClient:
         """<p>Specifies and starts a remote access session.</p>
 
         Args:
-            project_arn: <p>The Amazon Resource Name (ARN) of the project for which you want to create a remote access session.</p>
-            device_arn: <p>The ARN of the device for which you want to create a remote access session.</p>
-            app_arn: <p>The Amazon Resource Name (ARN) of the app to create the remote access session.</p>
-            instance_arn: <p>The Amazon Resource Name (ARN) of the device instance for which you want to create a remote access session.</p>
-            name: <p>The name of the remote access session to create.</p>
-            configuration: <p>The configuration information for the remote access session request.</p>
-            interaction_mode: <p>The interaction mode of the remote access session. Changing the interactive mode of remote access sessions is no longer available.</p>
-            skip_app_resign: <p>When set to <code>true</code>, for private devices, Device Farm does not sign your app again. For public devices, Device Farm always signs your apps again.</p> <p>For more information on how Device Farm modifies your uploads during tests, see <a href="http://aws.amazon.com/device-farm/faqs/">Do you modify my app?</a> </p>
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to create a remote access session.</p>
+            device_arn (str): <p>The ARN of the device for which you want to create a remote access session.</p>
+            app_arn (str, optional): <p>The Amazon Resource Name (ARN) of the app to create the remote access session.</p>
+            instance_arn (str, optional): <p>The Amazon Resource Name (ARN) of the device instance for which you want to create a remote access session.</p>
+            name (str, optional): <p>The name of the remote access session to create.</p>
+            configuration (capo_device_farm.types.create_remote_access_session_configuration.CreateRemoteAccessSessionConfiguration, optional): <p>The configuration information for the remote access session request.</p>
+            interaction_mode (capo_device_farm.types.interaction_mode.InteractionMode, optional): <p>The interaction mode of the remote access session. Changing the interactive mode of remote access sessions is no longer available.</p>
+            skip_app_resign (bool, optional): <p>When set to <code>true</code>, for private devices, Device Farm does not sign your app again. For public devices, Device Farm always signs your apps again.</p> <p>For more information on how Device Farm modifies your uploads during tests, see <a href="http://aws.amazon.com/device-farm/faqs/">Do you modify my app?</a> </p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -785,9 +785,9 @@ class DeviceFarmClient:
         """<p>Creates a Selenium testing project. Projects are used to track <a>TestGridSession</a> instances.</p>
 
         Args:
-            name: <p>Human-readable name of the Selenium testing project.</p>
-            description: <p>Human-readable description of the project.</p>
-            vpc_config: <p>The VPC security groups and subnets that are attached to a project.</p>
+            name (str): <p>Human-readable name of the Selenium testing project.</p>
+            description (str, optional): <p>Human-readable description of the project.</p>
+            vpc_config (capo_device_farm.types.test_grid_vpc_config.TestGridVpcConfig, optional): <p>The VPC security groups and subnets that are attached to a project.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -839,8 +839,8 @@ class DeviceFarmClient:
         """<p>Creates a signed, short-term URL that can be passed to a Selenium <code>RemoteWebDriver</code> constructor.</p>
 
         Args:
-            project_arn: <p>ARN (from <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>) to associate with the short-term URL. </p>
-            expires_in_seconds: <p>Lifetime, in seconds, of the URL.</p>
+            project_arn (str): <p>ARN (from <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>) to associate with the short-term URL. </p>
+            expires_in_seconds (int): <p>Lifetime, in seconds, of the URL.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -903,10 +903,10 @@ class DeviceFarmClient:
         """<p>Uploads an app or test scripts.</p>
 
         Args:
-            project_arn: <p>The ARN of the project for the upload.</p>
-            name: <p>The upload's file name. The name should not contain any forward slashes (<code>/</code>). If you are uploading an iOS app, the file name must end with the <code>.ipa</code> extension. If you are uploading an Android app, the file name must end with the <code>.apk</code> extension. For all others, the file name must end with the <code>.zip</code> file extension.</p>
-            type: <p>The upload's upload type.</p> <p>Must be one of the following values:</p> <ul> <li> <p>ANDROID_APP</p> </li> <li> <p>IOS_APP</p> </li> <li> <p>WEB_APP</p> </li> <li> <p>EXTERNAL_DATA</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_RUBY_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_PACKAGE</p> </li> <li> <p>INSTRUMENTATION_TEST_PACKAGE</p> </li> <li> <p>XCTEST_TEST_PACKAGE</p> </li> <li> <p>XCTEST_UI_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_RUBY_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_SPEC</p> </li> <li> <p>INSTRUMENTATION_TEST_SPEC</p> </li> <li> <p>XCTEST_UI_TEST_SPEC</p> </li> </ul> <p> If you call <code>CreateUpload</code> with <code>WEB_APP</code> specified, AWS Device Farm throws an <code>ArgumentException</code> error.</p>
-            content_type: <p>The upload's content type (for example, <code>application/octet-stream</code>).</p>
+            project_arn (str): <p>The ARN of the project for the upload.</p>
+            name (str): <p>The upload's file name. The name should not contain any forward slashes (<code>/</code>). If you are uploading an iOS app, the file name must end with the <code>.ipa</code> extension. If you are uploading an Android app, the file name must end with the <code>.apk</code> extension. For all others, the file name must end with the <code>.zip</code> file extension.</p>
+            type (capo_device_farm.types.upload_type.UploadType): <p>The upload's upload type.</p> <p>Must be one of the following values:</p> <ul> <li> <p>ANDROID_APP</p> </li> <li> <p>IOS_APP</p> </li> <li> <p>WEB_APP</p> </li> <li> <p>EXTERNAL_DATA</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_RUBY_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_PACKAGE</p> </li> <li> <p>INSTRUMENTATION_TEST_PACKAGE</p> </li> <li> <p>XCTEST_TEST_PACKAGE</p> </li> <li> <p>XCTEST_UI_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_RUBY_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_SPEC</p> </li> <li> <p>INSTRUMENTATION_TEST_SPEC</p> </li> <li> <p>XCTEST_UI_TEST_SPEC</p> </li> </ul> <p> If you call <code>CreateUpload</code> with <code>WEB_APP</code> specified, AWS Device Farm throws an <code>ArgumentException</code> error.</p>
+            content_type (str, optional): <p>The upload's content type (for example, <code>application/octet-stream</code>).</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -971,10 +971,10 @@ class DeviceFarmClient:
         """<p>Creates a configuration record in Device Farm for your Amazon Virtual Private Cloud (VPC) endpoint.</p>
 
         Args:
-            vpce_configuration_name: <p>The friendly name you give to your VPC endpoint configuration, to manage your configurations more easily.</p>
-            vpce_service_name: <p>The name of the VPC endpoint service running in your AWS account that you want Device Farm to test.</p>
-            service_dns_name: <p>The DNS name of the service running in your VPC that you want Device Farm to test.</p>
-            vpce_configuration_description: <p>An optional description that provides details about your VPC endpoint configuration.</p>
+            vpce_configuration_name (str): <p>The friendly name you give to your VPC endpoint configuration, to manage your configurations more easily.</p>
+            vpce_service_name (str): <p>The name of the VPC endpoint service running in your AWS account that you want Device Farm to test.</p>
+            service_dns_name (str): <p>The DNS name of the service running in your VPC that you want Device Farm to test.</p>
+            vpce_configuration_description (str, optional): <p>An optional description that provides details about your VPC endpoint configuration.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1025,7 +1025,7 @@ class DeviceFarmClient:
         """<p>Deletes a device pool given the pool ARN. Does not allow deletion of curated pools owned by the system.</p>
 
         Args:
-            arn: <p>Represents the Amazon Resource Name (ARN) of the Device Farm device pool to delete.</p>
+            arn (str): <p>Represents the Amazon Resource Name (ARN) of the Device Farm device pool to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1079,7 +1079,7 @@ class DeviceFarmClient:
         """<p>Deletes a profile that can be applied to one or more private device instances.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the instance profile you are requesting to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the instance profile you are requesting to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1127,7 +1127,7 @@ class DeviceFarmClient:
         """<p>Deletes a network profile.</p>
 
         Args:
-            arn: <p>The ARN of the network profile to delete.</p>
+            arn (str): <p>The ARN of the network profile to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1175,7 +1175,7 @@ class DeviceFarmClient:
         """<p>Deletes an AWS Device Farm project, given the project ARN. You cannot delete a project if it has an active run or session.</p> <important> <p>You cannot undo this operation.</p> </important>
 
         Args:
-            arn: <p>Represents the Amazon Resource Name (ARN) of the Device Farm project to delete.</p>
+            arn (str): <p>Represents the Amazon Resource Name (ARN) of the Device Farm project to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1229,7 +1229,7 @@ class DeviceFarmClient:
         """<p>Deletes a completed remote access session and its results. You cannot delete a remote access session if it is still active.</p> <important> <p>You cannot undo this operation.</p> </important>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the session for which you want to delete remote access.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the session for which you want to delete remote access.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1283,7 +1283,7 @@ class DeviceFarmClient:
         """<p>Deletes the run, given the run ARN. You cannot delete a run if it is still active.</p> <important> <p>You cannot undo this operation.</p> </important>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) for the run to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) for the run to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1337,7 +1337,7 @@ class DeviceFarmClient:
         """<p> Deletes a Selenium testing project and all content generated under it. You cannot delete a project if it has active sessions.</p> <important> <p>You cannot undo this operation.</p> </important>
 
         Args:
-            project_arn: <p>The ARN of the project to delete, from <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>.</p>
+            project_arn (str): <p>The ARN of the project to delete, from <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1385,7 +1385,7 @@ class DeviceFarmClient:
         """<p>Deletes an upload given the upload ARN.</p>
 
         Args:
-            arn: <p>Represents the Amazon Resource Name (ARN) of the Device Farm upload to delete.</p>
+            arn (str): <p>Represents the Amazon Resource Name (ARN) of the Device Farm upload to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1439,7 +1439,7 @@ class DeviceFarmClient:
         """<p>Deletes a configuration for your Amazon Virtual Private Cloud (VPC) endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to delete.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to delete.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1533,7 +1533,7 @@ class DeviceFarmClient:
         """<p>Gets information about a unique device type.</p>
 
         Args:
-            arn: <p>The device type's ARN.</p>
+            arn (str): <p>The device type's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1587,7 +1587,7 @@ class DeviceFarmClient:
         """<p>Returns information about a device instance that belongs to a private device fleet.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the instance you're requesting information about.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the instance you're requesting information about.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1635,7 +1635,7 @@ class DeviceFarmClient:
         """<p>Gets information about a device pool.</p>
 
         Args:
-            arn: <p>The device pool's ARN.</p>
+            arn (str): <p>The device pool's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1702,12 +1702,12 @@ class DeviceFarmClient:
         """<p>Gets information about compatibility with a device pool.</p>
 
         Args:
-            device_pool_arn: <p>The device pool's ARN.</p>
-            app_arn: <p>The ARN of the app that is associated with the specified device pool.</p>
-            test_type: <p>The test type for the specified device pool.</p> <p>Allowed values include the following:</p> <ul> <li> <p>BUILTIN_FUZZ.</p> </li> <li> <p>APPIUM_JAVA_JUNIT.</p> </li> <li> <p>APPIUM_JAVA_TESTNG.</p> </li> <li> <p>APPIUM_PYTHON.</p> </li> <li> <p>APPIUM_NODE.</p> </li> <li> <p>APPIUM_RUBY.</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT.</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG.</p> </li> <li> <p>APPIUM_WEB_PYTHON.</p> </li> <li> <p>APPIUM_WEB_NODE.</p> </li> <li> <p>APPIUM_WEB_RUBY.</p> </li> <li> <p>INSTRUMENTATION.</p> </li> <li> <p>XCTEST.</p> </li> <li> <p>XCTEST_UI.</p> </li> </ul>
-            test: <p>Information about the uploaded test to be run against the device pool.</p>
-            configuration: <p>An object that contains information about the settings for a run.</p>
-            project_arn: <p>The ARN of the project for which you want to check device pool compatibility.</p>
+            device_pool_arn (str): <p>The device pool's ARN.</p>
+            app_arn (str, optional): <p>The ARN of the app that is associated with the specified device pool.</p>
+            test_type (capo_device_farm.types.test_type.TestType, optional): <p>The test type for the specified device pool.</p> <p>Allowed values include the following:</p> <ul> <li> <p>BUILTIN_FUZZ.</p> </li> <li> <p>APPIUM_JAVA_JUNIT.</p> </li> <li> <p>APPIUM_JAVA_TESTNG.</p> </li> <li> <p>APPIUM_PYTHON.</p> </li> <li> <p>APPIUM_NODE.</p> </li> <li> <p>APPIUM_RUBY.</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT.</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG.</p> </li> <li> <p>APPIUM_WEB_PYTHON.</p> </li> <li> <p>APPIUM_WEB_NODE.</p> </li> <li> <p>APPIUM_WEB_RUBY.</p> </li> <li> <p>INSTRUMENTATION.</p> </li> <li> <p>XCTEST.</p> </li> <li> <p>XCTEST_UI.</p> </li> </ul>
+            test (capo_device_farm.types.schedule_run_test.ScheduleRunTest, optional): <p>Information about the uploaded test to be run against the device pool.</p>
+            configuration (capo_device_farm.types.schedule_run_configuration.ScheduleRunConfiguration, optional): <p>An object that contains information about the settings for a run.</p>
+            project_arn (str, optional): <p>The ARN of the project for which you want to check device pool compatibility.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1771,7 +1771,7 @@ class DeviceFarmClient:
         """<p>Returns information about the specified instance profile.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of an instance profile.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of an instance profile.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1819,7 +1819,7 @@ class DeviceFarmClient:
         """<p>Gets information about a job.</p>
 
         Args:
-            arn: <p>The job's ARN.</p>
+            arn (str): <p>The job's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1876,7 +1876,7 @@ class DeviceFarmClient:
         """<p>Returns information about a network profile.</p>
 
         Args:
-            arn: <p>The ARN of the network profile to return information about.</p>
+            arn (str): <p>The ARN of the network profile to return information about.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1926,7 +1926,7 @@ class DeviceFarmClient:
         """<p>Gets the current status and future status of all offerings purchased by an AWS account. The response indicates how many offerings are currently available and the offerings that will be available in the next period. The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
 
         Args:
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -1995,7 +1995,7 @@ class DeviceFarmClient:
         """<p>Gets information about a project.</p>
 
         Args:
-            arn: <p>The project's ARN.</p>
+            arn (str): <p>The project's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2043,7 +2043,7 @@ class DeviceFarmClient:
         """<p>Returns a link to a currently running remote access session.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the remote access session about which you want to get session information.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the remote access session about which you want to get session information.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2107,7 +2107,7 @@ class DeviceFarmClient:
         """<p>Gets information about a run.</p>
 
         Args:
-            arn: <p>The run's ARN.</p>
+            arn (str): <p>The run's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2158,7 +2158,7 @@ class DeviceFarmClient:
         """<p>Gets information about a suite.</p>
 
         Args:
-            arn: <p>The suite's ARN.</p>
+            arn (str): <p>The suite's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2210,7 +2210,7 @@ class DeviceFarmClient:
         """<p>Gets information about a test.</p>
 
         Args:
-            arn: <p>The test's ARN.</p>
+            arn (str): <p>The test's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2260,7 +2260,7 @@ class DeviceFarmClient:
         """<p>Retrieves information about a Selenium testing project.</p>
 
         Args:
-            project_arn: <p>The ARN of the Selenium testing project, from either <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>.</p>
+            project_arn (str): <p>The ARN of the Selenium testing project, from either <a>CreateTestGridProject</a> or <a>ListTestGridProjects</a>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2313,9 +2313,9 @@ class DeviceFarmClient:
         """<p>A session is an instance of a browser created through a <code>RemoteWebDriver</code> with the URL from <code> CreateTestGridUrlResult</code>. You can use the following to look up sessions:</p> <ul> <li> <p>The session ARN.</p> </li> <li> <p>The project ARN and a session ID.</p> </li> </ul> <p></p>
 
         Args:
-            project_arn: <p>The ARN for the project that this session belongs to. See <a>CreateTestGridProject</a> and <a>ListTestGridProjects</a>.</p>
-            session_id: <p>An ID associated with this session.</p>
-            session_arn: <p>An ARN that uniquely identifies a <a>TestGridSession</a>.</p>
+            project_arn (str, optional): <p>The ARN for the project that this session belongs to. See <a>CreateTestGridProject</a> and <a>ListTestGridProjects</a>.</p>
+            session_id (str, optional): <p>An ID associated with this session.</p>
+            session_arn (str, optional): <p>An ARN that uniquely identifies a <a>TestGridSession</a>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2366,7 +2366,7 @@ class DeviceFarmClient:
         """<p>Gets information about an upload.</p>
 
         Args:
-            arn: <p>The upload's ARN.</p>
+            arn (str): <p>The upload's ARN.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2428,7 +2428,7 @@ class DeviceFarmClient:
         """<p>Returns information about the configuration settings for your Amazon Virtual Private Cloud (VPC) endpoint.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to describe.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to describe.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2476,8 +2476,8 @@ class DeviceFarmClient:
         """<p>Installs an application to the device in a remote access session. For Android applications, the file must be in .apk format. For iOS applications, the file must be in .ipa format.</p>
 
         Args:
-            remote_access_session_arn: <p>The Amazon Resource Name (ARN) of the remote access session about which you are requesting information.</p>
-            app_arn: <p>The ARN of the app about which you are requesting information.</p>
+            remote_access_session_arn (str): <p>The Amazon Resource Name (ARN) of the remote access session about which you are requesting information.</p>
+            app_arn (str): <p>The ARN of the app about which you are requesting information.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2548,9 +2548,9 @@ class DeviceFarmClient:
         """<p>Gets information about artifacts.</p>
 
         Args:
-            arn: <p>The run, job, suite, or test ARN.</p>
-            type: <p>The artifacts' type.</p> <p>Allowed values include:</p> <ul> <li> <p>FILE</p> </li> <li> <p>LOG</p> </li> <li> <p>SCREENSHOT</p> </li> </ul>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The run, job, suite, or test ARN.</p>
+            type (capo_device_farm.types.artifact_category.ArtifactCategory): <p>The artifacts' type.</p> <p>Allowed values include:</p> <ul> <li> <p>FILE</p> </li> <li> <p>LOG</p> </li> <li> <p>SCREENSHOT</p> </li> </ul>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2638,8 +2638,8 @@ class DeviceFarmClient:
         """<p>Returns information about the private device instances associated with one or more AWS accounts.</p>
 
         Args:
-            max_results: <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            max_results (int, optional): <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2693,9 +2693,9 @@ class DeviceFarmClient:
         """<p>Gets information about device pools.</p>
 
         Args:
-            arn: <p>The project ARN.</p>
-            type: <p>The device pools' type.</p> <p>Allowed values include:</p> <ul> <li> <p>CURATED: A device pool that is created and managed by AWS Device Farm.</p> </li> <li> <p>PRIVATE: A device pool that is created and managed by the device pool developer.</p> </li> </ul>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The project ARN.</p>
+            type (capo_device_farm.types.device_pool_type.DevicePoolType, optional): <p>The device pools' type.</p> <p>Allowed values include:</p> <ul> <li> <p>CURATED: A device pool that is created and managed by AWS Device Farm.</p> </li> <li> <p>PRIVATE: A device pool that is created and managed by the device pool developer.</p> </li> </ul>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2785,9 +2785,9 @@ class DeviceFarmClient:
         """<p>Gets information about unique device types.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
-            filters: <p>Used to select a set of devices. A filter is made up of an attribute, an operator, and one or more values.</p> <ul> <li> <p>Attribute: The aspect of a device such as platform or model used as the selection criteria in a device filter.</p> <p>Allowed values include:</p> <ul> <li> <p>ARN: The Amazon Resource Name (ARN) of the device (for example, <code>arn:aws:devicefarm:us-west-2::device:12345Example</code>).</p> </li> <li> <p>PLATFORM: The device platform. Valid values are ANDROID or IOS.</p> </li> <li> <p>OS_VERSION: The operating system version (for example, 10.3.2).</p> </li> <li> <p>MODEL: The device model (for example, iPad 5th Gen).</p> </li> <li> <p>AVAILABILITY: The current availability of the device. Valid values are AVAILABLE, HIGHLY_AVAILABLE, BUSY, or TEMPORARY_NOT_AVAILABLE.</p> </li> <li> <p>FORM_FACTOR: The device form factor. Valid values are PHONE or TABLET.</p> </li> <li> <p>DEVICE_TYPE: The device type. Valid values are PHYSICAL or VIRTUAL.</p> </li> <li> <p>MANUFACTURER: The device manufacturer (for example, Apple).</p> </li> <li> <p>REMOTE_ACCESS_ENABLED: Whether the device is enabled for remote access. Valid values are TRUE or FALSE.</p> </li> <li> <p>REMOTE_DEBUG_ENABLED: Whether the device is enabled for remote debugging. Valid values are TRUE or FALSE. Because remote debugging is <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/history.html">no longer supported</a>, this attribute is ignored.</p> </li> <li> <p>INSTANCE_ARN: The Amazon Resource Name (ARN) of the device instance.</p> </li> <li> <p>INSTANCE_LABELS: The label of the device instance.</p> </li> <li> <p>FLEET_TYPE: The fleet type. Valid values are PUBLIC or PRIVATE.</p> </li> </ul> </li> <li> <p>Operator: The filter operator.</p> <ul> <li> <p>The EQUALS operator is available for every attribute except INSTANCE_LABELS.</p> </li> <li> <p>The CONTAINS operator is available for the INSTANCE_LABELS and MODEL attributes.</p> </li> <li> <p>The IN and NOT_IN operators are available for the ARN, OS_VERSION, MODEL, MANUFACTURER, and INSTANCE_ARN attributes.</p> </li> <li> <p>The LESS_THAN, GREATER_THAN, LESS_THAN_OR_EQUALS, and GREATER_THAN_OR_EQUALS operators are also available for the OS_VERSION attribute.</p> </li> </ul> </li> <li> <p>Values: An array of one or more filter values.</p> <ul> <li> <p>The IN and NOT_IN operators take a values array that has one or more elements.</p> </li> <li> <p>The other operators require an array with a single element.</p> </li> <li> <p>In a request, the AVAILABILITY attribute takes the following values: AVAILABLE, HIGHLY_AVAILABLE, BUSY, or TEMPORARY_NOT_AVAILABLE.</p> </li> </ul> </li> </ul>
+            arn (str, optional): <p>The Amazon Resource Name (ARN) of the project.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            filters (list[capo_device_farm.types.device_filter.DeviceFilter], optional): <p>Used to select a set of devices. A filter is made up of an attribute, an operator, and one or more values.</p> <ul> <li> <p>Attribute: The aspect of a device such as platform or model used as the selection criteria in a device filter.</p> <p>Allowed values include:</p> <ul> <li> <p>ARN: The Amazon Resource Name (ARN) of the device (for example, <code>arn:aws:devicefarm:us-west-2::device:12345Example</code>).</p> </li> <li> <p>PLATFORM: The device platform. Valid values are ANDROID or IOS.</p> </li> <li> <p>OS_VERSION: The operating system version (for example, 10.3.2).</p> </li> <li> <p>MODEL: The device model (for example, iPad 5th Gen).</p> </li> <li> <p>AVAILABILITY: The current availability of the device. Valid values are AVAILABLE, HIGHLY_AVAILABLE, BUSY, or TEMPORARY_NOT_AVAILABLE.</p> </li> <li> <p>FORM_FACTOR: The device form factor. Valid values are PHONE or TABLET.</p> </li> <li> <p>DEVICE_TYPE: The device type. Valid values are PHYSICAL or VIRTUAL.</p> </li> <li> <p>MANUFACTURER: The device manufacturer (for example, Apple).</p> </li> <li> <p>REMOTE_ACCESS_ENABLED: Whether the device is enabled for remote access. Valid values are TRUE or FALSE.</p> </li> <li> <p>REMOTE_DEBUG_ENABLED: Whether the device is enabled for remote debugging. Valid values are TRUE or FALSE. Because remote debugging is <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/history.html">no longer supported</a>, this attribute is ignored.</p> </li> <li> <p>INSTANCE_ARN: The Amazon Resource Name (ARN) of the device instance.</p> </li> <li> <p>INSTANCE_LABELS: The label of the device instance.</p> </li> <li> <p>FLEET_TYPE: The fleet type. Valid values are PUBLIC or PRIVATE.</p> </li> </ul> </li> <li> <p>Operator: The filter operator.</p> <ul> <li> <p>The EQUALS operator is available for every attribute except INSTANCE_LABELS.</p> </li> <li> <p>The CONTAINS operator is available for the INSTANCE_LABELS and MODEL attributes.</p> </li> <li> <p>The IN and NOT_IN operators are available for the ARN, OS_VERSION, MODEL, MANUFACTURER, and INSTANCE_ARN attributes.</p> </li> <li> <p>The LESS_THAN, GREATER_THAN, LESS_THAN_OR_EQUALS, and GREATER_THAN_OR_EQUALS operators are also available for the OS_VERSION attribute.</p> </li> </ul> </li> <li> <p>Values: An array of one or more filter values.</p> <ul> <li> <p>The IN and NOT_IN operators take a values array that has one or more elements.</p> </li> <li> <p>The other operators require an array with a single element.</p> </li> <li> <p>In a request, the AVAILABILITY attribute takes the following values: AVAILABLE, HIGHLY_AVAILABLE, BUSY, or TEMPORARY_NOT_AVAILABLE.</p> </li> </ul> </li> </ul>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2876,8 +2876,8 @@ class DeviceFarmClient:
         """<p>Returns information about all the instance profiles in an AWS account.</p>
 
         Args:
-            max_results: <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            max_results (int, optional): <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -2930,8 +2930,8 @@ class DeviceFarmClient:
         """<p>Gets information about jobs for a given test run.</p>
 
         Args:
-            arn: <p>The run's Amazon Resource Name (ARN).</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The run's Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3024,9 +3024,9 @@ class DeviceFarmClient:
         """<p>Returns the list of available network profiles.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project for which you want to list network profiles.</p>
-            type: <p>The type of network profile to return information about. Valid values are listed here.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to list network profiles.</p>
+            type (capo_device_farm.types.network_profile_type.NetworkProfileType, optional): <p>The type of network profile to return information about. Valid values are listed here.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3080,7 +3080,7 @@ class DeviceFarmClient:
         """<p>Returns a list of offering promotions. Each offering promotion record contains the ID and description of the promotion. The API returns a <code>NotEligible</code> error if the caller is not permitted to invoke the operation. Contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a> if you must be able to invoke this operation.</p>
 
         Args:
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3131,7 +3131,7 @@ class DeviceFarmClient:
         """<p>Returns a list of products or offerings that the user can manage through the API. Each offering record indicates the recurring price per unit and the frequency for that offering. The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
 
         Args:
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3210,7 +3210,7 @@ class DeviceFarmClient:
         """<p>Returns a list of all historical purchases, renewals, and system renewal transactions for an AWS account. The list is paginated and ordered by a descending timestamp (most recent transactions are first). The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
 
         Args:
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3286,8 +3286,8 @@ class DeviceFarmClient:
         """<p>Gets information about projects.</p>
 
         Args:
-            arn: <p>Optional. If no Amazon Resource Name (ARN) is specified, then AWS Device Farm returns a list of all projects for the AWS account. You can also specify a project ARN.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str, optional): <p>Optional. If no Amazon Resource Name (ARN) is specified, then AWS Device Farm returns a list of all projects for the AWS account. You can also specify a project ARN.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3366,8 +3366,8 @@ class DeviceFarmClient:
         """<p>Returns a list of all currently running remote access sessions.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project about which you are requesting information.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project about which you are requesting information.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3436,8 +3436,8 @@ class DeviceFarmClient:
         """<p>Gets information about runs, given an AWS Device Farm project ARN.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project for which you want to list runs.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to list runs.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3519,8 +3519,8 @@ class DeviceFarmClient:
         """<p>Gets information about samples, given an AWS Device Farm job ARN.</p> <important> <p>Device Farm does not support performance data samples during test executions.</p> </important>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the job used to list samples.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the job used to list samples.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3603,8 +3603,8 @@ class DeviceFarmClient:
         """<p>Gets information about test suites for a given job.</p>
 
         Args:
-            arn: <p>The job's Amazon Resource Name (ARN).</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The job's Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3684,7 +3684,7 @@ class DeviceFarmClient:
         """<p>List the tags for an AWS Device Farm resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource or resources for which to list tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource or resources for which to list tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3734,8 +3734,8 @@ class DeviceFarmClient:
         """<p>Gets a list of all Selenium testing projects in your account.</p>
 
         Args:
-            max_result: <p>Return no more than this number of results.</p>
-            next_token: <p>From a response, used to continue a paginated listing. </p>
+            max_result (int, optional): <p>Return no more than this number of results.</p>
+            next_token (str, optional): <p>From a response, used to continue a paginated listing. </p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3809,9 +3809,9 @@ class DeviceFarmClient:
         """<p>Returns a list of the actions taken in a <a>TestGridSession</a>.</p>
 
         Args:
-            session_arn: <p>The ARN of the session to retrieve.</p>
-            max_result: <p>The maximum number of sessions to return per response.</p>
-            next_token: <p>Pagination token.</p>
+            session_arn (str): <p>The ARN of the session to retrieve.</p>
+            max_result (int, optional): <p>The maximum number of sessions to return per response.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -3893,10 +3893,10 @@ class DeviceFarmClient:
         """<p>Retrieves a list of artifacts created during the session.</p>
 
         Args:
-            session_arn: <p>The ARN of a <a>TestGridSession</a>. </p>
-            type: <p>Limit results to a specified type of artifact.</p>
-            max_result: <p>The maximum number of results to be returned by a request.</p>
-            next_token: <p>Pagination token.</p>
+            session_arn (str): <p>The ARN of a <a>TestGridSession</a>. </p>
+            type (capo_device_farm.types.test_grid_session_artifact_category.TestGridSessionArtifactCategory, optional): <p>Limit results to a specified type of artifact.</p>
+            max_result (int, optional): <p>The maximum number of results to be returned by a request.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4004,14 +4004,14 @@ class DeviceFarmClient:
         """<p>Retrieves a list of sessions for a <a>TestGridProject</a>.</p>
 
         Args:
-            project_arn: <p>ARN of a <a>TestGridProject</a>.</p>
-            status: <p>Return only sessions in this state.</p>
-            creation_time_after: <p>Return only sessions created after this time.</p>
-            creation_time_before: <p>Return only sessions created before this time.</p>
-            end_time_after: <p>Return only sessions that ended after this time.</p>
-            end_time_before: <p>Return only sessions that ended before this time.</p>
-            max_result: <p>Return only this many results at a time.</p>
-            next_token: <p>Pagination token.</p>
+            project_arn (str): <p>ARN of a <a>TestGridProject</a>.</p>
+            status (capo_device_farm.types.test_grid_session_status.TestGridSessionStatus, optional): <p>Return only sessions in this state.</p>
+            creation_time_after (datetime.datetime, optional): <p>Return only sessions created after this time.</p>
+            creation_time_before (datetime.datetime, optional): <p>Return only sessions created before this time.</p>
+            end_time_after (datetime.datetime, optional): <p>Return only sessions that ended after this time.</p>
+            end_time_before (datetime.datetime, optional): <p>Return only sessions that ended before this time.</p>
+            max_result (int, optional): <p>Return only this many results at a time.</p>
+            next_token (str, optional): <p>Pagination token.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4115,8 +4115,8 @@ class DeviceFarmClient:
         """<p>Gets information about tests in a given test suite.</p>
 
         Args:
-            arn: <p>The test suite's Amazon Resource Name (ARN).</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The test suite's Amazon Resource Name (ARN).</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4199,8 +4199,8 @@ class DeviceFarmClient:
         """<p>Gets information about unique problems, such as exceptions or crashes.</p> <p>Unique problems are defined as a single instance of an error across a run, job, or suite. For example, if a call in your application consistently raises an exception (<code>OutOfBoundsException in MyActivity.java:386</code>), <code>ListUniqueProblems</code> returns a single entry instead of many individual entries for that exception.</p>
 
         Args:
-            arn: <p>The unique problems' ARNs.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The unique problems' ARNs.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4284,9 +4284,9 @@ class DeviceFarmClient:
         """<p>Gets information about uploads, given an AWS Device Farm project ARN.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project for which you want to list uploads.</p>
-            type: <p>The type of upload.</p> <p>Must be one of the following values:</p> <ul> <li> <p>ANDROID_APP</p> </li> <li> <p>IOS_APP</p> </li> <li> <p>WEB_APP</p> </li> <li> <p>EXTERNAL_DATA</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_RUBY_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_PACKAGE</p> </li> <li> <p>INSTRUMENTATION_TEST_PACKAGE</p> </li> <li> <p>XCTEST_TEST_PACKAGE</p> </li> <li> <p>XCTEST_UI_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_NODE_TEST_SPEC</p> </li> <li> <p> APPIUM_RUBY_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_SPEC</p> </li> <li> <p>INSTRUMENTATION_TEST_SPEC</p> </li> <li> <p>XCTEST_UI_TEST_SPEC</p> </li> </ul>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to list uploads.</p>
+            type (capo_device_farm.types.upload_type.UploadType, optional): <p>The type of upload.</p> <p>Must be one of the following values:</p> <ul> <li> <p>ANDROID_APP</p> </li> <li> <p>IOS_APP</p> </li> <li> <p>WEB_APP</p> </li> <li> <p>EXTERNAL_DATA</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_RUBY_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_PACKAGE</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_PACKAGE</p> </li> <li> <p>INSTRUMENTATION_TEST_PACKAGE</p> </li> <li> <p>XCTEST_TEST_PACKAGE</p> </li> <li> <p>XCTEST_UI_TEST_PACKAGE</p> </li> <li> <p>APPIUM_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_NODE_TEST_SPEC</p> </li> <li> <p> APPIUM_RUBY_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_JUNIT_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_JAVA_TESTNG_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_PYTHON_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_NODE_TEST_SPEC</p> </li> <li> <p>APPIUM_WEB_RUBY_TEST_SPEC</p> </li> <li> <p>INSTRUMENTATION_TEST_SPEC</p> </li> <li> <p>XCTEST_UI_TEST_SPEC</p> </li> </ul>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4381,8 +4381,8 @@ class DeviceFarmClient:
         """<p>Returns information about all Amazon Virtual Private Cloud (VPC) endpoint configurations in the AWS account.</p>
 
         Args:
-            max_results: <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
-            next_token: <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
+            max_results (int, optional): <p>An integer that specifies the maximum number of items you want to return in the API response.</p>
+            next_token (str, optional): <p>An identifier that was returned from the previous call to this operation, which can be used to return the next set of items in the list.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4434,9 +4434,9 @@ class DeviceFarmClient:
         """<p>Immediately purchases offerings for an AWS account. Offerings renew with the latest total purchased quantity for an offering, unless the renewal was overridden. The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
 
         Args:
-            offering_id: <p>The ID of the offering.</p>
-            quantity: <p>The number of device slots to purchase in an offering request.</p>
-            offering_promotion_id: <p>The ID of the offering promotion to be applied to the purchase.</p>
+            offering_id (str): <p>The ID of the offering.</p>
+            quantity (int): <p>The number of device slots to purchase in an offering request.</p>
+            offering_promotion_id (str, optional): <p>The ID of the offering promotion to be applied to the purchase.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4489,8 +4489,8 @@ class DeviceFarmClient:
         """<p>Explicitly sets the quantity of devices to renew for an offering, starting from the <code>effectiveDate</code> of the next period. The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
 
         Args:
-            offering_id: <p>The ID of a request to renew an offering.</p>
-            quantity: <p>The quantity requested in an offering renewal.</p>
+            offering_id (str): <p>The ID of a request to renew an offering.</p>
+            quantity (int): <p>The quantity requested in an offering renewal.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4557,14 +4557,14 @@ class DeviceFarmClient:
         """<p>Schedules a run.</p>
 
         Args:
-            project_arn: <p>The ARN of the project for the run to be scheduled.</p>
-            app_arn: <p>The ARN of an application package to run tests against, created with <a>CreateUpload</a>. See <a>ListUploads</a>.</p>
-            device_pool_arn: <p>The ARN of the device pool for the run to be scheduled.</p>
-            device_selection_configuration: <p>The filter criteria used to dynamically select a set of devices for a test run and the maximum number of devices to be included in the run.</p> <p>Either <b> <code>devicePoolArn</code> </b> or <b> <code>deviceSelectionConfiguration</code> </b> is required in a request.</p> <note> <p>If the filters select devices by attribute and do not include a <code>DEVICE_TYPE</code> filter, only physical devices are selected. If the filters select devices by ARN, the run uses the devices you list.</p> </note>
-            name: <p>The name for the run to be scheduled.</p>
-            test: <p>Information about the test for the run to be scheduled.</p>
-            configuration: <p>Information about the settings for the run to be scheduled.</p>
-            execution_configuration: <p>Specifies configuration information about a test run, such as the execution timeout (in minutes).</p>
+            project_arn (str): <p>The ARN of the project for the run to be scheduled.</p>
+            app_arn (str, optional): <p>The ARN of an application package to run tests against, created with <a>CreateUpload</a>. See <a>ListUploads</a>.</p>
+            device_pool_arn (str, optional): <p>The ARN of the device pool for the run to be scheduled.</p>
+            device_selection_configuration (capo_device_farm.types.device_selection_configuration.DeviceSelectionConfiguration, optional): <p>The filter criteria used to dynamically select a set of devices for a test run and the maximum number of devices to be included in the run.</p> <p>Either <b> <code>devicePoolArn</code> </b> or <b> <code>deviceSelectionConfiguration</code> </b> is required in a request.</p> <note> <p>If the filters select devices by attribute and do not include a <code>DEVICE_TYPE</code> filter, only physical devices are selected. If the filters select devices by ARN, the run uses the devices you list.</p> </note>
+            name (str, optional): <p>The name for the run to be scheduled.</p>
+            test (capo_device_farm.types.schedule_run_test.ScheduleRunTest): <p>Information about the test for the run to be scheduled.</p>
+            configuration (capo_device_farm.types.schedule_run_configuration.ScheduleRunConfiguration, optional): <p>Information about the settings for the run to be scheduled.</p>
+            execution_configuration (capo_device_farm.types.execution_configuration.ExecutionConfiguration, optional): <p>Specifies configuration information about a test run, such as the execution timeout (in minutes).</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4640,7 +4640,7 @@ class DeviceFarmClient:
         """<p>Initiates a stop request for the current job. AWS Device Farm immediately stops the job on the device where tests have not started. You are not billed for this device. On the device where tests have started, setup suite and teardown suite tests run to completion on the device. You are billed for setup, teardown, and any tests that were in progress or already completed.</p>
 
         Args:
-            arn: <p>Represents the Amazon Resource Name (ARN) of the Device Farm job to stop.</p>
+            arn (str): <p>Represents the Amazon Resource Name (ARN) of the Device Farm job to stop.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4691,7 +4691,7 @@ class DeviceFarmClient:
         """<p>Ends a specified remote access session.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the remote access session to stop.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the remote access session to stop.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4749,7 +4749,7 @@ class DeviceFarmClient:
         """<p>Initiates a stop request for the current test run. AWS Device Farm immediately stops the run on devices where tests have not started. You are not billed for these devices. On devices where tests have started executing, setup suite and teardown suite tests run to completion on those devices. You are billed for setup, teardown, and any tests that were in progress or already completed.</p>
 
         Args:
-            arn: <p>Represents the Amazon Resource Name (ARN) of the Device Farm run to stop.</p>
+            arn (str): <p>Represents the Amazon Resource Name (ARN) of the Device Farm run to stop.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4807,8 +4807,8 @@ class DeviceFarmClient:
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource or resources to which to add tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
-            tags: <p>The tags to add to the resource. A tag is an array of key-value pairs. Tag keys can have a maximum character length of 128 characters. Tag values can have a maximum length of 256 characters.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource or resources to which to add tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
+            tags (list[capo_device_farm.types.tag.Tag]): <p>The tags to add to the resource. A tag is an array of key-value pairs. Tag keys can have a maximum character length of 128 characters. Tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4859,8 +4859,8 @@ class DeviceFarmClient:
         """<p>Deletes the specified tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource or resources from which to delete tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
-            tag_keys: <p>The keys of the tags to be removed.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource or resources from which to delete tags. You can associate tags with the following Device Farm resources: <code>PROJECT</code>, <code>TESTGRID_PROJECT</code>, <code>RUN</code>, <code>NETWORK_PROFILE</code>, <code>INSTANCE_PROFILE</code>, <code>DEVICE_INSTANCE</code>, <code>SESSION</code>, <code>DEVICE_POOL</code>, <code>DEVICE</code>, and <code>VPCE_CONFIGURATION</code>.</p>
+            tag_keys (list[str]): <p>The keys of the tags to be removed.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4914,9 +4914,9 @@ class DeviceFarmClient:
         """<p>Updates information about a private device instance.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the device instance.</p>
-            profile_arn: <p>The ARN of the profile that you want to associate with the device instance.</p>
-            labels: <p>An array of strings that you want to associate with the device instance.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the device instance.</p>
+            profile_arn (str, optional): <p>The ARN of the profile that you want to associate with the device instance.</p>
+            labels (list[str], optional): <p>An array of strings that you want to associate with the device instance.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -4973,12 +4973,12 @@ class DeviceFarmClient:
         """<p>Modifies the name, description, and rules in a device pool given the attributes and the pool ARN. Rule updates are all-or-nothing, meaning they can only be updated as a whole (or not at all).</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the Device Farm device pool to update.</p>
-            name: <p>A string that represents the name of the device pool to update.</p>
-            description: <p>A description of the device pool to update.</p>
-            rules: <p>Represents the rules to modify for the device pool. Updating rules is optional. If you update rules for your request, the update replaces the existing rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>
-            max_devices: <p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and that meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p> <p>If you use this parameter in your request, you cannot use the <code>clearMaxDevices</code> parameter in the same request.</p>
-            clear_max_devices: <p>Sets whether the <code>maxDevices</code> parameter applies to your device pool. If you set this parameter to <code>true</code>, the <code>maxDevices</code> parameter does not apply, and Device Farm does not limit the number of devices that it adds to your device pool. In this case, Device Farm adds all available devices that meet the criteria specified in the <code>rules</code> parameter.</p> <p>If you use this parameter in your request, you cannot use the <code>maxDevices</code> parameter in the same request.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the Device Farm device pool to update.</p>
+            name (str, optional): <p>A string that represents the name of the device pool to update.</p>
+            description (str, optional): <p>A description of the device pool to update.</p>
+            rules (list[capo_device_farm.types.rule.Rule], optional): <p>Represents the rules to modify for the device pool. Updating rules is optional. If you update rules for your request, the update replaces the existing rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>
+            max_devices (int, optional): <p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and that meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p> <p>If you use this parameter in your request, you cannot use the <code>clearMaxDevices</code> parameter in the same request.</p>
+            clear_max_devices (bool, optional): <p>Sets whether the <code>maxDevices</code> parameter applies to your device pool. If you set this parameter to <code>true</code>, the <code>maxDevices</code> parameter does not apply, and Device Farm does not limit the number of devices that it adds to your device pool. In this case, Device Farm adds all available devices that meet the criteria specified in the <code>rules</code> parameter.</p> <p>If you use this parameter in your request, you cannot use the <code>maxDevices</code> parameter in the same request.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5049,12 +5049,12 @@ class DeviceFarmClient:
         """<p>Updates information about an existing private device instance profile.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the instance profile.</p>
-            name: <p>The updated name for your instance profile.</p>
-            description: <p>The updated description for your instance profile.</p>
-            package_cleanup: <p>The updated choice for whether you want to specify package cleanup. The default value is <code>false</code> for private devices.</p>
-            exclude_app_packages_from_cleanup: <p>An array of strings that specifies the list of app packages that should not be cleaned up from the device after a test run is over.</p> <p>The list of packages is only considered if you set <code>packageCleanup</code> to <code>true</code>.</p>
-            reboot_after_use: <p>The updated choice for whether you want to reboot the device after use. The default value is <code>true</code>.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the instance profile.</p>
+            name (str, optional): <p>The updated name for your instance profile.</p>
+            description (str, optional): <p>The updated description for your instance profile.</p>
+            package_cleanup (bool, optional): <p>The updated choice for whether you want to specify package cleanup. The default value is <code>false</code> for private devices.</p>
+            exclude_app_packages_from_cleanup (list[str], optional): <p>An array of strings that specifies the list of app packages that should not be cleaned up from the device after a test run is over.</p> <p>The list of packages is only considered if you set <code>packageCleanup</code> to <code>true</code>.</p>
+            reboot_after_use (bool, optional): <p>The updated choice for whether you want to reboot the device after use. The default value is <code>true</code>.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5131,18 +5131,18 @@ class DeviceFarmClient:
         """<p>Updates the network profile.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project for which you want to update network profile settings.</p>
-            name: <p>The name of the network profile about which you are returning information.</p>
-            description: <p>The description of the network profile about which you are returning information.</p>
-            type: <p>The type of network profile to return information about. Valid values are listed here.</p>
-            uplink_bandwidth_bits: <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
-            downlink_bandwidth_bits: <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
-            uplink_delay_ms: <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
-            downlink_delay_ms: <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
-            uplink_jitter_ms: <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
-            downlink_jitter_ms: <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
-            uplink_loss_percent: <p>Proportion of transmitted packets that fail to arrive from 0 to 100 percent.</p>
-            downlink_loss_percent: <p>Proportion of received packets that fail to arrive from 0 to 100 percent.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project for which you want to update network profile settings.</p>
+            name (str, optional): <p>The name of the network profile about which you are returning information.</p>
+            description (str, optional): <p>The description of the network profile about which you are returning information.</p>
+            type (capo_device_farm.types.network_profile_type.NetworkProfileType, optional): <p>The type of network profile to return information about. Valid values are listed here.</p>
+            uplink_bandwidth_bits (int, optional): <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
+            downlink_bandwidth_bits (int, optional): <p>The data throughput rate in bits per second, as an integer from 0 to 104857600.</p>
+            uplink_delay_ms (int, optional): <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
+            downlink_delay_ms (int, optional): <p>Delay time for all packets to destination in milliseconds as an integer from 0 to 2000.</p>
+            uplink_jitter_ms (int, optional): <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
+            downlink_jitter_ms (int, optional): <p>Time variation in the delay of received packets in milliseconds as an integer from 0 to 2000.</p>
+            uplink_loss_percent (int, optional): <p>Proportion of transmitted packets that fail to arrive from 0 to 100 percent.</p>
+            downlink_loss_percent (int, optional): <p>Proportion of received packets that fail to arrive from 0 to 100 percent.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5223,12 +5223,12 @@ class DeviceFarmClient:
         """<p>Modifies the specified project name, given the project ARN and a new name.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the project whose name to update.</p>
-            name: <p>A string that represents the new name of the project that you are updating.</p>
-            default_job_timeout_minutes: <p>The number of minutes a test run in the project executes before it times out.</p>
-            vpc_config: <p>The VPC security groups and subnets that are attached to a project.</p>
-            environment_variables: <p> A set of environment variables which are used by default for all runs in the project. These environment variables are applied to the test run during the execution of a test spec file. </p> <p> For more information about using test spec files, please see <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html">Custom test environments </a> in <i>AWS Device Farm.</i> </p>
-            execution_role_arn: <p>An IAM role to be assumed by the test host for all runs in the project.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the project whose name to update.</p>
+            name (str, optional): <p>A string that represents the new name of the project that you are updating.</p>
+            default_job_timeout_minutes (int, optional): <p>The number of minutes a test run in the project executes before it times out.</p>
+            vpc_config (capo_device_farm.types.vpc_config.VpcConfig, optional): <p>The VPC security groups and subnets that are attached to a project.</p>
+            environment_variables (list[capo_device_farm.types.environment_variable.EnvironmentVariable], optional): <p> A set of environment variables which are used by default for all runs in the project. These environment variables are applied to the test run during the execution of a test spec file. </p> <p> For more information about using test spec files, please see <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html">Custom test environments </a> in <i>AWS Device Farm.</i> </p>
+            execution_role_arn (str, optional): <p>An IAM role to be assumed by the test host for all runs in the project.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5293,10 +5293,10 @@ class DeviceFarmClient:
         """<p>Change details of a project.</p>
 
         Args:
-            project_arn: <p>ARN of the project to update.</p>
-            name: <p>Human-readable name for the project.</p>
-            description: <p>Human-readable description for the project.</p>
-            vpc_config: <p>The VPC security groups and subnets that are attached to a project.</p>
+            project_arn (str): <p>ARN of the project to update.</p>
+            name (str, optional): <p>Human-readable name for the project.</p>
+            description (str, optional): <p>Human-readable description for the project.</p>
+            vpc_config (capo_device_farm.types.test_grid_vpc_config.TestGridVpcConfig, optional): <p>The VPC security groups and subnets that are attached to a project.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5355,10 +5355,10 @@ class DeviceFarmClient:
         """<p>Updates an uploaded test spec.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the uploaded test spec.</p>
-            name: <p>The upload's test spec file name. The name must not contain any forward slashes (/). The test spec file name must end with the <code>.yaml</code> or <code>.yml</code> file extension.</p>
-            content_type: <p>The upload's content type (for example, <code>application/x-yaml</code>).</p>
-            edit_content: <p>Set to true if the YAML file has changed and must be updated. Otherwise, set to false.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the uploaded test spec.</p>
+            name (str, optional): <p>The upload's test spec file name. The name must not contain any forward slashes (/). The test spec file name must end with the <code>.yaml</code> or <code>.yml</code> file extension.</p>
+            content_type (str, optional): <p>The upload's content type (for example, <code>application/x-yaml</code>).</p>
+            edit_content (bool, optional): <p>Set to true if the YAML file has changed and must be updated. Otherwise, set to false.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>
@@ -5432,11 +5432,11 @@ class DeviceFarmClient:
         """<p>Updates information about an Amazon Virtual Private Cloud (VPC) endpoint configuration.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to update.</p>
-            vpce_configuration_name: <p>The friendly name you give to your VPC endpoint configuration to manage your configurations more easily.</p>
-            vpce_service_name: <p>The name of the VPC endpoint service running in your AWS account that you want Device Farm to test.</p>
-            service_dns_name: <p>The DNS (domain) name used to connect to your private service in your VPC. The DNS name must not already be in use on the internet.</p>
-            vpce_configuration_description: <p>An optional description that provides details about your VPC endpoint configuration.</p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the VPC endpoint configuration you want to update.</p>
+            vpce_configuration_name (str, optional): <p>The friendly name you give to your VPC endpoint configuration to manage your configurations more easily.</p>
+            vpce_service_name (str, optional): <p>The name of the VPC endpoint service running in your AWS account that you want Device Farm to test.</p>
+            service_dns_name (str, optional): <p>The DNS (domain) name used to connect to your private service in your VPC. The DNS name must not already be in use on the internet.</p>
+            vpce_configuration_description (str, optional): <p>An optional description that provides details about your VPC endpoint configuration.</p>
 
         Raises:
             capo_device_farm.errors.argument_exception.ArgumentException: <p>An invalid argument was specified.</p>

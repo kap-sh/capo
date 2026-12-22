@@ -384,9 +384,9 @@ class AsyncLakeFormationClient:
         """<p>Attaches one or more LF-tags to an existing resource.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            resource: <p>The database, table, or column resource to which to attach an LF-tag.</p>
-            lf_tags: <p>The LF-tags to attach to the resource.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The database, table, or column resource to which to attach an LF-tag.</p>
+            lf_tags (list[capo_lakeformation.types.lf_tag_pair.LFTagPair]): <p>The LF-tags to attach to the resource.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -447,10 +447,10 @@ class AsyncLakeFormationClient:
         """<p>Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.</p>
 
         Args:
-            principal: <p>The principal whose access to analyze.</p>
-            groups: <p>For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported.</p>
-            context_attributes: <p>Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes.</p>
-            resource: <p>The resource on which to analyze access.</p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal): <p>The principal whose access to analyze.</p>
+            groups (list[str], optional): <p>For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported.</p>
+            context_attributes (list[capo_lakeformation.types.context_attribute.ContextAttribute], optional): <p>Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes.</p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The resource on which to analyze access.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -513,10 +513,10 @@ class AsyncLakeFormationClient:
         """<p>Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups. This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role. All permissions attached to the role via the SAML federation setup will be included in the role session. </p> <p> This decorated role is expected to access data in Amazon S3 by getting temporary access from Lake Formation which is authorized via the virtual API <code>GetDataAccess</code>. Therefore, all SAML roles that can be assumed via <code>AssumeDecoratedRoleWithSAML</code> must at a minimum include <code>lakeformation:GetDataAccess</code> in their role policies. A typical IAM policy attached to such a role would include the following actions: </p> <ul> <li> <p>glue:*Database*</p> </li> <li> <p>glue:*Table*</p> </li> <li> <p>glue:*Partition*</p> </li> <li> <p>glue:*UserDefinedFunction*</p> </li> <li> <p>lakeformation:GetDataAccess</p> </li> </ul>
 
         Args:
-            saml_assertion: <p>A SAML assertion consisting of an assertion statement for the user who needs temporary credentials. This must match the SAML assertion that was issued to IAM. This must be Base64 encoded.</p>
-            role_arn: <p>The role that represents an IAM principal whose scope down policy allows it to call credential vending APIs such as <code>GetTemporaryTableCredentials</code>. The caller must also have iam:PassRole permission on this role. </p>
-            principal_arn: <p>The Amazon Resource Name (ARN) of the SAML provider in IAM that describes the IdP.</p>
-            duration_seconds: <p>The time period, between 900 and 43,200 seconds, for the timeout of the temporary credentials.</p>
+            saml_assertion (str): <p>A SAML assertion consisting of an assertion statement for the user who needs temporary credentials. This must match the SAML assertion that was issued to IAM. This must be Base64 encoded.</p>
+            role_arn (str): <p>The role that represents an IAM principal whose scope down policy allows it to call credential vending APIs such as <code>GetTemporaryTableCredentials</code>. The caller must also have iam:PassRole permission on this role. </p>
+            principal_arn (str): <p>The Amazon Resource Name (ARN) of the SAML provider in IAM that describes the IdP.</p>
+            duration_seconds (int, optional): <p>The time period, between 900 and 43,200 seconds, for the timeout of the temporary credentials.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -578,11 +578,11 @@ class AsyncLakeFormationClient:
         """<p>Attaches a row-level security policy to a resource for a principal. When the principal queries the resource, Lake Formation applies the policy's filter expression so that only the permitted rows are returned.</p>
 
         Args:
-            name: <p>The name of the row-level security policy to attach.</p>
-            resource: <p>The resource to which the row-level security policy is attached.</p>
-            principal: <p>The principal to which the row-level security policy applies.</p>
-            condition: <p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>
-            set_default: <p>Indicates whether this policy becomes the default row-level security policy for the resource. The default policy applies to all principals by default.</p>
+            name (str): <p>The name of the row-level security policy to attach.</p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The resource to which the row-level security policy is attached.</p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal, optional): <p>The principal to which the row-level security policy applies.</p>
+            condition (capo_lakeformation.types.condition.Condition, optional): <p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>
+            set_default (bool, optional): <p>Indicates whether this policy becomes the default row-level security policy for the resource. The default policy applies to all principals by default.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -645,8 +645,8 @@ class AsyncLakeFormationClient:
         """<p>Batch operation to grant permissions to the principal.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            entries: <p>A list of up to 20 entries for resource permissions to be granted by batch operation to the principal.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            entries (list[capo_lakeformation.types.batch_permissions_request_entry.BatchPermissionsRequestEntry]): <p>A list of up to 20 entries for resource permissions to be granted by batch operation to the principal.</p>
 
         Raises:
             capo_lakeformation.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
@@ -698,8 +698,8 @@ class AsyncLakeFormationClient:
         """<p>Batch operation to revoke permissions from the principal.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            entries: <p>A list of up to 20 entries for resource permissions to be revoked by batch operation to the principal.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            entries (list[capo_lakeformation.types.batch_permissions_request_entry.BatchPermissionsRequestEntry]): <p>A list of up to 20 entries for resource permissions to be revoked by batch operation to the principal.</p>
 
         Raises:
             capo_lakeformation.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
@@ -750,7 +750,7 @@ class AsyncLakeFormationClient:
         """<p>Attempts to cancel the specified transaction. Returns an exception if the transaction was previously committed.</p>
 
         Args:
-            transaction_id: <p>The transaction to cancel.</p>
+            transaction_id (str): <p>The transaction to cancel.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -804,7 +804,7 @@ class AsyncLakeFormationClient:
         """<p>Attempts to commit the specified transaction. Returns an exception if the transaction was previously aborted. This API action is idempotent if called multiple times for the same transaction.</p>
 
         Args:
-            transaction_id: <p>The transaction to commit.</p>
+            transaction_id (str): <p>The transaction to commit.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -855,7 +855,7 @@ class AsyncLakeFormationClient:
         """<p>Creates a data cell filter to allow one to grant access to certain columns on certain rows.</p>
 
         Args:
-            table_data: <p>A <code>DataCellsFilter</code> structure containing information about the data cells filter.</p>
+            table_data (capo_lakeformation.types.data_cells_filter.DataCellsFilter): <p>A <code>DataCellsFilter</code> structure containing information about the data cells filter.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -921,11 +921,11 @@ class AsyncLakeFormationClient:
         """<p>Creates an IAM Identity Center connection with Lake Formation to allow IAM Identity Center users and groups to access Data Catalog resources.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definitions, and other control information to manage your Lake Formation environment.</p>
-            instance_arn: <p>The ARN of the IAM Identity Center instance for which the operation will be executed. For more information about ARNs, see Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces in the Amazon Web Services General Reference.</p>
-            external_filtering: <p>A list of the account IDs of Amazon Web Services accounts of third-party applications that are allowed to access data managed by Lake Formation.</p>
-            share_recipients: <p>A list of Amazon Web Services account IDs and/or Amazon Web Services organization/organizational unit ARNs that are allowed to access data managed by Lake Formation. </p> <p>If the <code>ShareRecipients</code> list includes valid values, a resource share is created with the principals you want to have access to the resources.</p> <p>If the <code>ShareRecipients</code> value is null or the list is empty, no resource share is created.</p>
-            service_integrations: <p>A list of service integrations for enabling trusted identity propagation with external services such as Redshift.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definitions, and other control information to manage your Lake Formation environment.</p>
+            instance_arn (str, optional): <p>The ARN of the IAM Identity Center instance for which the operation will be executed. For more information about ARNs, see Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces in the Amazon Web Services General Reference.</p>
+            external_filtering (capo_lakeformation.types.external_filtering_configuration.ExternalFilteringConfiguration, optional): <p>A list of the account IDs of Amazon Web Services accounts of third-party applications that are allowed to access data managed by Lake Formation.</p>
+            share_recipients (list[capo_lakeformation.types.data_lake_principal.DataLakePrincipal], optional): <p>A list of Amazon Web Services account IDs and/or Amazon Web Services organization/organizational unit ARNs that are allowed to access data managed by Lake Formation. </p> <p>If the <code>ShareRecipients</code> list includes valid values, a resource share is created with the principals you want to have access to the resources.</p> <p>If the <code>ShareRecipients</code> value is null or the list is empty, no resource share is created.</p>
+            service_integrations (list[capo_lakeformation.types.service_integration_union.ServiceIntegrationUnion], optional): <p>A list of service integrations for enabling trusted identity propagation with external services such as Redshift.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1043,9 +1043,9 @@ class AsyncLakeFormationClient:
         """<p>Creates an LF-tag with the specified name and values.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            tag_key: <p>The key-name for the LF-tag.</p>
-            tag_values: <p>A list of possible values an attribute can take.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            tag_key (str): <p>The key-name for the LF-tag.</p>
+            tag_values (list[str]): <p>A list of possible values an attribute can take.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1106,10 +1106,10 @@ class AsyncLakeFormationClient:
         """<p>Creates a new LF-Tag expression with the provided name, description, catalog ID, and expression body. This call fails if a LF-Tag expression with the same name already exists in the caller’s account or if the underlying LF-Tags don't exist. To call this API operation, caller needs the following Lake Formation permissions:</p> <p> <code>CREATE_LF_TAG_EXPRESSION</code> on the root catalog resource.</p> <p> <code>GRANT_WITH_LF_TAG_EXPRESSION</code> on all underlying LF-Tag key:value pairs included in the expression. </p>
 
         Args:
-            name: <p>A name for the expression.</p>
-            description: <p>A description with information about the LF-Tag expression.</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            expression: <p>A list of LF-Tag conditions (key-value pairs).</p>
+            name (str): <p>A name for the expression.</p>
+            description (str, optional): <p>A description with information about the LF-Tag expression.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            expression (list[capo_lakeformation.types.lf_tag.LFTag]): <p>A list of LF-Tag conditions (key-value pairs).</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1167,9 +1167,9 @@ class AsyncLakeFormationClient:
         """<p>Creates a row-level security (RLS) policy. A row-level security policy defines a filter expression that Lake Formation evaluates to determine which rows of a table a principal is allowed to see. The policy is created independently of any resource, and is later associated with a resource and principal using <code>AttachRLSPolicy</code>.</p>
 
         Args:
-            name: <p>A unique name for the row-level security policy within the Data Catalog.</p>
-            attachment_columns: <p>The list of columns that the filter expression references. These columns define the shape of the data that the policy can be attached to.</p>
-            filter_expression: <p>A filter predicate, written in a SQL-like syntax, that Lake Formation evaluates against each row. Only the rows for which the expression evaluates to true are returned to the principal.</p>
+            name (str): <p>A unique name for the row-level security policy within the Data Catalog.</p>
+            attachment_columns (list[capo_lakeformation.types.column.Column]): <p>The list of columns that the filter expression references. These columns define the shape of the data that the policy can be attached to.</p>
+            filter_expression (str): <p>A filter predicate, written in a SQL-like syntax, that Lake Formation evaluates against each row. Only the rows for which the expression evaluates to true are returned to the principal.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1230,10 +1230,10 @@ class AsyncLakeFormationClient:
         """<p>Deletes a data cell filter.</p>
 
         Args:
-            table_catalog_id: <p>The ID of the catalog to which the table belongs.</p>
-            database_name: <p>A database in the Glue Data Catalog.</p>
-            table_name: <p>A table in the database.</p>
-            name: <p>The name given by the user to the data filter cell.</p>
+            table_catalog_id (str, optional): <p>The ID of the catalog to which the table belongs.</p>
+            database_name (str, optional): <p>A database in the Glue Data Catalog.</p>
+            table_name (str, optional): <p>A table in the database.</p>
+            name (str, optional): <p>The name given by the user to the data filter cell.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1291,7 +1291,7 @@ class AsyncLakeFormationClient:
         """<p>Deletes an IAM Identity Center connection with Lake Formation.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definition, and other control information to manage your Lake Formation environment.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definition, and other control information to manage your Lake Formation environment.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1399,8 +1399,8 @@ class AsyncLakeFormationClient:
         """<p> Deletes an LF-tag by its key name. The operation fails if the specified tag key doesn't exist. When you delete an LF-Tag: </p> <ul> <li> <p>The associated LF-Tag policy becomes invalid.</p> </li> <li> <p> Resources that had this tag assigned will no longer have the tag policy applied to them.</p> </li> </ul>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            tag_key: <p>The key-name for the LF-tag to delete.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            tag_key (str): <p>The key-name for the LF-tag to delete.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1455,8 +1455,8 @@ class AsyncLakeFormationClient:
         """<p>Deletes the LF-Tag expression. The caller must be a data lake admin or have <code>DROP</code> permissions on the LF-Tag expression. Deleting a LF-Tag expression will also delete all <code>LFTagPolicy</code> permissions referencing the LF-Tag expression.</p>
 
         Args:
-            name: <p>The name for the LF-Tag expression.</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID in which the LF-Tag expression is saved. </p>
+            name (str): <p>The name for the LF-Tag expression.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID in which the LF-Tag expression is saved. </p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1514,11 +1514,11 @@ class AsyncLakeFormationClient:
         """<p>For a specific governed table, provides a list of Amazon S3 objects that will be written during the current transaction and that can be automatically deleted if the transaction is canceled. Without this call, no Amazon S3 objects are automatically deleted when a transaction cancels. </p> <p> The Glue ETL library function <code>write_dynamic_frame.from_catalog()</code> includes an option to automatically call <code>DeleteObjectsOnCancel</code> before writes. For more information, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/transactions-data-operations.html#rolling-back-writes">Rolling Back Amazon S3 Writes</a>. </p>
 
         Args:
-            catalog_id: <p>The Glue data catalog that contains the governed table. Defaults to the current account ID.</p>
-            database_name: <p>The database that contains the governed table.</p>
-            table_name: <p>The name of the governed table.</p>
-            transaction_id: <p>ID of the transaction that the writes occur in.</p>
-            objects: <p>A list of VirtualObject structures, which indicates the Amazon S3 objects to be deleted if the transaction cancels.</p>
+            catalog_id (str, optional): <p>The Glue data catalog that contains the governed table. Defaults to the current account ID.</p>
+            database_name (str): <p>The database that contains the governed table.</p>
+            table_name (str): <p>The name of the governed table.</p>
+            transaction_id (str): <p>ID of the transaction that the writes occur in.</p>
+            objects (list[capo_lakeformation.types.virtual_object.VirtualObject]): <p>A list of VirtualObject structures, which indicates the Amazon S3 objects to be deleted if the transaction cancels.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -1576,7 +1576,7 @@ class AsyncLakeFormationClient:
         """<p>Deletes a row-level security policy. Any active attachments of the policy are automatically removed as part of the deletion, so you do not need to detach the policy first.</p>
 
         Args:
-            name: <p>The name of the row-level security policy to delete.</p>
+            name (str): <p>The name of the row-level security policy to delete.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1627,7 +1627,7 @@ class AsyncLakeFormationClient:
         """<p>Deregisters the resource as managed by the Data Catalog.</p> <p>When you deregister a path, Lake Formation removes the path from the inline policy attached to your service-linked role.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to deregister.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to deregister.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -1678,7 +1678,7 @@ class AsyncLakeFormationClient:
         """<p>Retrieves the instance ARN and application ARN for the connection.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1729,7 +1729,7 @@ class AsyncLakeFormationClient:
         """<p>Retrieves the current data access role for the given resource registered in Lake Formation.</p>
 
         Args:
-            resource_arn: <p>The resource ARN.</p>
+            resource_arn (str): <p>The resource ARN.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -1778,7 +1778,7 @@ class AsyncLakeFormationClient:
         """<p>Returns the details of a single transaction.</p>
 
         Args:
-            transaction_id: <p>The transaction for which to return status.</p>
+            transaction_id (str): <p>The transaction for which to return status.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -1835,11 +1835,11 @@ class AsyncLakeFormationClient:
         """<p>Detaches a row-level security policy from a resource for a principal. After the policy is detached, its filter expression is no longer applied to the principal's queries on that resource.</p>
 
         Args:
-            name: <p>The name of the row-level security policy to detach.</p>
-            resource: <p>The resource from which the row-level security policy is detached.</p>
-            principal: <p>The principal for which the row-level security policy is detached.</p>
-            condition: <p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>
-            remove_default: <p>Indicates whether to remove this policy as the default row-level security policy for the resource.</p>
+            name (str): <p>The name of the row-level security policy to detach.</p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The resource from which the row-level security policy is detached.</p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal, optional): <p>The principal for which the row-level security policy is detached.</p>
+            condition (capo_lakeformation.types.condition.Condition, optional): <p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>
+            remove_default (bool, optional): <p>Indicates whether to remove this policy as the default row-level security policy for the resource.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -1901,7 +1901,7 @@ class AsyncLakeFormationClient:
         """<p>Indicates to the service that the specified transaction is still active and should not be treated as idle and aborted.</p> <p>Write transactions that remain idle for a long period are automatically aborted unless explicitly extended.</p>
 
         Args:
-            transaction_id: <p>The transaction to extend.</p>
+            transaction_id (str, optional): <p>The transaction to extend.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -1956,10 +1956,10 @@ class AsyncLakeFormationClient:
         """<p>Returns a data cells filter.</p>
 
         Args:
-            table_catalog_id: <p>The ID of the catalog to which the table belongs.</p>
-            database_name: <p>A database in the Glue Data Catalog.</p>
-            table_name: <p>A table in the database.</p>
-            name: <p>The name given by the user to the data filter cell.</p>
+            table_catalog_id (str): <p>The ID of the catalog to which the table belongs.</p>
+            database_name (str): <p>A database in the Glue Data Catalog.</p>
+            table_name (str): <p>A table in the database.</p>
+            name (str): <p>The name given by the user to the data filter cell.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2054,7 +2054,7 @@ class AsyncLakeFormationClient:
         """<p>Retrieves the list of the data lake administrators of a Lake Formation-managed data lake. </p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -2107,10 +2107,10 @@ class AsyncLakeFormationClient:
         """<p>Returns the Lake Formation permissions for a specified table or database resource located at a path in Amazon S3. <code>GetEffectivePermissionsForPath</code> will not return databases and tables if the catalog is encrypted.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource for which you want to get permissions.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
-            max_results: <p>The maximum number of results to return.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource for which you want to get permissions.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -2194,8 +2194,8 @@ class AsyncLakeFormationClient:
         """<p>Returns a session context for one or more user-defined functions that an integrated analytics engine runs together in a job. You must have the <code>EXECUTE</code> permission on every function in the list.</p> <p>While the session context is in use, if you don't have full <code>SELECT</code> permission on a table, the job can read the table only if every function in the session has the <code>SELECT</code> permission on it. Lake Formation enforces this check.</p> <p>To use this operation, you must have the <code>lakeformation:GetDataAccess</code> permission.</p>
 
         Args:
-            user_defined_function_arns: <p>The ARNs of one or more user-defined functions to include in the session context, each in the format <code>arn:aws:glue:<i>region</i>:<i>account-id</i>:userDefinedFunction/<i>database-name</i>/<i>function-name</i> </code>.</p>
-            duration_seconds: <p>The number of seconds the session context is valid. The default is 86,400 (24 hours).</p>
+            user_defined_function_arns (list[str]): <p>The ARNs of one or more user-defined functions to include in the session context, each in the format <code>arn:aws:glue:<i>region</i>:<i>account-id</i>:userDefinedFunction/<i>database-name</i>/<i>function-name</i> </code>.</p>
+            duration_seconds (int, optional): <p>The number of seconds the session context is valid. The default is 86,400 (24 hours).</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2250,8 +2250,8 @@ class AsyncLakeFormationClient:
         """<p>Returns an LF-tag definition.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            tag_key: <p>The key-name for the LF-tag.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            tag_key (str): <p>The key-name for the LF-tag.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2306,8 +2306,8 @@ class AsyncLakeFormationClient:
         """<p>Returns the details about the LF-Tag expression. The caller must be a data lake admin or must have <code>DESCRIBE</code> permission on the LF-Tag expression resource. </p>
 
         Args:
-            name: <p>The name for the LF-Tag expression</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID.</p>
+            name (str): <p>The name for the LF-Tag expression</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2359,7 +2359,7 @@ class AsyncLakeFormationClient:
         """<p>Returns the state of a query previously submitted. Clients are expected to poll <code>GetQueryState</code> to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to <code>StartQueryPlanning</code>.</p>
 
         Args:
-            query_id: <p>The ID of the plan query operation.</p>
+            query_id (str): <p>The ID of the plan query operation.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2407,7 +2407,7 @@ class AsyncLakeFormationClient:
         """<p>Retrieves statistics on the planning and execution of a query.</p>
 
         Args:
-            query_id: <p>The ID of the plan query operation.</p>
+            query_id (str): <p>The ID of the plan query operation.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2464,9 +2464,9 @@ class AsyncLakeFormationClient:
         """<p>Returns the LF-tags applied to a resource.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            resource: <p>The database, table, or column resource for which you want to return LF-tags.</p>
-            show_assigned_lf_tags: <p>Indicates whether to show the assigned LF-tags.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The database, table, or column resource for which you want to return LF-tags.</p>
+            show_assigned_lf_tags (bool, optional): <p>Indicates whether to show the assigned LF-tags.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2521,7 +2521,7 @@ class AsyncLakeFormationClient:
         """<p>Returns the definition of a row-level security policy, including its attachment columns and filter expression.</p>
 
         Args:
-            name: <p>The name of the row-level security policy to retrieve.</p>
+            name (str): <p>The name of the row-level security policy to retrieve.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2588,14 +2588,14 @@ class AsyncLakeFormationClient:
         """<p>Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries.</p>
 
         Args:
-            catalog_id: <p>The catalog containing the governed table. Defaults to the caller’s account.</p>
-            database_name: <p>The database containing the governed table.</p>
-            table_name: <p>The governed table for which to retrieve objects.</p>
-            transaction_id: <p>The transaction ID at which to read the governed table contents. If this transaction has aborted, an error is returned. If not set, defaults to the most recent committed transaction. Cannot be specified along with <code>QueryAsOfTime</code>.</p>
-            query_as_of_time: <p>The time as of when to read the governed table contents. If not set, the most recent transaction commit time is used. Cannot be specified along with <code>TransactionId</code>.</p>
-            partition_predicate: <p>A predicate to filter the objects returned based on the partition keys defined in the governed table.</p> <ul> <li> <p>The comparison operators supported are: =, >, <, >=, <=</p> </li> <li> <p>The logical operators supported are: AND</p> </li> <li> <p>The data types supported are integer, long, date(yyyy-MM-dd), timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and decimal.</p> </li> </ul>
-            max_results: <p>Specifies how many values to return in a page.</p>
-            next_token: <p>A continuation token if this is not the first call to retrieve these objects.</p>
+            catalog_id (str, optional): <p>The catalog containing the governed table. Defaults to the caller’s account.</p>
+            database_name (str): <p>The database containing the governed table.</p>
+            table_name (str): <p>The governed table for which to retrieve objects.</p>
+            transaction_id (str, optional): <p>The transaction ID at which to read the governed table contents. If this transaction has aborted, an error is returned. If not set, defaults to the most recent committed transaction. Cannot be specified along with <code>QueryAsOfTime</code>.</p>
+            query_as_of_time (datetime.datetime, optional): <p>The time as of when to read the governed table contents. If not set, the most recent transaction commit time is used. Cannot be specified along with <code>TransactionId</code>.</p>
+            partition_predicate (str, optional): <p>A predicate to filter the objects returned based on the partition keys defined in the governed table.</p> <ul> <li> <p>The comparison operators supported are: =, >, <, >=, <=</p> </li> <li> <p>The logical operators supported are: AND</p> </li> <li> <p>The data types supported are integer, long, date(yyyy-MM-dd), timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and decimal.</p> </li> </ul>
+            max_results (int, optional): <p>Specifies how many values to return in a page.</p>
+            next_token (str, optional): <p>A continuation token if this is not the first call to retrieve these objects.</p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -2713,9 +2713,9 @@ class AsyncLakeFormationClient:
         """<p>Allows a user or application in a secure environment to access data in a specific Amazon S3 location registered with Lake Formation by providing temporary scoped credentials that are limited to the requested data location and the caller's authorized access level.</p> <p> <code>GetDataAccess</code> is logged in CloudTrail whenever a principal requests temporary data location credentials to access data in a data lake location that is registered with Lake Formation.</p> <p> The API operation returns an error in the following scenarios:</p> <ul> <li> <p>The data location is not registered with Lake Formation. </p> </li> <li> <p>No Glue table is associated with the data location.</p> </li> <li> <p>The caller doesn't have required permissions on the associated table. The caller must have <code>SELECT</code> or <code>SUPER</code> permissions on the associated table, and credential vending for full table access must be enabled in the data lake settings. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/full-table-credential-vending.html">Application integration for full table access</a>.</p> </li> <li> <p>The data location is in a different Amazon Web Services Region. Lake Formation doesn't support cross-Region access when vending credentials for a data location. Lake Formation only supports Amazon S3 paths registered within the same Region as the API call. </p> </li> </ul>
 
         Args:
-            duration_seconds: <p>The time period, between 900 and 43,200 seconds, for the timeout of the temporary credentials.</p>
-            data_locations: <p>The Amazon S3 data location that you want to access.</p>
-            credentials_scope: <p>The credential scope is determined by the caller's Lake Formation permission on the associated table. Credential scope can be either:</p> <ul> <li> <p>READ - Provides read-only access to the data location.</p> </li> <li> <p>READ_WRITE - Provides both read and write access to the data location.</p> </li> </ul>
+            duration_seconds (int, optional): <p>The time period, between 900 and 43,200 seconds, for the timeout of the temporary credentials.</p>
+            data_locations (list[str], optional): <p>The Amazon S3 data location that you want to access.</p>
+            credentials_scope (capo_lakeformation.types.credentials_scope.CredentialsScope, optional): <p>The credential scope is determined by the caller's Lake Formation permission on the associated table. Credential scope can be either:</p> <ul> <li> <p>READ - Provides read-only access to the data location.</p> </li> <li> <p>READ_WRITE - Provides both read and write access to the data location.</p> </li> </ul>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2776,8 +2776,8 @@ class AsyncLakeFormationClient:
         """<p>Returns temporary credentials that you can use to download the artifacts of a user-defined function whose <code>GovernanceMode</code> is <code>LAKE_FORMATION</code>. Lake Formation assumes the role that you registered for the function's <code>ArtifactLocation</code>. The credentials have read-only access to that location in Amazon S3.</p> <p>To use this operation, you must have the <code>EXECUTE</code> permission on the function.</p>
 
         Args:
-            user_defined_function_arn: <p>The ARN of the user-defined function whose artifacts you want to download, in the format <code>arn:aws:glue:<i>region</i>:<i>account-id</i>:userDefinedFunction/<i>database-name</i>/<i>function-name</i> </code>.</p>
-            audit_context: <p>Context for the request, such as the column names and query ID, that Lake Formation uses for auditing.</p>
+            user_defined_function_arn (str): <p>The ARN of the user-defined function whose artifacts you want to download, in the format <code>arn:aws:glue:<i>region</i>:<i>account-id</i>:userDefinedFunction/<i>database-name</i>/<i>function-name</i> </code>.</p>
+            audit_context (capo_lakeformation.types.audit_context.AuditContext, optional): <p>Context for the request, such as the column names and query ID, that Lake Formation uses for auditing.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2843,12 +2843,12 @@ class AsyncLakeFormationClient:
         """<p>This API is identical to <code>GetTemporaryTableCredentials</code> except that this is used when the target Data Catalog resource is of type Partition. Lake Formation restricts the permission of the vended credentials with the same scope down policy which restricts access to a single Amazon S3 prefix.</p>
 
         Args:
-            table_arn: <p>The ARN of the partitions' table.</p>
-            partition: <p>A list of partition values identifying a single partition.</p>
-            permissions: <p>Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).</p>
-            duration_seconds: <p>The time period, between 900 and 21,600 seconds, for the timeout of the temporary credentials.</p>
-            audit_context: <p>A structure representing context to access a resource (column names, query ID, etc).</p>
-            supported_permission_types: <p>A list of supported permission types for the partition. Valid values are <code>COLUMN_PERMISSION</code> and <code>CELL_FILTER_PERMISSION</code>.</p>
+            table_arn (str): <p>The ARN of the partitions' table.</p>
+            partition (capo_lakeformation.types.partition_value_list.PartitionValueList): <p>A list of partition values identifying a single partition.</p>
+            permissions (list[capo_lakeformation.types.permission.Permission], optional): <p>Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).</p>
+            duration_seconds (int, optional): <p>The time period, between 900 and 21,600 seconds, for the timeout of the temporary credentials.</p>
+            audit_context (capo_lakeformation.types.audit_context.AuditContext, optional): <p>A structure representing context to access a resource (column names, query ID, etc).</p>
+            supported_permission_types (list[capo_lakeformation.types.permission_type.PermissionType], optional): <p>A list of supported permission types for the partition. Valid values are <code>COLUMN_PERMISSION</code> and <code>CELL_FILTER_PERMISSION</code>.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2924,13 +2924,13 @@ class AsyncLakeFormationClient:
         """<p>Allows a caller in a secure environment to assume a role with permission to access Amazon S3. In order to vend such credentials, Lake Formation assumes the role associated with a registered location, for example an Amazon S3 bucket, with a scope down policy which restricts the access to a single prefix.</p> <p>To call this API, the role that the service assumes must have <code>lakeformation:GetDataAccess</code> permission on the resource.</p>
 
         Args:
-            table_arn: <p>The ARN identifying a table in the Data Catalog for the temporary credentials request.</p>
-            permissions: <p>Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).</p>
-            duration_seconds: <p>The time period, between 900 and 21,600 seconds, for the timeout of the temporary credentials.</p>
-            audit_context: <p>A structure representing context to access a resource (column names, query ID, etc).</p>
-            supported_permission_types: <p>A list of supported permission types for the table. Valid values are <code>COLUMN_PERMISSION</code> and <code>CELL_FILTER_PERMISSION</code>.</p>
-            s3_path: <p>The Amazon S3 path for the table.</p>
-            query_session_context: <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
+            table_arn (str): <p>The ARN identifying a table in the Data Catalog for the temporary credentials request.</p>
+            permissions (list[capo_lakeformation.types.permission.Permission], optional): <p>Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).</p>
+            duration_seconds (int, optional): <p>The time period, between 900 and 21,600 seconds, for the timeout of the temporary credentials.</p>
+            audit_context (capo_lakeformation.types.audit_context.AuditContext, optional): <p>A structure representing context to access a resource (column names, query ID, etc).</p>
+            supported_permission_types (list[capo_lakeformation.types.permission_type.PermissionType], optional): <p>A list of supported permission types for the table. Valid values are <code>COLUMN_PERMISSION</code> and <code>CELL_FILTER_PERMISSION</code>.</p>
+            s3_path (str, optional): <p>The Amazon S3 path for the table.</p>
+            query_session_context (capo_lakeformation.types.query_session_context.QuerySessionContext, optional): <p>A structure used as a protocol between query engines and Lake Formation or Glue. Contains both a Lake Formation generated authorization identifier and information from the request's authorization context.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -2996,9 +2996,9 @@ class AsyncLakeFormationClient:
         """<p>Returns the work units resulting from the query. Work units can be executed in any order and in parallel. </p>
 
         Args:
-            query_id: <p>The ID of the plan query operation for which to get results.</p>
-            work_unit_id: <p>The work unit ID for which to get results. Value generated by enumerating <code>WorkUnitIdMin</code> to <code>WorkUnitIdMax</code> (inclusive) from the <code>WorkUnitRange</code> in the output of <code>GetWorkUnits</code>.</p>
-            work_unit_token: <p>A work token used to query the execution service. Token output from <code>GetWorkUnits</code>.</p>
+            query_id (str): <p>The ID of the plan query operation for which to get results.</p>
+            work_unit_id (int): <p>The work unit ID for which to get results. Value generated by enumerating <code>WorkUnitIdMin</code> to <code>WorkUnitIdMax</code> (inclusive) from the <code>WorkUnitRange</code> in the output of <code>GetWorkUnits</code>.</p>
+            work_unit_token (str): <p>A work token used to query the execution service. Token output from <code>GetWorkUnits</code>.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3079,9 +3079,9 @@ class AsyncLakeFormationClient:
         """<p>Retrieves the work units generated by the <code>StartQueryPlanning</code> operation.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            page_size: <p>The size of each page to get in the Amazon Web Services service call. This does not affect the number of items returned in the command's output. Setting a smaller page size results in more calls to the Amazon Web Services service, retrieving fewer items in each call. This can help prevent the Amazon Web Services service calls from timing out.</p>
-            query_id: <p>The ID of the plan query operation.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            page_size (int, optional): <p>The size of each page to get in the Amazon Web Services service call. This does not affect the number of items returned in the command's output. Setting a smaller page size results in more calls to the Amazon Web Services service, retrieving fewer items in each call. This can help prevent the Amazon Web Services service calls from timing out.</p>
+            query_id (str): <p>The ID of the plan query operation.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3168,11 +3168,11 @@ class AsyncLakeFormationClient:
         """<p>Grants permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3.</p> <p>For information about permissions, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html">Security and Access Control to Metadata and Data</a>.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            principal: <p>The principal to be granted the permissions on the resource. Supported principals are IAM users or IAM roles, and they are defined by their principal type and their ARN.</p> <p>Note that if you define a resource with a particular ARN, then later delete, and recreate a resource with that same ARN, the resource maintains the permissions already granted. </p>
-            resource: <p>The resource to which permissions are to be granted. Resources in Lake Formation are the Data Catalog, databases, and tables.</p>
-            permissions: <p>The permissions granted to the principal on the resource. Lake Formation defines privileges to grant and revoke access to metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Lake Formation requires that each principal be authorized to perform a specific task on Lake Formation resources. </p>
-            permissions_with_grant_option: <p>Indicates a list of the granted permissions that the principal may pass to other users. These permissions may only be a subset of the permissions granted in the <code>Privileges</code>.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal): <p>The principal to be granted the permissions on the resource. Supported principals are IAM users or IAM roles, and they are defined by their principal type and their ARN.</p> <p>Note that if you define a resource with a particular ARN, then later delete, and recreate a resource with that same ARN, the resource maintains the permissions already granted. </p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The resource to which permissions are to be granted. Resources in Lake Formation are the Data Catalog, databases, and tables.</p>
+            permissions (list[capo_lakeformation.types.permission.Permission]): <p>The permissions granted to the principal on the resource. Lake Formation defines privileges to grant and revoke access to metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Lake Formation requires that each principal be authorized to perform a specific task on Lake Formation resources. </p>
+            permissions_with_grant_option (list[capo_lakeformation.types.permission.Permission], optional): <p>Indicates a list of the granted permissions that the principal may pass to other users. These permissions may only be a subset of the permissions granted in the <code>Privileges</code>.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -3230,9 +3230,9 @@ class AsyncLakeFormationClient:
         """<p>Lists all the data cell filters on a table.</p>
 
         Args:
-            table: <p>A table in the Glue Data Catalog.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
-            max_results: <p>The maximum size of the response.</p>
+            table (capo_lakeformation.types.table_resource.TableResource, optional): <p>A table in the Glue Data Catalog.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum size of the response.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3314,9 +3314,9 @@ class AsyncLakeFormationClient:
         """<p>Retrieve the current list of resources and principals that are opt in to enforce Lake Formation permissions.</p>
 
         Args:
-            resource: <p>A structure for the resource.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            resource (capo_lakeformation.types.resource.Resource, optional): <p>A structure for the resource.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3401,9 +3401,9 @@ class AsyncLakeFormationClient:
         """<p>Returns the LF-Tag expressions in caller’s account filtered based on caller's permissions. Data Lake and read only admins implicitly can see all tag expressions in their account, else caller needs DESCRIBE permissions on tag expression.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. </p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. </p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3490,10 +3490,10 @@ class AsyncLakeFormationClient:
         """<p>Lists LF-tags that the requester has permission to view. </p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            resource_share_type: <p>If resource share type is <code>ALL</code>, returns both in-account LF-tags and shared LF-tags that the requester has permission to view. If resource share type is <code>FOREIGN</code>, returns all share LF-tags that the requester can view. If no resource share type is passed, lists LF-tags in the given catalog ID that the requester has permission to view.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            resource_share_type (capo_lakeformation.types.resource_share_type.ResourceShareType, optional): <p>If resource share type is <code>ALL</code>, returns both in-account LF-tags and shared LF-tags that the requester has permission to view. If resource share type is <code>FOREIGN</code>, returns all share LF-tags that the requester can view. If no resource share type is passed, lists LF-tags in the given catalog ID that the requester has permission to view.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3593,13 +3593,13 @@ class AsyncLakeFormationClient:
         """<p>Returns a list of the principal permissions on the resource, filtered by the permissions of the caller. For example, if you are granted an ALTER permission, you are able to see only the principal permissions for ALTER.</p> <p>This operation returns only those permissions that have been explicitly granted. If both <code>Principal</code> and <code>Resource</code> parameters are provided, the response returns effective permissions rather than the explicitly granted permissions.</p> <p>For information about permissions, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html">Security and Access Control to Metadata and Data</a>.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            principal: <p>Specifies a principal to filter the permissions returned.</p>
-            resource_type: <p>Specifies a resource type to filter the permissions returned.</p>
-            resource: <p>A resource where you will get a list of the principal permissions.</p> <p>This operation does not support getting privileges on a table with columns. Instead, call this operation on the table, and the operation returns the table and the table w columns.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            include_related: <p>Indicates that related permissions should be included in the results when listing permissions on a table resource.</p> <p>Set the field to <code>TRUE</code> to show the cell filters on a table resource. Default is <code>FALSE</code>. The Principal parameter must not be specified when requesting cell filter information.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal, optional): <p>Specifies a principal to filter the permissions returned.</p>
+            resource_type (capo_lakeformation.types.data_lake_resource_type.DataLakeResourceType, optional): <p>Specifies a resource type to filter the permissions returned.</p>
+            resource (capo_lakeformation.types.resource.Resource, optional): <p>A resource where you will get a list of the principal permissions.</p> <p>This operation does not support getting privileges on a table with columns. Instead, call this operation on the table, and the operation returns the table and the table w columns.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            include_related (str, optional): <p>Indicates that related permissions should be included in the results when listing permissions on a table resource.</p> <p>Set the field to <code>TRUE</code> to show the cell filters on a table resource. Default is <code>FALSE</code>. The Principal parameter must not be specified when requesting cell filter information.</p>
 
         Raises:
             capo_lakeformation.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -3701,9 +3701,9 @@ class AsyncLakeFormationClient:
         """<p>Lists the resources registered to be managed by the Data Catalog.</p>
 
         Args:
-            filter_condition_list: <p>Any applicable row-level and/or column-level filtering conditions for the resources.</p>
-            max_results: <p>The maximum number of resource results.</p>
-            next_token: <p>A continuation token, if this is not the first call to retrieve these resources.</p>
+            filter_condition_list (list[capo_lakeformation.types.filter_condition.FilterCondition], optional): <p>Any applicable row-level and/or column-level filtering conditions for the resources.</p>
+            max_results (int, optional): <p>The maximum number of resource results.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve these resources.</p>
 
         Raises:
             capo_lakeformation.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -3780,8 +3780,8 @@ class AsyncLakeFormationClient:
         """<p>Lists the row-level security policies in the Data Catalog.</p>
 
         Args:
-            max_results: <p>The maximum number of row-level security policies to return in a single response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            max_results (int, optional): <p>The maximum number of row-level security policies to return in a single response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3861,11 +3861,11 @@ class AsyncLakeFormationClient:
         """<p>Lists the row-level security policy attachments in the Data Catalog. You can filter the results by resource, principal, or policy name.</p>
 
         Args:
-            resource: <p>If specified, returns only the attachments for the given resource.</p>
-            principal: <p>If specified, returns only the attachments for the given principal.</p>
-            policy_name: <p>If specified, returns only the attachments for the row-level security policy with this name.</p>
-            max_results: <p>The maximum number of attachments to return in a single response.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            resource (capo_lakeformation.types.resource.Resource, optional): <p>If specified, returns only the attachments for the given resource.</p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal, optional): <p>If specified, returns only the attachments for the given principal.</p>
+            policy_name (str, optional): <p>If specified, returns only the attachments for the row-level security policy with this name.</p>
+            max_results (int, optional): <p>The maximum number of attachments to return in a single response.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -3962,12 +3962,12 @@ class AsyncLakeFormationClient:
         """<p>Returns the configuration of all storage optimizers associated with a specified table.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>Name of the database where the table is present.</p>
-            table_name: <p>Name of the table.</p>
-            storage_optimizer_type: <p>The specific type of storage optimizers to list. The supported value is <code>compaction</code>.</p>
-            max_results: <p>The number of storage optimizers to return on each call.</p>
-            next_token: <p>A continuation token, if this is a continuation call.</p>
+            catalog_id (str, optional): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>Name of the database where the table is present.</p>
+            table_name (str): <p>Name of the table.</p>
+            storage_optimizer_type (capo_lakeformation.types.optimizer_type.OptimizerType, optional): <p>The specific type of storage optimizers to list. The supported value is <code>compaction</code>.</p>
+            max_results (int, optional): <p>The number of storage optimizers to return on each call.</p>
+            next_token (str, optional): <p>A continuation token, if this is a continuation call.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4066,10 +4066,10 @@ class AsyncLakeFormationClient:
         """<p>Returns metadata about transactions and their status. To prevent the response from growing indefinitely, only uncommitted transactions and those available for time-travel queries are returned.</p> <p>This operation can help you identify uncommitted transactions or to get information about transactions.</p>
 
         Args:
-            catalog_id: <p>The catalog for which to list transactions. Defaults to the account ID of the caller.</p>
-            status_filter: <p> A filter indicating the status of transactions to return. Options are ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is <code>ALL</code>.</p>
-            max_results: <p>The maximum number of transactions to return in a single call.</p>
-            next_token: <p>A continuation token if this is not the first call to retrieve transactions.</p>
+            catalog_id (str, optional): <p>The catalog for which to list transactions. Defaults to the account ID of the caller.</p>
+            status_filter (capo_lakeformation.types.transaction_status_filter.TransactionStatusFilter, optional): <p> A filter indicating the status of transactions to return. Options are ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is <code>ALL</code>.</p>
+            max_results (int, optional): <p>The maximum number of transactions to return in a single call.</p>
+            next_token (str, optional): <p>A continuation token if this is not the first call to retrieve transactions.</p>
 
         Raises:
             capo_lakeformation.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -4156,8 +4156,8 @@ class AsyncLakeFormationClient:
         """<p>Sets the list of data lake administrators who have admin privileges on all resources managed by Lake Formation. For more information on admin privileges, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/lake-formation-permissions.html">Granting Lake Formation Permissions</a>.</p> <p>This API replaces the current list of data lake admins with the new list being passed. To add an admin, fetch the current list and add the new admin to that list and pass that list in this API.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            data_lake_settings: <p>A structure representing a list of Lake Formation principals designated as data lake administrators.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            data_lake_settings (capo_lakeformation.types.data_lake_settings.DataLakeSettings): <p>A structure representing a list of Lake Formation principals designated as data lake administrators.</p>
 
         Raises:
             capo_lakeformation.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -4222,13 +4222,13 @@ class AsyncLakeFormationClient:
         """<p>Registers the resource as managed by the Data Catalog.</p> <p>To add or update data, Lake Formation needs read/write access to the chosen data location. Choose a role that you know has permission to do this, or choose the AWSServiceRoleForLakeFormationDataAccess service-linked role. When you register the first Amazon S3 path, the service-linked role and a new inline policy are created on your behalf. Lake Formation adds the first path to the inline policy and attaches it to the service-linked role. When you register subsequent paths, Lake Formation adds the path to the existing policy.</p> <p>The following request registers a new location and gives Lake Formation permission to use the service-linked role to access that location.</p> <p> <code>ResourceArn = arn:aws:s3:::my-bucket/ UseServiceLinkedRole = true</code> </p> <p>If <code>UseServiceLinkedRole</code> is not set to true, you must provide or set the <code>RoleArn</code>:</p> <p> <code>arn:aws:iam::12345:role/my-data-access-role</code> </p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource that you want to register.</p>
-            use_service_linked_role: <p>Designates an Identity and Access Management (IAM) service-linked role by registering this role with the Data Catalog. A service-linked role is a unique type of IAM role that is linked directly to Lake Formation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/service-linked-roles.html">Using Service-Linked Roles for Lake Formation</a>.</p>
-            role_arn: <p>The identifier for the role that registers the resource.</p>
-            with_federation: <p>Whether or not the resource is a federated resource.</p>
-            hybrid_access_enabled: <p> Specifies whether the data access of tables pointing to the location can be managed by both Lake Formation permissions as well as Amazon S3 bucket policies. </p>
-            with_privileged_access: <p>Grants the calling principal the permissions to perform all supported Lake Formation operations on the registered data location. </p>
-            expected_resource_owner_account: <p>The Amazon Web Services account that owns the Glue tables associated with specific Amazon S3 locations. </p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource that you want to register.</p>
+            use_service_linked_role (bool, optional): <p>Designates an Identity and Access Management (IAM) service-linked role by registering this role with the Data Catalog. A service-linked role is a unique type of IAM role that is linked directly to Lake Formation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/service-linked-roles.html">Using Service-Linked Roles for Lake Formation</a>.</p>
+            role_arn (str, optional): <p>The identifier for the role that registers the resource.</p>
+            with_federation (bool, optional): <p>Whether or not the resource is a federated resource.</p>
+            hybrid_access_enabled (bool, optional): <p> Specifies whether the data access of tables pointing to the location can be managed by both Lake Formation permissions as well as Amazon S3 bucket policies. </p>
+            with_privileged_access (bool, optional): <p>Grants the calling principal the permissions to perform all supported Lake Formation operations on the registered data location. </p>
+            expected_resource_owner_account (str, optional): <p>The Amazon Web Services account that owns the Glue tables associated with specific Amazon S3 locations. </p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4296,9 +4296,9 @@ class AsyncLakeFormationClient:
         """<p>Removes an LF-tag from the resource. Only database, table, or tableWithColumns resource are allowed. To tag columns, use the column inclusion list in <code>tableWithColumns</code> to specify column input.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            resource: <p>The database, table, or column resource where you want to remove an LF-tag.</p>
-            lf_tags: <p>The LF-tags to be removed from the resource.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The database, table, or column resource where you want to remove an LF-tag.</p>
+            lf_tags (list[capo_lakeformation.types.lf_tag_pair.LFTagPair]): <p>The LF-tags to be removed from the resource.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4364,11 +4364,11 @@ class AsyncLakeFormationClient:
         """<p>Revokes permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            principal: <p>The principal to be revoked permissions on the resource.</p>
-            resource: <p>The resource to which permissions are to be revoked.</p>
-            permissions: <p>The permissions revoked to the principal on the resource. For information about permissions, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html">Security and Access Control to Metadata and Data</a>.</p>
-            permissions_with_grant_option: <p>Indicates a list of permissions for which to revoke the grant option allowing the principal to pass permissions to other principals.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            principal (capo_lakeformation.types.data_lake_principal.DataLakePrincipal): <p>The principal to be revoked permissions on the resource.</p>
+            resource (capo_lakeformation.types.resource.Resource): <p>The resource to which permissions are to be revoked.</p>
+            permissions (list[capo_lakeformation.types.permission.Permission]): <p>The permissions revoked to the principal on the resource. For information about permissions, see <a href="https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html">Security and Access Control to Metadata and Data</a>.</p>
+            permissions_with_grant_option (list[capo_lakeformation.types.permission.Permission], optional): <p>Indicates a list of permissions for which to revoke the grant option allowing the principal to pass permissions to other principals.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -4431,10 +4431,10 @@ class AsyncLakeFormationClient:
         """<p>This operation allows a search on <code>DATABASE</code> resources by <code>TagCondition</code>. This operation is used by admins who want to grant user permissions on certain <code>TagConditions</code>. Before making a grant, the admin can use <code>SearchDatabasesByTags</code> to find all resources where the given <code>TagConditions</code> are valid to verify whether the returned resources can be shared.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            expression: <p>A list of conditions (<code>LFTag</code> structures) to search for in database resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            expression (list[capo_lakeformation.types.lf_tag.LFTag]): <p>A list of conditions (<code>LFTag</code> structures) to search for in database resources.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4528,10 +4528,10 @@ class AsyncLakeFormationClient:
         """<p>This operation allows a search on <code>TABLE</code> resources by <code>LFTag</code>s. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use <code>SearchTablesByLFTags</code> to find all resources where the given <code>LFTag</code>s are valid to verify whether the returned resources can be shared.</p>
 
         Args:
-            next_token: <p>A continuation token, if this is not the first call to retrieve this list.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            expression: <p>A list of conditions (<code>LFTag</code> structures) to search for in table resources.</p>
+            next_token (str, optional): <p>A continuation token, if this is not the first call to retrieve this list.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            expression (list[capo_lakeformation.types.lf_tag.LFTag]): <p>A list of conditions (<code>LFTag</code> structures) to search for in table resources.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4619,8 +4619,8 @@ class AsyncLakeFormationClient:
         """<p>Submits a request to process a query statement.</p> <p>This operation generates work units that can be retrieved with the <code>GetWorkUnits</code> operation as soon as the query state is WORKUNITS_AVAILABLE or FINISHED.</p>
 
         Args:
-            query_planning_context: <p>A structure containing information about the query plan.</p>
-            query_string: <p>A PartiQL query statement used as an input to the planner service.</p>
+            query_planning_context (capo_lakeformation.types.query_planning_context.QueryPlanningContext): <p>A structure containing information about the query plan.</p>
+            query_string (str): <p>A PartiQL query statement used as an input to the planner service.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4684,7 +4684,7 @@ class AsyncLakeFormationClient:
         """<p>Starts a new transaction and returns its transaction ID. Transaction IDs are opaque objects that you can use to identify a transaction.</p>
 
         Args:
-            transaction_type: <p>Indicates whether this transaction should be read only or read and write. Writes made using a read-only transaction ID will be rejected. Read-only transactions do not need to be committed. </p>
+            transaction_type (capo_lakeformation.types.transaction_type.TransactionType, optional): <p>Indicates whether this transaction should be read only or read and write. Writes made using a read-only transaction ID will be rejected. Read-only transactions do not need to be committed. </p>
 
         Raises:
             capo_lakeformation.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
@@ -4731,7 +4731,7 @@ class AsyncLakeFormationClient:
         """<p>Updates a data cell filter.</p>
 
         Args:
-            table_data: <p>A <code>DataCellsFilter</code> structure containing information about the data cells filter.</p>
+            table_data (capo_lakeformation.types.data_cells_filter.DataCellsFilter): <p>A <code>DataCellsFilter</code> structure containing information about the data cells filter.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4796,11 +4796,11 @@ class AsyncLakeFormationClient:
         """<p>Updates the IAM Identity Center connection parameters.</p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definitions, and other control information to manage your Lake Formation environment.</p>
-            share_recipients: <p>A list of Amazon Web Services account IDs or Amazon Web Services organization/organizational unit ARNs that are allowed to access to access data managed by Lake Formation. </p> <p>If the <code>ShareRecipients</code> list includes valid values, then the resource share is updated with the principals you want to have access to the resources.</p> <p>If the <code>ShareRecipients</code> value is null, both the list of share recipients and the resource share remain unchanged.</p> <p>If the <code>ShareRecipients</code> value is an empty list, then the existing share recipients list will be cleared, and the resource share will be deleted.</p>
-            service_integrations: <p>A list of service integrations for enabling trusted identity propagation with external services such as Redshift.</p>
-            application_status: <p>Allows to enable or disable the IAM Identity Center connection.</p>
-            external_filtering: <p>A list of the account IDs of Amazon Web Services accounts of third-party applications that are allowed to access data managed by Lake Formation.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, view definitions, and other control information to manage your Lake Formation environment.</p>
+            share_recipients (list[capo_lakeformation.types.data_lake_principal.DataLakePrincipal], optional): <p>A list of Amazon Web Services account IDs or Amazon Web Services organization/organizational unit ARNs that are allowed to access to access data managed by Lake Formation. </p> <p>If the <code>ShareRecipients</code> list includes valid values, then the resource share is updated with the principals you want to have access to the resources.</p> <p>If the <code>ShareRecipients</code> value is null, both the list of share recipients and the resource share remain unchanged.</p> <p>If the <code>ShareRecipients</code> value is an empty list, then the existing share recipients list will be cleared, and the resource share will be deleted.</p>
+            service_integrations (list[capo_lakeformation.types.service_integration_union.ServiceIntegrationUnion], optional): <p>A list of service integrations for enabling trusted identity propagation with external services such as Redshift.</p>
+            application_status (capo_lakeformation.types.application_status.ApplicationStatus, optional): <p>Allows to enable or disable the IAM Identity Center connection.</p>
+            external_filtering (capo_lakeformation.types.external_filtering_configuration.ExternalFilteringConfiguration, optional): <p>A list of the account IDs of Amazon Web Services accounts of third-party applications that are allowed to access data managed by Lake Formation.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4869,10 +4869,10 @@ class AsyncLakeFormationClient:
         """<p>Updates the list of possible values for the specified LF-tag key. If the LF-tag does not exist, the operation throws an EntityNotFoundException. The values in the delete key values will be deleted from list of possible values. If any value in the delete key values is attached to a resource, then API errors out with a 400 Exception - "Update not allowed". Untag the attribute before deleting the LF-tag key's value. </p>
 
         Args:
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
-            tag_key: <p>The key-name for the LF-tag for which to add or delete values.</p>
-            tag_values_to_delete: <p>A list of LF-tag values to delete from the LF-tag.</p>
-            tag_values_to_add: <p>A list of LF-tag values to add from the LF-tag.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>
+            tag_key (str): <p>The key-name for the LF-tag for which to add or delete values.</p>
+            tag_values_to_delete (list[str], optional): <p>A list of LF-tag values to delete from the LF-tag.</p>
+            tag_values_to_add (list[str], optional): <p>A list of LF-tag values to add from the LF-tag.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -4936,10 +4936,10 @@ class AsyncLakeFormationClient:
         """<p>Updates the name of the LF-Tag expression to the new description and expression body provided. Updating a LF-Tag expression immediately changes the permission boundaries of all existing <code>LFTagPolicy</code> permission grants that reference the given LF-Tag expression.</p>
 
         Args:
-            name: <p>The name for the LF-Tag expression.</p>
-            description: <p>The description with information about the saved LF-Tag expression.</p>
-            catalog_id: <p>The identifier for the Data Catalog. By default, the account ID. </p>
-            expression: <p>The LF-Tag expression body composed of one more LF-Tag key-value pairs.</p>
+            name (str): <p>The name for the LF-Tag expression.</p>
+            description (str, optional): <p>The description with information about the saved LF-Tag expression.</p>
+            catalog_id (str, optional): <p>The identifier for the Data Catalog. By default, the account ID. </p>
+            expression (list[capo_lakeformation.types.lf_tag.LFTag]): <p>The LF-Tag expression body composed of one more LF-Tag key-value pairs.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5005,11 +5005,11 @@ class AsyncLakeFormationClient:
         """<p>Updates the data access role used for vending access to the given (registered) resource in Lake Formation. </p>
 
         Args:
-            role_arn: <p>The new role to use for the given resource registered in Lake Formation.</p>
-            resource_arn: <p>The resource ARN.</p>
-            with_federation: <p>Whether or not the resource is a federated resource.</p>
-            hybrid_access_enabled: <p> Specifies whether the data access of tables pointing to the location can be managed by both Lake Formation permissions as well as Amazon S3 bucket policies. </p>
-            expected_resource_owner_account: <p>The Amazon Web Services account that owns the Glue tables associated with specific Amazon S3 locations. </p>
+            role_arn (str): <p>The new role to use for the given resource registered in Lake Formation.</p>
+            resource_arn (str): <p>The resource ARN.</p>
+            with_federation (bool, optional): <p>Whether or not the resource is a federated resource.</p>
+            hybrid_access_enabled (bool, optional): <p> Specifies whether the data access of tables pointing to the location can be managed by both Lake Formation permissions as well as Amazon S3 bucket policies. </p>
+            expected_resource_owner_account (str, optional): <p>The Amazon Web Services account that owns the Glue tables associated with specific Amazon S3 locations. </p>
 
         Raises:
             capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist.</p>
@@ -5068,8 +5068,8 @@ class AsyncLakeFormationClient:
         """<p>Updates the filter expression of an existing row-level security policy. The change applies to all attachments of the policy.</p>
 
         Args:
-            name: <p>The name of the row-level security policy to update.</p>
-            filter_expression: <p>The new filter predicate, written in a SQL-like syntax, that replaces the policy's current filter expression.</p>
+            name (str): <p>The name of the row-level security policy to update.</p>
+            filter_expression (str, optional): <p>The new filter predicate, written in a SQL-like syntax, that replaces the policy's current filter expression.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -5131,11 +5131,11 @@ class AsyncLakeFormationClient:
         """<p>Updates the manifest of Amazon S3 objects that make up the specified governed table.</p>
 
         Args:
-            catalog_id: <p>The catalog containing the governed table to update. Defaults to the caller’s account ID.</p>
-            database_name: <p>The database containing the governed table to update.</p>
-            table_name: <p>The governed table to update.</p>
-            transaction_id: <p>The transaction at which to do the write.</p>
-            write_operations: <p>A list of <code>WriteOperation</code> objects that define an object to add to or delete from the manifest for a governed table.</p>
+            catalog_id (str, optional): <p>The catalog containing the governed table to update. Defaults to the caller’s account ID.</p>
+            database_name (str): <p>The database containing the governed table to update.</p>
+            table_name (str): <p>The governed table to update.</p>
+            transaction_id (str, optional): <p>The transaction at which to do the write.</p>
+            write_operations (list[capo_lakeformation.types.write_operation.WriteOperation]): <p>A list of <code>WriteOperation</code> objects that define an object to add to or delete from the manifest for a governed table.</p>
 
         Raises:
             capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
@@ -5200,10 +5200,10 @@ class AsyncLakeFormationClient:
         """<p>Updates the configuration of the storage optimizers for a table.</p>
 
         Args:
-            catalog_id: <p>The Catalog ID of the table.</p>
-            database_name: <p>Name of the database where the table is present.</p>
-            table_name: <p>Name of the table for which to enable the storage optimizer.</p>
-            storage_optimizer_config: <p>Name of the configuration for the storage optimizer.</p>
+            catalog_id (str, optional): <p>The Catalog ID of the table.</p>
+            database_name (str): <p>Name of the database where the table is present.</p>
+            table_name (str): <p>Name of the table for which to enable the storage optimizer.</p>
+            storage_optimizer_config (dict[capo_lakeformation.types.optimizer_type.OptimizerType, dict[str, str]]): <p>Name of the configuration for the storage optimizer.</p>
 
         Raises:
             capo_lakeformation.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>

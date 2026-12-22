@@ -72,12 +72,12 @@ class DatastoreResource:
         """<p>Create a data store.</p>
 
         Args:
-            datastore_name: <p>The data store name.</p>
-            client_token: <p>A unique identifier for API idempotency.</p>
-            tags: <p>The tags provided when creating a data store.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
-            lambda_authorizer_arn: <p>The ARN of the authorizer's Lambda function.</p>
-            lossless_storage_format: <p>The lossless storage format for the datastore.</p>
+            datastore_name (str, optional): <p>The data store name.</p>
+            client_token (str, optional): <p>A unique identifier for API idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags provided when creating a data store.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
+            lambda_authorizer_arn (str, optional): <p>The ARN of the authorizer's Lambda function.</p>
+            lossless_storage_format (capo_medical_imaging.types.lossless_storage_format.LosslessStorageFormat, optional): <p>The lossless storage format for the datastore.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -140,7 +140,7 @@ class DatastoreResource:
         """<p>Get data store properties.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -189,7 +189,7 @@ class DatastoreResource:
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -243,9 +243,9 @@ class DatastoreResource:
         """<p>List data stores.</p>
 
         Args:
-            datastore_status: <p>The data store status.</p>
-            next_token: <p>The pagination token used to request the list of data stores on the next page.</p>
-            max_results: <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
+            datastore_status (capo_medical_imaging.types.datastore_status.DatastoreStatus, optional): <p>The data store status.</p>
+            next_token (str, optional): <p>The pagination token used to request the list of data stores on the next page.</p>
+            max_results (int, optional): <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -317,12 +317,12 @@ class AsyncDatastoreResource:
         """<p>Create a data store.</p>
 
         Args:
-            datastore_name: <p>The data store name.</p>
-            client_token: <p>A unique identifier for API idempotency.</p>
-            tags: <p>The tags provided when creating a data store.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
-            lambda_authorizer_arn: <p>The ARN of the authorizer's Lambda function.</p>
-            lossless_storage_format: <p>The lossless storage format for the datastore.</p>
+            datastore_name (str, optional): <p>The data store name.</p>
+            client_token (str, optional): <p>A unique identifier for API idempotency.</p>
+            tags (dict[str, str], optional): <p>The tags provided when creating a data store.</p>
+            kms_key_arn (str, optional): <p>The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key for accessing encrypted data.</p>
+            lambda_authorizer_arn (str, optional): <p>The ARN of the authorizer's Lambda function.</p>
+            lossless_storage_format (capo_medical_imaging.types.lossless_storage_format.LosslessStorageFormat, optional): <p>The lossless storage format for the datastore.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -386,7 +386,7 @@ class AsyncDatastoreResource:
         """<p>Get data store properties.</p>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -436,7 +436,7 @@ class AsyncDatastoreResource:
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>
 
         Args:
-            datastore_id: <p>The data store identifier.</p>
+            datastore_id (str): <p>The data store identifier.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>
@@ -491,9 +491,9 @@ class AsyncDatastoreResource:
         """<p>List data stores.</p>
 
         Args:
-            datastore_status: <p>The data store status.</p>
-            next_token: <p>The pagination token used to request the list of data stores on the next page.</p>
-            max_results: <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
+            datastore_status (capo_medical_imaging.types.datastore_status.DatastoreStatus, optional): <p>The data store status.</p>
+            next_token (str, optional): <p>The pagination token used to request the list of data stores on the next page.</p>
+            max_results (int, optional): <p>Valid Range: Minimum value of 1. Maximum value of 50.</p>
 
         Raises:
             capo_medical_imaging.errors.access_denied_exception.AccessDeniedException: <p>The user does not have sufficient access to perform this action.</p>

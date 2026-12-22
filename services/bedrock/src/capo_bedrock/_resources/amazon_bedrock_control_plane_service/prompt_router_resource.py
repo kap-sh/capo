@@ -66,13 +66,13 @@ class PromptRouterResource:
         """<p>Creates a prompt router that manages the routing of requests between multiple foundation models based on the routing criteria.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
-            prompt_router_name: <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
-            models: <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
-            description: <p>An optional description of the prompt router to help identify its purpose.</p>
-            routing_criteria: <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
-            fallback_model: <p>The default model to use when the routing criteria is not met.</p>
-            tags: <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
+            prompt_router_name (str): <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
+            models (list[capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel]): <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
+            description (str, optional): <p>An optional description of the prompt router to help identify its purpose.</p>
+            routing_criteria (capo_bedrock.types.routing_criteria.RoutingCriteria): <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
+            fallback_model (capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel): <p>The default model to use when the routing criteria is not met.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -144,7 +144,7 @@ class PromptRouterResource:
         """<p>Retrieves details about a prompt router.</p>
 
         Args:
-            prompt_router_arn: <p>The prompt router's ARN</p>
+            prompt_router_arn (str): <p>The prompt router's ARN</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -203,7 +203,7 @@ class PromptRouterResource:
         """<p>Deletes a specified prompt router. This action cannot be undone.</p>
 
         Args:
-            prompt_router_arn: <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
+            prompt_router_arn (str): <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -256,9 +256,9 @@ class PromptRouterResource:
         """<p>Retrieves a list of prompt routers.</p>
 
         Args:
-            max_results: <p>The maximum number of prompt routers to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            type: <p>The type of the prompt routers, such as whether it's default or custom.</p>
+            max_results (int, optional): <p>The maximum number of prompt routers to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            type (capo_bedrock.types.prompt_router_type.PromptRouterType, optional): <p>The type of the prompt routers, such as whether it's default or custom.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -335,13 +335,13 @@ class AsyncPromptRouterResource:
         """<p>Creates a prompt router that manages the routing of requests between multiple foundation models based on the routing criteria.</p>
 
         Args:
-            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
-            prompt_router_name: <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
-            models: <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
-            description: <p>An optional description of the prompt router to help identify its purpose.</p>
-            routing_criteria: <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
-            fallback_model: <p>The default model to use when the routing criteria is not met.</p>
-            tags: <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.</p>
+            prompt_router_name (str): <p>The name of the prompt router. The name must be unique within your Amazon Web Services account in the current region.</p>
+            models (list[capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel]): <p>A list of foundation models that the prompt router can route requests to. At least one model must be specified.</p>
+            description (str, optional): <p>An optional description of the prompt router to help identify its purpose.</p>
+            routing_criteria (capo_bedrock.types.routing_criteria.RoutingCriteria): <p>The criteria, which is the response quality difference, used to determine how incoming requests are routed to different models.</p>
+            fallback_model (capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel): <p>The default model to use when the routing criteria is not met.</p>
+            tags (list[capo_bedrock.types.tag.Tag], optional): <p>An array of key-value pairs to apply to this resource as tags. You can use tags to categorize and manage your Amazon Web Services resources.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -414,7 +414,7 @@ class AsyncPromptRouterResource:
         """<p>Retrieves details about a prompt router.</p>
 
         Args:
-            prompt_router_arn: <p>The prompt router's ARN</p>
+            prompt_router_arn (str): <p>The prompt router's ARN</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -474,7 +474,7 @@ class AsyncPromptRouterResource:
         """<p>Deletes a specified prompt router. This action cannot be undone.</p>
 
         Args:
-            prompt_router_arn: <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
+            prompt_router_arn (str): <p>The Amazon Resource Name (ARN) of the prompt router to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -528,9 +528,9 @@ class AsyncPromptRouterResource:
         """<p>Retrieves a list of prompt routers.</p>
 
         Args:
-            max_results: <p>The maximum number of prompt routers to return in one page of results.</p>
-            next_token: <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-            type: <p>The type of the prompt routers, such as whether it's default or custom.</p>
+            max_results (int, optional): <p>The maximum number of prompt routers to return in one page of results.</p>
+            next_token (str, optional): <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+            type (capo_bedrock.types.prompt_router_type.PromptRouterType, optional): <p>The type of the prompt routers, such as whether it's default or custom.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

@@ -430,8 +430,8 @@ class AmplifyGen3Client:
         """<p>Deletes a Git connection, so that the service can no longer access repositories through it. This operation doesn't remove the app installation or authorization from your Git provider account. To remove them, use your Git provider's settings. If the connection doesn't exist, the operation succeeds and does nothing.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            owner: <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            owner (str): <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -478,7 +478,7 @@ class AmplifyGen3Client:
         """<p>Deletes the identity provider configuration for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -529,8 +529,8 @@ class AmplifyGen3Client:
         """<p>Disables access control for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -591,11 +591,11 @@ class AmplifyGen3Client:
         """<p>Enables access control for an environment of a Gen 3 app so that only authorized users can access it.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            scope: <p>The scope that the access control configuration applies to.</p>
-            rule: <p>The rule that determines which users are granted access.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            scope (capo_amplifygen3.types.access_control_scope.AccessControlScope, optional): <p>The scope that the access control configuration applies to.</p>
+            rule (capo_amplifygen3.types.access_control_rule.AccessControlRule, optional): <p>The rule that determines which users are granted access.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -654,8 +654,8 @@ class AmplifyGen3Client:
         """<p>Retrieves the access control configuration for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -706,8 +706,8 @@ class AmplifyGen3Client:
         """<p>Returns an API key for a branch, including the key value. The key value is a credential. Store it securely and don't log it.</p>
 
         Args:
-            branch_arn: <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
-            api_key_id: <p>The ID of the API key to return.</p>
+            branch_arn (str): <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
+            api_key_id (str): <p>The ID of the API key to return.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -772,12 +772,12 @@ class AmplifyGen3Client:
         """<p>Gets the contents of a file from a repository branch. Files can be up to 1 MiB. The AWS Management Console uses this operation when you create an app from a repository. To view files in detail, use your Git provider.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            owner: <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
-            repository_name: <p>The name of the repository, which is the last segment of RepositoryPath.</p>
-            repository_path: <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
-            file_path: <p>The path of the file, relative to the root of the repository, for example package.json.</p>
-            branch: <p>The name of the branch to read from.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            owner (str): <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+            repository_name (str, optional): <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+            repository_path (str): <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+            file_path (str): <p>The path of the file, relative to the root of the repository, for example package.json.</p>
+            branch (str): <p>The name of the branch to read from.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -839,12 +839,12 @@ class AmplifyGen3Client:
         """<p>Lists the files and subfolders directly inside a folder of a repository branch. The AWS Management Console uses this operation when you create an app from a repository. To browse a repository in detail, use your Git provider.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            owner: <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
-            repository_name: <p>The name of the repository, which is the last segment of RepositoryPath.</p>
-            repository_path: <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
-            folder_path: <p>The path of the folder, relative to the root of the repository, for example src/app. To list the root of the repository, use /.</p>
-            branch: <p>The name of the branch to read from.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            owner (str): <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+            repository_name (str, optional): <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+            repository_path (str): <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+            folder_path (str): <p>The path of the folder, relative to the root of the repository, for example src/app. To list the root of the repository, use /.</p>
+            branch (str): <p>The name of the branch to read from.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -899,7 +899,7 @@ class AmplifyGen3Client:
         """<p>Retrieves the identity provider configuration for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -948,7 +948,7 @@ class AmplifyGen3Client:
         """<p>Returns the point-in-time restore window for the production branch. The window is the range of times that you can specify in a RestoreBranch request. The latest restorable time advances continuously. If no restore window is available yet, for example because the production branch has no completed deployment, the response omits both times.</p>
 
         Args:
-            branch_arn: <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
+            branch_arn (str): <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -999,9 +999,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the access control configurations for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1081,10 +1081,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the API keys for a branch. The response includes only the metadata for each key, not the key value. To get the value of a key, use GetApiKey.</p>
 
         Args:
-            branch_arn: <p>The Amazon Resource Name (ARN) of the branch to list the API keys for.</p>
-            status: <p>The status to filter by. If you specify a status, the response includes only the keys that have that status. If you omit this, the response includes keys in every status.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            branch_arn (str): <p>The Amazon Resource Name (ARN) of the branch to list the API keys for.</p>
+            status (capo_amplifygen3.types.api_key_status.ApiKeyStatus, optional): <p>The status to filter by. If you specify a status, the response includes only the keys that have that status. If you omit this, the response includes keys in every status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1166,8 +1166,8 @@ class AmplifyGen3Client:
         """<p>Returns a list of the domain associations for all Gen 3 apps in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1246,12 +1246,12 @@ class AmplifyGen3Client:
         """<p>Lists the branches of a repository. The AWS Management Console uses this operation to show the branches that you can choose from when you create an app.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            owner: <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
-            repository_name: <p>The name of the repository, which is the last segment of RepositoryPath.</p>
-            repository_path: <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            owner (str): <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+            repository_name (str, optional): <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+            repository_path (str): <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1341,8 +1341,8 @@ class AmplifyGen3Client:
         """<p>Lists the GitHub and GitLab accounts that are connected to your AWS account in this Region.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1415,8 +1415,8 @@ class AmplifyGen3Client:
         """<p>Returns a list of the available integrations.</p>
 
         Args:
-            max_results: <p>The maximum number of integration types to return in one page.</p>
-            next_token: <p>A pagination token returned from a previous request.</p>
+            max_results (int, optional): <p>The maximum number of integration types to return in one page.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1490,9 +1490,9 @@ class AmplifyGen3Client:
         """<p>List the violations preventing an account to change flat rate plans. An empty list means the account already fits the target plan. If you allow the ListPlanViolations permission for your account, any requestor can see all project names that violate a downgrade from all Regions.</p>
 
         Args:
-            target_plan: <p>The plan to check the account's resources against.</p>
-            max_results: <p>The maximum number of violations to return in one page.</p>
-            next_token: <p>A pagination token returned from a previous request.</p>
+            target_plan (capo_amplifygen3.types.plan_tier.PlanTier): <p>The plan to check the account's resources against.</p>
+            max_results (int, optional): <p>The maximum number of violations to return in one page.</p>
+            next_token (str, optional): <p>A pagination token returned from a previous request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1571,10 +1571,10 @@ class AmplifyGen3Client:
         """<p>Lists the repositories that a Git connection can access. For GitHub, these are the repositories that you granted to the app installation. For GitLab, these are the projects that you're a member of, with the most recently active first. The AWS Management Console uses this operation to show the repositories that you can choose from when you create an app.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            owner: <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            owner (str): <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1654,7 +1654,7 @@ class AmplifyGen3Client:
         """<p>Returns the tags for an Amplify resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list the tags for.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to list the tags for.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1708,10 +1708,10 @@ class AmplifyGen3Client:
         """<p>Updates the identity provider configuration for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            identity_provider_name: <p>The name of the identity provider.</p>
-            identity_provider_config: <p>The identity provider configuration.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            app_name (str): <p>The name of the app.</p>
+            identity_provider_name (str): <p>The name of the identity provider.</p>
+            identity_provider_config (capo_amplifygen3.types.identity_provider_config_request.IdentityProviderConfigRequest): <p>The identity provider configuration.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1778,10 +1778,10 @@ class AmplifyGen3Client:
         """<p>Removes cached content for a deployment of an environment by cache tag.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            deployment_id: <p>The ID of the deployment.</p>
-            cache_tags: <p>The cache tags that identify the content to remove.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            deployment_id (str): <p>The ID of the deployment.</p>
+            cache_tags (list[str]): <p>The cache tags that identify the content to remove.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1834,8 +1834,8 @@ class AmplifyGen3Client:
         """<p>Restores the data of the production branch to a point in time in a new branch of the Production environment. The production branch isn't changed, and no deployment uses the new branch. The name of the new branch is production- followed by the restore time in seconds since the epoch. The restore runs asynchronously. To connect to the new branch, call GetBranch with the returned branch ARN until it returns a DatabaseConnection. When you no longer need the branch, delete it with DeleteBranch. A request to restore to the same time as an earlier request returns the branch that the earlier request created.</p>
 
         Args:
-            branch_arn: <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
-            restore_to_time: <p>The point in time to restore the production branch to. The time must be within the window that GetRestoreWindow returns and can't be in the future. Fractions of a second are ignored.</p>
+            branch_arn (str): <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
+            restore_to_time (datetime.datetime): <p>The point in time to restore the production branch to. The time must be within the window that GetRestoreWindow returns and can't be in the future. Fractions of a second are ignored.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1888,8 +1888,8 @@ class AmplifyGen3Client:
         """<p>Revokes an API key for a branch. A revoked key has a status of INACTIVE and is rejected. You can't reactivate a revoked key, and Amplify doesn't create a replacement key. Revoking a key that is already revoked succeeds and leaves the key INACTIVE.</p>
 
         Args:
-            branch_arn: <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
-            api_key_id: <p>The ID of the API key to revoke.</p>
+            branch_arn (str): <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
+            api_key_id (str): <p>The ID of the API key to revoke.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -1940,8 +1940,8 @@ class AmplifyGen3Client:
         """<p>Rotates the client secret for the identity provider configuration of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            client_secret: <p>The new client secret for the identity provider.</p>
+            app_name (str): <p>The name of the app.</p>
+            client_secret (str): <p>The new client secret for the identity provider.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2004,8 +2004,8 @@ class AmplifyGen3Client:
         """<p>Starts connecting a GitHub or GitLab account to your AWS account. The returned URL opens the Git provider page where you sign in and grant access. The AWS Management Console uses this operation when you connect a Git provider account.</p>
 
         Args:
-            provider: <p>The Git provider.</p>
-            redirect_url: <p>The AWS Management Console page to return to after authorization completes.</p>
+            provider (capo_amplifygen3.types.git_provider.GitProvider): <p>The Git provider.</p>
+            redirect_url (str): <p>The AWS Management Console page to return to after authorization completes.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2060,11 +2060,11 @@ class AmplifyGen3Client:
         """<p>Revalidates cached content for a deployment of an environment by cache tag.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            deployment_id: <p>The ID of the deployment.</p>
-            cache_tags: <p>The cache tags that identify the content to revalidate.</p>
-            expiration_period_seconds: <p>The period, in seconds, after which the revalidated content expires.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            deployment_id (str): <p>The ID of the deployment.</p>
+            cache_tags (list[str]): <p>The cache tags that identify the content to revalidate.</p>
+            expiration_period_seconds (int, optional): <p>The period, in seconds, after which the revalidated content expires.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2119,8 +2119,8 @@ class AmplifyGen3Client:
         """<p>Adds tags to an Amplify resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
-            tags: <p>The tags to add to the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+            tags (dict[str, str]): <p>The tags to add to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2171,8 +2171,8 @@ class AmplifyGen3Client:
         """<p>Removes tags from an Amplify resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
-            tag_keys: <p>The keys of the tags to remove from the resource.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+            tag_keys (list[str]): <p>The keys of the tags to remove from the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2232,11 +2232,11 @@ class AmplifyGen3Client:
         """<p>Updates the access control configuration for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            scope: <p>The scope that the access control configuration applies to.</p>
-            rule: <p>The rule that determines which users are granted access.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            scope (capo_amplifygen3.types.access_control_scope.AccessControlScope, optional): <p>The scope that the access control configuration applies to.</p>
+            rule (capo_amplifygen3.types.access_control_rule.AccessControlRule, optional): <p>The rule that determines which users are granted access.</p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2293,7 +2293,7 @@ class AmplifyGen3Client:
         """<p>Retrieves a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2348,10 +2348,10 @@ class AmplifyGen3Client:
         """<p>Updates a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest, optional): <p>The source configuration for the app.</p>
+            web (capo_amplifygen3.types.app_update_web_config_request.AppUpdateWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2408,7 +2408,7 @@ class AmplifyGen3Client:
         """<p>Deletes a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2458,8 +2458,8 @@ class AmplifyGen3Client:
         """<p>Returns a list of the existing Gen 3 apps.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2536,10 +2536,10 @@ class AmplifyGen3Client:
         """<p>Accepts a deployment for a specific commit from a forked-repository pull request. Each commit must be accepted before it can be deployed to a preview environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            commit_sha: <p>The full commit SHA in the forked-repository pull request to accept.</p>
-            pull_request_number: <p>The number of the forked-repository pull request.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            commit_sha (str): <p>The full commit SHA in the forked-repository pull request to accept.</p>
+            pull_request_number (str, optional): <p>The number of the forked-repository pull request.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2603,12 +2603,12 @@ class AmplifyGen3Client:
         """<p>Creates a new Amplify Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            source_config: <p>The source repository configuration for the app.</p>
-            web: <p>The web hosting settings for the app.</p>
-            backend: <p>The backend settings for the app. Omit this for a frontend-only app.</p>
-            default_environments_configuration: <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            app_name (str): <p>The name of the app.</p>
+            source_config (capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest, optional): <p>The source repository configuration for the app.</p>
+            web (capo_amplifygen3.types.app_web_config_request.AppWebConfigRequest, optional): <p>The web hosting settings for the app.</p>
+            backend (capo_amplifygen3.types.app_backend_request.AppBackendRequest, optional): <p>The backend settings for the app. Omit this for a frontend-only app.</p>
+            default_environments_configuration (list[capo_amplifygen3.types.default_environment_configuration.DefaultEnvironmentConfiguration]): <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2667,7 +2667,7 @@ class AmplifyGen3Client:
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2719,9 +2719,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the deployments for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2798,7 +2798,7 @@ class AmplifyGen3Client:
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
+            app_name (str): <p>The name of the app.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2850,8 +2850,8 @@ class AmplifyGen3Client:
         """<p>Retrieves a domain association for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            domain_name: <p>The fully qualified domain name.</p>
+            app_name (str): <p>The name of the app.</p>
+            domain_name (str): <p>The fully qualified domain name.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2903,9 +2903,9 @@ class AmplifyGen3Client:
         """<p>Updates a domain association for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            domain_name: <p>The fully qualified domain name.</p>
-            routing: <p>The routing configuration for the domain.</p>
+            app_name (str): <p>The name of the app.</p>
+            domain_name (str): <p>The fully qualified domain name.</p>
+            routing (capo_amplifygen3.types.routing.Routing, optional): <p>The routing configuration for the domain.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -2959,8 +2959,8 @@ class AmplifyGen3Client:
         """<p>Deletes a domain association for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            domain_name: <p>The fully qualified domain name.</p>
+            app_name (str): <p>The name of the app.</p>
+            domain_name (str): <p>The fully qualified domain name.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3013,9 +3013,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the domain associations for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3096,11 +3096,11 @@ class AmplifyGen3Client:
         """<p>Creates a domain association that connects a custom domain to a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            domain_name: <p>The fully qualified domain name.</p>
-            routing: <p>The routing configuration for the domain.</p>
-            dns_management_type: <p>How DNS records for the domain are managed.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            app_name (str): <p>The name of the app.</p>
+            domain_name (str): <p>The fully qualified domain name.</p>
+            routing (capo_amplifygen3.types.routing.Routing): <p>The routing configuration for the domain.</p>
+            dns_management_type (capo_amplifygen3.types.dns_management_type.DnsManagementType): <p>How DNS records for the domain are managed.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3160,9 +3160,9 @@ class AmplifyGen3Client:
         """<p>Retrieves a signed URL you can use to configure DNS for a custom domain through a supported registrar.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            domain_name: <p>The domain name.</p>
-            callback_url: <p>The URL to return to after the registrar setup completes.</p>
+            app_name (str): <p>The name of the app.</p>
+            domain_name (str): <p>The domain name.</p>
+            callback_url (str, optional): <p>The URL to return to after the registrar setup completes.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3215,8 +3215,8 @@ class AmplifyGen3Client:
         """<p>Retrieves an environment for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3291,16 +3291,16 @@ class AmplifyGen3Client:
         """<p>Updates an environment for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            environment_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
-            environment_role_permission_mode: <p>The permission mode for the environment's IAM role.</p>
-            source_config: <p>The source configuration for the environment.</p>
-            waf_log_configs: <p>A list of the environment's AWS WAF log configurations.</p>
-            gradual_rollout_config: <p>The gradual rollout settings.</p>
-            web: <p>The web hosting settings for the environment.</p>
-            backend: <p>The backend settings for the environment. You can specify Auth and Database only when the app has a backend. An app without a backend can specify this only to turn off backend log delivery. If you omit a member, that setting is unchanged.</p>
-            network_config: <p>The VPC network configuration for the environment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            environment_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+            environment_role_permission_mode (capo_amplifygen3.types.environment_role_permission_mode.EnvironmentRolePermissionMode, optional): <p>The permission mode for the environment's IAM role.</p>
+            source_config (capo_amplifygen3.types.environment_update_source_config_request.EnvironmentUpdateSourceConfigRequest, optional): <p>The source configuration for the environment.</p>
+            waf_log_configs (list[capo_amplifygen3.types.waf_log_config_request.WafLogConfigRequest], optional): <p>A list of the environment's AWS WAF log configurations.</p>
+            gradual_rollout_config (capo_amplifygen3.types.gradual_rollout_config.GradualRolloutConfig, optional): <p>The gradual rollout settings.</p>
+            web (capo_amplifygen3.types.environment_update_web_config_request.EnvironmentUpdateWebConfigRequest, optional): <p>The web hosting settings for the environment.</p>
+            backend (capo_amplifygen3.types.environment_update_backend_request.EnvironmentUpdateBackendRequest, optional): <p>The backend settings for the environment. You can specify Auth and Database only when the app has a backend. An app without a backend can specify this only to turn off backend log delivery. If you omit a member, that setting is unchanged.</p>
+            network_config (capo_amplifygen3.types.environment_update_network_config_request.EnvironmentUpdateNetworkConfigRequest, optional): <p>The VPC network configuration for the environment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3371,8 +3371,8 @@ class AmplifyGen3Client:
         """<p>Deletes an environment for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3425,9 +3425,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the environments for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
+            app_name (str): <p>The name of the app.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3525,16 +3525,16 @@ class AmplifyGen3Client:
         """<p>Creates an environment for a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            environment_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
-            environment_role_permission_mode: <p>The permission mode for the environment's IAM role.</p>
-            source_config: <p>The source configuration for the environment.</p>
-            gradual_rollout_config: <p>The gradual rollout settings for the environment.</p>
-            tags: <p>The tags to apply to the resource.</p>
-            web: <p>The web hosting settings for the environment.</p>
-            network_config: <p>The VPC network configuration for the environment.</p>
-            backend: <p>The backend settings for the environment. You can specify this only when the app has a backend. If you omit this, the default authentication settings and the plan's default database settings are used.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            environment_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+            environment_role_permission_mode (capo_amplifygen3.types.environment_role_permission_mode.EnvironmentRolePermissionMode, optional): <p>The permission mode for the environment's IAM role.</p>
+            source_config (capo_amplifygen3.types.environment_source_config_request.EnvironmentSourceConfigRequest, optional): <p>The source configuration for the environment.</p>
+            gradual_rollout_config (capo_amplifygen3.types.gradual_rollout_config.GradualRolloutConfig, optional): <p>The gradual rollout settings for the environment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
+            web (capo_amplifygen3.types.environment_web_config_request.EnvironmentWebConfigRequest, optional): <p>The web hosting settings for the environment.</p>
+            network_config (capo_amplifygen3.types.environment_network_config_request.EnvironmentNetworkConfigRequest, optional): <p>The VPC network configuration for the environment.</p>
+            backend (capo_amplifygen3.types.environment_backend_config_request.EnvironmentBackendConfigRequest, optional): <p>The backend settings for the environment. You can specify this only when the app has a backend. If you omit this, the default authentication settings and the plan's default database settings are used.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3605,9 +3605,9 @@ class AmplifyGen3Client:
         """<p>Deletes environment variables for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            keys: <p>The keys of the environment variables to delete.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            keys (list[str]): <p>The keys of the environment variables to delete.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3662,10 +3662,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the deployments for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3748,10 +3748,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the environment variables for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3843,9 +3843,9 @@ class AmplifyGen3Client:
         """<p>Updates environment variables for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            environment_variables: <p>The environment variables.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            environment_variables (list[capo_amplifygen3.types.environment_variable_input.EnvironmentVariableInput]): <p>The environment variables.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3909,9 +3909,9 @@ class AmplifyGen3Client:
         """<p>Retrieves an alias for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            alias_name: <p>The name of the alias.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            alias_name (str): <p>The name of the alias.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3968,11 +3968,11 @@ class AmplifyGen3Client:
         """<p>Updates the traffic routing for an alias of an environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            alias_name: <p>The name of the alias.</p>
-            routing_config: <p>The traffic routing configuration to apply to the alias.</p>
-            gradual_rollout_config: <p>The gradual rollout settings to apply to the alias.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            alias_name (str): <p>The name of the alias.</p>
+            routing_config (list[capo_amplifygen3.types.routing_config_entry.RoutingConfigEntry]): <p>The traffic routing configuration to apply to the alias.</p>
+            gradual_rollout_config (capo_amplifygen3.types.gradual_rollout_config.GradualRolloutConfig, optional): <p>The gradual rollout settings to apply to the alias.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4029,9 +4029,9 @@ class AmplifyGen3Client:
         """<p>Deletes an alias for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            alias_name: <p>The name of the alias.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            alias_name (str): <p>The name of the alias.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4086,10 +4086,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the aliases for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4171,9 +4171,9 @@ class AmplifyGen3Client:
         """<p>Cancels an in-progress gradual rollout for an alias of an environment and returns traffic to the previous deployment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            alias_name: <p>The name of the alias.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            alias_name (str): <p>The name of the alias.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4227,9 +4227,9 @@ class AmplifyGen3Client:
         """<p>Returns information about a branch of an environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            branch_name: <p>The name of the branch.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            branch_name (str): <p>The name of the branch.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4282,9 +4282,9 @@ class AmplifyGen3Client:
         """<p>Deletes a branch of an environment and its data. The deletion happens asynchronously. You can't delete the production branch. You can delete other branches even while deployments use them.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            branch_name: <p>The name of the branch to delete.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            branch_name (str): <p>The name of the branch to delete.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4339,10 +4339,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the branches for an environment.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4432,13 +4432,13 @@ class AmplifyGen3Client:
         """<p>Creates a deployment for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            source_config: <p>The source to deploy.</p>
-            description: <p>The description of the deployment.</p>
-            tags: <p>The tags to apply to the resource.</p>
-            branch_arn: <p>The Amazon Resource Name (ARN) of the branch to deploy to. This applies only to an app with a backend. The branch must belong to the same app and environment. In the Production environment, it must be the production branch. If you omit this, Amplify chooses the branch and creates it if it doesn't exist.</p>
-            publishable_key_action: <p>Specifies what the deployment does with the branch's publishable key, for an app with a backend. CREATE_NEW creates a new key that this deployment and later deployments use. The previous key stays active until you revoke it with RevokeApiKey. REUSE, the default, uses the branch's current key.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            source_config (capo_amplifygen3.types.deployment_source_config_request.DeploymentSourceConfigRequest, optional): <p>The source to deploy.</p>
+            description (str, optional): <p>The description of the deployment.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
+            branch_arn (str, optional): <p>The Amazon Resource Name (ARN) of the branch to deploy to. This applies only to an app with a backend. The branch must belong to the same app and environment. In the Production environment, it must be the production branch. If you omit this, Amplify chooses the branch and creates it if it doesn't exist.</p>
+            publishable_key_action (capo_amplifygen3.types.publishable_key_action.PublishableKeyAction, optional): <p>Specifies what the deployment does with the branch's publishable key, for an app with a backend. CREATE_NEW creates a new key that this deployment and later deployments use. The previous key stays active until you revoke it with RevokeApiKey. REUSE, the default, uses the branch's current key.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4502,9 +4502,9 @@ class AmplifyGen3Client:
         """<p>Retrieves a deployment for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            deployment_id: <p>The ID of the deployment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            deployment_id (str): <p>The ID of the deployment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4567,9 +4567,9 @@ class AmplifyGen3Client:
         """<p>Deletes a deployment for an environment of a Gen 3 app.</p>
 
         Args:
-            app_name: <p>The name of the app.</p>
-            environment_name: <p>The name of the environment.</p>
-            deployment_id: <p>The ID of the deployment.</p>
+            app_name (str): <p>The name of the app.</p>
+            environment_name (str): <p>The name of the environment.</p>
+            deployment_id (str): <p>The ID of the deployment.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4629,11 +4629,11 @@ class AmplifyGen3Client:
         """<p>Creates an integration configuration that makes an external resource available to app environments. Amplify Gen 3 handles IAM permissions and credential management automatically, so there are no role assumptions in your application code.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            tags: <p>The tags to apply to the resource.</p>
-            environment_variables: <p>The environment variables.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4702,7 +4702,7 @@ class AmplifyGen3Client:
         """<p>Retrieves an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4775,11 +4775,11 @@ class AmplifyGen3Client:
         """<p>Updates an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
-            integration_type_id: <p>The ID of the integration type.</p>
-            resource_configuration: <p>The resource configuration for the integration.</p>
-            environment_variables: <p>The environment variables.</p>
-            remove_environment_variable_keys: <p>The keys of the environment variables to remove.</p>
+            integration_name (str): <p>The name of the integration.</p>
+            integration_type_id (str, optional): <p>The ID of the integration type.</p>
+            resource_configuration (capo_amplifygen3.types.resource_configuration.ResourceConfiguration, optional): <p>The resource configuration for the integration.</p>
+            environment_variables (list[capo_amplifygen3.types.integration_environment_variable_input.IntegrationEnvironmentVariableInput], optional): <p>The environment variables.</p>
+            remove_environment_variable_keys (list[str], optional): <p>The keys of the environment variables to remove.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4850,7 +4850,7 @@ class AmplifyGen3Client:
         """<p>Deletes an integration configuration.</p>
 
         Args:
-            integration_name: <p>The name of the integration.</p>
+            integration_name (str): <p>The name of the integration.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4901,8 +4901,8 @@ class AmplifyGen3Client:
         """<p>Returns a list of the integration configurations in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -4987,8 +4987,8 @@ class AmplifyGen3Client:
         """<p>Creates a connection between an integration configuration and an environment.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
+            integration_arn (str): <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
+            environment_arn (str): <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5039,7 +5039,7 @@ class AmplifyGen3Client:
         """<p>Retrieves an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5088,7 +5088,7 @@ class AmplifyGen3Client:
         """<p>Deletes an integration connection.</p>
 
         Args:
-            connection_id: <p>The ID of the integration connection.</p>
+            connection_id (str): <p>The ID of the integration connection.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5144,10 +5144,10 @@ class AmplifyGen3Client:
         """<p>Returns a list of the integration connections.</p>
 
         Args:
-            integration_arn: <p>The Amazon Resource Name (ARN) of the integration.</p>
-            environment_arn: <p>The Amazon Resource Name (ARN) of the environment.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            integration_arn (str, optional): <p>The Amazon Resource Name (ARN) of the integration.</p>
+            environment_arn (str, optional): <p>The Amazon Resource Name (ARN) of the environment.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5231,7 +5231,7 @@ class AmplifyGen3Client:
         """<p>Retrieves a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5289,10 +5289,10 @@ class AmplifyGen3Client:
         """<p>Updates a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets.</p>
-            security_group_ids: <p>The IDs of the security groups.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str], optional): <p>The IDs of the subnets.</p>
+            security_group_ids (list[str], optional): <p>The IDs of the security groups.</p>
+            network_connector_role_arn (str, optional): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5348,7 +5348,7 @@ class AmplifyGen3Client:
         """<p>Deletes a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5402,9 +5402,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the network connectors.</p>
 
         Args:
-            status_filter: <p>Filters the results to network connectors with the specified status.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            status_filter (capo_amplifygen3.types.network_connector_status.NetworkConnectorStatus, optional): <p>Filters the results to network connectors with the specified status.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5486,11 +5486,11 @@ class AmplifyGen3Client:
         """<p>Creates a network connector that provides a Gen 3 app with access to a virtual private cloud (VPC).</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            subnet_ids: <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
-            security_group_ids: <p>The IDs of the security groups for the network connector.</p>
-            network_connector_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
-            tags: <p>The tags to apply to the resource.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            subnet_ids (list[str]): <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
+            security_group_ids (list[str]): <p>The IDs of the security groups for the network connector.</p>
+            network_connector_role_arn (str): <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+            tags (dict[str, str], optional): <p>The tags to apply to the resource.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5547,9 +5547,9 @@ class AmplifyGen3Client:
         """<p>Returns a list of the environments that have a network connector.</p>
 
         Args:
-            network_connector_name: <p>The name of the network connector.</p>
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            network_connector_name (str): <p>The name of the network connector.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5626,7 +5626,7 @@ class AmplifyGen3Client:
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
 
         Args:
-            zip_upload: <p>The .zip file to upload as the source.</p>
+            zip_upload (capo_amplifygen3.types.zip_upload_request.ZipUploadRequest): <p>The .zip file to upload as the source.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5686,7 +5686,7 @@ class AmplifyGen3Client:
         """<p>Retrieves a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5745,7 +5745,7 @@ class AmplifyGen3Client:
         """<p>Deletes a source upload.</p>
 
         Args:
-            source_upload_id: <p>The ID of the source upload.</p>
+            source_upload_id (str): <p>The ID of the source upload.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -5795,8 +5795,8 @@ class AmplifyGen3Client:
         """<p>Returns a list of the source uploads in the account.</p>
 
         Args:
-            max_results: <p>The maximum number of results to return in a single response.</p>
-            next_token: <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+            max_results (int, optional): <p>The maximum number of results to return in a single response.</p>
+            next_token (str, optional): <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
 
         Raises:
             capo_amplifygen3.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

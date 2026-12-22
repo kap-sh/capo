@@ -58,10 +58,10 @@ class VodSourceResource:
         """<p>The VOD source configuration parameters.</p>
 
         Args:
-            http_package_configurations: <p>A list of HTTP package configuration parameters for this VOD source.</p>
-            source_location_name: <p>The name of the source location for this VOD source.</p>
-            tags: <p>The tags to assign to the VOD source. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            vod_source_name: <p>The name associated with the VOD source.&gt;</p>
+            http_package_configurations (list[capo_mediatailor.types.http_package_configuration.HttpPackageConfiguration]): <p>A list of HTTP package configuration parameters for this VOD source.</p>
+            source_location_name (str): <p>The name of the source location for this VOD source.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the VOD source. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            vod_source_name (str): <p>The name associated with the VOD source.&gt;</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -112,8 +112,8 @@ class VodSourceResource:
         """<p>Provides details about a specific video on demand (VOD) source in a specific source location.</p>
 
         Args:
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD Source.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD Source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -160,9 +160,9 @@ class VodSourceResource:
         """<p>Updates a VOD source's configuration.</p>
 
         Args:
-            http_package_configurations: <p>A list of HTTP package configurations for the VOD source on this account.</p>
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD source.</p>
+            http_package_configurations (list[capo_mediatailor.types.http_package_configuration.HttpPackageConfiguration]): <p>A list of HTTP package configurations for the VOD source on this account.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -209,8 +209,8 @@ class VodSourceResource:
         """<p>The video on demand (VOD) source to delete.</p>
 
         Args:
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD source.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -257,9 +257,9 @@ class VodSourceResource:
         """<p>Lists the VOD sources contained in a source location. A source represents a piece of content.</p>
 
         Args:
-            max_results: <p> The maximum number of VOD sources that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> VOD sources, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
-            next_token: <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListVodSources</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
-            source_location_name: <p>The name of the source location associated with this VOD Source list.</p>
+            max_results (int, optional): <p> The maximum number of VOD sources that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> VOD sources, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListVodSources</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source list.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -317,10 +317,10 @@ class AsyncVodSourceResource:
         """<p>The VOD source configuration parameters.</p>
 
         Args:
-            http_package_configurations: <p>A list of HTTP package configuration parameters for this VOD source.</p>
-            source_location_name: <p>The name of the source location for this VOD source.</p>
-            tags: <p>The tags to assign to the VOD source. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
-            vod_source_name: <p>The name associated with the VOD source.&gt;</p>
+            http_package_configurations (list[capo_mediatailor.types.http_package_configuration.HttpPackageConfiguration]): <p>A list of HTTP package configuration parameters for this VOD source.</p>
+            source_location_name (str): <p>The name of the source location for this VOD source.</p>
+            tags (dict[str, str], optional): <p>The tags to assign to the VOD source. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
+            vod_source_name (str): <p>The name associated with the VOD source.&gt;</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -372,8 +372,8 @@ class AsyncVodSourceResource:
         """<p>Provides details about a specific video on demand (VOD) source in a specific source location.</p>
 
         Args:
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD Source.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD Source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -421,9 +421,9 @@ class AsyncVodSourceResource:
         """<p>Updates a VOD source's configuration.</p>
 
         Args:
-            http_package_configurations: <p>A list of HTTP package configurations for the VOD source on this account.</p>
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD source.</p>
+            http_package_configurations (list[capo_mediatailor.types.http_package_configuration.HttpPackageConfiguration]): <p>A list of HTTP package configurations for the VOD source on this account.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -471,8 +471,8 @@ class AsyncVodSourceResource:
         """<p>The video on demand (VOD) source to delete.</p>
 
         Args:
-            source_location_name: <p>The name of the source location associated with this VOD Source.</p>
-            vod_source_name: <p>The name of the VOD source.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source.</p>
+            vod_source_name (str): <p>The name of the VOD source.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -520,9 +520,9 @@ class AsyncVodSourceResource:
         """<p>Lists the VOD sources contained in a source location. A source represents a piece of content.</p>
 
         Args:
-            max_results: <p> The maximum number of VOD sources that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> VOD sources, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
-            next_token: <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListVodSources</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
-            source_location_name: <p>The name of the source location associated with this VOD Source list.</p>
+            max_results (int, optional): <p> The maximum number of VOD sources that you want MediaTailor to return in response to the current request. If there are more than <code>MaxResults</code> VOD sources, use the value of <code>NextToken</code> in the response to get the next page of results.</p> <p>The default value is 100. MediaTailor uses DynamoDB-based pagination, which means that a response might contain fewer than <code>MaxResults</code> items, including 0 items, even when more results are available. To retrieve all results, you must continue making requests using the <code>NextToken</code> value from each response until the response no longer includes a <code>NextToken</code> value.</p>
+            next_token (str, optional): <p>Pagination token returned by the list request when results exceed the maximum allowed. Use the token to fetch the next page of results.</p> <p>For the first <code>ListVodSources</code> request, omit this value. For subsequent requests, get the value of <code>NextToken</code> from the previous response and specify that value for <code>NextToken</code> in the request. Continue making requests until the response no longer includes a <code>NextToken</code> value, which indicates that all results have been retrieved.</p>
+            source_location_name (str): <p>The name of the source location associated with this VOD Source list.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.

@@ -45,7 +45,7 @@ class VirtualMachineResource:
         """<p>By providing the ARN (Amazon Resource Name), this API returns the virtual machine.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the virtual machine.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the virtual machine.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -110,9 +110,9 @@ class VirtualMachineResource:
         """<p>Lists your virtual machines.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine.</p>
-            max_results: <p>The maximum number of virtual machines to list.</p>
-            next_token: <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            hypervisor_arn (str, optional): <p>The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine.</p>
+            max_results (int, optional): <p>The maximum number of virtual machines to list.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -179,7 +179,7 @@ class AsyncVirtualMachineResource:
         """<p>By providing the ARN (Amazon Resource Name), this API returns the virtual machine.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the virtual machine.</p>
+            resource_arn (str): <p>The Amazon Resource Name (ARN) of the virtual machine.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>
@@ -246,9 +246,9 @@ class AsyncVirtualMachineResource:
         """<p>Lists your virtual machines.</p>
 
         Args:
-            hypervisor_arn: <p>The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine.</p>
-            max_results: <p>The maximum number of virtual machines to list.</p>
-            next_token: <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
+            hypervisor_arn (str, optional): <p>The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine.</p>
+            max_results (int, optional): <p>The maximum number of virtual machines to list.</p>
+            next_token (str, optional): <p>The next item following a partial list of returned resources. For example, if a request is made to return <code>maxResults</code> number of resources, <code>NextToken</code> allows you to return more items in your list starting at the location pointed to by the next token.</p>
 
         Raises:
             capo_backup_gateway.errors.internal_server_exception.InternalServerException: <p>The operation did not succeed because an internal error occurred. Try again later.</p>

@@ -79,11 +79,11 @@ class PricingPlan:
         """<p>Creates a pricing plan that is used for computing Amazon Web Services charges for billing groups. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p>The name of the pricing plan. The names must be unique to each pricing plan. </p>
-            description: <p>The description of the pricing plan. </p>
-            pricing_rule_arns: <p> A list of Amazon Resource Names (ARNs) that define the pricing plan parameters. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a pricing plan. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p>The name of the pricing plan. The names must be unique to each pricing plan. </p>
+            description (str, optional): <p>The description of the pricing plan. </p>
+            pricing_rule_arns (list[str], optional): <p> A list of Amazon Resource Names (ARNs) that define the pricing plan parameters. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a pricing plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -163,9 +163,9 @@ class PricingPlan:
         """<p>This updates an existing pricing plan. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pricing plan that you're updating. </p>
-            name: <p>The name of the pricing plan. The name must be unique to each pricing plan. </p>
-            description: <p>The description of the pricing plan. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pricing plan that you're updating. </p>
+            name (str, optional): <p>The name of the pricing plan. The name must be unique to each pricing plan. </p>
+            description (str, optional): <p>The description of the pricing plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -248,7 +248,7 @@ class PricingPlan:
         """<p>Deletes a pricing plan. The pricing plan must not be associated with any billing groups to delete successfully.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pricing plan that you're deleting. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pricing plan that you're deleting. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -306,10 +306,10 @@ class PricingPlan:
         """<p>A paginated call to get pricing plans for the given billing period. If you don't provide a billing period, the current billing period is used. </p>
 
         Args:
-            billing_period: <p>The preferred billing period to get pricing plan. </p>
-            filters: <p>A <code>ListPricingPlansFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing plans to retrieve pricing plans information.</p>
-            max_results: <p>The maximum number of pricing plans to retrieve.</p>
-            next_token: <p>The pagination token that's used on subsequent call to get pricing plans. </p>
+            billing_period (str, optional): <p>The preferred billing period to get pricing plan. </p>
+            filters (capo_billingconductor.types.list_pricing_plans_filter.ListPricingPlansFilter, optional): <p>A <code>ListPricingPlansFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing plans to retrieve pricing plans information.</p>
+            max_results (int, optional): <p>The maximum number of pricing plans to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent call to get pricing plans. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -376,8 +376,8 @@ class PricingPlan:
         """<p>Connects an array of <code>PricingRuleArns</code> to a defined <code>PricingPlan</code>. The maximum number <code>PricingRuleArn</code> that can be associated in one call is 30. </p>
 
         Args:
-            arn: <p> The <code>PricingPlanArn</code> that the <code>PricingRuleArns</code> are associated with. </p>
-            pricing_rule_arns: <p> The <code>PricingRuleArns</code> that are associated with the Pricing Plan. </p>
+            arn (str): <p> The <code>PricingPlanArn</code> that the <code>PricingRuleArns</code> are associated with. </p>
+            pricing_rule_arns (list[str]): <p> The <code>PricingRuleArns</code> that are associated with the Pricing Plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -430,8 +430,8 @@ class PricingPlan:
         """<p> Disassociates a list of pricing rules from a pricing plan. </p>
 
         Args:
-            arn: <p> The pricing plan Amazon Resource Name (ARN) to disassociate pricing rules from. </p>
-            pricing_rule_arns: <p> A list containing the Amazon Resource Name (ARN) of the pricing rules that will be disassociated. </p>
+            arn (str): <p> The pricing plan Amazon Resource Name (ARN) to disassociate pricing rules from. </p>
+            pricing_rule_arns (list[str]): <p> A list containing the Amazon Resource Name (ARN) of the pricing rules that will be disassociated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -489,10 +489,10 @@ class PricingPlan:
         """<p> A list of the pricing plans that are associated with a pricing rule. </p>
 
         Args:
-            billing_period: <p> The pricing plan billing period for which associations will be listed. </p>
-            pricing_rule_arn: <p> The pricing rule Amazon Resource Name (ARN) for which associations will be listed. </p>
-            max_results: <p> The optional maximum number of pricing rule associations to retrieve. </p>
-            next_token: <p> The optional pagination token returned by a previous call. </p>
+            billing_period (str, optional): <p> The pricing plan billing period for which associations will be listed. </p>
+            pricing_rule_arn (str): <p> The pricing rule Amazon Resource Name (ARN) for which associations will be listed. </p>
+            max_results (int, optional): <p> The optional maximum number of pricing rule associations to retrieve. </p>
+            next_token (str, optional): <p> The optional pagination token returned by a previous call. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -565,11 +565,11 @@ class AsyncPricingPlan:
         """<p>Creates a pricing plan that is used for computing Amazon Web Services charges for billing groups. </p>
 
         Args:
-            client_token: <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
-            name: <p>The name of the pricing plan. The names must be unique to each pricing plan. </p>
-            description: <p>The description of the pricing plan. </p>
-            pricing_rule_arns: <p> A list of Amazon Resource Names (ARNs) that define the pricing plan parameters. </p>
-            tags: <p> A map that contains tag keys and tag values that are attached to a pricing plan. </p>
+            client_token (str, optional): <p>A unique, case-sensitive identifier that you specify to ensure idempotency of the request. Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.</p>
+            name (str): <p>The name of the pricing plan. The names must be unique to each pricing plan. </p>
+            description (str, optional): <p>The description of the pricing plan. </p>
+            pricing_rule_arns (list[str], optional): <p> A list of Amazon Resource Names (ARNs) that define the pricing plan parameters. </p>
+            tags (dict[str, str], optional): <p> A map that contains tag keys and tag values that are attached to a pricing plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -650,9 +650,9 @@ class AsyncPricingPlan:
         """<p>This updates an existing pricing plan. </p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pricing plan that you're updating. </p>
-            name: <p>The name of the pricing plan. The name must be unique to each pricing plan. </p>
-            description: <p>The description of the pricing plan. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pricing plan that you're updating. </p>
+            name (str, optional): <p>The name of the pricing plan. The name must be unique to each pricing plan. </p>
+            description (str, optional): <p>The description of the pricing plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -736,7 +736,7 @@ class AsyncPricingPlan:
         """<p>Deletes a pricing plan. The pricing plan must not be associated with any billing groups to delete successfully.</p>
 
         Args:
-            arn: <p>The Amazon Resource Name (ARN) of the pricing plan that you're deleting. </p>
+            arn (str): <p>The Amazon Resource Name (ARN) of the pricing plan that you're deleting. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -795,10 +795,10 @@ class AsyncPricingPlan:
         """<p>A paginated call to get pricing plans for the given billing period. If you don't provide a billing period, the current billing period is used. </p>
 
         Args:
-            billing_period: <p>The preferred billing period to get pricing plan. </p>
-            filters: <p>A <code>ListPricingPlansFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing plans to retrieve pricing plans information.</p>
-            max_results: <p>The maximum number of pricing plans to retrieve.</p>
-            next_token: <p>The pagination token that's used on subsequent call to get pricing plans. </p>
+            billing_period (str, optional): <p>The preferred billing period to get pricing plan. </p>
+            filters (capo_billingconductor.types.list_pricing_plans_filter.ListPricingPlansFilter, optional): <p>A <code>ListPricingPlansFilter</code> that specifies the Amazon Resource Name (ARNs) of pricing plans to retrieve pricing plans information.</p>
+            max_results (int, optional): <p>The maximum number of pricing plans to retrieve.</p>
+            next_token (str, optional): <p>The pagination token that's used on subsequent call to get pricing plans. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -866,8 +866,8 @@ class AsyncPricingPlan:
         """<p>Connects an array of <code>PricingRuleArns</code> to a defined <code>PricingPlan</code>. The maximum number <code>PricingRuleArn</code> that can be associated in one call is 30. </p>
 
         Args:
-            arn: <p> The <code>PricingPlanArn</code> that the <code>PricingRuleArns</code> are associated with. </p>
-            pricing_rule_arns: <p> The <code>PricingRuleArns</code> that are associated with the Pricing Plan. </p>
+            arn (str): <p> The <code>PricingPlanArn</code> that the <code>PricingRuleArns</code> are associated with. </p>
+            pricing_rule_arns (list[str]): <p> The <code>PricingRuleArns</code> that are associated with the Pricing Plan. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -921,8 +921,8 @@ class AsyncPricingPlan:
         """<p> Disassociates a list of pricing rules from a pricing plan. </p>
 
         Args:
-            arn: <p> The pricing plan Amazon Resource Name (ARN) to disassociate pricing rules from. </p>
-            pricing_rule_arns: <p> A list containing the Amazon Resource Name (ARN) of the pricing rules that will be disassociated. </p>
+            arn (str): <p> The pricing plan Amazon Resource Name (ARN) to disassociate pricing rules from. </p>
+            pricing_rule_arns (list[str]): <p> A list containing the Amazon Resource Name (ARN) of the pricing rules that will be disassociated. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>
@@ -981,10 +981,10 @@ class AsyncPricingPlan:
         """<p> A list of the pricing plans that are associated with a pricing rule. </p>
 
         Args:
-            billing_period: <p> The pricing plan billing period for which associations will be listed. </p>
-            pricing_rule_arn: <p> The pricing rule Amazon Resource Name (ARN) for which associations will be listed. </p>
-            max_results: <p> The optional maximum number of pricing rule associations to retrieve. </p>
-            next_token: <p> The optional pagination token returned by a previous call. </p>
+            billing_period (str, optional): <p> The pricing plan billing period for which associations will be listed. </p>
+            pricing_rule_arn (str): <p> The pricing rule Amazon Resource Name (ARN) for which associations will be listed. </p>
+            max_results (int, optional): <p> The optional maximum number of pricing rule associations to retrieve. </p>
+            next_token (str, optional): <p> The optional pagination token returned by a previous call. </p>
 
         Raises:
             capo_billingconductor.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action. </p>

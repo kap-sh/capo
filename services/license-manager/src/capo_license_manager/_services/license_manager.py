@@ -336,7 +336,7 @@ class LicenseManagerClient:
         """<p>Accepts the specified grant.</p>
 
         Args:
-            grant_arn: <p>Amazon Resource Name (ARN) of the grant.</p>
+            grant_arn (str): <p>Amazon Resource Name (ARN) of the grant.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -388,8 +388,8 @@ class LicenseManagerClient:
         """<p>Checks in the specified license. Check in a license when it is no longer in use.</p>
 
         Args:
-            license_consumption_token: <p>License consumption token.</p>
-            beneficiary: <p>License beneficiary.</p>
+            license_consumption_token (str): <p>License consumption token.</p>
+            beneficiary (str, optional): <p>License beneficiary.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -450,12 +450,12 @@ class LicenseManagerClient:
         """<p>Checks out the specified license for offline use.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license. The license must use the borrow consumption configuration.</p>
-            entitlements: <p>License entitlements. Partial checkouts are not supported.</p>
-            digital_signature_method: <p>Digital signature method. The possible value is JSON Web Signature (JWS) algorithm PS384. For more information, see <a href="https://tools.ietf.org/html/rfc7518#section-3.5">RFC 7518 Digital Signature with RSASSA-PSS</a>.</p>
-            node_id: <p>Node ID.</p>
-            checkout_metadata: <p>Information about constraints.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license. The license must use the borrow consumption configuration.</p>
+            entitlements (list[capo_license_manager.types.entitlement_data.EntitlementData]): <p>License entitlements. Partial checkouts are not supported.</p>
+            digital_signature_method (capo_license_manager.types.digital_signature_method.DigitalSignatureMethod): <p>Digital signature method. The possible value is JSON Web Signature (JWS) algorithm PS384. For more information, see <a href="https://tools.ietf.org/html/rfc7518#section-3.5">RFC 7518 Digital Signature with RSASSA-PSS</a>.</p>
+            node_id (str, optional): <p>Node ID.</p>
+            checkout_metadata (list[capo_license_manager.types.metadata.Metadata], optional): <p>Information about constraints.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -523,13 +523,13 @@ class LicenseManagerClient:
         """<p>Checks out the specified license.</p> <note> <p>If the account that created the license is the same that is performing the check out, you must specify the account as the beneficiary.</p> </note>
 
         Args:
-            product_sku: <p>Product SKU.</p>
-            checkout_type: <p>Checkout type.</p>
-            key_fingerprint: <p>Key fingerprint identifying the license.</p>
-            entitlements: <p>License entitlements.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            beneficiary: <p>License beneficiary.</p>
-            node_id: <p>Node ID.</p>
+            product_sku (str): <p>Product SKU.</p>
+            checkout_type (capo_license_manager.types.checkout_type.CheckoutType): <p>Checkout type.</p>
+            key_fingerprint (str): <p>Key fingerprint identifying the license.</p>
+            entitlements (list[capo_license_manager.types.entitlement_data.EntitlementData]): <p>License entitlements.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            beneficiary (str, optional): <p>License beneficiary.</p>
+            node_id (str, optional): <p>Node ID.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -599,15 +599,15 @@ class LicenseManagerClient:
         """<p>Creates a grant for the specified license. A grant shares the use of license entitlements with a specific Amazon Web Services account, an organization, or an organizational unit (OU). For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager </a> in the <i> License Manager User Guide</i>.</p> <p>Set the type of grant with the <code>GrantType</code> field:</p> <ul> <li> <p> <code>BuyerGrant</code> - The default grant type, created by the seller when a customer subscribes to a product. The seller creates a license for the subscription and a buyer grant for the customer. With a buyer grant, the customer can use, consume, and distribute the license, according to the permissions the seller sets in the product contract.</p> </li> <li> <p> <code>DelegateGrant</code> - A delegate grant gives the grantee read-only visibility into the licenses and grants that you have distributed to buyers for a product. The grantee can monitor that activity on your behalf, and can also listen for the related Amazon EventBridge events. A delegate grant conveys no entitlement to use the licenses, and its only allowed operation is <code>ListReceivedLicenses</code>. You must create the delegate grant, and its license, from the same Amazon Web Services account that you used to create those buyer licenses and grants.</p> </li> </ul>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            grant_name: <p>Grant name.</p>
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
-            principals: <p>The grant principals. You can specify one of the following as an Amazon Resource Name (ARN):</p> <ul> <li> <p>An Amazon Web Services account, which includes only the account specified.</p> </li> </ul> <ul> <li> <p>An organizational unit (OU), which includes all accounts in the OU.</p> </li> </ul> <ul> <li> <p>An organization, which will include all accounts across your organization.</p> </li> </ul>
-            home_region: <p>Home Region of the grant.</p>
-            allowed_operations: <p>Allowed operations for the grant.</p>
-            tags: <p>Tags to add to the grant. For more information about tagging support in License Manager, see the <a href="https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html">TagResource</a> operation.</p>
-            grant_type: <p>The type of grant to create. For more information about each type, see the preceding description of this operation. Valid values:</p> <ul> <li> <p> <code>BuyerGrant</code> - The default grant type if you don't specify a value. Conveys the entitlement to use the license.</p> </li> <li> <p> <code>DelegateGrant</code> - Gives the grantee read-only visibility into the licenses and grants that you have distributed to buyers, with no entitlement to use them.</p> </li> </ul>
-            options: <p>The options for the grant: the status to set after creation, and how activating the grant affects other active grants for the same product.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            grant_name (str): <p>Grant name.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
+            principals (list[str]): <p>The grant principals. You can specify one of the following as an Amazon Resource Name (ARN):</p> <ul> <li> <p>An Amazon Web Services account, which includes only the account specified.</p> </li> </ul> <ul> <li> <p>An organizational unit (OU), which includes all accounts in the OU.</p> </li> </ul> <ul> <li> <p>An organization, which will include all accounts across your organization.</p> </li> </ul>
+            home_region (str): <p>Home Region of the grant.</p>
+            allowed_operations (list[capo_license_manager.types.allowed_operation.AllowedOperation]): <p>Allowed operations for the grant.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the grant. For more information about tagging support in License Manager, see the <a href="https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html">TagResource</a> operation.</p>
+            grant_type (capo_license_manager.types.grant_type.GrantType, optional): <p>The type of grant to create. For more information about each type, see the preceding description of this operation. Valid values:</p> <ul> <li> <p> <code>BuyerGrant</code> - The default grant type if you don't specify a value. Conveys the entitlement to use the license.</p> </li> <li> <p> <code>DelegateGrant</code> - Gives the grantee read-only visibility into the licenses and grants that you have distributed to buyers, with no entitlement to use them.</p> </li> </ul>
+            options (capo_license_manager.types.options.Options, optional): <p>The options for the grant: the status to set after creation, and how activating the grant affects other active grants for the same product.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -680,14 +680,14 @@ class LicenseManagerClient:
         """<p>Creates a new version of the specified grant. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager </a> in the <i> License Manager User Guide</i>.</p>
 
         Args:
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            grant_arn: <p>Amazon Resource Name (ARN) of the grant.</p>
-            grant_name: <p>Grant name.</p>
-            allowed_operations: <p>Allowed operations for the grant.</p>
-            status: <p>Grant status.</p>
-            status_reason: <p>Grant status reason.</p>
-            source_version: <p>Current version of the grant.</p>
-            options: <p>The options specified for the grant.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            grant_arn (str): <p>Amazon Resource Name (ARN) of the grant.</p>
+            grant_name (str, optional): <p>Grant name.</p>
+            allowed_operations (list[capo_license_manager.types.allowed_operation.AllowedOperation], optional): <p>Allowed operations for the grant.</p>
+            status (capo_license_manager.types.grant_status.GrantStatus, optional): <p>Grant status.</p>
+            status_reason (str, optional): <p>Grant status reason.</p>
+            source_version (str, optional): <p>Current version of the grant.</p>
+            options (capo_license_manager.types.options.Options, optional): <p>The options specified for the grant.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -764,18 +764,18 @@ class LicenseManagerClient:
         """<p>Creates a license.</p>
 
         Args:
-            license_name: <p>License name.</p>
-            product_name: <p>Product name.</p>
-            product_sku: <p>Product SKU.</p>
-            issuer: <p>License issuer.</p>
-            home_region: <p>Home Region for the license.</p>
-            validity: <p>Date and time range during which the license is valid, in ISO8601-UTC format.</p>
-            entitlements: <p>License entitlements.</p>
-            beneficiary: <p>License beneficiary.</p>
-            consumption_configuration: <p>Configuration for consumption of the license. Choose a provisional configuration for workloads running with continuous connectivity. Choose a borrow configuration for workloads with offline usage.</p>
-            license_metadata: <p>Information about the license.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            tags: <p>Tags to add to the license. For more information about tagging support in License Manager, see the <a href="https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html">TagResource</a> operation.</p>
+            license_name (str): <p>License name.</p>
+            product_name (str): <p>Product name.</p>
+            product_sku (str): <p>Product SKU.</p>
+            issuer (capo_license_manager.types.issuer.Issuer): <p>License issuer.</p>
+            home_region (str): <p>Home Region for the license.</p>
+            validity (capo_license_manager.types.datetime_range.DatetimeRange): <p>Date and time range during which the license is valid, in ISO8601-UTC format.</p>
+            entitlements (list[capo_license_manager.types.entitlement.Entitlement]): <p>License entitlements.</p>
+            beneficiary (str): <p>License beneficiary.</p>
+            consumption_configuration (capo_license_manager.types.consumption_configuration.ConsumptionConfiguration): <p>Configuration for consumption of the license. Choose a provisional configuration for workloads running with continuous connectivity. Choose a borrow configuration for workloads with offline usage.</p>
+            license_metadata (list[capo_license_manager.types.metadata.Metadata], optional): <p>Information about the license.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the license. For more information about tagging support in License Manager, see the <a href="https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html">TagResource</a> operation.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -849,13 +849,13 @@ class LicenseManagerClient:
         """<p>Creates a license asset group.</p>
 
         Args:
-            name: <p>License asset group name.</p>
-            description: <p>License asset group description.</p>
-            license_asset_group_configurations: <p>License asset group configurations.</p>
-            associated_license_asset_ruleset_ar_ns: <p>ARNs of associated license asset rulesets.</p>
-            properties: <p>License asset group properties.</p>
-            tags: <p>Tags to add to the license asset group.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>License asset group name.</p>
+            description (str, optional): <p>License asset group description.</p>
+            license_asset_group_configurations (list[capo_license_manager.types.license_asset_group_configuration.LicenseAssetGroupConfiguration]): <p>License asset group configurations.</p>
+            associated_license_asset_ruleset_ar_ns (list[str]): <p>ARNs of associated license asset rulesets.</p>
+            properties (list[capo_license_manager.types.license_asset_group_property.LicenseAssetGroupProperty], optional): <p>License asset group properties.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the license asset group.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -920,11 +920,11 @@ class LicenseManagerClient:
         """<p>Creates a license asset ruleset.</p>
 
         Args:
-            name: <p>License asset ruleset name.</p>
-            description: <p>License asset ruleset description.</p>
-            rules: <p>License asset rules.</p>
-            tags: <p>Tags to add to the license asset ruleset.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str): <p>License asset ruleset name.</p>
+            description (str, optional): <p>License asset ruleset description.</p>
+            rules (list[capo_license_manager.types.license_asset_rule.LicenseAssetRule]): <p>License asset rules.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the license asset ruleset.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -997,16 +997,16 @@ class LicenseManagerClient:
         """<p>Creates a license configuration.</p> <p>A license configuration is an abstraction of a customer license agreement that can be consumed and enforced by License Manager. Components include specifications for the license type (licensing by instance, socket, CPU, or vCPU), allowed tenancy (shared tenancy, Dedicated Instance, Dedicated Host, or all of these), license affinity to host (how long a license must be associated with a host), and the number of licenses purchased and used.</p>
 
         Args:
-            name: <p>Name of the license configuration.</p>
-            description: <p>Description of the license configuration.</p>
-            license_counting_type: <p>Dimension used to track the license inventory.</p>
-            license_count: <p>Number of licenses managed by the license configuration.</p>
-            license_count_hard_limit: <p>Indicates whether hard or soft license enforcement is used. Exceeding a hard limit blocks the launch of new instances.</p>
-            license_rules: <p>License rules. The syntax is #name=value (for example, #allowedTenancy=EC2-DedicatedHost). The available rules vary by dimension, as follows.</p> <ul> <li> <p> <code>Cores</code> dimension: <code>allowedTenancy</code> | <code>licenseAffinityToHost</code> | <code>maximumCores</code> | <code>minimumCores</code> </p> </li> <li> <p> <code>Instances</code> dimension: <code>allowedTenancy</code> | <code>maximumVcpus</code> | <code>minimumVcpus</code> </p> </li> <li> <p> <code>Sockets</code> dimension: <code>allowedTenancy</code> | <code>licenseAffinityToHost</code> | <code>maximumSockets</code> | <code>minimumSockets</code> </p> </li> <li> <p> <code>vCPUs</code> dimension: <code>allowedTenancy</code> | <code>honorVcpuOptimization</code> | <code>maximumVcpus</code> | <code>minimumVcpus</code> </p> </li> </ul> <p>The unit for <code>licenseAffinityToHost</code> is days and the range is 1 to 180. The possible values for <code>allowedTenancy</code> are <code>EC2-Default</code>, <code>EC2-DedicatedHost</code>, and <code>EC2-DedicatedInstance</code>. The possible values for <code>honorVcpuOptimization</code> are <code>True</code> and <code>False</code>.</p>
-            tags: <p>Tags to add to the license configuration.</p>
-            disassociate_when_not_found: <p>When true, disassociates a resource when software is uninstalled.</p>
-            product_information_list: <p>Product information.</p>
-            license_expiry: <p>License configuration expiry.</p>
+            name (str): <p>Name of the license configuration.</p>
+            description (str, optional): <p>Description of the license configuration.</p>
+            license_counting_type (capo_license_manager.types.license_counting_type.LicenseCountingType): <p>Dimension used to track the license inventory.</p>
+            license_count (int, optional): <p>Number of licenses managed by the license configuration.</p>
+            license_count_hard_limit (bool, optional): <p>Indicates whether hard or soft license enforcement is used. Exceeding a hard limit blocks the launch of new instances.</p>
+            license_rules (list[str], optional): <p>License rules. The syntax is #name=value (for example, #allowedTenancy=EC2-DedicatedHost). The available rules vary by dimension, as follows.</p> <ul> <li> <p> <code>Cores</code> dimension: <code>allowedTenancy</code> | <code>licenseAffinityToHost</code> | <code>maximumCores</code> | <code>minimumCores</code> </p> </li> <li> <p> <code>Instances</code> dimension: <code>allowedTenancy</code> | <code>maximumVcpus</code> | <code>minimumVcpus</code> </p> </li> <li> <p> <code>Sockets</code> dimension: <code>allowedTenancy</code> | <code>licenseAffinityToHost</code> | <code>maximumSockets</code> | <code>minimumSockets</code> </p> </li> <li> <p> <code>vCPUs</code> dimension: <code>allowedTenancy</code> | <code>honorVcpuOptimization</code> | <code>maximumVcpus</code> | <code>minimumVcpus</code> </p> </li> </ul> <p>The unit for <code>licenseAffinityToHost</code> is days and the range is 1 to 180. The possible values for <code>allowedTenancy</code> are <code>EC2-Default</code>, <code>EC2-DedicatedHost</code>, and <code>EC2-DedicatedInstance</code>. The possible values for <code>honorVcpuOptimization</code> are <code>True</code> and <code>False</code>.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the license configuration.</p>
+            disassociate_when_not_found (bool, optional): <p>When true, disassociates a resource when software is uninstalled.</p>
+            product_information_list (list[capo_license_manager.types.product_information.ProductInformation], optional): <p>Product information.</p>
+            license_expiry (int, optional): <p>License configuration expiry.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1075,9 +1075,9 @@ class LicenseManagerClient:
         """<p>Creates a new license conversion task.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of the resource you are converting the license type for.</p>
-            source_license_context: <p>Information that identifies the license type you are converting from. For the structure of the source license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i> License Manager User Guide</i>.</p>
-            destination_license_context: <p>Information that identifies the license type you are converting to. For the structure of the destination license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i> License Manager User Guide</i>.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of the resource you are converting the license type for.</p>
+            source_license_context (capo_license_manager.types.license_conversion_context.LicenseConversionContext): <p>Information that identifies the license type you are converting from. For the structure of the source license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i> License Manager User Guide</i>.</p>
+            destination_license_context (capo_license_manager.types.license_conversion_context.LicenseConversionContext): <p>Information that identifies the license type you are converting to. For the structure of the destination license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i> License Manager User Guide</i>.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1135,13 +1135,13 @@ class LicenseManagerClient:
         """<p>Creates a report generator.</p>
 
         Args:
-            report_generator_name: <p>Name of the report generator.</p>
-            type: <p>Type of reports to generate. The following report types an be generated:</p> <ul> <li> <p>License configuration report - Reports the number and details of consumed licenses for a license configuration.</p> </li> <li> <p>Resource report - Reports the tracked licenses and resource consumption for a license configuration.</p> </li> </ul>
-            report_context: <p>Defines the type of license configuration the report generator tracks.</p>
-            report_frequency: <p>Frequency by which reports are generated. Reports can be generated daily, monthly, or weekly.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            description: <p>Description of the report generator.</p>
-            tags: <p>Tags to add to the report generator.</p>
+            report_generator_name (str): <p>Name of the report generator.</p>
+            type (list[capo_license_manager.types.report_type.ReportType]): <p>Type of reports to generate. The following report types an be generated:</p> <ul> <li> <p>License configuration report - Reports the number and details of consumed licenses for a license configuration.</p> </li> <li> <p>Resource report - Reports the tracked licenses and resource consumption for a license configuration.</p> </li> </ul>
+            report_context (capo_license_manager.types.report_context.ReportContext): <p>Defines the type of license configuration the report generator tracks.</p>
+            report_frequency (capo_license_manager.types.report_frequency.ReportFrequency): <p>Frequency by which reports are generated. Reports can be generated daily, monthly, or weekly.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>Description of the report generator.</p>
+            tags (list[capo_license_manager.types.tag.Tag], optional): <p>Tags to add to the report generator.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1215,19 +1215,19 @@ class LicenseManagerClient:
         """<p>Creates a new version of the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
-            license_name: <p>License name.</p>
-            product_name: <p>Product name.</p>
-            issuer: <p>License issuer.</p>
-            home_region: <p>Home Region of the license.</p>
-            validity: <p>Date and time range during which the license is valid, in ISO8601-UTC format.</p>
-            license_metadata: <p>Information about the license.</p>
-            entitlements: <p>License entitlements.</p>
-            consumption_configuration: <p>Configuration for consumption of the license. Choose a provisional configuration for workloads running with continuous connectivity. Choose a borrow configuration for workloads with offline usage.</p>
-            status: <p>License status.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            source_version: <p>Current version of the license.</p>
-            reset_usage: <p>Specifies whether to reset the license usage for the new license version. If you don't specify a value, the license usage is not reset.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
+            license_name (str): <p>License name.</p>
+            product_name (str): <p>Product name.</p>
+            issuer (capo_license_manager.types.issuer.Issuer): <p>License issuer.</p>
+            home_region (str): <p>Home Region of the license.</p>
+            validity (capo_license_manager.types.datetime_range.DatetimeRange): <p>Date and time range during which the license is valid, in ISO8601-UTC format.</p>
+            license_metadata (list[capo_license_manager.types.metadata.Metadata], optional): <p>Information about the license.</p>
+            entitlements (list[capo_license_manager.types.entitlement.Entitlement]): <p>License entitlements.</p>
+            consumption_configuration (capo_license_manager.types.consumption_configuration.ConsumptionConfiguration): <p>Configuration for consumption of the license. Choose a provisional configuration for workloads running with continuous connectivity. Choose a borrow configuration for workloads with offline usage.</p>
+            status (capo_license_manager.types.license_status.LicenseStatus): <p>License status.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            source_version (str, optional): <p>Current version of the license.</p>
+            reset_usage (bool, optional): <p>Specifies whether to reset the license usage for the new license version. If you don't specify a value, the license usage is not reset.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1302,11 +1302,11 @@ class LicenseManagerClient:
         """<p>Creates a long-lived token.</p> <p>A refresh token is a JWT token used to get an access token. With an access token, you can call AssumeRoleWithWebIdentity to get role credentials that you can use to call License Manager to manage the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license. The ARN is mapped to the aud claim of the JWT token.</p>
-            role_arns: <p>Amazon Resource Name (ARN) of the IAM roles to embed in the token. License Manager does not check whether the roles are in use.</p>
-            expiration_in_days: <p>Token expiration, in days, counted from token creation. The default is 365 days.</p>
-            token_properties: <p>Data specified by the caller to be included in the JWT token. The data is mapped to the amr claim of the JWT token.</p>
-            client_token: <p>Idempotency token, valid for 10 minutes.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license. The ARN is mapped to the aud claim of the JWT token.</p>
+            role_arns (list[str], optional): <p>Amazon Resource Name (ARN) of the IAM roles to embed in the token. License Manager does not check whether the roles are in use.</p>
+            expiration_in_days (int, optional): <p>Token expiration, in days, counted from token creation. The default is 365 days.</p>
+            token_properties (list[str], optional): <p>Data specified by the caller to be included in the JWT token. The data is mapped to the amr claim of the JWT token.</p>
+            client_token (str): <p>Idempotency token, valid for 10 minutes.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1369,9 +1369,9 @@ class LicenseManagerClient:
         """<p>Deletes the specified grant.</p>
 
         Args:
-            grant_arn: <p>Amazon Resource Name (ARN) of the grant.</p>
-            status_reason: <p>The Status reason for the delete request.</p>
-            version: <p>Current version of the grant.</p>
+            grant_arn (str): <p>Amazon Resource Name (ARN) of the grant.</p>
+            status_reason (str, optional): <p>The Status reason for the delete request.</p>
+            version (str): <p>Current version of the grant.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1426,8 +1426,8 @@ class LicenseManagerClient:
         """<p>Deletes the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
-            source_version: <p>Current version of the license.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
+            source_version (str): <p>Current version of the license.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1480,7 +1480,7 @@ class LicenseManagerClient:
         """<p>Deletes a license asset group.</p>
 
         Args:
-            license_asset_group_arn: <p>Amazon Resource Name (ARN) of the license asset group.</p>
+            license_asset_group_arn (str): <p>Amazon Resource Name (ARN) of the license asset group.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1530,7 +1530,7 @@ class LicenseManagerClient:
         """<p>Deletes a license asset ruleset.</p>
 
         Args:
-            license_asset_ruleset_arn: <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
+            license_asset_ruleset_arn (str): <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1580,7 +1580,7 @@ class LicenseManagerClient:
         """<p>Deletes the specified license configuration.</p> <p>You cannot delete a license configuration that is in use.</p>
 
         Args:
-            license_configuration_arn: <p>ID of the license configuration.</p>
+            license_configuration_arn (str): <p>ID of the license configuration.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1629,7 +1629,7 @@ class LicenseManagerClient:
         """<p>Deletes the specified report generator.</p> <p>This action deletes the report generator, which stops it from generating future reports. The action cannot be reversed. It has no effect on the previous reports from this generator.</p>
 
         Args:
-            license_manager_report_generator_arn: <p>Amazon Resource Name (ARN) of the report generator to be deleted.</p>
+            license_manager_report_generator_arn (str): <p>Amazon Resource Name (ARN) of the report generator to be deleted.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1681,7 +1681,7 @@ class LicenseManagerClient:
         """<p>Deletes the specified token. Must be called in the license home Region.</p>
 
         Args:
-            token_id: <p>Token ID.</p>
+            token_id (str): <p>Token ID.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1733,8 +1733,8 @@ class LicenseManagerClient:
         """<p>Extends the expiration date for license consumption.</p>
 
         Args:
-            license_consumption_token: <p>License consumption token.</p>
-            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request. Provides an error response if you do not have the required permissions.</p>
+            license_consumption_token (str): <p>License consumption token.</p>
+            dry_run (bool, optional): <p>Checks whether you have the required permissions for the action, without actually making the request. Provides an error response if you do not have the required permissions.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1790,8 +1790,8 @@ class LicenseManagerClient:
         """<p>Gets a temporary access token to use with AssumeRoleWithWebIdentity. Access tokens are valid for one hour.</p>
 
         Args:
-            token: <p>Refresh token, encoded as a JWT token.</p>
-            token_properties: <p>Token properties to validate against those present in the JWT token.</p>
+            token (str): <p>Refresh token, encoded as a JWT token.</p>
+            token_properties (list[str], optional): <p>Token properties to validate against those present in the JWT token.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1843,8 +1843,8 @@ class LicenseManagerClient:
         """<p>Gets detailed information about the specified grant.</p>
 
         Args:
-            grant_arn: <p>Amazon Resource Name (ARN) of the grant.</p>
-            version: <p>Grant version.</p>
+            grant_arn (str): <p>Amazon Resource Name (ARN) of the grant.</p>
+            version (str, optional): <p>Grant version.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1898,8 +1898,8 @@ class LicenseManagerClient:
         """<p>Gets detailed information about the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
-            version: <p>License version.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
+            version (str, optional): <p>License version.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -1951,7 +1951,7 @@ class LicenseManagerClient:
         """<p>Gets a license asset group.</p>
 
         Args:
-            license_asset_group_arn: <p>Amazon Resource Name (ARN) of the license asset group.</p>
+            license_asset_group_arn (str): <p>Amazon Resource Name (ARN) of the license asset group.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2001,7 +2001,7 @@ class LicenseManagerClient:
         """<p>Gets a license asset ruleset.</p>
 
         Args:
-            license_asset_ruleset_arn: <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
+            license_asset_ruleset_arn (str): <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2051,7 +2051,7 @@ class LicenseManagerClient:
         """<p>Gets detailed information about the specified license configuration.</p>
 
         Args:
-            license_configuration_arn: <p>Amazon Resource Name (ARN) of the license configuration.</p>
+            license_configuration_arn (str): <p>Amazon Resource Name (ARN) of the license configuration.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2100,7 +2100,7 @@ class LicenseManagerClient:
         """<p>Gets information about the specified license type conversion task.</p>
 
         Args:
-            license_conversion_task_id: <p>ID of the license type conversion task to retrieve information on.</p>
+            license_conversion_task_id (str): <p>ID of the license type conversion task to retrieve information on.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2149,7 +2149,7 @@ class LicenseManagerClient:
         """<p>Gets information about the specified report generator.</p>
 
         Args:
-            license_manager_report_generator_arn: <p>Amazon Resource Name (ARN) of the report generator.</p>
+            license_manager_report_generator_arn (str): <p>Amazon Resource Name (ARN) of the report generator.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2203,7 +2203,7 @@ class LicenseManagerClient:
         """<p>Gets detailed information about the usage of the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2298,10 +2298,10 @@ class LicenseManagerClient:
         """<p>Lists assets for a license asset group.</p>
 
         Args:
-            license_asset_group_arn: <p>Amazon Resource Name (ARN) of the license asset group.</p>
-            asset_type: <p>Asset type. The possible values are <code>Instance</code> | <code>License</code> | <code>LicenseConfiguration</code>.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            license_asset_group_arn (str): <p>Amazon Resource Name (ARN) of the license asset group.</p>
+            asset_type (str): <p>Asset type. The possible values are <code>Instance</code> | <code>License</code> | <code>LicenseConfiguration</code>.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2360,9 +2360,9 @@ class LicenseManagerClient:
         """<p>Lists the resource associations for the specified license configuration.</p> <p>Resource associations need not consume licenses from a license configuration. For example, an AMI or a stopped instance might not consume a license (depending on the license rules).</p>
 
         Args:
-            license_configuration_arn: <p>Amazon Resource Name (ARN) of a license configuration.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            license_configuration_arn (str): <p>Amazon Resource Name (ARN) of a license configuration.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2422,10 +2422,10 @@ class LicenseManagerClient:
         """<p>Lists the grants distributed for the specified license.</p>
 
         Args:
-            grant_arns: <p>Amazon Resource Names (ARNs) of the grants.</p>
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>LicenseArn</code> </p> </li> <li> <p> <code>GrantStatus</code> </p> </li> <li> <p> <code>GranteePrincipalARN</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>LicenseIssuerName</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            grant_arns (list[str], optional): <p>Amazon Resource Names (ARNs) of the grants.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>LicenseArn</code> </p> </li> <li> <p> <code>GrantStatus</code> </p> </li> <li> <p> <code>GranteePrincipalARN</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>LicenseIssuerName</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2486,9 +2486,9 @@ class LicenseManagerClient:
         """<p>Lists the license configuration operations that failed.</p>
 
         Args:
-            license_configuration_arn: <p>Amazon Resource Name of the license configuration.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            license_configuration_arn (str): <p>Amazon Resource Name of the license configuration.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2546,9 +2546,9 @@ class LicenseManagerClient:
         """<p>Lists license asset groups.</p>
 
         Args:
-            filters: <p>Filters to scope the results. Following filters are supported</p> <ul> <li> <p> <code>LicenseAssetRulesetArn</code> </p> </li> </ul>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. Following filters are supported</p> <ul> <li> <p> <code>LicenseAssetRulesetArn</code> </p> </li> </ul>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2609,10 +2609,10 @@ class LicenseManagerClient:
         """<p>Lists license asset rulesets.</p>
 
         Args:
-            filters: <p>Filters to scope the results. Following filters are supported</p> <ul> <li> <p> <code>Name</code> </p> </li> </ul>
-            show_aws_managed_license_asset_rulesets: <p>Specifies whether to show License Manager managed license asset rulesets.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. Following filters are supported</p> <ul> <li> <p> <code>Name</code> </p> </li> </ul>
+            show_aws_managed_license_asset_rulesets (bool, optional): <p>Specifies whether to show License Manager managed license asset rulesets.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2677,10 +2677,10 @@ class LicenseManagerClient:
         """<p>Lists the license configurations for your account.</p>
 
         Args:
-            license_configuration_arns: <p>Amazon Resource Names (ARN) of the license configurations.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
-            filters: <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>licenseCountingType</code> - The dimension for which licenses are counted. Possible values are <code>vCPU</code> | <code>Instance</code> | <code>Core</code> | <code>Socket</code>.</p> </li> <li> <p> <code>enforceLicenseCount</code> - A Boolean value that indicates whether hard license enforcement is used.</p> </li> <li> <p> <code>usagelimitExceeded</code> - A Boolean value that indicates whether the available licenses have been exceeded.</p> </li> </ul>
+            license_configuration_arns (list[str], optional): <p>Amazon Resource Names (ARN) of the license configurations.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>licenseCountingType</code> - The dimension for which licenses are counted. Possible values are <code>vCPU</code> | <code>Instance</code> | <code>Core</code> | <code>Socket</code>.</p> </li> <li> <p> <code>enforceLicenseCount</code> - A Boolean value that indicates whether hard license enforcement is used.</p> </li> <li> <p> <code>usagelimitExceeded</code> - A Boolean value that indicates whether the available licenses have been exceeded.</p> </li> </ul>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2743,10 +2743,10 @@ class LicenseManagerClient:
         """<p>Lists license configurations for an organization.</p>
 
         Args:
-            license_configuration_arns: <p>License configuration ARNs.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
-            filters: <p>Filters to scope the results.</p>
+            license_configuration_arns (list[str], optional): <p>License configuration ARNs.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2807,9 +2807,9 @@ class LicenseManagerClient:
         """<p>Lists the license type conversion tasks for your account.</p>
 
         Args:
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            filters: <p> Filters to scope the results. Valid filters are <code>ResourceArns</code> and <code>Status</code>. </p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p> Filters to scope the results. Valid filters are <code>ResourceArns</code> and <code>Status</code>. </p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2866,9 +2866,9 @@ class LicenseManagerClient:
         """<p>Lists the report generators for your account.</p>
 
         Args:
-            filters: <p>Filters to scope the results. The following filters are supported: </p> <ul> <li> <p> <code>LicenseConfigurationArn</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported: </p> <ul> <li> <p> <code>LicenseConfigurationArn</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2929,10 +2929,10 @@ class LicenseManagerClient:
         """<p>Lists the licenses for your account.</p>
 
         Args:
-            license_arns: <p>Amazon Resource Names (ARNs) of the licenses.</p>
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>Beneficiary</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>Fingerprint</code> </p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            license_arns (list[str], optional): <p>Amazon Resource Names (ARNs) of the licenses.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>Beneficiary</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>Fingerprint</code> </p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -2992,9 +2992,9 @@ class LicenseManagerClient:
         """<p>Describes the license configurations for the specified resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of a resource that has an associated license configuration.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of a resource that has an associated license configuration.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3051,9 +3051,9 @@ class LicenseManagerClient:
         """<p>Lists all versions of the specified license.</p>
 
         Args:
-            license_arn: <p>Amazon Resource Name (ARN) of the license.</p>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            license_arn (str): <p>Amazon Resource Name (ARN) of the license.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3111,10 +3111,10 @@ class LicenseManagerClient:
         """<p>Lists grants that are received. Received grants are grants created while specifying the recipient as this Amazon Web Services account, your organization, or an organizational unit (OU) to which this member account belongs.</p>
 
         Args:
-            grant_arns: <p>Amazon Resource Names (ARNs) of the grants.</p>
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>LicenseIssuerName</code> </p> </li> <li> <p> <code>LicenseArn</code> </p> </li> <li> <p> <code>GrantStatus</code> </p> </li> <li> <p> <code>GranterAccountId</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            grant_arns (list[str], optional): <p>Amazon Resource Names (ARNs) of the grants.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>LicenseIssuerName</code> </p> </li> <li> <p> <code>LicenseArn</code> </p> </li> <li> <p> <code>GrantStatus</code> </p> </li> <li> <p> <code>GranterAccountId</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3176,10 +3176,10 @@ class LicenseManagerClient:
         """<p>Lists the grants received for all accounts in the organization.</p>
 
         Args:
-            license_arn: <p>The Amazon Resource Name (ARN) of the received license.</p>
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ParentArn</code> </p> </li> <li> <p> <code>GranteePrincipalArn</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            license_arn (str): <p>The Amazon Resource Name (ARN) of the received license.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ParentArn</code> </p> </li> <li> <p> <code>GranteePrincipalArn</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3241,10 +3241,10 @@ class LicenseManagerClient:
         """<p>Lists received licenses.</p>
 
         Args:
-            license_arns: <p>Amazon Resource Names (ARNs) of the licenses.</p>
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Fingerprint</code> </p> </li> <li> <p> <code>IssuerName</code> </p> </li> <li> <p> <code>Beneficiary</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            license_arns (list[str], optional): <p>Amazon Resource Names (ARNs) of the licenses.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>ProductSKU</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Fingerprint</code> </p> </li> <li> <p> <code>IssuerName</code> </p> </li> <li> <p> <code>Beneficiary</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3305,9 +3305,9 @@ class LicenseManagerClient:
         """<p>Lists the licenses received for all accounts in the organization.</p>
 
         Args:
-            filters: <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>Beneficiary</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters are supported:</p> <ul> <li> <p> <code>Beneficiary</code> </p> </li> <li> <p> <code>ProductSKU</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3368,9 +3368,9 @@ class LicenseManagerClient:
         """<p>Lists resources managed using Systems Manager inventory.</p>
 
         Args:
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
-            filters: <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>account_id</code> - The ID of the Amazon Web Services account that owns the resource. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>.</p> </li> <li> <p> <code>application_name</code> - The name of the application. Logical operators are <code>EQUALS</code> | <code>BEGINS_WITH</code>.</p> </li> <li> <p> <code>license_included</code> - The type of license included. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>. Possible values are <code>sql-server-enterprise</code> | <code>sql-server-standard</code> | <code>sql-server-web</code> | <code>windows-server-datacenter</code>.</p> </li> <li> <p> <code>platform</code> - The platform of the resource. Logical operators are <code>EQUALS</code> | <code>BEGINS_WITH</code>.</p> </li> <li> <p> <code>resource_id</code> - The ID of the resource. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>.</p> </li> <li> <p> <code>tag:&lt;key&gt;</code> - The key/value combination of a tag assigned to the resource. Logical operators are <code>EQUALS</code> (single account) or <code>EQUALS</code> | <code>NOT_EQUALS</code> (cross account).</p> </li> </ul>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.inventory_filter.InventoryFilter], optional): <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>account_id</code> - The ID of the Amazon Web Services account that owns the resource. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>.</p> </li> <li> <p> <code>application_name</code> - The name of the application. Logical operators are <code>EQUALS</code> | <code>BEGINS_WITH</code>.</p> </li> <li> <p> <code>license_included</code> - The type of license included. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>. Possible values are <code>sql-server-enterprise</code> | <code>sql-server-standard</code> | <code>sql-server-web</code> | <code>windows-server-datacenter</code>.</p> </li> <li> <p> <code>platform</code> - The platform of the resource. Logical operators are <code>EQUALS</code> | <code>BEGINS_WITH</code>.</p> </li> <li> <p> <code>resource_id</code> - The ID of the resource. Logical operators are <code>EQUALS</code> | <code>NOT_EQUALS</code>.</p> </li> <li> <p> <code>tag:&lt;key&gt;</code> - The key/value combination of a tag assigned to the resource. Logical operators are <code>EQUALS</code> (single account) or <code>EQUALS</code> | <code>NOT_EQUALS</code> (cross account).</p> </li> </ul>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3425,7 +3425,7 @@ class LicenseManagerClient:
         """<p>Lists the tags for the specified resource. For more information about tagging support in License Manager, see the <a href="https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html">TagResource</a> operation.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of the resource.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of the resource.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3480,10 +3480,10 @@ class LicenseManagerClient:
         """<p>Lists your tokens.</p>
 
         Args:
-            token_ids: <p>Token IDs.</p>
-            filters: <p>Filters to scope the results. The following filter is supported:</p> <ul> <li> <p> <code>LicenseArns</code> </p> </li> </ul>
-            next_token: <p>Token for the next set of results.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
+            token_ids (list[str], optional): <p>Token IDs.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filter is supported:</p> <ul> <li> <p> <code>LicenseArns</code> </p> </li> </ul>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3543,10 +3543,10 @@ class LicenseManagerClient:
         """<p>Lists all license usage records for a license configuration, displaying license consumption details by resource at a selected point in time. Use this action to audit the current license consumption for any license inventory and configuration.</p>
 
         Args:
-            license_configuration_arn: <p>Amazon Resource Name (ARN) of the license configuration.</p>
-            max_results: <p>Maximum number of results to return in a single call.</p>
-            next_token: <p>Token for the next set of results.</p>
-            filters: <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>resourceArn</code> - The ARN of the license configuration resource.</p> </li> <li> <p> <code>resourceType</code> - The resource type (<code>EC2_INSTANCE</code> | <code>EC2_HOST</code> | <code>EC2_AMI</code> | <code>SYSTEMS_MANAGER_MANAGED_INSTANCE</code>).</p> </li> <li> <p> <code>resourceAccount</code> - The ID of the account that owns the resource.</p> </li> </ul>
+            license_configuration_arn (str): <p>Amazon Resource Name (ARN) of the license configuration.</p>
+            max_results (int, optional): <p>Maximum number of results to return in a single call.</p>
+            next_token (str, optional): <p>Token for the next set of results.</p>
+            filters (list[capo_license_manager.types.filter.Filter], optional): <p>Filters to scope the results. The following filters and logical operators are supported:</p> <ul> <li> <p> <code>resourceArn</code> - The ARN of the license configuration resource.</p> </li> <li> <p> <code>resourceType</code> - The resource type (<code>EC2_INSTANCE</code> | <code>EC2_HOST</code> | <code>EC2_AMI</code> | <code>SYSTEMS_MANAGER_MANAGED_INSTANCE</code>).</p> </li> <li> <p> <code>resourceAccount</code> - The ID of the account that owns the resource.</p> </li> </ul>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3602,7 +3602,7 @@ class LicenseManagerClient:
         """<p>Rejects the specified grant.</p>
 
         Args:
-            grant_arn: <p>Amazon Resource Name (ARN) of the grant.</p>
+            grant_arn (str): <p>Amazon Resource Name (ARN) of the grant.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3654,8 +3654,8 @@ class LicenseManagerClient:
         """<p>Adds the specified tags to the specified resource. The following resources support tagging in License Manager:</p> <ul> <li> <p>Licenses</p> </li> <li> <p>Grants</p> </li> <li> <p>License configurations</p> </li> <li> <p>Report generators</p> </li> </ul>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of the resource. The following examples provide an example ARN for each supported resource in License Manager:</p> <ul> <li> <p>Licenses - <code>arn:aws:license-manager::111122223333:license:l-EXAMPLE2da7646d6861033667f20e895</code> </p> </li> <li> <p>Grants - <code>arn:aws:license-manager::111122223333:grant:g-EXAMPLE7b19f4a0ab73679b0beb52707</code> </p> </li> <li> <p>License configurations - <code>arn:aws:license-manager:us-east-1:111122223333:license-configuration:lic-EXAMPLE6a788d4c8acd4264ff0ecf2ed2d</code> </p> </li> <li> <p>Report generators - <code>arn:aws:license-manager:us-east-1:111122223333:report-generator:r-EXAMPLE825b4a4f8fe5a3e0c88824e5fc6</code> </p> </li> </ul>
-            tags: <p>One or more tags.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of the resource. The following examples provide an example ARN for each supported resource in License Manager:</p> <ul> <li> <p>Licenses - <code>arn:aws:license-manager::111122223333:license:l-EXAMPLE2da7646d6861033667f20e895</code> </p> </li> <li> <p>Grants - <code>arn:aws:license-manager::111122223333:grant:g-EXAMPLE7b19f4a0ab73679b0beb52707</code> </p> </li> <li> <p>License configurations - <code>arn:aws:license-manager:us-east-1:111122223333:license-configuration:lic-EXAMPLE6a788d4c8acd4264ff0ecf2ed2d</code> </p> </li> <li> <p>Report generators - <code>arn:aws:license-manager:us-east-1:111122223333:report-generator:r-EXAMPLE825b4a4f8fe5a3e0c88824e5fc6</code> </p> </li> </ul>
+            tags (list[capo_license_manager.types.tag.Tag]): <p>One or more tags.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3707,8 +3707,8 @@ class LicenseManagerClient:
         """<p>Removes the specified tags from the specified resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of the resource.</p>
-            tag_keys: <p>Keys identifying the tags to remove.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of the resource.</p>
+            tag_keys (list[str]): <p>Keys identifying the tags to remove.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3776,14 +3776,14 @@ class LicenseManagerClient:
         """<p>Updates a license asset group.</p>
 
         Args:
-            name: <p>License asset group name.</p>
-            description: <p>License asset group description.</p>
-            license_asset_group_configurations: <p>License asset group configurations.</p>
-            associated_license_asset_ruleset_ar_ns: <p>ARNs of associated license asset rulesets.</p>
-            properties: <p>License asset group properties.</p>
-            license_asset_group_arn: <p>Amazon Resource Name (ARN) of the license asset group.</p>
-            status: <p>License asset group status. The possible values are <code>ACTIVE</code> | <code>DISABLED</code>.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str, optional): <p>License asset group name.</p>
+            description (str, optional): <p>License asset group description.</p>
+            license_asset_group_configurations (list[capo_license_manager.types.license_asset_group_configuration.LicenseAssetGroupConfiguration], optional): <p>License asset group configurations.</p>
+            associated_license_asset_ruleset_ar_ns (list[str]): <p>ARNs of associated license asset rulesets.</p>
+            properties (list[capo_license_manager.types.license_asset_group_property.LicenseAssetGroupProperty], optional): <p>License asset group properties.</p>
+            license_asset_group_arn (str): <p>Amazon Resource Name (ARN) of the license asset group.</p>
+            status (capo_license_manager.types.license_asset_group_status.LicenseAssetGroupStatus, optional): <p>License asset group status. The possible values are <code>ACTIVE</code> | <code>DISABLED</code>.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3855,11 +3855,11 @@ class LicenseManagerClient:
         """<p>Updates a license asset ruleset.</p>
 
         Args:
-            name: <p>License asset ruleset name.</p>
-            description: <p>License asset ruleset description.</p>
-            rules: <p>License asset rules.</p>
-            license_asset_ruleset_arn: <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            name (str, optional): <p>License asset ruleset name.</p>
+            description (str, optional): <p>License asset ruleset description.</p>
+            rules (list[capo_license_manager.types.license_asset_rule.LicenseAssetRule]): <p>License asset rules.</p>
+            license_asset_ruleset_arn (str): <p>Amazon Resource Name (ARN) of the license asset ruleset.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -3934,16 +3934,16 @@ class LicenseManagerClient:
         """<p>Modifies the attributes of an existing license configuration.</p>
 
         Args:
-            license_configuration_arn: <p>Amazon Resource Name (ARN) of the license configuration.</p>
-            license_configuration_status: <p>New status of the license configuration.</p>
-            license_rules: <p>New license rule. The only rule that you can add after you create a license configuration is licenseAffinityToHost.</p>
-            license_count: <p>New number of licenses managed by the license configuration.</p>
-            license_count_hard_limit: <p>New hard limit of the number of available licenses.</p>
-            name: <p>New name of the license configuration.</p>
-            description: <p>New description of the license configuration.</p>
-            product_information_list: <p>New product information.</p>
-            disassociate_when_not_found: <p>When true, disassociates a resource when software is uninstalled.</p>
-            license_expiry: <p>License configuration expiry time.</p>
+            license_configuration_arn (str): <p>Amazon Resource Name (ARN) of the license configuration.</p>
+            license_configuration_status (capo_license_manager.types.license_configuration_status.LicenseConfigurationStatus, optional): <p>New status of the license configuration.</p>
+            license_rules (list[str], optional): <p>New license rule. The only rule that you can add after you create a license configuration is licenseAffinityToHost.</p>
+            license_count (int, optional): <p>New number of licenses managed by the license configuration.</p>
+            license_count_hard_limit (bool, optional): <p>New hard limit of the number of available licenses.</p>
+            name (str, optional): <p>New name of the license configuration.</p>
+            description (str, optional): <p>New description of the license configuration.</p>
+            product_information_list (list[capo_license_manager.types.product_information.ProductInformation], optional): <p>New product information.</p>
+            disassociate_when_not_found (bool, optional): <p>When true, disassociates a resource when software is uninstalled.</p>
+            license_expiry (int, optional): <p>License configuration expiry time.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -4018,13 +4018,13 @@ class LicenseManagerClient:
         """<p>Updates a report generator.</p> <p>After you make changes to a report generator, it starts generating new reports within 60 minutes of being updated.</p>
 
         Args:
-            license_manager_report_generator_arn: <p>Amazon Resource Name (ARN) of the report generator to update.</p>
-            report_generator_name: <p>Name of the report generator.</p>
-            type: <p>Type of reports to generate. The following report types are supported:</p> <ul> <li> <p>License configuration report - Reports the number and details of consumed licenses for a license configuration.</p> </li> <li> <p>Resource report - Reports the tracked licenses and resource consumption for a license configuration.</p> </li> </ul>
-            report_context: <p>The report context.</p>
-            report_frequency: <p>Frequency by which reports are generated.</p>
-            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-            description: <p>Description of the report generator.</p>
+            license_manager_report_generator_arn (str): <p>Amazon Resource Name (ARN) of the report generator to update.</p>
+            report_generator_name (str): <p>Name of the report generator.</p>
+            type (list[capo_license_manager.types.report_type.ReportType]): <p>Type of reports to generate. The following report types are supported:</p> <ul> <li> <p>License configuration report - Reports the number and details of consumed licenses for a license configuration.</p> </li> <li> <p>Resource report - Reports the tracked licenses and resource consumption for a license configuration.</p> </li> </ul>
+            report_context (capo_license_manager.types.report_context.ReportContext): <p>The report context.</p>
+            report_frequency (capo_license_manager.types.report_frequency.ReportFrequency): <p>Frequency by which reports are generated.</p>
+            client_token (str): <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            description (str, optional): <p>Description of the report generator.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -4089,9 +4089,9 @@ class LicenseManagerClient:
         """<p>Adds or removes the specified license configurations for the specified Amazon Web Services resource.</p> <p>You can update the license specifications of AMIs, instances, and hosts. You cannot update the license specifications for launch templates and CloudFormation templates, as they send license configurations to the operation that creates the resource.</p>
 
         Args:
-            resource_arn: <p>Amazon Resource Name (ARN) of the Amazon Web Services resource.</p>
-            add_license_specifications: <p>ARNs of the license configurations to add.</p>
-            remove_license_specifications: <p>ARNs of the license configurations to remove.</p>
+            resource_arn (str): <p>Amazon Resource Name (ARN) of the Amazon Web Services resource.</p>
+            add_license_specifications (list[capo_license_manager.types.license_specification.LicenseSpecification], optional): <p>ARNs of the license configurations to add.</p>
+            remove_license_specifications (list[capo_license_manager.types.license_specification.LicenseSpecification], optional): <p>ARNs of the license configurations to remove.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>
@@ -4157,11 +4157,11 @@ class LicenseManagerClient:
         """<p>Updates License Manager settings for the current Region.</p>
 
         Args:
-            s3_bucket_arn: <p>Amazon Resource Name (ARN) of the Amazon S3 bucket where the License Manager information is stored.</p>
-            sns_topic_arn: <p>Amazon Resource Name (ARN) of the Amazon SNS topic used for License Manager alerts.</p>
-            organization_configuration: <p>Enables integration with Organizations for cross-account discovery.</p>
-            enable_cross_accounts_discovery: <p>Activates cross-account discovery.</p>
-            enabled_discovery_source_regions: <p>Cross region discovery enabled source regions.</p>
+            s3_bucket_arn (str, optional): <p>Amazon Resource Name (ARN) of the Amazon S3 bucket where the License Manager information is stored.</p>
+            sns_topic_arn (str, optional): <p>Amazon Resource Name (ARN) of the Amazon SNS topic used for License Manager alerts.</p>
+            organization_configuration (capo_license_manager.types.organization_configuration.OrganizationConfiguration, optional): <p>Enables integration with Organizations for cross-account discovery.</p>
+            enable_cross_accounts_discovery (bool, optional): <p>Activates cross-account discovery.</p>
+            enabled_discovery_source_regions (list[str], optional): <p>Cross region discovery enabled source regions.</p>
 
         Raises:
             capo_license_manager.errors.access_denied_exception.AccessDeniedException: <p>Access to resource denied.</p>

@@ -65,7 +65,7 @@ class EvaluationJobResource:
         """<p>Deletes a batch of evaluation jobs. An evaluation job can only be deleted if it has following status <code>FAILED</code>, <code>COMPLETED</code>, and <code>STOPPED</code>. You can request up to 25 model evaluation jobs be deleted in a single request.</p>
 
         Args:
-            job_identifiers: <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
+            job_identifiers (list[str]): <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -165,16 +165,16 @@ class EvaluationJobResource:
         """<p>Creates an evaluation job.</p>
 
         Args:
-            job_name: <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
-            job_description: <p>A description of the evaluation job.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
-            customer_encryption_key_id: <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
-            job_tags: <p>Tags to attach to the model evaluation job.</p>
-            application_type: <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
-            evaluation_config: <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
-            inference_config: <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
-            output_data_config: <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
+            job_name (str): <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
+            job_description (str, optional): <p>A description of the evaluation job.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
+            customer_encryption_key_id (str, optional): <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the model evaluation job.</p>
+            application_type (capo_bedrock.types.application_type.ApplicationType, optional): <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
+            evaluation_config (capo_bedrock.types.evaluation_config.EvaluationConfig): <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
+            inference_config (capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig): <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
+            output_data_config (capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig): <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -250,7 +250,7 @@ class EvaluationJobResource:
         """<p>Gets information about an evaluation job, such as the status of the job.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -338,15 +338,15 @@ class EvaluationJobResource:
         """<p>Lists all existing evaluation jobs.</p>
 
         Args:
-            creation_time_after: <p>A filter to only list evaluation jobs created after a specified time.</p>
-            creation_time_before: <p>A filter to only list evaluation jobs created before a specified time.</p>
-            status_equals: <p>A filter to only list evaluation jobs that are of a certain status.</p>
-            application_type_equals: <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
-            name_contains: <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
-            sort_by: <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
-            sort_order: <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>A filter to only list evaluation jobs created after a specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>A filter to only list evaluation jobs created before a specified time.</p>
+            status_equals (capo_bedrock.types.evaluation_job_status.EvaluationJobStatus, optional): <p>A filter to only list evaluation jobs that are of a certain status.</p>
+            application_type_equals (capo_bedrock.types.application_type.ApplicationType, optional): <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
+            name_contains (str, optional): <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -410,7 +410,7 @@ class EvaluationJobResource:
         """<p>Stops an evaluation job that is current being created or running.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -475,7 +475,7 @@ class AsyncEvaluationJobResource:
         """<p>Deletes a batch of evaluation jobs. An evaluation job can only be deleted if it has following status <code>FAILED</code>, <code>COMPLETED</code>, and <code>STOPPED</code>. You can request up to 25 model evaluation jobs be deleted in a single request.</p>
 
         Args:
-            job_identifiers: <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
+            job_identifiers (list[str]): <p>A list of one or more evaluation job Amazon Resource Names (ARNs) you want to delete.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -576,16 +576,16 @@ class AsyncEvaluationJobResource:
         """<p>Creates an evaluation job.</p>
 
         Args:
-            job_name: <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
-            job_description: <p>A description of the evaluation job.</p>
-            client_request_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-            role_arn: <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
-            customer_encryption_key_id: <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
-            job_tags: <p>Tags to attach to the model evaluation job.</p>
-            application_type: <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
-            evaluation_config: <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
-            inference_config: <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
-            output_data_config: <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
+            job_name (str): <p>A name for the evaluation job. Names must unique with your Amazon Web Services account, and your account's Amazon Web Services region.</p>
+            job_description (str, optional): <p>A description of the evaluation job.</p>
+            client_request_token (str, optional): <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock ignores the request, but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+            role_arn (str): <p>The Amazon Resource Name (ARN) of an IAM service role that Amazon Bedrock can assume to perform tasks on your behalf. To learn more about the required permissions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security.html">Required permissions for model evaluations</a>.</p>
+            customer_encryption_key_id (str, optional): <p>Specify your customer managed encryption key Amazon Resource Name (ARN) that will be used to encrypt your evaluation job.</p>
+            job_tags (list[capo_bedrock.types.tag.Tag], optional): <p>Tags to attach to the model evaluation job.</p>
+            application_type (capo_bedrock.types.application_type.ApplicationType, optional): <p>Specifies whether the evaluation job is for evaluating a model or evaluating a knowledge base (retrieval and response generation).</p>
+            evaluation_config (capo_bedrock.types.evaluation_config.EvaluationConfig): <p>Contains the configuration details of either an automated or human-based evaluation job.</p>
+            inference_config (capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig): <p>Contains the configuration details of the inference model for the evaluation job.</p> <p>For model evaluation jobs, automated jobs support a single model or <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">inference profile</a>, and jobs that use human workers support two models or inference profiles.</p>
+            output_data_config (capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig): <p>Contains the configuration details of the Amazon S3 bucket for storing the results of the evaluation job.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -662,7 +662,7 @@ class AsyncEvaluationJobResource:
         """<p>Gets information about an evaluation job, such as the status of the job.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want get information on.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -751,15 +751,15 @@ class AsyncEvaluationJobResource:
         """<p>Lists all existing evaluation jobs.</p>
 
         Args:
-            creation_time_after: <p>A filter to only list evaluation jobs created after a specified time.</p>
-            creation_time_before: <p>A filter to only list evaluation jobs created before a specified time.</p>
-            status_equals: <p>A filter to only list evaluation jobs that are of a certain status.</p>
-            application_type_equals: <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
-            name_contains: <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
-            max_results: <p>The maximum number of results to return.</p>
-            next_token: <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
-            sort_by: <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
-            sort_order: <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
+            creation_time_after (datetime.datetime, optional): <p>A filter to only list evaluation jobs created after a specified time.</p>
+            creation_time_before (datetime.datetime, optional): <p>A filter to only list evaluation jobs created before a specified time.</p>
+            status_equals (capo_bedrock.types.evaluation_job_status.EvaluationJobStatus, optional): <p>A filter to only list evaluation jobs that are of a certain status.</p>
+            application_type_equals (capo_bedrock.types.application_type.ApplicationType, optional): <p>A filter to only list evaluation jobs that are either model evaluations or knowledge base evaluations.</p>
+            name_contains (str, optional): <p>A filter to only list evaluation jobs that contain a specified string in the job name.</p>
+            max_results (int, optional): <p>The maximum number of results to return.</p>
+            next_token (str, optional): <p>Continuation token from the previous response, for Amazon Bedrock to list the next set of results.</p>
+            sort_by (capo_bedrock.types.sort_jobs_by.SortJobsBy, optional): <p>Specifies a creation time to sort the list of evaluation jobs by when they were created.</p>
+            sort_order (capo_bedrock.types.sort_order.SortOrder, optional): <p>Specifies whether to sort the list of evaluation jobs by either ascending or descending order.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -824,7 +824,7 @@ class AsyncEvaluationJobResource:
         """<p>Stops an evaluation job that is current being created or running.</p>
 
         Args:
-            job_identifier: <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
+            job_identifier (str): <p>The Amazon Resource Name (ARN) of the evaluation job you want to stop.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>

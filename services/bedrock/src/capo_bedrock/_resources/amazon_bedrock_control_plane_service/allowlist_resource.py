@@ -80,7 +80,7 @@ class AllowlistResource:
         """<p>Put usecase for model access.</p>
 
         Args:
-            form_data: <p>Put customer profile Request.</p>
+            form_data (bytes): <p>Put customer profile Request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -174,7 +174,7 @@ class AsyncAllowlistResource:
         """<p>Put usecase for model access.</p>
 
         Args:
-            form_data: <p>Put customer profile Request.</p>
+            form_data (bytes): <p>Put customer profile Request.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
